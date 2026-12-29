@@ -112,10 +112,22 @@ export async function laboratoryFiles(renderer: T.WebGLRenderer) {
     places: bench.places, items: live.items as Record<string, { origin: number[]; gran?: number; r?: number }>, rig: live.rig as Rig,
   };
 }
+/** the crucibles of the Hessian kind are three-cornered at the lip, so that they pour; modelled too sharp they looked cut out of paper: here less than half of it is left */
+function rounder(p: Part): Part {
+  if (p.item !== 'pot') return p;
+  const at = p.geometry.getAttribute('position') as T.InterleavedBufferAttribute, lo = p.geometry.userData.lo as T.Vector3, span = p.geometry.userData.span as T.Vector3, v: T.Vector3[] = [], box = new T.Box3();
+  for (let i = 0; i < at.count; i++) {
+    const q = new T.Vector3(at.getX(i), at.getY(i), at.getZ(i)).multiply(span).add(lo), up = Math.max(0, q.y - .030) / .055, c = up * up * Math.cos(3 * Math.atan2(q.z, q.x)), k = (1 + .048 * c) / (1 + .115 * c);
+    q.x *= k; q.z *= k; v.push(q); box.expandByPoint(q);
+  }
+  lo.copy(box.min); box.getSize(span);
+  for (let i = 0; i < at.count; i++) { const q = v[i]!.sub(lo).divide(span); at.setXYZ(i, q.x, q.y, q.z); }
+  return p;
+}
 /** the things of the glass experiment of 1752, each about its own middle, with maps of their own (tools/lomonosov/forge.py) */
 export async function forgeFiles(renderer: T.WebGLRenderer) {
   const { image, bytes } = reader(renderer), [b, colour, rough, normal] = await Promise.all([bytes(forgeBin), image(colourForge, true), image(roughForge), image(normalForge)]);
-  return { parts: (forge.parts as Raw[]).map((p) => shape(p, b)), own: { colour, rough, normal }, items: forge.items as unknown as Record<string, { origin: number[]; open?: number; want?: [number, number, number][] }> };
+  return { parts: (forge.parts as Raw[]).map((p) => rounder(shape(p, b))), own: { colour, rough, normal }, items: forge.items as unknown as Record<string, { origin: number[]; open?: number; want?: [number, number, number][] }> };
 }
 export type ForgeFiles = Awaited<ReturnType<typeof forgeFiles>>;
 

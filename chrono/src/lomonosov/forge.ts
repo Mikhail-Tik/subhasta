@@ -159,10 +159,10 @@ export class Smelt {
   private board(): T.Vector3 { return this.right === 'bellows' ? this.handle() : ROOT.clone().addScaledVector(WAY, GRIP * .34).add(V(0, .035, 0)); }
   private aimBellows(out: Aim): void { this.tool('round', this.handle(), WAY.clone().multiplyScalar(Math.cos(this.open)).add(V(0, Math.sin(this.open), 0)), this.dir(...Smelt.FISTB), 0, out); }
   private restAim(side: 1 | -1, out: Aim): void {
-    const w = this.walk, by = w.atTable(), y = V(side * .16, by ? .34 : .55, by ? .92 : .83).normalize(), up = V(-side * .15, 1, 0); up.addScaledVector(y, -up.dot(y)).normalize();
+    const w = this.walk, by = w.atTable(), y = V(side * (by ? side < 0 ? .10 : .24 : .16), by ? .15 : .55, by ? .95 : .83).normalize(), up = V(-side * .15, 1, 0); up.addScaledVector(y, -up.dot(y)).normalize();
     const x = up.multiplyScalar(-side), z = new T.Vector3().crossVectors(x, y);
     this.q.setFromRotationMatrix(this.m.makeBasis(x, y, z)); out.turn.copy(new T.Quaternion().setFromAxisAngle(Y, w.yaw)).multiply(this.q);
-    if (by) out.at.copy(V(side * .350, 0, -.278)).applyAxisAngle(Y, HEARTH.yaw + (w.yaw - HEARTH.yaw) * .4).add(V(w.body.x, TOP + .050, w.body.y));
+    if (by) out.at.copy(V(side * .350, 0, -.278)).applyAxisAngle(Y, HEARTH.yaw + (w.yaw - HEARTH.yaw) * .4).add(V(w.body.x, TOP + .043, w.body.y));
     else out.at.copy(V(side * .27, 0, -.12)).applyAxisAngle(Y, w.yaw).add(V(w.body.x, w.eye.y - .74, w.body.y));
     out.at.y += .010 * Math.sin(this.time * 1.35 + side);
   }
@@ -349,7 +349,7 @@ export class Smelt {
     /* the end: the eyes go down to the mosaic, and light falls on the three pieces the viewer has made */
     if (this.shine > 0) { this.shine -= dt; if (this.right && !this.busy) this.free(() => undefined); this.walk.heed(MOSAIC.clone().add(V(.02, .012, 0)), 1, .27); if (this.shine <= 0) this.walk.lean(-.35); }
     { const u = this.f.lamp.value, to = this.told ? 1.5 : 0; u.set(MOSAIC.x, MOSAIC.y + .05, MOSAIC.z, u.w + (to - u.w) * (1 - Math.exp(-dt * 1.1))); }
-    w.aside = this.lefty && this.roll > .2 ? .085 : 0;
+    w.aside = this.lefty && this.roll > .2 ? .17 : 0;
     this.wr.most = this.wl.most = 1.8; this.wr.step(dt); this.wl.step(dt);
     this.arms(dt); this.place(); this.flowing(dt); this.grains.step(dt, (x, _z, y) => (y > TOP - .02 && x > 2.56 ? TOP : 0)); this.story(dt);
   }
@@ -443,8 +443,8 @@ export class Smelt {
     if (bowl) { this.melt.refill(p); this.go((o) => this.aimBowl(BOWL, 0, o), .8, .05, () => { this.bowling = 0; this.rest(); }, () => this.noise.clink(.2, 600), .012); } else { this.melt.sprinkle(p); this.right = null; this.rest(); }
   }
   private arms(dt: number): void {
-    const w = this.walk, side = (s: 1 | -1): T.Vector3 => (s < 0 ? V(-.215, -.31, .08) : V(.235, -.31, .10)).applyAxisAngle(Y, w.yaw).add(w.eye), /* pouring, the elbow rises to the side, as an arm turned palm down has it */
-      out = this.wide += (Math.min(1, this.lefty ? this.roll : 0) - this.wide) * (1 - Math.exp(-dt * 4)), pole = (s: 1 | -1): T.Vector3 => V(s * (.62 + (s < 0 ? .45 * out : 0)), -.90 + (s < 0 ? .55 * out : 0), .10).applyAxisAngle(Y, w.yaw);
+    const w = this.walk, side = (s: 1 | -1): T.Vector3 => (s < 0 ? V(-.215 - w.past, -.32, .09) : V(.235 - w.past, -.31, .10)).applyAxisAngle(Y, w.yaw).add(w.eye), /* the head goes aside, the shoulders stay */ /* pouring, the elbow rises to the side, as an arm turned palm down has it */
+      out = this.wide += (Math.min(1, this.lefty ? this.roll : 0) - this.wide) * (1 - Math.exp(-dt * 4)), pole = (s: 1 | -1): T.Vector3 => V(s * (.62 + (s < 0 ? .55 * out : 0)), -.90 + (s < 0 ? .10 * out : 0), .10).applyAxisAngle(Y, w.yaw);
     this.R.set(this.wr.now, side(1), pole(1), dt, this.wr.near); this.L.set(this.wl.now, side(-1), pole(-1), dt, this.wl.near); this.comes.copy(side(-1)).addScaledVector(this.L.lean, .8).add(V(-.10, -.02, 0).applyAxisAngle(Y, w.yaw));
     const l = this.R.lean.lengthSq() > this.L.lean.lengthSq() ? this.R.lean : this.L.lean;
     w.pull.lerp(V(w.pull.x * .306 + l.x, Math.min(0, l.y) * .4, w.pull.z * .306 + l.z).clampLength(0, .34), 1 - Math.exp(-dt * 6));

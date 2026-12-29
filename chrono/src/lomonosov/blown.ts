@@ -8,18 +8,22 @@ import { AIR, CHANCE, NOISE, PROBE, SHADE, type finishes } from './finish';
    The shapes are after museum glass of the 18th century, not after Lomonosov's own: none of his is known to us with its size
    (London Museum A15313, C01815; Corning 51.3.332; see briefs/lomonosov-posuda-istochniki.md of the project). */
 type Finishes = ReturnType<typeof finishes>;
-/** how fine it is told: points of the wall, passages of the light, steps through a cloudy liquid; less where no graphics card draws it */
-const FULLY = [40, 9, 11] as const, LIGHTLY = [28, 7, 7] as const;
+/** how fine it is told, near the eye and far from it: points of the wall, passages of the light. Without a graphics card it is always told the short way */
+const NEAR = [28, 8] as const, FAR = [20, 6] as const, N = NEAR[0];
+/** taller than this on the picture, in its own points, a vessel is told in full */
+const TALL_ON_PAGE = 150;
 
 const VERT = /* glsl */ `
 varying vec3 vP;
-void main() { vec4 w = modelMatrix * vec4(position, 1.); vP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
+varying vec3 vN; varying float vY;
+invariant gl_Position;
+void main() { vN = normal; vY = uv.y; vec4 w = modelMatrix * vec4(position, 1.); vP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
 
-const frag = ([N, B, S]: readonly [number, number, number]): string => /* glsl */ `
+const FRAG = /* glsl */ `
 #define N ${N}
 uniform mat4 inv, projectionMatrix;
 uniform vec4 line[N];                 // radius, height, and the slope of the wall there
-uniform int count, lip;
+uniform int count, lip, most;
 uniform sampler2D room;
 uniform vec4 level;                   // the level of what it holds: its upward direction and how high, in the vessel's own measure
 uniform vec3 wall, takes, sediment;   // what a centimetre of the glass and of the liquid takes out of the light
@@ -28,7 +32,8 @@ uniform float fallen, settled, fresh, sunk, ripple;
 uniform vec2 strike;
 uniform vec4 flow, falls;             // a stream inside it: where it meets the level and how thick; the way it comes down
 uniform vec4 fire;                    // the coals: where, and how wide
-varying vec3 vP;
+varying vec3 vP, vN; varying float vY;
+uniform float brim;
 ${PROBE}
 ${NOISE}
 ${SHADE}
@@ -51,10 +56,11 @@ vec3 mirrored(vec3 p, vec3 d, float soft) {
   c += vec3(3.4, 1.25, .26) * flicker * smoothstep(1.15, .35, off) * (.55 + .9 * n3((p + d * a) * 70.));
   return c;
 }
-float wallAt(vec3 o, vec3 d, float from, out vec3 n, out bool inside) {
+float wallAt(vec3 o, vec3 d, float from, int first, out vec3 n, out bool inside) {
   float best = 1e6; n = vec3(0., 1., 0.); inside = false;
   float dd = d.x * d.x + d.z * d.z, od = o.x * d.x + o.z * d.z, oo = o.x * o.x + o.z * o.z;
   for (int i = 0; i < N - 1; i++) {
+    if (i < first) continue;
     if (i >= count - 1) break;
     vec4 a = line[i], b = line[i + 1]; float h = b.y - a.y;
     if (abs(h) < 1e-4) {
@@ -107,37 +113,48 @@ vec2 bubbles(vec3 p, vec3 v) {
   }
   return out2;
 }
-/* the sediment in the liquid at p: curds that hang and sink, threads where the stream goes in, a loose bed below, clear liquid above */
-float curds(vec3 p, float up) {
-  if (fallen < .004) return 0.;
-  float foot = line[count - 1].y;
-  vec3 q = vec3(p.x, p.y + sunk, p.z) * 1.55 + seed; q += .55 * vec3(n3(q * .9 + time * .10), n3(q * .8 + 7.), n3(q * .9 + 13. - time * .08));
-  float f = n3(q) * .40 + n3(q * 2.6 + 3.) * .33 + n3(q * 6.7 + 9.) * .27;
-  float curd = smoothstep(.535, .585, f), late = smoothstep(.60, .64, f) * (1. - smoothstep(.55, 1., settled)), mist = .03 + .05 * f;
-  /* the clear layer grows from the top down */
-  float gone = smoothstep(.0, .9, settled), top = mix(level.w + 1., foot + .9 * fallen, gone);
-  float hang = smoothstep(top + .55, top - .35, p.y + (f - .5) * 1.7);
-  float bed = foot + fallen * (.25 + 1.05 * gone) * (.72 + .56 * n3(vec3(p.x * 1.2, seed, p.z * 1.2))) + .16 * (f - .5);
-  float lies = smoothstep(bed + .06, bed - .10, p.y) * 16.;
-  /* where the alkali goes in, it curdles in strings under the stream */
-  float deep = max(0., up), w = .22 + .16 * deep, off = length(p.xz - strike - .25 * vec2(n3(vec3(p.y * .9, time * .8, 1.)) - .5, n3(vec3(p.y * .9, time * .8, 5.)) - .5) * deep);
-  float plume = smoothstep(w, w * .35, off) * smoothstep(.40, .62, n3(vec3(p.x * 4.2, p.y * 1.5 + time * 2.6, p.z * 4.2))) * fresh * smoothstep(4.6, .3, deep) * 7.;
-  /* they are first where the alkali came to, and spread from there */
-  float came = smoothstep(1.15, .1, length(vec2(p.x - strike.x, p.z - strike.y)) / 6.5 + .28 * (n3(p * .7 + seed) - .5) + .55 - fallen * 1.35);
-  return (curd * 5. + mist * fallen) * came * hang * smoothstep(0., .25, fallen) * (1.1 - .35 * gone) + late * 6. * came * smoothstep(.1, .5, fallen) + lies * smoothstep(.02, .3, fallen) + plume;
+/* The sediment: loose flakes, each a thing of its own that hangs, turns the light and sinks, the large ones faster; they lie down in a soft
+   bed, and the liquid over them clears from the top. The ray goes from cell to cell of a lattice that sinks; a cell holds one flake or none. */
+float bedAt(vec2 q) { return line[count - 1].y + fallen * (.10 + .82 * smoothstep(0., .9, settled)) + (.16 * (n3(vec3(q * 2.3, seed)) - .5) + .09 * (n3(vec3(q * 6.1, seed + 4.)) - .5)) * smoothstep(0., .25, fallen); }
+void flakes(vec3 o, vec3 d, float path, float S, float fast, float kind, vec3 sun, vec3 sky, vec3 glow, inout vec3 sum, inout vec3 thru) {
+  float gone = smoothstep(0., .9, settled), top = mix(level.w + .8, line[count - 1].y + .9 * fallen, gone), foot = line[count - 1].y;
+  vec3 shift = vec3(kind * 3.1, sunk * fast, kind * 1.7), q = (o + shift) / S, c = floor(q), g = sign(d + 1e-7), e = 1. / max(abs(d), vec3(1e-5)), next = ((c + max(g, 0.) - q) * g) * e;
+  for (int i = 0; i < 22; i++) {
+    float leave = min(next.x, min(next.y, next.z)) * S;
+    vec3 k = c + seed * 7.; float h = hash(k), a = hash(k + 17.3);
+    vec3 m = (c + .5 + (vec3(hash(k + 5.1), hash(k + 9.7), a) - .5) * .30) * S - shift;
+    /* where the alkali has come to, and where it has not yet sunk away */
+    float off = length(m.xz - strike), came = smoothstep(.2, -.25, off / 6. + .62 - fallen * 1.5 - .34 * fresh * smoothstep(2., .2, off)), here = came * (.20 + .52 * smoothstep(0., .8, fallen)) * smoothstep(top + .5, top - .5, m.y + (a - .5) * 2.6) * step(foot, m.y);
+    if (h < here) {
+      float R = S * (.13 + .19 * hash(k + 2.9)) * smoothstep(0., .10, here - h);
+      vec3 w = m - o; float tc = dot(w, d); vec3 x = (o + d * tc - m) / max(R, 1e-3); float b = length(x);
+      if (tc > 0. && tc < path && b < 1.2) {
+        float n1 = n3(x * 1.35 + h * 91.), n2 = n3(x * 3.6 + a * 57.), rim = .50 + .85 * n1, body = smoothstep(rim, rim * .45, b) * (.50 + .62 * n2);
+        if (body > .01) {
+          vec3 f = normalize(x - d * sqrt(max(0., 1.3 - b * b)) + .9 * (vec3(n1, n2, n3(x * 3.1 + 7.)) - .5)); float deep = max(0., level.w - m.y);
+          vec3 lit = sky * exp(-takes * deep * .7) * (.42 + .95 * smoothstep(-.4, 1., f.y)) + glow * exp(-takes * 1.6) * (.16 + 1.25 * max(0., dot(f, sun)));
+          float al = min(.94, body * 1.15); vec3 fore = thru * exp(-takes * tc * .85);
+          sum += fore * al * sediment * lit * (.80 + .45 * n2); thru *= 1. - al;
+        }
+      }
+    }
+    if (leave > path || max(thru.r, max(thru.g, thru.b)) < .02) break;
+    vec3 go = step(next.xyz, min(next.yzx, next.zxy)); if (go.x + go.y + go.z < .5) go = vec3(1., 0., 0.); c += go * g; next += go * e;
+  }
 }
 void main() {
-  vec3 v = normalize(vP - cameraPosition), d = normalize(mat3(inv) * v), o = (inv * vec4(vP, 1.)).xyz * 100. - d * 26.;
+  vec3 v = normalize(vP - cameraPosition), d = normalize(mat3(inv) * v), touch = (inv * vec4(vP, 1.)).xyz * 100., o = touch - d * 26.;
   mat3 back = transpose(mat3(inv));
   vec3 up = level.xyz, sum = vec3(0.), thru = vec3(1.);
   int in1 = 0;                          // 0 air, 1 glass, 2 the liquid
   bool hold = false; float from = 1e-3;
-  float jit = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584))));
   vec4 q = airAt(vP + vec3(0., .03, 0.), vec3(0., 1., 0.)), qs = airAt(vP, normalize(vec3(fire.x - vP.x, .1, fire.z - vP.z)));
   vec3 sh = shade(vP, vec3(0., 1., 0.)), glow = vec3(1.9, .86, .30) * qs.a * flicker * sh.z, sky = q.rgb * sh.y;
-  bool any = false;
-  for (int b = 0; b < ${B}; b++) {
-    vec3 n; bool inside; float t = wallAt(o, d, from, n, inside); bool plane = false;
+  for (int b = 0; b < ${NEAR[1]}; b++) {
+    if (b >= most) break;
+    /* the first meeting is told by the shape itself, as it was drawn */
+    vec3 n; bool inside; float t; bool plane = false;
+    if (b == 0) { t = 26.; n = normalize(vN); inside = vY > brim; hold = false; } else t = wallAt(o, d, from, in1 != 1 && hold ? lip : 0, n, inside);
     if (in1 != 1 && filled > 0.) {
       float dn = dot(d, up), tp = abs(dn) > 1e-5 ? (level.w - dot(o, up)) / dn : -1.;
       if (tp > from && tp < t) { vec3 p = o + d * tp; float R = bore(p.y), r = length(p.xz);
@@ -155,26 +172,25 @@ void main() {
       if (ta > 0. && ta < t && la > 0. && l < 1.) { vec3 g = normalize(x / flow.w - d * sqrt(1. - l * l)); vec3 at = back * (o + d * ta) * .01 + (vP - back * ((inv * vec4(vP, 1.)).xyz)); sum += thru * smoothstep(1., .8, l) * (mirrored(at, normalize(back * reflect(d, g)), .5) * (.05 + .8 * pow(l, 5.)) + (sky + glow) * .06); thru *= 1. - .45 * smoothstep(1., .75, l) * l; }
     }
     if (t > 1e5) break;
-    any = true;
     vec3 p = o + d * t; float path = min(t, 14.);
     if (b > 0) {
       if (in1 == 1) thru *= exp(-wall * path);
       else if (in1 == 2) {
-        /* through the liquid step by step: what hangs in it throws the light back */
-        const int S = ${S}; float h = path / float(S);
-        for (int i = 0; i < S; i++) {
-          vec3 s = o + d * (float(i) + jit) * h; float deep = max(0., level.w - dot(s, up)), k = curds(s, deep);
-          vec3 c1 = exp(-takes * h);
-          if (k > .001) {
-            vec3 lit = sky * exp(-takes * deep * .8) * 1.05 + glow * exp(-takes * 2.2) * (.75 + .5 * smoothstep(-3., 3., dot(s, d * 0. + normalize(mat3(inv) * (fire.xyz - vP)))));
-            float a = 1. - exp(-k * h * 1.35);
-            /* a curd is lighter above than below */
-            float over = curds(s + up * .28, deep - .28); lit *= .42 + .66 * exp(-over * .45);
-            sum += thru * a * sediment * lit; thru *= 1. - a;
-          }
-          thru *= c1;
-          /* the solution itself gives a little of the light back, in its own colour */
-          sum += thru * (sky * .55 + glow * .22) * exp(-takes * 2.4) * .034 * h;
+        /* the bed at the bottom ends the ray */
+        vec3 sun = normalize(mat3(inv) * (fire.xyz - vP)); bool lies = false; float len = path;
+        if (fallen > .02) {
+          float y0 = bedAt(o.xz); if (o.y < y0) { lies = true; len = 0.; } else if (d.y < -1e-3) { float tb = (y0 - o.y) / d.y; for (int i = 0; i < 3; i++) tb = (bedAt(o.xz + d.xz * tb) - o.y) / d.y; if (tb < path) { lies = true; len = max(0., tb); } }
+          flakes(o, d, len, .92, 1., 0., sun, sky, glow, sum, thru);
+          if (most > 6) flakes(o, d, len, .50, .62, 1., sun, sky, glow, sum, thru);
+          float mist = fallen * (1. - .85 * smoothstep(0., .8, settled)) * .055 * len; sum += thru * mist * sediment * (sky * .8 + glow * .35); thru *= exp(-mist);
+        }
+        thru *= exp(-takes * len);
+        /* the solution itself gives a little of the light back, in its own colour */
+        sum += thru * (sky * .55 + glow * .22) * exp(-takes * 1.1) * .034 * len;
+        if (lies) {
+          vec3 b1 = o + d * len; float a = n3(b1 * 9. + seed), c1 = n3(b1 * 3.4 + 5.), h1 = bedAt(b1.xz), dx = bedAt(b1.xz + vec2(.09, 0.)) - h1, dz = bedAt(b1.xz + vec2(0., .09)) - h1; vec3 f = len > 0. ? normalize(vec3(-dx, .09, -dz)) : vec3(-d.x, .25, -d.z);
+          vec3 lit = sky * exp(-takes * max(0., level.w - b1.y) * .7) * (.35 + .85 * smoothstep(-.2, 1., f.y)) + glow * exp(-takes * 1.6) * (.20 + 1.1 * max(0., dot(f, sun)));
+          sum += thru * sediment * lit * (.66 + .50 * a * (.5 + c1)); gl_FragColor = vec4(sum, 1.); return;
         }
       }
     }
@@ -192,13 +208,12 @@ void main() {
     vec3 r = reflect(d, n);
     if (s2 >= 1.) { d = r; next = in1; }
     else {
-      if (b < 5) sum += thru * F * mirrored(w, normalize(back * r), b == 0 ? .3 : 1.6) * (b == 0 ? 1.1 : .75);
+      if (b < 4) sum += thru * F * (b < 2 ? mirrored(w, normalize(back * r), b == 0 ? .3 : 1.6) : around(w, normalize(back * r), 1.8)) * (b == 0 ? 1.1 : .75);
       thru *= 1. - F; d = normalize(refract(d, n, e));
     }
-    o = p; from = 2e-3; in1 = next;
+    from = b == 0 && !plane ? (most < ${NEAR[1]} ? .11 : .035) : 2e-3; o = p; in1 = next;
     if (max(thru.r, max(thru.g, thru.b)) < .012) { gl_FragColor = vec4(sum, 1.); return; }
   }
-  if (!any) discard;
   vec3 w = back * o * .01 + (vP - back * ((inv * vec4(vP, 1.)).xyz));
   gl_FragColor = vec4(sum + thru * seen(w, normalize(back * d)), 1.);
 }`;
@@ -235,23 +250,28 @@ function drawn(s: Shape, N: number): { at: T.Vector2[]; lean: T.Vector2[]; lip: 
 export interface Vessel { mesh: T.Mesh; u: Record<string, T.IUniform>; /** how much of it is full, 0..1 of its room */ part: number; /** the lowest point of the lip is this far under the level, metres; below nothing it runs */ over: number; step(dt: number): void; /** the lip's point the liquid leaves by, in the world */ mouth: T.Vector3; /** the share of its room that lies under this height, metres */ share(height: number): number; dispose(): void }
 
 export function blower(f: Finishes, room: T.Texture, coals: T.Vector3, stone: number) {
-  const asked = new URLSearchParams(location.search), fine = asked.has('plain') ? LIGHTLY : FULLY, FRAG = frag(fine);
+  const plain = new URLSearchParams(location.search).has('plain');
   const base = { ...f.mirror, chance: CHANCE, time: f.time, room: { value: room }, fire: { value: new T.Vector4(coals.x, coals.y, coals.z, .17) }, stone: { value: stone } };
   let seed = 0;
   return function vessel(shape: Shape, wall: [number, number, number], takes: [number, number, number], part: number): Vessel {
-    const { at, lean, lip } = drawn(shape, fine[0]), count = at.length;
+    const tell = (n: number): { at: T.Vector2[]; lip: number; line: T.Vector4[] } => { const { at, lean, lip } = drawn(shape, n), line = at.map((p, i) => new T.Vector4(p.x, p.y, lean[i]!.x, lean[i]!.y)); while (line.length < N) line.push(line[line.length - 1]!.clone()); return { at, lip, line }; };
+    const full = tell(NEAR[0]), short = tell(FAR[0]), { at, lip } = full;
     const geometry = new T.LatheGeometry(at.map((p) => new T.Vector2(p.x / 100, p.y / 100)), 96);
-    const u: Record<string, T.IUniform> = { ...base, mine: { value: new T.Vector2(-1, -1) }, inv: { value: new T.Matrix4() }, line: { value: at.map((p, i) => new T.Vector4(p.x, p.y, lean[i]!.x, lean[i]!.y)) }, count: { value: count }, lip: { value: lip },
+    const u: Record<string, T.IUniform> = { ...base, mine: { value: new T.Vector2(-1, -1) }, inv: { value: new T.Matrix4() }, line: { value: full.line }, count: { value: full.at.length }, lip: { value: lip }, most: { value: NEAR[1] }, brim: { value: (lip - .5) / (at.length - 1) },
       level: { value: new T.Vector4(0, 1, 0, 0) }, wall: { value: new T.Vector3(...wall) }, takes: { value: new T.Vector3(...takes) }, sediment: { value: new T.Vector3(.5, .7, .6) }, filled: { value: part > 0 ? 1 : 0 }, full: { value: part }, seed: { value: 3.7 + seed++ * 5.3 },
       fallen: { value: 0 }, settled: { value: 0 }, fresh: { value: 0 }, sunk: { value: 0 }, flow: { value: new T.Vector4() }, falls: { value: new T.Vector4(0, 1, 0, 0) }, ripple: { value: 0 }, strike: { value: new T.Vector2() } };
     const mesh = new T.Mesh(geometry, new T.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: u, side: T.FrontSide }));
-    mesh.frustumCulled = false; mesh.matrixAutoUpdate = false;
+    /* its nearest side first, in depth alone: the ray is then followed once for a point, not again for the wall behind */
+    const front = new T.Mesh(geometry, new T.ShaderMaterial({ vertexShader: VERT, fragmentShader: 'void main() { gl_FragColor = vec4(0.); }', colorWrite: false })); front.renderOrder = -5; mesh.add(front);
+    mesh.matrixAutoUpdate = false; geometry.computeBoundingSphere(); const size = new T.Vector2(), here = new T.Vector3(), tall = (at[lip]!.y / 100);
+    /* the long way of telling is only for what is near: how tall it stands on the picture decides */
+    mesh.onBeforeRender = (gl, _s, camera) => { gl.getDrawingBufferSize(size); const px = tall / Math.max(.05, here.setFromMatrixPosition(mesh.matrixWorld).distanceTo(camera.getWorldPosition(q))) * camera.projectionMatrix.elements[5]! * .5 * size.y, by = plain || px < TALL_ON_PAGE; if (by === (u.most!.value === FAR[1])) return; const w = by ? short : full; u.line!.value = w.line; u.count!.value = w.at.length; u.lip!.value = w.lip; u.most!.value = by ? FAR[1] : NEAR[1]; (mesh.material as T.ShaderMaterial).uniformsNeedUpdate = true; };
     /* its room in small equal parts: the level stands where the filled share of them lies under it, however it leans */
     const inner = at.slice(lip), cells: T.Vector3[] = [];
     { const lo = inner[inner.length - 1]!.y, hi = inner[0]!.y, bore = (y: number): number => { let r = 0; for (let i = 0; i + 1 < inner.length; i++) { const a = inner[i]!, b = inner[i + 1]!; if ((a.y - y) * (b.y - y) <= 0 && a.y !== b.y) r = Math.max(r, a.x + (b.x - a.x) * (y - a.y) / (b.y - a.y)); } return r; };
       const step = .30; for (let y = lo + step / 2; y < hi; y += step) { const R = bore(y); for (let x = -5 + step / 2; x < 5; x += step) for (let z = -5 + step / 2; z < 5; z += step) if (x * x + z * z < R * R) cells.push(new T.Vector3(x, y, z)); } }
     const heights = new Float32Array(cells.length), up = new T.Vector3(0, 1, 0), lag = new T.Vector3(), way = new T.Vector3(), was = new T.Vector3(), speed = new T.Vector3(), q = new T.Vector3(), top = at[lip]!; let told = '', first = true;
-    const v: Vessel = { mesh, u, part, over: -1, mouth: new T.Vector3(), share: (h) => cells.reduce((n, c) => n + (c.y < h * 100 ? 1 : c.y < h * 100 + .3 ? 1 - (c.y - h * 100) / .3 : 0), 0) / cells.length, dispose() { geometry.dispose(); (mesh.material as T.Material).dispose(); },
+    const v: Vessel = { mesh, u, part, over: -1, mouth: new T.Vector3(), share: (h) => cells.reduce((n, c) => n + (c.y < h * 100 ? 1 : c.y < h * 100 + .3 ? 1 - (c.y - h * 100) / .3 : 0), 0) / cells.length, dispose() { geometry.dispose(); (mesh.material as T.Material).dispose(); (front.material as T.Material).dispose(); },
       step(dt) {
         const inv = (u.inv!.value as T.Matrix4).copy(mesh.matrix).invert(); mesh.matrixWorldNeedsUpdate = true;
         /* the liquid swings behind the vessel: a pendulum of its width */

@@ -44,6 +44,9 @@ export class Arm {
   constructor(readonly side: 'L' | 'R', files: Files, f: ReturnType<typeof finishes>, scene: T.Scene, mine: T.Vector2) {
     this.joints = files.rig.joints[side].map((p) => new T.Vector3(p[0], p[1], p[2]));
     for (const [name, p] of Object.entries(files.rig.poses[side])) this.poses[name] = this.read(p);
+    /* at rest the hand lies loose: the fingers long and apart, the little one bent most, the thumb away; the two hands not alike */
+    { const s = side === 'L' ? -1 : 1, k = side === 'L' ? 0 : .05; this.poses.rest = { turns: this.fingers([[.20, s * .05, s * (.34 + k)], [.10, s * .04, s * .12], [.12, 0, s * .10],
+      [.115, 0, s * (.10 + k)], [0, 0, s * .20], [0, 0, s * .10], [.030, 0, s * .13], [0, 0, s * (.27 + k)], [0, 0, s * .13], [-.055, 0, s * (.17 + k)], [0, 0, s * .33], [0, 0, s * .16], [-.165, 0, s * .22], [0, 0, s * (.38 + k)], [0, 0, s * .19]]).turns, grip: this.poses.rest!.grip }; }
     this.to = this.poses.rest!;
     this.now = this.to.turns.map((q) => q.clone());
     this.from = this.now.map((q) => q.clone());

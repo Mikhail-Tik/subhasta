@@ -44,7 +44,7 @@ export class Walk {
   /** the head goes to it by itself, as far as `k`, and back with `lean(-1)` */
   heed(at: T.Vector3, k: number, stop = .40): void { this.aim.copy(at); this.stop = stop; this.nearTo = Math.max(this.nearTo, k); }
   /** the head goes a little aside so as to see past its own arm, metres to the right */
-  aside = 0; private past = 0; private passing = 0;
+  aside = 0; past = 0; private passing = 0;
   /** how near the eyes come to what is looked at */
   private stop = .40;
   lean(d: number): void { this.nearTo = Math.max(0, Math.min(1, this.nearTo + d)); }
