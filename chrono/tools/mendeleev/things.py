@@ -1,0 +1,306 @@
+"""The portions of the dream: each lump in its true size (cubic centimetres of the gram-atom, chrono/src/mendeleev/elements.ts), with
+colour, roughness, metal and hollows kept at its corners. python things.py <work dir>
+Writes things.bin, things.json. Metres ×10 (the dreamer is a tenth of himself), y up."""
+import json
+import math
+import os
+import random
+import sys
+import bpy
+import bmesh
+import numpy as np
+from mathutils import Matrix, Quaternion, Vector, noise
+
+W = sys.argv[1]
+R = random.Random(1869)
+bpy.ops.wm.read_factory_settings(use_empty=True)
+VOLUME = {'Li': 13.0, 'Be': 4.87, 'B': 4.62, 'C': 5.46, 'Na': 23.7, 'Mg': 14.0, 'Al': 10.0, 'Si': 12.06, 'P': 17.0, 'S': 15.5}
+srgb = lambda h: [(((h >> s) & 255) / 255) ** 2.2 for s in (16, 8, 0)]
+N = noise.noise
+
+
+def fbm(p, o=5, k=.5):
+    a, s = 0, 1.
+    for _ in range(o):
+        a += s * N(p); p = p * 2.03 + Vector((3.1, 1.7, 9.2)); s *= k
+    return a
+
+
+def body(bm):
+    m = bpy.data.meshes.new('m'); bm.to_mesh(m); bm.free()
+    o = bpy.data.objects.new('m', m); bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+def apply(o, kind, **kw):
+    m = o.modifiers.new('x', kind)
+    for k, v in kw.items(): setattr(m, k, v)
+    d = bpy.context.evaluated_depsgraph_get(); d.update()
+    me = bpy.data.meshes.new_from_object(o.evaluated_get(d)); o.modifiers.clear(); o.data = me
+    return o
+
+
+def cube(size, cuts=0):
+    bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); bmesh.ops.scale(bm, vec=size, verts=bm.verts)
+    if cuts: bmesh.ops.subdivide_edges(bm, edges=bm.edges, cuts=cuts, use_grid_fill=True)
+    return bm
+
+
+def slice_(bm, co, no):
+    """a knife: what is beyond goes, the cut is a flat face"""
+    g = bm.verts[:] + bm.edges[:] + bm.faces[:]
+    r = bmesh.ops.bisect_plane(bm, geom=g, plane_co=co, plane_no=no, clear_outer=True)
+    e = [x for x in r['geom_cut'] if isinstance(x, bmesh.types.BMEdge)]
+    if e: bmesh.ops.contextual_create(bm, geom=e)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+
+
+def dense(o, voxel):
+    return apply(o, 'REMESH', mode='VOXEL', voxel_size=voxel)
+
+
+def volume(o):
+    bm = bmesh.new(); bm.from_mesh(o.data); v = abs(bm.calc_volume()); bm.free(); return v
+
+
+PARTS = []
+
+
+def keep(item, o, paint, kind='solid', smooth=True, lift=True):
+    """paint(point, normal) -> (hex or rgb, rough, metal)"""
+    o.data.transform(o.matrix_world); o.matrix_world = Matrix()
+    (o.data.shade_smooth if smooth else o.data.shade_flat)()
+    PARTS.append([item, o, paint, kind])
+    return o
+
+
+def place(o, loc=(0, 0, 0), rot=(0, 0, 0)):
+    o.data.transform(Matrix.Translation(loc) @ Matrix.Rotation(math.radians(rot[2]), 4, 'Z') @ Matrix.Rotation(math.radians(rot[1]), 4, 'Y') @ Matrix.Rotation(math.radians(rot[0]), 4, 'X'))
+    return o
+
+
+mixc = lambda a, b, t: [x + (y - x) * max(0, min(1, t)) for x, y in zip(a, b)]
+
+
+# ———————————————————————————————— soft metals: a lump cut with a knife. Two fresh faces shine, the rest has its crust
+def soft(item, size, crust, crust2, fresh, cuts, seed):
+    o = dense(body(cube(size, 1)), min(size) / 34)
+    apply(o, 'SMOOTH', factor=.6, iterations=14)
+    for v in o.data.vertices:
+        p = v.co * 9 / max(size) + Vector((seed,) * 3)
+        v.co += v.co.normalized() * (fbm(p, 4) * .045 + max(0, N(p * 2.6)) ** 2 * -.05) * max(size)
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    planes = []
+    for co, no in cuts:
+        co, no = Vector(co) * Vector(size).length, Vector(no).normalized()
+        slice_(bm, co, no); planes.append((co, no))
+    bm.to_mesh(o.data); bm.free()
+    dense(o, min(size) / 46)
+    c, c2, f = srgb(crust), srgb(crust2), srgb(fresh)
+
+    def paint(p, n):
+        for co, no in planes:
+            d = abs((p - co).dot(no))
+            if d < min(size) * .03 and n.dot(no) > .9:
+                q = p - no * p.dot(no)
+                line = N(Vector((q.dot(no.orthogonal()) * 300 / max(size), 0, seed)))       # the knife's own scratches
+                rim = N(p * 16 / max(size) + Vector((seed, 2, 2)))
+                t = max(0, rim - .18) * 2.6
+                return mixc([x * (1 + .10 * line) for x in f], c2, t), .20 + .10 * abs(line) + .5 * t, 1 - t
+        t = .5 + .9 * fbm(p * 14 / max(size), 5)
+        return mixc(c, c2, t), .80 - .1 * t, 0.
+    # the knife's edge drags the metal a little
+    keep(item, o, paint)
+    return planes
+
+
+soft('Li', (.30, .22, .22), 0x4e4b48, 0x8b8680, 0xd8d5cd, [((.22, 0, .02), (1, -.55, .32)), ((0, -.16, .10), (.05, -1, .55))], 3)
+soft('Na', (.33, .27, .28), 0xa9a499, 0xd6d2c6, 0xe9e4da, [((.10, -.17, .05), (.25, -1, .30)), ((-.24, 0, .02), (-1, -.35, .25))], 11)
+
+# ———————————————————————————————— beryllium: beads and thin plates of white metal (Debray)
+wh, gr = srgb(0xc9cbcb), srgb(0x8e9294)
+def berpaint(p, n):
+    t = .5 + .9 * fbm(p * 60, 4)
+    return mixc(gr, wh, t), .30 + .25 * (1 - t), 1.
+for i in range(9):
+    bm = bmesh.new()
+    bead = i in (0, 3, 4, 7)
+    if bead: bmesh.ops.create_icosphere(bm, subdivisions=4, radius=.052 + .03 * R.random())
+    else:
+        bmesh.ops.create_icosphere(bm, subdivisions=4, radius=.10 + .03 * R.random()); bmesh.ops.scale(bm, vec=(1, .72, .20), verts=bm.verts)
+    o = body(bm)
+    for v in o.data.vertices: v.co *= 1 + .20 * fbm(v.co * 14 + Vector((i * 3.3, 0, 1)), 4)
+    a = i * 2.4; r = .035 + .036 * i ** .8
+    place(o, (r * math.cos(a), r * math.sin(a), .045 + (.05 if i < 3 else 0)), (R.gauss(0, 24), R.gauss(0, 24), R.random() * 360))
+    keep('Be', o, berpaint)
+
+# ———————————————————————————————— boron: a heap of brown powder; small crystals that sparkle in it
+bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=130, y_segments=130, size=.21)
+o = body(bm)
+for v in o.data.vertices:
+    r = v.co.xy.length / (.185 * (1 + .14 * N(Vector((v.co.x * 8, v.co.y * 8, 4)))))
+    h = max(0, 1 - r) ** .82 * .125
+    v.co.z = h + (.007 * fbm(v.co * 34, 5) + .004 * N(v.co * 160)) * min(1, h * 40) - .004
+bm = bmesh.new(); bm.from_mesh(o.data)
+bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -.001], context='VERTS'); bm.to_mesh(o.data); bm.free()
+b1, b2 = srgb(0x23150e), srgb(0x4d3020)
+keep('B', o, lambda p, n: (mixc(b1, b2, .5 + fbm(p * 45, 5)), .97, 0.))
+for i in range(26):
+    bm = bmesh.new(); bmesh.ops.create_cone(bm, segments=8, radius1=.012, radius2=.012, depth=.007, cap_ends=True)
+    bmesh.ops.bevel(bm, geom=bm.edges[:], offset=.003, segments=1, affect='EDGES')
+    o = body(bm); s = .7 + 1.1 * R.random()
+    o.data.transform(Matrix.Scale(s, 4))
+    a, r = R.random() * math.tau, .06 + .15 * R.random()
+    place(o, (r * math.cos(a), r * math.sin(a), max(.004, (1 - r / .185) * .115 + .004)), (R.random() * 180, R.random() * 180, 0))
+    c = srgb(R.choice((0x7a2a12, 0xa8661f, 0x8a3a14)))
+    keep('B', o, lambda p, n, c=c: (c, .08, .25), smooth=False)
+
+# ———————————————————————————————— graphite: a lump of leaves, grey sheen; a crumb of charcoal beside it (it glows in the page)
+o = dense(body(cube((.24, .19, .15), 1)), .0042)
+apply(o, 'SMOOTH', factor=.5, iterations=8)
+for v in o.data.vertices:
+    p = v.co.copy(); q = p + Vector((0, 0, .02 * fbm(p * 7, 3)))
+    leaf = math.floor(q.z * 62 + .6 * N(p * 16)) / 62                      # broken edge of leaf over leaf
+    k = .5 + .5 * N(Vector((p.x * 9, p.y * 9, leaf * 90)))
+    v.co.xy *= .80 + .24 * k + .06 * fbm(Vector((p.x * 30, p.y * 30, leaf * 70)), 3)
+    v.co.z += .010 * fbm(p * 22, 4)
+g1, g2 = srgb(0x26272a), srgb(0x6d7075)
+keep('C', o, lambda p, n: (mixc(g1, g2, .45 + .9 * fbm(Vector((p.x * 30, p.y * 30, p.z * 120)), 4) + .3 * abs(n.z)), .34 + .2 * abs(N(p * 60)), .55))
+def lump(r, seed, scale=(1, 1, 1), amp=.35, sub=5):
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=r); bmesh.ops.scale(bm, vec=scale, verts=bm.verts)
+    o = body(bm)
+    for v in o.data.vertices: v.co *= 1 + amp * fbm(v.co / r * .9 + Vector((seed, 0, 0)), 4)
+    return o
+k1, k2 = srgb(0x0c0b0b), srgb(0x2a2624)
+keep('ember', lump(.055, 5, (1.4, .9, .8)), lambda p, n: (mixc(k1, k2, .5 + fbm(p * 70, 4)), .85, 0.))
+
+# ———————————————————————————————— fluor-spar: cubes grown through one another (the element itself no one has seen)
+for i, (s, at, rot, c) in enumerate([(.17, (0, 0, .085), (0, 0, 18), 0x5f4a93), (.12, (.105, .035, .055), (8, 14, 40), 0x7a62ad), (.10, (-.095, .055, .048), (-10, 6, -12), 0x3f7f77), (.075, (.03, -.115, .036), (4, -9, 62), 0x8a74bd), (.055, (-.06, -.09, .027), (0, 0, 30), 0x5b8f87)]):
+    o = body(cube((s, s, s), 0)); apply(o, 'BEVEL', width=s * .02, segments=2); apply(o, 'SUBSURF', subdivision_type='SIMPLE', levels=4, render_levels=4)
+    for v in o.data.vertices:
+        q = v.co / s                                                    # steps of growth on the faces
+        d = max(range(3), key=lambda k: abs(q[k])); t = max(abs(q[k]) for k in range(3) if k != d)
+        v.co[d] *= 1 - .012 * (1 if N(Vector((q.x * 4, q.y * 4, q.z * 4 + i))) > .1 else 0)
+    place(o, at, rot); col = srgb(c)
+    keep('F', o, lambda p, n, c=col: ([x * (.8 + .5 * N(p * 26)) for x in c], .10, 0.), 'crystal')
+
+# ———————————————————————————————— magnesium: a short bar and a curl of ribbon
+o = body(cube((.42, .105, .105), 0)); apply(o, 'BEVEL', width=.014, segments=3); dense(o, .005)
+for v in o.data.vertices: v.co += v.co.normalized() * (.004 * fbm(v.co * 22, 4))
+m1, m2 = srgb(0xb9bbbd), srgb(0x7f8386)
+mgp = lambda p, n: (mixc(m1, m2, .5 + fbm(p * 26, 5)), .38 + .2 * abs(N(p * 40)), 1.)
+keep('Mg', place(o, (-.02, .05, .054), (0, 0, 12)), mgp)
+v, f, L = [], [], 260
+for i in range(L):
+    t = i / (L - 1); a = t * math.tau * 3.1; r = .055 + .075 * t
+    x, y = .07 + r * math.cos(a) + .16 * max(0, t - .85) / .15, -.13 + r * math.sin(a); tilt = .25 * math.sin(a * .5)
+    for z in (0, .034): v.append((x + tilt * (z - .017), y, z + .006 + .05 * t * abs(math.sin(a * .5))))
+    if i: f.append((2 * i - 2, 2 * i, 2 * i + 1, 2 * i - 1))
+m = bpy.data.meshes.new('r'); m.from_pydata(v, [], f); o = bpy.data.objects.new('r', m); bpy.context.scene.collection.objects.link(o)
+apply(o, 'SOLIDIFY', thickness=.0022); keep('Mg', o, mgp)
+
+# ———————————————————————————————— aluminium: a small cast ingot
+bm = cube((.34, .20, .15), 0)
+for q in bm.verts:
+    if q.co.z > 0: q.co.x *= .84; q.co.y *= .72
+o = body(bm); apply(o, 'BEVEL', width=.018, segments=4); dense(o, .0046)
+for q in o.data.vertices:
+    if q.co.z > .05: q.co.z += .006 * fbm(q.co * 12, 3) - .006 * math.exp(-(q.co.y / .035) ** 2)       # it sank as it cooled
+    q.co += q.co.normalized() * .0022 * fbm(q.co * 60, 4)
+a1, a2 = srgb(0xe2e4e6), srgb(0xb4b8bc)
+keep('Al', place(o, (0, 0, .075), (0, 0, -14)), lambda p, n: (mixc(a1, a2, .4 + .9 * fbm(p * 20, 5)), .30 + .18 * abs(N(p * 34)), 1.))
+
+# ———————————————————————————————— silicon: a grown cluster, flat bright faces, blue-grey
+def crystal(size, seed, faces=16):
+    r = random.Random(seed); bm = cube(size, 0)
+    for _ in range(faces):
+        n = Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1))).normalized()
+        slice_(bm, Vector([a * b * .5 for a, b in zip(n, size)]) * (.72 + .22 * r.random()), n)
+    return body(bm)
+s1, s2 = srgb(0x3b4149), srgb(0x747c86)
+for i, (s, at, rot) in enumerate([((.20, .17, .22), (0, 0, .10), (12, 0, 20)), ((.15, .13, .17), (.11, .05, .07), (0, 30, 80)), ((.13, .15, .13), (-.10, .04, .06), (40, 0, 10)), ((.10, .10, .12), (.02, -.12, .045), (0, 50, 30)), ((.08, .07, .08), (.13, -.08, .035), (0, 0, 0))]):
+    o = crystal(s, 40 + i)
+    t0 = [R.random() for _ in range(64)]
+    keep('Si', place(o, at, rot), lambda p, n, t=t0: (mixc(s1, s2, t[int((n.x * 3 + n.y * 5 + n.z * 7 + 20) * 2) % 64] * .9 + .2 * N(p * 50)), .12 + .16 * t[int((n.x * 5 + n.y * 3 + n.z * 11 + 20) * 2) % 64], .8), smooth=False)
+
+# ———————————————————————————————— phosphorus: waxy sticks (they lie in a jar of water the page draws)
+w1, w2 = srgb(0xe6dcae), srgb(0xc9b878)
+for i, (x, lean) in enumerate(((-.055, 7), (.045, -9), (.0, 4))):
+    bm = bmesh.new(); bmesh.ops.create_cone(bm, segments=40, radius1=.037, radius2=.036, depth=.40 - .03 * i, cap_ends=True)
+    o = body(bm); apply(o, 'BEVEL', width=.006, segments=2); dense(o, .0042)
+    for v in o.data.vertices: v.co += Vector((v.co.x, v.co.y, 0)) * .10 * fbm(v.co * 11 + Vector((i, 0, 0)), 4)
+    keep('P', place(o, (x, .05 if i == 2 else -.02, .215 - .015 * i), (3 * i, lean, i * 50)), lambda p, n: (mixc(w1, w2, .4 + fbm(p * 13, 4)), .34, 0.), 'wax')
+
+# ———————————————————————————————— sulphur: blunt pyramids grown on one another
+y1, y2 = srgb(0xe8c41c), srgb(0xc79a12)
+for i, (s, at, rot) in enumerate([(.15, (0, 0, .12), (14, 8, 0)), (.115, (.11, .05, .085), (-22, 34, 50)), (.10, (-.11, .03, .075), (30, -28, 15)), (.085, (.02, -.12, .06), (-34, 10, 80)), (.07, (-.07, -.10, .045), (12, 40, 0)), (.06, (.13, -.07, .04), (0, 60, 20)), (.055, (-.02, .12, .05), (50, 0, 0))]):
+    bm = bmesh.new()
+    top, base = [Vector((0, 0, h * s * 1.25)) for h in (1, -1)], [Vector((x * s, y * s * .82, 0)) for x, y in ((1, 0), (0, 1), (-1, 0), (0, -1))]
+    V = [bm.verts.new(p) for p in base + top]
+    for k in range(4):
+        bm.faces.new((V[k], V[(k + 1) % 4], V[4])); bm.faces.new((V[(k + 1) % 4], V[k], V[5]))
+    for h in (1, -1): slice_(bm, Vector((0, 0, h * s * .86)), Vector((0, 0, h)))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    o = body(bm); apply(o, 'BEVEL', width=s * .025, segments=2); apply(o, 'SUBSURF', subdivision_type='SIMPLE', levels=3, render_levels=3)
+    for v in o.data.vertices: v.co += v.co.normalized() * .0016 * fbm(v.co * 80, 3)
+    keep('S', place(o, at, rot), lambda p, n: (mixc(y1, y2, .4 + .8 * fbm(p * 24, 4)), .28, 0.), 'wax')
+
+# ———————————————————————————————— to size: the whole of each item is its gram-atom, and it stands on the cloth
+by = {}
+for p in PARTS: by.setdefault(p[0], []).append(p)
+report = {}
+for item, ps in by.items():
+    if item in VOLUME:
+        v = sum(volume(p[1]) for p in ps)
+        k = (VOLUME[item] / 1000 / v) ** (1 / 3)                       # 1 cm³ is .001 of a cube of the page's unit (10 cm)
+        for p in ps: p[1].data.transform(Matrix.Scale(k, 4))
+        report[item] = round(sum(volume(p[1]) for p in ps) * 1000, 2)
+        for p in ps:                                                   # the paint was told in the old size
+            p[2] = (lambda f, k: lambda q, n: f(q / k, n))(p[2], k)
+    lo = min(v.co.z for p in ps for v in p[1].data.vertices)
+    for p in ps:
+        p[1].data.transform(Matrix.Translation((0, 0, -lo)))
+        p[2] = (lambda f, d: lambda q, n: f(q + Vector((0, 0, d)), n))(p[2], lo)
+print(report)
+
+# ———————————————————————————————— hollows: rays from every corner, in its own company
+from mathutils.bvhtree import BVHTree
+RAYS = []
+for i in range(40):
+    z = (i + .5) / 40; a = i * 2.39996; RAYS.append(Vector((math.sqrt(1 - z * z) * math.cos(a), math.sqrt(1 - z * z) * math.sin(a), z)))
+blob, out = bytearray(), []
+for item, ps in by.items():
+    vs, fs = [], []
+    for p in ps:
+        b = len(vs); vs += [v.co.copy() for v in p[1].data.vertices]; fs += [tuple(b + i for i in q.vertices) for q in p[1].data.polygons]
+    tree = BVHTree.FromPolygons(vs, fs)
+    for kind in ('solid', 'crystal', 'wax'):
+        P, Nn, C, I = [], [], [], []
+        for p in [p for p in ps if p[3] == kind]:
+            m = p[1].data; m.calc_loop_triangles(); seen = {}
+            for t in m.loop_triangles:
+                for li in t.loops:
+                    vi = m.loops[li].vertex_index; n = m.corner_normals[li].vector
+                    key = (vi, round(n.x, 2), round(n.y, 2), round(n.z, 2))
+                    if key not in seen:
+                        co = m.vertices[vi].co; q = n.to_track_quat('Z', 'Y'); far = 0
+                        for r in RAYS:
+                            d = q @ r
+                            if d.z < 0 and co.z / -d.z < .25 * 1.0: far += .8; continue      # the cloth below
+                            if tree.ray_cast(co + n * .0012, d, .16)[0]: far += 1
+                        ao = 1 - far / len(RAYS); c, ro, me = p[2](co, n)
+                        seen[key] = len(P); P.append((co.x, co.z, -co.y)); Nn.append((n.x, n.z, -n.y))
+                        C.append([max(0, min(1, x)) ** (1 / 2.2) * 255 for x in c] + [ao * 255, max(0, min(1, ro)) * 255, max(0, min(1, me)) * 255, 0, 0])
+                    I.append(seen[key])
+        if not P: continue
+        P, Nn, C, I = np.array(P, 'f4'), np.array(Nn, 'f4'), np.array(C).round().clip(0, 255).astype('u1'), np.array(I, 'u4')
+        lo, size = P.min(0), P.max(0) - P.min(0)
+        e = {'item': item, 'kind': kind, 'min': lo.round(5).tolist(), 'size': size.round(5).tolist(), 'vertices': len(P), 'indices': len(I)}
+        for name, a in (('position', np.concatenate([((P - lo) / np.maximum(size, 1e-6) * 65535).round(), np.zeros((len(P), 1))], 1).astype('u2')),
+                        ('normal', np.concatenate([(Nn * 127).round(), np.zeros((len(P), 1))], 1).astype('i1')), ('paint', C), ('index', I)):
+            while len(blob) % 4: blob.append(0)
+            e[name] = len(blob); blob.extend(a.tobytes())
+        out.append(e)
+json.dump({'parts': out, 'volume': report}, open(f'{W}/things.json', 'w'))
+open(f'{W}/things.bin', 'wb').write(blob)
+print(len(out), 'parts', len(blob) // 1024, 'KB', {e['item'] + ':' + e['kind']: e['vertices'] for e in out})

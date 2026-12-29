@@ -1,0 +1,921 @@
+[
+ {
+  "sign": "Li",
+  "name": "Литий",
+  "mass1869": 7,
+  "mass_modern": 6.94,
+  "known": {
+   "who": "Арфведсон (элемент, 1817); Бунзен и Маттиссен (металл в заметном количестве, электролиз расплава LiCl)",
+   "year": "1855",
+   "form": "Мягкий серебристо-белый металл, проволока под нефтяным маслом"
+  },
+  "density": 0.534,
+  "volume": 13.0,
+  "volume_mendeleev1869": "11,2 (при уд. весе 0,594); «около 12»",
+  "volume_state": "твёрдый",
+  "look": "Мягкий, но твёрже натрия. Свежий срез серебристый, на воздухе быстро тускнеет.",
+  "does": "На воде плавает и ровно шипит, кусочек сохраняет форму и медленно тает на глазах, отдавая водород.",
+  "never": "Не плавится в шарик, не загорается сам на воде. Не тонет даже в керосине: в банке всплывает.",
+  "kin": "Na: оба мягкие, серебристые на срезе, легче воды, гонят из воды водород.",
+  "atomicity1869": 1,
+  "oxide1869": "Li2O",
+  "hydride1869": null,
+  "flags": [
+   "«Не плавится» подтверждено: плавится при 180,5 °C, вода не даёт столько тепла.",
+   "American Cyclopaedia приписывает первый литий Дэви; RSC: заметное количество впервые в 1855."
+  ],
+  "sources": [
+   {
+    "who": "Royal Society of Chemistry",
+    "title": "Periodic Table: lithium",
+    "year": null,
+    "where": "страница элемента",
+    "quote": "A soft, silvery metal. It has the lowest density of all metals.",
+    "url": "https://periodic-table.rsc.org/element/3/lithium"
+   },
+   {
+    "who": "Chemguide (Jim Clark)",
+    "title": "Reactions of the Group 1 elements with water",
+    "year": null,
+    "where": "Lithium",
+    "quote": "lithium's melting point is too high for it to melt",
+    "url": "https://chemguide.co.uk/inorganic/group1/reacth2o.html"
+   },
+   {
+    "who": "RSC Education",
+    "title": "Reactivity trends of the alkali metals",
+    "year": null,
+    "where": "опыт 731",
+    "quote": "the lithium should float and fizz … The lithium does not catch fire.",
+    "url": "https://edu.rsc.org/experiments/reactivity-trends-of-the-alkali-metals/731.article"
+   },
+   {
+    "who": "Science Museum Group",
+    "title": "Lithium wire in rock oil (образец Бунзена)",
+    "year": "1856–1885",
+    "where": "объект co13068",
+    "quote": "Glass tube with metal cap containing lithium wire in rock oil, prepared by Bunsen",
+    "url": "https://collection.sciencemuseumgroup.org.uk/objects/co13068/lithium-wire-in-rock-oil-chemical-specimen"
+   },
+   {
+    "who": "Менделеев Д. И. (пер. Girolami, Mainz)",
+    "title": "Об атомном объёме простых тел (доклад 23.08.1869; Bull. Hist. Chem. 2019, 44)",
+    "year": 1869,
+    "where": "с. 111 перевода",
+    "quote": "lithium has a specific weight of 0.594, and hence its volume = 11.2",
+    "url": "https://girolami-group.chemistry.illinois.edu/publications/publications/BullHistChem%202019,%2044,%20100.pdf"
+   }
+  ]
+ },
+ {
+  "sign": "Be",
+  "name": "Бериллий",
+  "mass1869": 9.4,
+  "mass_modern": 9.012,
+  "known": {
+   "who": "Вёлер и, независимо, Бюсси (1828); Дебре (сплавленный металл)",
+   "year": "1828; 1854–55",
+   "form": "1828: тёмно-серый порошок, под полировальной сталью тёмный металлический блеск. 1855: белый металл, шарики и тонкие пластинки"
+  },
+  "density": 1.85,
+  "volume": 4.87,
+  "volume_mendeleev1869": "5",
+  "volume_state": "твёрдый",
+  "look": "По Дебре: белый лёгкий металл. По Вёлеру: тёмно-серый порошок.",
+  "does": "Порошок, накалённый на платине, вспыхивает и с сильным блеском сгорает в белую землю (BeO).",
+  "never": "Плотный кусочек не горит даже в кислороде: тонкая плёнка окисла останавливает дело. Вода, даже кипящая, его не берёт.",
+  "kin": "Mg: белый лёгкий металл; порошок горит ослепительно, остаётся белая окись.",
+  "atomicity1869": 2,
+  "oxide1869": "BeO",
+  "hydride1869": null,
+  "flags": [
+   "ПОПРАВЛЕНО: горит только порошок, кусочек нет.",
+   "СПОРНО для эпохи: Дебре видел в бериллии близнеца алюминия; рядом с магнием его ставит Менделеев.",
+   "Плотность у Дебре 2,1, по нынешним данным 1,85."
+  ],
+  "sources": [
+   {
+    "who": "Wöhler F.",
+    "title": "Ueber das Beryllium und Yttrium (Annalen der Physik)",
+    "year": 1828,
+    "where": "с. 577–580, металл на с. 578",
+    "quote": "verbrennt mit großem Glanz zu weißer Beryllerde",
+    "url": "https://zenodo.org/records/1423522/files/article.pdf"
+   },
+   {
+    "who": "Educación Química (обзор жизни А. Дебре)",
+    "title": "Four Brilliant Students of Henri Sainte-Claire Deville. 1. Henri Jules Debray",
+    "year": 2014,
+    "where": "раздел о бериллии",
+    "quote": "could be melted at the oxidation flame of the blowtorch but did not catch fire in an atmosphere of pure oxygen",
+    "url": "https://scielo.org.mx/j/eq/a/mPfj4pXTd9XwHX9J5F4hqzP/?lang=en"
+   },
+   {
+    "who": "Royal Society of Chemistry",
+    "title": "Periodic Table: beryllium",
+    "year": null,
+    "where": "страница элемента",
+    "quote": "Beryllium is a silvery-white metal. It is relatively soft and has a low density.",
+    "url": "https://periodic-table.rsc.org/element/4/Beryllium"
+   },
+   {
+    "who": "WebElements, Университет Шеффилда",
+    "title": "beryllium: reactions of elements",
+    "year": null,
+    "where": "раздел реакций",
+    "quote": "Beryllium metal does not react with water or steam, even if the metal is heated to red heat.",
+    "url": "https://winter.group.shef.ac.uk/webelements/beryllium/chemistry.html"
+   },
+   {
+    "who": "Менделеев Д. И. (пер. Girolami, Mainz)",
+    "title": "Об атомном объёме простых тел (доклад 23.08.1869; Bull. Hist. Chem. 2019, 44)",
+    "year": 1869,
+    "where": "с. 111 перевода",
+    "quote": "The volume of lithium is close to 12, beryllium 5",
+    "url": "https://girolami-group.chemistry.illinois.edu/publications/publications/BullHistChem%202019,%2044,%20100.pdf"
+   }
+  ]
+ },
+ {
+  "sign": "B",
+  "name": "Бор",
+  "mass1869": 11,
+  "mass_modern": 10.81,
+  "known": {
+   "who": "Гей-Люссак и Тенар; Дэви (1808); Вёлер и Девиль (кристаллы, 1856–57)",
+   "year": "1808; 1856–57",
+   "form": "Аморфный бурый порошок; «алмазный бор»: прозрачные кристаллики от гиацинтово-красных до медово-жёлтых"
+  },
+  "density": 2.34,
+  "volume": 4.62,
+  "volume_mendeleev1869": "около 4 (при уд. весе 2,68)",
+  "volume_state": "твёрдый (нынешний кристаллический бор)",
+  "look": "Тёмно-бурый порошок без блеска, с оливковым оттенком. Рядом горстка мелких кристаллов, сверкающих как камешки.",
+  "does": "Порошок на воздухе лежит спокойно; при накаливании загорается красноватым светом, остаётся борный ангидрид.",
+  "never": "Не блестит как металл, не гнётся, водой не изменяется. Кристаллы не горят лёгкой вспышкой.",
+  "kin": "Al: на глаз НЕ похожи. Роднит счёт: по три (BCl₃ и AlCl₃, B₂O₃ и Al₂O₃); окислы оба белые.",
+  "atomicity1869": 3,
+  "oxide1869": "B2O3",
+  "hydride1869": null,
+  "flags": [
+   "ПОПРАВЛЕНО: видимого сходства с Al нет, не изображать его.",
+   "СПОРНО: цвет порошка (бурый, каштановый, «тускло-оливковый»); свет горения (красноватый по источнику XIX в.; зелёный относится к пиротехнике).",
+   "Позже выяснено: кристаллы Вёлера и Девиля были соединениями бора с алюминием, не чистым бором. В 1869 этого не знали."
+  ],
+  "sources": [
+   {
+    "who": "Sartorius von Waltershausen W.",
+    "title": "Ueber die Krystallformen des Bors (Abh. Ges. Wiss. Göttingen, 7)",
+    "year": 1857,
+    "where": "с. 297, 299",
+    "quote": "von hyacinthrother bis wein- und honiggelber Farbe",
+    "url": "https://www.zobodat.at/pdf/Abh-koeng-Gesellsch-Wiss-Goettingen_7_0297-0328.pdf"
+   },
+   {
+    "who": "Ripley G., Dana C. (ред.)",
+    "title": "The American Cyclopaedia: Boron",
+    "year": "1870-е",
+    "where": "статья",
+    "quote": "takes fire below redness, burning with a reddish light",
+    "url": "https://mail.chestofbooks.com/reference/American-Cyclopaedia-1/Boron.html"
+   },
+   {
+    "who": "Los Alamos National Laboratory",
+    "title": "Periodic Table of Elements",
+    "year": null,
+    "where": "элемент 5",
+    "quote": "Boron can be acquired as a brown powder. It also occurs in a silvery crystalline form.",
+    "url": "https://periodic.lanl.gov/5.shtml"
+   },
+   {
+    "who": "Oganov A. R., Solozhenko V. L.",
+    "title": "Boron: a Hunt for Superhard Polymorphs",
+    "year": 2009,
+    "where": "исторический раздел",
+    "quote": "diamond-like, graphite-like, and charcoal-like (amorphous)",
+    "url": "https://arxiv.org/pdf/0911.3193"
+   },
+   {
+    "who": "Менделеев Д. И. (пер. Girolami, Mainz)",
+    "title": "Об атомном объёме простых тел (доклад 23.08.1869; Bull. Hist. Chem. 2019, 44)",
+    "year": 1869,
+    "where": "с. 111 перевода",
+    "quote": "boron has a volume of about 4, because its specific weight is 2.68",
+    "url": "https://girolami-group.chemistry.illinois.edu/publications/publications/BullHistChem%202019,%2044,%20100.pdf"
+   }
+  ]
+ },
+ {
+  "sign": "C",
+  "name": "Углерод",
+  "mass1869": 12,
+  "mass_modern": 12.011,
+  "known": {
+   "who": "известен с древности; Теннант (1796): алмаз тоже углерод",
+   "year": "древность",
+   "form": "Древесный уголь, графит, алмаз"
+  },
+  "density": 2.2,
+  "volume": 5.46,
+  "volume_mendeleev1869": "графит 5,7 (уд. вес 2,1); алмаз меньше бора",
+  "volume_state": "графит; алмаз: плотность 3,513, объём 3,42. У пористого угля своего верного числа нет",
+  "look": "Уголь: чёрный, матовый, пачкает. Графит: серый, скользкий, с металлическим блеском.",
+  "does": "Раскалённый уголёк тлеет оранжевым жаром и убывает: уходит невидимым газом. В кислороде разгорается ярко.",
+  "never": "Не плавится, не тает. Белой окиси не оставляет: немного золы даёт примесь дерева, не углерод.",
+  "kin": "Si: графит и кристаллический кремний оба тёмно-серые с металлическим блеском; по четыре (CH₄ и SiH₄, CO₂ и SiO₂).",
+  "atomicity1869": 4,
+  "oxide1869": "CO2",
+  "hydride1869": "CH4",
+  "flags": [
+   "Для порции брать графит: объём угля зависит от пор."
+  ],
+  "sources": [
+   {
+    "who": "Royal Society of Chemistry",
+    "title": "Periodic Table: carbon",
+    "year": null,
+    "where": "страница элемента",
+    "quote": "There are a number of pure forms of this element including graphite, diamond, fullerenes and graphene.",
+    "url": "https://periodic-table.rsc.org/element/6/carbon"
+   },
+   {
+    "who": "University of Illinois, Physics Van",
+    "title": "Burning Charcoal in Oxygen Gas",
+    "year": null,
+    "where": "ответ 1546",
+    "quote": "an orange glow from the burning layer of charcoal",
+    "url": "https://van.physics.illinois.edu/ask/listing/1546"
+   },
+   {
+    "who": "Chemguide",
+    "title": "Burning elements in air and oxygen",
+    "year": null,
+    "where": "Carbon",
+    "quote": "(углерод сгорает в CO₂, известковая вода мутнеет; пересказ)",
+    "url": "https://chemguide.co.uk/14to16/air/burning.html"
+   },
+   {
+    "who": "Менделеев Д. И. (пер. Girolami, Mainz)",
+    "title": "Об атомном объёме простых тел (доклад 23.08.1869; Bull. Hist. Chem. 2019, 44)",
+    "year": 1869,
+    "where": "с. 111 перевода",
+    "quote": "the specific weight of graphite is close to 2.1",
+    "url": "https://girolami-group.chemistry.illinois.edu/publications/publications/BullHistChem%202019,%2044,%20100.pdf"
+   }
+  ]
+ },
+ {
+  "sign": "N",
+  "name": "Азот",
+  "mass1869": 14,
+  "mass_modern": 14.007,
+  "known": {
+   "who": "Д. Резерфорд",
+   "year": "1772",
+   "form": "Бесцветный газ"
+  },
+  "density": 0.001145,
+  "volume": 12230,
+  "volume_mendeleev1869": null,
+  "volume_state": "газ, 25 °C, 1 атм: ½ моля двухатомных молекул. При 0 °C около 11 200 см³",
+  "look": "Невидим. Узнаётся только по делу.",
+  "does": "Горящая лучинка в нём сразу гаснет.",
+  "never": "Не горит, не имеет цвета и запаха, хлопка не даёт.",
+  "kin": "P: на глаз противоположности. Роднит состав: NH₃ и PH₃, N₂O₅ и P₂O₅.",
+  "atomicity1869": 3,
+  "oxide1869": "N2O5",
+  "hydride1869": "NH3",
+  "flags": [
+   "Сходство с P показывать составом, не видом."
+  ],
+  "sources": [
+   {
+    "who": "Royal Society of Chemistry",
+    "title": "Periodic Table: nitrogen",
+    "year": null,
+    "where": "страница элемента",
+    "quote": "A colourless, odourless gas.",
+    "url": "https://periodic-table.rsc.org/element/7/nitrogen"
+   },
+   {
+    "who": "University of Hawaiʻi, Exploring Our Fluid Earth",
+    "title": "Table 1.6 Splint test for gases",
+    "year": null,
+    "where": "табл. 1.6",
+    "quote": "When a burning splint is introduced to a sample of pure nitrogen gas, it will be extinguished.",
+    "url": "https://manoa.hawaii.edu/exploringourfluidearth/sites/default/files/M2U1-Table%201.6%20Splint%20test%20for%20gases.pdf"
+   },
+   {
+    "who": "Linda Hall Library",
+    "title": "Scientist of the Day: Daniel Rutherford",
+    "year": null,
+    "where": "статья",
+    "quote": "an air that would not support combustion",
+    "url": "https://www.lindahall.org/about/news/scientist-of-the-day/daniel-rutherford/"
+   }
+  ]
+ },
+ {
+  "sign": "O",
+  "name": "Кислород",
+  "mass1869": 16,
+  "mass_modern": 15.999,
+  "known": {
+   "who": "Пристли; независимо Шееле",
+   "year": "1774",
+   "form": "Бесцветный газ"
+  },
+  "density": 0.001308,
+  "volume": 12230,
+  "volume_mendeleev1869": null,
+  "volume_state": "газ, 25 °C, 1 атм: ½ моля двухатомных молекул. При 0 °C около 11 200 см³",
+  "look": "Невидим, без запаха.",
+  "does": "Тлеющая лучинка вспыхивает пламенем.",
+  "never": "Сам не горит и не хлопает; голубым газ не бывает.",
+  "kin": "S: по два с водородом (H₂O и H₂S). На глаз не похожи.",
+  "atomicity1869": 2,
+  "oxide1869": null,
+  "hydride1869": "H2O",
+  "flags": [
+   "Собственного высшего окисла у кислорода нет: в графе прочерк."
+  ],
+  "sources": [
+   {
+    "who": "Royal Society of Chemistry",
+    "title": "Periodic Table: oxygen",
+    "year": null,
+    "where": "страница элемента",
+    "quote": "Joseph Priestley was the first to publish an account of oxygen, having made it in 1774.",
+    "url": "https://periodic-table.rsc.org/element/8/oxygen"
+   },
+   {
+    "who": "University of Hawaiʻi, Exploring Our Fluid Earth",
+    "title": "Table 1.6 Splint test for gases",
+    "year": null,
+    "where": "табл. 1.6",
+    "quote": "When a smoldering splint is introduced to a sample of pure oxygen gas, the splint will reignite.",
+    "url": "https://manoa.hawaii.edu/exploringourfluidearth/sites/default/files/M2U1-Table%201.6%20Splint%20test%20for%20gases.pdf"
+   },
+   {
+    "who": "RSC Education",
+    "title": "The preparation and properties of oxygen",
+    "year": null,
+    "where": "опыт 396",
+    "quote": "The glowing splint will reignite if enough oxygen is produced",
+    "url": "https://edu.rsc.org/experiments/the-preparation-and-properties-of-oxygen/396.article"
+   }
+  ]
+ },
+ {
+  "sign": "F",
+  "name": "Фтор",
+  "mass1869": 19,
+  "mass_modern": 18.998,
+  "known": {
+   "who": "в свободном виде никто; Муассан выделил 26 июня 1886",
+   "year": "1886",
+   "form": "В 1869 только соединения: плавиковый шпат, плавиковая кислота"
+  },
+  "density": 0.001553,
+  "volume": 12230,
+  "volume_mendeleev1869": null,
+  "volume_state": "газ, 25 °C, 1 атм: ½ моля двухатомных молекул. При 0 °C около 11 200 см³. В 1869 свободного фтора нет, порцию показывать нельзя",
+  "look": "Самого вещества нет. На его месте кристаллы плавикового шпата и свинцовая или платиновая чашка с кислотой.",
+  "does": "Шпат греют с крепкой серной кислотой; от паров открытое стекло становится матовым, под воском остаётся ясным.",
+  "never": "Никакого жёлтого газа в 1869. Жидкая кислота даёт прозрачный, а не матовый след.",
+  "kin": "Cl: шпат и поваренная соль оба дают с серной кислотой едкий кислый пар: HF и HCl.",
+  "atomicity1869": 1,
+  "oxide1869": null,
+  "hydride1869": "HF",
+  "flags": [
+   "ПОПРАВЛЕНО: матовый след дают ПАРЫ; жидкая кислота травит прозрачно и глубоко.",
+   "Воск как защита и свинец/платина: общеизвестная практика, выписки не брал. American Cyclopaedia: перегонка в металлической реторте."
+  ],
+  "sources": [
+   {
+    "who": "Toon R., RSC Education in Chemistry",
+    "title": "The discovery of fluorine",
+    "year": null,
+    "where": "статья",
+    "quote": "succeeded in his quest to isolate fluorine on 26 June 1886",
+    "url": "https://edu.rsc.org/feature/the-discovery-of-fluorine/2020249.article"
+   },
+   {
+    "who": "Ripley G., Dana C. (ред.)",
+    "title": "The American Cyclopaedia: Fluorine",
+    "year": "1870-е",
+    "where": "т. VII, статья",
+    "quote": "it has been impossible to investigate its qualities in its isolated state",
+    "url": "https://chestofbooks.com/reference/American-Cyclopaedia-V7/Fluorine.html"
+   },
+   {
+    "who": "Royal Society of Chemistry",
+    "title": "Periodic Table: fluorine",
+    "year": null,
+    "where": "страница элемента",
+    "quote": "A very pale yellow-green, dangerously reactive gas.",
+    "url": "https://periodic-table.rsc.org/element/9/fluorine"
+   }
+  ]
+ },
+ {
+  "sign": "Na",
+  "name": "Натрий",
+  "mass1869": 23,
+  "mass_modern": 22.99,
+  "known": {
+   "who": "Дэви",
+   "year": "1807",
+   "form": "Мягкий серебристый металл под нефтью; в 1850-е уже восстановитель на заводе Девиля"
+  },
+  "density": 0.97,
+  "volume": 23.7,
+  "volume_mendeleev1869": "23,7 (при уд. весе 0,97)",
+  "volume_state": "твёрдый",
+  "look": "Режется ножом. Срез серебряный, тускнеет за секунды, потом белая корка.",
+  "does": "На холодной воде плавится в блестящий шарик, шипит и бегает по поверхности, уменьшаясь до искры.",
+  "never": "На холодной воде обычно НЕ загорается. Жёлтое пламя, если шарик застрял у стенки, лежит на мокрой бумаге или вода горячая. Сиреневого пламени нет: это калий.",
+  "kin": "Li: тот же срез, та же плавучесть, тот же водород; натрий живее.",
+  "atomicity1869": 1,
+  "oxide1869": "Na2O",
+  "hydride1869": null,
+  "flags": [
+   "Черновик верен.",
+   "ВАЖНО: на воду идёт крупинка до 3–4 мм. Весь грамм-атом (23 г) на воде взорвётся."
+  ],
+  "sources": [
+   {
+    "who": "Encyclopaedia Britannica, 11-е изд. (копия studylight.org)",
+    "title": "Sodium",
+    "year": 1911,
+    "where": "статья",
+    "quote": "inflammation occurs if hot water be used, or if the metal be dropped on moist filter paper",
+    "url": "https://www.studylight.org/encyclopedias/eng/bri/s/sodium.html"
+   },
+   {
+    "who": "Los Alamos National Laboratory",
+    "title": "Periodic Table of Elements",
+    "year": null,
+    "where": "элемент 11",
+    "quote": "It may or may not ignite spontaneously on water, depending on the amount of oxide and metal exposed to the water.",
+    "url": "https://periodic.lanl.gov/11.shtml"
+   },
+   {
+    "who": "RSC Education",
+    "title": "Reactivity trends of the alkali metals",
+    "year": null,
+    "where": "опыт 731",
+    "quote": "It may catch fire if it sticks to the side of the trough. It burns with a yellow flame",
+    "url": "https://edu.rsc.org/experiments/reactivity-trends-of-the-alkali-metals/731.article"
+   },
+   {
+    "who": "Association for Science Education",
+    "title": "Reacting sodium with water",
+    "year": null,
+    "where": "листок безопасности",
+    "quote": "it becomes hot enough to ignite the hydrogen",
+    "url": "https://www.ase.org.uk/sites/default/files/chemistry%20PDFs/PDFs/Reacting%20sodium%20with%20water.pdf"
+   },
+   {
+    "who": "Royal Society of Chemistry",
+    "title": "Periodic Table: sodium",
+    "year": null,
+    "where": "страница элемента",
+    "quote": "Sodium is a soft metal that tarnishes within seconds of being exposed to the air.",
+    "url": "https://periodic-table.rsc.org/element/11/sodium"
+   },
+   {
+    "who": "Менделеев Д. И. (пер. Girolami, Mainz)",
+    "title": "Об атомном объёме простых тел (доклад 23.08.1869; Bull. Hist. Chem. 2019, 44)",
+    "year": 1869,
+    "where": "с. 112 перевода",
+    "quote": "The volume of sodium = 23.7 because the specific weight = 0.97",
+    "url": "https://girolami-group.chemistry.illinois.edu/publications/publications/BullHistChem%202019,%2044,%20100.pdf"
+   }
+  ]
+ },
+ {
+  "sign": "Mg",
+  "name": "Магний",
+  "mass1869": 24,
+  "mass_modern": 24.305,
+  "known": {
+   "who": "Блэк (элемент, 1755); Дэви (1808); Бюсси (слитный металл, 1831)",
+   "year": "1808; 1831",
+   "form": "Проволока и лента в открытой продаже в Англии с 1864"
+  },
+  "density": 1.74,
+  "volume": 14.0,
+  "volume_mendeleev1869": "13,7 (при уд. весе 1,74)",
+  "volume_state": "твёрдый",
+  "look": "Серебристо-белый, очень лёгкий, на воздухе чуть тускнеет. Лента серая, гибкая.",
+  "does": "Подожжённая лента горит ослепительным белым светом, осыпается белым порошком MgO.",
+  "never": "Не бежит по воде и на холодной воде не шипит заметно; сам на воздухе не загорается.",
+  "kin": "Be: белый лёгкий металл; порошок бериллия горит так же ярко и тоже в белую окись.",
+  "atomicity1869": 2,
+  "oxide1869": "MgO",
+  "hydride1869": null,
+  "flags": [
+   "Проволока: август 1864, 3 пенса за фут. Ленточные лампы: 1867. Продажа в России: НЕ НАШЁЛ.",
+   "Поведение на холодной воде: по общему знанию, выписки не брал."
+  ],
+  "sources": [
+   {
+    "who": "Royal Society of Chemistry",
+    "title": "Periodic Table: magnesium",
+    "year": null,
+    "where": "страница элемента",
+    "quote": "A silvery-white metal that ignites easily in air and burns with a bright light.",
+    "url": "https://periodic-table.rsc.org/element/12/magnesium"
+   },
+   {
+    "who": "Grace's Guide (по Framlingham Weekly News, 27.08.1864)",
+    "title": "Edward Sonstadt",
+    "year": 1864,
+    "where": "статья",
+    "quote": "may now be purchased at 3d. per foot",
+    "url": "https://gracesguide.co.uk/Edward_Sonstadt"
+   },
+   {
+    "who": "журнальная статья, Олбани (PMC6906044)",
+    "title": "Zinco-Magnesium Light",
+    "year": 1867,
+    "where": "декабрь",
+    "quote": "The lamps now employed are constructed for burning the metal in the form of ribbon.",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6906044/"
+   },
+   {
+    "who": "Science Museum Group",
+    "title": "Solomon and Grant's patent magnesium lamp",
+    "year": "около 1867",
+    "where": "объект co17084",
+    "quote": "Sold by Negretti & Zambra, Hatton Garden & Cornhill, London, c. 1867",
+    "url": "https://collection.sciencemuseumgroup.org.uk/objects/co17084/solomon-and-grants-patent-magnesium-lamp"
+   },
+   {
+    "who": "Los Alamos National Laboratory",
+    "title": "Periodic Table of Elements",
+    "year": null,
+    "where": "элемент 12",
+    "quote": "a dazzling white flame",
+    "url": "https://periodic.lanl.gov/12.shtml"
+   },
+   {
+    "who": "Менделеев Д. И. (пер. Girolami, Mainz)",
+    "title": "Об атомном объёме простых тел (доклад 23.08.1869; Bull. Hist. Chem. 2019, 44)",
+    "year": 1869,
+    "where": "с. 112 перевода",
+    "quote": "The volume of magnesium = 13.7",
+    "url": "https://girolami-group.chemistry.illinois.edu/publications/publications/BullHistChem%202019,%2044,%20100.pdf"
+   }
+  ]
+ },
+ {
+  "sign": "Al",
+  "name": "Алюминий",
+  "mass1869": 27.4,
+  "mass_modern": 26.982,
+  "known": {
+   "who": "Эрстед (1825); Вёлер (1827, 1845); Девиль (слиток, 1854–55)",
+   "year": "1825; 1855",
+   "form": "Слитки, ложки, бронза; в 1859 цена около серебряной"
+  },
+  "density": 2.7,
+  "volume": 10.0,
+  "volume_mendeleev1869": "10,3",
+  "volume_state": "твёрдый",
+  "look": "Оловянно-белый, чуть голубоватый, лёгкий, ковкий.",
+  "does": "Не тускнеет. Кусок в огне докрасна плавится под своей плёнкой, но пламенем не горит.",
+  "never": "Слиток не вспыхивает: горит только пыль. В воде не меняется.",
+  "kin": "B: на глаз НЕ похожи. Роднит счёт: по три (AlCl₃ и BCl₃, Al₂O₃ и B₂O₃).",
+  "atomicity1869": 3,
+  "oxide1869": "Al2O3",
+  "hydride1869": null,
+  "flags": [
+   "RSC и Distillations расходятся, чем Вёлер восстанавливал в 1827: натрием (RSC) или калием (Distillations). Для экрана не говорить.",
+   "«В воде не меняется»: по общему знанию, выписки не брал."
+  ],
+  "sources": [
+   {
+    "who": "Scientific American, т. 20, № 11",
+    "title": "Aluminum",
+    "year": "13 марта 1869",
+    "where": "с. 167",
+    "quote": "does not oxidize materially in the air",
+    "url": "https://www.scientificamerican.com/article/aluminum-1869-03-13/"
+   },
+   {
+    "who": "Geller T., Science History Institute",
+    "title": "Aluminum: Common Metal, Uncommon Past",
+    "year": 2007,
+    "where": "Distillations",
+    "quote": "In 1855 he displayed an ingot of comparatively pure aluminum at the World's Fair in Paris",
+    "url": "https://www.sciencehistory.org/stories/magazine/aluminum-common-metal-uncommon-past/"
+   },
+   {
+    "who": "Chemguide",
+    "title": "Burning metals",
+    "year": null,
+    "where": "Aluminium",
+    "quote": "it doesn't catch fire",
+    "url": "https://chemguide.co.uk/14to16/rs/burning.html"
+   },
+   {
+    "who": "Royal Society of Chemistry",
+    "title": "Periodic Table: aluminium",
+    "year": null,
+    "where": "страница элемента",
+    "quote": "Aluminium is a silvery-white, lightweight metal. It is soft and malleable.",
+    "url": "https://periodic-table.rsc.org/element/13/aluminium"
+   },
+   {
+    "who": "Менделеев Д. И. (пер. Girolami, Mainz)",
+    "title": "Об атомном объёме простых тел (доклад 23.08.1869; Bull. Hist. Chem. 2019, 44)",
+    "year": 1869,
+    "where": "с. 112 перевода",
+    "quote": "sodium represents a volume of 24, magnesium 13.7, aluminum 10.3",
+    "url": "https://girolami-group.chemistry.illinois.edu/publications/publications/BullHistChem%202019,%2044,%20100.pdf"
+   }
+  ]
+ },
+ {
+  "sign": "Si",
+  "name": "Кремний",
+  "mass1869": 28,
+  "mass_modern": 28.085,
+  "known": {
+   "who": "Берцелиус (аморфный, 1824); Девиль (кристаллы, 1854)",
+   "year": "1824; 1854",
+   "form": "Бурый порошок; мелкие блестящие кристаллы"
+  },
+  "density": 2.3296,
+  "volume": 12.06,
+  "volume_mendeleev1869": "около 11",
+  "volume_state": "твёрдый",
+  "look": "Тёмно-серый с синевой, металлический блеск, хрупкий.",
+  "does": "Раскалённый кристалл светится и остывает почти прежним: только тонкая плёнка кремнезёма.",
+  "never": "Кусок не тлеет и не уходит газом, как уголь. Не гнётся.",
+  "kin": "C: графит рядом, тот же серый блеск; по четыре (SiH₄ и CH₄, SiO₂ и CO₂).",
+  "atomicity1869": 4,
+  "oxide1869": "SiO2",
+  "hydride1869": "SiH4",
+  "flags": [
+   "ПОПРАВЛЕНО: говорить «кусок не сгорает», не «кремний не горит». При температуре около 1000 °C и в порошке он может гореть.",
+   "СПОРНО: порог. WebElements: стоек примерно до 900 °C; Frostburg: загорается около 1000 °C."
+  ],
+  "sources": [
+   {
+    "who": "Los Alamos National Laboratory",
+    "title": "Periodic Table of Elements",
+    "year": null,
+    "where": "элемент 14",
+    "quote": "Deville in 1854 first prepared crystalline silicon, the second allotropic form of the element.",
+    "url": "https://periodic.lanl.gov/14.shtml"
+   },
+   {
+    "who": "Rzepa H., Imperial College London",
+    "title": "блог о кремнии Девиля (уцелевший образец)",
+    "year": 2013,
+    "where": "запись 11493",
+    "quote": "it was not until 1854 that Henri Sainte-Claire Deville made it in crystalline form",
+    "url": "https://www.ch.imperial.ac.uk/rzepa/blog/?p=11493"
+   },
+   {
+    "who": "WebElements, Университет Шеффилда",
+    "title": "silicon: reactions of elements",
+    "year": null,
+    "where": "раздел реакций",
+    "quote": "This renders silicon more or less inert to further oxidation by air even up to about 900°C.",
+    "url": "https://winter.group.shef.ac.uk/webelements/silicon/chemistry.html"
+   },
+   {
+    "who": "Encyclopaedia Britannica, 11-е изд. (копия studylight.org)",
+    "title": "Silicon",
+    "year": 1911,
+    "where": "статья",
+    "quote": "It undergoes a slight superficial oxidation when heated in oxygen.",
+    "url": "https://www.studylight.org/encyclopedias/eng/bri/s/silicon.html"
+   },
+   {
+    "who": "Frostburg State University (F. Senese)",
+    "title": "Is silicon flammable?",
+    "year": null,
+    "where": "FAQ",
+    "quote": "Silicon ignites if heated to temperatures around 1000°C.",
+    "url": "https://antoine.frostburg.edu/chem/senese/101/inorganic/faq/silicon-burns.shtml"
+   },
+   {
+    "who": "Royal Society of Chemistry",
+    "title": "Periodic Table: silicon",
+    "year": null,
+    "where": "страница элемента",
+    "quote": "a solid with a blue-grey metallic sheen",
+    "url": "https://periodic-table.rsc.org/element/14/silicon"
+   },
+   {
+    "who": "Менделеев Д. И. (пер. Girolami, Mainz)",
+    "title": "Об атомном объёме простых тел (доклад 23.08.1869; Bull. Hist. Chem. 2019, 44)",
+    "year": 1869,
+    "where": "с. 112–113 перевода",
+    "quote": "silicon has a volume of a little more than aluminum, namely about 11",
+    "url": "https://girolami-group.chemistry.illinois.edu/publications/publications/BullHistChem%202019,%2044,%20100.pdf"
+   }
+  ]
+ },
+ {
+  "sign": "P",
+  "name": "Фосфор",
+  "mass1869": 31,
+  "mass_modern": 30.974,
+  "known": {
+   "who": "Бранд (белый, 1669); Шрёттер (красный, 1840-е, у Маршаллов 1848)",
+   "year": "1669; 1848",
+   "form": "Белый, палочки под водой; красный порошок"
+  },
+  "density": 1.823,
+  "volume": 17.0,
+  "volume_mendeleev1869": "белый 17,0 (уд. вес 1,83); красный 15,8 (1,96)",
+  "volume_state": "твёрдый, белый",
+  "look": "Белый: восковой, полупрозрачный, обычно желтоватый. Хранят под водой.",
+  "does": "В темноте на воздухе светится слабым зеленовато-белым светом; чуть согретый вспыхивает, густой белый дым.",
+  "never": "При дневном свете свечения не видно. Красный не светится и сам не загорается.",
+  "kin": "N: на глаз противоположности (один гасит, другой вспыхивает). Роднит состав: PH₃ и NH₃, P₂O₅ и N₂O₅.",
+  "atomicity1869": 3,
+  "oxide1869": "P2O5",
+  "hydride1869": "PH3",
+  "flags": [
+   "Черновик верен.",
+   "Порог вспышки: источники дают 34 °C (EB 1911) и 30–50 °C (Маршаллы).",
+   "Гореть должна крупинка, не вся порция 31 г."
+  ],
+  "sources": [
+   {
+    "who": "Encyclopaedia Britannica, 11-е изд. (копия studylight.org)",
+    "title": "Phosphorus",
+    "year": 1911,
+    "where": "статья",
+    "quote": "greenish-white phosphorescence",
+    "url": "https://www.studylight.org/encyclopedias/eng/bri/p/phosphorus.html"
+   },
+   {
+    "who": "University of Bristol, Molecule of the Month",
+    "title": "White Phosphorus",
+    "year": null,
+    "where": "статья",
+    "quote": "White phosphorus, removed from the water, glows faintly in the dark.",
+    "url": "https://www.chm.bris.ac.uk/motm/White%20Phosphorus/phosphorush.htm"
+   },
+   {
+    "who": "Marshall J. L., Marshall V. R.",
+    "title": "Rediscovery of the Elements: Phosphorus (The Hexagon)",
+    "year": 2013,
+    "where": "подпись к рис. 6",
+    "quote": "ignites at 30-50°C",
+    "url": "https://cos.unt.edu/chemistry/system/files/james-l-marshall-pdfs/phosphorus.pdf"
+   },
+   {
+    "who": "Chemguide",
+    "title": "Burning elements in air and oxygen",
+    "year": null,
+    "where": "Phosphorus",
+    "quote": "catches fire spontaneously in air",
+    "url": "https://chemguide.co.uk/14to16/air/burning.html"
+   },
+   {
+    "who": "Royal Society of Chemistry",
+    "title": "Periodic Table: phosphorus",
+    "year": null,
+    "where": "страница элемента",
+    "quote": "Phosphorus was first made by Hennig Brandt at Hamburg in 1669.",
+    "url": "https://periodic-table.rsc.org/element/15/phosphorus"
+   },
+   {
+    "who": "Менделеев Д. И. (пер. Girolami, Mainz)",
+    "title": "Об атомном объёме простых тел (доклад 23.08.1869; Bull. Hist. Chem. 2019, 44)",
+    "year": 1869,
+    "where": "с. 113 перевода",
+    "quote": "i.e., atomic volumes of 15.8 and 17.0",
+    "url": "https://girolami-group.chemistry.illinois.edu/publications/publications/BullHistChem%202019,%2044,%20100.pdf"
+   }
+  ]
+ },
+ {
+  "sign": "S",
+  "name": "Сера",
+  "mass1869": 32,
+  "mass_modern": 32.06,
+  "known": {
+   "who": "известна с древности; элемент: Лавуазье, Гей-Люссак и Тенар (1809)",
+   "year": "древность",
+   "form": "Жёлтые кристаллы, комовая, черенковая, серный цвет"
+  },
+  "density": 2.07,
+  "volume": 15.5,
+  "volume_mendeleev1869": "обыкновенная 15,5 (уд. вес 2,06); призматическая 16,3 (1,96)",
+  "volume_state": "твёрдый, ромбическая",
+  "look": "Бледно-жёлтая, хрупкая.",
+  "does": "Плавится в прозрачную янтарную жидкость, при дальнейшем нагреве темнеет; горит небольшим синим пламенем.",
+  "never": "Белого дыма, как у фосфора, нет, разве что бледный туман. Пламя синее, не жёлтое; при ярком свете почти не видно.",
+  "kin": "O: по два с водородом (H₂S и H₂O). На глаз не похожи.",
+  "atomicity1869": 2,
+  "oxide1869": "SO3",
+  "hydride1869": "H2S",
+  "flags": [
+   "Выписка перевода приписывает 15,5 и 16,3 «двум состояниям»; по удельным весам 15,5 у обыкновенной, 16,3 у призматической (расчёт наш)."
+  ],
+  "sources": [
+   {
+    "who": "Royal Society of Chemistry",
+    "title": "Periodic Table: sulfur",
+    "year": null,
+    "where": "страница элемента",
+    "quote": "The most common appears as yellow crystals or powder.",
+    "url": "https://periodic-table.rsc.org/element/16/sulfur"
+   },
+   {
+    "who": "RSC Education",
+    "title": "Allotropes of sulfur",
+    "year": null,
+    "where": "опыт 686",
+    "quote": "a transparent, amber, mobile liquid",
+    "url": "https://edu.rsc.org/experiments/allotropes-of-sulfur/686.article"
+   },
+   {
+    "who": "Chemguide",
+    "title": "Burning elements in air and oxygen",
+    "year": null,
+    "where": "Sulfur",
+    "quote": "burns with a tiny blue flame in air, but a much brighter blue flame in oxygen",
+    "url": "https://chemguide.co.uk/14to16/air/burning.html"
+   },
+   {
+    "who": "Менделеев Д. И. (пер. Girolami, Mainz)",
+    "title": "Об атомном объёме простых тел (доклад 23.08.1869; Bull. Hist. Chem. 2019, 44)",
+    "year": 1869,
+    "where": "с. 113 перевода",
+    "quote": "the volumes of the sulfur atoms in the two states = 15.5 and 16.3",
+    "url": "https://girolami-group.chemistry.illinois.edu/publications/publications/BullHistChem%202019,%2044,%20100.pdf"
+   }
+  ]
+ },
+ {
+  "sign": "Cl",
+  "name": "Хлор",
+  "mass1869": 35.5,
+  "mass_modern": 35.45,
+  "known": {
+   "who": "Шееле",
+   "year": "1774",
+   "form": "Жёлто-зелёный газ"
+  },
+  "density": 0.002898,
+  "volume": 12230,
+  "volume_mendeleev1869": "около 26 (жидкий, уд. вес около 1,3)",
+  "volume_state": "газ, 25 °C, 1 атм: ½ моля двухатомных молекул. При 0 °C около 11 200 см³",
+  "look": "Жёлто-зелёный, видим простым глазом, в 2,5 раза тяжелее воздуха.",
+  "does": "Стекает и стелется по низу; влажная крашеная ткань в нём бледнеет.",
+  "never": "Не поднимается, сам не горит. Без воды обесцвечивает медленно и слабо.",
+  "kin": "F: оба с водородом один к одному, едкие кислые пары (HCl и HF).",
+  "atomicity1869": 1,
+  "oxide1869": "Cl2O7",
+  "hydride1869": "HCl",
+  "flags": [
+   "ПОПРАВЛЕНО: не говорить «сухая ткань не обесцвечивается»: источник пишет, что влажная быстрее и полнее.",
+   "Cl₂O₇ в 1869 только по составу солей; сам окисел тогда не выделен (по памяти, источника не искал)."
+  ],
+  "sources": [
+   {
+    "who": "Royal Society of Chemistry",
+    "title": "Periodic Table: chlorine",
+    "year": null,
+    "where": "страница элемента",
+    "quote": "A yellowy-green dense gas with a choking smell.",
+    "url": "https://periodic-table.rsc.org/element/17/chlorine"
+   },
+   {
+    "who": "NOAA CAMEO Chemicals",
+    "title": "Chlorine",
+    "year": null,
+    "where": "карта 2862",
+    "quote": "much heavier than air and tend to settle in low areas",
+    "url": "https://cameochemicals.noaa.gov/chemical/2862"
+   },
+   {
+    "who": "Oklahoma State University, ChemSource",
+    "title": "Halogens: Laboratory Activities",
+    "year": null,
+    "where": "опыт 1",
+    "quote": "The wet cloth reacts faster and more completely than does the dry cloth",
+    "url": "https://intro.chem.okstate.edu/ChemSource/Halogens/Concepts-Skills(lab1).html"
+   },
+   {
+    "who": "Менделеев Д. И. (пер. Girolami, Mainz)",
+    "title": "Об атомном объёме простых тел (доклад 23.08.1869; Bull. Hist. Chem. 2019, 44)",
+    "year": 1869,
+    "where": "с. 113 перевода",
+    "quote": "the volume of the atom is close to 26, because liquid chlorine has a specific weight close to 1.3",
+    "url": "https://girolami-group.chemistry.illinois.edu/publications/publications/BullHistChem%202019,%2044,%20100.pdf"
+   }
+  ]
+ }
+]
