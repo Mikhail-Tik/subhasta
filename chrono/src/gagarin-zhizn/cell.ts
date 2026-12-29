@@ -106,6 +106,23 @@ export function mannequin(){
     box(buckle,steel,0,0,0,69,40,12,3);box(buckle,ink,0,0,-7,52,22,5);box(buckle,olive,0,0,-11,51,13,6);
     cable(straps,leather,18,[[0,-516,-153],[k*129,-539,-164],[k*199,-578,-98],[k*250,-546,40]]);
   }
+  // Cuff mirror in the fixed scale model. The seated eye uses the
+  // separately raised, reflective glove.
+  const wrist=group(straps,-252,-323,-298);
+  wrist.rotation.set(-1.15,.34,-.09);
+  disc(wrist,steel,0,0,0,28,7,32).scale.x=.81;
+  disc(wrist,blue,0,0,4,25,1,32).scale.x=.81;
+  ring(wrist,ochre,0,0,6,27,2).scale.x=.81;
+  for(const k of [-1,1]){
+    for(let j=0;j<4;j++){
+      const x=k*(192+j*21);
+      cable(coat,ochre,.74,[[x,-332,-429],[x,-343,-452],[x,-365,-477+j*2]]);
+    }
+    for(const n of [-1,0,1]){
+      const x=k*(224+18*n);
+      cable(coat,ochre,1.18,[[x,-335,-338],[x,-329+3*Math.abs(n),-381],[x,-325+4*Math.abs(n),-419]]);
+    }
+  }
   for(const [j,m] of [ink,steel,blue,steel].entries()){
     disc(straps,m,0,-516,-178-j*4,49-j*6,6,36);
     disc(straps,m,0,-139-j*12,9,157-j*3,13,56).rotation.x=Math.PI/2;
@@ -177,6 +194,9 @@ export function room(){
   box(chair,ink,0,-342,204,532,984,145,46);
   box(chair,leather,0,8,163,398,340,120,36);
   box(chair,olive,0,-680,-59,512,113,540,45);
+  cable(chair,blue,19,[[73,-487,-445],[73,-508,-472],[268,-504,-466],[295,-495,-341]]);
+  disc(chair,steel,73,-486,-446,26,26,24).rotation.x=1.28;
+  box(chair,ink,295,-488,-353,78,49,101,14);
   for(const k of [-1,1]){
     box(chair,blue,k*245,-346,250,45,1064,99,12);
     box(chair,steel,k*250,-319,316,20,997,32,4);

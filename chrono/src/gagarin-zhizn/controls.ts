@@ -289,8 +289,16 @@ export function controls(legacy=false){
         hand.rotation.x=T.MathUtils.lerp(hand.rotation.x,-.68,amount);
       }
     }
+    const depart=rig.eye?.depart??0;
+    if(depart)for(const [i,hand] of hands.children.entries()){
+      // Rest the wrists out of view before changing from the first-person
+      // arms to the restrained scale figure behind the departing eye.
+      hand.position.y-=392*depart;
+      hand.position.x+=(i?-51:73)*depart;
+      hand.position.z+=91*depart;
+    }
     const left=hands.children[1];
-    mirror.visible=s>=98.7;
+    mirror.visible=s>=98.7&&!rig.eye?.free;
     mirror.position.copy(left.position).add(v.set(3,-18,63).applyQuaternion(left.quaternion));
     mirror.rotation.set(-.31,.27+check*.38,-.44+Math.sin(s*.97)*.046);
     const rise=rig.eye?.mirror??0;

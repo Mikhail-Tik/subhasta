@@ -188,7 +188,7 @@ function instrumentsAndPorts(still:T.Scene,live:T.Scene,sky:Sky,rig?:ChairRig){
   for(let i=0;i<16;i++)f.screw(vz,180*Math.cos(tau*i/16),180*Math.sin(tau*i/16),11,4.5,i);
   part(vz,sky.port(1),new T.CircleGeometry(154,168),0,0,-7);
   const panel=instruments(rigid,live,f,sky.earth.uniforms.baked.value,rig?.panel);
-  const hands=group(live),move=gloves(hands,f,!!rig);
+  const hands=group(live),move=gloves(hands,f,!!rig,!!rig?.rooms);
   rig?.mount(live,hands,right,vz,f);
   const write=notebook(rigid,live,f,rig);
   const shade=(p:T.Group,r:number)=>{

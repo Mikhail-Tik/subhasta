@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import type { ChairState } from './seat';
 import { batch, box, cable, disc, enamel, group, painted, part, randomSequence, ring, tau, type Finishes, type XYZ } from './workshop';
 
@@ -66,7 +67,39 @@ function fabric(colour:number) {
   return mat;
 }
 
-export function gloves(parent:T.Group,f:Finishes,extended=false) {
+// Five sewn fingers share three materials. Preserve every seam and the
+// original UVs, but send the five rigid transforms with each material
+// instead of resubmitting it for every digit. The wrist remains separate.
+function fingers(knuckles:T.Group) {
+  const moving=new T.Group(),joints=knuckles.children;
+  const transforms=joints.map(j=>j.matrix);
+  const geometry=new Map<T.Material,T.BufferGeometry[]>();
+  joints.forEach((j,i)=>j.traverse(child=>{
+    if(!(child instanceof T.Mesh))return;
+    child.updateMatrix();
+    const input=child.geometry as T.BufferGeometry;
+    const g=input.index?input.toNonIndexed():input.clone();
+    g.applyMatrix4(child.matrix);
+    g.setAttribute('digitIndex',new T.Uint8BufferAttribute(new Uint8Array(g.attributes.position.count).fill(i),1));
+    const pieces=geometry.get(child.material)??[];
+    pieces.push(g);geometry.set(child.material,pieces);
+  }));
+  for(const [source,parts] of geometry) {
+    const mat=source.clone();
+    mat.onBeforeCompile=shader=>{
+      shader.uniforms.finger={value:transforms};
+      shader.vertexShader='attribute float digitIndex; uniform mat4 finger[5];\n'+shader.vertexShader
+        .replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nobjectNormal=mat3(finger[int(digitIndex)])*objectNormal;')
+        .replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed=(finger[int(digitIndex)]*vec4(transformed,1.)).xyz;');
+    };
+    const combined=mergeGeometries(parts);
+    combined.boundingSphere=new T.Sphere(new T.Vector3(0,73,-29),151);
+    moving.add(new T.Mesh(combined,mat));
+  }
+  return {moving,pose(){for(const j of joints)j.updateMatrix();}};
+}
+
+export function gloves(parent:T.Group,f:Finishes,extended=false,combine=false) {
   const cloth=fabric(0xcecab0),guard=fabric(0xa4a495),thread=enamel(0xb4ae97),suit=fabric(0xff5510);
   const {steel,black,blue,copper}=f;
   function hand(side:number,x:number,y:number,z:number,turn:number,tilt:number) {
@@ -132,7 +165,8 @@ export function gloves(parent:T.Group,f:Finishes,extended=false) {
       [side*11,80,-21,8,8],[side*12,83,-23,.1,.1]],4,side);
     cable(thumb,guard,1.15,Array.from({length:16},(_,i)=>skin(1.35,.05+i*.061,.1)));
     batch(g);
-    pivot.add(g,knuckles);
+    const bundle=combine?fingers(knuckles):undefined;
+    pivot.add(g,bundle?.moving??knuckles);
     return (t:number,load:number,reach:number,apart:number,r?:ChairState)=>{
       const drift=Math.sin(t*.79+side)+.24*Math.sin(t*2.21);
       const float=r?r.free:T.MathUtils.smoothstep(t,116,122)*(1-T.MathUtils.smoothstep(t,178,182));
@@ -146,6 +180,7 @@ export function gloves(parent:T.Group,f:Finishes,extended=false) {
         thumb.rotation.y=side*(.27+hold*.48);
         thumb.rotation.x=-.13*grasp+.54*hold;
       }
+      bundle?.pose();
       pivot.position.set(x+3*drift-69*reach+side*apart+11*sway,
         y+3*drift-load*16+63*reach+(39*float+19*sway)*(1-reach),z+4*drift+53*reach-17*sway);
       pivot.rotation.z=turn+side*.026*drift-.17*reach+side*.084*sway;

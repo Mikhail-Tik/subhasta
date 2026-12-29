@@ -6,7 +6,7 @@ type XYZ=[number,number,number];
 export const ports:XYZ[]=[[438,42,-998],[-239,-490,-920],[-619,410,526]];
 export type Mode='film'|'seat'|'inside';
 export type Pose={x:number,y:number,z:number,yaw:number,pitch:number,fov:number};
-export type Eye=Pose & {free:boolean,mirror:number,back:number};
+export type Eye=Pose & {free:boolean,mirror:number,back:number,depart?:number};
 const V=T.Vector3,clamp=T.MathUtils.clamp;
 const axes=ports.map(v=>new V(...v).normalize());
 // Coordinates are millimetres in the optical frame of the existing chair.
@@ -115,7 +115,8 @@ export class Freedom {
   get busy(){return this.path.length>0||this.held.size>0||this.velocity.lengthSq()>.5||this.raised!==!!this.mirror||this.mirror>0&&this.mirror<1||this.back>0&&this.back<1||this.rear!==!!this.back;}
   get eye():Eye|undefined{
     if(this.mode==='film')return;
-    return {...this.at,mirror:this.mirror,back:this.back,free:this.mode==='inside'&&!this.entry};
+    return {...this.at,mirror:this.mirror,back:this.back,free:this.mode==='inside'&&!this.entry,
+      depart:this.mode==='inside'?(this.entry?ease(this.age,0,this.duration):1):0};
   }
   reset(){
     this.at={...seat};this.mode='film';this.path=[];this.held.clear();

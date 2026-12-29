@@ -300,7 +300,14 @@ void main(){
     float ridge = (bed.g-.502)*2.;
     float cold = .16+bed.r*1.38 + .17*grain(xy*.28) + .25*grain(xy*.067);
     if(orbitMode>1.5&&ll.x>151.)cold=.36+.74*bed.r+grain(xy*.043)*.13;
-    vec3 snow = mix(vec3(.09,.135,.165),vec3(.93,.96,.99),clamp(cold + ridge*1.18,0.,1.));
+    // Preserve the surveyed ridge lines. A constant binary-looking
+    // snow response made parallel valleys read as repeated marks.
+    float frostLine=cold+ridge*1.18;
+    if(modern>.5){
+      float catchment=grain(xy*.018)+.56*grain(xy*.042+vec2(23.,57.));
+      frostLine=.156+.70*cold+.26*catchment+ridge*(.54+.24*catchment);
+    }
+    vec3 snow = mix(vec3(.09,.135,.165),vec3(.93,.96,.99),clamp(frostLine,0.,1.));
     vec2 dx=vec2(.00037,.00083);
     float lena=max(max(texture2D(relief,tile+dx*vec2(1,0)).b,texture2D(relief,tile-dx*vec2(1,0)).b),
                    max(texture2D(relief,tile+dx*vec2(0,1)).b,texture2D(relief,tile-dx*vec2(0,1)).b));

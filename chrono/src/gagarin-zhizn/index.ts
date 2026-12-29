@@ -5,7 +5,7 @@ import { wardrobe } from '../gagarin-1961/skins';
 import { pad, type Look } from '../gagarin-1961/outdoors';
 import { makeSky } from '../gagarin-1961/sky';
 import { controls, description } from './controls';
-import {Freedom,keys,ports,type Eye} from './freedom';
+import {Freedom,keys,ports,reflection,docks,type Eye} from './freedom';
 import { ride } from './gaze';
 import { indicators, decimal, source } from './indicators';
 import { attribution } from './revolution';
@@ -97,10 +97,13 @@ export async function life(host:HTMLElement){
   let gpu=0;
   if(measure){
     const render=renderer.render.bind(renderer);
+    let nested=false;
     renderer.render=(object,camera)=>{
+      if(nested)return render(object,camera);
+      nested=true;
       const stamp=performance.now();
       render(object,camera);
-      gpu+=performance.now()-stamp;
+      gpu+=performance.now()-stamp;nested=false;
     };
   }
   function draw(){
@@ -123,7 +126,7 @@ export async function life(host:HTMLElement){
     const {shock,kick}=p;
     const dx=calm?0:.20*p.chatter,dy=calm?0:.23*p.flex+.34*p.recoil+.15*kick;
     canvas.style.transform=`translate(${dx}%,${dy}%) scale(${1.004+(calm?0:.016*shock+.012*Math.abs(f.recoil))})`;
-    seal.style.opacity=String(eye?.free?0:.21+.79*ease(s,105,107));
+    seal.style.opacity=String((1-(eye?.depart??Number(!!eye?.free)))*(.21+.79*ease(s,105,107)));
     focus.style.opacity=String(Math.min(.61,p.burden*(calm?.25:.55)+.04+.12*kick));
     const words=waiting||!subtitles||directed?undefined:p.words;
     if(lastText!==(words?.[4]??'')){
@@ -288,7 +291,8 @@ export async function life(host:HTMLElement){
   renderer.setScissorTest(true);
   // Bake the fixed shadow map while looking out, before the close view
   // that also draws every switch and both gloves.
-  for(const t of [266,364,183,174,111,28,22,20.55,12,10,7,0]){
+  for(const t of [266,364,183,174,111,28,22,...(legacy?[]:[23.45,281,282]),20.55,12,10,7,0]){
+    directed=t===281?{...reflection,free:false,mirror:1,back:0}:t===282?{...docks[3],free:true,back:1,mirror:0}:undefined;
     if(t===0)renderer.setScissorTest(false);
     s=t;look.side=t===10;draw();
     await new Promise(requestAnimationFrame);

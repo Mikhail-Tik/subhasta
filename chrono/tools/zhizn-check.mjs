@@ -63,7 +63,6 @@ try {
   const seek=async s=>page.evaluate(s=>window.__life.seek(s,true),s);
   const flag=n=>process.argv.includes('--'+n);
   if(flag('six'))await (await import('./zhizn-six.mjs')).six(page,dir);
-  if(flag('roam'))await (await import('./zhizn-six.mjs')).roam(page,dir);
   if(flag('shots')||flag('preview')){
     if(flag("preview"))await page.setViewportSize({width:960,height:540});
     await seek(10);await page.keyboard.press('v');
@@ -187,6 +186,7 @@ try {
     }
     writeFileSync(join(dir,'loose.json'),JSON.stringify(loose,null,2)+'\n');
   }
+  if(flag('roam'))await (await import('./zhizn-six.mjs')).roam(page,dir);
   if(flag('fifth')){
     for(const s of process.env.TIMES.trim().split(/\s+/).map(Number)){
       await seek(s);

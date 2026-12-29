@@ -23,6 +23,8 @@ export async function six(page,dir){
       mkdirSync(dest,{recursive:true});
       const steps=DEMO?DEMO.split(' ').map(Number):Array.from({length:(Number(TO??seconds)-Number(FROM))*fps},(_,i)=>Number(FROM)+i/fps);
       for(const t of steps){
+        const ranges=process.env.RANGES?JSON.parse(process.env.RANGES)[route]:undefined;
+        if(ranges&&!ranges.some(([from,to])=>t>=from&&t<to))continue;
         const index=Math.round(t*fps),name=join(dest,String(index).padStart(5,'0')+'.jpg');
         if(!RETAKE&&existsSync(name))continue;
         const frame=await draw(start+t,journey(route,t));

@@ -46,5 +46,6 @@ export function journey(route:'seat'|'inside',t:number):Eye{
   const [a,v,g=0,z=0]=tour[i-1],[b,w,h=0,k=0]=tour[i];
   const f=ease(t,a,b);
   return {...blend(v,w,f),mirror:g+(h-g)*f,back:route==='inside'?ease(t,1,4):z+(k-z)*f,
+    depart:route==='inside'?ease(t,0,2.72)*(1-ease(t,56.1,60)):0,
     free:route==='inside'&&t>=2.8&&t<=56};
 }
