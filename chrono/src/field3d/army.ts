@@ -130,6 +130,8 @@ const RIDE = { horse: 460, foot: 560, short: 62, chain: 30, least: 58, again: 66
 interface Lies { turn: number; meet: number; range: number | null; masked: boolean }
 /* L-105: every so many seconds the bodies on the field are looked over for the batteries */
 const SEEN = 40;
+/* how far a unit's men are ever from their places by its centre, m: an attack, a way round (tests/laying.test.ts looks at every battle) */
+export const ASTRAY = 1000;
 const VOLLEY = 24, SHOT = ROUND, VOLLEY_RANGE = 600, GUN_RANGE = 1000, SKIRMISH_RANGE = 1200, AHEAD = 150, SKIRMISH_SHARE = 1 / 6, TURN = 20, OUT = 120;
 /* L-76 (ours): where else a chain goes out when another chain or a body stands on that ground, m ahead of its battalion */
 const CHAINS = [0, 12, -12, 24, -24, 36, -36, 48, -48, 60, -60, 72, 84, 96, 108, 120].map((d) => AHEAD + d);
@@ -1745,27 +1747,38 @@ export class Army {
   }
 
   /* ───────── L-105: what a battery fires at (shared/laying.ts) ───────── */
-  /* the bodies on the field at every twentieth second, as a battery sees them; the last few of these are kept */
-  private readonly seen = new Map<number, Mark[]>();
-  private marks(j: number): Mark[] {
-    let out = this.seen.get(j);
-    if (out) return out;
-    out = [];
-    const sec = j * SEEN, now = unitsAt(this.b, sec / 60), pts = now.map((x) => this.g.toLocal(x.lat, x.lng));
-    now.forEach((x, i) => {
-      const a = this.byId.get(x.u.id), c = pts[i]!;
+  /* the bodies on the field at every SEEN-th second, as a battery at x, z sees them: a unit is looked over once somebody has it within reach; the last few of these are kept */
+  private readonly seen = new Map<number, { now: UnitAt[]; pts: { x: number; z: number }[]; got: Map<number, Mark[]> }>();
+  private readonly wide = new Map<ArmyUnit, number>();
+  private marks(j: number, x: number, z: number): Mark[] {
+    let field = this.seen.get(j);
+    if (!field) {
+      const now = unitsAt(this.b, (j * SEEN) / 60), pts = now.map((q) => this.g.toLocal(q.lat, q.lng));
+      if (this.seen.size > 12) this.seen.delete(this.seen.keys().next().value!);
+      this.seen.set(j, (field = { now, pts, got: new Map() }));
+    }
+    const { now, pts, got } = field, out: Mark[] = [];
+    now.forEach((q, i) => {
+      const a = this.byId.get(q.u.id), c = pts[i]!;
       if (!a) return;
-      let enemy = Infinity;
-      now.forEach((q, m) => { if (q.u.side !== x.u.side) enemy = Math.min(enemy, Math.hypot(pts[m]!.x - c.x, pts[m]!.z - c.z)); });
-      this.posesOf(a, x, sec, enemy).forEach(({ pose }, k) => {
-        const p = a.parts[k]!;
-        if (p.kind === 'crew' || p.kind === 'team' || !(pose.alive > 0)) return;
-        const l = (pose.blend ?? 0) > 0.5 && pose.formTo ? pose.formTo : pose.form;
-        out!.push({ id: p.row, x: pose.x, z: pose.z, half: p.kind === 'foot' && l !== 'line' ? 15 : p.front / 2, side: a.u.side, worth: p.kind === 'skirm' ? 2.5 : p.kind === 'gun' ? 0.9 : 1 });
-      });
+      let wide = this.wide.get(a);
+      if (wide === undefined) this.wide.set(a, (wide = Math.max(0, ...a.parts.map((p) => Math.hypot(p.ox, p.oz) + p.front / 2))));
+      if (Math.hypot(c.x - x, c.z - z) > LAY.far + wide + ASTRAY) return;
+      let its = got.get(i);
+      if (!its) {
+        its = [];
+        let enemy = Infinity;
+        now.forEach((o, m) => { if (o.u.side !== q.u.side) enemy = Math.min(enemy, Math.hypot(pts[m]!.x - c.x, pts[m]!.z - c.z)); });
+        for (const [k, { pose }] of this.posesOf(a, q, j * SEEN, enemy).entries()) {
+          const p = a.parts[k]!;
+          if (p.kind === 'crew' || p.kind === 'team' || !(pose.alive > 0)) continue;
+          const l = (pose.blend ?? 0) > 0.5 && pose.formTo ? pose.formTo : pose.form;
+          its.push({ id: p.row, x: pose.x, z: pose.z, half: p.kind === 'foot' && l !== 'line' ? 15 : p.front / 2, side: a.u.side, worth: p.kind === 'skirm' ? 2.5 : p.kind === 'gun' ? 0.9 : 1 });
+        }
+        got.set(i, its);
+      }
+      out.push(...its);
     });
-    if (this.seen.size > 12) this.seen.delete(this.seen.keys().next().value!);
-    this.seen.set(j, out);
     return out;
   }
   private readonly aims = new Map<string, Aim | null>();
@@ -1775,7 +1788,7 @@ export class Army {
     let q = this.aims.get(key);
     if (q === undefined) {
       if (this.aims.size > 2400) this.aims.clear();
-      q = markOf(pose.x, pose.z, pose.yaw, a.u.side, p.seed, k, most, this.marks(Math.round(((k + p.seed) * SHOT) / SEEN)));
+      q = markOf(pose.x, pose.z, pose.yaw, a.u.side, p.seed, k, most, this.marks(Math.round(((k + p.seed) * SHOT) / SEEN), pose.x, pose.z));
       this.aims.set(key, q);
     }
     return q;
