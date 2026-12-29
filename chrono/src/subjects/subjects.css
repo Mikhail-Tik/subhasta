@@ -71,6 +71,10 @@
 :root.cg-subject .cg .cg-gl{pointer-events:auto!important}
 :root.cg-subject .cg-top{visibility:hidden}
 :root.cg-subject-in :is(.cg-switch,.sj-mark){visibility:hidden}
+/* the way down over the roofs to the window (pictures/way-*.mp4): over the haze, and gone once the room is there */
+.sj-layer{background:#17110c}
+.sj-way{position:fixed;inset:0;z-index:62;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;background:none}
+.sj-way-name{position:fixed;z-index:63;left:0;right:0;bottom:9vh;text-align:center;pointer-events:none;color:#fff;font:italic 500 max(1.7rem,20px)/1.2 var(--serif);text-shadow:0 0 .5rem rgba(7,9,13,.85),0 0 1.6rem rgba(7,9,13,.8),0 1px 2px rgba(7,9,13,.7)}
 /* inside the place: the way back to the page, and the slip that has been earned */
 .sj-bar{position:fixed;z-index:34;inset:auto 0 0 auto;pointer-events:none}
 .sj-bar button{pointer-events:auto}
@@ -101,6 +105,7 @@
 .sj-desk .sj-small{display:grid;gap:.6rem;width:100%;padding:1.2rem 1.4rem 1rem;box-shadow:0 .35rem 1rem rgba(58,34,10,.5)}
 .sj-book li:nth-child(odd) .sj-small{rotate:.7deg}.sj-book li:nth-child(even) .sj-small{rotate:-.8deg}
 .sj-small .sj-hand{height:max(1.8rem,20px);width:auto}
+.sj-small .sj-hand{transition:opacity .9s}.sj-empty .sj-hand{opacity:0}
 .sj-small span{font:italic 500 max(1.35rem,16px)/1 var(--serif);color:#6b5a3e}
 .sj-small[aria-current=true]{box-shadow:0 0 0 2px rgba(43,58,99,.5),0 .35rem 1rem rgba(58,34,10,.5)!important}
 .sj-acts{display:flex;gap:1.6rem}

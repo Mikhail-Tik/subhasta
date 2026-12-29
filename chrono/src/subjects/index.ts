@@ -11,6 +11,8 @@ import copper from './pictures/subject-copper.webp?url&no-inline';
 import glass from './pictures/subject-glass.webp?url&no-inline';
 import above from './pictures/subject-sky.webp?url&no-inline';
 import vessel from './pictures/subject-vessel.webp?url&no-inline';
+import wide from './pictures/way-wide.mp4?url&no-inline';
+import tall from './pictures/way-tall.mp4?url&no-inline';
 
 const PICTURES: Record<string, string> = { 'subject-copper': copper, 'subject-glass': glass, 'subject-sky': above, 'subject-vessel': vessel };
 type Order = 'time' | 'grade' | 'exam';
@@ -21,8 +23,9 @@ export interface SubjectOps {
   host: HTMLElement;
   fly(pose: Subject['sight']): void;
   /** a point of the globe on the screen now; null behind the Earth */ point(lat: number, lng: number): [number, number] | null;
+  /** how far the dive has come, 0 to 1 */ depth(): number;
   /** down to a point; settles when the haze has closed */ into(at: [number, number], title: string, note: string): Promise<void>;
-  mist(): Promise<void>; clear(): void;
+  mist(): Promise<void>; clear(ms?: number): void;
   took(layer: HTMLElement, place: Place): void; gave(): void;
   rise(at: [number, number], pose: Subject['sight']): void;
   address(hash: string): void;
@@ -149,6 +152,7 @@ export function subjects(ops: SubjectOps): Subjects {
     paint(); lights();
     if (first && !calm) panel.animate([{ opacity: 0, transform: upright.matches ? 'translateY(2.4rem)' : 'translateX(-2.4rem)' }, { opacity: 1, transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.2,.7,.2,1)' });
     ops.fly(look(s)); ops.address(`#${s.id}`); ops.mark(s.id);
+    if (!calm && s.stops.some((p) => p.trials.some((t) => t.way !== 'sky'))) reel().catch(() => {});
   };
   /* before the page's own Escape, which gives the camera back to the film; a sheet on the desk is shut first, by itself */
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel && !panel.hidden && !inside && !document.querySelector('.sj-desk')) { e.stopImmediatePropagation(); close(); } }, { capture: true });
@@ -185,9 +189,32 @@ export function subjects(ops: SubjectOps): Subjects {
     if (!calm) b.animate([{ transform: 'translateX(calc(100% + 3rem)) rotate(5deg)' }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.2,.8,.2,1)' });
   };
 
+  /** The way down to Lomonosov's house: from the town over the snow to the roof and up to its window, filmed in the project's own yard
+   *  of 1752 (data/eras/timemachine/lomonosov-1752.ts, tools/subjects/way.mjs). It is read when the subject opens, comes over the globe
+   *  before the globe is too near to be sharp, and stands at the window until the room is ready. Without it the haze does what it did. */
+  let film: Promise<HTMLVideoElement> | null = null;
+  const reel = (): Promise<HTMLVideoElement> => (film ??= fetch(innerHeight > innerWidth ? tall : wide).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.blob(); }).then((b) => new Promise<HTMLVideoElement>((done, no) => {
+    const v = el('video', 'sj-way'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('aria-hidden', 'true');
+    v.addEventListener('canplaythrough', () => done(v), { once: true }); v.addEventListener('error', () => no(new Error('the way down')), { once: true });
+    v.src = URL.createObjectURL(b); v.load();
+  })).catch((e: unknown) => { film = null; throw e; }));
+  const over = async (name: string, year: string, on: () => boolean): Promise<{ gone(): void } | null> => {
+    if (calm || !film) return null;
+    const v = await Promise.race([film, new Promise<null>((r) => setTimeout(() => r(null), 1200))]).catch(() => null);
+    if (!v) return null;
+    const cue = await new Promise<boolean>((r) => { const t0 = performance.now(), look = (): void => { if (!on()) r(false); else if (ops.depth() >= .41 || performance.now() - t0 > 6000) r(true); else requestAnimationFrame(look); }; look(); });
+    if (!cue) return null;
+    const words = el('p', 'sj-way-name', `${name}, ${year}`);
+    v.currentTime = 0; document.body.append(v, words);
+    for (const e of [v, words]) e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 560, easing: 'ease-in-out', fill: 'forwards' });
+    await v.play().catch(() => {});
+    await new Promise<void>((r) => { if (v.ended || v.paused) r(); else { v.addEventListener('ended', () => r(), { once: true }); setTimeout(r, 4000); } });
+    return { gone: () => { for (const e of [v, words]) void e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1000, delay: 260, easing: 'ease-in-out', fill: 'forwards' }).finished.then(() => e.remove(), () => e.remove()); } };
+  };
+
   /** down to the place and to the very table: one curve of the camera, the haze, and the eyes sit down by themselves */
   async function enter(t: Trial, stop: Stop): Promise<void> {
-    const mine = ++asked, over = !!inside;
+    const mine = ++asked, from = !!inside, year = String(t.way === 'lab-table' ? 1756 : stop.year);
     /* the part is read while the globe comes down */
     const place = t.way === 'sky' ? sky!().then((m) => (host: HTMLElement): Promise<Place> => Promise.resolve(m.lie(host)))
       : import('../lomonosov').then((m) => (host: HTMLElement): Promise<Place> => m.laboratory(host, { hearth: t.way === 'lab-hearth', up: () => void back(), ...(t.way === 'lab-table' ? { from: { x: 2.2, y: 2.9, z: .6, yaw: .85, pitch: -.55 }, seconds: 3 } : {}) }));
@@ -198,13 +225,19 @@ export function subjects(ops: SubjectOps): Subjects {
       p.hidden = true;
     }
     document.documentElement.classList.add('cg-subject-in');
-    if (over) await ops.mist(); else await ops.into(stop.at, stop.mark, String(t.way === 'lab-table' ? 1756 : stop.year));
-    if (mine !== asked) return;
-    if (over) { leaveHere(); document.documentElement.classList.add('cg-subject-in'); }
+    let way: Awaited<ReturnType<typeof over>> = null;
+    if (from) await ops.mist();
+    else {
+      const down = ops.into(stop.at, stop.mark, year);
+      if (t.way !== 'sky') way = await over('Васильевский остров', year, () => mine === asked);
+      await down;
+    }
+    if (mine !== asked) { way?.gone(); return; }
+    if (from) { leaveHere(); document.documentElement.classList.add('cg-subject-in'); }
     const layer = el('div', 'cg-lab-host sj-layer'); document.body.append(layer);
     try {
       const h = await (await place)(layer);
-      if (mine !== asked) { h.leave(); layer.remove(); return; }
+      if (mine !== asked) { h.leave(); layer.remove(); way?.gone(); return; }
       ops.took(layer, h);
       /* the table has its own way to stand up; the sky has none, so it gets one */
       const bar = el('nav', 'sj-bar'); if (t.way === 'sky') bar.append(press(subject?.title ?? '', 'sj-back', () => void back())); document.body.append(bar);
@@ -213,9 +246,9 @@ export function subjects(ops: SubjectOps): Subjects {
       addEventListener('keydown', key);
       inside = { trial: t, stop, bar, off: () => { seen(); removeEventListener('keydown', key); } };
       ops.address(`#${subject?.id ?? 'chemistry'}-${t.id}`);
-      ops.clear();
+      if (way) { ops.clear(1); way.gone(); } else ops.clear();
     } catch (e) {
-      console.error(e); layer.remove();
+      console.error(e); layer.remove(); way?.gone();
       if (mine !== asked) return;
       document.documentElement.classList.remove('cg-subject-in');
       if (subject) { ops.rise(stop.at, look(subject)); if (panel) { panel.hidden = false; paint(); panel.prepend(el('p', 'sj-wrong', 'Сцена не открылась. Попробуйте ещё раз.')); } }

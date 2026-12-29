@@ -16,6 +16,8 @@ const tied = (t: string): string => t.replace(/(\d) (г|л|%)(?=[\s.,)?]|$)/g, '
 /** «4,9», «4.90», « 4,9 г»: the same answer; the exam takes it as reckoned, to a hundredth of it */
 export const answers = (s: Sheet, said: string): boolean => { const n = Number(said.replace(/[^\d.,-]/g, '').replace(',', '.')); return said.trim() !== '' && Number.isFinite(n) && Math.abs(n - s.answer) <= s.answer * .01 + 1e-9; };
 
+/** seconds in which a new line is written before the eyes */
+const WRITE = 2.6;
 /** One sheet of paper. `slow`: the line is written before the eyes. */
 function paper(s: Sheet, desk: string, back: (() => void) | null, slow = 0): HTMLElement {
   const p = el('article', 'sj-paper sj-sheet'), head = el('header'); head.append(el('span', '', s.title), el('span', '', desk));
@@ -51,7 +53,7 @@ export function desk(leaves: Leaf[], first: string, on: { enter(l: Leaf): void; 
   const close = (): void => { root.remove(); was?.focus?.({ preventScroll: true }); on.close(); };
   const show = (to: number, way = 0): void => {
     at = (to + leaves.length) % leaves.length;
-    const l = leaves[at]!, p = paper(l.sheet, l.stop.desk ?? l.stop.name, () => { root.remove(); on.enter(l); }, fresh ? 2.6 : 0);
+    const l = leaves[at]!, p = paper(l.sheet, l.stop.desk ?? l.stop.name, () => { root.remove(); on.enter(l); }, fresh ? WRITE : 0);
     fresh = false;
     place.replaceChildren(p);
     if (!calm) p.animate(way ? [{ transform: `translateX(${way * 9}rem) rotate(${way * 3}deg)`, opacity: 0 }, { transform: 'rotate(-1.2deg)', opacity: 1 }]
@@ -59,8 +61,10 @@ export function desk(leaves: Leaf[], first: string, on: { enter(l: Leaf): void; 
     [...list.children].forEach((c, i) => c.firstElementChild!.setAttribute('aria-current', String(i === at)));
   };
   leaves.forEach((l, i) => {
-    const li = el('li'), b = press('', 'sj-paper sj-small', () => show(i, i > at ? 1 : -1));
-    b.append(hand(l.sheet.equation, seedOf(`${l.sheet.id} in the book ${i}`)), el('span', '', l.sheet.title)); b.setAttribute('aria-label', l.sheet.title);
+    const li = el('li'), b = press('', 'sj-paper sj-small', () => show(i, i > at ? 1 : -1)), line = hand(l.sheet.equation, seedOf(`${l.sheet.id} in the book ${i}`));
+    b.append(line, el('span', '', l.sheet.title)); b.setAttribute('aria-label', l.sheet.title);
+    /* the sheet that is being written now lies in the book empty, and is filled only when the line is done: it gives nothing away */
+    if (fresh && i === at) { b.classList.add('sj-empty'); line.setAttribute('aria-hidden', 'true'); setTimeout(() => { b.classList.remove('sj-empty'); line.removeAttribute('aria-hidden'); }, (WRITE + .5) * 1000); }
     li.append(b); list.append(li);
   });
   const acts = el('div', 'sj-acts');
