@@ -75,8 +75,25 @@ def shape(kind, name, V, F, **k):
     else:
         f = F.astype('u4' if len(P) > 65535 else 'u2')
         e['index'], e['count'], e['wide'] = put(f), int(f.size), int(f.itemsize)
+    low = k.pop('low', None)
+    if low is not None:                                           # a second list of faces, for when it stands `lowAt` metres off
+        low = np.asarray(low)
+        if low.shape[1] == 4:
+            low = np.concatenate([low[:, [0, 1, 2]], low[:, [0, 2, 3]]])
+        f = low.astype('u4' if len(P) > 65535 else 'u2')
+        e['low'], e['lowCount'], e['lowWide'] = put(f), int(f.size), int(f.itemsize)
     e.update(k)
     parts.append(e)
+
+
+def fewer(V, F, N, UV, cell):
+    """the faces that are left when points closer than `cell` (and alike in the picture and in how they look) become one"""
+    k = np.concatenate([np.floor(V / cell), np.floor(np.asarray(UV) * 48), np.asarray(N) > 0], 1).astype(np.int64)
+    _, first, inv = np.unique(k, axis=0, return_index=True, return_inverse=True)
+    f = first[inv.ravel()][np.asarray(F)]
+    f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]
+    _, i = np.unique(np.sort(f, 1), axis=0, return_index=True)
+    return f[np.sort(i)]
 
 
 def light(name):
@@ -108,6 +125,7 @@ for who in ('pushkin', 'greatcoat', 'dantes', 'darchiac', 'second'):
         c, b = g['V'][g['K'] == 7].mean(0), g['V'][g['K'] == 0]
         r = np.linalg.norm(b - c, axis=1)
         lie = [page(v[None])[0].round(3).tolist() for v in (c, b[r > np.quantile(r, .85)].mean(0))]
+    more |= dict(low=fewer(g['V'], g['F'], g['N'], g['UV'], .014 if who == 'second' else .009), lowAt=5. if who == 'second' else 6.)
     shape('solid', who, g['V'], g['F'], N=g['N'], M=g['M'], UV=g['UV'], **more)
     picture(who, light(who), 90)
 # the web of the snow in three states, as they found it, with the way trodden, with his coat on it; its light lies in the web's own threads
@@ -139,7 +157,11 @@ for who in ('pushkin', 'dantes', 'darchiac'):
         shape('eye' if n.startswith('eye') else 'hair', s['name'], s['V'], s['F'], C=L[s['name']] if n.startswith('eye') else even(L[s['name']], s['C'], s['V'], 24), A=s['t'], who=who, head=0. if n == 'bear' else 1., strip=same, top=.9995 if n.startswith('eye') else .985)
 # the wood
 L = np.load(f'{W}/points-wood.npz')
-for t in d['trees']:
+layout = list(wood.layout())
+for t, k in zip(d['trees'], layout):
+    again = wood.grow(k[0], k[1], k[4], k[5])                      # the tree grows the same each time; its short list of faces is made now
+    assert len(again['V']) == len(t['V'])
+    short = again['L'][t['card'][again['L'][:, 0]] < .5]
     V, F, x, y, z = t['V'], t['F'], *t['at']
     sway = np.clip((V[:, 2] - z) / 11., 0, 1)
     card = t['card'][F[:, 0]] > .5
@@ -156,7 +178,7 @@ for t in d['trees']:
             lit = lit / .55
             shape('needles', k, V[u], m[f], C=lit, A=t['snow'][u], UV=t['UV'][u], extra=sway[u], at=[x, z, -y], strip=3, top=.998)
         else:
-            shape('bark', k, V[u], m[f], C=even(lit, own[u], V[u] + t['N'][u] * .02, 9), extra=sway[u], at=[x, z, -y], top=.99)
+            shape('bark', k, V[u], m[f], C=even(lit, own[u], V[u] + t['N'][u] * .02, 9), extra=sway[u], at=[x, z, -y], top=.99, low=m[short], lowAt=9.)
 V, F, C, n = [], [], [], 0
 L = np.load(f'{W}/points-wood.npz')
 for k, (s, v, f) in enumerate(d['far']):
@@ -206,5 +228,6 @@ for name, some in group.items():
 clods = np.array([[c[0], -c[1], r] for c, r in CLODS if -1.5 < c[0] < 3.5])
 json.dump(dict(gamma=GAMMA, clods=dict(at=put(clods.astype('f4')), n=len(clods)), parts=parts, ground=ground, ranges=ranges, people=people, own=own, eye=page(place.EYE[None])[0].tolist()), open(f'{OUT}/place.json', 'w'), separators=(',', ':'))
 raw = b''.join(buf)
+os.makedirs(OUT, exist_ok=True)
 open(f'{OUT}/place.bin', 'wb').write(gzip.compress(raw, 9, mtime=0))      # the page unpacks it itself (load.ts)
 print('place.bin', os.path.getsize(f'{OUT}/place.bin') // 1024, 'KB packed', at // 1024, 'KB', len(parts), 'parts', sum(p['count'] for p in parts) // 3 + nx * ny * 2, 'triangles')

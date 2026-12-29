@@ -184,10 +184,12 @@ export async function duel(host: HTMLElement): Promise<Duel> {
     const said = t - saidAt; line.style.opacity = String(said < 0 || said > 6.5 ? 0 : slow ? Math.min(1, said / 1.2, (6.5 - said) / 1.2) : said < 5.3 ? 1 : 0);
     air.follow(t, s.gust.value, look.yaw, me.cold);
   };
+  const coarse = f.parts.filter((p) => p.lists);
   /** those who walk are drawn only where they can be seen */
   const draw = (): void => {
     camera.updateMatrixWorld(); seenBy.setFromProjectionMatrix(M4.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     for (const w of ['dantes', 'darchiac'] as const) { about.center.copy(feet[w].hips); const on = seenBy.intersectsSphere(about); for (const o of clad[w]) o.visible = on; }
+    for (const p of coarse) { const c = p.name === 'dantes' || p.name === 'darchiac' ? feet[p.name].hips : p.geometry.boundingSphere!.center, r = p.name === 'dantes' || p.name === 'darchiac' ? .9 : p.geometry.boundingSphere!.radius, l = p.lists![camera.position.distanceTo(c) - r > p.lowAt! ? 1 : 0]; if (p.geometry.getIndex() !== l) p.geometry.setIndex(l); }
     lens.draw(scene, camera);
   };
   const show = (): void => { draw(); if (!seen) { seen = true; bar.remove(); canvas.style.opacity = '1'; } };

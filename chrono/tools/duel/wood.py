@@ -13,9 +13,11 @@ class Grow:
     """tubes (bark, twigs) and fronds (flat cards that carry the needle sheet)"""
     def __init__(self):
         self.V, self.F, self.C, self.N, self.UV, self.S, self.K, self.n = [], [], [], [], [], [], [], 0
+        self.L = []                                                # the same with fewer faces, for a tree that stands away
 
-    def add(self, V, F, N, UV, snow, core, card):
+    def add(self, V, F, N, UV, snow, core, card, low=None):
         k = len(V)
+        self.L.append(np.asarray(F if low is None else low) + self.n)
         self.V.append(V), self.N.append(N), self.UV.append(UV)
         self.S.append(np.broadcast_to(snow, k).astype(float)), self.K.append(np.broadcast_to(core, k).astype(float))
         self.C.append(np.full(k, card, float))
@@ -40,7 +42,10 @@ class Grow:
         uv = np.stack(np.meshgrid(np.arange(sides) / sides, np.linspace(0, 1, n)), -1)
         flat = 1 - np.abs(d[:, 2])
         s = snow * sm(.35, .8, N[..., 2]) * sm(.25, .7, flat)[:, None]
-        self.add(V.reshape(-1, 3), F, N.reshape(-1, 3), uv.reshape(-1, 2), s.ravel(), core, 0)
+        ring = np.unique(np.round(np.linspace(0, n - 1, max(2, (n - 1) // 3 + 1))).astype(int)) * sides
+        side = np.arange(0, sides, 2 if sides > 5 else 1)
+        low = np.array([[a + p, a + q, b + q, b + p] for a, b in zip(ring[:-1], ring[1:]) for p, q in zip(side, np.roll(side, -1))])
+        self.add(V.reshape(-1, 3), F, N.reshape(-1, 3), uv.reshape(-1, 2), s.ravel(), core, 0, low)
 
     def fronds(self, base, tip, wide, up, snow, core, bend=.12):
         """many cards at once: from base to tip, `wide` across, two lengths so that they droop"""
@@ -76,7 +81,7 @@ class Grow:
 
     def done(self):
         c = np.concatenate
-        return dict(V=c(self.V), F=c(self.F), N=c(self.N), UV=c(self.UV), snow=c(self.S), core=c(self.K), card=c(self.C))
+        return dict(V=c(self.V), F=c(self.F), L=c(self.L), N=c(self.N), UV=c(self.UV), snow=c(self.S), core=c(self.K), card=c(self.C))
 
 
 def spruce(seed, H, near=1., lean=None, thin=0., pine=False):
