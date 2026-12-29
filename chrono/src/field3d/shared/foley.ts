@@ -8,8 +8,10 @@
      kit.hit('pot-stone', .6, { x, y, z });         // in the very frame the thing touches; without a place it is at arm's length
      const fire = kit.bed('coals', { x, y, z }); fire(.5);   // a sound that lasts: 0 is silence                               */
 export interface Spot { x: number; y: number; z: number }
-export type Strike = 'tongs-up' | 'tongs-down' | 'grip' | 'pot-stone' | 'pot-coals' | 'coal' | 'bellows' | 'glass' | 'scrape' | 'scratch' | 'crack';
-export type Bed = 'coals' | 'coals-near' | 'draught' | 'pour' | 'pour-2' | 'grains' | 'hiss';
+export type Strike = 'tongs-up' | 'tongs-down' | 'grip' | 'pot-stone' | 'pot-coals' | 'coal' | 'bellows' | 'glass' | 'scrape' | 'scratch' | 'crack' | Duel;
+/** the pack 'duel/': snow under a boot, heavy cloth, a black powder shot */
+export type Duel = 'snow' | 'cloth' | 'rustle' | 'breath-in' | 'breath-out' | 'shot';
+export type Bed = 'coals' | 'coals-near' | 'draught' | 'pour' | 'pour-2' | 'grains' | 'hiss' | 'wind';
 export interface Hall { /** metres: width, height, depth */ size: [number, number, number]; /** the share of sound the walls and the people keep at each touch, 0..1: stone .05, a hall with goods and people .12, hangings .3 */ soaks: number }
 interface Kit { strikes: Record<string, { what: string; at: [number, number][] }>; beds: Record<string, { what: string; at: [number, number] }> }
 
@@ -56,12 +58,13 @@ export function onset(d: Float32Array, rate: number, at: number, secs: number): 
   return at;
 }
 
-export function foley(hall: Hall, level = 1) {
+/** `hall` null is the open air: no echo. `pack` is the folder of the kit: '' the forge, 'duel/' the snow. */
+export function foley(hall: Hall | null, level = 1, pack = '') {
   let ac: AudioContext | null = null, out: GainNode | null = null, wet: GainNode | null = null, kit: Kit | null = null, one: AudioBuffer | null = null, two: AudioBuffer | null = null;
   let ear: Spot = { x: 0, y: 1.6, z: 0 }, yaw = 0, gone = false, failed = false;
   const starts = new Map<string, number>(), bag = new Map<Strike, number[]>(), last = new Map<Strike, number>();
   const beds: { kind: Bed; at?: Spot; loud: number; gain?: GainNode; cut?: BiquadFilterNode; pan?: StereoPannerNode; send?: GainNode }[] = [];
-  const get = async (f: string): Promise<Response> => { const r = await fetch(base() + 'foley/' + f); if (!r.ok) throw new Error(f + ' ' + r.status); return r; };
+  const get = async (f: string): Promise<Response> => { const r = await fetch(base() + 'foley/' + pack + f); if (!r.ok) throw new Error(f + ' ' + r.status); return r; };
   const load = async (): Promise<void> => {
     try {
       const [k, a, b] = await Promise.all([get('foley.json').then((r) => r.json() as Promise<Kit>), get('strikes.mp3').then((r) => r.arrayBuffer()), get('beds.mp3').then((r) => r.arrayBuffer())]);
@@ -95,13 +98,15 @@ export function foley(hall: Hall, level = 1) {
       try { ac = new AudioContext(); } catch { failed = true; return; }
       out = ac.createGain(); out.gain.value = level; wet = ac.createGain(); wet.gain.value = .4;
       const lid = ac.createDynamicsCompressor(); lid.threshold.value = -12; lid.knee.value = 8; lid.ratio.value = 14; lid.attack.value = .002; lid.release.value = .16;
-      const room = ac.createConvolver(), [L, R] = answer(hall, ac.sampleRate), b = ac.createBuffer(2, L.length, ac.sampleRate);
-      b.getChannelData(0).set(L); b.getChannelData(1).set(R); room.normalize = false; room.buffer = b;
+      if (hall) {
+        const room = ac.createConvolver(), [L, R] = answer(hall, ac.sampleRate), b = ac.createBuffer(2, L.length, ac.sampleRate);
+        b.getChannelData(0).set(L); b.getChannelData(1).set(R); room.normalize = false; room.buffer = b; wet.connect(room).connect(out);
+      }
       /* what the limiter is too slow for: straight up to .55, then bent under .84, so that no click ever tears the loudspeaker */
       const top = ac.createWaveShaper(), curve = new Float32Array(4097);
       for (let i = 0; i < curve.length; i++) { const v = (i / 2048 - 1) * 2, m = Math.abs(v); curve[i] = m < .55 ? v : Math.sign(v) * (.55 + .29 * Math.tanh((m - .55) / .29)); }
       top.curve = curve; const half = ac.createGain(); half.gain.value = .5;           // the curve is drawn for −2..2
-      wet.connect(room).connect(out); out.connect(lid).connect(half).connect(top).connect(ac.destination);
+      out.connect(lid).connect(half).connect(top).connect(ac.destination);
       void load();
     },
     get ready(): boolean { return !!kit; },

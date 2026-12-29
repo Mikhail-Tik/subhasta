@@ -10,17 +10,23 @@
   CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
   звучит как: воздух уходит через узкое горло (замена)
 
-хруст
+мужчина вдыхает и выдыхает
   звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
-  https://archive.org/details/Red_Library_Foley_Props_4  «R04-38-Crackling and Crunching.flac»
+  https://archive.org/details/Red_Library_Voices_Men_1  «R15-52-Man Breathing In and Out.flac»
   CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
-  звучит как: горшок сел в угли (замена)
+  звучит как: вдох, выдох
 
-камин вблизи
-  Piotrek Zyla, 1 декабря 2022
-  https://archive.org/details/aporee_60408_69386
-  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
-  звучит как: треснул уголь (замена), жар вблизи (замена)
+встряхивают тяжёлую ткань
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Foley_Props_3  «R26-10-Shaking Heavy Cloth.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: тяжёлая ткань: полу отвели, шинель легла, рука в рукаве, шинель снимают
+
+выстрел из кремнёвого ружья
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_GUNS  «GUNAntq_Flintlock fire_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: выстрел (замена)
 
 мелкое стекло бьётся и сыплется
   звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
@@ -33,12 +39,6 @@
   https://archive.org/details/aporee_70353_82019
   Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
   звучит как: взяли или поставили стекло
-
-камин: треск
-  Hoerma, Нойфен, 2020
-  https://archive.org/details/aporee_51595_58876
-  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
-  звучит как: треснул уголь (замена), угли тлеют и потрескивают (замена)
 
 насосом надувают матрас
   maciej janasik, Барселона, 14 июня 2024
@@ -57,6 +57,12 @@
   https://archive.org/details/SSE_Library_METAL  «METLImpt_Misc metal hitting metal; good tone; bad_CS_USC.flac»
   CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
   звучит как: губки щипцов взяли сосуд (замена)
+
+выстрелы из мушкета
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_GUNS  «GUNAntq_Musket shots_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: выстрел (замена)
 
 царапанье пера
   звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
@@ -82,15 +88,45 @@
   CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
   звучит как: металл повели по металлу (замена)
 
+шаги по снегу на льду
+  isaiahbowenkarlyn, водохранилище Кабин-Крик, Аляска, 18 февраля 2026
+  https://archive.org/details/aporee_70982_82777  «STE07820260219224727.flac»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: шаг по снегу
+
 на кухне разбирают кружки
   maciej janasik, Познань, 21 января 2025
   https://archive.org/details/aporee_66902_77410  «cupsror.mp3»
   Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
   звучит как: горшок стал на камень (замена)
 
+в горн подсыпают уголь
+  Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017
+  https://archive.org/details/sow-blacksmith-ed1  «forge/55_forge_1-adding-coal_1bar.wav»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: горшок сел в угли (замена)
+
+уголь горит в кузнечном горне
+  Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017
+  https://archive.org/details/sow-blacksmith-ed1  «forge/58_forge_1-coal-burning_8bar.wav»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: треснул уголь (замена), угли тлеют и потрескивают (замена), жар вблизи (замена)
+
+уголь горит в кузнечном горне под дутьём, вблизи
+  Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017
+  https://archive.org/details/sow-blacksmith-ed1  «forge/60_forge_coal-burning-fan-close_4bar.wav»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: треснул уголь (замена)
+
 железный инструмент по камню
   звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
   https://archive.org/details/Red_Library_Tools  «R26-21-Metal Hand Tools on Stone.flac»
   CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
   звучит как: щипцы положили на камень, щипцы сняли с камня
+
+метель
+  alas23/sala, Грибеляй, Литва, 4 марта 2023
+  https://archive.org/details/aporee_59354_68115  «blizzardplane.flac»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: ветер в открытом поле зимой
 

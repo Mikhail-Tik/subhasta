@@ -6,15 +6,18 @@ import { describe, expect, it } from 'vitest';
 import { answer, dies, heard, onset } from '../src/field3d/shared/foley';
 import { forgeSound, LAB_HALL, thing } from '../src/field3d/shared/forgesound';
 import type { sound } from '../src/lomonosov/sound';
+import { duelEar, recorded, turns, type Voice } from '../src/field3d/shared/duelsound';
 
 const ROOT = join(__dirname, '..', '..'), DIR = join(ROOT, 'docs', 'audio', 'foley');
 const kit = JSON.parse(readFileSync(join(DIR, 'foley.json'), 'utf8')) as { strikes: Record<string, { what: string; at: [number, number][] }>; beds: Record<string, { what: string; at: [number, number] }> };
+const duel = JSON.parse(readFileSync(join(DIR, 'duel', 'foley.json'), 'utf8')) as typeof kit;
+const both = [kit, duel];
 const rights = JSON.parse(readFileSync(join(ROOT, 'data', 'research', 'rights', 'sounds.json'), 'utf8')) as { sounds: { item: string; by: string; rights: string; used: string[] }[] };
 
 describe('набор живых звуков', () => {
   it('у каждого звука есть запись, её страница и свободные права', () => {
     const from = new Set(rights.sounds.flatMap((s) => s.used));
-    for (const k of [...Object.keys(kit.strikes), ...Object.keys(kit.beds)]) expect(from.has(k), k).toBe(true);
+    for (const k of both.flatMap((p) => [...Object.keys(p.strikes), ...Object.keys(p.beds)])) expect(from.has(k), k).toBe(true);
     for (const s of rights.sounds) { expect(s.rights).toMatch(/publicdomain\/(mark|zero)\/1\.0/); expect(s.item).toMatch(/^https:\/\/archive\.org\/details\//); expect(s.by).toBeTruthy(); }
     expect(existsSync(join(DIR, 'LICENSE.txt'))).toBe(true);
   });
@@ -23,9 +26,9 @@ describe('набор живых звуков', () => {
     for (const [k, v] of Object.entries(kit.strikes)) { expect(v.at.length, k).toBeGreaterThanOrEqual(3); for (const [a, d] of v.at) { expect(a).toBeGreaterThan(end + .05); end = a + d; } }
   });
   it('у каждого звука сказано, тот ли это предмет, и ни один не сложен из двух записей', () => {
-    for (const [k, v] of [...Object.entries(kit.strikes), ...Object.entries(kit.beds)]) { expect(['thing', 'like'], k).toContain((v as { true?: string }).true); expect((v as { recorded?: string }).recorded, k).toBeTruthy(); }
+    for (const [k, v] of both.flatMap((p) => [...Object.entries(p.strikes), ...Object.entries(p.beds)])) { expect(['thing', 'like'], k).toContain((v as { true?: string }).true); expect((v as { recorded?: string }).recorded, k).toBeTruthy(); }
   });
-  it('весь набор легче 2,2 мегабайта', () => expect(readFileSync(join(DIR, 'strikes.mp3')).length + readFileSync(join(DIR, 'beds.mp3')).length).toBeLessThan(2.2e6));
+  it('каждый набор легче 2,2 мегабайта', () => { for (const p of ['', 'duel']) expect(readFileSync(join(DIR, p, 'strikes.mp3')).length + readFileSync(join(DIR, p, 'beds.mp3')).length, p).toBeLessThan(2.2e6); });
 });
 
 describe('как звук приходит к уху', () => {
@@ -53,5 +56,22 @@ describe('звук горна', () => {
   });
   it('каждый звон сцены находит свою вещь', () => {
     for (const [l, f, k] of [[.5, 1700, 'tongs-up'], [.5, 900, 'tongs-down'], [.25, 1200, 'grip'], [.12, 900, 'glass'], [.16, 3400, 'glass'], [.2, 600, 'pot-stone']] as const) { expect(thing(l, f).kind).toBe(k); expect(kit.strikes[k]).toBeTruthy(); }
+  });
+});
+
+describe('звук дуэли', () => {
+  const h = (voice: Voice, loud = .5, rate = 1) => recorded({ t: 0, voice, loud, pan: 0, rate });
+  it('шаг, шинель и дыхание находят свою запись, а чего не записано, то молчит', () => {
+    for (const v of ['stamp', 'tread', 'cloth', 'fall', 'in', 'out'] as const) expect(duel.strikes[h(v)!.kind], v).toBeTruthy();
+    expect(h('stamp')!.kind).toBe('snow'); expect(h('stamp')!.rate).toBeLessThan(h('tread')!.rate);
+    expect(h('button')).toBeNull(); expect(h('pull')).toBeNull();
+  });
+  it('ни один дубль не звучит дважды подряд, и все звучат по кругу', () => {
+    const t = turns(), got = Array.from({ length: 60 }, () => t('snow', 12));
+    for (let i = 1; i < got.length; i++) expect(got[i]).not.toBe(got[i - 1]);
+    for (let i = 0; i < 60; i += 12) expect(new Set(got.slice(i, i + 12)).size).toBe(12);
+  });
+  it('до первого касания молчит без ошибок', () => {
+    const off = new AbortController(), e = duelEar(off.signal, true); expect(() => { e.hear({ t: 0, voice: 'tread', loud: 1, pan: 0, rate: 1 }); e.follow(0, 1, 0, 0); e.stop(); off.abort(); }).not.toThrow();
   });
 });

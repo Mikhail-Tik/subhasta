@@ -13,26 +13,38 @@
    ]
   },
   {
-   "file": "crunch.flac",
-   "item": "https://archive.org/details/Red_Library_Foley_Props_4",
-   "name": "R04-38-Crackling and Crunching.flac",
+   "file": "br1.flac",
+   "item": "https://archive.org/details/Red_Library_Voices_Men_1",
+   "name": "R15-52-Man Breathing In and Out.flac",
    "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
    "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "what": "хруст",
+   "what": "мужчина вдыхает и выдыхает",
    "used": [
-    "pot-coals"
+    "breath-in",
+    "breath-out"
    ]
   },
   {
-   "file": "fire945.flac",
-   "item": "https://archive.org/details/aporee_60408_69386",
-   "name": null,
-   "by": "Piotrek Zyla, 1 декабря 2022",
-   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "what": "камин вблизи",
+   "file": "cloth2.flac",
+   "item": "https://archive.org/details/Red_Library_Foley_Props_3",
+   "name": "R26-10-Shaking Heavy Cloth.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "встряхивают тяжёлую ткань",
    "used": [
-    "coal",
-    "coals-near"
+    "cloth",
+    "rustle"
+   ]
+  },
+  {
+   "file": "flint.flac",
+   "item": "https://archive.org/details/SSE_Library_GUNS",
+   "name": "GUNAntq_Flintlock fire_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "выстрел из кремнёвого ружья",
+   "used": [
+    "shot"
    ]
   },
   {
@@ -56,18 +68,6 @@
    "what": "работа в мастерской стекла",
    "used": [
     "glass"
-   ]
-  },
-  {
-   "file": "kamin2.x",
-   "item": "https://archive.org/details/aporee_51595_58876",
-   "name": null,
-   "by": "Hoerma, Нойфен, 2020",
-   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
-   "what": "камин: треск",
-   "used": [
-    "coal",
-    "coals"
    ]
   },
   {
@@ -101,6 +101,17 @@
    "what": "металл о металл",
    "used": [
     "grip"
+   ]
+  },
+  {
+   "file": "musket.flac",
+   "item": "https://archive.org/details/SSE_Library_GUNS",
+   "name": "GUNAntq_Musket shots_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "выстрелы из мушкета",
+   "used": [
+    "shot"
    ]
   },
   {
@@ -149,6 +160,17 @@
    ]
   },
   {
+   "file": "sn_alaska.src",
+   "item": "https://archive.org/details/aporee_70982_82777",
+   "name": "STE07820260219224727.flac",
+   "by": "isaiahbowenkarlyn, водохранилище Кабин-Крик, Аляска, 18 февраля 2026",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "шаги по снегу на льду",
+   "used": [
+    "snow"
+   ]
+  },
+  {
    "file": "sortcups.src",
    "item": "https://archive.org/details/aporee_66902_77410",
    "name": "cupsror.mp3",
@@ -157,6 +179,41 @@
    "what": "на кухне разбирают кружки",
    "used": [
     "pot-stone"
+   ]
+  },
+  {
+   "file": "sow/55_forge_1-adding-coal_1bar.wav",
+   "item": "https://archive.org/details/sow-blacksmith-ed1",
+   "name": "forge/55_forge_1-adding-coal_1bar.wav",
+   "by": "Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "в горн подсыпают уголь",
+   "used": [
+    "pot-coals"
+   ]
+  },
+  {
+   "file": "sow/58_forge_1-coal-burning_8bar.wav",
+   "item": "https://archive.org/details/sow-blacksmith-ed1",
+   "name": "forge/58_forge_1-coal-burning_8bar.wav",
+   "by": "Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "уголь горит в кузнечном горне",
+   "used": [
+    "coal",
+    "coals",
+    "coals-near"
+   ]
+  },
+  {
+   "file": "sow/60_forge_coal-burning-fan-close_4bar.wav",
+   "item": "https://archive.org/details/sow-blacksmith-ed1",
+   "name": "forge/60_forge_coal-burning-fan-close_4bar.wav",
+   "by": "Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "уголь горит в кузнечном горне под дутьём, вблизи",
+   "used": [
+    "coal"
    ]
   },
   {
@@ -169,6 +226,17 @@
    "used": [
     "tongs-down",
     "tongs-up"
+   ]
+  },
+  {
+   "file": "wi_blizz.src",
+   "item": "https://archive.org/details/aporee_59354_68115",
+   "name": "blizzardplane.flac",
+   "by": "alas23/sala, Грибеляй, Литва, 4 марта 2023",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "метель",
+   "used": [
+    "wind"
    ]
   }
  ]
