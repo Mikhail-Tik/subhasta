@@ -1727,7 +1727,7 @@
 - owner: codex-opus · 2026-12-29 UTC
 - branch: `codex-opus/L-107-scrub` (поверх ветки L-106)
 - evidence: `chrono/src/field3d/trees.ts`, `Trees.update()`: кусты клетки 26×31 м брошены по ней поровну, каждый сам по себе. Замер на рельефе Бородина у точки (300, −900): 783 куста, до ближайшего соседа в среднем 8,6 м, ни одного ниже 2,4 м. Сверху склон Утицкого леса выглядит посаженным садом. В лесу ни пня, ни валежины: все деревья стоят.
-- files: `chrono/src/field3d/{trees,neartrees}.ts`, `chrono/src/field3d/shared/{stand,woods}.ts`, `chrono/src/field3d/room/treekit.ts`, `chrono/tests/{stand,neartrees,woods}.test.ts`, `audit/2026-12-*/l107-*`.
+- files: `chrono/src/field3d/{trees,neartrees}.ts`, `chrono/src/field3d/shared/{stand,woods}.ts`, новый `chrono/src/field3d/deadwood.ts`, `chrono/src/field3d/{army,crowd}.ts` (земля, где войска стоят или проходят), `chrono/tests/{stand,neartrees,woods}.test.ts`, новый `chrono/tests/deadwood.test.ts`, `audit/2026-12-*/l107-*`.
 - accept: ни одного куста не убрано; кусты растут куртинами: крупный в середине, мелкие по краю, между куртинами трава; у леса есть пни и упавшие стволы, люди и орудия через них не проходят; место то же при каждом входе; всё это «реконструкция»; вызовов отрисовки не больше чем на два, треугольники в пороге D-62; плавность и кадры сверху, сбоку и с высоты глаз до и после.
 
 ### L-102 P2 Поля 1812: у пехотинца вблизи нет усов
