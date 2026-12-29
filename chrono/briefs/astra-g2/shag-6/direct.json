@@ -1,0 +1,71 @@
+{
+  "file": "direct.mp4",
+  "scene": "70166157",
+  "format": "Chromium 1280 × 720, H.264 at 30 fps, AAC stereo at 48 kHz",
+  "bytes": 71863251,
+  "videoSeconds": 227.6,
+  "audioSeconds": 227.6,
+  "finishFrame": 6679,
+  "blockedFrames": 0,
+  "sha256": "892a86f9c078d8a8a044525c90a73717b4c9f33a8c72893f405370de1e948dd6",
+  "checkedTimes": 6828,
+  "rate": 30,
+  "videoStart": 0.0,
+  "lastFrame": 227.566667,
+  "sameLength": true,
+  "pathEndsAt": 1039.9833804131677,
+  "exhaustion": 0.9346083333333084,
+  "firstFrameWithTube": null,
+  "firstFrameOnPlanks": 3049,
+  "sceneStats": {
+    "frames": 6828,
+    "duration": 227.6,
+    "rate": 30,
+    "terrainFrames": {
+      "grass": 226,
+      "mud": 6452,
+      "wood": 150
+    },
+    "moving": 6546,
+    "contacts": 1574,
+    "samples": 5462400,
+    "peakAudio": 0.7251728177070618,
+    "rms": 0.063066108745239,
+    "peak": 2545514,
+    "peakFrame": 89,
+    "calls": 62,
+    "programs": 44
+  },
+  "buttonTextChanges": [
+    [
+      1,
+      0.0,
+      "Бородино  ·  27 августа (8 сентября) 1812 года"
+    ],
+    [
+      2890,
+      96.3,
+      "«Дорогу гонцу!»"
+    ],
+    [
+      2983,
+      99.4,
+      "Бородино  ·  27 августа (8 сентября) 1812 года"
+    ],
+    [
+      3503,
+      116.73333,
+      "«Ты откуда?»   Ответить"
+    ],
+    [
+      3691,
+      123.0,
+      "Бородино  ·  27 августа (8 сентября) 1812 года"
+    ],
+    [
+      6520,
+      217.3,
+      "Можайск · 27 августа 1812 года"
+    ]
+  ]
+}
