@@ -78,6 +78,8 @@ export function seatIn(host: HTMLElement, seat: Seat, year: number, signal: Abor
     sit,
     /** the eye has come to the seat */
     arrived(): void { came?.(); came = null; },
+    /** the page takes the eye elsewhere: the viewer stands up first */
+    rise(): void { if (busy) up(); },
     get sitting(): boolean { return busy; },
     ahead(): void { void ask().then((d) => d.ahead(), () => {}); },
     /** each frame: the place on the screen, −1..1 */

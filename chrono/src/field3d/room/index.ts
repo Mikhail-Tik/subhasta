@@ -583,7 +583,12 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     sit() {
       if (inHand) putBack();
       if (holding) { holding = ''; eye.release(); }
-      if (state.space !== seatOf!.id) commit({ ...state, space: seatOf!.id }, false);
+      if (state.space !== seatOf!.id) {
+        /* from the yard: the picture dissolves and the eye goes on from the room's own first view, never through a wall */
+        if (!paused) canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 800, easing: 'ease-out' });
+        commit({ ...state, space: seatOf!.id }, false);
+        eye.start(boundsOf(seatOf!.id), v3(seatOf!.eye), v3(seatOf!.aim), seatOf!.fov);
+      }
       eye.enter(boundsOf(seatOf!.id), at4!.clone(), v3(seat.aim), seat.fov, true);
       dirty = true;
     },
@@ -1099,6 +1104,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
      *  the scene does not have is not gone to. */
     see(s: RoomSight): boolean {
       if (!data.spaces.some((x) => x.id === s.space)) return false;
+      seating?.rise();
       if (inHand) putBack();
       if (holding) { holding = ''; eye.release(); }
       if (s.space !== state.space) commit({ ...state, space: s.space }, false);
