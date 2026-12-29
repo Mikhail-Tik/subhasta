@@ -5,3 +5,6 @@ walk 0
 entry 0
 smooth 0
 vitest 0
+media 0
+measure 1
+entry-repeat 0
