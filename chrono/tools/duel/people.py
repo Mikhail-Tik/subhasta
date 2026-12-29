@@ -50,7 +50,7 @@ def reach(m, P):
         m.pose(**P)
         at = lambda b, p: m.O[b] + m.G[b] @ (p - m.head(b))
         eye = m.P[np.unique([c[0] for s in 'lr' for q in m.F[f'helper-{s}-eye'] for c in q])].mean(0)
-        goal = at('head', eye + np.array([-.104, .050, .050]))
+        goal = at('head', eye + np.array([-.122, .030, .082]))
         S, w = m.O['upperarm01.R'], m.O['wrist.R']
         tip = at('finger3-2.R', m.head('finger3-2.R'))
         goal = goal - (tip - w)
@@ -441,7 +441,7 @@ def pushkin(W):
     V, F = cloth.solidify(p.CV, p.CF, .009)
     p.put('coat', V, F, 'shuba', smooth=1)
     dark, warm = lin(0x1d1511), lin(0x4a2f1e)
-    p.brows(lin(0x3a2a1f), .0019, .95, 430)
+    p.brows(lin(0x42301f), .0017, 1.0, 330)
     c, col = curls_under_hat(p, dark, warm, 37)
     p.strands('curls', [p.Hd(q) for q in c], .00075, lambda t, k: col[k] * (.45 + .75 * t)[:, None])
     c2, col2 = whiskers(p, 12, dark * 1.15, warm)

@@ -44,7 +44,7 @@ print('neck', len(chain))
 V = list(V)
 nc = np.mean([V[i] for i in chain], 0)
 part = [0] * len(V)
-for what, rows, fn in (('cape', 20, lambda t, d: (d[0] * (1 + .43 * t / max(.06, np.hypot(*d))), d[1] * (1 + .36 * t / max(.06, np.hypot(*d))) + .012, .012 - .30 * t ** 1.9)),
+for what, rows, fn in (('cape', 20, lambda t, d: (d[0] * (1 + .34 * t / max(.06, np.hypot(*d))), d[1] * (1 + .29 * t / max(.06, np.hypot(*d))) + .012, .012 - .24 * t ** 1.9)),
                        ('collar', 6, lambda t, d: (d[0] * (1 + .10 * t), d[1] * (1 + .12 * t), .092 * t))):
     prev = chain
     for j in range(1, rows + 1):
@@ -60,34 +60,100 @@ for what, rows, fn in (('cape', 20, lambda t, d: (d[0] * (1 + .43 * t / max(.06,
         prev = now
 V, part = np.array(V), np.array(part)
 rest = V.copy()
-# thrown on its back: the chest up, the depth let out, one skirt flung open, one sleeve bent over
-X = V - [0, c[1], .93]
+# Laid flat first, as a coat lies: every ring of it keeps its length, the front over the back, the sleeves flat, the cape half under and half over
+H = I['height']
+X = V - [0, c[1], 0]
+zt, armpit = V[chain, 2].mean(), .745 * H
+P = np.zeros_like(X)
+body = part == 0
+sleeve = body & (np.abs(X[:, 0]) > I['arm'] * 1.02)
+trunk = body & ~sleeve
+zs = np.linspace(X[trunk, 2].min(), X[trunk, 2].max(), 40)
+def ring(q, k):
+    for r in (.03, .05, .08, .13):
+        m_ = trunk & (np.abs(X[:, 2] - q) < r)
+        if m_.sum() > 20:
+            return np.abs(X[m_, k]).max()
+rx, ry = np.array([ring(q, 0) for q in zs]), np.array([ring(q, 1) for q in zs])
+per = math.pi * (3 * (rx + ry) - np.sqrt((3 * rx + ry) * (rx + 3 * ry)))
+rx, ry, per = (np.convolve(np.pad(q, 3, 'edge'), np.ones(7) / 7, 'valid') for q in (rx, ry, per))
+z = X[:, 2]
+RX, RY, W4 = (np.interp(z, zs, q) for q in (rx, ry, per / 4 * .98))
+ang = np.arctan2(X[:, 1] / RY, X[:, 0] / RX)
+flat = W4 * (1 - 2 * np.abs(ang) / math.pi)
+k = sm(armpit + .02, armpit - .16, z)
+P[trunk, 0] = (X[:, 0] * (1 - k) + flat * k)[trunk]
+P[trunk, 2] = (-np.sign(X[:, 1]) * .024 * np.abs(np.sin(ang)) ** .5)[trunk]
+P[trunk, 1] = z[trunk]
+for sd in (-1, 1):
+    q = sleeve & (np.sign(X[:, 0]) == sd)
+    p0, p1 = np.array([sd * I['arm'], X[q & (np.abs(X[:, 0]) < I['arm'] * 1.15), 2].mean()]), X[q & (np.abs(X[:, 0]) > np.abs(X[q, 0]).max() - .03)][:, [0, 2]].mean(0)
+    L = np.linalg.norm(p1 - p0)
+    d = (p1 - p0) / L
+    n = np.array([-d[1], d[0]])
+    r = X[q][:, [0, 2]] - p0
+    u, v = r @ d, r @ n
+    # the sleeve's own axis bends a little forward: take its depth from the middle of the ring there
+    us = np.linspace(u.min(), u.max(), 16)
+    def slab(k_):
+        for r_ in (.03, .05, .09):
+            m_ = np.abs(u - k_) < r_
+            if m_.sum() > 8:
+                break
+        return m_
+    my = np.interp(u, us, [np.median(X[q, 1][slab(k_)]) for k_ in us])
+    vv = np.interp(u, us, [(v[slab(k_)].max() + v[slab(k_)].min()) / 2 for k_ in us])
+    w = np.interp(u, us, [np.ptp(v[slab(k_)]) / 2 for k_ in us])
+    a = np.arctan2(-(X[q, 1] - my), v - vv)
+    k = sm(.0, .10, u)
+    v2 = v * (1 - k) + (vv + w * 1.5 * (1 - 2 * np.abs(a) / math.pi)) * k
+    dep = .018 * np.sign(a) * np.abs(np.sin(a)) ** .5
+    bend = math.radians(-14 if sd > 0 else 58) * sd                                 # one arm lies out, the other doubles over the chest
+    t = bend * sm(.24, .40, u)
+    e = .31
+    du, dv = np.minimum(u, e) + np.maximum(u - e, 0) * np.cos(t) - v2 * np.sin(t) * (u > .24), v2 * np.where(u > .24, np.cos(t), 1) + np.maximum(u - e, 0) * np.sin(t)
+    sw = math.radians(27 if sd > 0 else 4) * sd
+    du, dv = du * math.cos(sw * 1) - dv * math.sin(sw) * k, dv * (1 - k + k * math.cos(sw)) + du * math.sin(sw)
+    P[q, 0], P[q, 1], P[q, 2] = p0[0] + d[0] * du + n[0] * dv, p0[1] + d[1] * du + n[1] * dv, dep + (0 if sd > 0 else .11 * sm(.26, .42, u))
+n = len(chain)
+for what, rows, off in (('cape', 20, 0), ('collar', 6, 0)):
+    i0 = int(body.sum()) + (0 if what == 'cape' else 20 * n)
+    nck = np.array([X[i] for i in chain])
+    th = np.arctan2(nck[:, 0], -nck[:, 1])                                       # 0 in front
+    for j in range(1, rows + 1):
+        q = slice(i0 + (j - 1) * n, i0 + j * n)
+        t = j / rows
+        if what == 'cape':
+            s_ = .40 * t
+            front = np.cos(th)
+            P[q, 0] = P[chain, 0] + s_ * np.sin(th) * 1.02
+            P[q, 1] = nck[:, 2] - s_ * np.abs(front) * 1.0 - .10 * t * np.abs(np.sin(th))
+            P[q, 2] = np.sign(front) * np.minimum(1, t * 4) * (.052 * np.abs(front) ** .35 + (.085 * (P[q, 0] < -.02) * sm(.2, .6, t) * (front > 0)))
+        else:
+            P[q, 0] = P[chain, 0] * (1 + .12 * t)
+            P[q, 1] = nck[:, 2] + .092 * t
+            P[q, 2] = P[chain, 2] * (1 + .6 * t) + .004 * np.cos(th)
+# his left skirt flung open: turned over the side seam like a page
+w = np.interp(P[:, 1], zs, per / 4 * .98)
+q = trunk & (X[:, 1] < 0) & (P[:, 0] > 0) & (P[:, 1] < .62 * H)
+fi = math.radians(172) * sm(.62 * H, .42 * H, P[:, 1])
+r_ = np.maximum(0, w - P[:, 0])
+P[q, 0], P[q, 2] = (w - r_ * np.cos(fi))[q], (P[:, 2] * np.cos(fi) + r_ * np.sin(fi) * 1.)[q]
+P[:, 1] -= .53 * H
+# it was dropped, not spread: the cloth comes down crowded, in waves
 r = np.random.default_rng(seed)
-front, z = X[:, 1] < 0, X[:, 2]
-X[:, 1] *= .42
-low = sm(.30, -.55, z)
-k = front & (X[:, 0] > 0) & (np.abs(X[:, 0]) < .5) & (part == 0) & (z < .32)
-side = .17 + .10 * low[k]
-a = np.radians(158) * low[k] ** .8
-dx, dy = X[k, 0] - side, X[k, 1] - 0.
-X[k, 0], X[k, 1] = side + dx * np.cos(a) - dy * np.sin(a) * -1, dx * np.sin(a) * 1. + dy * np.cos(a)      # lifted like a page (front is -y: up after the turn)
-X[k, 1] = -np.abs(X[k, 1])
-arm = X[:, 0] < -.30                                        # his right sleeve doubles across the chest a little
-P = np.stack([X[:, 0], X[:, 2], -X[:, 1]], 1)               # lying: x across, y to the collar, z up
-piv = np.array([-.36, .33])
-d = P[arm, :2] - piv
-t = np.radians(62) * sm(.02, .16, -d[:, 0])
-P[arm, 0], P[arm, 1] = piv[0] + d[:, 0] * np.cos(t) - d[:, 1] * np.sin(t), piv[1] + d[:, 0] * np.sin(t) + d[:, 1] * np.cos(t)
-P[arm, 2] += .10 * sm(.02, .16, -d[:, 0])
-P[:, 2] += .05 * np.sin(P[:, 1] * 5 + 1) * (np.abs(P[:, 0]) < .4) + .06 * P[:, 0] + .03 * np.sin(P[:, 0] * 11 + P[:, 1] * 3)
-turn = math.radians(-104)                                    # the collar to the right on the whole snow, the hem over the lip of the way
+x, y = P[:, 0].copy(), P[:, 1].copy()
+P[:, 0] = x * .93 + .035 * np.sin(y * 5.2 + 1.)
+P[:, 1] = y * .90 + .03 * np.sin(x * 6 + .4)
+P[:, 2] += .045 * np.sin(y * 13 + 2.2 * np.sin(x * 4 + seed)) + .040 * np.sin(x * 12 + 2 * y + seed * 2) + .10 * sm(.0, -.6, y) * np.sin(y * 7 + x * 5)
+turn = math.radians(-101)                                    # the collar to the right on the whole snow, the hem over the lip of the way
 R = np.array([[math.cos(turn), -math.sin(turn)], [math.sin(turn), math.cos(turn)]])
 P[:, :2] = P[:, :2] @ R.T
 P[:, :2] += ground.COAT
 ax = np.linspace(-1.35, 1.35, 136)
 gx, gy = np.meshgrid(ground.COAT[0] + ax, ground.COAT[1] + ax)
 g = ground.height(gx, gy)
-P[:, 2] += .16 + np.quantile(g, .9)
+P[:, 2] += .20 + np.quantile(g, .8)
 # what a coat of four kilograms does to soft snow: a shallow bed with soft sides
 foot = np.zeros_like(g)
 from mathutils.kdtree import KDTree
@@ -106,6 +172,9 @@ col.collision.thickness_outer = .010
 col.collision.cloth_friction = 45
 col.collision.damping_factor = .8
 o = cloth.new('greatcoat', P, F)
+np.savez_compressed(f'{W}/greatcoat-flat.npz', V=P, F=np.array(F), part=part, rest=rest)
+if 'flat' in sys.argv:
+    sys.exit()
 mod = o.modifiers.new('cloth', 'CLOTH')
 q = mod.settings
 q.quality, q.mass, q.air_damping = 7, 1.6, 1.

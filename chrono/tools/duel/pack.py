@@ -1,0 +1,129 @@
+"""python pack.py <work> <chrono/src/duel>: the shapes into place.bin / place.json, the light and the pictures into webp"""
+import json
+import os
+import pickle
+import sys
+import numpy as np
+from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import place
+import wood
+from ground import sm
+
+W, OUT = sys.argv[1:3]
+os.makedirs(OUT, exist_ok=True)
+d = pickle.load(open(f'{W}/place.pkl', 'rb'))
+buf, parts, at = [], [], 0
+GAMMA = 2.4
+
+
+def put(a):
+    global at
+    b = np.ascontiguousarray(a).tobytes()
+    b += b'\0' * (-len(b) % 4)
+    o = at
+    buf.append(b)
+    at += len(b)
+    return o
+
+
+page = lambda V: np.stack([V[:, 0], V[:, 2], -V[:, 1]], 1)            # Blender's z up to the page's y up
+
+
+def shape(kind, name, V, F, **k):
+    P = page(np.asarray(V, float))
+    F = np.asarray(F)
+    if F.shape[1] == 4:
+        F = np.concatenate([F[:, [0, 1, 2]], F[:, [0, 2, 3]]])
+    lo, hi = P.min(0), P.max(0)
+    q = np.zeros((len(P), 4), 'u2')
+    q[:, :3] = np.round((P - lo) / np.maximum(hi - lo, 1e-9) * 65535)
+    if 'extra' in k:                                              # a fourth number beside the place: 0…1
+        q[:, 3] = np.round(np.clip(k.pop('extra'), 0, 1) * 65535)
+    e = dict(kind=kind, name=name, min=lo.round(5).tolist(), size=(hi - lo).round(5).tolist(), n=len(P), position=put(q))
+    if 'N' in k:
+        n = np.zeros((len(P), 4), 'i1')
+        n[:, :3] = np.round(page(np.asarray(k.pop('N'), float)) * 127)
+        n[:, 3] = np.round(np.clip(k.pop('M', np.zeros(len(P))), -1, 1) * 127)
+        e['normal'] = put(n)
+    if 'UV' in k:
+        e['uv'] = put(np.round(np.clip(k.pop('UV'), 0, 1) * 65535).astype('u2'))
+    if 'C' in k:
+        c = np.asarray(k.pop('C'), float)
+        r = float(np.quantile(c, .9995)) + 1e-6
+        q = np.zeros((len(c), 4), 'u1')
+        q[:, :3] = np.round(np.clip(c / r, 0, 1) ** (1 / GAMMA) * 255)
+        q[:, 3] = np.round(np.clip(k.pop('A', np.zeros(len(c))), 0, 1) * 255)
+        e['colour'], e['range'] = put(q), r
+    f = F.astype('u4' if len(P) > 65535 else 'u2')
+    e['index'], e['count'], e['wide'] = put(f), int(f.size), int(f.itemsize)
+    e.update(k)
+    parts.append(e)
+
+
+ranges = {}
+def picture(name, a, q=88):
+    r = float(np.quantile(a, .9997)) + 1e-6
+    ranges[name] = r
+    Image.fromarray((np.clip(a / r, 0, 1) ** (1 / GAMMA) * 255 + .5).astype('u1')[::-1]).save(f'{OUT}/light-{name}.webp', quality=q, method=6)
+
+
+for who in ('pushkin', 'greatcoat', 'dantes', 'darchiac', 'second'):
+    g = np.load(f'{W}/geo-{who}.npz')
+    shape('solid', who, g['V'], g['F'], N=g['N'], M=g['M'], UV=g['UV'])
+    picture(who, np.load(f'{W}/light-{who}.npy').astype('f4'), 90)
+g = np.load(f'{W}/geo-ground.npz')
+picture('ground', np.load(f'{W}/light-ground.npy').astype('f4'), 90)
+# the web of the snow, every second thread; its light was reckoned on the whole of it
+X, Y, Z = g['X'], g['Y'], g['Z'].astype(float)
+ix, iy = np.r_[0:len(X):2], np.r_[0:len(Y):2]
+z = Z[np.ix_(iy, ix)]
+lo, hi = z.min(), z.max()
+ground = dict(nx=len(ix), ny=len(iy), x=put(X[ix].astype('f4')), y=put(Y[iy].astype('f4')), z=put(np.round((z - lo) / (hi - lo) * 65535).astype('u2')), lo=float(lo), span=float(hi - lo),
+              u=[float(.5 / len(X)), float(2 / len(X))], v=[float(.5 / len(Y)), float(2 / len(Y))])
+
+# hair and fur
+for who in ('pushkin', 'dantes', 'darchiac'):
+    L = np.load(f'{W}/points-{who}.npz')
+    for s in [q for q in d['ribbon'] if q['who'] == who]:
+        n = s['name'].split('-', 1)[1]
+        shape('eye' if n.startswith('eye') else 'hair', s['name'], s['V'], s['F'], C=L[s['name']], A=s['t'], who=who, head=0. if n == 'bear' else 1.)
+# the wood
+L = np.load(f'{W}/points-wood.npz')
+for t in d['trees']:
+    V, F, x, y, z = t['V'], t['F'], *t['at']
+    sway = np.clip((V[:, 2] - z) / 11., 0, 1)
+    card = t['card'][F[:, 0]] > .5
+    for part, f in (('f', F[card]), ('b', F[~card])):
+        k = f"tree{t['seed']}{part}"
+        if not len(f) or k not in L:
+            continue
+        u = np.unique(f)
+        m = np.full(len(V), -1)
+        m[u] = np.arange(len(u))
+        lit = L[k][u].astype(float)
+        if part == 'f':
+            lit = lit / .55
+            shape('needles', k, V[u], m[f], C=lit, A=t['snow'][u], UV=t['UV'][u], extra=sway[u], at=[x, z, -y])
+        else:
+            shape('bark', k, V[u], m[f], C=lit, extra=sway[u], at=[x, z, -y])
+V, F, C, n = [], [], [], 0
+L = np.load(f'{W}/points-wood.npz')
+for k, (s, v, f) in enumerate(d['far']):
+    f = np.asarray(f)
+    V.append(v), F.append(f + n), C.append(L[f'far{k}'].astype(float))
+    n += len(v)
+shape('bark', 'road', np.concatenate(V), np.concatenate(F), C=np.concatenate(C), extra=np.zeros(n), at=[0, 0, 0])
+
+s = wood.needle_sheet()
+Image.fromarray((s[::-1] * 255 + .5).astype('u1'), 'RGBA').save(f'{OUT}/needles.webp', quality=88, method=6, exact=True)
+f = np.load(f'{W}/far.npy').astype('f4')
+a = np.clip(f[..., 3:], 0, 1)
+r = float(np.quantile(f[..., :3], .9995))
+ranges['far'] = r
+c = np.clip(f[..., :3] / np.maximum(a, .05) / r, 0, 1) ** (1 / GAMMA)
+Image.fromarray((np.concatenate([c, a], -1)[::-1] * 255 + .5).astype('u1'), 'RGBA').save(f'{OUT}/far.webp', quality=86, method=6, exact=True)
+people = {w: dict(neck=page(np.array(k['at'])[None])[0].round(4).tolist(), eyes=page(np.array(k['eyes'])[None])[0].round(4).tolist(), way=k['a']) for w, k in d['neck'].items()}
+json.dump(dict(gamma=GAMMA, parts=parts, ground=ground, ranges=ranges, people=people, eye=page(place.EYE[None])[0].tolist()), open(f'{OUT}/place.json', 'w'), separators=(',', ':'))
+open(f'{OUT}/place.bin', 'wb').write(b''.join(buf))
+print('place.bin', at // 1024, 'KB', len(parts), 'parts', sum(p['count'] for p in parts) // 3 + ground['nx'] * ground['ny'] * 2, 'triangles')

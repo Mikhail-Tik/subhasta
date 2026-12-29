@@ -81,7 +81,8 @@ def spruce(seed, H, near=1., lean=None, thin=0.):
     while h < H * .985:
         t = h / H
         full = (1 - t) ** .78 * (1 if t > .16 else .72 + 1.7 * t)
-        n = int(r.integers(4, 7) + (1 if near > .6 else 0))
+        n = int(r.integers(3, 6))
+        step = (.085 + .021 * H * (1 - t * .6))
         ph += 2.4 + r.normal() * .3
         for k in range(n):
             if r.random() < .10 + thin:
@@ -90,13 +91,14 @@ def spruce(seed, H, near=1., lean=None, thin=0.):
             L = R * full * r.uniform(.62, 1.14) * np.interp(a % math.tau, np.linspace(0, math.tau, 7), sector) + .05
             d = np.array([math.cos(a), math.sin(a), 0])
             rise = .55 * t - .20 + r.normal() * .06              # young shoots go up, old boughs hang and lift their tips
+            hh = h + r.uniform(0, 1) * step
             hang = (.42 * (1 - t) + .08) * r.uniform(.7, 1.3)
             s = np.linspace(0, 1, 6)
-            P = at(h) + np.outer(s * L, d) + np.outer(L * (rise * s - hang * s ** 1.6 + .28 * (1 - t) * s ** 4), UP)
+            P = at(min(hh, H * .985)) + np.outer(s * L, d) + np.outer(L * (rise * s - hang * s ** 1.6 + .28 * (1 - t) * s ** 4), UP)
             P[1:] += r.normal(size=(5, 3)) * .012 * L
             g.tube(P, np.linspace(.004 + .010 * L, .0015, 6), 3, .8, .35)
             carry = r.uniform(.35, 1.) * (.55 + .5 * (1 - t))      # how much snow the last wind left here
-            m = max(3, int(L * (19 if near > .6 else 9) + 2))
+            m = max(3, int(L * (15 if near > .6 else 7) + 2))
             u = np.sort(r.uniform(.16, 1, m))
             for x in u:
                 c = np.array([np.interp(x, s, P[:, k]) for k in range(3)])
@@ -104,13 +106,13 @@ def spruce(seed, H, near=1., lean=None, thin=0.):
                     ang = sd * r.uniform(.65, 1.15)
                     q = np.array([d[0] * math.cos(ang) - d[1] * math.sin(ang), d[0] * math.sin(ang) + d[1] * math.cos(ang), 0])
                     ln = (.10 + .42 * L * (1 - x) ** .7 + .06) * r.uniform(.6, 1.15)
-                    ln = min(ln, .50)
+                    ln = min(ln, .46)
                     tip = c + q * ln + UP * (-ln * r.uniform(.15, .75) * (1.15 - t))
                     B.append(c), T.append(tip), WD.append(ln * r.uniform(.42, .62) + .035), UPS.append(UP + r.normal(size=3) * .28)
                     SN.append(carry * r.uniform(.3, 1.15)), CO.append(.30 + .70 * min(1, np.hypot(*(tip - at(h))[:2]) / (R * full + .05)))
             tip = P[-1] + unit(P[-1] - P[-2]) * .10
             B.append(P[-2]), T.append(tip), WD.append(.11 + .03 * L), UPS.append(UP.copy()), SN.append(carry), CO.append(1.)
-        h += (.10 + .034 * H * (1 - t * .55)) * r.uniform(.7, 1.3)
+        h += step * r.uniform(.75, 1.25)
     for k in range(5):
         a = k * 1.26 + ph
         c = at(H - .10)
@@ -131,14 +133,14 @@ def bush(seed, H, stems=14, spread=.55, birch=False):
         P, q, dd = [p], p, d
         for k in range(n - 1):
             pull = np.array([0, 0, (.16 if not birch else (.10 if depth < 1 else -.17 * depth))])
-            dd = unit(dd + r.normal(size=3) * (.10 if depth < 1 and birch else .17) + pull)
+            dd = unit(dd + r.normal(size=3) * (.10 if depth < 1 and birch else .24) + pull)
             q = q + dd * L / (n - 1)
             P.append(q)
         P = np.array(P)
         g.tube(P, rad * (1 - s * .72), 5 if depth == 0 else 3, snow, .3 + .2 * min(depth, 3) + (2 if birch and depth == 0 else 0))
         if depth >= (4 if birch else 3) or L < .09:
             return
-        kids = int(r.integers(3, 6) + (6 if birch and depth == 0 else 0) + (2 if birch and depth in (1, 2) else 0))
+        kids = int(r.integers(4, 7) + (6 if birch and depth == 0 else 0) + (2 if birch and depth in (1, 2) else 0))
         for _ in range(kids):
             x = r.uniform(.30 if depth or not birch else .28, .98)
             c = np.array([np.interp(x, s, P[:, k]) for k in range(3)])

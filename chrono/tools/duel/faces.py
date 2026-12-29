@@ -4,13 +4,13 @@ could be opened, so his face is a reconstruction and must say so)."""
 
 PEOPLE = {
     'pushkin': dict(age=39, weight=-.25, muscle=.5, height=1.66, face={
-        'head/head-oval': .1, 'head/head-rectangular': .3, 'head/head-scale-vert-decr': .3, 'head/head-scale-horiz-decr': .15, 'head/head-fat-decr': .5, 'head/head-age-incr': .45, 'forehead/forehead-scale-vert-incr': .0,
+        'head/head-oval': .1, 'head/head-rectangular': .3, 'head/head-scale-vert-decr': .3, 'head/head-scale-horiz-decr': .15, 'head/head-fat-decr': .5, 'head/head-age-incr': .95, 'forehead/forehead-scale-vert-incr': .0,
         'forehead/forehead-nubian-incr': .15, 'forehead/forehead-temple-decr': .3,
         'nose/nose-scale-vert-incr': .5, 'nose/nose-point-down': .30, 'nose/nose-scale-depth-incr': .3, 'nose/nose-curve-convex': .10,
         'nose/nose-width1-decr': .10, 'nose/nose-width2-incr': .10, 'nose/nose-width3-incr': .15, 'nose/nose-flaring-incr': .35, 'nose/nose-point-width-incr': .15, 'nose/nose-greek-incr': .2,
         'nose/nose-septumangle-incr': .3,
         'mouth/mouth-lowerlip-volume-incr': .7, 'mouth/mouth-lowerlip-height-incr': .35, 'mouth/mouth-upperlip-volume-incr': .35, 'mouth/mouth-upperlip-height-incr': .2, 'mouth/mouth-scale-horiz-incr': .20,
-        'mouth/mouth-trans-forward': .35, 'mouth/mouth-cupidsbow-incr': .3, 'mouth/mouth-laugh-lines-in': .35, 'mouth/mouth-angles-up': .5,
+        'mouth/mouth-trans-forward': .35, 'mouth/mouth-cupidsbow-incr': .3, 'mouth/mouth-laugh-lines-in': .7, 'mouth/mouth-angles-up': .5,
         'chin/chin-prominent-incr': .25, 'chin/chin-height-decr': .15, 'chin/chin-width-decr': .45, 'chin/chin-triangle': .3, 'chin/chin-bones-decr': .25, 'chin/chin-jaw-drop-decr': .1,
         '*/cheek/cheek-bones-incr': .35, '*/cheek/cheek-volume-decr': .55, '*/cheek/cheek-inner-decr': .4,
         '*/eyes/eye-scale-incr': .45, '*/eyes/eye-trans-out': .12, '*/eyes/eye-push1-out': .15, '*/eyes/eye-bag-incr': .25, '*/eyes/eye-eyefold-down': .15,
