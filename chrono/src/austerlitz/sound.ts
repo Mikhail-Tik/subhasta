@@ -1,13 +1,13 @@
 /* austerlitz/sound.ts — BOARD AU-1: what he hears. A reconstruction, made here from noise and nothing else: no recording, no voice, no word.
-   The fight does not break off: within three seconds it goes away as water comes into the ears, the high sounds first. Then there is nothing. At ten seconds he hears
-   his own breath; at twenty, one dry stem that frees itself from under his shoulder. The rest is silence, and the places where a living voice will one day speak (VOICE).
+   The fight does not break off: within three seconds it goes away as water comes into the ears, the high sounds first. Then there is nothing. At seven or eight seconds he
+   hears his own breath; at twenty, one dry stem that frees itself from under his shoulder. The rest is silence, and the places where a living voice will one day speak (VOICE).
 
    Pure functions of a second, so that the page and the recording play the same: every sound is an array of samples. */
-import { breath, clamp, smooth, SPRINGS } from './look';
+import { breath, clamp, shape, smooth, SPRINGS } from './look';
 
 export const RATE = 48000;
 /** the fight is gone by; the breath begins; where the two lines of the novel are to stand, for a living voice (no synthesis) */
-export const FIGHT = 3.4, HEARS = 10, VOICE = [{ from: 15, to: 19.5 }, { from: 23, to: 29 }] as const;
+export const FIGHT = 3.4, HEARS = 7, VOICE = [{ from: 15, to: 19.5 }, { from: 23, to: 29 }] as const;
 const seeded = (s: number) => () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
 /** a second-order filter that keeps a band (or what lies under a pitch) and may move */
@@ -51,9 +51,9 @@ export function fight(): Stereo {
     const a = band(RATE), b = band(RATE);
     for (let i = 0; i < n; i++) {
       const t = i / RATE, sunk = Math.max(0, t - 0.55), pass = 7400 * Math.exp(-sunk * 1.75) + 80, v = (1 - smooth(0.7, FIGHT, t)) ** 1.15;
-      let x = b(a(c[i]!, pass, 0.75, true), pass * 1.3, 0.75, true) * v * 2.6;
+      let x = b(a(c[i]!, pass, 0.75, true), pass * 1.3, 0.75, true) * v * 7.5;
       if (side === 0) { const w = thud(r() * 2 - 1, 74, 1.6, true) * 1.0 * Math.exp(-t / 0.09) * Math.min(1, t / 0.002); out[1][i]! += w / Math.max(0.05, v); x += w; }
-      c[i] = Math.tanh(x);
+      c[i] = 0.72 * Math.tanh(x);
     }
   }
   return out;
@@ -61,15 +61,15 @@ export function fight(): Stereo {
 
 /** One breath as he hears it from inside: in through the nose, out by the open mouth. `k` tells one breath from another, `tired` 0 fresh from running … 1 quiet. */
 export function sigh(seconds: number, k: number, tired: number): Stereo {
-  const out = blank(seconds), n = out[0].length, r = seeded(77 + k * 131), f = [band(RATE), band(RATE), band(RATE), band(RATE)] as const, in_ = 0.42, off = 0.86, sway = 0.92 + 0.16 * r(); let soft = 0, dull = 0;
+  const out = blank(seconds), n = out[0].length, r = seeded(77 + k * 131), f = [band(RATE), band(RATE), band(RATE), band(RATE)] as const, { turn: in_, gone: off, deep } = shape(k), sway = 0.92 + 0.16 * r(), even = 0.45 + 0.55 * deep; let soft = 0, dull = 0;
   for (let i = 0; i < n; i++) {
     const u = i / n, w = r() * 2 - 1; let x = 0;
     if (u < in_) { const e = Math.sin((Math.PI * u) / in_) ** 1.35; x = (f[0](w, 1750 * sway + 420 * e, 1.9) * 0.55 + f[1](w, 3900, 1.3) * 0.17) * e * 0.62; }
     else if (u < off) { const v = (u - in_) / (off - in_), e = v ** 0.35 * (1 - v) ** 1.25 * 2.1; x = (f[2](w, 560 * sway + 160 * e, 1.6) * 0.75 + f[3](w, 1480 * sway - 240 * v, 1.9) * 0.40) * e * 0.82; }
     /* a breath trembles a little */
-    x *= (1 + 0.10 * Math.sin(i * 0.00071 + k) * Math.sin(i * 0.00039)) * (1.15 - 0.55 * tired) * 0.17;
+    x *= (1 + 0.10 * Math.sin(i * 0.00071 + k) * Math.sin(i * 0.00039)) * (1.15 - 0.35 * tired) * 1.75 * even;
     /* no hiss above it: it comes to him through his own head */
-    soft += 0.42 * (x - soft); dull += 0.42 * (soft - dull); out[0][i] = dull; out[1][i] = dull * 0.97;
+    soft += 0.42 * (x - soft); dull += 0.42 * (soft - dull); const y = 0.42 * Math.tanh(dull / 0.42); out[0][i] = y; out[1][i] = y * 0.97;
   }
   return out;
 }
@@ -81,9 +81,9 @@ export function rustle(): Stereo {
   for (let k = 0; k < 520; k++) { const t = 0.012 + 2.4 * r() ** 2.2, fast = Math.abs(Math.sin(t * 7.3)) * Math.exp(-t * 1.5) + (t < 0.16 ? 1.2 : 0); if (r() < fast) { const i0 = Math.floor(t * RATE), v = (0.25 + 0.75 * r() ** 2) * Math.min(1, fast + 0.15), l = 18 + 90 * r(); for (let i = 0; i < l * 5 && i0 + i < n; i++) grain[i0 + i]! += (r() * 2 - 1) * v * Math.exp(-i / l); } }
   for (let i = 0; i < n; i++) {
     const t = i / RATE, tick = (r() * 2 - 1) * Math.exp(-t / 0.0016) * 0.9, brush = (r() * 2 - 1) * Math.abs(Math.sin(t * 7.3)) * Math.exp(-t * 2.4) * 0.16;
-    const x = (a(tick, 2700, 3) * 0.9 + b(grain[i]! + brush, 5400, 0.9) * 0.75 + c(grain[i]!, 2300, 1.4) * 0.40) * 0.62 * clamp((2.6 - t) / 0.4);
+    const x = (a(tick, 2700, 3) * 0.9 + b(grain[i]! + brush, 5400, 0.9) * 0.75 + c(grain[i]!, 2300, 1.4) * 0.40) * 1.75 * clamp((2.6 - t) / 0.4);
     /* it is by his left cheek */
-    out[0][i] = x; out[1][Math.min(n - 1, i + 17)] = x * 0.42;
+    const y = 0.42 * Math.tanh(x / 0.42); out[0][i] = y; out[1][Math.min(n - 1, i + 17)] = y * 0.55;
   }
   return out;
 }
@@ -109,7 +109,7 @@ export function morning(seconds: number): Stereo {
 /** …and of the second recording, which begins `from` seconds after the blow: his breath and nothing else */
 export function evening(seconds: number, from = 40): Stereo {
   const out = blank(seconds);
-  for (const b of breaths(from + seconds)) if (b.at + b.long > from) lay(out, sigh(b.long, b.k, b.tired), b.at - from, 0.85);
+  for (const b of breaths(from + seconds)) if (b.at + b.long > from) lay(out, sigh(b.long, b.k, b.tired), b.at - from, 1);
   for (let i = 0; i < RATE * 0.4; i++) { const v = i / (RATE * 0.4); out[0][i]! *= v; out[1][i]! *= v; }
   return out;
 }

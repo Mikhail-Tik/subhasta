@@ -23,17 +23,43 @@ export function sunAt(hour: number): { height: number; bearing: number; way: V3 
 }
 export const MORNING = 9.1, EVENING = 15.72;
 
+/** no two breaths are alike: where in it the air turns, where it has all gone out, how deep it is */
+export function shape(n: number): { turn: number; gone: number; deep: number } {
+  const h = (k: number): number => { const s = Math.sin(n * 41.31 + k * 17.7) * 24634.6345; return s - Math.floor(s); };
+  return { turn: 0.35 + 0.10 * h(1), gone: 0.78 + 0.12 * h(2), deep: 0.78 + 0.40 * h(3) };
+}
+
 /** One breath of a man who has been running and grows quiet: seconds to a breath, longer and longer; how full the chest is, 0..1, and where in the breath he is. */
 export function breath(t: number): { full: number; out: number; at: number; n: number } {
   /* 2.4 s a breath at the fall, 5.2 after half a minute: the breaths so far are the sum of the rate */
-  const slow = 5.2, quick = 2.4, tau = 11, n = t / slow + (1 / quick - 1 / slow) * tau * (1 - Math.exp(-Math.max(0, t) / tau));
-  const at = n - Math.floor(n), rise = 0.42;
-  const full = at < rise ? 0.5 - 0.5 * Math.cos((Math.PI * at) / rise) : 0.5 + 0.5 * Math.cos((Math.PI * Math.min(1, (at - rise) / (0.86 - rise))));
+  const slow = 5.2, quick = 2.4, tau = 11, even = t / slow + (1 / quick - 1 / slow) * tau * (1 - Math.exp(-Math.max(0, t) / tau));
+  /* no two breaths of a man are of a length: some are held, some come early */
+  const n = even + 0.050 * Math.sin(t * 0.87) + 0.034 * Math.sin(t * 0.49);
+  const at = n - Math.floor(n), { turn: rise, gone, deep } = shape(Math.floor(n));
+  const full = deep * (at < rise ? 0.5 - 0.5 * Math.cos((Math.PI * at) / rise) : 0.5 + 0.5 * Math.cos((Math.PI * Math.min(1, (at - rise) / (gone - rise)))));
   return { full, out: at < rise ? -1 : (at - rise) / (1 - rise), at, n: Math.floor(n) };
 }
 
 /** slow wandering without a period one could notice */
 const roam = (t: number, s: number): number => 0.5 * Math.sin(t * 0.231 + s) + 0.3 * Math.sin(t * 0.377 + 2.1 * s) + 0.2 * Math.sin(t * 0.613 + 3.7 * s);
+
+/** Where he looks of himself. Eyes do not float: they rest on something, go over to another thing when there is a reason, and rest again, the head coming after
+ *  them. In the first half minute: the edge of the great cloud, the deep gap, then the stem that has just stirred by his cheek, and back into the height.
+ *  [when he begins to turn, how long it takes, across, up], radians. */
+const GLANCES: readonly (readonly [number, number, number, number])[] = [[4.6, 1.5, 0.050, -0.008], [11.95, 1.6, -0.014, 0.046], [20.25, 1.3, -0.050, -0.034], [24.1, 1.9, 0.008, 0.030]];
+export function glance(t: number): Gaze {
+  const all: (readonly [number, number, number, number])[] = [...GLANCES];
+  /* afterwards every six to ten seconds, never far and never to the same place */
+  for (let i = 0, at = 32; at < t; i++) { const h = (k: number): number => { const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return s - Math.floor(s); }; all.push([at, 1.5 + 0.8 * h(1), (h(2) - 0.5) * 0.09, (h(3) - 0.42) * 0.07]); at += 6 + 4 * h(4); }
+  let x = 0, y = 0;
+  for (const [at, long, gx, gy] of all) {
+    if (t <= at) break;
+    /* quickly off, slowly home: the eyes are there at once, the head settles after them */
+    const u = clamp((t - at) / long), w = 1 - (1 - u) ** 1.5, k = w * w * w * (w * (w * 6 - 15) + 10);
+    x += (gx - x) * k; y += (gy - y) * k;
+  }
+  return { x, y };
+}
 
 /** The stem he fell upon frees itself and swings, 0 rest … 1 pressed down: the one thing that moves near him. */
 export const SPRINGS = 19.85;
@@ -53,7 +79,10 @@ export function look(t: number, day: number, shut: number, aspect: number, gaze:
   const b = breath(t), hour = mix(MORNING, EVENING, day), s = sunAt(hour), tired = smooth(0, 16, t);
   /* the head lies on the ground and is moved by the chest; the eyes wander less and less */
   const heave = calm * mix(0.0075, 0.0034, tired) * (b.full - 0.5), drift = calm * mix(0.016, 0.0075, tired);
-  const nx = drift * roam(t, 1.3) + 0.25 * heave, ny = drift * 0.8 * roam(t * 0.9, 4.2) + heave, roll = calm * 0.006 * roam(t * 0.6, 7.7);
+  /* the head has just struck the ground: it rocks once and lies still */
+  const rock = calm * Math.exp(-t * 1.7), own = glance(t), nod = 0.050 * rock * Math.cos(t * 3.4);
+  const nx = 0.5 * drift * roam(t, 1.3) + 0.25 * heave + calm * own.x + 0.022 * rock * Math.sin(t * 2.9), ny = 0.4 * drift * roam(t * 0.9, 4.2) + heave - calm * own.y + nod;
+  const roll = calm * (0.005 * roam(t * 0.6, 7.7) + 0.16 * own.x) + 0.035 * rock * Math.sin(t * 2.6 + 0.6);
   /* the face looks up and a little towards the feet: a head on the ground does */
   const down = 13 * D - gaze.y + ny, across = gaze.x + nx;
   const cp = Math.cos(down), sp = Math.sin(down), cy = Math.cos(across), sy = Math.sin(across);
@@ -82,10 +111,10 @@ export function look(t: number, day: number, shut: number, aspect: number, gaze:
   };
 }
 
-/** How the eyes come open after the blow, and the one blink of the first half minute: 0 open … 1 shut. */
+/** How the eyes come open after the blow, and the blinks of the first half minute: one as he looks away from the cloud, a shorter one as he leaves the stem: 0 open … 1 shut. */
 export function lidsOf(t: number): number {
   const open = 1 - smooth(0.15, 1.5, t) * 0.86 - smooth(1.7, 2.6, t) * 0.14, blink = (at: number, long: number): number => { const s = (t - at) / long; return s < 0 || s > 1 ? 0 : s < 0.38 ? smooth(0, 0.38, s) : 1 - smooth(0.42, 1, s); };
-  return clamp(Math.max(open, blink(11.6, 0.42)));
+  return clamp(Math.max(open, blink(11.6, 0.42), blink(24.02, 0.30)));
 }
 
 /** The viewer shut his eyes at `from` and opens them at `to` (seconds of the page): how far shut they are, and how far the day has gone behind them. */
