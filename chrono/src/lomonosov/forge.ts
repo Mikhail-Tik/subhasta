@@ -341,7 +341,7 @@ export class Smelt {
     /* the head stays over the drop while it turns from fire to glass, and comes back by itself */
     if (this.stare > 0) { const d = m.drops[m.drops.length - 1]; if (d && d.at === 'slab' && d.glass.heat > 120) this.stare = 2.4; this.stare -= dt; if (this.stare <= 0) w.lean(-1); }
     /* the end: the eyes go down to the mosaic, and light falls on the three pieces the viewer has made */
-    if (this.shine > 0) { this.shine -= dt; this.walk.heed(MOSAIC.clone().add(V(.02, .012, 0)), 1, .27); if (this.shine <= 0) this.walk.lean(-.35); }
+    if (this.shine > 0) { this.shine -= dt; if (this.right && !this.busy) this.free(() => undefined); this.walk.heed(MOSAIC.clone().add(V(.02, .012, 0)), 1, .27); if (this.shine <= 0) this.walk.lean(-.35); }
     { const u = this.f.lamp.value, to = this.told ? 1.5 : 0; u.set(MOSAIC.x, MOSAIC.y + .05, MOSAIC.z, u.w + (to - u.w) * (1 - Math.exp(-dt * 1.1))); }
     this.wr.most = this.wl.most = 1.8; this.wr.step(dt); this.wl.step(dt);
     this.arms(dt); this.place(); this.grains.step(dt, (x, _z, y) => (y > TOP - .02 && x > 2.56 ? TOP : 0)); this.story(dt);
@@ -450,7 +450,7 @@ export class Smelt {
     const m = this.melt, w = this.words, b = m.beakers[0]!, hot = m.pots.find((p) => p.at === 'coals'), last = m.drops[m.drops.length - 1], ask = m.pair && m.answer !== 'oxygen';
     this.lookFor -= dt; this.replied = Math.max(0, this.replied - dt);
     if (ask !== this.asking && (ask ? this.stare <= 0 : true)) { this.asking = ask; w.choose(ask ? ANSWERS.map(([a, text]) => [text, () => { m.choose(a); this.replied = a === 'oxygen' ? 12 : 6; }] as const) : []); }
-    if (m.done && !this.told && !ask) { this.told = true; this.shine = 9; this.free(() => undefined); w.choose([['Дальше: стол у окна, осень 1756 года', this.on]]); }
+    if (m.done && !this.told && !ask) { this.told = true; this.shine = 9; w.choose([['Дальше: стол у окна, осень 1756 года', this.on]]); }
     if (this.lookFor > 0) { w.say(this.lookLine); return; }
     if (m.lost > 0) { w.say('Жар слишком силён: капля растеклась и ушла в угли. Отлейте другую.'); return; }
     if (this.replied > 0 && m.answer) { w.say(REPLY[m.answer]); return; }
