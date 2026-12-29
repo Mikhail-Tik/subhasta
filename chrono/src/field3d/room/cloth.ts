@@ -13,6 +13,9 @@ export const BROW = 2;
 /** P-20: a ribbon of combed hair laid over the cap (figure.ts): RIBBON + how thin its hair grows there; its strands run along it, by its
  *  own place across and along it, which it carries in the painted skin's sheet (skinUv, with skinW.x 0: no skin is painted on it) */
 export const RIBBON = 4;
+/** P-20: the cap under the ribbons, in skinW.y: its place across is the angle about the head's line front to back (m at 8.5 cm), along
+ *  it the depth front to back, and its strands wave, gently over the top and short and steep on the sides and behind the ears */
+export const HAIR_CAP = 30;
 /** a point of a face says there where its eyes are (mm over the soles at rest), how old it is and how blue the shaven jaw (0 … 1 both; the whole of it for a beard) */
 export const faceCode = (eyes: number, old: number, shave: number): number => {
   const nine = (v: number): number => Math.round(9 * Math.min(1, Math.max(0, v)));
@@ -169,13 +172,23 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
     } else if (rib > .5) {
       /* P-20: a ribbon of combed hair: its strands run along it (vSkinUv: across it and along it, in metres; vSkinW.y: which ribbon),
          some lighter and some darker, and between them the cap shows through */
-      vec2 rq = vSkinUv; float rn = vSkinW.y * 1.7;
+      vec2 rq = vSkinUv; float rn = vSkinW.y * 1.7, cap = step(29.5, vSkinW.y);
+      /* (the hair waves across its way: gently on a ribbon and over the top, short and steep on the cap's sides and behind the ears,
+         where Vendramini's and Cardelli's Kutuzov is curled; the crests a little lighter, the troughs darker) */
+      /* (each lock a centimetre across waves on its own, its neighbour out of step and a little longer or shorter: one wave over the
+         whole side read as corrugated iron) */
+      float lk = clNoise(vec3(rq.x * 95., 3.7, g + rn)), lk2 = clNoise(vec3(rq.x * 160., 7.1, g + rn));
+      float sidew = cap * smoothstep(.06, .11, abs(rq.x)), wf = mix(380., 560., sidew) * (.8 + .4 * lk2), wa = mix(.0009, .0017, sidew) * (.6 + .8 * lk);
+      float wph = rq.y * wf + 9. * lk + 1.4 * sin(rq.x * 300. + g);
+      rq.x += wa * sin(wph);
       float n2 = clNoise(vec3(rq.x * 1000., rq.y * 26., g + rn)), n3 = clNoise(vec3(rq.x * 1900., rq.y * 32., g + rn + 2.));
       st = .34 * clNoise(vec3(rq.x * 330., rq.y * 17., g + rn + 1.)) + .33 * n2 + .33 * n3;
-      diffuseColor.rgb *= (.8 + .3 * n3) * (.9 + .2 * clNoise(vec3(rq.x * 600., rq.y * 8., g + rn + 4.)));
-      /* (no haze of half-seen hair under the strands: drawn by coverage, half a hair is a scatter of dots) */
-      base = 0.;
-      if (!gl_FrontFacing) discard;
+      diffuseColor.rgb *= (.8 + .3 * n3) * (.9 + .2 * clNoise(vec3(rq.x * 600., rq.y * 8., g + rn + 4.))) * (1. + mix(.05, .13, sidew) * cos(wph));
+      /* (no haze of half-seen hair under a ribbon's strands: drawn by coverage, half a hair is a scatter of dots; but the cap keeps
+         its haze where its hair is thick, and its far side, else through its strands at the temple the inside of the head showed black) */
+      base = cap * .45 * (1. - thin) * 2. * clNoise(vec3(rq.x * 2600., rq.y * 120., g + 5.));
+      if (!gl_FrontFacing && cap < .5) discard;
+      if (!gl_FrontFacing) diffuseColor.rgb *= .55;
     } else if (fh > .5) {
       vec2 q = vec2(vRest.x, 1.572 - vRest.y); float a = atan(q.x, q.y), d = length(q);
       /* (P-17: and a moustache the same: finer hairs over a soft shade of their colour) */

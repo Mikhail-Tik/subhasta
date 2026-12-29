@@ -131,7 +131,7 @@ export const LIKENESSES: readonly Likeness[] = [
     /* (P-20, second look: brushed up and back off the brow, not combed forward in a fringe, and fuller over the ears, in curls, as on both) */
     /* (P-20, step 5: Vendramini after Saint-Aubin, 1813, the lifetime face with shade: white hair in full curls swept back off a high brow and
        out at the temples over the ears, two rolls one over the other at the side as on Cardelli's profile; a reconstruction of their depth) */
-    hair: { colour: 0xdcd8d0, grey: 1, bald: 0.4, temple: 0.35, back: 0.9, sides: 1.0, volume: 0.25, curl: 0.8, curly: 0.6, rolls: 0, strands: 1, nape: 0.15, burn: 0.25, burnW: 0.12 },
+    hair: { colour: 0xdcd8d0, grey: 1, bald: 0.4, temple: 0.15, back: 0.55, sides: 0.8, volume: 0.1, curl: 0.4, curly: 0.2, rolls: 0, strands: 1, nape: 0.15, burn: 0.25, burnW: 0.12 },
     eyes: 0x4a4a42,
     /* P-14: the brows darker than the grey hair, as on the 1912 plate; a pale grey of their own read blue in the evening light of a room */
     browColour: 0x4f493f, skin: 0xd8ae92,

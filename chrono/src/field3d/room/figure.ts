@@ -3,7 +3,7 @@
    `tint` (three factors a vertex) for what lies in a fold, under an arm or behind a hem, so that the form reads in flat light too.
    The faces are anyone's: the seed shifts a nose, a jaw, a brow by a few millimetres. They are nobody's likeness. */
 import * as THREE from 'three';
-import { BROW, RIBBON } from './cloth';
+import { BROW, HAIR_CAP, RIBBON } from './cloth';
 
 type P3 = [number, number, number];
 const TAU = Math.PI * 2;
@@ -682,7 +682,10 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
      again over the crown; fuller over and behind the ears, where the hair is left thick round the head */
   const upAt = (c: number, s: number, y: number, low: number): number => back === 0 ? 0 : back * 0.0045 * bell(c, 0, 0.85) * smooth(0.25, -0.55, s)
     * smooth(low + 0.004, low + 0.022, y) * smooth(low + 0.07, low + 0.03, y);
-  const sideAt = (c: number, s: number, y: number): number => sides === 0 ? 0 : sides * 0.009 * smooth(0.55, 0.85, Math.abs(c)) * bell(s, 0.12, 0.42) * bell(y, 0.03, 0.032);
+  /* (P-20, second look: fuller at the temple and low on the back of the head, close to the skull over the ear: not a cap standing out
+     over the temple and hanging over the ear) */
+  const sideAt = (c: number, s: number, y: number): number => sides === 0 ? 0 : sides * 0.009 * (smooth(0.55, 0.85, Math.abs(c)) * bell(s, -0.3, 0.28) * bell(y, 0.05, 0.028)
+    + 0.8 * bell(s, 0.95, 0.4) * bell(y, 0.025, 0.035));
   const lumpAt = (a: number, y: number): number => curly === 0 ? 0 : curly * 0.0055 * Math.max(0, 0.4 + 0.6 * Math.sin(a * 7 + seed * 2 + 1.5 * Math.sin(y * 45 + a)) * Math.sin(y * 85 + a * 2 + seed)) ** 1.3;
   /* a known face gets a finer line of hair, so that its brow and temples read without steps */
   /* P-8: more columns round the head, and twice as many over the face as over the back (as the head's own skin has them), so that
@@ -700,6 +703,11 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
      crease in it) */
   const domeHead = crown ? 0 : Math.max(lockHead, Math.min(1, 2 * back));
   let whorl: P3 = [0, over[1] + 0.5 * RISE * thick - 0.0032, (over[2] + under[2]) / 2];
+  /* P-20: near by, combed hair (strands) lies in short waves: crests across its way back, every one and a half to two centimetres,
+     a millimetre high, not in a row (Vendramini's and Cardelli's Kutuzov); by (c, s, y), so that a ribbon laid on it follows it */
+  const waved = (o.strands ?? 0) > 0 && fine && strands;
+  const waveAt = (c: number, s: number, y: number): number => !waved ? 0 : (o.strands ?? 0) * 0.0011
+    * Math.sin(s * 0.09 * Math.sqrt(Math.max(0, 1 - ((y - 0.03) / 0.1) ** 2)) * 380 + 1.7 * Math.sin(y * 140 + c * 3 + seed) + seed * 2.3);
   const sheetAt = (u: number, v: number): P3 => {
     const t = hairTurn(u), [c, s] = round(t), low = line(c, s), hi = top(c, s), y = low < hi - 0.003 ? low + (hi - low) * rise(v) : hi - 0.003 * (1 - v);
     /* (P-16: a bearing where no hair grows meets the crown's whorl under the skin, not over it: drawn up to it from under the skin of a
@@ -725,7 +733,7 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
     /* (P-16: about and behind an ear that is shown the hair lies close to the skull, below a finger over the ear's top, so that the ear
        stands whole over it and the hair goes on behind it, as short hair lies there) */
     const flat = (o.ears ?? 0) < 0.5 ? 1 - 0.7 * aroundEar(c, s) * smooth(0.036, 0.014, y) : 1;
-    const p = headAt(y, c, s, face, (low < hi - 0.003 ? 0.0005 : -0.002) + lift * k * flat + (thick * k * (1 + 0.06 * strand(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) + 0.0045 * curl * k * curls(t * TAU, y) * smooth(low + 0.004, low + 0.03, y) + k * (rollAt(c, s, y) + upAt(c, s, y, low) + sideAt(c, s, y) + lumpAt(t * TAU, y) * smooth(low + 0.005, low + 0.02, y))) * (0.8 + 0.2 * Math.max(0, y / 0.1)) * parted * flat);
+    const p = headAt(y, c, s, face, (low < hi - 0.003 ? 0.0005 : -0.002) + lift * k * flat + (thick * k * (1 + 0.06 * strand(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) + 0.0045 * curl * k * curls(t * TAU, y) * smooth(low + 0.004, low + 0.03, y) + k * (rollAt(c, s, y) + upAt(c, s, y, low) + sideAt(c, s, y) + waveAt(c, s, y) * smooth(low + 0.006, low + 0.025, y) + lumpAt(t * TAU, y) * smooth(low + 0.005, low + 0.02, y))) * (0.8 + 0.2 * Math.max(0, y / 0.1)) * parted * flat);
     /* a lock combed forward stands a little off the brow */
     const fwd = fringe * bell(c, 0, 0.4) * smooth(0.1, -0.7, s) * smooth(0.075, 0.03, y) * 0.004 * k;
     /* S-9: over a whole crown the last ring draws together into a point, else a coin of bare skin is seen from above */
@@ -853,49 +861,59 @@ export function hairOf(cut: HairCut, face: Face, seed: number, o: HairStyle = {}
       const k0 = Math.min(kA, kA + (low + 0.12 * span - kA) * lockUp), k1 = Math.min(kB, kB + (low + 0.5 * span - kB) * lockUp);
       const k = smooth(k0 - 0.002, k1, y) ** 1.3 * (crown ? smooth(hi + 0.004, hi - 0.018, y) : 1);
       const flat = (o.ears ?? 0) < 0.5 ? 1 - 0.7 * aroundEar(c, s) * smooth(0.036, 0.014, y) : 1;
-      return 0.0005 + lift * k * flat + (thick * k * (1 + 0.06 * strand(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) + k * (rollAt(c, s, y) + upAt(c, s, y, low) + sideAt(c, s, y)))
+      return 0.0005 + lift * k * flat + (thick * k * (1 + 0.06 * strand(t * TAU, y) * smooth(low + 0.004, low + 0.03, y)) + k * (rollAt(c, s, y) + upAt(c, s, y, low) + sideAt(c, s, y) + waveAt(c, s, y) * smooth(low + 0.006, low + 0.025, y)))
         * (0.8 + 0.2 * Math.max(0, y / 0.1)) * flat;
     };
-    /* a ribbon from (a0, y0) to (a1, y1) (a about the head from the front, y up it), 2·w0 wide; dense: how thick its hair is in its
-       middle (0 … 1, none) */
-    const ribbon = (k: number, a0: number, a1: number, y0: number, y1: number, side: number, w0: number, dense: number): void => {
-      const r1 = own(seed * 1.9 + k * 3.7), r2 = own(seed * 5.3 + k * 1.3), ph = r1 * TAU, sway = (0.0016 + 0.0012 * r2) / 0.085, amp = 0.0007 + 0.0006 * r2;
-      const mid = (v: number): [number, number] => [a0 + (a1 - a0) * v + sway * Math.sin(ph + v * 5.2), y0 + (y1 - y0) * v];
+    /* a ribbon along a path mid(v) = [a about the head from the front, y up it] of length len (m), 2·w0 wide; dense: how thick its hair
+       is in its middle (0 … 1, none) */
+    const ribbon = (k: number, mid: (v: number) => [number, number], len: number, side: number, w0: number, dense: number): void => {
+      const r1 = own(seed * 1.9 + k * 3.7), r2 = own(seed * 5.3 + k * 1.3), ph = r1 * TAU, amp = 0.0006 + 0.0005 * r2;
       const g = surface(4, 18, (u, v) => {
         const [a, y] = mid(v), [a2, y2] = mid(Math.min(1, v + 0.02)), [a3, y3] = mid(Math.max(0, v - 0.02)), da = (a2 - a3) * 0.085, dy = y2 - y3, l = Math.hypot(da, dy) || 1;
         const across = (2 * u - 1) * w0 * (0.75 + 0.25 * Math.sin(Math.PI * Math.min(1, 0.15 + v))), aa = a - (dy / l) * across / 0.085, yy = y + (da / l) * across;
         const c = side * Math.sin(aa), sn = -Math.cos(aa);
-        /* (laid a millimetre over the cap, a little higher in its middle, in soft short waves along it) */
-        const up = 0.0009 + 0.0005 * (1 - (2 * u - 1) ** 2) + amp * (0.5 + 0.5 * Math.sin(ph * 1.7 + v * TAU * 1.4)) * Math.sin(Math.PI * v);
+        /* (laid a millimetre over the cap, a little higher in its middle, in short waves along it) */
+        const up = 0.0009 + 0.0005 * (1 - (2 * u - 1) ** 2) + amp * (0.5 + 0.5 * Math.sin(ph * 1.7 + v * TAU * 2.2)) * Math.sin(Math.PI * v);
         return headAt(yy, c, sn, face, capOff(c, sn, yy) + up);
       }, (u) => (0.9 + 0.08 * Math.sin(u * 7 + ph)) * (0.94 + 0.08 * r2), { open: true, least: 18, around: 4,
-        thin: (u, v) => RIBBON + Math.min(0.999, Math.max(dense + (1 - dense) * Math.abs(2 * u - 1) ** 1.6, 1 - smooth(0, 0.18, v), smooth(0.78, 1, v))) });
+        thin: (u, v) => RIBBON + Math.min(0.999, Math.max(dense + (1 - dense) * Math.abs(2 * u - 1) ** 1.6, 1 - smooth(0, 0.18, v), smooth(0.7 + 0.15 * r1, 1, v))) });
       /* its own place across and along it, in metres, for its strands to run along it (cloth.ts); no skin painted on it (skinW.x 0) */
-      const n = g.getAttribute('position').count, cols = 5, rows = n / cols, len = Math.hypot((a1 - a0) * 0.085, y1 - y0), uv = new Float32Array(2 * n), w = new Float32Array(2 * n);
+      const n = g.getAttribute('position').count, cols = 5, rows = n / cols, uv = new Float32Array(2 * n), w = new Float32Array(2 * n);
       for (let i = 0; i < n; i++) { uv[2 * i] = ((i % cols) / (cols - 1) * 2 - 1) * w0; uv[2 * i + 1] = Math.floor(i / cols) / (rows - 1) * len; w[2 * i + 1] = k % 23; }
       g.setAttribute('skinUv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('skinW', new THREE.BufferAttribute(w, 2)); g.userData.skinUv = true;
       out.push(g);
     };
+    /* a lock from (a0, y0) to (a1, y1), swaying a little across its way (its short waves are in its strands, cloth.ts) */
+    const lock = (k: number, a0: number, a1: number, y0: number, y1: number, side: number, w0: number, dense: number): void => {
+      const ph = own(seed * 7.7 + k * 2.9) * TAU, len = Math.hypot((a1 - a0) * 0.085, y1 - y0), sway = (0.0012 + 0.0008 * own(seed + k * 4.1)) / 0.085;
+      ribbon(k, (v) => [a0 + (a1 - a0) * v + sway * Math.sin(ph + v * 4.4), y0 + (y1 - y0) * v], len, side, w0, dense);
+    };
     const D = Math.PI / 180;
     let k = 0;
     for (const side of [-1, 1]) {
-      /* over the top: from just behind the brow's thin line back over the crown, close together, a little out to the side as they go */
-      for (let j = 0; j < 7; j++) {
-        const q = own(seed + side * 2.1 + j), a = (3 + j * 7.5 + 3 * q) * D, c = side * Math.sin(a), sn = -Math.cos(a), lo = line(c, sn), hi = top(c, sn);
-        if (lo > hi - 0.02) continue;
-        ribbon(k++, a, a + (4 + 3 * j + 4 * q) * D, lo + 0.006 + 0.004 * q, Math.min(hi - 0.004, 0.104), side, (0.0062 + 0.0018 * q) * ribK, 0.46 + 0.1 * q);
-      }
-      /* the temples: back from the line and a little up, fuller, in two rows, ending above the ear */
-      for (let row = 0; row < 2; row++) for (let j = 0; j < 4; j++) {
-        const q = own(seed * 2 + side * 3.1 + row * 5 + j), a = (52 + j * 8 + row * 4 + 4 * q) * D, c = side * Math.sin(a), sn = -Math.cos(a), lo = line(c, sn), hi = top(c, sn);
-        const y0 = lo + 0.007 + row * 0.014 + 0.004 * q; if (y0 > hi - 0.012) continue;
-        ribbon(k++, a, Math.min(a + (26 + 14 * q) * D, 104 * D), y0, Math.max(0.04, y0 + 0.004 - 0.006 * q), side, (0.0068 + 0.0018 * q) * ribK, 0.44 + 0.1 * q);
-      }
-      /* behind the ear and the back of the head: down and a little back to the nape, full */
-      for (let j = 0; j < 6; j++) {
-        const q = own(seed * 3 + side + j), a = (102 + j * 13 + 4 * q) * D, c = side * Math.sin(a), sn = -Math.cos(a), lo = line(c, sn), hi = top(c, sn);
+      /* over the top: short hair back from the brow's thin line, in two rows that end apart, a little out to the side as they go */
+      for (let row = 0; row < 2; row++) for (let j = 0; j < 7; j++) {
+        const q = own(seed + side * 2.1 + j + row * 9), a = (3 + j * 7.5 + 3 * q + row * 3) * D, c = side * Math.sin(a), sn = -Math.cos(a), lo = line(c, sn), hi = Math.min(top(c, sn), 0.097);
         if (lo > hi - 0.03) continue;
-        ribbon(k++, a, a + (6 + 4 * q) * D, Math.min(hi - 0.006, 0.098), lo + 0.008, side, (0.0075 + 0.002 * q) * ribK, 0.42 + 0.1 * q);
+        const y0 = row === 0 ? lo + 0.005 + 0.004 * q : lo + 0.022 + 0.008 * q, y1 = row === 0 ? Math.min(hi, y0 + 0.028 + 0.01 * q) : hi - 0.004 * q;
+        if (y1 < y0 + 0.012) continue;
+        lock(k++, a, a + (3 + 2 * j + 3 * q) * D, y0, y1, side, (0.0058 + 0.0016 * q) * ribK, 0.44 + 0.1 * q);
+      }
+      /* (none at the temples: there the cap is fuller, its strands back; laid over it, ribbons stood out in a dark smear over the ear) */
+    }
+    /* the cap's own strands run the way the ribbons are combed, back from the brow (cloth.ts RIBBON, by a place on lines of the same
+       angle about the head's line front to back: HAIR_CAP tells the shader so, which waves them shorter and steeper on the sides and behind
+       the ears); else on the side its strands, down, crossed the ribbons' */
+    {
+      const cap = out[0]!, pos = cap.getAttribute('position') as THREE.BufferAttribute, thin = cap.getAttribute('thin') as THREE.BufferAttribute | undefined, n = pos.count;
+      if (thin) {
+        const uv = new Float32Array(2 * n), w = new Float32Array(2 * n);
+        for (let i = 0; i < n; i++) {
+          const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), f = Math.atan2(x, y - 0.03);
+          uv[2 * i] = 0.085 * f; uv[2 * i + 1] = z; w[2 * i + 1] = HAIR_CAP;
+          thin.setX(i, RIBBON + Math.min(0.999, thin.getX(i)));
+        }
+        cap.setAttribute('skinUv', new THREE.BufferAttribute(uv, 2)); cap.setAttribute('skinW', new THREE.BufferAttribute(w, 2)); cap.userData.skinUv = true;
       }
     }
   }
