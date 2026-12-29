@@ -20,7 +20,7 @@ export interface Arrival {
   from?: { x: number; y: number; z: number; yaw: number; pitch: number }; seconds?: number;
   /** sat down from the hall of another year (field3d/room/seat.ts): unseen until `when`; `since` is that year */
   when?: Promise<void>; since?: number;
-  /** the viewer stands up from the table; without it the page goes to the hall of 1752 */
+  /** the viewer stands up from the table; without it the page goes to the hall of 1752, and one who came down the ladder (`from`) goes up by its rail */
   up?: () => void;
 }
 /** the way in from the room of 1752 */
@@ -58,7 +58,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
   }
   air(scene, f.time, f.flicker, coals, coals.clone().add(new T.Vector3(0, .05, 0)));
 
-  const walk = new Walk(), words = card(host, signal, { up: stand, home: () => { bench.home(); canvas.focus({ preventScroll: true }); }, since: arrival.since, keys }, () => { const n = bench.trial.notes, x = solved(n); return x.length ? x : parts(n); }), noise = sound(), bench: Bench = new Bench(files, f, scene, glass, walk, words, sheet, noise);
+  const walk = new Walk(), words = card(host, signal, { up: arrival.from && !arrival.up ? undefined : stand, home: () => { bench.home(); canvas.focus({ preventScroll: true }); }, since: arrival.since, keys }, () => { const n = bench.trial.notes, x = solved(n); return x.length ? x : parts(n); }), noise = sound(), bench: Bench = new Bench(files, f, scene, glass, walk, words, sheet, noise);
   host.prepend(canvas);
   let ratio = Math.min(devicePixelRatio, 2);
   const resize = (): void => {

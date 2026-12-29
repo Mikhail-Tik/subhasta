@@ -91,3 +91,12 @@
 /* on a ladder the rail says where and when one is: the scene's own card on its haze and its own head (the room's date, 1752 under a
    ladder of 1756) step back on the ladder only; the scene opened by its own door keeps both */
 :root.cg-spusk-on .rm-haze-card,:root.cg-spusk-on .rm-head{opacity:0!important;pointer-events:none!important;transition:opacity .4s}
+/* in the laboratory the scales stand where the rail's panel would: its stops fold to their dots at the very edge, and the names open under
+   the pointer or the keyboard's focus (LAB-6) */
+:root:has(.cg-lab-host) .cg-ds-float .cg-ds{left:1.2rem;top:50%}
+:root:has(.cg-lab-host) .cg-ds-float.cg-ds-in-scene .cg-ds-rail{gap:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .3s}
+:root:has(.cg-lab-host) .cg-ds-float .cg-ds-stop{padding:.8rem 0;gap:0;white-space:nowrap}
+:root:has(.cg-lab-host) .cg-ds-float .cg-ds-stop > :not(.cg-ds-dot){max-width:0;overflow:hidden;opacity:0;transition:opacity .3s}
+:root:has(.cg-lab-host) .cg-ds-float .cg-ds-rail:is(:hover,:has(:focus-visible)){background:rgba(7,9,13,.72)}
+:root:has(.cg-lab-host) .cg-ds-float .cg-ds-rail:is(:hover,:has(:focus-visible)) .cg-ds-stop{gap:.9rem}
+:root:has(.cg-lab-host) .cg-ds-float .cg-ds-rail:is(:hover,:has(:focus-visible)) .cg-ds-stop > :not(.cg-ds-dot){max-width:24rem;opacity:1}

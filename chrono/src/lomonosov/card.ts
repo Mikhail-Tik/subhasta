@@ -55,7 +55,7 @@ export function solved(notes: readonly Entry[]): string[] {
   ];
 }
 
-export interface CardActs { up(): void; home(): void; since?: number; keys: Pick<Window, 'addEventListener'> }
+export interface CardActs { up?: () => void; home(): void; since?: number; keys: Pick<Window, 'addEventListener'> }
 export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums: () => string[] = () => []) {
   document.title = 'Лаборатория Ломоносова · 1756';
   const style = document.createElement('style');
@@ -93,7 +93,7 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
   const line = add('div', 'lm-line'), keys = add('div', 'lm-keys'), about = add('button', 'lm-i', 'Что здесь известно'), out = add('button', 'lm-out', 'Встать из-за стола'), back = add('button', 'lm-back', 'к столу'), ring = add('div', 'lm-ring'), open = add('div', 'lm-open');
   line.setAttribute('aria-live', 'polite');
   about.type = out.type = back.type = 'button';
-  out.addEventListener('click', act.up);
+  if (act.up) out.addEventListener('click', act.up); else out.remove();
   back.addEventListener('click', act.home);
   /* where one is, and who: said once on sitting down */
   open.innerHTML = `<b>1756</b><span>${act.since && act.since !== 1756 ? 'Та же лаборатория, четыре года спустя.' : 'Петербург, химическая лаборатория.'}<br>Вы Михаил Ломоносов.</span>`;
