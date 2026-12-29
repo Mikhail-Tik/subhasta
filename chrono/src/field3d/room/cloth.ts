@@ -10,6 +10,9 @@ export type Stuff = (typeof STUFF)[keyof typeof STUFF];
 /** how a cloth lies: gathered at an elbow, at a knee, drawn in at the waist, hanging from it, falling from the shoulders, wound aslant */
 /** L-62: a point of the hair says in the fold's place how thin the hair grows there (0 … 1, none), and a point of a brow the same over BROW */
 export const BROW = 2;
+/** P-20: a ribbon of combed hair laid over the cap (figure.ts): RIBBON + how thin its hair grows there; its strands run along it, by its
+ *  own place across and along it, which it carries in the painted skin's sheet (skinUv, with skinW.x 0: no skin is painted on it) */
+export const RIBBON = 4;
 /** a point of a face says there where its eyes are (mm over the soles at rest), how old it is and how blue the shaven jaw (0 … 1 both; the whole of it for a beard) */
 export const faceCode = (eyes: number, old: number, shave: number): number => {
   const nine = (v: number): number => Math.round(9 * Math.min(1, Math.max(0, v)));
@@ -117,6 +120,8 @@ float clHeight(vec3 p, float stuff, float lies, float fig, float fine) {
       h *= fine;
     }
   }
+  /* P-20: a ribbon of combed hair (RIBBON) is drawn by its strands' colour and cut, not raised */
+  else if (stuff < 1.5 && lies > 3.5) h = 0.;
   else if (stuff < 1.5) {
     /* H-10: hair falls from a whorl on the crown: locks a finger wide, in them strands of a few millimetres and, near by, single hairs */
     float a = atan(p.z - .02, p.x) + 1.6 * smoothstep(1.655, 1.715, p.y) + .12 * sin(p.y * 42. + g); vec2 r = vec2(cos(a), sin(a));
@@ -145,7 +150,8 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
   /* P-16: a moustache or a beard, on the face in front below the eyes (not the hair at a woman's throat): its hairs fan out from under the nose */
   float fh = s > .5 && s < 1.5 && vCloth.y < 1.5 ? step(vRest.z, -.065) * step(vRest.y, 1.565) * step(abs(vRest.x), .06) : 0.;
   if (clNear > 0. && s > .5 && s < 1.5 && (vCloth.y > .004 || fh > .5)) {
-    float brow = step(1.5, vCloth.y), thin = clamp(vCloth.y - 2. * brow, 0., 1.), g = vCloth.z * 2.4, st, base, hairA = 1.;
+    float rib = step(3.5, vCloth.y), brow = step(1.5, vCloth.y) * (1. - rib);
+    float thin = clamp(vCloth.y - 2. * brow - 4. * rib, 0., 1.), g = vCloth.z * 2.4, st, base, hairA = 1.;
     /* P-16: a brow and a moustache are of hairs all through, not a strip with a ragged edge: hairs apart in the thick of it too, each a
        little darker or lighter than the next, and the skin under them shaded by those too fine to be seen one by one (in fine hairs too:
        of one tone, that shade stood out as a strip with an edge) */
@@ -160,6 +166,16 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
       st = .55 * clNoise(vec3(acr * 5200., alo * 300., g)) + .45 * clNoise(vec3(acr * 2600., alo * 150., g + 7.));
       diffuseColor.rgb *= .88 + .24 * clNoise(vec3(acr * 5200., 5., g + 3.));
       base = max(.46 * (1. - smoothstep(.12, .95, thin)) * 2. * clNoise(vec3(acr * 6400., alo * 360., g + 11.)), .46 * (1. - smoothstep(.3, .95, thin))); thin = max(thin, .34 + .1 * smoothstep(.04, .058, x) + .08 * (1. - smoothstep(.01, .02, x))); hairA = .84;
+    } else if (rib > .5) {
+      /* P-20: a ribbon of combed hair: its strands run along it (vSkinUv: across it and along it, in metres; vSkinW.y: which ribbon),
+         some lighter and some darker, and between them the cap shows through */
+      vec2 rq = vSkinUv; float rn = vSkinW.y * 1.7;
+      float n2 = clNoise(vec3(rq.x * 1000., rq.y * 26., g + rn)), n3 = clNoise(vec3(rq.x * 1900., rq.y * 32., g + rn + 2.));
+      st = .34 * clNoise(vec3(rq.x * 330., rq.y * 17., g + rn + 1.)) + .33 * n2 + .33 * n3;
+      diffuseColor.rgb *= (.8 + .3 * n3) * (.9 + .2 * clNoise(vec3(rq.x * 600., rq.y * 8., g + rn + 4.)));
+      /* (no haze of half-seen hair under the strands: drawn by coverage, half a hair is a scatter of dots) */
+      base = 0.;
+      if (!gl_FrontFacing) discard;
     } else if (fh > .5) {
       vec2 q = vec2(vRest.x, 1.572 - vRest.y); float a = atan(q.x, q.y), d = length(q);
       /* (P-17: and a moustache the same: finer hairs over a soft shade of their colour) */
@@ -178,7 +194,7 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
       if (!gl_FrontFacing && vRest.y > 1.56) discard;
     }
     st = clamp((st - .5) * 1.7 + .5, 0., 1.);
-    float w = mix(.1, .55, smoothstep(.0006, .0035, px)), t = mix(-w, 1. + w, thin);
+    float w = mix(.1, .55, smoothstep(.0006, .0035, px)) * (rib > .5 ? .35 : 1.), t = mix(-w, 1. + w, thin);
     diffuseColor.a *= mix(1., max(hairA * smoothstep(t - w, t + w, st), base), clNear);
     if (diffuseColor.a < .06) discard;
   }
