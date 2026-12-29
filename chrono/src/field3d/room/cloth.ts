@@ -137,7 +137,9 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
   float s = floor(vCloth.x + .5), px = length(fwidth(vRest));
   /* P-16: skin is never seen from inside: where a neck's skin folds under the jaw and down to the collar its inside, lit as though it faced
      out, came through at the fold's edges in bright dotted straight seams down the throat */
-  if (s < .5 && !gl_FrontFacing && vRest.y < 1.53 && vRest.y > 1.4) discard;
+  /* (P-17: not let through, but drawn as skin in shade: let through, every hair's breadth where a fold's or a crossing's inside showed was a
+     hole to what lies behind, black dots down the side of the throat, on our own necks as on the detailed (Torzhok, Kyiv)) */
+  bool skinInside = s < .5 && !gl_FrontFacing && vRest.y < 1.53 && vRest.y > 1.4;
   clNear = 1. - smoothstep(${(NEAR * 0.6).toFixed(1)}, ${(NEAR * 0.97).toFixed(2)}, length(vViewPosition));
   /* L-62: hair ends in strands: where it grows thin a strand is there or not, and between two the skin is seen; a brow's hairs lie aslant */
   /* P-16: a moustache or a beard, on the face in front below the eyes (not the hair at a woman's throat): its hairs fan out from under the nose */
@@ -206,6 +208,7 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
     float mottle = s > 1.5 && s < 3.5 ? clNoise(vRest * 34. + vCloth.z) - .5 : 0.;
     diffuseColor.rgb *= 1. + clNear * (.32 * hollow * (1. - smoothstep(.006, .02, px)) + .1 * mottle);
   }
+  if (skinInside) diffuseColor.rgb *= .6;
 }` : '';
 
 /** after `<normal_fragment_maps>`: the slope of that height, in metres on both sides, so that a fold is as deep near by as farther off */
