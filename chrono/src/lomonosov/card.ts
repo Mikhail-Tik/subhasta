@@ -108,7 +108,7 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
     .lm-eq { position:relative; text-align:center; color:#bfe0ff; font-size:clamp(28px,3vw,76px); letter-spacing:.02em; font-variant-numeric:lining-nums }
     .lm-eq::before { content:''; position:absolute; z-index:-1; inset:-.5em -2em; background:radial-gradient(closest-side,#0b0806d0,#0b080690 60%,#0b080600) }
     .lm .lm-eq button { padding:.1em .12em; min-height:44px; border-radius:.2em } .lm .lm-eq button:hover:not(:disabled) { background:#bfe0ff26 } .lm .lm-eq button:disabled { cursor:default }
-    .lm-eq b { color:#ffd98f; font-weight:700; margin-right:.08em } .lm-done b { color:inherit } .lm-count { font-size:.5em; min-height:1.3em; color:#fff6e2 }
+    .lm-eq b { color:#ffd98f; font-weight:700; margin-right:.08em } .lm-done b { color:inherit } .lm-put b { display:inline-block; color:#ffd98f; animation:lm-put .9s cubic-bezier(.2,.9,.3,1) } @keyframes lm-put { 0% { transform:translateY(-.5em) scale(1.7); opacity:0 } 45% { transform:none; opacity:1 } } .lm-count { font-size:.5em; min-height:1.3em; color:#fff6e2 }
     @media (prefers-reduced-motion: reduce) { .lm-ring::before { animation:none } }`;
   const box = document.createElement('div');
   box.className = 'lm';

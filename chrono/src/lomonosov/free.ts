@@ -156,18 +156,18 @@ export class Free {
   private aimGlass(b: T.Matrix4, out: Aim): void { this.arm.aimRound('glass', V(0, .062, 0).applyMatrix4(b), V(0, 1, 0).transformDirection(b), this.lefty ? this.comes : this.comesR, out); }
   private aimPinch(tip: T.Vector3, out: Aim): void { const y = this.dir(.30, .80, .50).normalize(), x = this.dir(.62, -.62, .48); x.addScaledVector(y, -x.dot(y)).normalize(); this.m.makeBasis(x, y, new T.Vector3().crossVectors(x, y)).setPosition(tip); this.R.aimFor('pinch', this.m, out); }
   /** the hand that holds the quill with its nib there; in the air it stands a little steeper */
-  private aimNib(tip: T.Vector3, out: Aim): void { const y = this.dir(.80, .57, .20).normalize(), x = this.dir(.10, -.55, .83); x.addScaledVector(y, -x.dot(y)).normalize(); this.m.makeBasis(x, y, new T.Vector3().crossVectors(x, y)).setPosition(tip.clone().addScaledVector(y, NIB)); this.R.aimFor('pinch', this.m, out); }
+  private aimNib(tip: T.Vector3, out: Aim): void { const y = this.dir(.80, .57, .20).normalize(), x = this.dir(.10, -.55, .83); x.addScaledVector(y, -x.dot(y)).normalize().applyAxisAngle(y, 1); this.m.makeBasis(x, y, new T.Vector3().crossVectors(x, y)).setPosition(tip.clone().addScaledVector(y, NIB)); this.R.aimFor('pinch', this.m, out); }
   private aimLying(out: Aim): void { const y = QUILL.back.clone().normalize().lerp(this.dir(.5, .6, .5).normalize(), .45).normalize(), x = this.dir(.45, -.62, .5); x.addScaledVector(y, -x.dot(y)).normalize(); this.m.makeBasis(x, y, new T.Vector3().crossVectors(x, y)).setPosition(QUILL.tip.clone().addScaledVector(QUILL.back, NIB)); this.R.aimFor('pinch', this.m, out); }
   /** takes the quill if it is not in the hand, dips it, writes, and then `then` */
   private write(lines: readonly Stroke[], ink: string, then: () => void): void {
     this.sheet.add(lines, ink); this.stare = 0; /* the head draws back from the arm that goes to the ink */ this.walk.lean(-.42); const dip = (): void => { const at = INK.clone().add(V(0, .021, 0)); this.go((o) => this.aimNib(at, o), .8, .05, () => { this.wr.hold(.22); const first = this.spot(lines[0]!.at[0]![0], lines[0]!.at[0]![1], .003); this.go((o) => this.aimNib(first, o), .7, .035, () => { this.busy = true; this.sheet.begin(); this.penning = then; this.nib.copy(first); }); }, () => this.noise.clink(.05, 2100)); };
     if (this.right === 'pen') { /* the head first, then the arm */ this.wr.hold(.34); dip(); return; }
-    this.free(() => { this.use(false, 'pinch'); this.go((o) => this.aimLying(o), .85, .04, () => { this.right = 'pen'; this.nib.copy(QUILL.tip); dip(); }); });
+    this.free(() => { this.use(false, 'pinch'); this.go((o) => this.aimLying(o), .85, .04, () => { this.right = 'pen'; this.R.pose('quill'); this.nib.copy(QUILL.tip); dip(); }); });
   }
   private writing(dt: number): void {
     const then = this.penning; if (!then) return; /* the quill waits for the hand: from the end of a line to the next one it goes no faster than the arm */
     const grip = V().setFromMatrixPosition(this.R.held('pinch', this.m)), late = grip.distanceTo(this.nib.clone().addScaledVector(this.dir(.80, .57, .20).normalize(), NIB)), n = this.sheet.go(dt * (this.pressed ? 2600 : 1250) * Math.max(.04, Math.min(1, 1.5 - late / .013)));
-    if (n) { this.lifted += ((n.down ? 0 : 1) - this.lifted) * (1 - Math.exp(-dt * 40)); this.nib.copy(this.spot(n.x, n.y, .0022 * this.lifted)); if (n.down && Math.random() < dt * 11) this.noise.scratch(); if ((this.inked += dt) > .045) { this.inked = 0; this.leaf.needsUpdate = true; } this.wr.follow((o) => this.aimNib(this.nib, o)); this.eyeY += (Math.max(260, n.y) - this.eyeY) * (1 - Math.exp(-dt * 1.8)); this.walk.heed(this.spot(510, this.eyeY), .97, .175); this.stare = 4.5; return; }
+    if (n) { this.lifted += ((n.down ? 0 : n.far ? 4 : 1) - this.lifted) * (1 - Math.exp(-dt * 40)); this.nib.copy(this.spot(n.x, n.y, .0022 * this.lifted)); if (n.down && Math.random() < dt * 11) this.noise.scratch(); if ((this.inked += dt) > .045) { this.inked = 0; this.leaf.needsUpdate = true; } this.wr.follow((o) => this.aimNib(this.nib, o)); this.eyeY += (Math.max(260, n.y) - this.eyeY) * (1 - Math.exp(-dt * 1.8)); this.walk.heed(this.spot(510, this.eyeY), .97, .175); this.stare = 4.5; return; }
     this.leaf.needsUpdate = true; this.penning = null; this.busy = false; const up = this.nib.clone().add(V(-.02, .035, .05)); this.nib.copy(up); then();
   }
   private restAim(side: 1 | -1, out: Aim): void {
@@ -175,9 +175,9 @@ export class Free {
     const x = up.multiplyScalar(-side), z = new T.Vector3().crossVectors(x, y);
     this.q.setFromRotationMatrix(this.m.makeBasis(x, y, z)); out.turn.copy(new T.Quaternion().setFromAxisAngle(Y, w.yaw)).multiply(this.q);
     /* while he writes and reads, the left hand holds the leaf by its very edge */ const holds = side < 0 && ['write', 'known', 'ion'].includes(this.stage);
-    if (by) out.at.copy(V(side * (holds ? .408 : .350), 0, holds ? -.252 : -.278)).applyAxisAngle(Y, HEARTH.yaw + (w.yaw - HEARTH.yaw) * .4).add(V(w.body.x, TOP + .043, w.body.y));
+    if (by) out.at.copy(V(side * (holds ? .408 : .350), 0, holds ? -.252 : -.278)).applyAxisAngle(Y, HEARTH.yaw + (w.yaw - HEARTH.yaw) * .4).add(V(w.body.x, TOP + .0565, w.body.y));
     else out.at.copy(V(side * .27, 0, -.12)).applyAxisAngle(Y, w.yaw).add(V(w.body.x, w.eye.y - .74, w.body.y));
-    out.at.y += .010 * Math.sin(this.time * 1.35 + side);
+    out.at.y += (by ? .0012 : .010) * Math.sin(this.time * 1.35 + side);
   }
   private go(aim: (o: Aim) => void, secs: number, rise: number, done: () => void, touch: ((speed: number) => void) | null = null, down = 0): void { this.busy = true; this.way.go(aim, secs, rise, () => { this.busy = false; done(); }, touch, down); }
   private rest(): void { const s = this.lefty ? -1 : 1; this.arm.pose('rest'); this.way.heavy = 0; this.way.hold(.17); this.way.go((o) => this.restAim(s, o), 1.05, .045); }
@@ -408,13 +408,13 @@ export class Free {
   }
   /** the line is whole: what is left of it for ions, and the exam's own problem out of this very glass */
   private known(): void {
-    const g = this.glass, p = g.pair!, w = this.words, t = problem(g); this.stage = 'known'; const again = ['Вылить и попробовать другое', () => this.spill()] as const;
+    const g = this.glass, p = g.pair!, w = this.words, t = problem(g); this.stage = 'known'; /* the leaf goes up in the picture, the words come under it */ this.walk.heed(this.spot(510, 1420), .97, .175); this.stare = 14; const again = ['Вылить и попробовать другое', () => this.spill()] as const;
     const more = (): void => w.choose([['Ионами', () => { const e = document.createElement('div'); e.className = 'lm-eq lm-done'; e.textContent = p.equation!.ion; w.lay(e); w.say('Остались те, кто и правда встретился.'); more(); }], ...(t ? [['Задача по вашему стакану', () => { w.lay(null); w.say(t.ask); w.choose([['Что кончилось первым?', () => { w.say(`Первым кончился ${t.ends === 'vitriol' ? 'сульфат меди: раствор обесцветился' : 'гидроксид калия: раствор остался голубым'}.`); w.choose([['Решение', () => { w.say(t.told); w.choose([again]); }], again]); }], again]); }] as const] : []), again]);
     w.say('Ломоносов таких формул не знал. Он писал словами и старыми значками.'); more();
   }
   tags(on: (p: T.Vector3) => [number, number]): void {
     const g = this.glass, at = this.at(), near = this.walk.atTable();
-    this.words.left(near && g.put > 0 && !['write', 'known', 'ion'].includes(this.stage) && this.stood === 'stone' && this.right !== 'glass' && this.tip === 0 ? on(at.clone().add(V(-.02, -.012, .0))) : null, '', g.order.map((k) => k === 'iron' ? 'гвоздь' : `${OF[k].says} ${grams(g.in[k]!)}`).join(' + '));
+    this.words.left(near && g.put > 0 && !['write', 'known', 'ion'].includes(this.stage) && this.stood === 'stone' && this.right !== 'glass' && this.tip === 0 ? on(at.clone().add(V(-.02, -.012, .0))) : null, '', g.order.map((k) => k === 'iron' ? 'гвоздь' : `раствор ${OF[k].says}, ${grams(g.in[k]!)}`).join(' + '));
     const still = this.stood === 'pan' && this.weighed > 3.2; this.words.right(near && still ? on(this.pivot.clone().add(V(0, .05, 0))) : null, 'в стакане', grams(g.mass)); this.words.pot(null);
   }
   sums(): string[] {

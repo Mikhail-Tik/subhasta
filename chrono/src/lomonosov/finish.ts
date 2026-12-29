@@ -344,6 +344,10 @@ ${EMBER}
 #ifdef CLOTH
 varying float vFold;
 #endif
+#ifdef SKIN
+uniform vec4 spot[5], fold[15];
+uniform vec3 way[5], face[5];
+#endif
 varying vec3 vP, vL;
 centroid varying vec3 vN;
 varying float vG;
@@ -369,6 +373,35 @@ void main() {
   n = sloped(n, vP, fine * .00028);
   base *= max(.25, 1. + fine);
   float r = clamp(ra.r - fine * .3, .05, 1.);
+  #ifdef SKIN
+  { /* nails, and the skin folded over the joints: he is a man of forty who works with his hands */
+    float h = 0., plate = 0., red = 0.;
+    for (int f = 0; f < 5; f++) {
+      vec3 d = vL - spot[f].xyz; if (dot(d, d) < .0009) {
+        vec3 x = cross(way[f], face[f]); float w = spot[f].w; vec2 q = vec2(dot(d, x) / w, dot(d, way[f]) / (w * 1.28)); float up = dot(d, face[f]);
+        /* square at the free edge, round at the root */
+        float e = q.y > 0. ? pow(pow(abs(q.x), 3.) + pow(abs(q.y), 4.), .28) : length(q), on = (1. - smoothstep(.93, 1.02, e)) * step(-.0042, up);
+        float moon = (1. - smoothstep(.36, .44, length(q - vec2(0., -.98)))) * on, edge = smoothstep(.80, .90, q.y) * on;
+        plate = max(plate, on);
+        h += on * .00016 - .00030 * exp(-pow((e - 1.03) / .055, 2.)) * step(-.0042, up) + on * .000018 * sin(q.x * 40.);
+        base = mix(base, base * vec3(1.05, .93, .90) + vec3(.030, .010, .006), on * .8); base = mix(base, base * 1.10 + .03, moon * .7); base = mix(base, vec3(.62, .55, .44), edge * .75);
+        base *= 1. - .42 * exp(-pow((e - 1.02) / .05, 2.)) * step(-.0042, up);
+      }
+      for (int k = 0; k < 3; k++) {
+        vec4 j = fold[f * 3 + k]; vec3 c = vL - j.xyz; if (j.w > 0. && dot(c, c) < .0005) {
+          float y = dot(c, way[f]), up = smoothstep(.0005, .0060, dot(c, face[f])), under = smoothstep(.0005, .0050, -dot(c, face[f])), x = dot(c, cross(way[f], face[f]));
+          y += .0016 * (n3(vL * 420.) - .5) + x * x * 14.; float far = exp(-y * y / .0000300);
+          float line = pow(.5 + .5 * cos(y * 2700.), 4.) * far; h -= (line * .00030 * up + pow(.5 + .5 * cos(y * 2100.), 9.) * far * .00026 * under) * j.w;
+          red += far * up * j.w; base *= 1. - .22 * line * up * j.w;
+        }
+      }
+    }
+    base = mix(base, base * vec3(1.03, .84, .78), min(1., red) * .55);
+    /* pores and the fine net of the back of the hand */
+    if (plate < .5) h += (n3(vL * 1500.) - .5) * .00005 * smoothstep(.0009, .0002, length(px) + length(py));
+    n = sloped(n, vP, h); r = mix(r, .24, plate);
+  }
+  #endif
   vec3 s = shade(vP + g * .002, g);
   /* skin lets light in: it turns the corner, reddened */
   vec4 a = airAt(vP + g * .01, normalize(mix(n, g, skin * .35)));

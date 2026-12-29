@@ -104,6 +104,8 @@ export function lines(all: readonly string[], x: number, y: number, step: number
 /** a line drawn, not written: the sketch of the glass beside the words */
 export function drawn(points: Way, x: number, y: number, size: number, bold = 1): Stroke { const at = rounded(points).map(([a, b]): [number, number] => [x + a * size, y - b * size]); return { at, wide: at.map((_, i) => .0062 * size * bold * (.8 + .4 * Math.sin(i * .9 + x))) }; }
 
+/** a way through the air as long as this is a new line: the hand goes round below what is written, so that it can be read */
+const FAR = 300;
 /** the sheet: what is written on it so far, and where the nib is */
 export class Sheet {
   readonly canvas = document.createElement('canvas'); private readonly g: CanvasRenderingContext2D;
@@ -116,17 +118,17 @@ export class Sheet {
     for (let i = 0; i < 700; i++) { g.strokeStyle = `rgba(${90 + 60 * Math.random()},${70 + 40 * Math.random()},40,${.03 + .07 * Math.random()})`; g.lineWidth = .7 + Math.random(); const x = Math.random() * w, y = Math.random() * h, a = Math.random() * 6.3; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 8 * Math.cos(a), y + 8 * Math.sin(a), x + 14 * Math.cos(a + .6), y + 14 * Math.sin(a + .6)); g.stroke(); }
     const e = g.createRadialGradient(w / 2, h / 2, h * .34, w / 2, h / 2, h * .74); e.addColorStop(0, 'rgba(96,66,28,0)'); e.addColorStop(1, 'rgba(96,66,28,.30)'); g.fillStyle = e; g.fillRect(0, 0, w, h);
   }
-  add(strokes: readonly Stroke[], ink: string): void { for (const s of strokes) { let l = 0; for (let i = 1; i < s.at.length; i++) l += Math.hypot(s.at[i]![0] - s.at[i - 1]![0], s.at[i]![1] - s.at[i - 1]![1]); /* the pen's way through the air is a part of the time too */ const last = this.all.at(-1)?.s.at.at(-1), far = last ? Math.hypot(s.at[0]![0] - last[0], s.at[0]![1] - last[1]) : 0, gap = far - .2 * Math.min(140, far); this.all.push({ s, ink, from: this.total + gap, to: this.total + gap + l }); this.total += gap + l; } }
+  add(strokes: readonly Stroke[], ink: string): void { for (const s of strokes) { let l = 0; for (let i = 1; i < s.at.length; i++) l += Math.hypot(s.at[i]![0] - s.at[i - 1]![0], s.at[i]![1] - s.at[i - 1]![1]); /* the pen's way through the air is a part of the time too */ const last = this.all.at(-1)?.s.at.at(-1), far = last ? Math.hypot(s.at[0]![0] - last[0], s.at[0]![1] - last[1]) : 0, gap = far - .2 * Math.min(140, far) + (far > FAR ? 520 : 0); this.all.push({ s, ink, from: this.total + gap, to: this.total + gap + l }); this.total += gap + l; } }
   get writing(): boolean { return this.done < this.total; }
   /** the pen has been brought to the next stroke through the air already, by the hand itself */
   begin(): void { const a = this.all[this.made]; if (a) this.done = Math.max(this.done, a.from); }
   /** how much of it is written, 0 to 1 */
   get part(): number { return this.total ? this.done / this.total : 1; }
   /** goes on by `d` points of the page; the nib: where, and whether it is on the paper */
-  go(d: number): { x: number; y: number; down: boolean } | null {
-    if (!this.writing) return null; this.done = Math.min(this.total, this.done + d); const { g } = this; let nib: { x: number; y: number; down: boolean } | null = null;
+  go(d: number): { x: number; y: number; down: boolean; far?: boolean } | null {
+    if (!this.writing) return null; this.done = Math.min(this.total, this.done + d); const { g } = this; let nib: { x: number; y: number; down: boolean; far?: boolean } | null = null;
     for (let n = this.made; n < this.all.length; n++) {
-      const a = this.all[n]!, s = a.s; if (this.done < a.from) { const b = this.all[n - 1]?.s.at.at(-1) ?? s.at[0]!, t = 1 - (a.from - this.done) / Math.max(1, a.from - (this.all[n - 1]?.to ?? 0)); nib = { x: b[0] + (s.at[0]![0] - b[0]) * t, y: b[1] + (s.at[0]![1] - b[1]) * t, down: false }; break; }
+      const a = this.all[n]!, s = a.s; if (this.done < a.from) { const b = this.all[n - 1]?.s.at.at(-1) ?? s.at[0]!, t = 1 - (a.from - this.done) / Math.max(1, a.from - (this.all[n - 1]?.to ?? 0)); const e = s.at[0]!, far = Math.hypot(e[0] - b[0], e[1] - b[1]) > FAR, u = far ? t * t * (3 - 2 * t) : t; nib = { x: b[0] + (e[0] - b[0]) * u + (far ? 90 * Math.sin(Math.PI * Math.min(1, t * 1.6)) : 0), y: b[1] + (e[1] - b[1]) * u + (far ? 330 * Math.sin(Math.PI * u) : 0), down: false, far }; break; }
       let l = a.from; g.fillStyle = g.strokeStyle = a.ink; g.lineCap = 'round'; let i = Math.max(1, (a as { i?: number }).i ?? 1); for (let j = 1; j < i; j++) l += Math.hypot(s.at[j]![0] - s.at[j - 1]![0], s.at[j]![1] - s.at[j - 1]![1]);
       for (; i < s.at.length; i++) { const p = s.at[i - 1]!, q = s.at[i]!; l += Math.hypot(q[0] - p[0], q[1] - p[1]); if (l > this.done) break; g.lineWidth = (s.wide[i]! + s.wide[i - 1]!) * .5 * 2; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); }
       (a as { i?: number }).i = i; const e = s.at[Math.min(i, s.at.length - 1)]!; nib = { x: e[0], y: e[1], down: true }; if (this.done >= a.to) this.made = n + 1; else break;
