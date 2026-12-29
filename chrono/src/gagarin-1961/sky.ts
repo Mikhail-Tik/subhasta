@@ -30,6 +30,7 @@ function turbulence() {
 
 // Render the actual atlas in its own scale (one unit = Earth radius). The
 // optical pass uses the same rays, extending beyond the mesh at the limb.
+export const portFrame=new T.Quaternion().setFromEuler(new T.Euler(.06,-.414,-.045));
 export async function makeSky(renderer: T.WebGLRenderer, base: string, eastern?:string) {
   const earth = new Earth();
   await earth.build(renderer, base, null, false, () => {});
@@ -62,18 +63,23 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string, eastern?:
   const material = new T.ShaderMaterial({
     uniforms: {
       catalogue:{value:skyGrid??grid},epoch:{value:dates},modern:{value:catalogue?1:0},
-      lean:{value:0}, glare:{value:0},atlas:earth.uniforms.baked,scope:{value:0},globalCover:{value:grid}, orbitMode:{value:0}, atlantic:{value:0}, visor:{value:0}, sunEdge:{value:0},
+      windowFrame:{value:new T.Matrix3().setFromMatrix4(new T.Matrix4().makeRotationFromQuaternion(portFrame.clone().invert()))},lean:{value:0}, glare:{value:0},atlas:earth.uniforms.baked,scope:{value:0},globalCover:{value:grid}, orbitMode:{value:0}, atlantic:{value:0}, visor:{value:0}, sunEdge:{value:0},
       eastern:{value:heights??relief}, relief: { value: relief }, earthMap: { value: target.texture }, sun: { value: sun }, eye: { value: eye },
       cam: { value: camera.position }, noiseMap: { value: turbulence() },
       weather: { value: field(Uint8Array.from(cover.flat(), x => Math.round(x * .255)), cover[0].length) },
       halfSide: { value: Math.tan(camera.fov * D2R / 2) },
     },
     vertexShader: /* glsl */ `
-      varying vec2 st;varying vec2 parallax;
-      uniform float lean;
+      varying vec2 st;varying vec2 parallax;varying vec4 through;
+      uniform float lean;uniform mat3 windowFrame;
       void main(){
-        parallax=vec2(0.);
+        through=vec4(0.);parallax=vec2(0.);
         if(lean>0.){
+          // Batch is in cabin axes. Near the pane, interpolate the actual
+          // ray rather than projecting onto a plane parallel to the dash.
+          // Perspective division before interpolation folds the horizon.
+          vec3 v=windowFrame*((modelMatrix*vec4(position,1.)).xyz-cameraPosition);
+          through=vec4(v,smoothstep(840.,967.,-(windowFrame*cameraPosition).z));
           vec3 q=(inverse(modelMatrix)*vec4(cameraPosition,1.)).xyz;
           vec3 o=inverse(modelMatrix)[3].xyz;
           parallax=(position.xy-q.xy)/max(1.,q.z-position.z)-(position.xy-o.xy)/max(1.,o.z-position.z);
@@ -147,11 +153,28 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string, eastern?:
   // While paused the orbital camera does not change. Advance the atlas fades
   // without shading the same two million cabin pixels on every loading tick.
   const refine=()=>earth.update(camera,altitude);
-  return { material, draw, earth, port, refine };
+  // Extend exactly the same ray/surface/atmosphere pass to a movable
+  // exterior camera. Keep the window shader and its uniforms intact.
+  function surroundings(){
+    const lens=new T.Vector2(),orientation=new T.Matrix3();
+    const shader=new T.ShaderMaterial({
+      uniforms:{...material.uniforms,lens:{value:lens},orientation:{value:orientation}},
+      vertexShader:`varying vec2 st,parallax;varying vec4 through;
+        void main(){st=uv;through=vec4(0.);parallax=vec2(0.);gl_Position=vec4(position.xy,.999999,1.);}`,
+      fragmentShader:'uniform vec2 lens;uniform mat3 orientation;\n'+atmosphere
+        .replace('uv * halfSide+parallax, -1.','uv * lens, -1.')
+        .replace('vec3 ray = eye * normalize','vec3 ray = eye * orientation * normalize'),
+      depthWrite:false,depthTest:false,
+    });
+    const sky=new T.Mesh(new T.PlaneGeometry(2,2),shader);
+    sky.frustumCulled=false;sky.renderOrder=-20;
+    return {sky,lens,orientation,eye,sun};
+  }
+  return { material, draw, earth, port, refine, surroundings };
 }
 
 const atmosphere = /* glsl */ `
-varying vec2 st;varying vec2 parallax;
+varying vec2 st;varying vec2 parallax;varying vec4 through;
 uniform float modern,glare;
 uniform sampler2D catalogue;
 uniform mat3 epoch;
@@ -219,6 +242,7 @@ float stars(vec3 ray){
 void main(){
   vec2 uv = st * 2. - 1.;
   vec3 ray = eye * normalize(vec3(uv * halfSide+parallax, -1.));
+  if(scope<.5&&through.w>0.)ray=normalize(mix(ray,eye*normalize(through.xyz),through.w));
   float radius=length(uv);
   if(scope>.5){
     vec3 up=normalize(cam);

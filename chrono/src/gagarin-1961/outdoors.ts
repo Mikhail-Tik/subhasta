@@ -236,31 +236,45 @@ function machine(g:T.Group,scene:T.Scene,occupied=false) {
     rod(p,paint,[0,n*4.66,.5],[0,(n+1)*4.66,-.5],.062);
     for(const b of [-1,1])rod(p,pipe,[0,n*4.66,.5*b],[0,(n+1)*4.66,.5*b],.091);
   }
+  // Only the concrete in front of the nozzles is cut in study mode.
+  // Keep the ground and launch vehicle on their original materials.
+  const pit=occupied?new T.Group():g;
+  const slice=new T.Plane();
+  const walls:T.Material[]=[];
   // Launch table on the rim of the flame trench. Leave the centre open.
   for(const s of [-1,1]){
-    box(g,pipe,14*s,-1,0,18,2,17);
+    box(pit,pipe,14*s,-1,0,18,2,17);
     for(let k=0;k<6;k++){
-      box(g,hull,s*(6.7+k*3.4),-7,5,1.9,13,4.8);
-      box(g,silver,s*(6.7+k*3.4),-1.4,7.46,2.9,1.5,.26);
-      for(let j=0;j<3;j++)box(g,pipe,s*(5.7+k*3.4+j*.99),-.3,7.69,.66,.09,.36);
+      box(pit,hull,s*(6.7+k*3.4),-7,5,1.9,13,4.8);
+      box(pit,silver,s*(6.7+k*3.4),-1.4,7.46,2.9,1.5,.26);
+      for(let j=0;j<3;j++)box(pit,pipe,s*(5.7+k*3.4+j*.99),-.3,7.69,.66,.09,.36);
     }
   }
-  box(g,pipe,0,-1.31,5.7,14,.74,1.75);
+  box(pit,pipe,0,-1.31,5.7,14,.74,1.75);
   // The gas flue cuts through a sloping concrete apron. The lighting
   // masts and hinges have a footing on either side of the excavation.
   for(const s of [-1,1]){
-    box(g,hull,64*s,-7.6,-5,107,15.15,40);
-    box(g,pipe,9.1*s,-7.29,3,8.7,13.8,10);
-    box(g,hull,9.7*s,-7.11,8.6,8.9,14,1.2);
+    box(pit,hull,64*s,-7.6,-5,107,15.15,40);
+    box(pit,pipe,9.1*s,-7.29,3,8.7,13.8,10);
+    box(pit,hull,9.7*s,-7.11,8.6,8.9,14,1.2);
     for(let k=0;k<15;k++){
-      box(g,paint,s*(7.1+k*2),.53,8.3,.06,1.09,.072);
-      box(g,pipe,s*(7.1+k*2),-2.49,9.23,.23,4.75,.29);
+      box(pit,paint,s*(7.1+k*2),.53,8.3,.06,1.09,.072);
+      box(pit,pipe,s*(7.1+k*2),-2.49,9.23,.23,4.75,.29);
     }
-    for(const y of [.62,1.06])rod(g,silver,[s*7.1,y,8.3],[s*35.1,y,8.3],.046);
-    const slant=box(g,pipe,6.8*s,-10,16,2.1,17,20);
+    for(const y of [.62,1.06])rod(pit,silver,[s*7.1,y,8.3],[s*35.1,y,8.3],.046);
+    const slant=box(pit,pipe,6.8*s,-10,16,2.1,17,20);
     slant.rotation.z=-s*.32;
   }
-  box(g,dark,0,-8,-7,16,14,2);
+  box(pit,dark,0,-8,-7,16,14,2);
+  if(occupied){
+    batch(pit);
+    for(const m of pit.children)if(m instanceof T.Mesh){
+      m.material=m.material.clone();
+      walls.push(m.material);
+    }
+    scene.add(pit);
+  }
+  const mouths=new T.Group(),throat=steel(0x0e1013,.05),skirt=steel(0x9f7854,.49);
   batch(service);scene.add(service);
   for(let i=0;i<5;i++){
     const u=group(body);u.rotation.y=(i+.5)*tau/4;
@@ -268,10 +282,30 @@ function machine(g:T.Group,scene:T.Scene,occupied=false) {
       const z=(i===4?0:2.82)+k*.43;
       rod(u,dark,[s*.44,-3.23,z],[s*.44,-2.72,z],.37,24,.21);
       rod(u,silver,[s*.44,-3.24,z],[s*.44,-3.19,z],.381,24);
+      if(occupied){
+        const n=group(mouths);n.rotation.y=u.rotation.y;
+        // Rings of the chamber liners in the shadow of the skirts.
+        for(let j=0;j<6;j++)rod(n,j%2?throat:skirt,[s*.44,-3.259-j*.002,z],
+          [s*.44,-3.241,z],.356-.034*j,40);
+      }
     }
   }
   batch(body);scene.add(body);
-  return (time:number)=>{
+  if(occupied){batch(mouths);scene.add(mouths);}
+  return (time:number,expose=0,observer?:T.Vector3)=>{
+    if(occupied){
+      const below=!!observer&&observer.y<0;
+      mouths.visible=below;
+      if(below){
+        slice.normal.set(-observer.x,0,-observer.z).normalize();
+        slice.constant=3.7;
+      }
+      for(const m of walls)if(!!m.clippingPlanes!==below){
+        m.clippingPlanes=below?[slice]:null;m.needsUpdate=true;
+      }
+      if(nose.transparent!==(expose>0))nose.needsUpdate=true;
+      nose.transparent=expose>0;nose.opacity=1-.94*expose;nose.depthWrite=expose===0;
+    }
     const rise=1.9*Math.max(0,time-100)**2;
     body.position.y=rise;
     service.visible=time<80;
@@ -280,7 +314,8 @@ function machine(g:T.Group,scene:T.Scene,occupied=false) {
     return rise;
   };
 }
-export function pad(assets:Wardrobe,ride?:(camera:T.PerspectiveCamera,scene:T.Scene)=>((s:number,side:boolean)=>void)){
+export type PadCamera={eye:T.Vector3,aim:T.Vector3,fov:number,craft:T.Group,expose:number,shade:T.Group};
+export function pad(assets:Wardrobe,ride?:(camera:T.PerspectiveCamera,scene:T.Scene)=>((s:number,side:boolean,survey?:boolean)=>void)){
   const scene=new T.Scene(), camera=new T.PerspectiveCamera(57,1,.05,900);
   const sky=daylight(scene);
   const ground=part(scene,paving(),new T.PlaneGeometry(70,70),0,-.008,0);
@@ -304,7 +339,15 @@ export function pad(assets:Wardrobe,ride?:(camera:T.PerspectiveCamera,scene:T.Sc
   const crew=ride?[]:shift(people,assets);
   const lift=ride?.(camera,scene);
   const rope=new T.Vector3();
-  return (renderer:T.WebGLRenderer,t:number,look:Look)=>{
+  let vessel:T.Group|undefined;
+  return (renderer:T.WebGLRenderer,t:number,look:Look,study?:PadCamera)=>{
+    if(vessel&&!study){scene.remove(vessel);vessel=undefined;}
+    if(study){
+      if(!study.shade.parent)scene.add(study.shade);
+      if(vessel?.parent!==scene){vessel=study.craft;scene.add(vessel);}
+      vessel.visible=study.expose>0;
+      vessel.position.set(0,31.592,0);
+    }
     const lifting=ease(t,48,60), upward=ease(t,10,19)-ease(t,23,31);
     const z=19-6.55*ease(t,0,10)+.44*ease(t,24,35);
     const x=-.2-.12*ease(t,5,10)-.9*ease(t,23,35);
@@ -318,7 +361,7 @@ export function pad(assets:Wardrobe,ride?:(camera:T.PerspectiveCamera,scene:T.Sc
     camera.lookAt(new T.Vector3(0,look.side?14:7+18*upward+22*lifting,0)
       .lerp(rope,look.side?0:focus).lerp(rope.set(-6.73,1.85,6.91),look.side?0:second));
     const distant=t>=93;
-    const rise=launch(t);
+    const rise=launch(t,study?.expose,study?.eye);
     people.visible=!distant&&!(ride&&look.side);
     plain.position.y=distant?-14:-.35;
     steppe.position.y=distant?2.6:10;
@@ -332,16 +375,22 @@ export function pad(assets:Wardrobe,ride?:(camera:T.PerspectiveCamera,scene:T.Sc
       eye.set(-103,4.8,418);camera.far=1250;
       camera.lookAt(0,12+rise*.64,0);
     }
-    lift?.(t,look.side);
+    lift?.(t,look.side,!!study);
     camera.rotateY(-look.yaw*(distant?.072:1));camera.rotateX(look.pitch*(distant?.072:1));
+    if(study){
+      camera.position.copy(study.eye);camera.lookAt(study.aim);
+    }
     sky.position.copy(eye);
     sky.scale.setScalar(distant?1.7:1);
     camera.aspect=renderer.domElement.width/renderer.domElement.height;
     camera.fov=(lift?(look.side?24:62):distant?6.9:look.side?62:60-focus*21-30*second)/look.zoom;
+    if(study)camera.fov=study.fov;
+    camera.near=study?.shade.visible?.004:.05;
     camera.updateProjectionMatrix();
     exhaust(t,camera,rise);
     if(!distant)for(const move of crew)move(t);
     renderer.shadowMap.needsUpdate=true;
     renderer.render(scene,camera);
+    if(study)study.shade.visible=false;
   };
 }

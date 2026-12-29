@@ -187,6 +187,7 @@ try {
     writeFileSync(join(dir,'loose.json'),JSON.stringify(loose,null,2)+'\n');
   }
   if(flag('roam'))await (await import('./zhizn-six.mjs')).roam(page,dir);
+  if(flag('outer'))await (await import('./zhizn-six.mjs')).exterior(page,dir);
   if(flag('fifth')){
     for(const s of process.env.TIMES.trim().split(/\s+/).map(Number)){
       await seek(s);

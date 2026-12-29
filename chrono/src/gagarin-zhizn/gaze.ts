@@ -53,8 +53,9 @@ export function ride(camera:T.PerspectiveCamera,scene:T.Scene) {
   batch(ribs);frame.add(ribs);
   const ground=apron(scene),portal=threshold(scene,frame,camera);
   const eye=new T.Vector3(),q=new T.Quaternion();
-  return (s:number,side:boolean)=>{
+  return (s:number,side:boolean,survey=false)=>{
     study.visible=side;ground(s,side);
+    if(survey){car.visible=false;portal(s,true,0);return;}
     if(side){
       car.visible=false;portal(s,true,0);
       camera.position.copy(frame.localToWorld(eye.set(-7.4,1.48,6.91)));

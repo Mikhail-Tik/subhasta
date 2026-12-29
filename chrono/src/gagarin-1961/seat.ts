@@ -20,7 +20,7 @@ type Sky=Awaited<ReturnType<typeof makeSky>>;
 
 // A closed curtain: a little light passes at the rim and through the
 // peephole. The report does not describe a window full of naked flames.
-function curtain(parent:T.Group,r:number) {
+export function curtain(parent:T.Group,r:number) {
   const mat=new T.ShaderMaterial({
     uniforms:{heat:{value:0},time:{value:0},gap:{value:0},hole:{value:0}},
     vertexShader:`varying vec2 st;void main(){st=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
