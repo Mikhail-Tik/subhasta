@@ -18,9 +18,9 @@ export interface Lean { butt: V3; muzzle: V3; right: HandPose; left: HandPose }
 /** the fist: from the wrist to the middle of what it holds, along the fingers and out of the palm, m */
 const GRIP_ALONG = 0.082, GRIP_OUT = 0.031;
 /** where the butt stands before the eye's own point, m (−z is ahead), and how far the piece leans back to him, radians */
-export const STANDS = -0.27, LEANS = 0.05;
+export const STANDS = -0.24, LEANS = 0.05;
 /** how far to his right the piece stands, m: before the right breast, clear of what he looks at */
-export const ASIDE = 0.17;
+export const ASIDE = 0.21;
 /** how far the fist is cocked on the staff, radians: the wrist under the knuckles */
 const COCK = 0.4;
 

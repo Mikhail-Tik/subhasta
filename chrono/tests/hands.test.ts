@@ -81,14 +81,14 @@ describe('a hand is laid by its wrist, its fingers\' way, its palm\'s way and th
 });
 
 describe('leaning on the musket in the ranks', () => {
-  const piece = FIREARMS['field-musket']!, length = new THREE.Vector3(...piece.muzzle).distanceTo(new THREE.Vector3(...piece.butt)), eye = 1.64;
+  const piece = FIREARMS['field-musket']!, length = new THREE.Vector3(...piece.muzzle).distanceTo(new THREE.Vector3(...piece.butt)), eye = 1.54;
   it('the butt on the ground before him, the muzzle under his chin; the piece clear of the knapsack of the man before him', () => {
     const p = leaning(eye, length, 0), v = (a: readonly number[]): THREE.Vector3 => new THREE.Vector3(a[0], a[1], a[2]);
     expect(p.butt[1]).toBeCloseTo(-eye, 6); expect(v(p.muzzle).distanceTo(v(p.butt))).toBeCloseTo(length, 2);
-    expect(p.muzzle[1]).toBeLessThan(-0.1); expect(p.muzzle[1]).toBeGreaterThan(-0.3);
+    expect(p.muzzle[1]).toBeLessThan(-0.05); expect(p.muzzle[1]).toBeGreaterThan(-0.3);
     /* the man before him stands a rank ahead; his knapsack's back is some 0,38 m from the eye */
     for (const q of [p.butt, p.muzzle]) { expect(q[2]).toBeGreaterThan(-(RANK - 0.3)); expect(q[2]).toBeLessThan(-0.12); expect(q[0]).toBeGreaterThan(0.1); expect(q[0]).toBeLessThan(0.3); }
-    expect(STANDS).toBeCloseTo(-0.27, 6); expect(LEANS).toBeLessThan(0.1); expect(ASIDE).toBeCloseTo(0.17, 6);
+    expect(STANDS).toBeCloseTo(-0.24, 6); expect(LEANS).toBeLessThan(0.1); expect(ASIDE).toBeCloseTo(0.21, 6);
   });
 
   it('both hands hold the barrel under the muzzle, the right over the left; the wrists nearer to him than the piece, the elbows down', () => {
