@@ -23,7 +23,7 @@ import type { Masonry } from './plan1812';
 import { chainsOf, type Crenel, crenelsOf, downFrom, FIRST, GAP, footOf, type Garrison, lineOf, onward, type Post, postsOf, type WayDown, within } from './shared/rampart';
 import { FIGURE, heightOf, HEIGHTS, statureOf } from './shared/stature';
 import { type House, nooksOf, postAt, type Posted, type Seeker } from './shared/posts';
-import { type Exodus, type Home, type Hit, passes, Wounded } from './shared/wounded';
+import { type Exodus, type Home, type Hit, passes, ROLE, Wounded } from './shared/wounded';
 import { type Aim, LAY, laying, type Mark, markOf } from './shared/laying';
 import { gunSeed, LATE, lateOf, READY, ROUND, type Rounds } from './shared/gunners';
 import { hotOf } from './shared/underfire';
@@ -444,7 +444,7 @@ export class Army {
   /* ───────── L-122: the wounded who go through the town and over its bridge (shared/wounded.ts) ───────── */
   private readonly exodus: { x: Exodus; line: WayLine; homes: { s: number; side: number; way: Home }[] } | null = null;
   /** who goes: the figures, their rows of the crowd, whose they are */
-  wounded: { of: Wounded; rows: number[]; side: FactionId } | null = null;
+  wounded: { of: Wounded; rows: number[]; whose: ArmyUnit[]; side: FactionId } | null = null;
   /* from the gate's arch over the bridge that stands all the time to the street of the suburb behind it, and along it; the yards there whose gates stand open */
   private wayOut(stone?: Masonry | null): { x: Exodus; line: WayLine; homes: { s: number; side: number; way: Home }[] } | null {
     const x = stone?.exodus, net = this.g.roads, gate = stone?.towers.find((t) => t.gate && t.name === x?.gate), deck = net?.decks.find((d) => d.from === undefined);
@@ -493,7 +493,7 @@ export class Army {
       const { officers: _o, colours: _c, id: _i, name: _n, ...like } = whose[r % whose.length]!.parts.find((p) => p.kind === 'foot')!.spec;
       return this.crowd.add({ ...like, id: `wounded:${r}`, name: 'Раненые', men, files: men, ranks: 1, columnFiles: men });
     });
-    this.wounded = { of, rows: own, side: whose[0]!.u.side };
+    this.wounded = { of, rows: own, whose: own.map((_, r) => whose[r % whose.length]!), side: whose[0]!.u.side };
     this.crowd.follow(of);
   }
   private readonly hitAgain = (h: Hit): Fallen => ({ x: h.x, z: h.z, yaw: h.yaw + (hash11(h.t * 0.013) - 0.5) * 0.8, t: h.t, row: this.wounded!.rows[h.row]!, variant: 1, seed: hash11(h.t * 0.0071 + h.man) });
@@ -2434,6 +2434,23 @@ export class Army {
     return best ? { x: best.x, y: Math.max(this.g.heightAt(best.x, best.z), best.y), z: best.z, yaw: best.yaw, mounted: want === 'horse', row: best.row, man: best.man } : null;
   }
 
+  /** L-122: one of the wounded who go through the town, touched: what he does, whence and whither */
+  private hurtAt(origin: THREE.Vector3, dir: THREE.Vector3, sec: number, before: number): FigureCard | null {
+    const w = this.wounded; if (!w) return null;
+    const d2 = dir.x * dir.x + dir.z * dir.z; let best: { t: number; row: number; role: number; sat: number } | null = null;
+    for (let r = 0; r < w.of.rows; r++) for (let m = 0; m < w.of.men; m++) {
+      const q = w.of.goes(r, m, sec); if (!q) continue;
+      const t = ((q.x - origin.x) * dir.x + (q.z - origin.z) * dir.z) / d2; if (t <= 0 || t >= Math.min(before, best?.t ?? Infinity)) continue;
+      const y = Math.max(this.g.heightAt(q.x, q.z), q.y), py = origin.y + dir.y * t, lies = q.role === ROLE.carried, h = lies ? 1.15 : 1.85 - 0.8 * q.sat;
+      if (Math.hypot(origin.x + dir.x * t - q.x, origin.z + dir.z * t - q.z) < (lies ? 0.6 : 0.35) && py > y + (lies ? 0.6 : -0.1) && py < y + h) best = { t, row: r, role: q.role, sat: q.sat };
+    }
+    if (!best) return null;
+    const who = best.sat > 0.5 ? 'раненый, сел у стены отдохнуть' : best.role === ROLE.held ? 'раненый, его ведёт товарищ' : best.role === ROLE.holds ? 'ведёт раненого товарища' : best.role === ROLE.carried ? 'раненый, его несут на двух ружьях' : best.role >= ROLE.first ? 'несёт раненого' : 'раненый, идёт сам';
+    return { title: 'Раненые Смоленска', lines: [
+      { label: 'Кто', text: who }, { label: 'Откуда', text: w.whose[best.row]!.u.name }, { label: 'Путь', text: 'от Малаховских ворот через город и мост в дома за Днепром' },
+      { label: 'Очевидец', text: '«…такая густая масса раненых» — принц Евгений Вюртембергский, «Мемуары»' },
+    ], provenance: [], note: WOUNDED_NOTE };
+  }
   /** The figure a ray from the eye meets first (men within 250 m of the eye), and what the paused field's card says of it: the
    *  unit, its strength and the source, the plate its dress is drawn from (a sample of its arm, not the unit's own) with the
    *  edition, the weapon's record, the men it has lost by this second (a reconstruction under the documented losses). */
@@ -2454,6 +2471,7 @@ export class Army {
         if (Math.hypot(px - x, pz - z) < r && py > y - 0.1 && py < y + h) best = { t, a, part, man: m };
       }
     }
+    const hurt = this.hurtAt(origin, dir, sec, best?.t ?? Infinity); if (hurt) return hurt;
     if (!best) return null;
     const { a, part } = best, u = a.u, ix = this.ix;
     /* the card says the story in short lines; the editions, pages and marks, and what of it is ours, are behind «Источник»

@@ -121,6 +121,15 @@ describe('the wounded in the streets of Smolensk', () => {
     const rows = army.wounded!.rows; expect(bodiesOf(rows.map((r) => inside().units[r]!), (k) => crowd.pose(rows[k]!))).toHaveLength(0);
   });
 
+  it('a touch on one of them says who he is', () => {
+    const sec = 2460 * H; army.update(sec, far); const g = (army as unknown as { g: Ground }).g, seen = new Set<string>();
+    for (const q of all(sec).filter((_, i) => i % 5 === 0)) {
+      const y = Math.max(g.heightAt(q.x, q.z), q.y) + (q.role === ROLE.carried ? 0.9 : q.sat > 0.5 ? 0.6 : 1.2), from = new THREE.Vector3(q.x + Math.cos(q.yaw) * 0.9, y + 0.02, q.z + Math.sin(q.yaw) * 0.9), card = army.inspect(from, new THREE.Vector3(q.x, y, q.z).sub(from).normalize(), sec);
+      if (card?.title === 'Раненые Смоленска') { seen.add(card.lines[0]!.text); expect(card.note).toContain('реконструкция'); }
+    }
+    for (const t of ['раненый, идёт сам', 'раненый, его ведёт товарищ', 'раненый, его несут на двух ружьях', 'несёт раненого']) expect(seen).toContain(t);
+  });
+
   it('says on the page whose word it is, and what is ours', () => {
     const say = army.ledgerNotes().find((q) => q.startsWith('Раненые на улицах Смоленска'))!;
     for (const q of ['Евгений Вюртембергский', 'с. 4', 'реконструкция', 'наше допущение', 'с. 269']) expect(say).toContain(q);
