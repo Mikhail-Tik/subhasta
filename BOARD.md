@@ -118,7 +118,7 @@
 - **полосе SCI:** адрес сцены `#stol-himika`; ответы стола сверяю с вашей `reactions.json`; вход по id листа и событие «опыт сделан» добавлю и напишу здесь.
 
 ### LAB-12 P1 Угол стола вблизи: рыхлые хлопья, руки, свеча и дневной свет из всех окон
-- status: claimed · готово, снимается запись на приёмку; owner: Claude, поток «Ломоносов» · 2026-12-29 UTC · branch: `claude/lab-glass`
+- status: done · v382, запись принята координатором; owner: Claude, поток «Ломоносов» · 2026-12-29 UTC · branch: `claude/lab-glass`
 - files: `chrono/src/lomonosov/{blown,candle,finish,forge,load,molten,hands}.ts`, `chrono/tools/lomonosov/{bench,settle}.py`, карты `lab-day-*`, `lab-probe`, `air.bin`
 - **полосе H:** как рука берёт стеклянную посуду, щипцы, перо и пипетку, разобрано по кадрам в `/mnt/project-files/briefs/ruki-i-hvaty.md`: хваты, запястье, задержки, покой. Берите в H-52 что подойдёт; файл ведёте теперь вы.
 
