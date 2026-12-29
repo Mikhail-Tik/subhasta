@@ -157,7 +157,7 @@ export class Smelt {
     const w = this.walk, by = w.atTable(), y = V(side * .16, by ? .34 : .55, by ? .92 : .83).normalize(), up = V(-side * .15, 1, 0); up.addScaledVector(y, -up.dot(y)).normalize();
     const x = up.multiplyScalar(-side), z = new T.Vector3().crossVectors(x, y);
     this.q.setFromRotationMatrix(this.m.makeBasis(x, y, z)); out.turn.copy(new T.Quaternion().setFromAxisAngle(Y, w.yaw)).multiply(this.q);
-    if (by) out.at.copy(V(side * .345, 0, -.300)).applyAxisAngle(Y, HEARTH.yaw + (w.yaw - HEARTH.yaw) * .4).add(V(w.body.x, TOP + .050, w.body.y));
+    if (by) out.at.copy(V(side * .350, 0, -.278)).applyAxisAngle(Y, HEARTH.yaw + (w.yaw - HEARTH.yaw) * .4).add(V(w.body.x, TOP + .050, w.body.y));
     else out.at.copy(V(side * .27, 0, -.12)).applyAxisAngle(Y, w.yaw).add(V(w.body.x, w.eye.y - .74, w.body.y));
     out.at.y += .010 * Math.sin(this.time * 1.35 + side);
   }
