@@ -24,6 +24,8 @@ export class Me {
   drawn: { at: () => T.Vector3; k: number } | null = null;
   readonly eye = new T.Vector3();
   roll = 0;
+  /** he draws his head back to see his own buttons */
+  private chin = 0;
   readonly breath = { value: new T.Vector3(9, 1, 0) };
   private hand: { at: T.Vector3; turn: T.Quaternion; k: number } = { at: new T.Vector3(), turn: new T.Quaternion(), k: 0 };
   private goal: { at: () => T.Vector3; turn: () => T.Quaternion; k: number; quick: number } | null = null;
@@ -96,14 +98,15 @@ export class Me {
     this.F.set(Math.sin(r.yaw + w.way), 0, Math.cos(r.yaw + w.way)); this.S.set(this.F.z, 0, -this.F.x);
     this.wrist.copy(r.wrist);
     /* the eyes: over the neck, forward of it, and lower when he looks down */
-    const from = this.rest.eye.clone().sub(w.rest.neck!), q = new T.Quaternion().setFromEuler(new T.Euler(look.pitch * .8, look.yaw, 0, 'YXZ'));
-    this.eye.copy(r.neck).add(new T.Vector3(from.x, from.y, -Math.abs(from.z)).applyQuaternion(q));
+    const from = this.rest.eye.clone().sub(w.rest.neck!), q = new T.Quaternion().setFromEuler(new T.Euler(look.pitch * .25, look.yaw, 0, 'YXZ'));
+    this.eye.copy(r.neck).add(new T.Vector3(from.x, from.y + .045 * this.chin, -Math.abs(from.z) + .070 * this.chin).applyQuaternion(q));
+    this.chin += ((this.state === 'undo' && look.pitch < -.8 ? 1 : 0) - this.chin) * (1 - Math.exp(-dt * 2.2));
     this.eye.y += .0045 * Math.sin(t * 1.7) + .006 * this.toil * Math.sin(t * 6.283 / Math.max(1, this.long));
     this.roll = -.012 * r.side * Math.cos(look.yaw + Math.PI - r.yaw - w.way) + .0016 * Math.sin(t * .43);
     /* clothes */
     const b = this.f.place.own.buttons, u = this.undone, i = Math.min(5, Math.floor(u)), y0 = i === 0 ? 1.75 : b[i - 1]![1]! - .055, y1 = i >= 5 && u >= 5 ? -1 : b[i]![1]! - .055;
     this.skin.undone.value = u <= 0 ? 9 : u >= 6 ? -1 : y0 + (y1 - y0) * Math.min(1, u - i);
-    this.skin.slip.value = this.slip; this.skin.tuck.value = this.state === 'undo' ? 1 : this.state === 'slip' ? 1 - sm(.05, .35, this.slip) : 0; this.skin.shut.value += (this.shut - this.skin.shut.value) * (1 - Math.exp(-dt * 9));
+    this.skin.slip.value = this.slip; this.skin.chin.value = this.chin; this.skin.tuck.value = this.state === 'undo' ? 1 : this.state === 'slip' ? 1 - sm(.05, .35, this.slip) : 0; this.skin.shut.value += (this.shut - this.skin.shut.value) * (1 - Math.exp(-dt * 9));
     this.skin.at.value.copy(this.bone('chest', w.rest.chest!)); this.skin.right.value.copy(this.S).negate(); this.skin.ahead.value.copy(this.F);
     this.parts.coat!.visible = this.state !== 'off' && this.gone < 1; this.parts.frock!.visible = u > 0 || this.state === 'off';
     if (this.coat) this.coat.visible = this.gone >= 1 || this.state === 'off';

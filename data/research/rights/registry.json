@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 386,
-  "open": 386,
+  "pictures": 388,
+  "open": 388,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
-  "at_least_2000px": 147,
-  "original_at_least_2000px": 225
+  "at_least_2000px": 143,
+  "original_at_least_2000px": 221
  },
  "pictures": [
   {
@@ -460,7 +460,7 @@
    "use": "chronoglobe",
    "w": 2048,
    "h": 512,
-   "kb": 404,
+   "kb": 416,
    "status": "open"
   },
   {
@@ -707,6 +707,22 @@
    "status": "open"
   },
   {
+   "key": "light-bare",
+   "file": "chrono/src/duel/light-bare.webp",
+   "used": [
+    "chrono/src/duel (ChronoGlobe, дуэль Пушкина)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/duel, Blender)",
+   "title": "Дуэль Пушкина: свет на снегу до первого шага",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 1024,
+   "h": 1024,
+   "kb": 39,
+   "status": "open"
+  },
+  {
    "key": "light-dantes",
    "file": "chrono/src/duel/light-dantes.webp",
    "used": [
@@ -717,9 +733,9 @@
    "title": "Дуэль Пушкина: свет на Дантесе",
    "year": "2026",
    "use": "chronoglobe",
-   "w": 2048,
-   "h": 2048,
-   "kb": 398,
+   "w": 1024,
+   "h": 1024,
+   "kb": 189,
    "status": "open"
   },
   {
@@ -733,9 +749,9 @@
    "title": "Дуэль Пушкина: свет на виконте д'Аршиаке",
    "year": "2026",
    "use": "chronoglobe",
-   "w": 1536,
-   "h": 1536,
-   "kb": 176,
+   "w": 768,
+   "h": 768,
+   "kb": 85,
    "status": "open"
   },
   {
@@ -749,25 +765,25 @@
    "title": "Дуэль Пушкина: свет на шинели Данзаса",
    "year": "2026",
    "use": "chronoglobe",
-   "w": 3072,
-   "h": 3072,
-   "kb": 1021,
+   "w": 1536,
+   "h": 1536,
+   "kb": 413,
    "status": "open"
   },
   {
-   "key": "light-ground",
-   "file": "chrono/src/duel/light-ground.webp",
+   "key": "light-laid",
+   "file": "chrono/src/duel/light-laid.webp",
    "used": [
     "chrono/src/duel (ChronoGlobe, дуэль Пушкина)"
    ],
    "inst": "ChronoGlobe",
    "rights": "Made in this project (chrono/tools/duel, Blender)",
-   "title": "Дуэль Пушкина: свет на снегу",
+   "title": "Дуэль Пушкина: свет на снегу вокруг брошенной шинели",
    "year": "2026",
    "use": "chronoglobe",
-   "w": 3072,
-   "h": 3072,
-   "kb": 278,
+   "w": 291,
+   "h": 322,
+   "kb": 13,
    "status": "open"
   },
   {
@@ -781,9 +797,9 @@
    "title": "Дуэль Пушкина: свет на Пушкине",
    "year": "2026",
    "use": "chronoglobe",
-   "w": 3072,
-   "h": 3072,
-   "kb": 562,
+   "w": 1536,
+   "h": 1536,
+   "kb": 268,
    "status": "open"
   },
   {
@@ -797,9 +813,25 @@
    "title": "Дуэль Пушкина: свет на второй шинели",
    "year": "2026",
    "use": "chronoglobe",
-   "w": 512,
-   "h": 512,
-   "kb": 59,
+   "w": 256,
+   "h": 256,
+   "kb": 21,
+   "status": "open"
+  },
+  {
+   "key": "light-way",
+   "file": "chrono/src/duel/light-way.webp",
+   "used": [
+    "chrono/src/duel (ChronoGlobe, дуэль Пушкина)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/duel, Blender)",
+   "title": "Дуэль Пушкина: свет на снегу, когда тропа готова",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 1536,
+   "h": 1536,
+   "kb": 137,
    "status": "open"
   },
   {
@@ -813,9 +845,9 @@
    "title": "Дуэль Пушкина: еловая лапа",
    "year": "2026",
    "use": "chronoglobe",
-   "w": 256,
-   "h": 512,
-   "kb": 57,
+   "w": 1024,
+   "h": 1024,
+   "kb": 410,
    "status": "open"
   },
   {

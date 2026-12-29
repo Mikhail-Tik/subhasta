@@ -21,7 +21,7 @@ declare global { interface Window { __duel?: Duel } }
 
 export const FOV = 58, REST = { yaw: 0, pitch: 0 };
 /** how far one may turn standing in a trodden strip an arshin wide: all the way round, up to the moon and down to one's boots */
-export const PITCH = [-1.3, .95] as const;
+export const PITCH = [-1.42, .95] as const;
 
 export async function duel(host: HTMLElement): Promise<Duel> {
   const q = new URLSearchParams(location.search), still = q.has('still'), slow = still || q.has('walk');       // still: when all is done, one moment at a time; walk: from the beginning, driven by a script
@@ -188,7 +188,7 @@ export async function duel(host: HTMLElement): Promise<Duel> {
     wish(dt);
     /* where his hands are busy the eyes follow, unless the viewer is looking elsewhere */
     const d = me.drawn;
-    if (d && stage.time - turned > 1.4) { const { x, y, z } = d.at().sub(camera.position), k = 1 - Math.exp(-dt * d.k), to = Math.atan2(-x, -z); want.yaw += Math.atan2(Math.sin(to - want.yaw), Math.cos(to - want.yaw)) * k; want.pitch += (Math.max(-1.22, Math.atan2(y, Math.hypot(x, z))) - want.pitch) * k; }
+    if (d && stage.time - turned > 1.4) { const { x, y, z } = d.at().sub(camera.position), k = 1 - Math.exp(-dt * d.k), to = Math.atan2(-x, -z); want.yaw += Math.atan2(Math.sin(to - want.yaw), Math.cos(to - want.yaw)) * k; want.pitch += (Math.max(-1.42, Math.atan2(y, Math.hypot(x, z))) - want.pitch) * k; }
     const k = 1 - Math.exp(-dt * 7);
     look.yaw += (want.yaw - look.yaw) * k; look.pitch += (want.pitch - look.pitch) * k;
     live(dt); show();

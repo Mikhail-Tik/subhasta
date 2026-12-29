@@ -79,7 +79,7 @@ export function matter(f: Files, s: Shared) {
           p = headed(p, w);
           float ph = p.y * 7. + p.x * 5. - time * 5.2;
           p.xz += vec2(${WIND.x}, ${WIND.y}) * flap * flap * gust * (.013 * sin(ph) + .009 * sin(ph * 2.3 + p.z * 9.) + .014);
-          ${walks ? 'mat4 b = bone[int(bones.x)] * weights.x + bone[int(bones.y)] * weights.y + bone[int(bones.z)] * weights.z + bone[int(bones.w)] * weights.w; p = (b * vec4(p, 1.)).xyz; n = mat3(b) * n; if (flap > .02) p = cleared(p, normalize(n), .094);' : ''}
+          ${walks ? 'mat4 b = bone[int(bones.x)] * weights.x + bone[int(bones.y)] * weights.y + bone[int(bones.z)] * weights.z + bone[int(bones.w)] * weights.w; p = (b * vec4(p, 1.)).xyz; n = mat3(b) * n; if (flap > .02) p = cleared(p, normalize(n), .106);' : ''}
           ${falls ? /* glsl */ `if (settled < 1.) {                     /* the air goes out from under it: the middle first, then the edges */
             float k = settled * settled * (3. - 2. * settled), far = length(p.xz - mid);
             p.xz = mix(mid + (p.xz - mid) * .74, p.xz, k); p.y += (1. - k) * (.10 + .13 * smoothstep(.0, .9, far) + .05 * sin(p.x * 7. + p.z * 5. + settled * 6.));
@@ -242,7 +242,7 @@ export function matter(f: Files, s: Shared) {
     });
   }
   /** his own clothes and hands: no light was reckoned for them, he turns and walks; the sky's own is taken from where each thread looks */
-  const mine = { undone: { value: 9 }, tuck: { value: 0 }, slip: { value: 0 }, at: { value: new T.Vector3() }, right: { value: new T.Vector3(-1, 0, 0) }, ahead: { value: new T.Vector3(0, 0, 1) }, shut: { value: 0 }, hang: { value: 0 }, hold: { value: new T.Matrix4() }, sway: { value: new T.Vector2() } };
+  const mine = { undone: { value: 9 }, tuck: { value: 0 }, chin: { value: 0 }, slip: { value: 0 }, at: { value: new T.Vector3() }, right: { value: new T.Vector3(-1, 0, 0) }, ahead: { value: new T.Vector3(0, 0, 1) }, shut: { value: 0 }, hang: { value: 0 }, hold: { value: new T.Matrix4() }, sway: { value: new T.Vector2() } };
   function own(p: Part): T.Material {
     const coat = p.name === 'coat', hands = p.name === 'body-hands', frock = p.name === 'frock';
     return new T.ShaderMaterial({
@@ -281,9 +281,11 @@ export function matter(f: Files, s: Shared) {
           gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
         }`,
       fragmentShader: /* glsl */ `
-        uniform float range; varying vec3 vN, vP, vR; varying vec4 vC; varying float vA;
+        uniform float range, chin; varying vec3 vN, vP, vR; varying vec4 vC; varying float vA;
         ${SKY} ${BATHED} ${HASH}
         void main() {
+          /* he looks past his own collar */
+          if (chin > .02 && vR.y > 1.505 + .045 * smoothstep(-.04, .10, -vR.z) && abs(vR.x) < .19) discard;
           vec3 c = pow(vC.rgb, vec3(${gamma})) * range, to = vP - cameraPosition; float far = length(to); to /= far;
           ${frock ? 'c = vC.a < .26 ? vec3(.010, .009, .011) : vC.a < .295 ? vec3(.30, .022, .016) : c;' : ''}
           vec3 n = normalize(vN); n *= -sign(dot(n, to) + 1e-5);
