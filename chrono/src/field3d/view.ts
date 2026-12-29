@@ -1000,9 +1000,18 @@ export class FieldView {
     const lines: Line[] = [];
     for (const x of this.units) {
       const col = new THREE.Color(this.colourOf(x.u.side));
-      const path = [...x.trail, { lat: x.lat, lng: x.lng }].map((p) => g.toLocal(p.lat, p.lng));
+      const road = this.army?.roads(x.u.id, Math.floor(this.sec / 60) * 60), here = g.toLocal(x.lat, x.lng), path = [...(road?.came ?? x.trail.map((p) => g.toLocal(p.lat, p.lng))), ...(road?.goes.length ? [] : [here])];
       if (path.length > 1) lines.push({ pts: this.dense(path), width: 1.2, colour: col, lift: 0.6, dash: true });
-      if (x.next) {
+      if (x.next && road?.goes.length) {
+        /* over a bridge or through a gate: along the way its men take (L-119) */
+        const all = [road.came.at(-1) ?? here, ...road.goes], n = all.at(-1)!;
+        let tip = 160;
+        while (all.length > 2 && Math.hypot(n.x - all.at(-2)!.x, n.z - all.at(-2)!.z) < tip) all.splice(-2, 1);
+        const a = all.at(-2)!, len = Math.hypot(n.x - a.x, n.z - a.z) || 1; tip = Math.min(tip, len * 0.35);
+        const neck = { x: n.x - ((n.x - a.x) / len) * tip, z: n.z - ((n.z - a.z) / len) * tip };
+        lines.push({ pts: this.dense([...all.slice(0, -1), neck]), width: 1.6, colour: col, lift: 0.8, sign: true }, { pts: this.dense([neck, n]), width: 0, colour: col, lift: 0.8, sign: true });
+      }
+      else if (x.next) {
         const a = g.toLocal(x.lat, x.lng), n = g.toLocal(x.next.lat, x.next.lng), len = Math.hypot(n.x - a.x, n.z - a.z);
         if (len > 60) {
           const ux = (n.x - a.x) / len, uz = (n.z - a.z) / len, tip = Math.min(160, len * 0.35);

@@ -654,6 +654,12 @@ export class Army {
     const n = this.plans.get(x.u.id)?.recs.length ?? 0, min = this.lastSec / 60, recs = this.plans.get(x.u.id)?.recs;
     let i = 0;
     while (i < n - 1 && recs![i + 1]!.m <= min) i++;
+    /* L-119: over a bridge or through a gate the sign goes with the middle one of its battalions, by the way that one takes */
+    const w = i < n - 1 ? this.middleOf(x.u.id, i) : null;
+    if (w) {
+      const q = this.crowd.pose(w.row), p = this.g.toLocal(x.lat, x.lng), k = Math.max(0, Math.min(1, (min - recs![i]!.m) / 2, (recs![i + 1]!.m - min) / 2));
+      return { x: (q.x - p.x) * k, z: (q.z - p.z) * k };
+    }
     const at = (k: number): { x: number; z: number } => { for (let j = k; j >= 0; j--) { const h = this.held.get(`${x.u.id}:${j}`); if (h) return h; if (j > 0 && this.plans.get(x.u.id)!.legs[j - 1]!.D > 1) break; } return NOBACK; };
     const a = at(i), f = x.legLength > 0 ? Math.min(1, x.walked / x.legLength) : 0;
     if (!f) return a;
@@ -661,6 +667,27 @@ export class Army {
     return { x: a.x + (b.x - a.x) * f, z: a.z + (b.z - a.z) * f };
   }
   private readonly held = new Map<string, { x: number; z: number }>();
+  /* the middle one of a unit's battalions on a leg over a bridge or through a gate, in the order they go, and its way */
+  private middleOf(id: string, i: number): { row: number; way: number; at: number; off: number; v: number } | null {
+    const a = this.byId.get(id); if (!a || !this.plans.get(id)?.legs[i]?.over) return null;
+    const all = this.track(a).ways[i]!.flatMap((w, k) => (w.over && a.parts[k]!.kind !== 'crew' && a.parts[k]!.kind !== 'team' ? [{ row: a.parts[k]!.row, wall: !!a.parts[k]!.wall, way: w.over.way, at: w.over.at ?? 0, off: w.over.off, v: w.over.v }] : [])).sort((p, q) => p.off - q.off), foot = all.filter((q) => !q.wall), of = foot.length ? foot : all;
+    return of[of.length >> 1] ?? null;
+  }
+  /** L-119: the roads a unit came by and is to go, where some of them lead over a bridge or through a gate, for the lines on the ground */
+  roads(id: string, sec: number): { came: { x: number; z: number }[]; goes: { x: number; z: number }[] } | null {
+    const p = this.plans.get(id); if (!p?.legs.some((l) => l.over)) return null;
+    const came: { x: number; z: number }[] = [], goes: { x: number; z: number }[] = [];
+    let i = 0;
+    while (i < p.recs.length - 1 && p.recs[i + 1]!.m <= sec / 60) i++;
+    for (let k = 0; k <= i; k++) {
+      came.push({ x: p.recs[k]!.x, z: p.recs[k]!.z });
+      const w = this.middleOf(id, k); if (!w) continue;
+      const l = this.ways.lines[w.way]!, s = k < i ? Infinity : sec < w.off ? 0 : w.at + (sec - w.off) * w.v;
+      for (const q of l.p) (q.s <= s ? came : goes).push({ x: q.x, z: q.z });
+      if (k === i) goes.push({ x: p.recs[k + 1]!.x, z: p.recs[k + 1]!.z });
+    }
+    return { came, goes };
+  }
 
   /* L-80: between two enemies there is a front. The record of an attack often gives the very point the defender stands on: laid out from it, the
      two bodies had walked through one another and stood back to back. Who comes later stops short of the enemy who stands there, a

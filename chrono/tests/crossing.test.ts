@@ -22,7 +22,7 @@ const ix = loadEra(era1812), RU = (all: string): string[] => all.split(' ').map(
 /* L-69: the help sent over on 17 August; L-119: Raevsky's corps and Bagration's grenadiers relieved in the night to it; and the garrison that left the town in the night to 18 August */
 const RELIEVED = RU('12-mstislavl 26-bastion 26-krasninskoe 2gren cav-left'), LEFT = RU('24 24-bastion 27 27-roslavl 3 4 6jaeger 7 bridge skalon 17-jaegers'), OVER = [...RELIEVED, 'smol-ru-4', ...LEFT];
 interface Over { way: number; form: number; off: number; v: number; came: number; at?: number }
-interface Inside { track(a: ArmyUnit): { ways: { over?: Over }[][] }; ways: Ways }
+interface Inside { plans: Map<string, { recs: { m: number }[]; legs: { over: unknown }[] }>; track(a: ArmyUnit): { ways: { over?: Over }[][] }; ways: Ways }
 interface Men { alive: number[]; manAt(row: number, n: number, out: Float64Array): boolean }
 
 /** a way over the bridge, not one of a column that winds between the others on the field (L-76) */
@@ -213,6 +213,30 @@ describe('the night the town was left', () => {
     const by = new Map<string, number[]>();
     for (const { wall: w } of posts) by.set(w!.down!.tower.name, [...(by.get(w!.down!.tower.name) ?? []), w!.leaves!.off]);
     for (const all of by.values()) expect(new Set(all).size).toBe(all.length);
+  });
+  it('a unit\'s sign goes with its men, and the line on the ground shows the road they take, over the bridge they go by', async () => {
+    const { b, g, army, crowd, inside } = await smolensk, far: string[] = [];
+    let signs = 0;
+    for (let m = 1575; m < 3120; m += 7) {
+      army.update(m * 60, eye);
+      for (const x of unitsAt(b, m)) {
+        const a = army.units.find((q) => q.u.id === x.u.id)!, own = a.parts.filter((p) => p.kind !== 'crew' && p.kind !== 'team').map((p) => crowd.pose(p.row)), plan = inside.plans.get(x.u.id)!, i = plan.legs.findIndex((_, k) => m >= plan.recs[k]!.m + 2 && m <= plan.recs[k + 1]!.m - 2);
+        if (i < 0 || !plan.legs[i]!.over) continue;
+        const p = g.toLocal(x.lat, x.lng), h = army.heldBack(x), d = Math.min(...own.map((q) => Math.hypot(q.x - p.x - h.x, q.z - p.z - h.z)));
+        signs++; if (d > 1) far.push(`${x.u.id} at ${m}: ${d.toFixed(0)} m`);
+      }
+    }
+    expect(signs).toBeGreaterThan(200); expect(far.slice(0, 8)).toEqual([]);
+    /* some go by the boats, some by the piles: each line crosses the river on one of the three decks */
+    const used = new Set<number>();
+    for (const id of LEFT) {
+      const q = army.roads(id, 2 * D + 6 * H)!; expect(q.goes).toEqual([]);
+      const on = q.came.filter((p) => g.roads!.decks.some((d) => Math.hypot(p.x - d.a.x, p.z - d.a.z) < 1));
+      expect(on.length, id).toBeGreaterThan(0);
+      for (const p of on) { const n = g.roads!.decks.findIndex((d) => Math.min(Math.hypot(p.x - d.a.x, p.z - d.a.z), Math.hypot(p.x - d.b.x, p.z - d.b.z)) < 1); if (n >= 0) used.add(n); }
+    }
+    expect(used.size).toBeGreaterThan(1);
+    expect(army.roads('smol-fr-davout', 2 * D)).toBeNull();
   });
   it('the figures turn to the right into their files as the reckoning has it', () => {
     const src = FILING_GLSL.replace(/float filing\(float n, float turned\)/, 'return function(n, turned)'), glsl = new Function('clamp', 'fract', src)((x: number, a: number, c: number) => Math.min(c, Math.max(a, x)), (x: number) => x - Math.floor(x)) as (n: number, t: number) => number;
