@@ -92,7 +92,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     if (bench.over && !far) bench.press(bench.over);
     down = { x: e.clientX, y: e.clientY, moved: bench.over !== null && !far, far };
     if (!bench.over && bench.right === 'spoon') bench.pressed = true;
-  });
+  }, { signal });
   canvas.addEventListener('pointermove', (e) => {
     seeing(e);
     if (down && (!bench.over || down.far) && !(bench.right === 'spoon' && bench.trial.spoon > .3 && walk.atTable())) {
@@ -100,7 +100,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
       if (down.moved || Math.hypot(dx, dy) > 4) { down.moved = true; walk.look(-dx / innerHeight * 1.9, -dy / innerHeight * 1.5); down.x = e.clientX; down.y = e.clientY; }
     }
     if (e.pointerType !== 'touch') walk.glance(at.x, -at.y);
-  });
+  }, { signal });
   const up = (e: PointerEvent): void => {
     if (down?.far && !down.moved && e.type === 'pointerup') { bench.press(down.far); bench.release(); down = null; return; }
     bench.release();
@@ -111,14 +111,14 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     }
     down = null;
   };
-  canvas.addEventListener('pointerup', up);
-  canvas.addEventListener('pointercancel', up);
-  canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+  canvas.addEventListener('pointerup', up, { signal });
+  canvas.addEventListener('pointercancel', up, { signal });
+  canvas.addEventListener('contextmenu', (e) => e.preventDefault(), { signal });
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
     if (walk.leaning < .05 && e.deltaY < 0) { ray.setFromCamera(at, camera); const o = bench.over; walk.aim.copy(o ? o.at() : ray.ray.at(.95, v)); }
     walk.lean(-Math.sign(e.deltaY) * Math.min(.34, Math.abs(e.deltaY) / 300));
-  }, { passive: false });
+  }, { passive: false, signal });
   keys.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (/^(Key[WASD]|Arrow|Shift)/.test(e.code)) { walk.keys.add(e.code); if (e.code.startsWith('Arrow')) e.preventDefault(); words.quiet(); }
@@ -196,7 +196,9 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
   });
   else up4();
   if (!over && !params.has('still') && !matchMedia('(prefers-reduced-motion: reduce)').matches) canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1600, easing: 'ease-out' });
-  window.__chrono = { stage: { renderer }, firstFrame: true, seek(t: number) { still = true; time = t; tick(0); draw(0); } };
+  /* over the globe's page its own `__chrono` stays */
+  const alone = !window.__chrono;
+  if (alone) window.__chrono = { stage: { renderer }, firstFrame: true, seek(t: number) { still = true; time = t; tick(0); draw(0); } };
   window.__lab = {
     scene, glass, lens, renderer, camera,
     bench, walk,
@@ -222,5 +224,16 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     /** the viewer has stood up: the table waits as it was left */
     hide() { away = true; noise.hush(true); walk.keys.clear(); bench.release(); },
     show() { away = false; last = 0; noise.hush(false); since = 0; canvas.focus({ preventScroll: true }); words.open(); },
-    leave() { off.abort(); renderer.setAnimationLoop(null); noise.stop(); renderer.dispose(); canvas.remove(); words.remove(); delete window.__lab; } };
+    /** everything given back: the maps, the shapes and the canvas's own context */
+    leave() {
+      /* a plain reason: the browser's own error keeps the call's stack, and with it the whole hall this table stood in */
+      off.abort('left'); renderer.setAnimationLoop(null); noise.stop();
+      for (const s of [scene, glass]) { s.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose(); for (const x of [m.material ?? []].flat()) x.dispose(); }); s.clear(); }
+      for (const m of [files.a, files.b]) for (const t of Object.values(m)) t.dispose();
+      for (const t of [...Object.values(files.own), files.probe, files.yard, ink, ...files.air.map((g) => g.map)]) t.dispose();
+      files.still.length = files.moving.length = 0; lens.dispose();
+      renderer.dispose(); renderer.forceContextLoss(); canvas.remove(); words.remove(); delete window.__lab;
+      if (alone) delete window.__chrono;
+    },
+  };
 }

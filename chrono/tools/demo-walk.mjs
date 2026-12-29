@@ -55,14 +55,17 @@ const page = await browser.newPage({ viewport: { width: size[0], height: size[1]
 page.setDefaultTimeout(240000);
 /* what the GPU holds, counted at the source (every texture, framebuffer and renderbuffer made and not deleted), and the long tasks */
 await page.addInitScript(() => {
-  const live = { tex: 0, fb: 0, rb: 0 }, longs = [];
+  /* by drawing context: one the page has let go (`forceContextLoss`) holds nothing any more, the renderer's own three scratch framebuffers included */
+  const contexts = [], of = (gl) => { let c = contexts.find((x) => x.gl.deref() === gl); if (!c) contexts.push(c = { gl: new WeakRef(gl), tex: 0, fb: 0, rb: 0 }); return c; };
+  const sum = (key) => contexts.reduce((n, c) => { const gl = c.gl.deref(); return !gl || gl.isContextLost() ? n : n + c[key]; }, 0);
+  const live = { get tex() { return sum('tex'); }, get fb() { return sum('fb'); }, get rb() { return sum('rb'); } }, longs = [];
   window.__walk = { live, longs };
   for (const P of [window.WebGL2RenderingContext?.prototype, window.WebGLRenderingContext?.prototype]) {
     if (!P) continue;
     for (const [make, drop, key] of [['createTexture', 'deleteTexture', 'tex'], ['createFramebuffer', 'deleteFramebuffer', 'fb'], ['createRenderbuffer', 'deleteRenderbuffer', 'rb']]) {
       const m = P[make], d = P[drop];
-      P[make] = function () { const o = m.call(this); if (o) live[key]++; return o; };
-      P[drop] = function (o) { if (o) live[key]--; return d.call(this, o); };
+      P[make] = function () { const o = m.call(this); if (o) of(this)[key]++; return o; };
+      P[drop] = function (o) { if (o) of(this)[key]--; return d.call(this, o); };
     }
   }
   /* …and its bytes: each texture's levels and each renderbuffer by their size and format as the page hands them over (a mipmap
@@ -82,13 +85,13 @@ await page.addInitScript(() => {
     if (bytes.now > bytes.peak) bytes.peak = bytes.now;
   };
   const drop = (obj) => { const m = obj && sizeOf.get(obj); if (!m) return; for (const n of m.parts.values()) { bytes.now -= n; bytes.byKind[m.kind] -= n; } sizeOf.delete(obj); };
-  const texOf = (target) => cur.tex[`${cur.unit}|${target === G.TEXTURE_2D || target === G.TEXTURE_2D_ARRAY || target === G.TEXTURE_3D ? target : G.TEXTURE_CUBE_MAP}`];
+  const texOf = (target) => cur.tex[`${cur.unit}|${target === G.TEXTURE_2D || target === G.TEXTURE_2D_ARRAY || target === G.TEXTURE_3D ? target : G.TEXTURE_CUBE_MAP}`]?.deref();
   const dims = (src) => [src?.naturalWidth || src?.videoWidth || src?.displayWidth || src?.width || 0, src?.naturalHeight || src?.videoHeight || src?.displayHeight || src?.height || 0];
   for (const P of [window.WebGL2RenderingContext?.prototype, window.WebGLRenderingContext?.prototype]) {
     if (!P) continue;
     const wrap = (name, f) => { const o = P[name]; if (o) P[name] = function (...a) { const r = o.apply(this, a); try { f.call(this, a); } catch { /* never in the page's way */ } return r; }; };
     wrap('activeTexture', ([u]) => { cur.unit = u; });
-    wrap('bindTexture', ([t, tex]) => { cur.tex[`${cur.unit}|${t}`] = tex; });
+    wrap('bindTexture', ([t, tex]) => { cur.tex[`${cur.unit}|${t}`] = tex ? new WeakRef(tex) : null; });   // weakly: the count must not keep a left canvas, and the scene behind it, alive
     wrap('bindRenderbuffer', ([, rb]) => { cur.rb = rb; });
     wrap('deleteTexture', ([tex]) => drop(tex));
     wrap('deleteRenderbuffer', ([rb]) => drop(rb));
@@ -323,6 +326,12 @@ await inGroup(async () => {
     await page.keyboard.press('KeyF'); await settle(2500); await page.keyboard.press('KeyF');
     const sync = await page.evaluate(() => window.__chrono.dock.current);
     if (sync === 'sync') throw new Error('a walking key opened «В это же время» under the scene');
+    /* LAB-6: down to the table of the experiment and up again; what it took is given back with the hall */
+    await until(() => document.querySelector('.rm-seat')?.style.opacity === '1');
+    await page.evaluate(() => document.querySelector('.rm-seat').click());
+    await until(() => !!window.__lab && getComputedStyle(document.querySelector('.rm-seated')).visibility === 'visible');
+    await page.evaluate(() => document.querySelector('.lm-out').click());
+    await until(() => document.querySelector('.rm-seated').hidden);
     await toGlobe();
     await until(() => !document.querySelector('.rm-host'));
     await leftClean('the 1:1 scene');
