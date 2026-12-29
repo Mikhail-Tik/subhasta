@@ -23,10 +23,10 @@ describe('the grass by the tiers of quality', () => {
   });
   it('and as many blades as the tier can bear', () => {
     const g = make();
-    for (const [k, least, most] of [[share('high'), 100_000, 420_000], [share('mid'), 50_000, 230_000], [share('low'), 12_000, 75_000], [cpu, 4_000, 32_000]] as const) {
+    for (const [k, least, most, part] of [[share('high'), 150_000, 280_000, 0.42], [share('mid'), 80_000, 170_000, 0.45], [share('low'), 30_000, 62_000, 0.6], [cpu, 10_000, 20_000, 0.85]] as const) {
       g.setShare(k); const u = g.uniforms, n = u.uN!.value as number, few = u.uFineN!.value as number;
-      /* whichever way he looks along the ground, not half of what lies round him is reckoned */
-      for (let yaw = 0; yaw < 6.3; yaw += 0.35) { g.sees(lens(yaw, -0.12)); expect(drawn(g)).toBeGreaterThan(least); expect(drawn(g)).toBeLessThan(most); expect((g.mesh.geometry as THREE.InstancedBufferGeometry).instanceCount).toBeLessThan((n * n + few * few) * (k > 0.3 ? 0.62 : 0.8)); }
+      /* whichever way he looks along the ground, only a part of what lies round him is reckoned; the smaller the square, the more its margins weigh */
+      for (let yaw = 0; yaw < 6.3; yaw += 0.35) { g.sees(lens(yaw, -0.12)); expect(drawn(g)).toBeGreaterThan(least); expect(drawn(g)).toBeLessThan(most); expect((g.mesh.geometry as THREE.InstancedBufferGeometry).instanceCount).toBeLessThan((n * n + few * few) * part); }
       /* the fine lattice lies inside the wide one */
       expect(few * 0.5).toBeLessThan(n);
     }

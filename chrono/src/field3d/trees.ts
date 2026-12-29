@@ -504,8 +504,9 @@ void main() {
   off.x += sway * p.y * p.y * hb * 0.3;
   vec3 w = vec3(at.x, ground(at), at.y) + vec3(-dir.y * p.x * wide, p.y * hb, dir.x * p.x * wide) + off;
   /* one blade in five of the late summer's grass is dry already: straw beside its neighbours, as far as they are faded themselves */
-  if (soft && h1(cellW * 3.3 + b) > 0.8) c *= vec3(1.26, 1.06, 1.04);
-  vW = w; vC = c * (0.84 + 0.32 * h1(cellW + b)); vT = p.y;
+  float tall = smoothstep(0.05, 0.22, h);   /* a short turf is one cloth: its blades differ less, or they lie on it like chaff */
+  if (soft && h1(cellW * 3.3 + b) > 0.8) c *= mix(vec3(1.05, 1.01, 1.0), vec3(1.26, 1.06, 1.04), tall);
+  vW = w; vC = c * (1.0 + (h1(cellW + b) - 0.5) * mix(0.1, 0.32, tall)); vT = p.y;
   gl_Position = h < 0.02 ? vec4(2.0, 2.0, 2.0, 1.0) : projectionMatrix * viewMatrix * vec4(w, 1.0);
 }`;
 const GRASS_FS = /* glsl */ `
@@ -539,8 +540,10 @@ export function cellsSeen(camera: THREE.Camera, reach: number, spacing: number, 
   }
   let x0 = 0, x1 = 0, z0 = 0, z1 = 0; const take = (a: number): void => { const u = Math.cos(a) * reach, v = Math.sin(a) * reach; x0 = Math.min(x0, u); x1 = Math.max(x1, u); z0 = Math.min(z0, v); z1 = Math.max(z1, v); };
   if (all) { x0 = z0 = -reach; x1 = z1 = reach; } else { take(look + from); take(look + to); for (let k = Math.ceil((look + from) / (Math.PI / 2)); k * (Math.PI / 2) <= look + to; k++) take(k * (Math.PI / 2)); }
-  const i0 = Math.floor((x + x0 - LEAN) / spacing) - 1, j0 = Math.floor((z + z0 - LEAN) / spacing) - 1;
-  out.set(i0, j0, Math.ceil((x + x1 + LEAN) / spacing) - i0 + 1, Math.ceil((z + z1 + LEAN) / spacing) - j0 + 1);
+  /* nothing grows beyond the reach, so the lean never carries the box out of it */
+  const low = (v: number): number => Math.max(v - LEAN, -reach), high = (v: number): number => Math.min(v + LEAN, reach);
+  const i0 = Math.floor((x + low(x0)) / spacing) - 1, j0 = Math.floor((z + low(z0)) / spacing) - 1;
+  out.set(i0, j0, Math.ceil((x + high(x1)) / spacing) - i0 + 1, Math.ceil((z + high(z1)) / spacing) - j0 + 1);
 }
 /** how many blades grow in a cell */
 const BLADES = 5;
