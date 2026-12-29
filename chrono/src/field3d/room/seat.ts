@@ -82,7 +82,8 @@ export function seatIn(host: HTMLElement, seat: Seat, year: number, signal: Abor
   const quiet = (): void => {
     first = 'now'; for (const e of all) e.classList.add('rm-first');
     host.addEventListener('pointerdown', (e) => { if (!b.contains(e.target as Node)) rest(); }, { signal });
-    addEventListener('keydown', (e) => { if (!layer.contains(e.target as Node) && e.target !== b) rest(); }, { signal });
+    /* on letting the key go: its press the walking eye keeps to itself (shared/eye.ts) */
+    addEventListener('keyup', (e) => { if (!layer.contains(e.target as Node) && e.target !== b) rest(); }, { signal });
   };
   const sit = (): void => {
     if (busy || signal.aborted) return;
