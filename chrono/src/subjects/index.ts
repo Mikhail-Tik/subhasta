@@ -144,12 +144,13 @@ export function subjects(ops: SubjectOps): Subjects {
     const first = !subject;
     subject = s; order = 'time';
     document.documentElement.classList.add('cg-subject');
-    if (!panel) { panel = el('section', 'sj'); panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } }); ops.host.append(panel); }
+    if (!panel) { panel = el('section', 'sj'); ops.host.append(panel); }
     panel.setAttribute('aria-label', s.title); panel.scrollTop = 0;
     paint(); lights();
     if (first && !calm) panel.animate([{ opacity: 0, transform: upright.matches ? 'translateY(2.4rem)' : 'translateX(-2.4rem)' }, { opacity: 1, transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.2,.7,.2,1)' });
     ops.fly(look(s)); ops.address(`#${s.id}`); ops.mark(s.id);
   };
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented && panel && !panel.hidden && !inside) close(); });
   const fold = (): void => { panel?.remove(); panel = null; for (const m of marks) m.e.remove(); marks = []; cancelAnimationFrame(frame); };
   function close(): void {
     if (inside) { leaveHere(); }

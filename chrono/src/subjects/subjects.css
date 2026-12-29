@@ -65,7 +65,7 @@
 @keyframes sj-breathe{50%{transform:scale(1.28);opacity:.75}}
 /* while a subject is open the globe is lit as a day and holds nothing else of its own: all of it comes back with the page closed */
 .cg .cg-gl{transition:filter .9s}
-:root.cg-subject .cg .cg-gl{filter:brightness(1.36) saturate(1.04) contrast(.97)}
+:root.cg-subject .cg .cg-gl{filter:brightness(1.55) saturate(1.02) contrast(.95)}
 :root.cg-subject .cg>:not(.cg-gl,canvas,.cg-grade,.cg-grain,.cg-load,.cg-wait,.cg-top){opacity:0!important;pointer-events:none!important;transition:opacity .5s}
 :root.cg-subject .cg>*:not(.cg-top) *{pointer-events:none!important}
 :root.cg-subject .cg .cg-gl{pointer-events:auto!important}
