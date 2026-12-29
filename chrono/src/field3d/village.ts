@@ -70,6 +70,17 @@ class Frame {
       was = now;
     }
   }
+  /** a hayrick: broad at the shoulder, no side of it like another, leaning a little to where the wind has pressed it (`lot`: its own number, 0..1); kind 2.25 — loose hay */
+  rick(lot: number, rgb: RGB): void {
+    const n = 14, k0 = 0.88 + 0.24 * lot, lean = 0.22 * Math.sin(lot * 40), w = (i: number, h: number): number => 1 + 0.07 * Math.sin(2 * i * TAU / n + lot * 31 + h) + 0.05 * Math.sin(3 * i * TAU / n + lot * 57 - h * 1.7);
+    const ring = (r: number, h: number): THREE.Vector3[] => Array.from({ length: n + 1 }, (_, i) => { const t = (i / n) * TAU, q = r * k0 * w(i % n, h); return this.at(Math.cos(t) * q + lean * h * h * 0.09, Math.sin(t) * q, h * (0.94 + 0.12 * lot)); });
+    let was = ring(1.2, -0.3);
+    for (const [r, h] of [[1.5, 0.45], [1.62, 1.15], [1.42, 1.95], [0.95, 2.75], [0.42, 3.35], [0, 3.62]] as const) {
+      const now = ring(r, h);
+      for (let i = 0; i < n; i++) { const col = tone(rgb, 0.93 + 0.12 * Math.abs(Math.sin(i * 7.3 + h * 3 + lot * 9))); if (r < 0.01) this.m.tri(was[i + 1]!, was[i]!, now[0]!, col, 2.25); else this.m.quad(was[i + 1]!, was[i]!, now[i]!, now[i + 1]!, col, 2.25); }
+      was = now;
+    }
+  }
   /** a pole or a log from p to q (each `a`, `b`, `h`), `t` its half-breadth, with four or more sides */
   beam(p: readonly [number, number, number], q: readonly [number, number, number], t: number, rgb: RGB, k: number, sides = 4, end = rgb): void {
     const A = this.at(...p), B = this.at(...q), ax = new THREE.Vector3().subVectors(B, A).normalize(), u = new THREE.Vector3(0, 1, 0).cross(ax); if (u.lengthSq() < 1e-4) u.set(1, 0, 0); u.normalize();
@@ -374,7 +385,7 @@ export function lot(m: Faces, height: Height, x: number, z: number, yaw: number,
   /* the kitchen garden behind: a wattle fence, a barn or a bath-house at its far end, a hayrick */
 for (const [k, side] of ([[[0.4, far], [back, far]], [[deep - 0.5, -yw - 0.4], [back, -yw - 0.4], [back, far]]] as [number, number][][]).entries()) wattle(side, 0.95, 50 + k * 170);
   { const p = on(back - 4.5, far - 4), g = new Frame(m, p[0], p[2], yaw + (r(14) - 0.5) * 0.2, p[1]); g.box(-2, 2, -1.7, 1.7, -1, 2, tone(OLD, 0.95), 1, false); g.gable(-2, -1.7, 1.7, 2, 1.3, -1, OLD, 1); g.gable(2, -1.7, 1.7, 2, 1.3, 1, OLD, 1); g.roof(-2, 2, -1.7, 1.7, 2, 1.3, 0.4, 0.4, 0.26, THATCH, 2, EAVE); g.box(-2.06, -2, -0.45, 0.45, 0, 1.55, DARK, 1); }
-  if (r(15) > 0.4) { const p = on(deep + 3 + r(16) * 3, far - 2.4); new Frame(m, p[0], p[2], 0, p[1]).turn(0, 0, [[1.25, -0.3], [1.6, 0.9], [1.45, 1.9], [0.7, 3.1], [0, 3.7]], 9, HAY, 2); }
+  if (r(15) > 0.4) { const p = on(deep + 3 + r(16) * 3, far - 2.4); new Frame(m, p[0], p[2], 0, p[1]).rick(r(17), HAY); }
   /* L-108: the beds, raised with a spade, their length away from the house; cabbages on some, the tops of roots on others, one dug over */
   const rick = r(15) > 0.4, a0 = deep + 1.3, a1 = back - 7.4;
   for (let i = 0, b = -yw + 0.5; b < far - 1.3; i++, b += 1.55 + 0.25 * r(200 + i)) {

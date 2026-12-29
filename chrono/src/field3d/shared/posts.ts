@@ -24,6 +24,7 @@ export const hidden = (c: number, P: number): number => { const s = (a: number, 
 export interface Seeker { x: number; z: number; yaw: number; men: number; extras: number; party: number; seed: number; reach: number; slot(n: number): { x: number; z: number; turn?: number } }
 export interface Posted { /** x, z, turn, kind for each man in the body's own frame; its extras from the end of the row */ row: Float32Array; box: [number, number, number, number]; /** how many fire, wait, and stand in the open */ fire: number; wait: number; open: number }
 
+const BARREL = 24;   // m before a barrel where no comrade stands (ours)
 const CELL = 0.4, SEE = 45, AHEAD = SEE + 2, TURNS = [0, 0.16, -0.16, 0.33, -0.33, 0.5, -0.5] as const, SIN = TURNS.map(Math.sin), COS = TURNS.map(Math.cos);
 const NEAR = 60;   // a house farther than this from the ground of the body is nothing to it
 
@@ -31,6 +32,8 @@ const NEAR = 60;   // a house farther than this from the ground of the body is n
 const KEEPS = { share: 0.26, files: 12, ranks: 3, file: 0.62, rank: 0.75, gap: 1.6 } as const;
 /* how many wait behind one house, and how far from the wall */
 const KNOT = 46, SHADE = 13;
+/* the least share of a battalion that must find something to fire from (ours) */
+const LEAST = 0.07;
 
 /** the ground about one body in cells of its own frame: 1 — a wall, 2 — what a man fires over */
 class Ground2 {
@@ -62,7 +65,13 @@ class Ground2 {
 export function nooksOf(all: readonly Seeker[], houses: readonly House[]): (Posted | null)[] {
   const stood = new Map<string, { x: number; z: number }[]>(), key = (x: number, z: number): string => `${Math.floor(x)},${Math.floor(z)}`;
   const near = (x: number, z: number, d: number): boolean => { for (let a = Math.floor(x - d); a <= Math.floor(x + d); a++) for (let b = Math.floor(z - d); b <= Math.floor(z + d); b++) for (const q of stood.get(`${a},${b}`) ?? []) if (Math.hypot(q.x - x, q.z - z) < d) return true; return false; };
-  return all.map((q) => {
+  /* the barrels of all who fire, of whichever body: nobody stands in one's way, and nobody aims at a comrade's back (the first BARREL m of it, a shoulder's width) */
+  const barrels: { x: number; z: number; s: number; c: number }[] = [];
+  const inWay = (x: number, z: number, b: (typeof barrels)[number]): boolean => { const dx = x - b.x, dz = z - b.z, on = dx * b.s - dz * b.c; return on > 0.2 && on < BARREL && Math.abs(dx * b.c + dz * b.s) < 0.45; };
+  const before = (x: number, z: number): boolean => barrels.some((b) => inWay(x, z, b));
+  const blocked = (x: number, z: number, yaw: number): boolean => { const b = { x, z, s: Math.sin(yaw), c: Math.cos(yaw) }; for (const l of stood.values()) for (const e of l) if (inWay(e.x, e.z, b)) return true; return false; };
+  const lodge = (q: Seeker, roomy: boolean): Posted | null => {
+    const had = barrels.length;
     const c = Math.cos(q.yaw), s = Math.sin(q.yaw), slots = Array.from({ length: q.men }, (_, n) => q.slot(n)), whole = q.reach === Infinity;
     let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity; for (const p of slots) { u0 = Math.min(u0, p.x); u1 = Math.max(u1, p.x); v0 = Math.min(v0, p.z); v1 = Math.max(v1, p.z); }
     const room = whole ? { u0: u0 - 14, u1: u1 + 14, v0: v0 - 34, v1: v1 + 52 } : { u0: u0 - q.reach, u1: u1 + q.reach, v0: v0 - q.reach, v1: v1 + q.reach };
@@ -107,30 +116,36 @@ export function nooksOf(all: readonly Seeker[], houses: readonly House[]): (Post
       return !fires.some((f) => { const du = f.u - u, dv = f.v - v, along = du * st - dv * ct; return along > 0 && along < SEE && Math.abs(du * ct + dv * st) < 0.7; });
     };
     const lane = (f: Cand): void => { const st = Math.sin(f.turn), ct = Math.cos(f.turn); for (let d = 0.8; d < SEE; d += CELL) for (const e of [-0.5, 0, 0.5]) { const o = g.at(f.u + st * d + ct * e, f.v - ct * d + st * e); if (o >= 0) g.lane[o] = 1; } };
-    const take = (f: Cand): void => { fires.push(f); lane(f); put(f.u, f.v, f.turn, f.kind); };
+    const aims = (w: { x: number; z: number }, turn: number): void => { barrels.push({ ...w, s: Math.sin(q.yaw + turn), c: Math.cos(q.yaw + turn) }); };
+    const take = (f: Cand): void => { fires.push(f); lane(f); put(f.u, f.v, f.turn, f.kind); aims(world(f.u, f.v), f.turn); };
+    const fits = (w: { x: number; z: number }, f: { turn: number; kind: number }, d: number): boolean => !near(w.x, w.z, d) && !before(w.x, w.z) && !blocked(w.x, w.z, q.yaw + f.turn);
     const apart = (kind: number, lot: number): number => (kind === POST_KIND.low ? 0.85 + 1.7 * lot * lot : 1.05);
     const row = new Float32Array(POSTS * 4), fill = (n: number, p: { u: number; v: number; turn: number; kind: number }): void => { row.set([p.u, p.v, p.turn, p.kind], n * 4); };
     let wait = 0, open = 0;
     if (whole) {
-      /* a company in its ranks where the street is broad enough, behind the middle of the battalion */
+      /* a company in its ranks where the street is broad enough, behind the middle of the battalion; one with no street of its own has none in its ranks, unless the houses cannot hide it all (`roomy`) */
       const formed = Math.min(Math.round(q.men * KEEPS.share), KEEPS.files * KEEPS.ranks * 4), per = KEEPS.files * KEEPS.ranks, deep = Math.ceil(formed / per) * (KEEPS.ranks * KEEPS.rank + KEEPS.gap), half = (KEEPS.files * KEEPS.file) / 2 + 0.6;
       let spot: { u: number; v: number } | null = null, worst = Infinity;
       const sides = new Uint8Array(g.nu * g.nv), W = Math.round(17 / CELL);
       for (let j = 0; j < g.nv; j++) { let l = -1e9; const right = new Int32Array(g.nu); for (let i = g.nu - 1, r = 1e9; i >= 0; i--) { if (g.what[i * g.nv + j] === 1) r = i; right[i] = r; } for (let i = 0; i < g.nu; i++) { if (g.what[i * g.nv + j] === 1) l = i; if (i - l < W && right[i]! - i < W) sides[i * g.nv + j] = 1; } }
       for (let u = room.u0 + half; u <= room.u1 - half; u += 1) for (let v = Math.max(room.v0, 4); v <= room.v1 - deep; v += 1.5) {
         /* (in the street: a house on either hand) */
-        const o = g.at(u, v + deep / 2); const cost = Math.abs(u - (room.u0 + room.u1) / 2) * 0.35 + Math.abs(v - 18) + (o >= 0 && sides[o]! ? 0 : 60); if (cost >= worst) continue;
-        let ok = true; for (let a = -half; a <= half + 0.01 && ok; a += half / 5) for (let b = -0.8; b <= deep && ok; b += 0.7) { if (!g.free(u + a, v + b)) ok = false; else if (b < 1 || b > deep - 1) { const w = world(u + a, v + b); ok = !near(w.x, w.z, 1); } }
+        const o = g.at(u, v + deep / 2); const cost = Math.abs(u - (room.u0 + room.u1) / 2) * 0.35 + Math.abs(v - 18) + (o >= 0 && sides[o]! ? 0 : 60); if (cost >= worst || (cost >= 60 && !roomy)) continue;
+        let ok = true; for (let a = -half; a <= half + 0.01 && ok; a += half / 5) for (let b = -0.8; b <= deep && ok; b += 0.7) { if (!g.free(u + a, v + b)) ok = false; else if (b < 1 || b > deep - 1) { const w = world(u + a, v + b); ok = !near(w.x, w.z, 1) && !before(w.x, w.z); } }
         if (ok) { spot = { u, v }; worst = cost; }
       }
       const ranks: { u: number; v: number; turn: number; kind: number }[] = [];
+      const inRank = (at: { u: number; v: number }, k: number): { u: number; v: number } => {
+        const pl = Math.floor(k / per), m = k % per, r = m % KEEPS.ranks, f = Math.floor(m / KEEPS.ranks), u = at.u + (f - (KEEPS.files - 1) / 2) * KEEPS.file + (rnd(k + 11) - 0.5) * 0.14, v = at.v + pl * (KEEPS.ranks * KEEPS.rank + KEEPS.gap) + r * KEEPS.rank + (rnd(k + 611) - 0.5) * 0.13;
+        return { u, v };
+      };
       if (spot) for (let k = 0; k < formed; k++) {
-        const pl = Math.floor(k / per), m = k % per, r = m % KEEPS.ranks, f = Math.floor(m / KEEPS.ranks), u = spot.u + (f - (KEEPS.files - 1) / 2) * KEEPS.file + (rnd(k + 11) - 0.5) * 0.14, v = spot.v + pl * (KEEPS.ranks * KEEPS.rank + KEEPS.gap) + r * KEEPS.rank + (rnd(k + 611) - 0.5) * 0.13;
+        const { u, v } = inRank(spot, k);
         put(u, v, (rnd(k + 1211) - 0.5) * 0.1, POST_KIND.wait); ranks.push(posts.at(-1)!);
         for (const a of [-0.4, 0, 0.4]) { const o = g.at(u + a, v); if (o >= 0) g.mass[o] = 1; }
       }
       const most = ranks.length + Math.round(q.men * 0.45);
-      for (const f of cands) { if (posts.length >= most) break; const w = world(f.u, f.v); if (clear(f.u, f.v, f.turn) && !near(w.x, w.z, apart(f.kind, rnd(f.lot * 977)))) take(f); }
+      for (const f of cands) { if (posts.length >= most) break; if (clear(f.u, f.v, f.turn) && fits(world(f.u, f.v), f, apart(f.kind, rnd(f.lot * 977)))) take(f); }
       /* the others behind the houses: a wall before each, and a shoulder of it on either side; nearer to the wall first, in knots */
       const shade: { u: number; v: number; rank: number; by: number }[] = [], K = Math.ceil(0.9 / CELL);
       const cover = new Float32Array(g.nu * g.nv).fill(99), whose = new Int32Array(g.nu * g.nv);
@@ -146,12 +161,14 @@ export function nooksOf(all: readonly Seeker[], houses: readonly House[]): (Post
       for (const [least, more, cap] of [[0.78, 0.75, KNOT], [0.7, 0.3, KNOT * 1.7]] as const) for (const p of shade) {
         if (back.length >= need) break;
         const n = many.get(p.by) ?? 0; if (n >= cap) continue;
-        const w = world(p.u, p.v); if (near(w.x, w.z, least + more * rnd(p.rank * 131))) continue;
+        const w = world(p.u, p.v); if (near(w.x, w.z, least + more * rnd(p.rank * 131)) || before(w.x, w.z)) continue;
         many.set(p.by, n + 1);
         const h = rnd(p.rank * 977 + p.u), turn = h < 0.12 ? (h / 0.12 - 0.5) * 5 : (rnd(p.rank * 577 + p.v) - 0.5) * 0.9;
         put(p.u, p.v, turn, POST_KIND.wait); back.push(posts.at(-1)!);
       }
-      if (posts.length < q.men * 0.95) { for (const p of posts) { const w = world(p.u, p.v), l = stood.get(key(w.x, w.z))!; l.splice(l.findIndex((k) => k.x === w.x && k.z === w.z), 1); } return null; }
+      const undo = (): null => { for (const p of posts) { const w = world(p.u, p.v), l = stood.get(key(w.x, w.z))!; l.splice(l.findIndex((k) => k.x === w.x && k.z === w.z), 1); } barrels.length = had; return null; };
+      /* (a hamlet of two or three houses is no cover for a battalion: it keeps its line, and the line goes round them) */
+      if (posts.length < q.men * (roomy ? 0.7 : 0.95) || fires.length < q.men * LEAST) return undo();
       /* the colours and who is with them stand together in the thick of one knot; the officers among those who wait */
       const extra: typeof posts = [], given = new Set<object>(), grab = (p: (typeof posts)[number]): void => { extra.push(p); given.add(p); };
       const K6 = q.extras - q.party;
@@ -163,8 +180,10 @@ export function nooksOf(all: readonly Seeker[], houses: readonly House[]): (Post
       }
       for (let k = 0; k < q.extras; k++) if (extra[k]) fill(POSTS - 1 - k, extra[k]!); else fill(POSTS - 1 - k, { u: 0, v: 1e5, turn: 0, kind: POST_KIND.wait });
       /* the files keep their order from left to right; the last numbers, who fall first, are taken from among all of them */
-      /* (who has found no wall stands where he stood in the line, or behind it, out of the way of the balls) */
-      for (let n = 0; posts.length < need0 && n < q.men * 12; n++) { const p = slots[(n * 7) % q.men]!, v = p.z + 6 + Math.floor(n / q.men) * 1.1, o = g.at(p.x, v), w = world(p.x, v); if (o >= 0 && !g.body[o] && !g.lane[o] && !near(w.x, w.z, 0.6)) put(p.x, v, 0, POST_KIND.wait); }
+      /* (who has found no wall falls in behind the company, or stands where he stood in the line, or behind it, out of the way of the balls) */
+      if (spot) for (let k = formed; posts.length < need0 && k < formed + per * 3; k++) { const { u, v } = inRank(spot, k), o = g.at(u, v), w = world(u, v); if (o >= 0 && !g.body[o] && !g.lane[o] && !near(w.x, w.z, 0.5) && !before(w.x, w.z)) put(u, v, (rnd(k + 1211) - 0.5) * 0.1, POST_KIND.wait); }
+      for (let n = 0; posts.length < need0 && n < q.men * 12; n++) { const p = slots[(n * 7) % q.men]!, v = p.z + 6 + Math.floor(n / q.men) * 1.1, o = g.at(p.x, v), w = world(p.x, v); if (o >= 0 && !g.body[o] && !g.lane[o] && !near(w.x, w.z, 0.6) && !before(w.x, w.z)) put(p.x, v, 0, POST_KIND.wait); }
+      if (posts.length < need0) return undo();
       const left = posts.filter((p) => !given.has(p)).sort((a, b) => a.u - b.u || a.v - b.v);
       const last = Math.floor(q.men * 0.2), tail = left.filter((_, i) => Math.floor(((i + 1) * last) / left.length) > Math.floor((i * last) / left.length)), tails = new Set<object>(tail), head = left.filter((p) => !tails.has(p));
       const order = slots.map((p, n) => ({ n, x: p.x })), first = order.filter((p) => p.n < head.length).sort((a, b) => a.x - b.x || a.n - b.n), end = order.filter((p) => p.n >= head.length);
@@ -174,20 +193,25 @@ export function nooksOf(all: readonly Seeker[], houses: readonly House[]): (Post
       const left = cands.slice();
       for (let n = 0; n < q.men; n++) {
         const p = slots[n]!; let best = -1, d = q.reach;
-        left.forEach((f, k) => { const e = Math.hypot(f.u - p.x, f.v - p.z); if (e < d) { const w = world(f.u, f.v); if (clear(f.u, f.v, f.turn) && !near(w.x, w.z, apart(f.kind, f.lot))) { d = e; best = k; } } });
+        left.forEach((f, k) => { const e = Math.hypot(f.u - p.x, f.v - p.z); if (e < d) { if (clear(f.u, f.v, f.turn) && fits(world(f.u, f.v), f, apart(f.kind, f.lot))) { d = e; best = k; } } });
         if (best >= 0) { const f = left[best]!; left.splice(best, 1); take(f); fill(n, f); continue; }
-        /* in the open: where he would stand, or the nearest clear ground; turned from a wall if there is one before him */
-        let u = p.x, v = p.z; for (let r = 0.5; r < 14 && !g.free(u, v); r += 0.5) for (let k = 0; k < 12 && !g.free(u, v); k++) { u = p.x + Math.cos(k * 0.5236) * r; v = p.z + Math.sin(k * 0.5236) * r; }
-        const turn = TURNS.find((_, k) => g.sees(u, v, SIN[k]!, COS[k]!) >= SEE), w = world(u, v);
+        /* in the open: where he would stand, or the nearest clear ground with nobody before his barrel; turned from a wall if there is one before him */
+        const own = (p.turn ?? 0) * 0.5, look = (u: number, v: number): number | undefined => { for (const t of TURNS) for (const e of [t + own, t]) if (g.sees(u, v, Math.sin(e), Math.cos(e)) >= SEE) return e; return undefined; };
+        const good = (u: number, v: number): boolean => { if (!g.free(u, v)) return false; const t = look(u, v), w = world(u, v); return t !== undefined && fits(w, { turn: t, kind: 0 }, 0.8); };
+        let u = p.x, v = p.z, ok = good(u, v); for (let r = 0.6; r < 14 && !ok; r += 0.6) for (let k = 0; k < 12 && !ok; k++) { u = p.x + Math.cos(k * 0.5236 + r) * r; v = p.z + Math.sin(k * 0.5236 + r) * r; ok = good(u, v); }
+        if (!ok) { u = p.x; v = p.z; for (let r = 0.5; r < 14 && !(g.free(u, v) && !near(world(u, v).x, world(u, v).z, 0.6)); r += 0.5) for (let k = 0; k < 12 && !(g.free(u, v) && !near(world(u, v).x, world(u, v).z, 0.6)); k++) { u = p.x + Math.cos(k * 0.5236) * r; v = p.z + Math.sin(k * 0.5236) * r; } }
+        const turn = ok ? look(u, v) : undefined, w = world(u, v);
+        /* (one with a neighbour or a wall close by keeps to his place: `shut`) */
         let shut = near(w.x, w.z, 1); for (let a = -10; a <= 10 && !shut; a += 2) for (let b = -10; b <= 10 && !shut; b += 2) if (g.body[Math.max(0, g.at(u + a * CELL, v + b * CELL))]) shut = true;
-        put(u, v, turn === undefined ? 0 : turn + (p.turn ?? 0) * (shut ? 0.3 : 1), turn === undefined ? POST_KIND.wait : shut ? POST_KIND.shut : POST_KIND.open); fill(n, posts.at(-1)!);
+        put(u, v, turn ?? 0, turn === undefined ? POST_KIND.wait : shut ? POST_KIND.shut : POST_KIND.open); fill(n, posts.at(-1)!); if (turn !== undefined) aims(w, turn);
         if (turn === undefined) wait++; else open++;
       }
       if (!fires.length && !wait) return null;
     }
     const box: Posted['box'] = [Infinity, -Infinity, Infinity, -Infinity]; for (const p of posts) { box[0] = Math.min(box[0], p.u); box[1] = Math.max(box[1], p.u); box[2] = Math.min(box[2], p.v); box[3] = Math.max(box[3], p.v); }
     return { row, box, fire: fires.length, wait, open };
-  });
+  };
+  return all.map((q) => lodge(q, false) ?? (q.reach === Infinity ? lodge(q, true) : null));
 }
 
 /** The rows of posts the figures read: a body's row and one is its number; the row is given again to another when nobody has asked for it longest. */

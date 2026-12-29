@@ -877,7 +877,7 @@ ${BEARER_VS.start}
   }
   /* L-98: a ball has gone close by, a man has fallen near (shared/startle.ts): the knees give, the trunk and the head go down, the head turns; the feet stay */
   vec3 st = startled(at.xz, yaw, seed);
-  float low = gNook > 3.5 && gNook < 4.5 ? gHide : 0.0;   // L-118: he loads bent down behind the fence
+  float low = gNook > 3.5 && gNook < 4.5 ? gHide * (0.55 + 0.6 * hash11(seed * 61.3)) : 0.0;   // L-118: he loads bent down behind the fence, each as low as he cares to
   hipY -= 0.085 * st.x * (1.0 - sit) + bent.y + ${BEND.toFixed(2)} * low;
   float bob = hipY - ${JOINT.hipL[1]};
   /* the living rank: standing, no man is quite square to the front nor quite upright, and each breathes in his own rhythm */
