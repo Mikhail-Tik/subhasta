@@ -1,0 +1,492 @@
+Общий набор живых звуков ChronoGlobe (docs/audio/foley/)
+
+Все звуки записаны микрофоном. Записи в общественном достоянии (Public Domain Mark) или отданы без условий (CC0);
+права прочитаны на странице каждой записи 29 декабря 2026. Нарезка, сведение и громкость: chrono/tools/foley.py.
+Каждый удар взят из одной записи, ничто ни на что не наложено. Помета «замена» значит, что записан похожий предмет, а не тот самый.
+
+шипение пара или воздуха
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_WATER  «WATRStm_Steam or air hissing_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: воздух уходит через узкое горло (замена)
+
+уздечка и кожа в руках
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Foley_Props_1  «R12-62-Bridle and Leather Foley.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: уздечка, ремни
+
+выстрел из пушки
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_GUNS  «CANNON/GUNCano_Cannon shot_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: своя батарея рядом (замена)
+
+выстрел большой пушки
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_GUNS  «CANNON/GUNCano_Big cannon with reverb_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: своя батарея рядом (замена)
+
+пушки вдали
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_GUNS  «CANNON/GUNCano_Distant cannon fire_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: пушка в нескольких сотнях шагов (замена)
+
+железное снаряжение брякает на солдатах
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Foley_Props_5  «R27-43-Metal Gear Rattles on Army.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: звякнуло железо на солдате (замена)
+
+полуденный выстрел из орудия рядом с толпой
+  maciej janasik, Рим, холм Яникул, 2 сентября 2014
+  https://archive.org/details/aporee_24933_28927  «cannin.mp3»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: своя батарея рядом (замена)
+
+отряд идёт в ногу
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Footsteps_3  «R11-19-Army Marching Steadily.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: отряд идёт в ногу (замена)
+
+отряд идёт в ногу по щебню
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Footsteps_4  «R27-40-March on Gravel Road.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: отряд идёт по дороге
+
+пушечный салют издалека
+  Benjamin Trimoreau, Копенгаген, 16 апреля 2017
+  https://archive.org/details/aporee_41239_47055  «Aporee170416001Cannonsandslidingbridge.mp3»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: пушка далеко (замена)
+
+большой камень катится с холма
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/GOLD_TAPE_43_Seismic_Effects  «G43-08-Large Rock Rolls Down Hill.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: ядро катится (замена)
+
+барабанная дробь
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Music  «R16-11-Snare Drum Roll.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: барабанная дробь (замена)
+
+мужчина вздыхает
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Voices_Men_1  «R15-42-Man Sighing.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: вздохнул
+
+малый барабан
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Music  «R17-07-Snare Drum.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: барабан бьёт (замена)
+
+лошадь фыркает
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/GOLD_TAPE_38_Horses  «G38-16-Four Horse Snorts.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: лошадь фыркнула
+
+лошади фыркают
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/GOLD_TAPE_38_Horses  «G38-08-Horses Snorting.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: лошадь фыркнула
+
+идёт человек в сапогах и снаряжении
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Footsteps_4  «R17-22-Cowboy or Soldier Walking.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: шаг по земле, сапог и ремни
+
+тяжёлый камень падает
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_ROCKS  «CRASH & DEBRIS/ROCKCrsh_Heavy stone falling onto stone_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: ядро ударило в землю (замена)
+
+мужчина откашливается
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Voices_Men_1  «R15-24-Man Clearing Throat and Coughing.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: закашлялся в шеренге
+
+ветер в пшеничном поле
+  Frank Schulte, Лонгсдорф, Люксембург, 7 августа 2012
+  https://archive.org/details/aporee_14377_16731  «LongsdorfnordlichKornfeldimWind.mp3»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: ветер в поле
+
+мужчина вдыхает и выдыхает
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Voices_Men_1  «R15-52-Man Breathing In and Out.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: вдох, выдох
+
+встряхивают тяжёлую ткань
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Foley_Props_3  «R26-10-Shaking Heavy Cloth.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: тяжёлая ткань: полу отвели, шинель легла, рука в рукаве, шинель снимают, шорох скафандра (замена), рука в скафандре двинулась (замена)
+
+двери старой деревянной хибары хлопают на ветру
+  alas23/sala, Утена, Литва, 18 сентября 2019
+  https://archive.org/details/aporee_46305_52604  «thehutatwatertower.wav»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: дверь избы на ветру
+
+костёр в сумерках
+  speltier, Роллей-Лейк, Канада, 3 октября 2020
+  https://archive.org/details/aporee_51228_58465  «20201004RolleyLakePark.mp3»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: костёр, треск пореже
+
+маленький костёр, вокруг птицы
+  alas23/sala, Литва, 12 апреля 2019
+  https://archive.org/details/aporee_43670_49721  «smallfireplace.wav»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: треснуло в костре
+
+небольшой костёр под деревьями
+  Jeremy Hegge, Роял-парк, Новый Южный Уэльс, 26 мая 2018
+  https://archive.org/details/aporee_40321_46050  «marleylagoonfire.mp3»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: костёр, треснуло в костре
+
+выстрел из кремнёвого ружья
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_GUNS  «GUNAntq_Flintlock fire_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: выстрел (замена)
+
+деревянная калитка скрипит на ветру
+  Peter Cusack, Уэствудское болото, Англия, 29 января 2022
+  https://archive.org/details/aporee_55554_63501  «14921611Westwoodmarshgatecreakstrongwindsedit.mp3»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: скрипнули ворота (замена)
+
+мелкое стекло бьётся и сыплется
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_GLASS  «GLASCrsh_Small glass breaks_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: сосуд лопнул, сыплется стеклянная крошка
+
+работа в мастерской стекла
+  collettivocromocinque, мастерская стекла Элизы Бонифачо, Куорнье
+  https://archive.org/details/aporee_70353_82019
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: взяли или поставили стекло
+
+мелкая волна у берега озера
+  Flavien Gillié, озеро Бютгенбах, 5 января 2022
+  https://archive.org/details/aporee_55366_63266  «20220105LacdeButgenbachPCMD100Wide.wav»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: волна у берега
+
+рябь Влтавы у причала
+  Peter Cusack, Прага, 7 апреля 2022
+  https://archive.org/details/aporee_56670_64826  «15371423Vlatavalandingstageedit.mp3»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: рябь у самой воды
+
+насосом надувают матрас
+  maciej janasik, Барселона, 14 июня 2024
+  https://archive.org/details/aporee_64564_74510  «pumper.mp3»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: мехи: выдох и вдох (замена)
+
+тяжёлый металл на каменном полу
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_METAL  «METLCrsh_Heavy metal objets crashing on stone floor;_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: щипцы положили на камень
+
+металл о металл
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_METAL  «METLImpt_Misc metal hitting metal; good tone; bad_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: губки щипцов взяли сосуд (замена)
+
+выстрелы из мушкета
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_GUNS  «GUNAntq_Musket shots_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: выстрел (замена)
+
+царапанье пера
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Foley_Props_1  «R09-64-Pen or Tape Scratches.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: перо по бумаге (замена)
+
+воду льют в бутыли
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Water_2  «R29-25-Pouring Water into Bottles.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: жидкость льётся в сосуд, жидкость льётся в сосуд, вторая
+
+ровный гул огня
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_FIRE  «FIREBurn_Fire burning with rumble; without crackle_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: гул углей под мехами (замена)
+
+металл скользит
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_METAL  «METLFric_Sliding metal scrapes_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: металл повели по металлу (замена)
+
+шаги по снегу на льду
+  isaiahbowenkarlyn, водохранилище Кабин-Крик, Аляска, 18 февраля 2026
+  https://archive.org/details/aporee_70982_82777  «STE07820260219224727.flac»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: шаг по снегу
+
+на кухне разбирают кружки
+  maciej janasik, Познань, 21 января 2025
+  https://archive.org/details/aporee_66902_77410  «cupsror.mp3»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: горшок стал на камень (замена)
+
+раскалённое железо опускают в воду
+  Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017
+  https://archive.org/details/sow-blacksmith-ed1  «misc/steel/110_steel_hot-to-water_4bar.wav»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: раскалённое железо в воду
+
+молот по раскалённому железу на наковальне, красный жар
+  Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017
+  https://archive.org/details/sow-blacksmith-ed1  «anvil/16_lokomo-a-100kg_1-red-glow4_4bar.wav»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: молот по наковальне
+
+молот по раскалённому железу на наковальне, жёлтый жар
+  Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017
+  https://archive.org/details/sow-blacksmith-ed1  «anvil/17_lokomo-a-100kg_1-yellow-glow4_4bar.wav»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: молот по наковальне
+
+молот по раскалённому железу на наковальне, белый жар
+  Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017
+  https://archive.org/details/sow-blacksmith-ed1  «anvil/18_lokomo-a-100kg_1-white-glow4_4bar.wav»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: молот по наковальне
+
+в горн подсыпают уголь
+  Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017
+  https://archive.org/details/sow-blacksmith-ed1  «forge/55_forge_1-adding-coal_1bar.wav»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: в горн подсыпали угля, горшок сел в угли (замена)
+
+уголь горит в кузнечном горне
+  Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017
+  https://archive.org/details/sow-blacksmith-ed1  «forge/58_forge_1-coal-burning_8bar.wav»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: треснул уголь (замена), угли тлеют и потрескивают (замена), жар вблизи (замена), угли тлеют и потрескивают
+
+уголь горит в кузнечном горне под дутьём, вблизи
+  Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017
+  https://archive.org/details/sow-blacksmith-ed1  «forge/60_forge_coal-burning-fan-close_4bar.wav»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: треснул уголь (замена)
+
+железный инструмент по камню
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Tools  «R26-21-Metal Hand Tools on Stone.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: щипцы положили на камень, щипцы сняли с камня
+
+роняют деревянную бочку
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_WOOD  «IMPACT/WOODImpt_Wooden barrel drop; several_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: ведро стукнуло о сруб (замена)
+
+две лошади идут по грунтовой дороге
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Animals_Horses_4  «R22-05-Two Horses on Dirt Road.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: лошадь переступила
+
+деревянная дверь
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/GOLD_TAPE_31_Doors  «G31-08-Wooden Door Sounds.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: дверь закрыли
+
+ручка, щеколда, стук в деревянную дверь
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Doors  «R30-22-Wood Door Hardware Variety.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: постучали в дверь, щеколда, ручка двери
+
+сильный плеск в воде
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Water_2  «R27-12-Heavy Splashing in Water.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: плещутся в воде
+
+лошади идут по грязи
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Animals_Horses_4  «R23-63-Horses in Mud.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: лошади идут по грязи
+
+шаги по грязи, брякает узда
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Footsteps_4  «R25-21-Muddy Footsteps with Bridle Rattles.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: шаг по грязи, брякнула узда
+
+мужчина запыхался
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Voices_Men_1  «R15-33-Man Out of Breath.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: сбитое дыхание
+
+воду льют в чан
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Water_2  «R27-10-Water Pours into Tub.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: льют воду из ведра (замена)
+
+скрипит деревянный блок
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/GOLD_TAPE_27_Creaks  «G27-04-Wood Pulley Creak.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: ворот колодца (замена)
+
+человека окунают в чан и поднимают из воды
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Water_2  «R27-11-Water Splash Into and Out of Tub..flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: капля падает в воду, человек уходит под воду (замена), человек встаёт из воды, с него льёт (замена)
+
+женщина дышит
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Voices_Women  «R15-55-Woman Breathing.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: дышит женщина
+
+лошадь идёт по доскам
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/GOLD_TAPE_38_Horses  «G38-05-Horse Walks on Wood Floor.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: копыто по доскам
+
+щелчки металла
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_MECHANICAL  «CLICK/MECHClik_Metal clicks; several takes_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: щелчок замка, металла (замена)
+
+тикают часы
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Machines_2  «R28-23-Clock Ticking.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: часы, ход громче (замена)
+
+щёлкают выключатели света
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_MECHANICAL  «SWITCH/MECHSwtch_Footsteps; turning off several light switches_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: щёлкнул тумблер (замена)
+
+мужчина дышит, слышен клапан
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Voices_Mixed  «R17-51-Man Breathing.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: дыхание с клапаном (замена)
+
+электромотор с шипением воздуха
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/GOLD_TAPE_40_Motors  «G40-05-Electric Motor with Hiss.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: вентилятор посуше, с воздухом (замена)
+
+тикают маленькие часы
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Machines_2  «R28-22-Small Clock Ticking.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: часы на приборной доске (замена)
+
+вентиляция подводной лодки
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/GOLD_TAPE_45_Submarine_Effects  «G45-22-Submarine Air Conditioner.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: вентилятор кабины (замена)
+
+стеклянный колокольчик
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_BELLS  «HANDBELL/BELLHand_Glass bell; medium size_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: стекло зазвенело (замена)
+
+вода пузырится
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Water_2  «R23-30-Water Bubbling.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: газ идёт пузырями через жидкость (замена)
+
+звякнуло стекло, поставили бутылку
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Foley_Props_1  «R15-86-Clinking and Bottle Down.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: стекло о стекло
+
+звякают монеты
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Foley_Props_1  «R15-81-Metal Clanking Coins.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: чашки весов звякнули (замена)
+
+из бутылки наливают в стакан
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Foley_Props_5  «R30-23-Pour Liquid from Bottle to Glass.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: налили в стакан
+
+листают журнал
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Foley_Props_2  «R17-54-Turning Magazine Pages.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: перевернули страницу журнала (замена)
+
+мелкие металлические предметы кладут на металлический поднос
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Foley_Props_5  «R29-08-Small Metal Objects on Metal Tray.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: гирька на чашку весов (замена)
+
+льют воду из бутылки
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Water_1  «R17-57-Water Bottle Pouring.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: налили в стакан
+
+старт шаттла, из кабины
+  НАСА, звукозаписывающая служба Космического центра имени Джонсона (Хьюстон)
+  https://archive.org/details/NasaAudioHighlightReels  «Launch-Sound_Shuttle-Launch-In-Cabin.wav»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: старт изнутри: толчок, дрожь, рёв (замена), гул выведения изнутри (замена)
+
+старт «Союза», снаружи
+  НАСА, звукозаписывающая служба Космического центра имени Джонсона (Хьюстон)
+  https://archive.org/details/NasaAudioHighlightReels  «Launch-Sound_Soyuz-Launch.wav»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: старт снаружи: удар зажигания и рёв (замена), рёв двигателей снаружи (замена)
+
+метель
+  alas23/sala, Грибеляй, Литва, 4 марта 2023
+  https://archive.org/details/aporee_59354_68115  «blizzardplane.flac»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: ветер в открытом поле зимой
+
