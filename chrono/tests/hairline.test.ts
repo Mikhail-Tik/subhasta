@@ -12,7 +12,7 @@ const person = (dress: Dress, id: string): Figure => ({ id, dress, pose: 'stand'
 describe('the line of the hair', () => {
   it('thins out to nothing at its edge and is whole over the crown, for every cut and age', () => {
     for (const style of [{}, { temple: 1 }, { bald: 0.7, temple: 0.6 }, { crown: 1 }, { burn: 1, burnW: 0.5 }, { fringe: 1 }]) for (const cut of ['short', 'long', 'bun'] as const) for (const seed of [2, 17, 41]) {
-      const g = atDetail(1, () => hairOf(cut, faceOf(seed), seed, style, true))[0]!, thin = thinOf(g), cols = thin.length / 17;
+      const g = atDetail(1, () => hairOf(cut, faceOf(seed), seed, style, true))[0]!, thin = thinOf(g), cols = thin.length / 21; /* (P-16: 20 rows near by, so that the crown is a dome) */
       expect(cols % 1).toBe(0);
       for (const t of thin) { expect(t).toBeGreaterThanOrEqual(0); expect(t).toBeLessThanOrEqual(1); }
       /* the whole first row is its edge: no straight cut can be seen there */

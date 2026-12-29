@@ -1,0 +1,99 @@
+import * as T from 'three';
+import { Carving, LEATHER, METAL } from './carving';
+import type { V3 } from '../shared/form';
+import type { person } from './portrait';
+
+export interface Grip {
+  top: T.Vector3;
+  palm: T.Vector3;
+  exit: T.Vector3;
+}
+
+// Rest coordinates in the HM08 hand. The seam runs along the little finger
+// and the join of the thumb gusset. Both are carried by the wrist bone.
+export function glove({ man, attach, turn }: ReturnType<typeof person>) {
+  const hand = man.getObjectByName('Hands') as T.SkinnedMesh;
+  hand.geometry = hand.geometry.clone();
+  const p = hand.geometry.getAttribute('position'), n = hand.geometry.getAttribute('normal');
+  for (let i = 0; i < p.count; i++) {
+    const x = Math.abs(p.getX(i)), y = p.getY(i), z = p.getZ(i);
+    const thumb = Math.exp(-(((z - .057) / .023) ** 2 + ((y - .746) / .039) ** 2));
+    const dorsal = T.MathUtils.smoothstep(x, .233, .253);
+    const knuckle = Math.exp(-(((y - .71) / .013) ** 2)) * (.6 + .4 * Math.cos((z - .012) * 283));
+    const fold = Math.sin(409 * y + 51 * z + 1.6 * Math.sin(z * 83)) * Math.exp(-(((y - .78) / .02) ** 2));
+    const layer = .0021 + .004 * thumb + dorsal * (.0046 * knuckle + .0018 * fold);
+    p.setXYZ(i, p.getX(i) + layer * n.getX(i), y + layer * n.getY(i), z + layer * n.getZ(i));
+  }
+  hand.geometry.computeVertexNormals();
+  const seam = new T.MeshStandardMaterial({ vertexColors: true, roughness: .72, side: T.DoubleSide });
+  const metal = new T.MeshStandardMaterial({ vertexColors: true, metalness: .43, roughness: .56 });
+  const grips = [];
+  for (const sd of ['R', 'L']) {
+    const sign = sd === 'R' ? -1 : 1;
+    function close(f: number) {
+      for (let i = 2; i <= 5; i++) {
+        turn('d' + i + '1' + sd, i === 2 ? .06 : i === 5 ? -.105 : -.04, i === 5 ? sign * .26 : 0, -sign * (.28 + f * (.64 + .027 * (i - 2))));
+        turn('d' + i + '2' + sd, 0, 0, -sign * (.41 + f * .86));
+        turn('d' + i + '3' + sd, 0, 0, -sign * (.16 + f * .47));
+      }
+      turn('d11' + sd, .38 * f, sign * .02 * f, -sign * .08 * f);
+      turn('d12' + sd, .06 + .48 * f, sign * .17 * f, -sign * .18 * f);
+      turn('d13' + sd, .64 * f, -sign * .14 * f);
+    }
+    close(sd === 'R' ? 1 : 0);
+    const k = new Carving();
+    // Follow the actual convex surface, including the gathered leather.
+    for (const edge of [-1, 1]) {
+      const line: V3[] = [];
+      for (let j = 0; j < 23; j++) {
+        const t = j / 22, y = .803 - (edge < 0 ? .081 : .064) * t;
+        const z = .012 + edge * (.022 + .012 * t - (edge > 0 ? .009 * Math.sin(Math.PI * t) : 0));
+        let total = 0, x = 0;
+        for (let i = 0; i < p.count; i++) {
+          if (sign * p.getX(i) < .227 || sign * n.getX(i) < .22) continue;
+          const r = (p.getY(i) - y) ** 2 + (p.getZ(i) - z) ** 2;
+          if (r > .00012) continue;
+          const w = 1 / (.000009 + r) ** 2;
+          total += w; x += p.getX(i) * w;
+        }
+        if (total > 0) line.push([x / total + sign * .00045, y, z]);
+      }
+      if (line.length > 1) {
+        k.line(line, .00128, 0x59301d, LEATHER, .51, 36);
+        k.line(line.map(([x,y,z]): V3 => [x + sign * .00046, y, z - edge * .0015]), .00065, 0x94613d, LEATHER, .45, 36);
+      }
+    }
+    attach('hand' + sd, new T.Mesh(k.finish(), seam));
+    const trim = new Carving();
+    // The inner return of the turned cuff closes against the glove.
+    trim.rows(18, 48, true, (j, i) => {
+      const t = j / 17, a = -i * Math.PI / 24;
+      const r = .017 + .022 * Math.sin(t * Math.PI / 2);
+      trim.vertex([sign * .233 + r * Math.cos(a), .802 - .0035 * Math.sin(t * Math.PI) + .004 * t, .012 + (r + .007) * Math.sin(a)],
+        [Math.cos(a) * .36, -1, Math.sin(a) * .36], j === 16 ? 0x835234 : 0x51321e, LEATHER, .69 + .31 * t);
+    });
+    for (const y of [.819, .851]) {
+      const x = sign * (.274 + .13 * (y - .814)), z = .011;
+      trim.oval([x, y, z], [.0038, .008, .008], 0x976b34, METAL);
+      trim.add(new T.TorusGeometry(.0068, .00076, 6, 32).rotateY(Math.PI / 2).translate(x + sign * .002, y, z), 0xc39354, METAL);
+      trim.oval([x + sign * .003, y, z], [.0015, .005, .005], 0xb68646, METAL);
+    }
+    for (const y of [.801, .87]) {
+      trim.add(new T.TorusGeometry(y < .81 ? .039 : .051, .00145, 8, 46).scale(1, 1.13, 1).rotateX(Math.PI / 2).translate(sign * .233, y, .012), 0x66432b, LEATHER);
+    }
+    attach('arm' + sd, new T.Mesh(trim.finish(), metal));
+    const base = new T.Object3D();
+    attach('hand' + sd, base);
+    const grip = { top: new T.Vector3(), palm: new T.Vector3(), exit: new T.Vector3() };
+    let last = sd === 'R' ? 1 : 0;
+    grips.push((closed: number) => {
+      if (last !== closed) { close(closed); last = closed }
+      base.updateWorldMatrix(true, false);
+      grip.top.set(sign * .216, .715, .056).applyMatrix4(base.matrixWorld);
+      grip.palm.set(sign * .206, .718, .012).applyMatrix4(base.matrixWorld);
+      grip.exit.set(sign * .208, .724, -.029).applyMatrix4(base.matrixWorld);
+      return grip;
+    });
+  }
+  return { right: grips[0], left: grips[1] };
+}

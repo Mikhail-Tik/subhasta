@@ -887,6 +887,34 @@ export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
 /* ───────── B-67: the ground a work's men trod and the fire ploughed ───────── */
 /** A strip of earth laid on the ground as the roads are (buildRoads, roadMaterial): soft at its sides, ruts down it. */
 export interface GroundStrip { pts: { x: number; z: number }[]; width: number }
+/* Z-7. A convex lunette has two wings well beyond the central approach.
+ * Keep its traced floor with the other strips, in the same road draw. */
+class BatteryFloor implements GroundStrip {
+  constructor(readonly pts: GroundStrip['pts'], readonly width: number) {}
+
+  // Subdivide a fan so that the centre follows the hill too. The radial
+  // coordinate is continuous across every seam, including the open gorge.
+  lay(g: Pick<Ground, 'heightAt'>, pos: number[], sides: number[], wear: number[]): void {
+    const cx = this.pts.reduce((s,p) => s+p.x,0) / this.pts.length;
+    const cz = this.pts.reduce((s,p) => s+p.z,0) / this.pts.length;
+    const steps = Math.ceil(Math.max(this.width, ...this.pts.map(p => Math.hypot(p.x-cx,p.z-cz))) / 4);
+    for (let k = 0; k < this.pts.length; k++) {
+      let a = this.pts[k]!, b = this.pts[(k+1) % this.pts.length]!;
+      if ((a.x-cx)*(b.z-cz) > (b.x-cx)*(a.z-cz)) [a,b] = [b,a];
+      const vertex = (i: number, j: number) => {
+        const x = cx + ((a.x-cx)*i + (b.x-cx)*j) / steps;
+        const z = cz + ((a.z-cz)*i + (b.z-cz)*j) / steps;
+        pos.push(x, g.heightAt(x,z) + .048, z);
+        sides.push(0); wear.push(6 + (i+j)/steps);
+      };
+      for (let i = 0; i < steps; i++) for (let j = 0; j < steps-i; j++) {
+        vertex(i,j); vertex(i+1,j); vertex(i,j+1);
+        if (i+j+2 <= steps) { vertex(i+1,j); vertex(i+1,j+1); vertex(i,j+1); }
+      }
+    }
+  }
+}
+
 /** What a work held in battle leaves on the ground, a reconstruction (no source draws the floor of a work on the day):
  *  - `trodden`: the floor inside the outline beaten bare by the gunners and the battalion behind them, the wheels of the guns
  *    run in through the gorge, and the way in from the rear, where the ammunition came up and the wounded were carried out;
@@ -935,6 +963,7 @@ export function workGround(w: Work, seed: number): { trodden: GroundStrip[]; mar
       const into = Math.min(6, aL - 7);
       trodden.push({ pts: [{ x: gx - ux * 40, z: gz - uz * 40 }, { x: gx - ux * 4, z: gz - uz * 4 },
         { x: gx + ux * into, z: gz + uz * into }], width: 6 });
+      if (w.kind === 'lunette' && T.length >= 5) trodden.push(new BatteryFloor(T, gw * .5));
     }
   } else {
     let r = Infinity;
@@ -970,6 +999,7 @@ export function workGround(w: Work, seed: number): { trodden: GroundStrip[]; mar
 export function buildRoads(g: Pick<Ground, 'heightAt'>, roads: GroundStrip[], firstWorn: number | 'shot' = roads.length): THREE.BufferGeometry {
   const pos: number[] = [], side: number[] = [], wear: number[] = [];
   for (const [index, r] of roads.entries()) {
+    if (r instanceof BatteryFloor) { r.lay(g, pos, side, wear); continue; }
     // One coordinate per complete trace. -1 for surveyed roads, 0..1 for an
     // approach, 2..3 for a shell pit and 4..5 for the longer furrow of a ball.
     const offset = firstWorn === 'shot' ? (r.width < 1 ? 4 : 2) : index >= firstWorn ? 0 : -1;
@@ -1032,7 +1062,38 @@ export function roadMaterial(shared: Record<string, THREE.IUniform>): THREE.Shad
         c = mix(c,vec3(.26,.195,.135),rut*(.51+.34*wet));
         c = mix(c, vec3(0.44, 0.47, 0.30), (1.0 - smoothstep(0.0, 0.14, s)) * 0.35);
         float a = 1.0 - smoothstep(0.7, 1.0, s + (n2(vW.xz * 0.35) - 0.5) * 0.25);
-        if (vWear > 1.5) {
+        if (vWear > 5.5) {
+          // Следы ног и колёс внутри люнета. Направление, шаг,
+          // ширина колеи и степень вытаптывания — допущение.
+          float span = length(fwidth(p));
+          float close = 1.-smoothstep(.026,.14,span);
+          float patchTone = n2(p*.155);
+          float dirt = .37*(patchTone-.5) + .38*(hollow-.5) + .24*grains;
+          float edge = vWear-6. + .22*dirt;
+          a = (1.-smoothstep(.67,.988,edge)) * (1.-smoothstep(6.94,7.,vWear)) * (.95+.05*patchTone);
+          c = mix(vec3(.385,.29,.187), vec3(.603,.511,.397), smoothstep(-.24,.23,dirt));
+          if (close > .0) {
+            vec2 q = vec2(dot(p,vec2(.866,-.5)),dot(p,vec2(.5,.866)));
+            float line = floor(q.y/5.);
+            float across_ = mod(q.y,5.)-2.5 + .93*(n2(q*.094)-.5) + .06*grains;
+            float groove = abs(abs(across_)-.76);
+            float worn = smoothstep(.29,.6,n2(vec2(q.x*.19,line)));
+            float track = (1.-smoothstep(.046,.125,groove))*worn;
+            float bank = 1.-smoothstep(.0,.05,abs(groove-.14));
+            vec2 stepAt = q / vec2(.65,.86);
+            vec2 id = floor(stepAt);
+            float facing = (h1(id+6.)-.5)*3.1;
+            vec2 boot = (fract(stepAt)-.5)*vec2(.65,.86) - .24*(vec2(h1(id),h1(id+3.))-.5);
+            boot = mat2(cos(facing),sin(facing),-sin(facing),cos(facing))*boot;
+            float toe = length((boot-vec2(.058,0.))/vec2(.103,.059));
+            float heel = length((boot+vec2(.081,0.))/vec2(.051,.047));
+            float print_ = (1.-smoothstep(.64,1.18,min(toe,heel)+grains*.38))*smoothstep(.24,.65,h1(id+.7));
+            float grit = (n2(p*24.)-.5)*(1.-smoothstep(.012,.05,span));
+            float clod = (n2(p*10.4 + grains)-.5);
+            c *= 1. + close*(.23*grains + .32*clod + .42*grit + .23*bank*worn - .32*track - .35*print_);
+          }
+          pool = 0.;
+        } else if (vWear > 1.5) {
           // Допущение: у воронки рваная кромка, за ударом ядра остаётся
           // мелеющая борозда. Ни колеи, ни прямого среза в конце следа.
           bool furrow = vWear > 3.5;

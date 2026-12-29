@@ -276,14 +276,18 @@ function planOf(fig: Figure): Plan {
 const clockOf = (fig: Figure, plan: Plan, t: number): number => (((t + (fig.part ? 0 : fig.id.length * 1.7)) % plan.period) + plan.period) % plan.period;
 /** H-25: which of their doings one who has a part in a story is at in the second `t`, how long it has gone on and how long it still has; null — on the
  *  way or between two */
-export function beatAt(fig: Figure, t: number): { does: number; since: number; left: number } | null {
+export function beatAt(fig: Figure, t: number): { does: number; since: number; left: number; held?: { before: boolean; after: boolean } } | null {
   if (!fig.part) return null;
-  const plan = planOf(fig), u = clockOf(fig, plan, t), m = plan.marks!.find((q) => u >= q.set && u < q.to);
+  const plan = planOf(fig), u = clockOf(fig, plan, t), marks = plan.marks!, i = marks.findIndex((q) => u >= q.set && u < q.to), m = marks[i];
   if (!m) return null;
-  const does = fig.part.beats[m.beat]!.does, act = does === undefined ? undefined : fig.does?.[does]?.act;
+  const does = fig.part.beats[m.beat]!.does, d = does === undefined ? undefined : fig.does?.[does], act = d?.act;
   if (does === undefined || !act) return null;
-  const from = act === 'walk' || act === 'carry' || act === 'carry-two' ? m.set : m.there;
-  return u < from ? null : { does, since: u - from, left: m.to - u };
+  /* A-37: a thing held is held on the way too (one goes to the muzzle with the sponge in hand, not empty-handed), and it does not shrink to nothing
+     and grow again between two beats that hold the same thing, nor at the turn of the round: it is in the hand from the first moment */
+  const holding = act === 'hold' && !!d.holds, same = (q: Mark | undefined): boolean => { const o = q && fig.part!.beats[q.beat]!.does; const e = o === undefined ? undefined : fig.does?.[o]; return !!e && e.act === act && e.holds === d.holds; };
+  const from = act === 'walk' || act === 'carry' || act === 'carry-two' || holding ? m.set : m.there;
+  if (u < from) return null;
+  return { does, since: u - from, left: m.to - u, ...(holding ? { held: { before: same(marks[(i - 1 + marks.length) % marks.length]), after: same(marks[(i + 1) % marks.length]) } } : {}) };
 }
 /** H-25: how long the hat has been in the hand of one who stands bareheaded before someone in a story, and how long it still will be */
 export function bareAt(fig: Figure, t: number): { since: number; left: number } | null {

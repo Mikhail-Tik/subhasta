@@ -31,6 +31,9 @@ float ground(vec2 xz) {
   return h - uCurve * dot(xz, xz);
 }`;
 
+const SPRUCE_FOOT = /* glsl */ `/* the share of a spruce's height that has no boughs, in a wood */
+float spruceFoot(float seed) { return 0.05 + 0.13 * fract(seed * 7.31); }`;
+
 /** which share of a tree is drawn in the round at its distance from the eye (0: the quad alone), and the grain by which one gives way
  *  to the other: the same numbers in both shaders, so every dot of the screen belongs to one of the two */
 export const NEAR_GLSL = /* glsl */ `
@@ -40,8 +43,7 @@ float nearShare(vec2 at, float seed, vec3 eye) {
   float turns = mix(uNear.x, uNear.y - 4.0, fract(seed * 53.7));
   return 1.0 - smoothstep(turns, turns + 4.0, length(vec3(at.x, ground(at) + 1.7, at.y) - eye));
 }
-/* the share of a spruce's height that has no boughs, in a wood */
-float spruceFoot(float seed) { return 0.05 + 0.13 * fract(seed * 7.31); }`;
+${SPRUCE_FOOT}`;
 export const GRAIN_GLSL = /* glsl */ `float grain(vec2 px) { return fract(52.9829189 * fract(dot(px, vec2(0.06711056, 0.00583715)))); }`;
 export const LIGHT_GLSL = /* glsl */ `
 uniform vec3 uSun; uniform vec3 uSunColour; uniform vec3 uSky; uniform vec3 uGround; uniform vec3 uFog; uniform float uFogDensity; uniform vec3 uEye;
@@ -85,6 +87,7 @@ const TREE_FS = /* glsl */ `
 uniform vec4 uHRect; uniform vec2 uFoliage;   /* how far the autumn has come; 1 the leaves are down (core/season.ts) */
 ${LIGHT_GLSL}
 ${GRAIN_GLSL}
+${SPRUCE_FOOT}
 varying float vNear; varying vec2 vUv; varying float vKind; varying float vSeed; varying vec3 vW; varying vec3 vRight; varying vec3 vUp; varying vec3 vTo;
 float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
@@ -99,7 +102,7 @@ void main() {
   /* the crown: its half-width at this height, as a share of the quad's half-width, by kind */
   float lo, hw, cy;
   if (k < 0.5) {            /* spruce: a cone of drooping tiers down to the ground */
-    lo = 0.03 + 0.13 * fract(s * 7.31); float t = clamp((y - lo) / (1.0 - lo), 0.0, 1.0);
+    lo = spruceFoot(s); float t = clamp((y - lo) / (1.0 - lo), 0.0, 1.0);
     hw = pow(1.0 - t, 0.95) * (0.78 + 0.22 * fract(y * (11.0 + s * 4.0) + s)); cy = 0.4;
   } else if (k < 1.5) {     /* pine: a tall bare trunk, a flat, broken crown */
     lo = 0.55 + s * 0.1; float t = clamp((y - lo) / (1.0 - lo), 0.0, 1.0);
@@ -130,7 +133,24 @@ void main() {
   float detail = 1.-smoothstep(.15,.89,length(fwidth(q)));
   float tuft = mix(.5,n2(q*6.7 + clump*3.1),detail);
   float edge = hw * (.37 + .78*clump + .16*tuft);
-  float crown = y > lo - .02 ? 1.-smoothstep(edge-.062,edge+.042,r) : 0.;
+  float crown = 1.-smoothstep(edge-.062,edge+.042,r);
+  if (k < 1.5) {
+    /* L-91. The same lowest whorl as the near spruce. Its tips hang lower
+       than the limbs at the trunk. Break each side up in tree coordinates:
+       the windows stay with their branches as the eye passes the tree. */
+    float sweep = k < .5 ? .093 : .047;
+    float reach = r / max(.18,hw);
+    float lift = y - lo + sweep*(r-.68) + .062*(clump-.46) + .026*(tuft-.5);
+    float whorl = fract(lift*(9.+4.*s) + .20*step(0.,x));
+    float spray = 1. - abs(2.*whorl-1.);
+    float gap = .13 + .33*smoothstep(.14,1.,reach) + .07*(1.-smoothstep(.0,.16,lift));
+    float needles = .5 + .61*(clump-.5) + .29*(tuft-.5) + .54*(spray-.49);
+    crown *= smoothstep(-.023,.024,lift);
+    crown *= mix(1.,smoothstep(gap-.11,gap+.11,needles),detail);
+    crown *= 1.-smoothstep(.90,1.,abs(vUv.x)*2.);
+  } else {
+    crown *= step(lo-.02,y);
+  }
   if (k > 1.5 && k < 4.5 && r < hw*.8)
     crown *= smoothstep(.08,.23,n2(q*1.6+7.) + .26*(tuft-.4));
   /* the leaves are down: boughs going up and out of the trunk, finer and finer, the twigs a brown haze round them */

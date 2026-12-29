@@ -9,6 +9,8 @@
      · eight toises (15.6 m) between battalions deployed in line — 1791, p. 330;
      · the width of a file (0.62 m, elbow to elbow: the regulation asks for «le tact des coudes» and gives no figure) is ours, and so are open
        order (pairs 9 m apart, every other pair 6 m back) and the crews' places round a gun. */
+import { DRILL } from '../core/battle';
+import { partyPlace } from './shared/colours';
 import type { Formation } from './crowd';
 import { LIMBER, TEAM } from './geometry';
 
@@ -116,6 +118,64 @@ export function waveOf(far: number, seed: number, back: number): WaveStep[] {
     : [{ do: 'back', t: back, from: 0, to: far }, { do: 'rally', t: 60 + 45 * h(0.3), from: far, to: far }, ...advance(far, 0, seed)];
 }
 
+/* ───────── the horse in the fight (BOARD L-95) ─────────
+   Two squadrons ride at each other, the ranks open, every rider finds an adversary, and the two circle right hand to right hand; then one side gives way and the other rides after
+   it. Before foot a squadron wheels off short of the bayonets. That on 7 September 1812 attacks of horse followed one another with changing fortune, the sources say
+   (army.ts ARMY_NOTES); who rode at whom, when and for how long is ours, a reconstruction. Everything is a function of the second, and the figures' shader reckons
+   the same (crowd.ts bouted()): keep the two in step.
+   The pairs stand in a grid about the point where the two sides met, `wide` by `deep` m to a pair, nine pairs deep. It looks the same from both sides, so a rider needs to know nothing
+   of his adversary: turned half round, a cell and what is off the square in it are the cell and the place of him who came from over there. */
+export const MIX = { wide: 4.5, deep: 3.6, rows: 9, gap: 16, ring: 0.74, before: 4, into: 9, out: 10, after: 16, wheel: 3.4, radius: 1.3, open: 2.7 } as const;
+/** A squadron's fight, in seconds from its halt: `count` — how many rode out, `clash` — when it breaks off (0: it met nobody, it wheels off before foot), `turn` — when its
+ *  riders turn about, `face` — when they face the enemy again */
+export interface Bout { count: number; clash: number; turn: number; face: number }
+const sstep = (a: number, b: number, v: number): number => { const k = Math.min(1, Math.max(0, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
+/** Where the pair is that the n-th rider fights in, m from the middle of his front: to its right and behind it; `a`, `b` — the pair's own two numbers; `q` — how many of the nine
+ *  rows his comrades have before him: 0…3 ride farther than half-way in */
+export function cellOf(n: number, count: number, flip: boolean, clash = 0): { x: number; z: number; a: number; b: number; q: number; u: number } {
+  const f = Math.floor(n / 2) - Math.floor(Math.ceil(count / 2) / 2), i = 2 * (flip ? -f : f) + (n % 2), col = Math.floor((i + 0.5) / MIX.rows), q = i - col * MIX.rows, row = q - (MIX.rows - 1) / 2;
+  const u = 2 * col + 1, s = u < 0 ? -1 : 1, key = Math.abs(u) * 11 + row * s + 5, a = hash11(key * 3.7), b = hash11(key * 5.3), odd = col - 2 * Math.floor(col / 2);
+  const x = (col + 0.5) * MIX.wide + s * (a - 0.5) * 0.9, z = row * MIX.deep + (odd ? -0.8 : 0.8) + s * (b - 0.5) * 0.5;
+  /* no ruled square: the mass bends, in every fight by its own measure (the length of the clash is the same for both sides) */
+  return { x: x + 2.6 * Math.cos(clash * 5) * Math.sin(z * 0.17), z: z + 3.2 * Math.cos(clash * 7) * Math.sin(x * 0.12) + 2 * Math.sin(clash * 9) * Math.sin(x * 0.23) - MIX.gap, a, b, q, u };
+}
+/** A rider in his squadron's fight `t` s after its halt: how far he is from his place (x, z) in the line, to its right and back, how far he has turned, and how far he is in the mêlée, 0…1 */
+export function bouted(p: Bout, row: number, n: number, flip: boolean, seed: number, x: number, z: number, t: number): { x: number; z: number; turn: number; fight: number } {
+  const c = cellOf(n, p.count, flip, p.clash), h = hash11(seed * 83.9), late = 1.6 * h, side = c.u > 0 ? 1 : -1, met = p.clash > 0, flees = met && p.turn <= p.clash;
+  /* who is nearest the way out goes first; the victors see them go, and ride after */
+  const off = p.clash + (flees ? (MIX.rows - 1 - c.q) * 0.3 : 3 + c.q * 0.3), from = flees ? off : p.turn + late;
+  const A = Math.PI * sstep(from, from + MIX.wheel, t), B = Math.PI * sstep(p.face + late, p.face + late + MIX.wheel, t);
+  let dx = side * MIX.radius * (Math.cos(B) - Math.cos(A)), dz = MIX.radius * (Math.sin(B) - Math.sin(A)), turn = side * (flees ? B : A + B), fight = 0;
+  /* the ranks open on the way, nine deep, so that a horse has room to turn; no rider keeps to the file of the one before him, some files hang back, and the front is no straight line */
+  const open = sstep(-13, -3, t) * (1 - sstep(p.face + 6, p.face + 16, t)), k1 = hash11(c.u * 3.1 + row * 7.7 + 300), k2 = hash11(c.u * 5.9 + row * 3.3 + 300);
+  const zo = c.q * (MIX.open + 0.8 * k2) + 6 * (k1 - 0.5) + 0.3 * (h - 0.5) + 3.4 * Math.sin(x * 0.13 + row * 2.3) + 1.9 * Math.sin(x * 0.31 + row * 4.1), gone = met ? sstep(off, off + (flees ? MIX.out : MIX.after), t) : 1;
+  const xo = 3 * (hash11(seed * 71.3) - 0.5) * (1 - 0.6 * sstep(-6, 0, t) * (1 - gone));
+  dx += open * xo; dz += open * (zo - z);
+  if (met) {
+    const since = Math.max(0, Math.min(t, flees ? off : p.clash + c.q * 0.3) - MIX.into + 2);
+    /* who has farther to ride keeps to the edge of the way until he is there; who has not gives him room at once */
+    const ez = sstep(-MIX.before, MIX.into, t) * (1 - gone), ex = (c.q < 4 ? sstep(3, MIX.into, t) : sstep(-MIX.before, 2, t)) * (1 - gone);
+    const on = (since * since) / (since + 2), round = (0.2 + 0.4 * c.a) * (on + 1.45 * (Math.sin(on * 0.55 + 6.2832 * c.b) - Math.sin(6.2832 * c.b)));
+    const ring = MIX.ring + 0.14 * Math.sin(on * 0.4 + 6.2832 * c.a) * Math.min(1, since / 4), at = Math.PI + round, way = round - 2 * Math.PI * Math.floor((round + Math.PI) / (2 * Math.PI));
+    dx += (c.x + ring * Math.cos(at) - x - open * xo) * ex; dz += (c.z + ring * Math.sin(at) - z - open * (zo - z)) * ez;
+    /* his adversary is at his right hand: he who flees turns away to the left, unless a little to the right is enough */
+    turn += flees ? way - (way > 0.5 * Math.PI ? way - Math.PI : way + Math.PI) * (A / Math.PI) : way * (1 - sstep(off, off + 3, t));
+    fight = sstep(1, 5, t) * (1 - sstep(off - 1, off + 1, t));
+  }
+  return { x: dx, z: dz, turn, fight };
+}
+/** A ride of `gone` m from a stand to a stand: at the trot until the last `near` m, then faster, `top` m/s at the most; `at` — how far they are at a second of it, and at what speed */
+export function rideOf(gone: number, top: number, near = Infinity): { t: number; at(sec: number): { s: number; v: number } } {
+  const dt = 0.25, S = [0], V = [0]; let s = 0, v = 0;
+  while (gone - s > 0.02 && S.length < 2400) {
+    const rest = gone - s;
+    v = Math.min(v + 0.7 * dt, rest > near ? DRILL.trot : top, Math.max(0.3, Math.sqrt(2 * 1.6 * rest) - 0.4));
+    s = Math.min(gone, s + v * dt); S.push(s); V.push(v);
+  }
+  S.push(gone); V.push(0);
+  return { t: (S.length - 1) * dt, at: (sec) => { const k = Math.min(S.length - 1, Math.max(0, sec / dt)), i = Math.min(S.length - 2, Math.floor(k)), f = k - i; return { s: S[i]! + (S[i + 1]! - S[i]!) * f, v: V[i]! + (V[i + 1]! - V[i]!) * f }; } };
+}
+
 /** L-87, the passage of lines: a way opened through a standing body for its own side to go through (shared/passage.ts). The way leans `lean` radians from straight back to
  *  the body's right, passes `off` m to the right of its centre and is `half` wide to either side. `fold`: who stands in it falls back behind his neighbours; `part`: the
  *  body parts to both sides of it; `wheel`: its halves wheel back on their flanks. `split` (-1…1) of the half-width parts those who go left from those who go right.
@@ -204,10 +264,13 @@ export function mirror(form: Formation, n: number, x: number, g: Lines): number 
 }
 
 /** The place of a company's officer or sergeant k of K (six to a company), as oslot() in crowd.ts gives it; null where the
- *  formation shows none (Règlement 1791, p. 8; the column's file closers p. 168; on the road, ours). */
-export function oslotOf(form: Formation, k: number, K: number, alive: number, g: Lines): { x: number; z: number; turn: number; rank: number } | null {
+ *  formation shows none; `lead` — how far behind the front the colours stand (Règlement 1791, p. 8; the column's file closers p. 168; on the road, ours). */
+export function oslotOf(form: Formation, k: number, K: number, alive: number, g: Lines, lead = 0): { x: number; z: number; turn: number; rank: number } | null {
   const R = Math.max(g.ranks, 1), sf = g.fileSpacing, sr = g.rankSpacing;
-  const C = Math.max(1, Math.floor(K / 6 + 0.01)), c = Math.min(Math.floor(k / 6), C - 1), role = k - 6 * Math.floor(k / 6);
+  const C = Math.max(1, Math.floor(K / 6 + 0.01));
+  /* L-99: who stands with the colours comes after them */
+  if (k > 6 * C - 0.5) { const q = partyPlace(form, k - 6 * C, K - 6 * C, C, alive, g, lead); return q && { ...q, turn: 0, rank: R }; }
+  const c = Math.min(Math.floor(k / 6), C - 1), role = k - 6 * Math.floor(k / 6);
   const along = [0, 0.75, 0.25, 0.5, 1, 0.5][role]!, inward = role < 3 ? 0 : role === 3 ? 0.5 : -0.5;
   if (form === 'line') {
     const W = Math.ceil(alive / R) * sf, Wc = W / C, xr = W * 0.5 - c * Wc;
