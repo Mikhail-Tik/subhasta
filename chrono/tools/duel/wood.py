@@ -2,6 +2,7 @@
 the bushes hid the place from the road). Every tree near by is grown apart; snow lies where a branch is wide enough to carry it."""
 import math
 import numpy as np
+from scipy.interpolate import CubicSpline
 
 sm = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 unit = lambda v: v / (np.linalg.norm(v) + 1e-12)
@@ -137,7 +138,11 @@ def bush(seed, H, stems=14, spread=.55, birch=False):
             q = q + dd * L / (n - 1)
             P.append(q)
         P = np.array(P)
-        g.tube(P, rad * (1 - s * .72), 5 if depth == 0 else 3 if depth < 3 else 2, snow, .3 + .2 * min(depth, 3) + (2 if birch and depth == 0 else 0))
+        if birch and depth < 2:                                        # a living limb has no corners; the stem has room for its black marks
+            fine = np.linspace(0, 1, 170 if depth == 0 else 14)
+            g.tube(CubicSpline(s, P)(fine), rad * (1 - fine * .72), 10 if depth == 0 else 4, snow, .3 + .2 * depth + (2 if depth == 0 else 0))
+        else:
+            g.tube(P, rad * (1 - s * .72), 5 if depth == 0 else 3 if depth < 3 else 2, snow, .3 + .2 * min(depth, 3) + (2 if birch and depth == 0 else 0))
         if depth >= (4 if birch else 3) or L < .09:
             return
         kids = int(r.integers(4, 7) + (6 if birch and depth == 0 else 0) + (2 if birch and depth in (1, 2) else 0))
@@ -149,12 +154,12 @@ def bush(seed, H, stems=14, spread=.55, birch=False):
             side = unit(np.cross(base, r.normal(size=3)))
             limb(c, unit(base * r.uniform(.6, 1.1) + side * r.uniform(.35, .8)), L * r.uniform(.34, .62) * (1.15 - .4 * x), max(.0011, rad * (1 - x * .72) * r.uniform(.4, .62)), depth + 1, snow)
     if birch:
-        limb(np.array([0, 0, -.3]), unit(np.array([.05, .02, 1])), H, .062, 0, .55)
-        limb(np.array([.09, -.05, -.3]), unit(np.array([.20, -.10, 1])), H * .72, .040, 0, .55)
+        limb(np.array([0, 0, -.3]), unit(np.array([.05, .02, 1])), H, .062, 0, .3)
+        limb(np.array([.09, -.05, -.3]), unit(np.array([.20, -.10, 1])), H * .72, .040, 0, .3)
     else:
         for k in range(stems):
             a = r.uniform(0, math.tau)
-            limb(np.array([math.cos(a), math.sin(a), 0]) * r.uniform(0, .28) + [0, 0, -.25], unit(np.array([math.cos(a) * spread * r.uniform(.2, 1.2), math.sin(a) * spread * r.uniform(.2, 1.2), 1])), H * r.uniform(.45, 1.), r.uniform(.006, .014), 0, .9)
+            limb(np.array([math.cos(a), math.sin(a), 0]) * r.uniform(0, .28) + [0, 0, -.25], unit(np.array([math.cos(a) * spread * r.uniform(.2, 1.2), math.sin(a) * spread * r.uniform(.2, 1.2), 1])), H * r.uniform(.45, 1.), r.uniform(.006, .014), 0, .4)
     o = g.done()
     o['H'] = H
     return o

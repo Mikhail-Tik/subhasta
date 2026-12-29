@@ -5,6 +5,7 @@ import pickle
 import sys
 import time
 import numpy as np
+from scipy.ndimage import zoom
 import bpy
 from mathutils import Vector
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -29,7 +30,7 @@ def greatcoat(W):
         n = folk.normals(V, F)
         if n[:max(1, r // 4) * c, 2].mean() < 0:
             F, n = F[:, ::-1], -n
-        everything.append(V)
+        everything.append(zoom(V.reshape(r, c, 3), (3, 3, 1), order=1).reshape(-1, 3))      # close enough together for the snow to feel the edge
         P[name], N[name] = V.reshape(r, c, 3), n.reshape(r, c, 3)
         outer, inner_ = (mat, 'lining' if mat == 'greatcoat' else mat) if up == 'outer' else ('lining', mat)
         put(name, V + n * .0022, F, outer, 1, 2.2)
@@ -68,14 +69,22 @@ def second(solid, V):
     def f(P):
         q = (P[:, :2] - G.COAT) * [-1, 1]
         w = np.stack([q[:, 0] * c - q[:, 1] * s, q[:, 0] * s + q[:, 1] * c], 1) + at
-        z = P[:, 2] - G.height(P[:, 0], P[:, 1], False) + np.maximum(G.height(w[:, 0], w[:, 1], False), 0 * w[:, 0] - .25)
+        z = np.clip(P[:, 2] - G.height(P[:, 0], P[:, 1], False), .004, .15) + G.drifts(w[:, 0], w[:, 1]) - .035
         return np.concatenate([w, z[:, None]], 1)
+    def calm(V, F, n=5):
+        A = np.array([[a, b] for f in F for a, b in zip(f, f[1:] + f[:1])])
+        A = np.concatenate([A, A[:, ::-1]])
+        k = np.bincount(A[:, 0], minlength=len(V))[:, None]
+        for _ in range(n):
+            s = np.stack([np.bincount(A[:, 0], V[A[:, 1], j], len(V)) for j in range(3)], 1) / np.maximum(k, 1)
+            V = np.where(k > 0, V * [.7, .7, .35] + s * [.3, .3, .65], V)
+        return V
     out = []
     for q in solid:
         part = q['name'].split('-')[1]
         if (part[0] == 'b' and part != 'back') or 'piping' in q['name'] or q['name'].endswith(('-under', '-rim')) and not part == 'front':
             continue
-        out.append(dict(q, name='second-' + q['name'], V=f(q['V']), F=[g[::-1] for g in q['F']], mat={'greatcoat': 'browncloth', 'velvet': 'velvet', 'lining': 'lining'}[q['mat']], scale=.35, smooth=0))
+        out.append(dict(q, name='second-' + q['name'], V=calm(f(q['V']), q['F']), F=[g[::-1] for g in q['F']], mat={'greatcoat': 'browncloth', 'velvet': 'velvet', 'lining': 'lining'}[q['mat']], scale=.35, smooth=0))
     return out, f(V)
 
 
@@ -223,7 +232,7 @@ def bark(g):
     if g['kind'] == 'birch':
         white = (g['core'] > 1.9)[:, None]
         v = g['V']
-        dark = (G.noise(v[:, 2] * 5.5 + v[:, 0] * 9, v[:, 1] * 9 + 3, 5) + .45 * G.noise(v[:, 2] * 21, v[:, 0] * 17, 6) > .42)[:, None]
+        dark = (G.noise(v[:, 2] * 13, np.arctan2(g['N'][:, 1], g['N'][:, 0]) * 1.1, 5) + .5 * G.noise(v[:, 2] * 4, v[:, 0] * 9, 6) > .48)[:, None]            # short lying strokes
         C = np.where(white, np.where(dark, .035, np.array([.50, .47, .44])), np.array([.050, .030, .026]))
     elif g['kind'] == 'bush':
         C = np.array([.060, .036, .028]) * r.uniform(.7, 1.2) * np.ones((len(s), 1))

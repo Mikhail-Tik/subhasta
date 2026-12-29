@@ -71,6 +71,12 @@ if what == 'sets':
             only(o)
             for m in list(o.modifiers):
                 bpy.ops.object.modifier_apply(modifier=m.name)
+            part = o.name.split('-')[1]
+            keep = {'coat': .36, 'cape': .5, 'trousers': .3, 'boots': .5, 'fur': .5, 'hem': .5}.get(part, 1) if who in d['neck'] else .42 if who == 'greatcoat' and len(o.data.polygons) > 3000 else 1
+            if keep < 1:
+                q = o.modifiers.new('fewer', 'DECIMATE')                # flat cloth needs few faces, folds keep theirs
+                q.ratio = keep
+                bpy.ops.object.modifier_apply(modifier=q.name)
             me = o.data
             V = cloth.coords(o)
             a = me.attributes.new('move', 'FLOAT', 'POINT')

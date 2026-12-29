@@ -84,13 +84,13 @@ class Snow:
                 continue
             q = np.stack([x[k], y[k]], -1)
             d, i = tree.query(q, k=12)
-            under = np.where(d < .035, c[i, 2], 9).min(1)
+            under = np.where(d < np.maximum(.024, d[:, :1] + .008), c[i, 2], 9).min(1)
             d0 = d[:, 0]
             g = h[k]
-            in_ = under < 5
+            in_ = sm(.062, .014, d0)                                  # the wall by the cloth slumps, it does not stand like a cut
             pressed = np.minimum(g, under - .006)
-            hug = g + (.016 + .012 * noise(q[:, 0] * 9, q[:, 1] * 9, 12)) * np.exp(-((d0 - .045) / .030) ** 2)       # the snow it pushed up along its edge
-            h[k] = np.where(in_, pressed, hug)
+            hug = g + (.016 + .012 * noise(q[:, 0] * 9, q[:, 1] * 9, 12)) * np.exp(-((d0 - .040) / .030) ** 2)       # the snow it pushed up along its edge
+            h[k] = hug * (1 - in_) + pressed * in_
         return h
 
 

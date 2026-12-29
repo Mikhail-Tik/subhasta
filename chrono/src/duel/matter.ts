@@ -57,6 +57,7 @@ export function matter(f: Files, s: Shared) {
           /* nap and skin catch the sky at a glance */
           float f = pow(1. - max(0., -dot(n, to)), 4.);
           vec3 r = reflect(to, n); r.y = abs(r.y);
+          c *= mix(1.22, 1., lying);
           c += dusk(r) * f * mix(.055, .040, lying) * smoothstep(-.3, .3, n.y + .25);
           gl_FragColor = vec4(aired(c, vP - cameraPosition, far), 1.);
         }`,
@@ -140,10 +141,13 @@ export function matter(f: Files, s: Shared) {
           vec3 v = to / far, n = normalize(vN);
           float near = smoothstep(9., 1.2, far);
           /* grains and small crumbs: they turn a little to the glow or to the blue */
-          vec2 g = vec2(0.), w3 = vP.xz + vP.y * vec2(1.9, 1.3);
+          vec2 g = vec2(0.);
           if (near > 0.) {
-            float e = .0035, h = crust(w3);
-            g = vec2(crust(w3 + vec2(e, 0.)) - h, crust(w3 + vec2(0., e)) - h) / e * .0052 * near;
+            float e = .0035; vec3 k = abs(n); k = max(k - .2, 0.); k /= k.x + k.y + k.z;
+            float h = crust(vP.xz) * k.y + crust(vP.zy) * k.x + crust(vP.xy) * k.z;
+            vec3 a = vP + vec3(e, 0., 0.), b = vP + vec3(0., 0., e), d = vP + vec3(0., e, 0.);
+            g = vec2(crust(a.xz) * k.y + crust(a.zy) * k.x + crust(a.xy) * k.z - h, crust(b.xz) * k.y + crust(b.zy) * k.x + crust(b.xy) * k.z - h);
+            g += (crust(d.xz) * k.y + crust(d.zy) * k.x + crust(d.xy) * k.z - h) * .6; g *= .0044 / e * near;
           }
           float warm = dot(g, vec2(-.26, .97)), blue = -length(g) * .25;
           c *= 1. + (warm + blue) * vec3(1.25, .85, .62);

@@ -6,7 +6,9 @@ import sys
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from scipy.spatial import cKDTree
 import place
+import scene
 import wood
 from ground import sm
 
@@ -71,6 +73,13 @@ def light(name):
     return a * .22 + np.load(c).astype('f4') * .78 if os.path.exists(c) else a
 
 
+def even(L, tint, P, k):
+    """the light at points, freed of its grain: what falls on a hair is near what falls on its neighbours"""
+    t = np.maximum(np.asarray(tint, float), .004)
+    _, i = cKDTree(P).query(P, k=k)
+    return np.median((L.astype(float) / t)[i], 1) * t
+
+
 ranges = {}
 def picture(name, a, q=88):
     r = float(np.quantile(a, .9997)) + 1e-6
@@ -99,13 +108,14 @@ for who in ('pushkin', 'dantes', 'darchiac'):
         n = s['name'].split('-', 1)[1]
         rungs = np.diff(np.r_[np.where(s['t'][::2] == 0)[0], len(s['t']) // 2]) if not n.startswith('eye') else [0, 1]
         same = int(rungs[0]) if len(set(rungs)) == 1 else 0
-        shape('eye' if n.startswith('eye') else 'hair', s['name'], s['V'], s['F'], C=L[s['name']], A=s['t'], who=who, head=0. if n == 'bear' else 1., strip=same, top=.9995 if n.startswith('eye') else .985)
+        shape('eye' if n.startswith('eye') else 'hair', s['name'], s['V'], s['F'], C=L[s['name']] if n.startswith('eye') else even(L[s['name']], s['C'], s['V'], 24), A=s['t'], who=who, head=0. if n == 'bear' else 1., strip=same, top=.9995 if n.startswith('eye') else .985)
 # the wood
 L = np.load(f'{W}/points-wood.npz')
 for t in d['trees']:
     V, F, x, y, z = t['V'], t['F'], *t['at']
     sway = np.clip((V[:, 2] - z) / 11., 0, 1)
     card = t['card'][F[:, 0]] > .5
+    own = scene.bark(t)
     for part, f in (('f', F[card]), ('b', F[~card])):
         k = f"tree{t['seed']}{part}"
         if not len(f) or k not in L:
@@ -118,7 +128,7 @@ for t in d['trees']:
             lit = lit / .55
             shape('needles', k, V[u], m[f], C=lit, A=t['snow'][u], UV=t['UV'][u], extra=sway[u], at=[x, z, -y], strip=3, top=.998)
         else:
-            shape('bark', k, V[u], m[f], C=lit, extra=sway[u], at=[x, z, -y], top=.99)
+            shape('bark', k, V[u], m[f], C=even(lit, own[u], V[u] + t['N'][u] * .02, 9), extra=sway[u], at=[x, z, -y], top=.99)
 V, F, C, n = [], [], [], 0
 L = np.load(f'{W}/points-wood.npz')
 for k, (s, v, f) in enumerate(d['far']):

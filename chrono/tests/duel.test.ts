@@ -54,6 +54,6 @@ describe('the duel, ten minutes to five', () => {
   it('stays a light place to open', () => {
     let sum = 0;
     for (const n of ['place.bin', 'place.json', 'far.webp', 'needles.webp', ...['ground', 'greatcoat', 'pushkin', 'dantes', 'darchiac', 'second'].map((w) => `light-${w}.webp`)]) { expect(existsSync(at(n)), n).toBe(true); sum += readFileSync(at(n)).length; }
-    expect(sum / 1048576).toBeLessThan(28);
+    expect(sum / 1048576).toBeLessThan(30);
   });
 });

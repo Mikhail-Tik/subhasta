@@ -119,7 +119,7 @@ class Person:
     def fingers(self):
         P, m = self.pose, self.m
         t = dict(P['turns'])
-        bend = {'pushkin': dict(R=(48, 62, 40), L=(18, 24, 16)), 'dantes': dict(R=(24, 34, 22), L=(12, 26, 18)), 'darchiac': dict(R=(30, 48, 30), L=(20, 30, 20))}[self.who]
+        bend = {'pushkin': dict(R=(48, 62, 40), L=(18, 24, 16)), 'dantes': dict(R=(16, 24, 16), L=(9, 18, 12)), 'darchiac': dict(R=(30, 48, 30), L=(20, 30, 20))}[self.who]
         for s, (a, b, c) in bend.items():
             i, k = m.head(f'finger2-1.{s}'), m.head(f'finger5-1.{s}')
             ax = (k - i) / np.linalg.norm(k - i)
@@ -132,7 +132,7 @@ class Person:
                 for j, deg in enumerate((a, b, c)):
                     t[f'finger{n}-{j + 1}.{s}'] = [(ax, sign * deg * v)]
             for j, deg in enumerate((10, 22, 26)):
-                t[f'finger1-{j + 1}.{s}'] = [(ax, sign * deg * .8)]
+                t[f'finger1-{j + 1}.{s}'] = [(ax, sign * deg * (.8 if self.who != 'dantes' else .25))]
         P['turns'] = t
         if self.who == 'darchiac':
             reach(self.m, P)
@@ -173,6 +173,11 @@ class Person:
         n = normals(X, faces(m, ['helper-tights'])[0])
         for name, F0, out, mat in (('trousers', [q for q in leg if (P[q][:, 2] > shoe * .72).any()], .012 if self.who == 'darchiac' else .008, 'trousers'),
                                    ('boots', [q for q in leg if (P[q][:, 2] < shoe).all()], .005, 'boot')):
+            if name == 'trousers' and self.who != 'pushkin':           # what the skirts cover is not there: a knee must not come through the cloth
+                top = float(self.CV[:, 2].min()) + .09
+                F0 = [q for q in F0 if X[q, 2].min() < top]
+                if not F0:
+                    continue
             V, F, u = tidy(X + n * out, F0)
             if name == 'boots':
                 # a sole and one toe out of the bare foot
@@ -330,6 +335,8 @@ class Person:
         for _ in range(2):
             Q[1:-1] = (Q[:-2] + 2 * Q[1:-1] + Q[2:]) / 4
         V, F = grid(Q)
+        if normals(V, F)[:, 1].mean() > 0:                           # its right side is to the front
+            F = [f[::-1] for f in F]
         self.put('edge', V, F, mat, smooth=1)
         for k in range(buttons):
             z = z0 - .045 - k * spacing
