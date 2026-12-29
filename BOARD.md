@@ -1888,7 +1888,8 @@
 - owner: codex-opus · 2026-12-29 UTC
 - branch: `codex-opus/L-117-rampart`
 - evidence: замер 17 августа в 17:00: четыре батальона 7-й дивизии и батальон 4-й целиком целятся в дом или стену в 4–9 м перед собой (у 7-й дивизии так стоит каждый пятый стрелок), на стене никого. Chambray, Histoire de l’expédition de Russie, 2-е изд., т. 1, Париж 1825, с. 313 (bsb10405137, скан 333): Дохтуров распределил войска «dans les faubourgs, les ouvrages extérieurs, dans les chemins couverts et derrière les créneaux du sommet de la muraille»; с. 316: французские орудия бьют «contre les créneaux»
-- files: `chrono/src/field3d/{army,crowd,crossing}.ts`, новый `chrono/src/field3d/shared/rampart.ts`, `chrono/src/field3d/view.ts` (одна строка: стена плана — войскам), новый `chrono/tests/rampart.test.ts`, `audit/2026-12-*/l117-*`. `works.ts` не меняется.
+- files: `chrono/src/field3d/{army,crowd,crossing}.ts`, новый `chrono/src/field3d/shared/rampart.ts`, `chrono/src/field3d/view.ts` (одна строка: стена плана — войскам), новый `chrono/tests/rampart.test.ts`, `audit/2026-12-*/l117-*`; данные: `tools/plan_smolensk.py`, `data/research/v52/smolensk_1812.json`, `docs/img/relief/field/smolensk-plan1812.json` (сгенерирован), `chrono/src/data/eras/1812/battles.generated.json` (сгенерирован), `chrono/src/field3d/plan1812.ts` (поле `guard` у стены), `chrono/src/field3d/shared/elbowroom.ts`. `works.ts` не меняется.
+- found: по ходу дела найдено ещё три: 30 000 всех войск Дохтурова стояли в каждой из двух дивизий (цифра корпуса бралась дивизии; так же Клястицы и Малоярославец); 24-я и 27-я дивизии замолкали в 16:00 17 августа, до главного штурма (запись старше 12 часов); первая линия Понятовского с 18:00 проходила сквозь угол стены, половина её стояла в городе. Всё чинится здесь же.
 - accept: 17 августа за зубцами стоят и стреляют люди из вторых линий дивизий, у промежутков, а не в кирпич; никто не висит и не проваливается; кто стоит за домом или за стеной внизу, не стреляет в неё; людей не убыло; плавность та же
 
 ### L-118 P1 Смоленск 1:1: в предместье дерутся как в поле — одной линией сквозь избы
@@ -1896,6 +1897,12 @@
 - evidence: арьергард Корфа 18 августа с 7:00 стоит двумя прямыми линиями через Петербургское предместье. Martens, Vor fünfzig Jahren, I, Stuttgart 1862, с. 97–99 (bsb10406566, сканы 105–107): русские обороняются «von Haus zu Haus», стоят «hinter Holzbeugen» (за поленницами), вюртембержцы рассыпаны «an der Hecke des Gartens», раненых ведут за садовый домик
 - files: `chrono/src/field3d/{army,crowd}.ts`, `chrono/src/field3d/shared/around.ts`, `chrono/src/field3d/village.ts`, новый тест, `audit/2026-12-*/l118-*`
 - accept: среди изб люди бьются рассыпанно: из-за угла, плетня, поленницы; остальные ждут за стеной; никто не целится в стену; где строй держит улицу, строй остаётся
+
+### L-119 P1 Смоленск 1:1: ночью на 6 (18) августа город не очищен
+- status: open
+- evidence: 7-я, 24-я, 27-я, 3-я и 4-я дивизии не имеют записей после 17 августа и утром 18-го всё ещё стоят в городе. Богданович, 1859, т. 1, с. 268: приказ очистить город. Chambray, Histoire de l’expédition de Russie, 2-е изд., т. 1, Париж 1825, с. 317–318 (bsb10405137, сканы 337–338): «Cette opération s'effectua avec ordre, rapidité et dans le plus grand silence. L'arrière-garde mit le feu aux boutiques, on reploya les ponts de bateaux, et l'on brûla celui sur pilotis»; с. 307 и 319 — два наплавных моста, наведённых в ночь на 17-е (прежде источника на них не было)
+- files: `data/research/v52/smolensk_1812.json`, `chrono/src/data/eras/1812/battles.generated.json`, `docs/img/relief/field/smolensk-plan1812.json`, `tools/plan_smolensk.py`, `chrono/src/field3d/{army,crossing}.ts`, новый тест, `audit/2026-12-*/l119-*`
+- accept: к рассвету 18 августа в городе нет ни русских батальонов, ни людей на стене; уходят за Днепр по мостам, колонна за колонной; после них наплавные мосты разведены, свайный горит; источник назван в «Источник +»
 
 ### L-102 P2 Поля 1812: у пехотинца вблизи нет усов
 - status: done · код `c76df473`, `276c0bd9`, `38170de4`, docs `9d3f4fa1`; STATE v362
