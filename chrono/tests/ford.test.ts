@@ -14,9 +14,10 @@ import { type Masonry, readPlan } from '../src/field3d/plan1812';
 import { WADE } from '../src/field3d/shared/ford';
 import { within } from '../src/field3d/shared/rampart';
 import { downstream, surfaceAt, Wade } from '../src/field3d/shared/wade';
+import { layOut, shelterOf, villagesOf } from '../src/field3d/village';
 import { groundOf, planOf, relief } from './relief';
 
-const ix = loadEra(era1812), b = ix.battles.get('smolensk')!, DAWN = 2 * 86400, eye = new THREE.Vector3(1e6, 0, 0), out = new Float64Array(2);
+const ix = loadEra(era1812), b = ix.battles.get('smolensk')!, DAWN = 2 * 86400, eye = new THREE.Vector3(1e6, 0, 0);
 const FIRST = ['smol-fr-wurttemberg', 'smol-fr-wurttemberg-first'];
 let army: Army, crowd: Crowd, g: Ground, ford: Deck, ring: { x: number; z: number }[], wade: Wade;
 /* every k-th man of a unit at a second */
@@ -31,9 +32,10 @@ beforeAll(async () => {
   const m = readGrounds(GROUNDS['war-1812']).find((q) => q.battleId === 'smolensk')!, { heights, marks } = await groundOf(m);
   g = new Ground(m, heights, marks); g.fitRiver();
   const plan = readPlan(relief(planOf(m.files.ground)), g, b.date.start)!; g.roads = RoadNet.of(g, plan.masonry!, plan.city?.march);
-  ford = g.roads.decks.find((d) => d.ford)!; ring = plan.masonry!.walls.find((w) => w.guard)!.pts;
+  ford = g.roads!.decks.find((d) => d.ford)!; ring = plan.masonry!.walls.find((w) => w.guard)!.pts;
+  const laid = layOut(villagesOf(plan), (x, z) => g.heightAt(x, z), plan.roads, (x, z) => !!g.river && g.waterAt(x, z) > 0.05), houses = laid.flatMap((v) => v.laid.lots.map((q) => shelterOf(q, q.garden ?? v.houses <= 20)));
   crowd = new Crowd(new THREE.DataTexture(new Float32Array(4), 2, 2, THREE.RedFormat, THREE.FloatType), new THREE.Vector4(0, 0, 1, 1), 1024, 16);
-  army = new Army(b, g, crowd, ix, 1, [], [], undefined, plan.masonry as Masonry);
+  army = new Army(b, g, crowd, ix, 1, [], [], undefined, plan.masonry as Masonry, houses);
   wade = (army as unknown as { wades: Wade[] }).wades[0]!;
 }, 60000);
 
@@ -50,7 +52,7 @@ describe('the ford', () => {
     for (const [id, q] of ix.battles) if (id !== 'smolensk') expect(q.features.some((f) => f.what === 'брод')).toBe(false);
   });
   it('is asked of nobody in the quiz: there is nothing left of it to find', async () => {
-    const src = (await import('node:fs')).readFileSync(new URL('../src/core/fieldpauses.ts', import.meta.url), 'utf8');
+    const src = (await import('node:fs')).readFileSync((await import('node:path')).join(__dirname, '../src/core/fieldpauses.ts'), 'utf8');
     expect(src).toMatch(/kind === 'bridge' && f\.what/);
   });
 });
@@ -81,10 +83,20 @@ describe('the morning', () => {
   });
   it('the fight goes there and back: to the height of the suburb, then to the river', () => {
     const at = (m: number): number => g.toLocal(...((q) => [q.lat, q.lng] as [number, number])(unitsAt(b, DAWN / 60 + m).find((q) => q.u.id === 'smol-fr-wurttemberg-first')!)).z;
-    expect(at(303)).toBeGreaterThan(-700); expect(at(360)).toBeLessThan(-1550); expect(at(397)).toBeGreaterThan(-1400);
+    expect(at(303)).toBeGreaterThan(-700); expect(at(360)).toBeLessThan(-1550); expect(at(405)).toBeGreaterThan(-1400);
+  });
+  it('Konovnitsyn\'s jaegers come to the bayonet with the first battalion; and those who hold the houses afterwards fire from them, nobody runs out of them at the enemy nor at them', () => {
+    interface Strike { at: number; out: number; foe: object; mine: boolean }
+    const strikes = (army as unknown as { strikes: Map<object, Strike[]> }).strikes, of = (part: object): string => army.units.find((a) => (a.parts as object[]).includes(part))!.u.id;
+    const made = [...strikes].flatMap(([p, l]) => l.filter((q) => q.mine && q.at > DAWN + 4 * 3600).map((q) => ({ by: of(p), at: of(q.foe), meets: (q.at + q.out - DAWN) / 60 })));
+    expect(made.map((q) => `${q.by} > ${q.at}`)).toEqual(['smol-ru-3-jaegers > smol-fr-wurttemberg-first']);
+    expect(made[0]!.meets).toBeGreaterThan(376); expect(made[0]!.meets).toBeLessThan(395);
+    /* and they do fire at one another, for hours */
+    let fires = 0; for (const h of [7.5, 8, 8.5, 9]) { army.update(DAWN + h * 3600, eye); for (const id of ['smol-ru-korf', 'smol-fr-wurttemberg']) if (army.units.find((a) => a.u.id === id)!.parts.some((p) => ['fire', 'skirmish'].includes(crowd.pose(p.row).gait))) fires++; }
+    expect(fires).toBe(8);
   });
   it('no two bodies stand in one another at the places they fight for', () => {
-    for (const m of [345, 358, 378, 398, 430, 455]) {
+    for (const m of [345, 358, 378, 385, 398, 412, 430, 455]) {
       army.update(DAWN + m * 60, eye);
       const cell = new Map<string, number[]>(), all = army.units.flatMap((a) => men(a, 1)).filter((q) => q.z < -1130 && q.z > -2700 && Math.abs(q.x) < 900); let hit = 0;
       all.forEach((q, i) => { const k = `${Math.floor(q.x)},${Math.floor(q.z)}`; for (let u = -1; u <= 1; u++) for (let v = -1; v <= 1; v++) for (const j of cell.get(`${Math.floor(q.x) + u},${Math.floor(q.z) + v}`) ?? []) if (all[j]!.row !== q.row && Math.hypot(all[j]!.x - q.x, all[j]!.z - q.z) < 0.35) hit++; (cell.get(k) ?? cell.set(k, []).get(k)!).push(i); });

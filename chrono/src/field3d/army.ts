@@ -429,6 +429,7 @@ export class Army {
       this.layOut([...clear, ...roads]);
     }
     this.wayRound();
+    this.lodge();
     this.assaults();
     this.passages();
     this.attacks();
@@ -437,7 +438,6 @@ export class Army {
     for (const a of this.units) if (this.plans.get(a.u.id)!.legs.some((l) => l.over)) this.track(a);
     if (this.ways.lines.length) crowd.setWays(this.ways);
     this.wading();
-    this.lodge();
     this.garrison();
     this.carryOff();
     this.losses();
@@ -996,7 +996,7 @@ export class Army {
      often and how long is ours */
   private readonly strikes = new Map<Part, { at: number; out: number; gone: number; x: number; z: number; yaw: number; foe: Part; mine: boolean }[]>();
   private assaults(): void {
-    interface Line { a: ArmyUnit; part: Part; from: number; to: number; x: number; z: number; yaw: number; attacks: boolean }
+    interface Line { a: ArmyUnit; part: Part; from: number; to: number; x: number; z: number; yaw: number; attacks: boolean; housed: boolean }
     const lines: Line[] = [];
     for (const a of this.units) {
       const p = this.plans.get(a.u.id)!, laid = this.laid.get(a)!, { ways } = this.track(a);
@@ -1006,7 +1006,7 @@ export class Army {
           if (r.state !== 'attacking' && r.state !== 'defending' && r.state !== 'deployed') return;
           const w = ways[i - 1]?.[k], next = p.legs[i], from = (p.legs[i - 1] && p.legs[i - 1]!.D > 1 ? p.legs[i - 1]!.go1 : r.m * 60) + (w?.arrive ?? 0), f = next ? next.stages.findIndex((q) => q !== 'wait') : -1;
           const to = !next ? (r.m + STALE_MINUTES / 4) * 60 : next.D > 1 ? Math.min(next.go0, r.m * 60 + (next.starts[f] ?? Infinity)) : p.recs[i + 1]!.m * 60, q = laid[i]![k]!;
-          lines.push({ a, part, from, to, ...q, attacks: r.state === 'attacking' });
+          lines.push({ a, part, from, to, ...q, attacks: r.state === 'attacking', housed: this.nooks.has(`${part.row}:${i}`) });
         });
       });
     }
@@ -1018,6 +1018,7 @@ export class Army {
       const near: { e: Line; d: number }[] = [];
       for (const e of lines) {
         if (e.a.u.side === l.a.u.side || Math.cos(e.yaw - l.yaw) > -0.5 || Math.min(e.to, l.to) - Math.max(e.from, l.from) < 420) continue;
+        if ((l.housed || e.housed) && !l.attacks && !e.attacks) continue;   // L-123: who holds houses and is not stormed fires from them, and nobody goes at him either
         const dx = e.x - l.x, dz = e.z - l.z, ahead = s * dx - c * dz, aside = Math.abs(c * dx + s * dz);
         if (ahead < 60 || ahead > REACH || aside > 150 || aside > ahead) continue;
         near.push({ e, d: Math.hypot(dx, dz) });

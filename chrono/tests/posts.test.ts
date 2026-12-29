@@ -34,9 +34,9 @@ const stood = (): { x: number; z: number; yaw: number; kind: number; row: number
 /* whether a place is inside a wall of a house, `r` m about it */
 const inWall = (x: number, z: number, r = 0): boolean => houses.some((h) => { const c = Math.cos(h.yaw), s = Math.sin(h.yaw), dx = x - h.x, dz = z - h.z, a = dx * c + dz * s, b = -dx * s + dz * c; return h.walls.some(([a0, a1, b0, b1]) => a > a0 - r && a < a1 + r && b > b0 - r && b < b1 + r); });
 describe('Korff\'s rearguard in the suburb, 18 August, half past seven', () => {
-  /* (L-123: Hügel's Württembergers now stand by the bridgehead, 250 m off, and the chain of the first battalion is out against theirs, before the last houses) */
+  /* (L-123: Hügel's Württembergers now stand by the bridgehead, 250 m off, and the chain of one battalion is out against theirs, before the last houses) */
   it('two battalions and a company are at their posts, not in lines; the other company is out before the houses', () => {
-    expect(rows.map((q) => q.kind)).toEqual(['foot', 'foot', 'skirm']);
+    expect(rows.map((q) => q.kind).sort()).toEqual(['foot', 'foot', 'skirm']);
     const out = army.units.find((a) => a.u.id === 'smol-ru-korf')!.parts.filter((p) => p.kind === 'skirm' && !crowd.pose(p.row).post); expect(out.length).toBe(1); expect(crowd.pose(out[0]!.row).form).toBe('open');
     for (const { nook, kind, men } of rows) { expect(nook.fire + nook.wait + nook.open).toBe(men); if (kind === 'foot') { expect(nook.fire).toBeGreaterThan(men * 0.08); expect(nook.wait).toBeGreaterThan(men * 0.6); } else expect(nook.fire).toBeGreaterThan(10); }
   });

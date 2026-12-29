@@ -3203,7 +3203,28 @@
      },
      {
       "date_ns": "1812-08-18",
-      "time": "06:36",
+      "time": "06:20",
+      "px": [
+       958.1,
+       1695.2
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "ordnete Potemkin’s Brigade zu neuem Angriff"
+       }
+      ],
+      "time_label": "снова идут вперёд",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "06:44",
       "px": [
        950,
        1770
@@ -3458,7 +3479,7 @@
      },
      {
       "date_ns": "1812-08-18",
-      "time": "05:28",
+      "time": "05:50",
       "px": [
        523.0,
        1930.1
@@ -3479,7 +3500,7 @@
      },
      {
       "date_ns": "1812-08-18",
-      "time": "05:52",
+      "time": "06:16",
       "px": [
        790.8,
        1878.4
@@ -3500,7 +3521,7 @@
      },
      {
       "date_ns": "1812-08-18",
-      "time": "06:26",
+      "time": "06:52",
       "px": [
        908.1,
        1792.4
@@ -3689,6 +3710,173 @@
     "note": "Остальная гвардия осталась на своём месте (Шамбре, с. 321)."
    },
    {
+    "id": "smol-ru-3-jaegers",
+    "side": "ru",
+    "name": "20-й и 21-й егерские полки 3-й дивизии",
+    "level": "brigade",
+    "arm": "infantry",
+    "commander": "П. П. Коновницын",
+    "unit_id": "ru-c3",
+    "positions": [
+     {
+      "date_ns": "1812-08-18",
+      "time": "03:55",
+      "px": [
+       900.7,
+       1734.8
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "374",
+        "flag": "V",
+        "quote": "ließ die Jäger seiner Division, das 20. und 21. Regiment, in der Vorstadt zurück, um die letzten Truppen aufzunehmen"
+       }
+      ],
+      "time_label": "прикрывают переход последних войск",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "04:50",
+      "px": [
+       900.7,
+       1734.8
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "374",
+        "flag": "V",
+        "quote": "Als aber die 4. Division vorbei war, zogen Konownitzyn’s Jäger ab"
+       }
+      ],
+      "time_label": "прошла 4-я дивизия",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "05:25",
+      "px": [
+       894.1,
+       1571.6
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "374",
+        "flag": "V"
+       }
+      ],
+      "time_label": "уходят вслед за корпусом",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "06:06",
+      "px": [
+       894.1,
+       1571.6
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "Barclay der zur Stelle war, ließ sogleich Konownitzyn’s Jäger umkehren"
+       }
+      ],
+      "time_label": "Барклай поворачивает их назад",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "06:16",
+      "px": [
+       882.2,
+       1661.9
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "dem Feind entgegen"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "273",
+        "flag": "S"
+       }
+      ],
+      "time_label": "идут в штыки",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "06:46",
+      "px": [
+       890.2,
+       1702.3
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "der Anfangs natürlich sehr leicht bis an den Fluß zurückgetrieben wurde"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "273",
+        "flag": "S"
+       }
+      ],
+      "time_label": "гонят неприятеля к реке",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "07:02",
+      "px": [
+       941.0,
+       1538.6
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "Jetzt unter Korff’s Befehle gestellt"
+       }
+      ],
+      "time_label": "под началом Корфа, в его резерве",
+      "note": "где эти полки стояли потом, книга не говорит: место в резерве арьергарда — допущение"
+     }
+    ]
+   },
+   {
     "id": "smol-fr-wurttemberg-first",
     "side": "fr",
     "name": "Вюртембергский батальон и две португальские роты",
@@ -3812,10 +4000,10 @@
      },
      {
       "date_ns": "1812-08-18",
-      "time": "05:56",
+      "time": "05:58",
       "px": [
-       910.3,
-       1719.0
+       901.7,
+       1701.5
       ],
       "plan": "voronovsky-5aug",
       "state": "attacking",
@@ -3833,7 +4021,7 @@
      },
      {
       "date_ns": "1812-08-18",
-      "time": "06:36",
+      "time": "06:44",
       "px": [
        837.5,
        1776.5
@@ -3938,146 +4126,6 @@
      }
     ],
     "note": "Здесь был лейтенант Х. фон Мартенс, чей дневник рассказывает об этом утре."
-   },
-   {
-    "id": "smol-ru-3-jaegers",
-    "side": "ru",
-    "name": "20-й и 21-й егерские полки 3-й дивизии",
-    "level": "brigade",
-    "arm": "infantry",
-    "commander": "П. П. Коновницын",
-    "unit_id": "ru-c3",
-    "positions": [
-     {
-      "date_ns": "1812-08-18",
-      "time": "03:55",
-      "px": [
-       900.7,
-       1734.8
-      ],
-      "plan": "voronovsky-5aug",
-      "state": "defending",
-      "evidence": "mentioned",
-      "sources": [
-       {
-        "edition": "bernhardi-1856-1",
-        "page": "374",
-        "flag": "V",
-        "quote": "ließ die Jäger seiner Division, das 20. und 21. Regiment, in der Vorstadt zurück, um die letzten Truppen aufzunehmen"
-       }
-      ],
-      "time_label": "прикрывают переход последних войск",
-      "note": "час и место — допущение: книга называет порядок событий"
-     },
-     {
-      "date_ns": "1812-08-18",
-      "time": "04:50",
-      "px": [
-       900.7,
-       1734.8
-      ],
-      "plan": "voronovsky-5aug",
-      "state": "defending",
-      "evidence": "reconstruction",
-      "sources": [
-       {
-        "edition": "bernhardi-1856-1",
-        "page": "374",
-        "flag": "V",
-        "quote": "Als aber die 4. Division vorbei war, zogen Konownitzyn’s Jäger ab"
-       }
-      ],
-      "time_label": "прошла 4-я дивизия",
-      "note": "час и место — допущение: книга называет порядок событий"
-     },
-     {
-      "date_ns": "1812-08-18",
-      "time": "05:25",
-      "px": [
-       894.1,
-       1571.6
-      ],
-      "plan": "voronovsky-5aug",
-      "state": "withdrawing",
-      "evidence": "mentioned",
-      "sources": [
-       {
-        "edition": "bernhardi-1856-1",
-        "page": "374",
-        "flag": "V"
-       }
-      ],
-      "time_label": "уходят вслед за корпусом",
-      "note": "час и место — допущение: книга называет порядок событий"
-     },
-     {
-      "date_ns": "1812-08-18",
-      "time": "06:06",
-      "px": [
-       894.1,
-       1571.6
-      ],
-      "plan": "voronovsky-5aug",
-      "state": "reserve",
-      "evidence": "reconstruction",
-      "sources": [
-       {
-        "edition": "bernhardi-1856-1",
-        "page": "375",
-        "flag": "V",
-        "quote": "Barclay der zur Stelle war, ließ sogleich Konownitzyn’s Jäger umkehren"
-       }
-      ],
-      "time_label": "Барклай поворачивает их назад",
-      "note": "час и место — допущение: книга называет порядок событий"
-     },
-     {
-      "date_ns": "1812-08-18",
-      "time": "06:36",
-      "px": [
-       881.2,
-       1695.2
-      ],
-      "plan": "voronovsky-5aug",
-      "state": "attacking",
-      "evidence": "mentioned",
-      "sources": [
-       {
-        "edition": "bernhardi-1856-1",
-        "page": "375",
-        "flag": "V"
-       },
-       {
-        "edition": "bogdanovich-1859-1",
-        "page": "273",
-        "flag": "S"
-       }
-      ],
-      "time_label": "штыками гонят неприятеля к реке",
-      "note": "час и место — допущение: книга называет порядок событий"
-     },
-     {
-      "date_ns": "1812-08-18",
-      "time": "07:02",
-      "px": [
-       941.0,
-       1538.6
-      ],
-      "plan": "voronovsky-5aug",
-      "state": "withdrawing",
-      "evidence": "reconstruction",
-      "sources": [
-       {
-        "edition": "bernhardi-1856-1",
-        "page": "375",
-        "flag": "V",
-        "quote": "Jetzt unter Korff’s Befehle gestellt"
-       }
-      ],
-      "time_label": "под началом Корфа, в его резерве",
-      "note": "где эти полки стояли потом, книга не говорит: место в резерве арьергарда — допущение"
-     }
-    ]
    }
   ],
   "phases": [
