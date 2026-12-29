@@ -1,0 +1,7 @@
+tsc 0
+pack 0
+walkmain 1
+walk 0
+entry 0
+smooth 0
+vitest 0
