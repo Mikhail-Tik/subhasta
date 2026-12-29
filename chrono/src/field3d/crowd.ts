@@ -533,7 +533,7 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   if (!withColours && party > 0.5 && !onA) a.x = madeWay(u0.w, a.xy, u3.z, u1, u4, party, u9.z);
   vec4 u8 = U(8, row);
   vec2 shade = fract(u8.xy) / 0.98; bool torn = shade.x + shade.y > 0.004; gWild = min(1.0, shade.x + shade.y);
-  if (torn && u0.w < 1.5 && !onA) a.xyz += tornOf(a.xy, float(row), seed, shade, u1.x * u1.z * 0.5);
+  if (torn && u0.w < 1.5 && !onA) a.xyz += tornOf(a.xy, float(row), seed, shade, u1.x * u1.z * 0.5, u1.z);
   /* the passage of lines: where he goes while a way is open through his body (drill.ts gateOf(), the same reckoning) */
   vec4 gate = u3.y <= 0.0 && u6.w > 1.5 && !onA ? gateOf(u5, u6.w, a.xy, u0.w, u3.z, seed, u6.z > 3.5, u1, u4) : vec4(0.0);
   /* by his steady place: a man who sways in his rank does not change his file at the corner of a house */
@@ -568,7 +568,7 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
     vec3 wb = onB ? onWay(u7, u3.x, n, b, u1, u4, rigid, none) : vec3(0.0);
     if (flipB && !off) b.x = mirrored(u3.x, n, b.x, u1, u4);
     if (!withColours && party > 0.5 && !onB) b.x = madeWay(u3.x, b.xy, u3.z, u1, u4, party, u9.z);
-    if (torn && u3.x < 1.5 && !onB) b.xyz += tornOf(b.xy, float(row), seed, shade, u1.x * u1.z * 0.5);
+    if (torn && u3.x < 1.5 && !onB) b.xyz += tornOf(b.xy, float(row), seed, shade, u1.x * u1.z * 0.5, u1.z);
     if (!onB) { rb = aroundOf(floor(u8.y), u3.x, b.xy); b.xyz += sb.xyz; b.y += rb.x; }
     gBack = mix(ra.x, rb.x, u3.y);
     vec2 pb = onB ? wb.xy - u0.xy : u5.yz + r2(b.xy, u5.x);
@@ -2189,7 +2189,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
   /** L-115: how far a man strays from this place in the ranks where a wood tears them. */
   torn(row: number, form: Formation, x: number, z: number, seed: number): { x: number; z: number; turn: number } {
     const q = this.poses[row]!.wood, s = this.units[row]!;
-    return q && FORM[form] < 1.5 && q[0] + q[1] > 0.004 ? tornOf(x, z, row, seed, q[0], q[1], s.files * s.fileSpacing * 0.5) : NOT_TORN;
+    return q && FORM[form] < 1.5 && q[0] + q[1] > 0.004 ? tornOf(x, z, row, seed, q[0], q[1], s.files * s.fileSpacing * 0.5, s.fileSpacing) : NOT_TORN;
   }
   /** L-75: how much farther back a man at rest has his place because a house stands across his file, m: `x`, `z` — his place in the formation's own
    *  measure; `to` — of the formation his unit is taking up. The same rule as place() and manAt(), for the card, the thing in hand and the ball. */

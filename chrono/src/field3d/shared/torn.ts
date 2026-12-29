@@ -10,7 +10,7 @@ import { hash11 } from '../drill';
 export type Shade = readonly [number, number];
 /** (ours) how far a file strays, m: along the whole front in long waves, in short ones, and by itself; how far its men drop behind one another, in the first ranks and,
  *  for each metre of a column, farther back; how much the front opens out, its share, and gathers in knots, m; a man's own step aside, m; his turn, rad */
-export const TORN = { long: 1.7, short: 1.2, own: 0.9, deep: 1.7, ranks: 1.4, tail: 0.25, open: 0.08, side: 0.4, man: 0.06, turn: 0.8 } as const;
+export const TORN = { long: 2.4, short: 2, own: 1.4, deep: 2.2, ranks: 1.4, tail: 0.25, open: 0.08, side: 0.4, man: 0.06, turn: 1.1 } as const;
 /** the farthest anybody strays ahead or to the side, and back, m (the tail of a column besides) */
 export const TORN_MOST = TORN.long + TORN.short + TORN.own, TORN_BACK = TORN_MOST + TORN.deep * TORN.ranks;
 /** how thick a wood is there, 0…1, by the share of it in the cover (cover.ts): scattered trees at its edge tear nothing */
@@ -20,9 +20,10 @@ export function shadeOf(at: (u: number) => number): Shade {
   const a = at(-0.9), b = at(-0.45), c = at(0), d = at(0.45), e = at(0.9);
   return [(2 * a + 2 * b + c) / 5, (2 * e + 2 * d + c) / 5];
 }
-/** How far a man strays from his place in the ranks: to his right and back, m, and his turn. `x`, `z` — that place; `half` — half the front of the unit in line. */
-export function tornOf(x: number, z: number, row: number, seed: number, left: number, right: number, half: number): { x: number; z: number; turn: number } {
-  const u = Math.min(1, Math.max(0, (x / half) * 0.5 + 0.5)), w = left + (right - left) * u, h = hash11(seed * 53.9) - 0.5;
+/** How far a man strays from his place in the ranks: to his right and back, m, and his turn. `x`, `z` — that place; `half` — half the front of the unit in line; `file` — the room of one
+ *  file, m: all its men go by the file, not each by where he himself stands in it. */
+export function tornOf(at: number, z: number, row: number, seed: number, left: number, right: number, half: number, file: number): { x: number; z: number; turn: number } {
+  const x = Math.floor(at / (file * 0.5) + 0.5) * file * 0.5, u = Math.min(1, Math.max(0, (x / half) * 0.5 + 0.5)), w = left + (right - left) * u, h = hash11(seed * 53.9) - 0.5;
   const lag = TORN.deep * (0.5 + 0.5 * Math.sin(x * 1.9 + row * 0.7)) * Math.min(TORN.ranks, Math.max(0, z)) + TORN.tail * Math.max(0, z - TORN.ranks);
   return {
     x: w * (TORN.open * x + TORN.side * Math.sin(x * 0.45 + row * 0.7) + TORN.man * h),
@@ -33,7 +34,8 @@ export function tornOf(x: number, z: number, row: number, seed: number, left: nu
 const F = (v: number): string => v.toFixed(3);
 export const TORN_GLSL = /* glsl */ `
 /* L-115: how far a man strays from his place where a wood tears the ranks (shared/torn.ts tornOf(), the same reckoning) */
-vec3 tornOf(vec2 a, float row, float seed, vec2 shade, float half_) {
+vec3 tornOf(vec2 a, float row, float seed, vec2 shade, float half_, float file) {
+  a.x = floor(a.x / (file * 0.5) + 0.5) * file * 0.5;
   float w = mix(shade.x, shade.y, clamp(a.x / half_ * 0.5 + 0.5, 0.0, 1.0)), h = hash11(seed * 53.9) - 0.5;
   float lag = ${F(TORN.deep)} * (0.5 + 0.5 * sin(a.x * 1.9 + row * 0.7)) * min(${F(TORN.ranks)}, max(0.0, a.y)) + ${F(TORN.tail)} * max(0.0, a.y - ${F(TORN.ranks)});
   return w * vec3(${F(TORN.open)} * a.x + ${F(TORN.side)} * sin(a.x * 0.45 + row * 0.7) + ${F(TORN.man)} * h,

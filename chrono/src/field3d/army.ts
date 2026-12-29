@@ -793,17 +793,19 @@ export class Army {
     const half = (part.spec.files * part.spec.fileSpacing) / 2, step = part.spec.fileSpacing, n = Math.max(1, Math.round((box[1] - box[0]) / (step * (form === 'line' ? 8 : 5)))), out: [number, number, number, number][] = [];
     for (let i = 0; i < n; i++) {
       const a = box[0] + ((box[1] - box[0]) * i) / n, b = box[0] + ((box[1] - box[0]) * (i + 1)) / n, e: [number, number, number, number] = [Infinity, -Infinity, Infinity, -Infinity];
-      for (let x = a; x < b + step * 0.5; x += step * 0.5) for (const z of [box[2], box[3]]) { const t = tornOf(x, z, part.row, 0, l, r, half); e[0] = Math.min(e[0], x + t.x); e[1] = Math.max(e[1], x + t.x); e[2] = Math.min(e[2], z + t.z); e[3] = Math.max(e[3], z + t.z); }
+      for (let x = a; x < b + step * 0.5; x += step * 0.5) for (const z of [box[2], box[3]]) { const t = tornOf(x, z, part.row, 0, l, r, half, step); e[0] = Math.min(e[0], x + t.x); e[1] = Math.max(e[1], x + t.x); e[2] = Math.min(e[2], z + t.z); e[3] = Math.max(e[3], z + t.z); }
       out.push(e);
     }
     return out;
   }
-  /* while it changes its formation, between the two places */
-  private shade(part: Part, pose: UnitPose): void {
+  /* while it changes its formation, between the two places; those who come to the bayonet close up before the enemy, and part again after it */
+  private shade(part: Part, pose: UnitPose, sec: number): void {
     const a = this.woodAt(part, pose.x, pose.z, pose.yaw, pose.form); if (!a) return;
     const k = pose.formTo ? pose.blend ?? 0 : 0, b = k > 0 ? this.woodAt(part, pose.x + (pose.toX ?? 0), pose.z + (pose.toZ ?? 0), pose.yawTo ?? pose.yaw, pose.formTo!)! : a;
     const l = a[0] + (b[0] - a[0]) * k, r = a[1] + (b[1] - a[1]) * k;
-    if (l + r > 0.004) pose.wood = [l, r];
+    const ease = (v: number): number => { const w = Math.min(1, Math.max(0, v)); return w * w * (3 - 2 * w); }; let own = 1;
+    for (const q of this.strikes.get(part) ?? []) { const met = sec - q.at - q.out; own = Math.min(own, 1 - 0.9 * ease((met + 26) / 18) * ease((CLASH + 34 - met) / 26)); }
+    if (l + r > 0.004) pose.wood = [l * own, r * own];
   }
   private clear(l: { x: number; z: number; yaw: number }, lo: number, hi: number, hx: number): boolean {
     const f = this.grown, s = Math.sin(l.yaw), c = Math.cos(l.yaw), n = Math.ceil((hi - lo) / 10);
@@ -1405,7 +1407,7 @@ export class Army {
       if (part.kind === 'skirm' && skirm.k <= 0 && pose.loose) { const m = Math.floor(min) * 60, since = this.skirmishOut(a, m - 1).k > 0 ? sec - m : 60; if (since < 60) pose.loose *= since / 60; }
       if (this.gates.has(part.row) && this.opened(part, pose, sec)) engaged = false;
       if (((part.kind === 'horse' || part.kind === 'team') && pose.gait === 'halt' || (part.kind === 'gun' || part.kind === 'crew') && pose.gait !== 'march') && !pose.formTo && !pose.gate && !pose.bout && !under && !now) pose.stood = this.stood(a, part, k, k0 + 1, sec);
-      this.shade(part, pose);
+      this.shade(part, pose, sec);
       return { pose, engaged, ...(home ? { home } : {}) };
     });
   }
@@ -1636,7 +1638,7 @@ export class Army {
           const s = slotOf(form, Math.floor(h(0.1) * alive), seedOf(part.row, j), alive, { ...part.spec, crewPerGun: part.spec.crewPerGun ?? 8 });
           /* L-115: he falls where the wood has led him from his place */
           let off = 0;
-          if (pose.wood && part.kind !== 'horse' && (form === 'line' || form === 'column')) { const tr = tornOf(s.x, s.z, part.row, seedOf(part.row, j), pose.wood[0], pose.wood[1], (part.spec.files * part.spec.fileSpacing) / 2); s.x += tr.x; s.z += tr.z; off = tr.z; }
+          if (pose.wood && part.kind !== 'horse' && (form === 'line' || form === 'column')) { const tr = tornOf(s.x, s.z, part.row, seedOf(part.row, j), pose.wood[0], pose.wood[1], (part.spec.files * part.spec.fileSpacing) / 2, part.spec.fileSpacing); s.x += tr.x; s.z += tr.z; off = tr.z; }
           const deep = depthOf(form, alive, { ...part.spec, crewPerGun: part.spec.crewPerGun ?? 8 });
           /* a rider who falls alone (L-96) falls from his own horse, before the front rank or behind the last, and it stays; a horse that is hit breaks out of the ranks, forward or back, and comes down with him clear of them */
           const mounted = part.kind === 'horse', lone = mounted && alone(part.row, j), own = lone ? saddleOf(saddles(part.row, part.men), part.empty![j]!) : 0;

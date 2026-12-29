@@ -20,7 +20,7 @@ const HALF = (LINES.files * LINES.fileSpacing) / 2;
 describe('a body among trees', () => {
   it('in the open stands as it stood; in a wood no file keeps the front, and nobody stands on another', () => {
     for (const form of ['line', 'column'] as const) for (const row of [3, 71, 408]) {
-      const men = Array.from({ length: 520 }, (_, n) => { const s = seedOf(row, n), p = slotOf(form, n, s, 520, LINES), t = tornOf(p.x, p.z, row, s, 1, 1, HALF); const o = tornOf(p.x, p.z, row, s, 0, 0, HALF); expect(Math.abs(o.x) + Math.abs(o.z) + Math.abs(o.turn)).toBe(0); return { x: p.x + t.x, z: p.z + t.z, by: t.z, rank: n % 3 }; });
+      const men = Array.from({ length: 520 }, (_, n) => { const s = seedOf(row, n), p = slotOf(form, n, s, 520, LINES), t = tornOf(p.x, p.z, row, s, 1, 1, HALF, 0.62); const o = tornOf(p.x, p.z, row, s, 0, 0, HALF, 0.62); expect(Math.abs(o.x) + Math.abs(o.z) + Math.abs(o.turn)).toBe(0); return { x: p.x + t.x, z: p.z + t.z, by: t.z, rank: n % 3 }; });
       const by = men.filter((_, n) => slotOf(form, n, seedOf(row, n), 520, LINES).z < 0.3).map((q) => q.by), mean = by.reduce((a, b) => a + b, 0) / by.length;
       expect(Math.sqrt(by.reduce((a, b) => a + (b - mean) ** 2, 0) / by.length), `${form} ${row}`).toBeGreaterThan(0.9);
       expect(Math.max(...by.map(Math.abs))).toBeLessThan(TORN_MOST + 0.6);
@@ -33,16 +33,16 @@ describe('a body among trees', () => {
     const [l, r] = shadeOf((u) => (u > 0.2 ? 1 : 0));
     expect(l).toBe(0); expect(r).toBeCloseTo(0.8, 6);
     let left = 0, right = 0;
-    for (let x = 1; x < HALF; x += 0.62) { left = Math.max(left, Math.abs(tornOf(-HALF + x * 0.2, 0, 5, 0.3, l, r, HALF).z)); right = Math.max(right, Math.abs(tornOf(HALF - x * 0.5, 0, 5, 0.3, l, r, HALF).z)); }
+    for (let x = 1; x < HALF; x += 0.62) { left = Math.max(left, Math.abs(tornOf(-HALF + x * 0.2, 0, 5, 0.3, l, r, HALF, 0.62).z)); right = Math.max(right, Math.abs(tornOf(HALF - x * 0.5, 0, 5, 0.3, l, r, HALF, 0.62).z)); }
     expect(left).toBeLessThan(0.5); expect(right).toBeGreaterThan(1);
     expect(thickOf(0.2)).toBe(0); expect(thickOf(0.8)).toBe(1); expect(shadeOf(() => 1)).toEqual([1, 1]);
     for (const row of [0, 1, 256]) for (const w of [0, 0.3, 1, 2]) { const v = Math.fround(packShade(row, w)); expect(Math.floor(v)).toBe(row); expect((v - Math.floor(v)) / 0.98).toBeCloseTo(Math.min(1, w), 4); }
   });
   it('is the same in the shader', () => {
-    const src = TORN_GLSL.slice(TORN_GLSL.indexOf('vec3 tornOf')).replace(/vec3 tornOf\([^)]*\)/, 'function tornOf(a, row, seed, shade, half_)').replace(/float (?=w = |lag = )/g, 'let ').replace(/return w \* vec3\(/, 'return vec3(w, ');
+    const src = TORN_GLSL.slice(TORN_GLSL.indexOf('vec3 tornOf')).replace(/vec3 tornOf\([^)]*\)/, 'function tornOf(a, row, seed, shade, half_, file)').replace(/float (?=w = |lag = )/g, 'let ').replace(/return w \* vec3\(/, 'return vec3(w, ');
     // eslint-disable-next-line @typescript-eslint/no-implied-eval
-    const f = new Function('mix', 'clamp', 'min', 'max', 'sin', 'hash11', 'vec3', `${src}; return tornOf;`)((a: number, b: number, k: number) => a + (b - a) * k, (v: number, a: number, b: number) => Math.min(b, Math.max(a, v)), Math.min, Math.max, Math.sin, hash11, (w: number, x: number, y: number, z: number) => [w * x, w * y, w * z]) as (a: { x: number; y: number }, row: number, seed: number, shade: { x: number; y: number }, half: number) => number[];
-    for (let k = 0; k < 40; k++) { const x = (k - 20) * 2.7, z = (k % 3) * 0.66, seed = hash11(k), t = tornOf(x, z, k * 7, seed, 0.2, 0.9, HALF), g = f({ x, y: z }, k * 7, seed, { x: 0.2, y: 0.9 }, HALF); expect(g[0]).toBeCloseTo(t.x, 2); expect(g[1]).toBeCloseTo(t.z, 2); expect(g[2]).toBeCloseTo(t.turn, 2); }
+    const f = new Function('floor', 'mix', 'clamp', 'min', 'max', 'sin', 'hash11', 'vec3', `${src}; return tornOf;`)(Math.floor, (a: number, b: number, k: number) => a + (b - a) * k, (v: number, a: number, b: number) => Math.min(b, Math.max(a, v)), Math.min, Math.max, Math.sin, hash11, (w: number, x: number, y: number, z: number) => [w * x, w * y, w * z]) as (a: { x: number; y: number }, row: number, seed: number, shade: { x: number; y: number }, half: number, file: number) => number[];
+    for (let k = 0; k < 40; k++) { const x = (k - 20) * 2.7, z = (k % 3) * 0.66, seed = hash11(k), t = tornOf(x, z, k * 7, seed, 0.2, 0.9, HALF, 0.62), g = f({ x, y: z }, k * 7, seed, { x: 0.2, y: 0.9 }, HALF, 0.62); expect(g[0]).toBeCloseTo(t.x, 2); expect(g[1]).toBeCloseTo(t.z, 2); expect(g[2]).toBeCloseTo(t.turn, 2); }
   });
   it('says on the page whose word it is, and that the measure is ours', () => { expect(ARMY_NOTES.some((q) => q.includes('Лоссберг') && q.includes('реконструкция'))).toBe(true); });
 });
