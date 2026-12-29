@@ -151,6 +151,8 @@ for who in ('pushkin', 'greatcoat', 'dantes', 'darchiac', 'second'):
         r = np.linalg.norm(b - c, axis=1)
         lie = [page(v[None])[0].round(3).tolist() for v in (c, b[r > np.quantile(r, .85)].mean(0))]
     more |= dict(low=fewer(g['V'], g['F'], g['N'], g['UV'], .014 if who == 'second' else .009), lowAt=5. if who == 'second' else 6.)
+    if who in d['neck']:                                          # what is skin: the page gives it pores and frost
+        more['extra'] = (g['K'] == 0).astype(float)
     shape('solid', who, g['V'], g['F'], N=g['N'], M=g['M'], UV=g['UV'], **more)
     picture(who, opened(light(who), g) if who in d['rig'] else light(who), 90)
 # the web of the snow in three states, as they found it, with the way trodden, with his coat on it; its light lies in the web's own threads

@@ -17,13 +17,13 @@ PEOPLE = {
     'dantes': dict(age=25, weight=.05, muscle=.72, height=1.80, face={
         'head/head-oval': .3, 'head/head-square': .2, 'chin/chin-width-incr': .1, 'chin/chin-cleft-incr': .25, 'chin/chin-prominent-incr': .15,
         'nose/nose-scale-vert-incr': .2, 'nose/nose-width2-decr': .3, 'nose/nose-greek-incr': .3, 'nose/nose-point-up': .05, 'nose/nose-point-width-decr': .2,
-        'mouth/mouth-scale-horiz-decr': .2, 'mouth/mouth-angles-up': .45, 'mouth/mouth-lowerlip-volume-incr': .3, 'mouth/mouth-cupidsbow-incr': .3,
+        'mouth/mouth-scale-horiz-decr': .2, 'mouth/mouth-angles-up': .18, 'mouth/mouth-lowerlip-volume-incr': .3, 'mouth/mouth-cupidsbow-incr': .3,
         '*/eyes/eye-eyefold-down': .3, '*/eyes/eye-corner2-down': .15, '*/cheek/cheek-volume-incr': .25, 'eyebrows/eyebrows-angle-up': .3, 'asym/asym-brown-1-r': .3}),
     'danzas': dict(age=36, weight=.12, muscle=.55, height=1.80, face={}),                  # the viewer: his face is never seen; his height is a guess
     'darchiac': dict(age=30, weight=-.35, muscle=.42, height=1.74, face={
         'head/head-invertedtriangular': .35, 'head/head-scale-horiz-decr': .35, 'head/head-fat-decr': .5, 'chin/chin-height-incr': .35, 'chin/chin-width-decr': .3,
         'nose/nose-scale-vert-incr': .35, 'nose/nose-hump-incr': .45, 'nose/nose-width2-decr': .4, 'nose/nose-scale-depth-incr': .3, 'nose/nose-width3-decr': .3,
-        'mouth/mouth-lowerlip-volume-decr': .3, 'mouth/mouth-angles-up': .55, 'mouth/mouth-upperlip-volume-decr': .5, 'mouth/mouth-scale-horiz-incr': .15,
-        '*/eyes/eye-trans-in': .15, '*/eyes/eye-eyefold-down': .35, '*/cheek/cheek-bones-incr': .5, '*/cheek/cheek-volume-decr': .5,
+        'mouth/mouth-lowerlip-volume-decr': .3, 'mouth/mouth-angles-up': .12, 'mouth/mouth-upperlip-volume-decr': .5, 'mouth/mouth-scale-horiz-incr': .15,
+        '*/eyes/eye-trans-in': .15, '*/eyes/eye-eyefold-down': .35, '*/cheek/cheek-bones-incr': .4, '*/cheek/cheek-volume-decr': .3,
         'forehead/forehead-scale-vert-incr': .35, 'eyebrows/eyebrows-trans-down': .25, 'asym/asym-jaw-1-l': .4}),
 }

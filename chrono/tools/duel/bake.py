@@ -18,7 +18,7 @@ import wood
 from ground import sm
 
 W, what = sys.argv[1:3]
-SIZE = {'pushkin': 3072, 'greatcoat': 3072, 'dantes': 2048, 'darchiac': 1536, 'second': 512, 'ground': 2048, 'way': 3072, 'bare': 2048}
+SIZE = {'pushkin': 3072, 'greatcoat': 3072, 'dantes': 3072, 'darchiac': 3072, 'second': 512, 'ground': 2048, 'way': 3072, 'bare': 2048}
 Q = float(os.environ.get('Q', 1))                              # a quick look: Q=.5
 SIZE = {k: int(v * Q) for k, v in SIZE.items()}
 T0 = time.time()
@@ -74,7 +74,7 @@ if what == 'sets':
             for m in list(o.modifiers):
                 bpy.ops.object.modifier_apply(modifier=m.name)
             part = o.name.split('-')[1]
-            keep = {'coat': .36, 'cape': .5, 'trousers': .3, 'boots': .5, 'fur': .5, 'hem': .5}.get(part, 1) if who in d['neck'] else .42 if who == 'greatcoat' and len(o.data.polygons) > 3000 else 1
+            keep = {'coat': .36, 'cape': .5, 'trousers': .3, 'boots': .5, 'fur': .5, 'hem': .5, 'face': 1 if who == 'pushkin' else .55}.get(part, 1) if who in d['neck'] else .42 if who == 'greatcoat' and len(o.data.polygons) > 3000 else 1
             if keep < 1:
                 q = o.modifiers.new('fewer', 'DECIMATE')                # flat cloth needs few faces, folds keep theirs
                 q.ratio = keep
@@ -82,8 +82,9 @@ if what == 'sets':
             me = o.data
             V = cloth.coords(o)
             a = me.attributes.new('part', 'FLOAT', 'POINT')
-            if who in ('dantes', 'darchiac'):
-                kind = PARTS.index('b' if part[0] == 'b' and part[1:].isdigit() else part)
+            if who in d['neck']:
+                name = 'b' if part[0] == 'b' and part[1:].isdigit() else part
+                kind = PARTS.index(name) if who != 'pushkin' or name in PARTS else PARTS.index('coat')
             else:
                 full = o.name.split('-', 1)[1].split('.')[0]
                 kind = next((i for i, q in enumerate(PIECES) if full.startswith(q)), 7 if full == 'piping' else 3) if who == 'greatcoat' else 0

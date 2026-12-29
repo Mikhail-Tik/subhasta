@@ -6,7 +6,7 @@ import { BATHED, SKY } from './sky';
 
 /* Everything here carries its colour and its light together, reckoned in Blender (tools/duel/bake.py). The page only moves things a little,
    lets the sky glance off them and puts the air between. */
-const HASH = /* glsl */ `
+export const HASH = /* glsl */ `
   float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
   float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * f * (f * (f * 6. - 15.) + 10.);
     return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + 1.), f.x), f.y); }`;
@@ -87,13 +87,13 @@ export function matter(f: Files, s: Shared) {
       side: T.DoubleSide,
       uniforms: { ...box(p), ...who, time: s.time, gust: s.gust, ...(walks ? { bone: s.men[p.name as 'dantes'].bones, legs: s.men[p.name as 'dantes'].legs, hem: { value: hemOf(p) } } : {}), settled: s.settled, mid: { value: COAT }, map: { value: f.light[p.name as keyof Files['light']] }, range: { value: f.place.ranges[p.name] }, lying: { value: p.name === 'greatcoat' || p.name === 'second' ? 1 : 0 } },
       vertexShader: /* glsl */ `
-        attribute float extra; uniform vec3 lo, span; uniform float time, gust; varying vec2 vUv; varying vec3 vN, vP; varying float vFace;
+        attribute float extra; uniform vec3 lo, span; uniform float time, gust; varying vec2 vUv; varying vec3 vN, vP, vR; varying float vFace, vSkin;
         attribute vec4 moved; ${walks ? `attribute vec4 bones, weights; uniform mat4 bone[${BONES.length}]; uniform float hem; ${ROUND_LEGS}` : ''}
         ${falls ? 'uniform float settled; uniform vec2 mid;' : ''}
         ${HEAD}
         void main() {
           vec3 p = lo + position * span, n = moved.xyz; float m = moved.w;
-          vUv = uv;
+          vUv = uv; vR = p; vSkin = extra;
           float w = max(0., m), flap = max(0., -m), low = p.y;
           /* every layer goes out from the spine together, or the lining would come through the cape */
           p += normalize(vec3(p.x - neck.x, .001, p.z - neck.z)) * (chest * .5 + .5) * (1. - w) * smoothstep(.55, .25, distance(p.y, neck.y - .22)) * .0045;
@@ -109,12 +109,31 @@ export function matter(f: Files, s: Shared) {
           gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
         }`,
       fragmentShader: /* glsl */ `
-        uniform sampler2D map; uniform float range, lying; varying vec2 vUv; varying vec3 vN, vP; varying float vFace;
-        ${SKY}
+        uniform sampler2D map; uniform float range, lying${falls ? ', settled' : ''}; varying vec2 vUv; varying vec3 vN, vP, vR; varying float vFace, vSkin;
+        ${SKY} ${HASH}
+        /* pores, and between them the net of fine lines: how deep it is at a place of the head, metres */
+        float grain(vec3 p, vec3 k) {
+          vec2 u = k.x > k.z ? p.zy : p.xy; if (k.y > max(k.x, k.z)) u = p.xz;
+          float a = noise(u * 1150.), b = noise(u * 620. + 7.);
+          return -smoothstep(.58, .86, a) * .9 + b * .8 + noise(u * 2300.) * .25;
+        }
         void main() {
           vec3 c = pow(texture2D(map, vUv).rgb, vec3(${gamma})) * range;
           vec3 to = vP - cameraPosition; float far = length(to); to /= far;
           vec3 n = normalize(vN); n *= -sign(dot(n, to) + 1e-5);
+          if (vSkin > .5) {
+            float near = smoothstep(2.6, .7, far); vec3 k = abs(normalize(cross(dFdx(vR), dFdy(vR))));
+            float h = grain(vR, k), hx = dFdx(h), hy = dFdy(h);
+            vec3 px = dFdx(vP), py = dFdy(vP), rx = cross(py, n), ry = cross(n, px); float det = dot(px, rx);
+            vec3 slope = sign(det) * (hx * rx + hy * ry) * .00016;
+            vec3 m_ = normalize(abs(det) * n - slope);
+            n = normalize(mix(n, m_, near * step(1e-12, abs(det))));
+            /* blood under it, uneven; the frost has burnt it here and there */
+            vec2 u = k.x > k.z ? vR.zy : vR.xy; float spot = noise(u * 95.) * .6 + noise(u * 260. + 3.) * .4 - .5;
+            c *= 1. + near * (spot * vec3(.10, .26, .24) + (h - .3) * .10);
+            /* cold skin has a dry shine, broken by the pores */
+            vec3 g = reflect(to, n); c += dusk(vec3(g.x, abs(g.y), g.z)) * (.010 + .10 * pow(1. - max(0., -dot(n, to)), 4.)) * (.55 + .9 * h) * near;
+          }
           /* nap and skin catch the sky at a glance */
           float f = pow(1. - max(0., -dot(n, to)), 4.);
           vec3 r = reflect(to, n); r.y = abs(r.y);
@@ -124,20 +143,32 @@ export function matter(f: Files, s: Shared) {
           vec3 rim = normalize(n + vec3(0., .12, 0.));
           c += dusk(vec3(rim.x, max(rim.y, .015), rim.z)) * pow(1. - max(0., -dot(n, to)), 2.2) * open_ * mix(.085, .03, lying) * (1. - vFace * .7);
           c += dusk(r) * f * mix(.055, .040, lying) * smoothstep(-.3, .3, n.y + .25);
+          ${falls ? /* glsl */ `
+          /* the snow that flew up as it fell has come down on it: a dusting, thick in some places, none in others, and it slides off what is steep */
+          float dust = 0., much = smoothstep(.45, .78, noise(vP.xz * 3.1 + 4.) * .5 + noise(vP.xz * 9.7) * .3 + noise(vP.xz * 41.) * .2) * smoothstep(.55, .9, n.y) * smoothstep(.4, 1., settled);
+          if (much > 0.) for (int i = 0; i < 3; i++) {
+            float size = i == 0 ? 210. : i == 1 ? 390. : 95.; vec2 q = vP.xz * size + float(i) * 17.3, id = floor(q); float r = hash(id), k = i == 2 ? .07 : i == 1 ? .42 : .22;
+            vec2 o = fract(q) - .5 - (vec2(hash(id + 3.), hash(id + 7.)) - .5) * .5; o *= vec2(.8 + r, 1.7 - r);
+            dust = max(dust, step(1. - much * k, r) * smoothstep(.42, .20, length(o) + (noise(q * 5.) - .5) * .35) * smoothstep(9., 2., far * size / 210.));
+          }
+          c = mix(c, dusk(vec3(n.x, .8, n.z)) * (.42 + .16 * n.y), max(dust * (.45 + .5 * much), much * much * .42 * (.5 + noise(vP.xz * 230.))));` : ''}
           gl_FragColor = vec4(aired(c, vP - cameraPosition, far), 1.);
         }`,
     });
   }
 
+  /** where he breathes, as he was drawn */
+  const mouthOf = (w: Who): T.Vector3 => { const { eyes: e, way } = f.place.people[w]; return new T.Vector3(e[0]! + Math.sin(way) * .012, e[1]! - .070, e[2]! + Math.cos(way) * .012); };
+
   function hair(p: Part): T.Material {
     const eye = p.kind === 'eye';
     return new T.ShaderMaterial({
-      side: T.DoubleSide, uniforms: { ...box(p), ...heads[p.who!], carry: headOf(p.who), range: { value: p.range }, head: { value: p.head }, time: s.time, gust: s.gust },
+      side: T.DoubleSide, uniforms: { ...box(p), ...heads[p.who!], carry: headOf(p.who), range: { value: p.range }, head: { value: p.head }, time: s.time, gust: s.gust, mouth: { value: mouthOf(p.who!) } },
       vertexShader: /* glsl */ `
-        attribute vec4 lit; uniform vec3 lo, span; uniform mat4 carry; uniform float head, time, gust; varying vec4 vC; varying vec3 vP;
+        attribute vec4 lit; uniform vec3 lo, span; uniform mat4 carry; uniform float head, time, gust; uniform vec3 mouth; varying vec4 vC; varying vec3 vP; varying float vRime;
         ${HEAD}
         void main() {
-          vec3 p = lo + position * span;
+          vec3 p = lo + position * span; vRime = smoothstep(.105, .035, distance(p, mouth));
           ${eye ? '' : `float t = lit.a * lit.a, ph = p.x * 31. + p.y * 17. - time * 6.5;
           p.xz += vec2(${WIND.x}, ${WIND.y}) * t * gust * (.0035 + .0030 * sin(ph) + .002 * sin(ph * 2.7)) * (head > .5 ? .8 : 1.7);`}
           p = (carry * vec4(headed(p, head), 1.)).xyz;
@@ -145,11 +176,13 @@ export function matter(f: Files, s: Shared) {
           gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
         }`,
       fragmentShader: /* glsl */ `
-        uniform float range; varying vec4 vC; varying vec3 vP;
-        ${SKY}
+        uniform float range; varying vec4 vC; varying vec3 vP; varying float vRime;
+        ${SKY} ${HASH}
         void main() {
           vec3 c = pow(vC.rgb, vec3(${gamma})) * range, to = vP - cameraPosition; float far = length(to);
-          ${eye ? '' : 'c += dusk(normalize(vec3(to.x, .10 * far, to.z))) * vC.a * vC.a * .010;                /* the ends of the hairs let the glow through */'}
+          ${eye ? '' : /* glsl */ `c += dusk(normalize(vec3(to.x, .10 * far, to.z))) * vC.a * vC.a * .010;                /* the ends of the hairs let the glow through */
+          /* his breath has frozen on them, more at the tips */
+          c = mix(c, vec3(.20, .235, .32), vRime * smoothstep(.35, 1., vC.a) * (.25 + .6 * hash(floor(vC.rg * 90.))) * .85);`}
           ${eye ? /* glsl */ `
           vec3 n = normalize(cross(dFdx(vP), dFdy(vP))); n *= -sign(dot(n, to));
           vec3 r = reflect(to / far, n); float up = max(r.y, 0.);
@@ -229,7 +262,9 @@ export function matter(f: Files, s: Shared) {
           vec2 own = (vec2(tx.r, tz.r) * vK.y - vec2(tx.g, tz.g) * keep) / (2. * e0);
           vec3 v = to / far, n0 = normalize(vec3(-vS.x, 1., -vS.y)), n = normalize(vec3(-vS.x - own.x, 1., -vS.y - own.y));
           float hole = max(0., t.g - .1) * keep;
-          c *= bathed(n) / bathed(n0) * mix(vec3(1.), vec3(.40, .47, .58), smoothstep(.0, .27, hole)) * (1. - .10 * min(1., length(own)));
+          /* down in a hole the far lip stands before the glow: its walls are lit by snow, not by the sky's edge */
+          float steep = smoothstep(.35, 1.5, length(own));
+          c *= mix(bathed(n) / bathed(n0), vec3(.70, .80, .95), steep * .72) * mix(vec3(1.), vec3(.40, .47, .58), smoothstep(.0, .27, hole)) * (1. - .10 * min(1., length(own)));
           /* he who walks keeps the sky off the snow round him, and each boot off its own bed */
           for (int i = 0; i < 3; i++) { float dh = length(vP.xz - hips[i].xz) + max(0., hips[i].y - vP.y - 1.6) * 9. + max(0., -hips[i].y - 3.) * 9.; c *= 1. - .34 * exp(-dh * dh / .11) - .15 * exp(-dh * dh / .75); }
           for (int i = 0; i < 6; i++) { float d = length((vP - feet[i].xyz) * vec3(1., .5, 1.)); c *= 1. - .62 * exp(-d * d / .013) * exp(-feet[i].w * 9.); }
@@ -240,7 +275,7 @@ export function matter(f: Files, s: Shared) {
             vec3 k = abs(n); k = max(k - .2, 0.); k /= k.x + k.y + k.z;
             g = grains(vP.xz) * k.y;
             if (k.y < .97) { vec2 a = grains(vP.zy) * k.x, b = grains(vP.xy) * k.z; g += vec2(b.x, a.x) + (a.y + b.y) * .6; }
-            g *= near * (1. + 1.3 * t.b * (1. - t.r));
+            g *= near * (1. + .8 * t.b * (1. - t.r)) * mix(.45, 1., smoothstep(.35, .85, n.y));
           }
           float warm = dot(g, vec2(-.26, .97)), blue = -length(g) * .25;
           c *= 1. + (warm + blue) * vec3(1.25, .85, .62);
@@ -263,13 +298,13 @@ export function matter(f: Files, s: Shared) {
     });
   }
   /** his own clothes and hands: no light was reckoned for them, he turns and walks; the sky's own is taken from where each thread looks */
-  const mine = { undone: { value: 9 }, tuck: { value: 0 }, chin: { value: 0 }, slip: { value: 0 }, at: { value: new T.Vector3() }, right: { value: new T.Vector3(-1, 0, 0) }, ahead: { value: new T.Vector3(0, 0, 1) }, shut: { value: 0 }, hang: { value: 0 }, hold: { value: new T.Matrix4() }, sway: { value: new T.Vector2() } };
+  const mine = { undone: { value: 9 }, tuck: { value: 0 }, chin: { value: 0 }, slip: { value: 0 }, at: { value: new T.Vector3() }, right: { value: new T.Vector3(-1, 0, 0) }, ahead: { value: new T.Vector3(0, 0, 1) }, shut: { value: new T.Vector4() }, row: { value: new T.Vector4(0, 0, 1, 0) }, hang: { value: 0 }, hold: { value: new T.Matrix4() }, sway: { value: new T.Vector2() } };
   function own(p: Part): T.Material {
     const coat = p.name === 'coat', hands = p.name === 'body-hands', frock = p.name === 'frock';
     return new T.ShaderMaterial({
       side: T.DoubleSide, uniforms: { ...box(p), ...mine, legs: s.men.me.legs, bone: s.men.me.bones, range: { value: p.range }, time: s.time, gust: s.gust },
       vertexShader: /* glsl */ `
-        attribute float extra; attribute vec4 moved, lit, bones, weights; ${hands ? 'attribute vec4 grip; uniform float' : 'uniform float'} time, gust, undone, slip, tuck${hands ? ', shut' : ''}; uniform vec3 lo, span, at, right, ahead; uniform mat4 bone[${BONES.length}];
+        attribute float extra; attribute vec4 moved, lit, bones, weights; ${hands ? 'attribute vec4 grip; uniform float' : 'uniform float'} time, gust, undone, slip, tuck; ${hands ? 'uniform vec4 shut, row;' : ''} uniform vec3 lo, span, at, right, ahead; uniform mat4 bone[${BONES.length}];
         varying vec3 vN, vP, vR; varying vec4 vC; varying float vA;
         ${coat || frock ? ROUND_LEGS : ''}
         ${coat ? 'uniform float hang; uniform mat4 hold; uniform vec2 sway;' : ''}
@@ -279,12 +314,25 @@ export function matter(f: Files, s: Shared) {
           /* undone from the top: each front falls back to its own side */
           float s = moved.w; open_ = smoothstep(undone, undone + .15, p.y) * abs(s);
           p.x += sign(s) * open_ * (.052 + .05 * smoothstep(1.0, .4, p.y)); p.z -= open_ * (.030 + .02 * gust * sin(time * 3. + p.y * 4.));
-          n = normalize(n + vec3(sign(s) * open_ * -.5, 0., 0.));` : ''}
+          n = normalize(n + vec3(sign(s) * open_ * -.5, 0., 0.));
+          /* the end of a sleeve is worn soft: it turns in, lies on the wrist and is not cut by a ruler */
+          float end_ = smoothstep(.40, .0, (lit.a - .25) / .75); if (abs(p.x) > .02 && end_ > 0.) p += -n * end_ * end_ * (.004 + .003 * sin(p.x * 83. + p.z * 61.) + .002 * sin(p.y * 170.)) - vec3(0., .006 * max(0., n.y) * end_ * end_, 0.) + vec3(1., 0., .6) * .008 * end_ * end_ * sin(p.z * 95. + p.y * 40.);` : ''}
           ${frock ? 'p -= normalize(n + 1e-5) * tuck * mix(.012, .045, smoothstep(1.15, .85, p.y)); p.xz = mix(p.xz, vec2(p.x * .80, p.z * .80), tuck * smoothstep(1.05, .75, p.y));' : ''}
-          ${hands ? 'p += grip.xyz * .1 * shut * step(p.x, 0.);' : ''}
-          mat4 b = bone[int(bones.x)] * weights.x + bone[int(bones.y)] * weights.y + bone[int(bones.z)] * weights.z + bone[int(bones.w)] * weights.w;
+          ${hands ? `if (p.x < 0.) {                    /* the fingers close one after another, the first finger first */
+            float at_ = clamp((.030 - dot(row, vec4(p, 1.))) / .020, 0., 3.); vec4 near_ = max(vec4(0.), 1. - abs(at_ - vec4(0., 1., 2., 3.)));
+            p += grip.xyz * .1 * dot(shut, near_);
+          }` : ''}
+          ${coat ? /* glsl */ `/* a cuff goes with the forearm: the hand turns inside it */
+          vec4 bw = bones; for (int i = 0; i < 4; i++) if (abs(bw[i] - ${BONES.indexOf('handL')}.) < .5 || abs(bw[i] - ${BONES.indexOf('handR')}.) < .5) bw[i] -= 1.;` : 'vec4 bw = bones;'}
+          mat4 b = bone[int(bw.x)] * weights.x + bone[int(bw.y)] * weights.y + bone[int(bw.z)] * weights.z + bone[int(bw.w)] * weights.w;
+          ${coat ? `vec3 hung = (bone[${BONES.indexOf('pelvis')}] * vec4(p, 1.)).xyz;` : ''}
           p = (b * vec4(p, 1.)).xyz; n = mat3(b) * n;
           ${coat || frock ? `if (vR.y < .93 && vR.y > ${frock ? '.62' : '.0'} && abs(vR.x) < .27) p = cleared(p, normalize(n), ${coat ? '.118' : '.10'});` : ''}
+          ${coat ? /* glsl */ `if (vR.y < .95) {                        /* what no knee pushes hangs by its own weight: the loose edge in front lags, falls in and creases */
+            vec3 off = p - hung; float low = smoothstep(.95, .35, vR.y), front = smoothstep(.0, .10, vR.z), lip = smoothstep(.20, .02, abs(vR.x - .02)) * front, far_ = min(length(off), .4);
+            p -= off * low * lip * .58; p.y -= far_ * low * lip * .10;
+            float w = sin(vR.x * 31. + vR.y * 7.) + .5 * sin(vR.x * 58. - vR.y * 11. + 1.); p += normalize(n) * w * far_ * low * front * .045; n = normalize(n + vec3(cos(vR.x * 31. + vR.y * 7.), 0., 0.) * far_ * low * front * 1.6);
+          }` : ''}
           ${coat ? /* glsl */ `if (slip > 0.) {                          /* off the shoulders, back and down to the right hand */
             vec3 q = p - at; float a = slip * 1.15, x = dot(q, right), z = dot(q, ahead);
             float side = smoothstep(.25, -.25, x) * (1. - slip) * .4;

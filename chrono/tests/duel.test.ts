@@ -100,10 +100,13 @@ describe('the duel, ten minutes to five', () => {
   });
   it('is trodden without the viewer: the paces are measured and the way is made', () => {
     const g = field(), people = place.people as unknown as Record<'dantes' | 'darchiac', { joints: Joints; way: number; sole: number }>, man = (who: 'dantes' | 'darchiac'): Walker => new Walker(people[who].joints, people[who].way, people[who].sole);
-    const stage: Stage = { time: 0, ground: g, me: { x: .02, z: .28, steps: 0, off: false }, marked: false }, a = new Man(man('darchiac'), stage, 23), b = new Man(man('dantes'), stage, 11);
-    a.play(measuring(a)); b.play(joining(b, reached(a)));
-    let mark = 0;
-    for (let i = 0; i < 60 * 130; i++) { stage.time += 1 / 60; a.tick(1 / 60); b.tick(1 / 60); for (const m of [a, b]) m.w.landed(stage.time, (_, q) => g.press(q.to.x, q.to.z, q.to.yaw + m.w.way, q.to.deep)); if (stage.marked && !mark) { const h = a.stride.here; mark = along(h.x, h.z)[0]; } }
+    const stage: Stage = { time: 0, ground: g, me: { x: .02, z: .28, steps: 0, off: false }, gust: .8, marked: false }, a = new Man(man('darchiac'), stage, 23), b = new Man(man('dantes'), stage, 11);
+    const [px, pz] = onWay(12.1, .10), side = (k: number) => { const x = px + Math.cos(.35) * k * .115, z = pz - Math.sin(.35) * k * .115, yaw = .35 - b.w.way; return { x, z, yaw, ...g.bed(x, z, .35) }; };
+    b.w.place(side(1), side(-1));                                    // they came by the road, to the far end
+    a.other = b; b.other = a; a.play(measuring(a)); b.play(joining(b, reached(a)));
+    let mark = 0, close = 9;
+    for (let i = 0; i < 60 * 130; i++) { stage.time += 1 / 60; a.tick(1 / 60); b.tick(1 / 60); for (const m of [a, b]) m.w.landed(stage.time, (_, q) => g.press(q.to.x, q.to.z, q.to.yaw + m.w.way, q.to.deep)); if (stage.marked && !mark) { const h = a.stride.here; mark = along(h.x, h.z)[0]; } close = Math.min(close, Math.hypot(a.stride.here.x - b.stride.here.x, a.stride.here.z - b.stride.here.z)); }
+    expect(close, 'they let each other by').toBeGreaterThan(1);
     expect(stage.marked).toBe(true); expect(Math.abs(mark - MARK)).toBeLessThan(.6);
     for (let s = 4.5; s < FAR - .5; s += .5) expect(g.made(...onWay(s, 0)), `at ${s} m`).toBeGreaterThan(.75);
     for (const m of [a, b]) for (const k of ['L', 'R'] as const) expect(Math.hypot(m.w.stand[k].x - m.home[k].x, m.w.stand[k].z - m.home[k].z), 'home').toBeLessThan(.75);

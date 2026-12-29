@@ -48,7 +48,7 @@ def get(name):
         k.inputs['Factor'].default_value = 1
         soft = N.new('ShaderNodeMix')                                 # the freckles of the model whose skin it was are his, not theirs
         soft.data_type = 'RGBA'
-        soft.inputs['Factor'].default_value = .62
+        soft.inputs['Factor'].default_value = .42
         soft.inputs['B'].default_value = (*SKIN_MEAN, 1)
         L.new(i.outputs[0], soft.inputs['A'])
         L.new(soft.outputs['Result'], k.inputs['A'])
@@ -59,7 +59,7 @@ def get(name):
         b.inputs['Subsurface Radius'].default_value = (.9, .32, .18)
         b.inputs['Subsurface Scale'].default_value = .006
         h = N.new('ShaderNodeBump')
-        h.inputs['Strength'].default_value, h.inputs['Distance'].default_value = .16, .001
+        h.inputs['Strength'].default_value, h.inputs['Distance'].default_value = .42, .001
         L.new(i.outputs[0], h.inputs['Height'])
         L.new(h.outputs[0], b.inputs['Normal'])
     elif name == 'shade':

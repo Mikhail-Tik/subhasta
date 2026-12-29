@@ -70,7 +70,7 @@ def years(q, front, who):
     h = np.zeros(len(q))
     pad = lambda x0, z0, a, b, k, turn=0.: k * np.exp(-((((np.abs(x) - x0) * math.cos(turn) + (z - z0) * math.sin(turn)) / a) ** 2 + ((-(np.abs(x) - x0) * math.sin(turn) + (z - z0) * math.cos(turn)) / b) ** 2)) * front
     if who != 'pushkin':
-        return h
+        return younger(x, z, front, who, pad)
     for s, o in ((1, 1.), (-1, .86)):                                  # his left side is the deeper drawn
         p = np.stack([x * s, z], 1)
         on = front * (x * s > -.012)
@@ -89,6 +89,31 @@ def years(q, front, who):
     h += pad(.0480, -.050, .013, .021, -.0034, .35)                                                                                      # sunken cheeks
     h += pad(.0470, -.0235, .014, .008, .0014, .2)                                                                                       # the bone above them
     h += pad(.0610, .022, .010, .016, -.0016)                                                                                            # temples
+    return h
+
+
+def younger(x, z, front, who, pad):
+    """twenty-five and thirty: no furrows, but lids, lips and the first soft lines; the two halves differ"""
+    h = np.zeros(len(x))
+    lean = who == 'darchiac'
+    for s, o in ((1, 1.), (-1, .78)) if lean else ((1, .84), (-1, 1.)):
+        p = np.stack([x * s, z], 1)
+        on = front * (x * s > -.012)
+        c = lambda *a, **k: crease(p, *a, **k) * on
+        h += c([(.0325, -.068), (.0318, -.059), (.0285, -.049), (.0240, -.039), (.0195, -.031)], (.0021 if lean else .0014) * o, .0026, lip=.8)
+        h += c([(.0165, -.0150), (.0235, -.0196), (.0325, -.0212), (.0415, -.0180)], (.0010 if lean else .0008) * o, .0013, lip=.6)
+        h += c([(.0150, -.0185), (.0230, -.0275), (.0320, -.0325)], (.0009 if lean else .0005) * o, .0021, lip=.3)
+        h += c([(.0130, .0050), (.0210, .0102), (.0320, .0112), (.0420, .0060), (.0480, .0000)], .0011 * o, .0011, lip=.5)              # the fold of the upper lid
+        h += c([(.0255, -.0705), (.0290, -.0725), (.0300, -.0770)], .0010 * o, .0015, lip=.5)                                         # the mouth's corner
+        if lean:
+            h += c([(.0050, .0215), (.0056, .0275), (.0068, .0330)], .0007 * o, .0013, lip=.5)
+            for dz, a in ((.004, .0065), (-.003, -.003)):
+                h += c([(.0500, dz * .6), (.0565, dz * 1.1), (.0615, a)], .0005 * o, .0009, lip=.4)
+    h += pad(.0290, -.0135, .0120, .0040, .0008 if lean else .0006)
+    h += pad(.0480, -.050, .013, .021, -.0010 if lean else -.0008, .35)
+    h += pad(.0470, -.0235, .014, .008, .0016 if lean else .0007, .2)
+    h += pad(.0610, .022, .010, .016, -.0014 if lean else -.0006)
+    h += (np.exp(-((x / .0042) ** 2 + ((z + .0585) / .0075) ** 2)) * -.0010 + np.exp(-(((np.abs(x) - .0062) / .0026) ** 2 + ((z + .0590) / .0085) ** 2)) * .0005) * front     # the groove under the nose
     return h
 
 

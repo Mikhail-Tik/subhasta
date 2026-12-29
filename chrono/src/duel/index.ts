@@ -8,7 +8,7 @@ import { joining, Man, measuring, onPlace, reached, stones, treading, type Stage
 import { bump } from './motion';
 import { picture } from './picture';
 import { heaven } from './sky';
-import { crumbs, litter, thrown } from './snow';
+import { crumbs, litter, spread, thrown } from './snow';
 import { ear } from './sound';
 import { breath, spindrift } from './weather';
 
@@ -44,7 +44,7 @@ export async function duel(host: HTMLElement): Promise<Duel> {
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(FOV, 16 / 9, .06, 1200), lens = picture(renderer), ground = new Ground(f), s = shared(ground.trace), P = f.place.people;
   const walker = (who: 'dantes' | 'darchiac'): Walker => new Walker(P[who].joints!, P[who].way, P[who].sole!), feet = { dantes: walker('dantes'), darchiac: walker('darchiac'), me: new Walker(f.place.own.joints, 0, f.place.own.sole) };
   for (const k of ['dantes', 'darchiac', 'me'] as const) { s.men[k].bones.value = feet[k].bones; s.men[k].legs.value = feet[k].legs; s.men[k].feet.value = feet[k].feet; s.men[k].hips.value = feet[k].hips; }
-  const m = matter(f, s), stage: Stage = { time: 0, ground, me: { x: 0, z: 0, steps: 0, off: false }, marked: false };
+  const m = matter(f, s), stage: Stage = { time: 0, ground, me: { x: 0, z: 0, steps: 0, off: false }, gust: 1, marked: false };
   camera.rotation.order = 'YXZ';
   scene.add(heaven(s.time));
   const made = (x: number, z: number): number => ground.base(x, z)[1];
@@ -68,7 +68,9 @@ export async function duel(host: HTMLElement): Promise<Duel> {
   const me = new Me(scene, f, m, s, feet.me, stage, (h) => air.hear(h), (text) => { line.textContent = text; saidAt = stage.time; });
   me.coat = coat;
   const men = { dantes: new Man(feet.dantes, stage, 11), darchiac: new Man(feet.darchiac, stage, 23, 2.6) };
-  feet.darchiac.hat = true; feet.darchiac.arms = { L: .22, R: 0 };
+  men.dantes.other = men.darchiac; men.darchiac.other = men.dantes; men.darchiac.hatted = true;
+  feet.dantes.manner = { swing: .85, lean: 1, seed: 3 }; feet.darchiac.manner = { swing: 1.1, lean: 1.15, seed: 8 };
+  for (const w of ['dantes', 'darchiac'] as const) feet[w].eyes = new T.Vector3(...P[w].eyes as [number, number, number]);
   /* who goes round what */
   const trunks = f.parts.filter((p) => p.kind === 'bark' && p.at && p.name !== 'road').map((p) => ({ x: p.at![0]!, z: p.at![2]!, r: .20 })), far = onPlace(10.2, .78);
   const fixed = stones(trunks, [2.72, -5.45], () => stage.me.off, { x: COAT.x + .06, z: COAT.y, r: .62 }, { x: far[0], z: far[1], r: .42 });
@@ -88,7 +90,7 @@ export async function duel(host: HTMLElement): Promise<Duel> {
   let extra: Beat[] = [];
   const all = Object.values(feet), spray = thrown(s, (t) => [...all.flatMap((w) => w.beats(t)), ...extra]), grains = spindrift(s), carry = new T.Matrix4();
   const bits = litter(f, ground);
-  scene.add(bits.group, crumbs(f, s, made, (x, z) => ground.lit(x, z)), grains, spray.points, breath(f, s, { carry, how: me.breath }));
+  scene.add(bits.group, crumbs(f, s, made, (x, z) => ground.lit(x, z), spread(f.parts.find((p) => p.name === 'greatcoat')!)), grains, spray.points, breath(f, s, { carry, how: me.breath }));
 
   const eye = new T.Vector3(...eye0);
   const look = { ...REST }, want = { ...REST };
@@ -158,6 +160,7 @@ export async function duel(host: HTMLElement): Promise<Duel> {
     stage.time += dt; const t = stage.time;
     s.time.value = t; lens.time.value = t; me.last = dt;
     s.gust.value = (.72 + .38 * Math.sin(t * .37 + 1.1) * Math.sin(t * .83) + .22 * Math.sin(t * .19 + 2)) * (1 + .30 * me.cold * (still ? 0 : 1));
+    stage.gust = s.gust.value;
     if (!still) me.tick(dt, look);
     const h = me.stride.here; stage.me.x = h.x; stage.me.z = h.z; stage.me.steps = me.steps;
     men.darchiac.tick(dt); men.dantes.tick(dt);

@@ -45,31 +45,6 @@ def grid(P, closed=False):
     return P.reshape(-1, 3), F
 
 
-def reach(m, P):
-    """his right hand goes to the brim of the hat: two bones, the elbow out to the side"""
-    for _ in range(3):
-        m.pose(**P)
-        at = lambda b, p: m.O[b] + m.G[b] @ (p - m.head(b))
-        eye = m.P[np.unique([c[0] for s in 'lr' for q in m.F[f'helper-{s}-eye'] for c in q])].mean(0)
-        goal = at('head', eye + np.array([-.122, .030, .082]))
-        S, w = m.O['upperarm01.R'], m.O['wrist.R']
-        tip = at('finger3-2.R', m.head('finger3-2.R'))
-        goal = goal - (tip - w)
-        a = np.linalg.norm(m.head('lowerarm01.R') - m.head('upperarm01.R'))
-        b = np.linalg.norm(m.head('wrist.R') - m.head('lowerarm01.R'))
-        v = goal - S
-        d = min(np.linalg.norm(v), (a + b) * .995)
-        v = v / np.linalg.norm(v)
-        k = math.acos(np.clip((a * a + d * d - b * b) / (2 * a * d), -1, 1))
-        h = np.array([-1., -.35, -.25])
-        h -= (h @ v) * v
-        h /= np.linalg.norm(h)
-        up = v * math.cos(k) + h * math.sin(k)
-        fore = S + v * d - (S + up * a)
-        hand = np.array([.52, .05, .84])
-        P['aims'].update({'upperarm01.R': up, 'upperarm02.R': up, 'lowerarm01.R': fore, 'lowerarm02.R': fore, 'wrist.R': hand})
-
-
 class Carry:
     """a place on the coat as it was cut -> the same place on the coat as it hangs"""
     def __init__(self, rest, now, F):
@@ -120,7 +95,7 @@ class Person:
     def fingers(self):
         P, m = self.pose, self.m
         t = dict(P['turns'])
-        bend = {'pushkin': dict(R=(48, 62, 40), L=(18, 24, 16)), 'dantes': dict(R=(16, 24, 16), L=(9, 18, 12)), 'darchiac': dict(R=(30, 48, 30), L=(20, 30, 20)), 'danzas': dict(R=(16, 22, 14), L=(17, 25, 15))}[self.who]
+        bend = {'pushkin': dict(R=(48, 62, 40), L=(18, 24, 16)), 'dantes': dict(R=(16, 24, 16), L=(9, 18, 12)), 'darchiac': dict(R=(20, 30, 20), L=(13, 24, 17)), 'danzas': dict(R=(16, 22, 14), L=(17, 25, 15))}[self.who]
         for s, (a, b, c) in bend.items():
             i, k = m.head(f'finger2-1.{s}'), m.head(f'finger5-1.{s}')
             ax = (k - i) / np.linalg.norm(k - i)
@@ -135,8 +110,6 @@ class Person:
             for j, deg in enumerate((10, 22, 26)):
                 t[f'finger1-{j + 1}.{s}'] = [(ax, sign * deg * (.8 if self.who != 'dantes' else .25))]
         P['turns'] = t
-        if self.who == 'darchiac':
-            reach(self.m, P)
 
     def put(self, name, V, F, mat, uv=None, smooth=1, scale=1.):
         self.solid.append(dict(name=f'{self.who}-{name}', V=np.asarray(V, float), F=F, mat=mat, uv=uv, smooth=smooth, scale=scale))
@@ -162,7 +135,7 @@ class Person:
         m, X, P = self.m, self.X, self.m.P
         zn = m.head('neck01')[2] - .045
         head = [i for i, q in enumerate(self.bf) if (P[q][:, 2] > zn).all() and (np.abs(P[q][:, 0]) < .13).all()]
-        if self.who == 'pushkin':                                     # the nearest face of the scene is drawn finer, with its years
+        if self.who != 'danzas':                                      # drawn finer, each with his years
             S, V, F, T = sculpt.face(m, X, [self.bf[i] for i in head], [m.VT[c] for i in head for c in self.buv[i]], self.who)
             self.skull = BVHTree.FromPolygons([tuple(p) for p in S], F.tolist())
             self.put('face', V, F.tolist(), 'skin', T, smooth=0, scale=3.4)
@@ -184,6 +157,11 @@ class Person:
         if self.who == 'pushkin':                                     # thirty-seven, and a bad winter: shadow under the eyes and beside the mouth
             line = lambda x0, z0, x1, z1, w: np.exp(-((np.abs(np.abs(q[:, 0]) - x0 - (x1 - x0) * np.clip((q[:, 2] - e[2] - z0) / (z1 - z0), 0, 1))) / w) ** 2) * sm(z1 - .006, z1 + .006, q[:, 2] - e[2]) * sm(z0 + .006, z0 - .006, q[:, 2] - e[2]) * (q[:, 1] < e[1] + .02)
             jaw = jaw + .60 * blob(.030, -.005, -.0165, .016, .03, .0060) + .35 * line(.0205, -.036, .031, -.066, .0032) + .35 * blob(.050, .02, -.052, .014, .04, .020)
+        else:                                                         # a night without sleep; the lips are dry, the razor was used that morning
+            n = 1. if self.who == 'darchiac' else .6
+            jaw = jaw + n * (.42 * blob(.030, -.005, -.0165, .015, .03, .0060) + .22 * blob(.016, .0, -.010, .006, .03, .008) + .30 * blob(.050, .02, -.052, .014, .04, .020))
+        lips = np.exp(-((q[:, 0] / .023) ** 4 + ((q[:, 2] - e[2] + .0755) / .0072) ** 4)) * (q[:, 1] < e[1] - .01)
+        red = np.clip(red + {'pushkin': .0, 'dantes': .45, 'darchiac': .30}.get(self.who, 0.) * lips, 0, 1)
         pale = {'pushkin': np.array([.90, .85, .83]), 'dantes': np.array([1.04, .98, .95]), 'darchiac': np.array([.96, .90, .84])}.get(self.who, np.ones(3))
         self.solid[-1]['tint'] = pale * (1 - red[:, None] * np.array([.02, .30, .26])) * (1 - jaw[:, None] * np.array([.26, .20, .13]))
         hand = self.hands()
@@ -634,7 +612,7 @@ def darchiac(W):
         L = r.uniform(.028, .045)
         paths.append(p.Hd(q + n * (.003 + .007 * np.sin(u * 2.4)) + np.array([s * .05, .7, -.7]) * L * u))
         col.append(dark * r.uniform(.6, 1.3) + warm * r.random() ** 3)
-    c2, col2 = whiskers(p, 5, dark, warm, 900, -.050, .7, (.006, .012))
+    c2, col2 = whiskers(p, 5, dark, warm, 2600, -.050, .7, (.005, .010))
     paths += c2
     col = np.concatenate([np.array(col), col2])
     p.strands('hair', paths, .00055, lambda t, k: col[k] * (.55 + .6 * t)[:, None])
