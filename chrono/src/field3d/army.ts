@@ -21,6 +21,7 @@ import { BACK_FOR, CLASH, type Crowd, type Fallen, type Formation, type Gait, ha
 import { type Deck, lengthOnWay, onWay, WayLine, Ways } from './crossing';
 import { FIGURE, heightOf, HEIGHTS, statureOf } from './shared/stature';
 import { type Aim, LAY, laying, type Mark, markOf } from './shared/laying';
+import { gunSeed, LATE, lateOf, READY, ROUND, type Rounds } from './shared/gunners';
 import { hotOf } from './shared/underfire';
 import { lipOf, onRight } from './shared/whiskers';
 import { type Lines, aside, BATTALION_INTERVAL, behind, depthOf, divided, divisionFiles, evenly, extentOf, GATE, mirror, MIX, rideOf, slotOf, type Bout, waveOf, type WaveStep } from './drill';
@@ -129,7 +130,7 @@ const RIDE = { horse: 460, foot: 560, short: 62, chain: 30, least: 58, again: 66
 interface Lies { turn: number; meet: number; range: number | null; masked: boolean }
 /* L-105: every so many seconds the bodies on the field are looked over for the batteries */
 const SEEN = 40;
-const VOLLEY = 24, SHOT = 40, VOLLEY_RANGE = 600, GUN_RANGE = 1000, SKIRMISH_RANGE = 1200, AHEAD = 150, SKIRMISH_SHARE = 1 / 6, TURN = 20, OUT = 120;
+const VOLLEY = 24, SHOT = ROUND, VOLLEY_RANGE = 600, GUN_RANGE = 1000, SKIRMISH_RANGE = 1200, AHEAD = 150, SKIRMISH_SHARE = 1 / 6, TURN = 20, OUT = 120;
 /* L-76 (ours): where else a chain goes out when another chain or a body stands on that ground, m ahead of its battalion */
 const CHAINS = [0, 12, -12, 24, -24, 36, -36, 48, -48, 60, -60, 72, 84, 96, 108, 120].map((d) => AHEAD + d);
 /* a horse's whole stride at each gait, m (ours): the walk 1.7, the trot 2.6, the gallop 3.6, the charge 4.6 */
@@ -157,6 +158,8 @@ export interface FigureCard { title: string; lines: { label: string; text: strin
 const LIP_NOTE = 'Усы — реконструкция. В ранце русского солдата с 14 июля 1808 г. лежала фабра, чёрная краска для усов (А. В. Висковатов, «Историческое описание одежды и вооружения российских войск», ч. 10, 1900, с. 210–211); у гренадер и унтер-офицеров усы показаны почти у всех, у рядовых — примерно у половины, у офицеров пехоты их нет. У французов усы полагались одним гренадерам: «Les seuls grenadiers porteront des moustaches» (É.-A. Bardin, Mémorial de l’officier d’infanterie, 1813, с. 156). Их рота показана на правом фланге батальона: так устав ставит её в первом батальоне полка (Règlement 1791 г., изд. 1793, с. 6), для остальных это допущение.';
 /** L-105: at what the batteries fire */
 const LAY_NOTE = 'Наводка батарей — реконструкция: места батарей взяты из записей плана, а во что они стреляли в данную минуту, источники не говорят. Батарея выбирает часть неприятеля, которую видит перед собой в пределах поворота лафета, держит её несколько выстрелов и берёт другую; когда её заслоняют свои, она молчит. Между выстрелами прислуга поворачивает орудие за хобот.';
+/** L-110: how the eight men of a crew serve their gun */
+const CREW_NOTE = 'Служба при орудии — по руководству Т. Дюртюби («Manuel de l’artilleur», 4-е изд., Париж, 1794, с. 85–89): восемь человек, место каждого и порядок действий — банник, заряд, прибить, протравить и вставить трубку, пальник. Сколько секунд занимает каждое действие, накат орудия силами прислуги и то, что русские расчёты работали в том же порядке, — реконструкция: от выстрела до выстрела 40 секунд.';
 /** L-104: what the men of a line do while they wait under fire */
 const WAIT_NOTE = 'Ожидание под огнём — реконструкция по свидетельствам очевидцев. И. Т. Радожицкий видел при Бородине, что «почти каждый солдат провожает ядро глазами» («Походные записки артиллериста», ч. 1, 1835, с. 153); А. С. Норов пишет, что разговоры там серьёзны («Война и мир (1805–1812)», 1903, с. 45). Поэтому люди ждущего строя смотрят вслед пролетевшему ядру, шепчут, русские крестятся, соседи поворачиваются друг к другу, а большинство стоит неподвижно. Доли — оценка редакции: из ста человек 60 неподвижны, 20 следят за ядром, 10 шепчут или крестятся, 10 смотрят на соседа. Отступающие шагом оглядываются на неприятеля: это допущение.';
 /** L-101: what the card and «Источник» say of a soldier's height */
@@ -175,6 +178,7 @@ export const ARMY_NOTES: readonly string[] = [
   'Под огнём — реконструкция по свидетельству очевидца. Л. Рот фон Шрекенштейн пишет, что при Бородине люди «чрезвычайно спокойно» выдерживали сильнейший огонь, и всё же «пригибание (когда ядра проносились вплотную над рядами) не прекращалось совсем» — даже у старых солдат, хотя опасность к этому мигу уже миновала; оглядывались на тех, кого убивало совсем рядом (изд. 1855 г., с. 42, прим. 28, перевод редакции). Поэтому там, где ядро летит низко, люди и всадники клонятся, каждый по-своему, и выпрямляются, а соседи оборачиваются на упавшего. Кто, насколько и как долго — наше допущение.',
   WAIT_NOTE,
   LAY_NOTE,
+  CREW_NOTE,
   HEIGHT_NOTE,
   LIP_NOTE,
   'Знамёна — реконструкция по уставу и статье. Знаменосец стоит в первой шеренге, пятка древка у правого бедра, стража по сторонам; при наступлении они идут в шести шагах впереди, во время огня отходят на уровень третьей шеренги и не стреляют (французский устав 1 августа 1791 г., с. 10, 150, 157–158, 245). В русском батальоне два знамени, у егерей их не было («Военная энциклопедия», СПб., 1911–1915, статья «Знамя»). У какого полка какие цвета, мы не знаем; ветра в день Бородина прочитанные источники не называют, поэтому шёлк висит и раскрывается на ходу.',
@@ -1345,7 +1349,7 @@ export class Army {
           const cut = p.legs[k0]!, last = cut.stages.filter((q) => MOVING.has(q)).at(-1) ?? 'route';
           pose = { ...base, x: w.still ? w.x : x, z: w.still ? w.z : z, yaw: w.go.yaw, flip: w.go.flip, form: w.still ? w.from.form : this.marching(part, last, cut.attack), formTo: to.form, yawTo: to.yaw, flipTo: to.flip, blend: since / w.arrive, span: w.arrive, gait: 'halt', free: part.kind === 'gun', restTo: rest, ...(w.still ? { rest: { x: w.x, z: w.z, yaw: w.from.yaw }, toX: w.dx, toZ: w.dz } : {}), ...(w.bend?.way === undefined ? {} : { on: true, way: w.bend.way, s: w.bend.len }) };
         } else {
-          const near = part.kind === 'gun' || part.kind === 'crew' ? enemy < GUN_RANGE : enemy < VOLLEY_RANGE;
+          const near = part.kind === 'gun' || part.kind === 'crew' ? this.nearestAt(a, sec) < GUN_RANGE : enemy < VOLLEY_RANGE;
           engaged = hot && part.first && near && (part.kind === 'foot' || part.kind === 'gun' || part.kind === 'crew') && (!w || w.arrive > 0 || w.still || p.legs[k0]!.stages.includes('deploy'));
           pose = { ...base, x, z, rest, yaw: to.yaw, flip: to.flip, form: to.form, gait: engaged ? (part.kind === 'crew' ? 'crew' : 'fire') : onFoot ? 'order' : 'halt' };
         }
@@ -1359,9 +1363,15 @@ export class Army {
       /* L-81: just in, a company stands close; it loses its dressing over the next minute, not at the step it sets off with */
       if (part.kind === 'skirm' && skirm.k <= 0 && pose.loose) { const m = Math.floor(min) * 60, since = this.skirmishOut(a, m - 1).k > 0 ? sec - m : 60; if (since < 60) pose.loose *= since / 60; }
       if (this.gates.has(part.row) && this.opened(part, pose, sec)) engaged = false;
-      if (((part.kind === 'horse' || part.kind === 'team') && pose.gait === 'halt' || engaged && (part.kind === 'gun' || part.kind === 'crew')) && !pose.formTo && !pose.gate && !pose.bout && !under && !now) pose.stood = this.stood(a, part, k, k0 + 1, sec);
+      if (((part.kind === 'horse' || part.kind === 'team') && pose.gait === 'halt' || (part.kind === 'gun' || part.kind === 'crew') && pose.gait !== 'march') && !pose.formTo && !pose.gate && !pose.bout && !under && !now) pose.stood = this.stood(a, part, k, k0 + 1, sec);
       return { pose, engaged, ...(home ? { home } : {}) };
     });
+  }
+
+  /* how near the enemy is, m, by the minutes about a second: a battery's rounds before it and after it must be told without the whole field (L-110) */
+  private nearestAt(a: ArmyUnit, sec: number): number {
+    const grid = this.nearGrid[this.index.get(a) ?? -1], t = sec / 60 - this.gridFrom, M = Math.floor(t), at = (m: number): number => grid?.[Math.min(grid.length - 1, Math.max(0, m))] ?? 9999;
+    return at(M) + (at(M + 1) - at(M)) * (t - M);
   }
 
   /* how near the enemy is, m, evened out over two minutes: a record that begins does not change the ranks at once */
@@ -1653,14 +1663,22 @@ export class Army {
       const flags = a.parts.some((p, k) => p.spec.colours && Math.hypot(poses[k]!.pose.x - eye.x, poses[k]!.pose.z - eye.z) < FLAG_NEAR);
       if (flags) then ??= new Map(unitsAt(this.b, (sec - 4) / 60).map((x) => [x.u.id, x]));
       const old = flags ? then?.get(a.u.id) : undefined, was = old ? this.posesOf(a, old, sec - 4, enemy) : null;
+      let battery = -1, rounds: Rounds | undefined, stood: { from: number; to: number } | null = null;
       a.parts.forEach((p, k) => {
         const { pose, engaged, home } = poses[k]!, foot = p.kind === 'foot';
-        const volley = !engaged || (foot && this.away(p, sec)) ? undefined : foot ? this.fired(p, sec) : this.beat(p, sec);
-        if (volley !== undefined) pose.volley = volley;
-        if (volley !== undefined && (p.kind === 'gun' || p.kind === 'crew')) {
-          const q = this.lies(a, p, pose, sec); pose.aim = { turn: q.turn, meet: q.meet };
-          for (let n = 0; n < 3 && this.lies(a, p, pose, volley - n * SHOT).masked; n++) pose.volley = volley - (n + 1) * SHOT;   // its last shot: masked by its own people it holds its fire
-        }
+        let volley = !engaged || (foot && this.away(p, sec)) ? undefined : foot ? this.fired(p, sec) : this.beat(p, sec);
+        if (p.kind === 'gun' || p.kind === 'crew') {
+          /* L-110: which rounds about this beat are fired; the men serve the gun from the one to the next, whatever else has changed in the meantime */
+          if (p.kind === 'gun') {
+            const own = a.parts[k + 1]?.kind === 'crew' ? poses[k + 1]!.pose.stood : pose.stood;
+            battery = k; stood = pose.stood && own ? { from: Math.max(pose.stood.from, own.from), to: Math.min(pose.stood.to, own.to) } : null;
+            rounds = stood ? this.roundsAt(a, k, sec, stood) : undefined;
+          }
+          if (volley === undefined && rounds) volley = this.beat(p, sec);
+          if (volley !== undefined) { const q = this.lies(a, p, pose, sec); pose.aim = { turn: q.turn, meet: q.meet }; }
+          if (p.kind === 'crew') { pose.volley = this.beat(p, sec); pose.rounds = rounds; if (rounds) pose.gait = 'crew'; }
+          else if (volley !== undefined) { pose.gait = 'fire'; pose.volley = -1e6; for (let n = 0; n < 3; n++) if (stood && this.shoots(a, k, volley - n * SHOT, stood)) { pose.volley = volley - n * SHOT; break; } }   // its last shot
+        } else if (volley !== undefined) pose.volley = volley;
         pose.fought = this.fought(a, p, sec);
         if (p.spec.colours) {
           const q = then && !!was && Math.hypot(pose.x - eye.x, pose.z - eye.z) < FLAG_NEAR ? was[k]!.pose : null, moves = pose.gait !== 'halt' && pose.gait !== 'fire' && pose.gait !== 'order' && pose.gait !== 'melee';
@@ -1673,7 +1691,7 @@ export class Army {
         if (p.kind === 'skirm' && pose.gait === 'skirmish' && Math.hypot(x - eye.x, z - eye.z) < 900) { this.skirmSmoke(p, pose, sec, out); return; }
         if (foot) { if (engaged && home) this.volleys(p, home, sec, out); return; }
         if (volley === undefined || pose.gait !== 'fire' || p.kind !== 'gun') return;
-        this.guns(p, x, z, pose.yaw, pose.flip ? -1 : 1, volley, sec, Math.max(120, enemy - Math.abs(p.oz)), out, (t) => this.lies(a, p, pose, t));
+        this.guns(p, x, z, pose.yaw, pose.flip ? -1 : 1, volley, sec, Math.max(120, enemy - Math.abs(p.oz)), out, (t) => (stood && this.shoots(a, battery, t, stood) ? this.lies(a, p, pose, t) : { turn: 0, meet: 0, range: null, masked: true }));
       });
     }
     return out;
@@ -1771,6 +1789,32 @@ export class Army {
     return { turn: q.turn * up, meet: q.meet * up, range: was ? was.range : null, masked: !!was?.masked };
   }
 
+  private readonly shot_ = new Map<string, boolean>();
+  private readonly alone = new Map<ArmyUnit, TacticalBattle>();
+  /* L-110: does the battery `k` of a unit fire at this beat of its own: the enemy is in reach, its own people are not in the way, and it stands here, its men about
+     the guns (they come up later than the guns are unlimbered), long enough before the beat to have loaded and after it to run the guns up and load again.
+     `stood` — from when to when they stand where they stand now */
+  private shoots(a: ArmyUnit, k: number, beat: number, stood: { from: number; to: number }): boolean {
+    if (stood.from > beat - 6 || stood.to < beat + SHOT + LATE) return false;
+    const p = a.parts[k]!, near = this.nearestAt(a, beat);
+    if (near >= GUN_RANGE) return false;
+    const key = `${p.row}:${Math.round(beat)}`;
+    let q = this.shot_.get(key);
+    if (q === undefined) {
+      if (this.shot_.size > 4000) this.shot_.clear();
+      let one = this.alone.get(a); if (!one) this.alone.set(a, (one = { ...this.b, units: [a.u] }));
+      const u = unitsAt(one, beat / 60)[0], gun = u ? this.posesOf(a, u, beat, near)[k] : null;
+      q = !!gun?.engaged && !!gun.pose.stood && !this.lies(a, p, gun.pose, beat + 0.01).masked;
+      this.shot_.set(key, q);
+    }
+    return q;
+  }
+  private roundsAt(a: ArmyUnit, k: number, sec: number, stood: { from: number; to: number }): Rounds | undefined {
+    /* the round before matters to the guns that have not fired yet, the next one to men who are ready for it: neither is asked for sooner */
+    const beat = this.beat(a.parts[k]!, sec), since = sec - beat, before = since < LATE + 0.01 && this.shoots(a, k, beat - SHOT, stood), now = this.shoots(a, k, beat, stood), next = since > READY - 1 && this.shoots(a, k, beat + SHOT, stood);
+    return before || now || next ? { before, now, next } : undefined;
+  }
+
   /* the last volley or shot: on this part's own beat (whole beats since the battle's midnight) */
   private beat(p: Part, sec: number): number {
     const every = p.kind === 'gun' || p.kind === 'crew' ? SHOT : VOLLEY;
@@ -1799,10 +1843,9 @@ export class Army {
     const beats = [0, 1, 2].map((q) => lies(volley - q * SHOT));   // L-105: how the guns lay at each of the rounds whose smoke is still there
     const g = this.g, n = p.men, sp = p.spacing ?? 18, c = Math.cos(yaw), s = Math.sin(yaw), life = 85;
     for (let m = 0; m < n; m++) {
-      /* the slot's own numbers, as the GPU reads them (a 32-bit float) */
-      const sd = Math.fround(seedOf(p.row, m));
-      const off = hash11(sd * 2.3) * 3.0, j1 = hash11(sd * 91.7) - 0.5, j2 = hash11(sd * 37.3) - 0.5;
-      const F = n, ox = side * (m - (F - 1) / 2) * sp + j1 * 0.1, oz = j2 * 0.08;
+      /* the gun's own numbers, as the GPU reads them (shared/gunners.ts) */
+      const sd = gunSeed(p.row, m), off = lateOf(sd), j1 = hash11(sd * 91.7) - 0.5, j2 = hash11(sd * 37.3) - 0.5;
+      const F = n, ox = side * (m - (F - 1) / 2) * sp + j1 * 0.14, oz = j2 * 0.13;
       const gx = x + c * ox - s * oz, gz = z + s * ox + c * oz;
       let t = volley + off, q = 0;
       if (t > sec) { t -= SHOT; q++; }
@@ -1854,6 +1897,7 @@ export class Army {
     const ox = pose.x + (late ? pose.toX ?? 0 : 0), oz = pose.z + (late ? pose.toZ ?? 0 : 0), c = Math.cos(yaw), sn = Math.sin(yaw);
     const lines = { ...spec, crewPerGun: spec.crewPerGun ?? 8 }, road = this.onRoad(pose) ? this.ways.lines[pose.way!]! : null, gun = form === 'line' && spec.kind === 'gun', party = partyOf(spec.colours);
     const at = (m: number): { x: number; z: number; y: number; yaw: number; rank: number } => {
+      const served = spec.crewPerGun ? this.crowd.serving(part.row, m, this.lastSec) : null; if (served) return { ...served, y: -Infinity, rank: 0 };
       const seed = seedOf(part.row, m), sl = gun ? { x: (m - (alive - 1) / 2) * spec.fileSpacing, z: 0, rank: 0 } : slotOf(form, m, seed, alive, lines);
       if (road) { const on = onWay(road, pose.s!, spec, form, m, sl); return this.crowd.byTrunk(part.row, form, { x: on.x, z: on.z, y: on.y, yaw: on.yaw, rank: sl.rank }); }
       const sx = madeWay(form, (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x, sl.z, alive, lines, party, pose.colours?.z ?? 0), w = aside(pose.formTo ? undefined : pose.gate, form, alive, lines, sx, sl.z, seed, spec.kind === 'horse');

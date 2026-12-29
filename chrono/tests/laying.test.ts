@@ -1,4 +1,5 @@
 /* A battery lays its guns on a body of the enemy it sees, not through its own people (BOARD L-105). */
+import { gunnerAt, gunSeed, readyAt, roundAt } from '../src/field3d/shared/gunners';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { era1812 } from '../src/data/eras/1812';
@@ -78,8 +79,8 @@ describe('on the field of Borodino', () => {
       for (let m = 0; m < guns.alive; m++) {
         const g = guns.at(m), man = m * 8 < crew.alive ? crew.at(m * 8) : null, by = pose.aim.turn + pose.aim.meet * (m - (guns.alive - 1) / 2) * p.spec.fileSpacing * (pose.flip ? -1 : 1);
         expect(g.yaw).toBeCloseTo(pose.yaw + by, 6);
-        /* the first man of a crew stands to the left before the wheel, as the gun lies */
-        if (man) { const c = Math.cos(g.yaw), s = Math.sin(g.yaw), x = c * (man.x - g.x) + s * (man.z - g.z), z = -s * (man.x - g.x) + c * (man.z - g.z); expect(Math.abs(x + 0.85)).toBeLessThan(0.2); expect(Math.abs(z + 2.3)).toBeLessThan(0.2); }
+        /* the first man of a crew stands where his work at this second of the gun's round has him (L-110), as the gun lies */
+        if (man) { const c = Math.cos(g.yaw), s = Math.sin(g.yaw), x = c * (man.x - g.x) + s * (man.z - g.z), z = -s * (man.x - g.x) + c * (man.z - g.z); const w = crew.pose, no = gunSeed(p.row, m), since = 46_830 - w.volley!, at = gunnerAt(0, roundAt(since, w.rounds, no)), easy = 0.35 * (1 - readyAt(since, w.rounds, no)); expect(Math.abs(x - at.x)).toBeLessThan(0.2 + easy); expect(Math.abs(z - at.z)).toBeLessThan(0.2 + easy); }
       }
     });
     expect(turned).toBeGreaterThan(3);
