@@ -85,9 +85,9 @@ float colourOf(vec4 s) {
 }
 /* Where a point of the cloth hangs from the upper nail: s — along it, v — up it, in its sides. Silk does not stretch: every point keeps its distance from the nail, and the
    quarter of a circle between the pole and the upper edge is gathered into folds that run down from there, the closer the less the air opens it. up — along the pole; to —
-   where the air carries it; wide — how much of the quarter is open; live — how it flutters */
-vec3 hangs(float s, float v, float side, vec3 up, vec2 to, float wide, float live, float seed) {
-  float far_ = length(vec2(s, 1.0 - v)), turn = atan(s, max(1.0 - v, 1e-4)), many = 7.0 + 3.0 * seed, t = uTime;
+   where the air carries it; wide — how much of the quarter is open; live — how it flutters; near — far off, where its folds are finer than a point of the screen, one broad one stands for them: seen from any side it is not a line */
+vec3 hangs(float s, float v, float side, vec3 up, vec2 to, float wide, float live, float seed, float near) {
+  float far_ = length(vec2(s, 1.0 - v)), turn = atan(s, max(1.0 - v, 1e-4)), many = mix(3.0, 7.0 + 3.0 * seed, near), t = uTime;
   float fold = sqrt(max(0.0, 2.0 * (1.0 - wide * wide))) / many * 0.92 * smoothstep(0.0, 0.35, turn);
   float a = turn * wide + 0.35 * fold * sin(2.0 * many * turn + seed * 9.0);
   float aside = fold * sin(many * turn * (1.0 + 0.12 * far_) + 6.28 * seed + 0.5 * sin(t * 0.6 + seed * 9.0)) + (0.012 + 0.07 * live) * s * sin(6.6 * far_ + 2.1 * turn - t * 4.1 + seed * 40.0) + (0.004 + 0.03 * live) * s * sin(14.0 * far_ - 3.7 * turn - t * 7.3 + seed * 17.0);
@@ -131,10 +131,12 @@ vec3 hangs(float s, float v, float side, vec3 up, vec2 to, float wide, float liv
     /* the air: still by the day's record, but for a breath that wanders over the field; and what the bearer's own way makes */
     float puff = (0.5 + 0.5 * sin(uTime * 0.23 + at.x * 0.011 + at.z * 0.007)) * (0.6 + 0.4 * sin(uTime * 0.61 + seed * 20.0)), whence = 2.1 + 0.8 * sin(uTime * 0.05 + at.x * 0.002);
     vec2 fwd = vec2(sin(yaw), -cos(yaw)), air = vec2(cos(whence), sin(whence)) * (0.15 + 0.85 * puff) - fwd * go + r2(-fwd, 0.6) * 0.35;
-    float blows = length(air), wide = 0.15 + 0.8 * (1.0 - exp(-pow(blows / 3.0, 1.5))), live = min(1.0, blows / 3.5);
+    float blows = length(air), wide = 0.15 + 0.8 * (1.0 - exp(-pow(blows / 3.0, 1.5))), live = min(1.0, blows / 3.5), near = 1.0 - smoothstep(70.0, 140.0, off_);
+    /* as with the pole: far off it is drawn no narrower than a point or two of the screen */
+    wide = max(wide, min(0.62, off_ * 0.0007));
     vec2 to = air / max(blows, 1e-3);
-    vec3 pole = ry(rx(rz(rx(vec3(0.0, 1.0, 0.0), ma), mr), -lean), yaw), o = hangs(s, v, side, pole, to, wide, live, seed);
-    vec3 along = hangs(s + 0.02, v, side, pole, to, wide, live, seed) - o, up = hangs(s, v - 0.02, side, pole, to, wide, live, seed) - o - pole * 0.02 * side;
+    vec3 pole = ry(rx(rz(rx(vec3(0.0, 1.0, 0.0), ma), mr), -lean), yaw), o = hangs(s, v, side, pole, to, wide, live, seed, near);
+    vec3 along = hangs(s + 0.02, v, side, pole, to, wide, live, seed, near) - o, up = hangs(s, v - 0.02, side, pole, to, wide, live, seed, near) - o - pole * 0.02 * side;
     w += o; vN = normalize(cross(up, along)); vW = w; vOpen = 0.72 + 0.28 * wide;
     vCloth = vec3(s, v, 1.0 + mine); vNap = vec4(0.0, 0.0, 0.0, -1.0); vWorn = vec4(0.0); vOwn = vec4(0.0); vTone = 0.94 + 0.1 * hash11(seed * 31.7);
   }
