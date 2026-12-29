@@ -96,7 +96,7 @@ try {
     await page.waitForFunction(()=>window.__life.waiting,null,{timeout:370000,polling:120});
     assert.equal(await page.evaluate(()=>window.__life.time),137);
     await page.keyboard.press('k');
-    await page.waitForFunction(()=>window.__life.time>=270,null,{timeout:370000,polling:500});
+    await page.waitForFunction(()=>window.__life.time>=480,null,{timeout:370000,polling:500});
     const frames=await page.evaluate(()=>{
       window.recording=false;
       return [...window.liveFrames].map(([n,cost])=>[n,cost,window.drawnFrames.has(n),window.playhead.get(n)]);
@@ -151,6 +151,50 @@ try {
     console.log('controls',list.length);
     assert.equal(new Set(list.map(c=>c.i)).size,24);
     assert.deepEqual(list.filter(c=>!(c.x>0&&c.y>0&&c.x<1&&c.y<1&&Math.abs(c.z)<1&&c.i===c.result)),[]);
+    await seek(311);
+    await page.keyboard.press('m');
+    await page.locator('.radio').waitFor({state:'hidden'});
+    assert.equal(await page.locator('.radio').isVisible(),false);
+    await page.keyboard.press('m');
+    await page.waitForFunction(()=>!document.querySelector('.radio').hidden);
+    assert.match(await page.locator('.radio').innerText(),/невесомости/);
+    await page.keyboard.press('z');
+    assert.equal(await page.locator('#calm').getAttribute('aria-pressed'),'true');
+    await page.keyboard.press('q');
+    assert.match(await page.locator('aside').innerText(),/км\/с/);
+    assert.match(await page.locator('aside').innerText(),/эллипсу/);
+    await page.keyboard.press('Escape');
+    const loose=[];
+    for(const [i,s] of [[24,262],[25,364],[26,369]]){
+      await seek(s);
+      const point=await page.evaluate(i=>{
+        const [x,y,z]=window.__life.screen(i);
+        return {i,x,y,z,result:window.__life.pick(x,y)};
+      },i);
+      loose.push(point);
+      console.log(point);
+      assert.ok(point.x>0&&point.y>0&&point.x<1&&point.y<1&&point.result===i);
+      await page.mouse.click(point.x*960,point.y*540);
+      const info=page.locator('.info');
+      await info.waitFor({state:'visible'});
+      assert.match(await info.innerText(),[/Карандаш/,/Капля/,/Бортжурнал/][i-24]);
+      await info.click();
+      assert.match(await page.locator('aside').innerText(),/479/);
+      await page.keyboard.press('Escape');
+    }
+    writeFileSync(join(dir,'loose.json'),JSON.stringify(loose,null,2)+'\n');
+  }
+  if(flag('fifth')){
+    for(const s of process.env.TIMES.trim().split(/\s+/).map(Number)){
+      await seek(s);
+      await shot((process.env.PREFIX||'')+s);
+      if(process.env.DATA){
+        await page.keyboard.press('i');
+        await shot((process.env.PREFIX||'')+s+'-i');
+        await page.keyboard.press('i');
+      }
+      console.log(s,await page.evaluate(()=>window.__life.frame));
+    }
   }
   if(flag('probe')){
     await page.setViewportSize({width:960,height:540});

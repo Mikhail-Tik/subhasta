@@ -2,6 +2,8 @@ import * as T from 'three';
 import { batch, box, disc, group } from '../gagarin-1961/workshop';
 import { rod, steel } from '../gagarin-1961/outdoors';
 import { ease } from './route';
+import { apron } from './apron';
+import { threshold } from './threshold';
 import { stairsStudy } from './suit';
 
 // Same datum, turn and treads as the service stair. The cab rides along
@@ -49,28 +51,29 @@ export function ride(camera:T.PerspectiveCamera,scene:T.Scene) {
   for(let x=-.8;x<.81;x+=.115)box(ribs,milk,x,2.68,-5.072,.012,2.43,.01);
   for(let j=0;j<7;j++)box(ribs,grey,0,1.56+j*.39,-5.06,1.78,.071,.022);
   batch(ribs);frame.add(ribs);
+  const ground=apron(scene),portal=threshold(scene,frame,camera);
   const eye=new T.Vector3(),q=new T.Quaternion();
   return (s:number,side:boolean)=>{
-    study.visible=side;
+    study.visible=side;ground(s,side);
     if(side){
-      car.visible=false;
+      car.visible=false;portal(s,true,0);
       camera.position.copy(frame.localToWorld(eye.set(-7.4,1.48,6.91)));
       camera.lookAt(frame.localToWorld(eye.set(-.18,2.36,-2.21)));
       return;
     }
     const step=ease(s,3.7,10.2)*7, walk=step*.322+ease(s,9.8,11.9)*1.65;
-    const lift=ease(s,12.2,20.3)*25.6;
-    car.position.set(0,1.42+lift,-3.25);car.visible=s>=11.85;
+    const lift=ease(s,11.82,16.28)*27.75;
+    car.position.set(0,1.42+lift,-3.25);car.visible=s>=11.85&&s<16.2;
     const head=1.62+step*.208+lift-.032*Math.sin(step*Math.PI*2);
-    eye.set(.08+.04*Math.sin(step*Math.PI),head,.32-walk);
+    eye.set(.08+.346*(ease(s,3.95,4.9)-ease(s,9.4,11.2))+.04*Math.sin(step*Math.PI),head,.32-walk);
     camera.position.copy(frame.localToWorld(eye));
     // Look up along the rocket, then down the stairs, behind and over the rail.
-    const turn=ease(s,1.4,4.7),back=ease(s,9.4,12.4),rocket=ease(s,17.8,21.7);
-    const yaw=-.69+1.8*turn-3.14*back+.98*rocket;
-    const pitch=.69+.59*ease(s,0,1.3)-1.96*turn+.58*ease(s,7,10.6)
-      -.84*ease(s,12.4,16)+1.17*rocket;
+    const turn=ease(s,2.63,4.96),back=ease(s,9.28,12.27),rocket=ease(s,14.9,16.6);
+    const yaw=-1.29+.60*ease(s,.38,1.42)+1.8*turn-3.14*back+.98*rocket-.15*(ease(s,4.2,5)-ease(s,8.6,10));
+    const pitch=-.035+1.305*ease(s,.61,2.43)-1.852*turn+.472*ease(s,7,10.6)
+      -.84*ease(s,12.2,14.86)+.99*rocket;
     q.setFromEuler(new T.Euler(pitch,yaw,.012*Math.sin(step*Math.PI),'YXZ'));
-    camera.quaternion.copy(q);
+    camera.quaternion.copy(q);portal(s,false,step);
   };
 }
 

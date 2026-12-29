@@ -301,7 +301,7 @@ export function pad(assets:Wardrobe,ride?:(camera:T.PerspectiveCamera,scene:T.Sc
   const sun=scene.children.find((child):child is T.DirectionalLight=>child instanceof T.DirectionalLight)!;
   const people=new T.Scene();
   scene.add(people);
-  const crew=shift(people,assets,!!ride);
+  const crew=ride?[]:shift(people,assets);
   const lift=ride?.(camera,scene);
   const rope=new T.Vector3();
   return (renderer:T.WebGLRenderer,t:number,look:Look)=>{
