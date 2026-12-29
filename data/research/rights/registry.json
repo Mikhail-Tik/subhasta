@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 378,
-  "open": 378,
+  "pictures": 386,
+  "open": 386,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
-  "at_least_2000px": 142,
-  "original_at_least_2000px": 220
+  "at_least_2000px": 147,
+  "original_at_least_2000px": 225
  },
  "pictures": [
   {
@@ -448,6 +448,22 @@
    "status": "open"
   },
   {
+   "key": "far",
+   "file": "chrono/src/duel/far.webp",
+   "used": [
+    "chrono/src/duel (ChronoGlobe, дуэль Пушкина)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/duel, Blender)",
+   "title": "Дуэль Пушкина: деревья для дальнего леса",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 2048,
+   "h": 512,
+   "kb": 404,
+   "status": "open"
+  },
+  {
    "key": "fumeur",
    "file": "chrono/src/data/eras/timemachine/prechistenka/fumeur.webp",
    "used": [
@@ -688,6 +704,118 @@
    "w": 960,
    "h": 540,
    "kb": 2,
+   "status": "open"
+  },
+  {
+   "key": "light-dantes",
+   "file": "chrono/src/duel/light-dantes.webp",
+   "used": [
+    "chrono/src/duel (ChronoGlobe, дуэль Пушкина)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/duel, Blender). Outside parts, all CC0 1.0: MakeHuman HM08 and Skins 02 (MargaretToigo), cloth relief from Poly Haven",
+   "title": "Дуэль Пушкина: свет на Дантесе",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 2048,
+   "h": 2048,
+   "kb": 398,
+   "status": "open"
+  },
+  {
+   "key": "light-darchiac",
+   "file": "chrono/src/duel/light-darchiac.webp",
+   "used": [
+    "chrono/src/duel (ChronoGlobe, дуэль Пушкина)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/duel, Blender). Outside parts, all CC0 1.0: MakeHuman HM08 and Skins 02 (MargaretToigo), cloth relief from Poly Haven",
+   "title": "Дуэль Пушкина: свет на виконте д'Аршиаке",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 1536,
+   "h": 1536,
+   "kb": 176,
+   "status": "open"
+  },
+  {
+   "key": "light-greatcoat",
+   "file": "chrono/src/duel/light-greatcoat.webp",
+   "used": [
+    "chrono/src/duel (ChronoGlobe, дуэль Пушкина)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/duel, Blender)",
+   "title": "Дуэль Пушкина: свет на шинели Данзаса",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 3072,
+   "h": 3072,
+   "kb": 1021,
+   "status": "open"
+  },
+  {
+   "key": "light-ground",
+   "file": "chrono/src/duel/light-ground.webp",
+   "used": [
+    "chrono/src/duel (ChronoGlobe, дуэль Пушкина)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/duel, Blender)",
+   "title": "Дуэль Пушкина: свет на снегу",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 3072,
+   "h": 3072,
+   "kb": 278,
+   "status": "open"
+  },
+  {
+   "key": "light-pushkin",
+   "file": "chrono/src/duel/light-pushkin.webp",
+   "used": [
+    "chrono/src/duel (ChronoGlobe, дуэль Пушкина)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/duel, Blender). Outside parts, all CC0 1.0: MakeHuman HM08 and Skins 02 (MargaretToigo), cloth relief from Poly Haven",
+   "title": "Дуэль Пушкина: свет на Пушкине",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 3072,
+   "h": 3072,
+   "kb": 562,
+   "status": "open"
+  },
+  {
+   "key": "light-second",
+   "file": "chrono/src/duel/light-second.webp",
+   "used": [
+    "chrono/src/duel (ChronoGlobe, дуэль Пушкина)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/duel, Blender)",
+   "title": "Дуэль Пушкина: свет на второй шинели",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 512,
+   "h": 512,
+   "kb": 59,
+   "status": "open"
+  },
+  {
+   "key": "needles",
+   "file": "chrono/src/duel/needles.webp",
+   "used": [
+    "chrono/src/duel (ChronoGlobe, дуэль Пушкина)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/duel, Blender)",
+   "title": "Дуэль Пушкина: еловая лапа",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 256,
+   "h": 512,
+   "kb": 57,
    "status": "open"
   },
   {
