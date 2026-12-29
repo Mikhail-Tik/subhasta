@@ -90,13 +90,15 @@ export const flicker = (t: number): number => 0.82 + 0.1 * Math.sin(t * 9.1) * M
 /** A 1:1 scene on the globe's canvas. A scene that fails while it is being built gives back everything it took from the globe
  *  (field3d/shared/borrow.ts) and takes its listeners off; the failure goes on as a PlaceBuildError, and the page shows the globe
  *  again with a line that says so — never a black screen. */
-export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomScene, onFrame: (calls: number) => void, stops: Stop[] = [], near: Neighbour[] = []) {
+/** `opening`: a view of an outdoor space to come down onto from the globe in place of the space's own (a descent's rung); the
+ *  page then goes to it with `see`, which finds the eye already there. */
+export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomScene, onFrame: (calls: number) => void, stops: Stop[] = [], near: Neighbour[] = [], opening?: RoomSight) {
   const loan = borrow(renderer, parent), lifetime = new AbortController();
-  try { return build(parent, renderer, data, onFrame, stops, lifetime, near); }
+  try { return build(parent, renderer, data, onFrame, stops, lifetime, near, opening); }
   catch (e) { lifetime.abort(); loan.giveBack(); throw placeBuildError(e); }
 }
 
-function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomScene, onFrame: (calls: number) => void, stops: Stop[], lifetime: AbortController, near: Neighbour[] = []) {
+function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomScene, onFrame: (calls: number) => void, stops: Stop[], lifetime: AbortController, near: Neighbour[] = [], opening?: RoomSight) {
   const data = onTheirFloors(given);
   const title = document.title;
   document.title = `${data.title} · ${yearLabel(data.year)} | ${PRODUCT_NAME}`;
@@ -619,7 +621,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const paintTimer = setTimeout(() => { fabric.paint(surfaceSize(resolution.tier)); disc?.paint(surfaceSize(resolution.tier)); outdoors?.paint(surfaceSize(resolution.tier)); }, 60);
   /* the arrival from the globe: out of the haze at a bird's height, down onto the place one stands on; a scene that opens in a room
      comes down before its door and walks in (field3d/room/arrival.ts). The address keeps the space the scene opens in. */
-  const plan = planArrival(data, state.space, paused);
+  const plan = planArrival(data, state.space, paused, opening && opening.space === state.space ? { at: [opening.x, opening.y, opening.z], aim: aimOf(opening) } : undefined);
   const haze = document.createElement('div');
   haze.className = 'rm-haze';
   host.append(haze);
