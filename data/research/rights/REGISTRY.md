@@ -4,7 +4,7 @@ Written by `tools/rights_registry.py` from the harvest records; do not edit by h
 
 Original project illustrations are listed separately by origin and file digest in the JSON. For these files, “open” refers to the project’s right to use its own output. It does not grant a public licence to third parties.
 
-**380 pictures**: 380 open, 0 to check, 0 without a file; 143 web copies of 2000 px or more, 221 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
+**381 pictures**: 381 open, 0 to check, 0 without a file; 143 web copies of 2000 px or more, 221 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
 
 | Picture | Institution | Rights, as the institution gives them | Web copy | Used in |
 |---|---|---|---|---|
@@ -56,6 +56,7 @@ Original project illustrations are listed separately by origin and file digest i
 | [Light Skin Male Freckles: the fine relief, a normal map made from the small thin](https://static.makehumancommunity.org/assets/assetpacks/skins02.html) · MargaretToigo; the marks of the years ou | MakeHuman Community, asset pack Skins 02 | CC0 1.0 (given at the pack's item) | 737×1679, 214 KB | chrono/src/field3d/room/skin.ts (ChronoGlobe, the skin of the detailed heads near by; tool |
 | [Light Skin Male Freckles: the small changes of tone only, cut out of the head's ](https://static.makehumancommunity.org/assets/assetpacks/skins02.html) · MargaretToigo | MakeHuman Community, asset pack Skins 02 | CC0 1.0 (given at the pack's item) | 737×1679, 64 KB | chrono/src/field3d/room/skin.ts (ChronoGlobe, the skin of the detailed heads near by; tool |
 | [Ste Victoire bei Aix in der Provence. Sammlung Morosoff, Moskau](https://archive.org/details/cezanneundseinkr00meie) · Paul Cézanne | J. Meier-Graefe, Cézanne und sein Kreis, München, 1918, с. 1 | archive.org: a plate printed in Munich in 1918 after a painting by Paul Cézanne (1839–1906) — public domain by | 960×749, 257 KB | chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова) |
+| [Камчатка, сетка высот и уклон по направлению к Солнцу](https://doi.org/10.7289/V5C8276M) · C. Amante, B. W. Eakins | NOAA NGDC | Public domain · NOAA ETOPO1 Bed | — | chrono/src/gagarin-1961/sky.ts |
 | [Сетка высот, производная и русла в Якутии](https://doi.org/10.7289/V5C8276M) · C. Amante, B. W. Eakins / Natural Earth | NOAA NGDC / Natural Earth | Public domain · NOAA ETOPO1 and Natural Earth, 1:10m rivers | 2701×1201, 4851 KB | chrono/src/gagarin-1961/sky.ts |
 | ['Cercovo' <Dorf bei Borodino>; Aquarell](https://www.landesarchiv-bw.de/plink/?f=1-823073) | State Archives of Baden-Württemberg (via Europeana) | CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/) | 400×247, 32 KB | data/research/refs/1812/manifest.json |
 | ["Vor Smolensk den 16. August 1812. - Devant Smolensk le 16. Aout 1812."](https://www.landesarchiv-bw.de/plink/?f=4-1217213) | State Archives of Baden-Württemberg (via Europeana) | CC BY 3.0 (Europeana: http://creativecommons.org/licenses/by/3.0/) | 400×340, 14 KB | data/research/refs/1812/manifest.json |

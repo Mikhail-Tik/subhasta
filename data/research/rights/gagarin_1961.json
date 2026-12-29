@@ -39,6 +39,19 @@
       "author": "C. Amante, B. W. Eakins / Natural Earth",
       "origin": "public-data",
       "sha256": "8b4cd6a556c21427d09c13eb26a214344c2dff9debe4edcbcad7b3c59a96711c"
+    },
+    {
+      "key": "vostok-kamchatka",
+      "file": "chrono/src/gagarin-zhizn/kamchatka.bin",
+      "used": "chrono/src/gagarin-1961/sky.ts",
+      "inst": "NOAA NGDC",
+      "page": "https://doi.org/10.7289/V5C8276M",
+      "rights": "Public domain · NOAA ETOPO1 Bed",
+      "original": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO1/data/bedrock/grid_registered/netcdf/ETOPO1_Bed_g_gmt4.grd.gz",
+      "title": "Камчатка, сетка высот и уклон по направлению к Солнцу",
+      "author": "C. Amante, B. W. Eakins",
+      "origin": "public-data",
+      "sha256": "699480a857f1e1e54e90511e59e25cd71acdefa10603ba34192063eaa026f443"
     }
   ]
 }

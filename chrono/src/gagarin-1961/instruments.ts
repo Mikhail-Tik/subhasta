@@ -273,7 +273,7 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
     box(bank,ivory,-67,152,38,3,18,1).rotation.z=-.35;
   }
   for(const v of [-153,124])disc(fixed,steel,-193,v,1,7,52).rotation.x=Math.PI/2;
-  return (seconds:number,t=126,shake=0,reading?:{lat:number,lng:number,temp:number|null})=>{
+  return (seconds:number,t=126,shake=0,reading?:{lat:number,lng:number,temp:number|null,chatter:number,flex:number})=>{
     alignGlobe(ball.rotation,Math.max(-152,Math.min(3888,seconds)));
     if(reading)ball.rotation.set(reading.lat*D2R,-Math.PI/2-reading.lng*D2R,0,'XYZ');
     for(const [i,mat] of onLamps.entries()) {
@@ -284,7 +284,7 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
     ready.visible=t>=194&&t<206;
     blinds.forEach((blind,i)=>{blind.visible=t>=185&&t<187-i;});
     hands.forEach((a,j)=>{
-      if(j>=4)a.rotation.z=a.userData.rest+shake*.046*Math.sin(t*89+j)+
+      if(j>=4)a.rotation.z=a.userData.rest+(reading?.chatter!==undefined?.079*(j%2?reading.chatter:reading.flex):shake*.046*Math.sin(t*89+j))+
         (j===10?2.44*.8*T.MathUtils.smoothstep(t,180,184):j===11?4.4*155/300*T.MathUtils.smoothstep(t,183.8,184):0);
     });
     if(reading?.temp!=null)hands[4].rotation.z+=(20-reading.temp)/40*2.44;
@@ -293,6 +293,7 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
     hands[1].rotation.z=-tau*time/3600;
     hands[2].rotation.z=-tau*Math.floor(seconds*5)/300;
     hands[3].rotation.z=-tau*Math.max(0,14*60+.3+seconds)/3600; // flight minutes from 09:06:59.7
+    if(reading)for(let j=0;j<4;j++)hands[j].rotation.z+=.024*reading.chatter;
     pointer.position.x=-148+(t>=184?0:Math.max(0,152+seconds)%3600*108/3600);
   };
 }

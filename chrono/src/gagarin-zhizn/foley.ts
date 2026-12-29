@@ -44,6 +44,7 @@ export function foley(ac:BaseAudioContext,offline=false){
     [60,641],[64.54,402],[65.2,795],[66.8,278],[70.35,267],[72.77,135],[73.03,547],[73.75,662],
     [79.6,1160],[97.68,514],[98.4,732],[100.22,536],[106.85,244],[112,622],[129.6,93],[137,477],
     [175,62,5],[182,119,4],[210.7,112,2],[211,63,3],[257,82,2.8],[266,98,1.7],
+    [271.35,1292,.32],[322.26,715,.22],[350.83,540,.31],[377.8,176,.14],[414.3,715,.23],
   ];
   const silent=()=>out.gain.setTargetAtTime(0,instant(),.018);
   function update(p:Moment,enabled:boolean,v=1,vent=1,rx=1){
@@ -51,14 +52,18 @@ export function foley(ac:BaseAudioContext,offline=false){
     if(!enabled){silent();return;}
     const inside=ease(s,20,23), sealed=ease(s,105,107);
     const coast=t>=cutoff;
-    const sound=coast?wave(s,265.88,265.99,266.23,266.64):1;
+    const sound=coast?wave(s,265.88,265.99,266.23,266.64)+ease(s,267,272):1;
     out.gain.setTargetAtTime(sound*.72,instant(),coast?.014:.04);
     for(const [when,hz,size] of impacts)if(last<when&&s>=when&&s-last<2){
       tap(hz,size??1.18,size ? .135:.066);
       tap(hz*3.86,size ? .87:.38,.025,.054);
       tap(hz*1.5,size ? .75:.48,.052,.112);
     }
-    const beat=s*64/60+ease(s,92,156)*(s-92)*40/60;
+    const ramp=(start:number,duration:number)=>{
+      const u=Math.max(0,s-start);
+      return u<duration?u*u/(2*duration):u-duration/2;
+    };
+    const beat=s*64/60+(ramp(92,64)-ramp(257,30))*40/60;
     const phase=beat%1;
     const breathing=.5+.5*Math.sin(s*2*Math.PI*24/60+.3*Math.sin(s*.75));
     pulse(inside*(.35+.58*p.burden)*(.95*Math.exp(-phase*16)+.67*Math.exp(-Math.abs(phase-.26)*27)));

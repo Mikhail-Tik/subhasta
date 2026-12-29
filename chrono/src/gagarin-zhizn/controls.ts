@@ -1,4 +1,7 @@
 import * as T from 'three';
+import { padding, falling, type Drift } from './inside';
+import { sunlight } from '../gagarin-1961/orbit';
+import { llToVec } from '../core/math';
 import { box, disc, enamel, group, painted, ring, type Finishes } from '../gagarin-1961/workshop';
 import { type ChairRig, type ChairState } from '../gagarin-1961/seat';
 import { contact, ease, frame, wave, type Moment } from './route';
@@ -10,7 +13,7 @@ const titles=[
   'Передача УКВ','Приём УКВ','Радиосигнал','Освещение шкал','Свет у планшета','Освещение кабины',
   'Обдув стекла','Вентиляция кабины','Вентиляция скафандра','Автоматическая ориентация','Ручная ориентация','Резерв',
   'Громкость','Корректор глобуса','Установка индекса','Передача на пульте','Передача на ручке',
-  'Шторка справа','Шторка «Взора»','Светофильтр «Взора»','Запечатанный конверт','Ручка управления','Шторка за головой','Защёлка правого окна',
+  'Шторка справа','Шторка «Взора»','Светофильтр «Взора»','Запечатанный конверт','Ручка управления','Шторка за головой','Защёлка правого окна','Карандаш','Капля воды · опыт','Бортжурнал',
 ];
 const responses=[
   'Цепь передачи','Приёмник','Канал сигнала','Подсветка шкал','Свет у планшета','Свет в кабине',
@@ -32,6 +35,14 @@ export function description(id:number){
   }
   if(id===22){detail='Пилот пробовал дотянуться до верхнего окна на старте. Окно осталось закрыто. В модели рука тоже не достигает защёлки.';ref=source(128,487);}
   if(id===23){detail='Рукоятка на фланце иллюминатора возвращается в безопасное положение. Открывание самого окна в полёте не предусмотрено. Действие Гагарина с этой рукояткой не подтверждено.';ref=source(128,488);}
+  if(id>=24){
+    detail=[
+      'Гагарин отпустил планшет вместе с карандашом. Шуруп ушка вывернулся, карандаш улетел. Поймать его здесь можете вы. У пилота это не получилось.',
+      'Гагарин пил воду. В докладе нет отдельной свободной капли. Это учебный опыт. В свободном падении поверхностное натяжение собирает воду в шар. Нажатие возмущает поверхность.',
+      'Гагарин отпустил планшет во время еды и питья. Когда взял его снова, карандаша уже не оказалось. Положение, траектория и время показаны условно.',
+    ][id-24];
+    ref=source(127,479);
+  }
   return {title:titles[id],detail:detail+' '+reconstruction,ref};
 }
 
@@ -57,9 +68,10 @@ export function controls(){
     if(u<=0)return T.MathUtils.lerp(key.from,key.to,ease(u,-1,0));
     return spring(id)?key.to*(1-ease(u,.72,2)):key.to;
   }
-  function spring(id:number){return id>=9&&id<12||id>=13&&id<=16||id>=21;}
+  function spring(id:number){return id>=9&&id<12||id>=13&&id<=16||id>=21&&id<=23||id===25;}
   function hit(id:number,sound:Response){
     const key=items[id],v=value(id);
+    key.travel=(.093+id*.007)*(1+.85*p.burden);
     key.until=now+key.travel;key.from=v;key.to=spring(id)?1:+(v<.5);
     pressed=now;last=id;
     sound(id,97+id*18+key.travel*220);
@@ -70,6 +82,7 @@ export function controls(){
     if(id<=16)return 'Передача · связь проверена';
     if(id<=18)return key.to?'Шторка открыта':'Шторка закрыта';
     if(id===19)return key.to?'Фильтр у стекла':'Фильтр отведён';
+    if(id>=24)return [key.to?'Карандаш в руке':'Карандаш отпущен','Поверхностное натяжение',key.to?'Планшет удержан':'Планшет отпущен'][id-24];
     return ['Код под печатью','Ручное управление заперто','До защёлки не достать','Ход ограничен'][id-20];
   }
   function reset(){
@@ -161,6 +174,7 @@ export function controls(){
     ray.setFromCamera(pointer.set(2*x-1,1-2*y),current);
     let nearest=Infinity,id=-1;
     for(const key of items){
+      if(!key.mesh.visible||key.id===25&&key.mesh.scale.y<2)continue;
       target.center.copy(centre(key));target.radius=key.size;
       if(ray.ray.intersectSphere(target,point)&&point.length()<nearest){nearest=point.length();id=key.id;}
     }
@@ -198,7 +212,12 @@ export function controls(){
     const s=r.time;
     const check=wave(s,97.2,99.2,101,103.5);
     const scan=wave(s,32,33.8,36,37.8);
-    const recent=wave(now-pressed,0,.19,.45,.87);
+    const exert=1+r.load*.84;
+    const recent=wave((now-pressed)/exert,0,.19,.45,.87);
+    const recover=wave(s,145,149,152,154);
+    const settle=wave(s,188,193,202,207);
+    const relax=wave(s,215,222,249,254);
+    const follow=wave(s,350,362,380,389);
     const reach=recent>0?last:s>110&&s<114?12:s<59.5?15:s>74&&s<83?20:16;
     const amount=recent||wave(s,56,57.4,58.5,59.5)+wave(s,59.5,60,61.8,63)+wave(s,76,78,79,81)+
       wave(s,110,111.4,112.8,114)+wave(s,134,136.8,139,142);
@@ -210,12 +229,34 @@ export function controls(){
       const active=amount>0&&((i===1)===(reach===22||reach<16));
       hand.visible=worn>0||active||scan>0;
       hand.position.y-=(1-worn)*282*(1-scan);
-      hand.position.y+=r.free*(66+9*Math.sin(s*2+side))-r.load*46+check*(i?102:39)+scan*22;
+      // As the apparent weight builds the left hand settles on the thigh,
+      // the right falls onto the armrest. At release the suspension arrests
+      // the torso first and the wrists keep travelling for a fraction longer.
+      const release=ease(s,258.5,263.9);
+      const drift=release*(1-.75*wave(s,268,280,346,353)-.83*ease(s,381,390));
+      const lean=wave(s,137,141,173,175)+.63*wave(s,176,180,210,211);
+      hand.position.y+=drift*(34+18*Math.sin(s*.81+side))-r.load*(i?90:63)
+        +check*(i?102:39)+scan*22+recover*(i?54:-5)+settle*(i?-4:44)
+        +r.recoil*(i?117:94)+r.flex*4-relax*(i?6:32)+follow*(i?-23:54);
+      hand.position.z+=r.load*(i?61:50)-r.recoil*(i?91:79)-relax*37+r.chatter*4;
+      hand.position.x+=side*(lean*(i?-45:14)+r.load*25+r.recoil*27+follow*46)
+        -(i?0:44)*settle+17*relax+4*r.flex;
+      hand.rotation.y=-side*.24+side*(.34*r.load-.48*relax+.23*drift)+r.flex*.019;
+      hand.rotation.x+=-.39*r.load+.46*r.recoil-.12*lean+.45*settle+drift*.16;
+      hand.rotation.z+=side*(.27*r.load-.67*relax+.42*settle-.33*lean)+r.chatter*.024;
+      if(!i&&r.objects[0]>0)hand.position.lerp(v.set(167,-143,-433),r.objects[0]);
+      if(s>=20&&s<29){
+        hand.visible=true;
+        const rim=centre(items[22]);
+        hand.position.copy(rim).multiplyScalar(.62);
+        hand.position.add(v.set(side*219,-137-458*ease(s,25,28.5+i*.4),side*231));
+        hand.rotation.set(.36,2.42,side*.48);
+      }
       hand.position.x+=side*(r.load*32+Math.sin(s*1.2)*r.free*7)-check*(i?24:153);
       hand.rotation.z+=side*(.18*r.free+.21*check);
       const apart=r.head[2]<0?ease(r.head[1]/r.head[2],.19,.41):0;
       hand.position.x+=side*apart*(i?344:126);
-      if(active){
+      if(active&&s>=29){
         const goal=centre(items[reach]);
         if(reach===22)goal.multiplyScalar(.47);
         const aim=reach===16?new T.Vector3(83,-72,77):new T.Vector3(i?-18:40,-101,139);
@@ -229,14 +270,26 @@ export function controls(){
     mirror.position.copy(left.position).add(v.set(3,-18,63).applyQuaternion(left.quaternion));
     mirror.rotation.set(-.31,.27+check*.38,-.44+Math.sin(s*.97)*.046);
   };
-  function read(next:Moment,sight:number,wall:number):ChairState {
+  function read(next:Moment,sight:number,wall:number,calm=false):ChairState {
     p=next;now=wall;
-    return {time:p.s,seconds:p.t-ms(9,21),lat:p.lat,lng:p.lng,temp:p.temp,km:p.h,dip:p.dip,shake:p.shock,
-      load:p.burden,light:p.cover,free:p.free,gap:p.gap,released:p.t>=release,right:value(17),scope:value(18),
-      filter:value(19)>.5,roll:(86-.155*p.t)*Math.PI/180+.06*Math.sin(p.s*.56)+.16*p.free,head:gaze(p.s,sight)};
+    const seconds=p.t-ms(9,21),sun=sunlight(seconds),up=llToVec(p.lat,p.lng);
+    const edge=Math.asin(up[0]*sun[0]+up[1]*sun[1]+up[2]*sun[2])+p.dip;
+    const dark=(1-ease(edge,-.063,.089))*ease(p.s,302,318);
+    const scale=calm?.21:1;
+    const roll=T.MathUtils.lerp(86-.155*p.t,0,ease(p.s,266,279));
+    const extra=wave(p.s,299,320,335,367)*.35+wave(p.s,371,408,418,437)*.53;
+    return {time:p.s,seconds,calm,objects:[value(24),value(25),value(26)],dark,
+      chatter:p.chatter*scale,flex:p.flex*scale,recoil:p.recoil*scale,pass:p.pass,beam:p.beam*(calm?.48:1),lat:p.lat,lng:p.lng,temp:p.temp,km:p.h,dip:p.dip,shake:p.shock,
+      load:p.burden,light:p.cover,free:ease(p.s,259,264),gap:p.gap,released:p.t>=release,right:value(17),scope:value(18),
+      filter:value(19)>.5,roll:roll*Math.PI/180+(.06*Math.sin(p.s*.56)+.16*p.free)*(1-ease(p.s,268,284))+extra,head:gaze(p.s,sight)};
   }
-  const rig:ChairRig={panel,mount,pose,latch,state:{} as ChairState};
-  return {rig,pick,screen,hit,reset,read,value,get busy(){return now-pressed<.9;}};
+  function objects({pen,board,water}:Drift){
+    add(24,pen,25);
+    add(25,water,22);
+    add(26,board,81);
+  }
+  const rig:ChairRig={panel,mount,pose,latch,objects,padding,loose:falling,state:{} as ChairState};
+  return {rig,pick,screen,hit,reset,read,value,get busy(){return now-pressed<1.8;}};
 }
 function mirrorGlass(f:Finishes){
   const metal=f.steel.clone();

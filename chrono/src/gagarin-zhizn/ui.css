@@ -16,9 +16,9 @@
 #life .teacher{top:auto;bottom:14px;font-size:14px;background:#0d1216f0}
 #life option{background:#141c20}
 #life input{width:min(28vw,360px);accent-color:var(--warm)}
-#life .radio,#life .gate{position:absolute;bottom:5.4%;left:50%;transform:translateX(-50%);text-align:center;max-width:min(86vw,820px);width:max-content;text-shadow:0 2px 4px #000,0 0 10px #000;pointer-events:none;font:clamp(17px,1.41vw,26px)/1.25 Georgia,serif}
+#life .radio,#life .gate{position:absolute;bottom:5.4%;left:50%;transform:translateX(-50%);text-align:center;max-width:min(87vw,1150px);width:max-content;text-shadow:0 2px 4px #000,0 0 10px #000;pointer-events:none;font:clamp(21px,2.1vw,38px)/1.25 Georgia,serif}
 #life .radio:before{content:'';position:absolute;inset:-55% -20vw -10vh;background:radial-gradient(ellipse,#050708ce,transparent 70%);z-index:-1}
-#life .radio small{display:block;margin-bottom:6px;font-size:clamp(11px,.75vw,14px)}
+#life .radio small{display:block;margin-bottom:6px;font-size:clamp(14px,1.09vw,21px)}
 #life small,#life article span,#life time{font:12px/1.5 monospace;text-transform:uppercase;color:var(--warm);letter-spacing:.12em}
 #life .gate{pointer-events:auto;bottom:12%;background:#1a2429ed;border:1px solid #f7c59691;border-radius:6px;padding:15px 24px}
 #life .gate small{display:block;margin-bottom:6px}

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import type { ChairState } from './seat';
 import { batch, box, cable, disc, enamel, group, painted, part, randomSequence, ring, tau, type Finishes, type XYZ } from './workshop';
 
 // Sections of the inflated glove, from the coupler towards the fingertips.
@@ -125,11 +126,11 @@ export function gloves(parent:T.Group,f:Finishes,extended=false) {
     cable(thumb,guard,1.15,Array.from({length:16},(_,i)=>skin(1.35,.05+i*.061,.1)));
     batch(g);
     pivot.add(g,knuckles);
-    return (t:number,load:number,reach:number,apart:number)=>{
+    return (t:number,load:number,reach:number,apart:number,r?:ChairState)=>{
       const drift=Math.sin(t*.79+side)+.24*Math.sin(t*2.21);
-      const float=T.MathUtils.smoothstep(t,116,122)*(1-T.MathUtils.smoothstep(t,178,182));
+      const float=r?r.free:T.MathUtils.smoothstep(t,116,122)*(1-T.MathUtils.smoothstep(t,178,182));
       const sway=float*Math.sin(.57*t+side*1.6);
-      const grasp=reach+.38*load;
+      const grasp=r?-.71*load+1.57*Math.max(0,r.recoil)+.76*Math.sin(t*.72+side)*(.37+.4*float)+.42*r.objects[0]:reach+.38*load;
       for(const bend of flex)bend(t,float,grasp);
       thumb.rotation.z=side*(.92-.22*grasp+.062*sway);
       pivot.position.set(x+3*drift-69*reach+side*apart+11*sway,
@@ -140,7 +141,7 @@ export function gloves(parent:T.Group,f:Finishes,extended=false) {
   }
   const right=hand(1,253,-165,-658,.72,-.61);
   const left=hand(-1,-88,-188,-600,-.99,-.42);
-  return (t:number,load=0,reach=0,apart=0)=>{
-    right(t,load,reach,apart*.33); left(t,load,0,apart);
+  return (t:number,load=0,reach=0,apart=0,r?:ChairState)=>{
+    right(t,load,reach,apart*.33,r); left(t,load,0,apart,r);
   };
 }

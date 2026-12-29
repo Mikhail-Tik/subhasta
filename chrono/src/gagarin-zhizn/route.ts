@@ -98,7 +98,7 @@ export function frame(s:number){
   const burden=Math.max(0,(p.g-1)/4),free=ease(t,cutoff,cutoff+5);
   const ring=(at:number,fall:number,rate:number)=>{
     const time=s-at;
-    return time<0?0:Math.exp(-time*fall)*Math.sin(time*rate);
+    return time<0||time>4?0:Math.exp(-time*fall)*Math.sin(time*rate);
   };
   const recoil=(t>=B?ring(175,1.85,6.7)*drops[0]:0)+(t>=core?ring(211,1.89,7)*drops[1]:0);
   const chatter=shock*(.73*Math.sin(phase)+.27*Math.cos(phase*1.28));

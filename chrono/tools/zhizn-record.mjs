@@ -5,7 +5,7 @@ import { join } from 'node:path';
 // Fixed steps of the actual route. The press is on the first frame following
 // "Подъем!". The interactive gate is tested separately with a real key.
 export async function record(page,dir,env){
-  const fps=12;
+  const fps=30;
   mkdirSync(dir,{recursive:true});
   if(env.FOLEY){
     const pcm=join(dir,'cabin.f32le');
@@ -17,10 +17,10 @@ export async function record(page,dir,env){
         await window.sendSamples(btoa(String.fromCharCode(...bytes.subarray(i,i+49152))));
       }
     });
-    console.log('48 kHz mono · 270 s');
+    console.log('48 kHz mono · 480 s');
   }
-  await page.setViewportSize({width:960,height:540});
-  const from=Math.round(Number(env.FROM??0)*fps),end=Math.round(Number(env.TO??270)*fps);
+  await page.setViewportSize({width:1280,height:720});
+  const from=Math.round(Number(env.FROM??0)*fps),end=Math.round(Number(env.TO??480)*fps);
   for(let i=from;i<end;i++){
     const name=join(dir,String(i).padStart(5,'0')+'.jpg');
     if(existsSync(name)&&!env.RETAKE)continue;

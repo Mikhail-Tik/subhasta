@@ -1,8 +1,8 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 380,
-  "open": 380,
+  "pictures": 381,
+  "open": 381,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
@@ -878,6 +878,24 @@
    "w": 960,
    "h": 749,
    "kb": 257,
+   "status": "open"
+  },
+  {
+   "key": "vostok-kamchatka",
+   "file": "chrono/src/gagarin-zhizn/kamchatka.bin",
+   "used": [
+    "chrono/src/gagarin-1961/sky.ts"
+   ],
+   "use": "chronoglobe",
+   "inst": "NOAA NGDC",
+   "page": "https://doi.org/10.7289/V5C8276M",
+   "rights": "Public domain · NOAA ETOPO1 Bed",
+   "original": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO1/data/bedrock/grid_registered/netcdf/ETOPO1_Bed_g_gmt4.grd.gz",
+   "title": "Камчатка, сетка высот и уклон по направлению к Солнцу",
+   "author": "C. Amante, B. W. Eakins",
+   "origin": "public-data",
+   "sha256": "699480a857f1e1e54e90511e59e25cd71acdefa10603ba34192063eaa026f443",
+   "kb": 2535,
    "status": "open"
   },
   {

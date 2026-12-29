@@ -1,4 +1,5 @@
 import * as T from 'three';
+import type { ChairState } from './seat';
 import { QUAD_VERT } from '../globe/shaders';
 import { randomSequence } from './workshop';
 
@@ -13,23 +14,32 @@ export function optics(renderer:T.WebGLRenderer, still:T.Scene, live:T.Scene, ca
     vertexShader:QUAD_VERT, fragmentShader: occlusion, depthTest:false,depthWrite:false,
     uniforms:{ albedo:{value:solid.texture}, z:{value:solid.depthTexture}, pixel:{value:pixel} },
   }));
+  const shaft={value:new T.Vector4()},world={value:new T.Matrix4()};
   const cache=new T.Mesh(quad,new T.ShaderMaterial({
     vertexShader:QUAD_VERT,
     fragmentShader: /* glsl */ `
       uniform sampler2D plate, z;
+      uniform vec4 shaft;uniform mat4 world;
       varying vec2 vUv;
       void main() {
         gl_FragDepth=texture2D(z,vUv).r;
         gl_FragColor=texture2D(plate,vUv);
+        if(shaft.y>0.){
+          vec4 p=world*vec4(vUv*2.-1.,gl_FragDepth*2.-1.,1.);
+          float d=dot(p.xyz/p.w,vec3(1.,.53,-.13))-(683.-shaft.x*1330.);
+          float stripe=1.-smoothstep(81.,136.,abs(d));
+          float beam=(.87*stripe+exp(-abs(d)*.0032)*.34)*shaft.y;
+          gl_FragColor.rgb+=vec3(1.,.814,.55)*beam*(.039+1.84*gl_FragColor.rgb);
+        }
         #include <colorspace_fragment>
       }`,
-    uniforms:{plate:{value:contact.texture}, z:{value:solid.depthTexture}},
+    uniforms:{shaft,world,plate:{value:contact.texture}, z:{value:solid.depthTexture}},
   }));
   cache.frustumCulled=false;
   cache.renderOrder=-10;
   live.add(cache);
   const lens=new T.Mesh(quad,new T.ShaderMaterial({
-    vertexShader:QUAD_VERT,fragmentShader:visor,
+    vertexShader:QUAD_VERT,fragmentShader:visor,uniforms:{shaft},
     depthTest:false,depthWrite:false,transparent:true,blending:T.CustomBlending,
     blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,
   }));
@@ -46,7 +56,12 @@ export function optics(renderer:T.WebGLRenderer, still:T.Scene, live:T.Scene, ca
       pixel.set(1/width,1/height);
       dirty=true;
     },
-    draw(seconds:number,float=true) {
+    draw(seconds:number,float=true,r?:ChairState) {
+      if(r){
+        shaft.value.set(r.pass,r.beam,r.chatter,r.recoil);
+        world.value.multiplyMatrices(camera.matrixWorld,camera.projectionMatrixInverse);
+        mote.recoil.value=r.recoil;
+      }
       if(dirty){
         // The long route has a fixed light and fixed occluders. A turn
         // changes the colour/depth plate, never the light-space depth.
@@ -77,17 +92,18 @@ function dust(scene:T.Scene) {
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
   g.setAttribute('drift',new T.Float32BufferAttribute(speed,3));
-  const time={value:0};
+  const time={value:0},recoil={value:0};
   const mat=new T.ShaderMaterial({
     transparent:true, blending:T.AdditiveBlending,depthWrite:false,
-    uniforms:{time},
+    uniforms:{time,recoil},
     vertexShader: /* glsl */ `
       attribute vec3 drift;
-      uniform float time;
+      uniform float time,recoil;
       varying float brightness;
       void main(){
         vec3 p=position;
         p.xy+=drift.xy*time;
+        p+=recoil*vec3(43.*drift.x,53.*drift.y,-209.);
         float r=drift.z;
         float blur=clamp((460.+p.z)/250.,0.,1.);
         gl_PointSize=3.+r*5.+blur*13.;
@@ -103,7 +119,7 @@ function dust(scene:T.Scene) {
   });
   const cloud=new T.Points(g,mat);
   scene.add(cloud);
-  return Object.assign(time,{cloud});
+  return Object.assign(time,{cloud,recoil});
 }
 
 const occlusion=/* glsl */ `
@@ -135,9 +151,10 @@ void main(){
 }`;
 
 const visor=/* glsl */ `
-varying vec2 vUv;
+varying vec2 vUv;uniform vec4 shaft;
 void main(){
   vec2 p=(vUv-.5)*vec2(1.78,1.);
+  p+=vec2(.015,-.009)*shaft.z+vec2(.018,.035)*shaft.w;
   float r=length(p*vec2(.93,1.28));
   float vignette=smoothstep(.54,1.07,r);
   float d=length((p-vec2(.25,-.60))*vec2(.74,1.));
@@ -147,5 +164,6 @@ void main(){
   c+=vec3(1.,.68,.31)*arc*.14*exp(-abs(p.y-.13)*4.);
   c+=vec3(.12,.26,.45)*exp(-length((p-vec2(.33,.08))*vec2(2.,5.)))*.19;
   c+=vec3(.025,.035,.06)*vignette;
+  c+=shaft.y*vec3(1.,.68,.32)*(.13*exp(-abs(p.x+.45*p.y-.71+1.3*shaft.x)*7.)+arc*.6);
   gl_FragColor=vec4(c,.65*vignette);
 }`;

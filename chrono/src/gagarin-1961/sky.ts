@@ -30,11 +30,19 @@ function turbulence() {
 
 // Render the actual atlas in its own scale (one unit = Earth radius). The
 // optical pass uses the same rays, extending beyond the mesh at the limb.
-export async function makeSky(renderer: T.WebGLRenderer, base: string) {
+export async function makeSky(renderer: T.WebGLRenderer, base: string, eastern?:string) {
   const earth = new Earth();
   await earth.build(renderer, base, null, false, () => {});
   const relief = await new T.TextureLoader().loadAsync(terrain);
   relief.anisotropy = 8;
+  const heights=eastern?new T.DataTexture(new Uint8Array(await (await fetch(eastern)).arrayBuffer()),1201,1081,T.RGFormat):null;
+  if(heights){
+    heights.generateMipmaps=true;
+    heights.minFilter=T.LinearMipmapLinearFilter;
+    heights.magFilter=T.LinearFilter;
+    heights.anisotropy=4;
+    heights.needsUpdate=true;
+  }
   const grid=field(new Uint8Array(await (await fetch(cloudGrid)).arrayBuffer()),192);
   grid.wrapS=T.RepeatWrapping;
   const scene = new T.Scene();
@@ -50,8 +58,8 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string) {
   const eye = new T.Matrix3();
   const material = new T.ShaderMaterial({
     uniforms: {
-      atlas:earth.uniforms.baked,scope:{value:0},globalCover:{value:grid}, orbitMode:{value:0}, visor:{value:0}, sunEdge:{value:0},
-      relief: { value: relief }, earthMap: { value: target.texture }, sun: { value: sun }, eye: { value: eye },
+      atlas:earth.uniforms.baked,scope:{value:0},globalCover:{value:grid}, orbitMode:{value:0}, atlantic:{value:0}, visor:{value:0}, sunEdge:{value:0},
+      eastern:{value:heights??relief}, relief: { value: relief }, earthMap: { value: target.texture }, sun: { value: sun }, eye: { value: eye },
       cam: { value: camera.position }, noiseMap: { value: turbulence() },
       weather: { value: field(Uint8Array.from(cover.flat(), x => Math.round(x * .255)), cover[0].length) },
       halfSide: { value: Math.tan(camera.fov * D2R / 2) },
@@ -69,6 +77,7 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string) {
     const km=Math.max(26,subpoint.km)*Math.pow(1+33000/Math.max(26,subpoint.km),far);
     const dip=Math.acos(EARTH_KM/(EARTH_KM+km));
     material.uniforms.orbitMode.value=mode;
+    material.uniforms.atlantic.value=Number(mode>1.5&&seconds>1880);
     material.uniforms.visor.value=far;
     sun.fromArray(sunlight(seconds));
     up.fromArray(llToVec(lat, lng));
@@ -78,18 +87,37 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string) {
     // Reconstructed attitude, looking south-east. Slow roll about the sightline.
     const dawn=T.MathUtils.smoothstep(seconds,1850,2660);
     const sunrise=Math.atan2(sun.dot(east),sun.dot(north));
-    const bearing = T.MathUtils.lerp(135*D2R,sunrise,dawn);
-    const depression=T.MathUtils.lerp(dip+(3.1-4*dawn)*D2R,Math.PI/2-.00001,far);
+    let bearing = T.MathUtils.lerp(135*D2R,sunrise,dawn);
+    let depression=T.MathUtils.lerp(dip+(3.1-4*dawn)*D2R,Math.PI/2-.00001,far);
+    if(mode>1.5){
+      // View attitude is not telemetry. Keep the horizon at the same
+      // physical dip in all three views. Look east for the African coast.
+      const fade=(a:number,b:number)=>T.MathUtils.smoothstep(seconds,a,b);
+      const az=T.MathUtils.euclideanModulo(sunrise,Math.PI*2);
+      bearing=T.MathUtils.lerp((125-19*fade(110,234))*D2R,az,fade(263,698));
+      bearing=T.MathUtils.lerp(bearing,51*D2R,fade(3210,3710));
+      const oblique=3.2+8.4*(fade(142,243)-fade(275,456))-4.7*fade(510,840)+3.9*fade(2985,3550);
+      depression=dip+oblique*D2R;
+      // Optical registration to the observation in № 113 p. 453. No
+      // change to the trajectory, Earth clock, or solar ephemeris at noon.
+      const adjust=1.74*D2R*(fade(2430,2850)-fade(2920,3340));
+      if(adjust>0){
+        const altitude=Math.asin(up.dot(sun))+adjust;
+        sun.addScaledVector(up,-up.dot(sun)).normalize().multiplyScalar(Math.cos(altitude)).addScaledVector(up,Math.sin(altitude));
+      }
+    }
     material.uniforms.sunEdge.value=Math.asin(sun.dot(up))+dip;
     aim.copy(north).multiplyScalar(Math.cos(bearing)).addScaledVector(east, Math.sin(bearing))
       .multiplyScalar(Math.cos(depression)).addScaledVector(up, -Math.sin(depression));
     camera.up.copy(up);
     camera.lookAt(aim.add(camera.position));
-    camera.rotateZ((14 + seconds * .155) * D2R*(1-dawn)*(1-far)+roll);
+    camera.rotateZ(mode>1.5?roll-.08*Math.cos(seconds*.003):(14 + seconds * .155) * D2R*(1-dawn)*(1-far)+roll);
     camera.updateMatrixWorld();
     eye.setFromMatrix4(camera.matrixWorld);
     altitude=km;
     earth.update(camera, km);
+    // For the long ride all rays sample this globe’s baked atlas directly.
+    if(mode>1.5)return;
     renderer.setRenderTarget(target);
     renderer.render(scene, camera);
     renderer.setRenderTarget(null);
@@ -107,14 +135,25 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string) {
 
 const atmosphere = /* glsl */ `
 varying vec2 st;
-uniform sampler2D atlas,globalCover,earthMap, relief, weather, noiseMap;
+uniform sampler2D atlas,globalCover,earthMap, relief, eastern, weather, noiseMap;
 uniform vec3 cam, sun;
 uniform mat3 eye;
-uniform float scope,halfSide, orbitMode, visor, sunEdge;
+uniform float atlantic,scope,halfSide, orbitMode, visor, sunEdge;
 
 float grain(vec2 p) { return texture2D(noiseMap, p/512.).r - .5; }
 float cloud(vec2 p, float cover) {
   mat2 R = mat2(1.76,1.03,-1.03,1.76);
+  if(orbitMode>1.5){
+    // Kilometres on a tangent plane. Fronts at 100–300 km, banks at
+    // 20–60 km and only a little texture inside those banks.
+    vec2 q=p*vec2(.007,.010);
+    q+=.84*vec2(grain(.47*q+54.),grain(q*.59));
+    vec2 eddy=vec2(grain(q*.86),grain(q*.87+73.));
+    q+=eddy*.51;
+    float w=.95*grain(q)+.49*grain(R*q+6.)+.32*grain(q*4.2);
+    w+=.17*grain(q*8.5)+.10*grain(q*18.)+.061*grain(q*36.);
+    return smoothstep(.23,.81,.155+.619*cover+.935*w);
+  }
   vec2 q = p * .043;
   q += vec2(grain(q*.38),grain(q*.38+63.)) * 1.4;
   float a = grain(q);
@@ -126,6 +165,18 @@ float cloud(vec2 p, float cover) {
   // Approximate the fraction of sky covered in a reanalysis cell, with
   // a broken lower deck and finer filaments. No observation of individual clouds.
   return smoothstep(.27,.81, cover + sum*.64 + .13*grain(p*.33));
+}
+
+float stars(vec3 ray){
+  // Sparse, schematic points fixed to directions, independent of roll.
+  vec3 p=normalize(ray);
+  vec2 r=vec2(atan(p.z,p.x),asin(clamp(p.y,-1.,1.)))*13.;
+  vec2 cell=floor(r);
+  vec3 a=fract(cell.xyx*vec3(.11369,.13787,.13973));
+  a+=dot(a,a.yzx+19.19);
+  vec3 k=fract((a.xxy+a.yzz)*a.zyx);
+  float d=length(fract(r)-(.15+.70*k.xy));
+  return step(.70,k.z)*(.28+.72*k.x)*(exp(-d*d*3800.)+.13*exp(-d*d*520.));
 }
 
 void main(){
@@ -150,22 +201,38 @@ void main(){
     vec3 p = cam + ray * (-b - sqrt(max(0., b*b-dot(cam,cam)+1.)));
     vec3 normal = normalize(p);
     float slant = max(.001, -dot(normal, ray));
-    vec3 ground = texture2D(earthMap,st).rgb;
+    vec3 ground = orbitMode>1.5?vec3(0.):texture2D(earthMap,st).rgb;
     // Local tangent map in km, fixed to the ground at 60 N, 120 E.
     vec3 ex = vec3(-.8660254,0.,.5), ny = vec3(.4330127,.5,.75);
+    // The Yakut plane becomes edge-on near the African coast. Register
+    // the second atlas under the fully dark Pacific, well before dawn.
+    if(atlantic>.5){ ex=vec3(0.,0.,-1.);ny=vec3(.374607,.927184,0.); }
     vec2 xy = vec2(dot(p,ex),dot(p,ny))*6371.;
     vec2 light = vec2(dot(sun,ex),dot(sun,ny));
     vec2 cell = vec2((degrees(atan(-p.z,p.x))/1.875 - 42. + .5)/47.,
                      ((75.235 - degrees(asin(p.y)))/1.9046 + .5)/16.);
     vec2 ll = degrees(vec2(atan(-p.z,p.x),asin(p.y)));
-    if(scope>.5){
+    float sea=0.;
+    if(scope>.5||orbitMode>1.5){
       vec4 landMap=texture2D(atlas,ll/vec2(360.,180.)+.5);
-      ground=mix(landMap.rgb,vec3(.03,.14,.26),landMap.a);
+      sea=landMap.a;
+      ground=mix(landMap.rgb,vec3(.03,.14,.26),sea);
+      if(orbitMode>1.5){
+        vec3 terrain=pow(max(landMap.rgb,vec3(.0001)),vec3(.86))*vec3(1.24,1.21,.99);
+        vec3 ocean=vec3(.022,.092,.192)+vec3(.11,.17,.2)*grain(xy*.006)*.26;
+        ground=mix(terrain,ocean,sea);
+      }
     }
     vec2 tile = (ll-vec2(106.,48.))/vec2(45.,20.);
     vec3 bed = texture2D(relief,tile).rgb;
     vec2 edge = min(tile,1.-tile);
     float land = smoothstep(.0,.06,min(edge.x,edge.y))*smoothstep(.001,.024,bed.x);
+    if(orbitMode>1.5&&ll.x>150.&&ll.x<170.&&ll.y>47.&&ll.y<65.){
+      vec2 at=(ll-vec2(150.,47.))*60.;
+      vec2 height=texture2D(eastern,(at+.5)/vec2(1201.,1081.)).rg;
+      bed=vec3(height.r*1.6,height.g,0.);
+      land=(1.-sea)*smoothstep(0.,.018,bed.r);
+    }
     float cover = texture2D(weather,cell).r;
     if(any(lessThan(cell,vec2(.0))) || any(greaterThan(cell,vec2(1.)))) {
       cover=texture2D(globalCover, vec2(ll.x/360.+.5/192.,(.5+(88.542-ll.y)/1.90413)/94.)).r;
@@ -176,10 +243,16 @@ void main(){
     vec3 upper = (cam + ray * (-b - sqrt(max(0.,b*b-dot(cam,cam)+r*r)))) / r;
     vec2 high = 6371.*vec2(dot(upper,ex), dot(upper,ny));
     float c = cloud(high,cover);
-    float shade = cloud(xy+light*6.,cover);
+    float shade = cloud(xy+light*(orbitMode>1.5?5./max(.19,dot(normal,sun)):6.),cover);
     float crest = clamp((c - cloud(high+light*2.6,cover))*.85, -.45,.38);
     float detail = grain(high*.12)*.23 + grain(high*.38)*.16 + grain(high*.85)*.13 + grain(high*2.8)*.18;
     float cirrus = smoothstep(.23,.53, grain(xy*vec2(.016,.07))*.58 + grain(xy*vec2(.07,.26))*.24 + .22*cover);
+    if(orbitMode>1.5){
+      crest=clamp(2.1*(c-cloud(high+light*6.,cover)),-.36,.26);
+      detail=.059*grain(high*.19)+.068*grain(high*.052)+.09*grain(high*.014);
+      c*=.94+.09*grain(high*.026);
+      cirrus*=.48;
+    }
     float irradiance = smoothstep(-.1,.68,dot(normal,sun));
     vec3 top = mix(vec3(.17,.32,.56),vec3(1.,.997,.94),.34 + c*.48 + crest + detail);
     col = pow(ground,vec3(1.22)) * (1. - .68*shade) * vec3(.51,.65,.84);
@@ -188,13 +261,14 @@ void main(){
     // snowy ridges. NE centre lines are intentionally wider than a pixel.
     float ridge = (bed.g-.502)*2.;
     float cold = .16+bed.r*1.38 + .17*grain(xy*.28) + .25*grain(xy*.067);
+    if(orbitMode>1.5&&ll.x>151.)cold=.36+.74*bed.r+grain(xy*.043)*.13;
     vec3 snow = mix(vec3(.09,.135,.165),vec3(.93,.96,.99),clamp(cold + ridge*1.18,0.,1.));
     vec2 dx=vec2(.00037,.00083);
     float lena=max(max(texture2D(relief,tile+dx*vec2(1,0)).b,texture2D(relief,tile-dx*vec2(1,0)).b),
                    max(texture2D(relief,tile+dx*vec2(0,1)).b,texture2D(relief,tile-dx*vec2(0,1)).b));
     vec3 valley=mix(snow,vec3(.90,1.02,1.13),smoothstep(.035,.52,max(bed.b,lena*.59)));
     col = mix(col,(valley*.9+ground*.13)*(.99-.69*shade)*vec3(.88,.94,1.),land);
-    if(orbitMode>1.5&&land<.5){
+    if(orbitMode>1.5&&land<.5&&sea<.42&&ll.y>43.){
       // Sub-atlas relief is an illustration, locked to Earth in km. The
       // observed clear patch below the shroud is from report 127 p.477.
       float mound=grain(xy*.41)*.32+grain(xy*1.05)*.19+grain(xy*2.3)*.12+grain(xy*9.4)*.056;
@@ -208,12 +282,22 @@ void main(){
       col=mix(col,steppe*(.74+.28*irradiance)*(1.-.64*shade),scope>.5&&radius<.63?.79:.36);
       if(scope>.5&&radius<.63)c*=smoothstep(47.,48.,ll.y);
     }
-    col += vec3(.009,.036,.065);
+    if(orbitMode>1.5){
+      float glitter=pow(max(0.,dot(normal,normalize(sun-ray))),133.);
+      col+=sea*glitter*vec3(1.24,.96,.53)*(.8+grain(xy*.14))*(1.-shade*.74);
+      col+=sea*vec3(.002,.013,.031);
+      col+=(1.-sea)*vec3(.029,.059,.014)*(1.-.91*shade)*(1.-smoothstep(24.,45.,abs(ll.y)));
+    }else col += vec3(.009,.036,.065);
     col = mix(col,top*(.43+.64*irradiance),smoothstep(.0,1.,c));
     col = mix(col,vec3(.88,.94,1.),cirrus*.29);
     float air = exp(-slant*10.);
     col = mix(col,vec3(.093,.32,.65),.04 + .88*air);
     col += vec3(.46,.44,.34)*exp(-slant*37.);
+    if(orbitMode>1.5){
+      float local=dot(normal,sun);
+      col*=vec3(.32,.20,.19)*smoothstep(-.07,.06,local)
+          +vec3(.68,.8,.81)*smoothstep(-.012,.4,local)+.0015;
+    }
   }
   // Optical depth is a function of the ray's tangent altitude in kilometres.
   vec3 rim = vec3(.008,.061,.37)*exp(-max(h,0.)/15.)
@@ -226,6 +310,24 @@ void main(){
   float facing=max(0.,dot(sun,ray));
   float dawn=exp(-abs(sunEdge)*8.)*pow(facing,28.);
   vec3 amber=vec3(1.,.218,.029);
+  if(orbitMode>1.5){
+    float sunward=pow(facing,16.);
+    float band=sunward*exp(-abs(sunEdge)*17.);
+    float clear=smoothstep(-.012,.11,sunEdge);
+    col*=.001+.999*clear;
+    float tangent=exp(-abs(h-5.)*.14);
+    vec3 sunrise=vec3(1.55,.238,.016)*tangent*2.45
+              +vec3(.02,.124,.63)*exp(-abs(h-27.)*.055)
+              +vec3(.001,.013,.12)*exp(-abs(h-47.)*.037);
+    col+=band*sunrise+vec3(.013,.042,.088)*exp(-abs(h-7.)/14.)*(1.-clear)*(.08+.62*sunward);
+    col+=stars(ray)*smoothstep(27.,65.,h)*(1.-smoothstep(-.135,-.012,sunEdge))*vec3(.96,1.07,1.45);
+    float horizon=smoothstep(-2.,2.,h);
+    float core=smoothstep(.999981,.999993,facing);
+    float emerge=smoothstep(-.009,.006,sunEdge);
+    col+=horizon*emerge*(core*vec3(6.,4.,2.)+vec3(2.,1.1,.43)*pow(facing,5800.)
+      +vec3(.33,.14,.048)*pow(facing,367.));
+    col+=band*amber*(.135*exp(-abs(h)/37.)+.011);
+  }else{
   if(scope>.5&&scope<1.5&&radius>.63){
     col+=vec3(.38,.071,.006)*exp(-abs(sunEdge)*13.)*exp(-abs(h)*.081);
   }
@@ -233,6 +335,7 @@ void main(){
   col+=amber*dawn*(exp(-abs(h)/14.)*2.6+.21);
   col+=vec3(1.,.78,.5)*pow(facing,1200.)*lit*2.;
   col+=vec3(1.,.94,.82)*smoothstep(.999975,.999991,facing)*lit;
+  }
   if(orbitMode<.5&&h<0.) col=mix(col,texture2D(earthMap,st).rgb,visor*.93);
   if(scope>.5 && scope<1.5){
     if(abs(radius-.633)<.03 || (radius>.635&&abs(sin(atan(uv.y,uv.x)*4.))<.048))col=vec3(.009);

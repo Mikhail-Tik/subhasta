@@ -6,9 +6,11 @@ import { makeSky } from '../gagarin-1961/sky';
 import { controls, description } from './controls';
 import { ride } from './gaze';
 import { indicators, decimal, source } from './indicators';
+import { attribution } from './revolution';
 import { contact, ease, frame, length, seatAt } from './route';
-import { flight, g0, mu, radius } from './flight';
+import { flight, g0, mu, radius, visViva } from './flight';
 import { foley, soundtrack } from './foley';
+import east from './kamchatka.bin?url&no-inline';
 import './ui.css';
 
 const label=(s:number)=>[Math.floor(s/60),Math.floor(s%60)].map(n=>String(n).padStart(2,'0')).join(':');
@@ -21,13 +23,13 @@ export async function life(host:HTMLElement){
     <div class="radio" hidden></div>
     <nav hidden><button id="pause">Пауза</button><button id="audio">Звук</button>
     <select aria-label="Взгляд"><option>Смотреть по ходу</option>${[...sights,'Тумблеры','Руки','Часы','Глобус'].map(s=>'<option>'+s+'</option>').join('')}</select>
-    <button id="suit">СК-1 · V</button><button id="inst">Приборы · I</button><button id="why">Почему?</button><button id="teach">Учителю · T</button><button id="help">?</button></nav>
-    <div class="teacher" hidden><button data-at="0">Кресло</button><button data-at="120">Старт</button><button data-at="137">Подъём</button><button data-at="182">Свет</button><button data-at="257">Отсечка</button>
-    <input type="range" min="0" max="270" step=".05" aria-label="Время пути"><time></time></div>
+    <button id="calm" aria-pressed="false">Спокойнее · Z</button><button id="text" aria-pressed="true">Эфир · M</button><button id="suit">СК-1 · V</button><button id="inst">Приборы · I</button><button id="why">Почему?</button><button id="teach">Учителю · T</button><button id="help">?</button></nav>
+    <div class="teacher" hidden><button data-at="0">Кресло</button><button data-at="120">Старт</button><button data-at="137">Подъём</button><button data-at="182">Свет</button><button data-at="257">Отсечка</button><button data-at="270">Виток</button><button data-at="357">Капля</button><button data-at="428">Рассвет</button>
+    <input type="range" min="0" max="${length}" step=".05" aria-label="Время пути"><time></time></div>
     <button class="gate" hidden></button><button class="info" hidden></button>
     <article hidden aria-label="Приборы"></article><aside hidden role="dialog"></aside>
     <div class="card"><small>12 апреля 1961 · Тюра-Там</small><h1>Из кресла<br>«Востока»</h1>
-      <p>Две главы · 4 мин 30 с</p><p>Ведите взгляд мышью или пальцем. Прикоснитесь к приборам. Когда услышите гул и увидите «Подъем!», ответьте клавишей связи.</p>
+      <p>Три главы · 8 минут</p><p>Ведите взгляд мышью или пальцем. Прикоснитесь к приборам. Когда услышите гул и увидите «Подъем!», ответьте клавишей связи.</p>
       <button id="begin" disabled>Готовим кабину…</button></div>`;
   host.append(root);
   const get=<E extends HTMLElement=HTMLButtonElement>(q:string)=>root.querySelector<E>(q)!;
@@ -41,7 +43,7 @@ export async function life(host:HTMLElement){
   const seal=get('.seal'),focus=get('.focus');
   const resize=()=>renderer.setSize(innerWidth,innerHeight,false);
   resize();
-  const [sky,people]=await Promise.all([makeSky(renderer,window.__CHRONO_TEX??'tex/'),wardrobe()]);
+  const [sky,people]=await Promise.all([makeSky(renderer,window.__CHRONO_TEX??'tex/',east),wardrobe()]);
   const outside=pad(people,ride),deck=controls(),chair=fromChair(renderer,sky,deck.rig);
   let running=false,started=false,muted=false,waiting=false,returnToRun=false,dirty=true,requested=false;
   let armed=false,s=0,previous=0,wall=0,look=rest(),sight=-1,manual=false,held=false,inspect=-1;
@@ -59,6 +61,12 @@ export async function life(host:HTMLElement){
   function hide(){modal.hidden=true;running=returnToRun;previous=performance.now();wake();}
   const show=indicators(inst,explain);
   function lesson(){
+    if(s>=270){
+      const {h,speed}=frame(s),r=radius+h;
+      const g=1000*mu/(r*r), circular=Math.sqrt(mu/r);
+      explain('Почему корабль не падает?',`Он всё время падает вместе с вами. Сейчас под вами ${decimal(h,1)} км. Относительно Земли скорость ${decimal(speed,3)} км/с, относительно её центра в инерциальной системе ${decimal(visViva(h),3)} км/с. За секунду вы отклоняетесь от прямой к Земле примерно на g/2 = ${decimal(g/2,2)} м. На таком расстоянии изгиб орбиты почти повторяет кривизну Земли. Для круга на этой высоте нужно v = √(μ/r) = ${decimal(circular,3)} км/с. Здесь r = 6371 + ${decimal(h,1)} км, μ = 398 600 км³/с², g = μ/r². Скорость немного меняется, потому что «Восток» идёт по эллипсу.`,source(163,110)+' · '+source(127,478));
+      return;
+    }
     if(s<120){
       const n=flight(119).g;
       explain('Почему рука тяжелеет?',`На каждый килограмм руки кресло и мышцы должны дать опору. На Земле F = mg₀ ≈ 9,81 Н. Через 119 с после старта нагрузка в модели ${decimal(n,2)} g. На тот же килограмм теперь приходится F = nmg₀ ≈ ${decimal(n*g0)} Н. Масса прежняя. В пять раз выросло усилие, чтобы удержать руку.`,source(127,477)+' · '+source(109,431));
@@ -67,32 +75,32 @@ export async function life(host:HTMLElement){
       explain('Почему всё плавает?',`При отделении высота ${decimal(h,0)} км. Земля всё ещё разгоняет корабль вниз. g = μ / (R + h)² = 398 600 / (6 371 + 181)² км/с² ≈ ${decimal(mu/(radius+h)**2*1000,2)} м/с². Рука и кресло падают вместе. Их относительное ускорение почти нуль. Нечему прижимать одно к другому.`,source(163,110)+' · '+source(127,478));
     }
   }
-  let lastText='';
+  let lastText='',calm=matchMedia('(prefers-reduced-motion: reduce)').matches,subtitles=true;
   function draw(){
-    const p=frame(s),f=deck.rig.state=deck.read(p,sight,wall);
+    const p=frame(s),f=deck.rig.state=deck.read(p,sight,wall,calm);
     renderer.info.reset();
     get('#suit').hidden=s>=seatAt;
     if(s<seatAt)outside(renderer,look.side?10:s,look);
     else chair(90,look,sight,false);
     const {calls,triangles}=renderer.info.render;
     peak.calls=Math.max(peak.calls,calls);peak.triangles=Math.max(peak.triangles,triangles);
-    const {shock,kick,rumble}=p;
-    const dx=shock*(Math.sin(87*s)*.08+rumble*.17*Math.cos(29*s)),dy=shock*(.13*Math.sin(71*s)+rumble*.19*Math.sin(33*s))+kick*.62;
-    canvas.style.transform=`translate(${dx}%,${dy}%) scale(${1.004+.024*shock})`;
+    const {shock,kick}=p;
+    const dx=calm?0:.20*p.chatter,dy=calm?0:.23*p.flex+.34*p.recoil+.15*kick;
+    canvas.style.transform=`translate(${dx}%,${dy}%) scale(${1.004+(calm?0:.016*shock+.012*Math.abs(f.recoil))})`;
     seal.style.opacity=String(.21+.79*ease(s,105,107));
-    focus.style.opacity=String(Math.min(1,p.burden*.81+.04+.12*kick));
-    const words=waiting?undefined:p.words;
+    focus.style.opacity=String(Math.min(.61,p.burden*(calm?.25:.55)+.04+.12*kick));
+    const words=waiting||!subtitles?undefined:p.words;
     if(lastText!==(words?.[4]??'')){
       lastText=words?.[4]??'';
-      radio.innerHTML=words?`<small>${words[3]} · № 113 / ${words[2]}</small>${words[4]}`:'';
+      radio.innerHTML=words?`<small>${attribution(words)} · № 113 / ${words[2]}</small>${words[4]}`:'';
       radio.hidden=!words;
     }
     const light=deck.value(5)*.13+deck.value(3)*.052+deck.value(4)*.037;
     const entrance=waveOfLight(f.light);
-    canvas.style.filter=s>=seatAt?`brightness(${.711+light+.108*p.gap+.08*f.light+.67*entrance})`:'none';
+    canvas.style.filter=s>=seatAt?`brightness(${(.655+light+.165*p.gap+.196*f.light+(calm?.16:.49)*entrance+.084*f.beam)*(1-.28*f.dark)})`:'none';
     show(p);
     gate.hidden=!waiting&&s<length;
-    if(!gate.hidden)gate.innerHTML=waiting?'<small>Заря 1 · Подъем!</small>Связь &nbsp;·&nbsp; K':'<small>09:18:28 · Отделение</small>Пройти ещё раз';
+    if(!gate.hidden)gate.innerHTML=waiting?'<small>Заря 1 · Подъем!</small>Связь &nbsp;·&nbsp; K':'<small>10:25:04,2 · Наддув ТДУ</small>Пройти ещё раз';
     const action=running?'Пауза':'Продолжить';
     if(pause.textContent!==action)pause.textContent=action;
     if(!teacher.hidden){range.value=String(s);get('time').textContent=label(s);}
@@ -183,7 +191,16 @@ export async function life(host:HTMLElement){
   get('#teach').onclick=teaching;
   get('#why').onclick=lesson;
   get('#audio').onclick=()=>{muted=!muted;get('#audio').textContent=muted?'Без звука':'Звук';wake();};
-  get('#help').onclick=()=>explain('В кресле','Мышь или палец поворачивает голову. Колесо приближает. Цифры 1–6 меняют взгляд, 0 возвращает его к ходу полёта. Коснитесь механизма, затем откройте его карточку. K — передача, пробел — пауза, I — приборы, T — режим учителя. Время пути сжато. Показания между опорами рассчитаны.','Запись переговоров · '+source(113,'438–453')+'<br>Доклад · '+source(127,'476–485'));
+  get('#help').onclick=()=>explain('В кресле','Мышь или палец поворачивает голову. Колесо приближает. Цифры 1–6 меняют взгляд, 0 возвращает его к ходу полёта. Коснитесь механизма, затем откройте его карточку. K — передача, пробел — пауза, I — приборы, T — режим учителя, Z — спокойный режим, M — убрать титры. На витке 3 удерживает взгляд в окне. Коснитесь карандаша, капли или планшета. Время пути сжато. Показания между опорами рассчитаны.','Запись переговоров · '+source(113,'438–453')+'<br>Доклад · '+source(127,'476–485'));
+  function switches(){
+    get('#calm').textContent=calm?'Спокойно ✓ · Z':'Спокойнее · Z';
+    get('#calm').setAttribute('aria-pressed',String(calm));
+    get('#text').textContent=subtitles?'Эфир · M':'Без титров · M';
+    get('#text').setAttribute('aria-pressed',String(subtitles));
+  }
+  switches();
+  get('#calm').onclick=()=>{calm=!calm;switches();wake();};
+  get('#text').onclick=()=>{subtitles=!subtitles;switches();wake();};
   get('#suit').onclick=study;
   info.onclick=()=>{
     if(inspect<0){
@@ -204,6 +221,8 @@ export async function life(host:HTMLElement){
     if(e.code==='KeyT')teaching();
     if(e.code==='KeyK'&&s>=seatAt)activate(16);
     if(e.code==='KeyQ')lesson();
+    if(e.code==='KeyZ')get('#calm').click();
+    if(e.code==='KeyM')get('#text').click();
     if(e.code==='Escape')view(-1);
     if(/^Digit[0-9]$/.test(e.code))view(Number(e.code.slice(-1))-1);
   });

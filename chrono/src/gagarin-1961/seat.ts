@@ -1,4 +1,5 @@
 import * as T from 'three';
+import type { Drift } from '../gagarin-zhizn/inside';
 import { optics } from './optics';
 import { gloves } from './gloves';
 import { instruments, type PanelHook } from './instruments';
@@ -44,8 +45,9 @@ function curtain(parent:T.Group,r:number) {
   };
 }
 
-function notebook(root:T.Group,live:T.Scene,f:ReturnType<typeof finishes>){
-  const tablet=group(root,231,-304,-683);tablet.rotation.set(-.43,-.21,.21);
+function notebook(root:T.Group,live:T.Scene,f:ReturnType<typeof finishes>,rig?:ChairRig){
+  const tablet=rig?new T.Group():group(root,231,-304,-683);
+  if(!rig)tablet.rotation.set(-.43,-.21,.21);
   box(tablet,enamel(0x443425),0,0,0,164,213,14,6);
   const sheet=painted(384,512,c=>{
     c.fillStyle='#ded6b5';c.fillRect(0,0,384,512);
@@ -69,6 +71,12 @@ function notebook(root:T.Group,live:T.Scene,f:ReturnType<typeof finishes>){
   const a=new T.Vector3(283,-202,-701),b=new T.Vector3(),bolt=group(live);
   ring(bolt,f.copper,0,0,0,4,1);
   const point=new T.Vector3();
+  if(rig){
+    batch(tablet);live.add(tablet);
+    const move=rig.loose(live,tablet,pen,bolt,cord);
+    rig.objects(move.objects);
+    return (_:number,_caught:boolean,camera:T.Camera)=>move.update(rig.state,camera);
+  }
   return (t:number,caught:boolean,camera:T.Camera)=>{
     const loose=ease(t,151,159), free=t>=151&&t<180;
     const grab=caught&&free;
@@ -99,10 +107,14 @@ function notebook(root:T.Group,live:T.Scene,f:ReturnType<typeof finishes>){
 export type ChairState={
   time:number, seconds:number, lat:number, lng:number, temp:number|null, km:number, dip:number,
   shake:number, load:number, light:number, free:number, gap:number, released:boolean,
+  recoil:number, chatter:number, flex:number, beam:number, pass:number, objects:number[], dark:number, calm:boolean,
   right:number, scope:number, filter:boolean, roll:number, head:number[],
 };
 export type ChairRig={
   panel:PanelHook,
+  padding:typeof import('../gagarin-zhizn/inside').padding,
+  loose:typeof import('../gagarin-zhizn/inside').falling,
+  objects:(objects:Drift)=>void,
   mount:(live:T.Scene,hands:T.Group,right:T.Group,vz:T.Group,f:ReturnType<typeof finishes>)=>void,
   latch:(live:T.Scene,mount:T.Group,lever:T.Mesh)=>void,
   pose:(camera:T.Camera,frame:ChairState)=>void,
@@ -111,6 +123,7 @@ export type ChairRig={
 function instrumentsAndPorts(still:T.Scene,live:T.Scene,sky:Sky,rig?:ChairRig){
   const f=finishes(),rigid=group(still);
   const right=hull(rigid,f,sky.material,true,rig?(p,m)=>rig.latch(live,p,m):undefined);
+  const flex=rig?.padding(rigid,live,f);
   const pad=enamel(0x504b40);
   pad.side=T.BackSide;
   part(rigid,pad,new T.SphereGeometry(1395,48,32),0,0,0);
@@ -158,7 +171,7 @@ function instrumentsAndPorts(still:T.Scene,live:T.Scene,sky:Sky,rig?:ChairRig){
   const panel=instruments(rigid,live,f,sky.earth.uniforms.baked.value,rig?.panel);
   const hands=group(live),move=gloves(hands,f,!!rig);
   rig?.mount(live,hands,right,vz,f);
-  const write=notebook(rigid,live,f);
+  const write=notebook(rigid,live,f,rig);
   const shade=(p:T.Group,r:number)=>{
     const q=group(live);q.position.copy(p.position);q.quaternion.copy(p.quaternion);
     return curtain(q,r);
@@ -169,18 +182,23 @@ function instrumentsAndPorts(still:T.Scene,live:T.Scene,sky:Sky,rig?:ChairRig){
     box(rigid,f.black,k*378,-406,-447,94,198,337,39);
   }
   batch(rigid);
-  for(const m of [...rigid.children])if(m instanceof T.Mesh&&(m.material.transparent||m.material.isShaderMaterial))live.add(m);
+  for(const m of [...rigid.children])if(m instanceof T.Mesh){
+    if(m.material.transparent||m.material.isShaderMaterial)live.add(m);
+    if(rig&&m.material.side===T.BackSide)m.castShadow=false;
+  }
   return (t:number,camera:T.Camera,caught:boolean,focus:number)=>{
     if(rig){
       const r=rig.state;
       cover.visible=true;
       hatch.position.set(744*r.gap,0,-45*r.gap);
-      panel(r.seconds,r.released?117:90+r.time*.08,r.shake,r);
-      move(r.time,r.load);
+      panel(r.seconds,r.released?117:90+r.time*.08,r.chatter,r);
+      move(r.time,r.load,0,0,r);
+      flex?.(r);
+      const position=write(r.time,false,camera);
       rig.pose(camera,r);
       curtainR(r.time,r.right*r.light,0);
       curtainV(r.time,r.scope*r.light,0);
-      return write(r.free>0?117:90,false,camera);
+      return position;
     }
     const seconds=elapsed(t), pressure=load(t), heat=ease(t,193.5,197)-ease(t,202,205);
     cover.visible=t<108;
@@ -234,12 +252,16 @@ export function fromChair(renderer:T.WebGLRenderer,sky:Sky,rig?:ChairRig){
       width=renderer.domElement.width;height=renderer.domElement.height;
       glass.resize(width,height);
     }
-    const hash=[...axis,width,height,look.yaw,look.pitch,look.zoom].join('/');
+    const r=rig?.state;
+    const entering=r&&r.time<28?1-ease(r.time,22,28):0;
+    const push=r&&!r.calm?r.recoil:0;
+    const hash=[...axis,width,height,look.yaw,look.pitch,look.zoom,entering,push].join('/');
     if(last!==hash){
       last=hash;
       camera.aspect=width/height;
       camera.fov=axis[3]/look.zoom;
       camera.updateProjectionMatrix();
+      if(r)camera.position.set(-226*entering,118*entering,235*entering-52*push);
       camera.lookAt(aim.fromArray(axis));camera.rotateY(-look.yaw);camera.rotateX(look.pitch);
       camera.updateMatrixWorld();glass.invalidate();
     }
@@ -248,8 +270,8 @@ export function fromChair(renderer:T.WebGLRenderer,sky:Sky,rig?:ChairRig){
       const r=rig.state;
       transition.visible=black.visible=false;
       if(r.light>0)sky.draw(r.seconds,0,r.roll,r,2);
-      key.intensity=1.53+1.76*r.light+.49*r.gap;
-      glass.draw(r.time-257,r.free>0);
+      key.intensity=(1.53+1.76*r.light+.49*r.gap)*(1-.68*r.dark);
+      glass.draw(r.time-257,r.free>0||Math.abs(r.recoil)>.01,r);
       return pt;
     }
     transition.visible=bridge&&sight<0&&look.yaw===0&&look.pitch===0;
