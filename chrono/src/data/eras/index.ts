@@ -64,6 +64,14 @@ export const GROUND_BUNDLES: Record<string, GroundBundle[]> = {
     { id: 'road-to-revolution', title: 'Путь к революции', routes: ['dostoevsky-1866', 'marx-london', 'mendeleev-1869', 'yasnaya-polyana-1873', 'nikolskoe-1885', 'nikolskoe-1885-01-11', 'khodynka-1896', 'mkht-1902', 'cherry-orchard-1904', 'bloody-sunday-1905', 'portsmouth-1905', 'tauride-duma-1906', 'winter-palace-1914', 'vyborg-bread-1917', 'tauride-february-1917', 'zurich-1917', 'pskov-1917', 'sealed-train-1917', 'finland-station-1917', 'petrograd-1917', 'winter-palace-1917', 'constituent-1918', 'brest-1918', 'ipatiev-1918', 'prechistenka-1919', 'prechistenka-1919-06', 'sukharevka-1922'] },
   ],
 };
+/* Z-9. Деревянный настил пешеходного моста Искусств ведёт к Лувру.
+   Marchant de Beaumont, 1814, с. 118 (data/research/v81/paris_bridges_1814.json).
+   Ось моста и точка осмотра — допущение. Прежний двор доступен в видах города. */
+const parisWalk = () => ({
+  eye: { x: 826.5, z: 119.8, bearing: 18.2, tilt: -3 },
+  views: [{ title: 'У лавки', x: 580, z: -174, bearing: 109, tilt: 6, fov: 57 }],
+});
+
 export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
   'war-1812': [
     { id: 'vienna-belvedere-1759', title: 'Вена', year: 1759, engine: 'room', place: 'Вена', at: [48.1915, 16.3809] },
@@ -96,7 +104,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
         { title: 'Собор', x: 111, z: -342, bearing: 20, tilt: 1, fov: 28 },
       ] },
     { id: 'paris-1812', title: 'Париж', year: 1812, engine: 'field', place: 'Париж',
-      arrival: { date: '1812-09-07', time: '1200' }, eye: { x: 580, z: -174, bearing: 109, tilt: 6 } },
+      arrival: { date: '1812-09-07', time: '1200' }, ...parisWalk() },
     { id: 'austerlitz', title: 'Аустерлиц', year: 1805, engine: 'field', secondary: true, place: 'Аустерлиц',
       arrival: { date: '1805-12-02', time: '0900' }, eye: { x: -873, z: -667, bearing: 245, tilt: 2 } },
     { id: 'senate-1825', title: 'Сенатская площадь', year: 1825, engine: 'field', secondary: true, place: 'Петербург',
@@ -149,7 +157,7 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
     { id: 'bastille', title: 'Бастилия · план', year: 1789, engine: 'field', secondary: true,
       eye: { x: 3014, z: 785, bearing: 62, tilt: 10 } },
     { id: 'paris', title: 'Париж', year: 1814, engine: 'field', secondary: true, place: 'Париж',
-      eye: { x: 580, z: -174, bearing: 109, tilt: 6 } },
+      ...parisWalk() },
   ],
   /* lane R: the same scenes as the 1812 film lists, by the same ids — one scene, two films */
   'revolution-1917': [
