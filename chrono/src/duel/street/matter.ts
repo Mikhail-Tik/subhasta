@@ -58,7 +58,7 @@ export function matter(f: Files, shade: Shade, time: T.IUniform<number>) {
     attribute float kind; attribute vec4 facing, tint, lit; uniform float time;
     varying vec3 P, N, C, L, R; flat varying int K;
     ${MOVED}
-    void main() { R = position; P = moved(position, facing.w); N = facing.xyz; C = pow(tint.rgb, vec3(2.4)); L = pow(lit.rgb, vec3(2.4)); K = int(kind + .5); gl_Position = projectionMatrix * viewMatrix * vec4(P, 1.); }`;
+    void main() { R = position; P = (modelMatrix * vec4(moved(position, facing.w), 1.)).xyz; N = mat3(modelMatrix) * facing.xyz; C = pow(tint.rgb, vec3(2.4)); L = pow(lit.rgb, vec3(2.4)); K = int(kind + .5); gl_Position = projectionMatrix * viewMatrix * vec4(P, 1.); }`;
   const HEAD = /* glsl */ `
     varying vec3 P, N, C, L, R; flat varying int K; uniform float top, time; uniform vec3 beam; uniform sampler2D noise;
     ${SKYLIT} ${SHADED}
@@ -78,7 +78,7 @@ export function matter(f: Files, shade: Shade, time: T.IUniform<number>) {
       else if (K == 4) { rough = .65; scale = .5; deep = .42; bump = .20; }
       else if (K == 5) { rough = .92; f0 = .02; scale = .09; deep = .20; bump = .03; }
       else if (K == 6) { rough = .95; f0 = .02; scale = 3.1; deep = .30; bump = .30; }
-      else if (K == 7) { rough = .45; f0 = .035; scale = 1.3; deep = .24; bump = .05; }
+      else if (K == 7) { rough = .66; f0 = .02; scale = 1.3; deep = .26; bump = .10; }
       else if (K == 9) { rough = .45; scale = 1.7; deep = .30; bump = .12; }
       else if (K == 10) { rough = .30; scale = .4; deep = .16; bump = .02; }
       else if (K == 12) { rough = .06; f0 = .07; deep = 0.; }
@@ -87,6 +87,10 @@ export function matter(f: Files, shade: Shade, time: T.IUniform<number>) {
       float near = exp(-far * far / 900.), fine = exp(-far * far / 60.);
       float a = (g.r - .5) * 1.5 + (h.g - .5) * .9 * near;
       vec3 c = C * (1. + deep * a * 1.6);
+      if (K == 7) {                                                                                  /* a winter coat: short hairs that lie back and down, dull, ruffled in places */
+        vec2 lay = vec2(R.z + R.y * .55, R.y * 1.0 - R.z * .35 + R.x * .6); float hair1 = texture2D(noise, lay * vec2(1.6, 26.) + h.r * .12).a, hair2 = texture2D(noise, lay * vec2(.7, 9.) + .3).b;
+        c = mix(vec3(dot(c, vec3(.4, .45, .15))), c, .74) * (.60 + .50 * hair1 * mix(.5, 1., near) + .34 * hair2); n = normalize(n + (hair1 - .5) * vec3(.0, .34, .12) * near + (h.b - .5) * .22 * near);
+      }
       if (bump > 0.) {
         vec3 t1 = normalize(abs(n.y) < .9 ? cross(n, vec3(0., 1., 0.)) : cross(n, vec3(1., 0., 0.))), t2 = cross(n, t1); float e = .010 / scale;
         vec3 q = R * scale * 5.3 + .37; float h0 = h.b, h1 = tri(q + t1 * e * scale * 5.3, w).b, h2 = tri(q + t2 * e * scale * 5.3, w).b;
@@ -101,7 +105,7 @@ export function matter(f: Files, shade: Shade, time: T.IUniform<number>) {
       vec3 hv = normalize(v + sun), r = reflect(-v, n); float nv = max(dot(n, v), .02), fres = pow(1. - nv, 5.);
       vec3 F = max(vec3(f0), metal * (1. + deep * a)); F += (max(vec3(1. - rough), F) - F) * fres * (K == 5 || K == 6 || K == 0 ? .25 : 1.);
       float open = clamp(dot(sky1, vec3(.33)) / .30, 0., 1.);                                       /* what sees no sky mirrors none */
-      vec3 env = heaven(normalize(vec3(r.x, max(r.y, -.02), r.z)), 1. + rough * 7.); if (K == 1 || K == 2) env = mix(env, vec3(dot(env, vec3(.3, .55, .15))) * vec3(1.05, 1., .92), .55) * (K == 1 ? .42 : 1.);
+      vec3 env = heaven(normalize(vec3(r.x, max(r.y, -.02), r.z)), 1. + rough * 7.); if (K == 1 || K == 2) env = mix(env, vec3(dot(env, vec3(.3, .55, .15))) * vec3(1.05, 1., .92), .55) * (K == 1 ? .55 : 1.); if (K == 10 || K == 9) env *= .4; if (K == 7) env *= .5;
       col += F * env * open * (r.y < 0. ? .8 : 1.);
       col += F * ggx(max(dot(n, hv), 0.), max(rough * rough, .02)) * beam * max(nl, 0.) * s * .8;
       if (K == 0 && far < 16.) {                                                                     /* a few crystals face the sun as he moves */
@@ -121,6 +125,6 @@ export function matter(f: Files, shade: Shade, time: T.IUniform<number>) {
 export function dome(uniforms: Record<string, T.IUniform>): T.Mesh {
   const m = new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, depthTest: false, uniforms: { sky: uniforms.sky!, skyTop: uniforms.skyTop!, sun: uniforms.sun!, beam: uniforms.beam! },
     vertexShader: 'varying vec3 d; void main() { d = position; vec4 p = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.); gl_Position = p.xyww; }',
-    fragmentShader: `varying vec3 d; uniform vec3 beam; ${SKYLIT} void main() { vec3 v = normalize(d); float c = dot(v, sun); vec3 s = heaven(v, 0.); s += beam * (smoothstep(.99994, .99998, c) * 60. + .35 * exp((c - 1.) * 900.) + .10 * exp((c - 1.) * 60.)); gl_FragColor = vec4(s, 1.); }` });
+    fragmentShader: `varying vec3 d; uniform vec3 beam; ${SKYLIT} void main() { vec3 v = normalize(d); float c = dot(v, sun); vec3 s = heaven(v, 0.); s += beam * (smoothstep(.99994, .99998, c) * 60. + .35 * exp((c - 1.) * 900.) + .10 * exp((c - 1.) * 60.)); s *= 1. + (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5) * .012; gl_FragColor = vec4(s, 1.); }` });
   const o = new T.Mesh(new T.IcosahedronGeometry(1, 5), m); o.frustumCulled = false; o.renderOrder = -50; o.name = 'sky'; return o;
 }

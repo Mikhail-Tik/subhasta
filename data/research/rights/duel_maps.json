@@ -101,6 +101,16 @@
    "rights": "Made in this project (chrono/tools/duel, Blender)",
    "used": "chrono/src/duel (ChronoGlobe, дуэль Пушкина)",
    "read": "2026-12-29"
+  },
+  {
+   "key": "street-sky",
+   "file": "chrono/src/duel/street/sky.webp",
+   "title": "Небо над Цепным мостом 27 января 1837 года, первый час дня: синева посчитана Blender по высоте солнца, облака нарисованы программой",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/duel, Blender)",
+   "used": "chrono/src/duel (ChronoGlobe, дуэль Пушкина)",
+   "read": "2026-12-29"
   }
  ]
 }

@@ -6,7 +6,7 @@ export class Shade {
   readonly near: T.WebGLRenderTarget; readonly far: T.WebGLRenderTarget; readonly moving: T.WebGLRenderTarget;
   readonly cams: Record<'near' | 'far' | 'moving', T.OrthographicCamera>;
   readonly uniforms: Record<string, T.IUniform>;
-  private depth = (time: T.IUniform<number>, ask: string): T.ShaderMaterial => new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { time }, vertexShader: `attribute vec4 facing; uniform float time; ${ask} void main() { gl_Position = projectionMatrix * viewMatrix * vec4(moved(position, facing.w), 1.); }`, fragmentShader: 'void main() { gl_FragColor = vec4(1.); }' });
+  private depth = (time: T.IUniform<number>, ask: string): T.ShaderMaterial => new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { time }, vertexShader: `attribute vec4 facing; uniform float time; ${ask} void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(moved(position, facing.w), 1.); }`, fragmentShader: 'void main() { gl_FragColor = vec4(1.); }' });
   readonly material: T.ShaderMaterial;
   constructor(sun: T.Vector3, time: T.IUniform<number>, moved: string) {
     this.material = this.depth(time, moved); this.material.polygonOffset = true; this.material.polygonOffsetFactor = 1.5; this.material.polygonOffsetUnits = 3;

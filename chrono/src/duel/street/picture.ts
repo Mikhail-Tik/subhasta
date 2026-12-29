@@ -8,7 +8,7 @@ export function picture(renderer: T.WebGLRenderer) {
   const screen = new T.Scene(), flat = new T.Camera(), quad = new T.Mesh(new T.PlaneGeometry(2, 2)); quad.frustumCulled = false; screen.add(quad);
   const pass = (fragmentShader: string, uniforms: Record<string, T.IUniform>): T.ShaderMaterial => new T.ShaderMaterial({ vertexShader: QUAD, fragmentShader, uniforms, depthTest: false, depthWrite: false, toneMapped: false });
   const blur = pass('uniform sampler2D map; uniform vec2 dir; uniform float cut; varying vec2 vUv; void main() { vec3 c = vec3(0.); for (int i = -5; i <= 5; i++) { float f = float(i); c += max(min(texture2D(map, vUv + dir * f * 1.4).rgb, vec3(8.)) - cut, 0.) * exp(-f * f / 9.); } gl_FragColor = vec4(c / 5.2, 1.); }', { map: { value: null }, dir: { value: new T.Vector2() }, cut: { value: 0 } });
-  const time = { value: 0 }, bright = { value: 1 };
+  const time = { value: 0 }, bright = { value: 1.14 };
   const develop = pass(/* glsl */ `
     uniform sampler2D map, b0, b1; uniform float time, bright; varying vec2 vUv;
     vec3 agx(vec3 c) {

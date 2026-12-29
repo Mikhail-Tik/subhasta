@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 391,
-  "open": 391,
+  "pictures": 392,
+  "open": 392,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
-  "at_least_2000px": 152,
-  "original_at_least_2000px": 230
+  "at_least_2000px": 153,
+  "original_at_least_2000px": 231
  },
  "pictures": [
   {
@@ -1083,6 +1083,22 @@
    "w": 737,
    "h": 1679,
    "kb": 64,
+   "status": "open"
+  },
+  {
+   "key": "street-sky",
+   "file": "chrono/src/duel/street/sky.webp",
+   "used": [
+    "chrono/src/duel (ChronoGlobe, дуэль Пушкина)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/duel, Blender)",
+   "title": "Небо над Цепным мостом 27 января 1837 года, первый час дня: синева посчитана Blender по высоте солнца, облака нарисованы программой",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 2048,
+   "h": 536,
+   "kb": 25,
    "status": "open"
   },
   {

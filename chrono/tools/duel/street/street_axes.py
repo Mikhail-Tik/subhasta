@@ -8,6 +8,7 @@ from web import rot, sm
 SUN_UP, SUN_AZ, AXIS = math.radians(14.8), math.radians(188.), math.radians(86.)
 SUN = np.array([math.sin(SUN_AZ - AXIS) * math.cos(SUN_UP), math.cos(SUN_AZ - AXIS) * math.cos(SUN_UP), math.sin(SUN_UP)])
 SLEIGH, SLEIGH_TURN, HORSE = (1.75, -8.4), .06, (0, 3.05, 0)
+OWN_BACK = True                                                                     # own.py's figure looks to -y; here he looks to +y
 EYE = (4.70, -12.0, 1.60)
 
 

@@ -149,7 +149,7 @@ def horse(work, add_object, R, at, H, colour=1.):
         q = np.linspace(a0, a1, 48)
         p = np.stack([np.sin(q) * rx, np.full(48, y) + sag * np.cos(q), zc + np.cos(q) * rz], 1)
         L.tube(p, w, 6, flat=.18, c=c, up=(np.array([0, 1, 0])))
-    belt(.02, 1.13, .305, .345, .035), L.box((-.17, -.08, 1.43), (.17, .12, 1.52), top=(.7, .8))
+    belt(.02, 1.13, .305, .345, .035), [L.ball((e * .085, .02, 1.485), (.075, .13, .045), 12, R=rot(e * .45, 'y')) for e in (-1, 1)]
     for s_ in (-1, 1):                                                              # breeching round the quarters and its hangers
         L.tube([(s_ * .31, .02, 1.12), (s_ * .315, -.35, 1.06), (s_ * .30, -.70, 1.02), (s_ * .20, -.94, 1.03), (0, -1.0, 1.04)], .019, 6, flat=.3)
         L.tube([(0, -.55, 1.50), (s_ * .20, -.58, 1.38), (s_ * .30, -.62, 1.03)], .013, 6, flat=.4)

@@ -20,7 +20,8 @@ const ROUND: [number, number, number][] = [...[0, -43].flatMap((z) => COLS.flatM
 export function held(x: number, z: number, px: number, pz: number): [number, number] {
   for (const [a, b, r] of ROUND) { const dx = x - a, dz = z - b, d = Math.hypot(dx, dz) || 1e-3; if (d < r) { x = a + dx / d * r; z = b + dz / d * r; } }
   const wall = (at: number, r: number): void => { if (Math.abs(x - at) < r) x = at + (px >= at ? r : -r); };
+  if (Math.abs(px) > 5.0 && Math.abs(x) > 5.0 && pz > -.35) z = Math.max(z, .25);
+  if (Math.abs(px) > 5.0 && Math.abs(x) > 5.0 && pz < -42.5) z = Math.min(z, -43.25);
   if (z < -.3 && z > -42.7) { for (const c of COLS) wall(c, .32); if (Math.abs(x) > 5.03) x = Math.sign(x) * 5.03; }
-  else if (Math.abs(x) > 5.0) { if (pz >= -.35 && z < .25) z = .25; if (pz <= -42.5 && z > -43.25) z = -43.25; }
   return [Math.max(-8.7, Math.min(9.6, x)), Math.max(-55.5, Math.min(18.4, z))];
 }

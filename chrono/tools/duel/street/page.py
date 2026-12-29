@@ -161,6 +161,21 @@ elif what == 'pack':
         for k, v in (('V', V), ('F', F + s['n']), ('N', N), ('C', C), ('K', K), ('Q', Q)):
             s[k].append(v)
         s['n'] += len(V)
+    own = np.load(f'{W}/own.npz')                                                  # he himself, for his shadow on the snow: the greatcoat, the boots, and over them a head in a forage cap
+    from web import Web
+    m = Web('cloth', 0x8d897f)
+    for i in range(int(own['n'])):
+        if len(own[f'V{i}']) > 40:
+            F = own[f'F{i}']
+            m.add(own[f'V{i}'] - [own['eye'][0], own['eye'][1], float(own['sole'])], F if F.shape[1] in (3, 4) else F.reshape(-1, 3))
+    top = float(own['eye'][2] - own['sole'])
+    m.ball((0, .02, top + .01), (.080, .098, .125), 14), m.rod((0, 0, top - .22), (0, .01, top - .05), .06, 8)
+    m.lathe((0, .01, top + .055), [(.09, 0), (.094, .045), (.128, .085), (.124, .105), (0, .11)], 16)
+    V, F, C = m.data()
+    F = np.concatenate([F[:, [0, 1, 2]], F[:, [0, 2, 3]][F[:, 2] != F[:, 3]]])
+    if ax.OWN_BACK:
+        V = V * [-1, -1, 1]
+    sets['me'] = dict(V=[V], F=[F], N=[normals(V, F)], C=[C], K=[np.full(len(V), 6)], Q=[np.full((len(V), 3), .1)], n=len(V))
     buf, at, parts = [], 0, []
     def put(a):
         global at
@@ -190,7 +205,7 @@ elif what == 'pack':
         print(g, len(P), F.size // 3)
     p = heaven.panorama(W, ax.SUN)[512 - 24:]                                       # from a little under the skyline up
     r = float(np.quantile(p, .9999))
-    Image.fromarray((np.clip(p / r, 0, 1) ** (1 / 2.4) * 255 + .5).astype('u1')[::-1]).save(f'{OUT}/sky.webp', quality=90, method=6)
+    Image.fromarray((np.clip(p / r, 0, 1) ** (1 / 2.4) * 255 + .5).astype('u1')[::-1]).save(f'{OUT}/sky.webp', quality=99, method=6)
     json.dump(dict(gamma=2.4, light=TOP, sky=dict(range=r, low=-24 / 1024), sun=page(ax.SUN[None])[0].round(5).tolist(), parts=parts, eye=page(np.array(ax.EYE)[None])[0].tolist()), open(f'{OUT}/street.json', 'w'), separators=(',', ':'))
     raw = b''.join(buf)
     open(f'{OUT}/street.bin', 'wb').write(gzip.compress(raw, 9, mtime=0))

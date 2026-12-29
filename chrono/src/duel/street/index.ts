@@ -13,7 +13,7 @@ export interface Street { scene: T.Scene; camera: T.PerspectiveCamera; look: { y
 declare global { interface Window { __street?: Street } }
 const FOV = 54, START = { yaw: 20 * Math.PI / 180, pitch: 2.5 * Math.PI / 180 };
 /** the last word is his, the rest is told by the one who sat down beside him: А. Аммосов, «Последние дни жизни и кончина А. С. Пушкина», 1863 (изд. 1985, т. 2, с. 370) */
-const CALL = 'Данзас, я ехал к тебе, садись со мной в сани и поедем во французское посольство, где ты будешь свидетелем одного разговора.';
+const CALL = ['Данзас, я ехал к тебе, садись со мной в сани', 'и поедем во французское посольство, где ты будешь свидетелем одного разговора.'];
 
 export async function street(host: HTMLElement): Promise<Street> {
   const q = new URLSearchParams(location.search), slow = q.has('still') || q.has('walk'), off = new AbortController(), signal = off.signal;
@@ -29,10 +29,11 @@ export async function street(host: HTMLElement): Promise<Street> {
 
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(FOV, 16 / 9, .06, 1400), lens = picture(renderer), time = { value: 0 }, gust = { value: 1 }, sun = new T.Vector3(...(f.place.sun as [number, number, number]));
   camera.rotation.order = 'YXZ';
-  const shade = new Shade(sun, time, MOVED), m = matter(f, shade, time), MOVING = new Set(['horse']), HIDDEN = new Set(['glass']), solids: T.Mesh[] = [];
+  const shade = new Shade(sun, time, MOVED), m = matter(f, shade, time), MOVING = new Set(['horse', 'me']), HIDDEN = new Set(['glass']), solids: T.Mesh[] = [];
+  let self: T.Mesh | null = null, facing = START.yaw;                     // he does not see himself yet, but the snow does: his shadow goes with him
   scene.add(dome(m.uniforms));
   for (const p of f.parts) {
-    const o = new T.Mesh(p.geometry, p.name === 'glass' ? m.glass : m.solid); o.name = p.name; if (p.name === 'glass') o.renderOrder = 10; if (p.name === 'horse') o.frustumCulled = false; solids.push(o); scene.add(o);
+    const o = new T.Mesh(p.geometry, p.name === 'glass' ? m.glass : m.solid); o.name = p.name; if (p.name === 'glass') o.renderOrder = 10; if (p.name === 'horse') o.frustumCulled = false; if (p.name === 'me') { o.visible = false; self = o; } solids.push(o); scene.add(o);
   }
   const u = { ...m.uniforms, gust }, how = { value: new T.Vector3(9, 1.2, 0) }, carry = { value: new T.Matrix4() };
   const roof = (x: number, y: number, z: number): number[] => [x, z, -y];
@@ -47,8 +48,7 @@ export async function street(host: HTMLElement): Promise<Street> {
   const air = duelEar(signal, slow), floor = footing(f), here = new T.Vector3(f.place.eye[0], 0, f.place.eye[2]), eyeUp = f.place.eye[1]!;
   here.y = floor(here.x, here.z);
   const line = document.createElement('p'); line.setAttribute('role', 'status');
-  Object.assign(line.style, { position: 'fixed', left: '50%', bottom: '7%', transform: 'translateX(-50%)', margin: '0', width: 'min(92vw, 62rem)', textAlign: 'center', textWrap: 'balance', font: '500 clamp(1.35rem, 2.7vw, 3rem)/1.22 "Cormorant Garamond", "PT Serif", Georgia, serif', color: '#fffdf8', textShadow: '0 0 3px rgba(10,18,34,.75), 0 1px 16px rgba(10,18,34,.9)', opacity: '0', pointerEvents: 'none' });
-  line.textContent = CALL;
+  Object.assign(line.style, { position: 'fixed', left: '50%', bottom: '7%', transform: 'translateX(-50%)', margin: '0', width: 'min(92vw, 62rem)', textAlign: 'center', textWrap: 'balance', font: '500 clamp(1.6rem, 3.2vw, 3.6rem)/1.22 "Cormorant Garamond", "PT Serif", Georgia, serif', color: '#fffdf8', textShadow: '0 0 3px rgba(10,18,34,.75), 0 1px 16px rgba(10,18,34,.9)', opacity: '0', pointerEvents: 'none' });
 
   const look = { ...START }, want = { ...START }, will = { x: 0, y: 0 }, go = new T.Vector2(), keys = new Set<string>();
   let hold: { x: number; y: number; at: number; far: number; go: boolean } | null = null, raf = 0, last = 0, seen = false, now = 0, walked = 0, foot = 0, breathAt = 0, calledAt = 2.5;
@@ -81,10 +81,11 @@ export async function street(host: HTMLElement): Promise<Street> {
     const p = walked / .68 * Math.PI, w = Math.min(1, fast / 1.1);
     camera.position.set(here.x + c * .016 * Math.sin(p) * w + .005 * Math.sin(now * .7), here.y + eyeUp - .024 * Math.abs(Math.sin(p)) * w + .004 * Math.sin(now * 1.7), here.z - d * .016 * Math.sin(p) * w);
     camera.rotation.set(look.pitch + .0016 * Math.sin(now * .9), look.yaw + .002 * Math.sin(now * .61), -.004 * Math.sin(p) * w); camera.updateMatrixWorld(); carry.value.copy(camera.matrixWorld);
-    const t = now - calledAt; line.style.opacity = String(t < 0 || t > 11 ? 0 : Math.min(1, t / 1.2, (11 - t) / 1.2));
+    if (self) { facing += Math.atan2(Math.sin(look.yaw - facing), Math.cos(look.yaw - facing)) * (1 - Math.exp(-dt * (w > .2 ? 5 : 1.6))); self.position.set(here.x + c * .02 * Math.sin(p) * w, here.y - .02 * Math.abs(Math.sin(p)) * w, here.z); self.rotation.set(0, facing, -.012 * Math.sin(p) * w); self.updateMatrixWorld(); }
+    const said = now - calledAt, part = said < 5.4 ? 0 : 1, t = said - part * 5.4; if (line.textContent !== CALL[part]) line.textContent = CALL[part]!; line.style.opacity = String(t < 0 || t > 5 + part ? 0 : Math.min(1, t / .9, (5 + part - t) / .9));
     air.follow(now, gust.value * .62, look.yaw, 0);
   };
-  const draw = (): void => { shade.about(new T.Vector3(here.x * .35 + 1.0, 0, here.z * .5 + 3.4), sun); shade.draw(renderer, scene, 'moving', (o) => MOVING.has(o.name)); lens.draw(scene, camera); };
+  const draw = (): void => { shade.about(new T.Vector3(Math.min(here.x - 2.2, 3.4), 0, Math.max(-60, here.z > 0 && here.z < 16 ? here.z * .5 + 3.4 : here.z)), sun); shade.draw(renderer, scene, 'moving', (o) => MOVING.has(o.name)); lens.draw(scene, camera); };
   const show = (): void => { draw(); if (!seen) { seen = true; bar.remove(); canvas.style.opacity = '1'; } };
   const frame = (dt: number): void => {
     if (!slow) {
