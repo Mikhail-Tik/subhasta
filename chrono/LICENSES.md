@@ -59,6 +59,8 @@
   Страницы и права — `data/research/rights/austerlitz_sounds.json` и `docs/audio/foley/austerlitz/LICENSE.txt`; нарезка — `chrono/tools/austerlitz/heard.py`.
 - **Орёл, копьё и кисть знамени** (`src/austerlitz/field/{eagle,leaf,band}.webp`): по рисункам № 1224 и 1225 из книги А. В. Висковатова «Историческое описание одежды и вооружения российских войск», 2-е изд., ч. 9, СПб., 1900;
   общественное достояние. Раскраска по тексту книги (с. 42–44) наша; сборка — `chrono/tools/austerlitz/emblem.py`.
+- **Дальние люди у пушек и ход головы бегущего** (`src/austerlitz/field/men.{webp,json}`, `tools/austerlitz/men.py`): движение из CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu,
+  при поддержке NSF EIA-0196217; брать и менять можно свободно), файлы 02_03, 09_01, 09_03, 09_06, 16_35, 18_04, 19_04, 35_17 в виде BVH (B. Hahne); тело полосы H (MakeHuman, CC0).
 
 ## Только для сборки и проверки (в страницу не попадают)
 

@@ -55,7 +55,19 @@
   звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)
   https://archive.org/details/Red_Library_Foley_Props_2  «R18-06-Straw or Brush Rattles and Crackles.flac»
   CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
-  звучит как: стебель (замена)
+  звучит как: стебель, трава (замена)
+
+ветер в степи
+  звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_WIND  «GENERAL/WIND_Jim Cook?s wind; bluster; prairie wind_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: ветер
+
+тяжёлая ткань полощется (или факел, говорит архив); нужен шёлк знамени
+  звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Foley_Props_5  «R27-32-Heavy Cloth Fluttering or Torch.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: знамя шевелится (замена)
 
 Бег со знаменем (run.mp3): бой, дыхание — записи выше; ещё:
 

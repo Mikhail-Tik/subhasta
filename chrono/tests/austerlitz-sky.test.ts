@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { breath, breathOf, eyes, EVENING, glance, lidsOf, look, loudness, MORNING, stem, sunAt, SPRINGS } from '../src/austerlitz/look';
 import { FLOATS, near } from '../src/austerlitz/near';
-import { BREATH_CUTS, FIGHT_CUT, STEM_CUT } from '../src/austerlitz/cuts';
+import { AIR_CUT, BREATH_CUTS, FAR_CUT, FIGHT_CUT, STEM_CUT } from '../src/austerlitz/cuts';
 import { FIGHT, HEARS, lead, pieces, RATE, tape, VOICE } from '../src/austerlitz/sound';
 
 const dot = (a: readonly number[], b: readonly number[]): number => a.reduce((s, x, i) => s + x * b[i]!, 0);
@@ -70,13 +70,14 @@ describe('what he hears', () => {
   it('from the torn breath after the fall to one that is hardly there: each longer than the last, rarer, and quieter', () => {
     const b = Array.from({ length: 11 }, (_, i) => breathOf(i)), every = b.map((x) => x.long + x.rest), loud = b.map((x) => loudness(x.at));
     for (let i = 1; i < 11; i++) { expect(every[i]!).toBeGreaterThan(every[i - 1]!); expect(b[i]!.long).toBeGreaterThan(b[i - 1]!.long); expect(loud[i]!).toBeLessThan(loud[i - 1]!); }
-    expect(loudness(15) / loud[0]!).toBeLessThan(0.11); expect(every[10]! / every[0]!).toBeGreaterThan(5);
+    expect(loudness(15) / loud[0]!).toBeLessThan(0.15); expect(every[10]! / every[0]!).toBeGreaterThan(5);
     for (let i = 11; i < 40; i++) expect(breathOf(i).long + breathOf(i).rest).toBeGreaterThan(4.9);
   });
+  it('is never without a sound: the wind goes on from the third second as long as he lies there', () => { const w = pieces(0, 400).filter((p) => p.cut === AIR_CUT.at); expect(w[0]!.at).toBeLessThan(3); for (let i = 1; i < w.length; i++) expect(w[i]!.at).toBeLessThan(w[i - 1]!.at + w[i - 1]!.long); expect(w[w.length - 1]!.at + AIR_CUT.long).toBeGreaterThan(400); });
   it('nothing is laid down twice when the page asks for it by parts', () => { const parts = [0, 12, 24, 36].flatMap((a) => pieces(a, a + 12)); expect(parts).toEqual(pieces(0, 48)); });
   it('puts a piece where it belongs on the tape, whatever the decoder has put before the file', () => {
     for (const gap of [0, 1105]) {
-      const file = new Float32Array(RATE * 40); file[gap] = 0.8; for (const c of [FIGHT_CUT, STEM_CUT, ...BREATH_CUTS]) file[gap + Math.round(c.at * RATE)] = 0.5;
+      const file = new Float32Array(RATE * 140); file[gap] = 0.8; for (const c of [FIGHT_CUT, STEM_CUT, AIR_CUT, FAR_CUT, ...BREATH_CUTS]) file[gap + Math.round(c.at * RATE)] = 0.5;
       expect(lead(file, RATE)).toBeCloseTo(gap / RATE, 6);
       const [l] = tape([file, file], 0, 30); for (const p of all) expect(Math.max(...l.slice(Math.max(0, Math.round(p.at * RATE) - 2), Math.round(p.at * RATE) + 3))).toBeGreaterThan(0.4 * Math.min(1, p.loud));
     }

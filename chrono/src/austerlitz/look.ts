@@ -33,7 +33,7 @@ export const storm = (t: number): number => Math.exp(-((Math.max(0, t) / 8.8) **
 const FIRST: readonly (readonly [cut: number, rest: number])[] = [[0, 0.04], [1, 0.06], [2, 0.14], [3, 0.10], [4, 0.24], [5, 0.42], [6, 0.80], [7, 1.35], [8, 2.05], [9, 2.70], [10, 3.20]];
 const QUIET = [8, 10, 11, 12, 13] as const, WAKES = 0.75;
 /** how loud a breath is, by the same curve */
-export const loudness = (t: number): number => 10 ** ((5.5 - 22.5 * (1 - storm(t))) / 20);
+export const loudness = (t: number): number => 10 ** ((4.5 - 19.5 * (1 - storm(t))) / 20);
 const row: { at: number; cut: number; long: number; rest: number }[] = [];
 /** the breath number `n`: when it begins, which of the recording's it is, how long it sounds and how long the chest then lies still */
 export function breathOf(n: number): (typeof row)[number] {

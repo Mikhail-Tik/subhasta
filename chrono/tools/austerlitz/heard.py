@@ -19,6 +19,8 @@ SOURCES = {   # name here: (archive.org item, file on it, what it is, whether it
     'men': ('SSE_Library_CROWDS', 'BATTLE/CRWDBatl_Group of men yelling with sword fight clicking_CS_USC.flac', 'мужчины кричат, звенит железо', False),
     'fall': ('Red_Library_Fights', 'R09-78-Falling with Clatter and Breathing.flac', 'человек падает', True),
     'straw': ('Red_Library_Foley_Props_2', 'R18-06-Straw or Brush Rattles and Crackles.flac', 'шуршит солома или хворост; нужен один сухой стебель о сукно', False),
+    'prairie': ('SSE_Library_WIND', 'GENERAL/WIND_Jim Cook?s wind; bluster; prairie wind_CS_USC.flac', 'ветер в степи', True),
+    'flut': ('Red_Library_Foley_Props_5', 'R27-32-Heavy Cloth Fluttering or Torch.flac', 'тяжёлая ткань полощется (или факел, говорит архив); нужен шёлк знамени', False),
 }
 got = {}
 def load(k):
@@ -41,7 +43,7 @@ def quieten(x, noise, most):
     F, w = frames(x); N = np.sqrt((abs(frames(noise)[0][6:-6]) ** 2).mean(0)); P = abs(F) ** 2
     P = np.apply_along_axis(lambda c: np.convolve(c, np.ones(5) / 5, 'same'), 0, P); g = np.clip(1 - 1.7 * N ** 2 / (P + 1e-12), 10 ** (-most / 20), 1)
     g = np.apply_along_axis(lambda c: np.convolve(c, np.ones(7) / 7, 'same'), 1, g); return back(F * g, w, len(x))
-def rms(x, w=4800): return float(np.sqrt(np.convolve(x ** 2, np.ones(w) / w, 'same').max()))
+def rms(x, w=4800): c = np.cumsum(np.r_[np.zeros(w), x ** 2, np.zeros(w)]); return float(np.sqrt(max(0, (c[w:] - c[:-w]).max()) / w))
 def edge(x, a, b):
     n, m = int(a * SR), int(b * SR); x = x.copy()
     if n: x[:n] *= .5 - .5 * np.cos(np.pi * np.arange(n) / n)
@@ -85,6 +87,28 @@ def fight(long=4.0):
     # the blow and the ground, felt more than heard
     b = band(cut('fall', 1.90, 2.6), 45, 900); b = edge(b[int(np.argmax(abs(b) > abs(b).max() * .35)) - 96:], .001, .3); Y[:, :len(b)] += b * .62 / abs(b).max()
     return bend(Y * .72, .46)
+AIR, FAR = 44.0, 46.0
+def laid(k, spans, over, f):
+    """pieces of a recording laid one after another, each going over into the next"""
+    y = np.zeros(0)
+    for a, b in spans:
+        x = edge(f(cut(k, a, b)), over, over); m = int(over * SR)
+        if len(y): y[-m:] += x[:m]; y = np.r_[y, x[m:]]
+        else: y = x
+    return y
+def air():
+    """the silence that he hears is not nothing: the morning wind over the height, dead grass by his ears, the silk stirring on its staff above him. It can be laid end over end (sound.ts)"""
+    n = int(AIR * SR); w = band(laid('prairie', ((37, 71.5), (38.5, 58)), 4, lambda x: x), 170, 3800)[:n]; y = two(w / rms(w) * .068, -.15)
+    g = band(laid('straw', ((8, 13), (14.2, 18.8), (8.6, 12.8), (13.6, 18.2)) * 4, .9, lambda x: x), 1800, 9000)[:n]; t = np.arange(n) / SR; breeze = .55 + .30 * np.sin(t * .61 + 1) * np.sin(t * .23) + .25 * np.sin(t * .37 + 2)
+    y += two(g / rms(g) * .021 * breeze, -.5); s = band(laid('flut', ((.6, 14.6), (15.5, 28.5), (2.5, 14.0), (16.0, 27.0)), 1.6, lambda x: x), 160, 3200)[:n]; stir = np.clip(np.sin(t * .53 + .4) + .5 * np.sin(t * 1.31), 0, 1.2) ** 1.5
+    y += two(s / rms(s) * .048 * stir, .6); return bend(np.stack([edge(c, 4, 4) for c in y]), .4)
+def far():
+    """the fight has gone on without him, over the edge of the height, and goes farther"""
+    n = int(FAR * SR); y = np.zeros((2, n)); t = np.arange(n) / SR
+    def lay(x, at, side, v): i = int(at * SR); m = min(len(x), n - i); y[:, i:i + m] += two(x[:m] * v, side)
+    lay(laid('muskmany', ((3, 23), (4, 24), (6, 20)), 3, lambda x: x), 0, .35, .16); c = [(3.33, 5.2), (13.6, 2.0), (20.1, 3.0), (24.0, 4.4), (15.8, 3.2), (3.33, 5.2), (20.1, 3.0)]
+    for i, at in enumerate((1.6, 8.7, 13.1, 20.4, 27.8, 33.5, 40.2)): lay(edge(cut('distcan', c[i][0], c[i][0] + c[i][1]), .01, 1.4), at, (.5, -.4, .7, .1, -.6, .4, .2)[i], 1.15)
+    y = np.stack([band(q, 70, 1500) for q in y]); return bend(np.stack([edge(q, 3.5, 6) for q in y / rms(y.mean(0), 48000) * .060 * (1 - .45 * t / FAR)]), .4)
 def stem():
     """the stem beside his left cheek: a stroke of straw at each of its swings (look.ts, stem: every 0.43 s, each weaker), each stroke another one"""
     s = band(quieten(cut('straw', 0, 24.4), cut('straw', 9.75, 10.55), 26), 700, 11000); y = np.zeros((2, int(2.6 * SR)))
@@ -104,16 +128,17 @@ def main():
         a = at / SR; parts.extend([y, gap]); at += y.shape[1] + gap.shape[1]; return round(a, 4)
     # a click first: a decoder puts a few hundredths of a second before the file, and the page finds by it how many
     click = np.zeros((2, int(.1 * SR))); click[:, :24] = .8; put(click)
-    f = fight(); marks['fight'] = (put(f), round(f.shape[1] / SR, 4)); s = stem(); marks['stem'] = (put(s), round(s.shape[1] / SR, 4)); rows = []
+    f = fight(); marks['fight'] = (put(f), round(f.shape[1] / SR, 4)); s = stem(); marks['stem'] = (put(s), round(s.shape[1] / SR, 4)); a, r = air(), far(); marks['air'] = (put(a), round(a.shape[1] / SR, 4)); marks['far'] = (put(r), round(r.shape[1] / SR, 4)); rows = []
     for n, b in enumerate(BREATHS): x, i, o = breath(n, *b); rows.append((put(np.stack([x, x * .96])), round(len(x) / SR, 4), round(i, 3), round(o, 3)))
     y = np.concatenate(parts, 1); raw = y.T.astype('<f4').tobytes()
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '128k', '-map_metadata', '-1', str(OUT / 'lying.mp3')], input=raw, check=True)
     ts = ['/* austerlitz/cuts.ts — written by tools/austerlitz/heard.py: where each piece of docs/audio/foley/austerlitz/lying.mp3 begins and how long it is, in seconds. */',
           '/** the click at the head of the file, by which the page finds what the decoder has put before it */', 'export const CLICK = 0;',
           f"export const FIGHT_CUT = {{ at: {marks['fight'][0]}, long: {marks['fight'][1]} }}, STEM_CUT = {{ at: {marks['stem'][0]}, long: {marks['stem'][1]} }};",
+          f"export const AIR_CUT = {{ at: {marks['air'][0]}, long: {marks['air'][1]} }}, FAR_CUT = {{ at: {marks['far'][0]}, long: {marks['far'][1]} }};",
           '/** each a whole breath of the recording: `turn` where the breath in ends, `out` where the breath out begins */', 'export const BREATH_CUTS = ['] + [f'  {{ at: {a}, long: {l}, turn: {i}, out: {o} }},' for a, l, i, o in rows] + ['] as const;', '']
     (ROOT / 'chrono/src/austerlitz/cuts.ts').write_text('\n'.join(ts))
-    use = {'br52': 'дыхание', 'br30': 'дыхание', 'br33': 'дыхание', 'muskbat': 'бой', 'muskmany': 'бой', 'distcan': 'бой', 'men': 'бой', 'fall': 'удар о землю', 'straw': 'стебель'}
+    use = {'br52': 'дыхание', 'br30': 'дыхание', 'br33': 'дыхание', 'muskbat': 'бой', 'muskmany': 'бой', 'distcan': 'бой', 'men': 'бой', 'fall': 'удар о землю', 'straw': 'стебель, трава', 'prairie': 'ветер', 'flut': 'знамя шевелится'}
     (ROOT / 'data/research/rights/austerlitz_sounds.json').write_text(json.dumps({'checked': '2026-12-29', 'sounds': [{'file': k + '.flac', 'item': 'https://archive.org/details/' + i, 'name': n, 'by': USC, 'rights': CC0, 'what': w, 'thing': t, 'used': [use[k]]} for k, (i, n, w, t) in SOURCES.items()]}, ensure_ascii=False, indent=1) + '\n')
     lic = ['Звуки сцены «Небо Аустерлица» ChronoGlobe (docs/audio/foley/austerlitz/lying.mp3)', '', 'Все звуки записаны микрофоном и отданы без условий (CC0 1.0); права прочитаны на странице каждой записи 29 декабря 2026.', 'Нарезка, шумоочистка и громкость: chrono/tools/austerlitz/heard.py. «Замена» значит, что записан похожий предмет, а не тот самый.', '']
     for k, (i, n, w, t) in SOURCES.items(): lic += [w, f'  {USC}', f'  https://archive.org/details/{i}  «{n}»', f'  CC0 1.0  {CC0}', f'  звучит как: {use[k]}' + ('' if t else ' (замена)'), '']

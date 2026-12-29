@@ -106,7 +106,19 @@
    "what": "шуршит солома или хворост; нужен один сухой стебель о сукно",
    "thing": false,
    "used": [
-    "стебель"
+    "стебель, трава"
+   ]
+  },
+  {
+   "file": "prairie.flac",
+   "item": "https://archive.org/details/SSE_Library_WIND",
+   "name": "GENERAL/WIND_Jim Cook?s wind; bluster; prairie wind_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "ветер в степи",
+   "thing": true,
+   "used": [
+    "ветер"
    ]
   },
   {
