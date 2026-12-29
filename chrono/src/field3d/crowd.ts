@@ -35,6 +35,7 @@ import { type TreeList, Woods, WOODS_GLSL } from './shared/woods';
 import { type Height, HEIGHTS, packHeight, STATURE_GLSL } from './shared/stature';
 import { type Lip, packLip, WHISKERS_GLSL } from './shared/whiskers';
 import { HAIR_GLSL, ROAD, WORN_GLSL, wornMain } from './shared/worn';
+import { FILES_GLSL } from './shared/filefire';
 import { HOLD_GLSL } from './shared/hold';
 import { type Banner, madeWay, packColours, partyOf, PARTY_GLSL } from './shared/colours';
 import { bearer, BEARER_VS, blankSheet, CLOTH_FS, clothSheet } from './shared/banner';
@@ -125,6 +126,8 @@ export interface UnitPose {
   alive: number;
   /** the time (s) the last volley or shot began */
   volley?: number;
+  /** L-111: from `volley` on the battalion fires by files, each man for himself, for so many seconds (shared/filefire.ts); none — it fires by volleys */
+  files?: number;
   /** the length of a step at this gait, when it is not the unit's usual pace (a horse at the trot, at the gallop) */
   stride?: number;
   /** L-110: a crew's rounds about the beat `volley` (shared/gunners.ts) */
@@ -732,7 +735,7 @@ vec3 armTo(vec3 d, float side, bool low) {
   float bend = PI - acos(clamp((U * U + F * F - D * D) / (2.0 * U * F), -1.0, 1.0));
   return vec3(atan(-to.y, -to.x) - acos(clamp((U * U + D * D - F * F) / (2.0 * U * D), -1.0, 1.0)), bend, atan(q, d.x) - atan(-h, x0));
 }
-${HOLD_GLSL}
+${HOLD_GLSL}${FILES_GLSL}
 /* where the butt is, how the musket leans forward, aside, and is turned about its barrel, how the chest turns; how far up the hands hold it */
 void holdOf(float m, float seed, out vec3 mt, out vec4 q, out vec2 g) {
   q = vec4(0.0); g = vec2(0.0);
@@ -746,7 +749,10 @@ void holdOf(float m, float seed, out vec3 mt, out vec4 q, out vec2 g) {
   else if (m < 8.5) { mt = vec3(0.3, 0.5, 0.06); q.xy = vec2(0.08, -0.06); g.y = m < 7.5 ? 0.42 : 0.0; }
   else if (m < 9.5) { mt = vec3(0.03 + 0.08 * b, 0.02, -0.3 + 0.04 * a); q.xy = vec2(-0.02, 0.05 * a); g = vec2(1.17, 1.24) + 0.04 * a; }
   else if (m < 10.5) { mt = vec3(-0.165, 0.74, -0.13); q.xy = vec2(0.1 + 0.05 * a, -0.05 + 0.04 * b); }
-  else { mt = vec3(0.19, 0.93, 0.14); q = vec4(-1.12 + 0.12 * a, 0.12, PI, 0.45); g = vec2(0.72, 0.0); }
+  else if (m < 11.5) { mt = vec3(0.19, 0.93, 0.14); q = vec4(-1.12 + 0.12 * a, 0.12, PI, 0.45); g = vec2(0.72, 0.0); }
+  /* L-111: from the second rank to the third and back, right hand to left, one musket beside the other half-way between the two men */
+  else if (m < 12.5) { mt = vec3(0.24, 0.47, 0.31); q.xy = vec2(-0.05, 0.03); g.y = 0.6; }
+  else { mt = vec3(0.3, 0.45, -0.33); q.xy = vec2(0.05, 0.02); g = vec2(0.9, 0.62); }
 }
 /* what the arms do in a hold m, the musket being where it is: the swing, the bend, the turn aside of each */
 void armsOf(float m, vec2 g, vec3 mt, float ma, float mr, float ram, float swing, float work, vec3 toL, vec3 toR, out vec3 aL, out vec3 aR, out bool lowL, out bool lowR) {
@@ -762,7 +768,7 @@ void armsOf(float m, vec2 g, vec3 mt, float ma, float mr, float ram, float swing
     lowR = false; aR = armTo(rz(rx(vec3(0.0, 1.47 + r, 0.0), ma), mr) + mt + vec3(0.026, 0.0, 0.0) - toR, 1.0, false);
   }
   /* the cartridge from the pouch behind the right hip, to the teeth, to the pan */
-  if (m > 10.5) {
+  if (m > 10.5 && m < 11.5) {
     vec3 h = mix(vec3(0.27, 0.98, 0.1), vec3(0.03, 1.55, -0.13), smoothstep(3.9, 4.5, ram));
     h = mix(h, rz(rx(vec3(0.0, 0.4, 0.0), ma), mr) + mt + vec3(0.03, 0.05, 0.0), smoothstep(5.0, 5.6, ram));
     lowR = false; aR = armTo(h - toR, 1.0, false);
@@ -851,8 +857,13 @@ ${BEARER_VS.start}
   if (gait > 5.5 && gait < 6.5) hd = restAt(uTime, seed, false);
   else if (u4.w > 0.5 && unitWalks && !run) hd = restAt(uTime, seed, true);
   else if (gait > 3.5 && gait < 4.5) {
-    float tau = uTime - u3.w - hash11(seed * 3.1) * 0.35 - rank * 0.08;
-    hd = volleyAt(tau, seed); calm = 1.0 - smoothstep(-16.0, -12.5, tau) + smoothstep(51.0, 54.0, tau);
+    float tau = uTime - u3.w - hash11(seed * 3.1) * 0.35 - rank * 0.08, over = 0.0;
+    if (u4.y > 0.5 && nth > -0.5) {
+      /* L-111: the fire of two ranks, each file by itself (shared/filefire.ts): his file from the right of its platoon, his rank, a number of the file's own */
+      vec4 u1 = U(1, row); float file = floor(nth / max(u1.y, 1.0)), right = mod(u6.z, 2.0) > 0.5 ? file : u1.x - 1.0 - file, since = uTime - u3.w;
+      vec4 q = fileAt(since, u4.y, mod(right, max(4.0, floor(u4.x * 0.5))), nth - file * u1.y, seed, hash11(file * 0.317 + float(row) * 0.0719 + 0.13));
+      hd = q.xyz; tau = q.w; over = u4.y; calm = 1.0 - smoothstep(-16.0, -12.5, since) + smoothstep(over + 37.0, over + 40.0, since);
+    } else { hd = volleyAt(tau, seed); calm = 1.0 - smoothstep(-16.0, -12.5, tau) + smoothstep(51.0, 54.0, tau); }
     flash = smoothstep(1.2, 1.24, tau) * (1.0 - smoothstep(1.24, 1.36, tau)); ram = paceOf(tau, seed);
   } else if (gait > 6.5 && gait < 7.5) {
     /* a skirmisher's round: aim and fire, load, stand ready, move on */
@@ -2197,7 +2208,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       d[o + 4] = s.files; d[o + 5] = s.ranks; d[o + 6] = s.fileSpacing; d[o + 7] = s.rankSpacing;
       d[o + 8] = GAIT[p.gait]; d[o + 9] = p.odometer; d[o + 10] = p.stride ?? s.stride; d[o + 11] = s.palette;
       d[o + 12] = FORM[p.formTo ?? p.form]; d[o + 13] = p.formTo ? p.blend ?? 0 : 0; d[o + 14] = alive; d[o + 15] = p.volley ?? -1e6;
-      d[o + 16] = this.gunsOf[r]! < 0 ? s.columnFiles : this.gunsOf[r]! + packRounds(p.rounds); d[o + 17] = s.crewPerGun ?? 8; d[o + 18] = s.men; d[o + 19] = (p.free ? 1 : 0) + 0.4 * Math.min(1, Math.max(0, p.fought ?? 0));
+      d[o + 16] = this.gunsOf[r]! < 0 ? s.columnFiles : this.gunsOf[r]! + packRounds(p.rounds); d[o + 17] = s.crewPerGun ?? p.files ?? 0; d[o + 18] = s.men; d[o + 19] = (p.free ? 1 : 0) + 0.4 * Math.min(1, Math.max(0, p.fought ?? 0));
       d[o + 20] = p.yawTo ?? p.yaw; d[o + 21] = p.toX ?? 0; d[o + 22] = p.toZ ?? 0; d[o + 23] = p.span ?? 6;
       d[o + 24] = p.cycle ?? 0; d[o + 25] = extrasOf(s); d[o + 26] = (p.flip ? 1 : 0) + (rigid(s) ? 2 : 0) + (s.kind === 'horse' ? 4 : 0) + (s.lance ? 8 : 0); d[o + 27] = p.flipTo ? 1 : 0;
       const goes = p.way !== undefined && (p.on || p.onTo) ? this.ways.lines[p.way] : undefined;

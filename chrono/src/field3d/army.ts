@@ -28,6 +28,7 @@ import { type Lines, aside, BATTALION_INTERVAL, behind, depthOf, divided, divisi
 import { coloursOf, coloursTold, madeWay, partyOf, POST } from './shared/colours';
 import { SHOT_LIFE, type Shot } from './fire';
 import { type Cut, cutOf, type Headgear, PLAIN } from './geometry';
+import { FILES } from './shared/filefire';
 import { ALL_LOADED, VOLLEY_AT } from './shared/hold';
 import { lapped, strapOf } from './shared/nap';
 import { asideOfBrooks, onDryGround, wetAt } from './shared/dryground';
@@ -88,7 +89,7 @@ interface Leg {
 }
 interface Plan { recs: Rec[]; facing: number[]; legs: Leg[] }
 /** `home` — where a battalion of the line has its place while it is away from it, in an attack */
-interface PartPose { pose: UnitPose; engaged: boolean; home?: { x: number; z: number; yaw: number } }
+interface PartPose { pose: UnitPose; engaged: boolean; home?: { x: number; z: number; yaw: number; /** from when to when it stands there, s (told while it is engaged) */ stays?: { from: number; to: number } } }
 /* how a part is drawn up: its formation, its front, and whether its files are counted from the left (a battery that turns about
    does not carry its right-hand gun over to the left) */
 interface Stand { form: Formation; yaw: number; flip: boolean }
@@ -110,6 +111,9 @@ interface Track { start: { x: number; z: number; at: Stand; lay: number }[]; lay
 
 const SCHEME_BATTALIONS: Record<BattleUnit['level'], number> = { army: 24, corps: 16, division: 8, detachment: 4, brigade: 4, regiment: 2, battery: 0 };
 const SCHEME_SQUADRONS: Record<BattleUnit['level'], number> = { army: 32, corps: 24, division: 16, detachment: 8, brigade: 8, regiment: 4, battery: 0 };
+/* L-111, ours: three battalions of four fire by files and the fourth by volleys; a puff of smoke of every platoon each PUFF s; less than FILES_LEAST s of it is not begun, and it is
+   over FILES_AFTER s before the battalion leaves its place */
+const PUFF = 4, FILES_LEAST = 45, FILES_AFTER = 28, byFiles = (p: Part): boolean => hash11(p.seed * 63.7) < 0.75;
 /* ours: a battalion's volley every 24 s with the enemy within 600 m; a battery's shot every 40 s within 1000 m (the Musée de
    l'Armée's «portée utile … 1 000 m environ»); skirmishers out with the enemy within 1200 m, 150 m ahead, a sixth of a
    first-line battalion, a shot every 35–50 s; a horse turns to a new direction in 20 s */
@@ -186,7 +190,8 @@ export const ARMY_NOTES: readonly string[] = [
   'Знамёна — реконструкция по уставу и статье. Знаменосец стоит в первой шеренге, пятка древка у правого бедра, стража по сторонам; при наступлении они идут в шести шагах впереди, во время огня отходят на уровень третьей шеренги и не стреляют (французский устав 1 августа 1791 г., с. 10, 150, 157–158, 245). В русском батальоне два знамени, у егерей их не было («Военная энциклопедия», СПб., 1911–1915, статья «Знамя»). У какого полка какие цвета, мы не знаем; ветра в день Бородина прочитанные источники не называют, поэтому шёлк висит и раскрывается на ходу.',
   'Рукопашная — реконструкция: батальон первой линии бросается в штыки на линию, стоящую против него, около минуты дерётся и отходит к своему месту. Который, когда и сколько раз — наше допущение.',
   'Ружьё в руках — реконструкция: в ожидании его держат по-разному — у ноги, двумя руками на стволе, на сгибе руки, на плече — и перекладывают каждый в свою минуту; к залпам берут на плечо. Приёмы заряжания идут от устройства ружья: патрон скусить, порох на полку, порох и пулю в ствол, прибить шомполом. Сколько длится каждый — наше допущение.',
-  'Бой — реконструкция: пока противник ближе 600 м, батальон первой линии по нескольку минут стреляет, залп каждые 24 с, а между этим стоит, смыкает ряды и ждёт — вероятно, большую часть сражения люди именно ждали; орудие — выстрел каждые 40 с ближе 1000 м (дальность — по карточке Музея армии, с. 2); перед стоящей в бою пехотной частью — стрелки рассыпным строем, шестая часть батальонов первой линии, в 150 м впереди, каждый стреляет и заряжает в своём ритме и перебегает с места на место.',
+  'Стрельба пехоты — реконструкция по французскому уставу 1 августа 1791 г., с. 57–59 и 89–90: огонь двух шеренг. Стреляют первая и вторая, обе стоя; третья заряжает и передаёт ружьё второй. Начинает правый ряд взвода, за ним следующий, а после первого выстрела каждый «заряжает и стреляет, не равняясь на других» (перевод редакции); конец — по барабану. Три батальона из четырёх стреляют так, четвёртый — залпами; кто именно, сколько секунд занимает приём и что русские стреляли так же — наше допущение.',
+  'Бой — реконструкция: пока противник ближе 600 м, батальон первой линии по нескольку минут стреляет, а если залпами, то каждые 24 с, а между этим стоит, смыкает ряды и ждёт — вероятно, большую часть сражения люди именно ждали; орудие — выстрел каждые 40 с ближе 1000 м (дальность — по карточке Музея армии, с. 2); перед стоящей в бою пехотной частью — стрелки рассыпным строем, шестая часть батальонов первой линии, в 150 м впереди, каждый стреляет и заряжает в своём ритме и перебегает с места на место.',
   'Павшие — реконструкция под документом: лежат там, где упали, и остаются до конца дня; строй смыкается. Сколько — не больше нижней из документированных цифр потерь стороны за сражение, в доле нарисованных людей (цифры меньше 15 % численности — только убитые, только пленные, один день — не берутся). Когда и кто — наше допущение: потери идут, пока противник ближе 1,5 км, втрое чаще ближе 600 м, вшестеро — ближе 150 м; первая линия, стрелки и прислуга орудий теряют больше второй линии; часть не теряет больше 60 %. Место каждого — тоже наше: каждый лежит на своём месте, и там, где потом встанут пехота, орудие или упряжка, не лежит никто; кому не нашлось места рядом с рядами, тот раненым выходит из строя сам и падает в нескольких шагах.',
   'Ночь. Подтверждено расчётом: звёзды стоят на небе по дате, часу и месту, луна — там, где она была, и освещена настолько, насколько была. Реконструкция: костры биваков — примерно один на сто человек, рядами позади тех мест, куда части ставит план; часть, которую план впервые застаёт в атаке, ночует дальше от противника. Где горел каждый костёр, источники пакета не говорят.',
   'Султаны гренадер. У рядовых гренадерских полков на кивере чёрный волосяной султан, новый — с 4 февраля 1811 года: девять с половиной вершков в высоту (А. В. Висковатов. Историческое описание одежды и вооружения российских войск, ч. 10. СПб., 1900, с. 214, 216). Что в день сражения их не сняли — реконструкция: свидетельства об этом мы не нашли.',
@@ -1357,7 +1362,7 @@ export class Army {
         }
       }
       if (onFoot && part.kind !== 'crew' || part.kind === 'horse') this.living(a, part, pose, p, i, sec, this.enemyNear(a, sec), at);
-      if (part.kind === 'foot' && pose.form === 'line' && !pose.formTo && !pose.scatter && !under && !now) { this.leave(a, part, pose, p, i, sec); home = { x: pose.x, z: pose.z, yaw: pose.yaw }; if (!this.waved(part, pose, sec)) this.struck(part, pose, sec); }
+      if (part.kind === 'foot' && pose.form === 'line' && !pose.formTo && !pose.scatter && !under && !now) { this.leave(a, part, pose, p, i, sec); home = { x: pose.x, z: pose.z, yaw: pose.yaw, ...(engaged && byFiles(part) ? { stays: this.stood(a, part, k, k0 + 1, sec) } : {}) }; if (!this.waved(part, pose, sec)) this.struck(part, pose, sec); }
       if (part.kind === 'horse' && pose.form === 'line' && !pose.formTo && !under && !now) this.ridden(part, pose, sec);
       /* L-81: called in before the battalion forms for the road, and not in yet when it does: the company goes straight to where the column will stand */
       if (part.kind === 'skirm' && now?.over && skirm.back && skirm.k > 0 && sec < now.over.form && this.skirmishOut(a, now.over.form).k > 0) pose = this.onBridge(part, now, at, now.over.form + 1e-3, base);
@@ -1680,6 +1685,10 @@ export class Army {
           if (volley !== undefined) { const q = this.lies(a, p, pose, sec); pose.aim = { turn: q.turn, meet: q.meet }; }
           if (p.kind === 'crew') { pose.volley = this.beat(p, sec); pose.rounds = rounds; if (rounds) pose.gait = 'crew'; }
           else if (volley !== undefined) { pose.gait = 'fire'; pose.volley = -1e6; for (let n = 0; n < 3; n++) if (stood && this.shoots(a, k, volley - n * SHOT, stood)) { pose.volley = volley - n * SHOT; break; } }   // its last shot
+        } else if (foot && engaged && home?.stays && !this.away(p, sec)) {
+          /* L-111: most battalions fire by files; the volley they shoulder arms for before an attack is as it was */
+          const q = this.fileFire(a, p, home.stays, sec);
+          if (q) { pose.volley = q.at; pose.files = q.span; } else { volley = this.next(p, sec); if (volley !== undefined) pose.volley = volley; }
         } else if (volley !== undefined) pose.volley = volley;
         pose.fought = this.fought(a, p, sec);
         if (p.spec.colours) {
@@ -1691,7 +1700,7 @@ export class Army {
         const x = pose.x, z = pose.z;
         if (Math.hypot(x - eye.x, z - eye.z) > reach) return;
         if (p.kind === 'skirm' && pose.gait === 'skirmish' && Math.hypot(x - eye.x, z - eye.z) < 900) { this.skirmSmoke(p, pose, sec, out); return; }
-        if (foot) { if (engaged && home) this.volleys(p, home, sec, out); return; }
+        if (foot) { if (engaged && home) this.volleys(p, home, pose.files ? { at: pose.volley!, span: pose.files } : undefined, sec, out); return; }
         if (volley === undefined || pose.gait !== 'fire' || p.kind !== 'gun') return;
         this.guns(p, x, z, pose.yaw, pose.flip ? -1 : 1, volley, sec, Math.max(120, enemy - Math.abs(p.oz)), out, (t) => (stood && this.shoots(a, battery, t, stood) ? this.lies(a, p, pose, t) : { turn: 0, meet: 0, range: null, masked: true }));
       });
@@ -1730,19 +1739,55 @@ export class Army {
     const now = this.beat(p, sec), before = 1 - VOLLEY_AT.ready;
     for (let t = now; t > sec - VOLLEY_AT.over - VOLLEY_AT.late - 2; t -= VOLLEY) if (this.shot(p, t)) return t;
     if (now + VOLLEY - sec < before && this.shot(p, now + VOLLEY)) return now + VOLLEY;
-    return this.waves.get(p)?.find((q) => q.at > sec && q.at - sec < before)?.at ?? this.strikes.get(p)?.find((q) => q.at > sec && q.at - sec < before)?.at;
+    return this.next(p, sec);
+  }
+  /* the start of the attack it is about to make */
+  private next(p: Part, sec: number): number | undefined { const soon = (q: { at: number }): boolean => q.at > sec && q.at - sec < 1 - VOLLEY_AT.ready; return this.waves.get(p)?.find(soon)?.at ?? this.strikes.get(p)?.find(soon)?.at; }
+  /* L-111: the fire by files a battalion is at, about to begin or just done with (shared/filefire.ts): from when, and for how long till the drum. It lasts as long as the
+     volleys of a bout would, while the battalion stands on its place under the enemy's eyes; none has less than FILES_LEAST s of it */
+  private readonly bouts = new Map<Part, { from: number; to: number }>();
+  private fileFire(a: ArmyUnit, p: Part, stays: { from: number; to: number }, sec: number): { at: number; span: number } | undefined {
+    let run = this.bouts.get(p);
+    if (!run || sec < run.from + 1 - VOLLEY || sec > run.to + VOLLEY) {
+      const now = this.beat(p, sec); let from = [now, now - VOLLEY, now + VOLLEY, now - 2 * VOLLEY].find((t) => this.shot(p, t));
+      if (from === undefined) return undefined;
+      let to = from;
+      while (this.shot(p, from - VOLLEY)) from -= VOLLEY;
+      while (this.shot(p, to + VOLLEY)) to += VOLLEY;
+      this.bouts.set(p, (run = { from, to }));
+    }
+    const g = this.index.get(a) ?? -1, grid = this.engagedGrid[g]!, near = this.nearGrid[g]!, hot = (m: number): boolean => grid[m] === 1 && near[m]! < VOLLEY_RANGE && (near[m + 1] ?? 9999) < VOLLEY_RANGE;
+    let first = Math.floor(sec / 60) - this.gridFrom, last = first;
+    if (!hot(first)) return undefined;
+    const lead = 2 - VOLLEY_AT.ready, minute = (m: number): number => (m + this.gridFrom) * 60;
+    while (minute(first) + lead > run.from && hot(first - 1)) first--;
+    while (minute(last + 1) - FILES_AFTER < run.to && hot(last + 1)) last++;
+    const at = Math.max(run.from, stays.from + lead, minute(first) + lead + p.seed * 20), span = Math.min(run.to - 5, stays.to - FILES_AFTER, minute(last + 1) - FILES_AFTER) - at;
+    return span >= FILES_LEAST && sec > at - lead && sec < at + span + FILES.rest + 13 ? { at, span } : undefined;
   }
   /* the battalion's volleys whose smoke still hangs: one cloud along its front for each, where it stood then */
-  private volleys(p: Part, home: { x: number; z: number; yaw: number }, sec: number, out: Emission[]): void {
+  private volleys(p: Part, home: NonNullable<PartPose['home']>, files: { at: number; span: number } | undefined, sec: number, out: Emission[]): void {
     const life = 48, cloud = (t: number, x: number, z: number, yaw: number): void => {
       const fx = Math.sin(yaw), fz = -Math.cos(yaw);
       out.push({ t, x: x + fx * 1.5, y: this.g.heightAt(x, z) + 1.5, z: z + fz * 1.5, yaw, width: p.front, count: 14, size: 4.5, life, push: 2.5 });
     };
-    for (let t = this.beat(p, sec); t > sec - life; t -= VOLLEY) if (this.shot(p, t)) cloud(t, home.x, home.z, home.yaw);
+    if (home.stays) this.fileSmoke(p, home, files, sec, out);
+    else for (let t = this.beat(p, sec); t > sec - life; t -= VOLLEY) if (this.shot(p, t)) cloud(t, home.x, home.z, home.yaw);
     for (const q of this.waves.get(p) ?? []) {
       if (sec < q.at || sec > q.to + life) continue;
       let from = q.at;
       for (const e of q.steps) { if (e.do === 'fire') for (let t = from + 4; t < from + e.t && t <= sec; t += VOLLEY) if (t > sec - life) cloud(t, home.x + Math.sin(home.yaw) * e.from, home.z - Math.cos(home.yaw) * e.from, home.yaw); from += e.t; }
+    }
+  }
+
+  /* L-111: the smoke of the fire by files: at first a puff of every platoon where its fire has run to, from the right to the left; then here and there along the front */
+  private fileSmoke(p: Part, home: { x: number; z: number; yaw: number }, q: { at: number; span: number } | undefined, sec: number, out: Emission[]): void {
+    if (!q) return;
+    const life = 44, s = p.spec, platoon = Math.max(4, Math.floor(s.columnFiles / 2)), many = Math.max(1, Math.round(s.files / platoon)), wide = p.front / many, fx = Math.sin(home.yaw), fz = -Math.cos(home.yaw), y = this.g.heightAt(home.x, home.z) + 1.5;
+    const run = platoon * FILES.step;
+    for (let n = Math.max(0, Math.ceil((sec - life - q.at) / PUFF)); q.at + n * PUFF <= sec && n * PUFF < q.span + 3; n++) {
+      const t = n * PUFF, h = hash11(p.seed * 61.3 + n * 0.731), aside = t < run ? (0.5 - (t + 0.5 * PUFF) / run) * wide : (h - 0.5) * wide;
+      out.push({ t: q.at + t + 1.2 + h, x: home.x + fx * 1.5 - fz * aside, y, z: home.z + fz * 1.5 + fx * aside, yaw: home.yaw, width: p.front - wide, count: many, size: 2.9, life, push: 2.2 });
     }
   }
 
