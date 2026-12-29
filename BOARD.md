@@ -1901,9 +1901,15 @@
 
 ### L-119 P1 Смоленск 1:1: ночью на 6 (18) августа город не очищен
 - status: open
-- evidence: 7-я, 24-я, 27-я, 3-я и 4-я дивизии не имеют записей после 17 августа и утром 18-го всё ещё стоят в городе. Богданович, 1859, т. 1, с. 268: приказ очистить город. Chambray, Histoire de l’expédition de Russie, 2-е изд., т. 1, Париж 1825, с. 317–318 (bsb10405137, сканы 337–338): «Cette opération s'effectua avec ordre, rapidité et dans le plus grand silence. L'arrière-garde mit le feu aux boutiques, on reploya les ponts de bateaux, et l'on brûla celui sur pilotis»; с. 307 и 319 — два наплавных моста, наведённых в ночь на 17-е (прежде источника на них не было)
+- evidence: 7-я, 24-я, 27-я, 3-я и 4-я дивизии не имеют записей после 17 августа и утром 18-го всё ещё стоят в городе. Так же и части Раевского: 4 (16) августа в ночь их сменил Дохтуров (Chambray, с. 307), а они стоят на поле и 17-го, и 18-го. Богданович, 1859, т. 1, с. 268: приказ очистить город. Chambray, Histoire de l’expédition de Russie, 2-е изд., т. 1, Париж 1825, с. 317–318 (bsb10405137, сканы 337–338): «Cette opération s'effectua avec ordre, rapidité et dans le plus grand silence. L'arrière-garde mit le feu aux boutiques, on reploya les ponts de bateaux, et l'on brûla celui sur pilotis»; с. 307 и 319 — два наплавных моста, наведённых в ночь на 17-е (прежде источника на них не было)
 - files: `data/research/v52/smolensk_1812.json`, `chrono/src/data/eras/1812/battles.generated.json`, `docs/img/relief/field/smolensk-plan1812.json`, `tools/plan_smolensk.py`, `chrono/src/field3d/{army,crossing}.ts`, новый тест, `audit/2026-12-*/l119-*`
 - accept: к рассвету 18 августа в городе нет ни русских батальонов, ни людей на стене; уходят за Днепр по мостам, колонна за колонной; после них наплавные мосты разведены, свайный горит; источник назван в «Источник +»
+
+### L-120 P2 Поля 1812: пехота стреляет, когда перед ней стоит своя батарея
+- status: open
+- evidence: Смоленск, 17 августа, 15:30: батарея корпуса Понятовского в сотне метров перед фронтом своего батальона, и тот ведёт огонь через неё (`l117-rampart.md`, «Не сделано»). `army.ts`, `posesOf()`: батальон первой линии стреляет, если неприятель ближе 600 м, и своих орудий перед собой не видит
+- files: `chrono/src/field3d/army.ts`, новый тест, `audit/2026-12-*/l120-*`
+- accept: батальон, у которого больше половины фронта закрыто своей батареей или своим батальоном, ждёт приказа; на Бородине, у Смоленска и Аустерлица огонь по неприятелю не пропадает
 
 ### L-102 P2 Поля 1812: у пехотинца вблизи нет усов
 - status: done · код `c76df473`, `276c0bd9`, `38170de4`, docs `9d3f4fa1`; STATE v362
