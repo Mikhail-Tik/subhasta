@@ -17,7 +17,8 @@ import { BrookWindow, type Near } from './brook';
 import { STRIP_GLSL, type Cover } from './cover';
 import type { Ground } from './ground';
 import { NOISE, OPEN_TONE_GLSL } from './materials';
-import { bushOf, bushTall, type Bush, clumpsAt, LEAN_GLSL, LOW, type Place, standOf, underOf } from './shared/stand';
+import { bushOf, bushTall, type Bush, clumpsAt, type Dead, deadOf, LEAN_GLSL, LOW, type Place, standOf, underOf } from './shared/stand';
+import { type Block, block } from './shared/elbowroom';
 
 export const GROUND_GLSL = /* glsl */ `
 uniform sampler2D uHeight; uniform vec4 uHRect; uniform float uCurve;
@@ -237,6 +238,9 @@ void main() {
 /** A deterministic hash of two integers to 0..1 */
 const hash = (a: number, b: number): number => { const s = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return s - Math.floor(s); };
 
+/** how many trees a cell of the ground has, by the share of wood on it: about one in six metres and a half each way */
+const treesOn = (w: number, cell: number): number => (w > 0.3 ? Math.round(Math.min(1, (w - 0.3) / 0.5) * (cell / 42)) : 0);
+
 export class Trees {
   readonly mesh: THREE.Mesh;
   private readonly geometry = new THREE.InstancedBufferGeometry();
@@ -272,6 +276,26 @@ export class Trees {
       vertexShader: TREE_VS, fragmentShader: TREE_FS, uniforms: this.uniforms, side: THREE.DoubleSide, alphaToCoverage: true,
     }));
     this.mesh.frustumCulled = false;
+  }
+
+  /** L-107: ground where troops stand or pass at some hour (crowd.ts underTrees): no fallen trunk lies there */
+  trodden: ((b: Block) => boolean) | null = null;
+  /** what has fallen in the woods within `R` metres of a place: cell by cell, so it lies there at every coming */
+  fallenRound(x: number, z: number, R: number): Dead[] {
+    const g = this.g, c = this.cover, out: Dead[] = [], cell = g.dx * g.dz;
+    for (let j = Math.max(1, Math.floor((z - R - g.z0) / g.dz)); j <= Math.min(g.rows - 2, Math.ceil((z + R - g.z0) / g.dz)); j++)
+      for (let i = Math.max(1, Math.floor((x - R - g.x0) / g.dx)); i <= Math.min(g.cols - 2, Math.ceil((x + R - g.x0) / g.dx)); i++) {
+        const k = j * g.cols + i, n = treesOn(c.wood[k]!, cell); if (!n) continue;
+        const cx = g.x0 + i * g.dx, cz = g.z0 + j * g.dz;
+        standOf(k, n, cx, cz, g.dx, g.dz, this.places);
+        for (const d of deadOf(k, n, this.places, cx, cz, g.dx, g.dz)) {
+          const s = Math.sin(d.yaw), e = -Math.cos(d.yaw), clear = (u: number): boolean => { const X = d.x + s * u, Z = d.z + e * u; return !(g.waterAt(X, Z) > 0.4) && !(g.brooks && g.brooks.near(X, Z) < 1.5) && !(g.lanes && g.lanes.near(X, Z) < 1.5); };
+          if (Math.hypot(d.x - x, d.z - z) > R || !clear(0) || !clear(d.long * 0.5) || !clear(d.long)) continue;
+          if (this.trodden?.(block(d.x + (s * d.long) / 2, d.z + (e * d.long) / 2, d.yaw, 0.9, d.long / 2 + 0.9))) continue;
+          out.push(d);
+        }
+      }
+    return out;
   }
 
   /** Sets how far from the eye trees stand as trees (the land raises the canopy beyond); lists them again. */
@@ -316,7 +340,7 @@ export class Trees {
       }
       const w = c.wood[k]!, sh = c.shrub[k]! * (1 - w), y = c.yard[k]!, m = c.meadow[k]! * (1 - w);
       /* trees in a wood about 6.5 m apart; bushes on the slopes; a few trees by the yards and the brooks */
-      const nWood = w > 0.3 ? Math.round(Math.min(1, (w - 0.3) / 0.5) * (cell / 42)) : 0;
+      const nWood = treesOn(w, cell);
       const nBush = Math.round(sh * sh * (3 + 4 * (0.5 + 0.5 * Math.sin(cx * 0.017 + cz * 0.009))));
       /* young birch and aspen in the shrub (the 1812 survey's «other wood»): a couple a cell */
       const thicket = 0.5 + 0.5 * Math.sin(cx * 0.011 + Math.sin(cz * 0.007) * 2.1) * Math.sin(cz * 0.013 + Math.sin(cx * 0.005) * 1.7);

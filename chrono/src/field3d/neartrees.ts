@@ -9,6 +9,7 @@
 import * as THREE from 'three';
 import type { Tree } from '../types/sandbox';
 import type { Season } from '../core/season';
+import { Deadwood } from './deadwood';
 import { DAPPLE_GLSL } from './materials';
 import { STAND_GLSL } from './shared/stand';
 import { GRAIN_GLSL, GROUND_GLSL, LIGHT_GLSL, NEAR_GLSL, type Trees } from './trees';
@@ -198,6 +199,7 @@ export class NearTrees {
   readonly mesh: THREE.Mesh;
   private readonly kinds: (THREE.Mesh<THREE.InstancedBufferGeometry> | null)[] = SHAPES.map(() => null);
   private readonly material: THREE.ShaderMaterial;
+  readonly fallen: Deadwood;
   private readonly at = new THREE.Vector3(1e9, 1e9, -1);
   private sheet: { drop(): void } | null = null;
   private season: Season | null = null;
@@ -212,6 +214,8 @@ export class NearTrees {
       vertexShader: NEAR_VS, fragmentShader: NEAR_FS, side: THREE.DoubleSide });
     this.mesh = new THREE.Mesh(new THREE.BufferGeometry(), this.material);
     this.mesh.name = 'Деревья вокруг зрителя'; this.mesh.frustumCulled = false;
+    /* L-107: what has fallen lies among them */
+    this.fallen = new Deadwood(trees, shared); this.mesh.add(this.fallen.mesh);
   }
 
   /** D-72: the build under way, so that whoever asks while it runs waits for the same one */
@@ -265,6 +269,7 @@ export class NearTrees {
     (this.trees.uniforms.uNear!.value as THREE.Vector2).set(on ? this.radius * 0.66 : 0, on ? this.radius : 0);
     this.mesh.visible = on;
     if (!on) return;
+    this.fallen.update(eye, this.radius + 16);
     const x = Math.round(eye.x / 12) * 12, z = Math.round(eye.z / 12) * 12;
     if (x === this.at.x && z === this.at.y && this.at.z === this.trees.listed) return;
     this.at.set(x, z, this.trees.listed);
@@ -295,6 +300,6 @@ export class NearTrees {
   dispose(): void {
     this.dead = true;
     for (const m of this.kinds) m?.geometry.dispose();
-    this.mesh.geometry.dispose(); this.material.dispose(); this.sheet?.drop(); this.sheet = null;
+    this.mesh.geometry.dispose(); this.material.dispose(); this.fallen.dispose(); this.sheet?.drop(); this.sheet = null;
   }
 }

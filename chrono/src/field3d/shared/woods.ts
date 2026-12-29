@@ -6,10 +6,11 @@
    it. The figures' shader and the page (crowd.ts manAt()) read the same sheet and reckon by the same rule, a function of a man's place, of the
    way he faces and of the eye: farther than FAR from the eye, where a trunk is a line a few dots wide, nobody goes round anything. */
 import * as THREE from 'three';
+import type { Block } from './elbowroom';
 import { GIRTH, ownOf } from './stand';
 
 /** the list of trees as field3d/trees.ts gives it: x, z, height, kind + its own number, four numbers a tree */
-export interface TreeList { readonly list: Float32Array; readonly count: number; readonly listed: number; update(eye: THREE.Vector3): void }
+export interface TreeList { readonly list: Float32Array; readonly count: number; readonly listed: number; update(eye: THREE.Vector3): void; trodden?: ((b: Block) => boolean) | null }
 
 /** a square's side, m; squares along the sheet's side; trunks a square holds; the eye's own square, m */
 export const CELL = 4, SIDE = 72, DEEP = 8, HOP = 48;

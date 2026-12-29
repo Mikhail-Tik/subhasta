@@ -30,6 +30,7 @@ import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
 import { napGlsl, napMain } from './shared/nap';
 import { B, BEARD, BEARDED, MOUSTACHE, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, Builder, gun, horseAndRider, horseBody, infantryman, officer, teamHorse } from './geometry';
 import { Around, AROUND_GLSL, type Rest, stepOf } from './shared/around';
+import type { Block } from './shared/elbowroom';
 import { type TreeList, Woods, WOODS_GLSL } from './shared/woods';
 import { type Height, HEIGHTS, packHeight, STATURE_GLSL } from './shared/stature';
 import { type Lip, packLip, WHISKERS_GLSL } from './shared/whiskers';
@@ -2087,10 +2088,12 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
 
   /* L-100: the trunks near the eye */
   private woods: Woods | null = null;
+  /** L-107: the ground where a body of troops stands or passes at some hour (army.ts says it) */
+  trodden: ((b: Block) => boolean) | null = null;
   /** L-100: trees stand on the field (field3d/trees.ts): near the eye the men go round their trunks. */
   underTrees(trees: TreeList): void {
     this.woods?.dispose();
-    const w = this.woods = new Woods(trees);
+    const w = this.woods = new Woods(trees); trees.trodden = this.trodden;
     this.uniforms.uWoods!.value = w.texture; this.uniforms.uWoodsAt!.value = w.at; this.uniforms.uWoodsEye!.value = w.eye;
     this.fallenKey = '';
   }

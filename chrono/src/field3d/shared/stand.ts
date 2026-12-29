@@ -160,3 +160,27 @@ export function bushOf(k: number, t: number, x: number, z: number): Bush {
 }
 /** a bush's height by its place: the oldest in the middle; `lot` its own, 0–1 */
 export const bushTall = (b: Bush, lot: number): number => (2.4 + 2.8 * lot) * (1.06 - 0.56 * b.out * b.out);
+
+/** L-107: what has fallen in a wood: a tree the wind threw with its roots, one that broke, a stump alone. How long the trunk that lies is and how
+ *  thick at its butt, m; `yaw` — where its top points, from north, clockwise; `kind` — its bark, as in the list; `old` 0–1: from this year's to mossy */
+export interface Dead { x: number; z: number; yaw: number; long: number; r: number; kind: number; what: 0 | 1 | 2; old: number; lot: number }
+export const THROWN = 0, BROKEN = 1, STUMP = 2;
+/** The dead wood of a cell with `n` trees standing at `places`: a trunk in two cells of five, a stump or two in most. A trunk lies where it has room
+ *  between the living. Most were thrown by the same winds and point one way: from the west to the east, give or take. */
+export function deadOf(k: number, n: number, places: readonly Place[], cx: number, cz: number, dx: number, dz: number): Dead[] {
+  const out: Dead[] = [], many = n < 4 ? 0 : 1 + (lot2(k, 30000) < 0.42 ? 1 : 0) + (lot2(k, 30001) < 0.4 ? 1 : 0);
+  for (let t = 0; t < many; t++) {
+    const e = 30010 + t * 40, lies = t === 0 && lot2(k, e) < 0.42, l = lot2(k, e + 1), old = lot2(k, e + 2), what = lies ? (lot2(k, e + 3) < 0.55 ? THROWN : BROKEN) : STUMP;
+    const kind = l < 0.45 ? 0 : l < 0.6 ? 1 : 2, r = [0.17, 0.2, 0.13][kind]! * (0.75 + 0.6 * lot2(k, e + 4)), long = lies ? 5.5 + 8.5 * lot2(k, e + 5) : 0;
+    let best = -1, x = cx, z = cz, yaw = 0;
+    for (let q = 0; q < 7; q++) {
+      const a = Math.PI / 2 + (lot2(k, e + 8 + q * 3) - 0.5) * (what === THROWN ? 1.3 : 4.4), X = cx + (lot2(k, e + 9 + q * 3) - 0.5) * dx * 0.86, Z = cz + (lot2(k, e + 10 + q * 3) - 0.5) * dz * 0.86;
+      const s = Math.sin(a), c = -Math.cos(a);
+      let near = 9;
+      for (let i = 0; i < n; i++) { const u = places[i]!.x - X, v = places[i]!.z - Z, along = Math.min(long, Math.max(0, u * s + v * c)); near = Math.min(near, Math.hypot(u - s * along, v - c * along)); }
+      if (near > best) { best = near; x = X; z = Z; yaw = a; }
+    }
+    if (best > (lies ? 0.55 : 0.8)) out.push({ x, z, yaw, long, r, kind, what: what as 0 | 1 | 2, old, lot: lot2(k, e + 6) });
+  }
+  return out;
+}
