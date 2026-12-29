@@ -1,4 +1,4 @@
-/* tools/stand/stand.ts — the portrait stand: the people of the 1:1 scenes side by side under one light, a tile for each person and each
+/* tools/stand/stand.ts — the portrait stand (P-17: who=id:dress:height:act, the act giving the face its feeling): the people of the 1:1 scenes side by side under one light, a tile for each person and each
    angle, so a face can be checked against its portrait without walking into a scene. Not part of the build; for the record only.
      /tools/stand/index.html?who=kutuzov:general-1812,napoleon:fr-guard-chasseur&view=face|bust|full&turn=0,35,90&year=1812&space=izba */
 import { skinReady, skinUniforms } from '../../src/field3d/room/skin';
@@ -13,7 +13,7 @@ const q = new URLSearchParams(location.search);
 if (q.get('fine') === '0') useDetailedHeads(false);
 /* skin=0: the detailed heads without the painted skin's small things (P-16, skin.ts) */
 if (q.get('skin') === '0') skinUniforms().uSkinK.value.w = 0;
-const who = (q.get('who') ?? 'kutuzov:general-1812').split(',').filter(Boolean).map((w) => { const [id, dress, hgt] = w.split(':'); return { id: id!, dress: (dress ?? 'general-1812') as Dress, height: hgt ? Number(hgt) : undefined }; });
+const who = (q.get('who') ?? 'kutuzov:general-1812').split(',').filter(Boolean).map((w) => { const [id, dress, hgt, act] = w.split(':'); return { id: id!, dress: (dress ?? 'general-1812') as Dress, height: hgt ? Number(hgt) : undefined, act }; });
 const view = q.get('view') ?? 'face', yaws = (q.get('turn') ?? '0').split(',').map((t) => Number(t) * Math.PI / 180);
 const tiles = who.flatMap((w, i) => yaws.map((yaw) => ({ w, i, yaw })));
 const cols = Number(q.get('cols') ?? Math.min(tiles.length, 6)), year = q.get('year') ? Number(q.get('year')) : undefined, space = q.get('space') ?? 'stand';
@@ -34,7 +34,7 @@ const sun = izba ? new THREE.DirectionalLight(0xfff0dc, 2.2) : evening ? new THR
 const fill = new THREE.DirectionalLight(izba ? 0xd89a62 : evening ? 0x8090c0 : 0xc8d4e8, izba ? 0.5 : evening ? 0.45 : 0.7); fill.position.set(3, 2, -2); scene.add(fill);
 if (izba) scene.background = new THREE.Color(0x3a2a1e);
 const GAP = 12;
-const figures: Figure[] = who.map((w, i) => ({ id: w.id, space, dress: w.dress, pose: 'stand', at: [i * GAP, 0], turn: 0, ...(w.height ? { height: w.height } : {}), note: { text: w.id } as never } as Figure));
+const figures: Figure[] = who.map((w, i) => ({ id: w.id, space, dress: w.dress, pose: 'stand', at: [i * GAP, 0], turn: 0, ...(w.height ? { height: w.height } : {}), ...(w.act ? { does: [{ act: w.act, note: { text: 'stand' } }] } : {}), note: { text: w.id } as never } as Figure));
 const people = buildPeople(figures, { year, wet: !!q.get('wet') })!;
 scene.add(people.mesh);
 people.update(2.0, space, new Set());

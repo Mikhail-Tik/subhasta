@@ -5,9 +5,11 @@
    weights, the head mixed, smoothed and coloured; heads.ts lays it on the figure as it does the heads baked for the key people. */
 import data from './faces.generated.json';
 import heads from './heads.generated.json';
-import type { Face } from './figure';
+import type { Face, Feeling } from './figure';
 
-export interface HeadSource { q: Float32Array; tint: Float32Array; eyes: number[][]; eyeR: number; mouth: number }
+export interface HeadSource { q: Float32Array; tint: Float32Array; eyes: number[][]; eyeR: number; mouth: number;
+  /** P-17: the line of an old cut, if the face has one (`cutOf`) */
+  cut?: [[number, number], [number, number]] }
 
 const bytes = (b64: string): Uint8Array => { const t = atob(b64), out = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) out[i] = t.charCodeAt(i); return out; };
 interface Trait { i: Uint16Array; d: Int8Array; scale: number; eyes: number[] }
@@ -45,6 +47,9 @@ function tables(): NonNullable<typeof made> {
 }
 
 const clamp = (x: number): number => Math.max(0, Math.min(1, x));
+const ownOf = (seed: number, k: number): number => { const v = Math.sin((seed + k) * 12.9898) * 43758.5453; return v - Math.floor(v); };
+/** P-17: how deep a face's eyes are set, by the seed: −1 standing out under a flat brow … 1 sunk under a heavy one; most between */
+const depthOf = (seed: number): number => { const x = 2 * ownOf(seed, 131) - 1; return Math.sign(x) * Math.abs(x) ** 0.7; };
 /** how far each target goes for a face of ours: each trait of figure.ts's Face turned into the targets that make it (a reconstruction) */
 function weightsOf(face: Face, seed: number, mood?: number): [string, number][] {
   const w: [string, number][] = [], two = (name: string, x: number): void => { if (x > 0) w.push([name + '-incr', clamp(x)]); else if (x < 0) w.push([name + '-decr', clamp(-x)]); };
@@ -63,7 +68,9 @@ function weightsOf(face: Face, seed: number, mood?: number): [string, number][] 
   two('nose/nose-scale-depth', vary((face.nose - 1) / 0.35, 85));
   two('mouth/mouth-scale-horiz', vary(((face.mouth ?? 1) - 1) / 0.2, 86));
   const lips = vary(((face.lips ?? 1) - 1) / 0.42, 87);
-  two('mouth/mouth-upperlip-volume', lips * (0.8 + 0.4 * own(88))); two('mouth/mouth-lowerlip-volume', lips * (0.8 + 0.4 * own(89)));
+  /* (P-17: and the cage's lower lip, full and pouting, thinner on most of those without a portrait: all with it, a crowd had one mouth) */
+  const pout = mood !== undefined ? -0.35 + 0.5 * own(140) : 0;
+  two('mouth/mouth-upperlip-volume', lips * (0.8 + 0.4 * own(88))); two('mouth/mouth-lowerlip-volume', lips * (0.8 + 0.4 * own(89)) + pout);
   two('chin/chin-prominent', vary((face.chin ?? 0) * 0.8, 90));
   two('chin/chin-width', vary((face.jaw - 1) / 0.15, 91));
   two('chin/chin-height', vary(((face.long ?? 1) - 1) / 0.08, 92));
@@ -90,6 +97,23 @@ function weightsOf(face: Face, seed: number, mood?: number): [string, number][] 
   const laugh = clamp(0.6 * (face.old ?? 0)) + 0.25 * own(113); w.push(['mouth/mouth-laugh-lines-in', laugh]);
   two('chin/chin-jaw-drop', vary(0, 114)); two('chin/chin-bones', vary((face.jaw - 1) / 0.2, 115)); two('chin/chin-prognathism', vary(0, 116) * 0.6);
   if (own(117) > 0.8) w.push(['chin/chin-cleft-incr', 0.3 + 0.5 * own(118)]);
+  /* P-17 (seen from three metres): the eyes set deep under a heavy brow, or standing out under a flat one; and, for one without a portrait,
+     a build of the face's own: lean with the cheeks fallen in under the cheekbones, or broad with the cheekbones high and wide, or between
+     (a reconstruction, as the traits of the nameless are) */
+  const deep = depthOf(seed) * (mood !== undefined ? 1 : 0.5);
+  /* (the brow forward only where the eyes are set well in: drawn forward more, it stood over the nose's root as a fold) */
+  if (deep > 0.2) w.push(['eyebrows/eyebrows-trans-forward', clamp(0.22 * (deep - 0.2) / 0.8)]); else if (deep < 0) w.push(['eyebrows/eyebrows-trans-backward', clamp(-0.7 * deep)]);
+  if (mood !== undefined) {
+    const build = own(133), lean = 1 - Math.min(1, build / 0.34), broad = Math.max(0, (build - 0.66) / 0.34);
+    if (lean > 0) w.push(['head/head-fat-decr', clamp(0.25 + 0.3 * lean)]); else if (broad > 0) w.push(['head/head-fat-incr', clamp(0.2 + 0.3 * broad)]);
+    for (const side of ['r', 'l'] as const) {
+      if (lean > 0) w.push([`cheek/${side}-cheek-inner-decr`, clamp(0.5 + 0.5 * lean)], [`cheek/${side}-cheek-volume-decr`, clamp(0.35 + 0.45 * lean)]);
+      if (broad > 0) w.push([`cheek/${side}-cheek-bones-incr`, clamp(0.35 + 0.4 * broad)], [`cheek/${side}-cheek-trans-up`, clamp(0.25 + 0.35 * broad)]);
+    }
+    if (broad > 0) w.push(['chin/chin-width-incr', clamp(0.3 * broad)]);
+    /* (and the nose not quite on the face's middle line: one's own, a millimetre or two to a side) */
+    const off = 2 * own(134) - 1; w.push([off > 0 ? 'nose/nose-trans-in' : 'nose/nose-trans-out', clamp(0.25 + 0.4 * Math.abs(off))]);
+  }
   for (const side of ['r', 'l'] as const) {
     two(`eyes/${side}-eye-scale`, vary(((face.eyeSize ?? 1) - 1) / 0.15, 125) * 0.8);
     const slant = vary(0, 126) * 0.6; if (slant > 0) w.push([`eyes/${side}-eye-corner1-up`, clamp(slant)]); else w.push([`eyes/${side}-eye-corner1-down`, clamp(-slant)]);
@@ -107,8 +131,24 @@ function weightsOf(face: Face, seed: number, mood?: number): [string, number][] 
       1: [['mouth/mouth-angles-up', 0.5], ['cheek/l-cheek-bones-incr', 0.18], ['cheek/r-cheek-bones-incr', 0.18], ['eyes/l-eye-height2-decr', 0.16], ['eyes/r-eye-height2-decr', 0.16], ['eyebrows/eyebrows-trans-up', 0.12]],
       2: [['eyebrows/eyebrows-trans-up', 0.4], ['eyebrows/eyebrows-angle-up', 0.12], ['eyes/l-eye-height2-incr', 0.06], ['eyes/r-eye-height2-incr', 0.06]],
       3: [['eyebrows/eyebrows-angle-up', 0.3], ['mouth/mouth-angles-down', 0.05], ['eyes/l-eye-height2-decr', 0.14], ['eyes/r-eye-height2-decr', 0.14]],
+      /* P-17: and four more, seen at three metres: narrowed eyes against the light or the smoke (the brows drawn down, the cheeks up), a smile
+         at one corner of the mouth (the corner itself: faceSource), teeth set (the lips pressed thin, the brows low, the jaw's muscle:
+         faceSource), and a soldier bored with standing (the lids half down, the mouth's corners slack) */
+      4: [['eyes/l-eye-height2-decr', 0.4], ['eyes/r-eye-height2-decr', 0.4], ['cheek/l-cheek-bones-incr', 0.15], ['cheek/r-cheek-bones-incr', 0.15], ['eyebrows/eyebrows-trans-down', 0.3], ['eyebrows/eyebrows-angle-down', 0.2]],
+      5: [['mouth/mouth-angles-up', 0.1], ['eyes/l-eye-height2-decr', 0.08], ['eyes/r-eye-height2-decr', 0.08]],
+      6: [['mouth/mouth-upperlip-volume-decr', 0.45], ['mouth/mouth-lowerlip-volume-decr', 0.4], ['mouth/mouth-angles-down', 0.12], ['eyebrows/eyebrows-trans-down', 0.25], ['eyebrows/eyebrows-angle-down', 0.25], ['chin/chin-bones-incr', 0.3]],
+      7: [['eyes/l-eye-height2-decr', 0.32], ['eyes/r-eye-height2-decr', 0.32], ['eyes/l-eye-eyefold-down', 0.4], ['eyes/r-eye-eyefold-down', 0.4], ['mouth/mouth-angles-down', 0.2], ['eyebrows/eyebrows-trans-up', 0.08]],
     };
     w.push(...(M[mood] ?? []));
+  }
+  /* P-17: the feeling of the minute, over one's own look: each face its own way (a fifth stronger or weaker, by the seed) and never the same
+     on both sides (one side's brow, lid and cheek by a fifth to a third more) */
+  if (face.feel && face.feel !== 'calm') {
+    const amp = (mood !== undefined ? 1 : 0.55) * (0.8 + 0.4 * own(150)), lean = (own(151) < 0.5 ? -1 : 1) * (0.15 + 0.2 * own(152));
+    for (const [name, x] of FEELINGS[face.feel]) {
+      if (name.includes('{s}')) for (const [side, sg] of [['r', 1], ['l', -1]] as const) w.push([name.replace('{s}', side), clamp(x * amp * (1 + sg * lean))]);
+      else w.push([name, clamp(x * amp)]);
+    }
   }
   /* the mouth's corners: a little up or down, by the seed; most mouths at rest are level */
   /* (P-17: a portrait's too a little more often up than down: the cage's mouth falls at its corners, and a council of men all a little sad
@@ -122,7 +162,8 @@ function weightsOf(face: Face, seed: number, mood?: number): [string, number][] 
     w.push([`eyes/${side}-eye-bag-incr`, clamp(0.7 * (face.old ?? 0))], [`eyes/${side}-eye-eyefold-down`, clamp(0.8 * (face.lid ?? 0))]);
     /* P-16: at rest the upper lid covers the iris's top edge, each one's lid by its own measure and the two a little unlike: the cage's
        eyes open to the whites all round, and a crowd of them looked frightened */
-    const lidDown = 0.24 + 0.3 * own(61) + 0.07 * (own(62 + k) - 0.5);
+    /* (P-17: from a lid just over the iris's edge to a heavy one: drawn heavy for nearly all, a crowd looked sleepy, one mould) */
+    const lidDown = (mood !== undefined ? 0.1 + 0.36 * own(61) ** 1.4 : 0.24 + 0.3 * own(61)) + 0.07 * (own(62 + k) - 0.5);
     w.push([`eyes/${side}-eye-height2-decr`, clamp(lidDown + 1.2 * (face.squint?.[k] ?? 0))], [`eyes/${side}-eye-eyefold-down`, clamp(0.25 * own(64))]);
     if (gap > 0) w.push([`eyes/${side}-eye-trans-out`, clamp(gap)]); else w.push([`eyes/${side}-eye-trans-in`, clamp(-gap)]);
   }
@@ -149,6 +190,7 @@ export function faceSource(face: Face, seed: number, old: number, heavy: number,
   /* the face's length below the eyes (figure.ts: 0.93…1.06) */
   const long = face.long ?? 1;
   for (let i = 0; i < n; i++) if (q[3 * i + 1]! < 0) q[3 * i + 1]! *= long;
+  nudge(q, eyes, face, seed, mood);
   /* Taubin's smoothing, as for the baked heads (the cage of MakeHuman is meant to be subdivided) */
   const tmp = new Float32Array(q.length);
   for (let round = 0; round < 4; round++) for (const lam of [0.5, -0.53]) {
@@ -163,8 +205,73 @@ export function faceSource(face: Face, seed: number, old: number, heavy: number,
     q.set(tmp);
   }
   const mouth = mouthOf(q);
-  return { q, tint: tintOf(q, T.tris, T.nb, mouth, old), eyes, eyeR: data.eyeR, mouth };
+  return { q, tint: tintOf(q, T.tris, T.nb, mouth, old, mood !== undefined ? 0.45 + 0.6 * ownOf(seed, 141) : 0.8), eyes, eyeR: data.eyeR, mouth, ...(face.nick ? { cut: cutOf(face.nick, cutSide(seed)) } : {}) };
 }
+
+/** P-17: the feelings as MakeHuman's targets ({s}: each side, a little unlike): waiting (the brows a little up, the eyes open, the lips
+ *  pressed), fear (the brows' inner ends up, the eyes wide, the mouth drawn out and down), weariness (the lids heavy, the bags under them,
+ *  the corners and the cheeks fallen), anger (the brows down and together, the eyes narrowed, the nostrils wide, the lips pressed, the
+ *  jaw set: `nudge`), a laugh (the corners and the cheeks up, the eyes narrowed by them, the lines beside the mouth, one corner the more:
+ *  `nudge`), pain (the brows knit and their inner ends up, the eyes squeezed, the corners down), prayer (the eyes lowered under the lids,
+ *  the brows a little up), boredom (the lids half down, the corners slack). Each a reconstruction: how a face shows it is ours. */
+export const FEELINGS: Record<Exclude<Feeling, 'calm'>, readonly (readonly [string, number])[]> = {
+  wait: [['eyebrows/eyebrows-trans-up', 0.15], ['eyes/{s}-eye-height2-incr', 0.15], ['mouth/mouth-upperlip-volume-decr', 0.15], ['mouth/mouth-lowerlip-volume-decr', 0.15], ['mouth/mouth-angles-down', 0.05]],
+  fear: [['eyebrows/eyebrows-angle-up', 0.6], ['eyebrows/eyebrows-trans-up', 0.3], ['eyes/{s}-eye-height2-incr', 0.4], ['mouth/mouth-angles-down', 0.25], ['mouth/mouth-scale-horiz-incr', 0.15]],
+  tired: [['eyes/{s}-eye-height2-decr', 0.45], ['eyes/{s}-eye-eyefold-down', 0.5], ['eyes/{s}-eye-bag-incr', 0.4], ['mouth/mouth-angles-down', 0.25], ['cheek/{s}-cheek-volume-decr', 0.2], ['eyebrows/eyebrows-angle-up', 0.15]],
+  anger: [['eyebrows/eyebrows-trans-down', 0.45], ['eyebrows/eyebrows-angle-down', 0.55], ['eyes/{s}-eye-height2-decr', 0.25], ['nose/nose-nostrils-width-incr', 0.3], ['mouth/mouth-upperlip-volume-decr', 0.35], ['mouth/mouth-lowerlip-volume-decr', 0.3], ['mouth/mouth-angles-down', 0.2], ['chin/chin-bones-incr', 0.25]],
+  laugh: [['mouth/mouth-angles-up', 0.55], ['cheek/{s}-cheek-bones-incr', 0.25], ['eyes/{s}-eye-height2-decr', 0.3], ['mouth/mouth-laugh-lines-in', 0.4], ['eyebrows/eyebrows-trans-up', 0.1]],
+  pain: [['eyebrows/eyebrows-angle-up', 0.7], ['eyebrows/eyebrows-trans-down', 0.2], ['eyes/{s}-eye-height2-decr', 0.5], ['cheek/{s}-cheek-bones-incr', 0.2], ['mouth/mouth-angles-down', 0.4], ['nose/nose-nostrils-width-incr', 0.3]],
+  prayer: [['eyes/{s}-eye-height2-decr', 0.55], ['eyes/{s}-eye-eyefold-down', 0.3], ['eyebrows/eyebrows-angle-up', 0.25], ['mouth/mouth-angles-down', 0.05]],
+  bored: [['eyes/{s}-eye-height2-decr', 0.35], ['eyes/{s}-eye-eyefold-down', 0.4], ['mouth/mouth-angles-down', 0.18], ['eyebrows/eyebrows-trans-up', 0.05]],
+};
+/** P-17: what MakeHuman's targets do not move, laid on before the smoothing (which softens it into the skin): the eyes standing out
+ *  or sunk, with their lids (the brow over them: weightsOf); one corner of the mouth a little higher than the other, as no face is the
+ *  same on both sides; for one without a portrait the smile at one corner of its mood 5 and the jaw's muscle of its teeth set, mood 6;
+ *  and the groove of an old cut (`nick`: across a cheek, or through a brow), whose paler skin heads.ts paints. In the frame of the
+ *  head: metres from the eyes' middle, facing −z (the mouth's front some 3 cm before the eyes, the jaw's sides 4 cm behind them). */
+function nudge(q: Float32Array, eyes: number[][], face: Face, seed: number, mood?: number): void {
+  const n = q.length / 3, own = (k: number): number => ownOf(seed, k), nameless = mood !== undefined, m0 = mouthOf(q);
+  const push = (cx: number, cy: number, r: number, zMax: number, dx: number, dy: number, dz: number, side = 0): void => {
+    for (let i = 0; i < n; i++) {
+      const x = q[3 * i]!, y = q[3 * i + 1]!, z = q[3 * i + 2]!;
+      if (z > zMax || (side && x * side < 0)) continue;
+      const d2 = ((x - cx) ** 2 + (y - cy) ** 2) / (r * r);
+      if (d2 > 5) continue;
+      const k = Math.exp(-d2);
+      q[3 * i] += dx * k; q[3 * i + 1] += dy * k; q[3 * i + 2] += dz * k;
+    }
+  };
+  /* the eyes: forward or back by up to 1.6 mm (a portrait's by half as much), the ball and the lids together */
+  const out = -depthOf(seed) * (nameless ? 0.0016 : 0.0008);
+  for (const e of eyes) { push(e[0]!, e[1]!, 0.014, e[2]! + 0.008, 0, 0, -out, Math.sign(e[0]!)); e[2]! -= out; }
+  /* the mouth's corners: one a little higher (up to 1.6 mm, a portrait's up to 0.6), and the smile at one corner, up and out */
+  const side = own(135) < 0.5 ? -1 : 1, lift = nameless ? 0.0006 + 0.001 * own(136) : 0.0006 * own(136);
+  const smile = mood === 5 ? 1 : face.feel === 'laugh' ? (nameless ? 0.8 : 0.4) : 0;
+  push(side * 0.025, m0, 0.007, 0.02, side * 0.0012 * smile, lift + 0.0026 * smile, -0.0006 * smile, side);
+  /* the jaw's muscle under the cheekbone, stood out by the teeth set */
+  if (mood === 6 || face.feel === 'anger') for (const s of [-1, 1]) push(s * 0.057, m0 - 0.006, 0.012, 0.075, s * 0.0024, 0.0004, -0.0006, s);
+  /* an old cut: a groove of half a millimetre, 3 mm wide, along a line */
+  if (face.nick) {
+    const s = own(137) < 0.5 ? -1 : 1, [a, b] = cutOf(face.nick, s);
+    for (let i = 0; i < n; i++) {
+      const x = q[3 * i]!, y = q[3 * i + 1]!, z = q[3 * i + 2]!;
+      if (z > 0.03 || x * s < 0) continue;
+      const d = fromLine(x, y, a, b);
+      if (d < 0.004) q[3 * i + 2] += 0.0005 * Math.exp(-((d / 0.0015) ** 2));
+    }
+  }
+}
+/** the line of an old cut on a face (`nick`, figure.ts), on its side `s` (±1): across the cheek below the eye, or through the brow */
+export function cutOf(nick: number, s: number): [[number, number], [number, number]] {
+  return nick >= 2 ? [[s * 0.022, 0.006], [s * 0.035, 0.042]] : [[s * 0.041, -0.021], [s * 0.064, -0.05]];
+}
+/** a point's distance from a line between two points */
+export function fromLine(x: number, y: number, a: [number, number], b: [number, number]): number {
+  const ux = b[0] - a[0], uy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * ux + (y - a[1]) * uy) / (ux * ux + uy * uy)));
+  return Math.hypot(x - a[0] - t * ux, y - a[1] - t * uy);
+}
+/** the side of a face's old cut, by its seed (−1 the head's right, as `cutOf` takes it) */
+export const cutSide = (seed: number): number => (ownOf(seed, 137) < 0.5 ? -1 : 1);
 
 /** the line of the mouth: the foremost point of the face's middle between the nose and the chin */
 function mouthOf(q: Float32Array): number {
@@ -177,7 +284,8 @@ function mouthOf(q: Float32Array): number {
 
 /** the skin's colour at each point (as tools/gen_heads.py bakes it for the key people): folds darker, the lips, cheeks and nose warmer,
  *  the bags under the eyes, the inside of the mouth dark, a faint mottle, and with years brown spots */
-function tintOf(q: Float32Array, tris: Uint16Array, nb: Int32Array[], mouthY: number, old: number): Float32Array {
+/* (P-17: `red`, how red the lips are, 1 as they were: all as red, they read as painted; an older or weathered man's paler) */
+function tintOf(q: Float32Array, tris: Uint16Array, nb: Int32Array[], mouthY: number, old: number, red = 1): Float32Array {
   const n = q.length / 3, N = new Float32Array(q.length), out = new Float32Array(q.length);
   for (let t = 0; t < tris.length; t += 3) {
     const a = 3 * tris[t]!, b = 3 * tris[t + 1]!, c = 3 * tris[t + 2]!;
@@ -210,13 +318,15 @@ function tintOf(q: Float32Array, tris: Uint16Array, nb: Int32Array[], mouthY: nu
     if (z < -0.02) {
       const ax = Math.abs(x), lip = Math.exp(-((x / 0.026) ** 2 + ((y - mouthY) / 0.0072) ** 4)), cheek = Math.exp(-(((ax - 0.045) / 0.022) ** 2 + ((y + 0.03) / 0.02) ** 2));
       const nose = Math.exp(-((x / 0.012) ** 2 + ((y - noseY) / 0.012) ** 2)), bags = Math.exp(-(((ax - 0.032) / 0.014) ** 2 + ((y + 0.016) / 0.006) ** 2));
-      r *= 1 + 0.08 * cheek + 0.09 * nose - 0.05 * bags; g *= 1 - 0.2 * lip - 0.1 * cheek - 0.08 * nose - 0.12 * bags; b *= 1 - 0.14 * lip - 0.08 * cheek - 0.06 * nose - 0.02 * bags;
+      r *= 1 + 0.08 * cheek + 0.09 * nose - 0.05 * bags; g *= 1 - 0.2 * red * (1 - 0.4 * old) * lip - 0.1 * cheek - 0.08 * nose - 0.12 * bags; b *= 1 - 0.14 * red * (1 - 0.4 * old) * lip - 0.08 * cheek - 0.06 * nose - 0.02 * bags;
     }
     const deep = z - frontAt(x, y);
     /* (only in the face's front half: behind it, at the mouth's height, lies the nape, which was darkened as a mouth's inside: a dark red
        notch with straight edges under the hair, P-15; and only at the lips' own height: above them the nostrils were darkened red too, and
        the red of the lips ran up over the skin under the nose, P-16) */
-    if (Math.abs(x) < 0.03 && Math.abs(y - mouthY) < 0.009 && deep > 0.003 && z < 0.01) { const k = Math.min(1, (deep - 0.003) / 0.005); r *= 1 - 0.62 * k; g *= 1 - 0.74 * k; b *= 1 - 0.72 * k; }
+    /* (P-17: from 1.5 mm behind the front, the lips' wet inside too: when the mouth opens in a laugh or a shout that inside is drawn out
+       between the lips, and in the skin's colour it read as pale streaks across the mouth) */
+    if (Math.abs(x) < 0.03 && Math.abs(y - mouthY) < 0.009 && deep > 0.0015 && z < 0.01) { const k = Math.min(1, (deep - 0.0015) / 0.004); r *= 1 - 0.62 * k; g *= 1 - 0.74 * k; b *= 1 - 0.72 * k; }
     else if (Math.abs(y) < 0.016 && Math.abs(x) > 0.012 && Math.abs(x) < 0.05 && deep > 0.004 && nz > -0.2 && z < 0.01) { const k = Math.min(1, (deep - 0.004) / 0.006); r *= 1 - 0.25 * k; g *= 1 - 0.32 * k; b *= 1 - 0.3 * k; }
     const mot = Math.sin(x * 97 + 1.3) * Math.sin(y * 83 + 0.7) * Math.sin(z * 71 + 2.1) + 0.5 * Math.sin(x * 211 + y * 173 + z * 157);
     r *= 1 + 0.04 * mot; g *= 1 - 0.03 * mot; b *= 1 - 0.035 * mot;

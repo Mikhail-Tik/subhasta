@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import data from './heads.generated.json';
 import { eyeAt, type Face, frontZ, headAt, headDir } from './figure';
-import { faceBase, faceSource, type HeadSource } from './faces';
+import { faceBase, faceSource, fromLine, type HeadSource } from './faces';
 
 interface Baked { pos: string; tint: string; eyes: number[][]; eyeR: number; mouth: number; nose: number[]; basis: string }
 const PEOPLE = data.people as Record<string, Baked>;
@@ -167,6 +167,8 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
   for (const i of rim) if (b.q[3 * i + 1]! < -0.07) rimTop = Math.max(rimTop, HEAD_Y + mid.y + b.q[3 * i + 1]! * k);
   const stretch = rimTop < STRETCH_TOP ? Math.max(1, (STRETCH_TOP - (COLLAR_TOP - 0.008)) / (STRETCH_TOP - rimTop)) : 1;
   const rootMove = new Float64Array(8), earOf: number[] = [];
+  const eyeAts = b.eyes.map((e) => [mid.x + e[0]! * k * kx, mid.y + e[1]! * k, mid.z + e[2]! * k] as const), eyeGo = b.eyeR * k * 0.74 + 0.006;
+  const nearEye = (x: number, y: number, z: number): boolean => eyeAts.some(([ex, ey, ez]) => (x - ex) ** 2 + (y - ey) ** 2 + (z - ez) ** 2 < eyeGo * eyeGo);
   for (let i = 0; i < n; i++) {
     const mx = b.q[3 * i]!, my = b.q[3 * i + 1]!, mz = b.q[3 * i + 2]!;
     let x = mid.x + mx * k * kx, y = mid.y + my * k, z = mid.z + mz * k;
@@ -190,6 +192,16 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
        it stood pointed, and from behind its inside showed as an empty box; whole, it stands over the hair, which goes on behind it) */
     if (hairAt && my > -0.06) { const [hc, hs] = headDir(x, y, z, face), l = hairAt(hc, hs); cover = Math.max(cover, S(my, -0.06, -0.045) * (isEar[i] ? (earsHidden ? S(y, l + 0.003, l + 0.014) : S(y, l - 0.004, l + 0.006) * (1 - Math.min(1, ear * 1.6))) : S(y, l - 0.003, l + 0.008))); }
     const x0 = x, y0 = y, z0 = z;
+    /* P-17: just under a hat's foot the brow and the forehead never stand before our skull, on which the hat is made, by more than a
+       millimetre and a half: laid back only by halves there, the forehead's bosses stood out before the kiver's foot as two pale lumps
+       over the brows; never about the eyes, whose balls stand where this head has them */
+    const band = hatAt === undefined || mz > 0.04 || cover > 0.98 || nearEye(x, y, z) ? 0 : S(y, hatAt - 0.007, hatAt - 0.002);
+    if (band > 0) {
+      const dx = x - cx, dy = y - cy, dz = z - cz, len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6, ux = dx / len, uy = dy / len, uz = dz / len;
+      let lo = 0, hi = 0.2;
+      for (let it = 0; it < 15; it++) { const t = (lo + hi) / 2, px = cx + ux * t, py = cy + uy * t, pz = cz + uz * t; if (Math.sqrt(px * px + pz * pz) < reach(sk, py / long, Math.atan2(pz, px))) lo = t; else hi = t; }
+      if (len > lo + 0.0015) { const t = len - (len - lo - 0.0015) * band; x = cx + ux * t; y = cy + uy * t; z = cz + uz * t; }
+    }
     if (cover > 0) {
       /* where the ray from the head's middle through the point leaves our skull */
       const dx = x - cx, dy = y - cy, dz = z - cz, len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6, ux = dx / len, uy = dy / len, uz = dz / len;
@@ -241,6 +253,11 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
       /* the bullet's marks: by the right eye's outer corner and at the left temple */
       const sc = face.scar * (Math.exp(-(((mx - 0.046) / 0.005) ** 2) - ((my / 0.005) ** 2)) + 0.8 * Math.exp(-(((mx + 0.064) / 0.006) ** 2) - (((my - 0.02) / 0.007) ** 2)));
       r *= 1 + 0.05 * sc; g *= 1 - 0.14 * sc; bl *= 1 - 0.12 * sc;
+    }
+    if (b.cut && mz < 0.03 && mx * b.cut[0][0] > 0) {
+      /* P-17: an old cut healed: a pale line, a little pinker at its middle (its groove: faces.ts) */
+      const sc = Math.exp(-((fromLine(mx, my, b.cut[0], b.cut[1]) / 0.0021) ** 2));
+      r *= 1 + 0.13 * sc; g *= 1 + 0.1 * sc; bl *= 1 + 0.12 * sc;
     }
     /* P-15: the nape under the hair's line faces down, out of the light from above: a little lighter, as the skin there is in life, not a
        dark red patch under the hair */
@@ -376,7 +393,8 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     const beard = (1 - S(my, mouthY + 0.014, mouthY + 0.032)) * (1 - S(mz, 0.015, 0.045)) * (1 - lips);
     /* (and less on the neck under the jaw, where the island's sheet is drawn out and its small things stretch into scratches) */
     const neck = 1 - S(my, mouthY - 0.075, mouthY - 0.035);
-    skinW[i] = UV[2 * i]! === 65535 ? 0 : (1 - 0.85 * Math.max(S(my, 0.05, 0.08), S(mz, 0.045, 0.075) * S(my, -0.03, 0.01))) * (1 - 0.8 * beard) * (1 - 0.6 * neck);
+    /* (P-17: and by the person's own skin: smooth, or rough with its freckles and pocks, figure.ts `rough`) */
+    skinW[i] = UV[2 * i]! === 65535 ? 0 : (1 - 0.85 * Math.max(S(my, 0.05, 0.08), S(mz, 0.045, 0.075) * S(my, -0.03, 0.01))) * (1 - 0.8 * beard) * (1 - 0.6 * neck) * (face.rough ?? 1);
   }
   /* (a corner on the island's seam is a point of its own there, with the same place, light and tint) */
   const pieceOf = (list: number[], corners: number[]): { g: THREE.BufferGeometry; at: number[] } => {
@@ -525,11 +543,14 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
         let l = lipBins.get(k); if (!l) lipBins.set(k, (l = [])); l.push(Math.sqrt(x * x + z * z));
       }
     }
-    const a = f - FRONT, iy = Math.floor(y / 0.001), ia = Math.floor(a / 0.02), got: number[] = [];
-    for (let dy = -3; dy <= 0; dy++) for (let da = -2; da <= 2; da++) for (const r of lipBins.get(lipKey(iy + dy, ia + da)) ?? []) got.push(r);
-    if (got.length < 4) return 0;
-    got.sort((p, q) => p - q);
-    return got[Math.floor(got.length * 0.5)]!;
+    /* (P-17: the outermost of them, the lip's skin and not the mouth's inside behind it, and never higher than just under the nose: the
+       middle of them took the mouth's inside, and the moustache sank into the lip, or the nose's underside, and its top stood out there
+       before the lip like a plank, its edge in the air under the nose's tip) */
+    const yq = Number.isFinite(underNose) ? Math.min(y, underNose - 0.001) : y;
+    const a = f - FRONT, iy = Math.floor(yq / 0.001), ia = Math.floor(a / 0.02);
+    let got = 0, most = 0;
+    for (let dy = -3; dy <= 0; dy++) for (let da = -2; da <= 2; da++) for (const r of lipBins.get(lipKey(iy + dy, ia + da)) ?? []) { got++; most = Math.max(most, r); }
+    return got < 4 ? 0 : most;
   };
   /* and its height: a moustache is drawn for our face, from just over its mouth up to under its nose; this head's nose may come down
      much lower (on some 6 mm over the mouth, where ours is 2 cm), and there the moustache stood out over the nose's underside. So the
@@ -537,7 +558,9 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
      strip 12 mm wide: the middle line alone holds too few of its points), and our moustache drawn down and together so that its top comes a little over there, behind the nose's
      underside, and its middle just over the mouth: it
      grows from the lip and hangs over its edge; below our mouth the move fades out over two centimetres (a beard on the chin is left) */
-  const OUR_MOUTH = mid.y - 0.0586, OUR_TOP = mid.y - 0.039, OUR_LOW = mid.y - 0.052, MOUTH = mid.y + mouthY;
+  /* (P-17: our moustache's heights as moustacheOf draws them, from our head's middle, not from our eyes: taken from the eyes, 3 mm higher
+     than it is drawn, its top came 3 mm under the point under this head's nose, and the lip showed between) */
+  const OUR_MOUTH = -0.0586, OUR_TOP = -0.039, OUR_LOW = -0.052, MOUTH = mid.y + mouthY;
   let underNose = Infinity;
   {
     const deep = new Map<number, [number, number]>();
@@ -555,16 +578,22 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     });
     let tip = -Infinity, tipK = 0;
     for (const [k, [d]] of rows) if (d > tip) { tip = d; tipK = k; }
-    let best = Infinity;
-    for (const [k, [d]] of rows) if (k < tipK && (k + 0.5) * 0.001 > MOUTH + 0.002) best = Math.min(best, d);
+    /* (P-17: the upper lip's own depth, the middle of its rows 4 to 12 mm over the mouth: the deepest row under the tip was at times the
+       mouth's parting itself, and the point under the nose came out 5 mm low, the moustache under it) */
+    const lipRows = rows.filter(([k]) => k < tipK && (k + 0.5) * 0.001 > MOUTH + 0.004 && (k + 0.5) * 0.001 < MOUTH + 0.012).map(([, [d]]) => d).sort((p, q) => p - q);
+    let best = lipRows.length ? lipRows[Math.floor(lipRows.length / 2)]! : Infinity;
+    if (!lipRows.length) for (const [k, [d]] of rows) if (k < tipK && (k + 0.5) * 0.001 > MOUTH + 0.002) best = Math.min(best, d);
     /* (the upper lip stands nearly upright in profile, so its deepest point wanders up and down it: the point under the nose is the
        highest one under the tip within 2 mm of that depth, where the nose's underside ends) */
     for (const [k, [d]] of rows) if (k < tipK && (k + 0.5) * 0.001 > MOUTH + 0.002 && d <= best + 0.002) underNose = Math.max(Number.isFinite(underNose) ? underNose : -Infinity, (k + 0.5) * 0.001);
   }
-  const tashTop = Number.isFinite(underNose) ? Math.min(OUR_TOP, underNose + 0.0025) : OUR_TOP;
-  const tashK = Math.max(0.4, Math.min(1, (tashTop - (MOUTH - 0.001)) / (OUR_TOP - OUR_LOW)));
+  /* (P-17: and drawn up too, where this head's nose stands higher over its mouth than ours: kept at our height, its top left a strip of
+     bare lip under the nose, and it lay over the mouth as a strip of its own; its lower edge comes now to the lip's red, 2 mm over the
+     mouth, so that a line of the lip shows under it) */
+  const tashTop = Number.isFinite(underNose) ? Math.min(OUR_TOP + 0.012, underNose + 0.0025) : OUR_TOP;
+  const tashK = Math.max(0.4, Math.min(1.6, (tashTop - (MOUTH + 0.002)) / (OUR_TOP - OUR_LOW)));
   const tashY = (y: number): number => {
-    if (tashTop >= OUR_TOP - 1e-5) return y;
+    if (Math.abs(tashTop - OUR_TOP) < 1e-5 && Math.abs(tashK - 1) < 1e-5) return y;
     const at = (q: number): number => tashTop + (q - OUR_TOP) * tashK;
     return y >= OUR_MOUTH ? at(Math.min(y, OUR_TOP + 0.01)) + Math.max(0, y - OUR_TOP - 0.01) : y + (at(OUR_MOUTH) - OUR_MOUTH) * Math.max(0, 1 - (OUR_MOUTH - y) / 0.02);
   };
@@ -577,10 +606,15 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
       at.setY(j, y);
       const ye = Math.max(y, chinY);
       const lipHere = ye > LIP0 && ye < LIP1 && Math.abs(Math.atan2(Math.sin(f - FRONT), Math.cos(f - FRONT))) < 0.9 ? lipReach(ye, f) : 0;
-      const ours = reach(sk, ye / long, f), here = lipHere || reachHere(ye, f);
+      /* (P-17: how far a point stands off our skin is taken where it was drawn on our face: drawn up under our nose and moved down onto
+         this head's lip, the moustache's top kept the reach of our nose, and stood out 2 cm before the lip) */
+      const ours = reach(sk, Math.max(y0, chinY) / long, f), here = lipHere || reachHere(ye, f);
       if (!ours || !here) continue;
       /* never under this head's skin: where the table misreads the skin by a few millimetres the beard still lies on it, not in it */
-      const r2 = Math.max(0.004, r + Math.max(-0.025, Math.min(0.025, here - ours)), here + 0.0035 + Math.max(0, Math.min(0.03, r - ours)) * 0.6);
+      /* (P-17: over the upper lip, from the nose down to the lip's red, a moustache's edges lie on the skin: held off it by 3.5 mm as a
+         beard on the chin is, it stood over the lip as a strip of its own, its lower edge in the air) */
+      const onLip = lipHere ? S(ye, MOUTH - 0.003, MOUTH + 0.001) : 0, off = 0.0035 - 0.0023 * onLip;
+      const r2 = Math.max(0.004, r + Math.max(-0.025, Math.min(0.025, here - ours)), here + off + Math.max(0, Math.min(0.03, r - ours)) * 0.6);
       at.setX(j, (x / Math.max(r, 1e-6)) * r2); at.setZ(j, (z / Math.max(r, 1e-6)) * r2);
     }
     g.computeVertexNormals();

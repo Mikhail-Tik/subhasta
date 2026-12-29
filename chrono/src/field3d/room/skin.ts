@@ -66,8 +66,9 @@ export const SKIN_FRAGMENT = {
     float skE = skW * skAge, skSpot = clamp(1. - 2. * skA, 0., 1.), skVein = clamp(2. * skA - 1., 0., 1.);
     diffuseColor.rgb *= mix(vec3(1.), vec3(.8, .68, .58), skSpot * skE) * mix(vec3(1.), vec3(.84, .87, .98), .8 * skVein * skE) * (1. + .3 * min(0., skT4.a * 2. - 1.) * skE);
   }`,
-  /* skin has a soft sheen where it is drawn tight (the brow, the nose, the cheekbones): a little less rough than the matt cloth */
-  rough: 'if (skW > .001) roughnessFactor = mix(roughnessFactor, uSkinK.z, skW);',
+  /* skin has a soft sheen where it is drawn tight (the brow, the nose, the cheekbones): a little less rough than the matt cloth (P-17: skW
+     goes over 1 on a rough skin, whose freckles and pocks are drawn the stronger: heads.ts) */
+  rough: 'if (skW > .001) roughnessFactor = mix(roughnessFactor, uSkinK.z, min(skW, 1.));',
   /* the relief on the sheet's own directions, found from how the sheet runs across the pixel (as three.js does without tangents); P-16: half
      as deep on a young face, whose skin is smooth (the painting's freckles, taken as a relief, read as pits and scars on a soldier's jaw) */
   normal: `if (skW > .001) {

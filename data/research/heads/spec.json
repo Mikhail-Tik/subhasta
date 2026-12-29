@@ -194,6 +194,24 @@
     "chin/chin-bones-decr",
     "chin/chin-prognathism-incr",
     "chin/chin-prognathism-decr",
-    "chin/chin-cleft-incr"
+    "chin/chin-cleft-incr",
+    "eyes/r-eye-push1-out",
+    "eyes/r-eye-push2-in",
+    "eyes/r-eye-push2-out",
+    "cheek/r-cheek-inner-decr",
+    "cheek/r-cheek-inner-incr",
+    "cheek/r-cheek-trans-down",
+    "cheek/r-cheek-trans-up",
+    "eyes/l-eye-push1-out",
+    "eyes/l-eye-push2-in",
+    "eyes/l-eye-push2-out",
+    "cheek/l-cheek-inner-decr",
+    "cheek/l-cheek-inner-incr",
+    "cheek/l-cheek-trans-down",
+    "cheek/l-cheek-trans-up",
+    "nose/nose-trans-in",
+    "nose/nose-trans-out",
+    "eyebrows/eyebrows-trans-backward",
+    "eyebrows/eyebrows-trans-forward"
   ]
 }
