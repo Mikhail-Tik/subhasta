@@ -303,6 +303,7 @@ const poseShader = /* glsl */ `
     gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
   }`;
 const coatShader = /* glsl */ `
+  uniform float day;
   uniform sampler2D grain,tooling,toolingNR;
   uniform mat4 modelMatrix;
   varying vec3 rest,pos,N,pigment;
@@ -338,6 +339,11 @@ const coatShader = /* glsl */ `
       float nap=noise2(vec2(rest.z-.41*rest.y,rest.x+.32*rest.y)*vec2(64.,782.));
       c=mix(c,c*vec3(.63,.425,.245)*(.69+.58*nap),crest);
       shine=mix(.055+.031*lay,.009+.013*nap,crest);
+      float flank=smoothstep(.39,.74,rest.z)*smoothstep(4.,38.,cameraPosition.x);
+      vec2 coat=vec2(rest.x-.12*rest.y,rest.y-rest.z*.74+rest.x*rest.x*.41);
+      float strand=noise2(coat*vec2(357.,41.));
+      c*=mix(vec3(1.),vec3(.59,.439,.245)*(.57+.84*strand),flank);
+      shine*=1.-flank*.85;
       polish+=57.*crest;
       n=normalize(n+.052*vec3(lay,skin,fleck));
     }else if(surface==1){
@@ -364,7 +370,8 @@ const coatShader = /* glsl */ `
     }else if(surface==4){
       shine=.39;polish=170.;
     }
-    vec3 sky=normalize(vec3(-.18,.44,-.97));
+    float road=smoothstep(10.,70.,cameraPosition.x);
+    vec3 sky=normalize(mix(vec3(-.18,.44,-.97),vec3(.83,.21+day*.36,-.47),road));
     vec3 d=vec3(1.57,.8,2.24)-pos;
     vec3 fire=normalize(d);
     vec3 amber=vec3(1.,.376,.109)*6.8/(1.+dot(d,d));
@@ -372,6 +379,7 @@ const coatShader = /* glsl */ `
     float rim=pow(1.-facing,3.);
     vec3 light=vec3(.39,.52,.78)*(.56+.44*n.y)+vec3(1.,.74,.61)*max(dot(sky,n),0.)*1.51;
     light+=amber*max(0.,dot(fire,n));
+    light+=road*(.6+.4*n.y)*vec3(.27,.265,.21)*(.55+day);
     vec3 r=reflect(-eye,n);
     vec3 gloss=vec3(.58,.72,1.)*pow(max(0.,r.y),3.)*(.42+.23*fleck);
     gloss+=vec3(1.,.8,.69)*pow(max(0.,dot(r,sky)),polish*.3)*1.4+amber*pow(max(0.,dot(r,fire)),polish);

@@ -176,7 +176,7 @@ export class Journey {
     // The coat follows the saddle down the bank. Apply the same grade to
     // the eye socket, keeping the gait's nod damped and the horizon level.
     const grade = (horse.rotation.x - r.pitch) * (1 - turn) * smooth(t);
-    const pitch = .437 - .174 * turn - ease(8, 50, r.x) * (.205 - .079 * turn) + this.tilt + .15 * r.pitch - grade * Math.cos(this.look);
+    const pitch = .437 - .174 * turn - ease(8, 50, r.x) * (.154 - .048 * turn) + this.tilt + .15 * r.pitch - grade * Math.cos(this.look);
     const gaze = this.direction.set(-Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
     const peek = Math.sin(this.look) * .22;
     point.set(-peek, 2.297 + r.seat - r.lean * .096,

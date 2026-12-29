@@ -1,3 +1,4 @@
+import { canopy } from './shade';
 import { centre, ease, onDeck, relief, roadOffset, spur } from './way';
 import type { Wardrobe } from './skins';
 import * as T from 'three';
@@ -40,9 +41,10 @@ export function floorAt(x: number, z: number) {
 export function land(u: Air, maps: Wardrobe['maps']) {
   const groundMaterial = new T.ShaderMaterial({
     uniforms: {
-      ...u, soil: { value: maps.earth }, soilNR: { value: maps['earth-NR'] }, soilHeight: { value: maps['earth-H'] },
+      ...u, cover: { value: canopy() }, soil: { value: maps.earth }, soilNR: { value: maps['earth-NR'] }, soilHeight: { value: maps['earth-H'] },
       straw: { value: maps.thatch }, strawNR: { value: maps['thatch-NR'] }, strawHeight: { value: maps['thatch-H'] }
     }, vertexShader: world, fragmentShader: atmosphere + /* glsl */ `
+    uniform sampler2D cover;
     uniform vec4 mountFrame, riderFrame;
     uniform vec3 prints[4];
     // Soft projection onto the actual ground. The four contacts stay under
@@ -82,7 +84,7 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       float crossRoad=p.y+.19*p.x+16.28;
       float way=smoothstep(23.,57.,p.x);
       float drift=way*(.34*sin(p.x*.11)+.11*sin(p.x*.61));
-      float branch=2.+26.*smoothstep(67.,132.,p.x)*(1.-smoothstep(138.,203.,p.x));
+      float branch=2.+24.15*smoothstep(67.,132.,p.x)*(1.-smoothstep(138.,203.,p.x));
       float stair=abs(crossRoad-branch)+16.*(1.-smoothstep(63.,69.,p.x)+smoothstep(202.,207.,p.x));
       float merge=abs(crossRoad+2.6+.48*max(0.,965.-p.x));
       float fork=min(stair+.35,merge-1.28);
@@ -128,13 +130,15 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       float hollow=.605*furrow+way*(.47*smoothstep(.53,.71,billow(vec2(p.x*.17,crossRoad*.84)))+.14*furrow)+1.03*shadow(p,vec2(.618,-.28),vec2(.41,.79))+
         1.02*shadow(p,vec2(1.31,1.62),vec2(.54,.93))+.99*shadow(p,vec2(.55,-2.74),vec2(.37,.79));
       float basin=hollow-.54*dry+.47*billow(p*vec2(2.2,1.2))+.23*gritMask+.21*a-.42*stamp;
+      float trench=billow(vec2(.329*p.x,.73*crossRoad));
+      basin+=way*(.89*(trench-.61)+.34*(billow(p*vec2(.55,1.31))-.53));
       float wet=smoothstep(.65,.91,basin)*(1.-verge);
       float pool=smoothstep(.964,1.121,basin)*(1.-verge);
       c*=1.-.32*wet;
       if (road<1.05){
         vec3 ray=reflect(v,normalize(mix(N,vec3(0.,1.,0.),.978)));
         float grazing=pow(1.-max(0.,-v.y),2.4);
-        vec3 sky=overcast(ray);
+        vec3 sky=overcast(ray)*(1.-way*(.43-.28*gritMask));
         c+=vec3(.026,.043,.063)*(1.-mixed.b*.68)*(.4+wet)*max(0.,1.+v.y);
         c=mix(c,sky*(.59+grazing*.34)+vec3(.012,.004,.0),pool*.91);
         c+=vec3(.43,.17,.033)*pow(max(0.,dot(normalize(vec3(2.8,.36,-2.)-pos),ray)),72.)*wet;
@@ -163,7 +167,7 @@ export function land(u: Air, maps: Wardrobe['maps']) {
           vec2 local=vec2(dot(q,side),dot(q,front));
           c*=1.-.67*shadow(local,vec2(0.),vec2(.51,1.06));
           c*=1.-.73*(1.-riderFrame.z)*shadow(p,riderFrame.xy,vec2(.42,.34));
-          vec2 projection=vec2(.83,-1.36);
+          vec2 projection=mix(vec2(.83,-1.36),vec2(-1.89,1.19),way);
           float shade=segment(q,projection-.67*front,projection+.7*front,.43);
           shade=max(shade,segment(q,projection+.5*front,projection*1.64+1.23*front,.235));
           for(int i=0;i<4;i++){
@@ -194,6 +198,17 @@ export function land(u: Air, maps: Wardrobe['maps']) {
         float harvested=smoothstep(.31,.69,crop+sin(p.x*.017+p.y*.029)*.12);
         c=mix(c,stubble,way*verge*harvested*.74);
         float bank=abs(crossRoad+1.1);
+        vec2 uvShade=(vec2(p.x,crossRoad)*3.5+vec2(.5,192.5))/vec2(4096.,384.);
+        float shade=texture2D(cover,uvShade).r;
+        float dapple=billow(p*vec2(.72,1.64)+vec2(time*.139,0.));
+        float lit=1.-shade*(.35+.58*dapple);
+        c*=lit;
+        c+=vec3(.093,.058,.023)*smoothstep(.46,.69,crop)*(.33+.67*day)*lit;
+        c*=1.-.19*billow(p*.039);
+        float trackshade=1.-smoothstep(.19,.7,abs(crossRoad-branch));
+        c*=1.-.26*trackshade*smoothstep(65.,86.,p.x)*(1.-smoothstep(182.,208.,p.x));
+        vec2 coals=p-vec2(134.5,-11.45);
+        c+=vec3(.71,.284,.065)*(.63+.53*h)/(1.+2.8*dot(coals,coals));
         c*=1.-way*.25*smoothstep(3.7,6.,bank)*smoothstep(.5,.76,billow(.24*p));
         c*=1.-.21*way*smoothstep(.38,.62,crop);
         vec2 v=p-vec2(133.,-13.55);
@@ -212,7 +227,19 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       p.setXYZ(i, x, x > 38 ? rise(x, z) : surfaceHeight(x, z), z);
     }
     g.computeBoundingSphere();
-    group.add(new T.Mesh(g, groundMaterial));
+    const mesh=new T.Mesh(g,groundMaterial);
+    // The road winds through strips. Distant strips use the same edge
+    // vertices and a coarser interior, with no cracks along their banks.
+    if (xs.length===81) {
+      const distant:number[]=[];
+      const n=xs.length;
+      for(let row=0;row<divisions;row++)for(let i=0;i<80;i+=4){
+        const v=row*n+i;
+        distant.push(v,v+n,v+4,v+n,v+n+4,v+4);
+      }
+      mesh.userData={near:g.index,far:new T.Uint16BufferAttribute(distant,1)};
+    }
+    group.add(mesh);
   };
   // Equal edge samples on neighbouring strips, including the old camp grid.
   const first = grid.filter(x => x < 38);
@@ -240,6 +267,10 @@ function forest() {
     trees.push({ x, y: rise(x, z) - .5, z, h, w });
   }
   for (const tree of trees) {
+    if (tree.x>36 && tree.x<73 && tree.z>-20 && tree.z<-2) {
+      tree.z+=25;
+      tree.y=rise(tree.x,tree.z)-.5;
+    }
     if (tree.x > 48 && tree.z > centre(tree.x) && tree.z - centre(tree.x) < 44 &&
         (tree.x < 166 || Math.abs(tree.z - centre(tree.x) - spur(tree.x)) < 3)) {
       tree.z += 46; tree.y = rise(tree.x,tree.z) - .5;

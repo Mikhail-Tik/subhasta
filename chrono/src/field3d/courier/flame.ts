@@ -41,7 +41,7 @@ export function firesAt(u: Air, beds: number[][]) {
         float light=clamp(glow*.92+f*1.4,0.,1.);
         vec3 color=mix(vec3(.34,.384,.463),vec3(1.,.43,.083),light);
         color+=f*f*vec3(.94,.57,.34);
-        float alpha=(light+smoke)*(.39+.61*exp(-.09*max(0.,length(cameraPosition-pos)-7.)))*smoothstep(.0,.15,h)*(1.-smoothstep(19.,85.,length(cameraPosition-pos)));
+        float alpha=(light+smoke)*(.39+.61*exp(-.09*max(0.,length(cameraPosition-pos)-7.)))*smoothstep(.0,.15,h)*(1.-smoothstep(19.,85.+glass*178.,length(cameraPosition-pos)));
         gl_FragColor=vec4(pow(color,vec3(2.2)),min(1.,alpha));
         #include <colorspace_fragment>
       }`});

@@ -31,7 +31,7 @@ export function ease(a: number, b: number, x: number) {
   return u * u * (3 - 2 * u);
 }
 const mound = (x: number, r: number) => Math.exp(-(x * x) / (r * r));
-export const spur = (x: number) => 2 + 26 * ease(67, 132, x) * (1 - ease(138, 203, x));
+export const spur = (x: number) => 2 + 24.15 * ease(67, 132, x) * (1 - ease(138, 203, x));
 export const topZ = centre(lookout.site.x) + lookout.site.side;
 export const fork = (x: number) => -2.6 - Math.max(0, 965 - x) * .48;
 export const stream = (x: number, side: number) => x - bridge - .16 * side - .009 * side * Math.sin(side * .27);

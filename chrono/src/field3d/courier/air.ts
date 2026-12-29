@@ -15,7 +15,7 @@ export function morning(time: T.IUniform<number>) {
   grain.magFilter = T.LinearFilter;
   grain.needsUpdate = true;
   return {
-    time, day: { value: 0 }, grain: { value: grain }, opening: { value: -.08 },
+    time, day: { value: 0 }, glass: { value: 0 }, grain: { value: grain }, opening: { value: -.08 },
     mountFrame: { value: new T.Vector4() }, riderFrame: { value: new T.Vector4() },
     prints: { value: Array.from({ length: 4 }, () => new T.Vector3()) },
   };
@@ -24,7 +24,7 @@ export type Air = ReturnType<typeof morning>;
 
 export const atmosphere = /* glsl */ `
   uniform sampler2D grain;
-  uniform float time, opening, day;
+  uniform float time, opening, day, glass;
   varying vec3 pos;
   float n(vec2 p){ return texture2D(grain, (p+.5)/256.).r; }
   float billow(vec2 p){
@@ -64,6 +64,7 @@ export const atmosphere = /* glsl */ `
     low=mix(low,low*.27+.11,travel);
     float haze=(r*.010+max(0.,r-7.)*.026*low)*(1.-.36*day);
     c*=1.+day*vec3(.42,.345,.187);
+    haze*=1.-.34*glass;
     haze+=max(0.,r-153.)*.016;
     return mix(c,bank(normalize(d))*(.68+.31*smoothstep(0.,120.,r)),1.-exp(-haze));
   }
