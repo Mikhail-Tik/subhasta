@@ -44,7 +44,7 @@ export class RankLife {
   private memory: Memory;
   private readonly box = document.createElement('div'); private readonly lines: HTMLParagraphElement[] = [];
   private readonly choice = document.createElement('div'); private readonly tag = document.createElement('button');
-  private choiceKey = ''; private tagFor = ''; private looked = 0;
+  private choiceKey = ''; private tagFor = ''; private tagOver = ''; private looked = 0;
   private readonly v = new THREE.Vector3(); private readonly fwd = new THREE.Vector3();
   private clock = -1;
   constructor(private readonly o: RankLifeOptions) {
@@ -148,6 +148,12 @@ export class RankLife {
       const label = `${novel && ours ? `${this.o.life.composed}; ${this.o.life.quoted}` : novel ? this.o.life.quoted : this.o.life.composed} · источник`;
       if (this.tag.textContent !== label) this.tag.textContent = label;
       this.tagFor = shown.who;
+      /* over what the scene's caption says at the foot of the screen, however many lines that takes; measured when the caption changes */
+      const tale = this.o.host.querySelector<HTMLElement>('.cg-g-tale.cg-on'), key = tale ? `${tale.textContent}|${w}|${h}` : '';
+      if (key !== this.tagOver) {
+        this.tagOver = key;
+        this.tag.style.bottom = tale ? `${Math.round(this.o.host.getBoundingClientRect().bottom - tale.getBoundingClientRect().top + 6)}px` : '';
+      }
     }
   }
   /** his choice by its place in the list (a key, a test) */

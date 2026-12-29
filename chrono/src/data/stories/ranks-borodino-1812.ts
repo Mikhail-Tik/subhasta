@@ -95,18 +95,27 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
   const order = [...byRank(RANKS.indexOf('tallest')), ...byRank(RANKS.indexOf('middle')), ...byRank(RANKS.indexOf('shortest'))];
   const heights = new Map(order.map((m, i) => [m.man * 1000 + m.row, +(spread[i]! + 0.006 * (own01(m.row, m.man, 1) - 0.5)).toFixed(3)]));
   const tallOf = (m: { row: number; man: number }): number => Math.min(1.85, Math.max(1.55, heights.get(m.man * 1000 + m.row) ?? HEIGHT.mean));
-  /* how old: the privates of the lists (Целорунго, с. 184–185, табл. 54); a man's own place in that table, the same every time */
-  const yearsOf = (m: Around): number => {
-    const q = own01(m.row, m.man, 2) * 100; let sum = 0;
+  /* how old: the privates of the lists (Целорунго, с. 184–185, табл. 54). So many men as stand here are given the ages those shares have: the
+     youngest go to the two who start at a shot, the oldest to the old soldier beside them, the rest to each by his own number */
+  const ageAt = (q: number): number => {
+    let sum = 0;
     for (const [from, to, pct] of AGES) { if (q < sum + pct) return Math.round(from + ((q - sum) / pct) * (to - from)); sum += pct; }
-    return 47;
+    return AGES[AGES.length - 1]![1];
   };
+  const total = AGES.reduce((a, b) => a + b[2], 0), ages = mates.map((_, i) => ageAt(((i + 0.5) / mates.length) * total));
   /* ── a shot of the battery before them: two young soldiers start at it, the old one beside them does not. Who is young and who is old among these
         men is ours ── */
   const fr2 = M(2, -1), fr3 = M(3, -1), bl2 = M(-2, 1), young = new Set([fr2, bl2].filter((m): m is Around => !!m)), old = fr3;
   const cast = new Set([left, l2, l3, right, r2, front, frontL, frontR, fl2, fl3, fr2, fr3, bl2].filter((m): m is Around => !!m));
+  const years = new Map<Around, number>(), rest = mates.filter((m) => !young.has(m) && m !== old && m !== fl2 && m !== fl3).sort((a, b) => own01(a.row, a.man, 2) - own01(b.row, b.man, 2));
+  /* (the one who bows to a ball is young too, the one who checks him is old) */
+  const pool = [...ages];
+  for (const m of [...young, fl2].filter((m): m is Around => !!m)) years.set(m, pool.shift()!);
+  for (const m of [old, fl3].filter((m): m is Around => !!m)) years.set(m, pool.pop()!);
+  for (const m of rest) years.set(m, pool.splice(Math.floor(own01(m.row, m.man, 6) * pool.length), 1)[0]!);
+  const yearsOf = (m: Around): number => years.get(m) ?? 29;
   const people: Figure[] = mates.map((m): Figure => {
-    const tall = tallOf(m), years = young.has(m) ? 19 + Math.floor(3 * own01(m.row, m.man, 2)) : m === old ? 44 : yearsOf(m);
+    const tall = tallOf(m), years = yearsOf(m);
     const f: Figure = { id: id(m), space: 'field', dress: 'grenadier-coat-1812', pose: 'stand', at: [m.x - me.x, m.z - me.z], turn, height: tall, years,
       note: ours(m === left ? 'Сосед слева. Гренадер сводной дивизии Воронцова.' : m === right ? 'Сосед справа. Гренадер сводной дивизии Воронцова.' : 'Гренадер сводной дивизии Воронцова.', NOBODY + WHERE, BOG) };
     if (cast.has(m)) return f;
@@ -186,7 +195,7 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
     } });
   /* the young bow to a ball, the old tell them not to (Норов, с. 45 — of the first balls of that morning); the old one's word is the novel's */
   if (fl2 && fl3) stories.push({ id: 'duck', round: 74,
-    tells: once('Молодой поклонился ядру. Старый рядом одёрнул: «Что, знакомая?»', 'Норов, с. 45: новички кланяются ядрам, старые бойцы велят не кланяться — о гвардейской артиллерии в то же утро. ' + NOVEL, NOR, TOL),
+    tells: once('Молодой поклонился ядру. Старый одёрнул его.', 'Норов, с. 45: новички кланяются ядрам, старые бойцы велят не кланяться — о гвардейской артиллерии в то же утро. ' + NOVEL, NOR, TOL),
     cast: {
       [id(fl2)]: { steps: [
         { t: 0, face: ahead, does: wait('Ждёт.') },

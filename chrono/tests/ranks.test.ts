@@ -179,7 +179,7 @@ describe('no two alike, and not by chance', () => {
       expect(nods[0]!.t).toBeGreaterThan(0.4 + 0.1); expect(nods[0]!.t).toBeLessThan(0.4 + 0.4);
     }
     expect(shot.cast[young[0]!.id]!.steps[1]!.t).not.toBe(shot.cast[young[1]!.id]!.steps[1]!.t);
-    expect(old.years).toBe(44); expect(shot.cast[old.id]!.steps.some((s) => typeof s.does === 'object' && s.does.act === 'nod')).toBe(false);
+    expect(old.years).toBeGreaterThanOrEqual(40); expect(shot.cast[old.id]!.steps.some((s) => typeof s.does === 'object' && s.does.act === 'nod')).toBe(false);
     /* no battery near: nobody starts at a shot that is not fired */
     expect(company(place, { unit: 'ru-2-comb-gren', files: 7, ranks: 3, shots: [] }).v.tales.stories.some((s) => s.id === 'shot')).toBe(false);
     const view = src('field3d', 'view.ts'), vignettes = src('field3d', 'vignettes.ts');
@@ -211,13 +211,22 @@ describe('by the table of who served in the armies of 1812 (data/research/armies
   });
 
   it('their years are the lists\': most between twenty-one and thirty, few boys, few old men; the young who start at a shot are young', () => {
-    const years = c.v.people.filter((f) => f.id !== 'unter').map((f) => f.years!);
-    for (const y of years) { expect(y).toBeGreaterThanOrEqual(16); expect(y).toBeLessThanOrEqual(50); }
-    expect(new Set(years).size).toBeGreaterThan(9);
-    /* over many places the shares come to the table\'s */
-    const many: number[] = [];
-    for (let k = 0; k < 40; k++) many.push(...company(postPlace(POSTS[0]!, { x: k * 9.7, z: k * 3.1 }), { unit: 'u', files: 7, ranks: 3, shots: [] }).v.people.filter((f) => f.id !== 'unter').map((f) => f.years!));
-    expect(many.length).toBe(800);
+    const years = c.v.people.filter((f) => f.id !== 'unter').map((f) => f.years!).sort((a, b) => a - b), n = years.length;
+    expect(n).toBe(20);
+    /* in each band of the table as many men as its share of twenty, to within one */
+    let sum = 0; const total = AGES.reduce((a, b) => a + b[2], 0);
+    for (const [from, to, pct] of AGES) { const here = years.filter((y) => y >= from && y <= to).length; expect(Math.abs(here - (pct / total) * n), `${from}–${to}`).toBeLessThanOrEqual(1); sum += here; }
+    expect(sum).toBe(n);
+    const mean = years.reduce((a, b) => a + b, 0) / n;
+    expect(mean).toBeGreaterThan(27.5); expect(mean).toBeLessThan(30.5);   // the lists: 29
+    /* those who start at a shot and the one who bows to a ball are the youngest; the old soldier and the one who checks the young are the oldest */
+    const of = (id: string): number => c.v.people.find((f) => f.id === id)!.years!;
+    const shot = c.v.tales.stories.find((s) => s.id === 'shot')!, duck = c.v.tales.stories.find((s) => s.id === 'duck')!;
+    const starts = Object.entries(shot.cast).filter(([, p]) => p.steps.some((k) => typeof k.does === 'object' && k.does.act === 'nod')).map(([id]) => id);
+    expect(starts.length).toBe(2);
+    for (const id of starts) expect(of(id)).toBeLessThanOrEqual(21);
+    const [bows, checks] = Object.keys(duck.cast) as [string, string];
+    expect(of(bows)).toBeLessThanOrEqual(21); expect(of(checks)).toBeGreaterThanOrEqual(40);
   });
 
   it('a rank under fire: most stand still; nobody laughs or smiles in a rank that waits', () => {
