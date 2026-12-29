@@ -63,11 +63,22 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
     const fresh=t>64;
     horse.mesh.material.uniforms.fresh.value=Number(fresh);
     const wave=clock*1.91, turns=22+t*1.071;
+    steps(r,turns,t<10?1.63:1.14,pace);
+    // Fade round the near shoulder on a curved path, never through the face.
+    const eye=shoulder(t,view,over);
+    const {arc,inward}=eye;
+    camera.position.set(eye.x,eye.y,eye.z);
+    const pan=fresh?track(t,[[64,2.67],[74,2.41],[77,2.47],[81,2.75]]):track(t,[[0,.19],[20,-.26],[23,-.38],[26,-.885],[30,-.67],[32,-.662],[34,-.62],[37,.155],[39,.465],[40,.394],[43,-.782],[46,-.617]]);
+    camera.rotation.set(mix(pitch,-.226,over)+bob*.18-.089*inward,mix(look,pan,over)-.12*arc+.202*inward,-.26*r.roll+.004*walking*Math.cos(6.42*t),'YXZ');
+    camera.fov=74-12*over+5*inward-9*(ease(45,51,t)-ease(65,69,t))-16*settled;
+    camera.near=.034;
+    camera.updateProjectionMatrix();
+    // Only the moving eye continues through the hall. The next pose is
+    // determined by the route, including on the very first frame outside.
+    if(!pair.visible)return;
     // Solve in horse space, as in the approved still.
     pair.position.set(0,0,0);
     pair.quaternion.identity();
-    pair.updateMatrixWorld(true);
-    steps(r,turns,t<10?1.63:1.14,pace);
     r.hands=.039*pace*Math.sin(turns*tau-.62)-.156*ease(22,24.71,t)+.039*ease(32,37,t)+.014*Math.cos(wave);
     r.turn=.63*Math.sin(wave*.785)*pace+.66*ease(26,30,t);
     r.lean=.056*pace+.17*ease(26,28,t)*(1-ease(29,32,t));
@@ -111,16 +122,9 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
       bend('upperL',pat*.175,0,0,1);
       bend('handL',pat*.26*Math.cos(wave*1.8));
     }
-    // Fade round the near shoulder on a curved path, never through the face.
-    const eye=shoulder(t,view,over);
-    const {arc,inward}=eye;
-    camera.position.set(eye.x,eye.y,eye.z);
-    const pan=fresh?track(t,[[64,2.67],[74,2.41],[77,2.47],[81,2.75]]):track(t,[[0,.19],[20,-.26],[23,-.38],[26,-.885],[30,-.67],[32,-.662],[34,-.62],[37,.155],[39,.465],[40,.394],[43,-.782],[46,-.617]]);
-    camera.rotation.set(mix(pitch,-.226,over)+bob*.18-.089*inward,mix(look,pan,over)-.12*arc+.202*inward,-.26*r.roll+.004*walking*Math.cos(6.42*t),'YXZ');
-    camera.fov=74-12*over+5*inward-9*(ease(45,51,t)-ease(65,69,t))-16*settled;
-    camera.near=.034;
-    camera.updateProjectionMatrix();
-    pair.updateMatrixWorld(true);
+    // The breath needs the bit, not the world matrices of all four legs
+    // and every finger. Three updates descendants together at render time.
+    horse.mesh.updateWorldMatrix(true,false);
     reach(rig,'L',v.set(-3.32,1.493+.052*Math.cos(wave*1.8),1.67+.104*Math.sin(wave*1.8)),pat);
     // In first person the courier's torso is below the eye, never in its path.
     ghost.copy(camera.position).applyMatrix4(inverse);

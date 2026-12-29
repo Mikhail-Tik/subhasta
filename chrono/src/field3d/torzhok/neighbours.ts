@@ -198,11 +198,11 @@ export function contact(root:T.Group) {
   const o=new T.InstancedMesh(geom,ink,4);
   o.frustumCulled=false;
   root.add(o);
-  const m=new T.Matrix4();
+  const m=new T.Matrix4(), yaw=new T.Matrix4();
   return (t:number)=>{
     const a=route(t);
     const x=mix(a.x,a.px,ease(26,29,t)),z=mix(a.z,a.pz,ease(26,29,t));
-    o.setMatrixAt(0,m.makeScale(1.87,1,3.76).premultiply(new T.Matrix4().makeRotationY(a.yaw)).setPosition(a.x,.029,a.z));
+    o.setMatrixAt(0,m.makeScale(1.87,1,3.76).premultiply(yaw.makeRotationY(a.yaw)).setPosition(a.x,.029,a.z));
     o.setMatrixAt(1,m.makeScale(.908,1,1.16).setPosition(x,.032+a.floor,z));
     o.setMatrixAt(2,m.makeScale(1.12,1,.831).setPosition(2.71,.026,-4.13));
     o.setMatrixAt(3,m.makeScale(.95,1,.82).setPosition(-7.64,.027,-1.45));

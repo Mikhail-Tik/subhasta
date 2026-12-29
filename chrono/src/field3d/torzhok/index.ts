@@ -148,18 +148,19 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
         eye.set(visitor.cx,visitor.cy,visitor.cz);
         if(offset)eye.set(eye.x+offset.x,eye.y+offset.bob,eye.z+offset.z);
         const section=sectionTime(t);
-        if(section<52.8){
+        outside.visible=pair.visible=section<threshold;
+        if(outside.visible){
           mare?.(clock,t);
           dog?.(t,clock);
           shadow?.(t);
           if(lead&&workers)lead(reaction.work,bit=>workers.work(t,reaction.work,eye,bit));
         }
         workers?.home(t,clock,eye,reaction);
-        gate(t,clock);
-        meet(t,clock,eye,trip.speaking,focus,reaction);
-        faces?.(clock,voice);
+        if(outside.visible)gate(t,clock);
+        meet(t,clock,eye,trip.speaking,focus,reaction,outside.visible);
+        faces?.(clock,voice,outside.visible);
         move(t,clock,pat,camera,third);
-        if(mist) {
+        if(mist&&outside.visible) {
           mist.position.set(0,1.44,-1.376).applyMatrix4(horse.mesh.material.uniforms.neck.value).applyMatrix4(horse.mesh.matrixWorld);
           mist.quaternion.copy(pair.quaternion);
           mist.material.uniforms.power.value=.091+.388*ease(20,26,t);
@@ -172,9 +173,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
         }
         const enter=ease(48.67,54.81,section);
         office?.(section,clock,camera.position,town.lamps,t,reaction);
-        outside.visible=section<threshold;
         town.front.visible=section<52.8;
-        pair.visible=section<threshold;
         ambient.intensity=.84+.51*(1-ease(4,12,t))-.085*enter;
         ambient.groundColor.set(0x967861);
         sun.intensity=1.5-1.42*enter;

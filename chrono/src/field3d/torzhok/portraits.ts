@@ -230,8 +230,9 @@ export function portraits(root:T.Group) {
     man.scale.x*=role.width;
     return {expression,fig,eyes,mesh,man};
   });
-  return (clock:number,speaking:string)=>{
+  return (clock:number,speaking:string,outside:boolean)=>{
     cast.forEach(({expression,fig,eyes,mesh,man},i)=>{
+      if(!outside&&i!==0&&i!==2&&i!==5)return;
       eyes.aim(mesh,man.userData.gaze);
       const dt=(clock+i*1.43+(i===1?.41:0))%(3.45+i*.32);
       const shut=1-T.MathUtils.smoothstep(Math.abs(dt-.47),.017,.103);

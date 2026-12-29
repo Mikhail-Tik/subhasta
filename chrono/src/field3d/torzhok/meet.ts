@@ -53,7 +53,7 @@ function flap(master:Actor) {
 
 export function meeting(c:Cast) {
   const hat=takeOff(c.driver.body.man.parent!,c.driver.body);
-  const lead=new T.Vector3(), loose=flap(c.master);
+  const lead=new T.Vector3(),target=lead.clone(),point=lead.clone(), loose=flap(c.master);
   // Lift the stirrup leather, shorten it, settle the iron and step aside.
   const tack=new Batch();
   tack.line([[0,0,0],[.068,-.084,.069],[.124,-.192,.013],[.026,-.331,-.081]],.012,0x4b2b1e);
@@ -130,12 +130,12 @@ export function meeting(c:Cast) {
     const glance=hold*(.045+.84*Math.pow(.5+.5*Math.cos(1.28*clock-1.86),3)+attend);
     lead.copy(eye);
     if(keeper){
-      lead.lerp(new T.Vector3(-1.665,1.106,-7.329+.081*Math.sin(clock)),writing);
-      lead.lerp(new T.Vector3(.13,1.949,-5.42),call);
+      lead.lerp(target.set(-1.665,1.106,-7.329+.081*Math.sin(clock)),writing);
+      lead.lerp(target.set(.13,1.949,-5.42),call);
     }else if(fresh){
-      lead.lerp(new T.Vector3(-1.41,1.338,.51),1-ease(74,77,t));
+      lead.lerp(target.set(-1.41,1.338,.51),1-ease(74,77,t));
     }else{
-      lead.lerp(new T.Vector3(-3.018,1.481,1.146),Math.min(1,glance));
+      lead.lerp(target.set(-3.018,1.481,1.146),Math.min(1,glance));
       lead.y-=bow*.591;
       lead.x+=.172*attend;
     }
@@ -171,7 +171,7 @@ export function meeting(c:Cast) {
       for(const name of Object.keys(rest)) r.bones[name].quaternion.slerp(rest[name],salute);
       man.position.y=mix(man.position.y,at.y,salute);
     }
-    man.updateMatrixWorld(true);
+    man.updateWorldMatrix(true,false);
     if(keeper)signOfCross(r,news,t,lead);
     if(!keeper){
       leather.visible=fresh&&t>72.25&&t<80.79;
@@ -201,7 +201,7 @@ export function meeting(c:Cast) {
     if(actor.harness){
       const take=hat(news,t);
       actor.harness.visible=!fresh;
-      const hand=r.bones.handL.localToWorld(actor.handle.clone());
+      const hand=r.bones.handL.localToWorld(point.copy(actor.handle));
       // He takes the reins with the right hand. The left still carries
       // the collar by the loop, turned edgeways to clear the horse.
       const carry=ease(23.64,26,t);
@@ -214,12 +214,12 @@ export function meeting(c:Cast) {
     for(const [i,side] of ['L','R'].entries())
       r.bones['foot'+side].getWorldPosition(c.feet[i+(keeper?2:0)]);
   }
-  return (t:number, clock:number, eye:T.Vector3, who:string, focus:number,news:Reaction)=>{
+  return (t:number, clock:number, eye:T.Vector3, who:string, focus:number,news:Reaction,outside:boolean)=>{
     if(who||focus<.001){
       driver=Number(who==='torzhok-driver');
       master=Number(who==='torzhok-master');
     }
     animate(c.master,true,t,clock,eye,master*focus,news);
-    animate(c.driver,false,t,clock,eye,driver*focus,news);
+    if(outside)animate(c.driver,false,t,clock,eye,driver*focus,news);
   };
 }

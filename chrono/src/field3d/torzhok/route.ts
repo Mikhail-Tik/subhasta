@@ -4,7 +4,8 @@ export const duration = 64;
 export const end=96;
 // The wall, the porch and the yard share a landing. On the return leg
 // uncover the yard while the lintel still hides most of it.
-export const sectionTime=(t:number)=>t<=duration?t:track(t,[[64,64],[65.08,56],[66,48.5],[67,47.8],[69.37,45.5],[73,39],[96,34]]);
+const returnPath:Track=[[64,64],[65.08,56],[66,48.5],[67,47.8],[69.37,45.5],[73,39],[96,34]];
+export const sectionTime=(t:number)=>t<=duration?t:track(t,returnPath);
 export const saddle = 22;
 export const stop = 31;
 export const ease = (a: number, b: number, t: number) => {
@@ -42,7 +43,19 @@ function outbound(t:number){
   return {x,z,yaw,px,pz,floor,walking,progress:ease(74.89,79.34,t),pace:.28*(1-ease(70,74,t))+ease(80.45,82.73,t)};
 }
 
-export function route(t:number) {
+// A pure sample shared by the camera, contact shadows, the horse and the
+// people on the road. Pausing time leaves just the independent gestures.
+function sampleOnce<A>(sample:(t:number)=>A) {
+  let at=NaN, value:Readonly<A>;
+  return (t:number)=>{
+    if(at!==t){value=sample(t);at=t;}
+    return value;
+  };
+}
+export const route=sampleOnce(pathAt);
+export const sight=sampleOnce(viewAt);
+
+function pathAt(t:number) {
   if(t>duration)return outbound(t);
   const x=track(t,[[0,-1.195],[5,.264],[8,.25],[12,-.3],[17,-2.68],[20,-3.05],[34.6,-3.05],[36,-3.1],[37,-3.7],[40,-7.79],[43,-11.2],[49,-13.42],[62,-13.42]]);
   const z=track(t,[[0,34],[5,24.4],[8.5,17.75],[10.4,14.53],[14,9.98],[18,5.53],[21,2.55],[22,2.33],[34.6,2.33],[36,.82],[37,-.04],[39,-.38],[41,.31],[45,3.81],[49,6.8],[64,6.8]]);
@@ -54,7 +67,7 @@ export function route(t:number) {
   return {x,z,yaw,px,pz,floor,walking,progress:1-ease(24.5,29.92,t),pace:1-ease(20.34,22,t)+ease(34.63,36.8,t)*(1-ease(47,49,t))};
 }
 
-export function sight(t:number) {
+function viewAt(t:number) {
   const {x,z,yaw,px,pz,floor,walking,pace,progress}=route(t);
   if(t>duration){
     const settled=1-ease(64.13,65.34,t), bob=.006*Math.sin(t*1.93)+walking*.026*Math.sin(t*12.84)+pace*progress*.031*Math.sin(t*13.44);
