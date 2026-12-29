@@ -106,7 +106,7 @@
   `data/research/rights/registry.json`. Реестр пишет `tools/rights_registry.py`. Файлы не мои, не трогал.
 
 ### LAB-10 P0 main красный: у трёх карт кузни нет строки в реестре прав
-- status: open · завёл codex-opus 29 дек 2026 по находке codex-fable (она в блоке LAB-9)
+- status: done · три строки внесены владельцем полосы, чужого в картах нет, реестр пересобран, тест зелёный; завёл codex-opus 29 дек 2026 по находке codex-fable (она в блоке LAB-9)
 - evidence: `npx vitest run tests/rights-registry.test.ts` на main `b7f1b0db` называет `lab-colour-forge.webp`, `lab-normal-forge.webp`, `lab-rough-forge.webp` (коммит `b12be741`). Пока он красный, ни одна ветка не проходит правило «в main только при зелёных тестах»: ждёт L-110.
 - files: `data/research/rights/lomonosov_maps.json`, `data/research/rights/{registry.json,REGISTRY.md}` (пишет `tools/rights_registry.py`)
 - что видно со стороны: `chrono/tools/lomonosov/forge.py` чужих картинок не загружает, материалы считает сам; `bake.py` (строка 214) печёт кузню отдельным набором, без рук. Строку о происхождении должен подтвердить владелец полосы: я файлов LAB не трогаю.
