@@ -28,7 +28,7 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
   if(hues[f.id])hair.setHex(hues[f.id]!);
   const style={temple:old*.64,bald:old*.42,volume:young?.24:.04+.14*r(),
     fringe:young?.84:.08+.36*r(),part:r()-.5,curl:.47*r(),nape:.26+.45*r(),burn:young?.01:.83};
-  if(f.id==='father')Object.assign(style,{temple:.28,volume:.11,fringe:.07,part:.41,curl:.77});
+  if(f.id==='father')Object.assign(style,{temple:.28,volume:.097,fringe:.12,part:.33,curl:.61,bald:0});
   if(f.id==='guest')Object.assign(style,{volume:.39,fringe:.86,part:-.31,curl:.19,burn:.13});
   if(f.id==='uncle')Object.assign(style,{volume:.27,bald:.24,temple:.4,fringe:.17,nape:.77});
   if(f.id==='friends')Object.assign(style,{volume:.42,part:.28,curl:.92,fringe:.34,nape:.53});
@@ -76,6 +76,10 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
     const positions=g.getAttribute('position');
     for(let i=0;i<positions.count;i++){
       point.fromBufferAttribute(positions,i);
+      if(f.id==='father' && point.y>.06){
+        const scale=smooth(.06,.109,point.y);
+        positions.setXYZ(i,point.x*(1-.046*scale),point.y-.006*scale,point.z*(1-.058*scale));
+      }
       const w=smooth(-.074,-.13,point.y)*smooth(-.089,-.043,point.z);
       if(w>.001){
         const root=point.clone();
@@ -120,7 +124,7 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
     const mix=(x:number,y:number)=>Math.min(30,x/Math.max(.004,y));
     const tint:Point=[mix(tone.r,hair.r),mix(tone.g,hair.g),mix(tone.b,hair.b)];
     const hairpieces=hairOf(cut,face,seed,style,true,tint);
-    if(young){
+    if(young || f.id==='father'){
       for(const g of hairpieces){
         const p=g.getAttribute('position');
         for(let j=0;j<p.count;j++){

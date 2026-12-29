@@ -578,10 +578,21 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
                 -.14*abs(cos(.88*rite))-.62*meeting.x-.172*meeting.y-.101*smoothstep(63.6,64.31,rite)*(1.-smoothstep(64.73,65.51,rite)));
           }
           if(old)lift+=.19*gasp-.284*wipe;
-          if(red)lift+=-.205+.187*sin(rite*.619);
+          if(red)lift+=-.13+.154*sin(rite*.619);
           if(girl)lift-=.17+.161*cos(rite*1.11);
-          transformed.y+=dot(q.xz,facing)*lift;
-          transformed.xz-=facing*q.y*lift;
+          if(red){
+            // Pitch in the plane of the turned face. A shear along the
+            // original bearing would stretch the crown in profile.
+            float a=glance-.638+.132*sin(.318*phase);
+            float tilt=lift+.041*cos(.78*phase),proj=dot(q.xz,facing);
+            vec2 dir=mat2(cos(a),-sin(a),sin(a),cos(a))*facing;
+            transformed.y+=proj*sin(tilt)+q.y*(cos(tilt)-1.);
+            transformed.xz+=dir*((cos(tilt)-1.)*proj-sin(tilt)*q.y);
+            nod=0.;
+          }else{
+            transformed.y+=dot(q.xz,facing)*lift;
+            transformed.xz-=facing*q.y*lift;
+          }
         }
         if(red && rite>=0.){
           float a=glance-.638+.132*sin(.318*phase);
