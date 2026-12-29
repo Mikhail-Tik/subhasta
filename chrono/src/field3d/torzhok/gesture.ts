@@ -13,6 +13,28 @@ export function carried(r:Walker, name:string) {
   const joint=r.bones[name], bind=arm.boneInverses[arm.bones.indexOf(joint)];
   return (v:T.Vector3,x:number,y:number,z:number)=>joint.localToWorld(v.set(x,y,z).applyMatrix4(bind));
 }
+// reach() aims the wrist. Match the metacarpals to a fixed object as
+// well, compensating for a rolled wrist and the actor's individual scale.
+export function grasp(r:Walker,side:'L'|'R'){
+  const palm=carried(r,'hand'+side),tip=new T.Vector3(),aim=tip.clone(),anchor=tip.clone();
+  const start=new T.Quaternion(),elbow=new T.Quaternion();
+  const hand=r.bones['hand'+side],sign=side==='L'?1:-1;
+  return (point:T.Vector3,amount:number,close:number)=>{
+    if(amount<=0)return;
+    grip(r,side,close);
+    aim.copy(point);
+    const shoulder=r.bones['upper'+side],arm=r.bones['arm'+side];
+    start.copy(shoulder.quaternion);elbow.copy(arm.quaternion);
+    for(let i=0;i<3;i++){
+      reach(r,side,aim,1);
+      palm(tip,.206*sign,.718,.012);
+      hand.getWorldPosition(anchor);
+      aim.subVectors(anchor,tip).add(point);
+    }
+    shoulder.quaternion.slerp(start,1-amount);
+    arm.quaternion.slerp(elbow,1-amount);
+  };
+}
 export function takeOff(parent:T.Object3D,r:Walker){
   const b=new Batch(),head=carried(r,'skull'),hand=carried(r,'handL');
   const profile=[[.104,-.021],[.108,.009],[.103,.036],[.095,.052],[.072,.067],[.037,.078],[0,.081]];
@@ -26,28 +48,39 @@ export function takeOff(parent:T.Object3D,r:Walker){
   const base=(r.man.getObjectByName('Boots') as T.SkinnedMesh).skeleton;
   const bind=base.boneInverses[base.bones.indexOf(r.bones.skull)];
   const matrix=new T.Matrix4();
+  const brim=hat.geometry.attributes.position,uncurled=brim.array.slice();
+  const pinch=grasp(r,'L'),turn=new T.Quaternion(),palm=v.clone();
+  let pressure=0;
   return (news:Reaction,t:number)=>{
     const elapsed=Math.min(news.grief,(34.67-t)*1.463);
-    const lower=ease(1.44,2.54,elapsed),take=ease(.18,1.04,elapsed);
-    const lift=ease(1.05,1.47,elapsed)*(1-ease(1.53,2.28,elapsed));
-    const away=ease(.962,1.22,elapsed);
-    const rise=lift*.109;
-    const worn=head(v,0,1.72,.027);
-    hat.position.copy(worn);
+    const take=ease(.19,1.04,elapsed),away=ease(1.09,1.41,elapsed);
+    const tilt=ease(1.12,1.97,elapsed),lower=ease(1.51,2.68,elapsed);
+    const press=ease(.96,1.21,elapsed)-.47*ease(1.54,2.66,elapsed);
+    const forward=ease(1.08,1.71,elapsed);
+    head(hat.position,0,1.72,.027);
     hat.quaternion.setFromRotationMatrix(matrix.multiplyMatrices(r.bones.skull.matrixWorld,bind).extractRotation(matrix));
     if(take>0){
-      head(goal,.118,1.648,.051);
-      goal.y+=rise;
-      goal.lerp(r.man.localToWorld(v.set(.142,1.215,.256)),lower);
-      goal.z+=.14*lift;
-      grip(r,'L',1-.44*take);
-      reach(r,'L',goal,take);
-      hand(goal,.204,.716,.01);
-      goal.add(v.set(-.089+.054*lower,-.014-.065*lower,.017).applyQuaternion(r.man.quaternion));
-      hat.position.lerp(goal,away);
-      q.copy(r.man.quaternion);
-      q.multiply(new T.Quaternion().setFromAxisAngle(v.set(1,0,0),-1.31*lower));
-      hat.quaternion.slerp(q,away);
+      // Roll the front edge past the forehead, forward over the brow
+      // before letting the weight of the elbow carry the cap to the coat.
+      hat.position.add(v.set(.052*forward,.032*Math.sin(Math.PI*tilt),.21*forward).applyQuaternion(r.man.quaternion));
+      hat.position.lerp(r.man.localToWorld(v.set(.132,1.186,.238)),lower);
+      q.copy(r.man.quaternion).multiply(turn.setFromEuler(new T.Euler(.29*tilt-1.523*lower,.16*lower,-.26*tilt)));
+      hat.quaternion.slerp(q,tilt);
+      const anchor=v.set(.073-.014*press,.005,.079).applyQuaternion(hat.quaternion);
+      goal.copy(hat.position).add(anchor);
+      r.turn('handL',-.16+.21*take-.38*lower,-.3+.34*take,-.196*tilt);
+      pinch(goal,take,.67-.54*take+.69*press);
+      hand(palm,.206,.718,.012);
+      hat.position.lerp(palm.sub(anchor),away);
+    }
+    if(pressure!==press){
+      for(let i=0;i<brim.count;i++){
+        const x=uncurled[3*i],y=uncurled[3*i+1],z=uncurled[3*i+2];
+        const k=press*Math.exp(-(((x-.078)/.052)**2+((z-.081)/.055)**2));
+        brim.setXYZ(i,x-.014*k,y+.007*k*Math.cos(96*x),z-.009*k);
+      }
+      brim.needsUpdate=true;
+      pressure=press;
     }
     return take;
   };

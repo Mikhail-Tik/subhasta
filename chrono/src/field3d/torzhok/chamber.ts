@@ -222,6 +222,7 @@ export function chamber(root:T.Group,assets:Wardrobe,air:Air,scene:T.Scene,maste
     lamps[1].intensity=5.2-4.32*k-3.86*(1-k)*ease(64,65,out)*(1-ease(68,71,out));
     lamps[1].distance=6.7;
     candle.position.set(.08-1.15*ease(27,42,t),1.76,-6.5).lerp(point.set(-1.357,1.496,-7.77),k);
+    candle.position.x-=.121*(ease(56.65,57.66,out)-ease(58.986,59.53,out));
     candle.intensity=(12-8.63*ease(26,43,t)-2.04*k)*honey;
     lamps[3].position.set(-4.86,2.93,1.65).lerp(point.set(-.76,1.49,-10.55),k);
     lamps[3].intensity=3.08-1.70*k;

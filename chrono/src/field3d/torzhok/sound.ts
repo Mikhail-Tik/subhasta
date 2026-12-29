@@ -36,9 +36,9 @@ export function sound(signal:AbortSignal) {
   const action=(wound:number,call:number)=>{
     if(!active||!gesture.src)return;
     const cue=call>=-1.86?136:wound>=0?132:0;
-    if(cue===136&&region===108&&audio.currentTime<121)audio.currentTime=121;
+    if(cue===136&&region===108&&audio.currentTime<121&&!audio.seeking)audio.currentTime=121;
     const age=cue===136?call+1.86:wound;
-    if(cue&&cue!==effect&&age<.7){
+    if(cue&&cue!==effect&&age<1.6){
       effect=cue;
       gesture.currentTime=cue+Math.max(0,age);
       if(!document.hidden)void gesture.play().catch(()=>{});

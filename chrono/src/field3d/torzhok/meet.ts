@@ -73,7 +73,9 @@ export function meeting(c:Cast) {
     const attend=ease(.06,.63,news.hush)-ease(1.94,3.63,news.hush);
     const writing=sit*(.33+.67*ease(57,59.82,t))*(1-ease(-.05,.56,news.battle))*
       (1-.86*(ease(.08,.63,news.answer)-ease(1.38,2.46,news.answer)));
-    const call=(ease(-.43,.61,news.call)-ease(3.16,4.63,news.call))*(1-ease(64,66,t));
+    const glanceBack=(ease(-.41,.45,news.call)-ease(2.01,3.18,news.call))*(1-ease(64,65,t));
+    const call=(ease(.073,.96,news.call)-ease(1.65,2.68,news.call))*(1-ease(64,65,t));
+    const invite=(ease(.635,1.131,news.call)-ease(1.294,2.04,news.call))*(1-ease(64,65,t));
     const run=fresh&&!keeper? .62*(ease(76.54,77.29,t)-ease(78.34,79.58,t))
       +.68*(ease(66,69,t)-ease(71,72.56,t))+.39*(ease(72.76,73.29,t)-ease(74.07,74.66,t)):keeper ? .55*(ease(24.67,26.51,t)-ease(29,30.6,t)+ease(34,35.1,t)-ease(37.41,38.1,t))+ease(15.7,16.7,t)*(1-ease(20.8,22,t))+ease(38.3,40.2,t)*(1-ease(54.1,55.6,t)):
       ease(15.97,17.21,t)*(1-ease(21.43,22.37,t))+.63*ease(22.56,23.15,t)*(1-ease(24.6,25.7,t))+ease(34.4,36.5,t)*(1-ease(47,49.8,t));
@@ -134,7 +136,7 @@ export function meeting(c:Cast) {
     lead.copy(eye);
     if(keeper){
       lead.lerp(target.set(-1.665,1.106,-7.329+.081*Math.sin(clock)),writing);
-      lead.lerp(target.set(.13,1.949,-5.42),call);
+      lead.lerp(target.set(.13,1.949,-5.42),glanceBack);
     }else if(fresh){
       const down=ease(73.46,74.25,t)-ease(75.86,76.84,t);
       lead.lerp(target.set(-1.18,1.48-.57*down,.616-.376*down),1-ease(76.2,77.63,t));
@@ -152,11 +154,11 @@ export function meeting(c:Cast) {
     }
     if(keeper){
       const on=1-coat;
-      const beckon=.77*call+.6*(ease(33.5,34.6,t)-ease(36.3,37.66,t));
+      const beckon=.376*invite+.6*(ease(33.5,34.6,t)-ease(36.3,37.66,t));
       r.turn('upperR',-.11-.54*sw-.63*on-.77*sit-beckon,-.32*on,-.16-.88*on-.45*beckon-.22*sit);
       r.turn('armR',-.37-1.47*on-.47*sit-.42*beckon,.47*on-.18*sit);
       r.turn('handR',.06+.07*breath,-.4*on+.08);
-      grip(r,'R',.14+.08*call);
+      grip(r,'R',.17+.12*breath+.33*invite);
       r.turn('upperL',.17+.39*sw-.33*on-.99*sit,-.29,.33);
       r.turn('armL',-.91-.66*on-.12*sit,-.23);
       r.turn('handL',.24,-.3);
@@ -202,6 +204,15 @@ export function meeting(c:Cast) {
       reach(r,'L',lead.set(-1.964,1.124,-7.735),sit);
       r.turn('handR',.56*sit,.67*sit,.06*sit);
       r.turn('handL',.284*sit,-.72*sit,-.062*sit);
+    }
+    if(keeper&&invite>0){
+      // A short beckoning motion inside his own side of the table.
+      // The elbow never crosses the line of the woman's sleeves.
+      const flick=ease(.982,1.262,news.call)-ease(1.285,1.63,news.call);
+      const y=1.436+.245*rise+.061*flick;
+      reach(r,'R',lead.set(-2.164-.07*flick,y,-7.13+.048*flick),invite);
+      r.turn('handR',.07-.344*flick,.092+.42*flick,.092*invite);
+      grip(r,'R',.13+.54*(ease(1.14,1.39,news.call)-ease(1.53,2.09,news.call)));
     }
     if(actor.harness){
       const take=hat(news,t);

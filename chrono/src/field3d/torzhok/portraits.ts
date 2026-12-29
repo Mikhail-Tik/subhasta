@@ -41,6 +41,7 @@ export function headGeometry(role: Part, index: number) {
   const g=new T.BufferGeometry();
   const parts=[base,fine], indices:number[]=[];
   let points=0;
+  const kerchief:number[]=[];
   const keep=parts.map((geo,j)=>{
     const a=geo.attributes, src=geo.index!;
     const map=new Map<number,number>();
@@ -69,6 +70,10 @@ export function headGeometry(role: Part, index: number) {
         indices.push(map.get(source)!);
       }
     }
+    for(const vertex of cloth){
+      const dest=map.get(vertex);
+      if(dest!==undefined)kerchief.push(dest);
+    }
     points+=map.size;
     return map;
   });
@@ -85,6 +90,19 @@ export function headGeometry(role: Part, index: number) {
     g.setAttribute(key,new T.BufferAttribute(data,n));
   }
   g.setIndex(indices);
+  // Only the scarf from this instance. Preserve the common facial
+  // geometry and pore normals. The tucked corners pick up less skylight.
+  const {position:p,normal:n,color}=g.attributes;
+  for(const k of kerchief){
+    const x=p.getX(k),y=p.getY(k),z=p.getZ(k);
+    const u=139*x+66*z+1.36*Math.sin(25*y+6*z);
+    const fold=Math.cos(u)+.43*Math.sin(1.92*u-19*y);
+    const under=1-T.MathUtils.smoothstep(y,1.442,1.55);
+    const shade=.73+.132*fold-.068*under;
+    const pleat=.0039*fold+.0011*Math.sin(104*z+11*y);
+    p.setXYZ(k,x+pleat*n.getX(k),y+pleat*n.getY(k),z+pleat*n.getZ(k)-.032*under*(1-T.MathUtils.smoothstep(z,-.074,.022)));
+    color.setXYZ(k,color.getX(k)*shade,color.getY(k)*shade*.67,color.getZ(k)*shade*.39);
+  }
   for(const src of parts)src.dispose();
   return {g,fig};
 }
@@ -271,6 +289,24 @@ export function portraits(root:T.Group) {
     const shirt=skin.skeleton.boneInverses[skin.skeleton.bones.indexOf(chest)];
     const base=shirt.clone().multiply(bind.clone().invert()).multiply(mesh.matrix);
     stock(chest,shirt,i);
+    if(i===2){
+      // Under-chin tie and rolled selvedges, following the head. The
+      // tucked ends of the common scarf would otherwise hide in the bib.
+      const knot=new Batch();
+      knot.oval([.016,1.464,.143],[.032,.015,.023],0x9d794f);
+      for(const s of [-1,1]){
+        for(let fold=0;fold<3;fold++){
+          const dx=.008*fold;
+          const path:Point[]=[[s*(.081+dx),1.578,.072],[s*(.071+dx),1.519,.112],
+            [s*(.04+dx),1.482,.128],[.016,1.464,.149],[.02+s*(.021+dx),1.429,.156],
+            [.04+s*(.039+dx),1.391+.018*s+.004*fold,.153]];
+          knot.line(path,fold?.007:.009,fold===1?0x967851:0xc2a57c,22);
+        }
+      }
+      const bow=knot.finish(bone,undefined,false);
+      bow.matrixAutoUpdate=false;
+      bow.matrix.copy(bind);
+    }
     if(role.scale)man.scale.setScalar(role.scale);
     man.scale.x*=role.width;
     return {expression,fig,eyes,mesh,man,chest,base,chestFromHead};

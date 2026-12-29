@@ -1,6 +1,6 @@
 import * as T from 'three';
 import { Batch } from './work';
-import { carried } from './gesture';
+import { carried,grasp } from './gesture';
 import { grip, type Walker } from './people';
 import type { Reaction } from './news';
 import { reach } from './reach';
@@ -70,6 +70,13 @@ export function register(room:T.Group,scene:T.Scene,master:Walker,quill:T.Mesh){
     trace.stick([pt.x,pt.y,pt.z],path(v,(j+1)/206).toArray(),.0011,0x2e1d12,.00094,4);
   }
   const line=trace.finish(room,undefined,false), count=line.geometry.index!.count;
+  // F-45 builds both lights into one geometry and swaps in its lit
+  // version at entry. Move the left stem, its wick and the rendered flame
+  // together. The other candlestick remains planted.
+  const sticks=scene.getObjectByName('candles') as T.Mesh<T.BufferGeometry>;
+  const fist=grasp(master,'R'),closeLeft=grasp(master,'L');
+  const delta=new T.Vector3(),stem=delta.clone();
+  let moved=false,lit:T.BufferGeometry|undefined,homeStem:Float32Array;
   const reset=new T.Vector3();
   quill.geometry.translate(-ink.x,-ink.y,-ink.z);
   return (t:number,news:Reaction)=>{
@@ -77,8 +84,8 @@ export function register(room:T.Group,scene:T.Scene,master:Walker,quill:T.Mesh){
     // She has pushed the warrant across the table. The keeper lifts its
     // corner to read the seal before turning back to the last entry.
     const across=ease(57.94,59.14,t)-ease(61.51,62.46,t);
-    const read=ease(59.24,59.95,t)-ease(60.79,61.43,t);
-    const hold=ease(58.35,59.53,t)-ease(61.14,61.83,t);
+    const read=ease(59.64,60.18,t)-ease(60.79,61.43,t);
+    const hold=ease(59.46,60.02,t)-ease(61.14,61.83,t);
     paper.position.copy(home).lerp(v.set(-1.751,1.114,-7.203),across);
     paper.position.y+=.238*read;
     paper.rotation.set(-.18*read,rest-.433*across,-.78*read,'YXZ');
@@ -96,16 +103,38 @@ export function register(room:T.Group,scene:T.Scene,master:Walker,quill:T.Mesh){
       reach(master,'R',v.fromBufferAttribute(fold,15*20+6).add(reset.set(-.052,.033,-.006)),pinch);
     }
     const trim=ease(56.97,58.22,t)-ease(59.28,60.55,t);
+    const brace=ease(55.79,56.63,t)-ease(59.41,59.91,t);
+    const draw=ease(56.65,57.66,t)-ease(58.986,59.53,t);
+    if(lit!==sticks.geometry){
+      lit=sticks.geometry;
+      homeStem=new Float32Array(lit.attributes.position.array);
+    }
+    const bob=.063*Math.sin(Math.PI*draw)+.019*draw;
+    delta.set(-.282*draw,bob,.156*draw);
+    const stems=lit.attributes.position;
+    if(draw||moved){
+      for(let j=0;j<stems.count;j++){
+        const x=homeStem[3*j];
+        if(x<0)stems.setXYZ(j,x+delta.x,homeStem[3*j+1]+delta.y,homeStem[3*j+2]+delta.z);
+      }
+      stems.needsUpdate=true;
+      moved=draw>0;
+    }
+    if(brace){
+      stem.copy(sticks.position).add(v.set(-.11,.086,.01)).add(delta);
+      fist(stem,brace,.29+.83*brace);
+    }
     const clip=ease(58.63,58.91,t),up=Math.sin(Math.PI*trim);
     scissors.position.set(-1.997+.531*trim,1.112+.333*trim+.058*up,-7.916+.169*trim);
+    scissors.position.addScaledVector(delta,trim);
     scissors.rotation.set(.48*clip,-.14-.14*trim,.96*(1-trim), 'YXZ');
     if(trim>0){
-      reach(master,'L',v.copy(scissors.position).add(reset.set(-.305,.035,-.036)),trim);
+      closeLeft(scissors.localToWorld(v.set(-.226,.016,-.012)),trim,.5+.28*trim);
       grip(master,'L',.5+.28*trim);
       other(v,.206,.718,.012);
       scissors.position.lerp(v.add(reset.set(.22,-.013,.018)),Math.sin(trim*Math.PI));
     }
-    snuff.position.set(-1.461,1.453,-7.749).lerp(scissors.position,clip);
+    snuff.position.set(-1.461,1.453,-7.749).add(delta).lerp(scissors.position,clip);
     snuff.visible=t<60.53;
     const at=news.desk;
     // The answer that ends the second question arrests the nib wherever
