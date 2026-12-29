@@ -1,3 +1,4 @@
+import type { BankMedia } from './media';
 import { moment, finishAt } from './rite';
 import { shelter } from './surfaceLight';
 import * as THREE from 'three';
@@ -76,7 +77,7 @@ function panel(w:Walk){
 export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<number>,
     wave:THREE.Vector4, host:HTMLElement,signal:AbortSignal,camera:THREE.PerspectiveCamera,
     fog:THREE.Fog,sun:THREE.DirectionalLight,son:THREE.IUniform<number>,
-    rite:THREE.IUniform<number>,pulses:(time:number,entered:boolean)=>void){
+    rite:THREE.IUniform<number>,pulses:(time:number,entered:boolean)=>void,media:BankMedia){
   const overlay=document.createElement('section');
   overlay.className='river-view';
   overlay.setAttribute('aria-label','Прожить');
@@ -126,7 +127,7 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
   function action(a:string){
     if(a==='begin'||a==='again'){
       if(!w){initialFog.copy(fog.color);baseFog=fog.far;baseFov=camera.fov;baseNear=camera.near;}
-      audio??=listening();audio.enable(a==='begin'||audio.on);
+      audio??=listening(media);audio.enable(a==='begin'||audio.on);
       world.root.visible=true;
       w=new Walk(); resetLook(); previous=-1;back=false;phase=0;breath=-1;shoeTime=-5;
       overlay.replaceChildren(css,bar,view);host.classList.add('river-active');

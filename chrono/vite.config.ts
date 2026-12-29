@@ -127,9 +127,26 @@ function eras(): Plugin {
   };
 }
 
+// D-78. Keep the source images and recordings independently replaceable.
+// A single content-addressed payload, read only when this river opens.
+function riverMedia():Plugin {
+  const directory='./src/field3d/room/confluence/';
+  const parts=['skin.webp','valley.mp3','hum.mp3','riverbank.mp3']
+    .map(name=>readFileSync(directory+name));
+  const source=new Uint8Array(parts.reduce((n,p)=>n+p.length,0));
+  let offset=0;
+  for(const p of parts){source.set(p,offset);offset+=p.length;}
+  const name='river-'+createHash('sha256').update(source).digest('hex').slice(0,10)+'.bin';
+  return {
+    name:'kyiv-river-media',apply:'build',
+    config(){return {define:{__RIVER_MEDIA__:JSON.stringify({name,sizes:parts.map(p=>p.length)})}};},
+    buildStart(){this.emitFile({type:'asset',fileName:'assets/'+name,source});},
+  };
+}
+
 export default defineConfig({
   base: './',
-  plugins: [glslTrim, threeShaderIndent, eras()],
+  plugins: [glslTrim, threeShaderIndent, eras(), riverMedia()],
   /* three.js read from its source modules, one class to a module, and not from its build file, which is one module: a part read
      later (the ground, the 1:1 scenes) then brings the classes only it uses (its geometries, curves, the clips' tracks…) and the
      first screen's script keeps only what the first screen draws with (D-47). The same code, the same version. */
@@ -153,8 +170,6 @@ export default defineConfig({
           { name: 'three', test: /node_modules[\\/]three[\\/]src[\\/]/ },
           /* the time machine's 1:1 scenes: the engine (field3d/room, with the scenes' shapes) in one part and every scene's data in
              another, both read when a scene opens; a new scene adds bytes, not a file (the preview artifact holds at most 185) */
-          /* The river and its walk have their own part. Its two ambient loops are fetched only on entering the walk. */
-          { name: 'timebank', priority: 1, includeDependenciesRecursively: false, test: /src[\\/]field3d[\\/]room[\\/]confluence[\\/]/ },
           { name: 'timemachine', test: /src[\\/]field3d[\\/]room(?![\\/](shapes[\\/]|(heads|faces)\.generated\.json))/ },
           /* …the shapes of the trees (treekit, leaves, wind) in a small part of their own: a battlefield plants the same trees round a man on
              foot (L-60, field3d/neartrees.ts) without reading the 1:1 scenes' engine */
@@ -168,7 +183,8 @@ export default defineConfig({
           /* …the scenes' own shapes (field3d/room/shapes, one file a scene, merged into the engine's SHAPES when it loads) beside it, in a
              part of their own: read together with the engine, so a scene opens with the same bytes, but neither part outgrows its
              1000 KB (the engine with them was 1014 KB on 24 Dec, D-52) */
-          { name: 'timeshapes', priority: 1, includeDependenciesRecursively: false, test: /src[\\/]field3d[\\/]room[\\/]shapes[\\/]/ },
+          /* The river geometry travels with the other scenes’ shapes (D-78). */
+          { name: 'timeshapes', priority: 1, includeDependenciesRecursively: false, test: /src[\\/]field3d[\\/]room[\\/](shapes|confluence)[\\/]/ },
           /* …the scenes of the epoch on show (1789–1815, by the year in the file's name: Fili, Poklonnaya, the Petrovsky Palace,
              Kronstadt, and the next ones of 1812) in a part of their own, so opening one reads ≈ 120 KB, not every era's 480 */
           { name: 'timescenes-1812', test: /src[\\/]data[\\/]eras[\\/]timemachine[\\/](?!index)[^\\/]*-(1789|179\d|180\d|181[0-5])\.ts$/ },

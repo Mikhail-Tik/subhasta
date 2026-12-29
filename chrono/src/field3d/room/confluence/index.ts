@@ -11,6 +11,7 @@ import { bathers, staged, witnesses, distant } from './bathers';
 import { contacts, longShadows } from './ground';
 import { river } from './river';
 import { journey } from './journey';
+import { bankMedia } from './media';
 import { bank } from './bank';
 
 const morning = (altitude:number,hour:number) =>
@@ -19,10 +20,10 @@ const morning = (altitude:number,hour:number) =>
 export function confluence(data: RoomScene) {
   if (!riverPlans.has(data.fabric)) return;
   const image=new Image();
-  image.src=new URL('./skin.webp',import.meta.url).href;
+  const media=bankMedia();
   const texture=new THREE.Texture(image);
   texture.flipY=false;
-  const decoded=image.decode().then(()=>{texture.needsUpdate=true;return true;},()=>false);
+  const decoded=media.ready.then(()=>{image.src=media.urls['skin.webp'];return image.decode();}).then(()=>{texture.needsUpdate=true;return true;},()=>false);
   const group = new THREE.Group(), clock = {value:0};
   group.name = 'Утро на реке';
   // Only one representation of each element: shape the entire plateau and its three
@@ -111,7 +112,7 @@ export function confluence(data: RoomScene) {
     },
     journey(host:HTMLElement,signal:AbortSignal,camera:THREE.PerspectiveCamera,fog:THREE.Fog,sun:THREE.DirectionalLight) {
       walkCamera=camera;mist=fog;
-      const path=journey(group,data,clock,water.foot,host,signal,camera,fog,sun,families.userData.look,families.userData.rite,water.pulses);
+      const path=journey(group,data,clock,water.foot,host,signal,camera,fog,sun,families.userData.look,families.userData.rite,water.pulses,media.urls);
       recession(group,()=>descending);
       group.traverse(o=>{if(o.userData.complexion)o.userData.complexion.value=texture;});
       return path;
@@ -158,7 +159,7 @@ export function confluence(data: RoomScene) {
       water.light(day,dawn);
     },
     dispose() {
-      texture.dispose(); trees.dispose(); water.dispose();
+      media.dispose();texture.dispose(); trees.dispose(); water.dispose();
       const materials=new Set<THREE.Material>();
       group.traverse(o=>{
         if(o instanceof THREE.Mesh) { o.geometry.dispose(); materials.add(o.material); }

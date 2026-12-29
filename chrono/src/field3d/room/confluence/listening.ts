@@ -1,13 +1,14 @@
+import type { BankMedia } from './media';
 import { smooth, rng } from '../wind';
 import { between, firstDip, immersion, ownBreath } from './rite';
 import type { Ending } from './walk';
 
 // Original, wordless atmospheres. Each has a different length. The long
 // river recording extends beyond the last shot. Start only on user input.
-export function listening(){
-  const stream=new Audio(new URL('./valley.mp3?no-inline',import.meta.url).href);
-  const hum=new Audio(new URL('./hum.mp3?no-inline',import.meta.url).href);
-  const water=new Audio(new URL('./riverbank.mp3?no-inline',import.meta.url).href);
+export function listening(media:BankMedia){
+  const stream=new Audio(media['valley.mp3']);
+  const hum=new Audio(media['hum.mp3']);
+  const water=new Audio(media['riverbank.mp3']);
   const layers=[stream,hum,water];
   for(const a of layers){a.loop=true;a.volume=0;}
   let active=false,ctx:AudioContext|undefined, beat=-1,last=-1;
