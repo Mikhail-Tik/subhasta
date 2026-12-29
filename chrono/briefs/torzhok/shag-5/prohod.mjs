@@ -68,6 +68,7 @@ try{
         cb(ts);
         if(!(+d.frame>last&&Math.abs(+d.time-t)<.0001))return;
         last=+d.frame;
+        if(q('.cg-newbuild'))throw Error('Build changed at '+clock);
         const who=q('.rm-talk:not([hidden]) .rm-talk-who')?.textContent||'';
         const says=q('.rm-talk:not([hidden]) .rm-talk-says')?.textContent||'';
         if((clock>=31&&clock<41||clock>=75&&clock<95)&&!who.includes('реконструкция'))throw Error('No caption at '+clock);
