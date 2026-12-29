@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { PerspectiveCamera, Vector3 } from 'three';
+import { maloyaroslavets1812 } from '../src/data/eras/timemachine/maloyaroslavets-1812';
 import { petrovsky1812 } from '../src/data/eras/timemachine/petrovsky-1812';
 import { bez, planArrival } from '../src/field3d/room/arrival';
 import { inScene } from '../src/field3d/room/people';
@@ -7,6 +8,7 @@ import { placeAt, shownAt } from '../src/field3d/room/gait';
 
 for (const [id, scene, space, targets] of [
   ['petrovsky-1812', petrovsky1812, 'gostinaya', ['pal-bed', 'pal-murat']],
+  ['maloyaroslavets-1812', maloyaroslavets1812, 'gorodnya', ['got-cloth', 'got-map']],
 ] as const) {
   const room = scene.spaces.find(s => s.id === space)!;
   it(`${space} · both ways into the story fit in the initial view at 1920×1080`, () => {
