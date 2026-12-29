@@ -477,7 +477,7 @@
     "id": "smolensk-ford",
     "kind": "bridge",
     "what": "брод",
-    "name": "Брод ниже города",
+    "name": "Брод (ниже города)",
     "px": [
      815.1,
      1833.2
@@ -3155,27 +3155,6 @@
      },
      {
       "date_ns": "1812-08-18",
-      "time": "05:42",
-      "px": [
-       950,
-       1770
-      ],
-      "plan": "voronovsky-5aug",
-      "state": "defending",
-      "evidence": "reconstruction",
-      "sources": [
-       {
-        "edition": "bernhardi-1856-1",
-        "page": "375",
-        "flag": "V",
-        "quote": "die 4 Bataillone russischer Jäger unter dem Obersten Potemkin"
-       }
-      ],
-      "time_label": "держат кронверк",
-      "note": "час и место — допущение: книга называет порядок событий"
-     },
-     {
-      "date_ns": "1812-08-18",
       "time": "05:53",
       "px": [
        960.3,
@@ -3185,6 +3164,12 @@
       "state": "withdrawing",
       "evidence": "mentioned",
       "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "die 4 Bataillone russischer Jäger unter dem Obersten Potemkin"
+       },
        {
         "edition": "bernhardi-1856-1",
         "page": "375",
@@ -3203,7 +3188,7 @@
        1658.5
       ],
       "plan": "voronovsky-5aug",
-      "state": "defending",
+      "state": "reserve",
       "evidence": "reconstruction",
       "sources": [
        {
@@ -3454,8 +3439,8 @@
       "date_ns": "1812-08-17",
       "time": "21:15",
       "px": [
-       602.3,
-       1964.6
+       523.0,
+       1930.1
       ],
       "plan": "voronovsky-5aug",
       "state": "reserve",
@@ -3475,8 +3460,8 @@
       "date_ns": "1812-08-18",
       "time": "05:28",
       "px": [
-       602.3,
-       1964.6
+       523.0,
+       1930.1
       ],
       "plan": "voronovsky-5aug",
       "state": "reserve",
@@ -3517,8 +3502,8 @@
       "date_ns": "1812-08-18",
       "time": "06:26",
       "px": [
-       859.4,
-       1809.3
+       908.1,
+       1792.4
       ],
       "plan": "voronovsky-5aug",
       "state": "defending",
@@ -3558,8 +3543,8 @@
       "date_ns": "1812-08-17",
       "time": "21:15",
       "px": [
-       1036.2,
-       2271.4
+       1044.5,
+       2301.5
       ],
       "plan": "voronovsky-5aug",
       "state": "reserve",
@@ -3579,8 +3564,8 @@
       "date_ns": "1812-08-18",
       "time": "04:50",
       "px": [
-       1036.2,
-       2271.4
+       1044.5,
+       2301.5
       ],
       "plan": "voronovsky-5aug",
       "state": "reserve",
@@ -3714,8 +3699,8 @@
       "date_ns": "1812-08-17",
       "time": "21:15",
       "px": [
-       651.6,
-       1929.4
+       568.4,
+       1949.8
       ],
       "plan": "voronovsky-5aug",
       "state": "reserve",
@@ -3733,10 +3718,10 @@
      },
      {
       "date_ns": "1812-08-18",
-      "time": "05:02",
+      "time": "05:00",
       "px": [
-       651.6,
-       1929.4
+       568.4,
+       1949.8
       ],
       "plan": "voronovsky-5aug",
       "state": "reserve",
@@ -3777,8 +3762,8 @@
       "date_ns": "1812-08-18",
       "time": "05:35",
       "px": [
-       836.9,
-       1797.2
+       858.7,
+       1756.5
       ],
       "plan": "voronovsky-5aug",
       "state": "deployed",
@@ -3840,39 +3825,18 @@
         "edition": "bernhardi-1856-1",
         "page": "375",
         "flag": "V",
-        "quote": "den Thalrand hinan bis an den Kirchhof auf der Hochfläche vorzudringen"
+        "quote": "den Thalrand hinan bis an den Kirchhof auf der Hochfläche vorzudringen, und auch diesen in Besitz zu nehmen"
        }
       ],
-      "time_label": "поднимаются на высоту, до кладбища",
+      "time_label": "поднимаются на высоту, до кладбища, и держатся там",
       "note": "где было кладбище, книга не говорит; час и место — допущение"
-     },
-     {
-      "date_ns": "1812-08-18",
-      "time": "06:20",
-      "px": [
-       910.3,
-       1719.0
-      ],
-      "plan": "voronovsky-5aug",
-      "state": "attacking",
-      "evidence": "reconstruction",
-      "sources": [
-       {
-        "edition": "bernhardi-1856-1",
-        "page": "375",
-        "flag": "V",
-        "quote": "und auch diesen in Besitz zu nehmen"
-       }
-      ],
-      "time_label": "держатся у кладбища",
-      "note": "час и место — допущение: книга называет порядок событий"
      },
      {
       "date_ns": "1812-08-18",
       "time": "06:36",
       "px": [
-       816.1,
-       1798.8
+       837.5,
+       1776.5
       ],
       "plan": "voronovsky-5aug",
       "state": "withdrawing",
@@ -3913,8 +3877,8 @@
       "date_ns": "1812-08-17",
       "time": "21:15",
       "px": [
-       565.3,
-       1899.3
+       552.2,
+       1875.9
       ],
       "plan": "voronovsky-5aug",
       "state": "reserve",
@@ -3934,8 +3898,8 @@
       "date_ns": "1812-08-18",
       "time": "06:05",
       "px": [
-       565.3,
-       1899.3
+       552.2,
+       1875.9
       ],
       "plan": "voronovsky-5aug",
       "state": "reserve",
@@ -4054,7 +4018,7 @@
        1571.6
       ],
       "plan": "voronovsky-5aug",
-      "state": "defending",
+      "state": "reserve",
       "evidence": "reconstruction",
       "sources": [
        {
@@ -4091,6 +4055,27 @@
       ],
       "time_label": "штыками гонят неприятеля к реке",
       "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "07:02",
+      "px": [
+       941.0,
+       1538.6
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "Jetzt unter Korff’s Befehle gestellt"
+       }
+      ],
+      "time_label": "под началом Корфа, в его резерве",
+      "note": "где эти полки стояли потом, книга не говорит: место в резерве арьергарда — допущение"
      }
     ]
    }
@@ -5800,7 +5785,7 @@
  },
  "fords": [
   {
-   "name": "Брод ниже города",
+   "name": "Брод (ниже города)",
    "px": [
     815.5,
     1821.8

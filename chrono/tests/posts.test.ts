@@ -33,10 +33,11 @@ beforeAll(async () => {
 const stood = (): { x: number; z: number; yaw: number; kind: number; row: number; n: number }[] => rows.flatMap(({ row, men, nook }) => Array.from({ length: men }, (_, n) => { const p = crowd.pose(row), q = postAt(nook, n), c = Math.cos(p.yaw), s = Math.sin(p.yaw); return { x: p.x + c * q.x - s * q.z, z: p.z + s * q.x + c * q.z, yaw: p.yaw + q.turn, kind: q.kind, row, n }; }));
 /* whether a place is inside a wall of a house, `r` m about it */
 const inWall = (x: number, z: number, r = 0): boolean => houses.some((h) => { const c = Math.cos(h.yaw), s = Math.sin(h.yaw), dx = x - h.x, dz = z - h.z, a = dx * c + dz * s, b = -dx * s + dz * c; return h.walls.some(([a0, a1, b0, b1]) => a > a0 - r && a < a1 + r && b > b0 - r && b < b1 + r); });
-
 describe('Korff\'s rearguard in the suburb, 18 August, half past seven', () => {
-  it('two battalions and their companies are at their posts, not in lines', () => {
-    expect(rows.map((q) => q.kind)).toEqual(['foot', 'skirm', 'foot', 'skirm']);
+  /* (L-123: Hügel's Württembergers now stand by the bridgehead, 250 m off, and the chain of the first battalion is out against theirs, before the last houses) */
+  it('two battalions and a company are at their posts, not in lines; the other company is out before the houses', () => {
+    expect(rows.map((q) => q.kind)).toEqual(['foot', 'foot', 'skirm']);
+    const out = army.units.find((a) => a.u.id === 'smol-ru-korf')!.parts.filter((p) => p.kind === 'skirm' && !crowd.pose(p.row).post); expect(out.length).toBe(1); expect(crowd.pose(out[0]!.row).form).toBe('open');
     for (const { nook, kind, men } of rows) { expect(nook.fire + nook.wait + nook.open).toBe(men); if (kind === 'foot') { expect(nook.fire).toBeGreaterThan(men * 0.08); expect(nook.wait).toBeGreaterThan(men * 0.6); } else expect(nook.fire).toBeGreaterThan(10); }
   });
   it('nobody is inside a wall, and no two stand on one place', () => {
@@ -54,9 +55,10 @@ describe('Korff\'s rearguard in the suburb, 18 August, half past seven', () => {
       expect(by.length).toBe(0);
     }
   });
+  /* (to within a cell of the grid the posts are looked for on, 0.4 m) */
   it('they fire from behind something: a wall at the shoulder or a fence before them', () => {
     const at = stood().filter((q) => q.kind === K.left || q.kind === K.right); expect(at.length).toBeGreaterThan(20);
-    for (const q of at) { const e = q.kind === K.left ? -HIDE.side : HIDE.side, s = Math.sin(q.yaw), c = Math.cos(q.yaw), x = q.x + c * e - s * HIDE.back, z = q.z + s * e + c * HIDE.back; expect(inWall(x, z)).toBe(false); expect([1, 1.5, 2, 2.6, 3.2].some((d) => inWall(x + s * d, z - c * d, 0.3))).toBe(true); }
+    for (const q of at) { const e = q.kind === K.left ? -HIDE.side : HIDE.side, s = Math.sin(q.yaw), c = Math.cos(q.yaw), x = q.x + c * e - s * HIDE.back, z = q.z + s * e + c * HIDE.back; expect(inWall(x, z)).toBe(false); expect([1, 1.5, 2, 2.6, 3.2].some((d) => inWall(x + s * d, z - c * d, 0.4))).toBe(true); }
   });
   it('a company keeps its ranks in the street, the others stand as it happens', () => {
     const p = rows[0]!, q = Array.from({ length: p.men }, (_, n) => postAt(p.nook, n)).filter((e) => e.kind === K.wait), next = q.map((a) => Math.min(...q.filter((e) => e !== a).map((e) => Math.hypot(e.x - a.x, e.z - a.z))));

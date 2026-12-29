@@ -1646,7 +1646,7 @@ export class Army {
     });
     /* (horsemen who go by themselves go at their walk) */
     let v = ford ? WADE : heads.every((k) => a.parts[k]!.kind === 'horse') ? DRILL.walk : ROUTE_SPEED, plan: { k: number; way: Road; off: number; came: number; gun: boolean; free: [unknown, number][] }[] = [];
-    for (let tries = 0; tries < 3; tries++) {
+    for (let tries = 0; tries < 5; tries++) {
       const busy = new Map(this.queue), stairs = new Map<object, number>(), beds = new Taking();
       plan = heads.map((k, j) => {
         const part = a.parts[k]!, long = columns[j]! + BATTALION_INTERVAL / 2, t = down(k)?.tower;
