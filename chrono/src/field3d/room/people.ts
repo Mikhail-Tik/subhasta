@@ -173,6 +173,9 @@ export function signatureOf(fig: Pick<Figure, 'id' | 'dress'>): number[] {
 }
 /* ———— someone without a record: a cut, a beard and a moustache of their own, from the figure's name (P-3) ———— */
 const h = (fig: Pick<Figure, 'id'>, k: number): number => habit(fig.id, 300 + k);
+/** P-17: how much lower than the rest a dress's stand collar is (the infantry's in the kiver of 1812: Висковатов, ч. 10, с. 218; the
+ *  centimetre is ours), for its own collar and for the detailed head laid into it (heads.ts) */
+const collarLowOf = (d: { hat: string }): number => (d.hat === 'kiver' ? 0.01 : 0);
 /** the way a nameless man wears his hair: a lock forward, curls, a full head, a parting, broad whiskers — or none of these */
 function styleOf(fig: Pick<Figure, 'id'>, plainHead: boolean): HairStyle {
   if (plainHead) return {};
@@ -440,7 +443,7 @@ function dress1812(d: DressSpec, fig: Figure, k: Tools): void {
     /* (P-17: the infantry's in the kiver of 1812 a centimetre lower: from 1 January 1812 «прежніе, высокіе и косые, воротники перемѣнены на
        низкіе, застегнутые, напереди, крючками и петельками», Висковатов, ч. 10, с. 218 (V); how much lower is not given, the centimetre is
        ours; its foot where it was) */
-    const low = d.hat === 'kiver' ? 0.01 : 0;
+    const low = collarLowOf(d);
     add(new THREE.CylinderGeometry(0.066 * s, 0.071 * s, (0.078 - low) * s, 16, 1, true).scale(1, 1, 0.92).translate(0, (neck - 0.035 - low / 2) * s, 0.004 * s), has('gazyri') ? accent : facing, ROOT);
     add(new THREE.CylinderGeometry(0.0655 * s, 0.0655 * s, 0.004 * s, 16, 1, true).scale(1, 1, 0.92).translate(0, (neck + 0.003 - low) * s, 0.004 * s), 0x111111, ROOT);
     if (has('bullion')) add(new THREE.TorusGeometry(0.068 * s, 0.006 * s, 5, 18).rotateX(Math.PI / 2).scale(1, 1, 0.92).translate(0, (neck - 0.02) * s, 0.004 * s), accent, ROOT);
@@ -1005,7 +1008,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   /* P-16: the line of our hair, known below once the cut is: the detailed head's skin under it lies on our skull (heads.ts) */
   let hairAt: ((c: number, s: number) => number) | undefined;
   const fineLater = canFine ? Object.assign((): THREE.BufferGeometry | null => atDetail(1, () => {
-    const fine = atDetail(1, () => detailedHead(fig.id, face, drop, mixedOf, HOODS.has(d.hat) || HOODS.has(fig.wears?.hat ?? ''), s, hatFoot(), sourced, /* (the head's ears go under the hair exactly where our hair is laid over them, as below) */ ((like ? like.hair.ears : woman && d.hat !== 'wig' ? putUp(fig, year, childOf(fig)).ears : 0) ?? 0) >= 0.5, hairAt));
+    const fine = atDetail(1, () => detailedHead(fig.id, face, drop, mixedOf, HOODS.has(d.hat) || HOODS.has(fig.wears?.hat ?? ''), s, hatFoot(), sourced, /* (the head's ears go under the hair exactly where our hair is laid over them, as below) */ ((like ? like.hair.ears : woman && d.hat !== 'wig' ? putUp(fig, year, childOf(fig)).ears : 0) ?? 0) >= 0.5, hairAt, collarLowOf(d)));
     if (!fine) return null;
     const list: Piece[] = [], was = [into0, faceMark, now] as const;
     into0 = list; faceMark = 2;

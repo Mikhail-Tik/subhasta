@@ -107,7 +107,7 @@ function reach(sk: { phi: Float32Array; rho: Float32Array }, y: number, f: numbe
 }
 const S = THREE.MathUtils.smoothstep;
 /** where the head's middle is on a figure of 1.7 m, and the top of a standing collar (people.ts) */
-const HEAD_Y = 1.585, COLLAR_TOP = 1.474;
+const HEAD_Y = 1.585, COLLAR_TOP_AT = 1.474;
 
 export interface DetailedHead {
   /** the skin of the head, with its tint per point (the folds, the lips, the cheeks) */
@@ -133,10 +133,10 @@ export function headSourceFor(id: string, face: Face, mixed?: { seed: number; ol
   const b = on ? PEOPLE[id] : undefined;
   return b ? bakedOf(b) : on && mixed ? faceSource(face, mixed.seed, mixed.old, mixed.heavy, mixed.woman, mixed.mood) : null;
 }
-export function detailedHead(id: string, face: Face, drop = 0, mixed?: { seed: number; old: number; heavy: number; woman?: boolean; mood?: number }, hooded = false, scale = 1, hatAt?: number, made?: HeadSource | null, earsHidden = false, hairAt?: (c: number, s: number) => number): DetailedHead | null {
+export function detailedHead(id: string, face: Face, drop = 0, mixed?: { seed: number; old: number; heavy: number; woman?: boolean; mood?: number }, hooded = false, scale = 1, hatAt?: number, made?: HeadSource | null, earsHidden = false, hairAt?: (c: number, s: number) => number, collarLow = 0): DetailedHead | null {
   const src: HeadSource | null = made !== undefined ? made : headSourceFor(id, face, mixed);
   if (!src) return null;
-  return laid(src, face, drop, hooded, !!mixed?.woman, scale, hatAt, earsHidden, hairAt, mixed?.old ?? face.old ?? 0);
+  return laid(src, face, drop, hooded, !!mixed?.woman, scale, hatAt, earsHidden, hairAt, mixed?.old ?? face.old ?? 0, collarLow);
 }
 /** a head baked for a key person (heads.generated.json) as a source */
 function bakedOf(b: Baked): HeadSource {
@@ -145,7 +145,9 @@ function bakedOf(b: Baked): HeadSource {
 }
 /** a head (of a key person, or mixed from the traits) laid where our own head is, its vault on our skull, its neck in the collar */
 const STRETCHED = false;
-function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = false, _scale = 1, hatAt?: number, earsHidden = false, hairAt?: (c: number, s: number) => number, age = 0): DetailedHead {
+function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = false, _scale = 1, hatAt?: number, earsHidden = false, hairAt?: (c: number, s: number) => number, age = 0, collarLow = 0): DetailedHead {
+  /* (P-17: the collar's top, lower by the dress's own (people.ts collarLowOf: the infantry's low collar of 1812)) */
+  const COLLAR_TOP = COLLAR_TOP_AT - collarLow;
   const n = b.q.length / 3;
   /* P-15: how far along the skin each point lies from the neck's cut edge (on the cage at rest, the same for every head: made once) */
   const fromCut = cutDistances();
@@ -245,13 +247,17 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     { const back = S(z, 0.03, 0.05) * (1 - S(Math.abs(x), 0.05, 0.07)), w = (1 - S(y, -0.07, -0.042)) * back;
       if (w > 0) { const lim = nape, e = z - lim; if (e > 0) z += (lim + e / (1 + e / 0.006) - z) * w; } }
     /* the neck goes into the collar: below the collar's top (after the head is let down into it, people.ts) inside its ring */
-    const abs = HEAD_Y + y, down = abs - drop * S(abs, 1.43, 1.51), dz = z - 0.012, rn = Math.hypot(x, dz / 0.92);
+    const abs = HEAD_Y + y, dz = z - 0.012, rn = Math.hypot(x, dz / 0.92); let down = abs - drop * S(abs, 1.43, 1.51);
     /* as thin there as our own neck is (people.ts), which keeps inside a collar when the figure stoops and the head bows: all round below
        the collar's top, and at the sides and the back a little above it; in front the chin and its fold rest on the collar */
     /* (the chin and the double chin rest on it; the cut edge of the neck under them is drawn down into the collar above) */
     /* (P-16: the skin goes into the collar from 1.2 cm above its top and lies a little inside it, and the throat under the chin from 3.4 cm:
        crossing the collar's edge at once it stood out over the cloth in teeth, with the light between them; in front, under a chin that
        rests on the collar, from 2 cm above its edge, so that the chin's lower edge hangs over none of it) */
+    /* (P-17: the jaw's lower edge where it passes from before the collar to inside it rests on the collar's rim: half drawn in there, its
+       points lay in the collar's wall, and the skin came through the cloth's top edge in teeth, the general's red under a ragged jaw) */
+    { const rim0 = S(-dz / Math.max(rn, 1e-4), 0.35, 0.75) * S(my, mouthY - 0.062, mouthY - 0.045) * S(rn, 0.056, 0.066) * (1 - S(rn, 0.082, 0.09)), lift = COLLAR_TOP + 0.004 - down;
+      if (rim0 > 0 && lift > 0 && lift < 0.02) { const up = lift * rim0 * (1 - S(lift, 0.012, 0.02)); y += up; down += up; } }
     const ahead = S(-dz / Math.max(rn, 1e-4), 0.35, 0.75) * S(my, mouthY - 0.062, mouthY - 0.045), tuck = Math.max(1 - S(down, COLLAR_TOP - 0.004 + 0.004 * ahead, COLLAR_TOP + 0.012 + 0.008 * ahead), (1 - S(down, COLLAR_TOP + 0.004, COLLAR_TOP + 0.02)) * (1 - ahead), neckOnly * (1 - S(down, COLLAR_TOP - 0.012, COLLAR_TOP + 0.034)));
     /* (P-17: but never the chin itself, where it stands out before the collar's ring: drawn in to the neck's girth, the chin's lower half went
        back into the collar, the face's lower third came out half as long as the head's own, and every man had a short jaw and a mouth
