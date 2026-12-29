@@ -6117,6 +6117,7 @@
 
 ### D-52 P1 Часть timemachine 1014 КБ при пределе 1000 (measure: «1 row over budget»)
 - status: done · `432cf49a` (сборка `fcacfe7a`): timemachine 866 + timeshapes 172 КБ; все части в пределе (тяжелейшая synchrony.json 948); обход 3/3 чистый
+- Повтор на чистом `3f00fb64`, полоса K, 29 декабря. [Замер шага 6](chrono/briefs/kyiv-988/shag-6/measure-main.txt) после `pack` даёт 1020 КБ при пределе 1000 КБ для timemachine. Вторая строка с превышением относится к D-78. Код общих голов и других сцен здесь не меняем.
 - owner: Claude · поток «Скорость и код» · 2026-12-24 UTC
 - branch: `claude/D-52-split`
 - evidence: координатор, 24 дек 11:59 UTC (по отчёту ядра): со сборки `c85b9e5d` (H-18…H-20) `tools/measure.mjs` — timemachine 1014 КБ.
