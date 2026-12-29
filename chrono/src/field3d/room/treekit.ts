@@ -98,10 +98,11 @@ class TreeKit {
       this.sway.push(Math.pow(Math.max(0, Math.min(1, y / this.height)), 1.8)); this.leaf.push(0); this.card.push(-1, -1);
     }
   }
-  /** a mark on the bark: a patch that lies round the trunk from angle a, `wide` radians, `tall` metres, pointed at both ends */
-  mark(at: (y: number) => [number, number, number], a: number, y: number, wide: number, tall: number, colour: number) {
-    const n = Math.max(2, Math.ceil(wide / 0.55)), p: number[] = [], [x, z, q] = at(y), d = q + 0.004;
-    const on = (u: number, s: number): number[] => { const b = a + (u - 0.5) * wide, h = s * tall * 0.5 * Math.sqrt(Math.max(0, 1 - (2 * u - 1) ** 2)); return [x + Math.cos(b) * d, y + h, z + Math.sin(b) * d]; };
+  /** a mark on the bark: a patch that lies round the trunk from angle a, `wide` radians, `tall` metres, drawn out at both ends; `arch` — how far its
+   *  ends hang below its middle, m (the brow over a bough that is gone) */
+  mark(at: (y: number) => [number, number, number], a: number, y: number, wide: number, tall: number, colour: number, arch = 0) {
+    const n = arch ? 4 : wide < 0.8 ? 2 : 3, p: number[] = [], [x, z, q] = at(y), d = q + 0.004;
+    const on = (u: number, s: number): number[] => { const b = a + (u - 0.5) * wide, h = s * tall * 0.5 * Math.sqrt(Math.max(0, 1 - (2 * u - 1) ** 2)) - arch * (2 * u - 1) ** 2; return [x + Math.cos(b) * d, y + h, z + Math.sin(b) * d]; };
     for (let i = 0; i < n; i++) { const u = i / n, w = (i + 1) / n; p.push(...on(u, -1), ...on(u, 1), ...on(w, 1), ...on(u, -1), ...on(w, 1), ...on(w, -1)); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); this.add(g, colour, colour, 0);
   }
@@ -296,7 +297,7 @@ function broadleaf(k: TreeKit, r: () => number, s: Season, o: {
 }) {
   const lean = o.lean ?? 0.04;
   const top: V3 = [lean * o.trunk, o.trunk, 0];
-  k.limb([0, 0, 0], top, o.radius, o.radius * 0.8, o.bark, 8);
+  k.limb([0, 0, 0], top, o.radius, o.radius * 0.8, o.bark, 10);
   if (s === 'bare') {
     const [cy, rx, ry] = o.crown;
     bareTree(k, r, { from: top, radius: o.radius * 0.8, bark: o.bark, twig: o.bark, limbs: o.limbs * 3, first: o.trunk * 0.94, rise: o.rise * 0.8, bend: o.lift * 0.9, crown: [cy, rx, ry] });
@@ -370,7 +371,7 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
       }, (a, y) => 1 + (y < 1.2 ? 0.1 * Math.sin(a * 3 + 1) * Math.exp(-y * 1.4) : 0) + 0.02 * Math.sin(a * 2 + y));
       for (let i = 0; i < 18; i++) { const y = 1.7 + 0.42 * i + 0.25 * r(); k.mark(axis, i * 2.39996 + r(), y, 0.5 + 1.1 * r(), 0.02 + 0.03 * r(), 0x2b2826); }
       /* the dark eyebrows where a bough once grew */
-      for (let i = 0; i < 5; i++) k.mark(axis, i * 2.1 + r(), 2.2 + i * 1.2 + 0.5 * r(), 1.1, 0.13 + 0.07 * r(), 0x2e2a28);
+      for (let i = 0; i < 5; i++) k.mark(axis, i * 2.1 + r(), 2.2 + i * 1.2 + 0.5 * r(), 1.5, 0.07 + 0.05 * r(), 0x2e2a28, 0.12);
       if (s === 'bare') {
         k.limb([0.15, 13, 0.05], [0.2, 15.2, 0.05], 0.08, 0.03, 0x8d7f76, 5);
         bareTree(k, r, { from: [0.13, 4.6, 0.04], radius: 0.13, bark: 0x62544d, twig: 0x6b5c55, limbs: 12, first: 5.2, rise: 1.25, bend: -0.55, crown: [10.4, 2.9, 5.6], leader: false, hang: 2 });
@@ -419,8 +420,8 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
     }
     case 'pine': {
       /* the Scots pine: a tall bare trunk, grey below, foxy-red above; loose flattened tiers of needles at the top */
-      k.limb([0, 0, 0], [0, 7, 0], 0.38, 0.3, 0x5d5046, 7);
-      k.limb([0, 7, 0], [0.4, 19.5, 0.2], 0.3, 0.09, 0xa0623a, 7);
+      k.limb([0, 0, 0], [0, 7, 0], 0.38, 0.3, 0x5d5046, 10);
+      k.limb([0, 7, 0], [0.4, 19.5, 0.2], 0.3, 0.09, 0xa0623a, 10);
       const tips: V3[] = [];
       for (let i = 0; i < 6; i++) {
         const y = 11 + i * 1.5, a = i * 2.4 + r();
@@ -431,7 +432,7 @@ export function treeGeometry(tree: Tree, season: Season, month = 6): THREE.Buffe
       break;
     }
     case 'spruce': {
-      k.limb([0, 0, 0], [0, 21.5, 0], 0.32, 0.05, 0x4a3d33, 6);
+      k.limb([0, 0, 0], [0, 21.5, 0], 0.32, 0.05, 0x4a3d33, 10);
       for (let i = 0; i < 11; i++) {
         const f = i / 11, y = 0.9 + f * 18.4, rr = 3.5 * (1 - f) ** 0.9 + 0.5;
         k.tier(y, rr * (0.92 + 0.16 * r()), 4.2 - f * 1.6, i < 3 ? 0x25392a : summer, 12, i * 0.7);

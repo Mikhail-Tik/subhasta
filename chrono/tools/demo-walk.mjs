@@ -332,6 +332,11 @@ await inGroup(async () => {
     await until(() => !!window.__lab && getComputedStyle(document.querySelector('.rm-seated')).visibility === 'visible');
     await page.evaluate(() => document.querySelector('.lm-out').click());
     await until(() => document.querySelector('.rm-seated').hidden);
+    /* LAB-9: and to the hearth, the room's other work, which stands by with the first one's state kept */
+    await page.evaluate(() => document.querySelectorAll('.rm-seat')[1].click());
+    await until(() => { const d = document.querySelectorAll('.rm-seated')[1]; return !d.hidden && !!d.querySelector('.lm-out') && getComputedStyle(d).visibility === 'visible'; });
+    await page.evaluate(() => document.querySelectorAll('.rm-seated')[1].querySelector('.lm-out').click());
+    await until(() => document.querySelectorAll('.rm-seated')[1].hidden);
     await toGlobe();
     await until(() => !document.querySelector('.rm-host'));
     await leftClean('the 1:1 scene');

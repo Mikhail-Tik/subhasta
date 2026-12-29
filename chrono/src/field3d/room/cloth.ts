@@ -137,7 +137,9 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
   float s = floor(vCloth.x + .5), px = length(fwidth(vRest));
   /* P-16: skin is never seen from inside: where a neck's skin folds under the jaw and down to the collar its inside, lit as though it faced
      out, came through at the fold's edges in bright dotted straight seams down the throat */
-  if (s < .5 && !gl_FrontFacing && vRest.y < 1.53 && vRest.y > 1.4) discard;
+  /* (P-17: not let through, but drawn as skin in shade: let through, every hair's breadth where a fold's or a crossing's inside showed was a
+     hole to what lies behind, black dots down the side of the throat, on our own necks as on the detailed (Torzhok, Kyiv)) */
+  bool skinInside = s < .5 && !gl_FrontFacing && vRest.y < 1.53 && vRest.y > 1.4;
   clNear = 1. - smoothstep(${(NEAR * 0.6).toFixed(1)}, ${(NEAR * 0.97).toFixed(2)}, length(vViewPosition));
   /* L-62: hair ends in strands: where it grows thin a strand is there or not, and between two the skin is seen; a brow's hairs lie aslant */
   /* P-16: a moustache or a beard, on the face in front below the eyes (not the hair at a woman's throat): its hairs fan out from under the nose */
@@ -149,14 +151,22 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
        of one tone, that shade stood out as a strip with an edge) */
     if (brow > .5) {
       float x = abs(vRest.x);
-      st = .6 * clNoise(vec3(vRest.y * 2400. - x * 1350., (x + vRest.y) * 160., g)) + .4 * clNoise(vec3(vRest.y * 1100. - x * 620., x * 90., g + 7.));
-      diffuseColor.rgb *= .78 + .44 * clNoise(vec3(vRest.y * 2400. - x * 1350., 5., g + 3.));
-      base = .42 * (1. - smoothstep(.12, .95, thin)) * 2. * clNoise(vec3(vRest.y * 4200. - x * 2400., (x + vRest.y) * 260., g + 11.)); thin = max(thin, .42); hairA = .85;
+      /* (P-17: hairs finer, and between them a soft shade of their own colour over the skin, thickest in the brow's body: of separate dark
+         strokes on bare skin, a brow read as drawn on with a pencil; from three metres it reads now as one tone) */
+      /* (P-17: and each hair lies as a brow's grow: up at its head over the nose, aslant up and out along its body, out and a little down at
+         its tail by the temple; all one slant from end to end, a brow read as strokes ruled with one pen; sparser at its head and its tail) */
+      float th = mix(mix(1.3, .42, smoothstep(.011, .026, x)), -.12, smoothstep(.038, .056, x));
+      vec2 pb = vec2(x, vRest.y); float acr = dot(pb, vec2(-sin(th), cos(th))), alo = dot(pb, vec2(cos(th), sin(th)));
+      st = .55 * clNoise(vec3(acr * 5200., alo * 300., g)) + .45 * clNoise(vec3(acr * 2600., alo * 150., g + 7.));
+      diffuseColor.rgb *= .88 + .24 * clNoise(vec3(acr * 5200., 5., g + 3.));
+      base = max(.46 * (1. - smoothstep(.12, .95, thin)) * 2. * clNoise(vec3(acr * 6400., alo * 360., g + 11.)), .46 * (1. - smoothstep(.3, .95, thin))); thin = max(thin, .34 + .1 * smoothstep(.04, .058, x) + .08 * (1. - smoothstep(.01, .02, x))); hairA = .84;
     } else if (fh > .5) {
       vec2 q = vec2(vRest.x, 1.572 - vRest.y); float a = atan(q.x, q.y), d = length(q);
-      st = .55 * clNoise(vec3(a * 70., d * 220., g)) + .45 * clNoise(vec3(a * 150., d * 420., g + 4.));
-      diffuseColor.rgb *= .82 + .36 * clNoise(vec3(a * 70., 3., g + 9.));
-      base = .45 * (1. - smoothstep(0., .9, thin)) * 2. * clNoise(vec3(a * 260., d * 700., g + 13.)); thin = max(thin, .3); hairA = .9;
+      /* (P-17: and a moustache the same: finer hairs over a soft shade of their colour) */
+      /* (P-17: finer and closer still: up close its hairs stood apart as strokes) */
+      st = .55 * clNoise(vec3(a * 150., d * 260., g)) + .45 * clNoise(vec3(a * 320., d * 480., g + 4.));
+      diffuseColor.rgb *= .88 + .24 * clNoise(vec3(a * 150., 3., g + 9.));
+      base = max(.48 * (1. - smoothstep(0., .9, thin)) * 2. * clNoise(vec3(a * 380., d * 700., g + 13.)), .46 * (1. - smoothstep(.25, .9, thin))); thin = max(thin, .26); hairA = .9;
     } else {
       float a = atan(vRest.z - .02, vRest.x) + 1.6 * smoothstep(1.655, 1.715, vRest.y) + .12 * sin(vRest.y * 42. + g); vec2 r = vec2(cos(a), sin(a));
       /* P-16: at the very line the locks give way to single hairs, short and apart, not teeth of a comb */
@@ -198,6 +208,7 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
     float mottle = s > 1.5 && s < 3.5 ? clNoise(vRest * 34. + vCloth.z) - .5 : 0.;
     diffuseColor.rgb *= 1. + clNear * (.32 * hollow * (1. - smoothstep(.006, .02, px)) + .1 * mottle);
   }
+  if (skinInside) diffuseColor.rgb *= .6;
 }` : '';
 
 /** after `<normal_fragment_maps>`: the slope of that height, in metres on both sides, so that a fold is as deep near by as farther off */

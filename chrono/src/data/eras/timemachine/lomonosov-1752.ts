@@ -60,11 +60,12 @@ function wall(axis: 'x' | 'z', fixed: number, from: number, to: number, openings
 
 const hearth = { x: -1.9, z: 0, w: 4.27, d: 3.2 };       // 2 × 1½ sazhens, the project of March 1745
 const fabric: FabricPart[] = [
-  /* the plinth and the floor (brick floor: reconstruction) */
+  /* the plinth and the floor (clay underfoot: reconstruction) */
   { kind: 'box', at: [0, -0.35, 0], size: [W + 0.5, 0.35, D + 0.5], material: 'stone' },
   { kind: 'box', at: [0, -0.02, 0], size: [W - 0.4, 0.02, D - 0.4], material: 'brick' },
-  /* outer walls: three windows a side in the hall, one in each room; the door to the yard in the south wall */
-  ...wall('x', Z0 + T / 2, X0, X1, [[-5.2, 1.1, 'window'], [-1.9, 1.1, 'window'], [1.3, 1.1, 'window'], [5.0, 1.1, 'window']]),
+  /* outer walls: three windows a side in the hall, one in each room; the door to the yard in the south wall. LAB-7: the windows of the
+     table's wall stand where they light it: the hall is one room with the table's (src/lomonosov, tools/lomonosov/bench.py) */
+  ...wall('x', Z0 + T / 2, X0, X1, [[-4.12, 1.1, 'window'], [-1.39, 1.1, 'window'], [0.96, 1.1, 'window'], [5.0, 1.1, 'window']]),
   ...wall('x', Z1 - T / 2, X0, X1, [[-5.2, 1.1, 'window'], [-3.4, 1.3, 'door'], [1.3, 1.1, 'window'], [5.0, 1.1, 'window']]),
   ...wall('z', X0 + T / 2, Z0 + T, Z1 - T, [[-2.4, 1.1, 'window'], [2.4, 1.1, 'window']]),
   ...wall('z', X1 - T / 2, Z0 + T, Z1 - T, [[-2.7, 1.0, 'window'], [2.7, 1.0, 'window']]),
@@ -120,11 +121,16 @@ export const lomonosov1752: RoomScene = {
     at('letopis', 'с. 64, 125'), at('pss9', 'т. 9, с. 40, 59')),
   spaces: [
     { id: 'hall', name: 'Лаборатория', kind: 'interior', bounds: [X0 + T + 0.35, PART - 0.6, Z0 + T + 0.35, Z1 - T - 0.35], ceiling: H - 0.2,
-      blocks: [[hearth.x - hearth.w / 2, hearth.x + hearth.w / 2, hearth.z - hearth.d / 2, hearth.z + hearth.d / 2], [-6.45, -5.55, -2.7, -0.5]],
+      blocks: [[hearth.x - hearth.w / 2, hearth.x + hearth.w / 2, hearth.z - hearth.d / 2, hearth.z + hearth.d / 2], [-6.45, -5.55, -2.7, -0.5],
+        /* the table with the experiment, the second table, the bench, the barrel, the mortar on its stump, the bench with crucibles */
+        [-5.0, -3.43, -4.8, -3.85], [0.02, 1.8, 3.5, 4.4], [-6.42, -4.22, 4.04, 4.8], [-2.55, -1.93, 4.05, 4.8], [-6.42, -5.82, -3.42, -2.94], [-3.0, -1.48, -4.8, -4.28], [-6.42, -5.8, -0.2, 1.6]],
       eye: [-4.95, 1.7, -0.35], aim: [-4.25, 0.95, -4.15], fov: 62,
       /* the author's word of 28 Dec: one lost one's way here. The table by the window is before the eyes at once; the hall lies behind and beside */
       seat: { work: 'lomonosov', label: 'Сесть за стол Ломоносова', note: 'весы, медь и огонь: опыт 1756 года', mark: [-4.4, 1.62, -4.15],
-        eye: [-5.49, 1.42, -4.02], aim: [-4.655, 0.87, -4.02], fov: 58, light: { at: [-4.75, 2.5, -4.1], level: 16 } }, doors: [{ to: 'yard', at: [-3.4, Z1 - T - 0.4], label: 'Во двор' }] },
+        eye: [-5.49, 1.42, -4.02], aim: [-4.655, 0.87, -4.02], fov: 58, light: { at: [-4.75, 2.5, -4.1], level: 16 },
+        /* the glass of 1752 (LAB-9): before the forge on the hearth's front edge */
+        also: { work: 'lomonosov-1752', label: 'Встать к огню', note: 'стекло из меди и золота: опыт 1752 года', mark: [-3.3, 1.55, -1.2],
+          eye: [-3.14, 1.5, -1.915], aim: [-3.14, 0.87, -1.265], fov: 58 } }, doors: [{ to: 'yard', at: [-3.4, Z1 - T - 0.4], label: 'Во двор' }] },
     { id: 'yard', name: 'Двор', kind: 'yard', bounds: [-44, 44, -27, 12.6], ceiling: 30,
       blocks: [[X0 - 0.25, X1 + 0.25, Z0 - 0.25, Z1 + 0.25]],
       eye: [-9.5, 1.7, 9.8], aim: [-1.9, 4.2, 0], fov: 54, doors: [{ to: 'hall', at: [-3.4, Z1 + 0.6], label: 'В лабораторию' }] },
@@ -135,7 +141,9 @@ export const lomonosov1752: RoomScene = {
       at('kes', 'с. 215', 'S'), at('pss9', 'т. 9, с. 41: «Разрез и план Химической лаборатории (1748 г.)», Архив АН'), at('pss9', 'т. 9, с. 16')),
     reconstructed: [
       'Высоты стен (5,4 м), кровли (2,4 м) и трубы (10,2 м) сняты с разреза 1748 года пропорционально ширине здания.',
-      'Число и места окон, дверь во двор, кирпичный пол и железная кровля — по листу 1748 года приблизительно.',
+      'Число и места окон, дверь во двор и железная кровля — по листу 1748 года приблизительно.',
+      'Своды: лабораторию просили строить «из кирпича со сводами» (ПСС, т. 9, с. 28), в 1811—1812 годах их разобрали (КЭС, с. 216). Форма свода — допущение. Из чего был пол, в прочитанном нами не названо: глиняные плитки — допущение.',
+      'К августу 1752 года лабораторию перестроили (ПСС, т. 9, с. 668—669, прим. 28). Что в ней изменилось, мы не прочитали, поэтому стены, очаг и столы 1752 года те же, что в 1756-м; место Клементьева у очага появляется только в 1756-м.',
       'Печи на очаге — атанор, перегонная печь, самодув, песчаная и водяная бани — взяты из легенды плана октября 1745 года; сколько печей стояло в построенной лаборатории, не установлено.',
       'Кладка печей в перевязку, копоть над устьями, железные дверцы, обручи атанора, кочерга и клещи у очага нарисованы по обычаю печного дела; документа об их виде нет.',
       'Двор, Бонов дом (17 сажен с аршином по линии, 8 сажен во двор) и грядки Ботанического сада расставлены приблизительно; стороны света не сверены.',
@@ -153,13 +161,13 @@ export const lomonosov1752: RoomScene = {
       action: { verb: 'Разжечь очаг', done: 'Очаг горит', states: 2 },
     },
     {
-      id: 'balance', name: 'Пробирные весы', shape: 'balance', space: 'hall', at: [-3.9, 0.81, -4.15], lenses: ['science'],
+      id: 'balance', name: 'Пробирные весы', shape: 'balance', space: 'hall', at: [-4.57, 0.77, -4.22], lenses: ['science'],
       caption: yes('Пробирные весы «за стеклами» стоят в росписи 1748 года — того, без чего лаборатория не начнёт работы.', at('pss9', 'т. 9, с. 34—38')),
       detail: yes('По той же росписи — ещё большие весы до 10 фунтов и малые до полуфунта; гири клеймёные: 10, 5, 3 и 1 фунт.', at('pss9', 'т. 9, с. 36')),
       action: { verb: 'Положить навеску', done: 'Чаша опустилась', states: 2 },
     },
     {
-      id: 'retort', name: 'Реторта', shape: 'retort', space: 'hall', at: [0.4, 0.76, 3.9], turn: 180, lenses: ['science'],
+      id: 'retort', name: 'Реторта', shape: 'retort', space: 'hall', at: [-3.77, 0.77, -4.63], turn: 180, lenses: ['science'],
       caption: yes('Пятьдесят стеклянных реторт и тридцать глиняных — так записано в росписи посуды 1748 года.', at('pss9', 'т. 9, с. 34—38')),
     },
     {
@@ -168,7 +176,7 @@ export const lomonosov1752: RoomScene = {
       action: { verb: 'Поставить в огонь', done: 'Тигель в огне', states: 2 },
     },
     {
-      id: 'mortar', name: 'Ступка', shape: 'mortar', space: 'hall', at: [1.4, 0.76, 3.95], lenses: ['science'],
+      id: 'mortar', name: 'Ступка', shape: 'mortar', space: 'hall', at: [-6.06, 0.5, -3.18], lenses: ['science'],
       caption: yes('Ступки тоже в росписи 1748 года: прежде чем плавить, материал толкут и развешивают.', at('pss9', 'т. 9, с. 34—38')),
     },
     {
@@ -177,23 +185,23 @@ export const lomonosov1752: RoomScene = {
       detail: yes('В 1749 году Рихман передал Ломоносову для лаборатории воздушный насос.', at('letopis', 'с. 143')),
     },
     {
-      id: 'bellows', name: 'Мехи', shape: 'bellows', space: 'hall', at: [-4.35, 0.92, 0.6], turn: 90, lenses: ['society', 'history'],
+      id: 'bellows', name: 'Мехи', shape: 'bellows', space: 'hall', at: [-1.94, 0.88, -1.38], turn: 90, lenses: ['society', 'history'],
       caption: yes('Трое мехов, молотки, зубила, клещи и песочные часы Ломоносов просил для лаборатории 26 октября 1748 года.', at('letopis', 'с. 132')),
       action: { verb: 'Раздуть', done: 'Мехи дышат', states: 2 },
     },
     {
-      id: 'table', name: 'Стол', shape: 'table', space: 'hall', at: [-4.4, 0, -4.15], lenses: ['society'],
+      id: 'table', name: 'Стол', shape: 'table', space: 'hall', at: [-4.35, 0, -4.27], lenses: ['society'],
       caption: yes('Два сосновых стола с ящиками, десять четвертей на пять, заказаны 15 октября 1748 года, вместе со скамьями и ящиком для угля.', at('pss9', 'т. 9, с. 43')),
     },
     {
-      id: 'journal', name: 'Лабораторный журнал', shape: 'manuscript', space: 'hall', at: [-4.85, 0.81, -4.15], lenses: ['history', 'art'],
+      id: 'journal', name: 'Лабораторный журнал', shape: 'manuscript', space: 'hall', at: [-5.05, 0.77, -4.4], lenses: ['history', 'art'],
       caption: yes('«…без лаборатории принужден только однем чтением химических книг и теориею довольствоваться…» — Ломоносов, 1745.', at('pss9', 'т. 9, с. 15')),
       detail: yes('Пробы мозаичных составов хранились при лаборатории в особом покое под номерами, записанными в химическом журнале: так Ломоносов отчитывается в рапорте 25 августа 1752 года.',
         at('pss9', 'т. 9, с. 58—59')),
       action: { verb: 'Записать опыт', done: 'Запись сделана', states: 2 },
     },
     {
-      id: 'smalt', name: 'Смальта', shape: 'smalt', space: 'hall', at: [-5.1, 0.45, 4.25], lenses: ['art', 'science'],
+      id: 'smalt', name: 'Смальта', shape: 'smalt', space: 'hall', at: [-5.1, 0.48, 4.27], lenses: ['art', 'science'],
       caption: yes('С 1752 года Ломоносов ищет здесь «цветов мозаичных составов» — непрозрачное цветное стекло для мозаики.', at('pss9', 'т. 9, с. 58—59')),
       detail: ours('Оттенки на подносе подобраны по смальте мозаик Ломоносова приблизительно; составов по журналу мы не воспроизводим.',
         'Порядок поиска «цветов» описан в рапорте 1752 года (ПСС, т. 9, с. 58—59); цвета и форма кусочков — допущение.'),

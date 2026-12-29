@@ -22,8 +22,20 @@ export function sound() {
     g.gain.setValueAtTime(loud, t); g.gain.exponentialRampToValueAtTime(.0001, t + secs);
     s.connect(f).connect(g).connect(out); s.start(t, Math.random() * 1.5, secs + .05);
   };
+  let roar: GainNode | null = null;
   return {
     wake,
+    /** the draught in the coals under the bellows, 0..1, and the breath of the bellows themselves */
+    draught(loud: number): void {
+      if (!ac || !out || !hiss) return;
+      if (!roar) { const s = ac.createBufferSource(), f = ac.createBiquadFilter(); roar = ac.createGain(); s.buffer = hiss; s.loop = true; f.type = 'lowpass'; f.frequency.value = 260; f.Q.value = .8; roar.gain.value = 0; s.connect(f).connect(roar).connect(out); s.start(); }
+      roar.gain.setTargetAtTime(.34 * loud, ac.currentTime, .12);
+    },
+    breathe(secs: number): void { burst(secs, 620, .7, .34); burst(secs * .8, 1900, .9, .10); },
+    /** water into water */
+    trickle(dt: number): void { if (Math.random() < dt * 26) burst(.05 + Math.random() * .04, 900 + Math.random() * 1500, 7, .20); },
+    /** a coal shifted, a drop of glass on the stone */
+    thud(loud: number): void { burst(.09, 240, .9, loud, 'lowpass'); burst(.05, 2400, 1.2, loud * .22); },
     hush(on: boolean): void { void (on ? ac?.suspend() : ac?.resume()); },
     stop(): void { void ac?.close(); ac = null; },
     clink(loud: number, freq: number): void {
