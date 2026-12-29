@@ -152,7 +152,7 @@ const reserve: Vignette = {
           /* and what came of it: he breathes out, hears why, goes to look at the thing where it lies, and stands at his place again, looking back at it */
           { t: 38.5, does: { act: 'nod', note: ours('Перевёл дух.', HERE, NOR('45—46')) } },
           { t: 42, face: 'ofitser', does: { act: 'listen', with: 'ofitser', note: ours('Слушает. Запомнит на всю жизнь.', HERE, NOR('45—46')) } },
-          { t: 53, by: [[1.05, 4.55], [2.75, 5.0]], face: [3.4, 5.6], does: { act: 'look-out', at: [3.4, 5.6], note: ours('Подошёл и смотрит на ядро. Рукой не трогает.', HERE, NOR('45—46')) } },
+          { t: 53, by: [[1.05, 4.55], [3.55, 4.55]], face: [3.4, 5.6], does: { act: 'look-out', at: [3.4, 5.6], note: ours('Подошёл и смотрит на ядро. Рукой не трогает.', HERE, NOR('45—46')) } },
           { t: 66, by: [[1.05, 4.55], [1.2, 3.0]], face: west, does: 0 },
           { t: 88, face: [3.4, 5.6], does: { act: 'look-out', at: [3.4, 5.6], note: ours('Оглянулся на ядро ещё раз.', HERE, NOR('45—46')) } },
           { t: 95, face: west, does: 0 }] },
@@ -161,7 +161,7 @@ const reserve: Vignette = {
           { t: 31.2, by: [[2.2, 3.72]], face: 'norov', does: { act: 'hand', holds: 'none', with: 'norov', note: once('Отдёргивает его за руку.', 'Норов, с. 45–46: его отдёрнули. Кто — сцена не называет. ' + HERE, NOR('45—46')) } },
           { t: 36, face: [3.4, 5.6], does: { act: 'point', at: [3.4, 5.6], note: once('Показывает на ядро: и такое отрывает ногу.', 'Норов, с. 45–46. Слов сцена не приводит: дословно они здесь не сверены. Жест — наш.', NOR('45—46')) } },
           { t: 43, face: 'norov', does: { act: 'talk', with: 'norov', note: once('Объясняет: и такое ядро отрывает ногу.', 'Норов, с. 45–46. Слов сцена не приводит: дословно они здесь не сверены.', NOR('45—46')) } },
-          { t: 52.5, face: [2.75, 5.0], does: { act: 'wait', with: 'norov', note: ours('Смотрит, как он идёт к ядру.', HERE, NOR('45—46')) } },
+          { t: 52.5, face: [3.55, 4.55], does: { act: 'wait', with: 'norov', note: ours('Смотрит, как он идёт к ядру.', HERE, NOR('45—46')) } },
           { t: 66, by: [[2.3, 2.1]], face: west, does: 0 }] },
       } },
     /* ── what he wrote of the reserve ── */

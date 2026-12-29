@@ -203,7 +203,9 @@ export class RankSound {
       this.fired.set(b.row, b.volley);
       shotsOf(b, h.seedOf).forEach((fire, m) => {
         const at = t + (fire - h.sec);
-        if (at >= this.last - 0.05) events.push({ kind: 'gun', at: Math.max(at, this.last), late: far / SOUND_SPEED, far, pan: Math.max(-1, Math.min(1, pan + (m - (b.guns - 1) / 2) * (6 / Math.max(6, far)))), seed: b.row * 31 + m });
+        /* a shot fired before he came is heard yet, if its sound is still on the way */
+        const late = far / SOUND_SPEED;
+        if (at + late >= this.last - 0.05) events.push({ kind: 'gun', at, late, far, pan: Math.max(-1, Math.min(1, pan + (m - (b.guns - 1) / 2) * (6 / Math.max(6, far)))), seed: b.row * 31 + m });
       });
     }
     /* the one who walks: a step for every 0.74 m he has gone */
@@ -216,7 +218,7 @@ export class RankSound {
     if (this.on && r && ctx && ctx.state === 'running') {
       const now = ctx.currentTime;
       if (this.windTill < t + 5) { wind(r, now, 60); this.windTill = t + 55; }
-      for (const e of events.slice(0, VOICES)) sound(r, e, now + Math.max(0, e.at - t) + e.late);
+      for (const e of events.slice(0, VOICES)) sound(r, e, now + Math.max(0, e.at + e.late - t));
     }
     this.last = t;
   }
