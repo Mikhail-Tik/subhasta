@@ -151,6 +151,7 @@ export class Smelt {
     this.tool('rim', at.clone().add(rim), side.clone().add(V(0, .10, 0)).applyAxisAngle(lean, tilt), V(0, 1, 0).applyAxisAngle(lean, tilt), 0, out);
   }
   private handle(): T.Vector3 { return ROOT.clone().addScaledVector(WAY, GRIP * Math.cos(this.open)).add(V(0, GRIP * Math.sin(this.open) + .010, 0)); }
+  private board(): T.Vector3 { return this.right === 'bellows' ? this.handle() : ROOT.clone().addScaledVector(WAY, GRIP * .34).add(V(0, .035, 0)); }
   private aimBellows(out: Aim): void { this.tool('round', this.handle(), WAY.clone().multiplyScalar(Math.cos(this.open)).add(V(0, Math.sin(this.open), 0)), this.dir(...Smelt.FISTB), 0, out); }
   private restAim(side: 1 | -1, out: Aim): void {
     const w = this.walk, by = w.atTable(), y = V(side * .16, by ? .34 : .55, by ? .92 : .83).normalize(), up = V(-side * .15, 1, 0); up.addScaledVector(y, -up.dot(y)).normalize();
@@ -251,9 +252,10 @@ export class Smelt {
       const b = m.beakers[i]!, what = b.poured === 0 ? 'раствор медного купороса' : b.fallen > .3 ? b.dissolved > .6 ? 'осадок растворился' : 'осадок с медью' : 'раствор мутнеет';
       return this.right === 'lye' || this.right === 'spirit' ? [what, b.takes(this.right === 'lye' ? 'fixed' : 'volatile') ? 'держите, чтобы лить' : b.poured < FULL ? 'щёлока уже довольно' : 'полон'] : this.right === 'pinch' ? null : [what, ''];
     }, act: () => undefined });
-    add({ id: 'bellows', r: .060, hold: true, ring: () => this.handle(), at: () => this.handle(), say: () => this.right === 'pinch' || this.right === 'drop' || this.right === 'lye' || this.right === 'spirit' ? null : ['мехи', this.pot || this.bit ? '' : 'держите, чтобы качать'], act: () => { if (this.pot || this.bit || this.right === 'bellows') return; this.free(() => { this.use(false, 'round'); this.go((o) => this.aimBellows(o), .55, .04, () => { this.right = 'bellows'; this.phase = 0; }); }); } });
+    /* taken where they are seen from the seat, by the boards: their handle is out of the picture until the head turns to it */
+    add({ id: 'bellows', r: .085, hold: true, ring: () => this.board(), at: () => this.board(), say: () => this.right === 'pinch' || this.right === 'drop' || this.right === 'lye' || this.right === 'spirit' ? null : ['мехи', this.pot || this.bit ? '' : 'держите, чтобы качать'], act: () => { if (this.pot || this.bit || this.right === 'bellows') return; this.free(() => { this.use(false, 'round'); this.go((o) => this.aimBellows(o), .55, .04, () => { this.right = 'bellows'; this.phase = 0; }); }); } });
     add({ id: 'coals', r: .13, at: () => P(.38, .06, .60), say: () => this.pot ? ['угли', 'поставить в огонь'] : this.bit ? ['угли', this.right === 'drop' ? 'рукой не подойти' : 'вернуть в огонь'] : null, act: () => { if (this.pot) this.setPot(this.pot, 'coals'); else if (this.bit && this.right === 'tongs') { if (!m.drops.some((d) => d.at === 'coals')) this.setDrop(this.bit, 'coals'); } else if (this.bit) { this.shy = 1; this.say('К углям голой рукой не подойти. Возьмите каплю щипцами.'); } } });
-    add({ id: 'slab', r: .075, hold: true, at: () => SLAB.clone().add(V(0, .016, 0)), say: () => this.pot ? ['мраморная плита', this.pot.glass.runs ? m.room('slab') < 0 && this.pouring === null ? 'занята' : 'держите, чтобы лить' : 'ещё не течёт'] : this.bit ? ['мраморная плита', 'положить'] : null, act: () => { if (this.bit && !this.pot) this.setDrop(this.bit, 'slab'); } });
+    add({ id: 'slab', r: .075, hold: true, at: () => SLAB.clone().add(V(0, .016, 0)), say: () => this.pot ? [this.pot.left ? 'мраморная плита' : 'горшок', !this.pot.left ? 'пуст, поставьте на камень' : this.pot.glass.runs ? m.room('slab') < 0 && this.pouring === null ? 'занята' : 'держите, чтобы лить' : this.pot.left < 1 ? 'в горшке остыло' : 'ещё не течёт'] : this.bit ? ['мраморная плита', 'положить'] : null, act: () => { if (this.bit && !this.pot) this.setDrop(this.bit, 'slab'); } });
     add({ id: 'stand', r: .060, at: () => (this.pot ? STAND[this.pot.spot]! : STAND[1]!).clone().add(V(0, .02, 0)), say: () => this.pot ? ['камень очага', 'поставить'] : null, act: () => { if (this.pot) this.setPot(this.pot, 'stone'); } });
     for (let i = 0; i < SPOTS * 2 + 2; i++) { const it = (): Drop | undefined => m.drops[i]; add({ id: 'drop' + i, r: .024, at: () => { const d = it(); return d && d.at !== 'hand' ? this.dropPlace(d).add(V(0, .004, 0)) : V(0, -9, 0); }, say: () => {
       const d = it(); if (!d || d.at === 'hand' || this.pot || this.bit || !(bare() || tongs())) return null;
@@ -305,7 +307,7 @@ export class Smelt {
   }
   step(dt: number, t: number, ray: T.Ray): void {
     this.time = t; this.ray.copy(ray); this.flash *= Math.exp(-dt * 2.4); this.shy = Math.max(0, this.shy - dt * 2);
-    const m = this.melt, w = this.walk, over = this.pressed ? this.over?.id ?? '' : '';
+    const m = this.melt, w = this.walk, over = !this.pressed ? '' : this.right === 'bellows' ? 'bellows' : this.over?.id ?? ''; /* the head goes to the bellows, and they off the pointer: what is held is pumped all the same */
     if (this.pending && w.moving < .12 && !w.going) { const p = this.pending; this.pending = null; if (w.reached) p(); }
     /* the bellows: down and up while the button is held; the coals do not cool between two strokes */
     let blow = 0;
@@ -374,7 +376,10 @@ export class Smelt {
         this.flow.mesh.visible = true; this.flow.u.a.value.copy(from); this.flow.u.b.value.copy(at).y += .004; this.flow.u.heat.value = p.glass.heat + 40; this.flow.u.wide.value.set(.0052, .0026).multiplyScalar(.6 + .4 * Math.min(1, p.left * 3)); void d;
         if (p.left === 0) this.pouring = null;
       } else this.flow.mesh.visible = false;
-    } else this.wr.follow((o) => this.aimTongs(this.carry(.15), o, this.roll));
+    } else { /* while the drop is looked at, the pot stands off to the side of it */
+      const d = this.stare > 0 || this.asking ? m.drops[m.drops.length - 1] : undefined, by = d?.at === 'slab' ? this.spot(d.spot).add(V(-.03, .10, .21)) : this.carry(.15);
+      this.wr.follow((o) => this.aimTongs(by, o, this.roll));
+    }
   }
   private sift(dt: number): void {
     const p = this.melt.pots[this.onto]!, bowl = this.bowling === 2, c = bowl ? DUST.frit : DUST[this.melt.held?.what ?? 'fixed']; this.dust.value.forEach((v) => v.copy(c));
