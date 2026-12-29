@@ -125,7 +125,7 @@ describe('the colours in the battle', () => {
 describe('the man with the colour', () => {
   it('has a pole and a cloth where the others have a musket, and is no heavier than a man may be', () => {
     /* over the plain man (dress.test.ts): three poles with their cloths, two of which the shader drops */
-    for (const [detail, most] of [['hero', 5900], ['near', 2700], ['far', 700]] as const) {
+    for (const [detail, most] of [['hero', 5700], ['near', 2650], ['far', 420], ['mark', 122]] as const) {
       const g = bearer(detail, 'kiver'), ix = g.getIndex()!, kit = g.getAttribute('kit'), bone = g.getAttribute('bone'), part = g.getAttribute('part');
       expect(ix.count / 3, detail).toBeLessThanOrEqual(most);
       const kinds = new Set<number>();
@@ -134,7 +134,7 @@ describe('the man with the colour', () => {
         if (bone.getX(v) === B.musket) expect(k).toBeGreaterThan(0);
         if (k > 10) expect(part.getX(v)).toBe(P.cloth);
       }
-      expect([...kinds].sort((a, b) => a - b)).toEqual([0, 1, 2, 3, 11, 12, 13]);
+      expect([...kinds].sort((a, b) => a - b)).toEqual([...(detail === 'mark' ? [] : [0]), 1, 2, 3, 11, 12, 13]);
     }
   });
   it('is drawn once each: a battalion\'s extras are its officers, its guards and, apart, its bearers', () => {

@@ -1783,7 +1783,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     let bk = this.buckets.get(k);
     if (bk) return bk;
     const model: Model = lod === 2 ? 'sprite' : spec.kind === 'gun' ? 'gun' : spec.kind === 'horse' ? 'horse' : 'foot';
-    const geometry = model === 'sprite' ? this.spriteGeometry.clone() as THREE.InstancedBufferGeometry : key.startsWith(FLAGS) ? bearer(lod === -1 ? 'hero' : lod === 0 ? 'near' : 'far', lod === 1 ? 'kiver' : spec.headgear, lod === 1 ? PLAIN : spec.cut ?? PLAIN) : this.geometryOf(spec, lod as -1 | 0 | 1, key.startsWith('officer:'));
+    const geometry = model === 'sprite' ? this.spriteGeometry.clone() as THREE.InstancedBufferGeometry : key.startsWith(FLAGS) ? bearer(key === FLAGS ? 'mark' : lod === -1 ? 'hero' : lod === 0 ? 'near' : 'far', spec.headgear, lod === 1 ? PLAIN : spec.cut ?? PLAIN) : this.geometryOf(spec, lod as -1 | 0 | 1, key.startsWith('officer:'));
     const slots = new THREE.InstancedBufferAttribute(new Float32Array(4 * 1024), 4);
     slots.setUsage(THREE.DynamicDrawUsage);
     geometry.setAttribute('aSlot', slots);
@@ -2040,12 +2040,12 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     this.dirty = false;
     const lists = new Map<Bucket, number[]>();
     const blocks: number[] = [];
-    let flags: Bucket | undefined;
+    const flags = new Set<Bucket>();
     for (let r = 0; r < this.units.length; r++) {
       const s = this.units[r]!, lod = this.lodOf[r]!;
       if (!this.shown[r] || lod === -2) continue;
-      /* L-99: the colours are drawn as far as the army is */
-      if (s.colours?.length && lod > 0) { flags ??= this.bucket(FLAGS, 1, s); let l = lists.get(flags); if (!l) lists.set(flags, (l = [])); l.push(r); }
+      /* L-99: the colours are drawn as far as the army is; far off, without the man, who is a point of his rank there */
+      if (s.colours?.length && lod > 0) { const q = this.bucket(lod === 1 ? `${FLAGS}:${s.headgear}` : FLAGS, 1, s); flags.add(q); let l = lists.get(q); if (!l) lists.set(q, (l = [])); l.push(r); }
       if (lod === 3) { blocks.push(r); continue; }
       const bk = this.bucket(this.model(s), lod as 0 | 1 | 2, s);
       let l = lists.get(bk); if (!l) lists.set(bk, (l = [])); l.push(r);
@@ -2055,11 +2055,11 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       if (bk.dyn) continue;
       const rows = lists.get(bk) ?? [];
       const company = bk.lod === 1 && bk.model === 'foot';
-      const arr = this.room(bk, rows.reduce((n, r) => n + (bk === flags ? 2 : this.units[r]!.men + (company ? extrasOf(this.units[r]!) : 0)), 0));
+      const arr = this.room(bk, rows.reduce((n, r) => n + (flags.has(bk) ? 2 : this.units[r]!.men + (company ? extrasOf(this.units[r]!) : 0)), 0));
       let i = 0;
       for (const r of rows) {
         const sp = this.units[r]!, kind = sp.kind === 'horse' ? 1 : sp.kind === 'gun' ? 2 : 0;
-        if (bk === flags) { sp.colours!.forEach((_, j) => { const k = (sp.officers ?? 0) + j; arr[i * 4] = r; arr[i * 4 + 1] = -1 - k; arr[i * 4 + 2] = seedOf(r, 7001 + k); arr[i * 4 + 3] = 5; i++; }); continue; }
+        if (flags.has(bk)) { sp.colours!.forEach((_, j) => { const k = (sp.officers ?? 0) + j; arr[i * 4] = r; arr[i * 4 + 1] = -1 - k; arr[i * 4 + 2] = seedOf(r, 7001 + k); arr[i * 4 + 3] = 5; i++; }); continue; }
         /* each man's number and seed: the last numbers are the first places to empty as the unit loses men */
         for (let m = 0; m < sp.men; m++) { arr[i * 4] = r; arr[i * 4 + 1] = m; arr[i * 4 + 2] = seedOf(r, m); arr[i * 4 + 3] = kind; i++; }
         /* the company's officers and sergeants (numbered −1 − k): in the simplified figure, a man's */
@@ -2147,7 +2147,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     };
     const keyOf = (r: number, kind: number, lod: -1 | 0 | 1): Bucket => {
       const s = this.units[r]!;
-      if (kind === 5) return this.bucket(lod < 1 ? `${FLAGS}:${s.headgear}:${cutKey(s.cut ?? PLAIN)}` : FLAGS, lod, s, true);
+      if (kind === 5) return this.bucket(lod < 1 ? `${FLAGS}:${s.headgear}:${cutKey(s.cut ?? PLAIN)}` : `${FLAGS}:${s.headgear}`, lod, s, true);
       if (kind === 3 && lod < 1) return this.bucket(`officer:${s.headgear}:${cutKey(s.cut ?? PLAIN)}`, lod, s, true);
       return this.bucket(this.model(s), lod, s, true);
     };

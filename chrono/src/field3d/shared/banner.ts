@@ -7,20 +7,26 @@ import * as THREE from 'three';
 import { B, Builder, type Cut, infantryman, P, type Headgear, PLAIN } from '../geometry';
 import { CLOTH, DYES, HOLDS, SIZE } from './colours';
 
-type Detail = 'hero' | 'near' | 'far';
+/** `far` — the man in his simple figure; `mark` — the pole and its cloth alone, for where a man is a point of his rank */
+type Detail = 'hero' | 'near' | 'far' | 'mark';
 const KITS = [SIZE.russia, SIZE.eagle, SIZE.ensign] as const;
-const GRID = { hero: [20, 14], near: [12, 8], far: [6, 4] } as const;
+const GRID = { hero: [20, 14], near: [12, 8], far: [5, 4], mark: [4, 3] } as const;
 
 /* the pole with what is on its end; the cloth: x — from the pole, y — up it (the shader hangs it) */
 function pole(kit: number, detail: Detail): THREE.InstancedBufferGeometry {
-  const b = new Builder(), { side, pole: top, under } = KITS[kit]!, hero = detail === 'hero', far = detail === 'far', n = hero ? 8 : far ? 3 : 5, M = B.musket;
+  const b = new Builder(), { side, pole: top, under } = KITS[kit]!, hero = detail === 'hero', far = detail === 'far' || detail === 'mark', n = hero ? 8 : far ? 3 : 5, M = B.musket;
   const r = kit === 0 ? 0.0175 : kit === 1 ? 0.017 : 0.013;
-  b.cap([0, 0, 0], [0, top, 0], r, r * 0.86, M, P.wood, n, 0);
-  if (kit === 0) {
+  /* from a hundred metres on, a rod of three sides and a glint of gilt on its end */
+  const rod = (y0: number, r0: number, y1: number, r1: number, part: number): void => { b.sheet([[y0, r0], [y1, r1]].map(([y, q]) => [0, 1, 2].map((i) => { const a = (i * Math.PI * 2) / 3, c = Math.cos(a), d = Math.sin(a); return { p: [c * q!, y!, d * q!] as const, n: [c, 0, d] as const }; })), M, part); };
+  if (far) rod(0, r, top, r, P.wood); else b.cap([0, 0, 0], [0, top, 0], r, r * 0.86, M, P.wood, n, 0);
+  if (far) {
+    if (kit === 0) rod(top, 0.045, top + 0.25, 0.002, P.metal);
+    else if (kit === 1) { rod(top, 0.045, top + 0.2, 0.03, P.metal); b.sheet([[0.1, 0.09], [0.22, 0.14]].map(([y, x]) => [-1, 1].map((q) => ({ p: [q * x!, top + y!, 0] as const, n: [0, 0, 1] as const }))), M, P.metal, { closed: false }); }
+  } else if (kit === 0) {
     /* the spearhead with the eagle cut through it (the hero's: two openings), the socket, the silver cord with its two tassels */
     b.cap([0, top - 0.01, 0], [0, top + 0.05, 0], 0.02, 0.016, M, P.metal, n, 0);
-    b.cap([0, top + 0.04, 0], [0, top + 0.11, 0], 0.012, 0.05, M, P.metal, far ? 4 : 8, 0, [1, 0.22]).cap([0, top + 0.11, 0], [0, top + 0.25, 0], 0.05, 0.002, M, P.metal, far ? 4 : 8, 0, [1, 0.22]);
-    if (!far) for (const [x, l] of [[0.03, 0.5], [0.045, 0.42]] as const) {
+    b.cap([0, top + 0.04, 0], [0, top + 0.11, 0], 0.012, 0.05, M, P.metal, 8, 0, [1, 0.22]).cap([0, top + 0.11, 0], [0, top + 0.25, 0], 0.05, 0.002, M, P.metal, 8, 0, [1, 0.22]);
+    for (const [x, l] of [[0.03, 0.5], [0.045, 0.42]] as const) {
       b.cap([0, top + 0.02, -0.012], [x * 0.7, top - l * 0.5, -0.03], 0.005, 0.005, M, P.steel, 4, 0).cap([x * 0.7, top - l * 0.5, -0.03], [x, top - l, -0.026], 0.005, 0.005, M, P.steel, 4, 0);
       b.ell([x, top - l - 0.015, -0.026], [0.014, 0.018, 0.014], M, P.steel, 6, 4).cap([x, top - l - 0.03, -0.026], [x, top - l - 0.1, -0.026], 0.013, 0.018, M, P.steel, 6, 0);
     }
@@ -28,11 +34,11 @@ function pole(kit: number, detail: Detail): THREE.InstancedBufferGeometry {
     /* the eagle on its little plinth, gilt: the wings raised, the head to its right */
     const y = top;
     b.box(0.11, 0.045, 0.045, [0, y + 0.022, 0], M, P.metal);
-    b.ell([0, y + 0.125, 0], [0.034, 0.062, 0.03], M, P.metal, far ? 4 : 8, far ? 3 : 6).ell([0.022, y + 0.205, -0.004], [0.018, 0.022, 0.018], M, P.metal, far ? 4 : 6, 3).cap([0.03, y + 0.203, -0.004], [0.056, y + 0.196, -0.004], 0.008, 0.002, M, P.metal, 4, 0);
-    b.cap([0, y + 0.1, 0.012], [0, y + 0.05, 0.03], 0.024, 0.03, M, P.metal, far ? 3 : 6, 0, [1, 0.3]);
+    b.ell([0, y + 0.125, 0], [0.034, 0.062, 0.03], M, P.metal, 8, 6).ell([0.022, y + 0.205, -0.004], [0.018, 0.022, 0.018], M, P.metal, 6, 3).cap([0.03, y + 0.203, -0.004], [0.056, y + 0.196, -0.004], 0.008, 0.002, M, P.metal, 4, 0);
+    b.cap([0, y + 0.1, 0.012], [0, y + 0.05, 0.03], 0.024, 0.03, M, P.metal, 6, 0, [1, 0.3]);
     for (const s of [-1, 1]) {
-      b.cap([s * 0.022, y + 0.155, 0.006], [s * 0.085, y + 0.19, 0.01], 0.026, 0.024, M, P.metal, far ? 3 : 6, 0, [1, 0.3]);
-      for (let i = 0; i < (far ? 1 : 4); i++) b.cap([s * (0.06 + i * 0.012), y + 0.17 + i * 0.006, 0.01], [s * (0.07 + i * 0.022), y + 0.07 + i * 0.012, 0.014], 0.014, 0.005, M, P.metal, far ? 3 : 4, 0, [1, 0.4]);
+      b.cap([s * 0.022, y + 0.155, 0.006], [s * 0.085, y + 0.19, 0.01], 0.026, 0.024, M, P.metal, 6, 0, [1, 0.3]);
+      for (let i = 0; i < 4; i++) b.cap([s * (0.06 + i * 0.012), y + 0.17 + i * 0.006, 0.01], [s * (0.07 + i * 0.022), y + 0.07 + i * 0.012, 0.014], 0.014, 0.005, M, P.metal, 4, 0, [1, 0.4]);
       b.cap([s * 0.018, y + 0.075, 0], [s * 0.02, y + 0.045, -0.004], 0.01, 0.012, M, P.metal, 4, 0);
     }
   } else b.cap([0, top, 0], [0, top + 0.1, 0], 0.016, 0.001, M, P.steel, n, 0);
@@ -47,9 +53,9 @@ function pole(kit: number, detail: Detail): THREE.InstancedBufferGeometry {
 /** The man with the colour, all three kinds of pole in one figure: `kit` tells a vertex which it belongs to (1 Russian, 2 the eagle, 3 an ensign; ten more on the cloth), and the
  *  shader drops the other two. */
 export function bearer(detail: Detail, hat: Headgear, cut: Cut = PLAIN): THREE.InstancedBufferGeometry {
-  const man = infantryman(detail, hat, { cut }), bone = man.getAttribute('bone'), keep: number[] = [], ix = man.getIndex()!;
-  for (let i = 0; i < ix.count; i += 3) if (bone.getX(ix.getX(i)) !== B.musket) keep.push(ix.getX(i), ix.getX(i + 1), ix.getX(i + 2));
-  const all: THREE.BufferGeometry[] = [man, ...KITS.map((_, k) => pole(k, detail))], out = new THREE.InstancedBufferGeometry(), idx = keep;
+  const alone = detail === 'mark', man = infantryman(alone ? 'far' : detail, hat, { cut }), bone = man.getAttribute('bone'), keep: number[] = [], ix = man.getIndex()!;
+  if (!alone) for (let i = 0; i < ix.count; i += 3) if (bone.getX(ix.getX(i)) !== B.musket) keep.push(ix.getX(i), ix.getX(i + 1), ix.getX(i + 2));
+  const all: THREE.BufferGeometry[] = [...(alone ? [] : [man]), ...KITS.map((_, k) => pole(k, detail))], out = new THREE.InstancedBufferGeometry(), idx = keep;
   for (const [name, size] of [['position', 3], ['normal', 3], ['bone', 1], ['part', 1], ['tint', 2], ['worn', 1], ['kit', 1]] as const) {
     const v = new Float32Array(all.reduce((n, g) => n + g.getAttribute('position').count, 0) * size);
     let o = 0;
@@ -59,7 +65,7 @@ export function bearer(detail: Detail, hat: Headgear, cut: Cut = PLAIN): THREE.I
   let from = 0;
   for (const g of all) { if (g !== man) { const q = g.getIndex()!; for (let i = 0; i < q.count; i++) idx.push(q.getX(i) + from); } from += g.getAttribute('position').count; }
   out.setIndex(idx);
-  for (const g of all) g.dispose();
+  man.dispose(); for (const g of all) g.dispose();
   return out;
 }
 
