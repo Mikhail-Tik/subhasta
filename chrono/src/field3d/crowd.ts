@@ -764,9 +764,7 @@ void holdOf(float m, float seed, out vec3 mt, out vec4 q, out vec2 g) {
   else if (m < 11.5) { mt = vec3(0.19, 0.93, 0.14); q = vec4(-1.12 + 0.12 * a, 0.12, PI, 0.45); g = vec2(0.72, 0.0); }
   /* L-111: from the second rank to the third and back, right hand to left, one musket beside the other half-way between the two men */
   else if (m < 12.5) { mt = vec3(0.24, 0.47, 0.31); q.xy = vec2(-0.05, 0.03); g.y = 0.6; }
-  else if (m < 13.5) { mt = vec3(0.3, 0.45, -0.33); q.xy = vec2(0.05, 0.02); g = vec2(0.9, 0.62); }
-  /* L-116: he sits, the musket between his knees */
-  else { mt = vec3(0.02 + 0.05 * b, 0.02, -0.33 + 0.05 * a); q.xy = vec2(0.16 + 0.12 * a, -0.1 - 0.08 * b); g = vec2(0.62, 0.74) + 0.08 * b; }
+  else { mt = vec3(0.3, 0.45, -0.33); q.xy = vec2(0.05, 0.02); g = vec2(0.9, 0.62); }
 }
 /* what the arms do in a hold m, the musket being where it is: the swing, the bend, the turn aside of each */
 void armsOf(float m, vec2 g, vec3 mt, float ma, float mr, float ram, float swing, float work, vec3 toL, vec3 toR, out vec3 aL, out vec3 aR, out bool lowL, out bool lowR) {
@@ -955,11 +953,10 @@ ${BEARER_VS.start}
     }
     lean += .118*tired*(1.-sit);
   }
-  /* he who sits has the musket upright between his knees, its butt on the ground; the hands are on it, or the left on his knee */
-  bool lap = sit > 0.0 && hash11(seed * 57.3) < 0.5;
+  /* he who sits has the musket upright between his knees, its butt on the ground; both hands are on it, or the left lies low, by his knee */
   if (sit > 0.0) {
-    vec3 o = vec3(0.0, 0.95, 0.0), m1; vec4 q1; vec2 g1; holdOf(14.0, seed, m1, q1, g1);
-    m1 = rx(m1 - vec3(0.0, bob, 0.0) - o, lean) + o; q1.x += lean; if (lap) g1.x = 0.0;
+    float ka = hash11(seed * 7.7) - 0.5, kb = hash11(seed * 57.3); vec3 o = vec3(0.0, 0.95, 0.0), m1 = rx(vec3(0.05 * kb, 0.02 - bob, -0.33 + 0.05 * ka) - o, lean) + o;
+    vec4 q1 = vec4(0.16 + 0.12 * ka + lean, -0.06 - 0.08 * kb, 0.0, 0.0); vec2 g1 = vec2(kb < 0.5 ? 0.42 : 0.62, 0.53 + 0.05 * ka);
     if (mp < 7.5 || mp > 8.5) {
       if (hd.y > 3.5 && hd.y < 4.5 || hd.y > 8.5 && hd.y < 9.5) mt.y -= bob;
       mt = mix(mt, m1, sit); mq = mix(mq, q1, sit); gripA = grip; grip = g1; turns = true; hd = vec3(hd.y, 14.0, sit);
@@ -989,12 +986,6 @@ ${BEARER_VS.start}
   bool lowL = true, lowR = true, lowL0 = true, lowR0 = true;
   armsOf(hd.y, grip, mt, ma, mr, ram, swing, work, toL, toR, aL, aR, lowL, lowR);
   if (turns) armsOf(hd.x, gripA, mt, ma, mr, ram, swing, work, toL, toR, aL0, aR0, lowL0, lowR0);
-  if (lap) {
-    /* his left hand is on his knee */
-    vec2 a = ik2(vec2(hipY, 0.0), vec2(${JOINT.ankleL[1]} + fL.y, fL.x), L1, L2, false); vec3 o = vec3(0.0, 0.95, 0.0);
-    vec3 k = rx(vec3(${JOINT.kneeL[0]} - 0.03, hipY - L1 * cos(a.x) + 0.075 - bob, -L1 * sin(a.x) + 0.02) - o, lean) + o;
-    if (lowL) aL.z = 0.0; vec3 to_ = armTo(k - toL, -1.0, false); lowL = false; aL = to_;
-  }
   /* L-83, L-110. At the gun a handhold drives both the tool and the two arms. The tools are laid in the gun's own frame, so that the sponge goes into the bore and the
      match comes to the vent; the hands go to them from the shoulder of a man who stands, bends and is as tall as he is (shared/gunners.ts) */
   float stout = hash11(seed * 45.3) - 0.5, tall = statureOf(nth, seed, U(1, row), u4, u6.y > 5.5, tallOf(nth, U(1, row), u4, u9));
@@ -1055,7 +1046,7 @@ ${BEARER_VS.hold}  /* the wounded man's arm is over the shoulders of the man who
     }
   }
   /* the coat's tails swing with the stride */
-  if (b == ${B.tails}) limb(p, n, vec3(0.0, 0.98, 0.1), 0.1 * swing + (run ? 0.25 : 0.0) - 1.1 * sit);
+  if (b == ${B.tails}) limb(p, n, vec3(0.0, 0.98, 0.1), 0.1 * swing + (run ? 0.25 : 0.0) - (0.98 - lean) * sit);
   /* A glance settles for a moment before the eyes return to the front.
      Only standing figures close enough to see a face need this motion. */
   if (b == ${B.head} && !goes && (gait < .5 || idle > .5) && distance(at, uEye) < 60.) {

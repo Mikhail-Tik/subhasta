@@ -45,11 +45,13 @@ describe('Borodino', () => {
     const cover = new Cover(g, { villages: plan.villages.map((v) => ({ x: v.x, z: v.z, r: 200 })), works: [] }, plan), crowd = new Crowd(new THREE.DataTexture(new Float32Array(4), 2, 2, THREE.RedFormat, THREE.FloatType), new THREE.Vector4(0, 0, 1, 1), 1024, 16), army = new Army(b, g, crowd, ix, 1, [], [], cover), eye = new THREE.Vector3(1e6, 0, 0);
     army.woods(cover);
     let sits = 0; const till = new Map<number, number>();
-    for (let sec = 7 * 3600; sec < 17 * 3600; sec += 300) {
+    /* minute by minute round the hours when the enemy comes up to those who sit */
+    for (const from of [8.5, 10.5, 16]) for (let sec = from * 3600; sec < (from + 0.6) * 3600; sec += 60) {
+      if (sec === from * 3600) till.clear();
       army.update(sec, eye);
       for (const a of army.units) for (const p of a.parts) {
         const q = crowd.pose(p.row);
-        if (!q.sits || !(q.alive > 0)) { const t = till.get(p.row); if (t !== undefined) { expect(t).toBeLessThan(700); till.delete(p.row); } continue; }
+        if (!q.sits || !(q.alive > 0)) { const t = till.get(p.row); if (t !== undefined) { expect(t, `${a.u.id} ${p.row} ${sec}`).toBeLessThan(75); till.delete(p.row); } continue; }
         sits++; till.set(p.row, q.sits.till);
         expect(q.gait).toBe('order'); expect(q.formTo).toBeUndefined(); expect(q.gate).toBeUndefined(); expect(Math.min(...q.wood!)).toBeGreaterThan(0.5); expect(q.sits.since).toBeGreaterThan(0); expect(q.sits.till).toBeGreaterThan(0);
       }

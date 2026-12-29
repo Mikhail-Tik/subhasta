@@ -140,7 +140,7 @@ const SEEN = 40;
 const YARD = {};
 /* how far a unit's men are ever from their places by its centre, m: an attack, a way round (tests/laying.test.ts looks at every battle) */
 export const ASTRAY = 1000;
-/* (ours) L-116: nobody sits down with the enemy nearer than this, m */
+/* (ours) L-116: nobody of the second line sits down with the enemy nearer than this, m; of the first, within the reach of its fire */
 const WAITS_FROM = 400;
 const VOLLEY = 24, SHOT = ROUND, VOLLEY_RANGE = 600, GUN_RANGE = 1000, SKIRMISH_RANGE = 1200, AHEAD = 150, SKIRMISH_SHARE = 1 / 6, TURN = 20, OUT = 120;
 /* L-76 (ours): where else a chain goes out when another chain or a body stands on that ground, m ahead of its battalion */
@@ -927,7 +927,7 @@ export class Army {
   }
   /* L-116: how long a battalion has waited where nobody disturbs it — no enemy within a musket's reach, no attack, nobody let through — and how soon it must be on its feet, s */
   private waits(a: ArmyUnit, part: Part, k: number, i: number, sec: number): { since: number; till: number } | null {
-    const near = this.nearGrid[this.index.get(a) ?? -1], m = Math.floor(sec / 60) - this.gridFrom, close = (j: number): boolean => (near?.[j] ?? 9999) < WAITS_FROM;
+    const near = this.nearGrid[this.index.get(a) ?? -1], m = Math.floor(sec / 60) - this.gridFrom, reach = part.first ? VOLLEY_RANGE + 60 : WAITS_FROM, close = (j: number): boolean => (near?.[j] ?? 9999) < reach;
     if (close(m)) return null;
     let { from, to } = this.stood(a, part, k, i, sec);
     for (let j = m - 1; j > m - 14; j--) if (close(j)) { from = Math.max(from, (j + 1 + this.gridFrom) * 60); break; }
