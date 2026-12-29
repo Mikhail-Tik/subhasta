@@ -30,6 +30,8 @@ const WHERE = 'Богданович, с. 183: гренадерские бата�
 const OURS = 'Что делал и говорил рядовой этого батальона, не записано. Место и жест — наши.';
 const SAID = 'Слова сочинены нами: что говорили в этой шеренге, никто не записал.';
 const NOVEL = 'Слова из романа: так говорит солдат на батарее Раевского у Л. Н. Толстого («Война и мир», т. 3, ч. 2, гл. XXXI; ПСС, т. 11, с. 234). Роман, не свидетельство; сюда перенесено нами.';
+/** a battery of the field fires a volley every so many seconds (field3d/army.ts SHOT; tests/ranks.test.ts holds the two together) */
+export const EVERY = 40;
 const COUNT = 'Что граф обходил гренадер в эту минуту, не записано: сценка у флешей — реконструкция (у Богдановича, с. 183, — слова графа о его дивизии). ' + SAID;
 
 /** The company in the northern lunette of the flèches from six to eight: four metres behind where the route's door sets the eye, ten west of the
@@ -42,7 +44,7 @@ export const POSTS: readonly Post[] = [
 ];
 
 /** The men about the viewer's place, each where the army has him, and what goes on among them. */
-export function company(place: Place, o: { unit: string; files: number; ranks: number }): Company {
+export function company(place: Place, o: { unit: string; files: number; ranks: number; shots: readonly number[] }): Company {
   const { me, mates, turn } = place, c = Math.cos(me.yaw), s = Math.sin(me.yaw);
   /* a spot of the viewer's frame (m to his right, m behind him) in metres to the east and to the south of him */
   const spot = (right: number, behind: number): [number, number] => [right * c - behind * s, right * s + behind * c];
@@ -52,10 +54,22 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
   const says = (text: string, to: string | undefined, what: string, basis = SAID): Doing => ({ act: 'talk', ...(to ? { with: to } : {}), says: text, note: ours(what, basis, BOG) });
   const M = (files: number, ranks: number): Around | null => mateAt(mates, files * 0.62, ranks * 0.66);
   const left = M(-1, 0), l2 = M(-2, 0), l3 = M(-3, 0), right = M(1, 0), r2 = M(2, 0), r3 = M(3, 0), front = M(0, -1), frontL = M(-1, -1), frontR = M(1, -1), fl2 = M(-2, -1), fl3 = M(-3, -1);
-  const cast = new Set([left, l2, l3, right, r2, front, frontL, frontR, fl2, fl3].filter((m): m is Around => !!m));
+  /* ── by height. The tallest stand in the front rank, the next in the rear, the shortest between them, and in each rank they fall from the right
+        flank to the left: an ASSUMPTION of ours until the regulations of 1811 and the measures of grenadiers are read (the sources lane is to lay
+        a file of the two armies' heights in the shared base; the numbers here are placeholders in the engine's own range and claim nothing).
+        Each man is a centimetre or so off the rule, his own every time. ── */
+  const span = Math.max(1, ...mates.map((m) => Math.abs(m.right))), rankOf = (m: Around): number => Math.round(m.behind / 0.66);
+  const tallOf = (m: Around): number => {
+    const k = rankOf(m), base = k < 0 ? 1.77 : k === 0 ? 1.685 : k === 1 ? 1.725 : 1.7;
+    return +(base + 0.022 * (m.right / span) + 0.014 * (own01(m.row, m.man, 1) - 0.5)).toFixed(3);
+  };
+  /* ── a shot of the battery before them: two young soldiers start at it, the old one beside them does not. Who is young and who is old among these
+        men is ours ── */
+  const fr2 = M(2, -1), fr3 = M(3, -1), bl2 = M(-2, 1), young = new Set([fr2, bl2].filter((m): m is Around => !!m)), old = fr3;
+  const cast = new Set([left, l2, l3, right, r2, front, frontL, frontR, fl2, fl3, fr2, fr3, bl2].filter((m): m is Around => !!m));
   const people: Figure[] = mates.map((m): Figure => {
-    const tall = 1.7 + 0.14 * own01(m.row, m.man, 1), years = 21 + Math.floor(25 * own01(m.row, m.man, 2));
-    const f: Figure = { id: id(m), space: 'field', dress: 'grenadier-coat-1812', pose: 'stand', at: [m.x - me.x, m.z - me.z], turn, height: +tall.toFixed(2), years,
+    const tall = tallOf(m), years = young.has(m) ? 20 + Math.floor(3 * own01(m.row, m.man, 2)) : m === old ? 44 : 23 + Math.floor(21 * own01(m.row, m.man, 2));
+    const f: Figure = { id: id(m), space: 'field', dress: 'grenadier-coat-1812', pose: 'stand', at: [m.x - me.x, m.z - me.z], turn, height: tall, years,
       note: ours(m === left ? 'Сосед слева. Гренадер сводной дивизии Воронцова.' : m === right ? 'Сосед справа. Гренадер сводной дивизии Воронцова.' : 'Гренадер сводной дивизии Воронцова.', NOBODY + WHERE, BOG) };
     if (cast.has(m)) return f;
     /* each waits his own way and looks up at his own minute: no two stand alike */
@@ -76,10 +90,12 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
   if (left) {
     const silent = wait('Молчит. Смотрит перед собой.'), cross: Doing = { act: 'cross-self', note: ours('Крестится.', 'Любенков, с. 37, — о других солдатах того же боя. Место и жест — наши.', LYU) };
     const looks = wait('Глянул на вас.'), word = says('«Ну, с Богом.»', undefined, 'Говорит вам.'), out: Doing = { act: 'look-out', at: ahead, note: ours('Снова смотрит вперёд, на дым.', OURS, BOG) };
+    /* the lips move, no word is written: a whispered prayer is not ours to compose */
+    const whisper: Doing = { act: 'talk', note: ours('Шепчет молитву. Слов не слышно.', 'Любенков, с. 37: «солдаты перекрестились» — о других солдатах того же боя. Что он шептал, не записано. Место и жест — наши.', LYU) };
     const steps: Step[] = [];
     for (const k of loops) {
       const b = k * LOOP;
-      steps.push({ t: b, face: ahead, does: silent }, { t: b + 9, does: cross }, { t: b + 21, face: here, does: k === 0 ? word : looks }, { t: b + 27, face: ahead, does: out });
+      steps.push({ t: b, face: ahead, does: silent }, { t: b + 9, does: cross }, { t: b + 15, face: ahead, does: whisper }, { t: b + 21, face: here, does: k === 0 ? word : looks }, { t: b + 27, face: ahead, does: out });
       if (k === 0 && rumoured) steps.push({ t: 44, face: id(l2!), does: wait('Слушает соседа.') }, { t: 48, face: here, does: says('«Граф обходит. Передай дальше.»', undefined, 'Передаёт вам то, что услышал.', COUNT) }, { t: 54.5, face: ahead, does: silent });
     }
     parts[id(left)] = { steps };
@@ -141,6 +157,22 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
         { t: 31.4, face: id(fl2), does: { act: 'laugh', with: id(fl2), says: '«Что, знакомая?»', note: once('Смеётся над пригнувшимся.', NOVEL, TOL) } },
         { t: 36.5, face: ahead, does: 0 }] },
     } });
+  /* the battery's shots: the men's clock is in step with its volleys (field3d/view.ts sets it so), and a volley comes every EVERY seconds */
+  const starts = [...young].filter(() => o.shots.length > 0);
+  if (starts.length) {
+    const first = o.shots[0]!, second = o.shots.find((q) => q > first + 1.1), flinch = (text: string): Doing => ({ act: 'nod', note: ours(text, 'Что молодые вздрагивают на выстрел своей батареи, а старые нет — наше предположение о людях этой шеренги; выстрелы — те, что видны у орудий.', BOG), for: 0.7 });
+    const parts: Story['cast'] = {};
+    starts.forEach((m, i) => {
+      const lag = 0.16 + 0.09 * i, steps: Step[] = [{ t: 0, face: ahead, does: wait('Ждёт. Плечи подняты.') }, { t: first + lag, does: flinch('Вздрогнул на выстрел.') }, { t: first + lag + 0.8, face: ahead, does: 0 }];
+      if (second !== undefined && i === 0) steps.push({ t: second + lag, does: flinch('Вздрогнул снова.') }, { t: second + lag + 0.8, face: ahead, does: 0 });
+      steps.push({ t: 14 + 5 * i, does: { act: 'look-out', at: ahead, note: ours('Всматривается в дым.', OURS, BOG) } }, { t: 24 + 5 * i, face: ahead, does: 0 });
+      parts[id(m)] = { steps };
+    });
+    if (old) parts[id(old)] = { steps: [{ t: 0, face: ahead, does: wait('Старый солдат. На выстрел не оглядывается.') }, { t: first + 1.4, face: id(starts[0]!), does: wait('Покосился на молодого.') }, { t: first + 4.2, face: ahead, does: 0 }] };
+    stories.push({ id: 'shot', round: EVERY,
+      tells: ours('Батарея бьёт. Молодой вздрагивает, старый — нет.', 'Кто из этих людей молод и кто стар, не записано; выстрелы — те, что видны у орудий. Место и жест — наши.', BOG),
+      cast: parts });
+  }
   stories.push({ id: 'unter', round: 84,
     tells: ours('Унтер-офицер проходит перед шеренгой и ровняет её.', 'Кто и как проходил перед этим батальоном, не записано. Человек, его путь и жест — наши.', BOG),
     cast: { unter: { steps: [
@@ -169,5 +201,6 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
     /* the infantry musket of 1808 (field3d/musket.ts); the coat and its red cuff as the men about him wear them (room/people.ts `grenadier-coat-1812`) */
     own: { piece: 'field-musket', cloth: 0x1f3a2a, cuff: 0xa3302a },
     life: { rumour, novel: ['«Что, знакомая?»', '«Своё дело гляди.»'], composed: 'слова — реконструкция', quoted: 'слова из романа Л. Н. Толстого' },
+    every: EVERY,
   };
 }

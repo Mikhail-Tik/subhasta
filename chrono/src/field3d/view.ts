@@ -31,7 +31,7 @@ import { GroundLesson, type Seen } from './lesson';
 import { GroundTactics } from './tactics';
 import { sight } from './sight';
 import { AIR_GLSL, type Air, airOf, cloudCover, dayOfYear, localSun, MATERIAL, skyDome } from './common';
-import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from './crowd';
+import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec, seedOf } from './crowd';
 import { ARMY_NOTES, Army } from './army';
 import { brookGeometry, BrookMap, brookMaterial, courses, crossings, townBrooks } from './brook';
 import { RoadNet } from './crossing';
@@ -71,6 +71,7 @@ import { Vignettes } from './vignettes';
 import { COMPANIES, type Place, placeIn, postPlace } from './ranks';
 import type { Self } from './self';
 import type { RankLife } from './ranklife';
+import { type Battery, GUN_SPREAD, hash11, type RankSound } from './ranksound';
 import type { HandsData } from './shared/hands';
 /** F-44: the eye of a man who stands in the ranks, m over the ground */
 const RANKS_EYE = 1.64, RANKS_NEAR = 0.12;
@@ -1803,6 +1804,8 @@ export class FieldView {
     /* what is said within hearing: the words of the source over the head of the one who says them (field3d/vignettes.ts); they keep their room before any name */
     const speech: string[] = [], size = Math.max(16, h * 0.021), line = size * 1.24;
     if (this.vignettes) for (const q of this.vignettes.said(this.told, cam.position)) {
+      /* (F-44: the words of the men about a viewer in the ranks are written beside their heads by ranklife.ts) */
+      if (this.rankLife?.owns(q.who)) continue;
       const s = project(q.x, q.y, q.z);
       if (!s || speech.length > 1) continue;
       const rows = wrapWords(q.text, 34), half = Math.max(...rows.map((row) => row.length)) * size * 0.23 + 8, x = Math.min(w - half - 6, Math.max(half + 6, s[0])), top = Math.max(96, s[1] - rows.length * line);
@@ -2786,15 +2789,22 @@ export class FieldView {
     this.ranks = { place, ...keep, there: false };
     void COMPANIES[this.o.battle.id]!().then(async (m) => {
       if (this.ranks?.place !== place) return;
-      const c = m.company(place, o);
-      this.vignettes?.put({ v: c.v, books: c.books, p: { x: place.me.x, z: place.me.z }, room: place.room });
+      /* the nearest battery: the men about him flinch at its shots, so their clock goes in step with its volleys */
+      const guns = this.batteries().sort((a, b) => Math.hypot(a.x - place.me.x, a.z - place.me.z) - Math.hypot(b.x - place.me.x, b.z - place.me.z))[0];
+      const near = guns && Math.hypot(guns.x - place.me.x, guns.z - place.me.z) < 80 ? guns : null;
+      const c = m.company(place, { ...o, shots: near ? Array.from({ length: near.guns }, (_, k) => hash11(seedOf(near.row, k) * 2.3) * GUN_SPREAD).sort((a, b) => a - b) : [] });
+      const lead = (): number => { const b = near && this.batteries().find((q) => q.row === near.row); return b && b.volley !== undefined ? (((this.sec - b.volley) % c.every) + c.every) % c.every : 0; };
+      this.vignettes?.put({ v: c.v, books: c.books, p: { x: place.me.x, z: place.me.z }, room: place.room, lead });
       /* his own hands and musket: read when he first stands in the ranks */
-      const [hands, { Self }, { SHAPES }, { ON_FIELD }, { RankLife }] = await Promise.all([import('./shared/hands.generated.json'), import('./self'), import('./room/props'), import('./vignettes'), import('./ranklife')]);
+      const [hands, { Self }, { SHAPES }, { ON_FIELD }, { RankLife }, { RankSound }] = await Promise.all([import('./shared/hands.generated.json'), import('./self'), import('./room/props'), import('./vignettes'), import('./ranklife'), import('./ranksound')]);
       const piece = FIREARMS[c.own.piece], shape = SHAPES[c.own.piece];
       if (this.ranks?.place !== place || this.dead || !piece || !shape || !this.light) return;
       this.self?.dispose();
       this.self = new Self({ hands: hands.default as unknown as HandsData, light: { uniforms: this.light, ...ON_FIELD }, musket: shape(1), piece, cloth: c.own.cloth, cuff: c.own.cuff, eye: RANKS_EYE });
       this.self.group.visible = false; this.scene.add(this.self.group);
+      /* what he hears there (a reconstruction, synthesised: ranksound.ts) — while «Звук» is on */
+      this.rankSound?.dispose();
+      this.rankSound = new RankSound();
       /* what is said in the ranks as it reaches him, and what he does with it */
       this.rankLife?.dispose();
       this.rankLife = new RankLife({ layer: this.layer, host: this.o.host, camera: this.camera, life: c.life, mine: new Set(c.v.people.map((f) => f.id)),
@@ -2811,6 +2821,7 @@ export class FieldView {
     this.ranks = null; this.vignettes?.put(null);
     this.self?.dispose(); this.self = null;
     this.rankLife?.dispose(); this.rankLife = null;
+    this.rankSound?.dispose(); this.rankSound = null;
     document.documentElement.classList.remove('cg-ranks', 'cg-ranks-edge');
     this.o.host.removeEventListener('pointermove', this.ranksEdge);
   }
@@ -2824,9 +2835,23 @@ export class FieldView {
     const gone = r.row < 0 ? minute < r.from || minute >= r.to : !pose || !(pose.alive > 0) || pose.form !== r.form || Math.hypot(pose.x - r.x, pose.z - r.z) > 0.3;
     if (gone || this.rig.mode !== 'walk' || (r.there && far > 0.9)) { this.leaveRanks(); return; }
     if (this.self) { this.self.group.visible = r.there; if (r.there) this.self.update(c, r.place.bearing, this.ground!.heightAt(c.x, c.z), this.told); }
-    this.rankLife?.update(r.there && this.vignettes ? this.vignettes.ownClock(this.told) : -1);
+    const own = r.there && this.vignettes ? this.vignettes.ownClock(this.told) : -1;
+    this.rankLife?.update(own);
+    if (this.rankSound) {
+      /* «Звук» is the page's switch (atlasView.ts keeps it as `audible`; that file is another task's now, so it is read here and not changed) */
+      const on = !!(this as unknown as { audible?: boolean }).audible;
+      if (on !== this.rankSoundOn) { this.rankSoundOn = on; this.rankSound.setOn(on); }
+      const walker = this.vignettes?.near(this.told, c).find((q) => q.id === 'unter') ?? null;
+      this.rankSound.update(own, { eye: c, bearing: r.place.bearing, batteries: this.batteries(), seedOf, sec: this.sec, walker });
+    }
   }
-  private self: Self | null = null; private rankLife: RankLife | null = null;
+  /* the batteries as the army has them this frame (for the sound of their shots and the flinch at them) */
+  private batteries(): Battery[] {
+    const out: Battery[] = [];
+    for (const a of this.army?.units ?? []) for (const p of a.parts) { if (p.kind !== 'gun') continue; const q = this.crowd?.pose(p.row); if (q && q.alive > 0) out.push({ row: p.row, guns: Math.max(1, Math.round(q.alive * p.men)), x: q.x, z: q.z, volley: q.volley, firing: q.gait === 'fire' }); }
+    return out;
+  }
+  private self: Self | null = null; private rankLife: RankLife | null = null; private rankSound: RankSound | null = null; private rankSoundOn = false;
   /** The clock was moved (F-40): the viewer's hits are undone — the men he brought down stand in their ranks again, the falls
    *  his shots brought forward come at their own seconds — and the day runs as its records have it. */
   private undoShots(): void {

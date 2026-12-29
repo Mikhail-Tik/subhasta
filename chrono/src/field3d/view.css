@@ -303,14 +303,20 @@
 /* F-44, the words of the ranks (field3d/ranklife.ts). A line by the speaker's head is set as the scene's own said words are; a line said out of
    sight stands at the edge it comes from. His own turn: lines of speech, no panel. Under them, one touch to whose words these are. */
 .cg-g-rank{position:absolute;inset:0;pointer-events:none;z-index:4}
-.cg-g-rank-line{position:absolute;margin:0;max-width:22rem;translate:-50% -100%;text-align:center;font:600 max(16px,2.1vh)/1.24 var(--serif,'Cormorant Garamond',Georgia,serif);color:#f8f1e0;text-shadow:0 0 3px rgba(7,9,13,.95),0 1px 2px rgba(7,9,13,.95),0 0 12px rgba(7,9,13,.7)}
+.cg-g-rank-line{position:absolute;margin:0;max-width:19rem;padding:.3rem .2rem;font:600 max(19px,2.5vh)/1.22 var(--serif,'Cormorant Garamond',Georgia,serif);color:#f8f1e0;text-shadow:0 0 3px rgba(7,9,13,1),0 1px 2px rgba(7,9,13,1)}
+/* a soft dusk behind the words, with no edge to it: they read on a face's skin, on white belts and on the sky alike */
+.cg-g-rank-line::before,.cg-g-rank-choice::before{content:'';position:absolute;inset:-14px -30px;z-index:-1;border-radius:46%;background:radial-gradient(ellipse at 50% 50%,rgba(7,9,13,.82),rgba(7,9,13,.66) 52%,rgba(7,9,13,.3) 76%,rgba(7,9,13,0) 100%)}
 .cg-g-rank-line[hidden]{display:none}
+.cg-g-rank-line[data-side=head-right]{translate:0 -50%;text-align:left}
+.cg-g-rank-line[data-side=head-left]{translate:-100% -50%;text-align:right}
+.cg-g-rank-line[data-side=over]{translate:-50% 0;text-align:center}
 .cg-g-rank-line[data-side=left]{translate:0 -50%;text-align:left;padding-left:1.1rem;border-left:1px solid rgba(212,175,55,.75)}
 .cg-g-rank-line[data-side=right]{translate:0 -50%;text-align:right;padding-right:1.1rem;border-right:1px solid rgba(212,175,55,.75)}
-.cg-g-rank-line[data-side=behind]{translate:-50% 0;padding-bottom:.35rem;border-bottom:1px solid rgba(212,175,55,.75)}
-.cg-g-rank-choice{position:absolute;display:flex;flex-direction:column;gap:2px;width:20rem;pointer-events:auto}
+.cg-g-rank-line[data-side=behind]{translate:-50% 0;text-align:center;padding-bottom:.35rem;border-bottom:1px solid rgba(212,175,55,.75)}
+.cg-g-rank-choice{position:absolute;display:flex;flex-direction:column;gap:2px;width:19rem;pointer-events:auto}
+.cg-g-rank-choice[data-side=head-left],.cg-g-rank-choice[data-side=right]{translate:-100% 0}
 .cg-g-rank-choice[hidden]{display:none}
-.cg-g-rank-say{all:unset;cursor:pointer;padding:.32rem .1rem .32rem .9rem;border-left:1px solid rgba(255,255,255,.14);font:500 max(15px,1.9vh)/1.3 var(--sans,Manrope,system-ui,sans-serif);color:#F2ECE1;text-shadow:0 0 3px rgba(7,9,13,.95),0 1px 2px rgba(7,9,13,.95),0 0 12px rgba(7,9,13,.75)}
+.cg-g-rank-say{all:unset;cursor:pointer;padding:.34rem .1rem .34rem .9rem;border-left:1px solid rgba(255,255,255,.14);font:500 max(17px,2.15vh)/1.3 var(--sans,Manrope,system-ui,sans-serif);color:#F2ECE1;text-shadow:0 0 3px rgba(7,9,13,.95),0 1px 2px rgba(7,9,13,.95),0 0 12px rgba(7,9,13,.75)}
 .cg-g-rank-say:hover,.cg-g-rank-say:focus-visible{border-left-color:#D4AF37;color:#fff}
 .cg-g-rank-tag{all:unset;position:absolute;left:50%;bottom:calc(var(--bottom) + var(--ts-h) + 4.3rem);translate:-50% 0;pointer-events:auto;cursor:pointer;font:500 10.5px/1.3 var(--mono,'JetBrains Mono',ui-monospace,monospace);letter-spacing:.09em;text-transform:uppercase;color:rgba(242,236,225,.72);text-shadow:0 0 3px rgba(7,9,13,.95),0 1px 2px rgba(7,9,13,.95);border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:1px}
 .cg-g-rank-tag[hidden]{display:none}

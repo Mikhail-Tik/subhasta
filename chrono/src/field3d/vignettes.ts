@@ -180,10 +180,10 @@ export class Vignettes {
   static has(battle: string): boolean { return battle in PLACES; }
 
   /* F-44: people who are not of the data's list — those of the ranks round a viewer who has taken a man's place in them (field3d/ranks.ts) */
-  private own: { v: Vignette; p: { x: number; z: number }; room: { x: number; z: number; r: number }; books: readonly { id: string; title: string; url: string }[] } | null = null;
+  private own: { v: Vignette; p: { x: number; z: number }; room: { x: number; z: number; r: number }; books: readonly { id: string; title: string; url: string }[]; /** the second of their own clock at which they first stand (to go in step with something of the field); 0 if none */ lead?: () => number } | null = null;
   /** F-44: set a handful of people about a point given in the ground's own metres: there while they are kept, whatever the hour. `room`: the spot the
    *  ranks leave for them (they stand in the very places of the men it takes away). Null puts them away. One such set at a time. */
-  put(own: { v: Vignette; p: { x: number; z: number }; room: { x: number; z: number; r: number }; books: readonly { id: string; title: string; url: string }[] } | null): void {
+  put(own: { v: Vignette; p: { x: number; z: number }; room: { x: number; z: number; r: number }; books: readonly { id: string; title: string; url: string }[]; /** the second of their own clock at which they first stand (to go in step with something of the field); 0 if none */ lead?: () => number } | null): void {
     if (this.own && this.own.v.id !== own?.v.id) { const s = this.stands.get(this.own.v.id); if (s) { this.group.remove(s.mesh); s.dispose(); this.stands.delete(this.own.v.id); } this.building.delete(this.own.v.id); }
     this.own = own; this.ownFrom = null;
   }
@@ -202,7 +202,7 @@ export class Vignettes {
       const { v, p, room, books } = this.own, s = this.stands.get(v.id);
       for (const b of books) this.books.set(b.id, b);
       /* their doings begin when they first stand: whenever the viewer steps in, he sees them from their first second */
-      if (!s) void this.build(v, p); else { this.ownFrom ??= t; s.mesh.visible = true; s.update(t - this.ownFrom); }
+      if (!s) void this.build(v, p); else { this.ownFrom ??= t - (this.own.lead?.() ?? 0); s.mesh.visible = true; s.update(t - this.ownFrom); }
       /* their spot is kept free before they are built, so that no man of the ranks is seen fading at the viewer's elbow */
       this.room.set(room.x, room.z, room.r); nearest = -1;
     }

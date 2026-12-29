@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { answersOf, choose, decode, encode, fresh, hears, nowOf, type Rumour, sees, turnOf } from '../src/story/ranks/rumour';
+import { beside } from '../src/field3d/ranklife';
 
 const r: Rumour = { id: 'count', fact: 'count', round: 600, heard: 48.6,
   pass: { who: 'right', from: 49, to: 60, say: '— Граф обходит. Передай.', keep: 'Промолчать' },
@@ -65,14 +66,26 @@ describe('what a private knows', () => {
 
 describe('on the screen', () => {
   const life = readFileSync(join(__dirname, '..', 'src', 'field3d', 'ranklife.ts'), 'utf8'), view = readFileSync(join(__dirname, '..', 'src', 'field3d', 'view.ts'), 'utf8'), css = readFileSync(join(__dirname, '..', 'src', 'field3d', 'view.css'), 'utf8'), vignettes = readFileSync(join(__dirname, '..', 'src', 'field3d', 'vignettes.ts'), 'utf8');
-  it('a line said out of his sight, within earshot, stands at the edge it comes from; his own turn is lines of speech', () => {
+  it('a line stands beside the speaker\'s head, never over the face; said out of his sight, within earshot, at the edge it comes from', () => {
+    /* a head left of the middle: the line runs to its right, clear of it; right of the middle: to its left */
+    expect(beside({ x: 400, y: 300, r: 60 }, 1920, 1080)).toEqual({ anchor: 'head-right', left: 480, top: 270 });
+    expect(beside({ x: 1500, y: 300, r: 60 }, 1920, 1080)).toEqual({ anchor: 'head-left', left: 1420, top: 270 });
+    for (const x of [100, 700, 1200, 1800]) for (const r of [20, 90, 200]) {
+      const b = beside({ x, y: 400, r }, 1920, 1080);
+      if (b.anchor === 'head-right') expect(b.left).toBeGreaterThanOrEqual(Math.min(x + r + 20, 1920 - 300) - 1e-9);
+      if (b.anchor === 'head-left') expect(b.left).toBeLessThanOrEqual(Math.max(x - r - 20, 300) + 1e-9);
+      expect(b.top).toBeGreaterThanOrEqual(74); expect(b.top).toBeLessThanOrEqual(1080 - 240);
+    }
+    /* a head that fills the picture: the line goes over the top of it */
+    expect(beside({ x: 960, y: 500, r: 520 }, 1920, 1080)).toEqual({ anchor: 'over', left: 960, top: 74 });
     expect(life).toMatch(/export const EARSHOT = 2\.6;/);
-    expect(life).toMatch(/if \(Math\.hypot\(s\.x - eye\.x, s\.z - eye\.z\) <= EARSHOT\) out\.push\(\{ text: s\.text, who: s\.who, at \}\);/);
+    expect(life).toMatch(/else if \(Math\.hypot\(x - eye\.x, z - eye\.z\) <= EARSHOT \|\| now\.lines\.some\(\(l\) => l\.who === who\)\) out\.push\(\{ text, who, at: \{ anchor: at\.side, left: 0, top: 0 \} \}\);/);
     expect(life).toMatch(/side: cz > 0 && Math\.abs\(cx\) < Math\.abs\(cz\) \* 0\.45 \? 'behind' : cx < 0 \? 'left' : 'right'/);
-    expect(css).toMatch(/\.cg-g-rank-line\[data-side=left\]\{translate:0 -50%;text-align:left;/);
-    /* written once: a point is on the picture by the same rule as the field's own said words */
-    expect(life).toMatch(/if \(this\.v\.z <= 1 && this\.v\.z >= -1 && px >= -40 && px <= w \+ 40\) return \{ on: true, x: px, y: \(-this\.v\.y \* 0\.5 \+ 0\.5\) \* h \};/);
-    expect(view).toMatch(/if \(v\.z > 1 \|\| v\.z < -1\) return null;/); expect(view).toMatch(/if \(s\[0\] < -40 \|\| s\[0\] > w \+ 40 \|\| !free\(/);
+    /* written once: the field's own hand leaves his men's words to this one */
+    expect(view).toMatch(/if \(this\.rankLife\?\.owns\(q\.who\)\) continue;/);
+    expect(css).toMatch(/\.cg-g-rank-line\{position:absolute;margin:0;max-width:19rem;padding:\.3rem \.2rem;font:600 max\(19px,2\.5vh\)\/1\.22 /);
+    /* a soft dusk behind the words, no panel */
+    expect(css).toMatch(/\.cg-g-rank-line::before,\.cg-g-rank-choice::before\{content:'';position:absolute;inset:-14px -30px;z-index:-1;border-radius:46%;background:radial-gradient\(/);
     expect(css).toMatch(/\.cg-g-rank-say\{all:unset;cursor:pointer;/);
     expect(css).not.toMatch(/\.cg-g-rank-choice\{[^}]*background/);
   });
@@ -89,9 +102,9 @@ describe('on the screen', () => {
   });
 
   it('the men about him begin their doings when they first stand, and the life of the ranks goes by the same clock', () => {
-    expect(vignettes).toMatch(/this\.ownFrom \?\?= t; s\.mesh\.visible = true; s\.update\(t - this\.ownFrom\);/);
+    expect(vignettes).toMatch(/this\.ownFrom \?\?= t - \(this\.own\.lead\?\.\(\) \?\? 0\); s\.mesh\.visible = true; s\.update\(t - this\.ownFrom\);/);
     expect(vignettes).toMatch(/ownClock\(t: number\): number \{ return this\.own && this\.ownFrom !== null && this\.stands\.has\(this\.own\.v\.id\) \? t - this\.ownFrom : -1; \}/);
-    expect(view).toMatch(/this\.rankLife\?\.update\(r\.there && this\.vignettes \? this\.vignettes\.ownClock\(this\.told\) : -1\);/);
+    expect(view).toMatch(/const own = r\.there && this\.vignettes \? this\.vignettes\.ownClock\(this\.told\) : -1;\s+this\.rankLife\?\.update\(own\);/);
     expect(view).toMatch(/this\.rankLife\?\.dispose\(\); this\.rankLife = null;/);
   });
 });

@@ -28,6 +28,18 @@ const KEY = 'cg-ranks';
 /** how near (m) a line said out of sight is still heard */
 export const EARSHOT = 2.6;
 
+export interface Placed { anchor: 'head-left' | 'head-right' | 'over' | 'left' | 'right' | 'behind'; left: number; top: number }
+/** Where a line stands for a head drawn at (x, y) with radius `r` on a picture `w` by `h`: beside it, on the side of the picture's middle — its near
+ *  edge clear of the face; over the picture's top where the head fills it. `head-right`: the line's left edge is given (it runs to the right of the
+ *  head); `head-left`: its right edge. Pure. */
+export function beside(head: { x: number; y: number; r: number }, w: number, h: number): Placed {
+  const gap = 20, room = 300, top = Math.min(h - 240, Math.max(78, head.y - head.r * 0.5));
+  if (head.r > w * 0.24) return { anchor: 'over', left: Math.min(w - 230, Math.max(230, head.x)), top: 74 };
+  const right = head.x + head.r + gap, left = head.x - head.r - gap;
+  const toRight = head.x < w / 2 ? right + room <= w : left - room < 0;
+  return toRight ? { anchor: 'head-right', left: Math.min(right, w - room), top } : { anchor: 'head-left', left: Math.max(left, room), top };
+}
+
 export class RankLife {
   private memory: Memory;
   private readonly box = document.createElement('div'); private readonly lines: HTMLParagraphElement[] = [];
@@ -52,15 +64,18 @@ export class RankLife {
     this.memory = m;
     try { sessionStorage.setItem(KEY, encode(m)); } catch { /* as above */ }
   }
-  /** where a point of the ground is on the picture: its pixel, or the edge it lies beyond. A point counts as on the picture by the rule the field's
-   *  own said words are written by (view.ts: before the eye, and no farther than 40 px beyond either side), so that a line is written once. */
-  private where(x: number, y: number, z: number): { on: true; x: number; y: number } | { on: false; side: 'left' | 'right' | 'behind' } {
+  /** where a head is on the picture: its pixel and how wide it is drawn there, or the edge it lies beyond */
+  private where(x: number, y: number, z: number): { on: true; x: number; y: number; r: number } | { on: false; side: 'left' | 'right' | 'behind' } {
     const cam = this.o.camera, w = this.o.host.clientWidth, h = this.o.host.clientHeight;
     this.v.set(x, y, z).applyMatrix4(cam.matrixWorldInverse);
     const cx = this.v.x, cz = this.v.z;
     this.v.set(x, y, z).project(cam);
-    const px = (this.v.x * 0.5 + 0.5) * w;
-    if (this.v.z <= 1 && this.v.z >= -1 && px >= -40 && px <= w + 40) return { on: true, x: px, y: (-this.v.y * 0.5 + 0.5) * h };
+    const px = (this.v.x * 0.5 + 0.5) * w, py = (-this.v.y * 0.5 + 0.5) * h;
+    if (cz < -0.12 && this.v.z <= 1 && px >= 0 && px <= w && py > -h * 0.25 && py < h) {
+      /* a head is a quarter of a metre across: so many pixels at that depth */
+      const r = (0.125 / -cz) * (h / 2) / Math.tan((cam.fov * Math.PI) / 360);
+      return { on: true, x: px, y: py, r };
+    }
     return { on: false, side: cz > 0 && Math.abs(cx) < Math.abs(cz) * 0.45 ? 'behind' : cx < 0 ? 'left' : 'right' };
   }
   private last = 0;
@@ -81,30 +96,32 @@ export class RankLife {
       }
     }
     const now = r && t >= 0 ? nowOf(r, this.memory, t) : { lines: [], choice: null };
-    /* what is written: the lines that are his doing, by the speaker's head or at the edge; and the scene's own lines said out of his sight */
-    const out: { text: string; who: string; at: ReturnType<RankLife['where']> }[] = [];
-    for (const l of now.lines) { const p = by.get(l.who); if (p) out.push({ text: l.text, who: l.who, at: this.where(p.x, p.y + p.tall + 0.36, p.z) }); }
-    /* (the scene's own lines that the field writes by the speaker's head: his own men's among them are named by the tag too) */
-    const seen: { text: string; who: string }[] = [];
-    for (const s of this.o.said()) {
-      const at = this.where(s.x, s.y, s.z);
-      if (at.on) { if (this.o.mine.has(s.who)) seen.push(s); continue; }
-      if (Math.hypot(s.x - eye.x, s.z - eye.z) <= EARSHOT) out.push({ text: s.text, who: s.who, at });
-    }
     const w = this.o.host.clientWidth, h = this.o.host.clientHeight;
+    /* what is written: every line of his own men — the scene's and those that are his doing — beside the speaker's head, never over the face; a
+       line said out of his sight, within earshot, at the edge it comes from. (Another scene's people keep the field's own writing.) */
+    const out: { text: string; who: string; at: Placed }[] = [];
+    const lay = (text: string, who: string, x: number, y: number, z: number, tall: number): void => {
+      const at = this.where(x, y + tall - 0.11, z);
+      if (at.on) out.push({ text, who, at: beside({ x: at.x, y: at.y, r: at.r }, w, h) });
+      else if (Math.hypot(x - eye.x, z - eye.z) <= EARSHOT || now.lines.some((l) => l.who === who)) out.push({ text, who, at: { anchor: at.side, left: 0, top: 0 } });
+    };
+    for (const l of now.lines) { const p = by.get(l.who); if (p) lay(l.text, l.who, p.x, p.y, p.z, p.tall); }
+    for (const s of this.o.said()) if (this.o.mine.has(s.who)) { const p = by.get(s.who); if (p) lay(s.text, s.who, p.x, p.y, p.z, p.tall); }
+    /* no two on one another */
+    out.forEach((l, i) => { for (const m of out.slice(0, i)) if (l.at.anchor === m.at.anchor && Math.abs(l.at.top - m.at.top) < 52 && Math.abs(l.at.left - m.at.left) < 300) l.at.top = m.at.top + 56; });
+    let edge = 0;
     this.lines.forEach((p, i) => {
       const l = out[i];
       p.hidden = !l;
       if (!l) return;
       if (p.textContent !== l.text) p.textContent = l.text;
-      p.dataset.side = l.at.on ? 'on' : l.at.side;
-      /* by the head (kept inside the picture) — or at the edge it comes from, one under another */
-      p.style.right = '';
-      if (l.at.on) { p.style.left = `${Math.round(Math.min(w - 200, Math.max(200, l.at.x)))}px`; p.style.top = `${Math.round(Math.min(h * 0.55, Math.max(96, l.at.y)))}px`; }
-      else if (l.at.side === 'right') { p.style.left = 'auto'; p.style.right = '28px'; p.style.top = `${Math.round(h * 0.4 + 40 * i)}px`; }
-      else { p.style.left = l.at.side === 'left' ? '28px' : `${Math.round(w / 2)}px`; p.style.top = l.at.side === 'behind' ? `${Math.round(h - 190 - 40 * i)}px` : `${Math.round(h * 0.4 + 40 * i)}px`; }
+      p.dataset.side = l.at.anchor; p.style.right = '';
+      const a = l.at.anchor;
+      if (a === 'right') { p.style.left = 'auto'; p.style.right = '28px'; p.style.top = `${Math.round(h * 0.4 + 52 * edge++)}px`; }
+      else if (a === 'left' || a === 'behind') { p.style.left = a === 'left' ? '28px' : `${Math.round(w / 2)}px`; p.style.top = a === 'behind' ? `${Math.round(h - 200 - 52 * edge++)}px` : `${Math.round(h * 0.4 + 52 * edge++)}px`; }
+      else { p.style.left = `${Math.round(l.at.left)}px`; p.style.top = `${Math.round(l.at.top)}px`; }
     });
-    /* his turn */
+    /* his turn: lines of speech under the words of the one he would say them to */
     const c = now.choice, key = c ? `${c.kind}:${c.options.map((o) => o.id).join('|')}` : '';
     if (key !== this.choiceKey) {
       this.choiceKey = key; this.choice.hidden = !c;
@@ -115,13 +132,15 @@ export class RankLife {
       }) : []));
     }
     if (c) {
-      const p = by.get(c.who), at = p ? this.where(p.x, p.y + p.tall * 0.72, p.z) : null;
-      this.choice.dataset.side = at && at.on ? 'on' : at ? at.side : 'right';
-      if (at && at.on) { this.choice.style.left = `${Math.round(Math.min(w - 330, Math.max(24, at.x + 70)))}px`; this.choice.style.top = `${Math.round(Math.min(h - 220, Math.max(110, at.y)))}px`; }
-      else { const side = at && !at.on ? at.side : 'right'; this.choice.style.left = side === 'left' ? '28px' : `${w - 348}px`; this.choice.style.top = `${Math.round(h * 0.5)}px`; }
+      const p = by.get(c.who), at = p ? this.where(p.x, p.y + p.tall - 0.11, p.z) : null;
+      if (at && at.on) {
+        const b = beside({ x: at.x, y: at.y, r: at.r }, w, h), said = out.some((l) => l.who === c.who);
+        this.choice.dataset.side = b.anchor;
+        this.choice.style.left = `${Math.round(b.left)}px`; this.choice.style.top = `${Math.round(b.top + (said ? 58 : 0))}px`;
+      } else { const side = at && !at.on && at.side === 'left' ? 'left' : 'right'; this.choice.dataset.side = side; this.choice.style.left = side === 'left' ? '28px' : `${w - 28}px`; this.choice.style.top = `${Math.round(h * 0.5 + 52 * edge)}px`; }
     }
     /* whose words these are, one touch from the source: the first line on the screen names it */
-    const words = [...out.filter((l) => this.o.mine.has(l.who)), ...seen.slice(0, 2)], novel = words.find((l) => this.o.life.novel.includes(l.text)), ours = words.find((l) => !this.o.life.novel.includes(l.text));
+    const words = out.filter((l) => this.o.mine.has(l.who)), novel = words.find((l) => this.o.life.novel.includes(l.text)), ours = words.find((l) => !this.o.life.novel.includes(l.text));
     const shown = novel ?? ours ?? (c ? { text: '', who: c.who } : null);
     this.tag.hidden = !shown;
     if (shown) {
@@ -133,5 +152,7 @@ export class RankLife {
   }
   /** his choice by its place in the list (a key, a test) */
   pick(i: number): void { (this.choice.children[i] as HTMLButtonElement | undefined)?.click(); }
+  /** his own men's words are written here, not by the field's own hand */
+  owns(who: string): boolean { return this.o.mine.has(who); }
   dispose(): void { this.box.remove(); }
 }

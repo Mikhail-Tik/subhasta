@@ -105,7 +105,12 @@ export interface Company {
   /** what is said among them that depends on the viewer (story/ranks/rumour.ts), which of the lines are a novel's own words, and how the two kinds
    *  of words are named on the screen */
   life: { rumour: Rumour | null; novel: readonly string[]; composed: string; quoted: string };
+  /** the seconds between two volleys of the battery the men flinch at: their clock is set in step with it (army.ts SHOT) */
+  every: number;
 }
-export interface CompanyOf { company(place: Place, o: { unit: string; files: number; ranks: number }): Company; POSTS: readonly Post[] }
+export interface CompanyOf {
+  /** `shots`: when each gun of the nearest battery fires, seconds after its volley begins, the earliest first (none: no battery near) */
+  company(place: Place, o: { unit: string; files: number; ranks: number; shots: readonly number[] }): Company; POSTS: readonly Post[];
+}
 /** the battles whose ranks have such people */
 export const COMPANIES: Readonly<Record<string, () => Promise<CompanyOf>>> = { borodino: () => import('../data/stories/ranks-borodino-1812') };

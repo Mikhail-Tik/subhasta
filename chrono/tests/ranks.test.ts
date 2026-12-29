@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { AHEAD, CLEAR, COMPANIES, FILE, frameOf, type Mate, mateAt, own01, placeIn, postPlace, RANK, REACH } from '../src/field3d/ranks';
-import { company, POSTS, TOLSTOY } from '../src/data/stories/ranks-borodino-1812';
+import { company, EVERY, POSTS, TOLSTOY } from '../src/data/stories/ranks-borodino-1812';
 import { VIGNETTES } from '../src/data/stories/borodino-1812';
 import { SOURCES } from '../src/data/stories/borodino-1812';
 import { withStories } from '../src/core/stories';
@@ -56,7 +56,7 @@ describe('the place in the ranks', () => {
 });
 
 describe('the men about him at Borodino', () => {
-  const place = postPlace(POSTS[0]!, { x: 0, z: 0 }), c = company(place, { unit: 'ru-2-comb-gren', files: 7, ranks: 3 });
+  const place = postPlace(POSTS[0]!, { x: 0, z: 0 }), SHOTS = [0.4, 1.1, 1.9, 2.6], c = company(place, { unit: 'ru-2-comb-gren', files: 7, ranks: 3, shots: SHOTS });
   it('the post is the northern lunette from six to eight, the ranks facing the guns', () => {
     expect(POSTS[0]).toMatchObject({ id: 'north-lunette', from: 360, to: 480, bearing: 228, unit: 'ru-2-comb-gren', ranks: 3 });
     expect(Object.keys(COMPANIES)).toEqual(['borodino']);
@@ -70,7 +70,7 @@ describe('the men about him at Borodino', () => {
       expect(f.dress).toBe('grenadier-coat-1812'); expect(f.note.evidence).toBe('reconstruction'); expect(f.note.basis, f.id).toMatch(/наш/);
       expect(f.note.provenance.length).toBeGreaterThan(0);
       for (const p of f.note.provenance) { expect(books.has(p.sourceId), p.sourceId).toBe(true); expect(p.certainty).toBe('V'); expect(p.citationDetail).toMatch(/с\. \d+/); }
-      expect(f.height!).toBeGreaterThanOrEqual(1.7); expect(f.height!).toBeLessThanOrEqual(1.85);
+      expect(f.height!).toBeGreaterThanOrEqual(1.64); expect(f.height!).toBeLessThanOrEqual(1.82);
       /* they face the way the ranks face (a figure's turn runs the other way from a compass bearing) */
       expect(f.turn).toBeCloseTo(-228, 6);
     }
@@ -111,7 +111,7 @@ describe('the men about him at Borodino', () => {
     expect(unter.note.basis).toMatch(/не записано/);
     /* his way lies before the front rank and behind nothing: between the rank and whatever stands before it */
     for (const s of walk.steps) for (const [x, z] of s.by ?? []) expect(frameOf({ x: 0, z: 0, yaw: place.me.yaw }, { x, z }).behind).toBeCloseTo(-RANK - 1.35, 5);
-    expect(c.v.tales.stories.map((s) => s.id)).toEqual(['rank', 'cross-too', 'rusk', 'duck', 'unter']);
+    expect(c.v.tales.stories.map((s) => s.id)).toEqual(['rank', 'cross-too', 'rusk', 'duck', 'shot', 'unter']);
     /* nobody has two parts: a figure is in one small story */
     const cast = c.v.tales.stories.flatMap((s) => Object.keys(s.cast));
     expect(new Set(cast).size).toBe(cast.length);
@@ -139,13 +139,53 @@ describe('the men about him at Borodino', () => {
     const scene = VIGNETTES.find((v) => v.id === 'borodino-fleches')!;
     expect(scene.people.some((f) => f.id === r.sight.who)).toBe(true); expect(scene.from).toBeLessThanOrEqual(POSTS[0]!.from); expect(scene.to).toBeGreaterThanOrEqual(POSTS[0]!.to);
     /* a place with no room for the rumour has none, and the men still stand */
-    const few = company({ ...place, mates: place.mates.filter((m) => Math.abs(m.right) < 0.3) }, { unit: 'u', files: 1, ranks: 3 });
+    const few = company({ ...place, mates: place.mates.filter((m) => Math.abs(m.right) < 0.3) }, { unit: 'u', files: 1, ranks: 3, shots: [] });
     expect(few.life.rumour).toBeNull(); expect(few.v.people.length).toBeGreaterThan(1);
   });
 
   it('his own: the infantry musket of 1808 and the coat\'s own cloth and cuff', () => {
     expect(FIREARMS[c.own.piece]).toBeDefined(); expect(c.own).toMatchObject({ piece: 'field-musket', cloth: 0x1f3a2a, cuff: 0xa3302a });
     expect(src('field3d', 'room', 'people.ts')).toMatch(/'grenadier-coat-1812': \{ palette: \[0x1f3a2a, 0xe6e0d2, 0xb89a4c\], facing: 0xa3302a/);
+  });
+});
+
+describe('no two alike, and not by chance', () => {
+  const place = postPlace(POSTS[0]!, { x: 0, z: 0 }), c = company(place, { unit: 'ru-2-comb-gren', files: 7, ranks: 3, shots: [0.4, 1.1, 1.9, 2.6] });
+  const man = (f: number, k: number) => { const m = mateAt(place.mates, f * FILE, k * RANK)!; return c.v.people.find((p) => p.id === `r${m.row}m${m.man}`)!; };
+  it('they are ranked by height: the tallest in the front rank, the next in the rear, the shortest between; in a rank they fall from the right to the left', () => {
+    const mean = (k: number): number => { const hs = [-3, -2, -1, 1, 2, 3].map((f) => man(f, k).height!); return hs.reduce((a, b) => a + b, 0) / hs.length; };
+    expect(mean(-1)).toBeGreaterThan(mean(1) + 0.03); expect(mean(1)).toBeGreaterThan(mean(0) + 0.02);
+    for (const k of [-1, 1]) expect(man(3, k).height!).toBeGreaterThan(man(-3, k).height! + 0.02);
+    /* each a little off the rule, his own every time; and it is called what it is: an assumption, until the regulations and the measures are read */
+    expect(new Set(c.v.people.map((f) => f.height)).size).toBeGreaterThanOrEqual(c.v.people.length - 2);
+    expect(company(place, { unit: 'ru-2-comb-gren', files: 7, ranks: 3, shots: [] }).v.people.map((f) => f.height)).toEqual(c.v.people.map((f) => f.height));
+    expect(src('data', 'stories', 'ranks-borodino-1812.ts')).toMatch(/an ASSUMPTION of ours until the regulations of 1811 and the measures of grenadiers are read/);
+  });
+
+  it('a shot of the battery before them: the young start at it a moment after, the old soldier does not; the men\'s clock goes with the battery\'s volleys', () => {
+    const shot = c.v.tales.stories.find((s) => s.id === 'shot')!, young = [man(2, -1), man(-2, 1)], old = man(3, -1);
+    expect(shot.round).toBe(EVERY); expect(c.every).toBe(EVERY);
+    expect(src('field3d', 'army.ts')).toMatch(/const VOLLEY = 24, SHOT = 40,/); expect(EVERY).toBe(40);
+    for (const [i, f] of young.entries()) {
+      expect(f.years!).toBeLessThanOrEqual(22);
+      const nods = shot.cast[f.id]!.steps.filter((s) => typeof s.does === 'object' && s.does.act === 'nod');
+      expect(nods.length).toBe(i === 0 ? 2 : 1);
+      /* a moment after the first gun, each his own moment */
+      expect(nods[0]!.t).toBeGreaterThan(0.4 + 0.1); expect(nods[0]!.t).toBeLessThan(0.4 + 0.4);
+    }
+    expect(shot.cast[young[0]!.id]!.steps[1]!.t).not.toBe(shot.cast[young[1]!.id]!.steps[1]!.t);
+    expect(old.years).toBe(44); expect(shot.cast[old.id]!.steps.some((s) => typeof s.does === 'object' && s.does.act === 'nod')).toBe(false);
+    /* no battery near: nobody starts at a shot that is not fired */
+    expect(company(place, { unit: 'ru-2-comb-gren', files: 7, ranks: 3, shots: [] }).v.tales.stories.some((s) => s.id === 'shot')).toBe(false);
+    const view = src('field3d', 'view.ts'), vignettes = src('field3d', 'vignettes.ts');
+    expect(view).toMatch(/const lead = \(\): number => \{ const b = near && this\.batteries\(\)\.find\(\(q\) => q\.row === near\.row\); return b && b\.volley !== undefined \? \(\(\(this\.sec - b\.volley\) % c\.every\) \+ c\.every\) % c\.every : 0; \};/);
+    expect(vignettes).toMatch(/this\.ownFrom \?\?= t - \(this\.own\.lead\?\.\(\) \?\? 0\);/);
+  });
+
+  it('the neighbour on the left whispers a prayer after he has crossed himself: his lips move, no word is put in his mouth', () => {
+    const left = man(-1, 0), rank = c.v.tales.stories.find((s) => s.id === 'rank')!, steps = rank.cast[left.id]!.steps;
+    const whisper = steps.find((s) => s.t === 15)!.does as { act: string; says?: string; note: { text: string } };
+    expect(whisper.act).toBe('talk'); expect(whisper.says).toBeUndefined(); expect(whisper.note.text).toBe('Шепчет молитву. Слов не слышно.');
   });
 });
 
