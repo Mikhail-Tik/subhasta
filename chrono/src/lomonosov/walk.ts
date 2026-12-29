@@ -15,20 +15,24 @@ const SOLID: Box[] = [
 const ROUND: [number, number, number][] = [[.485, -.735, .23], [1.55, -3.1, .27], [8.52, -3.05, .33], [.98, .77, .30], [-.5, .88, .2]];
 const BODY = .19, TALL = 1.62;
 /** where one stands to work, and how high the head is, bent over the table */
-export const DESK = { x: .02, z: .20, yaw: 0, pitch: -.585 };
+export interface Place { x: number; z: number; yaw: number; pitch: number; high: number; /** the floor round it from which the hands reach: x0, z0, x1, z1 */ near: Box }
+export const DESK: Place = { x: .02, z: .20, yaw: 0, pitch: -.585, high: 1.42, near: [-9, -2.3, .75, .55] };
+/** before the forge on the hearth, the glass experiment of 1752 */
+export const HEARTH: Place = { x: 2.33, z: -2.15, yaw: -Math.PI / 2, pitch: -.77, high: 1.50, near: [1.75, -3.0, 2.45, -1.35] };
 
 export class Walk {
-  readonly eye = new T.Vector3(DESK.x, 1.42, DESK.z);
-  yaw = DESK.yaw; pitch = DESK.pitch;
+  readonly eye: T.Vector3;
+  yaw: number; pitch: number;
+  constructor(readonly seat: Place = DESK) { this.eye = new T.Vector3(seat.x, seat.high, seat.z); this.yaw = seat.yaw; this.pitch = seat.pitch; this.high = seat.high; this.body = new T.Vector2(seat.x, seat.z); }
   /** the small turn of the eyes after the pointer */
   gx = 0; gy = 0;
   private tx = 0; private ty = 0;
-  private readonly v = new T.Vector2(); private bob = 0; private high = 1.42;
+  private readonly v = new T.Vector2(); private bob = 0; private high: number;
   readonly keys = new Set<string>();
   private goal: T.Vector2 | null = null; private stuck = 0;
   private near = 0; private nearTo = 0;
   readonly aim = new T.Vector3();                      // what the wheel leans towards
-  readonly body = new T.Vector2(DESK.x, DESK.z);
+  readonly body: T.Vector2;
   /** how far the shoulder of a reaching arm has pulled the body after it */
   readonly pull = new T.Vector3();
   moving = 0;
@@ -37,6 +41,8 @@ export class Walk {
 
   look(dx: number, dy: number): void { this.face = null; this.yaw -= dx; this.pitch = Math.max(-1.12, Math.min(.72, this.pitch - dy)); }
   glance(x: number, y: number): void { this.tx = x; this.ty = y; }
+  /** the head goes to it by itself, as far as `k`, and back with `lean(-1)` */
+  heed(at: T.Vector3, k: number): void { this.aim.copy(at); this.nearTo = Math.max(this.nearTo, k); }
   lean(d: number): void { this.nearTo = Math.max(0, Math.min(1, this.nearTo + d)); }
   get leaning(): number { return this.near; }
   get going(): boolean { return this.goal !== null; }
@@ -46,6 +52,8 @@ export class Walk {
     const b = this.body, near = b.y > -.3 && b.x < .75, there = z > -.3 && x < .75;
     this.way = near === there ? [] : near ? [new T.Vector2(1.02, .08)] : [new T.Vector2(1.06, Math.max(-2.25, Math.min(b.y, -.5))), new T.Vector2(1.02, .08)];
     if (near && !there && z < -2.3) this.way.push(new T.Vector2(1.06, -2.25));
+    /* from behind the hearth to its front: round its nearer end */
+    if (this.seat === HEARTH && b.x > 2.5 && x < 2.5) { if (b.x > 5.8) this.way.push(new T.Vector2(6.05, b.y > -3.4 ? -.95 : -5.85)); this.way.push(new T.Vector2(2.2, b.y > -3.4 ? -.95 : -5.85)); }
     this.way.push(new T.Vector2(x, z));
     this.goal = this.way.shift()!;
     this.face = face === 'desk' ? face : face?.clone() ?? null; }
@@ -56,8 +64,8 @@ export class Walk {
   /** on the way back to one's place */
   get homing(): boolean { return this.face === 'desk'; }
   /** at one's place, the eyes on the table */
-  seated(): boolean { return Math.abs(this.body.x - DESK.x) < .45 && Math.abs(this.body.y - DESK.z) < .35 && Math.abs(Math.atan2(Math.sin(this.yaw), Math.cos(this.yaw))) < .85 && this.pitch < .12; }
-  atTable(): boolean { return this.body.x < .75 && this.body.y > -2.3 && this.body.y < .55; }
+  seated(): boolean { const s = this.seat, a = this.yaw - s.yaw; return Math.abs(this.body.x - s.x) < .45 && Math.abs(this.body.y - s.z) < .35 && Math.abs(Math.atan2(Math.sin(a), Math.cos(a))) < .85 && this.pitch < .12; }
+  atTable(): boolean { const [x0, z0, x1, z1] = this.seat.near, b = this.body; return b.x > x0 && b.x < x1 && b.y > z0 && b.y < z1; }
   free(p: T.Vector2): void {
     p.x = Math.max(HALL[0] + BODY, Math.min(HALL[2] - BODY, p.x)); p.y = Math.max(HALL[1] + BODY, Math.min(HALL[3] - BODY, p.y));
     for (const [x0, z0, x1, z1] of SOLID) {
@@ -75,10 +83,10 @@ export class Walk {
     if (f || s) this.goal = null;
     if (f || s) this.face = null;
     /* leaving the table one lifts the eyes from it */
-    if ((f || s) && this.pitch < -.16 && this.body.y - DESK.z > -.6 && Math.hypot(this.body.x - DESK.x, this.body.y - DESK.z) < 2) this.pitch += (-.14 - this.pitch) * (1 - Math.exp(-dt * 1.6));
+    if ((f || s) && this.pitch < -.16 && (this.seat !== DESK || this.body.y - DESK.z > -.6) && Math.hypot(this.body.x - this.seat.x, this.body.y - this.seat.z) < 2) this.pitch += (-.14 - this.pitch) * (1 - Math.exp(-dt * 1.6));
     if (this.face && (this.way.length < 1 || this.face !== 'desk')) {
-      const d = this.face === 'desk' ? null : this.face, yaw = d ? Math.atan2(this.body.x - d.x, this.body.y - d.z) : DESK.yaw;
-      const pitch = d ? Math.max(-1, Math.min(.5, Math.atan2(d.y - this.high, Math.hypot(d.x - this.body.x, d.z - this.body.y)))) * .85 : DESK.pitch;
+      const d = this.face === 'desk' ? null : this.face, yaw = d ? Math.atan2(this.body.x - d.x, this.body.y - d.z) : this.seat.yaw;
+      const pitch = d ? Math.max(-1, Math.min(.5, Math.atan2(d.y - this.high, Math.hypot(d.x - this.body.x, d.z - this.body.y)))) * .85 : this.seat.pitch;
       const turn = Math.atan2(Math.sin(yaw - this.yaw), Math.cos(yaw - this.yaw)), e = 1 - Math.exp(-dt * 3.2);
       this.yaw += Math.max(-2.2 * dt, Math.min(2.2 * dt, turn * e)); this.pitch += Math.max(-1.4 * dt, Math.min(1.4 * dt, (pitch - this.pitch) * e));
       if (!this.goal && Math.abs(turn) < .01 && Math.abs(pitch - this.pitch) < .01) this.face = null;
@@ -101,7 +109,7 @@ export class Walk {
     this.moving += (Math.min(1, went / 1.1) - this.moving) * a;
     this.bob += went * dt * 7.4;
     /* over the table one bends a little; elsewhere one stands up */
-    const desk = this.atTable() ? 1 : 0, high = 1.42 * desk + TALL * (1 - desk);
+    const desk = this.atTable() ? 1 : 0, high = this.seat.high * desk + TALL * (1 - desk);
     this.shock *= Math.exp(-dt * 5);
     this.high += (high - this.high) * (1 - Math.exp(-dt * 3));
     this.near += (this.nearTo - this.near) * (1 - Math.exp(-dt * 5));

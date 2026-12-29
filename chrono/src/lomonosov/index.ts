@@ -3,18 +3,19 @@ import '@fontsource/cormorant-garamond/600-italic.css';
 import * as T from 'three';
 import { FrameGate, softwareRenderer } from '../field3d/shared/frameGate';
 import { air } from './air';
-import { card, page, parts, solved } from './card';
+import { card, page } from './card';
 import { FILLS, finishes } from './finish';
 import { hall } from './hall';
-import { aheadOf, laboratoryFiles } from './load';
+import { Smelt } from './forge';
+import { aheadOf, forgeFiles, laboratoryFiles } from './load';
 import { optics } from './optics';
 import { sound } from './sound';
 import { Bench } from './things';
-import { Walk } from './walk';
+import { DESK, HEARTH, Walk } from './walk';
 
 /* «Прожить опыт Ломоносова»: the laboratory from his own eyes, `#lomonosov` in place of the film. The viewer walks where he likes,
    takes the weights, the spoon and the tongs in his own hands, and the copper answers (trial.ts). */
-declare global { interface Window { __lab?: { bench: Bench; walk: Walk; scene: T.Scene; camera: T.Camera; glass: T.Scene; lens: ReturnType<typeof optics>; renderer: T.WebGLRenderer; frame(dt: number): void; run(seconds: number): void; cost(): number; at(x: number, y: number): void; on(id: string): void } } }
+declare global { interface Window { __lab?: { bench: Bench | Smelt; walk: Walk; scene: T.Scene; camera: T.Camera; glass: T.Scene; lens: ReturnType<typeof optics>; renderer: T.WebGLRenderer; frame(dt: number): void; run(seconds: number): void; cost(): number; at(x: number, y: number): void; on(id: string): void } } }
 
 /** `from`: where the eyes are when the room opens (page axes: x from the window wall, y up, −z down the hall); they come to the table by
  *  themselves. `leave` stops everything and gives the page back. */
@@ -24,15 +25,19 @@ export interface Arrival {
   when?: Promise<void>; since?: number;
   /** the viewer stands up from the table; without it the page goes to the hall of 1752, and one who came down the ladder (`from`) goes up by its rail */
   up?: () => void;
+  /** the hearth of 1752 and its glass, in place of the table of 1756 */
+  hearth?: boolean;
 }
+/** where the hearth's own light comes from in the hall (hall.ts) */
+const FIRE = new T.Vector3(3.9, 1.0, -3.4);
 /** the way in from the room of 1752 */
 export const door = {
   ahead(): void { void aheadOf(); },
-  open: (layer: HTMLElement, o: { when: Promise<void>; up: () => void; since: number }) => laboratory(layer, o),
+  open: (layer: HTMLElement, o: { when: Promise<void>; up: () => void; since: number; hearth?: boolean }) => laboratory(layer, o),
   room: hall,
 };
 export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Promise<{ leave(): void; hide(): void; show(): void }> {
-  const off = new AbortController(), signal = off.signal, over = !!arrival.when;
+  const off = new AbortController(), signal = off.signal, over = !!arrival.when, hearth = !!arrival.hearth;
   if (over) host.style.visibility = 'hidden';
   /* over a room the keys are heard where the focus is: in the layer, not in the window, whose keys are the room's */
   const keys: Pick<Window, 'addEventListener'> = over ? host as unknown as Window : window;
@@ -41,19 +46,20 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
   renderer.toneMapping = T.NoToneMapping;
   const canvas = renderer.domElement;
   Object.assign(canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', background: '#17110c', cursor: 'grab', touchAction: 'none', outline: 'none' });
-  canvas.setAttribute('aria-label', 'Реконструкция. Лаборатория, 1756 год, глазами Ломоносова: весы, медь, угли, окно слева.');
+  canvas.setAttribute('aria-label', hearth ? 'Реконструкция. Лаборатория, зима 1752 года, глазами Ломоносова: очаг, угли, тигли, мраморная плита, мозаика.' : 'Реконструкция. Лаборатория, 1756 год, глазами Ломоносова: весы, медь, угли, окно слева.');
   canvas.tabIndex = 0;
   const camera = new T.PerspectiveCamera(58, 16 / 9, .045, 26), scene = new T.Scene(), weak = softwareRenderer(renderer.getContext()), lens = optics(renderer, camera, weak);
-  const files = await laboratoryFiles(renderer);
+  const [files, wares] = await Promise.all([laboratoryFiles(renderer), hearth ? forgeFiles(renderer) : null]);
   const c = files.places.coals, coals = new T.Vector3(c[0], c[2], -c[1]!);
   const sheet = page(), ink = new T.CanvasTexture(sheet.canvas);
   ink.anisotropy = 8;
-  const f = finishes(files, lens.room, coals, ink), glass = new T.Scene();
+  const f = finishes(files, lens.room, coals, ink, hearth ? FIRE : undefined), glass = new T.Scene();
   const same = new Map<string, [T.Material, T.Material]>();
   for (const p of files.still) {
+    if (hearth && ((p.year ?? 0) > 1752 || p.kind === 'write')) continue;
     const key = p.kind + p.set + (p.year ?? ''), two = (p.kind === 'solid' || p.kind === 'metal') ? same.get(key) ?? same.set(key, [f.material(p), f.depth(p)]).get(key)! : [f.material(p), f.depth(p)] as const;
     const m = new T.Mesh(p.geometry, two[0]);
-    if ((p.kind === 'solid' || p.kind === 'metal') && p.set === 'a') f.reach(m);
+    if ((p.kind === 'solid' || p.kind === 'metal') && (p.set === 'a' || hearth)) f.reach(m);
     /* depth first: what a board hides is then never lit */
     if (p.kind !== 'glass' && p.kind !== 'sheet' && p.kind !== 'write') { const d = new T.Mesh(p.geometry, two[1]); d.renderOrder = -9; scene.add(d); }
     if ((p.kind === 'glass' && !FILLS.has(p.mat)) || p.kind === 'sheet') glass.add(m); else scene.add(m);
@@ -61,7 +67,8 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
   }
   air(scene, f.time, f.flicker, coals, coals.clone().add(new T.Vector3(0, .05, 0)));
 
-  const walk = new Walk(), words = card(host, signal, { up: arrival.from && !arrival.up ? undefined : stand, home: () => { bench.home(); canvas.focus({ preventScroll: true }); }, since: arrival.since, keys }, () => { const n = bench.trial.notes, x = solved(n); return x.length ? x : parts(n); }), noise = sound(), bench: Bench = new Bench(files, f, scene, glass, walk, words, sheet, noise);
+  const walk = new Walk(hearth ? HEARTH : DESK), words = card(host, signal, { up: arrival.from && !arrival.up ? undefined : stand, home: () => { bench.home(); canvas.focus({ preventScroll: true }); }, since: arrival.since, keys, hearth }, () => bench.sums()), noise = sound();
+  const bench: Bench | Smelt = wares ? new Smelt(files, wares, f, scene, glass, walk, words, noise) : new Bench(files, f, scene, glass, walk, words, sheet, noise), fire = bench instanceof Smelt ? bench.coals : coals;
   host.prepend(canvas);
   let ratio = Math.min(devicePixelRatio, 2);
   const resize = (): void => {
@@ -81,7 +88,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
 
   /* pointer: a press on a thing takes it, a pull on anything else turns the head, a press on the floor walks there */
   const at = new T.Vector2(0, -.2), ray = new T.Raycaster(), v = new T.Vector3();
-  let down: { x: number; y: number; moved: boolean; far: typeof bench.over } | null = null, touched = false;
+  let down: { x: number; y: number; moved: boolean; far: Bench['over'] } | null = null, touched = false;
   const seeing = (e: PointerEvent): void => { at.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); };
   const find = (): void => { ray.setFromCamera(at, camera); bench.over = bench.pick(ray.ray); };
   canvas.addEventListener('pointerdown', (e) => {
@@ -98,7 +105,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
   }, { signal });
   canvas.addEventListener('pointermove', (e) => {
     seeing(e);
-    if (down && (!bench.over || down.far) && !(bench.right === 'spoon' && bench.trial.spoon > .3 && walk.atTable())) {
+    if (down && (!bench.over || down.far) && !bench.pours) {
       const dx = e.clientX - down.x, dy = e.clientY - down.y;
       if (down.moved || Math.hypot(dx, dy) > 4) { down.moved = true; walk.look(-dx / innerHeight * 1.9, -dy / innerHeight * 1.5); down.x = e.clientX; down.y = e.clientY; }
     }
@@ -135,7 +142,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
 
   const onPage = (p: T.Vector3): [number, number] => { v.copy(p).project(camera); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight]; };
   let time = 0, since = 0, still = false, focus = 1, away = over;
-  const HOME = new T.Vector3(-.12, 1.36, -.42);
+  const HOME = hearth ? new T.Vector3(HEARTH.x + .45, 1.34, HEARTH.z) : new T.Vector3(-.12, 1.36, -.42);
   /* down from the globe: the eyes come in from where the descent left them */
   const start = arrival.from, whole = start ? arrival.seconds ?? 2.6 : 0;
   let coming = 0;
@@ -160,7 +167,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     bench.R.show(sat); bench.L.show(sat);
     camera.updateMatrixWorld();
     if (sheet.step(dt)) ink.needsUpdate = true;
-    noise.step(time, Math.max(.12, Math.min(1, 1.1 / walk.eye.distanceTo(coals))));
+    noise.step(time, Math.max(.12, Math.min(1, 1.1 / walk.eye.distanceTo(fire))));
     const o = bench.over, held = !!bench.right || !!bench.left;
     canvas.style.cursor = o ? 'pointer' : down ? 'grabbing' : held ? 'crosshair' : 'grab';
     const s = o?.say();
@@ -178,12 +185,12 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     focus += (near - focus) * (dt > 0 ? 1 - Math.exp(-dt * 5) : 1);
     lens.focus.value = focus;
     lens.soft.value = walk.atTable() ? 1 : .25;
-    v.copy(coals).project(camera);
-    const far = camera.position.distanceTo(coals), size = 1.05 / far;
+    v.copy(fire).project(camera);
+    const far = camera.position.distanceTo(fire), size = 1.05 / far;
     lens.heat.value.set((v.x + 1) / 2, (v.y + 1) / 2, .085 * size * 16 / 9 / camera.aspect, v.z < 1 ? .20 * size : .0001);
     lens.draw(scene, glass);
   }
-  const o3 = (b: Bench): number => Math.max(.3, b.over && !b.over.far ? b.over.at().distanceTo(camera.position) : walk.atTable() ? 1.0 - walk.leaning * .45 : 2.4);
+  const o3 = (b: Bench | Smelt): number => Math.max(.3, b.over && !b.over.far ? b.over.at().distanceTo(camera.position) : walk.atTable() ? 1.0 - walk.leaning * .45 : 2.4);
 
   for (let i = 0; i < 40; i++) tick(1 / 60);
   coming = whole; since = 0;
@@ -238,7 +245,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
       off.abort('left'); gate.dispose(); renderer.setAnimationLoop(null); noise.stop();
       for (const s of [scene, glass]) { s.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose(); for (const x of [m.material ?? []].flat()) x.dispose(); }); s.clear(); }
       for (const m of [files.a, files.b]) for (const t of Object.values(m)) t.dispose();
-      for (const t of [...Object.values(files.own), files.probe, files.yard, ink, ...files.air.map((g) => g.map)]) t.dispose();
+      for (const t of [...Object.values(files.own), files.probe, files.yard, ink, ...files.air.map((g) => g.map), ...(wares ? Object.values(wares.own) : [])]) t.dispose();
       files.still.length = files.moving.length = 0; lens.dispose();
       renderer.dispose(); renderer.forceContextLoss(); canvas.remove(); words.remove(); delete window.__lab;
       if (alone) delete window.__chrono;

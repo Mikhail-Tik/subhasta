@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { both } from './card';
+import { both, parts, solved } from './card';
 import type { card, page } from './card';
 import { drachms, grains } from './chemistry';
 import type { finishes } from './finish';
@@ -15,7 +15,7 @@ import { DESK, type Walk } from './walk';
 const TOP = .76, V = (x: number, y: number, z: number): T.Vector3 => new T.Vector3(x, y, z);
 const from = (b: number[]): T.Vector3 => V(b[0]!, b[2]!, -b[1]!);
 /** how a thing sits in the fingers: the images of its own x, y (up) and z (away from the maker's end) in the grip, and its shift along the handle */
-const fit = (x: T.Vector3, y: T.Vector3, z: T.Vector3, at: T.Vector3): T.Matrix4 => new T.Matrix4().makeBasis(x, y, z).setPosition(at);
+export const fit = (x: T.Vector3, y: T.Vector3, z: T.Vector3, at: T.Vector3): T.Matrix4 => new T.Matrix4().makeBasis(x, y, z).setPosition(at);
 const X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1), neg = (v: T.Vector3): T.Vector3 => v.clone().negate();
 interface Rest { tip: T.Vector3; back: T.Vector3 }
 /** where the tools lie: their tips, and the way their handles point */
@@ -26,7 +26,7 @@ type RightTool = 'spoon' | 'tongs' | 'dish' | 'flask' | 'pen' | null;
 type LeftHeld = Weight | 'lead';
 /** the sealed vessel: its ball, and where on the neck it is held and broken (tools/lomonosov/bench.py FR) */
 const BALL = .050, NECK = BALL * 1.50, BREAK = BALL * 1.98;
-interface Target { id: string; at: () => T.Vector3; /** where its name is written, if not over the thing itself */ mark?: () => T.Vector3; /** where the ring of the first hint lies, if not round `at` */ ring?: () => T.Vector3; r: number; say: () => [string, string] | null; act: () => void; hold?: boolean; far?: boolean }
+export interface Target { id: string; at: () => T.Vector3; /** where its name is written, if not over the thing itself */ mark?: () => T.Vector3; /** where the ring of the first hint lies, if not round `at` */ ring?: () => T.Vector3; r: number; say: () => [string, string] | null; act: () => void; hold?: boolean; far?: boolean }
 
 export class Bench {
   readonly trial = new Trial();
@@ -392,14 +392,14 @@ export class Bench {
   }
   find(id: string): Target | undefined { return this.targets.find((x) => x.id === id); }
   /** what the ray meets, the nearest to its line first */
-  pick(ray: T.Ray): Target | null {
-    this.ray.copy(ray);
+  pick(ray: T.Ray): Target | null { this.ray.copy(ray); return Bench.nearest(this.targets, ray, this.over); }
+  static nearest(all: readonly Target[], ray: T.Ray, had: Target | null): Target | null {
     let best: Target | null = null, score = 1;
     const p = V(0, 0, 0);
-    for (const x of this.targets) {
+    for (const x of all) {
       const c = x.at(), along = c.clone().sub(ray.origin).dot(ray.direction);
       if (along < .05 || (!x.far && along > 7)) continue;
-      const d = ray.closestPointToPoint(c, p).distanceTo(c), s = d / (x.r * Math.max(1, along / 1.3)) * (x === this.over ? .6 : 1) + (x.r > .3 ? .35 : 0) + along * .02;
+      const d = ray.closestPointToPoint(c, p).distanceTo(c), s = d / (x.r * Math.max(1, along / 1.3)) * (x === had ? .6 : 1) + (x.r > .3 ? .35 : 0) + along * .02;
       if (s < score && x.say()) { score = s; best = x; }
     }
     return best;
@@ -417,6 +417,9 @@ export class Bench {
     this.pending = () => x.act();
   }
   release(): void { this.pressed = false; }
+  /** the pointer carries filings, and does not turn the head */
+  get pours(): boolean { return this.right === 'spoon' && this.trial.spoon > .3 && this.walk.atTable(); }
+  sums(): string[] { const n = this.trial.notes, x = solved(n); return x.length ? x : parts(n); }
   /** back to one's place at the table, from wherever one stands */
   home(): void { this.pending = null; this.walk.lean(-1); this.walk.walkTo(DESK.x, DESK.z, 'desk'); }
   /** what the hand may do next, shown by itself until the first weight is written: the spoon, the filings, the dish */
