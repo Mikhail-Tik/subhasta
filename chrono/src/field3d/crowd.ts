@@ -746,9 +746,7 @@ ${STARTLE_GLSL}${BEARER_VS.own}void main() {
   float gait = u2.x, seed = aSlot.z;
   if (gBack > 1.5 && gait > 3.5 && gait < 4.5) gait = 6.0;   // L-75: with a house before him he does not fire
   int b = int(bone + 0.5);
-  /* men are not of one height: 1.61 to 1.76 m to the crown */
   float build = hash11(seed * 23.7);
-  float tall = 0.95 + 0.09 * smoothstep(0., 1., build);
   vec3 n = normal, p = shaven(position, n, tint.y, seed);
 ${BEARER_VS.start}
   /* the gait: whether he walks (with his unit, or by himself to a new place), and how */
@@ -1005,9 +1003,8 @@ ${BEARER_VS.hold}  /* the wounded man's arm is over the shoulders of the man who
   float stout = hash11(seed * 45.3) - 0.5;
   p.x *= 1.0 + 0.1 * stout;
   if (upper || b == ${B.root}) p.z *= 1.0 + 0.09 * stout;
-  /* L-101: his own height, by the lists and by his place in the company, in place of the even one above (shared/stature.ts) */
-  tall = statureOf(slotKind(aSlot) < 0.5 ? aSlot.y : -1.0, seed, U(1, row), u4, u6.y > 5.5, U(9, row).x);
-  p *= tall;
+  /* L-101: his own height, by the lists of 1812 and by his place in the company (shared/stature.ts) */
+  p *= statureOf(slotKind(aSlot) < 0.5 ? aSlot.y : -1.0, seed, U(1, row), u4, u6.y > 5.5, U(9, row).x);
   vec3 w = ry(p, yaw) + at;
   vN = ry(n, yaw);
   vW = w;
@@ -1351,7 +1348,7 @@ void main() {
     }
   }
   float build = hash11(seed * 23.7);
-  p *= 0.95 + 0.09 * (aWho.w > .5 ? build : smoothstep(0.,1.,build));
+  p *= aWho.w > .5 ? 0.95 + 0.09 * build : statureOf(-1.0, seed, vec4(1.0), vec4(1.0), false, ${packHeight(HEIGHTS.privates).toFixed(3)});
   vec3 w = ry(p, aBody.z);
   if (air > 0.0) { float o = floor(aWho.y * 0.5), a = floor(o / 100.0) * 0.09817477; w.xz += vec2(cos(a), sin(a)) * (o - 100.0 * floor(o / 100.0)) * 0.1 * air; }
   if (aWho.w > 0.5) w.y += ground(aBody.xy + w.xz) - ground(aBody.xy);
