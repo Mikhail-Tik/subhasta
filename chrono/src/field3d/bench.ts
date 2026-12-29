@@ -13,7 +13,8 @@ import { loadEra } from '../core/load';
 import { D2R } from '../core/math';
 import type { UniformDrawing } from '../types/chronoglobe';
 import { fromPlate, localSun, MATERIAL } from './common';
-import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec, hash11, seedOf } from './crowd';
+import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from './crowd';
+import { gunSeed, lateOf, ROUND } from './shared/gunners';
 import { type Emission, Smoke } from './smoke';
 
 const LENGTH = 180;
@@ -159,13 +160,13 @@ export function startBench(host: HTMLElement, cartridge: unknown): void {
       return { ...at, form: 'march', formTo: 'line', blend: toLine, gait: gallop ? 'charge' : trot ? 'quick' : 'march', stride: gallop ? 5.2 : trot ? 2.8 : 1.75, odometer: d, alive: 1 };
     });
   /* 5. a battery of twelve-pounders firing, with its crews */
-  const gunVolleys = volleysEvery(8, 30);
+  const gunVolleys = volleysEvery(8, ROUND);
   const guns = add({ id: 'fr-guns', name: 'Батарея 12-фунтовых пушек', kind: 'gun', men: 6, files: 6, ranks: 1, fileSpacing: 16, rankSpacing: 1, columnFiles: 6, headgear: 'none', calibre: 'heavy', palette: palettes.frGuns, stride: 1 },
     'Бронзовые стволы — по описанию 12-фунтовой пушки (Musée de l’Armée: «Bronze, wood, iron»); окраска лафетов не названа, дерево показано некрашеным.',
     (t) => { const v = gunVolleys(t); return { x: 165, z: -150, yaw: Math.PI, form: 'line', gait: t < 8 ? 'halt' : 'fire', odometer: 0, alive: 1, volley: v.at(-1) }; }, gunVolleys);
   add(foot({ id: 'fr-crew', name: 'Орудийная прислуга, по 8 человек', men: 48, files: 6, fileSpacing: 16, crewPerGun: 8, palette: palettes.frCrew }),
     'Мундир артиллеристов в собранных источниках не описан — фигуры не раскрашены.',
-    (t) => { const v = gunVolleys(t); return { x: 165, z: -150, yaw: Math.PI, form: 'crew', gait: 'crew', odometer: 0, alive: 1, volley: v.at(-1) }; });
+    (t) => { const v = gunVolleys(t); return { x: 165, z: -150, yaw: Math.PI, form: 'crew', gait: 'crew', odometer: 0, alive: 1, volley: v.at(-1), ...(v.length ? { rounds: { before: v.length > 1, now: true, next: true } } : {}) }; });
   add({ id: 'fr-team', name: 'Упряжки батареи', kind: 'horse', team: true, men: 24, files: 6, ranks: 1, fileSpacing: 16, rankSpacing: 1, columnFiles: 2, headgear: 'shako', palette: palettes.frCrew, stride: 1.7 },
     'По четыре лошади на орудие за передком, ездовой — на левой лошади каждой пары: реконструкция, источники пакета упряжек не описывают.',
     () => ({ x: 165, z: -150, yaw: Math.PI, form: 'team', gait: 'halt', odometer: 0, alive: 1 }));
@@ -192,7 +193,7 @@ export function startBench(host: HTMLElement, cartridge: unknown): void {
         if (t - v > 75) continue;
         if (u.spec.kind === 'gun') {
           for (let g = 0; g < u.spec.files; g++) {
-            const off = hash11(seedOf(u.row, g) * 2.3) * 3.0;
+            const off = lateOf(gunSeed(u.row, g));
             const gx = p.x + Math.cos(p.yaw) * (g - (u.spec.files - 1) / 2) * u.spec.fileSpacing, gz = p.z + Math.sin(p.yaw) * (g - (u.spec.files - 1) / 2) * u.spec.fileSpacing;
             out.push({ t: v + off, x: gx + Math.sin(p.yaw) * 1.6, y: 1.05, z: gz - Math.cos(p.yaw) * 1.6, yaw: p.yaw, width: 0, count: 8, size: 4.2, life: 75, push: 16 });
           }

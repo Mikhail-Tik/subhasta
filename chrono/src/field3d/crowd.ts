@@ -44,7 +44,7 @@ import { HIND, STANDING_GLSL } from './shared/standing';
 import { type Down, LOOKS, NEIGHBOUR, PASSES, STARTLE_GLSL } from './shared/startle';
 import { aboutGun } from './shared/laying';
 import { UNDERFIRE_GLSL, WAITS_GLSL } from './shared/underfire';
-import { easeOf, gunnerAt, GUNNERS_GLSL, gunSeed, packRounds, POSTS, READY, readyAt, roundAt, type Rounds, SERVE_GLSL, withTrail } from './shared/gunners';
+import { easeOf, gunnerAt, GUNNERS_GLSL, crewSheet, gunSeed, packRounds, POSTS, readyAt, roundAt, type Rounds, SERVE_GLSL, withTrail } from './shared/gunners';
 import { type Bout, bouted, extentOf, GATE, gateOf, hash11, mirror, packGate, type Gate, LED, led, MIX, oslotOf, packStray, press, slotOf, stray, unpackStray, type Lines } from './drill';
 import { GUN_STEP, gunOnWay, lengthOnWay, onWay, WAY_GLSL, Ways } from './crossing';
 import { LIMB_GLSL } from './shared/walk';
@@ -293,6 +293,10 @@ float ground(vec2 xz) {
   return h - uCurve * dot(xz, xz);
 }
 
+/* men on foot, their shadows and their far pictures: the only ones who can serve a gun */
+#if !defined(NAP_HORSE) && !defined(NAP_GUN) && !defined(COLOURS)
+#define ON_FOOT
+#endif
 ${GUNNERS_GLSL}/* a man's place in his unit: x to the right of the unit's centre, z behind its front; z = his own turn; w = his rank.
    n: his number in the unit (the last numbers are the first places to empty), alive: how many stand */
 vec4 slot(float form, float n, float seed, float alive, vec4 g, vec4 h) {
@@ -338,6 +342,7 @@ vec4 slot(float form, float n, float seed, float alive, vec4 g, vec4 h) {
     float gx = (gi - (g.x - 1.0) * 0.5) * sf;
     return vec4(gx + (sd < 0.5 ? 0.62 : -0.62) + j1 * 0.04, (pr < 0.5 ? ${TEAM[0].toFixed(2)} : ${TEAM[1].toFixed(2)}) + j2 * 0.06, PI + j1 * 0.04, 0.0);
   }
+#ifdef ON_FOOT
   float crew = max(h.y, 1.0);
   float gi = floor(n / crew), m = mod(n, crew);
   float gx = (gi - (g.x - 1.0) * 0.5) * sf;
@@ -346,8 +351,11 @@ vec4 slot(float form, float n, float seed, float alive, vec4 g, vec4 h) {
     return vec4(gx + (mod(m, 2.0) < 0.5 ? -1.55 : 1.55) + j1 * 0.25, -0.6 - floor(m / 2.0) * 1.5 + j2 * 0.3, j1 * 0.1, 0.0);
   }
   /* a gun's crew by their posts about it (shared/gunners.ts, drill.ts slotOf()); the ninth man and after by the limber */
-  if (m < ${POSTS - 0.5}) { vec3 o = gunner(int(m + 0.5), ${READY.toFixed(1)}) + easeOf(seed); return vec4(gx + o.x, o.yz, 0.0); }
+  if (m < ${POSTS - 0.5}) { vec3 o = CREW_REST[int(m + 0.5)] + easeOf(seed); return vec4(gx + o.x, o.yz, 0.0); }
   return vec4(gx + (mod(m, 2.0) < 0.5 ? -1.45 : 1.45) + j1 * 0.2, ${LIMBER.toFixed(2)} - 0.6 + floor((m - 7.0) / 2.0) * 0.9 + j2 * 0.2, 0.0, 0.0);
+#else
+  return vec4(0.0);
+#endif
 }
 
 ${PARTY_GLSL}/* the places of a company's officers and sergeants (k of K, six to a company, the first company on the right), by the
@@ -637,15 +645,18 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
     vec2 c = r2(vec2(gx, rigid ? ra.x : 0.0), u0.z);
     gAim = u9.z + u9.w * gx;
     if (rigid) { p = c + r2(p - c, gAim); yaw += gAim; }
+#ifdef ON_FOOT
     else if (m < ${POSTS - 0.5}) {
       /* L-110: where he is at this second of his gun's round (shared/gunners.ts; serving() the same), from the gun as it stands and lies */
       float gs = gunSeed(floor(u4.x), gi); roundOf(uTime - u3.w, fract(u4.x), gs);
-      gPost = m; gMan = gunnerGoes(int(m + 0.5), gServe, gWent, gGoes);
+      int post = int(m + 0.5); vec4 goes = crewAt(post, 0, gServe);
+      gPost = m; gMan = goes.xyz; gGoes = crewAt(post, 2, gServe).w;
       vec2 gun_ = c + r2(vec2((hash11(gs * 91.7) - 0.5) * 0.14, (hash11(gs * 37.3) - 0.5) * 0.13), u0.z + gAim);
       float lies = u0.z + (hash11(gs * 13.1) - 0.5) * 0.05 + gAim * (abs(m - 6.0) > 0.5 && m > 4.5 ? 1.0 - smoothstep(0.8, 6.2, gMan.y) : 1.0); vec3 e = easeOf(seed) * (1.0 - gReady);
-      p = gun_ + r2(gMan.xy + e.xy, lies); yaw = lies + gMan.z + e.z; own = gWent; moving = gGoes > 0.0 ? 1.0 : 0.0;
+      p = gun_ + r2(gMan.xy + e.xy, lies); yaw = lies + gMan.z + e.z; own = goes.w; moving = gGoes > 0.01 ? 1.0 : 0.0;
       gLift = ground(u0.xy + gun_) - ground(u0.xy + p);
     }
+#endif
   }
   /* the colours go to another place in the battalion: they walk there, whatever it does */
   if (withColours) { own -= u9.z; if (abs(u9.w) > 0.04) moving = 1.0; }
@@ -775,9 +786,14 @@ ${SERVE_GLSL(B)}${STARTLE_GLSL}${UNDERFIRE_GLSL}${WAITS_GLSL}${BEARER_VS.own}voi
   float gait = u2.x, seed = aSlot.z;
   if (gBack > 1.5 && gait > 3.5 && gait < 4.5) gait = 6.0;   // L-75: with a house before him he does not fire
   /* L-110: he serves a gun: which of the eight he is, how he bends at his work */
-  bool serving = gPost > -0.5; int post = int(gPost + 0.5);
+#ifdef ON_FOOT
+  bool serving = gPost > -0.5;
+#else
+  const bool serving = false;
+#endif
+  int post = int(gPost + 0.5);
   if (serving) gait = 5.0;
-  vec2 bent = serving ? serveBody(post, gServe) * gReady : vec2(0.0);
+  vec4 bent = serving ? crewAt(post, 1, gServe) : vec4(0.0); bent.xy *= gReady;
   int b = int(bone + 0.5);
   float build = hash11(seed * 23.7);
   vec3 n = normal, p = shaven(position, n, tint.y, seed);
@@ -933,9 +949,9 @@ ${BEARER_VS.start}
      match comes to the vent; the hands go to them from the shoulder of a man who stands, bends and is as tall as he is (shared/gunners.ts) */
   float stout = hash11(seed * 45.3) - 0.5, tall = statureOf(nth, seed, U(1, row), u4, u6.y > 5.5, tallOf(nth, U(1, row), u4, u9));
   if (serving) {
-    vec3 hR, hL; vec2 on; serveHands(post, gServe, gMan, gReady, hR, hL, on);
+    vec3 hR, hL; vec2 on; serveHands(post, bent.zw, hR, hL, on);
     vec3 pv = vec3(0.0, 0.95, 0.0), k = vec3(1.0 + 0.1 * stout, 1.0, 1.0 + 0.09 * stout) * tall;
-    hR = rx(byMan(hR) / k - vec3(0.0, bob, 0.0) - pv, lean) + pv; hL = rx(byMan(hL) / k - vec3(0.0, bob, 0.0) - pv, lean) + pv;
+    hR = rx(hR / k - vec3(0.0, bob, 0.0) - pv, lean) + pv; hL = rx(hL / k - vec3(0.0, bob, 0.0) - pv, lean) + pv;
     vec3 rR = vec3(0.285, 0.86 + 0.03 * carry, -0.07 + 0.15 * swing), rL = vec3(-0.285, 0.86 + 0.03 * build, -0.07 - 0.15 * swing);
     lowL = lowR = false;
     aR = armTo(mix(rR, hR, on.x) - toR, 1.0, false); aL = armTo(mix(rL, hL, on.y) - toL, -1.0, false);
@@ -944,7 +960,7 @@ ${BEARER_VS.start}
   bool implement = b == ${B.rammer} || b == ${B.pouch} || b == ${B.linstock} || b == ${B.charge}, handed = false;
   if (implement) {
     if (serving && b == ${B.pouch} && (post == 1 || post == 3)) p = post == 1 ? ry(p, 1.35) + vec3(-0.225, 0.93, 0.02) : p * 0.71 + vec3(0.04, 1.03, -0.2);
-    else if (serving && toolAt(post, gServe, gMan, gReady, b, p, n)) { p = byMan(p); n = ry(n, -gMan.z); handed = true; }
+    else if (serving && toolAt(post, b, p, n)) handed = true;
     else { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
     if (post == 1 && !handed) n = ry(n, 1.35);
   }
@@ -1774,6 +1790,8 @@ export class Crowd {
   private readonly data: Float32Array;
   private readonly tex: THREE.DataTexture;
   /** The field can replace both air samplers with borrowed textures. Keep ownership of their initial texel. */
+  /** L-110: what the men at the guns do, a tenth of a second at a time */
+  private readonly crews = (() => { const { data, width, height } = crewSheet(), t = new THREE.DataTexture(data, width, height, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; return t; })();
   private readonly noHouses = (() => { const t = new THREE.DataTexture(new Float32Array(4), 1, 1, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; return t; })();
   private readonly emptyAir: THREE.DataTexture;
   private readonly pal: Uint8Array;
@@ -1838,7 +1856,7 @@ export class Crowd {
     this.palTex = new THREE.DataTexture(this.pal, PARTS, paletteRows, THREE.RGBAFormat, THREE.UnsignedByteType);
     this.palTex.needsUpdate = true;
     this.uniforms = {
-      uUnits: { value: this.tex }, uAround: { value: this.noHouses }, uWoods: { value: this.noHouses }, uWoodsAt: { value: new THREE.Vector4() }, uWoodsEye: { value: new THREE.Vector2() }, uWays: { value: this.ways.texture() }, uHeight: { value: height }, uHRect: { value: heightRect }, uCurve: { value: 0 }, uTime: { value: 0 },
+      uUnits: { value: this.tex }, uCrew: { value: this.crews }, uAround: { value: this.noHouses }, uWoods: { value: this.noHouses }, uWoodsAt: { value: new THREE.Vector4() }, uWoodsEye: { value: new THREE.Vector2() }, uWays: { value: this.ways.texture() }, uHeight: { value: height }, uHRect: { value: heightRect }, uCurve: { value: 0 }, uTime: { value: 0 },
       uRoad: { value: new THREE.Vector4(...ROAD.dust) }, uBare: { value: new THREE.Vector4(0, 0, 0, 0) }, uShade: { value: null }, uShadeOn: { value: 0 },
       uPalette: { value: this.palTex }, uSun: { value: new THREE.Vector3(0.6, 0.4, 0.5).normalize() }, uSunColour: { value: new THREE.Color(1.0, 0.93, 0.82) },
       uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uSkyHour: { value: new THREE.Color() }, uGroundHour: { value: new THREE.Color() }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
@@ -2505,7 +2523,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
   dispose(): void {
     for (const bk of this.buckets.values()) { bk.geometry.dispose(); bk.blob?.geometry.dispose(); }
     for (const fb of this.fallenBuckets.values()) fb.geometry.dispose();
-    this.around?.dispose(); this.woods?.dispose(); this.noHouses.dispose();
+    this.around?.dispose(); this.woods?.dispose(); this.noHouses.dispose(); this.crews.dispose();
     for (const m of Object.values(this.materials)) m.dispose();
     this.fallenMaterial.dispose(); this.flagMaterial.dispose(); (this.uniforms.uCloths!.value as THREE.Texture).dispose(); this.lainMaterial.dispose(); this.lain.geometry.dispose();
     this.blobMaterial.dispose(); this.blockMesh.geometry.dispose(); this.spriteGeometry.dispose(); (this.blockMesh.material as THREE.Material).dispose();

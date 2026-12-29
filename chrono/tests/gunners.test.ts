@@ -6,7 +6,7 @@ import { era1812 } from '../src/data/eras/1812';
 import { Army } from '../src/field3d/army';
 import { Crowd } from '../src/field3d/crowd';
 import type { Ground } from '../src/field3d/ground';
-import { easeOf, gunnerAt, GUNNERS_GLSL, gunSeed, KEYS, LATE, lateOf, POSTS, READY, readyAt, RECOIL, ROUND, roundAt, RUN_UP } from '../src/field3d/shared/gunners';
+import { easeOf, gunnerAt, gunSeed, KEYS, LATE, lateOf, POSTS, READY, readyAt, RECOIL, ROUND, roundAt, RUN_UP, crewSheet, holderOf, MOUTH, SPONGE, VENT, workAt } from '../src/field3d/shared/gunners';
 
 const men = Array.from({ length: POSTS }, (_, m) => m), secs = Array.from({ length: ROUND * 20 + 1 }, (_, k) => k / 20);
 const back = (t: number): number => { const k = Math.min(1, Math.max(0, (t - RUN_UP[0]) / (RUN_UP[1] - RUN_UP[0]))); return t < 0.05 ? 0 : RECOIL * (1 - k * k * (3 - 2 * k)); };
@@ -80,7 +80,30 @@ describe('the crew of a gun, by Durtubie 1794', () => {
     const e = Array.from({ length: 40 }, (_, k) => easeOf(k / 40 + 0.003));
     expect(new Set(e.map((q) => q.turn.toFixed(2))).size).toBeGreaterThan(30);
     for (const q of e) expect(Math.hypot(q.x, q.z)).toBeLessThan(0.47);
-    expect(GUNNERS_GLSL.match(/vec4\(/g)!.length).toBeGreaterThanOrEqual(KEYS.flat().length);
+  });
+  it('the sheet the shader reads tells the same as the reckoning, between its columns too', () => {
+    const { data, width, height } = crewSheet(), row = height / POSTS, read = (m: number, k: number, t: number): number[] => {
+      const c = t * (width - 1) / ROUND, i = Math.min(width - 2, Math.floor(c)), at = (x: number): number => ((m * row + k) * width + x) * 4;
+      return [0, 1, 2, 3].map((n) => data[at(i) + n]! + (data[at(i + 1) + n]! - data[at(i) + n]!) * (c - i));
+    };
+    let place = 0, turn = 0, hand = 0;
+    for (let m = 0; m < POSTS; m++) for (let t = 0; t < ROUND; t += 0.037) {
+      const M = gunnerAt(m, t), w = workAt(m, t), [x, z, face] = read(m, 0, t) as [number, number, number], r = read(m, 2, t);
+      place = Math.max(place, Math.hypot(x - M.x, z - M.z)); turn = Math.max(turn, Math.abs(Math.atan2(Math.sin(face - M.face), Math.cos(face - M.face))));
+      if (w.onRight > 0.9) hand = Math.max(hand, Math.hypot(r[0]! - w.right[0], r[1]! - w.right[1], r[2]! - w.right[2]));
+    }
+    expect(place).toBeLessThan(0.03); expect(turn).toBeLessThan(0.12); expect(hand).toBeLessThan(0.05);
+  });
+  it('the wool goes to the bottom of the bore, the match to the vent, each hand to its own thing', () => {
+    const end = (t: number, k: number): number => { const s = workAt(0, t).tool!; return s.at[2] + s.dir[2] * k * SPONGE / 2; };
+    expect(end(24.6, 1)).toBeGreaterThan(MOUTH + 1.4);                                  // the wool in the bore
+    expect(end(30, -1)).toBeGreaterThan(MOUTH + 1);                                      // then the other end, with the charge
+    for (let t = 34.4; t < ROUND; t += 0.1) { const s = workAt(0, t).tool!; expect(Math.abs(s.at[0])).toBeGreaterThan(0.8); }   // and none of it is before the mouth at the shot
+    const fire = workAt(2, ROUND - 0.1).tool!, tip = fire.at.map((v, k) => v + fire.dir[k]! * 0.98); expect(Math.hypot(tip[0]! - VENT[0], tip[1]! - VENT[1], tip[2]! - VENT[2])).toBeLessThan(0.16);
+    for (let t = 0; t <= ROUND; t += 0.05) {
+      expect(Array.from({ length: POSTS }, (_, m) => m).filter((m) => m !== 0 && m !== 2 && workAt(m, t).tool).length).toBeLessThanOrEqual(1);
+      const a = holderOf(t); if (a >= 0 && t > 0.1 && t < ROUND - 0.1 && holderOf(t - 0.05) === a) { const p = workAt(a, t).tool!.at, q = workAt(a, t - 0.05).tool!.at; expect(Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) / 0.05).toBeLessThan(3.2); }
+    }
   });
 });
 
