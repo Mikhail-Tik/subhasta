@@ -1,0 +1,33 @@
+{
+  "fps": 30,
+  "seconds": 85,
+  "frames": 2550,
+  "maxClockError": 8.00540189693777e-14,
+  "maxCalls": 103,
+  "maxTris": 2219446,
+  "audio": {
+    "bytes": 4080000,
+    "events": 147,
+    "rate": 24000
+  },
+  "peakCallsAt": 74.9,
+  "peakTrisAt": 74.3,
+  "intervals": [
+    {
+      "at": 0,
+      "action": "touch",
+      "meeting": "",
+      "frames": 180,
+      "calls": 83,
+      "triangles": 2161420
+    },
+    {
+      "at": 6,
+      "action": "bank",
+      "meeting": "",
+      "frames": 2370,
+      "calls": 103,
+      "triangles": 2219446
+    }
+  ]
+}
