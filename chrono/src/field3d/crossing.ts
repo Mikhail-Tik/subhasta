@@ -13,12 +13,13 @@
 import * as THREE from 'three';
 import type { Formation } from './crowd';
 import type { Building, Masonry } from './plan1812';
+import { floatDeck } from './shared/floatbridge';
 
 export interface XZ { x: number; z: number }
 export interface Land { heightAt(x: number, z: number): number; waterAt?(x: number, z: number): number }
 
 /* ───────── the deck of a bridge and the ramps at its ends ───────── */
-export interface Deck { a: XZ; b: XZ; /** the feet of the ramps */ fa: XZ; fb: XZ; top: number; half: number; len: number; /** along the deck, from a to b */ ux: number; uz: number }
+export interface Deck { a: XZ; b: XZ; /** the feet of the ramps */ fa: XZ; fb: XZ; top: number; half: number; len: number; /** along the deck, from a to b */ ux: number; uz: number; /** L-119: the minutes of the battle between which it is there (none: always) */ from?: number; until?: number }
 /** The plan's bridge over the survey's river: where an end of it falls in the water, the deck goes on to the bank. */
 export function deckOf(g: Land, b: Pick<Building, 'x' | 'z' | 'to' | 'w'>): Deck {
   const to = b.to!, L0 = Math.hypot(to.x - b.x, to.z - b.z) || 1, ux = (to.x - b.x) / L0, uz = (to.z - b.z) / L0;
@@ -173,9 +174,10 @@ export class RoadNet {
   private readonly roads: number;
   private constructor(g: Land, m: Masonry, roads: readonly Road[], bridges: readonly Building[]) {
     this.roads = roads.length;
-    this.decks = bridges.map((b) => deckOf(g, b));
+    this.decks = [...bridges.map((b) => deckOf(g, b)), ...(m.floats ?? []).map((b) => floatDeck(g, b))];
     this.wet = (a, b) => { const L = Math.hypot(b.x - a.x, b.z - a.z), n = Math.ceil(L / 8); for (let i = 1; i < n; i++) if ((g.waterAt?.(a.x + ((b.x - a.x) * i) / n, a.z + ((b.z - a.z) * i) / n) ?? 0) > 0.36) return true; return false; };
     this.walls = m.walls.map((w) => w.pts);
+    this.ring = this.walls.flat();
     /* a gate is passed square to its wall, as its passage is drawn (field3d/city.ts) */
     const gates = m.towers.filter((t) => t.gate).map((t): Gate => {
       let best = Infinity, ax = 0, az = 1;
@@ -187,7 +189,7 @@ export class RoadNet {
       return { x: t.x, z: t.z, ax, az };
     });
     const join = (i: number, k: number, cost: number): void => { this.nodes[i]!.out.push({ to: k, cost }); this.nodes[k]!.out.push({ to: i, cost }); };
-    const all = this.walls.flat(), cx = all.reduce((q, r) => q + r.x, 0) / (all.length || 1), cz = all.reduce((q, r) => q + r.z, 0) / (all.length || 1);
+    const all = this.ring, cx = all.reduce((q, r) => q + r.x, 0) / (all.length || 1), cz = all.reduce((q, r) => q + r.z, 0) / (all.length || 1);
     for (const t of gates) {
       /* the outer end of its passage, then the inner one (towards the middle of the walls) */
       const i = this.nodes.length, s = (cx - t.x) * t.ax + (cz - t.z) * t.az > 0 ? 1 : -1;
@@ -213,10 +215,11 @@ export class RoadNet {
     }
   }
   private readonly walls: XZ[][];
+  private readonly ring: XZ[];
   /** what a metre off the road costs: dear when the stretch lies inside the walls */
   private off(a: XZ, b: XZ): number {
     if (!this.roads) return OFF;
-    const x = (a.x + b.x) / 2, z = (a.z + b.z) / 2, ring = this.walls.flat();
+    const x = (a.x + b.x) / 2, z = (a.z + b.z) / 2, ring = this.ring;
     let odd = false;
     for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const p = ring[i]!, q = ring[j]!; if (p.z > z !== q.z > z && x < ((q.x - p.x) * (z - p.z)) / (q.z - p.z) + p.x) odd = !odd; }
     return odd ? YARD : OFF;
@@ -230,42 +233,66 @@ export class RoadNet {
     const side = (p: XZ, q: XZ, r: XZ): number => (q.x - p.x) * (r.z - p.z) - (q.z - p.z) * (r.x - p.x);
     return this.walls.some((w) => w.some((p, i) => { const q = w[i + 1]; return !!q && side(a, b, p) * side(a, b, q) < 0 && side(p, q, a) * side(p, q, b) < 0; }));
   }
-  /** The shortest way between two places, on dry land and not through a wall: straight where nothing stands between them and no road is
-   *  as good; the points between them. */
-  private between(from: XZ, to: XZ): Turn[] {
-    const N = this.nodes.length, all: Node[] = [...this.nodes, { ...from, out: [] }, { ...to, out: [] }], S = N, E = N + 1;
-    const ends = [from, to].map((p) => this.nodes.map((q) => (this.walled(p, q) ? Infinity : Math.hypot(p.x - q.x, p.z - q.z) * this.off(p, q))));
-    const direct = this.walled(from, to) ? Infinity : Math.hypot(from.x - to.x, from.z - to.z) * this.off(from, to), shut = new Set<number>();
-    for (let tries = 0; tries < 24; tries++) {
-      const cost = new Float64Array(N + 2).fill(Infinity), prev = new Int32Array(N + 2).fill(-1), done = new Uint8Array(N + 2);
-      cost[S] = 0;
-      for (;;) {
-        let i = -1;
-        for (let k = 0; k < N + 2; k++) if (!done[k] && cost[k]! < Infinity && (i < 0 || cost[k]! < cost[i]!)) i = k;
-        if (i < 0 || i === E) break;
-        done[i] = 1;
-        const go = (k: number, c: number): void => { if (cost[i]! + c < cost[k]! && !shut.has(i * (N + 2) + k)) { cost[k] = cost[i]! + c; prev[k] = i; } };
-        if (i === S) { for (let k = 0; k < N; k++) go(k, ends[0]![k]!); go(E, direct); } else { for (const o of all[i]!.out) go(o.to, o.cost); go(E, ends[1]![i]!); }
+  /** the shortest ways from every point of the net to one place (a bridge's end), reckoned once: the cost, and the next point on (−1: straight there) */
+  private readonly trees = new Map<string, { cost: Float64Array; next: Int32Array }>();
+  private readonly drowned = new Map<number, boolean>();
+  private tree(to: XZ): { cost: Float64Array; next: Int32Array } {
+    const key = `${to.x.toFixed(2)},${to.z.toFixed(2)}`, old = this.trees.get(key);
+    if (old) return old;
+    const N = this.nodes.length, cost = new Float64Array(N).fill(Infinity), next = new Int32Array(N).fill(-1), done = new Uint8Array(N);
+    this.nodes.forEach((q, i) => { if (!this.walled(q, to) && !this.wet(q, to)) cost[i] = Math.hypot(q.x - to.x, q.z - to.z) * this.off(q, to); });
+    for (;;) {
+      let i = -1;
+      for (let k = 0; k < N; k++) if (!done[k] && cost[k]! < Infinity && (i < 0 || cost[k]! < cost[i]!)) i = k;
+      if (i < 0) break;
+      done[i] = 1;
+      for (const o of this.nodes[i]!.out) if (cost[i]! + o.cost < cost[o.to]!) {
+        const e = Math.min(i, o.to) * N + Math.max(i, o.to);
+        let wet = this.drowned.get(e);
+        if (wet === undefined) this.drowned.set(e, (wet = this.wet(this.nodes[i]!, this.nodes[o.to]!)));
+        if (!wet) { cost[o.to] = cost[i]! + o.cost; next[o.to] = i; }
       }
-      if (prev[E]! < 0) return [];
-      const path = [E];
-      while (path[0] !== S) path.unshift(prev[path[0]!]!);
-      const bad = path.findIndex((k, i) => i > 0 && this.wet(all[path[i - 1]!]!, all[k]!));
-      if (bad > 0) { shut.add(path[bad - 1]! * (N + 2) + path[bad]!); continue; }
-      const out: Turn[] = [];
-      path.slice(1, -1).forEach((k, i) => {
-        const q = all[k]!, was = path[i]!;
-        /* through the gate the files close up for its arch (4.6 m wide), between the houses as the road's own width asks */
-        if (k < this.gates && was < this.gates && (k ^ 1) === was) {
-          const a = all[was]!, L = BEFORE + BEHIND, mid = was < k ? BEFORE : BEHIND;
-          for (const d of [mid - 9, mid + 9]) out.push({ x: a.x + ((q.x - a.x) * d) / L, z: a.z + ((q.z - a.z) * d) / L, narrow: room(2.3) });
-        }
-        out.push({ x: q.x, z: q.z, narrow: q.narrow });
-      });
-      /* a point the road goes straight through says nothing */
-      return out.filter((q, i) => { const a = out[i - 1], b = out[i + 1]; return !a || !b || a.narrow !== q.narrow || b.narrow !== q.narrow || Math.abs(wrap(heading(q, b) - heading(a, q))) > 0.02; });
     }
-    return [];
+    const t = { cost, next };
+    this.trees.set(key, t);
+    return t;
+  }
+  /** The shortest way from a place to the place `at` (a bridge's end), on dry land and not through a wall: straight where nothing stands
+   *  between them and no road is as good; the points between them; `back` — the same way from `at`. */
+  private between(from: XZ, at: XZ, back = false): Turn[] {
+    const { cost, next } = this.tree(at), N = this.nodes.length;
+    /* the cheapest point of the net to go to first (N: straight there); a point whose cost at the best is no less than the best found is not looked at */
+    let first = -1, best = Infinity;
+    const look = (k: number, q: XZ, more: number): void => {
+      const d = Math.hypot(from.x - q.x, from.z - q.z);
+      if (more + d * Math.min(OFF, YARD) > best) return;
+      const c = more + d * this.off(from, q);
+      if (c > best || (c === best && first === N) || this.walled(from, q) || this.wet(from, q)) return;
+      best = c; first = k;
+    };
+    look(N, at, 0);
+    this.nodes.forEach((q, k) => { if (cost[k]! < Infinity) look(k, q, cost[k]!); });
+    if (first < 0 || first === N) return [];
+    const path: number[] = [];
+    for (let k = first; k >= 0; k = next[k]!) path.push(k);
+    if (back) path.reverse();
+    const out: Turn[] = [];
+    path.forEach((k, i) => {
+      const q = this.nodes[k]!, was = path[i - 1] ?? -1;
+      /* through the gate the files close up for its arch (4.6 m wide), between the houses as the road's own width asks */
+      if (k < this.gates && was >= 0 && was < this.gates && (k ^ 1) === was) {
+        const a = this.nodes[was]!, L = BEFORE + BEHIND, mid = was < k ? BEFORE : BEHIND;
+        for (const d of [mid - 9, mid + 9]) out.push({ x: a.x + ((q.x - a.x) * d) / L, z: a.z + ((q.z - a.z) * d) / L, narrow: room(2.3) });
+      }
+      out.push({ x: q.x, z: q.z, narrow: q.narrow });
+    });
+    /* a point the road goes straight through says nothing */
+    return out.filter((q, i) => { const a = out[i - 1], b = out[i + 1]; return !a || !b || a.narrow !== q.narrow || b.narrow !== q.narrow || Math.abs(wrap(heading(q, b) - heading(a, q))) > 0.02; });
+  }
+  /** The end of a bridge that comes first for those who cross the river the way they go who come to `first` of `main`. */
+  nearEnd(d: Deck, main: Deck, first: XZ): XZ {
+    const s = Math.hypot(first.x - main.a.x, first.z - main.a.z) <= Math.hypot(first.x - main.b.x, first.z - main.b.z) ? 1 : -1;
+    return (d.ux * main.ux + d.uz * main.uz) * s >= 0 ? d.a : d.b;
   }
   /** The bridge nearest a place, within 80 m. */
   deckNear(p: XZ): Deck | null {
@@ -280,7 +307,7 @@ export class RoadNet {
     const [n, a, b, f, s] = ahead ? [d.fa, d.a, d.b, d.fb, 1] as const : [d.fb, d.b, d.a, d.fa, -1] as const;
     const step = (p: XZ, k: number): XZ => ({ x: p.x + d.ux * s * k, z: p.z + d.uz * s * k }), on = room(d.half), low = (p: XZ): number => g.heightAt(p.x, p.z) - 0.1;
     const j0 = step(n, -16), j1 = step(f, 8);
-    const line = new WayLine([from, ...this.between(from, j0), j0, { ...n, y: low(n), narrow: on }, { ...a, y: d.top, narrow: on }, { ...b, y: d.top, narrow: on }, { ...f, y: low(f), narrow: on }, j1, ...this.between(j1, to), to]);
+    const line = new WayLine([from, ...this.between(from, j0), j0, { ...n, y: low(n), narrow: on }, { ...a, y: d.top, narrow: on }, { ...b, y: d.top, narrow: on }, { ...f, y: low(f), narrow: on }, j1, ...this.between(to, j1, true), to]);
     return { line, foot: line.p.find((q) => q.y > -9000)!.s };
   }
 }
