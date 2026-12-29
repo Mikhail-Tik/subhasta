@@ -1,7 +1,7 @@
 """tools/austerlitz/record.py — draws the lying man's sky with the page's own shaders, without a browser: OpenGL ES 3.0 shaders in Mesa's software renderer.
 Every frame is drawn whole, whatever it costs, and the film goes at its true pace; this says nothing about the pace on a graphics card.
 python3 record.py <dump folder> <out: .mp4 or folder of png> [width height] [fps]      (moderngl, numpy, Pillow, ffmpeg)
-The book's lines are set in the project's own Cormorant Garamond: AU_FONT names its file (OFL; variable or 600), AU_WEIGHT its weight."""
+The book's lines: AU_FONT names the font's file, AU_WEIGHT its weight, AU_TRACK, if another font is tried, how much its letters are let out (ems), AU_LEAD and AU_SIZE a share of the usual leading and size."""
 import json, os, subprocess, sys, time
 from pathlib import Path
 import moderngl, numpy as np
@@ -27,10 +27,14 @@ def letters(rows, em=120):
     air, lead = plan['words']['air'], plan['words']['leading']; f = ImageFont.truetype(os.environ['AU_FONT'], em)
     try: f.set_variation_by_axes([float(os.environ.get('AU_WEIGHT', 600)) if a['name'] in (b'Weight', 'Weight') else a['default'] for a in f.get_variation_axes()])
     except OSError: pass
-    w = int(max(f.getlength(r) for r in rows) + 2 * air * em); h = int((len(rows) * lead + 2 * air) * em); im = Image.new('L', (w, h)); d = ImageDraw.Draw(im)
-    for i, r in enumerate(rows): d.text(((w - f.getlength(r)) / 2, (air + lead * i + .98) * em), r, font=f, fill=255, anchor='ls')
+    track = float(os.environ.get('AU_TRACK', plan['words']['track'])) * em; long = lambda r: f.getlength(r) + track * len(r); lead *= float(os.environ.get('AU_LEAD', 1))
+    w = int(max(long(r) for r, _, _ in rows) + 2 * air * em); h = int((len(rows) * lead + 2 * air) * em); im = Image.new('L', (w, h)); d = ImageDraw.Draw(im)
+    for i, (r, a, b) in enumerate(rows):
+        # the words stand in the middle, their marks hang outside; pairs keep their kerning though the row is let out a little
+        x = (w - long(r)) / 2 - (long(a) - long(b)) / 2
+        for k in range(len(r)): d.text((x + f.getlength(r[:k + 1]) - f.getlength(r[k]) + track * k, (air + lead * i + .98) * em), r[k], font=f, fill=255, anchor='ls')
     t = gl.texture((w, h), 1, im.transpose(Image.FLIP_TOP_BOTTOM).tobytes(), alignment=1); t.build_mipmaps(); t.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); t.repeat_x = t.repeat_y = False
-    return t, (w / em, h / em)
+    k = float(os.environ.get('AU_SIZE', 1)); return t, (w / em * k, h / em * k)
 said = {}; nothing = gl.texture((1, 1), 1, b'\0')
 def tell(p, u):
     for k, v in u.items():

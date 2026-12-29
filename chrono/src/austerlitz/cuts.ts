@@ -4,14 +4,18 @@ export const CLICK = 0;
 export const FIGHT_CUT = { at: 0.22, long: 4.0 }, STEM_CUT = { at: 4.34, long: 2.6 };
 /** each a whole breath of the recording: `turn` where the breath in ends, `out` where the breath out begins */
 export const BREATH_CUTS = [
-  { at: 7.06, long: 2.12, turn: 0.98, out: 1.16 },
-  { at: 9.3, long: 2.02, turn: 0.96, out: 1.0 },
-  { at: 11.44, long: 2.28, turn: 1.14, out: 1.16 },
-  { at: 13.84, long: 2.56, turn: 1.08, out: 1.44 },
-  { at: 16.52, long: 2.26, turn: 1.1, out: 1.14 },
-  { at: 18.9, long: 2.26, turn: 1.02, out: 1.06 },
-  { at: 21.28, long: 2.66, turn: 1.2, out: 1.26 },
-  { at: 24.06, long: 1.82, turn: 0.78, out: 0.86 },
-  { at: 26.0, long: 2.14, turn: 0.9, out: 1.04 },
-  { at: 28.26, long: 2.24, turn: 0.96, out: 1.3 },
+  { at: 7.06, long: 1.12, turn: 0.38, out: 0.44 },
+  { at: 8.3, long: 1.14, turn: 0.56, out: 0.62 },
+  { at: 9.56, long: 1.22, turn: 0.58, out: 0.64 },
+  { at: 10.9, long: 1.43, turn: 0.61, out: 0.67 },
+  { at: 12.45, long: 1.56, turn: 0.56, out: 0.68 },
+  { at: 14.13, long: 2.12, turn: 0.98, out: 1.16 },
+  { at: 16.37, long: 2.28, turn: 1.14, out: 1.16 },
+  { at: 18.77, long: 2.64, turn: 0.94, out: 1.04 },
+  { at: 21.53, long: 2.74, turn: 1.04, out: 1.12 },
+  { at: 24.39, long: 2.94, turn: 0.9, out: 1.34 },
+  { at: 27.45, long: 3.18, turn: 1.14, out: 1.46 },
+  { at: 30.75, long: 2.26, turn: 1.02, out: 1.06 },
+  { at: 33.13, long: 2.06, turn: 0.96, out: 1.0 },
+  { at: 35.31, long: 2.3, turn: 1.1, out: 1.14 },
 ] as const;

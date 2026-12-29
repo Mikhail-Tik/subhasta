@@ -26,12 +26,12 @@
    ]
   },
   {
-   "file": "br42.flac",
+   "file": "br33.flac",
    "item": "https://archive.org/details/Red_Library_Voices_Men_1",
-   "name": "R15-42-Man Sighing.flac",
+   "name": "R15-33-Man Out of Breath.flac",
    "by": "звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)",
    "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "what": "мужчина вздыхает",
+   "what": "мужчина запыхался",
    "thing": true,
    "used": [
     "дыхание"

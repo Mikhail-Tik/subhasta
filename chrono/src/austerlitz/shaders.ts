@@ -180,7 +180,7 @@ uniform float sharp;             /* seconds of the frame, for the grain only */
 uniform float focus, pupil;      /* the eye that has taken hold of a near thing sees the sky soft */
 uniform sampler2D words;         /* a line of the book, white on black */
 uniform vec3 wordRight, wordUp, wordAhead; uniform vec2 word;   /* where in the sky it stands, half its size (tangents) */
-uniform vec4 told;               /* how far it has come, how far it has gone, light 0 … dark 1, its seed */
+uniform vec4 told;               /* how far it has come, how far it has gone, light 0 … dark 1 */
 /* the letters out of focus: rings of taps, so that no square of the picture's smaller copies is seen */
 float soft(vec2 m, float lod) {
   if (lod < .05) return textureLod(words, m, 0.).r;
@@ -207,17 +207,18 @@ void main() {
   /* the heaps, with a little of the air between them and the eye */
   vec4 h = laid(uv);
   c = c * h.a + h.rgb + (1. - h.a) * rim * .035;
-  /* a line of the book, as high as the far clouds: it gathers out of them and is lost in them again, unevenly as they do, and the near heaps go over it */
+  /* a line of the book, as high as the far clouds: all of it comes at once, as the light does when a cloud grows thin, and goes so; the near heaps go over it */
   if (told.x > 0. && told.y < 1.) {
     vec2 w = vec2(dot(ray, wordRight), dot(ray, wordUp)) / max(dot(ray, wordAhead), .2) / word;
     if (abs(w.x) < 1. && abs(w.y) < 1.) {
-      vec2 m = w * .5 + .5; float n = texture(tile, m * vec2(.55, .13) + told.w).r;
-      float come = smoothstep(0., 1., told.x * 1.7 - .7 * n), gone = smoothstep(0., 1., told.y * 1.7 - .7 * (1. - n)), there = come * (1. - gone);
-      float letters = soft(m, max(3.6 * (1. - come) + 4.2 * gone, 1.6 * focus)), haze = textureLod(words, m, 5.6).r;
+      vec2 m = w * .5 + .5;
+      float come = smoothstep(0., 1., told.x), gone = smoothstep(0., 1., told.y), there = come * (1. - gone);
+      float letters = soft(m, max(2.6 * (1. - come) + 2.6 * gone, 1.6 * focus)), glow = textureLod(words, m, 3.4).r, haze = textureLod(words, m, 5.6).r;
       /* round the letters the cloud is a little thinner: the deep sky helps them to be read */
       c = mix(c, c * mix(.60, 1.16, told.z), there * smoothstep(.0, .42, haze) * .45);
       vec3 lit = mix(rim * 1.75 + sunlight * .50, zenith * .16, told.z);
-      c = mix(c, lit, clamp(letters * 1.12, 0., 1.) * there * mix(.62, 1., h.a));
+      /* a cloud before it takes a little of its light, never so much that a letter is lost */
+      c = mix(c, lit, clamp(letters * 1.12 + .16 * glow, 0., 1.) * there * mix(.88, 1., h.a));
     }
   }
   /* his breath: it leaves the mouth below the edge of what he sees, goes up past his face and is gone */

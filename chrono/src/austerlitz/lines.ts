@@ -29,20 +29,24 @@ export function said(t: number, day: number, open: number, shut: number): { line
 }
 
 /** How a line is set for a window of this shape: its rows, and an em as a part of the window's height. A phone held upright gets short rows and larger letters. */
-export const LEADING = 1.24, AIR = 1.5;
+/** the marks that hang outside the row, before it and after it, so that the words themselves stand in the middle */
+export const hang = (row: string): [string, string] => [/^…/.exec(row)?.[0] ?? '', /[,.…!?]$/.exec(row)?.[0] ?? ''];
+/** ems: from row to row, the air round the words, what is let in between the letters: a white letter on the light needs more room than a black one on paper */
+export const LEADING = 1.30, AIR = 1.5, TRACK = 0.012;
 export function set(text: string, aspect: number): { rows: string[]; em: number } {
-  const tall = aspect < 1, em = tall ? 0.098 * aspect : Math.min(0.074, 0.066 * aspect), most = tall ? 17 : 27;
+  const tall = aspect < 1, em = tall ? 0.108 * aspect : Math.min(0.081, 0.072 * aspect), most = tall ? 17 : 27;
   const words = text.split(' '), n = Math.ceil(text.length / most); let best: string[] = [text], cost = Infinity;
   /* the rows as even as can be, better cut at a comma; a little word does not stay alone at the end of a row */
   const cut = (i: number, left: number, rows: string[]): void => {
     if (left === 1) { const all = [...rows, words.slice(i).join(' ')], c = all.reduce((s, r, k) => s + Math.max(0, r.length - most) ** 2 * 9 + (r.length - text.length / n) ** 2 + (k < all.length - 1 ? (/[,.!?]$/.test(r) ? -140 : 0) + (/(^| )(не|и|в|по|я|ни|с)$/i.test(r) ? 40 : 0) : 0), 0); if (c < cost) { cost = c; best = all; } return; }
     for (let j = i + 1; j <= words.length - left + 1; j++) cut(j, left - 1, [...rows, words.slice(i, j).join(' ')]);
   };
-  cut(0, n, []); return { rows: best, em };
+  /* a row that could not be made shorter: all the letters a little smaller, so that nothing comes to the edge */
+  cut(0, n, []); return { rows: best, em: em * Math.min(1, most / Math.max(...best.map((r) => r.length))) };
 }
 
 /** where in the world the line stands: what the sky's shader is told. `size` the picture of the words in ems, across and up. */
-export interface Told { wordRight: V3; wordUp: V3; wordAhead: V3; word: [number, number]; told: [number, number, number, number] }
+export interface Told { wordRight: V3; wordUp: V3; wordAhead: V3; word: [number, number]; /** how far come, how far gone, light 0 … dark 1 */ told: [number, number, number, number] }
 export const NOTHING: Told = { wordRight: [1, 0, 0], wordUp: [0, 0, 1], wordAhead: [0, 1, 0], word: [1, 1], told: [0, 1, 0, 0] };
 export function told(s: { line: Line; come: number; gone: number }, t: number, day: number, aspect: number, size: [number, number], calm = 1, ink = 0): Told {
   /* the place is where his own eyes rest while it stands, not where they are at this moment: it is a thing in the sky */
@@ -50,5 +54,5 @@ export function told(s: { line: Line; come: number; gone: number }, t: number, d
   const go = calm * 0.0016 * (line.evening ? 0 : t - line.from), a = [0, 1, 2].map((k) => rest.ahead[k]! + rest.right[k]! * line.at[0] * rest.wide[0] + rest.up[k]! * line.at[1] * v + [-0.6, 0, -0.8][k]! * go) as V3, l = Math.hypot(...a);
   const ahead: V3 = [a[0] / l, a[1] / l, a[2] / l], d = rest.right[0] * ahead[0] + rest.right[1] * ahead[1] + rest.right[2] * ahead[2], r = [0, 1, 2].map((k) => rest.right[k]! - ahead[k]! * d) as V3, m = Math.hypot(...r), right: V3 = [r[0] / m, r[1] / m, r[2] / m];
   const up: V3 = [right[1] * ahead[2] - right[2] * ahead[1], right[2] * ahead[0] - right[0] * ahead[2], right[0] * ahead[1] - right[1] * ahead[0]];
-  return { wordRight: right, wordUp: up, wordAhead: ahead, word: [size[0] * em / 2, size[1] * em / 2], told: [s.come, s.gone, ink, (line.from * 0.37) % 1] };
+  return { wordRight: right, wordUp: up, wordAhead: ahead, word: [size[0] * em / 2, size[1] * em / 2], told: [s.come, s.gone, ink, 0] };
 }

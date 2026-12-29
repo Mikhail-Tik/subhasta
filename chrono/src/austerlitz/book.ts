@@ -1,21 +1,22 @@
 /* austerlitz/book.ts — BOARD AU-2: the book beside the sky. The line itself is drawn by the sky's shader (lines.ts); here is what the hand meets: a clear button that lies where
    the line stands (so touch, mouse, keyboard and a screen reader all find it), and the page it opens: whose words these are, the whole passage, and who was there in truth. */
 import '@fontsource/cormorant-garamond/600.css';
-import { AIR, BOOK, LEADING, set, type Line, type Told } from './lines';
+import '@fontsource/cormorant-garamond/600-italic.css';
+import { AIR, BOOK, hang, LEADING, set, TRACK, type Line, type Told } from './lines';
 import type { Look } from './look';
 
 const FACE = '"Cormorant Garamond"';
 /** the rows of a line, white on black, with air round them; and their size in ems. The recorder sets them the same way (tools/austerlitz/record.py). */
 export function letters(line: Line, aspect: number, height: number): { picture: HTMLCanvasElement; size: [number, number] } {
-  const { rows, em } = set(line.text, aspect), px = Math.round(Math.min(150, Math.max(56, em * height * 1.6))), c = document.createElement('canvas'), d = c.getContext('2d')!, font = `600 ${px}px ${FACE}, Georgia, serif`;
-  d.font = font; const wide = rows.map((r) => d.measureText(r).width);
+  const { rows, em } = set(line.text, aspect), px = Math.round(Math.min(150, Math.max(56, em * height * 1.6))), c = document.createElement('canvas'), d = c.getContext('2d')!, font = `italic 600 ${px}px ${FACE}, Georgia, serif`;
+  const pen = (): void => { d.font = font; if ('letterSpacing' in d) d.letterSpacing = `${TRACK * px}px`; }; pen(); const long = (s: string): number => s ? d.measureText(s).width : 0, wide = rows.map(long);
   c.width = Math.ceil(Math.max(...wide) + 2 * AIR * px); c.height = Math.ceil((rows.length * LEADING + 2 * AIR) * px);
-  d.fillStyle = '#000'; d.fillRect(0, 0, c.width, c.height); d.fillStyle = '#fff'; d.font = font; d.textBaseline = 'alphabetic';
-  rows.forEach((r, i) => d.fillText(r, (c.width - wide[i]!) / 2, (AIR + LEADING * i + 0.98) * px));
+  d.fillStyle = '#000'; d.fillRect(0, 0, c.width, c.height); d.fillStyle = '#fff'; pen(); d.textBaseline = 'alphabetic';
+  rows.forEach((r, i) => d.fillText(r, (c.width - wide[i]! - long(hang(r)[0]) + long(hang(r)[1])) / 2, (AIR + LEADING * i + 0.98) * px));
   return { picture: c, size: [c.width / px, c.height / px] };
 }
 /** the letters have to be there before the first line comes */
-export const ready = (): Promise<unknown> => Promise.all([document.fonts.load(`600 90px ${FACE}`, 'Как же'), document.fonts.load(`600 90px ${FACE}`, '…?')]).catch(() => undefined);
+export const ready = (): Promise<unknown> => Promise.all([document.fonts.load(`italic 600 90px ${FACE}`, 'Как же'), document.fonts.load(`italic 600 90px ${FACE}`, '…?')]).catch(() => undefined);
 
 /** where on the screen the line stands now: its middle and its size, in parts of the window */
 export function onScreen(l: Look, w: Told): { x: number; y: number; w: number; h: number } | null {
@@ -43,7 +44,7 @@ export function book(host: HTMLElement, does: { hold(on: boolean): void; lines(o
   const open = (): void => {
     if (!line || shown) return; shown = true; does.hold(true);
     const l = line, col = make('div', { maxWidth: '34em', margin: '0 auto', padding: 'max(9vh, 28px) 24px 48px', font: '500 17px/1.55 Manrope, system-ui, sans-serif' });
-    const phrase = make('p', { margin: '0 0 1.1em', font: `600 clamp(26px, 4.2vmin, 40px)/1.25 ${FACE}, Georgia, serif` }, l.text);
+    const phrase = make('p', { margin: '0 0 1.1em', font: `italic 600 clamp(26px, 4.2vmin, 40px)/1.25 ${FACE}, Georgia, serif` }, l.text);
     const from = make('p', { margin: '0 0 .3em' }, `${BOOK.author}, ${BOOK.work}, ${BOOK.kind}`), where = make('p', { margin: '0', opacity: '.78' }, `${l.place[0]!.toUpperCase()}${l.place.slice(1)}. ${BOOK.edition}, с. ${l.page}`);
     const more = make('button', { ...PRESS, display: 'block', marginTop: '1.1em' }, 'Прочесть дальше'); more.type = 'button';
     const rest = make('div', { display: 'none' });

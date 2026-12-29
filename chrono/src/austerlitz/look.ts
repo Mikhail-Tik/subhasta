@@ -25,18 +25,22 @@ export function sunAt(hour: number): { height: number; bearing: number; way: V3 
 }
 export const MORNING = 9.1, EVENING = 15.72;
 
-/** The breaths, one after another, each a breath of the recording (cuts.ts) and the rest after it, seconds. The first four go by unheard, quick, after the run; then
- *  he hears himself. Afterwards they come in no order, never one of the last two again. The chest that moves the picture and the breath in the ear are one and the same. */
-const FIRST: readonly (readonly [cut: number, rest: number])[] = [[0, 0.12], [2, 0.05], [1, 0.10], [3, 0.95], [6, 0.85], [2, 0.75], [4, 1.35], [5, 1.10], [8, 1.55], [4, 1.40], [9, 1.70]];
-/** the first breath he hears */
-export const HEARD = 4;
+/** How much of the run and the blow is still in him: 1 as he falls, a half after seven seconds, hardly anything when he looks into the high sky and never more again. The breath in the
+ *  ear, the chest under it, the grass and the staff at the edge of sight and the wandering of the eyes all go by this one curve. */
+export const storm = (t: number): number => Math.exp(-((Math.max(0, t) / 8.8) ** 1.5));
+/** The breaths, one after another, each a whole breath of a recording (cuts.ts) and the rest after it, seconds: torn and quick after the run, then heavy, then each longer than the one before
+ *  it, and rarer. Afterwards the quiet ones come in no order, never one of the last two again. The chest that moves the picture and the breath in the ear are one and the same. */
+const FIRST: readonly (readonly [cut: number, rest: number])[] = [[0, 0.04], [1, 0.06], [2, 0.14], [3, 0.10], [4, 0.24], [5, 0.42], [6, 0.80], [7, 1.35], [8, 2.05], [9, 2.70], [10, 3.20]];
+const QUIET = [8, 10, 11, 12, 13] as const, WAKES = 0.75;
+/** how loud a breath is, by the same curve */
+export const loudness = (t: number): number => 10 ** ((5.5 - 22.5 * (1 - storm(t))) / 20);
 const row: { at: number; cut: number; long: number; rest: number }[] = [];
 /** the breath number `n`: when it begins, which of the recording's it is, how long it sounds and how long the chest then lies still */
 export function breathOf(n: number): (typeof row)[number] {
   while (row.length <= n) {
-    const i = row.length, last = row[i - 1], at = last ? last.at + last.long + last.rest : 0, h = (k: number): number => { const s = Math.sin(i * 41.31 + k * 17.7) * 24634.6345; return s - Math.floor(s); };
-    let [cut, rest] = FIRST[i] ?? [3 + Math.floor(h(1) * 7), 1.2 + 1.3 * h(2)];
-    if (i >= FIRST.length) while (cut === 6 || cut === last!.cut || cut === row[i - 2]!.cut) cut = cut === 9 ? 3 : cut + 1;
+    const i = row.length, last = row[i - 1], at = last ? last.at + last.long + last.rest : WAKES, h = (k: number): number => { const s = Math.sin(i * 41.31 + k * 17.7) * 24634.6345; return s - Math.floor(s); };
+    let [cut, rest] = FIRST[i] ?? [Math.floor(h(1) * 5), 3.0 + 1.5 * h(2)];
+    if (i >= FIRST.length) { while (QUIET[cut] === last!.cut || QUIET[cut] === row[i - 2]!.cut) cut = (cut + 1) % 5; cut = QUIET[cut]!; }
     row.push({ at, cut, long: BREATH_CUTS[cut]!.long, rest });
   }
   return row[n]!;
@@ -44,8 +48,8 @@ export function breathOf(n: number): (typeof row)[number] {
 /** How full the chest is at a second, 0..1; `out` −1 while he draws the breath in, then 0..1 as it leaves him; and which breath it is. */
 export function breath(t: number): { full: number; out: number; n: number } {
   let n = 0; while (t >= breathOf(n + 1).at) n++;
-  const b = breathOf(n), c = BREATH_CUTS[b.cut]!, s = Math.max(0, t - b.at), deep = 0.7 + 0.18 * (c.long - 1.5);
-  const full = deep * (s < c.out ? 0.5 - 0.5 * Math.cos(Math.PI * clamp(s / c.turn)) : 0.5 + 0.5 * Math.cos(Math.PI * clamp((s - c.out) / (c.long - c.out))));
+  const b = breathOf(n), c = BREATH_CUTS[b.cut]!, s = Math.max(0, t - b.at), deep = 0.62 + 0.16 * (c.long - 1);
+  const full = t < b.at ? 0 : deep * (s < c.out ? 0.5 - 0.5 * Math.cos(Math.PI * clamp(s / c.turn)) : 0.5 + 0.5 * Math.cos(Math.PI * clamp((s - c.out) / (c.long - c.out))));
   return { full, out: s < c.out ? -1 : clamp((s - c.out) / 2.6), n };
 }
 
@@ -89,9 +93,9 @@ const HALF = 29 * D;
 
 /** `t` seconds since the blow; `day` 0 morning … 1 evening; `shut` 0 eyes open … 1 shut; `aspect` the window's width by its height; `calm` 0 for one whom moving pictures make ill. */
 export function look(t: number, day: number, shut: number, aspect: number, gaze: Gaze = { x: 0, y: 0 }, calm = 1): Look {
-  const b = breath(t), hour = mix(MORNING, EVENING, day), s = sunAt(hour), tired = smooth(0, 16, t);
+  const b = breath(t), hour = mix(MORNING, EVENING, day), s = sunAt(hour), wild = storm(t);
   /* the head lies on the ground and is moved by the chest; the eyes wander less and less */
-  const heave = calm * mix(0.0075, 0.0034, tired) * (b.full - 0.5), drift = calm * mix(0.016, 0.0075, tired);
+  const heave = calm * mix(0.0026, 0.0115, wild) * (b.full - 0.5), drift = calm * mix(0.0070, 0.017, wild);
   /* the head has just struck the ground: it rocks once and lies still */
   const rock = calm * Math.exp(-t * 1.7), own = glance(t, day), nod = 0.050 * rock * Math.cos(t * 3.4);
   const nx = 0.5 * drift * roam(t, 1.3) + 0.25 * heave + calm * own.x + 0.022 * rock * Math.sin(t * 2.9), ny = 0.4 * drift * roam(t * 0.9, 4.2) + heave - calm * own.y + nod;
@@ -112,7 +116,7 @@ export function look(t: number, day: number, shut: number, aspect: number, gaze:
   const zenith = mix3([0.160, 0.200, 0.258], [0.060, 0.090, 0.170], eve), rim = mix3([0.400, 0.428, 0.462], [0.36, 0.315, 0.31], eve), dusk = mix3([0.140, 0.153, 0.178], [0.19, 0.145, 0.14], eve);
   /* the novel: «с еще выше поднявшимися плывущими облаками» — by the evening they have gone up and closed */
   const deck: Look['deck'] = [mix(1500, 1620, eve), mix(1960, 2260, eve), mix(0.47, 0.37, eve), mix(0.0165, 0.0125, eve)];
-  const gone = Math.max(0, b.out), cold = mix(0.34, 0.20, tired);
+  const gone = Math.max(0, b.out), cold = mix(0.13, 0.36, wild);
   return {
     right, up, ahead, wide, nod: [-across, ny - gaze.y - 0.5 * heave, roll],
     /* six and a half hours of drift go by behind the lids */
@@ -120,7 +124,7 @@ export function look(t: number, day: number, shut: number, aspect: number, gaze:
     mist: [b.out < 0 ? 0 : cold * smooth(0, 0.22, b.out) * (1 - smooth(0.45, 1, b.out)), gone * 2.3, 0.10 + 0.05 * roam(b.n * 9.1, 2), (b.n * 0.377) % 1],
     lids: [shut, mix(0.9, 0.55, eve) + 0.25 * noon, smooth(3, 6, t)],
     /* …and behind the lids the silk is gone: «знамя уже, как трофей, было взято французами» (гл. XIX); the staff lies beside him, thrown down */
-    stir: [0.35 + 0.25 * roam(t * 0.7, 3), stem(t), 0.0045 * (b.full - 0.5), smooth(0.35, 0.6, day)],
+    stir: [0.35 + 0.25 * roam(t * 0.7, 3), stem(t), mix(0.0030, 0.0085, wild) * (b.full - 0.5), smooth(0.35, 0.6, day)],
     pupil: mix(0.0052, 0.0060, eve) + 0.010 * (1 - smooth(0.2, 2.4, t)), focus: 2.7 * own.close * calm,
   };
 }

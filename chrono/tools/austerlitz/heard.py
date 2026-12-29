@@ -12,7 +12,7 @@ CC0 = 'https://creativecommons.org/publicdomain/zero/1.0/'; USC = 'звуков�
 SOURCES = {   # name here: (archive.org item, file on it, what it is, whether it is the very thing)
     'br52': ('Red_Library_Voices_Men_1', 'R15-52-Man Breathing In and Out.flac', 'мужчина дышит', True),
     'br30': ('Red_Library_Voices_Men_1', 'R15-30-Man Breathing Heavily.flac', 'мужчина тяжело дышит', True),
-    'br42': ('Red_Library_Voices_Men_1', 'R15-42-Man Sighing.flac', 'мужчина вздыхает', True),
+    'br33': ('Red_Library_Voices_Men_1', 'R15-33-Man Out of Breath.flac', 'мужчина запыхался', True),
     'muskbat': ('SSE_Library_GUNS', 'ANTIQUE/GUNAntq_Muskets firing in battle_CS_USC.flac', 'мушкеты в бою', True),
     'muskmany': ('SSE_Library_GUNS', 'ANTIQUE/GUNAntq_Many muskets firing_CS_USC.flac', 'много мушкетов', True),
     'distcan': ('SSE_Library_GUNS', 'CANNON/GUNCano_Distant cannon fire_CS_USC.flac', 'пушки вдали; каких лет орудие, не сказано', False),
@@ -49,14 +49,18 @@ def edge(x, a, b):
     return x
 def bend(x, top): return top * np.tanh(x / top)
 
-# One breath is one breath of the recording, in and out as the man drew it: (from, in ends, out begins, out ends, voice?) seconds of the recording, and a pause to take the hiss from.
+# One breath is one breath of the recording, in and out as the man drew it: (from, in ends, out begins, out ends) seconds of the recording, and a pause to take the hiss from.
+# They go as he comes to himself: out of breath, short and torn; then heavy; then each longer than the last; the last five are the quiet ones, to be taken in turn afterwards.
 BREATHS = [
-    ('br30', 13.74, 14.72, 14.90, 15.86), ('br30', 19.14, 20.10, 20.14, 21.16), ('br30', 21.30, 22.44, 22.46, 23.58), ('br30', 23.54, 24.62, 24.98, 26.10),
-    ('br52', 1.60, 2.70, 2.74, 3.86), ('br52', 5.00, 6.02, 6.06, 7.26), ('br52', 8.26, 9.46, 9.52, 10.92), ('br42', 7.68, 8.46, 8.54, 9.50), ('br42', 26.16, 27.06, 27.20, 28.30), ('br42', 28.28, 29.24, 29.58, 30.52),
+    ('br33', 1.74, 2.12, 2.18, 2.86), ('br33', 2.88, 3.44, 3.50, 4.02), ('br33', .54, 1.12, 1.18, 1.76), ('br33', 5.33, 5.94, 6.00, 6.76), ('br33', 6.80, 7.36, 7.48, 8.36),
+    ('br30', 13.74, 14.72, 14.90, 15.86), ('br30', 21.30, 22.44, 22.46, 23.58), ('br30', 43.92, 44.86, 44.96, 46.56), ('br30', .46, 1.50, 1.58, 3.20), ('br30', 41.00, 41.90, 42.34, 43.94), ('br30', 10.56, 11.70, 12.02, 13.74),
+    ('br52', 5.00, 6.02, 6.06, 7.26), ('br30', 19.14, 20.10, 20.14, 21.20), ('br52', 1.60, 2.70, 2.74, 3.90),
 ]
-HISS = {'br30': (8.9, 10.4), 'br52': (4.0, 4.9), 'br42': (2.4, 3.6)}
-def breath(k, a, b, c, d):
-    x = band(quieten(cut(k, a, d), cut(k, *HISS[k]), 20), 110, 9000); i, o = int((b - a) * SR), int((c - a) * SR)
+HISS = {'br30': (8.9, 10.4), 'br52': (4.0, 4.9), 'br33': (4.25, 4.75)}
+TORN = 5   # how many of them are the torn ones
+def breath(n, k, a, b, c, d):
+    # as it grows quiet the sharp upper sounds go first, as they do in a throat that opens
+    x = band(quieten(cut(k, a, d), cut(k, *HISS[k]), 20), 110, 9000 if n < 6 else max(4200, 9000 - 1100 * (n - 5))); i, o = int((b - a) * SR), int((c - a) * SR)
     # a phone's loudspeaker loses the breath in: it is brought up to a little under the breath out, each breath keeping its own strength
     li, lo = rms(x[:i]), rms(x[o:]); want = .195 * (lo / .05) ** .22; g = np.interp(np.arange(len(x)), [0, i, max(i + 1, o), len(x)], [want * .62 / li, want * .62 / li, want / lo, want / lo])
     return edge(bend(x * g, .5), .05, .22), b - a, c - a
@@ -101,7 +105,7 @@ def main():
     # a click first: a decoder puts a few hundredths of a second before the file, and the page finds by it how many
     click = np.zeros((2, int(.1 * SR))); click[:, :24] = .8; put(click)
     f = fight(); marks['fight'] = (put(f), round(f.shape[1] / SR, 4)); s = stem(); marks['stem'] = (put(s), round(s.shape[1] / SR, 4)); rows = []
-    for b in BREATHS: x, i, o = breath(*b); rows.append((put(np.stack([x, x * .96])), round(len(x) / SR, 4), round(i, 3), round(o, 3)))
+    for n, b in enumerate(BREATHS): x, i, o = breath(n, *b); rows.append((put(np.stack([x, x * .96])), round(len(x) / SR, 4), round(i, 3), round(o, 3)))
     y = np.concatenate(parts, 1); raw = y.T.astype('<f4').tobytes()
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'libmp3lame', '-b:a', '128k', '-map_metadata', '-1', str(OUT / 'lying.mp3')], input=raw, check=True)
     ts = ['/* austerlitz/cuts.ts — written by tools/austerlitz/heard.py: where each piece of docs/audio/foley/austerlitz/lying.mp3 begins and how long it is, in seconds. */',
@@ -109,7 +113,7 @@ def main():
           f"export const FIGHT_CUT = {{ at: {marks['fight'][0]}, long: {marks['fight'][1]} }}, STEM_CUT = {{ at: {marks['stem'][0]}, long: {marks['stem'][1]} }};",
           '/** each a whole breath of the recording: `turn` where the breath in ends, `out` where the breath out begins */', 'export const BREATH_CUTS = ['] + [f'  {{ at: {a}, long: {l}, turn: {i}, out: {o} }},' for a, l, i, o in rows] + ['] as const;', '']
     (ROOT / 'chrono/src/austerlitz/cuts.ts').write_text('\n'.join(ts))
-    use = {'br52': 'дыхание', 'br30': 'дыхание', 'br42': 'дыхание', 'muskbat': 'бой', 'muskmany': 'бой', 'distcan': 'бой', 'men': 'бой', 'fall': 'удар о землю', 'straw': 'стебель'}
+    use = {'br52': 'дыхание', 'br30': 'дыхание', 'br33': 'дыхание', 'muskbat': 'бой', 'muskmany': 'бой', 'distcan': 'бой', 'men': 'бой', 'fall': 'удар о землю', 'straw': 'стебель'}
     (ROOT / 'data/research/rights/austerlitz_sounds.json').write_text(json.dumps({'checked': '2026-12-29', 'sounds': [{'file': k + '.flac', 'item': 'https://archive.org/details/' + i, 'name': n, 'by': USC, 'rights': CC0, 'what': w, 'thing': t, 'used': [use[k]]} for k, (i, n, w, t) in SOURCES.items()]}, ensure_ascii=False, indent=1) + '\n')
     lic = ['Звуки сцены «Небо Аустерлица» ChronoGlobe (docs/audio/foley/austerlitz/lying.mp3)', '', 'Все звуки записаны микрофоном и отданы без условий (CC0 1.0); права прочитаны на странице каждой записи 29 декабря 2026.', 'Нарезка, шумоочистка и громкость: chrono/tools/austerlitz/heard.py. «Замена» значит, что записан похожий предмет, а не тот самый.', '']
     for k, (i, n, w, t) in SOURCES.items(): lic += [w, f'  {USC}', f'  https://archive.org/details/{i}  «{n}»', f'  CC0 1.0  {CC0}', f'  звучит как: {use[k]}' + ('' if t else ' (замена)'), '']

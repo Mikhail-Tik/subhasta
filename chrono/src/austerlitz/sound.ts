@@ -1,23 +1,23 @@
 /* austerlitz/sound.ts — BOARD AU-1: what he hears, and when. Every sound is a recording (docs/audio/foley/austerlitz/lying.mp3, cut by tools/austerlitz/heard.py; rights in
    data/research/rights/austerlitz_sounds.json): muskets, a gun, men, a fall; a man's breath; dry straw. No word and no voice that speaks.
-   The fight does not break off: within three seconds and a half it goes away as water comes into the ears, the high sounds first. Then there is nothing. Then he hears
-   himself breathe; at twenty seconds one dry stem frees itself from under his shoulder. The rest is silence, and the places where a living voice will one day speak.
+   The fight does not break off: within three seconds and a half it goes away as water comes into the ears, the high sounds first. Under it he hears himself: torn
+   breaths, then heavy ones, then each longer, quieter and rarer than the last, till there is hardly any (look.ts, storm); at twenty seconds one dry stem frees itself from under his shoulder. The rest is silence, and the places where a living voice will one day speak.
 
    Only a list of pieces and seconds: the page lays them on the browser's clock, the recorder on a tape, and both are the same list. */
 import { BREATH_CUTS, FIGHT_CUT, STEM_CUT } from './cuts';
-import { breathOf, HEARD, SPRINGS } from './look';
+import { breathOf, loudness, SPRINGS } from './look';
 
 export const RATE = 48000;
 /** the fight is gone by; where the two lines of the novel are to stand, for a living voice (no synthesis) */
 export const FIGHT = 3.5, VOICE = [{ from: 15, to: 19.5 }, { from: 24.5, to: 30 }] as const;
 /** a piece of the file: from where in it and how long; at which second of the scene; how loud */
 export interface Piece { cut: number; long: number; at: number; loud: number }
-/** the breath begins at */
-export const HEARS = breathOf(HEARD).at;
+/** the first breath begins at */
+export const HEARS = breathOf(0).at;
 /** all that begins in [from, to) */
 export function pieces(from: number, to: number): Piece[] {
-  const out: Piece[] = [{ cut: FIGHT_CUT.at, long: FIGHT_CUT.long, at: 0, loud: 1 }, { cut: STEM_CUT.at, long: STEM_CUT.long, at: SPRINGS, loud: 1 }];
-  for (let n = HEARD; breathOf(n).at < to; n++) { const b = breathOf(n), c = BREATH_CUTS[b.cut]!; out.push({ cut: c.at, long: c.long, at: b.at, loud: 1 }); }
+  const out: Piece[] = [{ cut: FIGHT_CUT.at, long: FIGHT_CUT.long, at: 0, loud: 0.6 }, { cut: STEM_CUT.at, long: STEM_CUT.long, at: SPRINGS, loud: 0.55 }];
+  for (let n = 0; breathOf(n).at < to; n++) { const b = breathOf(n), c = BREATH_CUTS[b.cut]!; out.push({ cut: c.at, long: c.long, at: b.at, loud: loudness(b.at) }); }
   return out.filter((p) => p.at >= from && p.at < to).sort((a, b) => a.at - b.at);
 }
 /** A decoder may put a few hundredths of a second before the file: the click at its head says how many. Seconds. */

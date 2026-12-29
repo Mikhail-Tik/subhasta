@@ -1,6 +1,6 @@
 /* BOARD AU-1: the sky over the man who fell at Austerlitz: the numbers it stands on, his body, the quiet. */
 import { describe, expect, it } from 'vitest';
-import { breath, breathOf, eyes, EVENING, glance, HEARD, lidsOf, look, MORNING, stem, sunAt, SPRINGS } from '../src/austerlitz/look';
+import { breath, breathOf, eyes, EVENING, glance, lidsOf, look, loudness, MORNING, stem, sunAt, SPRINGS } from '../src/austerlitz/look';
 import { FLOATS, near } from '../src/austerlitz/near';
 import { BREATH_CUTS, FIGHT_CUT, STEM_CUT } from '../src/austerlitz/cuts';
 import { FIGHT, HEARS, lead, pieces, RATE, tape, VOICE } from '../src/austerlitz/sound';
@@ -42,7 +42,7 @@ describe('his body', () => {
   it('breathes the breaths of the recording: the chest rises while the breath goes in and falls as it is heard to leave him', () => {
     for (let n = 0; n < 24; n++) {
       const b = breathOf(n), c = BREATH_CUTS[b.cut]!;
-      expect(breath(b.at + 0.001).full).toBeLessThan(0.01); expect(breath(b.at + c.turn).full).toBeGreaterThan(0.7); expect(breath(b.at + c.long).full).toBeLessThan(0.01);
+      expect(breath(b.at + 0.001).full).toBeLessThan(0.01); expect(breath(b.at + c.turn).full).toBeGreaterThan(0.6); expect(breath(b.at + c.long).full).toBeLessThan(0.01);
       expect(breath(b.at + c.turn / 2).out).toBe(-1); expect(breath(b.at + (c.out + c.long) / 2).out).toBeGreaterThan(0);
       if (n) expect(b.cut).not.toBe(breathOf(n - 1).cut);
     }
@@ -62,17 +62,23 @@ describe('his body', () => {
 
 describe('what he hears', () => {
   const all = pieces(0, 30);
-  it('the fight at the blow, then nothing, then his breath, and the stem at the second it springs', () => {
-    expect(all[0]).toMatchObject({ at: 0, cut: FIGHT_CUT.at }); expect(all[1]!.at).toBe(HEARS); expect(HEARS - FIGHT).toBeGreaterThan(5);
+  it('the fight at the blow, his breath under it, and the stem at the second it springs', () => {
+    expect(all[0]).toMatchObject({ at: 0, cut: FIGHT_CUT.at }); expect(all[1]!.at).toBe(HEARS); expect(HEARS).toBeLessThan(FIGHT);
     expect(all.filter((p) => p.cut === STEM_CUT.at).map((p) => p.at)).toEqual([SPRINGS]);
   });
-  it('a breath is heard at the second the chest begins it', () => { const b = all.filter((p) => BREATH_CUTS.some((c) => c.at === p.cut)); b.forEach((p, i) => expect(p.at).toBe(breathOf(HEARD + i).at)); expect(b.length).toBeGreaterThan(4); });
+  it('a breath is heard at the second the chest begins it', () => { const b = all.filter((p) => BREATH_CUTS.some((c) => c.at === p.cut)); b.forEach((p, i) => expect(p.at).toBe(breathOf(i).at)); expect(b.length).toBeGreaterThan(4); });
+  it('from the torn breath after the fall to one that is hardly there: each longer than the last, rarer, and quieter', () => {
+    const b = Array.from({ length: 11 }, (_, i) => breathOf(i)), every = b.map((x) => x.long + x.rest), loud = b.map((x) => loudness(x.at));
+    for (let i = 1; i < 11; i++) { expect(every[i]!).toBeGreaterThan(every[i - 1]!); expect(b[i]!.long).toBeGreaterThan(b[i - 1]!.long); expect(loud[i]!).toBeLessThan(loud[i - 1]!); }
+    expect(loudness(15) / loud[0]!).toBeLessThan(0.11); expect(every[10]! / every[0]!).toBeGreaterThan(5);
+    for (let i = 11; i < 40; i++) expect(breathOf(i).long + breathOf(i).rest).toBeGreaterThan(4.9);
+  });
   it('nothing is laid down twice when the page asks for it by parts', () => { const parts = [0, 12, 24, 36].flatMap((a) => pieces(a, a + 12)); expect(parts).toEqual(pieces(0, 48)); });
   it('puts a piece where it belongs on the tape, whatever the decoder has put before the file', () => {
     for (const gap of [0, 1105]) {
-      const file = new Float32Array(RATE * 32); file[gap] = 0.8; for (const c of [FIGHT_CUT, STEM_CUT, ...BREATH_CUTS]) file[gap + Math.round(c.at * RATE)] = 0.5;
+      const file = new Float32Array(RATE * 40); file[gap] = 0.8; for (const c of [FIGHT_CUT, STEM_CUT, ...BREATH_CUTS]) file[gap + Math.round(c.at * RATE)] = 0.5;
       expect(lead(file, RATE)).toBeCloseTo(gap / RATE, 6);
-      const [l] = tape([file, file], 0, 30); for (const p of all) expect(Math.max(...l.slice(Math.max(0, Math.round(p.at * RATE) - 2), Math.round(p.at * RATE) + 3))).toBeGreaterThan(0.4);
+      const [l] = tape([file, file], 0, 30); for (const p of all) expect(Math.max(...l.slice(Math.max(0, Math.round(p.at * RATE) - 2), Math.round(p.at * RATE) + 3))).toBeGreaterThan(0.4 * Math.min(1, p.loud));
     }
   });
   it('leaves room for the two lines of the novel', () => { for (const v of VOICE) expect(v.to - v.from).toBeGreaterThan(4); });
