@@ -45,7 +45,7 @@ function paper(s: Sheet, desk: string, back: (() => void) | null, slow = 0): HTM
 
 export interface Leaf { sheet: Sheet; trial: Trial; stop: Stop }
 /** The desk with one sheet on it and the notebook beside. Closing gives the page back as it was. */
-export function desk(leaves: Leaf[], first: string, on: { enter(l: Leaf): void; close(): void; fresh?: boolean }): { element: HTMLElement; close(): void } {
+export function desk(leaves: Leaf[], first: string, on: { enter(l: Leaf): void; close(): void; fresh?: boolean; /** the line is written already and its leaf has just been laid in the book */ laid?: boolean; /** straight back to the page of the subject */ home?: { text: string; go(): void } }): { element: HTMLElement; close(): void } {
   const root = el('section', 'sj-desk'); root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'Тетрадь'); root.tabIndex = -1;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, was = document.activeElement as HTMLElement | null;
   let at = Math.max(0, leaves.findIndex((l) => l.sheet.id === first)), fresh = !!on.fresh && !calm;
@@ -53,7 +53,7 @@ export function desk(leaves: Leaf[], first: string, on: { enter(l: Leaf): void; 
   const close = (): void => { root.remove(); was?.focus?.({ preventScroll: true }); on.close(); };
   const show = (to: number, way = 0): void => {
     at = (to + leaves.length) % leaves.length;
-    const l = leaves[at]!, p = paper(l.sheet, l.stop.desk ?? l.stop.name, () => { root.remove(); on.enter(l); }, fresh ? WRITE : 0);
+    const l = leaves[at]!, p = paper(l.sheet, l.stop.desk ?? l.stop.name, on.home && l.sheet.id === first ? null : () => { root.remove(); on.enter(l); }, fresh ? WRITE : 0);
     fresh = false;
     place.replaceChildren(p);
     if (!calm) p.animate(way ? [{ transform: `translateX(${way * 9}rem) rotate(${way * 3}deg)`, opacity: 0 }, { transform: 'rotate(-1.2deg)', opacity: 1 }]
@@ -65,13 +65,15 @@ export function desk(leaves: Leaf[], first: string, on: { enter(l: Leaf): void; 
     b.append(line, el('span', '', l.sheet.title)); b.setAttribute('aria-label', l.sheet.title);
     /* the sheet that is being written now lies in the book empty, and is filled only when the line is done: it gives nothing away */
     if (fresh && i === at) { b.classList.add('sj-empty'); line.setAttribute('aria-hidden', 'true'); setTimeout(() => { b.classList.remove('sj-empty'); line.removeAttribute('aria-hidden'); }, (WRITE + .5) * 1000); }
+    if (on.laid && i === at && !calm) b.animate([{ transform: 'translate(-38vw,-6vh) scale(2)', opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'none', opacity: 1 }], { duration: 1100, delay: 700, fill: 'backwards', easing: 'cubic-bezier(.3,.05,.2,1)' });
     li.append(b); list.append(li);
   });
   const acts = el('div', 'sj-acts');
   if (leaves.length > 1) acts.append(press('Листать', 'sj-plain', () => show(at + 1, 1)));
   acts.append(press('Напечатать', 'sj-plain', () => print(leaves)));
   book.append(el('h2', '', 'Тетрадь'), list, acts);
-  root.append(place, book, press('Закрыть', 'sj-plain sj-close', close));
+  root.append(place, book, press(on.home ? 'К столу' : 'Закрыть', 'sj-plain sj-close', close));
+  if (on.home) { const go = on.home.go; root.append(press(on.home.text, 'sj-plain sj-home', () => { root.remove(); go(); })); }
   root.addEventListener('keydown', (e) => {
     e.stopPropagation();
     if (e.key === 'Escape') close();

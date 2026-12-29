@@ -1,8 +1,8 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 386,
-  "open": 386,
+  "pictures": 389,
+  "open": 389,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
@@ -543,7 +543,7 @@
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
-   "kb": 227,
+   "kb": 249,
    "status": "open"
   },
   {
@@ -559,7 +559,7 @@
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
-   "kb": 223,
+   "kb": 298,
    "status": "open"
   },
   {
@@ -639,7 +639,7 @@
    "use": "chronoglobe",
    "w": 1024,
    "h": 512,
-   "kb": 16,
+   "kb": 18,
    "status": "open"
   },
   {
@@ -926,6 +926,22 @@
    "status": "open"
   },
   {
+   "key": "subject-blue",
+   "file": "chrono/src/subjects/pictures/subject-blue.webp",
+   "used": [
+    "chrono/src/subjects (ChronoGlobe, школьные предметы)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: a frame of its own scene (chrono/src/lomonosov). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Свободный стол: голубой осадок",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 960,
+   "h": 540,
+   "kb": 39,
+   "status": "open"
+  },
+  {
    "key": "subject-copper",
    "file": "chrono/src/subjects/pictures/subject-copper.webp",
    "used": [
@@ -939,6 +955,22 @@
    "w": 900,
    "h": 507,
    "kb": 28,
+   "status": "open"
+  },
+  {
+   "key": "subject-crimson",
+   "file": "chrono/src/subjects/pictures/subject-crimson.webp",
+   "used": [
+    "chrono/src/subjects (ChronoGlobe, школьные предметы)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: a frame of its own scene (chrono/src/lomonosov). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Свободный стол: фенолфталеин в щёлочи",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 960,
+   "h": 540,
+   "kb": 38,
    "status": "open"
   },
   {
@@ -971,6 +1003,22 @@
    "w": 900,
    "h": 507,
    "kb": 31,
+   "status": "open"
+  },
+  {
+   "key": "subject-nail",
+   "file": "chrono/src/subjects/pictures/subject-nail.webp",
+   "used": [
+    "chrono/src/subjects (ChronoGlobe, школьные предметы)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: a frame of its own scene (chrono/src/lomonosov). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Свободный стол: гвоздь в растворе купороса",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 960,
+   "h": 540,
+   "kb": 37,
    "status": "open"
   },
   {

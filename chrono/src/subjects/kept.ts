@@ -30,6 +30,7 @@ export function watch(done: (trial: string) => void): () => void {
   const said = new Set<string>(), off = new AbortController();
   const tell = (id: string): void => { if (!said.has(id)) { said.add(id); done(id); } };
   const timer = setInterval(() => { for (const id of doneNow((window as { __lab?: Journal }).__lab)) tell(id); }, 700);
-  addEventListener('chrono:trial', (e) => { const id = (e as CustomEvent<unknown>).detail; if (typeof id === 'string') tell(id); }, { signal: off.signal });
+  /* said by the place itself: each time it is done, for the viewer may do it twice */
+  addEventListener('chrono:trial', (e) => { const id = (e as CustomEvent<unknown>).detail; if (typeof id === 'string') { said.add(id); done(id); } }, { signal: off.signal });
   return () => { clearInterval(timer); off.abort(); };
 }

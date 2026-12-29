@@ -7,14 +7,17 @@ import { hand, seedOf } from './hand';
 import { keep, kept, watch } from './kept';
 import { byGrade, openSubjects, sky, type Stop, type Subject, type Trial } from './list';
 import { desk, el, press, sheetOf, type Leaf } from './sheet';
+import blue from './pictures/subject-blue.webp?url&no-inline';
 import copper from './pictures/subject-copper.webp?url&no-inline';
+import crimson from './pictures/subject-crimson.webp?url&no-inline';
 import glass from './pictures/subject-glass.webp?url&no-inline';
+import nail from './pictures/subject-nail.webp?url&no-inline';
 import above from './pictures/subject-sky.webp?url&no-inline';
 import vessel from './pictures/subject-vessel.webp?url&no-inline';
 import wide from './pictures/way-wide.mp4?url&no-inline';
 import tall from './pictures/way-tall.mp4?url&no-inline';
 
-const PICTURES: Record<string, string> = { 'subject-copper': copper, 'subject-glass': glass, 'subject-sky': above, 'subject-vessel': vessel };
+const PICTURES: Record<string, string> = { 'subject-blue': blue, 'subject-nail': nail, 'subject-crimson': crimson, 'subject-copper': copper, 'subject-glass': glass, 'subject-sky': above, 'subject-vessel': vessel };
 type Order = 'time' | 'grade' | 'exam';
 interface Place { leave(): void }
 
@@ -65,7 +68,7 @@ export function subjects(ops: SubjectOps): Subjects {
   const row = (t: Trial, stop: Stop): HTMLElement => {
     const s = sheetOf(t.sheet), exam = order === 'exam' && s, words = el('span', 'sj-name'), note = slip(t, 'in the row');
     const b = press('', 'sj-row', exam ? () => study({ trial: t, stop, sheet: s }) : go(t, stop));
-    words.append(el('b', '', t.title), el('small', '', exam ? s.exam.join(' · ') : `${stop.mark === stop.name ? stop.name : stop.name.replace(/^\S+ (?=\S+$)/, '')}, ${t.way === 'lab-table' ? 1756 : stop.year}`));
+    words.append(el('b', '', t.title), el('small', '', exam ? s.exam.join(' · ') : t.way === 'lab-free' ? 'ваш стол у Ломоносова' : `${stop.mark === stop.name ? stop.name : stop.name.replace(/^\S+ (?=\S+$)/, '')}, ${t.way === 'lab-table' ? 1756 : stop.year}`));
     if (note) words.append(note);
     b.append(picture(t), words); b.dataset.trial = t.id;
     return b;
@@ -76,9 +79,15 @@ export function subjects(ops: SubjectOps): Subjects {
     head.append(el('time', '', stop.years), name);
     if (!stop.trials.length) { box.classList.add('sj-soon'); box.append(head); return box; }
     if (stop.call) head.append(press(stop.call, 'sj-go', go(stop.trials[0]!, stop)));
-    const tiles = el('div', `sj-tiles${stop.trials.length % 2 ? ' sj-lead' : ''}${stop.trials.length === 1 ? ' sj-one' : ''}`);
-    tiles.append(...stop.trials.map((t) => tile(t, stop)));
-    box.append(head, tiles);
+    box.append(head);
+    /* what he did himself, and what the viewer does at a table of his own there, are not told as one */
+    const own = stop.trials.filter((t) => t.way === 'lab-free'), his = stop.trials.filter((t) => t.way !== 'lab-free');
+    for (const [trials, name] of [[his, own.length ? 'Его опыты' : ''], [own, 'Ваш стол: опыты по школьной программе']] as [Trial[], string][]) if (trials.length) {
+      const tiles = el('div', `sj-tiles${trials.length % 2 ? ' sj-lead' : ''}${trials.length === 1 ? ' sj-one' : ''}`);
+      tiles.append(...trials.map((t) => tile(t, stop)));
+      if (name) box.append(el('h4', 'sj-kick', name));
+      box.append(tiles);
+    }
     return box;
   };
 
@@ -182,11 +191,35 @@ export function subjects(ops: SubjectOps): Subjects {
   /** a trial is done: its blank slip comes to the edge of the table, and the hand may take it */
   const earned = (id: string): void => {
     const here = inside, t = here?.stop.trials.find((x) => x.id === id), s = sheetOf(t?.sheet);
-    if (!here || !t || !s || !keep(s.id)) return;
+    if (!here || !t || !s) return;
+    const fresh = keep(s.id);
+    if (t.way === 'lab-free') { laid(t, s.id); return; }
+    if (!fresh) return;
     const b = press('', 'sj-earned', () => { b.remove(); const all = leaves(); desk(all, s.id, { fresh: true, enter: (l) => { if (l.trial.way !== here.trial.way) void enter(l.trial, l.stop); }, close: () => {} }); });
     const p = el('span', 'sj-paper sj-slip sj-blank'); b.append(p, el('span', '', 'Записать формулой'));
     here.bar.append(b);
     if (!calm) b.animate([{ transform: 'translateX(calc(100% + 3rem)) rotate(5deg)' }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  };
+
+  /** At the viewer's own table the line is written already, with a quill on the leaf: that leaf goes from the table into the notebook,
+   *  and one touch opens it there, with the task under the line. Each time the trial is done, not the first time only. */
+  const laid = (t: Trial, id: string): void => {
+    const here = inside;
+    setTimeout(() => {
+      if (!here || inside !== here) return;
+      here.bar.querySelector('.sj-earned')?.remove();
+      const b = press('', 'sj-earned sj-laid', () => {
+        b.remove();
+        desk(leaves(), id, { laid: true, enter: (l) => { if (l.trial.way !== t.way || l.trial.id !== here.trial.id) void enter(l.trial, l.stop); }, close: () => {}, home: { text: 'К опытам', go: () => void back() } });
+      });
+      const s = sheetOf(id)!, stack = el('span', 'sj-pile'), p = el('span', 'sj-paper sj-slip'), words = el('span'); p.append(hand(s.equation, seedOf(`${s.id} from the table`)));
+      stack.append(el('i', 'sj-paper'), p); words.append(el('b', '', 'Лист в тетради'), el('small', '', 'под формулой задача'));
+      b.append(stack, words); here.bar.append(b);
+      if (!calm) {
+        p.animate([{ transform: 'translate(-46vw,-16vh) rotate(-9deg) scale(1.25)', opacity: 0 }, { opacity: 1, offset: .25 }, { transform: 'none', opacity: 1 }], { duration: 1300, easing: 'cubic-bezier(.3,.05,.2,1)' });
+        for (const e of [stack.firstElementChild!, words]) e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: e === words ? 1100 : 0, fill: 'backwards', easing: 'ease-out' });
+      }
+    }, 1500);
   };
 
   /** The way down to Lomonosov's house: from the town over the snow to the roof and up to its window, filmed in the project's own yard
@@ -217,7 +250,7 @@ export function subjects(ops: SubjectOps): Subjects {
     const mine = ++asked, from = !!inside, year = String(t.way === 'lab-table' ? 1756 : stop.year);
     /* the part is read while the globe comes down */
     const place = t.way === 'sky' ? sky!().then((m) => (host: HTMLElement): Promise<Place> => Promise.resolve(m.lie(host)))
-      : import('../lomonosov').then((m) => (host: HTMLElement): Promise<Place> => m.laboratory(host, { hearth: t.way === 'lab-hearth', up: () => void back(), ...(t.way === 'lab-table' ? { from: { x: 2.2, y: 2.9, z: .6, yaw: .85, pitch: -.55 }, seconds: 3 } : {}) }));
+      : import('../lomonosov').then((m) => (host: HTMLElement): Promise<Place> => m.laboratory(host, { hearth: t.way === 'lab-hearth' || t.way === 'lab-free', ...(t.way === 'lab-free' ? { free: true, sheet: t.sheet } : {}), up: () => void back(), ...(t.way === 'lab-table' ? { from: { x: 2.2, y: 2.9, z: .6, yaw: .85, pitch: -.55 }, seconds: 3 } : {}) }));
     place.catch(() => {});
     if (panel && !panel.hidden) {
       const p = panel;
@@ -241,6 +274,10 @@ export function subjects(ops: SubjectOps): Subjects {
       ops.took(layer, h);
       /* the table has its own way to stand up; the sky has none, so it gets one */
       const bar = el('nav', 'sj-bar'); if (t.way === 'sky') bar.append(press(subject?.title ?? '', 'sj-back', () => void back())); document.body.append(bar);
+      /* the table's own way out leads here to the page one came from, and says so */
+      const out = layer.querySelector('.lm-out'); if (out) out.textContent = 'К опытам';
+      /* a narrow page shows less of the table: the head turns to the bottles, so that all five stand in the picture */
+      if (t.way === 'lab-free' && innerWidth < innerHeight) window.__lab?.walk.look(-.17, -.13);
       const seen = watch(earned);
       const key = (e: KeyboardEvent): void => { if (e.key === 'Escape' && !e.defaultPrevented && t.way === 'sky') void back(); };
       addEventListener('keydown', key);

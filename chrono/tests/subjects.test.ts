@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import record from '../../data/research/chemistry/sheets.json';
 import { GROUND_BUNDLES, GROUND_ROUTES } from '../src/data/eras';
+import { OF, pair, SHEETS, type What } from '../src/lomonosov/pairs';
 import { Trial as Copper } from '../src/lomonosov/trial';
 import { canWrite, seedOf, signs } from '../src/subjects/hand';
 import { doneNow } from '../src/subjects/kept';
@@ -34,6 +35,15 @@ describe('the school subjects', () => {
     const code = read('subjects/index.ts');
     expect(code).toContain("import('../lomonosov')");
     expect(code).toContain("hearth: t.way === 'lab-hearth'");
+    /* the viewer's own table: a trial is named by its sheet there and here, and the table's equation is the sheet's */
+    const own = all.filter((x) => x.t.way === 'lab-free');
+    expect(own.map((x) => x.t.id).sort()).toEqual(Object.keys(SHEETS).sort());
+    for (const { t } of own) {
+      expect(t.sheet).toBe(t.id);
+      const q = pair(...SHEETS[t.id]!.of).equation!, side = (l: readonly (readonly unknown[])[]): string => l.map((x) => `${(x[1] as number) > 1 ? x[1] : ''}${OF[x[0] as What].says}`).join(' + ').replace(/[₀-₉]/g, (c) => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(c)));
+      const whole = (l: string): string[] => l.split(' + ').sort(), [a, b] = record.sheets.find((x) => x.id === t.id)!.equation.split(' = ') as [string, string];
+      expect([whole(side(q.left)), whole(side(q.right))], t.id).toEqual([whole(a), whole(b)]);
+    }
     /* the same scene is still reached from Petersburg, by its own place in the city's row and in the bundle */
     const era = GROUND_ROUTES['war-1812']!, lab = era.find((r) => r.id === 'lomonosov-lab-1752');
     expect(lab?.place).toBe('Петербург');

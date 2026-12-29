@@ -84,6 +84,9 @@
 .sj-bar .sj-back:hover{color:var(--gold)}
 .sj-earned{position:fixed;right:max(1.4rem,env(safe-area-inset-right,0px));bottom:17vh;display:grid;justify-items:end;gap:.7rem;font:500 max(1.3rem,18px)/1.1 var(--serif);color:#ffe9bd;text-shadow:0 1px 8px #000,0 0 3px #000}
 .sj-earned .sj-blank{width:15rem;height:4rem}
+.sj-laid{bottom:31vh;display:flex;align-items:center;gap:1.2rem}.sj-laid small{display:block;margin-top:.3rem;font:500 max(1rem,14px)/1.2 var(--sans)}.sj-laid b{font-weight:500}
+.sj-pile{position:relative;display:block}.sj-pile i{position:absolute;inset:-.35rem -.3rem -.3rem .2rem;rotate:2.4deg}.sj-pile .sj-slip{max-width:17rem;box-sizing:border-box;padding:1rem 1.1rem .8rem}.sj-pile .sj-hand{width:100%;height:auto}
+.sj-stop h4{margin-top:1.7rem}.sj-stop h4+.sj-tiles{margin-top:.9rem}
 /* the desk of today, and the notebook on it */
 .sj-desk{position:fixed;inset:0;z-index:70;display:grid;grid-template-columns:minmax(0,1fr) min(24rem,26vw);gap:3rem;align-items:center;box-sizing:border-box;padding:3.4rem max(5rem,env(safe-area-inset-right,0px)) 3.4rem max(5rem,env(safe-area-inset-left,0px));
   background:#b98f5f url(./pictures/subject-desk.webp) center/cover;color:#2a1c0e;font-family:var(--sans);font-variant-numeric:lining-nums;outline:none;overflow:auto}
@@ -109,6 +112,7 @@
 .sj-small span{font:italic 500 max(1.35rem,16px)/1 var(--serif);color:#6b5a3e}
 .sj-small[aria-current=true]{box-shadow:0 0 0 2px rgba(43,58,99,.5),0 .35rem 1rem rgba(58,34,10,.5)!important}
 .sj-acts{display:flex;gap:1.6rem}
+.sj-desk .sj-home{position:absolute;left:max(5rem,env(safe-area-inset-left,0px));top:max(1.4rem,env(safe-area-inset-top,0px))}.sj-home::before{content:'';display:inline-block;width:.5em;height:.5em;margin-right:.6em;border-left:1.5px solid;border-bottom:1.5px solid;rotate:45deg;translate:0 -.08em}
 .sj-desk .sj-close{position:absolute;right:max(5rem,env(safe-area-inset-right,0px));top:max(1.4rem,env(safe-area-inset-top,0px))}
 @media(max-width:959px),(max-height:550px){
   .sj{left:0;right:0;top:calc(max(10px,env(safe-area-inset-top,0px)) + 48px);bottom:0;width:auto;max-height:none;padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0;border-width:1px 0 0;background:rgba(7,9,13,.92)}
@@ -124,6 +128,7 @@
   .sj-task{margin-top:20px;padding-top:18px}.sj-answer{margin-top:16px}.sj-answer input{width:110px;min-height:44px}
   .sj-book{margin-top:34px}.sj-plain{min-height:44px;display:inline-flex;align-items:center}
   .sj-earned .sj-blank{width:150px;height:42px}
+  .sj-pile .sj-slip{max-width:150px;padding:9px 10px 7px}.sj-laid{gap:12px;bottom:auto;top:calc(max(14px,env(safe-area-inset-top,0px)) + 60px)}.sj-desk .sj-home{left:16px}
   .sj-bar .sj-back{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){.sj-mark i{animation:none}.sj-picture img,.sj-blank{transition:none}}

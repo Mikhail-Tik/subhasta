@@ -5,8 +5,9 @@
 
    This file is in the first screen: names only, no pictures (they come with subjects/index.ts). */
 
-/** the way into a scene: Lomonosov's table of 1756, his hearth of 1752, or the sky over the man who fell at Austerlitz */
-export type Way = 'lab-table' | 'lab-hearth' | 'sky';
+/** the way into a scene: Lomonosov's table of 1756, his hearth of 1752, the viewer's own table on that hearth (board LAB-13; its trial is named by its
+ *  sheet), or the sky over the man who fell at Austerlitz */
+export type Way = 'lab-table' | 'lab-hearth' | 'lab-free' | 'sky';
 export interface Trial {
   id: string; title: string;
   /** the class of the school, 8 to 11 */ grade: number;
@@ -38,6 +39,9 @@ export const SUBJECTS: Subject[] = [
         { id: 'copper', title: 'Медь тяжелеет в огне', grade: 8, picture: 'subject-copper', way: 'lab-table', sheet: 'mass-copper' },
         { id: 'vessel', title: 'Запаянный сосуд', grade: 8, picture: 'subject-vessel', way: 'lab-table', sheet: 'sealed-vessel' },
         { id: 'glass', title: 'Стекло цвета моря', grade: 9, picture: 'subject-glass', way: 'lab-hearth' },
+        { id: 'blue-precipitate', title: 'Голубые хлопья', grade: 8, picture: 'subject-blue', way: 'lab-free', sheet: 'blue-precipitate' },
+        { id: 'copper-nail', title: 'Медный гвоздь', grade: 8, picture: 'subject-nail', way: 'lab-free', sheet: 'copper-nail' },
+        { id: 'neutral', title: 'Невидимая встреча', grade: 8, picture: 'subject-crimson', way: 'lab-free', sheet: 'neutral' },
       ] },
     { id: 'mendeleev', years: '1869', name: 'Дмитрий Менделеев', where: 'Петербург, университет', at: [59.9415, 30.2995], mark: 'Менделеев', year: 1869, trials: [] },
   ] },
