@@ -8026,6 +8026,7 @@
 - files: `chrono/briefs/polish-1812-d/`, `chrono/briefs/polish-journal.md`, новые `chrono/tests/door-*.test.ts`.
 - files (общие): `chrono/src/data/eras/index.ts` (только ракурсы главы 1812, без строк R-9), `chrono/src/field3d/room/arrival.ts` (входы 1812, в том числе Городня по A-40), `chrono/src/field3d/{cover,ground}.ts` (пашня вблизи).
 - files (сцены): `chrono/src/data/eras/timemachine/{fili,poklonnaya,petrovsky,petrovsky-room,tarutino,maloyaroslavets,gorodnya,berezina}-1812.ts`, новый `chrono/src/data/eras/timemachine/soldiers-1812.ts` (рост и одежда, см. B-72). Без правки текстов и лиц, движения войск, стрельбы, F-44, спуска, лаборатории, гонца и грязи B-70.
+- files (совместимость после P-17, 29 дек): `chrono/src/field3d/room/peoples.ts`, только выбор возраста в `soldierOf`. При заданном `Figure.years` брать годы из сцены согласно схеме 2.25. Доли, черты лица, портреты и их отрисовку не менять. Без заданного возраста выбор по долям прежний. На 804864f3 заданное число лет не доходило до гренадер.
 - accept: оценить все 13 входов и 10 переходов на 1, 5, 15 и 30 секундах. Проверить видимую цель, действие, свободный шаг и возврат, исправить места ниже 4. Пары 1920×1080, таблица и три пары smooth.
 
 
