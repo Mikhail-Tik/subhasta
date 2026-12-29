@@ -437,8 +437,12 @@ function dress1812(d: DressSpec, fig: Figure, k: Tools): void {
   }
   if (has('standcollar')) {
     /* the standing collar, closed in front; a general's with its gold */
-    add(new THREE.CylinderGeometry(0.066 * s, 0.071 * s, 0.078 * s, 16, 1, true).scale(1, 1, 0.92).translate(0, (neck - 0.035) * s, 0.004 * s), has('gazyri') ? accent : facing, ROOT);
-    add(new THREE.CylinderGeometry(0.0655 * s, 0.0655 * s, 0.004 * s, 16, 1, true).scale(1, 1, 0.92).translate(0, (neck + 0.003) * s, 0.004 * s), 0x111111, ROOT);
+    /* (P-17: the infantry's in the kiver of 1812 a centimetre lower: from 1 January 1812 «прежніе, высокіе и косые, воротники перемѣнены на
+       низкіе, застегнутые, напереди, крючками и петельками», Висковатов, ч. 10, с. 218 (V); how much lower is not given, the centimetre is
+       ours; its foot where it was) */
+    const low = d.hat === 'kiver' ? 0.01 : 0;
+    add(new THREE.CylinderGeometry(0.066 * s, 0.071 * s, (0.078 - low) * s, 16, 1, true).scale(1, 1, 0.92).translate(0, (neck - 0.035 - low / 2) * s, 0.004 * s), has('gazyri') ? accent : facing, ROOT);
+    add(new THREE.CylinderGeometry(0.0655 * s, 0.0655 * s, 0.004 * s, 16, 1, true).scale(1, 1, 0.92).translate(0, (neck + 0.003 - low) * s, 0.004 * s), 0x111111, ROOT);
     if (has('bullion')) add(new THREE.TorusGeometry(0.068 * s, 0.006 * s, 5, 18).rotateX(Math.PI / 2).scale(1, 1, 0.92).translate(0, (neck - 0.02) * s, 0.004 * s), accent, ROOT);
   }
   if (has('straps')) for (const side of [-1, 1]) add(new THREE.BoxGeometry(0.11 * s, 0.012 * s, 0.05 * s).rotateZ(-side * 0.38).translate(side * 0.128 * s, (shoulder + 0.034) * s, 0), d.strap ?? facing, ROOT);
