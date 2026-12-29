@@ -161,12 +161,12 @@ export class Free {
   /** takes the quill if it is not in the hand, dips it, writes, and then `then` */
   private write(lines: readonly Stroke[], ink: string, then: () => void): void {
     this.sheet.add(lines, ink); this.stare = 0; /* the head draws back from the arm that goes to the ink */ this.walk.lean(-.42); const dip = (): void => { const at = INK.clone().add(V(0, .021, 0)); this.go((o) => this.aimNib(at, o), .8, .05, () => { this.wr.hold(.22); const first = this.spot(lines[0]!.at[0]![0], lines[0]!.at[0]![1], .003); this.go((o) => this.aimNib(first, o), .7, .035, () => { this.busy = true; this.sheet.begin(); this.penning = then; this.nib.copy(first); }); }, () => this.noise.clink(.05, 2100)); };
-    if (this.right === 'pen') { dip(); return; }
+    if (this.right === 'pen') { /* the head first, then the arm */ this.wr.hold(.34); dip(); return; }
     this.free(() => { this.use(false, 'pinch'); this.go((o) => this.aimLying(o), .85, .04, () => { this.right = 'pen'; this.nib.copy(QUILL.tip); dip(); }); });
   }
   private writing(dt: number): void {
     const then = this.penning; if (!then) return; /* the quill waits for the hand: from the end of a line to the next one it goes no faster than the arm */
-    const grip = V().setFromMatrixPosition(this.R.held('pinch', this.m)), late = grip.distanceTo(this.nib.clone().addScaledVector(this.dir(.80, .57, .20).normalize(), NIB)), n = this.sheet.go(dt * (this.pressed ? 2600 : 1500) * Math.max(.04, Math.min(1, 1.5 - late / .013)));
+    const grip = V().setFromMatrixPosition(this.R.held('pinch', this.m)), late = grip.distanceTo(this.nib.clone().addScaledVector(this.dir(.80, .57, .20).normalize(), NIB)), n = this.sheet.go(dt * (this.pressed ? 2600 : 1250) * Math.max(.04, Math.min(1, 1.5 - late / .013)));
     if (n) { this.lifted += ((n.down ? 0 : 1) - this.lifted) * (1 - Math.exp(-dt * 40)); this.nib.copy(this.spot(n.x, n.y, .0022 * this.lifted)); if (n.down && Math.random() < dt * 11) this.noise.scratch(); if ((this.inked += dt) > .045) { this.inked = 0; this.leaf.needsUpdate = true; } this.wr.follow((o) => this.aimNib(this.nib, o)); this.eyeY += (Math.max(260, n.y) - this.eyeY) * (1 - Math.exp(-dt * 1.8)); this.walk.heed(this.spot(510, this.eyeY), .97, .175); this.stare = 4.5; return; }
     this.leaf.needsUpdate = true; this.penning = null; this.busy = false; const up = this.nib.clone().add(V(-.02, .035, .05)); this.nib.copy(up); then();
   }
@@ -284,7 +284,7 @@ export class Free {
     this.writing(dt); if (this.tip > 0) this.spilling(dt);
     if (this.stare > 0) { this.stare -= dt; if (this.stare <= 0) w.lean(-1); }
     w.aside = this.lefty && this.roll > .2 ? .24 : 0;
-    this.wr.most = this.wl.most = 1.8; this.wr.step(dt); this.wl.step(dt); this.taper.step(t); this.arms(dt); this.place(dt); this.flowing(dt); g.step(dt); this.grains.step(dt, () => 0); this.answer(dt);
+    this.wr.most = this.wl.most = 1.8; this.wr.step(dt, /* the wrist writes along with the fingers: the quill keeps its slant */ this.penning ? 40 : 11); this.wl.step(dt); this.taper.step(t); this.arms(dt); this.place(dt); this.flowing(dt); g.step(dt); this.grains.step(dt, () => 0); this.answer(dt);
   }
   private arms(dt: number): void {
     const w = this.walk, side = (s: 1 | -1): T.Vector3 => (s < 0 ? V(-.215 - .07 * this.wide - w.past, -.32 - .05 * this.wide, .09 + .05 * this.wide) : V(.235 - w.past, -.31, .10)).applyAxisAngle(Y, w.yaw).add(w.eye);
