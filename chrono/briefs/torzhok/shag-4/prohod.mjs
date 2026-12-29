@@ -83,7 +83,7 @@ try{
     });
   },{frames,preview,hush});
   await page.goto(base.href,{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>window.finished||window.problem,undefined,{timeout:14400000,polling:400});
+  await page.waitForFunction(()=>window.finished||window.problem,undefined,{timeout:21600000,polling:400});
   const err=await page.evaluate(()=>window.problem);
   if(err)issues.push(err);
   if(written!==frames.length)issues.push('Saved '+written+' of '+frames.length);

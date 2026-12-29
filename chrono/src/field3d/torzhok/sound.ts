@@ -1,8 +1,8 @@
-import recording from './yard.mp3?url&no-inline';
-import { duration } from './route';
+import recording from './evening.mp3?url&no-inline';
+import { end,sectionTime } from './route';
 
-// The film and the live route use the same natural-time take. The two
-// 12-second tails are continuous ambience for a stop, outside and inside.
+// The film and the live route share one clock. The two tails start at
+// 96 and 108. The second includes enough time to turn a leaf and write.
 export function sound(signal:AbortSignal) {
   const audio=new Audio();
   audio.preload='auto';
@@ -19,9 +19,10 @@ export function sound(signal:AbortSignal) {
     audio.src=local;
     play();
   }).catch(()=>{if(!signal.aborted){audio.src=recording;play();}});
-  function sync(t:number,walking:boolean){
+  function sync(t:number,walking:boolean,quiet=0){
     if(!audio.src)return;
-    const next=walking&&t<duration ? 0 : t<51.5 ? duration : duration+12;
+    audio.volume=1-.799*quiet;
+    const next=walking&&t<end?0:sectionTime(t)<51.5?end:end+12;
     if(region!==next){
       region=next;
       audio.currentTime=region||t;
@@ -29,13 +30,13 @@ export function sound(signal:AbortSignal) {
     if(active&&audio.paused)play();
   }
   audio.addEventListener('timeupdate',()=>{
-    if(region>0&&audio.currentTime>=region+11.925)audio.currentTime=region;
+    if(region>0&&audio.currentTime>=(region===end?end+11.985:end+35.985))audio.currentTime=region;
   },{signal});
   audio.addEventListener('ended',()=>{if(region>0){audio.currentTime=region;play();}},{signal});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause();else play();},{signal});
   signal.addEventListener('abort',()=>{audio.pause();audio.removeAttribute('src');audio.load();if(local)URL.revokeObjectURL(local);},{once:true});
   return {
     start(t:number,walking:boolean){active=true;sync(t,walking);},
-    update(t:number,walking:boolean){if(active)sync(t,walking);},
+    update(t:number,walking:boolean,quiet:number){if(active)sync(t,walking,quiet);},
   };
 }
