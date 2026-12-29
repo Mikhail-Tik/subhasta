@@ -85,150 +85,153 @@ export function easeOf(seed: number): { x: number; z: number; turn: number } {
 /** the men about the gun go with its trail when it is laid; the two who go to the limber, which stays, the less the nearer they are to it: 1…0 by the post and the place behind the axle */
 export const withTrail = (m: number, z: number): number => (m === 5 || m === 7 ? 1 - ease((z - 0.8) / 5.4) : 1);
 
-const f = (v: number): string => { const s = String(+v.toFixed(4)); return s.includes('.') ? s : `${s}.0`; };
-const flat = KEYS.flat(), first = KEYS.map((_, i) => KEYS.slice(0, i).reduce((n, k) => n + k.length, 0));
+/* ── what the eight do with their bodies, their hands and their tools ──
+   Told in the gun's own frame (x to the sponge's side, y up from the ground, z behind the axle), so that the sponge goes into the bore and the match comes to the vent. */
+type V = readonly [x: number, y: number, z: number];
+const step = (a: number, b: number, v: number): number => ease((v - a) / (b - a));
+/** 1 from b to c, up from a, down to d */
+const during = (t: number, a: number, b: number, c: number, d: number): number => step(a, b, t) * (1 - step(c, d, t));
+const lerp = (a: number, b: number, k: number): number => a + (b - a) * k;
+const mix = (a: V, b: V, k: number): V => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+const unit = (v: V): V => { const l = Math.hypot(...v) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+const along = (p: V, u: V, k: number): V => [p[0] + u[0] * k, p[1] + u[1] * k, p[2] + u[2] * k];
+/** the axis of the bore above the ground, the mouth of a heavy gun, the vent */
+export const BORE = 1.08, MOUTH = -1.19, VENT: V = [0, 1.25, 0.575];
+/** the sponge is so long, m; its middle is where it is held */
+export const SPONGE = 3.05;
+/** how far the gun still stands back from its place at a second of its round */
+export const runBack = (t: number): number => RECOIL * step(0, 0.3, t) * (1 - step(U0, U1, t));
 
-/** The same for the shader. `gPost` — the post of the man in hand (−1: he serves no gun now), `gServe` — the second of his gun's round, `gReady` — readyAt(), `gMan` — his place in
- *  the gun's frame and the way he faces, `gWent`, `gGoes` — the metres he has gone in this round and how fast he goes (0 — he stands), `gLift` — how much higher his gun stands */
+interface Man { x: number; z: number; face: number }
+/** from a man: `f` m before him, `r` m to his right, `y` m up */
+const by = (M: Man, f: number, r: number, y: number): V => [M.x + Math.sin(M.face) * f + Math.cos(M.face) * r, y, M.z - Math.cos(M.face) * f + Math.sin(M.face) * r];
+
+export interface Tool { at: V; dir: V }
+/** The sponge: 0 rad — with the wool to the rear, as it goes into the bore, PI — with the wool to the front, as he rams with its other end and as he carries it back; half a turn over
+ *  his head between them. */
+function sponge(t: number, M: Man): Tool {
+  const a = t < 13 ? Math.PI : t < 14.8 ? Math.PI * (1 - step(13, 14.8, t)) : Math.PI * step(26.8, 28.2, t), x = M.x - 0.31;
+  const goes = during(t, 20.6, 21.9, 33, 34.2), line = during(t, 21.2, 22.4, 32.3, 33.4), over = during(t, 26.3, 27, 28.1, 28.9);
+  /* into the bore with the wool and out; then the charge home, and one stroke more */
+  const deep = 1.75 * during(t, 22.7, 24, 25.3, 26.4) + 1.75 * during(t, 28.9, 29.9, 31.2, 32.2) - 0.45 * during(t, 30, 30.4, 30.5, 30.8);
+  const c = mix([lerp(x, 0, line), lerp(0.95, BORE, line), lerp(M.z, -2.68 + deep, goes)], [x, BORE, M.z], over);
+  return { at: [c[0], c[1] + 0.74 * Math.sin(a), c[2]], dir: [0, Math.sin(a), Math.cos(a)] };
+}
+/** Whose hands the charge is in; −1 — it is in the gun, the next one is not out of the chest yet. */
+export const holderOf = (t: number): number => (t < 21.7 || t >= 31.9 ? 5 : t < 28.2 ? 1 : t >= 29.4 ? 7 : -1);
+const chest = (M: Man): V => by(M, 0.28, 0, 1.13), right = (M: Man, k = 1): V => [Math.cos(M.face) * k, 0, Math.sin(M.face) * k];
+function charge(t: number): Tool {
+  const five = gunnerAt(5, t);
+  if (t < 28.8) {
+    const one = gunnerAt(1, t), e = step(21.2, 22.2, t), p = mix(mix(chest(five), chest(one), e), [0, BORE, MOUTH], step(26.4, 27.2, t));
+    return { at: [p[0], p[1], p[2] + 0.6 * step(27.4, 28.1, t)], dir: unit(mix(mix(right(five), right(one, -1), e), [0, 0, -1], step(22.6, 26, t))) };
+  }
+  const seven = gunnerAt(7, t), e = step(31.4, 32.3, t);
+  return { at: mix(mix([0.28, 1.12, 7.26], chest(seven), step(29.4, 30.6, t)), chest(five), e), dir: unit(mix(right(seven, -1), right(five), e)) };
+}
+/** the portfire: `at` — the hand, `dir` — the way it points */
+function match(t: number, M: Man): Tool {
+  const e = t > 20 ? step(37.7, 39.3, t) : 1 - step(0.12, 0.8, t), hand = mix(by(M, 0.25, 0.21, 1.04), [0.93, 1.2, 0.98], e), up = by(M, 0.57, 0.21, 1.99), to = mix(up, [0, 1.3, 0.56], e);
+  return { at: hand, dir: unit([to[0] - hand[0], to[1] - hand[1], to[2] - hand[2]]) };
+}
+
+/** What the man of post `m` does at second `t`: how far he bends, rad, and his hips go down, m; what his right hand and his left reach for, and how far they do, 0…1; the tool in his
+ *  hands: where its handhold is and the way it lies; null — none. */
+export interface Work { bends: number; sinks: number; right: V; left: V; onRight: number; onLeft: number; tool: Tool | null }
+export function workAt(m: number, t: number): Work {
+  const M = gunnerAt(m, t), k = runBack(t), wheel = during(t, 4.4, 5, 10.9, 11.5), own: V = [M.x, 1, M.z];
+  const w: Work = { bends: 0, sinks: 0, right: own, left: own, onRight: 0, onLeft: 0, tool: null };
+  const takes = (right_: V, left: V, r: number, l = r): void => { w.right = right_; w.left = left; w.onRight = r; w.onLeft = l; };
+  const held = (): void => { const c = charge(t).at, r = right(M, 0.12); w.right = [c[0] + r[0], c[1] - 0.042, c[2] + r[2]]; w.left = [c[0] - r[0], c[1] - 0.042, c[2] - r[2]]; };
+  if (m === 0) {
+    const q = sponge(t, M), at = during(t, 21.8, 22.6, 32.2, 33), mid = (M.x - 0.31 - q.at[0]) * q.dir[0] + (1.13 - q.at[1]) * q.dir[1] + (M.z - q.at[2]) * q.dir[2], apart = 0.24 * q.dir[2] + 0.2 * q.dir[1], on = (v: number): V => along(q.at, q.dir, Math.min(1.3, Math.max(-1.45, v)));
+    w.bends = at * (0.15 + 0.12 * Math.sin(t * 2.4)); w.sinks = 0.03 * at; takes(on(mid - apart), on(mid + apart), 1); w.tool = q;
+  } else if (m === 1) {
+    w.bends = 0.36 * wheel + 0.2 * during(t, 26.4, 27.2, 27.9, 28.6); w.sinks = 0.05 * wheel;
+    if (t < 13) takes([-0.76, 1.43, k - 0.08], [-0.82, 1.35, k + 0.3], wheel); else { held(); w.onRight = w.onLeft = during(t, 21, 21.6, 28.1, 28.7); }
+  } else if (m === 2) {
+    w.bends = 0.34 * wheel + 0.1 * (t > 20 ? step(37.8, 39.2, t) : 1 - step(0.1, 0.8, t)); w.sinks = 0.04 * wheel; w.tool = match(t, M); takes(w.tool.at, [0.79, 1.24, k + 0.52], 1, wheel);
+  } else if (m === 3) {
+    w.bends = 0.38 * wheel + 0.3 * during(t, 33.5, 34.1, 35.5, 36); w.sinks = 0.05 * wheel;
+    if (t < 13) takes([-0.76, 1.42, k + 0.2], [-0.8, 1.2, k + 0.55], wheel);
+    else if (t > 36.8) takes(by(M, 0.12, 0.2, 1.92), own, during(t, 37.7, 38.2, 39, 39.6), 0);                                                    // the signal
+    else takes([VENT[0], 1.29 + 0.05 * Math.sin(t * 11), VENT[2]], [VENT[0], 1.26, VENT[2]], during(t, 33.8, 34.1, 34.8, 35.1), during(t, 34.8, 35.1, 35.6, 35.9));
+  } else if (m === 4) {
+    const trail = during(t, 4, 4.9, 19.9, 20.8);
+    w.bends = trail * (0.98 + 0.06 * Math.sin(t * 1.9)) + 0.3 * during(t, 21.2, 21.8, 31.2, 31.8); w.sinks = 0.13 * trail;
+    if (t < 20.9) takes([-0.13, 0.42, 1.7 + k], [-0.2, 0.5, 1.42 + k], during(t, 4.2, 4.9, 20, 20.8)); else takes([-0.06, 0.88, 0.64], VENT, during(t, 21.3, 21.8, 31.1, 31.6));
+  } else if (m === 6) {
+    const trail = during(t, 4.2, 5, 19.3, 20.2);
+    w.bends = trail * (0.86 + 0.07 * Math.sin(t * 1.3)); w.sinks = 0.11 * trail;
+    if (t < 20.2) takes([0.07, 0.6, 2.42 + k], [-0.07, 0.56, 2.34 + k], during(t, 4.3, 5, 19.4, 20.2)); else takes(by(M, 0.2, 0.26, 1.95), own, during(t, 20.3, 20.9, 21.6, 22.3), 0);   // «chargez»
+  } else {
+    held();
+    if (m === 5) w.onRight = w.onLeft = t > 25 ? step(31.2, 31.8, t) : 1 - step(22.1, 22.7, t);
+    else { w.bends = 0.5 * during(t, 27.8, 28.6, 30, 30.8); w.onRight = w.onLeft = during(t, 28, 28.8, 32.2, 32.8); if (t < 29.4) { const e = step(28.8, 29.4, t); w.right = mix([0.16, 1.26, 7.2], w.right, e); w.left = mix([0.42, 1.26, 7.2], w.left, e); } }
+  }
+  if (holderOf(t) === m) w.tool = charge(t);
+  return w;
+}
+
+/* ── the sheet the shader reads: a row a post and a thing, a column a tenth of a second ── */
+const RATE = 10, WIDE = ROUND * RATE + 1, THINGS = 6;
+/** x, z, the way he faces, the metres he has gone in this round · bends, sinks, right, left hand · the right hand, how fast he goes, m/s · the left · the tool, whether he has it · the way it lies */
+export function crewSheet(): { data: Float32Array; width: number; height: number } {
+  const data = new Float32Array(WIDE * POSTS * THINGS * 4);
+  for (let m = 0; m < POSTS; m++) {
+    let went = 0, was = gunnerAt(m, 0), face = was.face;
+    for (let c = 0; c < WIDE; c++) {
+      const t = c / RATE, M = gunnerAt(m, t), w = workAt(m, t), dx = M.x - was.x, dz = M.z - was.z, ahead = gunnerAt(m, Math.min(ROUND, t + 0.15)), behind = gunnerAt(m, Math.max(0, t - 0.15));
+      face += wrap(M.face - face);
+      /* backwards he steps, unless the way is long */
+      went += Math.hypot(dx, dz) * (dx * Math.sin(face) - dz * Math.cos(face) < -0.3 * Math.hypot(dx, dz) ? -1 : 1); was = M;
+      [[M.x, M.z, face, went], [w.bends, w.sinks, w.onRight, w.onLeft], [...w.right, Math.hypot(ahead.x - behind.x, ahead.z - behind.z) / 0.3], w.left, [...(w.tool?.at ?? [0, 0, 0]), w.tool ? 1 : 0], w.tool?.dir ?? [0, 1, 0]].forEach((v, k) => data.set(v, ((m * THINGS + k) * WIDE + c) * 4));
+    }
+  }
+  return { data, width: WIDE, height: POSTS * THINGS };
+}
+
+const f = (v: number): string => { const s = String(+v.toFixed(4)); return s.includes('.') ? s : `${s}.0`; };
+/** For place() of every kind of figure. `gPost` — the post of the man in hand (−1: he serves no gun now), `gServe` — the second of his gun's round, `gReady` — readyAt(), `gMan` — his
+ *  place in the gun's frame and the way he faces, `gGoes` — how fast he goes, m/s (0 — he stands), `gLift` — how much higher his gun stands */
 export const GUNNERS_GLSL = /* glsl */ `
-const vec4 GUNNER[${flat.length}] = vec4[${flat.length}](${flat.map((k) => `vec4(${k.map(f).join(',')})`).join(',')});
-const int GUNNER_AT[${POSTS + 1}] = int[${POSTS + 1}](${[...first, flat.length].join(',')});
-float gPost = -1.0, gServe = ${f(READY)}, gReady = 0.0, gWent = 0.0, gGoes = 0.0, gLift = 0.0;
+uniform sampler2D uCrew;
+float gPost = -1.0, gServe = ${f(READY)}, gReady = 0.0, gGoes = 0.0, gLift = 0.0;
 vec3 gMan = vec3(0.0);
 float gunSeed(float row, float m) { return (mod(row * 37.0 + m * 11.0, 64.0) + 0.5) / 64.0; }
+const vec3 CREW_REST[${POSTS}] = vec3[${POSTS}](${Array.from({ length: POSTS }, (_, m) => { const M = gunnerAt(m, READY); return `vec3(${f(M.x)}, ${f(M.z)}, ${f(M.face)})`; }).join(', ')});
+vec4 crewAt(int post, int thing, float t) {
+  float c = clamp(t, 0.0, ${f(ROUND)}) * ${f(RATE)}; int i = min(int(c), ${WIDE - 2}), y = post * ${THINGS} + thing;
+  return mix(texelFetch(uCrew, ivec2(i, y), 0), texelFetch(uCrew, ivec2(i + 1, y), 0), c - float(i));
+}
+/* roundAt(), readyAt() */
 void roundOf(float since, float bits, float seed) {
-  float q = floor(bits * 8.0 + 0.5), before = mod(q, 2.0), now = mod(floor(q * 0.5), 2.0), next = floor(q * 0.25), tau = since - hash11(seed * 2.3) * ${f(LATE)};
-  bool early = tau < 0.0; float t = early ? ${f(ROUND)} + tau : tau, was = early ? before : now, will = early ? now : next;
-  gServe = min(early || now < 0.5 ? max(${f(READY)}, t) : t, will > 0.5 ? ${f(ROUND)} : ${f(READY)});
-  /* they take the tools up a few seconds before the first round, and are at ease a few seconds after the last */
+  float q = floor(bits * 8.0 + 0.5), before = mod(q, 2.0), now = mod(floor(q * 0.5), 2.0), next = floor(q * 0.25), tau = since - hash11(seed * 2.3) * ${f(LATE)}, early = step(tau, -1e-6);
+  float t = tau + early * ${f(ROUND)}, was = mix(now, before, early), will = mix(next, now, early);
+  gServe = min(mix(max(${f(READY)}, t), t, (1.0 - early) * now), mix(${f(READY)}, ${f(ROUND)}, will));
   gReady = mix(was, will, smoothstep(${f(READY - 0.5)}, ${f(READY + 2.5)}, t));
 }
 vec3 easeOf(float seed) { return vec3((hash11(seed * 71.9) - 0.5) * 0.34, (hash11(seed * 47.1) - 0.5) * 0.7, (hash11(seed * 29.7) - 0.5) * 2.4); }
-/* x, z in the gun's frame, the way he faces; how far he has gone in this round, how fast he goes */
-vec3 gunnerGoes(int m, float t, out float went, out float goes) {
-  went = goes = 0.0;
-  int i0 = GUNNER_AT[m], i1 = GUNNER_AT[m + 1];
-  vec4 a = GUNNER[i1 - 1], b = GUNNER[i0];
-  if (t < b.x || t >= a.x) return b.yzw;
-  for (int i = i0 + 1; i < i1; i++) {
-    a = GUNNER[i - 1]; b = GUNNER[i];
-    vec2 d = b.yz - a.yz; float L = length(d), u = clamp((t - a.x) / (b.x - a.x), 0.0, 1.0), e = u * u * (3.0 - 2.0 * u);
-    /* backwards he steps, unless the way is long */
-    float back = L > ${f(TURNS)} || dot(d, vec2(sin(a.w), -cos(a.w))) > -0.3 * L ? 1.0 : -1.0;
-    went += back * L * e;
-    if (t < b.x) {
-      float face = mix(a.w, b.w, e);
-      if (L > ${f(TURNS)}) { float way = atan(d.x, -d.y); face = u < 0.5 ? a.w + wrapA(way - a.w) * smoothstep(0.0, 0.3333, u) : b.w + wrapA(way - b.w) * smoothstep(0.0, 0.3333, 1.0 - u); }
-      goes = L > 0.12 ? 6.0 * u * (1.0 - u) * L / (b.x - a.x) : 0.0;
-      return vec3(a.yz + d * e, face);
-    }
-  }
-  return b.yzw;
-}
-vec3 gunner(int m, float t) { float went, goes; return gunnerGoes(m, t, went, goes); }
 `;
 
-/** What the eight do with their bodies, their hands and their tools (crowd.ts FOOT_VS). Everything is told in the gun's own frame, so that the sponge goes into the
- *  bore and the match comes to the vent: byMan() brings a point of it to the man, inBody() (crowd.ts) to the joints of his arm. */
-export const SERVE_GLSL = (B: { rammer: number; linstock: number; pouch: number; charge: number }): string => /* glsl */ `
-/* a window of the round: 1 from b to c, up from a, down to d */
-float during(float t, float a, float b, float c, float d) { return smoothstep(a, b, t) * (1.0 - smoothstep(c, d, t)); }
-vec2 fwdOf(float f) { return vec2(sin(f), -cos(f)); }
-vec2 rightOf(float f) { return vec2(cos(f), sin(f)); }
-/* how far the gun still stands back from its place */
-float runBack(float t) { return ${f(RECOIL)} * smoothstep(0.0, 0.3, t) * (1.0 - smoothstep(${f(U0)}, ${f(U1)}, t)); }
-/* he bends (rad), and his hips go down (m) */
-vec2 serveBody(int m, float t) {
-  float wheel = during(t, 4.4, 5.0, 10.9, 11.6);
-  if (m == 0) { float w = during(t, 21.8, 22.6, 32.2, 33.0); return vec2(w * (0.15 + 0.12 * sin(t * 2.4)), 0.03 * w); }
-  if (m == 1) return vec2(0.36 * wheel + 0.2 * during(t, 26.4, 27.2, 27.9, 28.6), 0.05 * wheel);
-  if (m == 2) return vec2(0.34 * wheel + 0.1 * (smoothstep(37.8, 39.2, t) + 1.0 - smoothstep(0.1, 0.8, t)), 0.04 * wheel);
-  if (m == 3) return vec2(0.38 * wheel + 0.3 * during(t, 33.5, 34.1, 35.5, 36.0), 0.05 * wheel);
-  if (m == 4) { float w = during(t, 4.0, 4.9, 19.9, 20.8); return vec2(w * (0.98 + 0.06 * sin(t * 1.9)) + 0.3 * during(t, 21.2, 21.8, 31.2, 31.8), 0.13 * w); }
-  if (m == 6) { float w = during(t, 4.2, 5.0, 19.3, 20.2); return vec2(w * (0.86 + 0.07 * sin(t * 1.3)), 0.11 * w); }
-  if (m == 7) return vec2(0.5 * during(t, 27.8, 28.6, 30.0, 30.8), 0.0);
-  return vec2(0.0);
-}
-/* the sponge: its middle, and how it lies in the gun's upright plane — 0 with the wool to the rear, as it goes into the bore, PI with the wool to the front, as he rams with
-   its other end and as he carries it back; half a turn over his head between them; upright on the ground while the battery stands by */
-vec4 spongeAt(float t, vec3 M, float ready) {
-  float a = t < 13.0 ? PI : t < 14.8 ? PI * (1.0 - smoothstep(13.0, 14.8, t)) : PI * smoothstep(26.8, 28.2, t);
-  vec3 held = vec3(M.x - 0.31, 0.95, M.y);
-  float far_ = during(t, 20.6, 21.9, 33.0, 34.2), line = during(t, 21.2, 22.4, 32.3, 33.4), over = during(t, 26.3, 27.0, 28.1, 28.9);
-  /* into the bore with the wool and out; then the charge home, and one stroke more */
-  float deep = 1.75 * during(t, 22.7, 24.0, 25.3, 26.4) + 1.75 * during(t, 28.9, 29.9, 31.2, 32.2) - 0.45 * during(t, 30.0, 30.4, 30.5, 30.8);
-  vec3 c = mix(held, vec3(0.0, ${f(1.08)}, -2.68 + deep), vec3(line, line, far_));
-  c = mix(c, vec3(held.x, 1.08, M.y), over);
-  c.y += 0.74 * sin(a);
-  vec2 by = M.xy + rightOf(M.z) * 0.29 + fwdOf(M.z) * 0.12;
-  return vec4(mix(vec3(by.x, 1.53, by.y), c, ready), mix(PI * 0.5, a, ready));
-}
-vec3 chestOf(vec3 M) { return vec3(M.xy + fwdOf(M.z) * 0.28, 1.13).xzy; }
-/* the charge: where it is, and which way it lies (from the front, as a man faces); w < 0 — it is in the gun, or not taken out yet. Who has it: holderOf() */
-int holderOf(float t) { return t < 21.7 || t >= 31.9 ? 5 : t < 28.2 ? 1 : t >= 29.4 ? 7 : -1; }
-vec3 chargeAt(float t, out vec2 lies) {
-  vec3 five = gunner(5, t), to;
-  if (t < 28.8) {
-    vec3 one = gunner(1, t); float e = smoothstep(21.2, 22.2, t), k = smoothstep(26.4, 27.2, t);
-    lies = normalize(mix(mix(rightOf(five.z), -rightOf(one.z), e), vec2(0.0, -1.0), smoothstep(22.6, 26.0, t)) + 1e-4);
-    to = mix(chestOf(five), chestOf(one), e); to = mix(to, vec3(0.0, 1.08, -1.19), k); to.z += 0.6 * smoothstep(27.4, 28.1, t);
-    return to;
-  }
-  vec3 seven = gunner(7, t); float e = smoothstep(31.4, 32.3, t);
-  lies = normalize(mix(-rightOf(seven.z), rightOf(five.z), e) + 1e-4);
-  to = mix(vec3(0.28, 1.12, 7.26), chestOf(seven), smoothstep(29.4, 30.6, t));
-  return mix(to, chestOf(five), e);
-}
-/* the portfire: the hand, and the way it points */
-vec3 matchAt(float t, vec3 M, out vec3 points) {
-  float e = t > 20.0 ? smoothstep(37.7, 39.3, t) : 1.0 - smoothstep(0.12, 0.8, t);
-  vec2 h = M.xy + fwdOf(M.z) * 0.25 + rightOf(M.z) * 0.21; vec3 hand = mix(vec3(h.x, 1.04, h.y), vec3(0.93, 1.2, 0.98), e);
-  vec2 q = fwdOf(M.z) * 0.32;
-  points = normalize(mix(hand + vec3(q.x, 0.95, q.y), vec3(0.0, 1.3, 0.56), e) - hand);
-  return hand;
-}
-/* what his right hand and his left reach for, and whether they do (0…1) */
-void serveHands(int m, float t, vec3 M, float ready, out vec3 R, out vec3 L, out vec2 on) {
-  float wheel = during(t, 4.4, 5.0, 10.9, 11.5), k = runBack(t); vec2 fw = fwdOf(M.z), rt = rightOf(M.z);
-  R = L = vec3(M.x, 1.0, M.y); on = vec2(0.0);
-  if (m == 0) {
-    vec4 q = spongeAt(t, M, ready); vec3 dir = vec3(0.0, sin(q.w), cos(q.w));
-    float mid = dot(vec3(M.x - 0.31, 1.13, M.y) - q.xyz, dir), apart = 0.24 * cos(q.w) + 0.2 * dir.y;
-    R = q.xyz + dir * clamp(mid - apart, -1.45, 1.3); L = q.xyz + dir * clamp(mid + apart, -1.45, 1.3); on = vec2(1.0, ready);
-  } else if (m == 1) {
-    if (wheel > 0.0) { R = vec3(-0.76, 1.43, k - 0.08); L = vec3(-0.82, 1.35, k + 0.3); on = vec2(wheel); }
-    else { vec2 a; vec3 c = chargeAt(t, a); R = c + vec3(rt.x, -0.35, rt.y) * 0.12; L = c - vec3(rt.x, 0.35, rt.y) * 0.12; on = vec2(during(t, 21.0, 21.6, 28.1, 28.7)); }
-  } else if (m == 2) {
-    vec3 d; R = matchAt(t, M, d); L = vec3(0.79, 1.24, k + 0.52); on = vec2(1.0, wheel);
-  } else if (m == 3) {
-    float prick = during(t, 33.8, 34.1, 34.8, 35.1), sign_ = during(t, 37.7, 38.2, 39.0, 39.6);
-    if (wheel > 0.0) { R = vec3(-0.76, 1.42, k + 0.2); L = vec3(-0.8, 1.2, k + 0.55); on = vec2(wheel); }
-    else if (sign_ > 0.0) { R = vec3(M.x + rt.x * 0.2 + fw.x * 0.12, 1.92, M.y + rt.y * 0.2 + fw.y * 0.12); on.x = sign_; }
-    else { R = vec3(0.0, 1.29 + 0.05 * sin(t * 11.0), 0.575); L = vec3(0.0, 1.26, 0.575); on = vec2(prick, during(t, 34.8, 35.1, 35.6, 35.9)); }
-  } else if (m == 4) {
-    if (t < 20.9) { R = vec3(-0.13, 0.42, 1.7 + k); L = vec3(-0.2, 0.5, 1.42 + k); on = vec2(during(t, 4.2, 4.9, 20.0, 20.8)); }
-    else { L = vec3(0.0, 1.245, 0.575); R = vec3(-0.06, 0.88, 0.64); on = vec2(during(t, 21.3, 21.8, 31.1, 31.6)); }
-  } else if (m == 5 || m == 7) {
-    vec2 a; vec3 c = chargeAt(t, a); R = c + vec3(rt.x, -0.35, rt.y) * 0.12; L = c - vec3(rt.x, 0.35, rt.y) * 0.12;
-    if (m == 5) on = vec2(t > 25.0 ? smoothstep(31.2, 31.8, t) : 1.0 - smoothstep(22.1, 22.7, t));
-    else { on = vec2(during(t, 28.0, 28.8, 32.2, 32.8)); if (t < 29.4) { R = vec3(0.16, 1.26, 7.2); L = vec3(0.42, 1.26, 7.2); } }
-  } else if (m == 6) {
-    if (t < 20.2) { R = vec3(0.07, 0.6, 2.42 + k); L = vec3(-0.07, 0.56, 2.34 + k); on = vec2(during(t, 4.3, 5.0, 19.4, 20.2)); }
-    else { R = vec3(M.x + rt.x * 0.26 + fw.x * 0.2, 1.95, M.y + rt.y * 0.26 + fw.y * 0.2); on.x = during(t, 20.3, 20.9, 21.6, 22.3); }
-  }
-}
+/** For the men themselves (crowd.ts FOOT_VS): the tool as the man in hand has it, and what his hands reach for; the sponge upright on the ground beside him while the battery stands by. */
+export const SERVE_GLSL = (B: { rammer: number; linstock: number; charge: number }): string => /* glsl */ `
 /* a point of the gun's frame as the man in hand has it: from where he stands, to his right, up, behind him */
 vec3 byMan(vec3 g) { return ry(vec3(g.x - gMan.x, g.y + gLift, g.z - gMan.y), -gMan.z); }
-/* a tool modelled along its y, laid along a line */
-void along(inout vec3 p, inout vec3 n, vec3 u) {
-  vec3 x = normalize(cross(u, abs(u.z) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 0.0, 1.0))), z = cross(x, u);
-  p = x * p.x + u * p.y + z * p.z; n = x * n.x + u * n.y + z * n.z;
+void serveHands(int m, vec2 on0, out vec3 R, out vec3 L, out vec2 on) {
+  R = byMan(crewAt(m, 2, gServe).xyz); L = byMan(crewAt(m, 3, gServe).xyz); on = on0;
+  if (m == 0) { R = mix(vec3(0.29, 1.24, -0.12), R, gReady); on.y *= gReady; }
 }
-/* a vertex of a tool, into the gun's frame; false — it is not this man's, or not in his hands now */
-bool toolAt(int m, float t, vec3 M, float ready, int b, inout vec3 p, inout vec3 n) {
-  if (b == ${B.rammer} && m == 0) { vec4 q = spongeAt(t, M, ready); p.y -= 1.53; along(p, n, vec3(0.0, sin(q.w), cos(q.w))); p += q.xyz; return true; }
-  if (b == ${B.linstock} && m == 2) { vec3 d, h = matchAt(t, M, d); along(p, n, d); p += h; return true; }
-  if (b == ${B.charge} && m == holderOf(t)) { vec2 a; vec3 c = chargeAt(t, a); along(p, n, vec3(a.x, 0.0, a.y)); p += c; return true; }
-  return false;
+/* a vertex of a tool, modelled along its y, into the man's frame; false — it is not this man's, or not in his hands now */
+bool toolAt(int m, int b, inout vec3 p, inout vec3 n) {
+  if (b != (m == 0 ? ${B.rammer} : m == 2 ? ${B.linstock} : ${B.charge})) return false;
+  vec4 at = crewAt(m, 4, gServe);
+  if (at.w < 0.999) return false;
+  vec3 c = byMan(at.xyz), u = ry(crewAt(m, 5, gServe).xyz, -gMan.z);
+  if (m == 0) { p.y -= ${f(SPONGE / 2)}; c = mix(vec3(0.29, ${f(SPONGE / 2)}, -0.12), c, gReady); u = mix(vec3(0.0, 1.0, 0.0), u, gReady); }
+  u = normalize(u);
+  vec3 x = normalize(cross(u, abs(u.z) > 0.9 ? vec3(1.0, 0.0, 0.0) : vec3(0.0, 0.0, 1.0))), z = cross(x, u);
+  p = c + x * p.x + u * p.y + z * p.z; n = x * n.x + u * n.y + z * n.z;
+  return true;
 }
 `;
