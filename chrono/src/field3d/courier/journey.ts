@@ -1,4 +1,6 @@
 import * as T from 'three';
+import { Watch } from './watch';
+import { bearing, ease } from './way';
 import { roadOffset } from './formation';
 import { headings, mountTime, pass, Ride, smooth, tick, type Gait, type Obstacle } from './ride';
 
@@ -10,6 +12,7 @@ export function isGait(name: string): name is Gait {
 // The camera follows that simulation. It never advances or rewinds the horse.
 export class Journey {
   ride: Ride;
+  watch = new Watch();
   target = 0;
   progress = 0;
   back = 0;
@@ -32,6 +35,7 @@ export class Journey {
     this.ride = new Ride(obstacles);
   }
   reset() {
+    this.watch = new Watch();
     this.target = this.progress = this.accumulator = this.elapsed = 0;
     this.back = this.look = this.tilt = 0;
     this.third = this.side = this.stopping = this.noRoom = false;
@@ -65,6 +69,13 @@ export class Journey {
     addEventListener('keydown', e => {
       const k = e.code;
       if (k === 'KeyR') { this.reset(); reset(); return }
+      const w = this.watch;
+      if (k === 'KeyX' && (this.standing || this.inSaddle) && !e.repeat) { w.take(this.ride); return }
+      if (w.holding) {
+        if(k==='Space') {e.preventDefault(); if(!e.repeat)w.eye()}
+        if(k==='Escape'){e.stopImmediatePropagation();if(w.observing)w.eye();else w.take(this.ride)}
+        return;
+      }
       const go = k === 'KeyW' || k === 'ArrowUp';
       if ((k === 'KeyE' || go) && !e.repeat) {
         if (this.standing || (k === 'KeyE' && this.inSaddle)) this.changeSeat();
@@ -82,15 +93,28 @@ export class Journey {
       if (/^Digit[123]$/.test(k)) this.target = Number(k.slice(-1));
       if (k === 'KeyV') this.third = !this.third;
     });
-    addEventListener('keyup', e => this.buttons.delete(e.code));
+    addEventListener('keyup', e => {
+      this.buttons.delete(e.code);
+      // An attainable keyboard detent along either wheel track. Never
+      // restore a lateral position or interfere with a held turn.
+      if (['KeyA','KeyD','ArrowLeft','ArrowRight'].includes(e.code)) {
+        const r = this.ride, da = Math.sin(r.yaw - bearing);
+        if (Math.abs(roadOffset(r.x, r.z)) < 4 && Math.abs(da) < .032)
+          r.yaw -= Math.atan(Math.tan(r.yaw - bearing));
+      }
+    });
     addEventListener('blur', () => { this.buttons.clear(); this.target = 0 });
     canvas.addEventListener('pointerdown', e => canvas.setPointerCapture(e.pointerId));
     canvas.addEventListener('pointermove', e => {
       if ((this.inSaddle || this.standing) && canvas.hasPointerCapture(e.pointerId)) {
+        if(this.watch.holding){this.watch.pan(e.movementX,e.movementY);return}
         this.look = T.MathUtils.clamp(this.look - e.movementX * .006, -2.95, 2.95);
         this.tilt = T.MathUtils.clamp(this.tilt + e.movementY * .004, -.83, .54);
       }
     });
+    canvas.addEventListener('wheel', e => {
+      if(this.watch.observing){e.preventDefault();this.watch.zoom(e.deltaY)}
+    }, {passive:false});
     canvas.addEventListener('dblclick', () => { this.look = this.tilt = 0 });
   }
   advance(seconds: number, steering?: number) {
@@ -122,6 +146,7 @@ export class Journey {
           }
         }
       }
+      this.watch.step(r,tick);
       if (this.inSaddle || this.standing) {
         if (this.buttons.has('KeyQ')) this.look = Math.min(2.84, this.look + tick * 3.5);
         if (this.buttons.has('KeyF')) this.look = Math.max(-2.84, this.look - tick * 3.5);
@@ -151,7 +176,7 @@ export class Journey {
     // The coat follows the saddle down the bank. Apply the same grade to
     // the eye socket, keeping the gait's nod damped and the horizon level.
     const grade = (horse.rotation.x - r.pitch) * (1 - turn) * smooth(t);
-    const pitch = .437 - .174 * turn + this.tilt + .15 * r.pitch - grade * Math.cos(this.look);
+    const pitch = .437 - .174 * turn - ease(8, 50, r.x) * (.205 - .079 * turn) + this.tilt + .15 * r.pitch - grade * Math.cos(this.look);
     const gaze = this.direction.set(-Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
     const peek = Math.sin(this.look) * .22;
     point.set(-peek, 2.297 + r.seat - r.lean * .096,

@@ -1,0 +1,45 @@
+import { dice } from './air';
+import { bridge, centre, fork, lookout, roadside, spur, topZ } from './way';
+import { trunkOf } from '../shared/woods';
+import type { Obstacle } from './ride';
+
+export const supplies: Obstacle[] = [
+  [lookout.site.x, topZ, .4, true], [132.27, topZ - .86, .43],
+  [134.5, topZ + 2.1, .59], [136, topZ + .76, .42],
+];
+const rnd = dice(9071812);
+export const trees = [...roadside];
+for (let i = 0; i < 3950; i++) {
+  const x = 58 + 1142 * rnd(), d = (rnd() < .5 ? -1 : 1) * (6.9 + 171 * rnd() ** 1.6);
+  const z = centre(x) + d, h = 4 + rnd() * 8.6, species = (rnd() < .58 ? 2 : 3) + rnd();
+  if (x < 170 && d > -19 && d < 46 || x < 208 && Math.abs(d - spur(x)) < 5 ||
+    Math.abs(x - bridge) < 14 || x > 915 && Math.abs(d - fork(x)) < 6 || x > 982 && Math.abs(d) < 31) continue;
+  if (Math.sin(x * .057 + .02 * z) + Math.cos(d * .077 + .023 * x) < (Math.abs(d) < 57 ? .6 : -.49)) continue;
+  const w = h * (.14 + rnd() * .17), r = trunkOf(h, species);
+  trees.push({ x, z, h, species, w, r });
+}
+for (const [x, d, h] of [[78, 13, 10], [81, 14, 7.5], [130, 34, 11], [135, 36, 8], [153, 9, 7.2], [166, 6.4, 12],
+  [317, 9, 9], [386, -8, 10], [441, 7, 9], [446, 8, 12], [472, -10, 8], [590, 10, 8], [910, 9, 13], [1019, -14, 8]]) {
+  trees.push({x, z: centre(x) + d, h, species: 2.65, w: h * .25, r: trunkOf(h, 2.65)});
+}
+export const freight = Array.from({ length: 47 }, (_, i) => {
+  const x = 52 + 20 * i + 8 * rnd(), side = i % 3 ? 1 : -1;
+  const z = centre(x) + side * (5.32 + 2 * rnd()) - 1.26;
+  return {x, z, a: rnd() * 6.28, kind: i % 6};
+}).filter(p => Math.abs(p.x - bridge) > 16 && (p.x < 60 || p.x > 153));
+for (const o of freight) supplies.push([o.x, o.z, o.kind === 4 ? .53 : .31]);
+export const huts = Array.from({length: 50}, (_, i) => {
+  const x = 1003 + 10.9 * Math.floor(i / 4) + rnd() * 2 + (i % 4 >= 2 ? 18 : 0);
+  const z = centre(x) + (i % 2 ? -1 : 1) * (10.7 + 3 * rnd() + (i % 4 >= 2 ? 15 : 0));
+  const a = .185 + (rnd() - .5) * .15;
+  return {x,z,a, length: 5.8 + 2 * rnd(), width: 4.95 + 1.52 * rnd(), h: 2.5 + rnd() * 1.25};
+});
+for (const h of huts) if (h.x < 1050) {
+  for (let k = -1; k <= 1; k++) supplies.push([h.x + k * 2, h.z - .19 * k * 2, h.width * .58, true]);
+}
+export const rails = [[bridge - 8, bridge + 8, 4.38], [bridge - 8, bridge + 8, -6.28],
+  [983, 1048, 5.55], [995, 1048, -7.08], [660, 699, 6.12], [710, 740, 6.12]];
+export const railPosts: Obstacle[] = [];
+for (const [lo, hi, d] of rails) {
+  for (let x = lo; x <= hi; x += .48) railPosts.push([x, centre(x) + d, .15, true]);
+}

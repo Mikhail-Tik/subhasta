@@ -255,7 +255,7 @@ export function mount(u: Air, assets: Wardrobe) {
     solve(mesh.matrixWorld, ride);
     turn.set(-.026 + .054 * Math.sin(.84 * t) + .033 * Math.sin(t * 1.93), -.082 - .057 * Math.sin(t * .78), .013 * Math.sin(1.81 * t));
     if (ride) {
-      turn.x = .45 * turn.x + ride.hands * 1.56 - ride.pitch * .38;
+      turn.x = .45 * turn.x + ride.hands * 1.56 - ride.pitch * .38 - ride.exertion * (.167 + .037 * Math.sin(ride.breath * 1.78));
       turn.y = .35 * turn.y + ride.turn * .138;
     }
     neck.makeRotationFromEuler(turn).premultiply(pivot).multiply(back);

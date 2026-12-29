@@ -1,13 +1,26 @@
 import { dice } from './air';
+import { statureOf } from '../shared/stature';
+import { fileBend, roadOffset } from './way';
+export { roadOffset };
 import type { Obstacle, Ride } from './ride';
 
 const rnd = dice(2708);
 export const order = Array.from({ length: 53 }, (_, i) => ({
   x: (i % 28) * 1.75 - 23 + rnd() * .65,
-  z: (i < 28 ? 0 : 1.2) + rnd() * .4, h: .91 + .14 * rnd(), turn: (rnd() - .5) * .35,
+  z: (i < 28 ? 0 : 1.2) + rnd() * .4, h: statureOf(i, rnd() * 1747, {ranks: 3, columnFiles: 18}, true), turn: (rnd() - .5) * .35,
 }));
 export const loop = (p: number, eye = 0) => p - 52 * Math.floor((p - eye + 26) / 52);
-export const roadOffset = (x: number, z: number) => z + 16.28 + .19 * x;
+// Distinguish the files leaving the bivouac from those already on the
+// march. Cohorts move with the men, never with the observing camera.
+export function present(i: number, x: number, t: number) {
+  const cohort = Math.round((x - along(i) - step * t) / 52);
+  if (cohort >= -1 && cohort <= 1) return true;
+  const group = Math.abs(cohort * 7) % 11;
+  if (i >= file) return (group + 2 * (i - file)) % 5 < (group < 3 ? 1 : 3);
+  const slot = i % 28;
+  if (group === 3 || group === 9) return slot === 8 || (i < 28 && slot === 5);
+  return slot < 8 + group * 2 || slot === 24 || (i < 28 && slot === 21);
+}
 
 const file = order.length;
 const step = .83;
@@ -32,7 +45,7 @@ function place(items: Disc[], i: number, x: number, side: number, angle: number)
   const z = -16.28 - .19 * x + lane(i) + side;
   if (i < file) {
     items[i][0] = x;
-    items[i][1] = z;
+    items[i][1] = z + fileBend(x, lane(i));
   } else {
     const dx = forwardX(angle), dz = forwardZ(angle);
     for (let k = 0; k < 4; k++) {
@@ -50,7 +63,8 @@ export function column() {
   return (seconds: number, eye = 0, motion?: Motion[]) => {
     for (let i = 0; i < file + 4; i++) {
       const m = motion?.[i] ?? straight;
-      place(items, i, loop(along(i) + step * (seconds + m.lag), eye), m.side, m.angle);
+      const x = loop(along(i) + step * (seconds + m.lag), eye);
+      place(items, i, present(i, x, seconds + m.lag) ? x : -1e5, m.side, m.angle);
     }
     return items;
   };
@@ -73,7 +87,7 @@ export class Passage {
   private sz = 0;
   constructor(objects: readonly Obstacle[], trees: readonly Obstacle[]) {
     const near = (o: Obstacle) => Math.abs(roadOffset(o[0], o[1]) + 1.5) < 8;
-    this.roadside = objects.filter(near).concat(trees.filter(near));
+    this.roadside = objects.filter(near).concat(trees.filter(near)).sort((a, b) => a[0] - b[0]);
   }
 
   private clear(r: Ride, items: Disc[], i: number) {
@@ -86,7 +100,10 @@ export class Passage {
       if (r.beside.side && (r.beside.x - x) ** 2 + (r.beside.z - z) ** 2 < (.335 + radius) ** 2) return false;
       for (let j = 0; j < items.length; j++)
         if ((j < a || j >= b) && hits(x, z, radius, items[j])) return false;
-      for (const o of this.roadside) if (hits(x, z, radius, o)) return false;
+      for (const o of this.roadside) {
+        if (o[0] > x + 5) break;
+        if (hits(x, z, radius, o)) return false;
+      }
     }
     return true;
   }
@@ -100,10 +117,15 @@ export class Passage {
     const low = Math.min(companion, centre - 1.245 * across, centre + .685 * across) - .38;
     const high = Math.max(companion, centre - 1.245 * across, centre + .685 * across) + .38;
     const items = this.positions(r.columnTime, r.x, this.motion);
+    if (!this.active && (low > 1 || high < -3.91)) return items;
     this.active = false;
     for (let i = 0; i < this.motion.length; i++) {
       const m = this.motion[i], cart = i >= file;
       const x = loop(along(i) + step * (r.columnTime + m.lag), r.x);
+      if (!present(i, x, r.columnTime + m.lag)) {
+        Object.assign(m, straight);
+        continue;
+      }
       const ahead = r.x - x;
       // The outside file opens first and straightens last. A gradual
       // bend leaves the second file a corridor even between close ranks.

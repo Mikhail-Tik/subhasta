@@ -1,13 +1,18 @@
+import { centre, ease, onDeck, relief, roadOffset, spur } from './way';
 import type { Wardrobe } from './skins';
 import * as T from 'three';
 import { atmosphere, dice, world, type Air } from './air';
 
 export function rise(x: number, z: number) {
+  if (x >= 60) return relief(x, z);
   const d = Math.hypot(x, z);
-  return T.MathUtils.smoothstep(d, 6, 39) * (1.5 * Math.sin(.181 * x + .02 * z) + .86 * Math.sin(z * .125) - 3.4)
+  const original = T.MathUtils.smoothstep(d, 6, 39) * (1.5 * Math.sin(.181 * x + .02 * z) + .86 * Math.sin(z * .125) - 3.4)
     + T.MathUtils.smoothstep(d, 52, 190) * (4 + 3 * Math.sin(x * .04 + z * .083));
+  if (x < 26) return original;
+  return T.MathUtils.lerp(original, relief(x, z), ease(26, 60, x));
 }
 export function surfaceHeight(x: number, z: number) {
+  if (x > 60) return onDeck(x, roadOffset(x, z)) ? -5.722 : relief(x, z);
   const track = Math.abs(x - .8 - .5 * Math.sin(.64 * z) + .08 * z + .032 * Math.sin(z * 2));
   const cut = Math.exp(-(((track - .455) * 11) ** 2));
   const lip = Math.exp(-(((track - .552) * 16) ** 2));
@@ -22,6 +27,7 @@ const grid = Array.from({ length: divisions + 1 }, (_, i) => ground((i / divisio
 // Match the two triangles of the rendered plane, even on the coarse
 // downhill cells beyond the camp. Only used while placing scenery.
 export function floorAt(x: number, z: number) {
+  if (x > 37) return surfaceHeight(x, z);
   const cell = (v: number) => T.MathUtils.clamp(grid.findIndex(p => p >= v) - 1, 0, divisions - 1);
   const i = cell(x), j = cell(z), a = grid[i], b = grid[i + 1], c = grid[j], d = grid[j + 1];
   const u = (x - a) / (b - a), v = (z - c) / (d - c);
@@ -32,14 +38,7 @@ export function floorAt(x: number, z: number) {
 }
 
 export function land(u: Air, maps: Wardrobe['maps']) {
-  const g = new T.PlaneGeometry(500, 500, divisions, divisions).rotateX(-Math.PI / 2);
-  const p = g.getAttribute('position');
-  // Concentrate the grid at the hooves. Only the far hills need metre cells.
-  for (let i = 0; i < p.count; i++) {
-    const x = ground(p.getX(i)), z = ground(p.getZ(i));
-    p.setXYZ(i, x, surfaceHeight(x, z), z);
-  }
-  return new T.Mesh(g, new T.ShaderMaterial({
+  const groundMaterial = new T.ShaderMaterial({
     uniforms: {
       ...u, soil: { value: maps.earth }, soilNR: { value: maps['earth-NR'] }, soilHeight: { value: maps['earth-H'] },
       straw: { value: maps.thatch }, strawNR: { value: maps['thatch-NR'] }, strawHeight: { value: maps['thatch-H'] }
@@ -69,19 +68,38 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       return (.13*exp(-d*d)+.6*shoe-.19*exp(-square((d-1.18)*4.)));
     }
     void main(){
+      float dist=distance(cameraPosition,pos);
+      if(dist>92.){
+        vec2 rolling=pos.xz*.04;
+        float crops=.48*n(rolling)+.32*n(rolling*2.)+.2*n(rolling*5.);
+        paint(air(mix(vec3(.105,.114,.077),vec3(.325,.282,.147),crops),pos));return;
+      }
       vec2 p=pos.xz;
       float a=billow(p*.97);
       float path=p.x-.8-.50*sin(p.y*.64)+.08*p.y;
       // The small track empties onto a much wider, trodden surface.
       // Use the same bearing as the axles and both files of foot.
       float crossRoad=p.y+.19*p.x+16.28;
-      float broad=abs(crossRoad+1.13+.32*(a-.5));
+      float way=smoothstep(23.,57.,p.x);
+      float drift=way*(.34*sin(p.x*.11)+.11*sin(p.x*.61));
+      float branch=2.+26.*smoothstep(67.,132.,p.x)*(1.-smoothstep(138.,203.,p.x));
+      float stair=abs(crossRoad-branch)+16.*(1.-smoothstep(63.,69.,p.x)+smoothstep(202.,207.,p.x));
+      float merge=abs(crossRoad+2.6+.48*max(0.,965.-p.x));
+      float fork=min(stair+.35,merge-1.28);
+      path=mix(path,crossRoad-1.88-drift,way);
+      float broad=abs(crossRoad+1.13+.32*(a-.5)) - way*(1.21+.5*billow(.39*p)+drift);
+      broad=min(broad,2.09+fork);
       float crossing=1.-smoothstep(3.15,3.84,broad);
       float road=min(abs(path+.46*(a-.5)),max(0.,broad-2.54));
       float gritMask=billow(p*vec2(5.3,3.4));
       float rut=abs(abs(path+.032*sin(p.y*2.)+.085*(a-.5)+.047*(gritMask-.5))-.455-.021*sin(p.y*5.));
       float wheel=abs(abs(crossRoad+.09*(a-.5)+.031*sin(p.x*3.))-.67);
       rut=min(rut,wheel);
+      if(way>.5){
+        float other=abs(abs(crossRoad-1.99+.36*drift+.09*(a-.5))-.64);
+        rut=min(rut,min(other,abs(merge-.69)));
+        rut=min(rut,abs(stair-.37)*1.6);
+      }
       float broken=.39+.61*smoothstep(.22,.71,billow(p*2.1));
       float furrow=exp(-square(rut*(11.+7.*gritMask)))*broken;
       float verge=smoothstep(.62,1.27,road+.07*billow(6.*p));
@@ -107,7 +125,7 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       c+=.015*edge*(.7+dry);
       // The cut banks slope into the tracks. Pool boundaries are level,
       // the clumps of soil at the waterline break up the reflected sky.
-      float hollow=.605*furrow+1.03*shadow(p,vec2(.618,-.28),vec2(.41,.79))+
+      float hollow=.605*furrow+way*(.47*smoothstep(.53,.71,billow(vec2(p.x*.17,crossRoad*.84)))+.14*furrow)+1.03*shadow(p,vec2(.618,-.28),vec2(.41,.79))+
         1.02*shadow(p,vec2(1.31,1.62),vec2(.54,.93))+.99*shadow(p,vec2(.55,-2.74),vec2(.37,.79));
       float basin=hollow-.54*dry+.47*billow(p*vec2(2.2,1.2))+.23*gritMask+.21*a-.42*stamp;
       float wet=smoothstep(.65,.91,basin)*(1.-verge);
@@ -170,8 +188,38 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       c*=1.-.61*shadow(p,vec2(3.51,-4.6),vec2(.48,.33))-.7*shadow(p,vec2(2.39,-2.4),vec2(.38,.32));
       c*=1.-.79*shadow(p,vec2(2.46,-.43),vec2(.55,.48))-.64*shadow(p,vec2(1.78,.11),vec2(.39,.36));
       c*=1.-.74*shadow(p,vec2(1.405,.375),vec2(.27,.23))-.61*shadow(p,vec2(-.164,-1.14),vec2(.22,.23));
+      if(way>0.){
+        float crop=billow(p*vec2(.085,.14));
+        vec3 stubble=vec3(.248,.201,.103)*(.51+.8*turf);
+        float harvested=smoothstep(.31,.69,crop+sin(p.x*.017+p.y*.029)*.12);
+        c=mix(c,stubble,way*verge*harvested*.74);
+        float bank=abs(crossRoad+1.1);
+        c*=1.-way*.25*smoothstep(3.7,6.,bank)*smoothstep(.5,.76,billow(.24*p));
+        c*=1.-.21*way*smoothstep(.38,.62,crop);
+        vec2 v=p-vec2(133.,-13.55);
+        c*=1.-.57*exp(-dot(v,v)*2.3);
+        if(abs(p.x-463.)<12.) c*=.59+.41*smoothstep(3.,11.,abs(p.x-463.));
+      }
       paint(air(c,pos));
-    }`}));
+    }`});
+  const group = new T.Group();
+  const strip = (xs: number[]) => {
+    const g = new T.PlaneGeometry(1, 1, xs.length - 1, divisions).rotateX(-Math.PI / 2);
+    const p = g.getAttribute('position');
+    for (let i = 0; i < p.count; i++) {
+      const x = xs[i % xs.length], j = Math.floor(i / xs.length), d = 500 * (j / divisions - .5);
+      const z = T.MathUtils.lerp(grid[j], centre(x) + d * (.11 + .89 * (d/250)**2), ease(38, 70, x));
+      p.setXYZ(i, x, x > 38 ? rise(x, z) : surfaceHeight(x, z), z);
+    }
+    g.computeBoundingSphere();
+    group.add(new T.Mesh(g, groundMaterial));
+  };
+  // Equal edge samples on neighbouring strips, including the old camp grid.
+  const first = grid.filter(x => x < 38);
+  strip([...first, 38]);
+  for (let x = 38; x < 1438; x += 50)
+    strip(Array.from({ length: 81 }, (_, i) => x + i * .625));
+  return group;
 }
 
 // Staggered wood edges. Each crown is cut through by gaps of several sizes.
@@ -192,6 +240,10 @@ function forest() {
     trees.push({ x, y: rise(x, z) - .5, z, h, w });
   }
   for (const tree of trees) {
+    if (tree.x > 48 && tree.z > centre(tree.x) && tree.z - centre(tree.x) < 44 &&
+        (tree.x < 166 || Math.abs(tree.z - centre(tree.x) - spur(tree.x)) < 3)) {
+      tree.z += 46; tree.y = rise(tree.x,tree.z) - .5;
+    }
     if (Math.abs(tree.z + .19 * tree.x + 17.5) < 4.85) {
       tree.z -= 10;
       tree.y = rise(tree.x, tree.z) - .5;
@@ -207,7 +259,7 @@ function crowns(u: Air) {
   const rnd = dice(271812), clumps: number[] = [];
   for (const { x, y, z, w, h } of woodland) {
     const near = Math.hypot(x - 9, z + 11) < 62;
-    const count = near ? 13 : 4;
+    const count = near ? 15 : 7;
     for (let i = 0; i < count; i++) {
       const a = z + i * 2.4 + (rnd() - .5) * .53;
       const t = (i + rnd()) / count;
@@ -321,7 +373,7 @@ export function wood(u: Air) {
       float shade=billow(seed.xy*2.+seed.z);
       float r=length(vec2(coord.x*1.12,(coord.y-.59)*2.4));
       bool trunk=abs(coord.x)<.06*(1.-coord.y);
-      if(!trunk && (r+1.19*shade>1.25 || shade>.63))discard;
+      if(!trunk && (r+1.27*shade>1.12 || shade>.54 || n(seed.xy*8.+seed.z)>.81))discard;
       paint(air(vec3(.048,.074,.085)+shade*.107,pos));
     }`}));
   const stems = new T.BufferGeometry();

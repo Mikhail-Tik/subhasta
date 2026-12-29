@@ -13,10 +13,14 @@ const lines = [
   'Жесты, голоса, посадка и путь гонца — допущение.',
   'А. И. Михайловский-Данилевский. Описание Отечественной войны 1812 года. Ч. 2, 1840, с. 253.',
   'М. И. Богданович. История Отечественной войны 1812 года. Т. 2, 1859, с. 229–230.',
+  'Пригорок, трубка у встречного, мост, вид домов и слова наблюдателя — реконструкция.',
+  'Дороги сходились перед Можайском. А. П. Ермолов, Записки, с. 196–197.',
+  'На передовой была зрительная трубка. Михайловский-Данилевский, ч. 2, с. 268.',
+  'Гул людей · mamuts@gma... · radio aporee 22040_25598 · Лиссабон · фрагмент, CC BY 3.0',
   'А. В. Висковатов. Ч. 16, рис. 2190 — профиль офицера. Ч. 10, рис. 1308 — сума гренадера.',
 ];
 
-export function card(host: HTMLElement) {
+export function card(host: HTMLElement, readSource: () => boolean) {
   document.title = 'Рассвет гонца · Бородино';
   const bar = document.createElement('div'), line = document.createElement('button');
   const back = document.createElement('button');
@@ -48,25 +52,26 @@ export function card(host: HTMLElement) {
     if (bar.offsetWidth > innerWidth * .94)
       bar.style.fontSize = (parseFloat(getComputedStyle(bar).fontSize) * innerWidth * .94 / bar.offsetWidth) + 'px';
   }
-  line.addEventListener('click', () => show(index + 1));
+  const flip = () => show(readSource() ? 0 : index + 1);
+  line.addEventListener('click', flip);
   addEventListener('keydown', e => {
     if (e.key === 'Escape') {
       e.preventDefault();
       if (index || !home) show(0);
       else back.click();
     }
-    if (e.code === 'KeyI') show(index + 1);
+    if (e.code === 'KeyI' && !e.repeat) flip();
   });
   addEventListener('resize', () => show(index));
   host.appendChild(bar);
   show(0);
   let raised = false;
-  return (inSaddle: boolean, blocked = false, standing = false, arrival = 0) => {
+  return (inSaddle: boolean, blocked = false, standing = false, arrival = 0, detail = '') => {
     if (arrival !== fading) {
       fading = arrival;
       if (!index && !hint) bar.style.opacity = String(1 - fading);
     }
-    const next = blocked ? 'Тесно. Для спуска нужно место сбоку.' : standing ? 'E · снова в седло' : inSaddle ? '' : 'Вы — гонец. Пакет для государя у вас.   E · в седло   I · о донесении';
+    const next = detail || (blocked ? 'Тесно. Для спуска нужно место сбоку.' : standing ? 'E · снова в седло' : inSaddle ? '' : 'Вы — гонец. Пакет для государя у вас.   E · в седло   I · о донесении');
     if (next !== hint) { hint = next; show(index) }
     if (raised === inSaddle) return;
     raised = inSaddle;

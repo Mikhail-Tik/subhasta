@@ -6,14 +6,15 @@ import { team } from './team';
 import { middle } from './middle';
 import { B, P } from '../geometry';
 import { Kit } from '../room/props';
-import { order, loop, forwardX, forwardZ, type Motion } from './formation';
+import { fileBend } from './way';
+import { order, loop, present, forwardX, forwardZ, type Motion } from './formation';
 import { atmosphere, type Air } from './air';
 import { rise, surfaceHeight } from './land';
 import { shako } from './portrait';
 import type { Wardrobe } from './skins';
 
 const iron = 0x352921, oak = 0x644531, strap = 0x3d281c;
-function wheel(broken: boolean) {
+export function wheel(broken: boolean) {
   const k = new Kit(), arc = broken ? 4.65 : 2 * Math.PI;
   for (let i = 0; i < 12; i++) {
     const a = i * Math.PI / 6, r = broken && a > 4.65 ? .26 - .13 * Math.sin(i) : .516;
@@ -27,7 +28,7 @@ function wheel(broken: boolean) {
   return k.done();
 }
 
-function pack() {
+export function pack() {
   const k = new Kit();
   k.put(new RoundedBoxGeometry(.338, .166, .317, 4, .026), 0x573e2c, [0, .091, 0]);
   k.put(new RoundedBoxGeometry(.343, .051, .301, 3, .017), 0x6c523b, [0, .16, .016]);
@@ -110,6 +111,8 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
   const heading = -Math.atan2(1, .19);
   const columnTime = { value: 0 };
   function line(source: T.BufferGeometry, count: number, mode: number) {
+    if (mode === 1 && !source.hasAttribute('bend'))
+      source.setAttribute('bend', new T.BufferAttribute(new Float32Array(source.attributes.position.count * 3), 3));
     const g = new T.InstancedBufferGeometry();
     g.setAttribute('position', source.getAttribute('position'));
     if (mode === 1) for (const name of ['normal', 'bend', 'tint']) g.setAttribute(name, source.getAttribute(name));
@@ -147,7 +150,8 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
         void main(){
           int b=int(bone+.5);
           float phase=anchor.w*8.33;
-          float t=(time+march.x)*4.55+phase;
+          float t=(time+march.x)*(4.55+.34*sin(phase*.18))+phase;
+          float age=sin(phase*3.45)*.5+.5;
           float pace=min(1.,march.y);
           vec3 p=position;
           int fabric=int(part+.5);
@@ -169,7 +173,15 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
           #endif
           #if KIND == 0
             if (fabric==${P.flash}) p=vec3(0.,1.47,-.036);
-            float sway=.018*sin(t)*pace;
+            float sway=(.009+.022*age)*sin(t)*pace;
+            float width=.98+.065*sin(phase*7.1);
+            float reach=smoothstep(.93,.99,sin(.82*time+phase*13.21));
+            if(b!=${B.head}) p.x*=width;
+            float grime=.91+.19*sin(5.44*phase)+.08*sin(p.y*11.+phase);
+            dye*=grime;
+            if(fabric==${P.coat}) dye*=mix(vec3(.58,.81,.74),vec3(.98,.92,.84),age);
+            if(fabric==${P.trousers}) dye*=.85+.41*smoothstep(.09,.69,p.y);
+            if(fabric==${P.belts}) dye*=.79+.39*age;
             if(b==${B.musket}){
               float a=.238+.074*sin(phase)+.032*cos(t);
               p.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.yz;
@@ -183,14 +195,14 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
             }
             if(b==7||b==8){
               p.z+=(.18*sin(t)*pace+.047*sin(phase))*max(0.,1.43-p.y);
-              float lift=march.z*(2.17+.18*sin(time*9.+phase));
+              float lift=reach*1.88+march.z*(2.17+.18*sin(time*9.+phase));
               p.yz=mat2(cos(lift),sin(lift),-sin(lift),cos(lift))*(p.yz-vec2(1.39,0.))+vec2(1.39,0.);
-              p.x-=march.z*.12*smoothstep(.12,.53,-p.z);
+              p.x-=(march.z+reach)*.12*smoothstep(.12,.53,-p.z);
             }
             if(b==9||b==10) p.z-=.19*max(0.,1.19-p.y);
             p.x+=sway*smoothstep(.15,1.26,p.y);
             p.y-=.024*abs(sin(t))*smoothstep(.1,.81,p.y);
-            p.z-=(.096+.053*sin(phase))*max(.0,p.y-.95);
+            p.z-=(.031+.148*age)*max(.0,p.y-.95);
           #elif KIND == 1
             detail=1.-smoothstep(4.8,13.,distance(cameraPosition,anchor.xyz));
             p+=detail*bend;
@@ -199,7 +211,11 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
             slopeNormal.xz=mat2(bearing.x,-bearing.y,bearing.y,bearing.x)*normal.xz;
             // Dye, dark leg points and the hollows under the cloth and harness.
             dye*=mix(1.,clamp(.57+.56*tint.x,.51,1.08),detail);
-            if(fabric==${P.hide}) dye*=1.-.51*tint.y;
+            if(fabric==${P.hide}){
+              float bay=.91+.17*sin(phase*15.81);
+              dye=vec3(.211,.107,.046)*bay*(1.-.69*tint.y)*(.52+.57*tint.x);
+              dye*=.58+.42*smoothstep(.16,.96,p.y);
+            }
             if(fabric==${P.coat}){
               // Draw in the waist. Keep the inset seam on each back panel.
               float cut=smoothstep(1.71,1.85,p.y)*(1.-smoothstep(2.05,2.16,p.y));
@@ -269,9 +285,9 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
           float edge=max(.0,dot(normal,normalize(vec3(-.3,.68,-.7))));
           vec3 cloth=dye*(.51+.74*edge);
           #if KIND == 1
-            float nap=n(vec2(local.x+local.z*.47,local.y)*vec2(141.,74.));
+            float nap=n(vec2(local.x+local.z*.47,local.y)*vec2(258.,112.));
             float rim=pow(1.-abs(dot(normal,normalize(pos-cameraPosition))),3.);
-            cloth+=detail*(cloth*.35*(nap-.5)+vec3(.14,.12,.093)*rim*(.36+edge));
+            cloth+=detail*(cloth*.57*(nap-.5)+vec3(.089,.068,.037)*rim*(.36+edge)*(.31+nap));
           #endif
           #if KIND == 2
             vec2 uv=vec2(canvas.x+canvas.z*.63,canvas.y-.75*canvas.z);
@@ -285,8 +301,11 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
           // A single veil across the column. Patchy *density*, not a
           // separate blue overlay on boots at the bottom of the hollow.
           float veil=.08+.19*billow(pos.xz*.12+vec2(time*.02,.0));
-          float end=smoothstep(24.,48.,length(pos-cameraPosition));
-          vec3 lost=bank(normalize(pos-cameraPosition))*.77;
+          float end=smoothstep(30.,48.,length(pos-cameraPosition));
+          #if KIND == 0
+            end=mix(end,smoothstep(78.,134.,length(pos-cameraPosition)),smoothstep(23.,37.,cameraPosition.x));
+          #endif
+          vec3 lost=bank(normalize(pos-cameraPosition))*(.78+.13*day);
           paint(mix(mix(fog,vec3(.358,.409,.515),veil*farFog*(1.23-opacity)),lost,end));
         }`});
     const mesh = new T.Mesh(g, material);
@@ -299,7 +318,10 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
   const walking = line(middle(false), order.length, 0);
   // A single box around the entire procession also submitted all the
   // wagons behind the camera in a close-up of the hand.
-  const groups = [walking, train, draught, wheels];
+  const file = line(middle(false, 'near'), order.length, 0);
+  const further = line(middle(false, 'far'), order.length * 4, 0);
+  const pulling = line(middle(true, 'near'), 4, 1);
+  const groups = [walking, train, draught, wheels, file, further, pulling];
   // One instanced draw for contact shadows, in the same sloping frames as
   // the figures. They fade into the hollow together with the feet.
   const contact = new T.InstancedBufferGeometry();
@@ -335,10 +357,14 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
   scene.add(shade);
   const m = new T.Matrix4(), view = new T.Frustum(), bound = new T.Sphere();
   function at(mesh: ReturnType<typeof line>, i: number, x: number, z: number, height = 1, angle = 0, lift = 0, motion?: Motion) {
-    if (Math.abs(x - camera.position.x) > 48 || Math.abs(z - camera.position.z) > 48) return;
+    const distance = Math.max(Math.abs(x - camera.position.x), Math.abs(z - camera.position.z));
+    if (distance > 48 && mesh !== walking) return;
+    const soldier = mesh === walking;
+    if (soldier && distance > 14) mesh = distance > 39 ? further : file;
+    if (mesh === draught && distance > 14) mesh = pulling;
     const y = surfaceHeight(x, z) + lift;
     bound.center.set(x, y + (mesh === wheels ? 0 : 1), z);
-    bound.radius = mesh === train ? 3.65 : mesh === wheels ? .63 : mesh === draught ? 2.22 : 1.84;
+    bound.radius = mesh === train ? 3.65 : mesh === wheels ? .63 : mesh === draught || mesh === pulling ? 2.22 : 1.84;
     if (!view.intersectsSphere(bound)) return;
     const buffer = mesh.rows.array, j = mesh.count++ * 12;
     buffer[j] = x; buffer[j + 1] = y; buffer[j + 2] = z; buffer[j + 3] = i;
@@ -351,11 +377,11 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
     buffer[j + 9] = motion?.lag ?? 0;
     buffer[j + 10] = motion?.pace ?? 1;
     buffer[j + 11] = motion?.signal ?? 0;
-    if (mesh !== wheels) {
+    if (mesh !== wheels && distance < 48) {
       const a = prints.array, first = 7 * contact.instanceCount++;
       a[first] = x; a[first + 1] = y; a[first + 2] = z;
       a[first + 3] = sx; a[first + 4] = sz;
-      a[first + 5] = mesh === walking ? .52 : 1.37;
+      a[first + 5] = soldier ? .52 : 1.37;
       a[first + 6] = mesh === train ? .95 : .43;
     }
   }
@@ -371,9 +397,11 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
     for (let i = 0; i < order.length; i++) {
       const o = order[i], move = motion?.[i];
       const first = loop(o.x + .83 * (t + (move?.lag ?? 0)), eye);
-      for (let x = first - 52; x <= first + 53; x += 52) {
+      const depth = eye < 36 ? 49 : 134;
+      for (let x = first - 156; x <= first + 156; x += 52) {
+        if (Math.abs(x - eye) > depth || !present(i, x, t + (move?.lag ?? 0))) continue;
         const angle = o.turn + .087 * Math.sin(1.15 * t + i) + (move?.angle ?? 0);
-        at(walking, i, x, -19.52 - .19 * x + o.z + (move?.side ?? 0), o.h, angle, 0, move);
+        at(walking, i + 59 * Math.round((x - o.x - .83 * (t + (move?.lag ?? 0))) / 52), x, -19.52 - .19 * x + o.z + fileBend(x, -3.24 + o.z) + (move?.side ?? 0), o.h, angle, 0, move);
       }
     }
     for (let i = 0; i < 4; i++) {
@@ -381,6 +409,7 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
       const first = loop(.83 * (t + (move?.lag ?? 0)) - .32 + i * 13, eye);
       const fx = forwardX(angle), fz = forwardZ(angle);
       for (let x = first - 52; x <= first + 53; x += 52) {
+        if (!present(order.length + i, x, t + (move?.lag ?? 0))) continue;
         const z = -16.28 - .19 * x + (move?.side ?? 0);
         at(train, i, x, z, 1, angle, 0, move);
         at(draught, i, x + 2.46 * fx, z + 2.46 * fz, 1, angle, 0, move);

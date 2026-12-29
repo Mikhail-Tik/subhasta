@@ -10,7 +10,7 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
   });
   const settings = {
     plate: { value: target.texture }, zMap: { value: target.depthTexture }, focus: { value: 4.7 }, aperture: { value: 1 },
-    arrival: { value: 0 }, pixel: { value: new T.Vector2() }, near: { value: camera.near }, far: { value: camera.far },
+    scope: { value: 0 }, daylight: { value: 0 }, arrival: { value: 0 }, pixel: { value: new T.Vector2() }, near: { value: camera.near }, far: { value: camera.far },
   };
   const quad = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({
     depthWrite: false, depthTest: false, uniforms: settings,
@@ -21,7 +21,7 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
     fragmentShader: /* glsl */ `
       uniform sampler2D plate,zMap;
       uniform vec2 pixel;
-      uniform float near,far,focus,aperture,arrival;
+      uniform float near,far,focus,aperture,arrival,scope,daylight;
       varying vec2 v;
       void main(){
         float z=texture2D(zMap,v).r;
@@ -42,6 +42,14 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
         // Open the vignette into the light over the road, keeping the
         // reins and the rider in the same uninterrupted shot.
         c+=arrival*(c*.061*dot(e,e)+vec3(.046,.037,.028)*(1.+e.y)*.39);
+        c*=1.+daylight*vec3(.145,.078,-.015);
+        float pupil=length(e*vec2(pixel.y/pixel.x,1.));
+        if(scope>0.){
+          float ring=exp(-abs(pupil-.936)*63.);
+          vec3 rim=vec3(.035,.023,.018)+ring*vec3(.24,.163,.081)*(.56+.44*e.y);
+          c=mix(c,rim,scope*smoothstep(.804,.918,pupil));
+          c*=1.-.24*scope*smoothstep(.36,.854,pupil);
+        }
         float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))-.5;
         gl_FragColor=vec4(c+grain*.024,1.);
       }`,
@@ -66,6 +74,7 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
       target.viewport.set(0, 0, target.width, target.height);
       renderer.setRenderTarget(null);
     },
+    light(value: number, scope: number) { settings.daylight.value = value; settings.scope.value = scope },
     depart(value: number) { settings.arrival.value = value },
     focus(distance: number, aperture = 1) {
       settings.focus.value = distance;

@@ -9,10 +9,11 @@ export function exhale(u: Air) {
   geometry.setIndex(quad.index);
   geometry.setAttribute('position', quad.attributes.position);
   geometry.instanceCount = 32;
+  const respiration = { value: 0 };
   const material = new T.ShaderMaterial({
-    uniforms: u, transparent: true, depthWrite: false,
+    uniforms: { ...u, respiration }, transparent: true, depthWrite: false,
     vertexShader: /* glsl */ `
-      uniform float time;
+      uniform float respiration;
       varying vec3 pos;
       varying vec2 v;
       varying float age, density, seed;
@@ -20,7 +21,7 @@ export function exhale(u: Air) {
         float side=float(gl_InstanceID%2)*2.-1.;
         float emission=float(gl_InstanceID/2)*.083;
         seed=float(gl_InstanceID)*.524;
-        age=mod(time-.51-emission,3.52);
+        age=mod(respiration-.51-emission,3.52);
         float pulse=smoothstep(-.14,.21,emission)*(1.-smoothstep(.74,1.37,emission));
         density=pulse*(1.-smoothstep(.14,1.44,age));
         float jet=1.-exp(-3.1*age);
@@ -47,5 +48,5 @@ export function exhale(u: Air) {
   });
   const mesh = new T.Mesh(geometry, material);
   mesh.frustumCulled = mesh.matrixAutoUpdate = false;
-  return { mesh, update(bit: T.Matrix4) { mesh.matrix.copy(bit); mesh.matrixWorldNeedsUpdate = true } };
+  return { mesh, update(bit: T.Matrix4, clock = u.time.value) { respiration.value = clock; mesh.matrix.copy(bit); mesh.matrixWorldNeedsUpdate = true } };
 }

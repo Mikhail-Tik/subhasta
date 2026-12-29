@@ -150,7 +150,7 @@ export function officer(f: Figure, assets: Wardrobe) {
       raised = false;
     }
   }
-  function pose(t: number, horse: T.Mesh, ride?: Ride, progress = 0, eyes = false) {
+  function pose(t: number, horse: T.Mesh, ride?: Ride, progress = 0, eyes = false, take = 0) {
     position(ride, horse, progress, eyes);
     const breath = Math.sin(1.73 * t), bias = Math.sin(.73 * t);
     const w = smooth(progress), split = smooth((progress - .26) / .59);
@@ -163,7 +163,7 @@ export function officer(f: Figure, assets: Wardrobe) {
     turn('neck', .045 - .27 * lean, .08 * resting);
     turn('skull', -.15 * resting - .095 * Math.sin(.85 * t) * resting - .47 * lean,
       .16 * resting + .135 * Math.sin(.57 * t) * resting, .028 * bias);
-    if (ride?.beside.side === -1 && split < 1) {
+    if (ride?.beside.side === -1 && split < 1 && !take) {
       // On the other flank the left hand keeps both reins until seated.
       turn('upperL', -.68 + w * .055 - lean + hands, -.01, .065);
       turn('armL', -1.13 - .272 * w + .76 * hands, -.11 - .26 * w);
@@ -173,13 +173,13 @@ export function officer(f: Figure, assets: Wardrobe) {
       turn('handR', -.11 + .09 * split, .173 * split, -.106 * split);
       return { right: palm.right(split), left: poseLeft(1), split, reverse: true };
     }
-    turn('upperR', -.684 - .021 * bias + w * .062 - lean + hands - reach, .01, -.056 - .009 * w);
-    turn('armR', -1.13 - .041 * breath - .272 * w + .62 * hands + 1.24 * reach, .11 + .262 * w);
+    turn('upperR', -.684 - .021 * bias + w * .062 - lean + hands - reach - take*.376, .01+take*.18, -.056 - .009 * w);
+    turn('armR', -1.13 - .041 * breath - .272 * w + .62 * hands + 1.24 * reach - .237*take, .11 + .262 * w);
     turn('handR', .11 - .13 * w, .067 + .106 * w, -.014 - .092 * w);
     turn('upperL', .14 + split * (-.766 - lean + hands - .65 * reach), .25 * (1 - split), .13 - split * .063);
     turn('armL', -.49 + split * (-.912 - .034 * breath + .76 * hands + .78 * reach), .13 - split * .5);
     turn('handL', -.11 + .083 * split, -.17 * split, .101 * split);
-    return { right: palm.right(1), left: poseLeft(split), split };
+    return { right: palm.right(1), left: poseLeft(Math.max(take,split)), split: split*(1-take), reverse: take>0 };
   }
   return { mesh, pose };
 }
