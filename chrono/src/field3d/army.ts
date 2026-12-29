@@ -163,6 +163,12 @@ const CHAINS = [0, 12, -12, 24, -24, 36, -36, 48, -48, 60, -60, 72, 84, 96, 108,
 const HORSE_STRIDE = { walk: 1.7, trot: 2.6, gallop: 3.6, charge: 4.6 } as const;
 const RUN_STEP = 1.05;
 const HEADGEAR: Record<string, Headgear> = { shako: 'shako', kiver: 'kiver', bearskin: 'bearskin', 'helmet-crest': 'helmet', bicorne: 'bicorne', czapka: 'czapka', colpack: 'colpack', 'cossack-cap': 'cossack', 'militia-cap': 'cap' };
+/* L-119: the ground of a column on its way from `s0` on, by pieces of 20 m: on each it is from the time its head has gone `from` metres to the time it has gone `to` */
+const bedOf = (l: WayLine, s0: number, ahead: number, long: number, wall: boolean, slack = 10): { b: Block; from: number; to: number }[] => {
+  const out: { b: Block; from: number; to: number }[] = [];
+  for (let s = s0 + 10; s < l.length; s += 20) { const q = l.at(s); out.push({ b: groundBlock(q.x, q.z, wall ? q.yaw + Math.PI / 2 : q.yaw, wall ? 1.6 : 3.4, 11), from: s - ahead - slack, to: s - ahead + long }); }
+  return out;
+};
 /** The palette of a plate. A kaftan has no facings: what the plate does not colour of its collar and cuffs, and a cap of cloth, is of the
  *  coat's own cloth; the piping (the cossacks' stripe, the top of their cap) takes the place of the epaulettes it does not wear. */
 const dressOf = (d: UniformDrawing): Palette => {
@@ -1188,7 +1194,7 @@ export class Army {
       const l = this.ways.lines[o.way]!, w = part.wall, long = w ? part.front : lengthOnWay(part.spec, 'march', depthOf('march', part.men, { ...part.spec, crewPerGun: 8 }));
       /* (those from the wall: from the tower's door on, their first man ahead of the middle of them) */
       const s0 = w ? w.down!.line.length : 0, ahead = w ? w.s + long / 2 : o.at ?? 0;
-      for (let s = s0 + 10; s < l.length; s += 20) { const q = l.at(s); out.push({ b: groundBlock(q.x, q.z, w ? q.yaw + Math.PI / 2 : q.yaw, w ? 1.6 : 3.4, 11), from: o.off + (s - ahead - 10) / o.v, to: Math.min(o.came, o.off + (s - ahead + long) / o.v), own: a }); }
+      out.push(...bedOf(l, s0, ahead, long, !!w).map((q) => ({ b: q.b, from: o.off + q.from / o.v, to: Math.min(o.came, o.off + q.to / o.v), own: a })));
     });
     return out;
   }
@@ -1342,12 +1348,14 @@ export class Army {
   private readonly queue = new Map<unknown, number>();
   private crossed(): Map<ArmyUnit, Over[][]> {
     if (this.overs) return this.overs;
-    this.overs = new Map(); this.queue.clear();
+    this.overs = new Map(); this.queue.clear(); this.beds = new Taking();
     const all = this.units.flatMap((a) => { const p = this.plans.get(a.u.id)!; return p.legs.flatMap((leg, i) => (leg.over ? [{ a, leg, i, r: p.recs[i]!, to: p.recs[i + 1]! }] : [])); }).sort((p, q) => p.r.m - q.r.m || this.index.get(p.a)! - this.index.get(q.a)!);
     for (const q of all) { const at = this.laid.get(q.a)!, row = this.overs.get(q.a) ?? []; row[q.i] = this.crossing(q.a, q.leg, q.r, q.to, at[q.i]!, at[q.i + 1]!); this.overs.set(q.a, row); }
     return this.overs;
   }
 
+  /* the ground of all who go over the bridges and through the gates, by the time they are on it (L-119) */
+  private beds = new Taking();
   /* L-69: the ways of a unit's parts over a bridge. They go one after another, as one column: the nearest battalion first, each with its
      skirmishers behind it, the battery last (its guns stand over the river until the foot are across); each gets to the bridge as the
      one before it leaves the ramp's foot behind. All go at one pace: the route step, or as fast as it must be for the last of them to
@@ -1385,12 +1393,20 @@ export class Army {
     /* (horsemen who go by themselves go at their walk) */
     let v = heads.every((k) => a.parts[k]!.kind === 'horse') ? DRILL.walk : ROUTE_SPEED, plan: { k: number; way: Road; off: number; came: number; gun: boolean; free: [unknown, number][] }[] = [];
     for (let tries = 0; tries < 3; tries++) {
-      const busy = new Map(this.queue), stairs = new Map<object, number>();
+      const busy = new Map(this.queue), stairs = new Map<object, number>(), beds = new Taking();
       plan = heads.map((k, j) => {
         const part = a.parts[k]!, long = columns[j]! + BATTALION_INTERVAL / 2, t = down(k)?.tower;
         /* he comes soonest there; a bridge that will be taken up before his last man is over is no way */
         const all = ways[j]!.map((way) => { const off = Math.max(ready, (t && stairs.get(t)) ?? -Infinity, ...way.marks.map((q) => (busy.get(q.key) ?? -Infinity) - q.at / v)); return { way, off, came: off + way.long / v }; });
         const best = all.filter(({ way: { d, foot }, off }) => d?.until === undefined || (off + foot / v >= d.from! * 60 && off + (foot + long + d.len + 60) / v <= d.until * 60)).sort((p, q) => p.came - q.came)[0] ?? all[0]!;
+        /* L-119: whose way another column crosses or joins lets it by: he sets off as much later (as long as his bridge stands) */
+        const bed = bedOf(best.way.line, 0, best.way.at, columns[j]!, false, 2), until = best.way.d?.until, latest = until === undefined ? Infinity : until * 60 - (best.way.foot + long + best.way.d!.len + 60) / v;
+        for (let wait = 0; wait <= 600 && !part.wall && best.off + wait <= latest; wait += 15) {
+          const off = best.off + wait;
+          if (!bed.every((q) => { const from = off + q.from / v, to = off + q.to / v; return this.beds.free(q.b, from, to, 0) && beds.free(q.b, from, to, 0); })) continue;
+          best.off = off; best.came += wait; break;
+        }
+        for (const q of bed) beds.add(q.b, best.off + q.from / v, best.off + q.to / v);
         const free = best.way.marks.map((q): [unknown, number] => [q.key, best.off + (q.at + long) / v]);
         for (const [key, sec] of free) busy.set(key, sec);
         if (t) stairs.set(t, best.off);
@@ -1408,6 +1424,7 @@ export class Army {
       const w = a.parts[q.k]!.wall, o: Over = { way: this.ways.add(w?.down ? onward(w.down, q.way.line) : q.way.line), ...(w ? { at: w.s } : q.way.at ? { at: q.way.at } : {}), form: Math.max(t0 + late, q.off - (q.gun ? 100 : DRILL.form)), off: q.off, v, came: q.came };
       out[q.k] = o;
       if (w) w.leaves = o;
+      else for (const g of bedOf(q.way.line, 0, q.way.at, columns[heads.indexOf(q.k)]!, false, 2)) this.beds.add(g.b, q.off + g.from / v, q.off + g.to / v);
       for (let k = q.k + 1; k < a.parts.length && a.parts[k]!.kind !== 'foot' && a.parts[k]!.kind !== 'gun' && a.parts[k]!.kind !== 'horse'; k++) out[k] = o;
     }
     return out;

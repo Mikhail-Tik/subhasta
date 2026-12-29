@@ -186,6 +186,28 @@ describe('the night the town was left', () => {
     });
     expect(g.roads!.decks.filter((d) => d.until !== undefined).length).toBe(2);
   });
+  it('a column whose way another one crosses or joins lets it by: they do not go through one another', async () => {
+    const { army, crowd } = await smolensk, men = crowd as unknown as { alive: number[]; manAt(row: number, n: number, out: Float64Array): boolean }, out = new Float64Array(2);
+    let all = 0, over = 0;
+    for (const m of [1619, 2445, 2457, 2466, 2966, 2977, 2988, 2999, 3010]) {
+      army.update(m * 60, eye);
+      const cells = new Map<number, number[]>(), X: number[] = [], Z: number[] = [], who: number[] = [];
+      let body = 0;
+      for (const a of army.units) if (a.u.side === 'russia') for (const p of a.parts) {
+        if (p.wall || (p.kind !== 'foot' && p.kind !== 'skirm')) continue;
+        body++; men.alive[p.row] = Math.round(crowd.pose(p.row).alive * p.men);
+        for (let j = 0; j < men.alive[p.row]!; j++) if (men.manAt(p.row, j, out)) { X.push(out[0]!); Z.push(out[1]!); who.push(body); }
+      }
+      const hit = new Uint8Array(X.length);
+      for (let i = 0; i < X.length; i++) {
+        const cx = Math.floor(X[i]! / 0.5), cz = Math.floor(Z[i]! / 0.5), k = cx * 1000003 + cz;
+        for (let u = -1; u <= 1; u++) for (let v = -1; v <= 1; v++) for (const o of cells.get((cx + u) * 1000003 + cz + v) ?? []) if (who[o] !== who[i] && Math.hypot(X[o]! - X[i]!, Z[o]! - Z[i]!) < 0.42) hit[o] = hit[i] = 1;
+        const c = cells.get(k); if (c) c.push(i); else cells.set(k, [i]);
+      }
+      all += X.length; for (const h of hit) over += h;
+    }
+    expect(all).toBeGreaterThan(200000); expect(over / all).toBeLessThan(0.0005);
+  });
   it('who forms among the houses forms on his way, not behind the place it begins from, and not an hour before his turn', async () => {
     const { g, army, inside } = await smolensk;
     let ahead = 0;
