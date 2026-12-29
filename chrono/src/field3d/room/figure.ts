@@ -138,16 +138,53 @@ export function band(y: number, h: number, t: number, seed: number, woman = fals
 
 /** A strap on the trunk: high at `side` (±1) near the neck, low at the other hip, w broad. */
 export function strapOn(side: number, w: number, yc = 1.182, tilt = 0.243, tint?: (v: number) => number | P3, rows = 1, lift = 0, lie = false): THREE.BufferGeometry {
-  const mid = (u: number): THREE.Vector3 => {
-    const a = u * TAU, y = yc + tilt * Math.cos(a), [x, z] = trunkAt(y, side * Math.cos(a), Math.sin(a) * 0.8, 0.01 + lift + 0.024 * smooth(1.015, 0.96, y) + 0.008 * smooth(1.3, 1.4, y));
+  const off = (y: number): number => 0.01 + lift + 0.024 * smooth(1.015, 0.96, y) + 0.008 * smooth(1.3, 1.4, y);
+  const plain = (a: number): THREE.Vector3 => {
+    const y = yc + tilt * Math.cos(a), [x, z] = trunkAt(y, side * Math.cos(a), Math.sin(a) * 0.8, lie ? 0 : off(y));
     return new THREE.Vector3(x, y, z);
+  };
+  /* (P-20, lie) a broad sash lies on the cloth. Over the shoulder it goes from the front to the back in one sweep, the way cloth falls over it,
+     and not round the end of the trunk's narrow top (there the band bent in its own plane and its stripes opened into a fan); it lies in
+     the trunk's surface (set square to the side of the trunk alone it stood up off the shoulder in a horn), and its edges are laid on it.
+     How far a point is through the trunk's section at its height, 1 on the cloth: */
+  const N = (x: number, y: number, z: number): number => Math.abs(x / read(MAN, y, 1)) ** 2.25 + Math.abs(z / read(MAN, y, z < 0 ? 2 : 3)) ** 2.25;
+  const normal = (q: THREE.Vector3): THREE.Vector3 => {
+    const e = 0.001;
+    return new THREE.Vector3(N(q.x + e, q.y, q.z) - N(q.x - e, q.y, q.z), N(q.x, q.y + e, q.z) - N(q.x, q.y - e, q.z), N(q.x, q.y, q.z + e) - N(q.x, q.y, q.z - e)).normalize();
+  };
+  /* the cloth under a point, along `dir` from it (bisection: inside the trunk N < 1) */
+  const onto = (q: THREE.Vector3, dir: THREE.Vector3, reach: number): THREE.Vector3 => {
+    let lo = -reach, hi = reach;
+    for (let i = 0; i < 28; i++) { const m = (lo + hi) / 2, r = q.clone().addScaledVector(dir, m); if (N(r.x, r.y, r.z) < 1) lo = m; else hi = m; }
+    return q.clone().addScaledVector(dir, (lo + hi) / 2);
+  };
+  /* over the shoulder the way is cast from a point inside the trunk: rays that turn from high on the chest, up over the shoulder nearer its point
+     than the neck, to the back, each meeting the cloth; so it crosses the shoulder in one sweep and bends only a little in its own
+     plane, where the trunk's section at a height turns tight round the shoulder's narrow top */
+  const A = 1.35, C0 = new THREE.Vector3(side * 0.05, 1.27, 0), over = new THREE.Vector3(side * 0.62, 1, 0).normalize();
+  const cast = (d: THREE.Vector3): THREE.Vector3 => onto(C0.clone().addScaledVector(d, 0.2), d, 0.2);
+  const mid = (u: number): THREE.Vector3 => {
+    const a = u * TAU;
+    if (!lie) return plain(a);
+    const al = a > Math.PI ? a - TAU : a, k = smooth(A, A * 0.45, Math.abs(al));
+    let q = plain(a);
+    if (k > 0) {
+      /* from where it comes up the chest, through `over` half way, to where it goes down the back */
+      const t = (al + A) / (2 * A), df = plain(-A).sub(C0).normalize(), db = plain(A).sub(C0).normalize(), c = over.clone().multiplyScalar(2).addScaledVector(df, -0.5).addScaledVector(db, -0.5);
+      const sweep = df.multiplyScalar((1 - t) ** 2).addScaledVector(c, 2 * t * (1 - t)).addScaledVector(db, t * t).normalize();
+      q = cast(q.sub(C0).normalize().lerp(sweep, k).normalize());
+    }
+    return q.addScaledVector(normal(q), off(q.y));
   };
   /* P-10: a scarf of stripes along it takes rows across its width, each row its tint */
   return surface(64, rows, (u, v) => {
-    /* (P-20, lie: over the top of the shoulder the cloth faces up, so a broad sash lies flat across it there; its breadth set square to
-       the side of the trunk alone, it stood up off the shoulder in a horn) */
-    const p = mid(u), t = mid(u + 0.004).sub(mid(u - 0.004)).normalize(), out = new THREE.Vector3(p.x, lie ? 2.2 * smooth(1.32, 1.4, p.y) * Math.hypot(p.x, p.z * 2.6) / 0.45 : 0, p.z * 2.6).normalize();
+    const p = mid(u), t = mid(u + 0.004).sub(mid(u - 0.004)).normalize(), out = lie ? normal(p) : new THREE.Vector3(p.x, 0, p.z * 2.6).normalize();
     p.addScaledVector(new THREE.Vector3().crossVectors(t, out).normalize(), (v - 0.5) * w);
+    if (lie) {
+      /* the edges laid down on the cloth where it rounds away under them */
+      const h = off(p.y), n = normal(p), s0 = onto(p.clone().addScaledVector(n, -h), n, 0.03);
+      p.copy(s0.addScaledVector(normal(s0), h));
+    }
     return [p.x, p.y, p.z];
   }, tint ? (_u, v) => tint(v) : undefined, rows > 1 ? { least: rows } : {});
 }

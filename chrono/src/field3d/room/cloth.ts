@@ -133,7 +133,9 @@ float clHeight(vec3 p, float stuff, float lies, float fig, float fine) {
     h = mix(n, .0015, .75 * smoothstep(1.672, 1.705, p.y));
   }
   else if (stuff < 4.5) h = .0022 * clBell(p.y, .13, .05) * clFold(p.y * 105. + 1.2 * sin(p.x * 40. + g) + 1.3 * sin(p.z * 30.)) + .0005 * clNoise(p * 60.);
-  else if (stuff > 5.5 && stuff < 6.5) { float a = atan(p.z, abs(p.x) - .2); h = .0011 * abs(sin(a * 36.)); }
+  /* braid: the cords run round the arm's line; (P-20) on the shoulders, where braid lies over that line (a sash over the shoulder, a strap),
+     they gathered there to a point in a starburst, so up there they fade out close to it */
+  else if (stuff > 5.5 && stuff < 6.5) { vec2 q = vec2(abs(p.x) - .2, p.z); float a = atan(q.y, q.x); h = .0011 * abs(sin(a * 36.)) * mix(1., smoothstep(.03, .12, length(q)), smoothstep(1.24, 1.3, p.y)); }
   else if (stuff > 6.5 && stuff < 7.5) h = .005 * clNoise(p * vec3(120., 46., 120.) + fig);
   return h;
 }` : ''}
