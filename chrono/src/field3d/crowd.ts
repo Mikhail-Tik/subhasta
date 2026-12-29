@@ -40,6 +40,7 @@ import { bearer, BEARER_VS, blankSheet, CLOTH_FS, clothSheet } from './shared/ba
 import { ASTRIDE, DOWNED_GLSL, LAIN_GLSL, packSaddles, riderless, RIDER_GLSL, RIDERLESS_GLSL, saddles, type Saddles } from './shared/riderless';
 import { HIND, STANDING_GLSL } from './shared/standing';
 import { type Down, LOOKS, NEIGHBOUR, PASSES, STARTLE_GLSL } from './shared/startle';
+import { UNDERFIRE_GLSL } from './shared/underfire';
 import { type Bout, bouted, extentOf, GATE, gateOf, hash11, mirror, packGate, type Gate, LED, led, MIX, oslotOf, packStray, press, slotOf, stray, unpackStray, type Lines } from './drill';
 import { GUN_STEP, gunOnWay, lengthOnWay, onWay, WAY_GLSL, Ways } from './crossing';
 import { LIMB_GLSL } from './shared/walk';
@@ -739,7 +740,7 @@ void arm(inout vec3 p, inout vec3 n, bool fore, bool left, vec3 from, vec3 to, v
   p += to - from;
 }
 
-${STARTLE_GLSL}${BEARER_VS.own}void main() {
+${STARTLE_GLSL}${UNDERFIRE_GLSL}${BEARER_VS.own}void main() {
   vec3 at; float yaw; float rank; float own; float walking;
   bool bare = isBare(aSlot);
   vec4 marks = marksOf(aSlot.z, foughtOf(int(aSlot.x + 0.5)));
@@ -800,13 +801,13 @@ ${BEARER_VS.start}
   /* what the musket does (shared/hold.ts): from which hold he brings it to which, and how far along he is — 0 shoulder, 1 levelled for the charge,
      2 raised to fire, 3 loading, 4 ordered (butt on the ground), 5 none (a gunner), 6 on the right shoulder (the route step), 7 slung at the trail,
      8 none (the viewer has it), 9 both hands on the muzzle, 10 in the crook of the arm, 11 at the hip, priming; ram — the second of the drill he is at */
-  float carry = hash11(seed * 2.9), flash = 0.0, ram = 0.0;
+  float carry = hash11(seed * 2.9), flash = 0.0, ram = 0.0, calm = gait < 2.45 || idle > 0.5 ? 1.0 : 0.0;
   vec3 hd = vec3(run || melee ? 1.0 : gait > 4.5 && gait < 5.5 ? 5.0 : 0.0); hd.z = 1.0;
   if (gait > 5.5 && gait < 6.5) hd = restAt(uTime, seed, false);
   else if (u4.w > 0.5 && unitWalks && !run) hd = restAt(uTime, seed, true);
   else if (gait > 3.5 && gait < 4.5) {
     float tau = uTime - u3.w - hash11(seed * 3.1) * 0.35 - rank * 0.08;
-    hd = volleyAt(tau, seed);
+    hd = volleyAt(tau, seed); calm = 1.0 - smoothstep(-16.0, -12.5, tau) + smoothstep(51.0, 54.0, tau);
     flash = smoothstep(1.2, 1.24, tau) * (1.0 - smoothstep(1.24, 1.36, tau)); ram = paceOf(tau, seed);
   } else if (gait > 6.5 && gait < 7.5) {
     /* a skirmisher's round: aim and fire, load, stand ready, move on */
@@ -877,6 +878,19 @@ ${BEARER_VS.start}
     lean += .118*tired;
   }
   float ma = mq.x, mr = mq.y, twist = mq.w;
+  /* L-104: he stands under fire and waits (shared/underfire.ts): looks after the ball that has gone by, prays, crosses himself, turns to his neighbour; going
+     back step by step he looks over his shoulder. Only who is near enough to be seen at it, and whose hands and eyes are not at the drill */
+  vec3 wait = vec3(0.0, 0.0, -1.0); vec2 after = vec2(0.0); float hot = 0.0;
+  if (calm > 0.0 && gLed < 0.5 && distance(at, uEye) < 70.0) {
+    hot = hotOf(floor(abs(U(7, row).w)) * 0.01) * calm;
+    after = seesOff(at.xz, yaw, seed) * calm;
+    if (gait > 2.1 && gait < 2.4) wait.x = overShoulder(seed) * hot;
+    else if (!goes && nth > -0.5 && hot > 0.0) {
+      float ranks = max(U(1, row).y, 1.0), file = floor(nth / ranks);
+      wait = waits(seed, hash11(floor(file * 0.5) * 0.317 + (nth - file * ranks) * 7.13 + float(row) * 0.0719), mod(file, 2.0) < 0.5, gait < 0.5 && hd.y < 0.5 && waxOf(u9.y) > 0.5);
+      wait.xy *= hot;
+    }
+  }
   /* arms, by what the hands are doing: the swing, the bend, the turn aside */
   float swing = goes ? (fR.x - fL.x) / max(d, 0.1) : 0.0;
   vec3 aL, aR, aL0, aR0;
@@ -944,6 +958,7 @@ ${BEARER_VS.start}
 ${BEARER_VS.hold}  /* the wounded man's arm is over the shoulders of the man who leads him, that man's right arm behind his back */
   if (gLed > 0.5 && gLed < 1.5) { lowL = false; aL = armTo(vec3(-0.42, 1.47, 0.05) - toL, -1.0, false); }
   else if (gLed > 1.5 && gLed < 2.5) { lowR = true; aR = armTo(vec3(0.34, 1.05, 0.12) - toR, 1.0, true); }
+  if (wait.z >= 0.0 && !off) { vec4 sign_ = crossing(wait.z); aR = mix(aR, armTo(sign_.xyz - toR, 1.0, false), sign_.w * hot); lowR = false; }
   bool armL = b == ${B.upperArmL} || b == ${B.foreArmL}, armR = b == ${B.upperArmR} || b == ${B.foreArmR};
   if (armL || armR) {
     vec3 from = armL ? sL : sR, to = armL ? toL : toR, p0 = p, n0 = n; bool fore = b == ${B.foreArmL} || b == ${B.foreArmR};
@@ -981,10 +996,14 @@ ${BEARER_VS.hold}  /* the wounded man's arm is over the shoulders of the man who
     float look = sin(uTime * (.26 + .19 * pace) + seed * 40.);
     float turn = look * smoothstep(.76, .94, abs(look));
     vec3 neck = vec3(0., 1.47, 0.);
+    turn *= 1. - .85 * hot;
     limbY(p, n, neck, turn * (.17 + .22 * idle));
     limb(p, n, neck, .009 * breath - .045 * abs(turn));
   }
-  if (b == ${B.head} && st.x + st.z > 0.0) { vec3 neck = vec3(0.0, 1.47, 0.0); limb(p, n, neck, -0.55 * st.x - 0.2 * st.z); limbY(p, n, neck, st.y); }
+  if (b == ${B.head} && st.x + st.z + after.y + abs(wait.x) + wait.y > 0.0) {
+    vec3 neck = vec3(0.0, 1.47, 0.0); float else_ = (1.0 - st.z) * (1.0 - after.y);
+    limb(p, n, neck, -0.55 * st.x - 0.2 * st.z - wait.y * else_); limbY(p, n, neck, st.y + (1.0 - st.z) * after.x + wait.x * else_);
+  }
   /* some of those who run look back */
   if (b == ${B.head} && gAlone > 0.35 && goes) limbY(p, n, vec3(0., 1.47, 0.), (hash11(seed * 9.1) < 0.5 ? 1.0 : -1.0) * smoothstep(0.55, 0.85, sin(uTime * 0.5 + seed * 50.0)) * 1.1);
   if (b == ${B.head} && gLed > 0.5 && gLed < 1.5) limb(p, n, vec3(0., 1.47, 0.), -0.3);
@@ -1035,7 +1054,7 @@ ${FADE}
 ${RIDERLESS_GLSL}
 ${RIDER_GLSL({ ...B, belts: P.belts, steel: P.steel })}
 ${STANDING_GLSL}
-${STARTLE_GLSL}
+${STARTLE_GLSL}${UNDERFIRE_GLSL}
 attribute float bone;
 attribute float part;
 attribute vec2 tint;
@@ -1148,6 +1167,9 @@ void main() {
     }
     /* at rest: he looks about, sits forward or back, takes the hand with the sabre down on his thigh, bends to the horse's neck */
     vec4 man = rest > 0.0 && b != ${B.body} ? riderAt(seed, rest) : vec4(0.0);
+    /* L-104: he looks after the ball that has gone by; not at the charge, nor sabre in hand among the enemy */
+    vec2 after = b == ${B.torso} || b == ${B.head} ? seesOff(at.xz, yaw, seed) * (1.0 - charge) * (1.0 - gFight) : vec2(0.0);
+    man.x *= 1.0 - after.y;
     if (U(6, row).z > 7.5) man.z = 0.0;
     ua = mix(ua, 0.05, man.z); fa = mix(fa, 0.62, man.z); wa = mix(wa, 0.34, man.z);
     if (b == ${B.foreArmR}) limb(p, n, vec3(0.22, 1.88, 0.05), fa);
@@ -1167,7 +1189,7 @@ void main() {
         if (b == ${B.head}) { limb(p, n, vec3(0.0, 2.2, 0.05), -0.6 * man.y); a = man.x; }
         p = ry(p - o, a) + o; n = ry(n, a);
       }
-      if (b == ${B.head} && st.x + st.z > 0.0) { vec3 o = vec3(0.0, 0.0, 0.05); limb(p, n, vec3(0.0, 2.2, 0.05), -0.4 * st.x - 0.18 * st.z); p = ry(p - o, st.y) + o; n = ry(n, st.y); }
+      if (b == ${B.head} && st.x + st.z + after.y > 0.0) { vec3 o = vec3(0.0, 0.0, 0.05); limb(p, n, vec3(0.0, 2.2, 0.05), -0.4 * st.x - 0.18 * st.z); float a = st.y + (1.0 - st.z) * after.x; p = ry(p - o, a) + o; n = ry(n, a); }
       float bent = -0.16 * charge + man.y - 0.42 * st.x;
       p = rx(p - vec3(0.0, 1.7, 0.05), bent) + vec3(0.0, 1.7, 0.05); n = rx(n, bent);
     }
