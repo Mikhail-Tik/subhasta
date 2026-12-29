@@ -45,6 +45,8 @@ class Snow:
             self.at[who] = (np.array([x, y, z]), turn(a), a)
         self.boots = []
         for who, p in people.items():
+            if who == 'dantes':                                       # he walks: the page presses his feet in
+                continue
             t, R, a = self.at[who]
             b = next(s for s in p.solid if s['name'].endswith('boots'))['V'] @ R.T + t
             mid = np.median(b @ R[:, 0])
@@ -103,11 +105,11 @@ def grids(snow):
                 s = min(s * g, most)
             a.append(a[-1] + s)
         return np.array(a)
-    yy = axis(6.0, .0125, 420, 1.034)
-    yb = axis(1.2, .03, 60, 1.09)
+    yy = axis(9.0, .020, 420, 1.050)
+    yb = axis(1.2, .03, 60, 1.12)
     ys = np.concatenate([-yb[:0:-1], yy]) - .9
-    xp = axis(2.9, .0135, 330, 1.040)
-    xs = np.concatenate([-xp[:0:-1], xp]) + .45
+    xp, xb = axis(4.1, .020, 330, 1.055), axis(2.2, .020, 330, 1.055)
+    xs = np.concatenate([-xb[:0:-1], xp]) + .45
     X, Y = np.meshgrid(xs, ys)
     return X, Y, snow(X, Y)
 

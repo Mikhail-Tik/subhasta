@@ -75,7 +75,7 @@ def _prints():
             s = s if up > 0 else L - s
             lane = rng.uniform(-.17, .17)
             while 0 <= s <= L:
-                P.append((s, lane + side * rng.uniform(.06, .13), up, rng.uniform(.3, 1), size * rng.uniform(.96, 1.05), rng.uniform(.10, .115), rng.uniform(0, .7), rng.normal() * 11))
+                P.append((s, lane + side * rng.uniform(.06, .13), up, rng.uniform(.2, 1), size * rng.uniform(.96, 1.05), rng.uniform(.10, .115), rng.uniform(0, .7), rng.normal() * 11))
                 side = -side
                 s += up * rng.uniform(.46, .72)
     out = []
@@ -109,22 +109,25 @@ def _prints():
 
 
 PRINTS = _prints()
-CLODS = [(WAY[0] + D * rng.uniform(-.1, 14.1) + N * rng.choice([-1, 1]) * (.36 + abs(rng.normal()) * .17), rng.uniform(.008, .034) * (1 if rng.random() < .85 else 1.6)) for _ in range(1500)]
+# lumps thrown out of the way and crumbled in it: (place, half its size); the page sets them on the snow
+CLODS = [(WAY[0] + D * rng.uniform(-.1, 14.1) + N * rng.choice([-1, 1]) * (.36 + abs(rng.normal()) * .17), rng.uniform(.006, .022) * (1 if rng.random() < .9 else 1.8)) for _ in range(1300)]
+CLODS += [(WAY[0] + D * rng.uniform(0, 14) + N * rng.normal() * .16, rng.uniform(.004, .013)) for _ in range(900)]
 
 
-def height(x, y, fine=True):
+def height(x, y, fine=True):                                      # `fine` is kept for callers; there are no single points in it any more
     x, y = np.asarray(x, float), np.asarray(y, float)
     h0 = drifts(x, y)
     h = h0.copy()
     s, l = along(x, y)
     # the strip: its edges wander, its ends are ragged; the walls stand steep where the crust broke and slump where it was loose
-    edge = .355 + .055 * noise(s * 1.3, 0 * s + np.sign(l) * 3, 71) + .035 * noise(s * 4.1, np.sign(l) * 5 + 0 * s, 72) + .016 * noise(s * 13, l * 11, 73)
+    edge = .355 + .055 * noise(s * 1.3, 0 * s + np.sign(l) * 3, 71) + .035 * noise(s * 4.1, np.sign(l) * 5 + 0 * s, 72) + .014 * noise(s * 8.5, l * 7, 73)
     ends = sm(-.22, .10, s + .12 * noise(l * 6, 0 * l, 74)) * sm(14.22, 13.9, s + .12 * noise(l * 6, 0 * l + 9, 75))
     soft = .035 + .055 * (noise(s * 1.9, np.sign(l) * 7 + 0 * s, 76) * .5 + .5)
     inn = sm(edge + soft, edge - soft, np.abs(l)) * ends
-    bottom = .15 + .035 * fbm(s * 1.7, l * 3.1, 81, 3) + .016 * fbm(x * 9, y * 9, 82, 3) + .12 * np.exp(-((np.abs(l) - .30) / .10) ** 2) * (noise(s * 3.3, np.sign(l) * 2 + 0 * s, 83) > .1) * .35
+    # trodden snow is pressed, not torn: broad soft humps; the crumbs on it are the page's own (src/duel/snow.ts)
+    bottom = .15 + .026 * fbm(s * 1.7, l * 3.1, 81, 2) + .009 * fbm(x * 5, y * 5, 82, 2) + .10 * np.exp(-((np.abs(l) - .30) / .10) ** 2) * (noise(s * 3.3, np.sign(l) * 2 + 0 * s, 83) > .1) * .35
     floor = np.minimum(h0, h0 - DEEP + bottom + .5 * (drifts(WAY[0][0] + D[0] * s, WAY[0][1] + D[1] * s) - h0))
-    berm = .055 * np.exp(-((np.abs(l) - edge - .10) / .085) ** 2) * ends * (.45 + .8 * (noise(s * 2.3, np.sign(l) * 4 + 0 * s, 84) * .5 + .5)) * (1 + .5 * noise(x * 14, y * 14, 85))
+    berm = .055 * np.exp(-((np.abs(l) - edge - .10) / .085) ** 2) * ends * (.45 + .8 * (noise(s * 2.3, np.sign(l) * 4 + 0 * s, 84) * .5 + .5)) * (1 + .4 * noise(x * 8, y * 8, 85))
     h = h * (1 - inn) + floor * inn + berm * (1 - inn)
     hole = np.zeros_like(h)
     for px, py, a, dep, lo, wi, drag, deep in PRINTS:
@@ -137,23 +140,17 @@ def height(x, y, fine=True):
         wide = wi * .5 * (1 - .22 * np.exp(-((uu + .15) / .3) ** 2) + .06 * uu)            # a waist between the sole and the heel
         r = np.sqrt((np.abs(uu) ** 3.2) ** 1 + (np.abs(v) / wide) ** 2.6)
         if deep:
-            jag = 1 + .10 * noise(dx * 11 + px * 9, dy * 11, 91) + .04 * noise(dx * 31, dy * 31 + px, 93)
+            jag = 1 + .11 * noise(dx * 9 + px * 9, dy * 9, 91)
             back = np.where(uu < 0, uu / (1 + drag * .55), uu)                       # the drag of the leg
             r = np.sqrt(np.abs(back) ** 2.6 + (np.abs(v) / (wide * 1.28)) ** 2.4) * jag
-            cut = dep * (1 - .32 * np.clip(-uu - .8, 0, 1)) * sm(1.36, .66, r)
-            rim = .032 * np.exp(-((r - 1.42) / .24) ** 2) * (1 + .7 * noise(dx * 17, dy * 17 + px, 92))
+            cut = dep * (1 - .32 * np.clip(-uu - .8, 0, 1)) * sm(1.95, .50, r)
+            rim = .032 * np.exp(-((r - 1.42) / .24) ** 2) * (1 + .8 * noise(dx * 10, dy * 10 + px, 92))
             hole[near] = np.maximum(hole[near], cut)
             h[near] += rim * sm(.02, .0, hole[near]) * (1 - inn[near])
         else:
-            tread = sm(1.12, .86, r)
-            heel = np.where(uu < -.35, 1.35, 1.)
+            tread = sm(1.34, .66, r)
+            heel = 1 + .35 * sm(-.15, -.5, uu)
             hole[near] = np.maximum(hole[near], dep * tread * heel)
-            h[near] += .009 * np.exp(-((r - 1.2) / .14) ** 2)
+            h[near] += .007 * np.exp(-((r - 1.38) / .22) ** 2)
     h = h - np.where(inn > .5, hole, np.minimum(hole, np.maximum(0, h - h0 + DEEP - .07)))
-    if fine:
-        for (cx, cy), r in CLODS:
-            near = (np.abs(x - cx) < r * 1.6) & (np.abs(y - cy) < r * 1.6)
-            if near.any():
-                q = 1 - ((x[near] - cx) ** 2 + (y[near] - cy) ** 2) / (r * r) * (1 + .5 * noise(x[near] * 60, y[near] * 60, 95))
-                h[near] = np.maximum(h[near], h[near] + r * .85 * np.sqrt(np.clip(q, 0, 1)))
     return h

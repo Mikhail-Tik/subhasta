@@ -8,6 +8,8 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from scipy.spatial import cKDTree
 import place
+import rig
+from ground import CLODS
 import scene
 import wood
 from ground import sm
@@ -50,6 +52,9 @@ def shape(kind, name, V, F, **k):
         e['normal'] = put(n)
     if 'UV' in k:
         e['uv'] = put(np.round(np.clip(k.pop('UV'), 0, 1) * 65535).astype('u2'))
+    if 'J' in k:
+        j, w = k.pop('J')
+        e['bones'], e['weights'] = put(j), put(w)
     if 'C' in k:
         c = np.asarray(k.pop('C'), float)
         r = float(np.quantile(c, k.pop('top', .9995))) + 1e-6              # a stray bright ray is not kept
@@ -89,17 +94,21 @@ def picture(name, a, q=88):
 
 for who in ('pushkin', 'greatcoat', 'dantes', 'darchiac', 'second'):
     g = np.load(f'{W}/geo-{who}.npz')
-    shape('solid', who, g['V'], g['F'], N=g['N'], M=g['M'], UV=g['UV'])
+    more = {}
+    if who == 'dantes':
+        names = ['face', 'gloves', 'trousers', 'boots', 'coat', 'edge', 'b', 'band', 'cap', 'peak', 'collar', 'cape']      # bake.py PARTS
+        more['J'] = rig.weigh(d['rig'], g['V'].astype(float), np.array(names)[g['K']], d['neck']['dantes']['a'])
+    shape('solid', who, g['V'], g['F'], N=g['N'], M=g['M'], UV=g['UV'], **more)
     picture(who, light(who), 90)
 g = np.load(f'{W}/geo-ground.npz')
 picture('ground', light('ground'), 90)
-# the web of the snow, every second thread; its light was reckoned on the whole of it
+# the web of the snow, the same as its light was reckoned on
 X, Y, Z = g['X'], g['Y'], g['Z'].astype(float)
-ix, iy = np.r_[0:len(X):2], np.r_[0:len(Y):2]
+ix, iy = np.arange(len(X)), np.arange(len(Y))
 z = Z[np.ix_(iy, ix)]
 lo, hi = z.min(), z.max()
 ground = dict(nx=len(ix), ny=len(iy), x=put(X[ix].astype('f4')), y=put(Y[iy].astype('f4')), z=put(np.round((z - lo) / (hi - lo) * 65535).astype('u2')), lo=float(lo), span=float(hi - lo),
-              u=[float(.5 / len(X)), float(2 / len(X))], v=[float(.5 / len(Y)), float(2 / len(Y))])
+              u=[float(.5 / len(X)), float(1 / len(X))], v=[float(.5 / len(Y)), float(1 / len(Y))])
 
 # hair and fur
 for who in ('pushkin', 'dantes', 'darchiac'):
@@ -146,6 +155,10 @@ ranges['far'] = r
 c = np.clip(f[..., :3] / np.maximum(a, .05) / r, 0, 1) ** (1 / GAMMA)
 Image.fromarray((np.concatenate([c, a], -1)[::-1] * 255 + .5).astype('u1'), 'RGBA').save(f'{OUT}/far.webp', quality=86, method=6, exact=True)
 people = {w: dict(neck=page(np.array(k['at'])[None])[0].round(4).tolist(), eyes=page(np.array(k['eyes'])[None])[0].round(4).tolist(), way=k['a']) for w, k in d['neck'].items()}
-json.dump(dict(gamma=GAMMA, parts=parts, ground=ground, ranges=ranges, people=people, eye=page(place.EYE[None])[0].tolist()), open(f'{OUT}/place.json', 'w'), separators=(',', ':'))
+people['dantes']['joints'] = {k: page(np.array(v)[None])[0].round(4).tolist() for k, v in d['rig']['joints'].items()}
+g = np.load(f'{W}/geo-dantes.npz')
+people['dantes']['sole'] = round(float((d['rig']['joints']['ankleL'][2] + d['rig']['joints']['ankleR'][2]) / 2 - g['V'][:, 2].min()), 4)
+clods = np.array([[c[0], -c[1], r] for c, r in CLODS if -1.5 < c[0] < 3.5])
+json.dump(dict(gamma=GAMMA, clods=dict(at=put(clods.astype('f4')), n=len(clods)), parts=parts, ground=ground, ranges=ranges, people=people, eye=page(place.EYE[None])[0].tolist()), open(f'{OUT}/place.json', 'w'), separators=(',', ':'))
 open(f'{OUT}/place.bin', 'wb').write(b''.join(buf))
 print('place.bin', at // 1024, 'KB', len(parts), 'parts', sum(p['count'] for p in parts) // 3 + ground['nx'] * ground['ny'] * 2, 'triangles')

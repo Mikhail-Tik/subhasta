@@ -121,7 +121,9 @@ def data(W, cache=True):
         trees.append(g)
     far = place.road(snow)
     neck = {who: dict(at=snow.world(who, p.m.O['neck02'][None])[0], eyes=snow.world(who, p.Hd(p.mid)[None])[0], a=snow.at[who][2], t=snow.at[who][0]) for who, p in P.items()}
-    out = dict(solid=solid, ribbon=ribbon, ground=(X, Y, Z), trees=trees, far=far, neck=neck)
+    import rig
+    walker = rig.of(P['dantes'], lambda V: snow.world('dantes', V))
+    out = dict(rig=walker, solid=solid, ribbon=ribbon, ground=(X, Y, Z), trees=trees, far=far, neck=neck)
     pickle.dump(out, open(fn, 'wb'))
     print('all', round(time.time() - t, 1), flush=True)
     return out

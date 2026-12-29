@@ -4,7 +4,9 @@ import { matter, skyline, type Shared } from './matter';
 import { bump } from './motion';
 import { picture } from './picture';
 import { heaven } from './sky';
+import { crumbs, thrown } from './snow';
 import { wind } from './sound';
+import { BONES, Tread, type Joints } from './tread';
 import { breath, spindrift } from './weather';
 
 /* «Дуэль Пушкина, глазами Данзаса», `#duel`: ten minutes to five, the greatcoat is off and lies on the snow (board DP-1: the first frame).
@@ -15,6 +17,8 @@ declare global { interface Window { __duel?: Duel } }
 export const FOV = 58, REST = { yaw: 0, pitch: 0 };
 /** how far one may turn standing in a trodden strip an arshin wide: all the way round, up to the moon and down to one's boots */
 export const PITCH = [-1.15, .95] as const;
+
+const HIPS = new T.Vector3();
 
 export async function duel(host: HTMLElement): Promise<Duel> {
   const q = new URLSearchParams(location.search), still = q.has('still');
@@ -35,7 +39,7 @@ export async function duel(host: HTMLElement): Promise<Duel> {
 
   const f = await files(renderer, (share) => { fill.style.width = `${share * 100}%`; });
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(FOV, 16 / 9, .06, 1200), lens = picture(renderer);
-  const s: Shared = { time: { value: 0 }, gust: { value: 1 } }, m = matter(f, s);
+  const s: Shared = { time: { value: 0 }, gust: { value: 1 }, bones: { value: BONES.map(() => new T.Matrix4()) }, feet: { value: [new T.Vector4(), new T.Vector4()] }, hips: { value: new T.Vector3() } }, m = matter(f, s);
   camera.rotation.order = 'YXZ';
   scene.add(heaven(s.time));
   const g = f.place.ground, at = f.snow.getAttribute('position'), nearest = (n: number, get: (i: number) => number, v: number): number => {
@@ -43,7 +47,10 @@ export async function duel(host: HTMLElement): Promise<Duel> {
     while (b - a > 1) { const c = (a + b) >> 1; if ((get(c) < v) === up) a = c; else b = c; }
     return a;
   };
-  const ground = (x: number, z: number): number => at.getY(nearest(g.ny, (j) => at.getZ(j * g.nx), z) * g.nx + nearest(g.nx, (i) => at.getX(i), x));
+  /* where a place lies in the web: thread and share of the way to the next one */
+  const cell = (x: number, z: number): [number, number, number, number] => { const i = nearest(g.nx, (q) => at.getX(q), x), j = nearest(g.ny, (q) => at.getZ(q * g.nx), z), x0 = at.getX(i), z0 = at.getZ(j * g.nx); return [i, (x - x0) / (at.getX(i + 1) - x0), j, (z - z0) / (at.getZ((j + 1) * g.nx) - z0)]; };
+  const ground = (x: number, z: number): number => { const [i, a, j, b] = cell(x, z), y = (p: number, r: number): number => at.getY(r * g.nx + p); return (y(i, j) * (1 - a) + y(i + 1, j) * a) * (1 - b) + (y(i, j + 1) * (1 - a) + y(i + 1, j + 1) * a) * b; };
+  const lit = (x: number, z: number): [number, number] => { const [i, a, j, b] = cell(x, z); return [g.u[0]! + (i + a) * g.u[1]!, g.v[0]! + (j + b) * g.v[1]!]; };
   const web = new T.Mesh(f.snow, m.snow());
   web.frustumCulled = false; web.renderOrder = -5;
   scene.add(web, skyline(f, s, ground));
@@ -52,8 +59,9 @@ export async function duel(host: HTMLElement): Promise<Duel> {
     o.name = p.name; o.renderOrder = p.kind === 'needles' ? 2 : p.kind === 'bark' ? 1 : 0;
     scene.add(o);
   }
-  const grains = spindrift(s);
-  scene.add(grains, breath(f, s));
+  const grains = spindrift(s), him = f.place.people.dantes, tread = new Tread(him.joints as Joints, him.way, him.sole!, ground), spray = thrown(s, tread);
+  s.bones.value = tread.bones; s.feet.value = tread.feet;
+  scene.add(crumbs(f, ground, lit), grains, spray.points, breath(f, s));
 
   const eye = new T.Vector3(...f.place.eye as [number, number, number]);
   const air = wind(s, signal);
@@ -81,7 +89,7 @@ export async function duel(host: HTMLElement): Promise<Duel> {
     camera.fov = w / h >= 1.5 ? FOV : Math.min(82, 2 * Math.atan(Math.tan(FOV * Math.PI / 360) * 1.5 / (w / h)) * 180 / Math.PI);
     camera.updateProjectionMatrix();
     lens.resize(Math.round(w * r), Math.round(h * r));
-    ((grains.material as T.ShaderMaterial).uniforms.tall!).value = h * r;
+    for (const p of [grains, spray.points]) ((p.material as T.ShaderMaterial).uniforms.tall!).value = h * r;
   };
   addEventListener('resize', size, { signal }); size();
 
@@ -94,7 +102,12 @@ export async function duel(host: HTMLElement): Promise<Duel> {
   const pose = (t: number): void => {
     s.time.value = t; lens.time.value = t;
     s.gust.value = .72 + .38 * Math.sin(t * .37 + 1.1) * Math.sin(t * .83) + .22 * Math.sin(t * .19 + 2);
-    for (const [w, fn] of Object.entries(own) as [Who, (t: number) => [number, number, number, number]][]) { const [a, b, c, d] = fn(t); m.heads[w].turn.value.set(a, b, c); m.heads[w].chest.value = d; }
+    for (const [w, fn] of Object.entries(own) as [Who, (t: number) => [number, number, number, number]][]) {
+      const [a, b, c, d] = fn(t); m.heads[w].chest.value = d;
+      if (w === 'dantes') tread.pose(t, [a, b, c]); else m.heads[w].turn.value.set(a, b, c);
+    }
+    s.hips.value.copy(HIPS.set(...him.joints!.pelvis as [number, number, number]).applyMatrix4(tread.bones[0]!));
+    spray.follow(t);
     /* one stands and breathes */
     camera.position.set(eye.x + .006 * Math.sin(t * .7), eye.y + .0045 * Math.sin(t * 1.7), eye.z + .004 * Math.sin(t * .53));
     camera.rotation.set(look.pitch + .0018 * Math.sin(t * .9), look.yaw + .0022 * Math.sin(t * .61), .0016 * Math.sin(t * .43));

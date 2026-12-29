@@ -3,18 +3,17 @@ in Shchegolev 1917, p. 13, and Thomas Wright's engraving of 1837; Dantes: the po
 could be opened, so his face is a reconstruction and must say so)."""
 
 PEOPLE = {
-    'pushkin': dict(age=39, weight=-.25, muscle=.5, height=1.66, face={
-        'head/head-oval': .1, 'head/head-rectangular': .3, 'head/head-scale-vert-decr': .3, 'head/head-scale-horiz-decr': .15, 'head/head-fat-decr': .5, 'head/head-age-incr': 1.25, 'forehead/forehead-scale-vert-incr': .0,
-        'forehead/forehead-nubian-incr': .15, 'forehead/forehead-temple-decr': .3,
-        'nose/nose-scale-vert-incr': .5, 'nose/nose-point-down': .22, 'nose/nose-scale-depth-incr': .25, 'nose/nose-curve-convex': .10,
-        'nose/nose-width1-decr': .10, 'nose/nose-width2-incr': .10, 'nose/nose-width3-incr': .0, 'nose/nose-flaring-incr': .15, 'nose/nose-point-width-decr': .35, 'nose/nose-greek-incr': .2,
-        'nose/nose-septumangle-incr': .3,
-        'mouth/mouth-lowerlip-volume-incr': .7, 'mouth/mouth-lowerlip-height-incr': .35, 'mouth/mouth-upperlip-volume-incr': .35, 'mouth/mouth-upperlip-height-incr': .2, 'mouth/mouth-scale-horiz-incr': .20,
-        'mouth/mouth-trans-forward': .35, 'mouth/mouth-cupidsbow-incr': .3, 'mouth/mouth-laugh-lines-in': 1., 'mouth/mouth-angles-up': .5,
-        'chin/chin-prominent-incr': .25, 'chin/chin-height-decr': .15, 'chin/chin-width-decr': .45, 'chin/chin-triangle': .3, 'chin/chin-bones-decr': .25, 'chin/chin-jaw-drop-decr': .1,
-        '*/cheek/cheek-bones-incr': .55, '*/cheek/cheek-volume-decr': .95, '*/cheek/cheek-inner-decr': .7,
-        '*/eyes/eye-scale-incr': .65, '*/eyes/eye-trans-out': .12, '*/eyes/eye-push1-out': .15, '*/eyes/eye-bag-incr': .55, '*/eyes/eye-eyefold-up': .25, '*/eyes/eye-height2-incr': .35,
-        'eyebrows/eyebrows-trans-up': .15, 'eyebrows/eyebrows-angle-up': .1, 'asym/asym-brown-1-l': .3, 'asym/asym-mouth-1-r': .25, 'neck/neck-scale-vert-decr': .2}),
+    'pushkin': dict(age=37, weight=-.35, muscle=.45, height=1.66, face={
+        'head/head-oval': .45, 'head/head-scale-horiz-decr': .15, 'head/head-fat-decr': .55, 'head/head-age-incr': .45, 'head/head-scale-vert-incr': .0,
+        'forehead/forehead-scale-vert-incr': .1, 'forehead/forehead-nubian-incr': .2, 'forehead/forehead-temple-decr': .25,
+        'nose/nose-scale-vert-incr': .24, 'nose/nose-point-down': .32, 'nose/nose-scale-depth-incr': .05, 'nose/nose-curve-convex': .12, 'nose/nose-base-down': .15,
+        'nose/nose-width1-decr': .10, 'nose/nose-flaring-incr': .30, 'nose/nose-greek-incr': .15, 'nose/nose-septumangle-incr': .25,
+        'mouth/mouth-lowerlip-volume-incr': .7, 'mouth/mouth-lowerlip-height-incr': .45, 'mouth/mouth-upperlip-volume-incr': .55, 'mouth/mouth-upperlip-height-incr': .35, 'mouth/mouth-scale-horiz-incr': .12,
+        'mouth/mouth-trans-forward': .35, 'mouth/mouth-cupidsbow-incr': .45, 'mouth/mouth-philtrum-volume-incr': .35, 'mouth/mouth-trans-down': .10, 'mouth/mouth-angles-down': .05,
+        'chin/chin-prominent-incr': .10, 'chin/chin-width-decr': .35, 'chin/chin-triangle': .45, 'chin/chin-bones-decr': .45, 'chin/chin-height-decr': .1,
+        '*/cheek/cheek-bones-incr': .45, '*/cheek/cheek-volume-decr': .5, '*/cheek/cheek-inner-decr': .1,
+        '*/eyes/eye-scale-incr': .6, '*/eyes/eye-height2-incr': .55, 'expression/units/caucasian/eye-left-opened-up': .55, 'expression/units/caucasian/eye-right-opened-up': .5, '*/eyes/eye-push1-out': .10, '*/eyes/eye-trans-out': .10, '*/eyes/eye-bag-incr': .30, '*/eyes/eye-corner2-down': .2,
+        'eyebrows/eyebrows-trans-up': .10, 'eyebrows/eyebrows-trans-forward': .25, 'eyebrows/eyebrows-angle-down': .15, 'asym/asym-brown-1-l': .3, 'asym/asym-mouth-1-r': .25, 'neck/neck-scale-vert-decr': .2}),
     'dantes': dict(age=25, weight=.05, muscle=.72, height=1.80, face={
         'head/head-oval': .3, 'head/head-square': .2, 'chin/chin-width-incr': .1, 'chin/chin-cleft-incr': .25, 'chin/chin-prominent-incr': .15,
         'nose/nose-scale-vert-incr': .2, 'nose/nose-width2-decr': .3, 'nose/nose-greek-incr': .3, 'nose/nose-point-up': .05, 'nose/nose-point-width-decr': .2,

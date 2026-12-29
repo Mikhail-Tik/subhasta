@@ -39,6 +39,7 @@ def only(o):
     bpy.context.view_layer.objects.active = o
 
 
+PARTS = ['face', 'gloves', 'trousers', 'boots', 'coat', 'edge', 'b', 'band', 'cap', 'peak', 'collar', 'cape']            # of the man who walks
 HEAD = ('hat', 'ribbon', 'band', 'cap', 'peak', 'brows', 'lashes', 'curls', 'whiskers', 'hair', 'eye')
 
 
@@ -79,6 +80,8 @@ if what == 'sets':
                 bpy.ops.object.modifier_apply(modifier=q.name)
             me = o.data
             V = cloth.coords(o)
+            a = me.attributes.new('part', 'FLOAT', 'POINT')
+            a.data.foreach_set('value', np.full(len(V), float(PARTS.index(part.rstrip('0123456789-') if part.startswith('b') and part[1:].isdigit() else part)) if who == 'dantes' else 0., 'f4'))
             a = me.attributes.new('move', 'FLOAT', 'POINT')
             a.data.foreach_set('value', motion(o.name, V, d, who).astype('f4'))
             u = me.uv_layers.new(name='bake')
@@ -133,6 +136,8 @@ if what == 'sets':
         me.loop_triangles.foreach_get('loops', tri)
         mv = np.empty(len(me.vertices), 'f4')
         me.attributes['move'].data.foreach_get('value', mv)
+        pt = np.empty(len(me.vertices), 'f4')
+        me.attributes['part'].data.foreach_get('value', pt)
         V = cloth.coords(o)
         key = np.concatenate([vi[:, None], np.round(uv.reshape(-1, 2) * 65535).astype(int)], 1)
         _, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
@@ -141,7 +146,7 @@ if what == 'sets':
         N = np.zeros((len(first), 3))
         np.add.at(N, inv, no)
         N /= np.linalg.norm(N, axis=1)[:, None] + 1e-9
-        np.savez_compressed(f'{W}/geo-{who}.npz', V=V[vi[first]], N=N, UV=uv.reshape(-1, 2)[first], F=inv[tri].reshape(-1, 3), M=mv[vi[first]])
+        np.savez_compressed(f'{W}/geo-{who}.npz', V=V[vi[first]], N=N, UV=uv.reshape(-1, 2)[first], F=inv[tri].reshape(-1, 3), M=mv[vi[first]], K=np.round(pt[vi[first]]).astype('u1'))
         say(who, len(first), 'points', len(tri) // 3, 'tris')
     g = bpy.data.objects[ground]
     X, Y, Z = d['ground']
@@ -163,6 +168,10 @@ elif what == 'light':
     bpy.ops.wm.open_mainfile(filepath=f'{W}/bake.blend')
     sc = cycles(spp)
     o = bpy.data.objects['set-' + who]
+    if who == 'ground':                                              # he walks: his shade on the snow is the page's
+        for q in bpy.data.objects:
+            if q.name == 'set-dantes' or q.name.startswith('dantes-'):
+                q.hide_render = True
     s = SIZE[who]
     im = bpy.data.images.new('light', s, s, float_buffer=True, is_data=True)
     for sl in o.material_slots:
@@ -231,7 +240,7 @@ elif what == 'far':
     bpy.ops.wm.read_factory_settings(use_empty=True)
     stuff._made.clear()
     fm, sh = scene.frond_material(), stuff.get('shade')
-    kinds = [('spruce', 501, 9., .5), ('spruce', 502, 7.4, .5), ('spruce', 503, 10.5, .5), ('spruce', 504, 6.0, .5), ('spruce', 505, 8.6, .5), ('birch', 506, 9.0, 0), ('spruce', 507, 11.5, .5), ('bush', 508, 3.2, 0)]
+    kinds = [('spruce', 501, 9., .5), ('spruce', 502, 7.4, .5), ('pine', 503, 10.5, .5), ('spruce', 504, 6.0, .5), ('spruce', 505, 8.6, .5), ('birch', 506, 9.0, 0), ('pine', 507, 11.5, .5), ('bush', 508, 3.2, 0)]
     for i, (k, s, h, q) in enumerate(kinds):
         g = wood.grow(k, s, h, q)
         g['kind'], g['seed'] = k, s

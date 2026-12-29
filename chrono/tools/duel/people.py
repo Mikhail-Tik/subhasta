@@ -7,6 +7,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 import cloth
 import hair
+import sculpt
 import poses
 from body import Man, faces, rot
 from faces import PEOPLE
@@ -150,10 +151,17 @@ class Person:
         m, X, P = self.m, self.X, self.m.P
         zn = m.head('neck01')[2] - .045
         head = [i for i, q in enumerate(self.bf) if (P[q][:, 2] > zn).all() and (np.abs(P[q][:, 0]) < .13).all()]
-        V, F, u = tidy(X, [self.bf[i] for i in head])
-        self.put('face', V, F, 'skin', [m.VT[c] for i in head for c in self.buv[i]], scale=3.2 if self.who == 'pushkin' else 2.2)
+        if self.who == 'pushkin':                                     # the nearest face of the scene is drawn finer, with its years
+            S, V, F, T = sculpt.face(m, X, [self.bf[i] for i in head], [m.VT[c] for i in head for c in self.buv[i]], self.who)
+            self.skull = BVHTree.FromPolygons([tuple(p) for p in S], F.tolist())
+            self.put('face', V, F.tolist(), 'skin', T, smooth=0, scale=3.4)
+            stand = S
+        else:
+            V, F, u = tidy(X, [self.bf[i] for i in head])
+            self.put('face', V, F, 'skin', [m.VT[c] for i in head for c in self.buv[i]], scale=2.2)
+            stand = P[u]
         # the frost: nose, cheeks and ears redden, the shaven jaw is bluish, the lips lose colour
-        q, e = P[u], self.mid
+        q, e = stand, self.mid
         blob = lambda x, y, z, a, b, c: np.exp(-(((np.abs(q[:, 0]) - x) / a) ** 2 + ((q[:, 1] - e[1] - y) / b) ** 2 + ((q[:, 2] - e[2] - z) / c) ** 2))
         red = np.clip(.9 * blob(0, -.035, -.040, .014, .03, .014) + .62 * blob(.044, .01, -.038, .020, .04, .018) + .7 * blob(.078, .09, -.015, .02, .03, .04), 0, 1)
         jaw = np.clip(blob(0, .01, -.105, .060, .07, .030) + .6 * blob(.045, .04, -.085, .025, .05, .03), 0, 1) * {'pushkin': .8, 'dantes': .35, 'darchiac': .6}[self.who]
@@ -164,7 +172,7 @@ class Person:
             jaw = np.maximum(jaw, 0) + b * 1.7
         if self.who == 'pushkin':                                     # thirty-seven, and a bad winter: shadow under the eyes and beside the mouth
             line = lambda x0, z0, x1, z1, w: np.exp(-((np.abs(np.abs(q[:, 0]) - x0 - (x1 - x0) * np.clip((q[:, 2] - e[2] - z0) / (z1 - z0), 0, 1))) / w) ** 2) * sm(z1 - .006, z1 + .006, q[:, 2] - e[2]) * sm(z0 + .006, z0 - .006, q[:, 2] - e[2]) * (q[:, 1] < e[1] + .02)
-            jaw = jaw + .75 * blob(.030, -.005, -.0165, .015, .03, .0045) + .55 * line(.0205, -.036, .031, -.066, .0032)
+            jaw = jaw + .60 * blob(.030, -.005, -.0165, .016, .03, .0060) + .35 * line(.0205, -.036, .031, -.066, .0032) + .35 * blob(.050, .02, -.052, .014, .04, .020)
         pale = {'pushkin': np.array([.90, .85, .83]), 'dantes': np.array([1.04, .98, .95]), 'darchiac': np.array([.96, .90, .84])}[self.who]
         self.solid[-1]['tint'] = pale * (1 - red[:, None] * np.array([.02, .30, .26])) * (1 - jaw[:, None] * np.array([.26, .20, .13]))
         cuff = np.abs(m.head('wrist.L')[0]) - .035
@@ -233,17 +241,18 @@ class Person:
         lash = []
         for s in 'lr':
             c, R = self.eyes[s]
-            for _ in range(84):
+            for _ in range(130):
                 a = r.uniform(-1.05, 1.05)
-                up = r.random() < .72
+                up = r.random() < .78
                 p = c + R * 1.02 * np.array([math.sin(a), -math.cos(a) * .97, (.34 if up else -.36) * math.cos(a * 1.25)])
                 q = np.array(self.skull.find_nearest(Vector(p))[0])
                 if np.linalg.norm(q - p) > .0045:
                     continue
                 p = q
                 d = np.array([math.sin(a) * .7, -1, .45 if up else -.5])
-                lash.append(self.Hd(np.stack([p, p + d * .0032, p + d * .0055 + [0, 0, .0016 if up else -.0008]])))
-        self.strands('lashes', lash, .00032, lambda t, k: np.broadcast_to(tone * .5, (len(t), 3)))
+                l = r.uniform(.55, 1.) * (.0060 if up else .0034)
+                lash.append(self.Hd(np.stack([p, p + d * l * .5, p + d * l * .9 + [0, 0, l * (.35 if up else -.15)]])))
+        self.strands('lashes', lash, .00016, lambda t, k: np.broadcast_to(tone * .7, (len(t), 3)))
 
     def scalp(self, az, el, c=None):
         """from the skull's middle: az 0 ahead, + to his left; el up"""
@@ -395,7 +404,7 @@ def whiskers(p, seed, tone, warm, n=2300, low=-.088, width=1., length=(.010, .02
         while got < n // 2:
             t = r.random() ** .85
             z = p.mid[2] + .022 + (low - .022) * t
-            fwd = (.018 + .040 * sm(.38, 1., t)) * width
+            fwd = (.017 + .047 * sm(.30, 1., t) ** .9) * width
             y = ear[1] - .012 - r.random() ** .8 * fwd - .022 * sm(.45, 1, t) - .006
             q = p.skull.ray_cast(Vector((s * .4, y, z)), Vector((-s, 0, 0)))
             if q[0] is None:
@@ -454,7 +463,7 @@ def pushkin(W):
     p.brows(lin(0x4b3726), .0015, 1.05, 270)
     c, col = curls_under_hat(p, dark, warm, 37, 1.22)
     p.strands('curls', [p.Hd(q) for q in c], .00075, lambda t, k: col[k] * (.45 + .75 * t)[:, None])
-    c2, col2 = whiskers(p, 12, dark * 1.15, warm)
+    c2, col2 = whiskers(p, 12, lin(0x34211a), lin(0x8a5230), n=2700, low=-.096, width=1.08, length=(.011, .023))      # «рыжеватые» beside the dark hair
     p.strands('whiskers', c2, .00055, lambda t, k: col2[k] * (.5 + .7 * t)[:, None])
     p.top_hat(h=.150, tilt=-5, roll=4, lift=-.009)
     # cravat and shirt points under the chin
@@ -469,8 +478,8 @@ def pushkin(W):
         a, n = p.carry(q, .018)
         pts.append(a), rad.append(.030 + .030 * x), ups.append(n)
     for k in range(10, 87, 3):
-        a = L[-k] + out[-k] * .020 + up * (.016 + .020 * math.sin(w[-k] / 2))
-        pts.append(a), rad.append(.056), ups.append(out[-k] * .5 + up)
+        a = L[-k] + out[-k] * .036 + up * (-.006 + .026 * math.sin(w[-k] / 2))                 # turned down off the jaw, higher at the nape
+        pts.append(a), rad.append(.050), ups.append(out[-k] * .5 + up)
     for x in np.linspace(1, 0, 22):
         q = p.carry.tree.ray_cast(Vector((.045 + .02 * (1 - x), -.6, z0 - .52 + .44 * x)), Vector((0, 1, 0)))[0]
         a, n = p.carry(q, .024)
