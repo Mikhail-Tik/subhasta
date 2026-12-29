@@ -273,17 +273,25 @@ export function river(data:RoomScene,group:THREE.Group,clock:THREE.IUniform<numb
     uniforms:{clock, morning, day, ripples:{value:noise}},
     transparent:true, depthWrite:false, side:THREE.DoubleSide, forceSinglePass:true,
     vertexShader:/* glsl */ `
-      varying vec2 v;
-      void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
+      varying vec2 v; varying vec3 veilP;
+      void main(){v=uv;veilP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
     `,
     fragmentShader:/* glsl */ `
-      varying vec2 v;
+      varying vec2 v; varying vec3 veilP;
       uniform float clock, morning,day;
       uniform sampler2D ripples;
       void main(){
         vec2 st=vec2(v.x*6.-clock*.003,v.y*.48);
         vec4 n=texture2D(ripples,st);
         float a=(.45*n.r+.36*n.g+.19*n.b)*smoothstep(0.,.23,v.y)*(1.-smoothstep(.23,1.,v.y));
+        // Keep the whole first ten metres clear. A soft toe above the
+        // ground, vanishing ends and a moving, broken crest on each veil.
+        float farVeil=smoothstep(38.,90.,abs(veilP.x));
+        float distanceFade=smoothstep(10.7,24.,abs(cameraPosition.x-veilP.x));
+        float lift=texture2D(ripples,vec2(veilP.z*.038+clock*.008,veilP.x*.018)).g;
+        float low=smoothstep(.025+.22*lift,.48+.84*lift,veilP.y);
+        a*=distanceFade*low*smoothstep(0.,.22,min(v.x,1.-v.x))*
+          mix(.33,.85,farVeil)*smoothstep(.14,.62,n.r+.32*lift);
         gl_FragColor=vec4(mix(vec3(.167,.24,.39),vec3(1.12,.67,.31),morning*(.29+.48*n.r+.11*sin(v.x*49.+v.y*1.9))),a*(.11*day+.81*morning));
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

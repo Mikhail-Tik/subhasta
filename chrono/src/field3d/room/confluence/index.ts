@@ -31,7 +31,7 @@ export function confluence(data: RoomScene) {
   const rest = {...data, fabric:{...data.fabric,parts}, people:data.people!.filter(f=>!staged(f)).map(f=>
       // Retain the prayer and its source, with the second reader following a codex.
       f.id==='priest-2' ? {...f,does:f.does?.map(d=>({...d,act:'read-aloud' as const,holds:'book' as const}))} : f),
-    groves:data.groves!.filter(g=>g.tree==='reed'), clutter:data.clutter!.filter(c=>c.kind!=='boat' && c.kind!=='cross')};
+    groves:data.groves!.filter(g=>g.tree==='reed'), clutter:data.clutter!.filter(c=>c.kind!=='boat' && c.kind!=='cross' && c.kind!=='tent')};
   ridge(group);
   const trees = woodlands(data,group,clock);
   const crowd = new THREE.Group();
@@ -116,9 +116,9 @@ export function confluence(data: RoomScene) {
     },
     sky(top:THREE.Color, horizon:THREE.Color, west:THREE.Color, altitude:number, hour:number) {
       const k=morning(altitude,hour);
-      top.lerp(new THREE.Color(0x344568),.87*k);
+      top.lerp(new THREE.Color(0xc1aba3),.91*k);
       horizon.lerp(new THREE.Color(0xf0b379),k);
-      west.lerp(new THREE.Color(0xf8bf87),k);
+      west.lerp(new THREE.Color(0xf1c69f),k);
     },
     light(fog:THREE.Fog, sun:THREE.DirectionalLight, hemi:THREE.HemisphereLight, altitude:number, hour:number) {
       const day=smooth(-8,9,altitude);
@@ -130,7 +130,7 @@ export function confluence(data: RoomScene) {
       sun.position.copy(direction).multiplyScalar(90).add(sun.target.position);
       sun.target.updateMatrixWorld();
       Object.assign(sun.shadow.camera,{left:-22,right:22,bottom:-22,top:22,far:160});
-      fog.near=3;
+      fog.near=11;
       fog.far=895-134*dawn;
       fog.color.lerp(new THREE.Color(0x6e7e9a),.96*dawn);
       sun.color.lerp(sun.color.clone().multiply(new THREE.Color(0xffb677)),dawn);

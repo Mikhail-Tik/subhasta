@@ -85,6 +85,22 @@ function trail(group:THREE.Group,data:RoomScene){
       }
     }
   }
+  // A continuous strip of churned earth runs from the turf down across
+  // the old sand/grass join. Both outer edges sink below their neighbours.
+  const fan=new THREE.PlaneGeometry(31,47,62,88).rotateX(-Math.PI/2).translate(-19.45,0,14);
+  const plane=fan.getAttribute('position'),tints=[];
+  const clay=(x:number,z:number)=>sin(x*1.18+sin(z*2))+.71*sin(z*1.71-x)+.33*sin(4*x+5*z);
+  for(let i=0;i<plane.count;i++){
+    const x=plane.getX(i),z=plane.getZ(i),churn=clay(x,z);
+    const toSand=smooth(-24,-9,x+churn*1.7), track=smooth(3.56,.42,Math.abs(z-9+x*.36)+.44*churn);
+    const hem=Math.min(x+35,-3.95-x,z+9.5,37.5-z);
+    plane.setY(i,.028+.005*churn+.008*track-.085*smooth(2.9,.3,hem+.44*churn));
+    const shade=colour(0x61532b).lerp(colour(0xb9996f),toSand).lerp(colour(0x90714f),track*.91)
+      .multiplyScalar(.89+.142*churn);
+    tints.push(shade.r,shade.g,shade.b);
+  }
+  fan.setAttribute('color',new THREE.Float32BufferAttribute(tints,3));fan.computeVertexNormals();
+  b.add(fan,0xffffff);
   const leaves:number[]=[],uv:number[]=[],tint:number[]=[],ix:number[]=[];
   // The quieter track passes under birch boughs. Patches of exposed bark
   // and uneven clusters break the straight edge where the paths separate.

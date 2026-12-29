@@ -58,7 +58,7 @@ function dugout(b: Batch, length: number, width: number, near: boolean) {
 }
 
 export function bank(data:RoomScene, group:THREE.Group, contact?:Contact) {
-  const b = new Batch(), r = rng(6496);
+  const b = new Batch(true), r = rng(6496);
   for(const c of data.clutter!) if(c.kind==='cross') for(const [x,z,a] of c.at) {
     timber(b,x,z,(a??0)*Math.PI/180);
     contact?.(x,z,.69);
@@ -71,6 +71,28 @@ export function bank(data:RoomScene, group:THREE.Group, contact?:Contact) {
   }
   b.place(0,0,0);
   // A low shelf visible under the first metres of clear water. Dark silt, lighter dry sand.
+  // Field roofs use the same survey positions as the two shelters in
+  // clutter. Undset, pp. 8–9, 14, for the paired supports and ridge pole.
+  for(const shelter of data.clutter!)if(shelter.kind==='tent')for(const [x,z,theta=0] of shelter.at){
+    b.place(x,0,z,theta*Math.PI/180);
+    const h=x===-20?2.34:2.06,d=x===-20?2.77:2.09;
+    b.rod([0,h,-d-.19],[0,h,d+.19],.066,.057,0x65442e);
+    for(const k of [-1,1]){
+      for(const side of [-1,1]){
+        const foot=k*(k>0?1.31:1.64);
+        b.rod([foot,.003,side*d],[-k*.17,h+.23,side*d+.044*k],.047,.039,0x66432a);
+        b.rod([k*1.91,.49,side*d],[k*2.68,.024,side*(d+.42)],.011,.01,0x866840,4);
+        for(let i=0;i<4;i++)b.rod([-.18,h-.086+i*.029,side*d-.05],[.17,h-.094+i*.029,side*d+.04],.015,.015,0xb59563,5);
+      }
+      b.add(surface(28,9,(u,v)=>{
+        const rise=sin(Math.PI*v),sag=sin(Math.PI*u);
+        return [k*(2.02*v+.043*sin(u*19+x)*v),h+.06-(h-.36-.15*k)*v-.19*rise-.102*sag+
+          .034*sin(28*u+v+x)*rise+.037*sin(12*u)*v,(u-.5)*(2*d+.15)];
+      },(u,v)=>.81+.06*cos(28*u+v+x)+.11*v+.06*cos(u*11-v),{open:true}),x===-20?0xa78863:0x866b52);
+      b.oval([k*.73,.23,d*.79],[.38,.23,.36],k>0?0x715644:0x82765a,0,.1,7);
+    }
+  }
+  b.place(0,0,0);
   const bed=riverBed(data.people!);
   const shelf = new THREE.PlaneGeometry(30,39,92,112).rotateX(-Math.PI/2).translate(7,0,5);
   const p=shelf.getAttribute('position'),colors=[];
@@ -83,14 +105,24 @@ export function bank(data:RoomScene, group:THREE.Group, contact?:Contact) {
   shelf.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
   shelf.computeVertexNormals();
   b.add(shelf,0xffffff);
+  const gravel=rng(2774);
+  const pebble=(x:number,y:number,z:number,size:number,light:number)=>{
+    const wide=.62+.67*gravel(),rise=.21+.24*gravel(),a=gravel()*tau;
+    const stone=surface(6,3,(u,v)=>{
+      const t=tau*u, radius=(.91+.087*cos(3*t+a))*(Math.sin(v*Math.PI)**.78);
+      return [radius*cos(t)*wide,Math.cos(v*Math.PI)*rise,radius*sin(t)];
+    },(_u,v)=>1.12-.48*v);
+    b.add(stone.scale(size,size,size).rotateY(a).translate(x,y+.02*size,z),
+      colour([0x826950,0xa18e6c,0x75685d,0x5f5244][Math.floor(gravel()*4)]!,light));
+  };
   for(let i=0;i<448;i++){
     const x=r()*6-4.5,z=r()*21-5,size=.008+.042*r()**3;
-    b.add(new THREE.OctahedronGeometry(size).scale(1,.39,1.3).translate(x,silt(x,z),z),colour(0x77634d,r()+.56));
+    pebble(x,silt(x,z),z,size,.68+.48*r());
   }
   const shoal=rng(139);
   for(let i=0;i<156;i++){
     const x=.34+shoal()*2.4,z=-2+15*shoal(),w=.017+.041*shoal();
-    b.add(new THREE.OctahedronGeometry(w).scale(1,.43,1.31).translate(x,bed(x,z),z),colour(0x655441,.72+shoal()));
+    pebble(x,bed(x,z),z,w,.63+.5*shoal());
   }
   for (const start of [-4,.4,2.9,4,6.1,9.1,13]){
     for(let i=0;i<10;i++){
@@ -111,7 +143,7 @@ export function bank(data:RoomScene, group:THREE.Group, contact?:Contact) {
     b.place(x,silt(x,z),z,r()*3);
     for(let layer=0;layer<3;layer++){
       const shade=[0x533826,0x997054,0xbfb29b,0x49505b,0x87382b][Math.floor(r()*5)]!;
-      b.add(surface(31,15,(u,v)=>{
+      b.add(surface(23,10,(u,v)=>{
         const a=u*tau, w=(1-.48*v**4)*(.9+.15*sin(7*a+layer)+.09*cos(15*a));
         return [w*.34*cos(a)+.04*layer,.064*layer+.092*v+.026*sin(9*a+v*5),w*.23*sin(a)];
       },(u,v)=>.65+.25*v+.15*sin(u*tau*9+v*5)),shade);
@@ -160,5 +192,20 @@ export function bank(data:RoomScene, group:THREE.Group, contact?:Contact) {
     b.rod([3.72,2.39,k*3.19],[3.72,2.39,0],.031,.032,0x65472e);
     b.rod([3.56,2.4,.86*k],[3.56,.06,.86*k],.05,.055,0x52341d);
   }
-  solid(group,b.geometry(),'Урез, следы, поклажа, лодки и снасти',true);
+  const shore=solid(group,b.geometry(),'Урез, следы, поклажа, лодки и снасти',true);
+  shore.material.onBeforeCompile=s=>{
+    s.vertexShader='varying vec3 floorP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfloorP=position;');
+    s.fragmentShader='varying vec3 floorP;\n'+s.fragmentShader.replace('#include <color_fragment>',`
+      #include <color_fragment>
+      if(floorP.y<.078 && floorP.y>-.39 && floorP.x<3.6){
+        vec2 p=floorP.xz;
+        vec2 grid=floor(p*vec2(466.,349.));
+        vec3 h=fract(vec3(grid.xyx)*vec3(.1031,.1061,.0973));
+        h+=dot(h,h.yzx+33.33);
+        float dust=fract((h.x+h.y)*h.z);
+        float ripple=sin(63.*p.x+3.*sin(9.*p.y)+.9*sin(16.*p.x))*.045;
+        diffuseColor.rgb*=mix(1.,.76+.41*dust+.44*pow(dust,10.)+ripple,1.-smoothstep(1.,9.,length(vViewPosition)));
+      }
+    `);
+  };
 }

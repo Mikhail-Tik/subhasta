@@ -519,7 +519,7 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
 /** Small groups behind the first ranks. Narrow enough for the open footpath between
  *  the two guards and the door. No borrowed hats or uniforms from a later era. */
 export function witnesses(group:THREE.Group, contact?:Contact) {
-  const b=new Batch(), r=rng(1067);
+  const b=new Batch(true), r=rng(1067);
   const knots=[
     [-3.9, .76, 5], [-6, 5.48, 4], [-10, 10.9, 7], [-5.7, 12.1, 5], [-8, -4, 4],
     [.75,12.45,1],[-2.78,6.96,2],
