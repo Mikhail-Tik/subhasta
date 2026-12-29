@@ -91,7 +91,8 @@ export class RankLife {
       if (whom && !this.memory.seen.includes(r.fact)) {
         cam.getWorldDirection(this.fwd);
         this.v.set(whom.x - eye.x, whom.y + whom.tall * 0.8 - eye.y, whom.z - eye.z).normalize();
-        this.looked = this.v.dot(this.fwd) > Math.cos((r.sight.within * Math.PI) / 180) ? this.looked + dt : 0;
+        const within = r.sight.near && Math.hypot(whom.x - eye.x, whom.z - eye.z) < r.sight.near.reach ? r.sight.near.within : r.sight.within;
+        this.looked = this.v.dot(this.fwd) > Math.cos((within * Math.PI) / 180) ? this.looked + dt : 0;
         if (this.looked > 0.5) this.keep(sees(r, this.memory));
       }
     }

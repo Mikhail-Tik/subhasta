@@ -481,7 +481,10 @@ export type Act = 'wait' | 'stand-guard' | 'walk' | 'carry' | 'carry-two' | 'hol
      overhead: the head goes down between the shoulders at once and comes back slowly. A doing of a second or two (`for`) */
   | 'flinch'
   /* the same addition: yawns, and cannot help it: the head goes back, the shoulders come up, the free hand before the mouth */
-  | 'yawn';
+  | 'yawn'
+  /* the same addition: draws himself up before a senior: the back straight, the chin up, the shoulders square; the eyes go with whom it is done
+     for (`with`) as he passes */
+  | 'draw-up';
 /** 2.19: what is in the hands while a doing lasts; `banner`, `cross`, `poles` stand in the scene by themselves and the hands go to them; a `horugv` is a church banner and a `fonar` a church lantern, borne upright before one. */
 export type Prop = 'cigarette' | 'pipe' | 'cup' | 'glass' | 'spoon' | 'bread' | 'pen' | 'coins' | 'knife' | 'hammer' | 'broom' | 'poker' | 'receiver' | 'cap' | 'needle' | 'tray'
   | 'book' | 'paper' | 'newspaper' | 'icon' | 'accordion' | 'flag' | 'banner' | 'cross' | 'poles' | 'portrait' | 'portrait-lady' | 'horugv' | 'fonar' | 'rifle' | 'watch' | 'valenki' | 'charka' | 'none'

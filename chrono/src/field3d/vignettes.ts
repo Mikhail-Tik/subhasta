@@ -198,10 +198,10 @@ export class Vignettes {
   static has(battle: string): boolean { return battle in PLACES; }
 
   /* F-44: people who are not of the data's list — those of the ranks round a viewer who has taken a man's place in them (field3d/ranks.ts) */
-  private own: { v: Vignette; p: { x: number; z: number }; room: { x: number; z: number; r: number }; books: readonly { id: string; title: string; url: string }[]; /** the second of their own clock at which they first stand (to go in step with something of the field); 0 if none */ lead?: () => number } | null = null;
+  private own: { v: Vignette; p: { x: number; z: number }; room: { x: number; z: number; r: number }; books: readonly { id: string; title: string; url: string }[]; /** the second of their own clock at which they first stand (to go in step with something of the field); 0 if none */ lead?: () => number; /** small scenes of the field whose people are of this set while it stands: they are not drawn a second time */ covers?: readonly string[] } | null = null;
   /** F-44: set a handful of people about a point given in the ground's own metres: there while they are kept, whatever the hour. `room`: the spot the
    *  ranks leave for them (they stand in the very places of the men it takes away). Null puts them away. One such set at a time. */
-  put(own: { v: Vignette; p: { x: number; z: number }; room: { x: number; z: number; r: number }; books: readonly { id: string; title: string; url: string }[]; /** the second of their own clock at which they first stand (to go in step with something of the field); 0 if none */ lead?: () => number } | null): void {
+  put(own: { v: Vignette; p: { x: number; z: number }; room: { x: number; z: number; r: number }; books: readonly { id: string; title: string; url: string }[]; /** the second of their own clock at which they first stand (to go in step with something of the field); 0 if none */ lead?: () => number; /** small scenes of the field whose people are of this set while it stands: they are not drawn a second time */ covers?: readonly string[] } | null): void {
     if (this.own && this.own.v.id !== own?.v.id) { const s = this.stands.get(this.own.v.id); if (s) { this.group.remove(s.mesh); s.dispose(); this.stands.delete(this.own.v.id); } this.building.delete(this.own.v.id); }
     this.own = own; this.ownFrom = null;
   }
@@ -228,7 +228,7 @@ export class Vignettes {
       const p = this.o.toLocal(v.at.lat, v.at.lng), far = Math.hypot(p.x - eye.x, p.z - eye.z, Math.max(0, eye.y - this.o.heightAt(p.x, p.z) - 40)), here = minute >= v.from && minute < v.to;
       const s = this.stands.get(v.id);
       if (!s) { if (here && far < READ) void this.build(v, p); continue; }
-      s.mesh.visible = here && far < SEEN;
+      s.mesh.visible = here && far < SEEN && !this.own?.covers?.includes(v.id);
       if (s.mesh.visible) { s.update(t); if (far < nearest) { nearest = far; this.room.set(p.x + 2, p.z + 1, 8.5); } }
     }
   }

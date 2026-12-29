@@ -15,11 +15,11 @@
 
    The sources are those of data/stories/borodino-1812.ts, read there, and Tolstoy's volume. */
 import type { Bearing, Doing, Figure } from '../../types/sandbox';
-import type { Step, Story } from '../../core/stories';
+import type { Role, Step, Story } from '../../core/stories';
 import type { Rumour } from '../../story/ranks/rumour';
 import { type Around, type Company, mateAt, own01, type Place, type Post } from '../../field3d/ranks';
 import { at, once, ours } from './tell';
-import { SOURCES } from './borodino-1812';
+import { SOURCES, VIGNETTES as FIELD } from './borodino-1812';
 
 const BOG = at('bogdanovich1859', 'с. 183'), LYU = at('lyubenkov1837', 'с. 37'), TOL = at('tolstoy-pss-11', 'с. 234');
 const NOR = at('norov-1903', 'с. 45'), RAD = at('radozhitsky-1835', 'с. 153'), DUST = at('radozhitsky-1835', 'с. 125');
@@ -70,6 +70,9 @@ const NOVEL = 'Слова из романа: так говорит солдат 
 /** a battery of the field fires a volley every so many seconds (field3d/army.ts SHOT; tests/ranks.test.ts holds the two together) */
 export const EVERY = 40;
 const COUNT = 'Что граф обходил гренадер в эту минуту, не записано: сценка у флешей — реконструкция (у Богдановича, с. 183, — слова графа о его дивизии). ' + SAID;
+/** the count, as the field's small scene by the gorge names him (and as his likeness is found: field3d/room/likeness.ts) */
+const COUNT_ID = 'vorontsov';
+const PASSING = 'Где граф был в эту минуту, источники не говорят: что он прошёл перед этой шеренгой — наша реконструкция. ';
 
 /** The company in the northern lunette of the flèches from six to eight: four metres behind where the route's door sets the eye, ten west of the
  *  small scene of Vorontsov and his grenadiers (data/stories/borodino-1812.ts `borodino-fleches`) — behind the limbers of Boguslavsky's guns, in
@@ -77,11 +80,13 @@ const COUNT = 'Что граф обходил гренадер в эту мин�
  *  division into battalions behind the works; Богданович (с. 183) has its grenadier battalions in the flèches themselves. Three ranks, seven files:
  *  as many as are seen from a place in them, not a count of the company. */
 export const POSTS: readonly Post[] = [
-  { id: 'north-lunette', at: { lat: 55.50834, lng: 35.82633 }, east: -9.5, south: 0.9, bearing: 228, from: 6 * 60, to: 8 * 60, files: 7, ranks: 3, me: [3, 1], unit: 'ru-2-comb-gren' },
+  { id: 'north-lunette', at: { lat: 55.50834, lng: 35.82633 }, east: -9.5, south: 0.9, bearing: 228, from: 6 * 60, to: 8 * 60, files: 7, ranks: 3, me: [3, 1], unit: 'ru-2-comb-gren',
+    /* the people by the gorge of the lunette (data/stories/borodino-1812.ts), the count among them, stand some fourteen metres behind this company */
+    covers: 'borodino-fleches' },
 ];
 
 /** The men about the viewer's place, each where the army has him, and what goes on among them. */
-export function company(place: Place, o: { unit: string; files: number; ranks: number; shots: readonly number[] }): Company {
+export function company(place: Place, o: { unit: string; files: number; ranks: number; shots: readonly number[]; post?: string }): Company {
   const { me, mates, turn } = place, c = Math.cos(me.yaw), s = Math.sin(me.yaw);
   /* a spot of the viewer's frame (m to his right, m behind him) in metres to the east and to the south of him */
   const spot = (right: number, behind: number): [number, number] => [right * c - behind * s, right * s + behind * c];
@@ -160,6 +165,31 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
   /* ── the rank the viewer stands in: the neighbour on the left crosses himself, looks at him, says a word; then a rumour comes along from the left,
         is said to the viewer, and goes on to the right — or does not (what the men on the right say is his doing: story/ranks/rumour.ts) ── */
   const rumoured = !!(left && l2 && right && r2), parts: Story['cast'] = {};
+  /* ── at this post the people of the field's small scene by the gorge stand with the company (Post.covers), the count among them: while the viewer
+        is here they are people of this set and go by its clock, so that the one who was told of along the rank can come to him. (The author's word
+        of 29 December 2026, through the coordinator: «графа так и не видно, о нём только говорят» — the rumour ends with a meeting.) ── */
+  const post = POSTS.find((p) => p.id === o.post), scene = post?.covers ? FIELD.find((v) => v.id === post.covers && v.at.lat === post.at.lat && v.at.lng === post.at.lng) : undefined;
+  /* (a point of that scene, metres east and south of its zero, as metres east and south of the viewer) */
+  const from = (q: readonly [number, number]): [number, number] => [q[0] - (post?.east ?? 0), q[1] - (post?.south ?? 0)];
+  const walk = scene?.tales.stories.find((q) => q.id === 'count');
+  const meets = !!(scene && walk?.cast[COUNT_ID] && scene.people.some((f) => f.id === COUNT_ID) && rumoured && front && frontR);
+  /* the seconds of his passing, of the long round: he leaves the gorge, rounds the left flank, stops before the viewer's file, goes on past the right
+     flank and comes back behind the ranks. In those seconds the men have nothing else to do */
+  const HOLE: [number, number] = [86, 120];
+  const drawn = (text: string): Doing => ({ act: 'draw-up', with: COUNT_ID, note: ours(text, PASSING + OURS, BOG) });
+  const glance = (text: string): Doing => ({ act: 'wait', with: COUNT_ID, note: ours(text, PASSING + OURS, BOG) });
+  /* a small round told again and again through the long one, the seconds of the passing kept for `then` (and taken up again at `on`); with no count
+     to come it is the small round, as before */
+  const through = (period: number, each: (b: number) => Step[], then: Step[] = [], on = HOLE[1]): { round: number; steps: Step[] } => {
+    if (!meets) return { round: period, steps: each(0) };
+    const steps: Step[] = [];
+    for (let b = 0; b + period <= HOLE[0]; b += period) steps.push(...each(b));
+    steps.push(...then);
+    for (let b = on; b + period <= ROUND; b += period) steps.push(...each(b));
+    return { round: ROUND, steps };
+  };
+  /* (the loops of the long round after the first begin when he has gone by) */
+  const loopAt = (k: number): number => (k === 0 ? 0 : k * LOOP + (meets ? 30 : 0));
   if (left) {
     const silent = wait('Молчит. Смотрит перед собой.'), cross: Doing = { act: 'cross-self', note: ours('Крестится.', 'Любенков, с. 37, — о других солдатах того же боя. Место и жест — наши.', LYU) };
     const looks = wait('Глянул на вас.'), word = says('«Ну, с Богом.»', undefined, 'Говорит вам.'), out: Doing = { act: 'look-out', at: ahead, note: ours('Снова смотрит вперёд, на дым.', OURS, BOG) };
@@ -167,9 +197,10 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
     const whisper: Doing = { act: 'talk', note: ours('Шепчет молитву. Слов не слышно.', 'Любенков, с. 37: «солдаты перекрестились» — о других солдатах того же боя. Что он шептал, не записано. Место и жест — наши.', LYU) };
     const steps: Step[] = [];
     for (const k of loops) {
-      const b = k * LOOP;
+      const b = loopAt(k);
       steps.push({ t: b, face: ahead, does: silent }, { t: b + 9, does: cross }, { t: b + 15, face: ahead, does: whisper }, { t: b + 21, face: here, does: k === 0 ? word : looks }, { t: b + 27, face: ahead, does: out });
       if (k === 0 && rumoured) steps.push({ t: 44, face: id(l2!), does: wait('Слушает соседа.') }, { t: 48, face: here, does: says('«Граф обходит. Передай дальше.»', undefined, 'Передаёт вам то, что услышал.', COUNT) }, { t: 54.5, face: ahead, does: silent });
+      if (k === 0 && meets) steps.push({ t: 95.5, does: drawn('Подтянулся: идёт граф.') }, { t: 113, face: ahead, does: silent });
     }
     parts[id(left)] = { steps };
   }
@@ -177,76 +208,88 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
     const out: Doing = { act: 'look-out', at: ahead, note: ours('Всматривается в дым.', OURS, BOG) }, turned = wait('Повернул голову на звук справа.'), waits = wait('Ждёт.');
     const steps: Step[] = [];
     for (const k of loops) {
-      const b = k * LOOP;
+      const b = loopAt(k);
       steps.push({ t: b, face: ahead, does: out }, { t: b + 15, face: spot(6, -6), does: turned }, { t: b + 24, face: ahead, does: waits });
       if (k === 0 && rumoured) steps.push({ t: 50, face: here, does: wait('Слушает, что вам сказали.') },
         { t: 60, face: id(r2!), does: { act: 'talk', with: id(r2!), note: ours('Говорит соседу справа. Что именно — зависит от того, передали ли вы слух.', COUNT, BOG) } },
         { t: 66, face: ahead, does: waits },
         { t: 70, face: here, does: { act: 'talk', note: ours('Спрашивает вас. Ответить можно только тем, что вы видели или слышали сами.', SAID, BOG) } },
         { t: 89.5, face: ahead, does: waits });
+      /* the count comes by; and after, a word to the viewer about it (what word: story/ranks/rumour.ts `met`) */
+      if (k === 0 && meets) steps.push({ t: 97.5, does: drawn('Вытянулся: граф идёт вдоль фронта.') },
+        { t: 116, face: here, does: { act: 'talk', note: ours('Говорит вам о графе. Что именно — зависит от того, что вы ответили и видели ли его сами.', SAID, BOG) } },
+        { t: 122.6, face: ahead, does: waits });
     }
     parts[id(right)] = { steps };
   }
   if (rumoured) {
     const starts = l3 ?? l2!;
-    if (l3) parts[id(l3)] = { steps: [{ t: 0, face: ahead, does: wait('Ждёт.') }, { t: 40, face: id(l2!), does: says('«Слышь, граф по рядам идёт.»', id(l2!), 'Говорит соседу.', COUNT) }, { t: 44.5, face: ahead, does: 0 }, { t: 210, does: { act: 'look-out', at: ahead, note: ours('Всматривается в дым.', OURS, BOG) } }, { t: 222, does: 0 }] };
-    parts[id(l2!)] = { steps: [{ t: 0, face: ahead, does: wait('Ждёт.') }, ...(l3 ? [{ t: 40, face: id(starts), does: wait('Слушает.') }] : []), { t: 44, face: id(left!), does: says('«Граф идёт. Передай.»', id(left!), 'Передаёт дальше.', COUNT) }, { t: 48.5, face: ahead, does: 0 }, { t: 300, does: { act: 'look-out', at: ahead, note: ours('Всматривается в дым.', OURS, BOG) } }, { t: 311, does: 0 }] };
-    parts[id(r2!)] = { steps: [{ t: 0, face: ahead, does: wait('Ждёт.') }, { t: 60, face: id(right!), does: wait('Слушает.') }, { t: 64, face: r3 ? id(r3) : spot(8, 0), does: { act: 'talk', note: ours('Говорит дальше по шеренге. Что именно — зависит от того, передали ли вы слух.', COUNT, BOG) } }, { t: 69, face: ahead, does: 0 }] };
+    if (l3) parts[id(l3)] = { steps: [{ t: 0, face: ahead, does: wait('Ждёт.') }, { t: 40, face: id(l2!), does: says('«Слышь, граф по рядам идёт.»', id(l2!), 'Говорит соседу.', COUNT) }, { t: 44.5, face: ahead, does: 0 }, ...(meets ? [{ t: 92.5, does: drawn('Подтянулся: с левого фланга идёт граф.') }, { t: 110.5, face: ahead, does: 0 }] : []), { t: 210, does: { act: 'look-out', at: ahead, note: ours('Всматривается в дым.', OURS, BOG) } }, { t: 222, does: 0 }] };
+    parts[id(l2!)] = { steps: [{ t: 0, face: ahead, does: wait('Ждёт.') }, ...(l3 ? [{ t: 40, face: id(starts), does: wait('Слушает.') }] : []), { t: 44, face: id(left!), does: says('«Граф идёт. Передай.»', id(left!), 'Передаёт дальше.', COUNT) }, { t: 48.5, face: ahead, does: 0 }, ...(meets ? [{ t: 93.5, does: glance('Косится на графа, не поворачивая головы.') }, { t: 111, face: ahead, does: 0 }] : []), { t: 300, does: { act: 'look-out', at: ahead, note: ours('Всматривается в дым.', OURS, BOG) } }, { t: 311, does: 0 }] };
+    parts[id(r2!)] = { steps: [{ t: 0, face: ahead, does: wait('Ждёт.') }, { t: 60, face: id(right!), does: wait('Слушает.') }, { t: 64, face: r3 ? id(r3) : spot(8, 0), does: { act: 'talk', note: ours('Говорит дальше по шеренге. Что именно — зависит от того, передали ли вы слух.', COUNT, BOG) } }, { t: 69, face: ahead, does: 0 }, ...(meets ? [{ t: 98.5, does: drawn('Вытянулся.') }, { t: 116, face: ahead, does: 0 }] : [])] };
   }
   if (Object.keys(parts).length) stories.push({ id: 'rank', round: ROUND,
     tells: ours(rumoured ? 'По шеренге идёт слух: граф обходит гренадер.' : 'Сосед слева крестится.', 'О гренадерах Воронцова так никто не написал. Любенков пишет о своих солдатах в этом бою: «солдаты перекрестились» (с. 37). ' + (rumoured ? COUNT : 'Место и жест — наши.'), LYU, BOG),
     cast: parts });
   /* the man before the neighbour crosses himself a little after him: from behind it is his bowed head and his hand at the shoulder that are seen */
-  if (frontL) stories.push({ id: 'cross-too', round: 58,
-    tells: ours('Глядя на соседа, крестится и гренадер первой шеренги.', 'Любенков, с. 37: «солдаты перекрестились» — о других солдатах того же боя. Место и жест — наши.', LYU),
-    cast: { [id(frontL)]: { steps: [
-      { t: 0, face: ahead, does: wait('Ждёт.') },
-      { t: 30, does: { act: 'cross-self', note: ours('Крестится.', 'Любенков, с. 37, — о других солдатах того же боя. Место и жест — наши.', LYU) } },
-      { t: 41, face: ahead, does: 0 }] } } });
-  if (frontR && front) stories.push({ id: 'rusk', round: 66,
-    tells: ours('Двое в первой шеренге делят сухарь.', SAID + ' Место и жест — наши.', BOG),
-    cast: {
-      [id(frontR)]: { steps: [
-        { t: 0, face: ahead, does: wait('Ждёт.') },
-        { t: 12, face: id(front), does: says('«Сухарь остался?»', id(front), 'Спрашивает соседа.') },
-        { t: 16.5, face: id(front), does: wait('Ждёт, пока тот достанет.') },
-        { t: 24, face: ahead, does: 0 }] },
-      [id(front)]: { steps: [
-        { t: 0, face: ahead, does: wait('Ждёт.') },
-        { t: 13, face: id(frontR), does: wait('Слушает, не поворачиваясь всем телом.') },
-        { t: 16, face: id(frontR), does: { act: 'hand', holds: 'bread', with: id(frontR), says: '«Держи.»', note: ours('Отдаёт сухарь.', SAID + ' Жест — наш.', BOG) } },
-        { t: 23, face: ahead, does: 0 }] },
-    } });
+  if (frontL) {
+    const waits = wait('Ждёт.'), cross: Doing = { act: 'cross-self', note: ours('Крестится.', 'Любенков, с. 37, — о других солдатах того же боя. Место и жест — наши.', LYU) };
+    const q = through(58, (b) => [{ t: b, face: ahead, does: waits }, { t: b + 30, does: cross }, { t: b + 41, face: ahead, does: waits }],
+      [{ t: 96.5, does: glance('Скосил глаза на графа.') }, { t: 112.5, face: ahead, does: waits }]);
+    stories.push({ id: 'cross-too', round: q.round,
+      tells: ours('Глядя на соседа, крестится и гренадер первой шеренги.', 'Любенков, с. 37: «солдаты перекрестились» — о других солдатах того же боя. Место и жест — наши.', LYU),
+      cast: { [id(frontL)]: { steps: q.steps } } });
+  }
+  if (frontR && front) {
+    const waits = wait('Ждёт.'), asks = says('«Сухарь остался?»', id(front), 'Спрашивает соседа.'), till = wait('Ждёт, пока тот достанет.');
+    const hears = wait('Слушает, не поворачиваясь всем телом.'), gives: Doing = { act: 'hand', holds: 'bread', with: id(frontR), says: '«Держи.»', note: ours('Отдаёт сухарь.', SAID + ' Жест — наш.', BOG) };
+    const a = through(66, (b) => [{ t: b, face: ahead, does: waits }, { t: b + 12, face: id(front), does: asks }, { t: b + 16.5, face: id(front), does: till }, { t: b + 24, face: ahead, does: waits }],
+      [{ t: 97.5, does: drawn('Подтянулся: граф в двух шагах.') }, { t: 114, face: ahead, does: waits }]);
+    const b = through(66, (b) => [{ t: b, face: ahead, does: waits }, { t: b + 13, face: id(frontR), does: hears }, { t: b + 16, face: id(frontR), does: gives }, { t: b + 23, face: ahead, does: waits }],
+      [{ t: 97, does: drawn('Вытянулся: граф остановился прямо перед ним.') }, { t: 113.5, face: ahead, does: waits }]);
+    stories.push({ id: 'rusk', round: a.round,
+      tells: ours('Двое в первой шеренге делят сухарь.', SAID + ' Место и жест — наши.', BOG),
+      cast: { [id(frontR)]: { steps: a.steps }, [id(front)]: { steps: b.steps } } });
+  }
   /* the young bow to a ball, the old tell them not to (Норов, с. 45 — of the first balls of that morning); the old one's word is the novel's */
-  if (fl2 && fl3) stories.push({ id: 'duck', round: 74,
-    tells: once('Молодой поклонился ядру. Старый одёрнул его.', 'Норов, с. 45: новички кланяются ядрам, старые бойцы велят не кланяться — о гвардейской артиллерии в то же утро. ' + NOVEL, NOR, TOL),
-    cast: {
-      [id(fl2)]: { steps: [
-        { t: 0, face: ahead, does: wait('Ждёт.') },
-        { t: 30, does: { act: 'bow', note: once('Поклонился ядру: голова в плечи.', 'Норов, с. 45: новички кланяются ядрам — о гвардейской артиллерии в то же утро; здесь это наш гренадер. Ядра в полёте у людей вблизи сцена не показывает.', NOR), for: 2.6 } },
-        { t: 33, face: ahead, does: 0 }] },
-      [id(fl3)]: { steps: [
-        { t: 0, face: ahead, does: wait('Ждёт.') },
-        /* said without a laugh: a rank that waits under fire does not smile (the table, «чего рисовать нельзя») */
-        { t: 31.4, face: id(fl2), does: { act: 'talk', with: id(fl2), says: '«Что, знакомая?»', note: once('Одёргивает молодого, не улыбаясь.', NOVEL, TOL) } },
-        { t: 36.5, face: ahead, does: 0 }] },
-    } });
+  if (fl2 && fl3) {
+    const waits = wait('Ждёт.'), bows: Doing = { act: 'bow', note: once('Поклонился ядру: голова в плечи.', 'Норов, с. 45: новички кланяются ядрам — о гвардейской артиллерии в то же утро; здесь это наш гренадер. Ядра в полёте у людей вблизи сцена не показывает.', NOR), for: 2.6 };
+    /* said without a laugh: a rank that waits under fire does not smile (the table, «чего рисовать нельзя») */
+    const word: Doing = { act: 'talk', with: id(fl2), says: '«Что, знакомая?»', note: once('Одёргивает молодого, не улыбаясь.', NOVEL, TOL) };
+    const a = through(74, (b) => [{ t: b, face: ahead, does: waits }, { t: b + 30, does: bows }, { t: b + 33, face: ahead, does: waits }],
+      [{ t: 94, does: glance('Косится на графа.') }, { t: 110.5, face: ahead, does: waits }]);
+    const b = through(74, (b) => [{ t: b, face: ahead, does: waits }, { t: b + 31.4, face: id(fl2), does: word }, { t: b + 36.5, face: ahead, does: waits }],
+      [{ t: 94.5, does: drawn('Подтянулся.') }, { t: 110.6, face: ahead, does: waits }]);
+    stories.push({ id: 'duck', round: a.round,
+      tells: once('Молодой поклонился ядру. Старый одёрнул его.', 'Норов, с. 45: новички кланяются ядрам, старые бойцы велят не кланяться — о гвардейской артиллерии в то же утро. ' + NOVEL, NOR, TOL),
+      cast: { [id(fl2)]: { steps: a.steps }, [id(fl3)]: { steps: b.steps } } });
+  }
   /* the battery's shots: the men's clock is in step with its volleys (field3d/view.ts sets it so), and a volley comes every EVERY seconds */
   const starts = [...young].filter(() => o.shots.length > 0);
   if (starts.length) {
     const first = o.shots[0]!, second = o.shots.find((q) => q > first + 1.1), flinch = (text: string): Doing => ({ act: 'flinch', note: ours(text, 'Что молодые вздрагивают на выстрел своей батареи, а старые нет — наше предположение о людях этой шеренги; выстрелы — те, что видны у орудий.', BOG), for: 0.7 });
     const parts: Story['cast'] = {};
+    /* (the volleys go on while the count passes: the seconds 80…120 are told with what the men of the front rank do for him) */
+    const waits = wait('Ждёт. Плечи подняты.'), again1 = flinch('Вздрогнул на выстрел.'), again2 = flinch('Вздрогнул снова.'), peers: Doing = { act: 'look-out', at: ahead, note: ours('Всматривается в дым.', OURS, BOG) };
     starts.forEach((m, i) => {
       /* a start takes a second and a third to pass; one who starts a second time before the first has passed goes from the one into the other */
       const lag = 0.16 + 0.09 * i, LASTS = 1.35, again = second !== undefined && i === 0 ? second + lag : null;
-      const steps: Step[] = [{ t: 0, face: ahead, does: wait('Ждёт. Плечи подняты.') }, { t: first + lag, does: flinch('Вздрогнул на выстрел.') }];
-      if (again === null || again > first + lag + LASTS) steps.push({ t: first + lag + LASTS, face: ahead, does: 0 });
-      if (again !== null) steps.push({ t: again, does: flinch('Вздрогнул снова.') }, { t: again + LASTS, face: ahead, does: 0 });
-      steps.push({ t: 14 + 5 * i, does: { act: 'look-out', at: ahead, note: ours('Всматривается в дым.', OURS, BOG) } }, { t: 24 + 5 * i, face: ahead, does: 0 });
-      parts[id(m)] = { steps };
+      const each = (b: number, plain = false): Step[] => {
+        const steps: Step[] = [{ t: b, face: ahead, does: waits }, { t: b + first + lag, does: again1 }];
+        if (again === null || again > first + lag + LASTS) steps.push({ t: b + first + lag + LASTS, face: ahead, does: waits });
+        if (again !== null) steps.push({ t: b + again, does: again2 }, { t: b + again + LASTS, face: ahead, does: waits });
+        if (!plain) steps.push({ t: b + 14 + 5 * i, does: peers }, { t: b + 24 + 5 * i, face: ahead, does: waits });
+        return steps;
+      };
+      const front1 = rankOf(m) === 0, q = through(EVERY, (b) => each(b), front1 ? [...each(80, true), { t: 99, does: drawn('Вытянулся: мимо идёт граф.') }, { t: 116.5, face: ahead, does: waits }] : each(80), 120);
+      parts[id(m)] = { steps: q.steps };
     });
-    if (old) parts[id(old)] = { steps: [{ t: 0, face: ahead, does: wait('Старый солдат. На выстрел не оглядывается.') }, { t: first + 1.4, face: id(starts[0]!), does: wait('Покосился на молодого.') }, { t: first + 4.2, face: ahead, does: 0 }] };
-    stories.push({ id: 'shot', round: EVERY,
+    if (old) {
+      const calm = wait('Старый солдат. На выстрел не оглядывается.'), eyes = wait('Покосился на молодого.');
+      const each = (b: number): Step[] => [{ t: b, face: ahead, does: calm }, { t: b + first + 1.4, face: id(starts[0]!), does: eyes }, { t: b + first + 4.2, face: ahead, does: calm }];
+      parts[id(old)] = { steps: through(EVERY, each, [...each(80), { t: 99.5, does: drawn('Стоит как на смотру.') }, { t: 117, face: ahead, does: calm }], 120).steps };
+    }
+    stories.push({ id: 'shot', round: meets ? ROUND : EVERY,
       tells: ours('Батарея бьёт. Молодой вздрагивает, старый — нет.', 'Кто из этих людей молод и кто стар, не записано; выстрелы — те, что видны у орудий. Место и жест — наши.', BOG),
       cast: parts });
   }
@@ -259,15 +302,63 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
       { t: 25.8, face: ahead, does: 0 },
       { t: 75, does: 1 },
       { t: 79.8, face: ahead, does: 0 }] } } });
-  stories.push({ id: 'unter', round: 84,
-    tells: ours('Унтер-офицер проходит перед шеренгой и ровняет её.', 'Кто и как проходил перед этим батальоном, не записано. Человек, его путь и жест — наши.', BOG),
-    cast: { unter: { steps: [
-      { t: 0, by: [spot(0.9, lane)], face: spot(0.9, 0), does: wait('Идёт вдоль шеренги и оглядывает её.') },
-      { t: 13, face: spot(-0.62, -0.66), does: { act: 'point', at: spot(-0.62, -0.66), says: '«Третий, не выпирай. Ровней.»', note: ours('Показывает, кому подровняться.', SAID + ' Это не уставная команда.', BOG) } },
-      { t: 19.5, face: spot(-1.6, -0.66), does: { act: 'talk', says: '«Своё дело гляди.»', note: once('Одёргивает тех, кто засмотрелся на дым.', 'Слова из романа: так старый унтер-офицер одёргивает солдат, глядящих через вал, у Л. Н. Толстого («Война и мир», т. 3, ч. 2, гл. XXXI; ПСС, т. 11, с. 234). Роман, не свидетельство; сюда перенесено нами.', TOL) } },
-      { t: 25, by: [spot(7.5, lane)], face: spot(7.5, 0), does: wait('Идёт дальше, к правому флангу.') },
-      { t: 44, face: ahead, does: { act: 'look-out', at: ahead, note: ours('Смотрит, что делается у флешей.', OURS, BOG) } },
-      { t: 56, by: [spot(-7.5, lane)], face: spot(-7.5, 0), does: wait('Возвращается.') }] } } });
+  {
+    const walks = wait('Идёт вдоль шеренги и оглядывает её.'), goes = wait('Идёт дальше, к правому флангу.'), back = wait('Возвращается.'), stands = wait('Стоит на левом фланге.');
+    const points: Doing = { act: 'point', at: spot(-0.62, -0.66), says: '«Третий, не выпирай. Ровней.»', note: ours('Показывает, кому подровняться.', SAID + ' Это не уставная команда.', BOG) };
+    const novel: Doing = { act: 'talk', says: '«Своё дело гляди.»', note: once('Одёргивает тех, кто засмотрелся на дым.', 'Слова из романа: так старый унтер-офицер одёргивает солдат, глядящих через вал, у Л. Н. Толстого («Война и мир», т. 3, ч. 2, гл. XXXI; ПСС, т. 11, с. 234). Роман, не свидетельство; сюда перенесено нами.', TOL) };
+    const looks: Doing = { act: 'look-out', at: ahead, note: ours('Смотрит, что делается у флешей.', OURS, BOG) };
+    /* when the count comes he is at the left flank, where his round has brought him: he stands fast, drawn up, and his eyes go with the count */
+    const q = through(84, (b) => [
+      { t: b, by: [spot(0.9, lane)], face: spot(0.9, 0), does: walks },
+      { t: b + 13, face: spot(-0.62, -0.66), does: points },
+      { t: b + 19.5, face: spot(-1.6, -0.66), does: novel },
+      { t: b + 25, by: [spot(7.5, lane)], face: spot(7.5, 0), does: goes },
+      { t: b + 44, face: ahead, does: looks },
+      { t: b + 56, by: [spot(-7.5, lane)], face: spot(-7.5, 0), does: back }],
+      [{ t: 88, face: spot(-6, 4), does: drawn('Замер и вытянулся: идёт граф.') }, { t: 98, face: spot(1, lane), does: drawn('Стоит не шевелясь, провожает графа глазами.') }, { t: 116, face: spot(-7.5, 0), does: stands }], 132);
+    stories.push({ id: 'unter', round: q.round,
+      tells: ours('Унтер-офицер проходит перед шеренгой и ровняет её.', 'Кто и как проходил перед этим батальоном, не записано. Человек, его путь и жест — наши.', BOG),
+      cast: { unter: { steps: q.steps } } });
+  }
+  /* ── the people by the gorge, in this set: where they stand and go, counted from the viewer; their own stories as they are, but the count's ── */
+  const others: Figure[] = [], theirs: Story[] = [];
+  if (scene) {
+    /* a part of theirs as steps of this set: the ways and the spots moved over, a doing kept as it is (or with its spot moved), one that was named
+       by its number given as itself; `dt` seconds later */
+    const roleIn = (role: Role): ((dt: number) => Step[]) => {
+      const list: Doing[] = [], memo = new Map<Doing, Doing>();
+      for (const b of role.steps) if (typeof b.does === 'object' && !list.includes(b.does)) list.push(b.does);
+      const own = (d: Doing): Doing => { let k = memo.get(d); if (!k) { k = d.at ? { ...d, at: from(d.at) } : d; memo.set(d, k); } return k; };
+      return (dt) => role.steps.map((b): Step => { const d = typeof b.does === 'number' ? list[b.does] : b.does;
+        return { ...b, t: b.t + dt, ...(b.by ? { by: b.by.map(from) } : {}), ...(Array.isArray(b.face) ? { face: from(b.face) } : {}), ...(b.away ? { away: from(b.away) } : {}), ...(d ? { does: own(d) } : {}) }; });
+    };
+    others.push(...scene.people.map((f): Figure => ({ ...f, at: from(f.at), ...(f.does ? { does: f.does.map((d) => (d.at ? { ...d, at: from(d.at) } : d)) } : {}) })));
+    for (const q of scene.tales.stories) if (q !== walk || !meets) theirs.push({ ...q, cast: Object.fromEntries(Object.entries(q.cast).map(([who, role]) => [who, { ...role, ...(role.at ? { at: from(role.at) } : {}), steps: roleIn(role)(0) }])) });
+    if (meets && walk) {
+      /* the count's own round by the gorge (data/stories/borodino-1812.ts: he looks out, speaks to one grenadier, shows another where the blow will come
+         from, listens to the cannonade, goes back) is told here on the men's clock: once quicker, so that he stands where the viewer can find him between
+         two shakos while he is asked «А сам-то видал его?»; then he comes; then his round again, four times */
+      const his = roleIn(walk.cast[COUNT_ID]!), [looksOut, talks, shows, hears, home] = his(0) as [Step, Step, Step, Step, Step];
+      const comes: Doing = { act: 'wait', note: ours('Идёт вдоль фронта своих гренадер.', PASSING + 'Путь и минута — наши.', BOG) };
+      const sees: Doing = { act: 'look-out', at: here, note: ours('Остановился перед шеренгой и оглядывает её. Взгляд задержался на вас.', PASSING + 'Жест — наш.', BOG) };
+      const guns: Doing = { act: 'look-out', at: spot(4.6, -30), note: ours('Смотрит на батарею у бруствера.', PASSING + 'Жест — наш.', BOG) };
+      const cast: Story['cast'] = { [COUNT_ID]: { steps: [
+        { ...looksOut, t: 0 }, { ...talks, t: 14 }, { ...shows, t: 32 }, { ...hears, t: 48 },
+        /* round the three grenadiers by their north, to the left flank of the company and along its front, to the gap before the viewer's file */
+        { t: 85, by: [from([2.6, 0.2]), from([0.4, 0.1]), spot(-5.2, 3), spot(-4.4, lane), spot(1, lane)], face: spot(1, 0), does: comes },
+        { t: 103, face: here, does: sees },
+        { t: 110.5, by: [spot(4.6, lane)], face: spot(4.6, -30), does: guns },
+        /* and back behind the ranks, wide of the grenadiers */
+        { t: 119, by: [spot(4.9, 2.5), spot(-3.6, 2.5), spot(-5.5, 9.5), home.by![home.by!.length - 1]!], face: home.face!, does: looksOut.does! },
+        ...[144, 240, 336, 432].flatMap((b) => his(b))] } };
+      const g1 = walk.cast['gren-1'], g2 = walk.cast['gren-2'];
+      if (g1) { const r = roleIn(g1), [a, b, c] = r(0) as [Step, Step, Step]; cast['gren-1'] = { steps: [{ ...a, t: 0 }, { ...b, t: 16 }, { ...c, t: 31 }, ...[144, 240, 336, 432].flatMap((k) => r(k))] }; }
+      if (g2) { const r = roleIn(g2), [a, b, c] = r(0) as [Step, Step, Step]; cast['gren-2'] = { steps: [{ ...a, t: 0 }, { ...b, t: 34 }, { ...c, t: 47 }, ...[144, 240, 336, 432].flatMap((k) => r(k))] }; }
+      theirs.push({ id: walk.id, round: ROUND,
+        tells: once(walk.tells.text, `${walk.tells.basis ?? ''} ${PASSING}`.trim(), ...walk.tells.provenance),
+        cast });
+    }
+  }
   /* the rumour as it concerns the viewer: his turn, what is said after by what he did, and the question he may answer only with what he has */
   const rumour: Rumour | null = rumoured ? { id: 'count', fact: 'count', round: ROUND, heard: 48.6,
     pass: { who: id(right!), from: 49, to: 60, say: '— Граф обходит. Передай.', keep: 'Промолчать' },
@@ -280,9 +371,13 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
         { id: 'heard', needs: 'heard', say: '— Не видал. Слышал только.', reply: '«Слышал… Все слышали.»' }],
       silent: { say: 'Промолчать', reply: '«Молчишь. Ну, молчи.»' } },
     /* the count himself: a figure of the small scene at the flèches, some fourteen metres behind and to the left */
-    sight: { who: 'vorontsov', within: 10 } } : null;
+    sight: { who: COUNT_ID, within: 10, ...(meets ? { near: { reach: 5, within: 32 } } : {}) },
+    /* and then he comes by himself (the count's own story below): the neighbour's word after it */
+    ...(meets ? { met: { who: id(right!), from: 116.5, to: 122.5, saw: '«Он самый. Верно ты говорил.»', heard: '«Вот. Теперь и видал.»', silent: '«Видал? Сам граф.»', missed: '«Проглядел? Граф прошёл.»' } } : {}) } : null;
   return {
-    v: { id: `ranks/${o.unit}/${me.row}/${me.man}`, at: { lat: 0, lng: 0 }, from: 0, to: 24 * 60, people: [...people, unter], tales: { stories } },
+    v: { id: `ranks/${o.unit}/${me.row}/${me.man}`, at: { lat: 0, lng: 0 }, from: 0, to: 24 * 60, people: [...people, unter, ...others], tales: { stories: [...stories, ...theirs] },
+      ...(scene?.things ? { things: scene.things.map((q) => ({ ...q, at: from(q.at) })) } : {}), ...(scene?.borne ? { borne: scene.borne } : {}) },
+    ...(scene ? { covers: [scene.id] } : {}),
     books: [...SOURCES, TOLSTOY, ...TABLE],
     /* the infantry musket of 1808 (field3d/musket.ts); the coat and its red cuff as the men about him wear them (room/people.ts `grenadier-coat-1812`) */
     own: { piece: 'field-musket', cloth: 0x1f3a2a, cuff: 0xa3302a, eye: +(tallOf(me) - EYE_UNDER).toFixed(3) },

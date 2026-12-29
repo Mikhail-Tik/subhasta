@@ -31,8 +31,12 @@ export interface Rumour {
   /** then `who` asks him. `answers`: what he may say, each needing that he has seen the thing or has heard of it; `silent`: saying
    *  nothing, and what he gets for it */
   ask: { who: string; from: number; to: number; line: string; answers: { id: string; needs: 'seen' | 'heard'; say: string; reply: string }[]; silent: { say: string; reply: string } };
-  /** whom he must have looked at to have seen it: a figure near by, and how near the middle of his sight (degrees) */
-  sight: { who: string; within: number };
+  /** whom he must have looked at to have seen it: a figure near by, and how near the middle of his sight (degrees); `near`: when that one is
+   *  within `reach` metres of him, a look so much wider is enough — he is before his eyes */
+  sight: { who: string; within: number; near?: { reach: number; within: number } };
+  /** then the thing itself comes by, whatever he did: between these seconds `who` says a word to him about it — by what he had answered when he
+   *  was asked (`saw`, `heard`; `silent` if he said nothing or was not asked), or `missed` if even now he has not looked at it */
+  met?: { who: string; from: number; to: number; saw: string; heard: string; silent: string; missed: string };
 }
 
 /** which turn of the rumour a second falls in, and the second within it */
@@ -64,6 +68,8 @@ export function nowOf(r: Rumour, m: Memory, t: number): Now {
       choice = { kind: 'ask', who: r.ask.who, options: [...answersOf(r, m).map((a) => ({ id: a.id, label: a.say })), { id: '', label: r.ask.silent.say }] };
     } else lines.push({ who: r.ask.who, text: said === '' ? r.ask.silent.reply : r.ask.answers.find((a) => a.id === said)?.reply ?? r.ask.silent.reply });
   }
+  /* the thing itself has come by: what is said of it goes by what he answered before, and by whether he has looked */
+  if (r.met && u >= r.met.from && u < r.met.to) lines.push({ who: r.met.who, text: !m.seen.includes(r.fact) ? r.met.missed : said === 'saw' ? r.met.saw : said === 'heard' ? r.met.heard : r.met.silent });
   return { lines, choice };
 }
 /** The answers that are his to give: only what he has seen or heard. */

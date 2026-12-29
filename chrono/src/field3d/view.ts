@@ -2781,10 +2781,10 @@ export class FieldView {
       .sort((a, b) => Math.hypot(a.p.x - eye.x, a.p.z - eye.z) - Math.hypot(b.p.x - eye.x, b.p.z - eye.z));
     const q = posts[0];
     if (!q || this.dead) return false;
-    this.enterRanks(postPlace(q.post, q.p), { row: -1, x: 0, z: 0, form: '', from: q.post.from, to: q.post.to }, { unit: q.post.unit, files: q.post.files, ranks: q.post.ranks }, turn);
+    this.enterRanks(postPlace(q.post, q.p), { row: -1, x: 0, z: 0, form: '', from: q.post.from, to: q.post.to }, { unit: q.post.unit, files: q.post.files, ranks: q.post.ranks, post: q.post.id }, turn);
     return true;
   }
-  private enterRanks(place: Place, keep: { row: number; x: number; z: number; form: string; from: number; to: number }, o: { unit: string; files: number; ranks: number }, turn: number): void {
+  private enterRanks(place: Place, keep: { row: number; x: number; z: number; form: string; from: number; to: number }, o: { unit: string; files: number; ranks: number; post?: string }, turn: number): void {
     this.leaveRanks();
     this.ranks = { place, ...keep, there: false };
     void COMPANIES[this.o.battle.id]!().then(async (m) => {
@@ -2796,7 +2796,7 @@ export class FieldView {
       /* he is as tall as his place in the rank has him (the shortest stand in the second rank) */
       this.rig.eye = this.ranksEye = c.own.eye;
       const lead = (): number => { const b = near && this.batteries().find((q) => q.row === near.row); return b && b.volley !== undefined ? (((this.sec - b.volley) % c.every) + c.every) % c.every : 0; };
-      this.vignettes?.put({ v: c.v, books: c.books, p: { x: place.me.x, z: place.me.z }, room: place.room, lead });
+      this.vignettes?.put({ v: c.v, books: c.books, p: { x: place.me.x, z: place.me.z }, room: place.room, lead, ...(c.covers ? { covers: c.covers } : {}) });
       /* his own hands and musket: read when he first stands in the ranks */
       const [hands, { Self }, { SHAPES }, { ON_FIELD }, { RankLife }, { RankSound }] = await Promise.all([import('./shared/hands.generated.json'), import('./self'), import('./room/props'), import('./vignettes'), import('./ranklife'), import('./ranksound')]);
       const piece = FIREARMS[c.own.piece], shape = SHAPES[c.own.piece];

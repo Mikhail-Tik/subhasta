@@ -133,6 +133,8 @@ WAYS.laugh = (t, p) => { const u = ((t / 4.4 + habit(p.id, 955)) % 1 + 1) % 1, k
    best part of a second, each a little their own way; `t` from its beginning. The hands stay where they are: one may hold a musket. */
 WAYS.flinch = (t, p) => { const deep = 0.7 + 0.3 * habit(p.id, 958), k = smooth(t / 0.14) * (1 - smooth((t - 0.32) / (0.55 + 0.4 * habit(p.id, 959))));
   return [{ gesture: { body: { nod: -0.3 * deep, shrug: 0.034 * deep, stoop: 0.09 * deep, lean: 0.05 * deep } }, k }]; };
+/* F-44: drawn up before a senior who passes: what the back had given is taken back, the chin comes up. The hands stay where they are. */
+WAYS['draw-up'] = () => one({ body: { stoop: -0.055, nod: 0.05, lean: -0.02, shrug: -0.004 } });
 /* H-53: a yawn that will not be kept down: the chin drops and the head goes back, the shoulders come up, and the free hand — the left: the right
    may hold a musket — comes before the mouth; `t` from its beginning, some five seconds in all */
 const MOUTH = to([0.03, 1.425, -0.185], [-0.5, 0.86, 0.1], [-0.12, 0.05, 0.99], { curl: 0.42, elbow: [0.6, -1, -0.2] });

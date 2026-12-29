@@ -95,7 +95,8 @@ describe('on the screen', () => {
   });
 
   it('he has seen a thing when he has looked straight at it for half a second; the session remembers', () => {
-    expect(life).toMatch(/this\.looked = this\.v\.dot\(this\.fwd\) > Math\.cos\(\(r\.sight\.within \* Math\.PI\) \/ 180\) \? this\.looked \+ dt : 0;\s+if \(this\.looked > 0\.5\) this\.keep\(sees\(r, this\.memory\)\);/);
+    expect(life).toContain('const within = r.sight.near && Math.hypot(whom.x - eye.x, whom.z - eye.z) < r.sight.near.reach ? r.sight.near.within : r.sight.within;');
+    expect(life).toMatch(/this\.looked = this\.v\.dot\(this\.fwd\) > Math\.cos\(\(within \* Math\.PI\) \/ 180\) \? this\.looked \+ dt : 0;\s+if \(this\.looked > 0\.5\) this\.keep\(sees\(r, this\.memory\)\);/);
     expect(life).toMatch(/const KEY = 'cg-ranks';/); expect(life).toMatch(/sessionStorage\.setItem\(KEY, encode\(m\)\)/);
   });
 

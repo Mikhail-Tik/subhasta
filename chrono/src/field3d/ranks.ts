@@ -67,6 +67,9 @@ export interface Post {
   files: number; ranks: number; me: readonly [number, number];
   /** the unit whose men they are (the army's id), for the note */
   unit: string;
+  /** a small scene of the field at the same point of the ground (field3d/vignettes.ts) whose people stand with this company: while the viewer is at
+   *  the post they are people of his own set, on its clock, and the field does not draw them a second time */
+  covers?: string;
 }
 /** elbow to elbow and rank behind rank, m: the measures the army's battalions on foot are drawn by (crowd specs) */
 export const FILE = 0.62, RANK = 0.66;
@@ -107,10 +110,12 @@ export interface Company {
   life: { rumour: Rumour | null; novel: readonly string[]; composed: string; quoted: string };
   /** the seconds between two volleys of the battery the men flinch at: their clock is set in step with it (army.ts SHOT) */
   every: number;
+  /** the field's small scenes whose people this set carries itself (Post.covers) */
+  covers?: readonly string[];
 }
 export interface CompanyOf {
   /** `shots`: when each gun of the nearest battery fires, seconds after its volley begins, the earliest first (none: no battery near) */
-  company(place: Place, o: { unit: string; files: number; ranks: number; shots: readonly number[] }): Company; POSTS: readonly Post[];
+  company(place: Place, o: { unit: string; files: number; ranks: number; shots: readonly number[]; /** the post he stands at, if it is one */ post?: string }): Company; POSTS: readonly Post[];
 }
 /** the battles whose ranks have such people */
 export const COMPANIES: Readonly<Record<string, () => Promise<CompanyOf>>> = { borodino: () => import('../data/stories/ranks-borodino-1812') };
