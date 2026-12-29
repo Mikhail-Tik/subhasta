@@ -41,7 +41,7 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera, pla
       float bow = .30 * (vUv.x - .5) * (vUv.x - .5), up = 1.12 - lids * .66 - bow, dn = -.12 + lids * .60 + bow;
       float lash = .010 * sin(vUv.x * 210.) * sin(vUv.x * 37. + 1.);
       float see = smoothstep(up + .10 + lash, up - .10, vUv.y) * smoothstep(dn - .10, dn + .10 + lash * .6, vUv.y);
-      c = mix(vec3(.030, .008, .004) * (1. - lids * .6), c, mix(1., see, smoothstep(0., .06, lids)));
+      c = mix(vec3(.013, .007, .005) * (1. - lids * .6), c, mix(1., see, smoothstep(0., .06, lids)));
       c = AgXToneMapping(c * 1.46 * open); c = pow(max(c, 0.), vec3(1.16));
       float l = dot(c, vec3(.2126, .7152, .0722)); c = mix(vec3(l), c, 1.12); c = mix(c, c * c * (3. - 2. * c), .18);
       gl_FragColor = vec4(c, 1.);

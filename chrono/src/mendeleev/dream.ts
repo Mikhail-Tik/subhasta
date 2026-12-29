@@ -1,33 +1,33 @@
 import * as T from 'three';
 import sleeperPic from './sleeper.webp?url&no-inline';
-import { FIRST } from './elements';
+import { FIRST, LATER } from './elements';
 import { LIT, clear, cloud, flame, portion, type Finish } from './finish';
 import type { Portion } from './load';
+import { awake } from './awake';
+import { COMES, DOUBT, FALL, NIGHT, burst, ease, smooth } from './hours';
 import { nap, type Mark } from './nap';
 import { lay } from './order';
 import { strokes } from './signs';
 
 /* dream.ts — the cloth of the desk under the feet of one a card tall. The unit is ten centimetres. The lightest stand nearest; kin stand in
    a row, the weights go away from the viewer, towards the lamp and towards the one who sleeps. Where each stands is told by order.ts. */
-const STEP = { x: 1.20, z: 1.02 };
+const STEP = { x: 1.24, z: 1.10 };
 const LAMP = new T.Vector3(4.7, 2.45, -9.0);
 const POND = new T.Vector3(.02, 0, .10), WET = .36;
-/** no one falls quite on the line: enough for each to be seen past the one before it */
-const ASIDE: Record<string, number> = { Be: -.10, B: .14, C: -.12, N: .10, O: -.26, F: .26, Mg: .10, Al: -.16, Si: .20, P: -.20, S: .34, Cl: -.22 };
 const rnd = (n: number): number => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
-const smooth = (a: number, b: number, x: number): number => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-export const placeOf = (sign: string): T.Vector3 => {
-  const p = lay(FIRST).places.find((q) => q.sign === sign)!, i = FIRST.findIndex((q) => q.sign === sign);
-  return new T.Vector3((p.column - .5) * STEP.x + (p.column ? .05 : -.05) * (1 + p.row * 1.7) + (rnd(i) - .5) * .08 + (ASIDE[sign] ?? 0), 0, -p.row * STEP.z + (rnd(i + 40) - .5) * .12);
-};
+/** where a row and a column cross. Two of a kind stand level, side by side; the farther rows a little wider, for the eye */
+const cross = (column: number, row: number): T.Vector3 => new T.Vector3((column - .5) * STEP.x + (column ? .06 : -.06) * (1 + row * 1.9), 0, -row * STEP.z);
+const ALL = lay([...FIRST, ...LATER]).places, spot = (sign: string): { column: number; row: number } => ALL.find((q) => q.sign === sign)!;
+export const placeOf = (sign: string): T.Vector3 => { const p = spot(sign), i = FIRST.findIndex((q) => q.sign === sign); return cross(p.column, p.row).add(new T.Vector3((rnd(i) - .5) * .08, 0, (rnd(i + 40) - .5) * .08)); };
 
+const pick = (p: { column: number; row: number }): { column: number; row: number } => ({ column: p.column, row: p.row });
 const lathe = (p: [number, number][], seg = 48): T.LatheGeometry => new T.LatheGeometry(p.map(([r, y]) => new T.Vector2(Math.max(r, 1e-4), y)), seg);
 /** a turned outline with its corners eased */
 const eased = (p: [number, number][]): [number, number][] => { let q = p; for (let k = 0; k < 2; k++) { const n: [number, number][] = [q[0]!]; for (let i = 1; i < q.length; i++) { const [a, b] = [q[i - 1]!, q[i]!]; n.push([a[0] * .78 + b[0] * .22, a[1] * .78 + b[1] * .22], [a[0] * .22 + b[0] * .78, a[1] * .22 + b[1] * .78]); } n.push(q[q.length - 1]!); q = n; } return q; };
 
 export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: boolean) {
   const scene = new T.Scene();
-  scene.background = new T.Color(.0065, .0060, .0075); scene.fog = new T.FogExp2(new T.Color(.0075, .0068, .0080), .058);
+  scene.background = new T.Color(.0065, .0060, .0075); scene.fog = new T.FogExp2(new T.Color(.0080, .0070, .0078), .044);
   /* what bright things mirror: a warm lamp ahead, a tall blue window behind the eye, a dark room between */
   {
     const r = new T.Scene(), box = (x: number, y: number, z: number, w: number, h: number, c: [number, number, number]): void => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(...c), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); r.add(m); };
@@ -42,36 +42,45 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   LIT.lamp.value.copy(LAMP); LIT.glow.value.setRGB(1, .60, .275).multiplyScalar(820 / Math.PI);
   const window_ = new T.DirectionalLight(new T.Color(.40, .60, 1), .30); window_.position.set(-2.2, 6, 9);
   const own = new T.PointLight(new T.Color(1, 1, 1), 0, 0, 2);                 // what burns lights its neighbours
-  scene.add(lamp, lamp.target, window_, own);
+  /* under its shade a lamp lights its own foot and the cloth about it */
+  const foot = new T.PointLight(new T.Color(1, .60, .275), 150, 12, 2); foot.position.set(LAMP.x - .1, 2.5, LAMP.z - .1);
+  const flash = new T.PointLight(new T.Color(.92, .96, 1), 0, 9, 2);
+  scene.add(lamp, lamp.target, window_, own, foot, flash);
 
   const cloth = nap(plain); scene.add(cloth.group);
   cloth.uniforms.lamp.value = LAMP; cloth.uniforms.glow.value.copy(LIT.glow.value); cloth.uniforms.pond.value.set(POND.x, POND.z, WET, 0);
-  const marks: Mark[] = FIRST.map((e, i) => { const p = placeOf(e.sign); return { text: `${e.sign} = ${String(e.weight).replace('.', ',')}`, x: p.x + (p.x > 0 ? .05 : -.05), z: p.z + .33, high: .150, turn: (rnd(i + 9) - .5) * .20 }; });
+  /* a sign in front of each, larger the farther it stands; a stroke of chalk joins two of a kind */
+  const marks: Mark[] = FIRST.map((e, i) => { const p = placeOf(e.sign), r = spot(e.sign).row; return { text: `${e.sign} = ${String(e.weight).replace('.', ',')}`, x: p.x + (p.x > 0 ? .06 : -.06), z: -r * STEP.z + .37, high: .150 * (1 + .15 * r), turn: (rnd(i + 9) - .5) * .10 }; });
+  for (let r = 0; r < 7; r++) marks.push({ line: [cross(0, r).x + .36 + .05 * r, cross(1, r).x - .40 - .05 * r], text: '', x: 0, z: -r * STEP.z + .37, high: .150 * (1 + .15 * r), turn: 0 });
   cloth.signs(marks);
+  const desk = await awake(scene, cross, [...FIRST.map((e) => ({ sign: e.sign, ...pick(spot(e.sign)) })), ...['Zn', 'Se', 'Br'].map((g) => ({ sign: g, ...pick(spot(g)) }))]);
 
   /* the portions, one body each */
-  const things: Record<string, { at: T.Vector3; body: T.Group; skin: Finish[]; r: number }> = {};
+  const things: Record<string, { at: T.Vector3; body: T.Group; skin: Finish[]; r: number; deep: number; slab?: { m: T.Object3D; low: number; far: number }; with?: T.Object3D }> = {};
   FIRST.forEach((e, i) => {
     const body = new T.Group(), skin: Finish[] = [], at = placeOf(e.sign); let r = .15;
+    let slab: { m: T.Object3D; low: number; far: number } | undefined;
     for (const p of all.filter((q) => q.item === e.sign)) {
-      const m = portion(p.kind === 'wax' ? (e.sign === 'P' ? .22 : .7) : p.kind === 'crystal' ? 1.5 : 0, p.kind === 'crystal' ? .15 : 1), x = new T.Mesh(p.geometry, m);
-      x.castShadow = x.receiveShadow = true; skin.push(m); body.add(x); p.geometry.computeBoundingBox(); const b = p.geometry.boundingBox!; r = Math.max(b.max.x - b.min.x, b.max.z - b.min.z) / 2;
+      const m = portion(p.kind === 'wax' ? (e.sign === 'P' ? .22 : .7) : p.kind === 'crystal' ? 2.6 : 0, p.kind === 'crystal' ? .15 : e.sign === 'Li' || e.sign === 'Na' ? .28 : 1), x = new T.Mesh(p.geometry, m);
+      x.castShadow = x.receiveShadow = true; skin.push(m); p.geometry.computeBoundingBox(); const b = p.geometry.boundingBox!;
+      if (p.kind === 'slab') { const h = new T.Group(); x.position.set(0, -b.min.y, -b.max.z); h.position.set(0, b.min.y, b.max.z); h.add(x); body.add(h); slab = { m: h, low: b.min.y, far: b.max.z }; continue; }
+      body.add(x); r = Math.max(b.max.x - b.min.x, b.max.z - b.min.z) / 2;
     }
-    body.position.copy(at); body.position.y = -.012; body.rotation.y = rnd(i + 70) * 6.28;
-    scene.add(body); things[e.sign] = { at, body, skin, r }; cloth.dent(i, { x: at.x, z: at.z, r: r * 1.02, deep: .35 + .65 * Math.sqrt(e.weight / 35.5) });
+    body.position.copy(at); body.rotation.y = rnd(i + 70) * 6.28;
+    scene.add(body); things[e.sign] = { at, body, skin, r, deep: .35 + .65 * Math.sqrt(e.weight / 35.5), slab };
   });
-  things.Li!.body.rotation.y = -1.0; things.Na!.body.rotation.y = -.35; things.Al!.body.rotation.y = .5;
+  things.Li!.body.rotation.y = .20; things.Na!.body.rotation.y = -.16; things.Al!.body.rotation.y = .5; things.Mg!.body.rotation.y = -.5; things.F!.body.rotation.y = .9; things.C!.body.rotation.y = .4;
 
   /* glass: three gases in bottles, the jar of the phosphorus, a pane by the spar */
   const glassy = clear({ tint: 0xbfd2c4, thin: .06, edge: .80 }), stop = clear({ tint: 0xc9d8cc, thin: .16, edge: .7 });
   const bottle = lathe(eased([[0, .012], [.15, .012], [.172, .03], [.172, .30], [.15, .365], [.075, .405], [.066, .43], [.066, .475], [.088, .49], [.088, .505], [.066, .508], [.056, .49], [.056, .43], [.066, .40], [.142, .355], [.162, .30], [.162, .04], [0, .034]]));
   const stopper = lathe(eased([[0, .43], [.050, .43], [.055, .50], [.058, .512], [.088, .530], [.092, .56], [.070, .590], [0, .596]]));
-  const vessel = (sign: string, dx: number, open: boolean): T.Group => { const g = new T.Group(), b = new T.Mesh(bottle, glassy), s = new T.Mesh(stopper, stop); b.renderOrder = 5; s.renderOrder = 6; if (open) { s.rotation.set(1.5, 0, 0); s.position.set(.30, .085, -.36); } b.castShadow = true; b.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, alphaHash: true, opacity: .25, transparent: true }); g.add(b, s); g.position.set(dx, 0, 0); things[sign]!.body.add(g); things[sign]!.r = .19; cloth.dent(FIRST.findIndex((e) => e.sign === sign), { x: things[sign]!.at.x, z: things[sign]!.at.z, r: .19, deep: .7 }); return g; };
+  const vessel = (sign: string, dx: number, open: boolean): T.Group => { const g = new T.Group(), b = new T.Mesh(bottle, glassy), s = new T.Mesh(stopper, stop); b.renderOrder = 5; s.renderOrder = 6; if (open) { s.rotation.set(1.5, 0, 0); s.position.set(.30, .085, -.36); } b.castShadow = true; b.customDepthMaterial = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking, alphaHash: true, opacity: .25, transparent: true }); g.add(b, s); g.position.set(dx, 0, 0); things[sign]!.body.add(g); things[sign]!.r = .19; things[sign]!.deep = .7; return g; };
   vessel('N', 0, true); vessel('O', 0, true); vessel('Cl', 0, true);
   const jar = new T.Mesh(lathe(eased([[0, .01], [.150, .01], [.165, .025], [.165, .40], [.172, .418], [.160, .425], [.152, .40], [.152, .035], [0, .028]])), clear({ tint: 0xc4d6c8, thin: .08, edge: .85 })); jar.renderOrder = 5; things.P!.body.add(jar);
   const level = new T.Mesh(new T.CircleGeometry(.152, 40).rotateX(-Math.PI / 2).translate(0, .37, 0), clear({ tint: 0x8fa89a, thin: .10, edge: .5, rough: .02 })); level.renderOrder = 4; things.P!.body.add(level);
-  const paneGlass = clear({ tint: 0xb9cfc4, thin: .05, edge: .5, frost: true }), pane = new T.Mesh(new T.BoxGeometry(.36, .30, .010), paneGlass); pane.position.set(things.F!.at.x + .24, .145, things.F!.at.z - .13); pane.rotation.set(-.16, -.32, 0); pane.renderOrder = 6; scene.add(pane);
-
+  /* a watch glass by the spar: what comes off it dims the glass, and that is all that was ever seen of fluorine then */
+  const paneGlass = clear({ tint: 0xc4d6cc, thin: .05, edge: .72, frost: true }), pane = new T.Mesh(lathe([[0, .0], [.05, .003], [.10, .014], [.15, .034], [.153, .039], [.146, .037], [.10, .019], [.05, .008], [0, .005]], 56), paneGlass); pane.position.set(.27, .125, .13); pane.rotation.set(1.02, 0, -.30, 'YXZ'); pane.renderOrder = 6; things.F!.body.rotation.y = 0; { const g = new T.Group(); g.position.copy(things.F!.at); g.add(pane); scene.add(g); things.F!.with = g; }
   /* melted snow: on wool it does not soak in but stands, a lens with a swollen edge */
   const water = (() => { const g = new T.CircleGeometry(1, 180, 0).toNonIndexed(); g.dispose(); const R = 40, S = 160, v: number[] = [], ix: number[] = [];
     for (let j = 0; j <= R; j++) for (let i = 0; i < S; i++) { const a = i / S * Math.PI * 2, q = Math.pow(j / R, .6), w = WET * (1 + .10 * Math.sin(a * 2 + 1) + .06 * Math.sin(a * 3 + 2.4) + .025 * Math.sin(a * 7)); v.push(Math.cos(a) * w * q, .058 * Math.pow(1 - Math.pow(q, 7), .5), Math.sin(a) * w * q); if (j) { const n = (i + 1) % S, a0 = (j - 1) * S; ix.push(a0 + i, a0 + n, j * S + i, a0 + n, j * S + n, j * S + i); } }
@@ -89,14 +98,20 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   const emberPart = all.find((p) => p.item === 'ember')!, emberSkin = portion(0), ember = new T.Mesh(emberPart.geometry, emberSkin); ember.position.set(things.C!.at.x + .22, .004, things.C!.at.z + .10); ember.castShadow = true; scene.add(ember);
   const bark = new T.MeshStandardMaterial({ color: 0x9a6f43, roughness: .85 }), burnt = new T.MeshStandardMaterial({ color: 0x14100d, roughness: .95 });
   const splint = (x: number, z: number, turn: number): T.Group => { const g = new T.Group(), a = new T.Mesh(new T.BoxGeometry(.016, .62, .026), bark), b = new T.Mesh(new T.BoxGeometry(.015, .09, .024), burnt); a.position.y = .31; b.position.y = .655; a.castShadow = b.castShadow = true; g.add(a, b); g.position.set(x, 0, z); g.rotation.set(0, turn, -.55); scene.add(g); return g; };
-  splint(things.N!.at.x - .33, things.N!.at.z + .05, 0); splint(things.O!.at.x - .33, things.O!.at.z + .05, 0);
+  const splints = { N: splint(things.N!.at.x - .33, things.N!.at.z + .05, 0), O: splint(things.O!.at.x - .33, things.O!.at.z + .05, 0) };
   const tip = (s: string): T.Vector3 => new T.Vector3(things[s]!.at.x - .33 + Math.sin(.55) * .69, Math.cos(.55) * .69, things[s]!.at.z + .05);
-  const fires = { O: flame([.15, .34], 'wood', 3), Na: flame([.11, .20], 'sodium', 8), S: flame([.17, .27], 'sulphur', 5) };
-  fires.O.mesh.position.copy(tip('O')).y -= .03; fires.S.mesh.position.set(things.S!.at.x + .26, .03, things.S!.at.z + .10); for (const f of Object.values(fires)) scene.add(f.mesh);
+  const fires = { N: flame([.13, .28], 'wood', 6), Be: flame([.20, .26], 'magnesium', 2), Mg: flame([.24, .34], 'magnesium', 12), O: flame([.15, .34], 'wood', 3), Na: flame([.11, .20], 'sodium', 8), S: flame([.17, .27], 'sulphur', 5) };
+  fires.O.mesh.position.copy(tip('O')).y -= .03; fires.N.mesh.position.copy(tip('N')).y -= .03; fires.S.mesh.position.set(things.S!.at.x + .26, .03, things.S!.at.z + .10); for (const f of Object.values(fires)) scene.add(f.mesh);
+  /* what beryllium and magnesium leave alike: a white earth */
+  const earths = (['Be', 'Mg'] as const).map((g, n) => { const q = new T.CircleGeometry(.115, 60, 0), R2 = new T.PlaneGeometry(.30, .30, 44, 44).rotateX(-Math.PI / 2), a = R2.attributes.position as T.BufferAttribute; q.dispose(); for (let i = 0; i < a.count; i++) { const x = a.getX(i), z = a.getZ(i), r = Math.hypot(x, z) / (.115 * (1 + .16 * Math.sin(Math.atan2(z, x) * 3 + n * 2) + .08 * Math.sin(Math.atan2(z, x) * 7))); a.setY(i, Math.max(-.03, .060 * Math.pow(Math.max(0, 1 - r), .85) - (r > 1 ? .03 : 0) + .010 * (rnd(i + n) - .5) * Math.max(0, 1 - r * .8))); } R2.computeVertexNormals();
+    const m = new T.Mesh(R2, new T.MeshStandardMaterial({ color: 0xe9e8e2, roughness: 1 })); m.position.set(things[g]!.at.x + (n ? -.34 : .30), .012, things[g]!.at.z + .12); m.castShadow = m.receiveShadow = true; scene.add(m); return m; });
+  fires.Be.mesh.position.copy(earths[0]!.position); fires.Mg.mesh.position.copy(earths[1]!.position);
   const crumb = new T.Mesh(new T.IcosahedronGeometry(.036, 1), new T.MeshStandardMaterial({ color: 0xd8b41e, roughness: .4 })); crumb.position.set(things.S!.at.x + .26, .022, things.S!.at.z + .10); scene.add(crumb);
 
   const mist = cloud(46, 0xe9e4da, { size: .16, dense: .34 }), smoke = cloud(18, 0xcfc9c0, { size: .17, dense: .55 }), green = cloud(70, 0xa6c62a, { size: .40, dense: .62, shine: 0 });
-  scene.add(mist.mesh, smoke.mesh, green.mesh);
+  /* flakes and dust that a blow throws up */
+  const puff = cloud(80, 0xd8d6d0, { size: .20, dense: .30 }), brown = cloud(26, 0x7a5236, { size: .22, dense: .5 });
+  scene.add(mist.mesh, smoke.mesh, green.mesh, puff.mesh, brown.mesh);
 
   /* snow: it comes from the window over the dreamer's head, and the lamp lights each flake from behind */
   const N = 2600, sg = new T.BufferGeometry(), sp = new Float32Array(N * 3), sk = new Float32Array(N); for (let i = 0; i < N; i++) { sp[i * 3] = (rnd(i) - .5) * 13; sp[i * 3 + 1] = rnd(i + .3) * 7; sp[i * 3 + 2] = -9.5 + rnd(i + .6) * 11.5; sk[i] = rnd(i + .8); }
@@ -138,33 +153,70 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   cloth.dent(15, { x: -2.75, z: -3.4, r: .52, deep: 1 }); cloth.dent(16, { x: LAMP.x + .25, z: LAMP.z - .85, r: .72, deep: 1 });
   /* he sleeps: himself, seen by himself; his breath is the wind here */
   const pic = await new T.TextureLoader().loadAsync(sleeperPic); pic.colorSpace = T.SRGBColorSpace;
-  const breathing = { value: 0 }, he = new T.Mesh(new T.PlaneGeometry(9.8, 4.9, 24, 12).translate(0, 2.45, 0), new T.MeshBasicMaterial({ map: pic, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
-  he.material.onBeforeCompile = (s) => { s.uniforms.breathing = breathing; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float breathing;').replace('#include <begin_vertex>', 'vec3 transformed = position; transformed.y *= 1. + .018 * breathing * smoothstep(1., 3.4, position.y); transformed.x *= 1. + .006 * breathing;'); };
-  he.material.color.setRGB(.95, .82, .74); he.position.set(-2.0, -.56, -12.8); he.renderOrder = -1; scene.add(he);
+  const breathing = { value: 0 }, he = new T.Mesh(new T.PlaneGeometry(12.4, 6.2, 40, 24).translate(0, 3.1, 0), new T.MeshBasicMaterial({ map: pic, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+  he.material.onBeforeCompile = (s) => { s.uniforms.breathing = breathing; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float breathing;').replace('#include <begin_vertex>', 'vec3 transformed = position; { vec2 b = (position.xy - vec2(.35, 3.75)) / vec2(2.5, 1.35); float k = exp(-dot(b, b)); transformed.y += .085 * breathing * k; transformed.x += .030 * breathing * k * b.x; transformed.y += .018 * breathing * exp(-dot((position.xy - vec2(-.1, 2.6)) / 1.2, (position.xy - vec2(-.1, 2.6)) / 1.2)); }'); };
+  he.material.color.setRGB(.74, .74, .78); he.position.set(-2.6, -.62, -12.9); he.renderOrder = -1; scene.add(he);
 
-  const v = new T.Vector3();
+  const v = new T.Vector3(), over = new T.Vector3(), home = things.Na!.at.clone(), next = cross(0, 7), over_ = new T.Color();
+  /** where sodium is before it touches: on along the line, a halt, and back over all of them to the first */
+  const sodium = (t: number, out: T.Vector3): T.Vector3 => {
+    const k = ease(DOUBT.turns, COMES.Na! - .34, t), fell = Math.min(1, (t - DOUBT.from) / (DOUBT.halts - DOUBT.from)), y0 = 4.6 - 3.3 * (1 - (1 - fell) ** 2) + .05 * Math.sin((t - DOUBT.halts) * 5) * Math.exp(-(t - DOUBT.halts) * 1.2) * (t > DOUBT.halts ? 1 : 0);
+    out.set(next.x + (home.x - next.x) * k + .55 * Math.sin(k * Math.PI), y0 + 1.15 * Math.sin(k * Math.PI) - .10 * k, next.z + (home.z - next.z) * k);
+    const d = Math.max(0, (t - (COMES.Na! - .34)) / .34); if (d > 0) out.set(home.x, 1.2 * (1 - d * d), home.z); return out;
+  };
   return {
     scene, cloth, things, tall,
-    /** the dream at a moment: `t` seconds from its first look. Still only the picture of one moment is asked for; the coming of each follows */
-    step(t: number): void {
-      LIT.time.value = t;
-      const br = Math.sin(t * 1.35); breathing.value = br; cloth.uniforms.breath.value = .35 + .5 * Math.max(0, br);
-      cloth.uniforms.wrote.value.fill(1.05);
-      /* lithium keeps by its bank and hisses; sodium runs, a ball, and its wake with it */
-      chip.position.set(POND.x - .17 + .012 * Math.sin(t * 2.1), .066, POND.z + .06 + .010 * Math.cos(t * 1.7)); chip.rotation.y = t * .3;
-      const a = t * 2.6 + .9 * Math.sin(t * 1.9), q = .20 + .035 * Math.sin(t * 3.3); ball.position.set(POND.x + .055 + Math.cos(a) * q * .82, .078, POND.z + Math.sin(a) * q * .8);
-      drops.value[0]!.set(chip.position.x, chip.position.z, .10, 22); drops.value[1]!.set(ball.position.x, ball.position.z, .20, 34);
-      for (let i = 0; i < mist.count; i++) { const from = i % 5 < 2 ? chip : ball, u = (t * (.55 + .3 * rnd(i)) + rnd(i + 3)) % 1, back = from === ball ? u * .55 : 0; const aa = (t - back) * 2.6 + .9 * Math.sin((t - back) * 1.9), qq = .20 + .035 * Math.sin((t - back) * 3.3);
-        v.set(from === ball ? POND.x + .055 + Math.cos(aa) * qq * .82 : chip.position.x, .075, from === ball ? POND.z + Math.sin(aa) * qq * .8 : chip.position.z);
-        mist.set(i, v.x + (rnd(i + 7) - .5) * .05 * (1 + u * 3), v.y + u * (.16 + .12 * rnd(i + 5)), v.z + (rnd(i + 8) - .5) * .05 * (1 + u * 3), .22 + u * .9, (1 - u) * smooth(0, .12, u) * (from === ball ? 1 : .7), rnd(i + 11)); }
+    /** the night at a moment, `t` seconds from its first look; answers how the ground shakes the one who stands on it */
+    step(t: number): number {
+      LIT.time.value = t; const asleep = t > NIGHT.shut + .4; desk.step(t); lamp.shadow.normalBias = asleep ? .010 : .045; lamp.shadow.bias = asleep ? -.00008 : -.0004;
+      const br = Math.sin(t * 1.35); breathing.value = br; cloth.uniforms.breath.value = asleep ? .35 + .5 * Math.max(0, br) : 0;
+      cloth.uniforms.grow.value = asleep ? .22 + .78 * ease(NIGHT.opens - .2, NIGHT.stands - .4, t) : .10;
+      he.visible = snow.visible = pond.visible = asleep; cloth.uniforms.pond.value.z = asleep ? WET : .0005;
+      let jolt = 0, near = 99, by = 'Li'; const w = cloth.uniforms.wrote.value;
+      FIRST.forEach((e, i) => {
+        const g = things[e.sign]!, a = t - COMES[e.sign]!, soft = e.volume === null && e.sign !== 'F' || e.sign === 'P', from = e.sign === 'Na' ? DOUBT.from - COMES.Na! : -FALL;
+        g.body.visible = a > from; if (g.with) g.with.visible = a > .15;
+        if (e.sign === 'Na' && a < 0) { sodium(t, g.body.position); g.body.rotation.set(.35 * Math.sin(t * 1.9) * Math.min(1, -a), -.16 + a * 1.1 * smooth(0, 1, -a), .25 * Math.sin(t * 1.3) * Math.min(1, -a)); }
+        else { const f = Math.max(0, -a / FALL); g.body.position.set(g.at.x, -.012 + (soft ? 1.5 * f * f * (3 - 2 * f) : 3.9 * (1 - (1 - f) ** 2)), g.at.z); if (e.sign === 'Na') g.body.rotation.set(0, -.16, 0); }
+        const hit = a < 0 ? 0 : Math.min(1, a / .07) * (1 + .30 * burst(.05, .04, .16, a)); const open_ = g.slab ? smooth(.4, .75, a) : 0; cloth.dent(i, { x: g.at.x, z: g.at.z + .13 * open_, r: g.r * 1.02 + .12 * open_, deep: Math.min(1, g.deep * hit) });
+        if (a >= 0) { if (a < near) { near = a; by = e.sign; } jolt += (soft ? .3 : 1) * e.weight / 35 * Math.exp(-a / .16) * Math.sin(a * 42) * .020; }
+        const say = ({ Li: 1.75, Na: 1.7, Be: .85, B: .40 } as Record<string, number>)[e.sign] ?? (spot(e.sign).column ? .45 : .70); w[i] = a < say ? -1 : 1.05 * smooth(0, 1, (a - say) / .75);
+        if (spot(e.sign).column) w[14 + spot(e.sign).row] = a < say + .55 ? -1 : 1.05 * smooth(0, 1, (a - say - .55) / (e.sign === 'Na' ? .7 : .4));
+        if (g.slab) { const k = Math.min(1, Math.max(0, (a - .34) / .44)); g.slab.m.rotation.x = 1.43 * k * k * (1 - .10 * Math.sin(k * Math.PI)) + (k >= 1 ? -.07 * Math.abs(Math.sin((a - .78) * 13)) * Math.exp(-(a - .78) * 6) : 0); g.slab.m.position.set(0, g.slab.low + .030 * k, g.slab.far + .02 * k); for (const s of g.skin) s.own.dull.value = (e.sign === 'Li' ? .66 : .62) * smooth(1.2, e.sign === 'Li' ? 8.5 : 6, a); }
+      });
+      if (near < 90) cloth.uniforms.shock.value.set(things[by]!.at.x, things[by]!.at.z, near, things[by]!.deep);
+      /* a crumb leaps from each fresh cut into the water. Lithium keeps by its bank and hisses; sodium runs, a ball, and its wake with it */
+      const li = t - COMES.Li!, na = t - COMES.Na!, leap = (a: number, from: T.Vector3, to: T.Vector3, out: T.Vector3): void => { const k = Math.min(1, Math.max(0, a / .42)); out.lerpVectors(from, to, k); out.y += .42 * 4 * k * (1 - k); };
+      chip.visible = li > 1.05; v.set(POND.x - .17 + .012 * Math.sin(t * 2.1), .066, POND.z + .06 + .010 * Math.cos(t * 1.7)); leap(li - 1.05, over.set(things.Li!.at.x + .05, .10, things.Li!.at.z + .18), v, chip.position); chip.rotation.set(0, t * .3, 0); chip.scale.setScalar(1 - .45 * smooth(2, 24, li));
+      const run = (s: number, out: T.Vector3): T.Vector3 => { const a = s * 2.6 + .9 * Math.sin(s * 1.9), q = .20 + .035 * Math.sin(s * 3.3); return out.set(POND.x + .055 + Math.cos(a) * q * .82, .078, POND.z + Math.sin(a) * q * .8); };
+      ball.visible = na > 1.05; run(t, v); leap(na - 1.05, over.set(things.Na!.at.x - .06, .12, things.Na!.at.z + .18), v, ball.position); ball.scale.setScalar(1.12 - .35 * smooth(1.5, 9, na));
+      const wetA = smooth(1.42, 1.7, li), wetB = smooth(1.42, 1.7, na);
+      drops.value[0]!.set(chip.position.x, chip.position.z, (.10 + .30 * burst(1.45, .03, .5, li)) * wetA, 22); drops.value[1]!.set(ball.position.x, ball.position.z, (.20 + .30 * burst(1.45, .03, .5, na)) * wetB, 34);
+      for (let i = 0; i < mist.count; i++) { const own_ = i % 5 < 2, u = (t * (.55 + .3 * rnd(i)) + rnd(i + 3)) % 1; if (own_) v.copy(chip.position); else run(t - u * .55, v);
+        mist.set(i, v.x + (rnd(i + 7) - .5) * .05 * (1 + u * 3), .075 + u * (.16 + .12 * rnd(i + 5)), v.z + (rnd(i + 8) - .5) * .05 * (1 + u * 3), .22 + u * .9, (1 - u) * smooth(0, .12, u) * (own_ ? .7 * wetA : wetB), rnd(i + 11)); }
       mist.done();
       fires.Na.mesh.visible = false;
-      emberSkin.own.hot.value = .60; things.Si!.skin.forEach((s) => { s.own.hot.value = 0; }); things.P!.skin.forEach((s) => { s.own.self.value.setRGB(.05, .13, .055); });
-      paneGlass.frost.value = .8;
-      const n = tip('N'); for (let i = 0; i < smoke.count; i++) { const u = (t * .28 + i / smoke.count) % 1; smoke.set(i, n.x + .07 * Math.sin(u * 7 + t * .7) * u, n.y + u * .75, n.z + .05 * Math.cos(u * 6) * u, .12 + u * .8, (1 - u) * smooth(0, .1, u) * .8, rnd(i)); } smoke.done();
-      const c = things.Cl!.at; for (let i = 0; i < green.count; i++) { const u = (t * .10 + rnd(i)) % 1, w = rnd(i + 20) * 6.28; const out = .10 + u * .85; const high = i % 7 === 0 ? .15 + .28 * rnd(i + 2) : .07 + .05 * rnd(i); green.set(i, c.x + (i % 7 === 0 ? (rnd(i + 3) - .5) * .16 : Math.cos(w) * out * .9), high * (i % 7 === 0 ? 1 : 1 - u * .4), c.z + (i % 7 === 0 ? (rnd(i + 4) - .5) * .16 : Math.sin(w) * out * .55 + .1), i % 7 === 0 ? .55 : .8 + u, (i % 7 === 0 ? .9 : 1 - u) * smooth(0, .08, u), rnd(i + 30)); } green.done();
-      const o = tip('O'); own.position.set(o.x, o.y + .16, o.z); own.color.setRGB(1, .52, .18); own.intensity = 1.5 + .25 * Math.sin(t * 17) * Math.sin(t * 7.3);
+      const A = (g: string): number => t - COMES[g]!;
+      /* two white lights, four seconds of thought apart, and after both the same white earth */
+      const be = burst(.45, .07, .22, A('Be')), mg = smooth(.30, .42, A('Mg')) * (1 - smooth(1.25, 1.55, A('Mg'))) * (.85 + .15 * Math.sin(t * 31) * Math.sin(t * 47)); fires.Be.u.power.value = be; fires.Mg.u.power.value = mg; fires.Be.mesh.visible = be > .01; fires.Mg.mesh.visible = mg > .01;
+      earths[0]!.visible = A('Be') > -.05; earths[0]!.scale.setScalar(.35 + .65 * smooth(.4, .8, A('Be'))); (earths[0]!.material as T.MeshStandardMaterial).color.setHex(0x77766f).lerp(over_.setHex(0xe9e8e2), smooth(.42, .7, A('Be'))); earths[1]!.visible = A('Mg') > .5; earths[1]!.scale.setScalar(.2 + .8 * smooth(.5, 1.5, A('Mg')));
+      const lit = be > mg ? earths[0]! : earths[1]!; flash.position.copy(lit.position).setY(.34); flash.intensity = 26 * Math.max(be, mg);
+      emberSkin.own.hot.value = .60 * smooth(.2, 1, A('C')); ember.visible = A('C') > 0;
+      things.Si!.skin.forEach((s) => { s.own.hot.value = .95 * (1 - smooth(.0, 1.7, A('Si'))); }); const ph = smooth(.15, 1, A('P')); things.P!.skin.forEach((s) => { s.own.self.value.setRGB(.10 * ph, .27 * ph, .115 * ph); });
+      paneGlass.frost.value = .8 * smooth(.6, 2.6, A('F'));
+      /* one flame is put into two bottles: in the first it dies, in the second a mere spark of it leaps up */
+      for (const g of ['N', 'O'] as const) { splints[g].visible = A(g) > -.10; splints[g].position.y = .75 * (1 - ease(-.10, .62, A(g))); }
+      fires.N.mesh.position.y = tip('N').y - .03 + splints.N.position.y; fires.N.u.power.value = 1 - smooth(.52, .72, A('N')); fires.N.mesh.visible = A('N') > -.10 && A('N') < .75; fires.N.mesh.scale.setScalar(1 - .6 * smooth(.45, .72, A('N')));
+      const flare = smooth(.58, .72, A('O')) * (1 + .8 * burst(.62, .08, .30, A('O'))); fires.O.mesh.position.y = tip('O').y - .03 + splints.O.position.y; fires.O.u.power.value = flare; fires.O.mesh.visible = flare > .01; fires.O.mesh.scale.setScalar(.7 + .3 * flare);
+      const n = tip('N'), sm = smooth(.6, .9, A('N')) * (1 - .8 * smooth(4, 12, A('N'))); for (let i = 0; i < smoke.count; i++) { const u = (t * .28 + i / smoke.count) % 1; smoke.set(i, n.x + .07 * Math.sin(u * 7 + t * .7) * u, n.y + u * .75, n.z + .05 * Math.cos(u * 6) * u, .12 + u * .8, (1 - u) * smooth(0, .1, u) * .8 * sm, rnd(i)); } smoke.done();
+      const o = tip('O'); own.position.set(o.x, o.y + .16, o.z); own.color.setRGB(1, .52, .18); own.intensity = (1.5 + .25 * Math.sin(t * 17) * Math.sin(t * 7.3)) * flare;
+      const su = smooth(.25, .7, A('S')); fires.S.u.power.value = su; fires.S.mesh.visible = su > .01; crumb.visible = A('S') > 0;
+      const c = things.Cl!.at, cl = smooth(.2, 1.5, A('Cl')); for (let i = 0; i < green.count; i++) { const u = (t * .10 + rnd(i)) % 1, r = rnd(i + 20) * 6.28, out = (.10 + u * .85) * (.3 + .7 * cl), high = i % 7 === 0 ? .15 + .28 * rnd(i + 2) : .07 + .05 * rnd(i); green.set(i, c.x + (i % 7 === 0 ? (rnd(i + 3) - .5) * .16 : Math.cos(r) * out * .9), high * (i % 7 === 0 ? 1 : 1 - u * .4), c.z + (i % 7 === 0 ? (rnd(i + 4) - .5) * .16 : Math.sin(r) * out * .55 + .1), i % 7 === 0 ? .55 : .8 + u, (i % 7 === 0 ? .9 : 1 - u) * smooth(0, .08, u) * (i % 7 === 0 ? smooth(-.1, .1, A('Cl')) : cl), rnd(i + 30)); } green.done();
+      /* what a blow throws up: snow lying on the wool, and boron's own dust */
+      const g = things[by]!, hard = near < 1.6 ? g.deep : 0; for (let i = 0; i < puff.count; i++) { const r = i / puff.count * 6.283 + rnd(i) * .3, out = g.r * .8 + (1 - Math.exp(-near * (2.2 + 2 * rnd(i + 2)))) * (.20 + .42 * rnd(i + 5)) * hard; puff.set(i, g.at.x + Math.cos(r) * out, .03 + .30 * rnd(i + 7) * hard * (1 - Math.exp(-near * 5)) - .10 * near * near, g.at.z + Math.sin(r) * out, .35 + near * .7, hard * .8 * Math.exp(-near * 2.6) * smooth(0, .06, near), rnd(i + 3)); } puff.done();
+      const b = things.B!, ba = A('B'); for (let i = 0; i < brown.count; i++) { const r = rnd(i) * 6.283, k = Math.max(0, ba), out = (1 - Math.exp(-k * 2.4)) * (.12 + .30 * rnd(i + 5)); brown.set(i, b.at.x + Math.cos(r) * out, .06 + .22 * rnd(i + 7) * (1 - Math.exp(-k * 3)), b.at.z + Math.sin(r) * out, .5 + k * .5, ba < 0 ? 0 : .9 * Math.exp(-k * 1.3) * smooth(0, .08, k), rnd(i + 3)); } brown.done();
+      return jolt;
     },
-    dispose(): void { cloth.dispose(); scene.environment?.dispose(); pic.dispose(); scene.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose(); for (const x of [m.material ?? []].flat()) (x as T.Material).dispose(); }); },
+    dispose(): void { desk.dispose(); cloth.dispose(); scene.environment?.dispose(); pic.dispose(); scene.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose(); for (const x of [m.material ?? []].flat()) (x as T.Material).dispose(); }); },
   };
 }

@@ -14,7 +14,8 @@ from mathutils import Matrix, Quaternion, Vector, noise
 W = sys.argv[1]
 R = random.Random(1869)
 bpy.ops.wm.read_factory_settings(use_empty=True)
-VOLUME = {'Li': 13.0, 'Be': 4.87, 'B': 4.62, 'C': 5.46, 'Na': 23.7, 'Mg': 14.0, 'Al': 10.0, 'Si': 12.06, 'P': 17.0, 'S': 15.5}
+# of fluor-spar: as much as holds a portion of fluorine, 39 g
+VOLUME = {'F': 12.3, 'Li': 13.0, 'Be': 4.87, 'B': 4.62, 'C': 5.46, 'Na': 23.7, 'Mg': 14.0, 'Al': 10.0, 'Si': 12.06, 'P': 17.0, 'S': 15.5}
 srgb = lambda h: [(((h >> s) & 255) / 255) ** 2.2 for s in (16, 8, 0)]
 N = noise.noise
 
@@ -82,40 +83,36 @@ def place(o, loc=(0, 0, 0), rot=(0, 0, 0)):
 mixc = lambda a, b, t: [x + (y - x) * max(0, min(1, t)) for x, y in zip(a, b)]
 
 
-# ———————————————————————————————— soft metals: a lump cut with a knife. Two fresh faces shine, the rest has its crust
-def soft(item, size, crust, crust2, fresh, cuts, seed):
-    o = dense(body(cube(size, 1)), min(size) / 34)
-    apply(o, 'SMOOTH', factor=.6, iterations=14)
+# ———————————————————————————————— soft metals: a lump the knife went through. The cut shines like a mirror; the page lets the air dull it
+FEW = {}                                     # how many corners are enough
+
+
+def soft(item, size, crust, crust2, fresh, seed):
+    o = dense(body(cube(size, 1)), min(size) / 30)
+    apply(o, 'SMOOTH', factor=.6, iterations=9)
     for v in o.data.vertices:
         p = v.co * 9 / max(size) + Vector((seed,) * 3)
-        v.co += v.co.normalized() * (fbm(p * .6, 3) * .040 + max(0, N(p * 1.6)) ** 2 * -.022) * max(size)
-    bm = bmesh.new(); bm.from_mesh(o.data)
-    planes = []
-    for co, no in cuts:
-        co, no = Vector(co) * Vector(size).length, Vector(no).normalized()
-        slice_(bm, co, no); planes.append((co, no))
-    bm.to_mesh(o.data); bm.free()
-    dense(o, min(size) / 46)
+        v.co += v.co.normalized() * fbm(p * .5, 2) * .040 * max(size)
+    X, Y, Z = size
+    front, side = (Vector((0, -Y * .27, 0)), Vector((.10, -1, .34)).normalized()), (Vector((X * .36, 0, 0)), Vector((1, -.22, .22)).normalized())
     c, c2, f = srgb(crust), srgb(crust2), srgb(fresh)
 
-    def paint(p, n):
-        for co, no in planes:
-            d = abs((p - co).dot(no))
-            if d < min(size) * .03 and n.dot(no) > .9:
-                q = p - no * p.dot(no)
-                line = N(Vector((q.dot(no.orthogonal()) * 300 / max(size), 0, seed)))       # the knife's own scratches
-                rim = N(p * 16 / max(size) + Vector((seed, 2, 2)))
-                t = max(0, rim - .40) * 2.6
-                return mixc([x * (1 + .10 * line) for x in f], c2, t), .20 + .10 * abs(line) + .5 * t, 1 - t
-        t = .5 + .34 * fbm(p * 11 / max(size), 5)
-        return mixc(c, c2, t), .80 - .1 * t, 0.
-    # the knife's edge drags the metal a little
-    keep(item, o, paint)
-    return planes
+    def paint(planes):
+        def g(p, n):
+            for co, no in planes:
+                if abs((p - co).dot(no)) < .0015 and n.dot(no) > .97: return f, .10, 1., 1.
+            t = .5 + .20 * fbm(p * 11 / max(size), 5)
+            return mixc(c, c2, t), .80 - .1 * t, 0.
+        return g
+    for kind in ('solid', 'slab'):
+        bm = bmesh.new(); bm.from_mesh(o.data); k = 1 if kind == 'solid' else -1
+        slice_(bm, *side); slice_(bm, front[0], front[1] * k)
+        q = body(bm); keep(item, q, paint([side, (front[0], front[1] * k)]), kind); q.data.set_sharp_from_angle(angle=math.radians(48))
+    bpy.data.objects.remove(o)
 
 
-soft('Li', (.30, .22, .22), 0x4e4b48, 0x8b8680, 0xd8d5cd, [((.22, 0, .02), (1, -.55, .32)), ((0, -.16, .10), (.05, -1, .55))], 3)
-soft('Na', (.33, .27, .28), 0xa9a499, 0xd6d2c6, 0xe9e4da, [((.10, -.17, .05), (.25, -1, .30)), ((-.24, 0, .02), (-1, -.35, .25))], 11)
+soft('Li', (.33, .25, .20), 0x4a4744, 0x68635e, 0xdedbd3, 3)
+soft('Na', (.35, .30, .27), 0xb7b1a5, 0xddd8cb, 0xece6dc, 11)
 
 # ———————————————————————————————— beryllium: beads and thin plates of white metal (Debray)
 wh, gr = srgb(0xdcdcd8), srgb(0xa9abaa)
@@ -175,8 +172,8 @@ k1, k2 = srgb(0x0c0b0b), srgb(0x2a2624)
 keep('ember', lump(.055, 5, (1.4, .9, .8)), lambda p, n: (mixc(k1, k2, .5 + fbm(p * 70, 4)), .85, 0.))
 
 # ———————————————————————————————— fluor-spar: cubes grown through one another (the element itself no one has seen)
-for i, (s, at, rot, c) in enumerate([(.17, (0, 0, .085), (0, 0, 18), 0x5f4a93), (.12, (.105, .035, .055), (8, 14, 40), 0x7a62ad), (.10, (-.095, .055, .048), (-10, 6, -12), 0x3f7f77), (.075, (.03, -.115, .036), (4, -9, 62), 0x8a74bd), (.055, (-.06, -.09, .027), (0, 0, 30), 0x5b8f87)]):
-    o = body(cube((s, s, s), 0)); apply(o, 'BEVEL', width=s * .02, segments=2); apply(o, 'SUBSURF', subdivision_type='SIMPLE', levels=4, render_levels=4)
+for i, (s, at, rot, c) in enumerate([(.17, (0, 0, .085), (0, 0, 18), 0x7455c4), (.12, (.105, .035, .055), (8, 14, 40), 0x8d6cd6), (.10, (-.095, .055, .048), (-10, 6, -12), 0x3f9c8a), (.075, (.03, -.115, .036), (4, -9, 62), 0x9f86de), (.055, (-.06, -.09, .027), (0, 0, 30), 0x62ab9b)]):
+    o = body(cube((s, s, s), 0)); apply(o, 'BEVEL', width=s * .014, segments=1); apply(o, 'SUBSURF', subdivision_type='SIMPLE', levels=3, render_levels=3)
     for v in o.data.vertices:
         q = v.co / s                                                    # steps of growth on the faces
         d = max(range(3), key=lambda k: abs(q[k])); t = max(abs(q[k]) for k in range(3) if k != d)
@@ -262,6 +259,13 @@ for item, ps in by.items():
         p[1].data.transform(Matrix.Translation((0, 0, -lo)))
         p[2] = (lambda f, d: lambda q, n: f(q + Vector((0, 0, d)), n))(p[2], lo)
 print(report)
+FEW = {'Be': 8000, 'B': 12000, 'C': 9500, 'ember': 1200, 'F': 9000, 'Mg': 6000, 'Al': 8000, 'P': 8000, 'S': 10000, 'Li': 9000, 'Na': 9500}
+for item, ps in by.items():
+    n = sum(len(p[1].data.vertices) for p in ps)
+    if item in FEW and n > FEW[item]:
+        for p in ps:
+            sharp = p[3] in ('solid', 'slab') and item in ('Li', 'Na'); apply(p[1], 'DECIMATE', ratio=FEW[item] / n)
+            if sharp: p[1].data.set_sharp_from_angle(angle=math.radians(48))
 
 # ———————————————————————————————— hollows: rays from every corner, in its own company
 from mathutils.bvhtree import BVHTree
@@ -270,11 +274,12 @@ for i in range(40):
     z = (i + .5) / 40; a = i * 2.39996; RAYS.append(Vector((math.sqrt(1 - z * z) * math.cos(a), math.sqrt(1 - z * z) * math.sin(a), z)))
 blob, out = bytearray(), []
 for item, ps in by.items():
-    vs, fs = [], []
-    for p in ps:
-        b = len(vs); vs += [v.co.copy() for v in p[1].data.vertices]; fs += [tuple(b + i for i in q.vertices) for q in p[1].data.polygons]
-    tree = BVHTree.FromPolygons(vs, fs)
-    for kind in ('solid', 'crystal', 'wax'):
+    for kind in ('solid', 'slab', 'crystal', 'wax'):
+        vs, fs = [], []                                                # what is cut off lies apart: neither shades the other
+        for p in [p for p in ps if (p[3] == 'slab') == (kind == 'slab')]:
+            b = len(vs); vs += [v.co.copy() for v in p[1].data.vertices]; fs += [tuple(b + i for i in q.vertices) for q in p[1].data.polygons]
+        if not vs: continue
+        tree = BVHTree.FromPolygons(vs, fs)
         P, Nn, C, I = [], [], [], []
         for p in [p for p in ps if p[3] == kind]:
             m = p[1].data; m.calc_loop_triangles(); seen = {}
@@ -288,16 +293,16 @@ for item, ps in by.items():
                             d = q @ r
                             if d.z < 0 and co.z / -d.z < .25 * 1.0: far += .8; continue      # the cloth below
                             if tree.ray_cast(co + n * .0012, d, .16)[0]: far += 1
-                        ao = 1 - far / len(RAYS); c, ro, me = p[2](co, n)
+                        ao = 1 - far / len(RAYS); c, ro, me, *cut = p[2](co, n)
                         seen[key] = len(P); P.append((co.x, co.z, -co.y)); Nn.append((n.x, n.z, -n.y))
-                        C.append([max(0, min(1, x)) ** (1 / 2.2) * 255 for x in c] + [ao * 255, max(0, min(1, ro)) * 255, max(0, min(1, me)) * 255, 0, 0])
+                        C.append([max(0, min(1, x)) ** (1 / 2.2) * 255 for x in c] + [ao * 255, max(0, min(1, ro)) * 255, max(0, min(1, me)) * 255, 255 * (cut[0] if cut else 0)])
                     I.append(seen[key])
         if not P: continue
-        P, Nn, C, I = np.array(P, 'f4'), np.array(Nn, 'f4'), np.array(C).round().clip(0, 255).astype('u1'), np.array(I, 'u4')
+        P, Nn, C, I = np.array(P, 'f4'), np.array(Nn, 'f4'), np.array(C).round().clip(0, 255).astype('u1'), np.array(I, 'u2'); assert len(P) < 65536
         lo, size = P.min(0), P.max(0) - P.min(0)
         e = {'item': item, 'kind': kind, 'min': lo.round(5).tolist(), 'size': size.round(5).tolist(), 'vertices': len(P), 'indices': len(I)}
-        for name, a in (('position', np.concatenate([((P - lo) / np.maximum(size, 1e-6) * 65535).round(), np.zeros((len(P), 1))], 1).astype('u2')),
-                        ('normal', np.concatenate([(Nn * 127).round(), np.zeros((len(P), 1))], 1).astype('i1')), ('paint', C), ('index', I)):
+        for name, a in (('position', ((P - lo) / np.maximum(size, 1e-6) * 65535).round().astype('u2')),
+                        ('normal', (Nn * 127).round().astype('i1')), ('paint', C), ('index', I)):
             while len(blob) % 4: blob.append(0)
             e[name] = len(blob); blob.extend(a.tobytes())
         out.append(e)
