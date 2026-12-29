@@ -48,7 +48,7 @@ def sheet(path, P, root, pid, T, heads, marks, er, points, project, R3, skipped)
     rows = []
     for v, view in P['views'].items():
         im = Image.open(os.path.join(root, pid, view['file'])).convert('RGB')
-        U = np.array(list(view['points'].values()), float)
+        U = np.array([uv[:2] for uv in view['points'].values()], float)
         cx, cy = U.mean(0); half = 1.25 * max(np.ptp(U[:, 0]), np.ptp(U[:, 1]))
         box = (int(cx - half), int(cy - 1.15 * half), int(cx + half), int(cy + 0.95 * half))
         k = 2; Wb, Hb = (box[2] - box[0]) * k, (box[3] - box[1]) * k
@@ -66,7 +66,7 @@ def sheet(path, P, root, pid, T, heads, marks, er, points, project, R3, skipped)
         Q, th, E = heads['fit']; pts = points(Q, marks, E, er)
         for n, uv in view['points'].items():
             if skipped(n) or n not in pts: continue
-            p = (project(th[v], pts[n])[0] - np.array(box[:2])) * k; q = (np.array(uv) - np.array(box[:2])) * k
+            p = (project(th[v], pts[n])[0] - np.array(box[:2])) * k; q = (np.array(uv[:2]) - np.array(box[:2])) * k
             d.line([tuple(q), tuple(p)], fill=(255, 220, 0), width=2)
             d.ellipse([q[0] - 4, q[1] - 4, q[0] + 4, q[1] + 4], fill=(40, 220, 60)); d.ellipse([p[0] - 3, p[1] - 3, p[0] + 3, p[1] + 3], fill=(230, 40, 30))
         if 'front' in view:
@@ -92,3 +92,37 @@ def sheet(path, P, root, pid, T, heads, marks, er, points, project, R3, skipped)
             rep['fit']['miss_pct'][1], rep['now']['edge_pct'], rep['fit']['edge_pct'], rep['fit']['camera']['turn'], rep['fit']['camera']['nod'], rep['fit']['camera']['tilt'], rep['fit']['camera']['distance_m'])
         ImageDraw.Draw(out).text((10, y + 10), txt, font=font, fill=(235, 228, 214)); out.paste(r, (0, y + 46)); y += r.height + 46
     out.save(path, quality=88); print('sheet', path, out.size)
+
+def large(path, rows, T, project, R3, turns=((0, 'анфас'), (35, 'три четверти'), (90, 'профиль'))):
+    """the clay large, each head of `rows` ((Q, label)) from the front, at three quarters and in profile, in one even light"""
+    font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 26)
+    W, H = 560, 660; out = Image.new('RGB', (len(turns) * (W + 12) + 300, len(rows) * (H + 12) + 44), (24, 22, 20)); d = ImageDraw.Draw(out)
+    for c, (_, lab) in enumerate(turns): d.text((300 + c * (W + 12) + 10, 8), lab, font=font, fill=(235, 228, 214))
+    for r, (Q, label) in enumerate(rows):
+        y = 44 + r * (H + 12)
+        for i, line in enumerate(label.split('\n')): d.text((12, y + 20 + i * 34), line, font=font, fill=(235, 228, 214))
+        for c, (yaw, _) in enumerate(turns):
+            th = np.array([yaw, 4.0, 0.0, W / 2, H / 2 + 10, 2100.0, 0.3])
+            g, m = render(Q, T, th, project, R3, (W, H), (0, 0, W, H), 1)
+            a = np.full((H, W, 3), 40, np.uint8); a[m] = (np.clip(g[m], 0, 1)[:, None] * np.array([205, 200, 192])).astype(np.uint8)
+            out.paste(Image.fromarray(a), (300 + c * (W + 12), y))
+    out.save(path, quality=88); print('large', path, out.size)
+
+def profile_only(path, P, root, pid, T, Q, th, project, R3, title):
+    """the main profile alone and large: the portrait, the clay's red outline over it, and the two half and half"""
+    font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 26)
+    view = P['views'][P['main']]; im = Image.open(os.path.join(root, pid, view['file'])).convert('RGB')
+    U = np.array([uv[:2] for uv in view['points'].values()], float)
+    cx, cy = U.mean(0); half = 1.25 * max(np.ptp(U[:, 0]), np.ptp(U[:, 1]))
+    box = (int(cx - half), int(cy - 1.15 * half), int(cx + 1.45 * half), int(cy + 0.95 * half)); k = 3   # (wider behind: the nape)
+    Wb, Hb = (box[2] - box[0]) * k, (box[3] - box[1]) * k; por = im.crop(box).resize((Wb, Hb), Image.LANCZOS)
+    g, m = render(Q, T, th, project, R3, im.size, box, k)
+    ov = np.asarray(por).copy(); e = outline(m)
+    for dx in (-1, 0, 1):
+        ov[np.roll(e, dx, 1)] = (230, 40, 30)
+    a = np.full((Hb, Wb, 3), 40, np.uint8); a[m] = (np.clip(g[m], 0, 1)[:, None] * np.array([205, 200, 192])).astype(np.uint8)
+    tiles = [(Image.fromarray(ov), 'контур глины (красный) на профиле Кардели'), (Image.blend(por, Image.fromarray(a), 0.5), 'портрет и глина пополам')]
+    out = Image.new('RGB', (2 * Wb + 12, Hb + 84), (24, 22, 20)); d = ImageDraw.Draw(out); d.text((10, 6), title, font=font, fill=(235, 228, 214))
+    for i, (t, lab) in enumerate(tiles):
+        out.paste(t, (i * (Wb + 12), 84)); d.text((i * (Wb + 12) + 10, 44), lab, font=font, fill=(235, 228, 214))
+    out.save(path, quality=88); print('profile', path, out.size)

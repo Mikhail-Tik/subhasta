@@ -3,60 +3,55 @@
  "main": "cardelli",
  "targets": {
   "head/head-round": 0.0,
-  "head/head-diamond": 0.014,
-  "head/head-scale-depth-decr": 0.354,
-  "head/head-scale-horiz-decr": 0.454,
-  "head/head-angle-in": 0.444,
-  "head/head-fat-incr": 0.66,
-  "forehead/forehead-trans-backward": 0.95,
-  "forehead/forehead-trans-forward": 0.116,
-  "forehead/forehead-temple-decr": 0.123,
-  "nose/nose-trans-up": 0.716,
-  "nose/nose-trans-forward": 0.59,
-  "nose/nose-scale-vert-incr": 0.624,
-  "nose/nose-scale-depth-incr": 0.668,
-  "nose/nose-scale-depth-decr": 0.218,
-  "nose/nose-hump-incr": 0.097,
-  "nose/nose-volume-incr": 0.414,
-  "nose/nose-base-up": 0.224,
-  "nose/nose-curve-convex": 0.218,
-  "mouth/mouth-trans-down": 0.6,
-  "mouth/mouth-trans-forward": 0.318,
-  "mouth/mouth-trans-backward": 0.703,
-  "mouth/mouth-scale-horiz-incr": 0.115,
-  "mouth/mouth-scale-horiz-decr": 0.035,
-  "mouth/mouth-upperlip-volume-incr": 0.618,
-  "mouth/mouth-upperlip-volume-decr": 0.049,
-  "mouth/mouth-lowerlip-volume-incr": 0.435,
-  "mouth/mouth-upperlip-height-incr": 0.147,
-  "mouth/mouth-lowerlip-height-incr": 0.53,
-  "chin/chin-height-incr": 0.642,
-  "chin/chin-width-incr": 0.826,
-  "chin/chin-prominent-decr": 0.428,
-  "chin/chin-prognathism-incr": 0.332,
-  "chin/chin-prognathism-decr": 0.599,
-  "cheek/l-cheek-bones-decr": 0.303,
-  "cheek/r-cheek-bones-decr": 0.303,
-  "cheek/l-cheek-volume-incr": 0.276,
-  "cheek/r-cheek-volume-incr": 0.276,
-  "cheek/l-cheek-volume-decr": 0.107,
-  "cheek/r-cheek-volume-decr": 0.107,
-  "cheek/l-cheek-inner-incr": 0.838,
-  "cheek/r-cheek-inner-incr": 0.838,
-  "cheek/l-cheek-inner-decr": 0.237,
-  "cheek/r-cheek-inner-decr": 0.237,
-  "cheek/l-cheek-trans-up": 0.094,
-  "cheek/r-cheek-trans-up": 0.094,
-  "cheek/l-cheek-trans-down": 0.36,
-  "cheek/r-cheek-trans-down": 0.36,
-  "eyes/l-eye-trans-out": 0.179,
-  "eyes/r-eye-trans-out": 0.179,
-  "eyes/l-eye-trans-down": 0.262,
-  "eyes/r-eye-trans-down": 0.262,
-  "eyes/l-eye-scale-incr": 0.501,
-  "eyes/r-eye-scale-incr": 0.351,
-  "ears/l-ear-scale-decr": 0.307,
-  "ears/r-ear-scale-decr": 0.307
+  "head/head-rectangular": 0.083,
+  "head/head-scale-vert-decr": 0.133,
+  "head/head-scale-depth-decr": 0.77,
+  "head/head-scale-horiz-incr": 0.22,
+  "head/head-angle-in": 0.592,
+  "forehead/forehead-scale-vert-incr": 0.47,
+  "forehead/forehead-trans-backward": 0.952,
+  "forehead/forehead-nubian-decr": 0.592,
+  "eyebrows/eyebrows-trans-backward": 0.012,
+  "nose/nose-trans-up": 0.413,
+  "nose/nose-trans-forward": 0.46,
+  "nose/nose-scale-vert-incr": 0.555,
+  "nose/nose-scale-vert-decr": 0.025,
+  "nose/nose-scale-depth-incr": 0.61,
+  "nose/nose-scale-depth-decr": 0.33,
+  "nose/nose-hump-incr": 0.0,
+  "nose/nose-volume-incr": 0.357,
+  "nose/nose-base-up": 0.304,
+  "nose/nose-curve-convex": 0.258,
+  "mouth/mouth-trans-down": 0.488,
+  "mouth/mouth-trans-forward": 0.382,
+  "mouth/mouth-trans-backward": 0.731,
+  "mouth/mouth-scale-horiz-decr": 0.285,
+  "mouth/mouth-upperlip-volume-incr": 0.0,
+  "mouth/mouth-upperlip-volume-decr": 0.118,
+  "mouth/mouth-lowerlip-height-incr": 0.144,
+  "chin/chin-height-incr": 0.563,
+  "chin/chin-width-incr": 0.785,
+  "chin/chin-prominent-decr": 0.489,
+  "chin/chin-prognathism-incr": 0.222,
+  "chin/chin-prognathism-decr": 0.196,
+  "cheek/l-cheek-bones-decr": 0.247,
+  "cheek/r-cheek-bones-decr": 0.247,
+  "cheek/l-cheek-inner-incr": 0.851,
+  "cheek/r-cheek-inner-incr": 0.851,
+  "cheek/l-cheek-inner-decr": 0.236,
+  "cheek/r-cheek-inner-decr": 0.236,
+  "cheek/l-cheek-trans-up": 0.12,
+  "cheek/r-cheek-trans-up": 0.12,
+  "cheek/l-cheek-trans-down": 0.2,
+  "cheek/r-cheek-trans-down": 0.2,
+  "eyes/l-eye-trans-in": 0.067,
+  "eyes/r-eye-trans-in": 0.067,
+  "eyes/l-eye-trans-down": 0.109,
+  "eyes/r-eye-trans-down": 0.109,
+  "eyes/l-eye-scale-incr": 0.375,
+  "eyes/r-eye-scale-incr": 0.225,
+  "ears/l-ear-scale-decr": 0.442,
+  "ears/r-ear-scale-decr": 0.442
  },
  "report": {
   "main": "cardelli",
@@ -65,204 +60,277 @@
    "cardelli": {
     "now": {
      "miss_pct": [
-      9.4,
-      26.3
+      8.8,
+      27.8
      ],
-     "edge_pct": 4.1,
+     "edge_pct": 4.3,
      "camera": {
-      "turn": 89.5,
-      "nod": -11.4,
-      "tilt": 7.2,
+      "turn": 93.4,
+      "nod": -13.7,
+      "tilt": 6.6,
       "distance_m": 5.0,
-      "fov_deg_over_700px": 5.8
+      "fov_deg_over_700px": 5.7
      }
     },
     "forms": {
      "miss_pct": [
-      11.2,
-      19.2
+      11.0,
+      21.5
      ],
-     "edge_pct": 5.8,
+     "edge_pct": 6.1,
      "camera": {
-      "turn": 87.3,
-      "nod": -6.7,
-      "tilt": 11.6,
+      "turn": 90.1,
+      "nod": -9.1,
+      "tilt": 11.9,
       "distance_m": 5.0,
       "fov_deg_over_700px": 5.8
      }
     },
     "forms_fit": {
      "miss_pct": [
-      7.5,
-      13.8
+      7.2,
+      14.8
      ],
      "camera": {
-      "turn": 82.8,
-      "nod": -8.2,
-      "tilt": 13.2,
+      "turn": 86.2,
+      "nod": -9.8,
+      "tilt": 13.6,
       "distance_m": 5.0,
-      "fov_deg_over_700px": 6.1
+      "fov_deg_over_700px": 5.8
      }
     },
     "fit": {
      "miss_pct": [
-      2.7,
-      6.0
+      3.0,
+      7.6
      ],
-     "edge_pct": 1.1,
+     "edge_pct": 1.2,
+     "midline_pct": 2.4,
      "camera": {
-      "turn": 82.7,
-      "nod": -6.7,
-      "tilt": 13.6,
+      "turn": 84.3,
+      "nod": -8.0,
+      "tilt": 14.2,
       "distance_m": 5.0,
-      "fov_deg_over_700px": 6.1
-     }
+      "fov_deg_over_700px": 5.9
+     },
+     "under_hair_mm": [
+      10.9,
+      26.6
+     ]
     }
    },
    "vendramini": {
     "now": {
      "miss_pct": [
-      13.2,
-      39.8
+      9.2,
+      22.3
      ],
-     "edge_pct": 13.7,
+     "edge_pct": 15.9,
      "camera": {
-      "turn": 10.0,
-      "nod": -0.6,
-      "tilt": 1.5,
+      "turn": 20.0,
+      "nod": 5.0,
+      "tilt": 2.2,
       "distance_m": 1.25,
-      "fov_deg_over_700px": 33.6
+      "fov_deg_over_700px": 30.7
      }
     },
     "forms": {
      "miss_pct": [
-      15.8,
-      38.4
+      11.3,
+      27.2
      ],
-     "edge_pct": 15.1,
+     "edge_pct": 12.3,
      "camera": {
-      "turn": 7.4,
-      "nod": 2.6,
-      "tilt": 2.1,
+      "turn": 20.0,
+      "nod": 7.3,
+      "tilt": 3.3,
       "distance_m": 1.25,
-      "fov_deg_over_700px": 33.6
+      "fov_deg_over_700px": 30.9
      }
     },
     "forms_fit": {
      "miss_pct": [
-      9.0,
-      20.3
+      8.5,
+      22.6
      ],
      "camera": {
-      "turn": 6.9,
-      "nod": 1.2,
-      "tilt": 2.3,
+      "turn": 20.0,
+      "nod": 7.6,
+      "tilt": 3.2,
       "distance_m": 1.25,
-      "fov_deg_over_700px": 31.5
+      "fov_deg_over_700px": 30.8
      }
     },
     "fit": {
      "miss_pct": [
       5.2,
-      9.9
+      14.5
      ],
-     "edge_pct": 4.7,
+     "edge_pct": 5.9,
+     "midline_pct": 4.4,
      "camera": {
-      "turn": 7.7,
-      "nod": 6.2,
-      "tilt": 3.5,
-      "distance_m": 1.54,
-      "fov_deg_over_700px": 25.9
+      "turn": 20.0,
+      "nod": 9.7,
+      "tilt": 4.2,
+      "distance_m": 1.25,
+      "fov_deg_over_700px": 31.1
      }
     }
    },
    "hopwood": {
     "now": {
      "miss_pct": [
-      12.1,
-      24.0
+      12.9,
+      49.3
      ],
-     "edge_pct": 13.7,
+     "edge_pct": 7.1,
      "camera": {
-      "turn": 24.0,
-      "nod": 7.5,
-      "tilt": 1.0,
+      "turn": 35.0,
+      "nod": 4.2,
+      "tilt": -0.7,
       "distance_m": 1.25,
-      "fov_deg_over_700px": 24.8
+      "fov_deg_over_700px": 24.1
      }
     },
     "forms": {
      "miss_pct": [
-      13.6,
-      32.5
+      15.2,
+      41.2
      ],
-     "edge_pct": 13.1,
+     "edge_pct": 8.4,
      "camera": {
-      "turn": 22.6,
-      "nod": 10.7,
-      "tilt": 2.6,
+      "turn": 35.0,
+      "nod": 7.9,
+      "tilt": 2.3,
       "distance_m": 1.25,
-      "fov_deg_over_700px": 24.5
+      "fov_deg_over_700px": 23.8
      }
     },
     "forms_fit": {
      "miss_pct": [
-      9.5,
-      23.2
+      12.0,
+      34.9
      ],
      "camera": {
-      "turn": 24.0,
-      "nod": 10.5,
-      "tilt": 3.0,
-      "distance_m": 3.06,
-      "fov_deg_over_700px": 10.0
+      "turn": 35.0,
+      "nod": 6.5,
+      "tilt": 2.8,
+      "distance_m": 1.25,
+      "fov_deg_over_700px": 24.3
      }
     },
     "fit": {
      "miss_pct": [
-      6.4,
-      13.1
+      8.4,
+      28.3
      ],
-     "edge_pct": 6.0,
+     "edge_pct": 5.2,
+     "midline_pct": 5.8,
      "camera": {
-      "turn": 24.6,
-      "nod": 8.0,
-      "tilt": 3.6,
-      "distance_m": 4.37,
-      "fov_deg_over_700px": 7.0
+      "turn": 35.0,
+      "nod": 6.4,
+      "tilt": 3.5,
+      "distance_m": 1.25,
+      "fov_deg_over_700px": 24.2
      }
     }
    }
   },
-  "largest_move_mm": 13.2
+  "forms_changed": {
+   "cheek/l-cheek-inner-incr + cheek/r-cheek-inner-incr": 0.851,
+   "chin/chin-prognathism-decr": -0.804,
+   "head/head-scale-depth-decr": 0.77,
+   "mouth/mouth-upperlip-volume-incr": -0.6,
+   "forehead/forehead-nubian-decr": 0.592,
+   "head/head-angle-in": 0.592,
+   "cheek/l-cheek-trans-down + cheek/r-cheek-trans-down": -0.5,
+   "chin/chin-prominent-decr": 0.489,
+   "mouth/mouth-trans-down": 0.488,
+   "ears/l-ear-scale-decr + ears/r-ear-scale-decr": 0.442,
+   "nose/nose-trans-up": 0.413,
+   "head/head-round": -0.4,
+   "nose/nose-hump-incr": -0.4,
+   "mouth/mouth-trans-forward": 0.382,
+   "nose/nose-scale-depth-decr": 0.33,
+   "nose/nose-scale-depth-incr": 0.31,
+   "nose/nose-base-up": 0.304,
+   "chin/chin-height-incr": 0.263,
+   "nose/nose-curve-convex": 0.258,
+   "nose/nose-scale-vert-incr": -0.245
+  },
+  "largest_move_mm": 10.1,
+  "largest_move_at": [
+   -0.053,
+   -0.065,
+   -0.003
+  ],
+  "moves_over_15mm": 0,
+  "cheekbones_mm": 145.5,
+  "skull_mm": {
+   "now": {
+    "length": 203.6,
+    "breadth": 158.6,
+    "circumference": 585.9,
+    "arc": 319.2
+   },
+   "forms": {
+    "length": 191.9,
+    "breadth": 149.5,
+    "circumference": 547.5,
+    "arc": 328.4
+   },
+   "fit": {
+    "length": 190.9,
+    "breadth": 148.1,
+    "circumference": 547.1,
+    "arc": 344.2,
+    "vertex_over_tragion": 128.9
+   }
+  },
+  "nasion_chin_mm": 120.6,
+  "face_width_mm": {
+   "now": {
+    "mouth": 161.1,
+    "jaw": 154.0
+   },
+   "fit": {
+    "mouth": 142.5,
+    "jaw": 137.8
+   },
+   "fit_and_fullness": {
+    "mouth": 142.5,
+    "jaw": 137.8
+   }
+  },
+  "fullness_ops": 36
  },
  "cameras": {
   "cardelli": [
-   82.6745,
-   -6.6781,
-   13.6356,
-   248.0726,
-   171.0465,
-   1304.3226,
+   84.3211,
+   -8.0207,
+   14.1879,
+   251.5042,
+   169.0003,
+   1369.7956,
    0.2
   ],
   "vendramini": [
-   7.6805,
-   6.2472,
-   3.503,
-   292.4479,
-   225.5032,
-   986.6329,
-   0.648
+   20.0,
+   9.705,
+   4.1962,
+   297.2761,
+   226.4376,
+   1006.4147,
+   0.8
   ],
   "hopwood": [
-   24.5782,
-   8.0056,
-   3.5618,
-   327.9714,
-   290.4807,
-   1304.0906,
-   0.2289
+   35.0,
+   6.3662,
+   3.5127,
+   331.3301,
+   290.0192,
+   1306.5889,
+   0.8
   ]
  }
 }
