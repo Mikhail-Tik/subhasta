@@ -11,7 +11,7 @@ import { Stride, wrap } from './walk';
    where the tenth pace falls his hand goes to the buttons by itself. Nothing is written over the picture until the coat lies there. */
 export interface Will { /** where he wants to go, by his own eyes: to the right, ahead */ x: number; y: number; /** the finger or the button is held */ press: boolean }
 type Story = Generator<undefined, void, undefined>;
-const LINE = 'Барьер. Это ваша шинель.';
+const LINE = 'Барьер означен был шинелями секундантов.';                     // his own words to the court: Дело о дуэли, СПб., 1900, с. 100
 
 export class Me {
   readonly walker: Walker; readonly stride: Stride;
