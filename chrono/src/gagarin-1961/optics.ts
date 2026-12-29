@@ -4,7 +4,7 @@ import { randomSequence } from './workshop';
 
 // Fixed eye for E-1. Cache only rigid surfaces, including their depth. The
 // window, the clock, the navigation globe and the dust are still depth tested.
-export function optics(renderer:T.WebGLRenderer, still:T.Scene, live:T.Scene, camera:T.PerspectiveCamera) {
+export function optics(renderer:T.WebGLRenderer, still:T.Scene, live:T.Scene, camera:T.PerspectiveCamera,staticRig=false) {
   const solid=new T.WebGLRenderTarget(1,1,{samples:4,depthTexture:new T.DepthTexture(1,1),type:T.HalfFloatType});
   const contact=new T.WebGLRenderTarget(1,1,{depthBuffer:false});
   const pixel=new T.Vector2();
@@ -37,7 +37,7 @@ export function optics(renderer:T.WebGLRenderer, still:T.Scene, live:T.Scene, ca
   live.add(lens);
   const mote=dust(live);
   const screen=new T.Camera();
-  let dirty=true;
+  let dirty=true,shadowReady=false;
   return {
     invalidate(){dirty=true;},
     resize(width:number,height:number) {
@@ -48,9 +48,12 @@ export function optics(renderer:T.WebGLRenderer, still:T.Scene, live:T.Scene, ca
     },
     draw(seconds:number,float=true) {
       if(dirty){
-        renderer.shadowMap.needsUpdate=true;
+        // The long route has a fixed light and fixed occluders. A turn
+        // changes the colour/depth plate, never the light-space depth.
+        renderer.shadowMap.needsUpdate=!staticRig||!shadowReady;
         renderer.setRenderTarget(solid);
         renderer.render(still,camera);
+        shadowReady=true;
         renderer.setRenderTarget(contact);
         renderer.render(shaded,screen);
         renderer.setRenderTarget(null);

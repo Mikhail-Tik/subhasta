@@ -15,6 +15,7 @@ const label=(s:number)=>[Math.floor(s/60),Math.floor(s%60)].map(n=>String(n).pad
 const rest=():Look=>({yaw:0,pitch:0,zoom:1,side:false,walk:0,strafe:0});
 export async function life(host:HTMLElement){
   document.title='«Восток» · Из кресла · 12 апреля 1961 года';
+  const preparation=performance.now();
   const root=document.createElement('section');root.id='life';
   root.innerHTML=`<div class="seal"></div><div class="focus"></div>
     <div class="radio" hidden></div>
@@ -43,7 +44,7 @@ export async function life(host:HTMLElement){
   const [sky,people]=await Promise.all([makeSky(renderer,window.__CHRONO_TEX??'tex/'),wardrobe()]);
   const outside=pad(people,ride),deck=controls(),chair=fromChair(renderer,sky,deck.rig);
   let running=false,started=false,muted=false,waiting=false,returnToRun=false,dirty=true,requested=false;
-  let s=0,previous=0,wall=0,look=rest(),sight=-1,manual=false,held=false,inspect=-1;
+  let armed=false,s=0,previous=0,wall=0,look=rest(),sight=-1,manual=false,held=false,inspect=-1;
   let sound:ReturnType<typeof foley>|undefined,ctx:AudioContext|undefined;
   const peak={triangles:0,calls:0};
   const full=()=>{if(!ctx){ctx=new AudioContext();sound=foley(ctx);}void ctx.resume();};
@@ -92,16 +93,17 @@ export async function life(host:HTMLElement){
     show(p);
     gate.hidden=!waiting&&s<length;
     if(!gate.hidden)gate.innerHTML=waiting?'<small>Заря 1 · Подъем!</small>Связь &nbsp;·&nbsp; K':'<small>09:18:28 · Отделение</small>Пройти ещё раз';
-    pause.textContent=running?'Пауза':'Продолжить';
-    range.value=String(s);get('time').textContent=label(s);
-    if(!manual)sound?.update(p,running&&!muted,.68+.32*deck.value(12),.22+.39*deck.value(7)+.39*deck.value(8),deck.value(1));
+    const action=running?'Пауза':'Продолжить';
+    if(pause.textContent!==action)pause.textContent=action;
+    if(!teacher.hidden){range.value=String(s);get('time').textContent=label(s);}
+    if(!manual)sound?.update(p,running&&!muted,.68+.32*deck.value(12),.22+.39*deck.value(7)+.39*deck.value(8),p.words?.[3]==='Кедр'?deck.value(0):deck.value(1));
     dirty=false;
   }
   const waveOfLight=(x:number)=>Math.sin(x*Math.PI);
   function resetLook(n=-1){look=rest();get('#suit').textContent='СК-1 · V';sight=n;select.selectedIndex=n+1;}
   function seek(t:number,preview=false){
     started=true;intro.hidden=true;nav.hidden=false;
-    s=T.MathUtils.clamp(t,0,length);running=false;manual=preview;waiting=!preview&&s===contact;
+    armed=false;s=T.MathUtils.clamp(t,0,length);running=false;manual=preview;waiting=!preview&&s===contact;
     resetLook();deck.reset();info.hidden=true;modal.hidden=true;
     if(preview){wall=s;root.classList.remove('active');}
     previous=performance.now();draw();
@@ -111,7 +113,7 @@ export async function life(host:HTMLElement){
     const dt=Math.max(0,(ts-previous)/1000);previous=ts;wall+=dt;
     if(running){
       const next=Math.min(length,s+dt);
-      if(s<contact&&next>=contact){s=contact;waiting=true;running=false;}
+      if(s<contact&&next>=contact){s=contact;waiting=!armed;running=armed;armed=false;}
       else s=next;
       if(s===length)running=false;
       dirty=true;
@@ -128,12 +130,14 @@ export async function life(host:HTMLElement){
   }
   function activate(id:number){
     if(!started||!modal.hidden)return;
-    const answer=waiting&&(id===15||id===16);
+    const transmit=id===15||id===16;
+    const answer=waiting&&transmit;
+    if(transmit&&s>=136.2&&s<contact)armed=true;
     if(answer){waiting=false;running=true;manual=false;full();}
     const note=deck.hit(id,(i,hz)=>{if(!muted)sound?.click(i,hz);});
-    if(!answer){
+    if(!answer&&!armed){
       inspect=id;info.hidden=false;
-      info.innerHTML=`<b>${description(id).title} · ${note}</b><span>Действие и источник</span>`;
+      info.innerHTML=`<b>${note.startsWith(description(id).title)?note:description(id).title+" · "+note}</b><span>Действие и источник</span>`;
       clearTimeout(tipTimer);
       tipTimer=window.setTimeout(()=>info.hidden=true,4300);
     }
@@ -168,7 +172,7 @@ export async function life(host:HTMLElement){
   function view(n:number){if(s>=seatAt)resetLook(n);wake();}
   function readings(){inst.hidden=!inst.hidden;wake();}
   // Warm every render variant, retaining the same budget as a live frame.
-  for(const t of [266,181,56,12,10,0]){
+  for(const t of [266,183,174,111,28,22,12,10,0]){
     s=t;look.side=t===10;draw();
     await new Promise(requestAnimationFrame);
   }
@@ -233,7 +237,7 @@ export async function life(host:HTMLElement){
   nav.onpointerup=()=>{if(document.activeElement instanceof HTMLButtonElement)document.activeElement.blur();};
   addEventListener('resize',()=>{resize();wake();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){running=false;sound?.silent();wake();}});
-  Object.assign(window,{__life:{seek,peak,screen:deck.screen,pick:deck.pick,view,soundtrack,
+  Object.assign(window,{__life:{preparationMs:performance.now()-preparation,seek,peak,screen:deck.screen,pick:deck.pick,view,soundtrack,
     get time(){return s;},get waiting(){return waiting;},get running(){return running;},
     get frame(){const {calls,triangles}=renderer.info.render;return {calls,triangles};},
     get settled(){return !dirty&&!deck.busy;}}});

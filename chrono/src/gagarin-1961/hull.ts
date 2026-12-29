@@ -42,7 +42,7 @@ function lining(parent:T.Group) {
   part(parent,cloth,g,0,0,-1160);
 }
 
-export function hull(parent:T.Group,f:Finishes, sky:T.ShaderMaterial,seat=false) {
+export function hull(parent:T.Group,f:Finishes, sky:T.ShaderMaterial,seat=false,handle?:(mount:T.Group,lever:T.Mesh)=>void) {
   lining(parent);
   const {blue,black,steel,ivory,rubber,copper,red,screw}=f;
   const p=seat?group(parent,438,42,-998):group(parent,173,26,-1000);
@@ -96,7 +96,9 @@ export function hull(parent:T.Group,f:Finishes, sky:T.ShaderMaterial,seat=false)
   }
   disc(p,steel,278,0,45,9,235).rotation.x=Math.PI/2;
   box(p,black,280,0,43,40,56,35,7);
-  box(p,red,285,-47,67,22,123,17,8).rotation.z=.15;
+  const lever=box(p,red,285,-47,67,22,123,17,8);
+  lever.rotation.z=.15;
+  handle?.(p,lever);
   box(p,steel,277,0,75,23,23,6,4);
   screw(p,277,0,79,6,-1);
   for(const side of [-1,1]){

@@ -10,7 +10,7 @@ const titles=[
   'Передача УКВ','Приём УКВ','Радиосигнал','Освещение шкал','Свет у планшета','Освещение кабины',
   'Обдув стекла','Вентиляция кабины','Вентиляция скафандра','Автоматическая ориентация','Ручная ориентация','Резерв',
   'Громкость','Корректор глобуса','Установка индекса','Передача на пульте','Передача на ручке',
-  'Шторка справа','Шторка «Взора»','Светофильтр «Взора»','Запечатанный конверт','Ручка управления','Шторка за головой',
+  'Шторка справа','Шторка «Взора»','Светофильтр «Взора»','Запечатанный конверт','Ручка управления','Шторка за головой','Защёлка правого окна',
 ];
 const responses=[
   'Цепь передачи','Приёмник','Канал сигнала','Подсветка шкал','Свет у планшета','Свет в кабине',
@@ -31,6 +31,7 @@ export function description(id:number){
     ref=source(113,442)+' · <a target="_blank" rel="noopener" href="https://www.kosmonavtika.com/vaisseaux/vostok/missions/vostok1/chrono.html">Пилле, § 1</a>';
   }
   if(id===22){detail='Пилот пробовал дотянуться до верхнего окна на старте. Окно осталось закрыто. В модели рука тоже не достигает защёлки.';ref=source(128,487);}
+  if(id===23){detail='Рукоятка на фланце иллюминатора возвращается в безопасное положение. Открывание самого окна в полёте не предусмотрено. Действие Гагарина с этой рукояткой не подтверждено.';ref=source(128,488);}
   return {title:titles[id],detail:detail+' '+reconstruction,ref};
 }
 
@@ -41,7 +42,7 @@ export function controls(){
   let last=-1,pressed=-10,now=0;
   const items:Control[]=[];
   function add(id:number,mesh:T.Object3D,size:number,initial=0){
-    items[id]={id,mesh,size,initial,until:-10,from:initial,to:initial,travel:.095+((id*19)%11)*.016};
+    items[id]={id,mesh,size,initial,until:-10,from:initial,to:initial,travel:.093+id*.007};
     return mesh;
   }
   function value(id:number) {
@@ -69,20 +70,33 @@ export function controls(){
     if(id<=16)return 'Передача · связь проверена';
     if(id<=18)return key.to?'Шторка открыта':'Шторка закрыта';
     if(id===19)return key.to?'Фильтр у стекла':'Фильтр отведён';
-    return ['Код под печатью','Ручное управление заперто','До защёлки не достать'][id-20];
+    return ['Код под печатью','Ручное управление заперто','До защёлки не достать','Ход ограничен'][id-20];
   }
   function reset(){
     for(const key of items)key.until=-10;
     last=-1;pressed=-10;
   }
+  const rods:T.InstancedMesh[]=[];
+  const local=new T.Matrix4();
+  const latch:ChairRig['latch']=(live,mount,lever)=>{
+    const seat=group(live);
+    seat.position.copy(mount.position);seat.quaternion.copy(mount.quaternion);seat.scale.copy(mount.scale);
+    seat.add(lever);
+    add(23,lever,38);
+  };
   const panel:ChairRig['panel']=(live,bank,f)=>{
     const b=group(live);b.position.copy(bank.position);b.rotation.copy(bank.rotation);
+    for(const [k,material] of [f.steel,f.ivory,f.red].entries()){
+      const r=k?4.75:4;
+      const shape=new T.CylinderGeometry(r,r,k?7:26,k?18:24).rotateX(Math.PI/2).translate(0,0,k?22:10);
+      const row=new T.InstancedMesh(shape,material,[12,10,2][k]);
+      row.frustumCulled=false;b.add(row);rods.push(row);
+    }
     for(let i=0;i<12;i++){
       const x=-42-61*(i%3), y=56-77*Math.floor(i/3);
       const pivot=group(b,x,y,19);
       add(i,pivot,23,+([0,1,3,5,7,8,9].includes(i)));
-      disc(pivot,f.steel,0,0,10,4,26,24);
-      disc(pivot,i===2||i===10?f.red:f.ivory,0,0,22,4.75,7,18);
+      pivot.name=titles[i];
     }
     for(const [id,parent,x,y,r] of [[12,b,-72,141,26],[13,live,3,108,15],[14,live,7,10,9]] as const){
       const pivot=group(parent,x,y,id===12?24:15);
@@ -158,15 +172,28 @@ export function controls(){
   }
   const pose:ChairRig['pose']=(camera,r)=>{
     current=camera;
+    let red=0,white=0;
     for(const {id,mesh} of items){
       const d=value(id);
-      if(id<12)mesh.rotation.x=.58-1.16*d;
+      if(id<12){
+        mesh.rotation.x=.58-1.16*d;
+        local.makeRotationX(mesh.rotation.x).setPosition(mesh.position);
+        rods[0].setMatrixAt(id,local);
+        if(id===2||id===10)rods[2].setMatrixAt(red++,local);
+        else rods[1].setMatrixAt(white++,local);
+      }
       else if(id<=14)mesh.rotation.z=.91-(id===12?2.76:1.41)*d;
       else if(id<=16)mesh.position.z=23-11*d;
       else if(id<=19)mesh.rotation.z=-.76+1.52*d;
       else if(id===20){mesh.position.y=-269+87*d;mesh.rotation.z=-.08+.29*d;}
       else if(id===21)mesh.rotation.z=-.14*d;
+      else if(id===23){
+        mesh.rotation.z=.15+.29*d;
+        mesh.position.x=285+47*(Math.sin(mesh.rotation.z)-Math.sin(.15));
+        mesh.position.y=-47+47*(Math.cos(.15)-Math.cos(mesh.rotation.z));
+      }
     }
+    for(const rod of rods)rod.instanceMatrix.needsUpdate=true;
     filter.visible=r.filter;
     const s=r.time;
     const check=wave(s,97.2,99.2,101,103.5);
@@ -208,7 +235,7 @@ export function controls(){
       load:p.burden,light:p.cover,free:p.free,gap:p.gap,released:p.t>=release,right:value(17),scope:value(18),
       filter:value(19)>.5,roll:(86-.155*p.t)*Math.PI/180+.06*Math.sin(p.s*.56)+.16*p.free,head:gaze(p.s,sight)};
   }
-  const rig:ChairRig={panel,mount,pose,state:{} as ChairState};
+  const rig:ChairRig={panel,mount,pose,latch,state:{} as ChairState};
   return {rig,pick,screen,hit,reset,read,value,get busy(){return now-pressed<.9;}};
 }
 function mirrorGlass(f:Finishes){

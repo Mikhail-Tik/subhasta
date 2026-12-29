@@ -104,12 +104,13 @@ export type ChairState={
 export type ChairRig={
   panel:PanelHook,
   mount:(live:T.Scene,hands:T.Group,right:T.Group,vz:T.Group,f:ReturnType<typeof finishes>)=>void,
+  latch:(live:T.Scene,mount:T.Group,lever:T.Mesh)=>void,
   pose:(camera:T.Camera,frame:ChairState)=>void,
   state:ChairState,
 };
 function instrumentsAndPorts(still:T.Scene,live:T.Scene,sky:Sky,rig?:ChairRig){
   const f=finishes(),rigid=group(still);
-  const right=hull(rigid,f,sky.material,true);
+  const right=hull(rigid,f,sky.material,true,rig?(p,m)=>rig.latch(live,p,m):undefined);
   const pad=enamel(0x504b40);
   pad.side=T.BackSide;
   part(rigid,pad,new T.SphereGeometry(1395,48,32),0,0,0);
@@ -196,8 +197,12 @@ export function fromChair(renderer:T.WebGLRenderer,sky:Sky,rig?:ChairRig){
   live.environment=still.environment;live.environmentIntensity=.42;
   const key=new T.DirectionalLight(0x91d8ff,2.19);key.position.set(-.38,.6,-1);
   live.add(new T.HemisphereLight(0xe7eefc,0x764321,.59),key);
-  const glass=optics(renderer,still,live,camera);
+  const glass=optics(renderer,still,live,camera,!!rig);
   const parts=instrumentsAndPorts(still,live,sky,rig);
+  if(rig){
+    still.updateMatrixWorld(true);
+    still.matrixWorldAutoUpdate=false;
+  }
   let last='',width=0,height=0;
   const aim=new T.Vector3();
   const transition=part(live,sky.material,new T.CircleGeometry(1,168),0,0,0);

@@ -24,16 +24,17 @@ export function foley(ac:BaseAudioContext,offline=false){
       f.frequency.setTargetAtTime(frequency,instant(),.048);
     };
   }
-  function tap(hz:number,size:number,decay=.08,delay=0) {
+  function tap(hz:number,size:number,decay=.08,delay=0,dest:AudioNode=out) {
     const t=instant()+delay;
     const f=ac.createBiquadFilter(),amp=ac.createGain(),src=ac.createBufferSource();
     src.buffer=data;f.type='bandpass';f.frequency.value=hz;f.Q.value=2.4;
     amp.gain.setValueAtTime(size,t);amp.gain.exponentialRampToValueAtTime(.00001,t+decay*7);
-    src.connect(f).connect(amp).connect(out);
+    src.connect(f).connect(amp).connect(dest);
     src.start(t,rand()*4);src.stop(t+decay*7);
   }
   function click(id:number,hz:number){
-    tap(hz,id>=17?.91:1.14,.026);tap(hz*3,.21,.016,.025+id*.003);
+    // A click remains audible when the teacher has frozen mission time.
+    tap(hz,id>=17?.66:.82,.026,0,limit);tap(hz*3,.15,.016,.025+id*.003,limit);
   }
   const air=layer(417,.89),fan=layer(811,4.5),breath=layer(1080,1.6),radio=layer(2310,1.25),
     low=layer(57,1.21),growl=layer(128,1.9),rattle=layer(399,2.4),pulse=layer(68,2);
