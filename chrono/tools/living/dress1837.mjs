@@ -115,9 +115,9 @@ const PARTS = {
   },
   /* the black neckcloth wound high, a line of the shirt's collar over it */
   stock() { neckcloth('stock', []); }, cravat() { neckcloth('cravat', [[-0.016, 1.385], [-0.006, 1.41]]); },
-  frock() { coat('frock', { HEM: 0.47, ease: 0.009, gap: 0.017, hemR: [0.4, 0.37], slit: [1.04, 0.92, 0.03], pleat: 0.25, seconds: 5, bend: 9e-4, sleeve: [0.068, 0.056, 0.042], open: 0.02, rise: 0.045, fall: 0.05, over: 'trousers37' }); },
+  frock() { coat('frock', { HEM: 0.47, ease: 0.009, gap: 0.017, hemR: [0.4, 0.37], slit: [1.04, 0.92, 0.03], pleat: 0.25, seconds: 5, bend: 9e-4, sleeve: [0.068, 0.053, 0.037], open: 0.02, rise: 0.045, fall: 0.05, over: 'trousers37' }); },
   officer() { coat('officer', { HEM: 0.47, ease: 0.01, gap: 0.014, hemR: [0.275, 0.24], sleeve: [0.068, 0.056, 0.043], rise: 0.05, fall: 0.0, roll: 0.001, over: 'trousers37' }); },
-  greatcoat() { coat('greatcoat', { WAIST: 1.06, HEM: 0.24, ease: 0.024, gap: 0.04, hemR: [0.45, 0.43], half: true, slit: [0.68, 0.74, 0.05], pleat: 0.2, sleeve: [0.08, 0.068, 0.05], rise: 0.05, fall: 0.05, roll: 0.008, over: 'trousers37', bend: 2e-4, rings: 18 }); },
+  greatcoat() { coat('greatcoat', { WAIST: 1.06, HEM: 0.24, ease: 0.024, gap: 0.04, hemR: [0.45, 0.43], half: true, slit: [0.68, 0.74, 0.05], pleat: 0.2, sleeve: [0.08, 0.064, 0.041], rise: 0.05, fall: 0.05, roll: 0.008, over: 'trousers37', bend: 2e-4, rings: 18 }); },
   /* the cape: sewn on under the collar, it lies over the shoulders and hangs from whatever stands out most above it, drawn straight between
      (so it is found, not simulated: at every height the outline about all of the coat that is higher), with folds that open towards its edge */
   cape() {
