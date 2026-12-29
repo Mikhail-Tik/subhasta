@@ -336,6 +336,8 @@ export interface Face { jaw: number; nose: number; brow: number; long: number;
   /** P-17, near by: a day's or a few days' stubble (0..1); how rough the skin is — its pores, freckles and pocks as painted, 1; an old cut
    *  healed white (0: none, 1: across a cheek, 2: through a brow) */
   stubble?: number; rough?: number; nick?: number;
+  /** P-17: the pocks of the smallpox, as a clerk wrote «рябой» (skin.ts draws them) */
+  pocks?: boolean;
   /** P-17: the brows' arch (1), their length (1), how far their outer ends fall (1), and how much heavier their inner ends are (0..1) */
   browArch?: number; browLen?: number; browTail?: number; browHead?: number;
   /** P-17: where the eyes look, turned from straight ahead: to a side and up or down (radians) */
@@ -362,7 +364,7 @@ export function traitsOf(seed: number, old = 0, full = 0): Face {
     browThick: 0.65 + 0.8 * r(27), forehead: r(28) * 0.75, ears: 0.88 + 0.26 * r(29), squint: [0.12 * r(30) ** 2, 0.12 * r(31) ** 2],
     browSlant: 0.9 * sym(34), browAsym: 0.6 * sym(35) * r(36),
     stubble: r(37) < 0.5 ? 0.35 + 0.6 * r(38) : 0, rough: 0.5 + 1.1 * r(39) ** 0.8, nick: r(40) > 0.86 ? 1 + Math.floor(2 * r(41)) : 0,
-    browArch: 0.3 + 1.4 * r(42), browLen: 0.86 + 0.22 * r(43), browTail: 0.4 + 1.8 * r(44), browHead: r(45), gaze: [0.28 * (r(46) - 0.5), -0.1 + 0.16 * r(47)] };
+    browArch: 0.3 + 1.4 * r(42), browLen: 0.86 + 0.22 * r(43), browTail: 0.4 + 1.8 * r(44), browHead: r(45), gaze: [0.5 * (r(46) - 0.5), -0.05 + 0.17 * r(47)] };
 }
 
 /** a point of the head (or `off` metres over it) at a height and a direction about it */
@@ -805,7 +807,7 @@ export function beardOf(face: Face, len: number, seed: number, o: BeardStyle = {
   return out;
 }
 /** A moustache's breadth (`k`, 1), how far its ends hang down past the mouth (`droop`), how thick it is (1). */
-export interface TashStyle { k?: number; droop?: number; thick?: number }
+export interface TashStyle { k?: number; droop?: number; thick?: number; fall?: number }
 /* (P-16: it thins out to nothing at its upper and lower edges too: three quarters thin there, it ended in a cut edge, a strip of hair) */
 /* (P-17: it grows from under the nose, and its thickness takes it down toward the mouth: a thin one is clipped short over the lip, a
    thick one hangs over it; drawn about its middle, a thin one began some millimetres under the nose and lay on the lip as a strip) */
@@ -813,7 +815,7 @@ export function moustacheOf(face: Face, k: number, seed: number, o: TashStyle = 
   const droop = o.droop ?? 0, th = o.thick ?? 1;
   return surface(20, 6, (u, v) => {
     const e = Math.abs(u * 2 - 1), x = (u * 2 - 1) * 0.034 * k, tall = 0.013 * (1 - 0.75 * (u * 2 - 1) ** 2);
-    const y = -0.0455 - 0.012 * e ** 1.6 - 0.02 * droop * e ** 2.2 + 0.5 * tall - (1 - v) * tall * th, q = x / (0.0605 * face.jaw), c = q, s = -Math.sqrt(Math.max(0.04, 1 - q * q));
+    const y = -0.0455 - (o.fall ?? 0.012) * e ** 1.6 - 0.02 * droop * e ** 2.2 + 0.5 * tall - (1 - v) * tall * th, q = x / (0.0605 * face.jaw), c = q, s = -Math.sqrt(Math.max(0.04, 1 - q * q));
     const p = headAt(y, c, s, face, 0.006 * th * Math.sin(v * Math.PI));
     return p;
   }, (u, v) => 0.9 + 0.16 * Math.sin(u * 50 + v * 3 + seed), { open: true, thin: (u, v) => Math.max(Math.abs(2 * v - 1) ** 2.5, 1 - smooth(0, 0.12, Math.min(u, 1 - u))) });

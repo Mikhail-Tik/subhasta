@@ -149,14 +149,17 @@ export const clothColor = (near: boolean, NEAR: number): string => near ? /* gls
        of one tone, that shade stood out as a strip with an edge) */
     if (brow > .5) {
       float x = abs(vRest.x);
-      st = .6 * clNoise(vec3(vRest.y * 2400. - x * 1350., (x + vRest.y) * 160., g)) + .4 * clNoise(vec3(vRest.y * 1100. - x * 620., x * 90., g + 7.));
-      diffuseColor.rgb *= .78 + .44 * clNoise(vec3(vRest.y * 2400. - x * 1350., 5., g + 3.));
-      base = .42 * (1. - smoothstep(.12, .95, thin)) * 2. * clNoise(vec3(vRest.y * 4200. - x * 2400., (x + vRest.y) * 260., g + 11.)); thin = max(thin, .42); hairA = .85;
+      /* (P-17: hairs finer, and between them a soft shade of their own colour over the skin, thickest in the brow's body: of separate dark
+         strokes on bare skin, a brow read as drawn on with a pencil; from three metres it reads now as one tone) */
+      st = .6 * clNoise(vec3(vRest.y * 3400. - x * 1900., (x + vRest.y) * 220., g)) + .4 * clNoise(vec3(vRest.y * 1500. - x * 850., x * 120., g + 7.));
+      diffuseColor.rgb *= .86 + .28 * clNoise(vec3(vRest.y * 3400. - x * 1900., 5., g + 3.));
+      base = max(.42 * (1. - smoothstep(.12, .95, thin)) * 2. * clNoise(vec3(vRest.y * 4200. - x * 2400., (x + vRest.y) * 260., g + 11.)), .4 * (1. - smoothstep(.3, .95, thin))); thin = max(thin, .42); hairA = .8;
     } else if (fh > .5) {
       vec2 q = vec2(vRest.x, 1.572 - vRest.y); float a = atan(q.x, q.y), d = length(q);
-      st = .55 * clNoise(vec3(a * 70., d * 220., g)) + .45 * clNoise(vec3(a * 150., d * 420., g + 4.));
-      diffuseColor.rgb *= .82 + .36 * clNoise(vec3(a * 70., 3., g + 9.));
-      base = .45 * (1. - smoothstep(0., .9, thin)) * 2. * clNoise(vec3(a * 260., d * 700., g + 13.)); thin = max(thin, .3); hairA = .9;
+      /* (P-17: and a moustache the same: finer hairs over a soft shade of their colour) */
+      st = .55 * clNoise(vec3(a * 100., d * 300., g)) + .45 * clNoise(vec3(a * 210., d * 560., g + 4.));
+      diffuseColor.rgb *= .88 + .24 * clNoise(vec3(a * 100., 3., g + 9.));
+      base = max(.45 * (1. - smoothstep(0., .9, thin)) * 2. * clNoise(vec3(a * 260., d * 700., g + 13.)), .42 * (1. - smoothstep(.25, .9, thin))); thin = max(thin, .3); hairA = .88;
     } else {
       float a = atan(vRest.z - .02, vRest.x) + 1.6 * smoothstep(1.655, 1.715, vRest.y) + .12 * sin(vRest.y * 42. + g); vec2 r = vec2(cos(a), sin(a));
       /* P-16: at the very line the locks give way to single hairs, short and apart, not teeth of a comb */

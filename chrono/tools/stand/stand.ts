@@ -41,15 +41,24 @@ scene.add(people.mesh);
 people.update(2.0, space, new Set());
 /* P-15: wet=1.1 — every figure wet up to 1.1 m (wet.ts) */
 if (q.get('wet')) figures.forEach((_, i) => people.wet(i, Number(q.get('wet'))));
+/* P-17: rank=1 — in the full view every tile is seen from one height at one aim, so the figures stand on one floor line as in a rank,
+   with marks beside them, at their own depth, at 1,60 … 1,85 m (the 1,70 mark brighter) and each one's height under him */
+const rank = view === 'full' && !!q.get('rank');
+if (rank) figures.forEach((f) => {
+  for (let k = 0; k <= 5; k++) {
+    const y = 1.6 + 0.05 * k, line = new THREE.Mesh(new THREE.BoxGeometry(0.1, k === 2 ? 0.006 : 0.0035, 0.003), new THREE.MeshBasicMaterial({ color: k === 2 ? 0xd9cfb8 : 0x8f8676 }));
+    line.position.set(f.at[0] + 0.31, y, 0); scene.add(line);
+  }
+});
 const cam = new THREE.PerspectiveCamera(view === 'full' ? 30 : view === 'bust' ? 26 : 19, tw / th, 0.05, 100);
 const cap = document.getElementById('cap')!;
-cap.innerHTML = tiles.map((t, k) => `<div style="position:fixed;left:${(k % cols) * tw}px;top:${(Math.floor(k / cols) + 1) * th - 20}px;width:${tw}px;text-align:center;font:13px system-ui;color:#efe9dd;text-shadow:0 1px 2px #000">${t.w.id}</div>`).join('');
+cap.innerHTML = tiles.map((t, k) => `<div style="position:fixed;left:${(k % cols) * tw}px;top:${(Math.floor(k / cols) + 1) * th - 20}px;width:${tw}px;text-align:center;font:13px system-ui;color:#efe9dd;text-shadow:0 1px 2px #000">${t.w.id}${rank ? ` · ${Math.round(100 * (likenessOf(t.w.id)?.height ?? figures[t.i]!.height ?? 1.68))} см` : ''}</div>`).join('');
 renderer.setScissorTest(true);
 /* P-16: the skin's pictures are in before the first tile is drawn */
 await skinReady();
 tiles.forEach(({ w, i, yaw }, k) => {
   const c = k % cols, r = Math.floor(k / cols), s = (likenessOf(w.id)?.height ?? figures[i]!.height ?? 1.68) / 1.7, head = 1.585 * s;
-  const aim = new THREE.Vector3(i * GAP, view === 'full' ? 0.9 * s : view === 'bust' ? head - 0.12 : head - 0.005, 0);
+  const aim = new THREE.Vector3(i * GAP, view === 'full' ? (rank ? 0.95 : 0.9 * s) : view === 'bust' ? head - 0.12 : head - 0.005, 0);
   const d = view === 'full' ? 4.6 : view === 'bust' ? 1.5 : 0.95;
   /* (up: the eye raised by so many metres, to see the crown; P-16) */
   cam.position.set(aim.x - Math.sin(yaw) * d, aim.y + (view === 'face' ? 0.02 : 0.08) + Number(q.get('up') ?? 0), aim.z - Math.cos(yaw) * d);

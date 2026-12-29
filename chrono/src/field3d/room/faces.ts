@@ -136,15 +136,17 @@ export function weightsOf(face: Face, seed: number, mood?: number): [string, num
       0: [['eyebrows/eyebrows-trans-up', 0.2], ['mouth/mouth-angles-up', 0.18]],
       1: [['mouth/mouth-angles-up', 0.5], ['cheek/l-cheek-bones-incr', 0.18], ['cheek/r-cheek-bones-incr', 0.18], ['eyes/l-eye-height2-decr', 0.16], ['eyes/r-eye-height2-decr', 0.16], ['eyebrows/eyebrows-trans-up', 0.12]],
       2: [['eyebrows/eyebrows-trans-up', 0.4], ['eyebrows/eyebrows-angle-up', 0.12], ['eyes/l-eye-height2-incr', 0.06], ['eyes/r-eye-height2-incr', 0.06]],
-      3: [['eyebrows/eyebrows-angle-up', 0.3], ['mouth/mouth-angles-down', 0.05], ['eyes/l-eye-height2-decr', 0.14], ['eyes/r-eye-height2-decr', 0.14]],
+      3: [['eyebrows/eyebrows-angle-up', 0.3], ['eyes/l-eye-height2-decr', 0.14], ['eyes/r-eye-height2-decr', 0.14]],
       /* P-17: and four more, seen at three metres: narrowed eyes against the light or the smoke (the brows drawn down, the cheeks up), a smile
          at one corner of the mouth (the corner itself: faceSource), teeth set (the lips pressed thin, the brows low, the jaw's muscle:
          faceSource), and a soldier bored with standing (the lids half down, the mouth's corners slack) */
       4: [['eyes/l-eye-height2-decr', 0.4], ['eyes/r-eye-height2-decr', 0.4], ['cheek/l-cheek-bones-incr', 0.15], ['cheek/r-cheek-bones-incr', 0.15], ['eyebrows/eyebrows-trans-down', 0.3], ['eyebrows/eyebrows-angle-down', 0.2]],
       5: [['mouth/mouth-angles-up', 0.1], ['eyes/l-eye-height2-decr', 0.08], ['eyes/r-eye-height2-decr', 0.08]],
-      6: [['mouth/mouth-upperlip-volume-decr', 0.45], ['mouth/mouth-lowerlip-volume-decr', 0.4], ['mouth/mouth-angles-down', 0.12], ['eyebrows/eyebrows-trans-down', 0.12], ['eyebrows/eyebrows-angle-down', 0.15], ['chin/chin-bones-incr', 0.3]],
-      7: [['eyes/l-eye-height2-decr', 0.32], ['eyes/r-eye-height2-decr', 0.32], ['eyes/l-eye-eyefold-down', 0.4], ['eyes/r-eye-eyefold-down', 0.4], ['mouth/mouth-angles-down', 0.2], ['eyebrows/eyebrows-trans-up', 0.08]],
+      6: [['mouth/mouth-upperlip-volume-decr', 0.45], ['mouth/mouth-lowerlip-volume-decr', 0.4], ['eyebrows/eyebrows-trans-down', 0.12], ['eyebrows/eyebrows-angle-down', 0.15], ['chin/chin-bones-incr', 0.3]],
+      7: [['eyes/l-eye-height2-decr', 0.2], ['eyes/r-eye-height2-decr', 0.2], ['eyes/l-eye-eyefold-down', 0.25], ['eyes/r-eye-eyefold-down', 0.25], ['eyebrows/eyebrows-trans-up', 0.08]],
     };
+    /* (P-17: no mood at rest turns the mouth's corners down: six men each a little sad at the mouth read as one family, and as dolls; the
+       corners go down only with a feeling, FEELINGS) */
     w.push(...(M[mood] ?? []));
   }
   /* P-17: the feeling of the minute, over one's own look: each face its own way (a fifth stronger or weaker, by the seed) and never the same
@@ -175,7 +177,7 @@ export function weightsOf(face: Face, seed: number, mood?: number): [string, num
     w.push([`eyes/${side}-eye-height2-${lidDown >= 0 ? 'decr' : 'incr'}`, clamp(Math.abs(lidDown))], [`eyes/${side}-eye-eyefold-down`, clamp((mood !== undefined ? 0.15 : 0.25) * own(64))]);
     if (gap > 0) w.push([`eyes/${side}-eye-trans-out`, clamp(gap)]); else w.push([`eyes/${side}-eye-trans-in`, clamp(-gap)]);
   }
-  return net(w).filter(([n, x]) => x > 0.01 && n.length > 0);
+  return net(w, mood !== undefined ? NAMELESS_CAP : undefined).filter(([n, x]) => x > 0.01 && n.length > 0);
 }
 /** P-17: a trait asked for by several of the parts above (one's own numbers, the build, the mood, the feeling) is taken once, at their
  *  sum, and two opposite ones (incr and decr, up and down, in and out) at their difference; each at most 1, the chin's height at most
@@ -185,7 +187,11 @@ const CAP: Record<string, number> = { 'chin/chin-height': 0.6, 'chin/chin-promin
   /* (the brows and the forehead most of all: drawn down at 1, the brow sank onto the nose's root as a crater; drawn up, it stood surprised) */
   'eyebrows/eyebrows-trans': 0.5, 'eyebrows/eyebrows-angle': 0.55, 'forehead/forehead-scale-vert': 0.6, 'forehead/forehead-trans': 0.5,
   'eyes/r-eye-trans': 0.5, 'eyes/l-eye-trans': 0.5, 'eyes/r-eye-scale': 0.5, 'eyes/l-eye-scale': 0.5, 'nose/nose-volume': 0.7, 'nose/nose-point-width': 0.6 };
-function net(w: [string, number][]): [string, number][] {
+/** P-17: and for a face without a portrait, the nose, the fat of the head and of the cheeks held nearer to the middle still: summed from
+ *  the build, the clerk's word for the nose and the seed, a long hooked nose read as a caricature and a full face as swollen */
+const NAMELESS_CAP: Record<string, number> = { 'nose/nose-hump': 0.6, 'nose/nose-scale-vert': 0.45, 'nose/nose-scale-depth': 0.5, 'nose/nose-point': 0.4,
+  'head/head-fat': 0.55, 'cheek/r-cheek-volume': 0.45, 'cheek/l-cheek-volume': 0.45, 'nose/nose-volume': 0.5 };
+function net(w: [string, number][], more?: Record<string, number>): [string, number][] {
   const sum = new Map<string, number>(), order: string[] = [];
   for (const [n, x] of w) {
     let key = n, sign = 1;
@@ -194,7 +200,7 @@ function net(w: [string, number][]): [string, number][] {
     sum.set(key, (sum.get(key) ?? 0) + sign * x);
   }
   return order.map((key): [string, number] => {
-    const [base, a, b] = key.split('|') as [string, string | undefined, string | undefined], x = sum.get(key)!, cap = CAP[base] ?? 1;
+    const [base, a, b] = key.split('|') as [string, string | undefined, string | undefined], x = sum.get(key)!, cap = Math.min(CAP[base] ?? 1, more?.[base] ?? 1);
     return a === undefined ? [base, Math.min(cap, x)] : [base + (x >= 0 ? a : b), Math.min(cap, Math.abs(x))];
   });
 }
@@ -234,7 +240,7 @@ export function faceSource(face: Face, seed: number, old: number, heavy: number,
     q.set(tmp);
   }
   const mouth = mouthOf(q);
-  return { q, tint: tintOf(q, T.tris, T.nb, mouth, old, mood !== undefined ? 0.85 + 0.5 * ownOf(seed, 141) : 0.8), eyes, eyeR: data.eyeR, mouth, ...(face.nick ? { cut: cutOf(face.nick, cutSide(seed)) } : {}) };
+  return { q, tint: tintOf(q, T.tris, T.nb, mouth, old, mood !== undefined ? 0.85 + 0.5 * ownOf(seed, 141) : 0.8, mood !== undefined ? 0.5 + 0.5 * ownOf(seed, 145) : 0), eyes, eyeR: data.eyeR, mouth, ...(face.nick ? { cut: cutOf(face.nick, cutSide(seed)) } : {}) };
 }
 
 /** P-17: the feelings as MakeHuman's targets ({s}: each side, a little unlike): waiting (the brows a little up, the eyes open, the lips
@@ -310,6 +316,9 @@ function nudge(q: Float32Array, eyes: number[][], face: Face, seed: number, mood
   if (nameless) {
     const flat = 0.002 + 0.0025 * own(142); push(0, m0 - 0.0055, 0.0115, 0.02, 0, 0.0005, flat);
     for (const s of [-1, 1]) push(s * 0.023, m0 - 0.001, 0.0085, 0.02, 0, 0.0026 + 0.0012 * own(143), 0, s);
+    /* (and the lips closed at rest: the lower one's top up to the upper's, the middle most; drawn back and its corners lifted, it hung a
+       little open, a slack mouth, on many) */
+    push(0, m0 - 0.002, 0.012, 0.02, 0, 0.0008, 0);
     /* (and the fold under the lip, which the cage cuts deep, half filled: its shadow under a lit lip read as a pout too) */
     push(0, m0 - 0.0165, 0.0085, 0.02, 0, 0.0004, -(0.0012 + 0.001 * own(144)));
   }
@@ -320,13 +329,16 @@ function nudge(q: Float32Array, eyes: number[][], face: Face, seed: number, mood
   if (nameless) {
     /* (no larger than the cage's: grown, the lobe came down out of what heads.ts takes for the ear, went in under the hair, and was cut off
        straight with a dark notch) */
+    /* (P-17: and of three forms: as the cage's; long and narrow, its lobe hanging free; short and round, the lobe grown to the cheek. With
+       one form for all, the same ear stood in the same place on six heads) */
+    const form = Math.floor(own(172) * 3), tall = form === 1 ? 1.1 : form === 2 ? 0.88 : 1, broad = form === 1 ? 0.9 : form === 2 ? 1.06 : 1;
     const size = 0.88 + 0.13 * own(170), stick = 0.26 * own(171), ca = Math.cos(stick), sa = Math.sin(stick);
     const sm = (x: number, a: number, b: number): number => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
     for (let i = 0; i < n; i++) {
       const x = q[3 * i]!, y = q[3 * i + 1]!, z = q[3 * i + 2]!, ax = Math.abs(x), sd = x < 0 ? -1 : 1;
       const m = sm(ax, 0.068, 0.076) * (1 - sm(Math.abs(y - 0.002), 0.036, 0.05)) * sm(z, 0.06, 0.07) * (1 - sm(z, 0.118, 0.128));
       if (m <= 0) continue;
-      const dx = (ax - 0.068) * size, dy = (y - 0.002) * size, dz = (z - 0.09) * size;
+      const dx = (ax - 0.068) * size, dy = (y - 0.002) * size * (y < 0.002 ? tall * (form === 2 ? 0.9 : 1) : tall), dz = (z - 0.09) * size * broad;
       const nx = 0.068 + dx * ca + dz * sa, nz = 0.09 - dx * sa + dz * ca;
       q[3 * i] = x + m * (sd * nx - x); q[3 * i + 1] = y + m * (0.002 + dy - y); q[3 * i + 2] = z + m * (nz - z);
     }
@@ -382,7 +394,7 @@ function mouthOf(q: Float32Array): number {
 /** the skin's colour at each point (as tools/gen_heads.py bakes it for the key people): folds darker, the lips, cheeks and nose warmer,
  *  the bags under the eyes, the inside of the mouth dark, a faint mottle, and with years brown spots */
 /* (P-17: `red`, how red the lips are, 1 as they were: all as red, they read as painted; an older or weathered man's paler) */
-function tintOf(q: Float32Array, tris: Uint16Array, nb: Int32Array[], mouthY: number, old: number, red = 1): Float32Array {
+function tintOf(q: Float32Array, tris: Uint16Array, nb: Int32Array[], mouthY: number, old: number, red = 1, sun = 0): Float32Array {
   const n = q.length / 3, N = new Float32Array(q.length), out = new Float32Array(q.length);
   for (let t = 0; t < tris.length; t += 3) {
     const a = 3 * tris[t]!, b = 3 * tris[t + 1]!, c = 3 * tris[t + 2]!;
@@ -417,6 +429,13 @@ function tintOf(q: Float32Array, tris: Uint16Array, nb: Int32Array[], mouthY: nu
       const nose = Math.exp(-((x / 0.012) ** 2 + ((y - noseY) / 0.012) ** 2)), bags = Math.exp(-(((ax - 0.032) / 0.014) ** 2 + ((y + 0.016) / 0.006) ** 2));
       /* (P-17: the lips a little darker than the skin round them as well as redder: in the skin's own colour a lit lower lip read as a
          swollen roll, a pout) */
+      /* (P-17: a march's sun on those who stand under it, browner where it falls, on the nose, the cheekbones and the forehead under the
+         hat's foot, and the lids and the throat paler: the same flush all over, a weathered face read as red plastic) */
+      if (sun > 0) {
+        const tan = sun * Math.min(1, 0.9 * nose + 0.8 * cheek + 0.55 * Math.exp(-((x / 0.05) ** 2 + ((y - 0.03) / 0.012) ** 2)) + 0.3 * Math.exp(-((x / 0.02) ** 2 + ((y - mouthY + 0.03) / 0.01) ** 2)));
+        const pale = sun * Math.min(1, Math.exp(-(((ax - 0.034) / 0.012) ** 2 + ((y - 0.004) / 0.005) ** 2)));
+        r *= 1 - 0.03 * tan + 0.04 * pale; g *= 1 - 0.07 * tan + 0.05 * pale; b *= 1 - 0.12 * tan + 0.06 * pale;
+      }
       r *= 1 + 0.08 * cheek + 0.09 * nose - 0.05 * bags - 0.05 * red * lip; g *= 1 - 0.2 * red * (1 - 0.4 * old) * lip - 0.1 * cheek - 0.08 * nose - 0.12 * bags; b *= 1 - 0.14 * red * (1 - 0.4 * old) * lip - 0.08 * cheek - 0.06 * nose - 0.02 * bags;
     }
     const deep = z - frontAt(x, y);

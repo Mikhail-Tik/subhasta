@@ -25,6 +25,9 @@ export interface Soldier {
   complexion: string; eyes: string; hair: string; nose: string;
   /** a moustache; lean from the campaign; a day's to three days' stubble (0: shaven) */
   moustache: boolean; lean: boolean; stubble: number;
+  /** [Р] the body: the chest broader (+) or narrower (−), −0.6 … 0.8; a belly, 0 … 0.5, on the older only; the shoulders let down
+   *  (metres, negative: lower); a stoop of the back, 0 … 0.07; how the hat sits, tipped to a side and forward (radians) */
+  chest: number; belly: number; shoulders: number; stoop: number; tilt: [number, number];
 }
 
 type Shares = Record<string, number>;
@@ -67,7 +70,11 @@ export function soldierOf(fig: { id: string; dress: Dress }): Soldier | null {
   /* [Р] by 7 September: lean from hunger and the march, three in ten Russians and five in ten French; a day's to three days' stubble on
      half, the Guards shaven */
   const lean = u(10) < (ru ? 0.3 : 0.5), stubble = army.arm === 'guard-grenadier' ? 0 : u(11) < 0.5 ? 0.35 + 0.6 * u(12) : 0;
-  return { years, height, complexion, eyes, hair, nose, moustache: u(9) < share, lean, stubble };
+  /* [Р] the body by the years and the lean, each its own: men of one height stand in a rank as men of one build only on a print */
+  const chest = (lean ? -0.6 : -0.2) + (lean ? 0.6 : 1) * u(13), belly = lean || years < 34 ? 0 : 0.5 * u(14) * Math.min(1, (years - 34) / 12);
+  const shoulders = -0.012 * u(15) + 0.004 * u(16), stoop = years > 38 ? 0.07 * u(17) * Math.min(1, (years - 38) / 10) : 0.015 * u(17);
+  const tilt: [number, number] = [0.07 * (u(18) - 0.5), 0.05 * (u(19) - 0.4)];
+  return { years, height, complexion, eyes, hair, nose, moustache: u(9) < share, lean, stubble, chest, belly, shoulders, stoop, tilt };
 }
 
 /** the colours of the clerks' words: the hair (русые, тёмно-русые, светло-русые, чёрные, рыжие, седые; the French chestnut, dark, fair, red) */
@@ -83,7 +90,7 @@ export function eyeOf(key: string, u: number): number {
     const t = u, ch = (s: number): number => Math.round(((a >> s) & 255) * (1 - t) + ((b >> s) & 255) * t);
     return (ch(16) << 16) | (ch(8) << 8) | ch(0);
   };
-  return key === 'grey' ? lerp(0x646e72, 0x5a6e82) : key === 'blue' ? lerp(0x52687c, 0x627c92) : key === 'brown' ? lerp(0x3a2818, 0x4a3420)
+  return key === 'grey' ? lerp(0x6a6c68, 0x5c6670) : key === 'blue' ? lerp(0x52687c, 0x627c92) : key === 'brown' ? lerp(0x3a2818, 0x4a3420)
     : key === 'yellowish' ? 0x6a5a30 : key === 'black' ? 0x231a12 : 0x58523e;
 }
 /** where each share comes from, for the card of a man near by: the clerks' counts are read on the pages, the rest is ours */

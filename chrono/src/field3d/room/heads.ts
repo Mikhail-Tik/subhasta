@@ -199,12 +199,15 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     /* P-17: just under a hat's foot the brow and the forehead never stand before our skull, on which the hat is made, by more than a
        millimetre and a half: laid back only by halves there, the forehead's bosses stood out before the kiver's foot as two pale lumps
        over the brows; never about the eyes, whose balls stand where this head has them */
-    const band = hatAt === undefined || mz > 0.04 || cover > 0.98 || nearEye(x, y, z) ? 0 : S(y, hatAt - 0.007, hatAt - 0.002);
+    const band = hatAt === undefined || mz > 0.04 || cover > 0.98 || nearEye(x, y, z) ? 0 : S(y, hatAt - 0.01, hatAt - 0.004);
     if (band > 0) {
       const dx = x - cx, dy = y - cy, dz = z - cz, len = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6, ux = dx / len, uy = dy / len, uz = dz / len;
       let lo = 0, hi = 0.2;
       for (let it = 0; it < 15; it++) { const t = (lo + hi) / 2, px = cx + ux * t, py = cy + uy * t, pz = cz + uz * t; if (Math.sqrt(px * px + pz * pz) < reach(sk, py / long, Math.atan2(pz, px))) lo = t; else hi = t; }
-      if (len > lo + 0.0015) { const t = len - (len - lo - 0.0015) * band; x = cx + ux * t; y = cy + uy * t; z = cz + uz * t; }
+      /* (P-17: and not more than half a millimetre at the foot itself, the band begun lower: a high forehead stood out before the kiver's
+         foot as a pale strip with a ragged edge) */
+      const keep = 0.0015 - 0.001 * S(y, hatAt! - 0.006, hatAt! - 0.002);
+      if (len > lo + keep) { const t = len - (len - lo - keep) * band; x = cx + ux * t; y = cy + uy * t; z = cz + uz * t; }
     }
     if (cover > 0) {
       /* where the ray from the head's middle through the point leaves our skull */
@@ -416,7 +419,8 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
       const q = where[j]!, u = Math.floor(q / 65536), vv = q % 65536;
       /* (the skirt's points lie on the sheet as the cut point above them does, and take none of the painting) */
       if (u !== 65535) { uv[2 * j] = u / 65534; uv[2 * j + 1] = vv / 65534; w[2 * j] = at[j]! < n ? skinW[at[j]!]! : 0; } else { uv[2 * j] = uv[2 * j + 1] = 0.5; }
-      w[2 * j + 1] = age;
+      /* (P-17: and 2 more on a pockmarked face, whose pits the shader draws: skin.ts) */
+      w[2 * j + 1] = age + (face.pocks ? 2 : 0);
     }
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('tint', new THREE.BufferAttribute(ti, 3));
     g.setAttribute('skinUv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('skinW', new THREE.BufferAttribute(w, 2)); g.userData.skinUv = true;
@@ -430,11 +434,15 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
   const white: THREE.BufferGeometry[] = [], iris: THREE.BufferGeometry[] = [], glint: THREE.BufferGeometry[] = [], shut: THREE.BufferGeometry[] = [], er = b.eyeR * k * 0.74;
   for (const e of b.eyes) {
     const c = new THREE.Vector3(mid.x + e[0]! * k * kx, mid.y + e[1]! * k, mid.z + e[2]! * k);
-    white.push(new THREE.SphereGeometry(er, 18, 12).translate(c.x, c.y, c.z));
+    /* (P-17: the white in the upper lid's shadow at its top, and darker toward its corners: lit evenly, the whites shone like a doll's) */
+    const wg = new THREE.SphereGeometry(er, 18, 12), wa = wg.getAttribute('position'), wt = new Float32Array(3 * wa.count);
+    for (let j = 0; j < wa.count; j++) { const yy = wa.getY(j) / er, xx = Math.abs(wa.getX(j)) / er, m = (1 - 0.32 * Math.max(0, Math.min(1, (yy - 0.05) / 0.45))) * (1 - 0.22 * Math.max(0, xx - 0.45)); wt[3 * j] = m; wt[3 * j + 1] = m * 0.98; wt[3 * j + 2] = m * 0.96; }
+    wg.setAttribute('tint', new THREE.BufferAttribute(wt, 3));
+    white.push(wg.translate(c.x, c.y, c.z));
     const ri = 0.0059, cap = Math.asin(Math.min(0.95, ri / er)), g = new THREE.SphereGeometry(er * 1.004, 18, 4, 0, Math.PI * 2, 0, cap).rotateX(-Math.PI / 2);
     const at = g.getAttribute('position'), t = new Float32Array(3 * at.count);
     for (let j = 0; j < at.count; j++) {
-      const d = Math.hypot(at.getX(j), at.getY(j)) / ri, f = d < 0.42 ? 0.12 : d > 0.86 ? 0.62 : 1;
+      const d = Math.hypot(at.getX(j), at.getY(j)) / ri, f = d < 0.42 ? 0.12 : d > 0.86 ? 0.5 : 0.86 - 0.1 * Math.max(0, at.getY(j) / ri);
       t[3 * j] = t[3 * j + 1] = t[3 * j + 2] = f;
     }
     g.setAttribute('tint', new THREE.BufferAttribute(t, 3));
@@ -443,7 +451,7 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     /* (P-17: and the window's gleam on the eye's wet front, up and to one side of the pupil: without it, under a soft light, a crowd's
        eyes read as glass beads, dull and lifeless) */
     const gx = -0.3 * ri, gy = 0.32 * ri, gz = -Math.sqrt(Math.max(0, (er * 1.012) ** 2 - gx * gx - gy * gy));
-    glint.push(new THREE.CircleGeometry(0.0017, 6).rotateY(Math.PI).translate(gx, gy, gz).rotateX(face.gaze?.[1] ?? 0).rotateY(-(face.gaze?.[0] ?? 0)).translate(c.x, c.y, c.z));
+    glint.push(new THREE.CircleGeometry(0.0011, 6).rotateY(Math.PI).translate(gx, gy, gz).rotateX(face.gaze?.[1] ?? 0).rotateY(-(face.gaze?.[0] ?? 0)).translate(c.x, c.y, c.z));
     /* the shut lid: the skin of the upper lid down to the lashes, a little darker, the lashes a dark line low on it */
     const lid = new THREE.SphereGeometry(er * 0.955, 16, 10, 0, Math.PI * 2, 0, 1.05).rotateX(-Math.PI / 2), la = lid.getAttribute('position'), lt = new Float32Array(3 * la.count);
     for (let j = 0; j < la.count; j++) { const yy = la.getY(j), lash = Math.exp(-(((yy + 0.0034) / 0.0008) ** 2)), m = 0.9 - 0.55 * lash; lt[3 * j] = m; lt[3 * j + 1] = m * 0.96; lt[3 * j + 2] = m * 0.95; }

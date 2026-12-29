@@ -59,12 +59,26 @@ export const SKIN_FRAGMENT = {
   /* P-16: the years (tools/gen_skin.py, `years`): the lines and folds are a relief in the tone's alpha, a little darker in their furrows;
      the brown spots and the temple's vein are in the relief's alpha (below a half a spot, above it a vein); none on a young face, and
      only the faint first lines at forty */
-  color: `float skW = vSkinW.x * uSkinK.w, skAge = smoothstep(.3, .95, vSkinW.y); vec2 skDx = dFdx(vSkinUv), skDy = dFdy(vSkinUv); vec3 skQ0 = dFdx(-vViewPosition), skQ1 = dFdy(-vViewPosition);
+  color: `float skW = vSkinW.x * uSkinK.w, skPox = step(1.5, vSkinW.y), skAge = smoothstep(.3, .95, vSkinW.y - 2. * skPox); vec2 skDx = dFdx(vSkinUv), skDy = dFdy(vSkinUv); vec3 skQ0 = dFdx(-vViewPosition), skQ1 = dFdy(-vViewPosition);
   if (skW > .001) {
     vec4 skT4 = textureGrad(uSkinTone, vSkinUv, skDx, skDy); float skA = textureGrad(uSkinBump, vSkinUv, skDx, skDy).a;
     diffuseColor.rgb *= mix(vec3(1.), skT4.rgb * 2., skW * uSkinK.x);
     float skE = skW * skAge, skSpot = clamp(1. - 2. * skA, 0., 1.), skVein = clamp(2. * skA - 1., 0., 1.);
     diffuseColor.rgb *= mix(vec3(1.), vec3(.8, .68, .58), skSpot * skE) * mix(vec3(1.), vec3(.84, .87, .98), .8 * skVein * skE) * (1. + .3 * min(0., skT4.a * 2. - 1.) * skE);
+    /* P-17: the pocks of the smallpox on a pockmarked face (skinW.y over 2, heads.ts): shallow pits of 1.5 to 3 mm, scattered over a grid of
+       4 mm, darker in their hollow and with a paler rim, thickest on the cheeks and the nose; the painting's freckles alone, made stronger,
+       read as a rash or as dirt, not as scars */
+    if (skPox > .5 && vRest.z < -.04) {
+      float skPk = min(1., skW) * (.55 + .45 * exp(-pow((abs(vRest.x) - .03) / .03, 2.))), skBest = 9.;
+      vec2 skP = vRest.xy / .0042, skC = floor(skP), skF = fract(skP);
+      for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) {
+        vec2 d = vec2(float(i), float(j)), h = fract(sin(vec2(dot(skC + d, vec2(127.1, 311.7)), dot(skC + d, vec2(269.5, 183.3)))) * 43758.5453);
+        if (h.x < .35) continue;
+        skBest = min(skBest, length(d + h - skF) / (.55 + .5 * h.y));
+      }
+      float skPit = 1. - smoothstep(.2, .34, skBest), skRim = smoothstep(.24, .34, skBest) - smoothstep(.34, .48, skBest);
+      diffuseColor.rgb *= 1. - skPk * (.16 * skPit - .05 * skRim);
+    }
   }`,
   /* skin has a soft sheen where it is drawn tight (the brow, the nose, the cheekbones): a little less rough than the matt cloth (P-17: skW
      goes over 1 on a rough skin, whose freckles and pocks are drawn the stronger: heads.ts) */

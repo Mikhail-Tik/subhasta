@@ -147,10 +147,10 @@ export function faceFor(fig: Pick<Figure, 'id' | 'dress' | 'height' | 'years'> &
   /* (P-17, Z-8: a man of the shares: his stubble, his pocks (the clerks' «рябое», 12.6 % of the Russian privates: the skin's pits drawn
      deep), his face round or long where the clerk wrote so, lean from the campaign, and his nose) */
   const man = like ? null : soldierOf(fig as { id: string; dress: Dress });
-  const drawn: Partial<Face> = man ? { stubble: man.stubble, ...(man.complexion === 'pockmarked' ? { rough: 1.95 } : {}), ...(man.complexion === 'round_face' ? { build: 2 } : man.complexion === 'long_face' ? { build: 0 } : {}),
+  const drawn: Partial<Face> = man ? { stubble: man.stubble, ...(man.complexion === 'pockmarked' ? { rough: 1.6, pocks: true } : {}), ...(man.complexion === 'round_face' ? { build: 2 } : man.complexion === 'long_face' ? { build: 0 } : {}),
     lean: man.lean ? 0.55 + 0.45 * habit(fig.id, 58) : 0, noseKind: man.nose } : {};
   const g0 = { ...f, ...drawn };
-  const own = like || !looks ? { ...g0, ...(feel ? { feel } : {}) } : { ...g0, stubble: (g0.stubble ?? 0) * (1 - 0.7 * pale), rough: Math.min(1.95, (g0.rough ?? 1) * (g0.rough === 1.95 ? 1 : 1 + 0.45 * (looks.fair ?? 0))), ...(feel ? { feel } : {}) };
+  const own = like || !looks ? { ...g0, ...(feel ? { feel } : {}) } : { ...g0, stubble: (g0.stubble ?? 0) * (1 - 0.7 * pale), rough: Math.min(1.95, (g0.rough ?? 1) * (g0.pocks ? 1 : 1 + 0.45 * (looks.fair ?? 0))), ...(feel ? { feel } : {}) };
   return childish(WOMEN.has(fig.dress) ? feminine(own) : own, kid);
 }
 /** H-15: how much of a child a figure is, by its height: 0 from 1.58 m up, 1 at 1.1 m (about seven years). A child is no small grown-up: the head is
@@ -196,7 +196,9 @@ const oneOfMany = (fig: Pick<Figure, 'id' | 'dress'>, looks: Looks | null): Hair
 };
 const beardStyleOf = (fig: Pick<Figure, 'id'>): BeardStyle => ({ span: 0.82 + 0.18 * h(fig, 11), thick: 0.65 + 0.8 * h(fig, 12), point: h(fig, 13) < 0.25 ? 0.6 : 0, spread: 0.5 * h(fig, 14) });
 /* (P-17: sparse or bushy, clipped or hanging over the corners, each man's own) */
-const tashOf = (fig: Pick<Figure, 'id'>): TashStyle => ({ droop: h(fig, 15) < 0.35 ? 0.3 + 0.6 * h(fig, 16) : 0, thick: 0.55 + 1.05 * h(fig, 17) ** 0.9 });
+/* (P-17: and how far its ends fall at the sides, each man's own, from nearly level to the old fall of 12 mm: all of them falling so far,
+   six moustaches made six sad mouths) */
+const tashOf = (fig: Pick<Figure, 'id'>): TashStyle => ({ droop: h(fig, 15) < 0.2 ? 0.3 + 0.6 * h(fig, 16) : 0, thick: 0.55 + 1.05 * h(fig, 17) ** 0.9, fall: 0.002 + 0.01 * h(fig, 19) ** 1.3 });
 /** hair of someone whose dress gives one colour to all: black, dark and light brown, chestnut, fair, now and then red, about the dress's */
 function hairTone(fig: Pick<Figure, 'id'>, base: number): number {
   const tones = [0x1c1612, 0x2e221a, 0x4a3626, 0x5e4430, 0x7a5a3a, 0x9a7a52, 0x6e3a22], k = h(fig, 21);
@@ -711,7 +713,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   const campaign = fig.dress.endsWith('1812') || fig.dress.startsWith('fr-'), toneK = habit(fig.id, 25), soldier = like ? null : soldierOf(fig);
   /* (P-17, Z-8: a man of the shares swarthy as the clerk wrote him, or of the fair tones; all of them weathered by the march, «лица и руки
      наши были черны от пыли и пота», Radozhitsky, p. 125) */
-  const skin = like?.skin ?? vary(soldier ? (soldier.complexion === 'swarthy' ? [0xb5835f, 0xad7c5a][Math.floor(toneK * 2)]! : [SKINS[0], SKINS[2], SKINS[3], SKINS[4], SKINS[5]][Math.floor(toneK * 5)]!)
+  const skin = like?.skin ?? vary(soldier ? (soldier.complexion === 'swarthy' ? [0xc39572, 0xbd9070][Math.floor(toneK * 2)]! : [SKINS[0], 0xc89a7c, SKINS[3], SKINS[4], SKINS[5]][Math.floor(toneK * 5)]!)
     : SKINS[campaign && toneK > 0.55 && toneK < 0.8 ? 3 : Math.floor(toneK * SKINS.length)]!, 3);
   const pieces: Piece[] = [];
   const V = (x: number, y: number, z: number) => new THREE.Vector3(x * s, y * s, z * s);
@@ -969,7 +971,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
   /* (where a hat's foot lies on the head, over its middle: the hats drawn below are made on our skull from about 2.5 cm over it) */
   const hatFoot = (): number | undefined => { const k = like?.wear?.cap && !(like.wear.cap.except ?? []).includes(fig.space) ? 'forage' : d.hat; return k && k !== 'wig' && k !== 'band' && !HOODS.has(k) ? (k === 'kiver' ? 0.027 : 0.022) : undefined; };
   const irisOf = like?.eyes ?? (soldier ? eyeOf(soldier.eyes, habit(fig.id, 22)) : [0x2e2018, 0x33404a, 0x2a2a22, 0x3a2a1c, 0x4a5a3a, 0x50606e][Math.floor(habit(fig.id, 22) * 6)]!);
-  const browTone = like?.browColour ?? new THREE.Color(hair).multiplyScalar(looks && looks.grey > 0.5 ? 0.7 : 0.85).getHex();
+  const browTone = like?.browColour ?? new THREE.Color(hair).multiplyScalar(looks && looks.grey > 0.5 ? 0.78 : 0.95).getHex();
   faceMark = canFine ? 1 : 0;
   made(STUFF.skin, () => on(top(head(face, new THREE.Color(skin), new THREE.Color(hair).multiplyScalar(0.8), !!like)), white));
   const look = eyes(face);
@@ -1004,7 +1006,7 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
     made(STUFF.skin, () => { on(top(fine.skin), skin); on(top(fine.jaw), skin); });
     now = STUFF.eye;
     const lid2 = (headY + fine.lidY * small) * s;
-    fine.white.forEach((g) => on(top(g), 0xc4b8aa, lid2));
+    fine.white.forEach((g) => on(top(g), 0xb5a897, lid2));
     fine.iris.forEach((g) => on(top(g), irisOf, lid2));
     fine.glint.forEach((g) => on(top(g), 0xf4f2ec, lid2));
     now = STUFF.skin;
@@ -1102,14 +1104,17 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
          grenade «о трёх огнях» in front (1808, p. 211) and the black hair plume of a grenadier company; P-17: its foot over the brows,
          not on them (the plates show the brows whole under the peak): 5 mm lower, it cut the brows' outer ends off and left two pale
          tabs of forehead over their inner ends */
+      /* (and 3 mm wider at its foot: the drum's flat faces cut into a high forehead, which stood out before them as a pale strip) */
       const y0 = headY + 0.03;
-      hat(new THREE.CylinderGeometry(0.112 * s, 0.103 * s, 0.205 * s, 18).scale(1, 1, 1.06).translate(0, (y0 + 0.1025) * s, 0.008 * s), BLACK);
-      hat(new THREE.CylinderGeometry(0.113 * s, 0.113 * s, 0.012 * s, 18).scale(1, 1, 1.06).translate(0, (y0 + 0.2) * s, 0.008 * s), 0x2a2622);
-      hat(new THREE.CylinderGeometry(0.105 * s, 0.105 * s, 0.01 * s, 14, 1, false, Math.PI * 0.62, Math.PI * 0.76).scale(1, 1, 1.2).rotateX(0.32).translate(0, (y0 + 0.012) * s, -0.02 * s), BLACK);
-      hat(ball(0.022, V(0, y0 + 0.085, -0.118), 1, 1, 0.5, 10), BRASS);
-      for (const k of [-1, 0, 1]) hat(new THREE.ConeGeometry(0.009 * s, 0.05 * s, 6).rotateZ(-k * 0.45).translate(k * 0.016 * s, (y0 + 0.125) * s, -0.117 * s), BRASS);
-      made(STUFF.fur, () => hat(ball(0.042, V(0, y0 + 0.37, -0.03), 0.75, 4.2, 0.75, 10), 0x141210));
-      hat(limb(0.012, 0.01, V(0, y0 + 0.19, -0.04), V(0, y0 + 0.24, -0.035), 6), 0x141210);
+      /* (P-17: each man's a little tipped, to a side and forward, about its foot: all upright, a rank of them read as one mould) */
+      const [tz, tx] = soldier?.tilt ?? [0, 0], tip = (g: THREE.BufferGeometry): THREE.BufferGeometry => (tz || tx ? g.translate(0, -y0 * s, 0).rotateX(-tx).rotateZ(tz).translate(0, y0 * s, 0) : g);
+      hat(tip(new THREE.CylinderGeometry(0.112 * s, 0.106 * s, 0.205 * s, 18).scale(1, 1, 1.06).translate(0, (y0 + 0.1025) * s, 0.008 * s)), BLACK);
+      hat(tip(new THREE.CylinderGeometry(0.113 * s, 0.113 * s, 0.012 * s, 18).scale(1, 1, 1.06).translate(0, (y0 + 0.2) * s, 0.008 * s)), 0x2a2622);
+      hat(tip(new THREE.CylinderGeometry(0.105 * s, 0.105 * s, 0.01 * s, 14, 1, false, Math.PI * 0.62, Math.PI * 0.76).scale(1, 1, 1.2).rotateX(0.32).translate(0, (y0 + 0.012) * s, -0.02 * s)), BLACK);
+      hat(tip(ball(0.022, V(0, y0 + 0.085, -0.118), 1, 1, 0.5, 10)), BRASS);
+      for (const k of [-1, 0, 1]) hat(tip(new THREE.ConeGeometry(0.009 * s, 0.05 * s, 6).rotateZ(-k * 0.45).translate(k * 0.016 * s, (y0 + 0.125) * s, -0.117 * s)), BRASS);
+      made(STUFF.fur, () => hat(tip(ball(0.042, V(0, y0 + 0.37, -0.03), 0.75, 4.2, 0.75, 10)), 0x141210));
+      hat(tip(limb(0.012, 0.01, V(0, y0 + 0.19, -0.04), V(0, y0 + 0.24, -0.035), 6)), 0x141210);
       break;
     }
     case 'kiver1812': {
@@ -1187,7 +1192,9 @@ function figureIn(fig: Figure, index: number, twin: number, sits: Sit | null, ye
       into.aStuff[k] = p.stuff; into.aStuff[k + 1] = p.stuff === STUFF.hair ? thin?.getX(i) ?? 0 : p.stuff === STUFF.skin && p.bone === HEAD && !p.on ? ofFace : p.fold; into.aStuff[k + 2] = s;
     }
     if (p.face) into.aFace.fill(p.face, o, o + n);
-    if ((looks?.stout || like?.build?.chest || like?.build?.belly) && (p.bone === ROOT || p.bone === SKIRT)) stouten(g, looks?.stout ?? 0, s, like?.build?.chest ?? 0, like?.build?.belly ?? 0);
+    /* (P-17: a soldier of the shares by his own chest and belly, peoples.ts) */
+    const chest = like?.build?.chest ?? soldier?.chest ?? 0, belly = like?.build?.belly ?? soldier?.belly ?? 0;
+    if ((looks?.stout || chest || belly) && (p.bone === ROOT || p.bone === SKIRT)) stouten(g, looks?.stout ?? 0, s, chest, belly);
     else if ((looks?.stout ?? 0) > 0.3 && (p.bone === THIGH_L || p.bone === THIGH_R) && !p.on) fuller(g, 0.13 * ((looks?.stout ?? 0) - 0.3) + 0.04 * (like?.build?.belly ?? 0), s);
     into.position.set(at.array as Float32Array, 3 * o); into.normal.set((g.getAttribute('normal') as THREE.BufferAttribute).array as Float32Array, 3 * o);
     if (g.index) { const from = g.index.array; for (let i = 0; i < from.length; i++) idx[e + i] = from[i]! + o; e += from.length; } else { for (let i = 0; i < n; i++) idx[e + i] = o + i; e += n; }
@@ -1357,7 +1364,8 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
   bones.minFilter = bones.magFilter = THREE.NearestFilter; bones.generateMipmaps = false; bones.needsUpdate = true;
   const tall = list.map((f) => THREE.MathUtils.clamp(f.height ?? 1.68, SMALLEST, TALLEST) / 1.7), wide = list.map((f) => (WOMEN.has(f.dress) ? SHOULDER.woman : SHOULDER.man));
   const winter = !!o.cold, people: Person[] = list.map((f) => { const l = likenessOf(f.id), k = l ? looksOfPerson(l, o.year) : looksOf(f), e = DRESSES[f.dress].extras;
-    const bear = l?.build && (l.build.stoop || l.build.shoulders) ? { stoop: l.build.stoop, shoulders: l.build.shoulders } : undefined;
+    const man = l ? null : soldierOf(f);
+    const bear = l?.build && (l.build.stoop || l.build.shoulders) ? { stoop: l.build.stoop, shoulders: l.build.shoulders } : man ? { stoop: man.stoop, shoulders: man.shoulders } : undefined;
     return personOf(f, { old: k?.old, stout: k?.stout, woman: WOMEN.has(f.dress), belted: e.includes('belt') || e.includes('sash'), cold: winter, bearing: bear }); });
   const arms = list.map(armsOf);
   const at = busy(list, people, (f) => 0.93 * (f.height ?? 1.68) - (f.pose === 'sit' ? (SEAT * (f.height ?? 1.68)) / 1.7 : 0));
