@@ -34,6 +34,8 @@ import { coloursOf, coloursTold, madeWay, partyOf, POST } from './shared/colours
 import { SHOT_LIFE, type Shot } from './fire';
 import { type Cut, cutOf, type Headgear, PLAIN, TEAM } from './geometry';
 import { FILES } from './shared/filefire';
+import { FORD_NOTE, WADE } from './shared/ford';
+import { Wade, type Wader } from './shared/wade';
 import { ALL_LOADED, VOLLEY_AT } from './shared/hold';
 import { lapped, strapOf } from './shared/nap';
 import { asideOfBrooks, onDryGround, wetAt } from './shared/dryground';
@@ -434,6 +436,7 @@ export class Army {
     /* the columns that go over a bridge: their ways are the figures' shader's too (L-69) */
     for (const a of this.units) if (this.plans.get(a.u.id)!.legs.some((l) => l.over)) this.track(a);
     if (this.ways.lines.length) crowd.setWays(this.ways);
+    this.wading();
     this.lodge();
     this.garrison();
     this.carryOff();
@@ -842,7 +845,7 @@ export class Army {
       for (const q of s.at) taking.add(q.b, q.from, q.to);
     }
     /* the chains of skirmishers: ahead of the battalion, where no body stands and no other chain is out */
-    const chains = (this.chains = new Taking());
+    const chains = (this.chains = new Taking()), inRiver = (x: number, z: number): boolean => this.g.waterAt(x, z) > EDGE;   // (L-123: nor in the river)
     for (const a of this.units) this.ahead.set(a, this.laid.get(a)!.map((r) => r.map(() => AHEAD)));
     for (const s of stands) for (const k of s.own) {
       const part = s.a.parts[k]!, plan = this.plans.get(s.a.u.id)!, box = extentOf('open', part.men, { ...part.spec, crewPerGun: 8 });
@@ -854,7 +857,7 @@ export class Army {
       /* (L-124: from behind a work they go out before it) */
       for (const d of near < 1e9 ? chainsOf(near, AHEAD) : this.forts.length ? BEYOND : CHAINS) {
         let n = 0;
-        for (const q of at(d)) n += taking.near(q.b, q.from, q.to).filter((t) => touch(q.b, t, 1)).length * 3 + chains.near(q.b, q.from, q.to).filter((t) => touch(q.b, t)).length + (this.walls.length && this.brick(q.b) ? 2 : 0);
+        for (const q of at(d)) n += taking.near(q.b, q.from, q.to).filter((t) => touch(q.b, t, 1)).length * 3 + chains.near(q.b, q.from, q.to).filter((t) => touch(q.b, t)).length + (this.walls.length && this.brick(q.b) ? 2 : 0) + (river && wetAt(inRiver, { x: q.b.x, z: q.b.z, yaw: q.b.yaw }, { front: 2 * q.b.hx, deep: 2 * q.b.hz }) ? 2 : 0);
         if (n < least) { least = n; best = d; }
         if (!n) break;
       }
@@ -1582,6 +1585,28 @@ export class Army {
     return this.overs;
   }
 
+  /** how long a battalion (a battery) with its skirmishers is on the road, m */
+  private columnOf(a: ArmyUnit, k: number): number {
+    const part = a.parts[k]!, next = a.parts[k + 1];
+    return lengthOnWay(part.spec, 'march', depthOf('march', part.men, { ...part.spec, crewPerGun: 8 })) + (next?.kind === 'skirm' ? depthOf('march', next.men, { ...next.spec, crewPerGun: 8 }) + 2 : 0);
+  }
+  /* L-123: the water about the columns that go through a ford (shared/wade.ts) */
+  private readonly wades: Wade[] = [];
+  private wading(): void {
+    for (const deck of this.g.roads?.decks ?? []) {
+      if (!deck.ford || !this.g.river) continue;
+      const all: Wader[] = [], seen = new Set<Over>();
+      for (const a of this.units) if (this.plans.get(a.u.id)!.legs.some((l) => l.over?.bridge?.deck === deck)) for (const ways of this.track(a).ways) ways.forEach(({ over: o }, k) => {
+        const p = o && !seen.has(o) ? this.ways.lines[o.way]!.p.filter((q) => q.y > -9000) : [];
+        if (!o || p.length < 4 || a.parts[k]!.kind === 'skirm' || Math.min(Math.hypot(p[0]!.x - deck.fa.x, p[0]!.z - deck.fa.z), Math.hypot(p[0]!.x - deck.fb.x, p[0]!.z - deck.fb.z)) > 1) return;
+        seen.add(o); all.push({ from: o.off + (p[0]!.s - (o.at ?? 0)) / o.v, v: o.v, long: this.columnOf(a, k), ahead: Math.hypot(p[0]!.x - deck.fa.x, p[0]!.z - deck.fa.z) < 1 });
+      });
+      if (!all.length) continue;
+      const w = new Wade(this.g, deck, all, this.crowd.uniforms);
+      this.wades.push(w); this.crowd.own(w);
+    }
+  }
+
   /* the ground of all who go over the bridges and through the gates, by the time they are on it (L-119) */
   private beds = new Taking();
   /* L-69: the ways of a unit's parts over a bridge. They go one after another, as one column: the nearest battalion first, each with its
@@ -1600,8 +1625,9 @@ export class Army {
     /* L-119: each battalion's way, by every bridge that stands then or, where no river is between, by the gates; `marks` — the places on it only one column can pass at a time, and how far its
        head has gone when it has them behind it; `long` — how far it goes in all */
     interface Road { d: Deck | null; line: WayLine; at: number; foot: number; long: number; marks: { key: unknown; at: number }[] }
-    const columns = heads.map((k) => { const part = a.parts[k]!, next = a.parts[k + 1]; return part.wall ? part.front : lengthOnWay(part.spec, 'march', depthOf('march', part.men, { ...part.spec, crewPerGun: 8 })) + (next?.kind === 'skirm' ? depthOf('march', next.men, { ...next.spec, crewPerGun: 8 }) + 2 : 0); });
-    const stands = net.decks.filter((d) => d.until === undefined || (r0.m < d.until && r1.m > d.from!)), ways = heads.map((k, j) => {
+    const columns = heads.map((k) => { const part = a.parts[k]!; return part.wall ? part.front : this.columnOf(a, k); });
+    /* L-123: through the water only those go whose way the records take there (core/battle.ts legWays()) */
+    const ford = bridge?.deck.ford ? bridge.deck : null, stands = ford ? [ford] : net.decks.filter((d) => !d.ford && (d.until === undefined || (r0.m < d.until && r1.m > d.from!))), ways = heads.map((k, j) => {
       const part = a.parts[k]!, gun = part.kind === 'gun', begin = down(k)?.out ?? from[k]!, wall = down(k) ? down(k)!.line.length - part.wall!.s - part.front / 2 : 0;
       /* (a battalion that stands with its unit's others over the river from them goes over a bridge all the same) */
       const dry = bridge ? null : net.through(begin, to[k]!);
@@ -1619,7 +1645,7 @@ export class Army {
       });
     });
     /* (horsemen who go by themselves go at their walk) */
-    let v = heads.every((k) => a.parts[k]!.kind === 'horse') ? DRILL.walk : ROUTE_SPEED, plan: { k: number; way: Road; off: number; came: number; gun: boolean; free: [unknown, number][] }[] = [];
+    let v = ford ? WADE : heads.every((k) => a.parts[k]!.kind === 'horse') ? DRILL.walk : ROUTE_SPEED, plan: { k: number; way: Road; off: number; came: number; gun: boolean; free: [unknown, number][] }[] = [];
     for (let tries = 0; tries < 3; tries++) {
       const busy = new Map(this.queue), stairs = new Map<object, number>(), beds = new Taking();
       plan = heads.map((k, j) => {
@@ -2239,6 +2265,10 @@ export class Army {
   update(sec: number, eye: THREE.Vector3, reach = 3200, now = unitsAt(this.b, sec / 60)): Emission[] {
     const g = this.g, here = this.atFrame;
     this.lastSec = sec;
+    if (this.wades.length) {
+      const ford = this.crowd.uniforms.uFord!.value as THREE.Vector4; ford.w = 0;
+      for (const w of this.wades) { w.at(sec); if (w.mesh.visible) ford.set(w.middle.x, w.middle.z, w.middle.y, 1); }
+    }
     if (this.wounded) { const there = this.wounded.of.tell(sec); this.wounded.rows.forEach((row, r) => this.crowd.set(row, { x: 0, z: 0, yaw: 0, form: 'open', gait: 'order', odometer: 0, alive: there ? 1 : 0, each: { of: this.wounded!.of, row: r } })); }
     here.clear();
     for (const x of now) here.set(x.u.id, x);
@@ -2537,7 +2567,7 @@ export class Army {
   /** The card's lines on the losses drawn: per side, the figure, its ceiling for the men drawn, and how many lie at nightfall. */
   ledgerNotes(): string[] {
     const name = (s: FactionId): string => (s === 'russia' ? 'русских' : s === 'coalition' ? 'войск Наполеона' : s);
-    return [...(this.exodus ? [WOUNDED_NOTE] : []), ...this.ledger.map((l) => `Павших ${name(l.side)} к ночи на земле ${l.fallen.toLocaleString('ru-RU')}: потолок ${l.ceiling.toLocaleString('ru-RU')} — ${l.figure.toLocaleString('ru-RU')} («${l.what}») в доле нарисованных ${l.drawn.toLocaleString('ru-RU')} из ${l.strength.toLocaleString('ru-RU')} по наибольшей записи численности.`)];
+    return [...(this.exodus ? [WOUNDED_NOTE] : []), ...(this.wades.length ? [FORD_NOTE] : []), ...this.ledger.map((l) => `Павших ${name(l.side)} к ночи на земле ${l.fallen.toLocaleString('ru-RU')}: потолок ${l.ceiling.toLocaleString('ru-RU')} — ${l.figure.toLocaleString('ru-RU')} («${l.what}») в доле нарисованных ${l.drawn.toLocaleString('ru-RU')} из ${l.strength.toLocaleString('ru-RU')} по наибольшей записи численности.`)];
   }
 
   of(id: string): ArmyUnit | undefined { return this.byId.get(id); }
@@ -2658,6 +2688,7 @@ export class Army {
     else { lines.push({ label: 'Численность', text: `около ${a.men.toLocaleString('ru-RU')} — по уровню части` }); notes.push('Численность: записи этой части в пакете нет — условная схема по уровню части (корпус — 16 батальонов по 500, дивизия — 8…).'); }
     if (a.whole) { lines.push({ label: 'В составе', text: `${a.whole.name}: ${a.whole.men.toLocaleString('ru-RU')} — ${a.whole.what}` }); provenance.push(a.whole.provenance); }
     if (part.wall) { const o = part.wall.leaves, off = !!o && this.lastSec > o.off; lines.push({ label: 'Место', text: off ? (this.lastSec < o.came ? 'сошёл со стены, идёт за Днепр' : 'за Днепром, на дороге') : 'на стене, у промежутка между зубцами' }); notes.push(off ? DOWN_NOTE : WALL_NOTE); }
+    if (this.wades.some((w) => w.mesh.visible && Math.hypot(best.x - w.middle.x, best.z - w.middle.z) < 70) && this.g.waterAt(best.x, best.z) > EDGE) { lines.push({ label: 'Место', text: 'в реке: идёт вброд, вода по пояс' }); notes.push(FORD_NOTE); }
     /* L-124: in a work */
     const inWork = part.seat && !part.seat.open && part.kind !== 'team' && this.crowd.over(best.x, best.z) > 0.4, mans = part.kind === 'foot' && [...this.manned.keys()].some((k) => k.startsWith(`${a.u.id}:`) && k.endsWith(`:${a.parts.indexOf(part)}`)) && this.crowd.pose(part.row)?.form === 'posts';
     if (inWork) lines.push({ label: 'Место', text: 'в укреплении, на площадке за бруствером: перед стволом он срезан ниже' });

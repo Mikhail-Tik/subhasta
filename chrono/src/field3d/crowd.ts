@@ -1645,16 +1645,21 @@ const BLOB_VS = /* glsl */ `
 ${COMMON}
 attribute vec4 aSlot;
 uniform float uSize;
+uniform vec4 uFord;          // L-123: a ford people are in now: its middle (x, z), the water's surface there; w — somebody is in it
 varying vec2 vUv;
 varying vec3 vW;
+varying float vRing;         // the ring's time about a man in the water, 0…1; −1: he is on dry land, the blot is his shadow
 void main() {
   vec3 at; float yaw; float rank; float own; float walking;
+  vRing = -1.0;
   if (!place(aSlot, at, yaw, rank, own, walking)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   float cd = slotCode(aSlot);
   if (cd > 1.5 && cd < 2.5 || cd > 3.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   bool horse = slotKind(aSlot) > 0.5 && slotKind(aSlot) < 2.5;
   float k = horse ? 2.4 : 1.0;
   vec3 p = vec3(position.x * uSize * (horse ? 1.1 : 1.0), 0.0, position.y * uSize * 1.4 * k);
+  float deep = uFord.w > 0.5 && distance(at.xz, uFord.xy) < 90.0 ? uFord.z - at.y : 0.0;
+  if (deep > 0.06) { p = vec3(position.x, 0.0, position.y) * mix(0.5, 1.25, smoothstep(0.1, 0.8, deep)); at.y = uFord.z + 0.01; vRing = fract(uTime * 0.8 + hash11(aSlot.x * 0.7391 + aSlot.y * 3.17)); }
   vec3 w = ry(p, yaw) + at + vec3(0.0, 0.04, 0.0);
   vUv = position.xy;
   vW = w;
@@ -1667,7 +1672,9 @@ attribute vec4 aBody;
 attribute vec4 aWho;
 varying vec2 vUv;
 varying vec3 vW;
+varying float vRing;
 void main() {
+  vRing = -1.0;
   vec2 p; float age = uTime - aBody.w;
   if (age < 0.35 || !lain(position, aWho, age, p)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   vec2 xz = aBody.xy + r2(p, aBody.z);
@@ -1682,10 +1689,21 @@ uniform float uOpacity;
 uniform sampler2D uShade;
 uniform vec4 uHRect;
 uniform float uShadeOn;
+uniform vec3 uSky; uniform vec3 uSunColour;
+varying float vRing;
 void main() {
   float lit = 1.0;
   if (uShadeOn > 0.5) { vec2 size = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((vW.xz - uHRect.xy) / uHRect.zw + 0.5) / size).r; }
   float r = length(vUv);
+  if (vRing > -0.5) {
+    /* L-123: two rings go out over the water from a man who wades, light on the side of the crest and dark behind it, and a broken collar of foam at his waist */
+    float a = atan(vUv.y, vUv.x), crest = 0.0;
+    for (int i = 0; i < 2; i++) { float t = fract(vRing + 0.5 * float(i)), e = (r - 0.16 - 0.8 * t) / (0.05 + 0.05 * t); crest += (exp(-e * e) - 0.8 * exp(-(e + 1.7) * (e + 1.7))) * (1.0 - t) * smoothstep(0.0, 0.2, t) * (0.75 + 0.25 * sin(a * 3.0 + vRing * 6.283)); }
+    float collar = exp(-pow((r - 0.2) / 0.06, 2.0)) * (0.5 + 0.5 * sin(a * 5.0 + vRing * 12.566)) * (0.6 + 0.4 * sin(a * 11.0 - vRing * 6.283)), up = max(0.0, crest) + 0.7 * collar, down = max(0.0, -crest);
+    float cover = min(0.8, 0.62 * up + 0.5 * down) * (1.0 - smoothstep(0.85, 1.0, r));
+    gl_FragColor = vec4(mix(vec3(0.05, 0.09, 0.11), uSky * 0.85 + uSunColour * 0.16 * lit, up / (up + down + 0.001)), cover);
+    return;
+  }
   gl_FragColor = vec4(0.05, 0.05, 0.04, uOpacity * (0.35 + 0.65 * lit) * (1.0 - smoothstep(0.35, 1.0, r)));
 }`;
 
@@ -1956,7 +1974,7 @@ export class Crowd {
     this.palTex.needsUpdate = true;
     this.uniforms = {
       uUnits: { value: this.tex }, uCrew: { value: this.crews }, uAround: { value: this.noHouses }, uPosts: { value: this.posts.texture }, uEach: { value: this.noHouses }, uWoods: { value: this.noHouses }, uWoodsAt: { value: new THREE.Vector4() }, uWoodsEye: { value: new THREE.Vector2() }, uWays: { value: this.ways.texture() }, uHeight: { value: height }, uHRect: { value: heightRect }, uRise: { value: this.noHouses }, uRiseAt: { value: new THREE.Vector4() }, uRiseRow: { value: 0 }, uCurve: { value: 0 }, uTime: { value: 0 },
-      uRoad: { value: new THREE.Vector4(...ROAD.dust) }, uBare: { value: new THREE.Vector4(0, 0, 0, 0) }, uShade: { value: null }, uShadeOn: { value: 0 },
+      uRoad: { value: new THREE.Vector4(...ROAD.dust) }, uFord: { value: new THREE.Vector4(0, 0, 0, 0) }, uBare: { value: new THREE.Vector4(0, 0, 0, 0) }, uShade: { value: null }, uShadeOn: { value: 0 },
       uPalette: { value: this.palTex }, uSun: { value: new THREE.Vector3(0.6, 0.4, 0.5).normalize() }, uSunColour: { value: new THREE.Color(1.0, 0.93, 0.82) },
       uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uSkyHour: { value: new THREE.Color() }, uGroundHour: { value: new THREE.Color() }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
       uFogDensity: { value: 0.00022 }, uEye: { value: new THREE.Vector3() }, uLod: { value: new THREE.Vector3() }, uCuts: { value: new THREE.Vector4(0, BAND_H, 0, BAND_N) }, uSize: { value: 0.55 }, uCloths: { value: blankSheet() }, uAway: { value: new THREE.Vector3() },
@@ -2425,6 +2443,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     if (bk.blob && bk.blobSlots) {
       (bk.blobSlots.array as Float32Array).set((bk.slots.array as Float32Array).subarray(0, i * 4));
       bk.blobSlots.needsUpdate = true;
+      bk.blob.renderOrder = (this.uniforms.uFord!.value as THREE.Vector4).w > 0.5 ? 3 : -1;   // the rings lie on the water, the river's sheet is drawn at 1
       (bk.blob.geometry as THREE.InstancedBufferGeometry).instanceCount = bk.lod <= 0 ? i : 0;
     }
   }
@@ -2659,7 +2678,11 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     this.uniforms.uFogDensity!.value = density;
   }
 
+  /** L-123: something of the men's own that lies on the field with them (the water about those who wade), drawn with the crowd and gone with it */
+  own(q: { mesh: THREE.Object3D; dispose(): void }): void { this.owned.push(q); this.group.add(q.mesh); }
+  private readonly owned: { dispose(): void }[] = [];
   dispose(): void {
+    for (const q of this.owned) q.dispose();
     this.bank?.dispose();
     for (const bk of this.buckets.values()) { bk.geometry.dispose(); bk.blob?.geometry.dispose(); }
     for (const fb of this.fallenBuckets.values()) fb.geometry.dispose();

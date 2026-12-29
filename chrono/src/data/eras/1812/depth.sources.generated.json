@@ -642,6 +642,15 @@
   "host": "academic_edition"
  },
  {
+  "id": "kh-fon-martens-chr-von-marte-b07eaf",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Х. фон Мартенс (Chr. von Martens)",
+  "title": "Vor fünfzig Jahren. I. Tagebuch meines Feldzuges in Russland 1812. Stuttgart, 1862",
+  "year": 1862,
+  "url": "https://www.digitale-sammlungen.de/de/view/bsb10406566",
+  "host": "academic_edition"
+ },
+ {
   "id": "kh-m-rot-christoph-melchior-c67a33",
   "sourceType": "map_dataset",
   "authorOrInstitution": "Х. М. Рот (Christoph Melchior Roth); экземпляр Библиотеки Конгресса",

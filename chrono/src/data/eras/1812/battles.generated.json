@@ -31937,7 +31937,50 @@
       "lng": 32.048423
      }
     ],
-    "evidence": "documented"
+    "evidence": "documented",
+    "told": {
+     "text": "В ночь на 6 (18) августа армия уходит за Днепр по трём мостам. Когда прошли последние части, наплавные мосты разводят, а этот, на сваях, поджигают. Утром неприятель пойдёт через реку вброд.",
+     "provenance": {
+      "sourceId": "zh-de-shambre-g-de-chambray-bc1467",
+      "citationDetail": "с. 318: «on reploya les ponts de bateaux, et l’on brûla celui sur pilotis»; также: Т. фон Бернгарди (Th. von Bernhardi), с. 373; Т. фон Бернгарди (Th. von Bernhardi), с. 374; М. И. Богданович, с. 272",
+      "certainty": "V"
+     }
+    }
+   },
+   {
+    "id": "smolensk-ford",
+    "kind": "bridge",
+    "name": "Брод ниже города",
+    "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): броды были ниже города (Толь); точное место на плане — допущение; по плану Вороновского 1912 г., привязанному к рельефу…",
+    "provenance": {
+     "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+     "citationDetail": "с. 375: «Vermöge der Fuhrten unterhalb der Stadt»; также: Ж. де Шамбре (G. de Chambray), с. 319",
+     "certainty": "V"
+    },
+    "point": {
+     "lat": 54.791714,
+     "lng": 32.041449
+    },
+    "line": [
+     {
+      "lat": 54.792162,
+      "lng": 32.041453
+     },
+     {
+      "lat": 54.791264,
+      "lng": 32.041452
+     }
+    ],
+    "evidence": "mentioned",
+    "what": "брод",
+    "told": {
+     "text": "Утром 6 (18) августа вюртембержцы Нея идут здесь через Днепр: лето сухое, вода солдатам по пояс.",
+     "provenance": {
+      "sourceId": "kh-fon-martens-chr-von-marte-b07eaf",
+      "citationDetail": "с. 98: «durch eine Furth, wobei den Leuten das Wasser bis an die Lenden ging»",
+      "certainty": "V"
+     }
+    }
    },
    {
     "id": "crownwork",
@@ -32484,14 +32527,27 @@
     "date": "1812-08-18"
    },
    {
-    "time": "06:00",
-    "title": "Бой за Петербургское предместье",
-    "text": "Вюртембержцы Нея переходят Днепр вброд; Коновницын и Толь штыками отбрасывают их. Предместье держит арьергард Корфа.",
+    "time": "05:00",
+    "title": "Французы входят в город",
+    "text": "Солдаты не видят на стене русских часовых и пробираются в город через отверстие в стене. Кругом убитые, раненые и пожар; жители укрылись в церквах.",
     "evidence": "mentioned",
     "provenance": {
-     "sourceId": "m-i-bogdanovich-8a2ec2",
-     "citationDetail": "с. 273; также: М. И. Богданович, с. 274",
-     "certainty": "S"
+     "sourceId": "zh-de-shambre-g-de-chambray-bc1467",
+     "citationDetail": "с. 318; также: Х. фон Мартенс (Chr. von Martens), с. 98",
+     "certainty": "V"
+    },
+    "timeLabel": "на рассвете",
+    "date": "1812-08-18"
+   },
+   {
+    "time": "05:35",
+    "title": "Бой за Петербургское предместье",
+    "text": "Батальон вюртембержцев Нея переходит Днепр вброд, по пояс в воде, и выбивает егерей из старого кронверка до кладбища на высоте.",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+     "citationDetail": "с. 375; также: Х. фон Мартенс (Chr. von Martens), с. 98; М. И. Богданович, с. 273",
+     "certainty": "V"
     },
     "timeLabel": "утром",
     "date": "1812-08-18"
@@ -32507,6 +32563,19 @@
      "certainty": "S"
     },
     "timeLabel": "после боя",
+    "date": "1812-08-18"
+   },
+   {
+    "time": "06:10",
+    "title": "Контратака Коновницына и Толя",
+    "text": "Барклай возвращает егерей. Коновницын, раненный накануне, и Толь ведут их в штыки и гонят неприятеля к реке. Предместье держит арьергард Корфа.",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+     "citationDetail": "с. 375; также: М. И. Богданович, с. 273; М. И. Богданович, с. 274",
+     "certainty": "V"
+    },
+    "timeLabel": "утром; час — допущение",
     "date": "1812-08-18"
    },
    {
@@ -34245,6 +34314,74 @@
       },
       "timeLabel": "остаются у реки: в кронверке и предместье; выбиты в поле вюртембержцами",
       "date": "1812-08-18"
+     },
+     {
+      "time": "05:42",
+      "coord": {
+       "lat": 54.794348,
+       "lng": 32.050487
+      },
+      "state": "defending",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "reconstruction",
+      "provenance": {
+       "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+       "citationDetail": "с. 375: «die 4 Bataillone russischer Jäger unter dem Obersten Potemkin»",
+       "certainty": "V"
+      },
+      "timeLabel": "держат кронверк",
+      "date": "1812-08-18"
+     },
+     {
+      "time": "05:53",
+      "coord": {
+       "lat": 54.798729,
+       "lng": 32.050961
+      },
+      "state": "withdrawing",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "mentioned",
+      "provenance": {
+       "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+       "citationDetail": "с. 375: «aus dem verfallenen Brückenkopf und der Vorstadt zu vertreiben»",
+       "certainty": "V"
+      },
+      "timeLabel": "выбиты из кронверка и предместья",
+      "date": "1812-08-18"
+     },
+     {
+      "time": "06:12",
+      "coord": {
+       "lat": 54.798729,
+       "lng": 32.050961
+      },
+      "state": "defending",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "reconstruction",
+      "provenance": {
+       "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+       "citationDetail": "с. 375; Толь «ordnete Potemkin’s Brigade zu neuem Angriff»",
+       "certainty": "V"
+      },
+      "timeLabel": "Толь собирает бригаду",
+      "date": "1812-08-18"
+     },
+     {
+      "time": "06:36",
+      "coord": {
+       "lat": 54.794348,
+       "lng": 32.050487
+      },
+      "state": "attacking",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "mentioned",
+      "provenance": {
+       "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+       "citationDetail": "с. 375: «und warf sich mit dem schon am Tage vorher leicht verwundeten Konownitzyn vereint, dem Feind entgegen»; также: М. И. Богданович, с. 273",
+       "certainty": "V"
+      },
+      "timeLabel": "контратака Коновницына и Толя",
+      "date": "1812-08-18"
      }
     ],
     "unitId": "ru-c2"
@@ -34383,6 +34520,23 @@
     "arm": "infantry",
     "positions": [
      {
+      "time": "05:30",
+      "coord": {
+       "lat": 54.803762,
+       "lng": 32.042853
+      },
+      "state": "reserve",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "reconstruction",
+      "provenance": {
+       "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+       "citationDetail": "с. 374: «unter dem General-Lieutenant Korff eine Nachhut zu bilden»",
+       "certainty": "V"
+      },
+      "timeLabel": "арьергард ещё собирается",
+      "date": "1812-08-18"
+     },
+     {
       "time": "07:00",
       "coord": {
        "lat": 54.797009,
@@ -34405,28 +34559,505 @@
    {
     "id": "smol-fr-wurttemberg",
     "side": "coalition",
-    "name": "Вюртембергский батальон и две португальские роты; затем ещё 4 вюртембергских батальона",
+    "name": "Вюртембергская бригада Хюгеля: четыре батальона",
     "level": "detachment",
     "arm": "infantry",
     "positions": [
      {
-      "time": "06:00",
+      "time": "21:15",
       "coord": {
-       "lat": 54.793541,
-       "lng": 32.049168
+       "lat": 54.786318,
+       "lng": 32.027256
       },
-      "state": "attacking",
-      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)); по плану Вороновского 1912 г., привязанному к рельефу Copernicus по руслу Днепра: ±59 м",
+      "state": "reserve",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): ночёвка у города, там же, где дрались; место — допущение; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "reconstruction",
+      "provenance": {
+       "sourceId": "zh-de-shambre-g-de-chambray-bc1467",
+       "citationDetail": "с. 317; «On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»",
+       "certainty": "V"
+      },
+      "timeLabel": "к ночи бой стихает",
+      "date": "1812-08-17"
+     },
+     {
+      "time": "05:28",
+      "coord": {
+       "lat": 54.786318,
+       "lng": 32.027256
+      },
+      "state": "reserve",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "reconstruction",
+      "provenance": {
+       "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+       "citationDetail": "с. 375: «Durch eine Brigade von 4 Bataillonen Würtembergern verstärkt»",
+       "certainty": "V"
+      },
+      "timeLabel": "утром",
+      "date": "1812-08-18"
+     },
+     {
+      "time": "05:52",
+      "coord": {
+       "lat": 54.789915,
+       "lng": 32.039889
+      },
+      "state": "deployed",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "reconstruction",
+      "provenance": {
+       "sourceId": "kh-fon-martens-chr-von-marte-b07eaf",
+       "citationDetail": "с. 98: «Rasch drang zu gleicher Zeit unsere erste Infanterie-Brigade mit General v. Hügel durch eine Furth»",
+       "certainty": "V"
+      },
+      "timeLabel": "спускаются к реке",
+      "date": "1812-08-18"
+     },
+     {
+      "time": "06:26",
+      "coord": {
+       "lat": 54.792703,
+       "lng": 32.04441
+      },
+      "state": "defending",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение; удержались ли они в кронверке, источники спорят: русские донесения говорят, что все были отброшены…",
       "evidence": "mentioned",
       "provenance": {
-       "sourceId": "m-i-bogdanovich-8a2ec2",
-       "citationDetail": "с. 273",
-       "certainty": "S"
+       "sourceId": "kh-fon-martens-chr-von-marte-b07eaf",
+       "citationDetail": "с. 98: «durch eine Furth, wobei den Leuten das Wasser bis an die Lenden ging»; также: Т. фон Бернгарди (Th. von Bernhardi), с. 375; М. И. Богданович, с. 273",
+       "certainty": "V"
       },
-      "timeLabel": "переходят Днепр вброд и выбивают егерей из кронверка; отброшены штыками…",
+      "timeLabel": "переходят вброд на помощь первым",
       "date": "1812-08-18"
      }
-    ]
+    ],
+    "commander": "фон Хюгель"
+   },
+   {
+    "id": "smol-fr-first",
+    "side": "coalition",
+    "name": "Солдаты, вошедшие в город первыми",
+    "level": "regiment",
+    "arm": "infantry",
+    "positions": [
+     {
+      "time": "21:15",
+      "coord": {
+       "lat": 54.774804,
+       "lng": 32.057359
+      },
+      "state": "reserve",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): ночёвка у города, там же, где дрались; место — допущение; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "reconstruction",
+      "provenance": {
+       "sourceId": "zh-de-shambre-g-de-chambray-bc1467",
+       "citationDetail": "с. 317; «On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»",
+       "certainty": "V"
+      },
+      "timeLabel": "к ночи бой стихает",
+      "date": "1812-08-17"
+     },
+     {
+      "time": "04:50",
+      "coord": {
+       "lat": 54.774804,
+       "lng": 32.057359
+      },
+      "state": "reserve",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "reconstruction",
+      "provenance": {
+       "sourceId": "zh-de-shambre-g-de-chambray-bc1467",
+       "citationDetail": "с. 318: «des soldats, n’apercevant plus les factionnaires ennemis, pénétrèrent dans les chemins couverts, dans les fossés, enfin dans la place»",
+       "certainty": "V"
+      },
+      "timeLabel": "на рассвете",
+      "date": "1812-08-18"
+     },
+     {
+      "time": "05:22",
+      "coord": {
+       "lat": 54.781999,
+       "lng": 32.051118
+      },
+      "state": "reserve",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): через какое отверстие в стене вошли, книга не говорит: здесь ведут через Молоховские ворота; по плану Вороновского 1912 г.…",
+      "evidence": "mentioned",
+      "provenance": {
+       "sourceId": "zh-de-shambre-g-de-chambray-bc1467",
+       "citationDetail": "с. 318: «par une des petites ouvertures qui avaient été pratiquées dans la muraille»; также: Х. фон Мартенс (Chr. von Martens), с. 98",
+       "certainty": "V"
+      },
+      "timeLabel": "на рассвете",
+      "date": "1812-08-18"
+     }
+    ],
+    "note": "Чьи это были солдаты и сколько их, книга не говорит; два батальона — схема."
+   },
+   {
+    "id": "smol-fr-guard-foot",
+    "side": "coalition",
+    "name": "Пешие гренадеры и егеря гвардии с Наполеоном",
+    "level": "brigade",
+    "arm": "guard",
+    "positions": [
+     {
+      "time": "05:00",
+      "coord": {
+       "lat": 54.763294,
+       "lng": 32.057981
+      },
+      "state": "reserve",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): место рядом с гвардией — допущение; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по руслу Днепра: ±59 м",
+      "evidence": "reconstruction",
+      "provenance": {
+       "sourceId": "m-i-bogdanovich-8a2ec2",
+       "citationDetail": "с. 261; также: В. М. Вороновский, с. 111",
+       "certainty": "S"
+      },
+      "timeLabel": "в резерве",
+      "date": "1812-08-17"
+     },
+     {
+      "time": "06:50",
+      "coord": {
+       "lat": 54.763294,
+       "lng": 32.057981
+      },
+      "state": "reserve",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "reconstruction",
+      "provenance": {
+       "sourceId": "zh-de-shambre-g-de-chambray-bc1467",
+       "citationDetail": "с. 318: «Napoléon vint aussitôt s’y établir avec les grenadiers et les chasseurs à pied de sa garde»",
+       "certainty": "V"
+      },
+      "timeLabel": "утром",
+      "date": "1812-08-18"
+     },
+     {
+      "time": "07:50",
+      "coord": {
+       "lat": 54.784969,
+       "lng": 32.048938
+      },
+      "state": "reserve",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час — по въезду Наполеона, около 8 часов; место в городе — допущение; по плану Вороновского 1912 г., привязанному к рельефу…",
+      "evidence": "mentioned",
+      "provenance": {
+       "sourceId": "zh-de-shambre-g-de-chambray-bc1467",
+       "citationDetail": "с. 318: «Napoléon vint aussitôt s’y établir avec les grenadiers et les chasseurs à pied de sa garde»",
+       "certainty": "V"
+      },
+      "timeLabel": "утром, с Наполеоном",
+      "date": "1812-08-18"
+     }
+    ],
+    "note": "Остальная гвардия осталась на своём месте (Шамбре, с. 321)."
+   },
+   {
+    "id": "smol-fr-wurttemberg-first",
+    "side": "coalition",
+    "name": "Вюртембергский батальон и две португальские роты",
+    "level": "regiment",
+    "arm": "infantry",
+    "positions": [
+     {
+      "time": "21:15",
+      "coord": {
+       "lat": 54.787754,
+       "lng": 32.030535
+      },
+      "state": "reserve",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): ночёвка у города, там же, где дрались; место — допущение; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "reconstruction",
+      "provenance": {
+       "sourceId": "zh-de-shambre-g-de-chambray-bc1467",
+       "citationDetail": "с. 317; «On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»",
+       "certainty": "V"
+      },
+      "timeLabel": "к ночи бой стихает",
+      "date": "1812-08-17"
+     },
+     {
+      "time": "05:02",
+      "coord": {
+       "lat": 54.787754,
+       "lng": 32.030535
+      },
+      "state": "reserve",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "reconstruction",
+      "provenance": {
+       "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+       "citationDetail": "с. 375: «ein einziges, kaum über 400 Mann starkes Bataillon Würtemberger, dem erst später zwei Companien Portugiesen folgten»",
+       "certainty": "V"
+      },
+      "timeLabel": "рано утром",
+      "date": "1812-08-18"
+     },
+     {
+      "time": "05:18",
+      "coord": {
+       "lat": 54.790094,
+       "lng": 32.040513
+      },
+      "state": "deployed",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "reconstruction",
+      "provenance": {
+       "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+       "citationDetail": "с. 375: «durch eine Fuhrt über den Strom»",
+       "certainty": "V"
+      },
+      "timeLabel": "спускаются к реке",
+      "date": "1812-08-18"
+     },
+     {
+      "time": "05:35",
+      "coord": {
+       "lat": 54.79315,
+       "lng": 32.042857
+      },
+      "state": "deployed",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "mentioned",
+      "provenance": {
+       "sourceId": "kh-fon-martens-chr-von-marte-b07eaf",
+       "citationDetail": "с. 98: «durch eine Furth, wobei den Leuten das Wasser bis an die Lenden ging»; также: Т. фон Бернгарди (Th. von Bernhardi), с. 375; М. И. Богданович, с. 273",
+       "certainty": "V"
+      },
+      "timeLabel": "переходят Днепр вброд, по пояс в воде",
+      "date": "1812-08-18"
+     },
+     {
+      "time": "05:46",
+      "coord": {
+       "lat": 54.794502,
+       "lng": 32.049873
+      },
+      "state": "attacking",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "mentioned",
+      "provenance": {
+       "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+       "citationDetail": "с. 375: «aus dem verfallenen Brückenkopf und der Vorstadt zu vertreiben»",
+       "certainty": "V"
+      },
+      "timeLabel": "выбивают егерей из кронверка",
+      "date": "1812-08-18"
+     },
+     {
+      "time": "05:56",
+      "coord": {
+       "lat": 54.7963,
+       "lng": 32.047686
+      },
+      "state": "attacking",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): где было кладбище, книга не говорит; час и место — допущение; по плану Вороновского 1912 г., привязанному к рельефу…",
+      "evidence": "mentioned",
+      "provenance": {
+       "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+       "citationDetail": "с. 375: «den Thalrand hinan bis an den Kirchhof auf der Hochfläche vorzudringen»",
+       "certainty": "V"
+      },
+      "timeLabel": "поднимаются на высоту, до кладбища",
+      "date": "1812-08-18"
+     },
+     {
+      "time": "06:20",
+      "coord": {
+       "lat": 54.7963,
+       "lng": 32.047686
+      },
+      "state": "attacking",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "reconstruction",
+      "provenance": {
+       "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+       "citationDetail": "с. 375: «und auch diesen in Besitz zu nehmen»",
+       "certainty": "V"
+      },
+      "timeLabel": "держатся у кладбища",
+      "date": "1812-08-18"
+     },
+     {
+      "time": "06:36",
+      "coord": {
+       "lat": 54.793063,
+       "lng": 32.041447
+      },
+      "state": "withdrawing",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "mentioned",
+      "provenance": {
+       "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+       "citationDetail": "с. 375: «der Anfangs natürlich sehr leicht bis an den Fluß zurückgetrieben wurde»; также: Х. фон Мартенс (Chr. von Martens), с. 98; М. И. Богданович, с. 273",
+       "certainty": "V"
+      },
+      "timeLabel": "отброшены к реке",
+      "date": "1812-08-18"
+     }
+    ],
+    "note": "В батальоне было чуть больше 400 человек (Толь, с. 375); на поле — два батальона по схеме."
+   },
+   {
+    "id": "smol-fr-wurttemberg-light",
+    "side": "coalition",
+    "name": "Вюртембергская лёгкая бригада",
+    "level": "brigade",
+    "arm": "infantry",
+    "positions": [
+     {
+      "time": "21:15",
+      "coord": {
+       "lat": 54.788833,
+       "lng": 32.02461
+      },
+      "state": "reserve",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): ночёвка у города, там же, где дрались; место — допущение; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "reconstruction",
+      "provenance": {
+       "sourceId": "zh-de-shambre-g-de-chambray-bc1467",
+       "citationDetail": "с. 317; «On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»",
+       "certainty": "V"
+      },
+      "timeLabel": "к ночи бой стихает",
+      "date": "1812-08-17"
+     },
+     {
+      "time": "06:05",
+      "coord": {
+       "lat": 54.788833,
+       "lng": 32.02461
+      },
+      "state": "reserve",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "reconstruction",
+      "provenance": {
+       "sourceId": "kh-fon-martens-chr-von-marte-b07eaf",
+       "citationDetail": "с. 98: «Inzwischen verließen auch wir unsere Anhöhe»",
+       "certainty": "V"
+      },
+      "timeLabel": "утром",
+      "date": "1812-08-18"
+     },
+     {
+      "time": "06:40",
+      "coord": {
+       "lat": 54.790635,
+       "lng": 32.033188
+      },
+      "state": "defending",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "mentioned",
+      "provenance": {
+       "sourceId": "kh-fon-martens-chr-von-marte-b07eaf",
+       "citationDetail": "с. 98: «besetzten mit der leichten Inf.-Brigade das linke Dnieperufer, in den Gärten der Vorstadt vertheilt»",
+       "certainty": "V"
+      },
+      "timeLabel": "в садах предместья на левом берегу; перестрелка через реку до полудня",
+      "date": "1812-08-18"
+     }
+    ],
+    "note": "Здесь был лейтенант Х. фон Мартенс, чей дневник рассказывает об этом утре."
+   },
+   {
+    "id": "smol-ru-3-jaegers",
+    "side": "russia",
+    "name": "20-й и 21-й егерские полки 3-й дивизии",
+    "level": "brigade",
+    "arm": "infantry",
+    "positions": [
+     {
+      "time": "03:55",
+      "coord": {
+       "lat": 54.79567,
+       "lng": 32.047066
+      },
+      "state": "defending",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "mentioned",
+      "provenance": {
+       "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+       "citationDetail": "с. 374: «ließ die Jäger seiner Division, das 20. und 21. Regiment, in der Vorstadt zurück, um die letzten Truppen aufzunehmen»",
+       "certainty": "V"
+      },
+      "timeLabel": "прикрывают переход последних войск",
+      "date": "1812-08-18"
+     },
+     {
+      "time": "04:50",
+      "coord": {
+       "lat": 54.79567,
+       "lng": 32.047066
+      },
+      "state": "defending",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "reconstruction",
+      "provenance": {
+       "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+       "citationDetail": "с. 374: «Als aber die 4. Division vorbei war, zogen Konownitzyn’s Jäger ab»",
+       "certainty": "V"
+      },
+      "timeLabel": "прошла 4-я дивизия",
+      "date": "1812-08-18"
+     },
+     {
+      "time": "05:25",
+      "coord": {
+       "lat": 54.802056,
+       "lng": 32.046287
+      },
+      "state": "withdrawing",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "mentioned",
+      "provenance": {
+       "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+       "citationDetail": "с. 374",
+       "certainty": "V"
+      },
+      "timeLabel": "уходят вслед за корпусом",
+      "date": "1812-08-18"
+     },
+     {
+      "time": "06:06",
+      "coord": {
+       "lat": 54.802056,
+       "lng": 32.046287
+      },
+      "state": "defending",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "reconstruction",
+      "provenance": {
+       "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+       "citationDetail": "с. 375: «Barclay der zur Stelle war, ließ sogleich Konownitzyn’s Jäger umkehren»",
+       "certainty": "V"
+      },
+      "timeLabel": "Барклай поворачивает их назад",
+      "date": "1812-08-18"
+     },
+     {
+      "time": "06:36",
+      "coord": {
+       "lat": 54.797198,
+       "lng": 32.045661
+      },
+      "state": "attacking",
+      "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): час и место — допущение: книга называет порядок событий; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по…",
+      "evidence": "mentioned",
+      "provenance": {
+       "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+       "citationDetail": "с. 375; также: М. И. Богданович, с. 273",
+       "certainty": "V"
+      },
+      "timeLabel": "штыками гонят неприятеля к реке",
+      "date": "1812-08-18"
+     }
+    ],
+    "commander": "П. П. Коновницын",
+    "unitId": "ru-c3"
    }
   ],
   "hq": [
@@ -34535,6 +35166,42 @@
     },
     "personId": "barclay",
     "date": "1812-08-17"
+   },
+   {
+    "who": "М. Б. Барклай-де-Толли",
+    "time": "06:06",
+    "coord": {
+     "lat": 54.801067,
+     "lng": 32.047378
+    },
+    "place": "правый берег, у егерей Коновницына",
+    "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): он был «zur Stelle»; точка — допущение; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по руслу Днепра: ±59 м",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "t-fon-berngardi-th-von-bernh-4d6df6",
+     "citationDetail": "с. 375: «Barclay der zur Stelle war»",
+     "certainty": "V"
+    },
+    "personId": "barclay",
+    "date": "1812-08-18"
+   },
+   {
+    "who": "Наполеон",
+    "time": "08:00",
+    "coord": {
+     "lat": 54.784969,
+     "lng": 32.048938
+    },
+    "place": "в Смоленске, с пешей гвардией",
+    "placed": "План сражения при Смоленске 5 августа (Вороновский 1912, с. 125 (картогр. заведение, СПб.)): место в городе — допущение; по плану Вороновского 1912 г., привязанному к рельефу Copernicus по руслу Днепра: ±59 м",
+    "evidence": "mentioned",
+    "provenance": {
+     "sourceId": "zh-de-shambre-g-de-chambray-bc1467",
+     "citationDetail": "с. 318: «Napoléon vint aussitôt s’y établir»; также: В. М. Вороновский, с. 137",
+     "certainty": "V"
+    },
+    "personId": "napoleon",
+    "date": "1812-08-18"
    }
   ],
   "strengths": [
