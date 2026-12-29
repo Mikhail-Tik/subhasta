@@ -147,9 +147,9 @@ interface Lies { turn: number; meet: number; range: number | null; masked: boole
 const SEEN = 40;
 /* L-117: how big a body of each level is: a figure for a bigger one is not a smaller one's */
 const SIZE: Readonly<Record<string, number>> = { army: 5, corps: 4, 'cavalry-corps': 4, division: 3, detachment: 2.5, brigade: 2, regiment: 1, battery: 0 };
-/* L-117 (ours): how long after sunset one still sees to fire, minutes; how near the enemy must come to the wall for the men on it to fire, m; how far before a body a house stands in the way of its fire, m; how far
+/* L-117 (ours): how far a battery may go aside for a wall, m; how long after sunset one still sees to fire, minutes; how near the enemy must come to the wall for the men on it to fire, m; how far before a body a house stands in the way of its fire, m; how far
    before a body inside the walls the wall itself does, m */
-const DUSK = 90, WALL_RANGE = 450, HOUSE_BEFORE = 25, WALL_BEFORE = 400;
+const FAR_GUN = 90, DUSK = 90, WALL_RANGE = 450, HOUSE_BEFORE = 25, WALL_BEFORE = 400;
 /* L-114: whose the ground of a yard is */
 const YARD = {};
 /* how far a unit's men are ever from their places by its centre, m: an attack, a way round (tests/laying.test.ts looks at every battle) */
@@ -594,8 +594,11 @@ export class Army {
       /* the ground it can come to by the record at the pace of a man, or a horse, in haste */
       const i0 = s.at[0]!.i, leg = this.plans.get(s.a.u.id)!.legs[i0 - 1], was = laid[i0 - 1]?.[k], q0 = laid[i0]![k]!, far = leg && leg.D > 1 && was ? leg.going * (s.a.parts[k]!.kind === 'horse' ? 8 : 2) : Infinity;
       const inTime = (dx: number, dz: number): boolean => far === Infinity || Math.hypot(q0.x + dx - was!.x, q0.z + dz - was!.z) < Math.max(far, Math.hypot(q0.x - was!.x, q0.z - was!.z));
-      const go = s.seat ? null : standAside(taking, s.at, s.a, (dx, dz) => inTime(dx, dz) && (!(river || brooks) || s.at.every(({ i, b }) => { const q = laid[i]![k]!; return !wetAt(wet, { x: q.x + dx, z: q.z + dz, yaw: q.yaw }, { front: 2 * b.hx, deep: 2 * b.hz }); })),
-        this.plans.get(s.a.u.id)!.recs[i0]!.state === 'attacking' ? (own) => !!own && own !== YARD && (own as ArmyUnit).u.side !== s.a.u.side : undefined, this.walls.length ? (dx, dz) => clear(s, dx, dz) : undefined);
+      const stand = (must?: (dx: number, dz: number) => boolean): readonly [number, number] | null => standAside(taking, s.at, s.a, (dx, dz) => inTime(dx, dz) && (!(river || brooks) || s.at.every(({ i, b }) => { const q = laid[i]![k]!; return !wetAt(wet, { x: q.x + dx, z: q.z + dz, yaw: q.yaw }, { front: 2 * b.hx, deep: 2 * b.hz }); })),
+        this.plans.get(s.a.u.id)!.recs[i0]!.state === 'attacking' ? (own) => !!own && own !== YARD && (own as ArmyUnit).u.side !== s.a.u.side : undefined, must);
+      let go = s.seat ? null : stand(this.walls.length ? (dx, dz) => clear(s, dx, dz) : undefined);
+      /* (a battery keeps by its record: were it to go far from it for the wall's sake, it stands as it stood) */
+      if (this.walls.length && s.a.parts[k]!.kind === 'gun' && !s.seat && !this.besieges(s.a, this.plans.get(s.a.u.id)!.recs[i0]!) && (!go || Math.hypot(go[0], go[1]) > FAR_GUN)) go = stand();
       if (go && (go[0] || go[1])) for (const q of s.at) { q.b = { ...q.b, x: q.b.x + go[0], z: q.b.z + go[1] }; for (const j of s.own) { const w = laid[q.i]![j]!; laid[q.i]![j] = { x: w.x + go[0], z: w.z + go[1], yaw: w.yaw }; } }
       for (const q of s.at) taking.add(q.b, q.from, q.to);
     }
