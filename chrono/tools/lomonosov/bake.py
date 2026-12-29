@@ -211,12 +211,17 @@ if step == 'atlas':
     sys.exit()
 
 if step == 'live':
-    bpy.ops.wm.open_mainfile(filepath=f'{W}/arms.blend')
-    with bpy.data.libraries.load(f'{W}/bench.blend') as (src, dst):
+    # `live`: the hands and what lies on the table; `live forge`: the things of the glass experiment, a set of their own
+    bag = sys.argv[3] if len(sys.argv) > 3 else 'live'
+    if bag == 'live':
+        bpy.ops.wm.open_mainfile(filepath=f'{W}/arms.blend')
+    else:
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+    with bpy.data.libraries.load(f'{W}/{ {"live": "bench"}.get(bag, bag) }.blend') as (src, dst):
         dst.objects = src.objects
         dst.scenes = src.scenes
     info = json.loads(next(s for s in dst.scenes if s and s.get('items'))['items'])
-    rigged = json.load(open(f'{W}/poses.json'))
+    rigged = json.load(open(f'{W}/poses.json')) if bag == 'live' else None
     for o in dst.objects:
         if o and o.type == 'MESH' and o.get('item'):
             bpy.context.scene.collection.objects.link(o)
@@ -242,7 +247,7 @@ if step == 'live':
         o.matrix_world = Matrix()
     clears = [o for o in objs if o.data.materials[0].name == 'clear']      # glass carries no map
     objs = [o for o in objs if o not in clears]
-    K = {'handL': 1.5, 'handR': 1.5, 'sleeveL': .55, 'sleeveR': .55, 'dish': 1.6, 'tare': 1.2, 'pan': 1.2, 'spoon': 1.6, 'beam': 1.3, 'tongsA': .8, 'tongsB': .8, 'lead': 1.4}
+    K = {'handL': 1.5, 'handR': 1.5, 'sleeveL': .55, 'sleeveR': .55, 'dish': 1.6, 'tare': 1.2, 'mosaic': 1.3, 'slab': .9, 'hide': 1., 'low': .9, 'top': .9, 'bowl': 1.1, 'pan': 1.2, 'spoon': 1.6, 'beam': 1.3, 'tongsA': .8, 'tongsB': .8, 'lead': 1.4}
     unwrap(objs, lambda o: K.get(o['item'], 1.8) * (1.6 if o['item'].startswith('sleeve') and len(o.data.polygons) < 9000 else 1), .0012)
     blob = Blob()
     names = sorted({o['item'] for o in objs})
@@ -274,27 +279,27 @@ if step == 'live':
         write(blob, {'item': n, 'kind': 'glass', 'mat': 'clear', 'tint': '%06x' % int(bpy.data.materials['clear']['tint'])}, [arrays(o, info['items'][n]['origin']) for o in clears if o['item'] == n])
     for o in clears:
         bpy.data.objects.remove(o)
-    json.dump({'parts': blob.parts, 'items': info['items'], 'rig': rigged}, open(f'{W}/live.json', 'w'))
-    open(f'{W}/live.bin', 'wb').write(blob.b)
+    json.dump({'parts': blob.parts, 'items': info['items'], **({'rig': rigged} if rigged else {})}, open(f'{W}/{bag}.json', 'w'))
+    open(f'{W}/{bag}.bin', 'wb').write(blob.b)
     print(len(blob.parts), 'parts', len(blob.b) // 1024, 'KB', sum(p['indices'] for p in blob.parts) // 3, 'triangles', names)
     for i, n in enumerate(names):            # apart from one another, so that none shades its neighbour
         for o in objs:
             if o['item'] == n:
                 o.data.transform(Matrix.Translation((i * 3., 0, 0)))
-    fuse(objs, 'own')
-    bpy.ops.wm.save_as_mainfile(filepath=f'{W}/live.blend', compress=True)
+    fuse(objs, 'own' if bag == 'live' else bag)
+    bpy.ops.wm.save_as_mainfile(filepath=f'{W}/{bag if bag == "live" else bag + "-live"}.blend', compress=True)
     sys.exit()
 
 # ———————————————————————————————————————————————— maps
 if step == 'own':
-    name, which = sys.argv[3], 'own'
+    name, which = (sys.argv[3].split('-') + ['own'])[:2]        # `own colour`, or `own colour-forge`
 elif step == 'map':
     name, which = sys.argv[3].split('-')
 else:
     name = which = step
 arg = 5 if step in ('own',) else 4 if step == 'map' else 3
 samples = lambda d: int(sys.argv[arg]) if len(sys.argv) > arg else d
-bpy.ops.wm.open_mainfile(filepath=f'{W}/{ {"probe": "bench", "own": "live"}.get(step, "atlas") }.blend')
+bpy.ops.wm.open_mainfile(filepath=f'{W}/{ {"probe": "bench", "own": "live" if which == "own" else which + "-live"}.get(step, "atlas") }.blend')
 sc = bpy.context.scene
 sc.render.engine = 'CYCLES'
 cy = sc.cycles
