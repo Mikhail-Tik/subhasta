@@ -49,7 +49,7 @@ export const hoist = (t: number): Hoist => { const { grip, way } = held(t); retu
 /** The far people: [north, east, the picture now, the next | between them, height, shade], seven numbers each. What each of them does is a recording (men.py); who goes where is ours, after the page:
  *  gunners who throw the guns and run towards him, two who fight for a sponge-staff, French foot who come up and lay hold of the guns. */
 const FOLK: readonly (readonly [clip: keyof typeof MEN.clips, ahead: number, right: number, from: number, high: number])[] = [
-  ['tug', 53, 2.4, 0.1, 1.0], ['tug', 55.5, -9.2, 1.9, 1.02], ['a', 58, 1.5, 0.2, 1.0], ['a', 63, -6, 0.55, 1.03], ['d', 57, -1, 0.1, 0.98], ['d', 62, 8, 0.7, 1.02], ['b', 60, -7, 0.4, 1.01], ['b', 68, 3, 0.85, 0.97], ['c', 61, 7.5, 0.3, 1.02], ['c', 72, -11, 0.62, 0.99], ['d', 70, 14, 0.9, 1.0],
+  ['tug', 53, 2.4, 0.1, 1.0], ['tug', 55.5, -9.2, 1.9, 1.02], ['a', 58, 1.5, 0.2, 1.0], ['a', 63, -6, 0.55, 1.03], ['d', 50, -7, 0.1, 0.98], ['d', 52.5, 1.6, 0.7, 1.02], ['b', 60, -7, 0.4, 1.01], ['b', 68, 3, 0.85, 0.97], ['c', 61, 7.5, 0.3, 1.02], ['c', 72, -11, 0.62, 0.99], ['d', 74, 13, 0.9, 1.0],
   ['f', 92, -20, 0.15, 1.01], ['f', 97, -13, 0.45, 0.99], ['f', 101, -16, 0.8, 1.03], ['e', 90, 19, 0.35, 1.0], ['e', 95, 24, 0.05, 1.02], ['e', 104, 21, 0.65, 0.98], ['f', 108, -6, 0.5, 1.0], ['e', 111, 11, 0.25, 1.01], ['f', 116, -9, 0.7, 1.0], ['e', 99, 30, 0.9, 1.0], ['f', 105, -27, 0.6, 0.99], ['e', 120, 5, 0.4, 1.0], ['f', 124, 0, 0.75, 1.02],
 ];
 export const MAN_FLOATS = 7, FOLKS = FOLK.length;
@@ -70,7 +70,7 @@ export function step(t: number, aspect: number, ground: (x: number, z: number) =
   const castX = norm(cross(s.way, [0, 1, 0])), castY = cross(castX, s.way), mid = h.grip.map((v, k) => v + h.way[k]! * 1.35 - (k === 1 ? 0.45 : 0)) as V3, m = [0, 1, 2].map((k) => bodyRight[k]! * mid[0] + (k === 1 ? mid[1] : 0) + bodyAhead[k]! * mid[2]) as V3, on = (a: V3): number => a[0] * m[0] + a[1] * m[1] + a[2] * m[2];
   return {
     eye, right, up, ahead, wide, course: [way, Math.atan(wide[0]) * 1.12 + 0.05], sun: s.way, sunlight: [0.72, 0.60, 0.44], zenith: [0.135, 0.175, 0.240], rim: [0.345, 0.378, 0.425], dusk: [0.140, 0.153, 0.178],
-    deck: [1500, 1960, 0.50, 0.0165], share: [0.62, 1.0], time: 60 + t, fog: [-24, 15, 1 / 38, 1 / 5200], lids: [0, 0.9, 1], wind: [0.4, -0.2, 0.35], smoke: [0.120, 80 - run, 24, 6.0], track: [bodyAhead[0], bodyAhead[2]], nod: go.at,
+    deck: [1500, 1960, 0.50, 0.0165], share: [0.62, 1.0], time: 60 + t, fog: [-24, 15, 1 / 38, 1 / 5200], lids: [0, 0.9, 1], wind: [0.4, -0.2, 0.35], smoke: [0.170, 82 - run, 25, 6.5], track: [bodyAhead[0], bodyAhead[2]], nod: go.at,
     bodyRight, bodyAhead, staffTop, staffDown, castX, castY, cast_: [on(castX), on(castY), 1 / 1.9, 1 / 1.9],
   };
 }

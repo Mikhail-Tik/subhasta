@@ -121,7 +121,7 @@ void main() {
   float lit = smoothstep(-.02, .10, dot(vec3(-big.x, 1., -big.y), sun)) * under(p) * behind(place - eye, .006 * min(far, 30.) + .02, .2, TURN);
   vec3 c = shone(dye, n, mix(.55, 1., hollow), lit);
   /* water in the footprints: the sky in it */
-  vec3 v = normalize(place - eye); float wet = max(s.g * smoothstep(.55, .8, m.r), .8 * foot.y) * (1. - mat_) * smoothstep(60., 10., far), fr = pow(1. - max(-v.y, 0.), 5.);
+  vec3 v = normalize(place - eye); float wet = max(s.g * smoothstep(.63, .84, m.r), .8 * foot.y) * (1. - mat_) * smoothstep(60., 10., far), fr = pow(1. - max(-v.y, 0.), 5.);
   c = mix(c, mix(rim, zenith, .5) * .9, wet * (.05 + .8 * fr)); c += (rim * .45) * (1. - mat_) * .16 * fr * hollow * w;
   seen = vec4(c, log2(far));
 }`;
