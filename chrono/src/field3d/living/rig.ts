@@ -58,7 +58,7 @@ export class Rig {
         /* (a reach the arm is too short for is helped by the collarbone, as a man helps himself) */
         const near = lerp(X[ha]!, led.at, led.k), reach = len(minus(J[fo]!, J[ar]!)) + len(minus(J[ha]!, J[fo]!)), far = len(minus(near, X[ar]!)), easy = Math.max(0.93 * reach, len(minus(X[ha]!, X[ar]!)));
         if (far > easy) { const e = part(aim(minus(X[ar]!, X[cl]!), plus(minus(X[ar]!, X[cl]!), times(unit(minus(near, X[ar]!)), Math.min(0.06, far - easy)))), 1); set(cl, mul(e, W[cl]!)); set(so, W[cl]!); const wa = W[ar]!, wf = W[fo]!; set(ar, wa); set(fo, wf); set(ha, W[ha]!); }
-        this.two(ar, fo, ha, near, 1, plus(times([g * 0.35, -1, -0.15], 0.09 * (led.low ?? 0)), rot(W[i.sp4!]!, times([g, 0.05, -0.55], 0.32 * (led.wide ?? 0))))); set(ha, mix(at('hand' + s), led.turn, led.k));
+        this.two(ar, fo, ha, near, 1, plus(times([g * 0.35, -1, -0.15], 0.09 * (led.low ?? 0)), rot(W[i.sp4!]!, times([g, 0.05, -0.55], 0.42 * (led.wide ?? 0))))); set(ha, mix(at('hand' + s), led.turn, led.k));
       }
       /* the turn about the arm's own line comes on gradually down it; the roll of the hand is shared by the forearm */
       const a0 = unit(minus(J[fo]!, J[ar]!)), b0 = unit(minus(J[ha]!, J[fo]!)), wa = W[ar]!, wf = W[fo]!, wh = W[ha]!, tw = twist(mul(inv(W[cl]!), wa), a0), roll = twist(mul(inv(wa), wf), b0), hand = twist(mul(inv(wf), wh), b0);
