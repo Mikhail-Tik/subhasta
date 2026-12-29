@@ -1969,8 +1969,8 @@
 - status: claimed
 - owner: codex-opus · 2026-12-29 UTC
 - branch: `codex-opus/L-118-suburb`
-- evidence: арьергард Корфа 18 августа с 7:00 стоит двумя прямыми линиями через Петербургское предместье. Martens, Vor fünfzig Jahren, I, Stuttgart 1862, с. 97–99 (bsb10406566, сканы 105–107): русские обороняются «von Haus zu Haus», стоят «hinter Holzbeugen» (за поленницами), вюртембержцы рассыпаны «an der Hecke des Gartens», раненых ведут за садовый домик
-- files: `chrono/src/field3d/{army,crowd}.ts`, `chrono/src/field3d/shared/around.ts`, `chrono/src/field3d/{village,view}.ts`, `chrono/src/field3d/shared/posts.ts` (новый), новый тест, `audit/2026-12-*/l118-*`
+- evidence: арьергард Корфа 18 августа с 7:00 стоит двумя прямыми линиями через Петербургское предместье. Martens, Vor fünfzig Jahren, I, Stuttgart 1862, bsb10406566, сканы 105–107. С. 97, предместье «Starnaja» 17 августа: «die von Haus zu Haus sich vertheidigenden Russen»; с. 98–99, Петербургское предместье 18-го: егеря Корфа держатся «in Häusern und Gärten», русские стоят «hinter Holzbeugen» (за поленницами), вюртембержцы рассыпаны «an der Hecke des Gartens», раненых ведут за садовый домик
+- files: `chrono/src/field3d/{army,crowd}.ts`, `chrono/src/field3d/shared/around.ts`, `chrono/src/field3d/{village,view,works,drill,cut}.ts`, `chrono/src/field3d/shared/posts.ts` (новый), новый тест, `audit/2026-12-*/l118-*`
 - accept: среди изб люди бьются рассыпанно: из-за угла, плетня, поленницы; остальные ждут за стеной; никто не целится в стену; где строй держит улицу, строй остаётся
 
 ### L-119 P1 Смоленск 1:1: ночью на 6 (18) августа город не очищен
