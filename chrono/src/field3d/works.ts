@@ -237,9 +237,9 @@ function* stages(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>,
   };
   const height = (x: number, z: number): number => g.heightAt(x, z);
   for (const v of villages) {
-    const at = settle(v, height);
+    const at = v.laid ?? settle(v, height);
     /* an izba stands gable-end to the street, its yard and garden behind it (field3d/village.ts) */
-    for (const q of at.lots) if (q.stone) stoneHouse(q.x, q.z, q.yaw, q.stone.l, q.stone.w, q.stone.h); else lot(m, height, q.x, q.z, q.yaw, q.seed, { planks: v.town, garden: v.houses <= 20 });
+    for (const q of at.lots) if (q.stone) stoneHouse(q.x, q.z, q.yaw, q.stone.l, q.stone.w, q.stone.h); else lot(m, height, q.x, q.z, q.yaw, q.seed, { planks: v.town, garden: q.garden ?? v.houses <= 20, plain: v.houses > 20, stack: q.stack });
     /* an Orthodox church stands with its altar (the apse) to the east */
     if (v.church) church(m, height, v.x, v.z);
     for (const q of at.wells) well(m, height, q.x, q.z, q.yaw);
@@ -842,6 +842,11 @@ export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
           c *= 0.86 + 0.28 * n2(vec2(along * 0.8, vW.y * 5.0));
         }
         else if (vK < 1.5) c *= 1.0 - 0.28 * near_ * smoothstep(0.35, 0.5, abs(fract(vW.y / 0.24) - 0.5));  /* log courses */
+        else if (vK > 2.2 && vK < 2.3) {                                                                     /* L-118: loose hay: stalks hanging down the rick's side */
+          float round_ = atan(n.z, n.x) * 1.5 + dot(vW.xz, vec2(-n.z, n.x)), fine = 1.0 - smoothstep(9.0, 40.0, d);
+          c *= 0.8 + 0.3 * n2(vec2(round_ * 2.2 + 0.5 * vW.y, vW.y * 1.1));
+          c *= 1.0 + fine * (0.55 * n2(vec2(round_ * 34.0 + 5.0 * n2(vW.xz + vW.y), vW.y * 3.4)) - 0.28);
+        }
         else if (vK < 2.5) c *= 0.82 + 0.3 * n2(vec2(vW.x + vW.z, vW.y * 6.0) * 3.0) * near_;                /* thatch */
         else if (vK > 3.5 && vK < 4.5) c *= 0.9 + 0.35 * pow(max(dot(n, normalize(uSun + normalize(uEye - vW))), 0.0), 12.0);     /* metal and glaze catch the sun */
         else if (vK > 2.5 && vK < 3.5) c *= 0.93 + 0.1 * n2(vW.xz * 0.2 + vW.y * 0.3);                                         /* limewash */

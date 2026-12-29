@@ -16,6 +16,7 @@ import { dayOfYear, localSun } from './common';
 import type { Ground } from './ground';
 import { NOISE_GLSL } from './shared/finish';
 import { SCREEN_CLOCK } from './rain';
+import { within } from './shared/rampart';
 import { buildStars, type Stars } from './shared/stars';
 import { GROUND_GLSL } from './trees';
 
@@ -26,8 +27,18 @@ interface Land { toLocal(lat: number, lng: number): { x: number; z: number }; he
 const MEN = 110, ALONG = 15, DEEP = 24, BEHIND = 60, SIGHT = 1500, MAX_FIRES = 3000;
 const own = (n: number): number => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 
-/** The fires of every night the battle touches, by the units' records. `men`: how many a unit had. */
-export function campFires(b: TacticalBattle, land: Land, men: ReadonlyMap<string, number>): CampFire[] {
+/** (ours) how near to a town's wall a fire of a bivouac is laid, m */
+const WALL_FOOT = 60;
+/** The fires of every night the battle touches, by the units' records. `men`: how many a unit had. `walls`: the town's own walls, where the field has them.
+ *  L-119: near a town no fires are laid, for its houses; but who lay before its walls had his: at Smolensk «the ground, which rose in a gentle slope to the town, was
+ *  covered with the fires of bivouacs, set in lines about parallel; then the walls made a dark zone» — within them there are none (G. de Chambray. Histoire de l'expédition de Russie. 2e éd. T. 1.
+ *  Paris, 1825, p. 317; the editors' translation). */
+export function campFires(b: TacticalBattle, land: Land, men: ReadonlyMap<string, number>, walls: readonly { pts: { x: number; z: number }[] }[] = []): CampFire[] {
+  const inTown = (x: number, z: number): boolean => walls.some((w) => within(w.pts, x, z)), byWall = (x: number, z: number): boolean => inTown(x, z) || walls.some((w) => w.pts.some((a, i) => {
+    const c = w.pts[i + 1]; if (!c) return false;
+    const dx = c.x - a.x, dz = c.z - a.z, f = Math.min(1, Math.max(0, ((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz || 1)));
+    return Math.hypot(a.x + dx * f - x, a.z + dz * f - z) < WALL_FOOT;
+  }));
   const at = battleClock(b), out: CampFire[] = [], taken = new Set<string>(), [w, n, e, s] = land.bounds;
   const towns = b.features.filter((f) => f.kind === 'town' && f.point).map((f) => land.toLocal(f.point!.lat, f.point!.lng));
   const end = Math.max(0, ...b.units.flatMap((u) => u.positions.map((q) => Math.floor(at(q.time, q.date) / 1440)))), day0 = dayOfYear(b.date.start);
@@ -39,10 +50,10 @@ export function campFires(b: TacticalBattle, land: Land, men: ReadonlyMap<string
       const now = there.get(u.id), first = [...u.positions].sort((p, q) => at(p.time, p.date) - at(q.time, q.date))[0];
       /* a unit whose first record is of the next day slept near where it is first seen */
       const p = now ? { lat: now.lat, lng: now.lng, state: now.state } : first && at(first.time, first.date) - deep < 14 * 60 ? { ...first.coord, state: first.state } : null;
-      return p && !now?.moving ? [{ u, ...land.toLocal(p.lat, p.lng), attacking: p.state === 'attacking', stands: !!now || p.state !== 'attacking' }] : [];
+      return p && !now?.moving ? [{ u, ...land.toLocal(p.lat, p.lng), attacking: p.state === 'attacking', stands: !!now || p.state !== 'attacking', before: walls.length > 0 && !!now && p.state === 'reserve' && !inTown(land.toLocal(p.lat, p.lng).x, land.toLocal(p.lat, p.lng).z) }] : [];
     });
     camps.forEach((c, i) => {
-      if (towns.some((t) => Math.hypot(t.x - c.x, t.z - c.z) < 1200)) return;
+      if (inTown(c.x, c.z) || (!c.before && towns.some((t) => Math.hypot(t.x - c.x, t.z - c.z) < 1200))) return;
       const foes = camps.filter((o) => o.u.side !== c.u.side);
       let dx = 0, dz = -1;
       if (foes.length) {
@@ -59,7 +70,7 @@ export function campFires(b: TacticalBattle, land: Land, men: ReadonlyMap<string
         const x = c.x - dx * deepness - dz * along, z = c.z - dz * deepness + dx * along, key = `${night}:${Math.round(x / 9)}:${Math.round(z / 9)}`;
         if (x < w + 60 || x > e - 60 || z < n + 60 || z > s - 60 || taken.has(key)) continue;
         /* no fire where the enemy stands: two records a few hundred metres apart are of the two armies' pickets, not of their camps */
-        if (foes.some((f) => f.stands && Math.hypot(f.x - x, f.z - z) < 450)) continue;
+        if (foes.some((f) => f.stands && !(c.before && inTown(f.x, f.z)) && Math.hypot(f.x - x, f.z - z) < 450) || byWall(x, z)) continue;
         const y = land.heightAt(x, z);
         if (Math.hypot(land.heightAt(x + 6, z) - y, land.heightAt(x, z + 6) - y) > 1.8) continue;
         taken.add(key);
@@ -71,7 +82,7 @@ export function campFires(b: TacticalBattle, land: Land, men: ReadonlyMap<string
 }
 
 /** what army.ts knows of the battle on a ground: the night is built from it where the field's fire is (fire.ts) */
-export const NIGHTS = new WeakMap<Ground, { b: TacticalBattle; men: ReadonlyMap<string, number> }>();
+export const NIGHTS = new WeakMap<Ground, { b: TacticalBattle; men: ReadonlyMap<string, number>; walls?: readonly { pts: { x: number; z: number }[] }[] }>();
 
 /* the clouds of the field's sky (common.ts, skyDome): where they stand before the stars */
 const VEIL = `${NOISE_GLSL}
@@ -95,8 +106,8 @@ export class Night {
   private readonly span: THREE.InstancedBufferAttribute;
   private night = NaN;
 
-  constructor(private readonly g: Ground, private readonly shared: Record<string, THREE.IUniform>, private readonly b: TacticalBattle, men: ReadonlyMap<string, number>) {
-    this.fires = campFires(b, g, men);
+  constructor(private readonly g: Ground, private readonly shared: Record<string, THREE.IUniform>, private readonly b: TacticalBattle, men: ReadonlyMap<string, number>, walls: readonly { pts: { x: number; z: number }[] }[] = []) {
+    this.fires = campFires(b, g, men, walls);
     this.group.name = 'Ночь';
     /* one night's fires at a time are in the buffers */
     const per = new Map<number, number>(); for (const f of this.fires) per.set(f.night, (per.get(f.night) ?? 0) + 1);

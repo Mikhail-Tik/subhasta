@@ -31,6 +31,8 @@ import { napGlsl, napMain } from './shared/nap';
 import { B, BEARD, BEARDED, MOUSTACHE, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, Builder, gun, horseAndRider, horseBody, infantryman, officer, teamHorse } from './geometry';
 import { Around, AROUND_GLSL, type Rest, stepOf } from './shared/around';
 import type { Block } from './shared/elbowroom';
+import { BEND, HIDE, hidden, POST_FROM, POST_KIND, postAt, type Posted, PostRows, POSTS_GLSL } from './shared/posts';
+import { packShade, type Shade, TORN, TORN_BACK, TORN_GLSL, TORN_MOST, tornOf } from './shared/torn';
 import { type TreeList, Woods, WOODS_GLSL } from './shared/woods';
 import { type Height, HEIGHTS, packHeight, STATURE_GLSL } from './shared/stature';
 import { type Lip, packLip, WHISKERS_GLSL } from './shared/whiskers';
@@ -44,17 +46,18 @@ import { ASTRIDE, DOWNED_GLSL, LAIN_GLSL, packSaddles, riderless, RIDER_GLSL, RI
 import { HIND, STANDING_GLSL } from './shared/standing';
 import { type Down, LOOKS, NEIGHBOUR, PASSES, STARTLE_GLSL } from './shared/startle';
 import { aboutGun } from './shared/laying';
+import { SIT_GLSL } from './shared/sitting';
 import { UNDERFIRE_GLSL, WAITS_GLSL } from './shared/underfire';
 import { easeOf, gunnerAt, GUNNERS_GLSL, crewSheet, gunSeed, packRounds, POSTS, readyAt, roundAt, type Rounds, SERVE_GLSL, withTrail } from './shared/gunners';
 import { type Bout, bouted, extentOf, GATE, gateOf, hash11, mirror, packGate, type Gate, LED, led, MIX, oslotOf, packStray, press, slotOf, stray, unpackStray, type Lines } from './drill';
-import { GUN_STEP, gunOnWay, lengthOnWay, onWay, WAY_GLSL, Ways } from './crossing';
+import { GUN_STEP, gunOnWay, lengthOnWay, onWay, WAY_GLSL, FILING_GLSL, Ways } from './crossing';
 import { LIMB_GLSL } from './shared/walk';
 /** The shader's hash, on the CPU (field3d/drill.ts): so the smoke of a gun leaves its muzzle at the instant the shader fires it. */
 export { hash11 };
 
-export type Formation = 'line' | 'column' | 'square' | 'open' | 'march' | 'crew' | 'team' | 'escort';
+export type Formation = 'line' | 'column' | 'square' | 'open' | 'posts' | 'march' | 'crew' | 'team' | 'escort';
 export type Gait = 'halt' | 'march' | 'quick' | 'charge' | 'fire' | 'crew' | 'order' | 'skirmish' | 'melee' | 'back';
-export const FORM: Record<Formation, number> = { line: 0, column: 1, square: 2, open: 3, march: 4, crew: 5, team: 6, escort: 7 };
+export const FORM: Record<Formation, number> = { line: 0, column: 1, square: 2, open: 3, /* L-118: each at his post among the houses, in open order for the figures */ posts: 3, march: 4, crew: 5, team: 6, escort: 7 };
 /** L-78: how long the way back from a hand-to-hand is walked, s; then the men turn to the front again */
 export const BACK_FOR = 130;
 /** and how long the lines stand point to point, s */
@@ -132,10 +135,16 @@ export interface UnitPose {
   stride?: number;
   /** L-110: a crew's rounds about the beat `volley` (shared/gunners.ts) */
   rounds?: Rounds;
+  /** L-116: it waits in a wood, and its men sit down: for how long it has waited and until when all must be up, s (shared/sitting.ts) */
+  sits?: { since: number; till: number };
   /** L-90: how much of the day's fire it has behind it, 0…1 (shared/worn.ts powderAfter()) */
   fought?: number;
   /** L-75: where it stands at rest, in `form` and in `formTo`: among the houses of a town its files go round them (shared/around.ts) */
   rest?: Rest; restTo?: Rest;
+  /** L-118: in the form 'posts': the post of each man among the houses (shared/posts.ts), in `form` and in `formTo` */
+  post?: Posted; postTo?: Posted;
+  /** L-115: how much wood there is about it, at the left end of its front and at the right, 0…1 (shared/torn.ts) */
+  wood?: Shade;
   /** each man in his own step (the route step), not in the cadence of the ranks */
   free?: boolean;
   /** L-77: how far the ranks have lost their dressing, and how far the body has come apart, 0…1 (drill.ts stray()) */
@@ -150,6 +159,8 @@ export interface UnitPose {
    *  is, m, and which of the two formations goes on it (`form`, `formTo`); that one's place is the way's, not x, z and yaw */
   way?: number;
   s?: number;
+  /** L-119: how far those who stand along a way side by side have turned to go down it, 0 to 1 */
+  turned?: number;
   on?: boolean;
   onTo?: boolean;
   /** L-87: a way open through the body for its own side (drill.ts gateOf()); a standing body only */
@@ -173,6 +184,8 @@ export interface Fallen {
   alone?: boolean; from?: number;
 }
 
+/** no deck under a man: he stands on the ground (crossing.ts gives such a height where a way has none) */
+const NONE_UP = -9000;
 /** how far a point (from a formation's own point, m) stands from the ground it covers; 0 inside */
 const outside = (x: number, z: number, yaw: number, e: readonly number[]): number => {
   const c = Math.cos(yaw), s = Math.sin(yaw), lx = x * c + z * s, lz = z * c - x * s;
@@ -195,6 +208,7 @@ const extrasOf = (s: UnitSpec): number => (s.officers ?? 0) + partyOf(s.colours)
 const extraKind = (s: UnitSpec, k: number): number => { const j = k - (s.officers ?? 0); return j < 0 ? (k % 6 < 3 ? 3 : 4) : j < s.colours!.length ? 5 : 4; };
 const FLAGS = 'colours';
 
+const NOT_TORN = { x: 0, z: 0, turn: 0 };
 const COLS = 10;
 /** within this of the eye a part's place among the houses is reckoned at once, m (L-75) */
 const AROUND_NEAR = 400;
@@ -480,10 +494,11 @@ vec4 gateOf(vec4 w, float code, vec2 a, float form, float alive, float seed, boo
   return vec4(d, far, clamp((abs(w.w) - hash11(seed * 23.7) * ${GATE.late.toFixed(2)}) * (horse ? ${GATE.horse.toFixed(2)} : ${GATE.foot.toFixed(2)}) / max(far, 0.05), 0.0, 1.0));
 }
 
-${WAY_GLSL}
+${WAY_GLSL}${FILING_GLSL}
 /* his place in a column on its way (crossing.ts onWay(), the same reckoning): on the ground, and his facing; u7 — the way's row and one,
    how far along it the column's head is */
 vec3 onWay(vec4 u7, float form, float n, vec4 a, vec4 g, vec4 h, bool rigid, out float y) {
+  if (u7.z > 3.5) { vec4 w = wayAt(u7.x - 1.0, u7.y + a.x, y); return vec3(w.xy + r2(vec2(0.0, max(a.y, 0.0)), w.z), w.z + a.z + filing(n, fract(u7.z) * 2.5)); }   // L-117: along a wall, side by side; L-119: and down it by threes
   float per = form > 5.5 && form < 6.5 ? 4.0 : form > 6.5 ? max(h.y, 1.0) : rigid ? 1.0 : 0.0, s = u7.y - a.y, side = a.x, turn = a.z;
   if (per > 0.5) {
     float gi = floor(n / per), dir = form > 6.5 ? 1.0 : -1.0;
@@ -497,9 +512,11 @@ vec3 onWay(vec4 u7, float form, float n, vec4 a, vec4 g, vec4 h, bool rigid, out
    own: metres he has walked by himself (to a new place in the ranks, a skirmisher to a new spot), moving: 1 while he does */
 /* H-38: where people of the field's small scenes stand, the men of the ranks leave them room (x, z, how wide; 0: nowhere) */
 uniform vec3 uAway;
-${AROUND_GLSL}${WOODS_GLSL}${STATURE_GLSL}${WHISKERS_GLSL}
+${AROUND_GLSL}${POSTS_GLSL}${WOODS_GLSL}${TORN_GLSL}${STATURE_GLSL}${WHISKERS_GLSL}
 /* L-75: how much farther back this man stands than his place in the ranks, for a house across his file */
 float gBack = 0.0;
+/* L-115: how much wood there is about his body: nobody keeps step there */
+float gWild = 0.0;
 /* L-105: how far the gun is turned from the front of its battery (its limber is not) */
 float gAim = 0.0;
 bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own, out float moving) {
@@ -512,24 +529,29 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   vec4 u9 = U(9, row); float party = u6.y - 6.0 * floor(u6.y / 6.0 + 0.01);
   bool withColours = off && -n - 1.0 > u6.y - party - 0.5;
   if (off ? -n - 1.0 > u6.y - 0.5 || u3.z < 0.5 : n > u3.z - 0.5) return false;
-  vec4 a = off ? oslot(u0.w, -n - 1.0, u6.y, u3.z, u1, u4, u9.z) : slot(u0.w, n, seed, u3.z, u1, u4);
+  /* L-118: among the houses he has a post of his own (shared/posts.ts) */
+  vec4 u8 = U(8, row); bool postA = posted(floor(u8.x)), postB = u3.y > 0.0 && posted(floor(u8.y)); vec4 pA_ = postA ? postOf(floor(u8.x), n) : vec4(0.0), pB_ = postB ? postOf(floor(u8.y), n) : vec4(0.0);
+  if (pA_.y > 5e4 || pB_.y > 5e4) return false;
+  vec4 a = postA ? vec4(pA_.xyz, 0.0) : off ? oslot(u0.w, -n - 1.0, u6.y, u3.z, u1, u4, u9.z) : slot(u0.w, n, seed, u3.z, u1, u4);
   if (a.w < -0.5) return false;
   float both = U(7, row).w;
-  vec4 st = both != 0.0 ? stray(u0.w, off ? 0.0 : n, u3.z, seed, u0.w > 3.5 ? 0.0 : float(row), a.xy, both) : vec4(0.0);
+  vec4 st = both != 0.0 && !postA ? stray(u0.w, off ? 0.0 : n, u3.z, seed, u0.w > 3.5 ? 0.0 : float(row), a.xy, both) : vec4(0.0);
   gAlone = st.w;
   bool flipA = mod(u6.z, 2.0) > 0.5, flipB = u6.w > 0.5, rigid = mod(floor(u6.z * 0.5), 2.0) > 0.5;
   vec4 u7 = U(7, row);
-  bool onA = mod(u7.z, 2.0) > 0.5, onB = u7.z > 1.5;
+  bool onA = mod(u7.z, 2.0) > 0.5, onB = mod(u7.z, 4.0) > 1.5;
   float deck = -1e4, none;
   if (onA) a.xyz += st.xyz;
   vec3 wa = onA ? onWay(u7, u0.w, n, a, u1, u4, rigid, deck) : vec3(0.0);
-  if (flipA && !off) a.x = mirrored(u0.w, n, a.x, u1, u4);
-  if (!withColours && party > 0.5 && !onA) a.x = madeWay(u0.w, a.xy, u3.z, u1, u4, party, u9.z);
+  if (flipA && !off && !postA) a.x = mirrored(u0.w, n, a.x, u1, u4);
+  if (!withColours && party > 0.5 && !onA && !postA) a.x = madeWay(u0.w, a.xy, u3.z, u1, u4, party, u9.z);
+  vec2 shade = fract(u8.xy) / 0.98; bool torn = shade.x + shade.y > 0.004; gWild = min(1.0, shade.x + shade.y);
+  if (torn && u0.w < 1.5 && !onA) a.xyz += tornOf(a.xy, float(row), seed, shade, u1.x * u1.z * 0.5, u1.z);
   /* the passage of lines: where he goes while a way is open through his body (drill.ts gateOf(), the same reckoning) */
   vec4 gate = u3.y <= 0.0 && u6.w > 1.5 && !onA ? gateOf(u5, u6.w, a.xy, u0.w, u3.z, seed, u6.z > 3.5, u1, u4) : vec4(0.0);
   /* by his steady place: a man who sways in his rank does not change his file at the corner of a house */
-  vec4 u8 = U(8, row);
-  vec2 ra = onA ? vec2(0.0, 1.0) : aroundOf(u8.x, u0.w, a.xy), rb = vec2(0.0, 1.0);
+  vec2 ra = onA ? vec2(0.0, 1.0) : postA ? vec2(0.0, pA_.w < 0.5 ? 1.0 : 0.0) : aroundOf(floor(u8.x), u0.w, a.xy), rb = vec2(0.0, 1.0);
+  if (postA) gNook = pA_.w;
   if (!onA) a.xyz += st.xyz;
   a.y += ra.x; gBack = ra.x;
   if (u6.w < -0.5) {
@@ -552,15 +574,16 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
     }
   }
   if (u3.y > 0.0) {
-    vec4 b = off ? oslot(u3.x, -n - 1.0, u6.y, u3.z, u1, u4, u9.z) : slot(u3.x, n, seed, u3.z, u1, u4);
+    vec4 b = postB ? vec4(pB_.xyz, 0.0) : off ? oslot(u3.x, -n - 1.0, u6.y, u3.z, u1, u4, u9.z) : slot(u3.x, n, seed, u3.z, u1, u4);
     if (b.w < -0.5) return false;
-    vec4 sb = both != 0.0 ? stray(u3.x, off ? 0.0 : n, u3.z, seed, u3.x > 3.5 ? 0.0 : float(row), b.xy, both) : vec4(0.0);
+    vec4 sb = both != 0.0 && !postB ? stray(u3.x, off ? 0.0 : n, u3.z, seed, u3.x > 3.5 ? 0.0 : float(row), b.xy, both) : vec4(0.0);
     gAlone = mix(gAlone, sb.w, u3.y);
     if (onB) b.xyz += sb.xyz;
     vec3 wb = onB ? onWay(u7, u3.x, n, b, u1, u4, rigid, none) : vec3(0.0);
-    if (flipB && !off) b.x = mirrored(u3.x, n, b.x, u1, u4);
-    if (!withColours && party > 0.5 && !onB) b.x = madeWay(u3.x, b.xy, u3.z, u1, u4, party, u9.z);
-    if (!onB) { rb = aroundOf(u8.y, u3.x, b.xy); b.xyz += sb.xyz; b.y += rb.x; }
+    if (flipB && !off && !postB) b.x = mirrored(u3.x, n, b.x, u1, u4);
+    if (!withColours && party > 0.5 && !onB && !postB) b.x = madeWay(u3.x, b.xy, u3.z, u1, u4, party, u9.z);
+    if (torn && u3.x < 1.5 && !onB) b.xyz += tornOf(b.xy, float(row), seed, shade, u1.x * u1.z * 0.5, u1.z);
+    if (postB) rb = vec2(0.0, pB_.w < 0.5 ? 1.0 : 0.0); else if (!onB) { rb = aroundOf(floor(u8.y), u3.x, b.xy); b.xyz += sb.xyz; b.y += rb.x; }
     gBack = mix(ra.x, rb.x, u3.y);
     vec2 pb = onB ? wb.xy - u0.xy : u5.yz + r2(b.xy, u5.x);
     float yb = onB ? wb.z : u5.x + b.z;
@@ -630,7 +653,8 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   if (u6.x > 1.0) {
     /* on his way out he spreads to his round, on his way back he leaves it */
     bool out_ = u2.x > 6.5 && u2.x < 7.5;
-    float amp = (out_ ? 1.0 : abs(u0.w - 3.0) < 0.5 ? 1.0 - u3.y : u3.y) * (abs(u0.w - 3.0) < 0.5 ? ra.y : rb.y);
+    bool openA = abs(u0.w - 3.0) < 0.5, openB = u3.y > 0.0 && abs(u3.x - 3.0) < 0.5;
+    float amp = (openA ? (1.0 - u3.y) * ra.y : 0.0) + (openB ? u3.y * rb.y : 0.0);
     float P = u6.x, t = uTime + hash11(seed * 4.7) * P, k = floor(t / P), c = t - k * P;
     vec2 s0 = spot(seed, k), s1 = spot(seed, k + 1.0);
     float w = clamp((c - (P - 6.0)) / 5.0, 0.0, 1.0), e = w * w * (3.0 - 2.0 * w);
@@ -640,6 +664,11 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
     if (out_ && amp > 0.5) {
       own += e * L + k * 4.6;
       if (w > 0.0 && w < 1.0) { moving = 1.0; float yd = atan(sd.x, -sd.y); yaw = mixA(yaw, yd, min(1.0, min(w, 1.0 - w) * 8.0)); }
+    }
+    /* L-118: he has fired: back behind the corner to load, or down behind the fence; and out again */
+    if (out_ && gNook > 1.5 && gNook < 4.5) {
+      gHide = hiddenAt(c, P);
+      if (gNook < 3.5) { p += r2(vec2(gNook > 2.5 ? ${HIDE.side.toFixed(2)} : -${HIDE.side.toFixed(2)}, ${HIDE.back.toFixed(2)}) * gHide, yaw); own += gHide * ${Math.hypot(HIDE.side, HIDE.back).toFixed(3)}; if (gHide > 0.01 && gHide < 0.99) moving = 1.0; }
     }
   }
   /* L-105: a gun lies on its mark, and the men who serve it stand about it as it lies; those by the limber stay (shared/laying.ts, manAt() the same) */
@@ -664,7 +693,7 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   /* the colours go to another place in the battalion: they walk there, whatever it does */
   if (withColours) { own -= u9.z; if (abs(u9.w) > 0.04) moving = 1.0; }
   vec2 xz = u0.xy + p;
-  if (u0.w < 4.5) xz = roundTrunks(xz, sway, along, u6.z > 3.5);
+  if (u0.w < 4.5 && deck < -9000.0) xz = roundTrunks(xz, sway, along, u6.z > 3.5);
   if (uAway.z > 0.0 && slotKind(aSlot) < 0.5 && distance(xz, uAway.xy) < uAway.z) return false;
   at = vec3(xz.x, ground(xz), xz.y);
   /* on the deck of the bridge, not on the river's bed under it */
@@ -782,7 +811,7 @@ void arm(inout vec3 p, inout vec3 n, bool fore, bool left, vec3 from, vec3 to, v
   p += to - from;
 }
 
-${SERVE_GLSL(B)}${STARTLE_GLSL}${UNDERFIRE_GLSL}${WAITS_GLSL}${BEARER_VS.own}void main() {
+${SERVE_GLSL(B)}${STARTLE_GLSL}${UNDERFIRE_GLSL}${WAITS_GLSL}${SIT_GLSL}${BEARER_VS.own}void main() {
   vec3 at; float yaw; float rank; float own; float walking;
   bool bare = isBare(aSlot);
   vec4 marks = marksOf(aSlot.z, foughtOf(int(aSlot.x + 0.5)));
@@ -791,6 +820,7 @@ ${SERVE_GLSL(B)}${STARTLE_GLSL}${UNDERFIRE_GLSL}${WAITS_GLSL}${BEARER_VS.own}voi
   vec4 u2 = U(2, row), u3 = U(3, row), u4 = U(4, row), u6 = U(6, row);
   float gait = u2.x, seed = aSlot.z;
   if (gBack > 1.5 && gait > 3.5 && gait < 4.5) gait = 6.0;   // L-75: with a house before him he does not fire
+  if (gNook > 4.5 && gait > 6.5 && gait < 7.5) gait = 6.0;   // L-118: he waits behind the house, or in his rank in the street
   /* L-110: he serves a gun: which of the eight he is, how he bends at his work */
 #ifdef ON_FOOT
   bool serving = gPost > -0.5;
@@ -815,7 +845,7 @@ ${BEARER_VS.start}
   float step = serving ? 0.55 : max(u2.z, 0.3), pace_ = serving ? smoothstep(0.0, 0.7, gGoes) : 1.0;
   float dist = (unitWalks ? (gait > 2.1 && gait < 2.4 ? -u2.y : u2.y) : 0.0) + own;
   /* in close order the ranks keep step; on the road and by himself each man walks his own */
-  float lag = u4.w > 0.5 || !unitWalks ? hash11(seed * 5.3) : hash11(seed * 5.3) * 0.03;
+  float lag = u4.w > 0.5 || !unitWalks ? hash11(seed * 5.3) : hash11(seed * 5.3) * max(0.03, gWild);
   float ph = dist / (2.0 * step) + lag;
   float beta = run ? 0.38 : 0.62, lift = run ? 0.2 : 0.09;
   float d = beta * 2.0 * step * pace_; lift *= pace_;
@@ -838,15 +868,24 @@ ${BEARER_VS.start}
     float h = min(hL, hR);
     hipY = ${JOINT.ankleL[1]} + (h > 8.0 ? reach * 0.995 : h);
   } else hipY = ${JOINT.ankleL[1]} + reach;
+  /* L-116: his battalion waits in a wood, and he has sat down (shared/sitting.ts): the feet go forward, the hips to the ground, the knees come up */
+  float sit = 0.0;
+  if (idle > 0.5 && !goes && nth > -0.5 && u6.w > -0.5 && u6.w < 1.5 && u3.y <= 0.0) { vec4 rests = U(5, row); if (rests.w < 0.0) sit = sitsAt(uTime, rests.y, rests.z, seed); }
+  if (sit > 0.0) {
+    float far_ = 0.36 + (rank < 0.5 ? 0.3 : 0.1) * hash11(seed * 19.9), tuck = 0.03 + 0.1 * hash11(seed * 21.7), up = 0.05 * sin(PI * sit);
+    fL = mix(fL, vec2(-far_, up), sit); fR = mix(fR, vec2(-far_ + tuck, up), sit); hipY = mix(hipY, 0.17, sit);
+  }
   /* L-98: a ball has gone close by, a man has fallen near (shared/startle.ts): the knees give, the trunk and the head go down, the head turns; the feet stay */
   vec3 st = startled(at.xz, yaw, seed);
-  hipY -= 0.085 * st.x + bent.y;
+  float low = gNook > 3.5 && gNook < 4.5 ? gHide * (0.55 + 0.6 * hash11(seed * 61.3)) : 0.0;   // L-118: he loads bent down behind the fence, each as low as he cares to
+  hipY -= 0.085 * st.x * (1.0 - sit) + bent.y + ${BEND.toFixed(2)} * low;
   float bob = hipY - ${JOINT.hipL[1]};
   /* the living rank: standing, no man is quite square to the front nor quite upright, and each breathes in his own rhythm */
   float lean = gLed > 0.5 && gLed < 1.5 ? 0.24 : run ? 0.28 : melee ? 0.1 + 0.22 * thrust : goes ? 0.05 : (hash11(seed * 29.1) - 0.5) * 0.06;
   if (melee) yaw += 0.3 * (hash11(seed * 55.7) - 0.5) + 0.12 * sin(uTime * 0.9 + seed * 40.0);
   if (!goes && !serving) yaw += (hash11(seed * 41.3) - 0.5) * 0.1;
   lean += bent.x + st.x * (0.14 + 0.36 * hash11(seed * 87.1));
+  lean = mix(lean, 0.16 + 0.26 * hash11(seed * 47.9), sit) + 0.2 * low;
   float breath = sin(uTime * (1.25 + 0.5 * hash11(seed * 17.7)) + seed * 31.0) * (goes ? 0.4 : 1.0);
 
   /* what the musket does (shared/hold.ts): from which hold he brings it to which, and how far along he is — 0 shoulder, 1 levelled for the charge,
@@ -931,7 +970,17 @@ ${BEARER_VS.start}
       limbY(p,n,pivot,(hash11(seed * 13.6)-.5)*.41);
       limbZ(p,n,pivot,(carry-.5)*.17);
     }
-    lean += .118*tired;
+    lean += .118*tired*(1.-sit);
+  }
+  /* he who sits has the musket upright between his knees, its butt on the ground; both hands are on it, or the left lies low, by his knee */
+  if (sit > 0.0) {
+    float ka = hash11(seed * 7.7) - 0.5, kb = hash11(seed * 57.3); vec3 o = vec3(0.0, 0.95, 0.0), m1 = rx(vec3(0.05 * kb, 0.02 - bob, -0.33 + 0.05 * ka) - o, lean) + o;
+    vec4 q1 = vec4(0.16 + 0.12 * ka + lean, -0.06 - 0.08 * kb, 0.0, 0.0); vec2 g1 = vec2(kb < 0.5 ? 0.42 : 0.62, 0.53 + 0.05 * ka);
+    if (mp < 7.5 || mp > 8.5) {
+      if (hd.y > 3.5 && hd.y < 4.5 || hd.y > 8.5 && hd.y < 9.5) mt.y -= bob;
+      mt = mix(mt, m1, sit); mq = mix(mq, q1, sit); gripA = grip; grip = g1; turns = true; hd = vec3(hd.y, 14.0, sit);
+    }
+    if (b == ${B.head}) limb(p, n, vec3(0.0, ${JOINT.neck[1]}, 0.0), sit * (0.7 * lean - 0.34 * hash11(seed * 63.1)));
   }
   float ma = mq.x, mr = mq.y, twist = mq.w;
   /* L-104: he stands under fire and waits (shared/underfire.ts): looks after the ball that has gone by, prays, crosses himself, turns to his neighbour; going
@@ -1016,7 +1065,7 @@ ${BEARER_VS.hold}  /* the wounded man's arm is over the shoulders of the man who
     }
   }
   /* the coat's tails swing with the stride */
-  if (b == ${B.tails}) limb(p, n, vec3(0.0, 0.98, 0.1), 0.1 * swing + (run ? 0.25 : 0.0));
+  if (b == ${B.tails}) limb(p, n, vec3(0.0, 0.98, 0.1), 0.1 * swing + (run ? 0.25 : 0.0) - (0.98 - lean) * sit);
   /* A glance settles for a moment before the eyes return to the front.
      Only standing figures close enough to see a face need this motion. */
   if (b == ${B.head} && !goes && (gait < .5 || idle > .5) && distance(at, uEye) < 60.) {
@@ -1058,6 +1107,7 @@ ${BEARER_VS.hold}  /* the wounded man's arm is over the shoulders of the man who
   if (upper || b == ${B.root}) p.z *= 1.0 + 0.09 * stout;
   /* L-101: his own height, by the lists of 1812 and by his place in the company (shared/stature.ts) */
   if (!handed) p *= tall;
+  p.z += 0.08 * sit;
   vec3 w = ry(p, yaw) + at;
   vN = ry(n, yaw);
   vW = w;
@@ -1867,7 +1917,7 @@ export class Crowd {
     this.palTex = new THREE.DataTexture(this.pal, PARTS, paletteRows, THREE.RGBAFormat, THREE.UnsignedByteType);
     this.palTex.needsUpdate = true;
     this.uniforms = {
-      uUnits: { value: this.tex }, uCrew: { value: this.crews }, uAround: { value: this.noHouses }, uWoods: { value: this.noHouses }, uWoodsAt: { value: new THREE.Vector4() }, uWoodsEye: { value: new THREE.Vector2() }, uWays: { value: this.ways.texture() }, uHeight: { value: height }, uHRect: { value: heightRect }, uCurve: { value: 0 }, uTime: { value: 0 },
+      uUnits: { value: this.tex }, uCrew: { value: this.crews }, uAround: { value: this.noHouses }, uPosts: { value: this.posts.texture }, uWoods: { value: this.noHouses }, uWoodsAt: { value: new THREE.Vector4() }, uWoodsEye: { value: new THREE.Vector2() }, uWays: { value: this.ways.texture() }, uHeight: { value: height }, uHRect: { value: heightRect }, uCurve: { value: 0 }, uTime: { value: 0 },
       uRoad: { value: new THREE.Vector4(...ROAD.dust) }, uBare: { value: new THREE.Vector4(0, 0, 0, 0) }, uShade: { value: null }, uShadeOn: { value: 0 },
       uPalette: { value: this.palTex }, uSun: { value: new THREE.Vector3(0.6, 0.4, 0.5).normalize() }, uSunColour: { value: new THREE.Color(1.0, 0.93, 0.82) },
       uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uSkyHour: { value: new THREE.Color() }, uGroundHour: { value: new THREE.Color() }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
@@ -2056,30 +2106,35 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     return y - curve;
   }
 
+  /* L-117: the height of the deck or of the wall the man last asked for stands on, m; NONE_UP — he stands on the ground */
+  private deckAt = NONE_UP;
   /** Where a man of a unit stands now, on the CPU: the shader's place() without the skirmisher's round (n < 0: an officer or a
    *  sergeant). False when the formation does not show him. */
   private manAt(r: number, n: number, out: Float64Array): boolean {
+    this.deckAt = NONE_UP;
     const served = this.serving(r, n); if (served) { out[0] = served.x; out[1] = served.z; return true; }
     const s = this.units[r]!, p = this.poses[r]!, alive = this.alive[r]!;
     const g = this.lines[r]!;
     const seed = Math.fround(n < 0 ? seedOf(r, 7001 + (-1 - n)) : slotSeed(s, r, n)), lead = p.colours?.z ?? 0, party = -1 - n >= (s.officers ?? 0) ? 0 : partyOf(s.colours);
     const at = (form: Formation): { x: number; z: number } | null => (n < 0 ? oslotOf(form, -1 - n, extrasOf(s), alive, g, lead) : slotOf(form, n, seed, alive, g));
-    const a = at(p.form);
-    if (!a) return false;
+    const a = p.post ? this.atPost(r, false, n, seed) : at(p.form);
+    if (!a || a.z > 5e4) return false;
     const w31 = Math.fround(packStray(p.loose ?? 0, p.scatter ?? 0, p.leave, p.last)), { loose, scatter, leave, last } = unpackStray(w31), time = this.uniforms.uTime!.value as number;
-    const off = (form: Formation, q: { x: number; z: number }): { x: number; z: number } => (w31 !== 0 ? stray(form, n < 0 ? 0 : n, alive, seed, FORM[form] > 3.5 ? 0 : r, q.x, loose, scatter, time) : NOWHERE);
-    const way = p.way !== undefined ? this.ways.lines[p.way] : undefined, oa = off(p.form, a), wa = way && p.on ? onWay(way, p.s!, s, p.form, n, { x: a.x + oa.x, z: a.z + oa.z }) : null;
+    const off = (form: Formation, q: { x: number; z: number }): { x: number; z: number } => (w31 !== 0 && form !== 'posts' ? stray(form, n < 0 ? 0 : n, alive, seed, FORM[form] > 3.5 ? 0 : r, q.x, loose, scatter, time) : NOWHERE);
+    const way = p.way !== undefined ? this.ways.lines[p.way] : undefined, oa = off(p.form, a), wa = way && p.on ? onWay(way, p.s!, s, p.form, n, { x: a.x + oa.x, z: a.z + oa.z }, p.turned) : null;
+    if (wa && !(p.formTo && (p.blend ?? 0) > 0)) this.deckAt = wa.y;
     const ca = Math.cos(p.yaw), sa = Math.sin(p.yaw);
-    const ax = madeWay(p.form, p.flip && n >= 0 ? mirror(p.form, n, a.x, g) : a.x, a.z, alive, g, wa ? 0 : party, lead);
+    const ax0 = madeWay(p.form, p.flip && n >= 0 && !p.post ? mirror(p.form, n, a.x, g) : a.x, a.z, alive, g, wa ? 0 : party, lead);
     let swayX = ca * oa.x - sa * oa.z, swayZ = sa * oa.x + ca * oa.z;
-    const blend = p.formTo ? p.blend ?? 0 : 0, gate = p.gate && !p.formTo && !wa ? gateOf(p.gate, p.form, alive, g, ax, a.z, seed, s.kind === 'horse') : null;
-    const rowA = this.around ? this.aroundRow[r * 2]! : 0, rowB = this.around ? this.aroundRow[r * 2 + 1]! : 0, ra = rowA > 0 && !wa ? this.around!.back(rowA, stepOf(p.form), ax, a.z) : 0;
-    const lx0 = ax + oa.x + (gate ? gate.x * gate.gone : 0), lz0 = a.z + oa.z + ra + (gate ? gate.z * gate.gone : 0);
+    const ta = wa ? NOT_TORN : this.torn(r, p.form, ax0, a.z, seed), ax = ax0 + ta.x, az = a.z + ta.z;
+    const blend = p.formTo ? p.blend ?? 0 : 0, gate = p.gate && !p.formTo && !wa ? gateOf(p.gate, p.form, alive, g, ax, az, seed, s.kind === 'horse') : null;
+    const rowA = this.around ? this.aroundRow[r * 2]! : 0, rowB = this.around ? this.aroundRow[r * 2 + 1]! : 0, ra = rowA > 0 && !wa ? this.around!.back(rowA, stepOf(p.form), ax, az) : 0;
+    const lx0 = ax + oa.x + (gate ? gate.x * gate.gone : 0), lz0 = az + oa.z + ra + (gate ? gate.z * gate.gone : 0);
     const f = p.bout && !p.formTo && !p.gate ? bouted(p.bout, r, n, !!p.flip, seed, lx0, lz0, time - (p.volley ?? 0)) : null, lx = lx0 + (f ? f.x : 0), lz = lz0 + (f ? f.z : 0);
     let x = wa ? wa.x : p.x + ca * lx - sa * lz, z = wa ? wa.z : p.z + sa * lx + ca * lz, along = wa ? wa.yaw : p.yaw;
     if (blend > 0) {
-      const b = at(p.formTo!);
-      if (!b) return false;
+      const b = p.postTo ? this.atPost(r, true, n, seed) : at(p.formTo!);
+      if (!b || b.z > 5e4) return false;
       const yb = p.yawTo ?? p.yaw, cb = Math.cos(yb), sb = Math.sin(yb);
       if (rigid(s)) {
         const gx = (Math.floor(n / (p.form === 'team' ? 4 : 1)) - (s.files - 1) * 0.5) * s.fileSpacing, xa = p.flip ? -gx : gx, xb = p.flipTo ? -gx : gx;
@@ -2096,9 +2151,9 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
         }
         return true;
       }
-      const bX = madeWay(p.formTo!, p.flipTo && n >= 0 ? mirror(p.formTo!, n, b.x, g) : b.x, b.z, alive, g, way && p.onTo ? 0 : party, lead), ob = off(p.formTo!, b), wb = way && p.onTo ? onWay(way, p.s!, s, p.formTo!, n, { x: b.x + ob.x, z: b.z + ob.z }) : null;
-      const rb = rowB > 0 && !wb ? this.around!.back(rowB, stepOf(p.formTo!), bX, b.z) : 0;
-      const bx = wb ? wb.x : p.x + (p.toX ?? 0) + cb * (bX + ob.x) - sb * (b.z + ob.z + rb), bz = wb ? wb.z : p.z + (p.toZ ?? 0) + sb * (bX + ob.x) + cb * (b.z + ob.z + rb);
+      const bX0 = madeWay(p.formTo!, p.flipTo && n >= 0 && !p.postTo ? mirror(p.formTo!, n, b.x, g) : b.x, b.z, alive, g, way && p.onTo ? 0 : party, lead), tb = way && p.onTo ? NOT_TORN : this.torn(r, p.formTo!, bX0, b.z, seed), bX = bX0 + tb.x, bZ = b.z + tb.z, ob = off(p.formTo!, b), wb = way && p.onTo ? onWay(way, p.s!, s, p.formTo!, n, { x: b.x + ob.x, z: b.z + ob.z }) : null;
+      const rb = rowB > 0 && !wb ? this.around!.back(rowB, stepOf(p.formTo!), bX, bZ) : 0;
+      const bx = wb ? wb.x : p.x + (p.toX ?? 0) + cb * (bX + ob.x) - sb * (bZ + ob.z + rb), bz = wb ? wb.z : p.z + (p.toZ ?? 0) + sb * (bX + ob.x) + cb * (bZ + ob.z + rb);
       const L = Math.hypot(bx - x, bz - z), T = Math.max(p.span ?? 6, 1), tau = blend * T;
       const delay = hash11(seed * 19.3) * Math.min(20, 0.25 * T), v = Math.max(0.85, L / Math.max(1, T - delay - 4));
       const pr = L < 0.05 ? blend : Math.min(1, Math.max(0, ((tau - delay) * v) / L));
@@ -2115,7 +2170,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     if (p.gait === 'melee' && n >= 0 && !p.bout) { const q = press(seed, n % s.ranks, time), t = time - (p.volley ?? 0), ease = (v: number): number => { const k = Math.min(1, Math.max(0, v)); return k * k * (3 - 2 * k); }, e = ease(t / 6) * (1 - ease((t - CLASH + 8) / 8)); const u = (ca * q.x - sa * q.z) * e, v = (sa * q.x + ca * q.z) * e; x += u; z += v; swayX += u; swayZ += v; }
     const laid = blend <= 0 && !wa ? this.aimed(r, n, x, z, ra) : null;
     if (laid) { x = laid.x; z = laid.z; }
-    if (this.woods && FORM[p.form] < 4.5) this.woods.round(x, z, along, s.kind === 'horse', out, false, swayX, swayZ); else { out[0] = x; out[1] = z; }
+    if (this.woods && FORM[p.form] < 4.5 && !(wa && wa.y > NONE_UP)) this.woods.round(x, z, along, s.kind === 'horse', out, false, swayX, swayZ); else { out[0] = x; out[1] = z; }
     return true;
   }
 
@@ -2170,15 +2225,35 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     if (this.woods && FORM[form] < 4.5) { this.woods.round(at.x, at.z, at.yaw, this.units[row]!.kind === 'horse', this.xz); at.x = this.xz[0]!; at.z = this.xz[1]!; }
     return at;
   }
+  /** L-118: the posts of the bodies that fight among houses, as the figures read them */
+  private readonly posts = new PostRows();
+  /** Where a man of a body in its posts stands at this second, in its own frame: behind his corner while he loads (place(), the same reckoning); n < 0 — an officer or a sergeant. */
+  atPost(row: number, to: boolean, n: number, seed: number, sec = this.uniforms.uTime!.value as number): { x: number; z: number; turn: number; kind: number } | null {
+    const p = this.poses[row]!, of = to ? p.postTo : p.post; if (!of) return null;
+    const q = postAt(of, n), P = p.cycle ?? 0;
+    if (!p.formTo && p.gait === 'skirmish' && P > 1 && (q.kind === POST_KIND.left || q.kind === POST_KIND.right)) {
+      const t = sec + hash11(seed * 4.7) * P, h = hidden(t - Math.floor(t / P) * P, P), e = (q.kind === POST_KIND.left ? -HIDE.side : HIDE.side) * h, b = HIDE.back * h, c = Math.cos(q.turn), s = Math.sin(q.turn);
+      q.x += c * e - s * b; q.z += s * e + c * b;
+    }
+    return q;
+  }
+  /** what is built on the field, once it is known */
+  built: ((x: number, z: number) => boolean) | null = null;
   /** L-75: a town stands on the field: nobody at rest stands inside what is built (a predicate: a point, m, is built over). */
   among(built: (x: number, z: number) => boolean): void {
-    this.around?.dispose();
+    this.built = built; this.around?.dispose();
     this.around = new Around(built); this.uniforms.uAround!.value = this.around.texture;
     this.setFallen(this.given);
+  }
+  /** L-115: how far a man strays from this place in the ranks where a wood tears them. */
+  torn(row: number, form: Formation, x: number, z: number, seed: number): { x: number; z: number; turn: number } {
+    const q = this.poses[row]!.wood, s = this.units[row]!;
+    return q && FORM[form] < 1.5 && q[0] + q[1] > 0.004 ? tornOf(x, z, row, seed, q[0], q[1], s.files * s.fileSpacing * 0.5, s.fileSpacing) : NOT_TORN;
   }
   /** L-75: how much farther back a man at rest has his place because a house stands across his file, m: `x`, `z` — his place in the formation's own
    *  measure; `to` — of the formation his unit is taking up. The same rule as place() and manAt(), for the card, the thing in hand and the ball. */
   behind(row: number, to: boolean, form: Formation, x: number, z: number): number {
+    if (form === 'posts') return 0;
     const at = this.around ? this.aroundRow[row * 2 + (to ? 1 : 0)] ?? 0 : 0;
     return at > 0 ? this.around!.back(at, stepOf(form), x, z) : 0;
   }
@@ -2200,6 +2275,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
        stands in and the fallen about the eye stay the eye's own */
     const d = this.data, eye = this.lodFrom ?? camera.position;
     (this.uniforms.uLod!.value as THREE.Vector3).copy(eye);
+    this.posts.frame();
     if (this.around) { this.around.frame(); this.around.made = 0; if (this.aroundRow.length < this.units.length * 2) this.aroundRow = new Float64Array(this.units.length * 2); }
     for (let r = 0; r < this.units.length; r++) {
       const s = this.units[r]!, p = this.poses[r]!, o = r * COLS * 4;
@@ -2212,7 +2288,8 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       d[o + 20] = p.yawTo ?? p.yaw; d[o + 21] = p.toX ?? 0; d[o + 22] = p.toZ ?? 0; d[o + 23] = p.span ?? 6;
       d[o + 24] = p.cycle ?? 0; d[o + 25] = extrasOf(s); d[o + 26] = (p.flip ? 1 : 0) + (rigid(s) ? 2 : 0) + (s.kind === 'horse' ? 4 : 0) + (s.lance ? 8 : 0); d[o + 27] = p.flipTo ? 1 : 0;
       const goes = p.way !== undefined && (p.on || p.onTo) ? this.ways.lines[p.way] : undefined;
-      d[o + 28] = goes ? p.way! + 1 : 0; d[o + 29] = p.s ?? 0; d[o + 30] = goes ? (p.on ? 1 : 0) + (p.onTo ? 2 : 0) : 0; d[o + 31] = packStray(p.loose ?? 0, p.scatter ?? 0, p.leave, p.last);
+      d[o + 28] = goes ? p.way! + 1 : 0; d[o + 29] = p.s ?? 0; d[o + 30] = goes ? (p.on ? 1 : 0) + (p.onTo ? 2 : 0) + (goes.across ? 4 + 0.4 * (p.turned ?? 0) : 0) : 0; d[o + 31] = packStray(p.loose ?? 0, p.scatter ?? 0, p.leave, p.last);
+      if (p.sits && !p.formTo && !p.gate && !p.bout) { d[o + 21] = p.sits.since; d[o + 22] = p.sits.till; d[o + 23] = -1; }
       if (p.bout && !p.formTo && !p.gate) { const q = p.bout; d[o + 20] = q.count; d[o + 21] = q.clash; d[o + 22] = q.turn; d[o + 23] = q.face; d[o + 27] = -1; }
       if (p.gate && !p.formTo) { const q = p.gate; d[o + 20] = q.off; d[o + 21] = q.half; d[o + 22] = q.lean; d[o + 23] = q.closing ? -Math.max(q.t, 1e-3) : q.t; d[o + 27] = packGate(q); }
       if (s.colours) { d[o + 34] = packColours(s.colours); d[o + 35] = p.colours?.air ?? 0; d[o + 38] = p.colours?.z ?? 0; d[o + 39] = p.colours?.v ?? 0; }
@@ -2223,22 +2300,25 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
          open order half a kilometre wide, is as near as the eye at its centre (the ground a formation covers is its own, so it depends
          on the second and on nothing else); the height over the ground under the unit, not over the sea. While a unit changes its
          formation its men are between the two: the nearest of the grounds on the way */
-      const a = extentOf(p.form, alive, this.lines[r]!), up = eye.y - this.groundAt(p.x, p.z);
-      if (this.around) this.aroundRow[r * 2] = d[o + 32] = this.roundHouses(s, p.on ? undefined : p.rest, p.form, alive, a, Math.hypot(eye.x - p.x, eye.z - p.z));
+      const a = p.post ? [...p.post.box] as [number, number, number, number] : extentOf(p.form, alive, this.lines[r]!), postA = p.post ? POST_FROM + this.posts.rowOf(p.post) : 0; let postB = 0, up = eye.y - this.groundAt(p.x, p.z);
+      if (this.around) this.aroundRow[r * 2] = p.post ? 0 : this.roundHouses(s, p.on ? undefined : p.rest, p.form, alive, a, Math.hypot(eye.x - p.x, eye.z - p.z));
       /* a squadron in its fight covers the ground of the mêlée before its front and that of its open ranks behind it */
       if (p.bout && !p.formTo && !p.gate) { a[0] -= 4; a[1] += 4; if (p.bout.clash > 0) a[2] -= MIX.gap + MIX.rows * MIX.deep * 0.5 + 6; a[3] += MIX.rows * MIX.open; }
+      if (p.wood) { const w = Math.max(p.wood[0], p.wood[1]) * TORN_MOST; const deep = a[3]; a[0] -= w; a[1] += w; a[2] -= w; a[3] += w + (TORN_BACK - TORN_MOST) + TORN.tail * Math.max(0, deep); }
       let near = outside(eye.x - p.x, eye.z - p.z, p.yaw, a);
       if (p.formTo) {
-        const b = extentOf(p.formTo, alive, this.lines[r]!);
-        if (this.around) this.aroundRow[r * 2 + 1] = d[o + 33] = this.roundHouses(s, p.onTo ? undefined : p.restTo, p.formTo, alive, b, Math.hypot(eye.x - p.x, eye.z - p.z));
+        const b = p.postTo ? p.postTo.box : extentOf(p.formTo, alive, this.lines[r]!); if (p.postTo) postB = POST_FROM + this.posts.rowOf(p.postTo);
+        if (this.around) this.aroundRow[r * 2 + 1] = p.postTo ? 0 : this.roundHouses(s, p.onTo ? undefined : p.restTo, p.formTo, alive, b, Math.hypot(eye.x - p.x, eye.z - p.z));
         const turn = (p.yawTo ?? p.yaw) - p.yaw, dy = turn - 2 * Math.PI * Math.floor((turn + Math.PI) / (2 * Math.PI));
         for (let i = 1; i <= 4; i++) { const e = i / 4; near = Math.min(near, outside(eye.x - p.x - (p.toX ?? 0) * e, eye.z - p.z - (p.toZ ?? 0) * e, p.yaw + dy * e, a.map((v, k) => v + (b[k]! - v) * e))); }
       }
+      d[o + 32] = packShade(postA || (this.around ? this.aroundRow[r * 2]! : 0), p.wood?.[0] ?? 0); d[o + 33] = packShade(postB || (this.around ? this.aroundRow[r * 2 + 1]! : 0), p.wood?.[1] ?? 0);
       if (goes) {
         /* a column on its way: the nearest of the road it covers */
         if (p.on && !p.formTo) near = Infinity;
-        const long = lengthOnWay(s, p.on ? p.form : p.formTo!, a[3] - a[2]);
-        for (let q = 0, n = Math.max(1, Math.ceil(long / 10)); q <= n; q++) { const w = goes.at((p.s ?? 0) - (long * q) / n); near = Math.min(near, Math.max(0, Math.hypot(eye.x - w.x, eye.z - w.z) - 8)); }
+        const long = goes.across ? a[1] - a[0] : lengthOnWay(s, p.on ? p.form : p.formTo!, a[3] - a[2]), head = (p.s ?? 0) + (goes.across ? a[1] : 0);
+        if (goes.across) up = eye.y - Math.max(this.groundAt(p.x, p.z), goes.at(p.s ?? 0).y);
+        for (let q = 0, n = Math.max(1, Math.ceil(long / 10)); q <= n; q++) { const w = goes.at(head - (long * q) / n); near = Math.min(near, Math.max(0, Math.hypot(eye.x - w.x, eye.z - w.z) - 8)); }
       }
       this.dist[r] = Math.hypot(near, up);
       const on = alive > 0;
@@ -2361,7 +2441,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       for (let q = -K; q < alive; q++) {
         const num = q < 0 ? -1 - (K + q) : q;
         if (!this.manAt(r, num, xz)) continue;
-        const dd = Math.hypot(xz[0]! - eye.x, this.groundAt(xz[0]!, xz[1]!) - eye.y, xz[1]! - eye.z);
+        const dd = Math.hypot(xz[0]! - eye.x, Math.max(this.groundAt(xz[0]!, xz[1]!), this.deckAt) - eye.y, xz[1]! - eye.z);
         this.sRow[c] = r; this.sNum[c] = num; this.sKind[c] = num < 0 ? extraKind(s, -1 - num) : kind; this.sDist[c] = dd;
         const bi = Math.floor(dd * 2); if (bi < bins.length) bins[bi]!++;
         c++;
@@ -2534,7 +2614,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
   dispose(): void {
     for (const bk of this.buckets.values()) { bk.geometry.dispose(); bk.blob?.geometry.dispose(); }
     for (const fb of this.fallenBuckets.values()) fb.geometry.dispose();
-    this.around?.dispose(); this.woods?.dispose(); this.noHouses.dispose(); this.crews.dispose();
+    this.posts.dispose(); this.around?.dispose(); this.woods?.dispose(); this.noHouses.dispose(); this.crews.dispose();
     for (const m of Object.values(this.materials)) m.dispose();
     this.fallenMaterial.dispose(); this.flagMaterial.dispose(); (this.uniforms.uCloths!.value as THREE.Texture).dispose(); this.lainMaterial.dispose(); this.lain.geometry.dispose();
     this.blobMaterial.dispose(); this.blockMesh.geometry.dispose(); this.spriteGeometry.dispose(); (this.blockMesh.material as THREE.Material).dispose();

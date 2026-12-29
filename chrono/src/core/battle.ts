@@ -203,7 +203,7 @@ export function legWays(b: TacticalBattle, u: TacticalBattle['units'][number]): 
         for (const via of [[e0, e1], [e1, e0]] as [Coord, Coord][]) {
           const L = metres(a.c, via[0]) + metres(...via) + metres(via[1], to.c);
           /* a bridge far out of the way is not the way (ours) */
-          if (L < D * 1.6 + 800 && (!best.via || L < best.D)) best = { D: L, via };
+          if (L < D * 2.3 + 800 && (!best.via || L < best.D)) best = { D: L, via };
         }
       }
     }
