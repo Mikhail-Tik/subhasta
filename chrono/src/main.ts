@@ -2333,6 +2333,9 @@ const host = document.getElementById('chrono');
 if (host && /^#lomonosov(-1752)?$/.test(location.hash)) {
   /* «Прожить опыт Ломоносова»: a place of its own, read only when it is asked for */
   import('./lomonosov').then((m) => m.laboratory(host, { hearth: location.hash === '#lomonosov-1752' })).catch((e: unknown) => { console.error(e); host.textContent = 'Лаборатория не открылась. Обновите страницу.'; });
+} else if (host && location.hash === '#mendeleev-son') {
+  /* «Менделеев, 1869»: the dream of the table (board MEN-1) */
+  import('./mendeleev').then((m) => m.mendeleev(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Сон не открылся. Обновите страницу.'; });
 } else if (host) {
   /* the cartridge: its core first — the film is drawn from it — and its shelves when something asks for them, files beside the page */
   const era = window.__CHRONO_ERA && ERAS.eras[window.__CHRONO_ERA] ? window.__CHRONO_ERA : ERAS.default;

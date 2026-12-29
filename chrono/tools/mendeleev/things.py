@@ -88,7 +88,7 @@ def soft(item, size, crust, crust2, fresh, cuts, seed):
     apply(o, 'SMOOTH', factor=.6, iterations=14)
     for v in o.data.vertices:
         p = v.co * 9 / max(size) + Vector((seed,) * 3)
-        v.co += v.co.normalized() * (fbm(p, 4) * .045 + max(0, N(p * 2.6)) ** 2 * -.05) * max(size)
+        v.co += v.co.normalized() * (fbm(p * .6, 3) * .040 + max(0, N(p * 1.6)) ** 2 * -.022) * max(size)
     bm = bmesh.new(); bm.from_mesh(o.data)
     planes = []
     for co, no in cuts:
@@ -105,9 +105,9 @@ def soft(item, size, crust, crust2, fresh, cuts, seed):
                 q = p - no * p.dot(no)
                 line = N(Vector((q.dot(no.orthogonal()) * 300 / max(size), 0, seed)))       # the knife's own scratches
                 rim = N(p * 16 / max(size) + Vector((seed, 2, 2)))
-                t = max(0, rim - .18) * 2.6
+                t = max(0, rim - .40) * 2.6
                 return mixc([x * (1 + .10 * line) for x in f], c2, t), .20 + .10 * abs(line) + .5 * t, 1 - t
-        t = .5 + .9 * fbm(p * 14 / max(size), 5)
+        t = .5 + .34 * fbm(p * 11 / max(size), 5)
         return mixc(c, c2, t), .80 - .1 * t, 0.
     # the knife's edge drags the metal a little
     keep(item, o, paint)
@@ -118,20 +118,20 @@ soft('Li', (.30, .22, .22), 0x4e4b48, 0x8b8680, 0xd8d5cd, [((.22, 0, .02), (1, -
 soft('Na', (.33, .27, .28), 0xa9a499, 0xd6d2c6, 0xe9e4da, [((.10, -.17, .05), (.25, -1, .30)), ((-.24, 0, .02), (-1, -.35, .25))], 11)
 
 # ———————————————————————————————— beryllium: beads and thin plates of white metal (Debray)
-wh, gr = srgb(0xc9cbcb), srgb(0x8e9294)
+wh, gr = srgb(0xdcdcd8), srgb(0xa9abaa)
 def berpaint(p, n):
     t = .5 + .9 * fbm(p * 60, 4)
     return mixc(gr, wh, t), .30 + .25 * (1 - t), 1.
-for i in range(9):
-    bm = bmesh.new()
-    bead = i in (0, 3, 4, 7)
-    if bead: bmesh.ops.create_icosphere(bm, subdivisions=4, radius=.052 + .03 * R.random())
-    else:
-        bmesh.ops.create_icosphere(bm, subdivisions=4, radius=.10 + .03 * R.random()); bmesh.ops.scale(bm, vec=(1, .72, .20), verts=bm.verts)
+for i in range(17):
+    bm = bmesh.new(); plate = i in (5, 9, 14); r = .030 + .022 * R.random() ** 2
+    if plate:
+        bmesh.ops.create_cone(bm, segments=7, radius1=.058, radius2=.055, depth=.010, cap_ends=True); bmesh.ops.subdivide_edges(bm, edges=bm.edges, cuts=4, use_grid_fill=True)
+        bmesh.ops.triangulate(bm, faces=bm.faces)
+    else: bmesh.ops.create_icosphere(bm, subdivisions=4, radius=r)
     o = body(bm)
-    for v in o.data.vertices: v.co *= 1 + .20 * fbm(v.co * 14 + Vector((i * 3.3, 0, 1)), 4)
-    a = i * 2.4; r = .035 + .036 * i ** .8
-    place(o, (r * math.cos(a), r * math.sin(a), .045 + (.05 if i < 3 else 0)), (R.gauss(0, 24), R.gauss(0, 24), R.random() * 360))
+    for v in o.data.vertices: v.co = v.co * (1 + .22 * fbm(v.co * 24 + Vector((i * 3.3, 0, 1)), 4)) + (Vector((0, 0, .5 * v.co.x ** 2 / .058)) if plate else Vector())
+    a = i * 2.39996; q = .030 * math.sqrt(i + .3) * (1.25 if i > 11 else 1)
+    place(o, (q * math.cos(a) * 1.25, q * math.sin(a), .034 + (.045 if i < 4 else 0)), (R.gauss(0, 14), R.gauss(0, 14), R.random() * 360))
     keep('Be', o, berpaint)
 
 # ———————————————————————————————— boron: a heap of brown powder; small crystals that sparkle in it
@@ -152,7 +152,7 @@ for i in range(26):
     o.data.transform(Matrix.Scale(s, 4))
     a, r = R.random() * math.tau, .06 + .15 * R.random()
     place(o, (r * math.cos(a), r * math.sin(a), max(.004, (1 - r / .185) * .115 + .004)), (R.random() * 180, R.random() * 180, 0))
-    c = srgb(R.choice((0x7a2a12, 0xa8661f, 0x8a3a14)))
+    c = srgb(R.choice((0x5a3018, 0x7a5424, 0x4a2a18)))
     keep('B', o, lambda p, n, c=c: (c, .08, .25), smooth=False)
 
 # ———————————————————————————————— graphite: a lump of leaves, grey sheen; a crumb of charcoal beside it (it glows in the page)
@@ -164,7 +164,7 @@ for v in o.data.vertices:
     k = .5 + .5 * N(Vector((p.x * 9, p.y * 9, leaf * 90)))
     v.co.xy *= .80 + .24 * k + .06 * fbm(Vector((p.x * 30, p.y * 30, leaf * 70)), 3)
     v.co.z += .010 * fbm(p * 22, 4)
-g1, g2 = srgb(0x26272a), srgb(0x6d7075)
+g1, g2 = srgb(0x2d2d2f), srgb(0x858585)
 keep('C', o, lambda p, n: (mixc(g1, g2, .45 + .9 * fbm(Vector((p.x * 30, p.y * 30, p.z * 120)), 4) + .3 * abs(n.z)), .34 + .2 * abs(N(p * 60)), .55))
 def lump(r, seed, scale=(1, 1, 1), amp=.35, sub=5):
     bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=r); bmesh.ops.scale(bm, vec=scale, verts=bm.verts)
@@ -217,11 +217,11 @@ def crystal(size, seed, faces=16):
         n = Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1))).normalized()
         slice_(bm, Vector([a * b * .5 for a, b in zip(n, size)]) * (.72 + .22 * r.random()), n)
     return body(bm)
-s1, s2 = srgb(0x3b4149), srgb(0x747c86)
+s1, s2 = srgb(0x8d959f), srgb(0xd2d8de)
 for i, (s, at, rot) in enumerate([((.20, .17, .22), (0, 0, .10), (12, 0, 20)), ((.15, .13, .17), (.11, .05, .07), (0, 30, 80)), ((.13, .15, .13), (-.10, .04, .06), (40, 0, 10)), ((.10, .10, .12), (.02, -.12, .045), (0, 50, 30)), ((.08, .07, .08), (.13, -.08, .035), (0, 0, 0))]):
     o = crystal(s, 40 + i)
     t0 = [R.random() for _ in range(64)]
-    keep('Si', place(o, at, rot), lambda p, n, t=t0: (mixc(s1, s2, t[int((n.x * 3 + n.y * 5 + n.z * 7 + 20) * 2) % 64] * .9 + .2 * N(p * 50)), .12 + .16 * t[int((n.x * 5 + n.y * 3 + n.z * 11 + 20) * 2) % 64], .8), smooth=False)
+    keep('Si', place(o, at, rot), lambda p, n, t=t0: (mixc(s1, s2, t[int((n.x * 3 + n.y * 5 + n.z * 7 + 20) * 2) % 64] * .9 + .2 * N(p * 50)), .12 + .16 * t[int((n.x * 5 + n.y * 3 + n.z * 11 + 20) * 2) % 64], .30), smooth=False)
 
 # ———————————————————————————————— phosphorus: waxy sticks (they lie in a jar of water the page draws)
 w1, w2 = srgb(0xe6dcae), srgb(0xc9b878)

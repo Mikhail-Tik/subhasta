@@ -32,7 +32,7 @@ describe('Mendeleev: the layout comes from the weights and the kin of 1869', () 
     expect(lay([...FIRST, ...LATER.map((e) => (e.sign === 'As' ? { ...e, hydride: false } : e))]).places.find((p) => p.sign === 'As')!.row).toBe(2);
   });
   it('weights, volumes and kin are those of the checked record', () => {
-    const all = JSON.parse(readFileSync(new URL('../../data/research/mendeleev/veshchestva.json', import.meta.url), 'utf8')) as { sign: string; mass1869: number; volume: number | null; atomicity1869: number; hydride1869: string | null }[];
+    const all = JSON.parse(readFileSync('../data/research/mendeleev/veshchestva.json', 'utf8')) as { sign: string; mass1869: number; volume: number | null; atomicity1869: number; hydride1869: string | null }[];
     for (const e of FIRST) {
       const r = all.find((x) => x.sign === e.sign)!;
       expect(Number(String(r.mass1869).replace(',', '.')), e.sign).toBe(e.weight);
