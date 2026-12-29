@@ -30,6 +30,7 @@ import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
 import { napGlsl, napMain } from './shared/nap';
 import { B, BEARD, BEARDED, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, Builder, gun, horseAndRider, horseBody, infantryman, officer, teamHorse } from './geometry';
 import { Around, AROUND_GLSL, type Rest, stepOf } from './shared/around';
+import { type TreeList, Woods, WOODS_GLSL } from './shared/woods';
 import { HAIR_GLSL, ROAD, WORN_GLSL, wornMain } from './shared/worn';
 import { HOLD_GLSL } from './shared/hold';
 import { type Banner, madeWay, packColours, partyOf, PARTY_GLSL } from './shared/colours';
@@ -468,7 +469,7 @@ vec3 onWay(vec4 u7, float form, float n, vec4 a, vec4 g, vec4 h, bool rigid, out
    own: metres he has walked by himself (to a new place in the ranks, a skirmisher to a new spot), moving: 1 while he does */
 /* H-38: where people of the field's small scenes stand, the men of the ranks leave them room (x, z, how wide; 0: nowhere) */
 uniform vec3 uAway;
-${AROUND_GLSL}
+${AROUND_GLSL}${WOODS_GLSL}
 /* L-75: how much farther back this man stands than his place in the ranks, for a house across his file */
 float gBack = 0.0;
 bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own, out float moving) {
@@ -508,7 +509,7 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   }
   vec2 pa = onA ? wa.xy - u0.xy : r2(a.xy, u0.z);
   float ya = onA ? wa.z : u0.z + a.z;
-  vec2 p = pa;
+  vec2 p = pa, sway = r2(st.xy, onA ? wa.z : u0.z);   // L-100: how far off his steady place he is
   yaw = ya; rank = a.w;
   if (gate.w > 0.0) {
     vec2 d = r2(gate.xy, u0.z);
@@ -553,7 +554,7 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
     float delay = hash11(seed * 19.3) * min(20.0, 0.25 * T);
     float v = max(0.85, L / max(1.0, T - delay - 4.0));
     float pr = L < 0.05 ? u3.y : clamp((tau - delay) * v / L, 0.0, 1.0);
-    p = mix(pa, pb, pr);
+    p = mix(pa, pb, pr); sway = mix(sway, r2(sb.xy, onB ? wb.z : u5.x), pr);
     own = pr * L;
     moving = pr > 0.0 && pr < 1.0 && L > 0.3 ? 1.0 : 0.0;
     if (L > 1.4) {
@@ -564,6 +565,8 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
     } else yaw = mixA(ya, yb, smoothstep(delay, delay + (u6.z > 3.5 ? 7.0 : 1.6), tau));
     if (pr > 0.5) rank = b.w;
   }
+  /* L-100: the way he goes, or his body fronts: by it he passes a trunk (one who only turns about where he stands does not change sides) */
+  float along = yaw;
   /* the wounded are led to the rear and come back (drill.ts led(), the same reckoning; the lot is drawn in whole numbers) */
   if (!off && both < 0.0 && u3.y <= 0.0 && u0.w < 0.5 && u1.y > 2.5 && a.w > 0.5 && a.w < 2.5) {
     float file = floor(n / u1.y), lot = mod(file * file * 7.0 + file * 73.0 + float(row) * 151.0, ${LED.of}.0);
@@ -585,7 +588,7 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   /* hand to hand nobody keeps his place (drill.ts press(), the same reckoning) */
   if (!off && u2.x > 7.5 && u6.w > -0.5) {
     float h1 = hash11(seed * 83.9), h2 = hash11(seed * 97.1);
-    p += r2(vec2(0.34 * sin(uTime * (0.22 + 0.3 * h1) + h2 * 40.0), 0.4 + 0.42 * sin(uTime * (0.3 + 0.35 * h2) + h1 * 40.0) + a.w * (0.25 + 1.5 * h1 * h2)) * smoothstep(0.0, 6.0, uTime - u3.w) * (1.0 - smoothstep(${(CLASH - 8).toFixed(1)}, ${CLASH.toFixed(1)}, uTime - u3.w)), u0.z);
+    vec2 shoved = r2(vec2(0.34 * sin(uTime * (0.22 + 0.3 * h1) + h2 * 40.0), 0.4 + 0.42 * sin(uTime * (0.3 + 0.35 * h2) + h1 * 40.0) + a.w * (0.25 + 1.5 * h1 * h2)) * smoothstep(0.0, 6.0, uTime - u3.w) * (1.0 - smoothstep(${(CLASH - 8).toFixed(1)}, ${CLASH.toFixed(1)}, uTime - u3.w)), u0.z); p += shoved; sway += shoved;
   }
   /* back from the hand-to-hand (L-78): each man turns about in his own second, and to the front again when he is in his place */
   if (u2.x > 2.1 && u2.x < 2.4) {
@@ -612,6 +615,7 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   /* the colours go to another place in the battalion: they walk there, whatever it does */
   if (withColours) { own -= u9.z; if (abs(u9.w) > 0.04) moving = 1.0; }
   vec2 xz = u0.xy + p;
+  if (u0.w < 4.5) xz = roundTrunks(xz, sway, along, u6.z > 3.5);
   if (uAway.z > 0.0 && slotKind(aSlot) < 0.5 && distance(xz, uAway.xy) < uAway.z) return false;
   at = vec3(xz.x, ground(xz), xz.y);
   /* on the deck of the bridge, not on the river's bed under it */
@@ -1760,7 +1764,7 @@ export class Crowd {
     this.palTex = new THREE.DataTexture(this.pal, PARTS, paletteRows, THREE.RGBAFormat, THREE.UnsignedByteType);
     this.palTex.needsUpdate = true;
     this.uniforms = {
-      uUnits: { value: this.tex }, uAround: { value: this.noHouses }, uWays: { value: this.ways.texture() }, uHeight: { value: height }, uHRect: { value: heightRect }, uCurve: { value: 0 }, uTime: { value: 0 },
+      uUnits: { value: this.tex }, uAround: { value: this.noHouses }, uWoods: { value: this.noHouses }, uWoodsAt: { value: new THREE.Vector4() }, uWoodsEye: { value: new THREE.Vector2() }, uWays: { value: this.ways.texture() }, uHeight: { value: height }, uHRect: { value: heightRect }, uCurve: { value: 0 }, uTime: { value: 0 },
       uRoad: { value: new THREE.Vector4(...ROAD.dust) }, uBare: { value: new THREE.Vector4(0, 0, 0, 0) }, uShade: { value: null }, uShadeOn: { value: 0 },
       uPalette: { value: this.palTex }, uSun: { value: new THREE.Vector3(0.6, 0.4, 0.5).normalize() }, uSunColour: { value: new THREE.Color(1.0, 0.93, 0.82) },
       uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uSkyHour: { value: new THREE.Color() }, uGroundHour: { value: new THREE.Color() }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
@@ -1961,11 +1965,12 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     const way = p.way !== undefined ? this.ways.lines[p.way] : undefined, oa = off(p.form, a), wa = way && p.on ? onWay(way, p.s!, s, p.form, n, { x: a.x + oa.x, z: a.z + oa.z }) : null;
     const ca = Math.cos(p.yaw), sa = Math.sin(p.yaw);
     const ax = madeWay(p.form, p.flip && n >= 0 ? mirror(p.form, n, a.x, g) : a.x, a.z, alive, g, wa ? 0 : party, lead);
+    let swayX = ca * oa.x - sa * oa.z, swayZ = sa * oa.x + ca * oa.z;
     const blend = p.formTo ? p.blend ?? 0 : 0, gate = p.gate && !p.formTo && !wa ? gateOf(p.gate, p.form, alive, g, ax, a.z, seed, s.kind === 'horse') : null;
     const rowA = this.around ? this.aroundRow[r * 2]! : 0, rowB = this.around ? this.aroundRow[r * 2 + 1]! : 0, ra = rowA > 0 && !wa ? this.around!.back(rowA, stepOf(p.form), ax, a.z) : 0;
     const lx0 = ax + oa.x + (gate ? gate.x * gate.gone : 0), lz0 = a.z + oa.z + ra + (gate ? gate.z * gate.gone : 0);
     const f = p.bout && !p.formTo && !p.gate ? bouted(p.bout, r, n, !!p.flip, seed, lx0, lz0, time - (p.volley ?? 0)) : null, lx = lx0 + (f ? f.x : 0), lz = lz0 + (f ? f.z : 0);
-    let x = wa ? wa.x : p.x + ca * lx - sa * lz, z = wa ? wa.z : p.z + sa * lx + ca * lz;
+    let x = wa ? wa.x : p.x + ca * lx - sa * lz, z = wa ? wa.z : p.z + sa * lx + ca * lz, along = wa ? wa.yaw : p.yaw;
     if (blend > 0) {
       const b = at(p.formTo!);
       if (!b) return false;
@@ -1991,14 +1996,18 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       const L = Math.hypot(bx - x, bz - z), T = Math.max(p.span ?? 6, 1), tau = blend * T;
       const delay = hash11(seed * 19.3) * Math.min(20, 0.25 * T), v = Math.max(0.85, L / Math.max(1, T - delay - 4));
       const pr = L < 0.05 ? blend : Math.min(1, Math.max(0, ((tau - delay) * v) / L));
-      x += (bx - x) * pr; z += (bz - z) * pr;
+      if (L > 1.4) {
+        const yd = Math.atan2(bx - x, z - bz), wheel = s.kind === 'horse' ? Math.min(4, L * 0.4) : 0.7, own = pr * L, ya = along, end = wb ? wb.yaw : yb;
+        along = own < wheel ? turnTo(ya, yd, own / wheel) : L - own < wheel ? turnTo(yd, end, 1 - (L - own) / wheel) : yd;
+      } else along = turnTo(along, wb ? wb.yaw : yb, pr);
+      x += (bx - x) * pr; z += (bz - z) * pr; swayX += (cb * ob.x - sb * ob.z - swayX) * pr; swayZ += (sb * ob.x + cb * ob.z - swayZ) * pr;
     }
     if (leave > 0 && n >= 0 && blend <= 0 && p.form === 'line') {
       const w = led(n, s.ranks, n % s.ranks, r, time, leave, last, s.rankSpacing);
       if (w) { x += ca * w.x - sa * w.z; z += sa * w.x + ca * w.z; }
     }
-    if (p.gait === 'melee' && n >= 0 && !p.bout) { const q = press(seed, n % s.ranks, time), t = time - (p.volley ?? 0), ease = (v: number): number => { const k = Math.min(1, Math.max(0, v)); return k * k * (3 - 2 * k); }, e = ease(t / 6) * (1 - ease((t - CLASH + 8) / 8)); x += (ca * q.x - sa * q.z) * e; z += (sa * q.x + ca * q.z) * e; }
-    out[0] = x; out[1] = z;
+    if (p.gait === 'melee' && n >= 0 && !p.bout) { const q = press(seed, n % s.ranks, time), t = time - (p.volley ?? 0), ease = (v: number): number => { const k = Math.min(1, Math.max(0, v)); return k * k * (3 - 2 * k); }, e = ease(t / 6) * (1 - ease((t - CLASH + 8) / 8)); const u = (ca * q.x - sa * q.z) * e, v = (sa * q.x + ca * q.z) * e; x += u; z += v; swayX += u; swayZ += v; }
+    if (this.woods && FORM[p.form] < 4.5) this.woods.round(x, z, along, s.kind === 'horse', out, false, swayX, swayZ); else { out[0] = x; out[1] = z; }
     return true;
   }
 
@@ -2014,6 +2023,20 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     return q;
   }
 
+  /* L-100: the trunks near the eye */
+  private woods: Woods | null = null;
+  /** L-100: trees stand on the field (field3d/trees.ts): near the eye the men go round their trunks. */
+  underTrees(trees: TreeList): void {
+    this.woods?.dispose();
+    const w = this.woods = new Woods(trees);
+    this.uniforms.uWoods!.value = w.texture; this.uniforms.uWoodsAt!.value = w.at; this.uniforms.uWoodsEye!.value = w.eye;
+    this.fallenKey = '';
+  }
+  /** Where a man of a unit whose place is `at` stands because of a trunk: the shader's own rule. */
+  byTrunk<P extends { x: number; z: number; yaw: number }>(row: number, form: Formation, at: P): P {
+    if (this.woods && FORM[form] < 4.5) { this.woods.round(at.x, at.z, at.yaw, this.units[row]!.kind === 'horse', this.xz); at.x = this.xz[0]!; at.z = this.xz[1]!; }
+    return at;
+  }
   /** L-75: a town stands on the field: nobody at rest stands inside what is built (a predicate: a point, m, is built over). */
   among(built: (x: number, z: number) => boolean): void {
     this.around?.dispose();
@@ -2038,6 +2061,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
   update(camera: THREE.Camera, time: number): void {
     this.uniforms.uTime!.value = time;
     (this.uniforms.uEye!.value as THREE.Vector3).copy(camera.position);
+    this.woods?.update(camera.position, camera.position.y - this.groundAt(camera.position.x, camera.position.z));
     /* the detail of each man goes by his distance from the eye — or from `lodFrom`, when a glass brings a far place near: the
        men in its round are then drawn as the eye would see them from there. The light, the air, the dissolve of a figure the eye
        stands in and the fallen about the eye stay the eye's own */
@@ -2306,7 +2330,9 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
         const k = `${this.model(spec)}|${lod}`;
         let l = lists.get(k);
         if (!l) lists.set(k, (l = { spec, lod, items: [] }));
-        l.items.push(f);
+        /* a body does not lie through a trunk (L-100) */
+        if (this.woods) { this.woods.round(f.x, f.z, f.yaw, spec.kind === 'horse', this.xz, true); l.items.push(this.xz[0] === f.x && this.xz[1] === f.z ? f : { ...f, x: this.xz[0]!, z: this.xz[1]! }); }
+        else l.items.push(f);
         count++;
       }
     }
@@ -2373,7 +2399,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
   dispose(): void {
     for (const bk of this.buckets.values()) { bk.geometry.dispose(); bk.blob?.geometry.dispose(); }
     for (const fb of this.fallenBuckets.values()) fb.geometry.dispose();
-    this.around?.dispose(); this.noHouses.dispose();
+    this.around?.dispose(); this.woods?.dispose(); this.noHouses.dispose();
     for (const m of Object.values(this.materials)) m.dispose();
     this.fallenMaterial.dispose(); this.flagMaterial.dispose(); (this.uniforms.uCloths!.value as THREE.Texture).dispose(); this.lainMaterial.dispose(); this.lain.geometry.dispose();
     this.blobMaterial.dispose(); this.blockMesh.geometry.dispose(); this.spriteGeometry.dispose(); (this.blockMesh.material as THREE.Material).dispose();
@@ -2388,5 +2414,6 @@ const cellOf = (x: number, z: number): number => key2(Math.floor(x / CELL), Math
 const frac = (x: number): number => x - Math.floor(x);
 /** A man's seed, as the crowd gives it (the shader's own random numbers start from it). */
 const NOWHERE = { x: 0, z: 0 };
+const turnTo = (a: number, b: number, w: number): number => { const d = b - a; return a + (d - 2 * Math.PI * Math.floor((d + Math.PI) / (2 * Math.PI))) * w; };
 export const seedOf = (row: number, man: number): number => frac(Math.sin((row * 7919 + man * 104729) * 0.0001) * 43758.5453);
 
