@@ -23,7 +23,9 @@ const READ_AHEAD = 4;
 /** Under this distance of the camera (km) level 1's detail tells on the screen. */
 const NEAR_KM = { high: 20000 };
 /** Levels 2–6: 45° / 2^k a tile, 512 px; the places for them in one picture (desktop, light device). */
-const FINE = { px: 512, levels: [2, 3, 4, 5, 6], slots: { cols: 8, rows: 4 }, lightSlots: { cols: 4, rows: 2 } };
+/* level 7 (≈80 m a pixel) is in the list only over a few towns (tools/globe_water.py --deep: Petersburg's delta, board A-39), and
+   asked for only on a ladder's town (`Earth.deep`); elsewhere the ray finds no tile of 7 and takes 6, as it takes 5 where 6 is missing */
+const FINE = { px: 512, levels: [2, 3, 4, 5, 6, 7], slots: { cols: 8, rows: 4 }, lightSlots: { cols: 4, rows: 2 } };
 export const MAX_SLOTS = 32;
 /** km of ground a pixel of a level-k tile covers north–south */
 export const kmPerPx = (k: number): number => ((k === 1 ? 45 : 45 / 2 ** k) / FINE.px) * 111.32;   /* level 1: 45° in 512 px */
@@ -99,6 +101,9 @@ export class Earth {
   /** the tiles of levels 2–6 the list has: `k:c_r` → present; null until the list is read */
   private fineList: Set<string> | null = null;
   private fineAsked = false;
+  /** level 7 is asked for only while a ladder stands over its town (Stage.riversQuiet): the globe's own flights pass over Petersburg
+   *  at heights where 7 would be wanted, and baking its tiles on the way costs frames the flight needs (smooth.mjs, 29 Dec) */
+  deep = false;
   private looks = 0;
   private readonly listLater = new Later();
   /** may a tile be read: never failed, or its pause after a failure is over */
@@ -311,7 +316,7 @@ export class Earth {
       /* the ground a pixel covers here: the distance along the ray, times a pixel's angle, widened by the slant of the ground */
       const slant = Math.max(0.2, -this.d.dot(this.v));
       const km = (t * 6371 * perPx) / Math.sqrt(slant);
-      for (let k = levelFor(km); k >= 2; k--) {
+      for (let k = Math.min(levelFor(km), this.deep ? 7 : 6); k >= 2; k--) {
         const { c, r } = tileAt(k, at.lat, at.lng), key = `${k}:${c}_${r}`;
         if (!list.has(key)) continue;
         const middle = 1 + 2 * (1 - Math.hypot((2 * i) / GX - 1, (2 * j) / GY - 1) / Math.SQRT2);

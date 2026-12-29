@@ -22,7 +22,7 @@ type RightTool = 'spoon' | 'tongs' | 'dish' | 'flask' | 'pen' | null;
 type LeftHeld = Weight | 'lead';
 /** the sealed vessel: its ball, and where on the neck it is held and broken (tools/lomonosov/bench.py FR) */
 const BALL = .050, NECK = BALL * 1.50, BREAK = BALL * 1.98;
-interface Target { id: string; at: () => T.Vector3; /** where its name is written, if not over the thing itself */ mark?: () => T.Vector3; r: number; say: () => [string, string] | null; act: () => void; hold?: boolean; far?: boolean }
+interface Target { id: string; at: () => T.Vector3; /** where its name is written, if not over the thing itself */ mark?: () => T.Vector3; /** where the ring of the first hint lies, if not round `at` */ ring?: () => T.Vector3; r: number; say: () => [string, string] | null; act: () => void; hold?: boolean; far?: boolean }
 
 export class Bench {
   readonly trial = new Trial();
@@ -331,7 +331,7 @@ export class Bench {
     }, act: () => { if (this.right !== 'spoon') this.takeFlask(); } });
     add({ id: 'tip', r: .020, at: () => this.flaskPlace().add(V(0, BREAK, 0)), say: () => V1().place === 'pan' && V1().sealed && !carrying() && !this.left ? ['кончик горлышка', 'надломить щипцами'] : null, act: () => this.breakTip() });
     add({ id: 'lead', r: .020, at: () => this.leadPlace().add(V(0, .008, 0)), say: () => t.lead === 'hand' || this.left ? null : ['свинец под вес сосуда', t.lead === 'left' ? 'снять' : 'взять'], act: () => this.takeWeight('lead') });
-    add({ id: 'spoon', r: .045, at: () => this.spoonRest.tip.clone().addScaledVector(this.spoonRest.back, .07), say: () => this.right === 'spoon' ? ['', 'положить ложку'] : carrying() || this.right === 'pen' ? null : ['железная ложка', 'взять'], act: () => { if (this.right === 'spoon') this.putSpoon(); else this.freeRight(() => this.grab('spoon')); } });
+    add({ id: 'spoon', r: .045, ring: () => this.spoonRest.tip.clone(), at: () => this.spoonRest.tip.clone().addScaledVector(this.spoonRest.back, .07), say: () => this.right === 'spoon' ? ['', 'положить ложку'] : carrying() || this.right === 'pen' ? null : ['железная ложка', 'взять'], act: () => { if (this.right === 'spoon') this.putSpoon(); else this.freeRight(() => this.grab('spoon')); } });
     add({ id: 'tongs', r: .055, at: () => this.tongsRest.tip.clone().addScaledVector(this.tongsRest.back, .27), say: () => this.right === 'tongs' ? (carrying() ? null : ['', 'положить щипцы']) : carrying() || this.right === 'pen' ? null : ['щипцы', 'взять'], act: () => { if (this.right === 'tongs') this.putTongs(); else this.freeRight(() => this.grab('tongs')); } });
     add({ id: 'cup', r: .040, hold: true, at: () => this.cup.clone().add(V(0, .018, 0)), say: () => this.right === 'spoon' ? [t.of.matter.filings, t.spoon < SPOONFUL * .55 ? 'зачерпнуть' : 'держите, чтобы ссыпать назад'] : [t.of.matter.filings, carrying() ? '' : 'взять ложку'], act: () => { if (this.right === 'spoon') { if (t.spoon < SPOONFUL * .55) this.scoop(); } else if (!carrying()) this.freeRight(() => this.grab('spoon')); } });
     for (const k of Object.keys(WEIGHTS) as Weight[]) add({ id: k, r: WEIGHTS[k] >= 10 ? .0125 : .011, at: () => this.weightPlace(k).add(V(0, .006, 0)), say: () => t.spots[k] === 'hand' ? null : this.left ? null : [drachms(WEIGHTS[k]), t.spots[k] === 'box' ? 'взять' : 'снять'], act: () => this.takeWeight(k) });
@@ -392,6 +392,15 @@ export class Bench {
     this.pending = () => x.act();
   }
   release(): void { this.pressed = false; }
+  /** back to one's place at the table, from wherever one stands */
+  home(): void { this.pending = null; this.walk.lean(-1); this.walk.walkTo(DESK.x, DESK.z, 'desk'); }
+  /** what the hand may do next, shown by itself until the first weight is written: the spoon, the filings, the dish */
+  cue(): Target | null {
+    const t = this.trial;
+    if (t.notes.length || this.rightBusy || this.left) return null;
+    if (this.right === 'spoon') return this.find(t.spoon < .3 ? t.level() !== null && t.load > 1 ? 'book' : 'cup' : 'dish') ?? null;
+    return this.right ? null : this.find(t.level() !== null && t.load > 1 ? 'book' : 'spoon') ?? null;
+  }
   /** put back whatever is in the hands */
   drop(): void {
     if (this.left) this.putWeight('box');

@@ -1,10 +1,33 @@
 {
  "mask": "petersburg.png",
- "box": [28.5, 59.3, 33.0, 61.9],
+ "box": [
+  28.5,
+  59.3,
+  33.0,
+  61.9
+ ],
  "source": "ESA WorldCover 10 m 2021 v200, class 80 (permanent water bodies), tiles N57E027, N57E030, N60E027, N60E030; averaged to 1/2000° (≈ 50 m)",
  "licence": "CC BY 4.0 — © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
  "url": "https://esa-worldcover.org/",
- "close": [[[28.5, 59.82, 30.22, 60.12], 2]],
+ "close": [
+  [
+   [
+    28.5,
+    59.82,
+    30.22,
+    60.12
+   ],
+   2
+  ]
+ ],
  "taken_out": "the flood barrier across the gulf (2011) and the thin land of the port west of the city: in the gulf west of 30.22° E between 59.82° and 60.12° N, land narrower than about 250 m (a closing by 5 × 5 of the mask's pixels) goes back to water",
- "known_modern": "the coast is that of 2021: the land filled west of Vasilievsky Island in the 20th and 21st centuries is still land here; the plan of 1753 is to draw it back (board A-39)"
+ "known_modern": "the coast is that of 2021: the land filled west of Vasilievsky Island in the 20th and 21st centuries is still land here; the plan of 1753 is to draw it back (board A-39)",
+ "deep": {
+  "7": [
+   29.0,
+   59.5,
+   32.0,
+   60.6
+  ]
+ }
 }

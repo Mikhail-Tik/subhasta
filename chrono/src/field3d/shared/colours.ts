@@ -91,7 +91,7 @@ export const partyOf = (l: readonly Banner[] | undefined): number => (l?.length 
 /** where the party stands in the line, m behind the front: with the front rank; at the firings, level with the third rank; six paces ahead of a battalion that goes forward (1791) */
 export const POST = { rank: 0, ahead: -6 * 0.65, shift: 10, room: 10, side: 1.1 } as const;
 /** the front of the party, m to either side of its middle; the middle stands between two files */
-export const partyMid = (form: Formation, alive: number, g: { ranks: number; fileSpacing: number; columnFiles: number }): number => (form === 'line' ? Math.ceil(alive / Math.max(g.ranks, 1)) : Math.max(g.columnFiles, 1)) % 2 ? -g.fileSpacing / 2 : 0;
+export const partyMid = (form: Formation, alive: number, g: { ranks: number; fileSpacing: number; columnFiles: number }): number => (form === 'line' ? Math.ceil(alive / Math.max(g.ranks, 1)) : Math.min(Math.max(g.columnFiles, 1), Math.ceil(alive / Math.max(g.ranks, 1)))) % 2 ? -g.fileSpacing / 2 : 0;
 const sstep = (a: number, b: number, v: number): number => { const k = Math.min(1, Math.max(0, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
 /** L-99: the files close up to either side and leave the party its place in the rank it stands in: a man's place across the front, m. `z` — how far behind the front he
  *  stands, `lead` — how far the party does. The front keeps its length. The figures' shader reckons the same (`madeWay`): keep the two in step. */
@@ -116,7 +116,7 @@ export function partyPlace(form: Formation, j: number, party: number, companies:
 const f = (x: number): string => (Number.isInteger(x) ? x.toFixed(1) : String(+x.toFixed(5)));
 /** The same two in the shader. g, h: the unit's texels 1 and 4 (files, ranks, their spacing; the column's files); `C`: its companies */
 export const PARTY_GLSL = /* glsl */ `
-float partyMid(float form, float alive, vec4 g, vec4 h) { return mod(form < 0.5 ? ceil(alive / max(g.y, 1.0)) : max(h.x, 1.0), 2.0) > 0.5 ? -0.5 * g.z : 0.0; }
+float partyMid(float form, float alive, vec4 g, vec4 h) { return mod(form < 0.5 ? ceil(alive / max(g.y, 1.0)) : min(max(h.x, 1.0), ceil(alive / max(g.y, 1.0))), 2.0) > 0.5 ? -0.5 * g.z : 0.0; }
 float madeWay(float form, vec2 a, float alive, vec4 g, vec4 h, float party, float lead) {
   if (party < 0.5 || form > 1.5) return a.x;
   float u = a.x - partyMid(form, alive, g, h), at = form < 0.5 ? lead : ${f(POST.rank)};

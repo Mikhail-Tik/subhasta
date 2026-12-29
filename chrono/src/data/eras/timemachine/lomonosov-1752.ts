@@ -121,7 +121,10 @@ export const lomonosov1752: RoomScene = {
   spaces: [
     { id: 'hall', name: 'Лаборатория', kind: 'interior', bounds: [X0 + T + 0.35, PART - 0.6, Z0 + T + 0.35, Z1 - T - 0.35], ceiling: H - 0.2,
       blocks: [[hearth.x - hearth.w / 2, hearth.x + hearth.w / 2, hearth.z - hearth.d / 2, hearth.z + hearth.d / 2], [-6.45, -5.55, -2.7, -0.5]],
-      eye: [-5.7, 1.7, 3.9], aim: [-2.4, 1.5, -3.6], fov: 60, doors: [{ to: 'yard', at: [-3.4, Z1 - T - 0.4], label: 'Во двор' }] },
+      eye: [-4.95, 1.7, -0.35], aim: [-4.25, 0.95, -4.15], fov: 62,
+      /* the author's word of 28 Dec: one lost one's way here. The table by the window is before the eyes at once; the hall lies behind and beside */
+      seat: { work: 'lomonosov', label: 'Сесть за стол Ломоносова', note: 'весы, медь и огонь: опыт 1756 года', mark: [-4.4, 1.62, -4.15],
+        eye: [-5.49, 1.42, -4.02], aim: [-4.655, 0.87, -4.02], fov: 58, light: { at: [-4.75, 2.5, -4.1], level: 16 } }, doors: [{ to: 'yard', at: [-3.4, Z1 - T - 0.4], label: 'Во двор' }] },
     { id: 'yard', name: 'Двор', kind: 'yard', bounds: [-44, 44, -27, 12.6], ceiling: 30,
       blocks: [[X0 - 0.25, X1 + 0.25, Z0 - 0.25, Z1 + 0.25]],
       eye: [-9.5, 1.7, 9.8], aim: [-1.9, 4.2, 0], fov: 54, doors: [{ to: 'hall', at: [-3.4, Z1 + 0.6], label: 'В лабораторию' }] },
@@ -278,7 +281,7 @@ export const lomonosov1752: RoomScene = {
   people: [
     { id: 'stoker', space: 'hall', dress: 'peasant-18c', pose: 'work', at: [-1.9, 2.15], turn: 0,
       note: ours('Работник у очага подкладывает уголь.', 'Сторожа и уголь для лаборатории Ломоносов затребовал 6 октября 1748 года (Летопись, с. 129). ' + PEOPLE_BASIS, at('letopis', 'с. 129')) },
-    { id: 'scribe', space: 'hall', dress: 'kaftan-18c', pose: 'work', at: [-4.6, -3.45], turn: 0, palette: [0x4a3a30, 0x7a6440, 0xeae6dc],
+    { id: 'scribe', space: 'hall', dress: 'kaftan-18c', pose: 'work', at: [-3.12, -4.05], turn: 270, palette: [0x4a3a30, 0x7a6440, 0xeae6dc],
       note: ours('Помощник записывает пробу в журнал.', 'Пробы записывались «под номерами» в химический журнал (ПСС, т. 9, с. 58—59). ' + PEOPLE_BASIS, at('pss9', 'т. 9, с. 58—59')) },
     { id: 'student', space: 'hall', dress: 'student-18c', pose: 'read', at: [0.9, 3.2], turn: 180,
       note: ours('Студент Академического университета у стола.', 'В 1752—1753 годах в помещении лаборатории Ломоносов читал студентам курс физической химии (КЭС, с. 215). ' + PEOPLE_BASIS, at('kes', 'с. 215', 'S')) },

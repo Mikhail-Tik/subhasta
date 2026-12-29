@@ -94,6 +94,7 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
       if (plain) { print.setSize(w, h); (edges.uniforms.pixel!.value as T.Vector2).set(1 / w, 1 / h); }
       (develop.uniforms.pixel!.value as T.Vector2).set(1 / w, 1 / h);
     },
+    dispose() { for (const t of [room, whole, print, ...small]) { t.depthTexture?.dispose(); t.dispose(); } },
     draw(scene: T.Scene, glass: T.Scene) {
       renderer.setRenderTarget(whole); renderer.render(scene, camera);
       run(copy, room);
