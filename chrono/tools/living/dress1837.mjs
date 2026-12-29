@@ -19,7 +19,7 @@ function coat(name, { WAIST = 1.075, HEM, ease, gap, hemR, sleeve, open = 0, ris
   const c0 = neck.slice(), up = 5; const n0 = m.n;
   m = letDown(m, c0, up * 2 + 1, (q, v, k, u) => {
     q.set(v); const z = v[2] - cc[2], r = Math.hypot(v[0], z) || 1, ox = v[0] / r, oz = z / r, front = Math.max(0, oz), h = rise * (1 - (open ? 0.55 : 0.1) * front * front), a = k * 2, s = Math.min(1, a), d = Math.max(0, a - 1);
-    /* (on the shoulder it lies out, before and behind it hangs down) */ const flat = ox * ox * (oz > 0 && open ? 1 - 0.6 * oz : 1); q[1] += h * s - (h + fall * (1 + (open ? 0.5 : 0) * front) * (1 - 0.7 * flat) - 0.004) * d; const o = (open ? 0.006 : 0.003) * s + (roll * Math.sin(Math.min(1, d * 1.8) * Math.PI / 2) + ((open ? 0.012 : 0.026) + 0.036 * flat + (open ? 0.02 * front : 0)) * d); q[0] += ox * o; q[2] += oz * o;
+    /* (on the shoulder it lies out, before and behind it hangs down) */ const flat = ox * ox * (oz > 0 && open ? 1 - 0.6 * oz : 1); q[1] += h * s - (h + fall * (1 + (open ? 0.5 : 0) * front) * (1 - 0.7 * flat) - 0.004) * d; const o = (open ? 0.006 : 0.003) * s + (roll * Math.sin(Math.min(1, d * 1.8) * Math.PI / 2) + ((open ? 0.01 : 0.026) + (open ? 0.02 : 0.036) * flat + (open ? 0.012 * front : 0)) * d); q[0] += ox * o; q[2] += oz * o;
   });
   const waist = loopAt(m, (e) => Math.abs(e[0]) < 0.05 && e[1] < 1.2);
   m = letDown(m, waist, rings, (q, v, k) => {
@@ -58,6 +58,12 @@ function coat(name, { WAIST = 1.075, HEM, ease, gap, hemR, sleeve, open = 0, ris
 function borrowed(from, X, soft) { const W = new Float64Array((X.length / 3) * nB), H = from.hang, n = from.n, cell = 0.06, map = new Map(), key = (a, b, c) => `${a},${b},${c}`; for (let v = 0; v < n; v++) { const k = key(...[0, 1, 2].map((c) => Math.floor(H[3 * v + c] / cell))); (map.get(k) ?? map.set(k, []).get(k)).push(v); }
   for (let i = 0; i < X.length / 3; i++) { const q = [0, 1, 2].map((c) => Math.floor(X[3 * i + c] / cell)), l = []; for (let r = 1; r < 5 && !l.length; r++) for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) for (let c = -r; c <= r; c++) for (const v of map.get(key(q[0] + a, q[1] + b, q[2] + c)) ?? []) l.push([(H[3 * v] - X[3 * i]) ** 2 + (H[3 * v + 1] - X[3 * i + 1]) ** 2 + (H[3 * v + 2] - X[3 * i + 2]) ** 2, v]); const dm = Math.min(...l.map((x) => x[0])); let s = 0; for (const [d, v] of l) { const w = Math.exp(-(d - dm) / (soft * soft)); if (w < 0.02) continue; s += w; for (let b = 0; b < nB; b++) W[i * nB + b] += w * from.W[v * nB + b]; } for (let b = 0; b < nB; b++) W[i * nB + b] /= s; } return W; }
 
+function neckcloth(name, more) {
+    const X = [], W = [], quads = [], C = 72, prof = [...(more.length ? [...more, [-0.002, 1.43], [0.004, 1.45]] : [[-0.02, 1.462], [-0.006, 1.468]]), [0.0075, 1.476], [0.0105, 1.49], [0.0085, 1.503], [0.0105, 1.515], [0.0065, 1.526], [0.001, 1.524]], nk = [J[bi.nk1], J[bi.nk2]];
+    for (let c = 0; c < C; c++) { const a = (c / C) * 2 * Math.PI, x = Math.cos(a), z = Math.sin(a); for (const [o, y00] of prof) { const y0 = z > 0.35 ? y00 : Math.max(y00, 1.445 - 0.07 * sst(-0.1, 0.35, z)), y = y0 - 0.012 * z + 0.0015 * Math.sin(a * 5 + y0 * 90), R = wide(x, z, y - 0.02 * Math.max(0, z)) - 0.004 + o; X.push(x * R, y - 0.012 * Math.max(0, z), cc[2] + z * R + 0.004); const k = sst(1.44, 1.51, y0), low = sst(1.476, 1.45, y0), w = new Array(nB).fill(0); w[bi.nk1] = 0.75 - 0.45 * k; w[bi.nk2] = 0.1 + 0.45 * k; w[bi.sp4] = 0.15; w[bi.nk1] *= 1 - low; w[bi.nk2] *= 1 - low; w[bi.sp4] = 1 - w[bi.nk1] - w[bi.nk2]; W.push(...w); } }
+    const S = prof.length; for (let c = 0; c < C; c++) for (let j = 0; j < S - 1; j++) quads.push([c * S + j, c * S + j + 1, ((c + 1) % C) * S + j + 1, ((c + 1) % C) * S + j]); void nk;
+    writeFileSync(join(made, name + '.json'), JSON.stringify({ n: X.length / 3, X, W, levels: [quads] }));
+  }
 const PARTS = {
   /* long trousers, close, over the boots */
   trousers37() {
@@ -86,13 +92,8 @@ const PARTS = {
     /* (the tights end at the wrist: the gloves are cut from the skin's own net when it is packed) */
   },
   /* the black neckcloth wound high, a line of the shirt's collar over it */
-  stock() {
-    const X = [], W = [], quads = [], C = 72, prof = [[0.012, 1.37], [0.011, 1.405], [0.002, 1.432], [0.0065, 1.44], [0.0095, 1.455], [0.0082, 1.468], [0.0105, 1.482], [0.0085, 1.497], [0.0045, 1.506], [0.001, 1.503]], nk = [J[bi.nk1], J[bi.nk2]];
-    for (let c = 0; c < C; c++) { const a = (c / C) * 2 * Math.PI, x = Math.cos(a), z = Math.sin(a); for (const [o, y00] of prof) { const y0 = z > 0.35 ? y00 : Math.max(y00, 1.445 - 0.07 * sst(-0.1, 0.35, z)), y = y0 - 0.012 * z + 0.0015 * Math.sin(a * 5 + y0 * 90), R = wide(x, z, y - 0.02 * Math.max(0, z)) - 0.004 + o; X.push(x * R, y - 0.012 * Math.max(0, z), cc[2] + z * R + 0.004); const k = sst(1.44, 1.51, y0), w = new Array(nB).fill(0); w[bi.nk1] = 0.75 - 0.45 * k; w[bi.nk2] = 0.1 + 0.45 * k; w[bi.sp4] = 0.15 - 0.0 * k; W.push(...w); } }
-    const S = prof.length; for (let c = 0; c < C; c++) for (let j = 0; j < S - 1; j++) quads.push([c * S + j, c * S + j + 1, ((c + 1) % C) * S + j + 1, ((c + 1) % C) * S + j]); void nk;
-    writeFileSync(join(made, 'stock.json'), JSON.stringify({ n: X.length / 3, X, W, levels: [quads] }));
-  },
-  frock() { coat('frock', { HEM: 0.5, ease: 0.009, gap: 0.013, hemR: [0.27, 0.235], sleeve: [0.068, 0.056, 0.042], open: 0.13, rise: 0.04, fall: 0.05, over: 'trousers37' }); },
+  stock() { neckcloth('stock', []); }, cravat() { neckcloth('cravat', [[-0.016, 1.385], [-0.006, 1.41]]); },
+  frock() { coat('frock', { HEM: 0.5, ease: 0.009, gap: 0.013, hemR: [0.27, 0.235], sleeve: [0.068, 0.056, 0.042], open: 0.07, rise: 0.04, fall: 0.05, over: 'trousers37' }); },
   officer() { coat('officer', { HEM: 0.47, ease: 0.01, gap: 0.014, hemR: [0.275, 0.24], sleeve: [0.068, 0.056, 0.043], rise: 0.05, fall: 0.0, roll: 0.001, over: 'trousers37' }); },
   greatcoat() { coat('greatcoat', { WAIST: 1.06, HEM: 0.24, ease: 0.024, gap: 0.04, hemR: [0.35, 0.32], half: true, sleeve: [0.08, 0.068, 0.05], rise: 0.05, fall: 0.05, roll: 0.008, over: 'trousers37', bend: 2e-4, rings: 18 }); },
   /* the cape: sewn on under the collar, it lies over the shoulders and hangs from whatever stands out most above it, drawn straight between

@@ -128,18 +128,20 @@ class Locks {
       const m = x < 0.034 && q[1] > M[1] ? 1.6 * smooth(M[1] + 0.0165, M[1] + 0.012, q[1]) : smooth(0.004, -0.014, q[1] - top + 0.003 * Math.sin(q[0] * 260 + q[2] * 190)); return q[1] < -0.128 + 0.25 * Math.max(0, -q[2] - 0.03) ? 0 : m;
   }
   /** a man of the town shaves all but his moustache, or all but the whiskers before the ear */
-  kept(L: Looks, q: V): number { if (!L.shaven) return 1; const M = (this.lips ??= this.mouth()), x = Math.abs(q[0]); return L.shaven === 'moustache' ? (x < 0.034 && q[1] > M[1] + 0.002 ? 1 : 0) : smooth(0.05, 0.058, x) * smooth(M[1] - 0.012, M[1] + 0.004, q[1]); }
+  kept(L: Looks, q: V): number { if (!L.shaven) return 1; const M = (this.lips ??= this.mouth()), x = Math.abs(q[0]); return L.shaven === 'moustache' ? (x < 0.031 && q[1] > M[1] + 0.005 ? 1 : 0) : smooth(0.05, 0.058, x) * smooth(M[1] - 0.012, M[1] + 0.004, q[1]); }
+  /** from the hair at the temple down before the ear to the corner of the jaw, narrowing upwards */
+  private whiskerAt(q: V): number { const M = (this.lips ??= this.mouth()), x = Math.abs(q[0]), k = (q[1] - (M[1] - 0.016)) / (0.02 - M[1] + 0.016); if (x < 0.05 || k < 0 || k > 1) return 0; const from = -0.074, to = -0.034 - 0.018 * smooth(0.1, 0.75, k); return smooth(from - 0.004, from + 0.003, q[2]) * smooth(to + 0.004, to - 0.005, q[2] + 0.002 * Math.sin(q[1] * 400)) * smooth(0, 0.14, k); }
   beard(L: Looks): THREE.BufferGeometry {
-    const M = (this.lips ??= this.mouth()), list = this.roots(L.id + 'b', L.beard ? Math.round(2100 * clamp(L.beard + 0.3)) : 0, (q) => this.beardAt(q) * this.kept(L, q)).map((r, k) => {
+    const M = (this.lips ??= this.mouth()), list = this.roots(L.id + 'b', L.beard ? Math.round(2100 * clamp(L.beard + 0.3)) : 0, (q) => (L.shaven === 'whiskers' ? this.whiskerAt(q) : this.beardAt(q) * this.kept(L, q))).map((r, k) => {
       const q = minus(r.p, this.E), x = Math.abs(q[0]), s = Math.sign(q[0]) || 1, tache = q[1] > M[1] + 0.002 && x < 0.036, chin = smooth(0.05, 0.0, x) * smooth(M[1], M[1] - 0.03, q[1]), wob = own(L.id, 11000 + k) - 0.5;
-      const curl = 5 + 5 * own(L.id, 11500 + k), ph = 6.28 * own(L.id, 11700 + k), short = 0.45 + 0.75 * own(L.id, 13500 + k); const long = tache ? 0.03 + 0.016 * own(L.id, 12000 + k) : (0.016 + 0.058 * chin * short + 0.018 * own(L.id, 13000 + k)) * (0.6 + 0.8 * L.beard);
-      const flow = (_p: V, v: number): V => (tache ? [s * (0.75 - 0.1 * v), -0.6 - 0.5 * v, 0.1 - 0.3 * v] : [-s * 0.12 * chin + 0.35 * wob + 0.42 * Math.sin(curl * v * 1.6 + ph) * (0.35 + v), -1, 0.42 * chin * (1 - v) + 0.1 + 0.25 * wob - 0.25 * smooth(0.03, 0.07, x)]);
-      return { ...r, long, wide: tache ? 0.0045 : 0.0045 + 0.004 * own(L.id, 14000 + k), rise: tache ? 0.0035 : 0.007 + 0.011 * chin, flow, shade: 0.75 + 0.4 * own(L.id, 15000 + k) };
+      const curl = 5 + 5 * own(L.id, 11500 + k), ph = 6.28 * own(L.id, 11700 + k), short = 0.45 + 0.75 * own(L.id, 13500 + k); const long = L.shaven === 'whiskers' ? 0.012 + 0.008 * own(L.id, 13000 + k) : tache && L.shaven ? 0.012 + 0.008 * own(L.id, 12000 + k) : tache ? 0.03 + 0.016 * own(L.id, 12000 + k) : (0.016 + 0.058 * chin * short + 0.018 * own(L.id, 13000 + k)) * (0.6 + 0.8 * L.beard);
+      const flow = (_p: V, v: number): V => (tache ? [s * (0.75 - 0.1 * v), (L.shaven ? -0.42 + 0.3 * v : -0.6 - 0.5 * v), 0.1 - 0.3 * v] : [-s * 0.12 * chin + 0.35 * wob + 0.42 * Math.sin(curl * v * 1.6 + ph) * (0.35 + v), -1, 0.42 * chin * (1 - v) + 0.1 + 0.25 * wob - 0.25 * smooth(0.03, 0.07, x)]);
+      return { ...r, long, wide: tache ? 0.0045 : 0.0045 + 0.004 * own(L.id, 14000 + k), rise: tache ? (L.shaven ? 0.002 : 0.0035) : L.shaven ? 0.004 : 0.007 + 0.011 * chin, flow, shade: 0.75 + 0.4 * own(L.id, 15000 + k) };
     });
     return this.ribbons(L.id + 'b', list, 7, true);
   }
   brows(L: Looks): THREE.BufferGeometry {
-    const thick = L.face.browThick ?? 1, list = this.roots(L.id + 'w', 900, (q) => { const x = Math.abs(q[0]); if (x < 0.012 || x > 0.052 || q[2] < -0.03) return 0; const y = 0.0195 + 0.006 * Math.sin(((x - 0.012) / 0.04) * 2.2) - 0.1 * Math.max(0, x - 0.04); return smooth(0.0052 * thick, 0.002, Math.abs(q[1] - y)); }).map((r, k) => { const s = Math.sign(r.p[0]), x = Math.abs(r.p[0]); return { ...r, long: 0.008 + 0.005 * own(L.id, 16000 + k), wide: 0.0015, rise: 0.0006, flow: (): V => [s, 0.55 - 14 * (x - 0.012) * 1.6 + 0.3 * (own(L.id, 17000 + k) - 0.5), 0], shade: 1.25 }; });
+    const thick = L.face.browThick ?? 1, list = this.roots(L.id + 'w', 900, (q) => { const x = Math.abs(q[0]); if (x < 0.012 || x > 0.052 || q[2] < -0.03) return 0; const y = (L.own ? 0.0222 : 0.0195) + (L.own ? 0.0032 : 0.006) * Math.sin(((x - 0.012) / 0.04) * 2.2) - 0.1 * Math.max(0, x - 0.04); return smooth(0.0052 * thick, 0.002, Math.abs(q[1] - y)); }).map((r, k) => { const s = Math.sign(r.p[0]), x = Math.abs(r.p[0]); return { ...r, long: 0.008 + 0.005 * own(L.id, 16000 + k), wide: 0.0015, rise: 0.0006, flow: (): V => [s, 0.55 - 14 * (x - 0.012) * 1.6 + 0.3 * (own(L.id, 17000 + k) - 0.5), 0], shade: 1.25 }; });
     return this.ribbons(L.id + 'w', list, 3, true);
   }
   private mouth(): V { return [0, mouthOf(this.P, this.part.n, this.E), 0]; }

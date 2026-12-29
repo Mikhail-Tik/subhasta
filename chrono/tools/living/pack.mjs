@@ -21,7 +21,7 @@ const add = (name, n, X, W, lods, by, extra = {}) => {
 const cloud = new Float64Array(tights.n * 3); for (let v = 0; v < tights.n; v++) for (let k = 0; k < 3; k++) cloud[3 * v + k] = tights.A[v * tights.D + k];
 const near = (X, v) => { const l = []; for (let i = 0; i < tights.n; i++) { const d2 = (X[3 * v] - cloud[3 * i]) ** 2 + (X[3 * v + 1] - cloud[3 * i + 1]) ** 2 + (X[3 * v + 2] - cloud[3 * i + 2]) ** 2; l.push([d2, i]); } const dm = Math.min(...l.map((x) => x[0])), s = 0.0008 + 0.35 * dm; return l.filter((x) => x[0] < dm + 5 * s).map(([d2, i]) => [Math.exp(-(d2 - dm) / s), tights.from[i]]); };
 const late = process.argv[3] === '1837';
-for (const [name, levels] of late ? [['trousers37', 3], ['boots', 3], ['stock', 1], ['frock', 3], ['officer', 3], ['greatcoat', 3], ['cape', 2], ['frockButtons', 1], ['officerButtons', 1], ['greatButtons', 1]] : [['shirt', 3], ['trousers', 3], ['wraps', 3], ['shoes', 3], ['belt', 1], ['cords', 1]]) {
+for (const [name, levels] of late ? [['trousers37', 3], ['boots', 3], ['stock', 1], ['cravat', 1], ['frock', 3], ['officer', 3], ['greatcoat', 3], ['cape', 2], ['frockButtons', 1], ['officerButtons', 1], ['greatButtons', 1]] : [['shirt', 3], ['trousers', 3], ['wraps', 3], ['shoes', 3], ['belt', 1], ['cords', 1]]) {
   const g = JSON.parse(readFileSync(join(made, name + '.json'), 'utf8')), X = g.X;
   /* (what the shirt always covers of the trousers is not kept) */
   const shown = name === 'trousers' ? (f) => f.some((v) => X[3 * v + 1] < 0.74) : name === 'trousers37' ? (f) => f.some((v) => X[3 * v + 1] < 0.72) : name === 'boots' ? (f) => f.some((v) => X[3 * v + 1] < 0.2) : () => true;
