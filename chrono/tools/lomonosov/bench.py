@@ -831,11 +831,11 @@ def area(name, loc, rot, size, power, colour):
 
 
 for i, (a, b) in enumerate(wins):
-    area('day%d' % i, (XW - .55, (a + b) / 2, (Z0 + Z1) / 2 + .1), (0, -78, 0), (1.9, 1.2), (230, 90, 60)[i], (.80, .90, 1.))
+    area('day%d' % i, (XW - .55, (a + b) / 2, (Z0 + Z1) / 2 + .1), (0, -78, 0), (1.9, 1.2), (230, 170, 170)[i], (.80, .90, 1.))
 
 
 for i, (loc, rot, along) in enumerate(DAYS):
-    area('day-%d' % i, loc, rot, (1.2, 1.9) if along == 0 else (1.9, 1.2), (30, 40, 55, 55)[i], (.80, .90, 1.))
+    area('day-%d' % i, loc, rot, (1.2, 1.9) if along == 0 else (1.9, 1.2), 170, (.80, .90, 1.))
 
 
 def lamp(name, loc, power, radius, colour=(1., .47, .16)):
