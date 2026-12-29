@@ -38,7 +38,7 @@ import { cuirassed, type Dress, platesOfHorse } from './shared/plates';
 import { marksOf, powderAfter, roadIn } from './shared/worn';
 import { type Falls, Lying, ROOM } from './shared/lying';
 import { alone, packFrom, saddleOf, saddles } from './shared/riderless';
-import { type Shade, shadeOf, thickOf } from './shared/torn';
+import { type Shade, shadeOf, thickOf, tornOf } from './shared/torn';
 import { EDGE } from './river';
 import type { Ground } from './ground';
 import { NIGHTS } from './night';
@@ -291,7 +291,9 @@ export class Army {
 
   /** `works`: the earthworks' places — a defending unit within 600 m sets its batteries in the nearest */
   constructor(private readonly b: TacticalBattle, private readonly g: Ground, private readonly crowd: Crowd, private readonly ix: EraIndex, firstRow: number,
-    private readonly works: Seat[] = [], /** L-114: the yards of the villages: nobody takes his place in one */ private readonly yards: readonly Block[] = []) {
+    private readonly works: Seat[] = [], /** L-114: the yards of the villages: nobody takes his place in one */ private readonly yards: readonly Block[] = [],
+    /** L-115: the woods of the place */ wood?: { wood: Float32Array; at(ch: Float32Array, x: number, z: number): number }) {
+    if (wood) this.trees = (x, z) => thickOf(wood.at(wood.wood, x, z));
     crowd.trodden = (b) => this.trodden(b);
     const plates = [...ix.uniforms.values()];
     const day0 = isoToJdn(b.date.start), day1 = isoToJdn(b.date.end ?? b.date.start);
@@ -777,17 +779,29 @@ export class Army {
   /** Where the place has woods and yards, 0..1 (field3d/cover.ts), known only after the army stands: horse doesn't ride through them. */
   woods(cover: { wood: Float32Array; yard: Float32Array; at(ch: Float32Array, x: number, z: number): number }): void {
     this.grown = (x, z) => Math.max(cover.at(cover.wood, x, z), cover.at(cover.yard, x, z));
-    this.trees = (x, z) => thickOf(cover.at(cover.wood, x, z));
+    this.trees ??= (x, z) => thickOf(cover.at(cover.wood, x, z));
     this.rides();
   }
-  /* L-115: how much wood there is about a body of foot, at each end of its front: its files lose touch there. While it changes its formation, between the two places */
+  /* L-115: how much wood there is about a body of foot, at each end of its front: its files lose touch there */
+  private woodAt(part: Part, x: number, z: number, yaw: number, form: Formation): Shade | null {
+    const f = this.trees; if (!f || part.spec.crewPerGun || part.kind !== 'foot' && part.kind !== 'skirm') return null;
+    const c = Math.cos(yaw), s = Math.sin(yaw), h = form === 'line' ? (part.spec.files * part.spec.fileSpacing) / 2 : 8, back = form === 'line' ? 0 : 10;
+    return shadeOf((u) => f(x + c * u * h - s * back, z + s * u * h + c * back));
+  }
+  /* the ground of a body whose ranks a wood has torn, piece by piece along its front, each as far ahead and back as its own files are */
+  private tornGround(part: Part, form: Formation, box: readonly [number, number, number, number], [l, r]: Shade): [number, number, number, number][] {
+    const half = (part.spec.files * part.spec.fileSpacing) / 2, step = part.spec.fileSpacing, n = Math.max(1, Math.round((box[1] - box[0]) / (step * (form === 'line' ? 8 : 5)))), out: [number, number, number, number][] = [];
+    for (let i = 0; i < n; i++) {
+      const a = box[0] + ((box[1] - box[0]) * i) / n, b = box[0] + ((box[1] - box[0]) * (i + 1)) / n, e: [number, number, number, number] = [Infinity, -Infinity, Infinity, -Infinity];
+      for (let x = a; x < b + step * 0.5; x += step * 0.5) for (const z of [box[2], box[3]]) { const t = tornOf(x, z, part.row, 0, l, r, half); e[0] = Math.min(e[0], x + t.x); e[1] = Math.max(e[1], x + t.x); e[2] = Math.min(e[2], z + t.z); e[3] = Math.max(e[3], z + t.z); }
+      out.push(e);
+    }
+    return out;
+  }
+  /* while it changes its formation, between the two places */
   private shade(part: Part, pose: UnitPose): void {
-    const f = this.trees; if (!f || part.spec.crewPerGun || part.kind !== 'foot' && part.kind !== 'skirm') return;
-    const half = (part.spec.files * part.spec.fileSpacing) / 2, at = (x: number, z: number, yaw: number, form: Formation): Shade => {
-      const c = Math.cos(yaw), s = Math.sin(yaw), h = form === 'line' ? half : 8, back = form === 'line' ? 0 : 10;
-      return shadeOf((u) => f(x + c * u * h - s * back, z + s * u * h + c * back));
-    };
-    const a = at(pose.x, pose.z, pose.yaw, pose.form), k = pose.formTo ? pose.blend ?? 0 : 0, b = k > 0 ? at(pose.x + (pose.toX ?? 0), pose.z + (pose.toZ ?? 0), pose.yawTo ?? pose.yaw, pose.formTo!) : a;
+    const a = this.woodAt(part, pose.x, pose.z, pose.yaw, pose.form); if (!a) return;
+    const k = pose.formTo ? pose.blend ?? 0 : 0, b = k > 0 ? this.woodAt(part, pose.x + (pose.toX ?? 0), pose.z + (pose.toZ ?? 0), pose.yawTo ?? pose.yaw, pose.formTo!)! : a;
     const l = a[0] + (b[0] - a[0]) * k, r = a[1] + (b[1] - a[1]) * k;
     if (l + r > 0.004) pose.wood = [l, r];
   }
@@ -970,7 +984,9 @@ export class Army {
           const row: Row = { a, part, group: bat ?? part, dense: form === 'column', x, z, yaw: q.yaw, box, behind: behind(form, part.men, lines), horse: part.kind === 'horse', from, to };
           const own = blockOf(row, box); rows.add(own, from, to, row); this.trod.add(own, 0, 1);
           /* of a battery the ground of each gun with its men, its limber and its team, not what lies between them */
-          if (part.kind !== 'gun') this.stands.push({ b: own, from, to });
+          const wild = this.woodAt(part, x, z, q.yaw, form);
+          if (wild && wild[0] + wild[1] > 0.004) for (const e of this.tornGround(part, form, box, wild)) this.stands.push({ b: blockOf(row, e), from, to });
+          else if (part.kind !== 'gun') this.stands.push({ b: own, from, to });
           else for (let g = 0; g < part.men; g++) { const gx = (g - (part.spec.files - 1) / 2) * part.spec.fileSpacing; this.stands.push({ b: blockOf(row, [gx - 1.9, gx + 1.9, box[2], box[3]]), from, to }); }
         });
       });
@@ -1618,6 +1634,9 @@ export class Army {
           const yaw = (pose.blend ?? 0) > 0.5 && pose.yawTo !== undefined ? pose.yawTo : pose.yaw;
           const ox = (pose.blend ?? 0) > 0.5 ? pose.toX ?? 0 : 0, oz = (pose.blend ?? 0) > 0.5 ? pose.toZ ?? 0 : 0;
           const s = slotOf(form, Math.floor(h(0.1) * alive), seedOf(part.row, j), alive, { ...part.spec, crewPerGun: part.spec.crewPerGun ?? 8 });
+          /* L-115: he falls where the wood has led him from his place */
+          let off = 0;
+          if (pose.wood && part.kind !== 'horse' && (form === 'line' || form === 'column')) { const tr = tornOf(s.x, s.z, part.row, seedOf(part.row, j), pose.wood[0], pose.wood[1], (part.spec.files * part.spec.fileSpacing) / 2); s.x += tr.x; s.z += tr.z; off = tr.z; }
           const deep = depthOf(form, alive, { ...part.spec, crewPerGun: part.spec.crewPerGun ?? 8 });
           /* a rider who falls alone (L-96) falls from his own horse, before the front rank or behind the last, and it stays; a horse that is hit breaks out of the ranks, forward or back, and comes down with him clear of them */
           const mounted = part.kind === 'horse', lone = mounted && alone(part.row, j), own = lone ? saddleOf(saddles(part.row, part.men), part.empty![j]!) : 0;
@@ -1628,7 +1647,7 @@ export class Army {
           if (mounted && form === 'line') lz = seat ? (ahead ? -2.6 - h(0.3) * 1.1 : tail + 2.2 + h(0.3) * 1.1) : ahead ? -3.6 - h(0.3) * 2.6 : tail + 3.4 + h(0.3) * 2.6;
           else if (mounted && form === 'open') lz = seat ? seat.z - 2.6 - h(0.3) * 1.1 : s.z - 3.6 - h(0.3) * 2.6;
           else if (mounted) { const q = seat ?? s; lz = q.z; lx = (q.x >= 0 ? 1 : -1) * ((Math.max(8, part.spec.columnFiles) * part.spec.fileSpacing) / 2 + (seat ? 1.6 : 3) + h(0.4) * 1.4); }
-          else if (form === 'line' || form === 'open' || form === 'crew') lz = ahead ? -1.3 - h(0.3) * 1.5 : deep + 0.9 + h(0.3) * 1.5;
+          else if (form === 'line' || form === 'open' || form === 'crew') lz = (ahead ? -1.3 - h(0.3) * 1.5 : deep + 0.9 + h(0.3) * 1.5) + off;
           else lx = (s.x >= 0 ? 1 : -1) * ((part.spec.columnFiles * part.spec.fileSpacing) / 2 + 0.8 + h(0.4) * 1.2);
           const c = Math.cos(yaw), sn = Math.sin(yaw), place = { x: pose.x + ox + c * lx - sn * lz, z: pose.z + oz + sn * lx + c * lz };
           if (this.onRoad(pose)) {
@@ -1639,7 +1658,7 @@ export class Army {
             place.x = q.x; place.z = q.z;
           }
           /* a man at foot comes out between two files */
-          const out = seat ?? { x: s.x + (mounted ? 0 : part.spec.fileSpacing / 2), z: (form === 'line' ? (ahead ? 0 : tail) : s.z) + (mounted ? 0 : part.spec.rankSpacing / 2) }, road = this.onRoad(pose), home = road ? null : { x: pose.x + ox + c * out.x - sn * out.z, z: pose.z + oz + sn * out.x + c * out.z };
+          const out = seat ?? { x: s.x + (mounted ? 0 : part.spec.fileSpacing / 2), z: (form === 'line' ? (ahead ? 0 : tail) + off : s.z) + (mounted ? 0 : part.spec.rankSpacing / 2) }, road = this.onRoad(pose), home = road ? null : { x: pose.x + ox + c * out.x - sn * out.z, z: pose.z + oz + sn * out.x + c * out.z };
           const wide = mounted ? 1.6 : 2.6, rec: Fallen = {
             ...place, yaw: yaw + (h(0.5) - 0.5) * wide + (ahead ? 0 : Math.PI * (mounted && !lone || h(0.6) < 0.3 ? 1 : 0)),
             t, row: part.row, variant: ahead ? 1 : 0, seed: h(0.7), ...(lone ? { alone: true } : {}),

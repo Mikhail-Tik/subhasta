@@ -8,10 +8,11 @@ import { hash11 } from '../drill';
 
 /** how much wood there is at the left and at the right end of a body's front, 0…1 */
 export type Shade = readonly [number, number];
-/** (ours) how far a file strays, m: along the whole front in long waves, in short ones, and by itself; how much the front opens out, its share; a man's own step aside, m */
-export const TORN = { long: 1.5, short: 1.0, own: 0.55, open: 0.06, side: 0.14, man: 0.12, turn: 0.7 } as const;
-/** the farthest anybody strays ahead or back, m */
-export const TORN_MOST = TORN.long + TORN.short + TORN.own;
+/** (ours) how far a file strays, m: along the whole front in long waves, in short ones, and by itself; how far its men drop behind one another, in the first ranks and,
+ *  for each metre of a column, farther back; how much the front opens out, its share, and gathers in knots, m; a man's own step aside, m; his turn, rad */
+export const TORN = { long: 1.7, short: 1.2, own: 0.9, deep: 1.7, ranks: 1.4, tail: 0.25, open: 0.08, side: 0.4, man: 0.06, turn: 0.8 } as const;
+/** the farthest anybody strays ahead or to the side, and back, m (the tail of a column besides) */
+export const TORN_MOST = TORN.long + TORN.short + TORN.own, TORN_BACK = TORN_MOST + TORN.deep * TORN.ranks;
 /** how thick a wood is there, 0…1, by the share of it in the cover (cover.ts): scattered trees at its edge tear nothing */
 export const thickOf = (share: number): number => { const k = Math.min(1, Math.max(0, (share - 0.25) / 0.45)); return k * k * (3 - 2 * k); };
 /** The wood about a body whose front is `half` to each side of its middle, `at` — how thick it is so far to the right. */
@@ -22,9 +23,10 @@ export function shadeOf(at: (u: number) => number): Shade {
 /** How far a man strays from his place in the ranks: to his right and back, m, and his turn. `x`, `z` — that place; `half` — half the front of the unit in line. */
 export function tornOf(x: number, z: number, row: number, seed: number, left: number, right: number, half: number): { x: number; z: number; turn: number } {
   const u = Math.min(1, Math.max(0, (x / half) * 0.5 + 0.5)), w = left + (right - left) * u, h = hash11(seed * 53.9) - 0.5;
+  const lag = TORN.deep * (0.5 + 0.5 * Math.sin(x * 1.9 + row * 0.7)) * Math.min(TORN.ranks, Math.max(0, z)) + TORN.tail * Math.max(0, z - TORN.ranks);
   return {
-    x: w * (TORN.open * x + TORN.side * Math.sin(x * 0.9 + row * 0.7) + TORN.man * h),
-    z: w * (TORN.long * Math.sin(x * 0.21 + row * 1.3) + TORN.short * Math.sin(x * 0.63 + row * 2.9) + TORN.own * Math.sin(x * 3.1 + row * 2.1 + z * 0.15)),
+    x: w * (TORN.open * x + TORN.side * Math.sin(x * 0.45 + row * 0.7) + TORN.man * h),
+    z: w * (TORN.long * Math.sin(x * 0.21 + row * 1.3) + TORN.short * Math.sin(x * 0.63 + row * 2.9) + TORN.own * Math.sin(x * 3.1 + row * 2.1) + lag),
     turn: w * TORN.turn * h,
   };
 }
@@ -33,8 +35,9 @@ export const TORN_GLSL = /* glsl */ `
 /* L-115: how far a man strays from his place where a wood tears the ranks (shared/torn.ts tornOf(), the same reckoning) */
 vec3 tornOf(vec2 a, float row, float seed, vec2 shade, float half_) {
   float w = mix(shade.x, shade.y, clamp(a.x / half_ * 0.5 + 0.5, 0.0, 1.0)), h = hash11(seed * 53.9) - 0.5;
-  return w * vec3(${F(TORN.open)} * a.x + ${F(TORN.side)} * sin(a.x * 0.9 + row * 0.7) + ${F(TORN.man)} * h,
-    ${F(TORN.long)} * sin(a.x * 0.21 + row * 1.3) + ${F(TORN.short)} * sin(a.x * 0.63 + row * 2.9) + ${F(TORN.own)} * sin(a.x * 3.1 + row * 2.1 + a.y * 0.15), ${F(TORN.turn)} * h);
+  float lag = ${F(TORN.deep)} * (0.5 + 0.5 * sin(a.x * 1.9 + row * 0.7)) * min(${F(TORN.ranks)}, max(0.0, a.y)) + ${F(TORN.tail)} * max(0.0, a.y - ${F(TORN.ranks)});
+  return w * vec3(${F(TORN.open)} * a.x + ${F(TORN.side)} * sin(a.x * 0.45 + row * 0.7) + ${F(TORN.man)} * h,
+    ${F(TORN.long)} * sin(a.x * 0.21 + row * 1.3) + ${F(TORN.short)} * sin(a.x * 0.63 + row * 2.9) + ${F(TORN.own)} * sin(a.x * 3.1 + row * 2.1) + lag, ${F(TORN.turn)} * h);
 }
 `;
 /** The rows of the houses' sheet about a body (shared/around.ts) and the wood at one end of its front, in one number of the units' texture. */

@@ -485,7 +485,21 @@ export class FieldView {
     /* the villages the plan draws: the church where it marks one; the houses in two rows along the road (their number a scheme). Before the army takes
        its places: no body stands in a yard, and where there is no other place its files step round the izbas (L-114; a town's houses: below) */
     const villages = (this.villages = plan ? villagesOf(plan) : []), settled = villages.map((v) => settle(v, (x, z) => g.heightAt(x, z)));
-    this.army = new Army(this.o.battle, g, crowd, this.o.ix, 1, works, plan?.city ? [] : settled.flatMap((q) => q.yards));
+    /* what grew on it: the reconstruction (cover.ts), cleared at the works and round the villages. Before the army: a wood tears its ranks, and nobody lies under their feet (L-115) */
+    const local = (f: FieldFeature): { x: number; z: number } => g.toLocal(f.point!.lat, f.point!.lng);
+    const placed = this.o.battle.features.filter((f) => f.point);
+    /* villages: where the plan puts them, else where the cartridge does */
+    const villagePts = [
+      ...(plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, r: 200 })),
+      ...placed.filter((f) => (f.kind === 'village' || f.kind === 'town') && !plan?.villages.some((v) => v.id === f.id)).map((f) => ({ ...local(f), r: 200 })),
+    ];
+    const cover = new Cover(g, {
+      villages: villagePts,
+      works: placed.filter((f) => ['fleche', 'redoubt', 'battery', 'height'].includes(f.kind)).map((f) => ({ ...local(f), r: 260 })),
+      clear: plan?.city?.paving?.rect,
+      ...(plan?.city?.style === 'paris' ? { fade: FRINGE } : {}),
+    }, plan);
+    this.army = new Army(this.o.battle, g, crowd, this.o.ix, 1, works, plan?.city ? [] : settled.flatMap((q) => q.yards), cover);
     const izba = builtOn(settled);
     if (!plan?.city && settled.length) crowd.among(izba);
     for (const t of this.army.ledgerNotes()) { const p = document.createElement('p'); p.textContent = t; this.card.querySelector('.cg-g-how')?.append(p); }
@@ -498,24 +512,10 @@ export class FieldView {
     this.owned.push(this.fire);
 
     await breathe(); if (this.dead) return;   // D-8: the page moves between the stages of the build
-    /* what grew on it: the reconstruction (cover.ts), cleared at the works and round the villages */
-    const local = (f: FieldFeature): { x: number; z: number } => g.toLocal(f.point!.lat, f.point!.lng);
-    const placed = this.o.battle.features.filter((f) => f.point);
     const drift = plan?.blazes.find(q => q.drift[0] || q.drift[1])?.drift;
     if (drift) this.wind = [drift[0], drift[1]];
     if (plan?.blazes.length) { this.blaze = new Blaze(g, plan.blazes); this.scene.add(this.blaze.mesh); this.owned.push(this.blaze); }
     await breathe(); if (this.dead) return;   // D-8: the page moves between the stages of the build
-    /* villages: where the plan puts them, else where the cartridge does */
-    const villagePts = [
-      ...(plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, r: 200 })),
-      ...placed.filter((f) => (f.kind === 'village' || f.kind === 'town') && !plan?.villages.some((v) => v.id === f.id)).map((f) => ({ ...local(f), r: 200 })),
-    ];
-    const cover = new Cover(g, {
-      villages: villagePts,
-      works: placed.filter((f) => ['fleche', 'redoubt', 'battery', 'height'].includes(f.kind)).map((f) => ({ ...local(f), r: 260 })),
-      clear: plan?.city?.paving?.rect,
-      ...(plan?.city?.style === 'paris' ? { fade: FRINGE } : {}),
-    }, plan);
     this.cover = cover; this.army.woods(cover);   // L-95: horse doesn't ride through a wood
     this.owned.push(cover);
     {
