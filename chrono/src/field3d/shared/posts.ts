@@ -26,19 +26,23 @@ export interface Posted { /** x, z, turn, kind for each man in the body's own fr
 
 const BARREL = 24;   // m before a barrel where no comrade stands (ours)
 const CELL = 0.4, SEE = 45, AHEAD = SEE + 2, TURNS = [0, 0.16, -0.16, 0.33, -0.33, 0.5, -0.5] as const, SIN = TURNS.map(Math.sin), COS = TURNS.map(Math.cos);
+const FAR = 220;    // a body farther than this from every house has nothing to do with them
 const NEAR = 60;   // a house farther than this from the ground of the body is nothing to it
 
 /* the company that keeps its ranks in the street: files, ranks to a platoon, platoons one behind another, m between files, ranks and platoons (ours) */
 const KEEPS = { share: 0.26, files: 12, ranks: 3, file: 0.62, rank: 0.75, gap: 1.6 } as const;
 /* how many wait behind one house, and how far from the wall */
 const KNOT = 46, SHADE = 13;
-/* the least share of a battalion that must find something to fire from (ours) */
-const LEAST = 0.07;
+/* the least share of a battalion that must find something to fire from, and the fewest houses it holds this way (ours) */
+const LEAST = 0.07, HAMLET = 2;
 
 /** the ground about one body in cells of its own frame: 1 — a wall, 2 — what a man fires over */
 class Ground2 {
   readonly nu: number; readonly nv: number; readonly what: Uint8Array; readonly body: Uint8Array; readonly lane: Uint8Array; /** where men stand in their ranks: nobody fires through them */ readonly mass: Uint8Array;
   walls = 0;
+  /** the cells anything stands on; `edge()` — those of them with free ground beside them */
+  private readonly full: number[] = [];
+  edge(): number[] { const { nv, what } = this, n = what.length; return this.full.filter((o) => { const j = o % nv; return j === 0 || j === nv - 1 || o < nv || o >= n - nv || !what[o - 1] || !what[o + 1] || !what[o - nv] || !what[o + nv]; }); }
   constructor(readonly u0: number, u1: number, readonly v0: number, v1: number) {
     this.nu = Math.ceil((u1 - u0) / CELL); this.nv = Math.ceil((v1 - v0) / CELL);
     this.what = new Uint8Array(this.nu * this.nv); this.body = new Uint8Array(this.nu * this.nv); this.lane = new Uint8Array(this.nu * this.nv); this.mass = new Uint8Array(this.nu * this.nv);
@@ -49,12 +53,13 @@ class Ground2 {
     const R = Math.abs(cu) * hl + Math.abs(cv) * hb, Q = Math.abs(cv) * hl + Math.abs(cu) * hb;
     for (let a = Math.max(0, Math.floor((u - R - this.u0) / CELL)); a <= Math.min(this.nu - 1, Math.floor((u + R - this.u0) / CELL)); a++) for (let b = Math.max(0, Math.floor((v - Q - this.v0) / CELL)); b <= Math.min(this.nv - 1, Math.floor((v + Q - this.v0) / CELL)); b++) {
       const du = this.u0 + (a + 0.5) * CELL - u, dv = this.v0 + (b + 0.5) * CELL - v;
-      if (Math.abs(du * cu + dv * cv) <= hl + CELL * 0.5 && Math.abs(-du * cv + dv * cu) <= hb + CELL * 0.35) { const o = a * this.nv + b; if (this.what[o] !== 1) { this.what[o] = what; if (what === 1) this.walls++; } }
+      if (Math.abs(du * cu + dv * cv) <= hl + CELL * 0.5 && Math.abs(-du * cv + dv * cu) <= hb + CELL * 0.35) { const o = a * this.nv + b; if (this.what[o] !== 1) { if (!this.what[o]) this.full.push(o); this.what[o] = what; if (what === 1) this.walls++; } }
     }
   }
   /** no man stands within a hand of a wall or in a fence */
   widen(): void {
-    for (let a = 0; a < this.nu; a++) for (let b = 0; b < this.nv; b++) if (this.what[a * this.nv + b]) for (let p = Math.max(0, a - 1); p <= Math.min(this.nu - 1, a + 1); p++) for (let q = Math.max(0, b - 1); q <= Math.min(this.nv - 1, b + 1); q++) if (this.what[a * this.nv + b] === 1 || p === a || q === b) this.body[p * this.nv + q] = 1;
+    const { nu, nv, what, body } = this; for (const o of this.full) body[o] = 1;
+    for (const o of this.edge()) { const a = Math.floor(o / nv), b = o % nv, wall = what[o] === 1; for (let p = Math.max(0, a - 1); p <= Math.min(nu - 1, a + 1); p++) for (let q = Math.max(0, b - 1); q <= Math.min(nv - 1, b + 1); q++) if (wall || p === a || q === b) body[p * nv + q] = 1; }
   }
   free(u: number, v: number): boolean { const o = this.at(u, v); return o >= 0 && !this.body[o]; }
   /** how far a ball flies from here before a wall, m */
@@ -63,20 +68,23 @@ class Ground2 {
 
 /** The posts of bodies that stand near each other: in turn, no two men on one place. Null for a body the ground offers too little. */
 export function nooksOf(all: readonly Seeker[], houses: readonly House[]): (Posted | null)[] {
-  const stood = new Map<string, { x: number; z: number }[]>(), key = (x: number, z: number): string => `${Math.floor(x)},${Math.floor(z)}`;
-  const near = (x: number, z: number, d: number): boolean => { for (let a = Math.floor(x - d); a <= Math.floor(x + d); a++) for (let b = Math.floor(z - d); b <= Math.floor(z + d); b++) for (const q of stood.get(`${a},${b}`) ?? []) if (Math.hypot(q.x - x, q.z - z) < d) return true; return false; };
+  /* who stands where already, by square metres; and the same by squares of eight metres, for the long look along a barrel */
+  const stood = new Map<number, { x: number; z: number }[]>(), wide = new Map<number, { x: number; z: number }[]>(), key = (x: number, z: number): number => (Math.floor(x) + 32768) * 65536 + Math.floor(z) + 32768;
+  const near = (x: number, z: number, d: number): boolean => { for (let a = Math.floor(x - d); a <= Math.floor(x + d); a++) for (let b = Math.floor(z - d); b <= Math.floor(z + d); b++) { const l = stood.get(key(a, b)); if (l) for (const q of l) if ((q.x - x) ** 2 + (q.z - z) ** 2 < d * d) return true; } return false; };
   /* the barrels of all who fire, of whichever body: nobody stands in one's way, and nobody aims at a comrade's back (the first BARREL m of it, a shoulder's width) */
   const barrels: { x: number; z: number; s: number; c: number }[] = [];
   const inWay = (x: number, z: number, b: (typeof barrels)[number]): boolean => { const dx = x - b.x, dz = z - b.z, on = dx * b.s - dz * b.c; return on > 0.2 && on < BARREL && Math.abs(dx * b.c + dz * b.s) < 0.45; };
   const before = (x: number, z: number): boolean => barrels.some((b) => inWay(x, z, b));
-  const blocked = (x: number, z: number, yaw: number): boolean => { const b = { x, z, s: Math.sin(yaw), c: Math.cos(yaw) }; for (const l of stood.values()) for (const e of l) if (inWay(e.x, e.z, b)) return true; return false; };
+  const blocked = (x: number, z: number, yaw: number): boolean => { const b = { x, z, s: Math.sin(yaw), c: Math.cos(yaw) }; for (let i = Math.floor((x + Math.min(0, b.s * BARREL) - 0.5) / 8); i <= Math.floor((x + Math.max(0, b.s * BARREL) + 0.5) / 8); i++) for (let j = Math.floor((z - Math.max(0, b.c * BARREL) - 0.5) / 8); j <= Math.floor((z - Math.min(0, b.c * BARREL) + 0.5) / 8); j++) { const l = wide.get(key(i, j)); if (l) for (const e of l) if (inWay(e.x, e.z, b)) return true; } return false; };
+  const enter = (m: typeof stood, k: number, w: { x: number; z: number }): void => { const l = m.get(k); if (l) l.push(w); else m.set(k, [w]); }, leave = (m: typeof stood, k: number, w: { x: number; z: number }): void => { const l = m.get(k)!; l.splice(l.findIndex((e) => e.x === w.x && e.z === w.z), 1); };
+  let tight = false;   // whether the last one asked for had something to fire from and too little room behind it
   const lodge = (q: Seeker, roomy: boolean): Posted | null => {
-    const had = barrels.length;
+    const had = barrels.length; tight = false;
     const c = Math.cos(q.yaw), s = Math.sin(q.yaw), slots = Array.from({ length: q.men }, (_, n) => q.slot(n)), whole = q.reach === Infinity;
     let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity; for (const p of slots) { u0 = Math.min(u0, p.x); u1 = Math.max(u1, p.x); v0 = Math.min(v0, p.z); v1 = Math.max(v1, p.z); }
     const room = whole ? { u0: u0 - 14, u1: u1 + 14, v0: v0 - 34, v1: v1 + 52 } : { u0: u0 - q.reach, u1: u1 + q.reach, v0: v0 - q.reach, v1: v1 + q.reach };
     const about = houses.filter((h) => { const x = h.x - q.x, z = h.z - q.z, u = x * c + z * s, v = -x * s + z * c; return u > room.u0 - NEAR && u < room.u1 + NEAR && v > room.v0 - NEAR - 20 && v < room.v1 + 30; });
-    if (!about.length) return null;
+    if (!about.length || (whole && about.filter((h) => { const [a0, a1, b0, b1] = h.walls[0] ?? [0, 0, 0, 0], a = (a0 + a1) / 2, b = (b0 + b1) / 2, hc = Math.cos(h.yaw), hs = Math.sin(h.yaw), x = h.x + a * hc - b * hs - q.x, z = h.z + a * hs + b * hc - q.z, u = x * c + z * s, v = -x * s + z * c; return u > room.u0 - 8 && u < room.u1 + 8 && v > room.v0 - 8 && v < room.v1 + 8; }).length < HAMLET)) return null;
     const g = new Ground2(room.u0 - AHEAD * 0.5, room.u1 + AHEAD * 0.5, room.v0 - AHEAD, room.v1 + 4);
     for (const h of about) {
       const t = h.yaw - q.yaw, cu = Math.cos(t), cv = Math.sin(t), x = h.x - q.x, z = h.z - q.z, u = x * c + z * s, v = -x * s + z * c;
@@ -93,7 +101,7 @@ export function nooksOf(all: readonly Seeker[], houses: readonly House[]): (Post
     const rnd = (n: number): number => hash11(Math.fround(q.seed * 7.13 + n * 0.0137));
     /* only the ground close about what stands there is looked at */
     const close = new Uint8Array(g.nu * g.nv);
-    for (let i = 0; i < g.nu; i++) for (let j = 0; j < g.nv; j++) if (g.what[i * g.nv + j]) for (let a = Math.max(i0, i - 3); a <= Math.min(i1, i + 3); a++) close.fill(1, a * g.nv + Math.max(j0, j - 1), a * g.nv + Math.min(j1, j + 4) + 1);
+    for (const o of g.edge()) { const i = Math.floor(o / g.nv), j = o % g.nv; for (let a = Math.max(0, i0, i - 3); a <= Math.min(g.nu - 1, i1, i + 3); a++) for (let b = Math.max(0, j0, j - 1); b <= Math.min(g.nv - 1, j1, j + 4); b++) close[a * g.nv + b] = 1; }
     for (let i = Math.max(0, i0); i <= Math.min(g.nu - 1, i1); i++) for (let j = Math.max(0, j0); j <= Math.min(g.nv - 1, j1); j++) {
       const o = i * g.nv + j; if (!close[o] || g.body[o] || ((i + j) & 1)) continue;
       const u = g.u0 + (i + 0.5) * CELL, v = g.v0 + (j + 0.5) * CELL;
@@ -105,9 +113,10 @@ export function nooksOf(all: readonly Seeker[], houses: readonly House[]): (Post
         if (kind >= 0 && g.sees(u, v, st, ct) >= SEE) { cands.push({ u, v, turn: TURNS[t]!, kind, lot: rnd(o % 100003) }); break; }
       }
     }
+    if (whole && cands.length < q.men * LEAST) return null;
     cands.sort((a, b) => a.lot - b.lot || a.u - b.u || a.v - b.v);
     const posts: { u: number; v: number; turn: number; kind: number }[] = [], fires: Cand[] = [];
-    const put = (u: number, v: number, turn: number, kind: number): void => { const w = world(u, v), k = key(w.x, w.z); (stood.get(k) ?? stood.set(k, []).get(k)!).push(w); posts.push({ u, v, turn, kind }); };
+    const put = (u: number, v: number, turn: number, kind: number): void => { const w = world(u, v); enter(stood, key(w.x, w.z), w); enter(wide, key(w.x / 8, w.z / 8), w); posts.push({ u, v, turn, kind }); };
     /* nobody before his barrel, he before nobody's */
     const clear = (u: number, v: number, turn: number): boolean => {
       const o = g.at(u, v); if (o < 0 || g.lane[o]) return false;
@@ -166,7 +175,7 @@ export function nooksOf(all: readonly Seeker[], houses: readonly House[]): (Post
         const h = rnd(p.rank * 977 + p.u), turn = h < 0.12 ? (h / 0.12 - 0.5) * 5 : (rnd(p.rank * 577 + p.v) - 0.5) * 0.9;
         put(p.u, p.v, turn, POST_KIND.wait); back.push(posts.at(-1)!);
       }
-      const undo = (): null => { for (const p of posts) { const w = world(p.u, p.v), l = stood.get(key(w.x, w.z))!; l.splice(l.findIndex((k) => k.x === w.x && k.z === w.z), 1); } barrels.length = had; return null; };
+      const undo = (): null => { for (const p of posts) { const w = world(p.u, p.v); leave(stood, key(w.x, w.z), w); leave(wide, key(w.x / 8, w.z / 8), w); } barrels.length = had; tight = true; return null; };
       /* (a hamlet of two or three houses is no cover for a battalion: it keeps its line, and the line goes round them) */
       if (posts.length < q.men * (roomy ? 0.7 : 0.95) || fires.length < q.men * LEAST) return undo();
       /* the colours and who is with them stand together in the thick of one knot; the officers among those who wait */
@@ -211,7 +220,7 @@ export function nooksOf(all: readonly Seeker[], houses: readonly House[]): (Post
     const box: Posted['box'] = [Infinity, -Infinity, Infinity, -Infinity]; for (const p of posts) { box[0] = Math.min(box[0], p.u); box[1] = Math.max(box[1], p.u); box[2] = Math.min(box[2], p.v); box[3] = Math.max(box[3], p.v); }
     return { row, box, fire: fires.length, wait, open };
   };
-  return all.map((q) => lodge(q, false) ?? (q.reach === Infinity ? lodge(q, true) : null));
+  return all.map((q) => (houses.some((h) => Math.abs(h.x - q.x) < FAR && Math.abs(h.z - q.z) < FAR) ? lodge(q, false) ?? (tight ? lodge(q, true) : null) : null));
 }
 
 /** The rows of posts the figures read: a body's row and one is its number; the row is given again to another when nobody has asked for it longest. */
