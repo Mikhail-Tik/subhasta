@@ -51,3 +51,17 @@ export function sight(t:number) {
   const look=track(t,[[0,-.064],[5,-.031],[10,-.02],[14,.198],[17,.232],[22,-.065],[25,-.48],[28,-.39],[31,-.529],[33,-.61],[36,-.33],[39,.074],[40,.16],[43,-.52],[45,-.55],[47,-.217],[49,-.02],[52,.024],[53.6,.637],[56,1.47],[59,1.57],[64,1.54]]);
   return {cx,cy,cz,over,pitch,look,yaw,turn,settled,bob};
 }
+
+// Swing past the well at (-9.5, 3.5). The log and its lashings reach
+// x = -5.5. Bring the eye inboard over a soft shoulder, then release
+// the offset as the rider sinks below the ballast on landing.
+export function shoulder(t:number,{cx,cy,cz}:ReturnType<typeof sight>,over:number) {
+  const backX=track(t,[[0,-.92],[21,-1.27],[25,-2.58],[28,-1.69],[32,-1.81],[36,-.29],[39,1.23],[42.5,-1.96],[46,-1.56]]);
+  const backZ=track(t,[[0,3.1],[22,3.3],[26,2.61],[30,2.41],[32,1.61],[35,2.83],[40,3.44],[45,2.33]]);
+  const arc=Math.sin(Math.PI*over);
+  const x=cx+backX*over-.82*arc;
+  const depth=-5.18-x;
+  const clearance=depth<=-.45?0:depth>=.45?depth:(depth+.45)**2/1.8;
+  const inward=clearance*(1-ease(27.7,29.86,t));
+  return {x:x+inward, y:cy+.42*over+.25*arc, z:cz+backZ*over*over-.86*arc, arc, inward};
+}

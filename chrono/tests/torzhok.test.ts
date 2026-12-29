@@ -17,7 +17,7 @@ describe('G-3: сравнение у крыльца', () => {
 });
 
 import { entrance, section, threshold } from '../src/field3d/torzhok/review';
-import { duration, route, saddle, sight, stop, track } from '../src/field3d/torzhok/route';
+import { duration, route, saddle, shoulder, sight, stop, track } from '../src/field3d/torzhok/route';
 
 describe('G-3. Дорога, спешивание и стол в метрах F-45', () => {
   const hash='#ground-torzhok-1812';
@@ -47,6 +47,20 @@ describe('G-3. Дорога, спешивание и стол в метрах F-
     expect(route(stop)).toMatchObject({progress:0,pace:0});
     expect(route(43).x).toBeLessThan(-8);
     expect(route(duration).x).toBeLessThan(-10);
+  });
+  it('проходит мимо колоды журавля при спешивании и смене вида',()=>{
+    let gap=Infinity;
+    // Conservative box around the trough, stones and cordage. Check all
+    // intermediate V views, including when the rider turns towards the bit.
+    for(let i=20*60;i<=45*60;i++){
+      const t=i/60, v=sight(t);
+      for(let j=-1;j<=40;j++){
+        const {x,y,z}=shoulder(t,v,j<0?v.over:j/40);
+        const distance=Math.hypot(Math.max(0,x+5.49),Math.max(0,2.16-y),Math.max(0,Math.abs(z-3.5)-.44));
+        gap=Math.min(gap,distance);
+      }
+    }
+    expect(gap).toBeGreaterThan(.065);
   });
   it('не перескакивает через ступени, не задевает косяки и смотрит через книгу на смотрителя',()=>{
     let prev=sight(0), max=0, open=0;

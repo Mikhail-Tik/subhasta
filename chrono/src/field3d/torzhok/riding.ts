@@ -6,7 +6,7 @@ import type { reins } from '../courier/rein';
 import type { Ride } from '../courier/ride';
 import { skeleton } from '../courier/skins';
 import { surfaceHeight } from '../courier/land';
-import { ease, mix, route, sight, track } from './route';
+import { ease, mix, route, shoulder, sight, track } from './route';
 import type { Cast } from './meet';
 
 const tau=2*Math.PI;
@@ -56,7 +56,7 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
 
   return (t:number,clock:number,pat:number,camera:T.PerspectiveCamera,over:number)=>{
     const {x,z,yaw,pace,px,pz,walking,floor,progress}=route(t);
-    const {cx,cy,cz,look,pitch,bob,settled}=sight(t);
+    const view=sight(t), {look,pitch,bob,settled}=view;
     const wave=clock*1.91, turns=22+t*1.071;
     // Solve in horse space, as in the approved still.
     pair.position.set(0,0,0);
@@ -102,13 +102,12 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
       bend('handL',pat*.26*Math.cos(wave*1.8));
     }
     // Fade round the near shoulder on a curved path, never through the face.
-    const backX=track(t,[[0,-.92],[21,-1.27],[25,-2.58],[28,-1.69],[32,-1.81],[36,-.29],[39,1.23],[42.5,-1.96],[46,-1.56]]);
-    const backZ=track(t,[[0,3.1],[22,3.3],[26,2.61],[30,2.41],[32,1.61],[35,2.83],[40,3.44],[45,2.33]]);
-    const arc=Math.sin(Math.PI*over);
-    camera.position.set(cx+backX*over-.82*arc,cy+.42*over+.25*arc,cz+backZ*over*over-.86*arc);
+    const eye=shoulder(t,view,over);
+    const {arc,inward}=eye;
+    camera.position.set(eye.x,eye.y,eye.z);
     const pan=track(t,[[0,.19],[20,-.26],[23,-.38],[26,-.885],[30,-.67],[32,-.662],[34,-.62],[37,.155],[39,.465],[40,.394],[43,-.782],[46,-.617]]);
-    camera.rotation.set(mix(pitch,-.226,over)+bob*.18,mix(look,pan,over)-.12*arc,-.26*r.roll+.004*walking*Math.cos(6.42*t),'YXZ');
-    camera.fov=74-12*over-9*ease(45,51,t)-16*settled;
+    camera.rotation.set(mix(pitch,-.226,over)+bob*.18-.089*inward,mix(look,pan,over)-.12*arc+.202*inward,-.26*r.roll+.004*walking*Math.cos(6.42*t),'YXZ');
+    camera.fov=74-12*over+5*inward-9*ease(45,51,t)-16*settled;
     camera.near=.034;
     camera.updateProjectionMatrix();
     pair.updateMatrixWorld(true);
