@@ -141,3 +141,23 @@ describe('the men', () => {
     const note = ARMY_NOTES.find((n) => n.includes('Гассенди'))!; expect(note).toContain('с. 658–659'); expect(note).toContain('реконструкция'); expect(note).toContain('допущение');
   });
 });
+
+/* The Royal bastion of Smolensk, closed all round: which way it looks no outline says. Its guns stood with their muzzles to the town, for the page took the way from the
+   nearest record. A work whose record names no guns has a whole crest. */
+describe('a work closed all round', () => {
+  it('its guns look where those look who hold it, and its garrison stands all along it', async () => {
+    const ix = loadEra(era1812), m = readGrounds(GROUNDS['war-1812']).find((b) => b.battleId === 'smolensk')!, b = ix.battles.get('smolensk')!, { heights, marks } = await groundOf(m), s = new Ground(m, heights, marks); s.fitRiver();
+    const f = b.features.find((q) => q.id === 'royal-bastion')!, work: Work = { kind: 'redoubt', ...s.toLocal(f.point!.lat, f.point!.lng), yaw: Math.PI / 5, trace: f.line!.map((p) => s.toLocal(p.lat, p.lng)), ...gunsTold(f.placed) };
+    const c = new Crowd(new THREE.DataTexture(new Float32Array(4), 2, 2, THREE.RedFormat, THREE.FloatType), new THREE.Vector4(0, 0, 1, 1), 1024, 16), a = new Army(b, s, c, ix, 1, [work]), o = outlinesOf(work)[0]!, guns = gunsOf(work)[0]!;
+    /* Ney's corps came at it, by the plan of 16 August */
+    const ney = b.units.find((u) => u.id === 'smol-fr-ney')!.positions.find((p) => p.state === 'attacking')!.coord, e = s.toLocal(ney.lat, ney.lng);
+    expect(guns.length).toBe(12); expect(o.closed).toBe(true);
+    for (const q of guns) expect(Math.sin(q.yaw) * (e.x - q.x) - Math.cos(q.yaw) * (e.z - q.z)).toBeGreaterThan(500);
+    a.update(1080 * 60, new THREE.Vector3(1e6, 0, 0));
+    const held = a.units.find((q) => q.u.id === 'smol-ru-26-bastion')!.parts.map((p) => c.pose(p.row)).find((q) => q?.form === 'posts')!, n = held.post!.fire;
+    expect(n).toBeGreaterThan(200);
+    const at = Array.from({ length: n + held.post!.wait }, (_, k) => world(held, k)).filter((q) => q.kind === POST_KIND.low);
+    for (const face of o.faces) if (face.len > 60) expect(at.filter((q) => { const u = (q.x - face.a.x) * face.ux + (q.z - face.a.z) * face.uz, d = (face.a.x - q.x) * face.nx + (face.a.z - q.z) * face.nz; return u > 0 && u < face.len && Math.abs(d - RANK[0]) < 0.2; }).length).toBeGreaterThan(face.len / 6);
+    expect(gunsOf({ x: 0, z: 0, yaw: 0, kind: 'lunette' })).toEqual([[]]);
+  });
+});

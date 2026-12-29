@@ -188,7 +188,8 @@ export function garrisonOf(o: Outline, guns: readonly Station[], at: Spot & { ya
   interface P { x: number; z: number; turn: number; kind: number }
   const wrap = (a: number): number => a - 2 * Math.PI * Math.floor((a + Math.PI) / (2 * Math.PI));
   const own = (x: number, z: number, yaw: number, kind: number): P => ({ x: c * (x - at.x) + s * (z - at.z), z: -s * (x - at.x) + c * (z - at.z), turn: wrap(yaw - at.yaw), kind });
-  const fires: P[] = [], back: P[] = [];
+  interface Kept extends P { dear: number }
+  const fires: Kept[] = [], back: Kept[] = [];
   o.faces.forEach((f, k) => {
     const yaw = Math.atan2(f.nx, -f.nz);
     RANK.forEach((d, r) => {
@@ -199,14 +200,16 @@ export function garrisonOf(o: Outline, guns: readonly Station[], at: Spot & { ya
         if (u > hi || guns.some((g) => g.face === k && Math.abs(g.s - f.from - u) < PLATFORM + 0.25)) continue;
         const x = f.a.x + f.ux * u - f.nx * off, z = f.a.z + f.uz * u - f.nz * off;
         if (guns.some((g) => atGun(g, x, z))) continue;
-        (r ? back : fires).push(own(x, z, yaw + (rnd(j + 9000) - 0.5) * (r ? 0.5 : 0.16), r ? POST_KIND.wait : POST_KIND.low));
+        (r ? back : fires).push({ ...own(x, z, yaw + (rnd(j + 9000) - 0.5) * (r ? 0.5 : 0.16), r ? POST_KIND.wait : POST_KIND.low), dear: rnd(k * 733 + Math.floor((i + 2.4 * rnd(k * 31 + Math.floor(i / 9))) / 4.3) * 7 + 20011) * 0.8 + rnd(j + 12007) * 0.2 + (f.front ? 0.14 : 0) });
       }
     });
   });
   if (fires.length < 8) return null;
-  /* a work too long for them: they stand farther apart, all along it */
-  const thin = (q: P[], n: number): void => { if (q.length > n) { const some = Array.from({ length: n }, (_, i) => q[Math.floor(((i + 0.5) * q.length) / n)]!); q.length = 0; q.push(...some); } };
-  thin(fires, men); thin(back, men - fires.length);
+  /* a work too long for them: they stand in knots of a few men with gaps between, thicker on the side of the enemy; one platoon stays with the colours */
+  if (fires.length + back.length > men) {
+    const hold = Math.max(8, men - 36), keep = (q: Kept[], n: number): Kept[] => (q.length <= n ? q : [...q].sort((x, y) => y.dear - x.dear).slice(0, n));
+    const front = keep(fires, hold), behind = keep(back, hold - front.length); fires.splice(0, Infinity, ...front); back.splice(0, Infinity, ...behind);
+  }
   /* the platoons of the reserve, twelve files in three ranks, in lines across the gorge: within the work where it is deep enough, the others behind it */
   const F = 12, file = 0.62, rank = 0.75, wide = F * file + 1.1, free = (x: number, z: number): boolean => {
     for (const f of o.faces) { const along = (x - f.a.x) * f.ux + (z - f.a.z) * f.uz, off = (x - f.a.x) * f.nx + (z - f.a.z) * f.nz; if (along > -8.6 && along < f.len + 8.6 && off > -4.4 && off < 8.8 && !(along < 0 && f.t0 < 0) && !(along > f.len && f.t1 < 0)) return false; }

@@ -577,6 +577,13 @@ export class Army {
      before whose front it lies, when the others have left: at Borodino the 6th corps after the 7th at Raevsky's battery */
   private readonly holds = new Map<string, Hold>();
   private holding(): void {
+    /* a work closed all round looks where those look who hold it: its outline does not say (the page's guess by the nearest record turned the Royal bastion's guns on the town). Before the
+       day of the field there is no enemy on it to look at */
+    for (const w of this.works) {
+      const o = outlinesOf(w)[0]!; if (!o.closed) continue;
+      let least = 150 + Math.max(...o.pts.map((q) => Math.hypot(q.x - o.c.x, q.z - o.c.z)));
+      for (const u of this.b.units) { const p = this.plan(u); p.recs.forEach((r, i) => { const d = Math.hypot(o.c.x - r.x, o.c.z - r.z); if (r.state === 'defending' && r.m >= 0 && d < least) { least = d; w.yaw = p.facing[i]!; } }); }
+    }
     const all: Hold[] = [], lines = this.works.map((w) => outlinesOf(w));
     for (const u of this.b.units) {
       if (!gunsOfUnit(u)) continue;
