@@ -1,0 +1,41 @@
+[
+  {
+    "ms": {
+      "load": 0,
+      "build": 31361,
+      "compile": 41577,
+      "link": 41782,
+      "prime": 55705,
+      "ready": 56044,
+      "first": 58412,
+      "clear": 93133
+    },
+    "errors": []
+  },
+  {
+    "ms": {
+      "load": 0,
+      "build": 32092,
+      "compile": 42736,
+      "link": 42926,
+      "prime": 58476,
+      "ready": 58797,
+      "first": 60828,
+      "clear": 96434
+    },
+    "errors": []
+  },
+  {
+    "ms": {
+      "load": 0,
+      "build": 32576,
+      "compile": 43096,
+      "link": 43549,
+      "prime": 59540,
+      "ready": 59866,
+      "first": 62913,
+      "clear": 99150
+    },
+    "errors": []
+  }
+]

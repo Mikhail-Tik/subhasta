@@ -1,0 +1,335 @@
+{
+  "command": "node tools/kyiv-988-story.mjs --journey",
+  "size": [
+    1920,
+    1080
+  ],
+  "audio": [
+    "valley",
+    "hum"
+  ],
+  "maxTriangles": 2813490,
+  "maxCalls": 147,
+  "samples": [
+    {
+      "frame": "start",
+      "mode": "walk",
+      "meeting": "memory",
+      "end": null,
+      "lane": "road",
+      "view": "eyes",
+      "triangles": 2175215,
+      "calls": 129
+    },
+    {
+      "frame": "descent",
+      "mode": "walk",
+      "meeting": "memory",
+      "end": null,
+      "lane": "road",
+      "view": "back",
+      "triangles": 2184113,
+      "calls": 145
+    },
+    {
+      "frame": "step",
+      "mode": "meet",
+      "meeting": "memory",
+      "end": null,
+      "lane": "road",
+      "view": "eyes",
+      "triangles": 2614547,
+      "calls": 136
+    },
+    {
+      "frame": "elder",
+      "mode": "talk",
+      "meeting": "memory",
+      "end": null,
+      "lane": "road",
+      "view": "eyes",
+      "triangles": 2062402,
+      "calls": 91
+    },
+    {
+      "frame": "perun",
+      "mode": "hand",
+      "meeting": "memory",
+      "end": null,
+      "lane": "road",
+      "view": "eyes",
+      "triangles": 2056132,
+      "calls": 92
+    },
+    {
+      "frame": "reveal",
+      "mode": "walk",
+      "meeting": "guard",
+      "end": null,
+      "lane": "road",
+      "view": "eyes",
+      "triangles": 2488910,
+      "calls": 109
+    },
+    {
+      "frame": "bend",
+      "mode": "walk",
+      "meeting": "guard",
+      "end": null,
+      "lane": "road",
+      "view": "eyes",
+      "triangles": 1069619,
+      "calls": 56
+    },
+    {
+      "frame": "step",
+      "mode": "meet",
+      "meeting": "guard",
+      "end": null,
+      "lane": "road",
+      "view": "eyes",
+      "triangles": 1486635,
+      "calls": 82
+    },
+    {
+      "frame": "guard",
+      "mode": "talk",
+      "meeting": "guard",
+      "end": null,
+      "lane": "road",
+      "view": "eyes",
+      "triangles": 1267269,
+      "calls": 52
+    },
+    {
+      "frame": "birches",
+      "mode": "walk",
+      "meeting": "joy",
+      "end": null,
+      "lane": "birches",
+      "view": "eyes",
+      "triangles": 1449696,
+      "calls": 74
+    },
+    {
+      "frame": "step",
+      "mode": "meet",
+      "meeting": "joy",
+      "end": null,
+      "lane": "birches",
+      "view": "eyes",
+      "triangles": 1489188,
+      "calls": 82
+    },
+    {
+      "frame": "potter",
+      "mode": "talk",
+      "meeting": "joy",
+      "end": null,
+      "lane": "birches",
+      "view": "eyes",
+      "triangles": 1486900,
+      "calls": 79
+    },
+    {
+      "frame": "find",
+      "mode": "hand",
+      "meeting": "joy",
+      "end": null,
+      "lane": "birches",
+      "view": "eyes",
+      "triangles": 1496142,
+      "calls": 86
+    },
+    {
+      "frame": "companions",
+      "mode": "walk",
+      "meeting": "anxious",
+      "end": null,
+      "lane": "birches",
+      "view": "eyes",
+      "triangles": 2720234,
+      "calls": 147
+    },
+    {
+      "frame": "step",
+      "mode": "meet",
+      "meeting": "anxious",
+      "end": null,
+      "lane": "birches",
+      "view": "eyes",
+      "triangles": 2331002,
+      "calls": 105
+    },
+    {
+      "frame": "woman",
+      "mode": "talk",
+      "meeting": "anxious",
+      "end": null,
+      "lane": "birches",
+      "view": "eyes",
+      "triangles": 2387628,
+      "calls": 93
+    },
+    {
+      "frame": "help",
+      "mode": "hand",
+      "meeting": "anxious",
+      "end": null,
+      "lane": "birches",
+      "view": "eyes",
+      "triangles": 2401409,
+      "calls": 101
+    },
+    {
+      "frame": "passage",
+      "mode": "walk",
+      "meeting": null,
+      "end": null,
+      "lane": "birches",
+      "view": "eyes",
+      "triangles": 2563516,
+      "calls": 65
+    },
+    {
+      "frame": "foreshore",
+      "mode": "shore",
+      "meeting": null,
+      "end": null,
+      "lane": "birches",
+      "view": "eyes",
+      "triangles": 2489788,
+      "calls": 65
+    },
+    {
+      "frame": "shoes",
+      "mode": "shore",
+      "meeting": null,
+      "end": null,
+      "lane": "birches",
+      "view": "eyes",
+      "triangles": 2653184,
+      "calls": 94
+    },
+    {
+      "frame": "touch",
+      "mode": "choice",
+      "meeting": null,
+      "end": null,
+      "lane": "birches",
+      "view": "eyes",
+      "triangles": 2587106,
+      "calls": 80
+    },
+    {
+      "frame": "enter",
+      "mode": "ending",
+      "meeting": null,
+      "end": "river",
+      "lane": "birches",
+      "view": "eyes",
+      "triangles": 2551300,
+      "calls": 67
+    },
+    {
+      "frame": "before-turn",
+      "mode": "ending",
+      "meeting": null,
+      "end": "river",
+      "lane": "birches",
+      "view": "eyes",
+      "triangles": 2583078,
+      "calls": 72
+    },
+    {
+      "frame": "river",
+      "mode": "ending",
+      "meeting": null,
+      "end": "river",
+      "lane": "birches",
+      "view": "eyes",
+      "triangles": 2813490,
+      "calls": 128
+    },
+    {
+      "frame": "step",
+      "mode": "walk",
+      "meeting": "memory",
+      "end": null,
+      "lane": "road",
+      "view": "eyes",
+      "triangles": 2224799,
+      "calls": 133
+    },
+    {
+      "frame": "step",
+      "mode": "meet",
+      "meeting": "memory",
+      "end": null,
+      "lane": "road",
+      "view": "eyes",
+      "triangles": 2614547,
+      "calls": 136
+    },
+    {
+      "frame": "step",
+      "mode": "meet",
+      "meeting": "guard",
+      "end": null,
+      "lane": "road",
+      "view": "eyes",
+      "triangles": 1486635,
+      "calls": 82
+    },
+    {
+      "frame": "step",
+      "mode": "meet",
+      "meeting": "joy",
+      "end": null,
+      "lane": "road",
+      "view": "eyes",
+      "triangles": 1489188,
+      "calls": 82
+    },
+    {
+      "frame": "step",
+      "mode": "meet",
+      "meeting": "anxious",
+      "end": null,
+      "lane": "road",
+      "view": "eyes",
+      "triangles": 2331002,
+      "calls": 105
+    },
+    {
+      "frame": "step",
+      "mode": "shore",
+      "meeting": null,
+      "end": null,
+      "lane": "road",
+      "view": "eyes",
+      "triangles": 2442588,
+      "calls": 61
+    },
+    {
+      "frame": "bank",
+      "mode": "ending",
+      "meeting": null,
+      "end": "bank",
+      "lane": "road",
+      "view": "eyes",
+      "triangles": 2547664,
+      "calls": 67
+    },
+    {
+      "frame": "step",
+      "mode": "",
+      "meeting": null,
+      "end": "bank",
+      "lane": "road",
+      "view": "eyes",
+      "triangles": 2784174,
+      "calls": 105
+    }
+  ]
+}
