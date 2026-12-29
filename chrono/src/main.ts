@@ -977,6 +977,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (descent) stopSpusk();
     ladder = spec ? { spec, scene: null } : null;
     /* a scene hides the page's own layer while it is open (field3d/room/index.ts): a ladder's rail stands in a layer of its own beside it */
+    if (spec) document.documentElement.dataset.ladder = spec.route; else delete document.documentElement.dataset.ladder;
     if (spec) { spuskHost = document.createElement('div'); spuskHost.className = 'cg-spusk cg-ds-float'; shell.element.parentElement!.append(spuskHost); }
     descent = spec ? new Descent(spuskHost!, { go: ladderGo, leave: () => stopSpusk() }, ladderRungs(spec)) : new Descent(shell.element, { go: spuskGo, leave: () => stopSpusk() });
     if (spec) {
@@ -1015,7 +1016,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     spuskVeil?.remove(); spuskVeil = null; spuskWarOff();
     if (!descent) return;
     clearInterval(spuskWait);
-    labLeave(); ladderMarksOff(); stage.riversQuiet = false; descent.dispose(); descent = null; ladder = null; spuskHost?.remove(); spuskHost = null; stage.minard = false; stage.descent = false;
+    labLeave(); ladderMarksOff(); stage.riversQuiet = false; delete document.documentElement.dataset.ladder; descent.dispose(); descent = null; ladder = null; spuskHost?.remove(); spuskHost = null; stage.minard = false; stage.descent = false;
     shell.element.classList.remove('cg-spusk', 'cg-spusk-ground'); document.documentElement.classList.remove('cg-spusk-on', 'cg-spusk-man'); spuskDim?.remove(); spuskDim = null;
     if (/^#spusk(?:-|$)/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     dirty = true;
