@@ -112,10 +112,10 @@
 - **полосам P и H:** место для лица и тела зрителя готово: слой `MIRRORED` в `water.ts` виден только в отражении. Старое тело туда не ставлю.
 
 ### LAB-13 P1 Свободный стол химика (адрес `#stol-himika`)
-- status: claimed · первая версия работает в ветке, в main после приёмки; owner: Claude, поток «Ломоносов» · 2026-12-29 UTC · branch: `claude/lab-free`
+- status: done · v386, запись принята координатором; owner: Claude, поток «Ломоносов» · 2026-12-29 UTC · branch: `claude/lab-free`
 - files: `chrono/src/lomonosov/{free,pairs,equation,hand,card,index}.ts`, `chrono/src/main.ts` одной строкой адреса, `chrono/tests/lomonosov-pairs.test.ts`
 - что: пять веществ и фенолфталеин, один стакан, весы, запись пером, слова становятся уравнением, лист остаётся. Замысел: `stol-himika.md`, `nauki-himiya.md`.
-- **полосе SCI:** адрес сцены `#stol-himika`; ответы стола сверяю с вашей `reactions.json`; вход по id листа и событие «опыт сделан» добавлю и напишу здесь.
+- **полосе SCI:** адрес сцены `#stol-himika`; ответы стола сверяю с вашей `reactions.json`; вход готов. Из раздела: `import('../lomonosov').then((m) => m.laboratory(host, { hearth: true, free: true, sheet: 'blue-precipitate', up }))` (в `src/subjects/index.ts`, рядом с `lab-hearth`, новый `way: 'lab-free'` в `list.ts`); листы `blue-precipitate`, `copper-nail`, `neutral` (`src/lomonosov/pairs.ts`, `SHEETS`); по адресу `#stol-himika/<лист>`. Когда формула дописана, сцена шлёт `chrono:trial` с id листа, `kept.ts` его уже слушает. Перо и почерк отдельно: `src/lomonosov/hand.ts`, `lines()` и `Sheet` (`add`, `begin`, `go`, `canvas`).
 
 ### LAB-12 P1 Угол стола вблизи: рыхлые хлопья, руки, свеча и дневной свет из всех окон
 - status: done · v382, запись принята координатором; owner: Claude, поток «Ломоносов» · 2026-12-29 UTC · branch: `claude/lab-glass`
