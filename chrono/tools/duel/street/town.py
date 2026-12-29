@@ -1,4 +1,4 @@
-"""Both banks of the Fontanka by the chain bridge, 27 January 1837, a little after one: the ground under the snow, the river, the houses."""
+"""Both banks of the Fontanka by the chain bridge, 27 January 1837, a quarter to one: the ground under the snow, the river, the houses."""
 import math
 import numpy as np
 from web import Web, cap, fbm, lin, noise, rot, sm
@@ -7,6 +7,7 @@ from bridge import SPAN, deck
 SNOW, TRODDEN, DIRT = lin(0xe9edf3), lin(0xd6d4d0), lin(0xa89a86)
 YARD = 14.                                                                          # the embankment street on the far side
 ICE = -2.7
+MOIKA = (-63., -43.)                                                               # where the Moika leaves the Fontanka, north of the bridge
 
 
 def ruts(x, y):
@@ -22,13 +23,26 @@ def ruts(x, y):
     return d, t
 
 
+def threads(lo, hi, fine_lo, fine_hi, step, wide):
+    """places of threads: `step` apart where he stands, growing to `wide` at the edges"""
+    out = list(np.arange(fine_lo, fine_hi + 1e-6, step))
+    for s, edge in ((-1, lo), (1, hi)):
+        p, d = (out[0], step) if s < 0 else (out[-1], step)
+        more = []
+        while (p - edge) * s < 0:
+            d = min(wide, d * 1.035)
+            p += s * d
+            more.append(p)
+        out = more[::-1] + out if s < 0 else out + more
+    return np.array(out)
+
+
 def holes(X, Y, Z, at, turn, size, deep, kind):
     """prints pressed into a web of heights: feet and hoofs"""
-    dx, dy = X[0, 1] - X[0, 0], Y[1, 0] - Y[0, 0]
-    n = int(.26 / dx) + 2
+    gx, gy, w = X[0], Y[:, 0], .22
     for (px, py), a, s, h in zip(at, turn, size, deep):
-        i, j = int(round((px - X[0, 0]) / dx)), int(round((py - Y[0, 0]) / dy))
-        a0, a1, b0, b1 = max(0, j - n), min(Z.shape[0], j + n + 1), max(0, i - n), min(Z.shape[1], i + n + 1)
+        b0, b1 = np.searchsorted(gx, (px - w, px + w))
+        a0, a1 = np.searchsorted(gy, (py - w, py + w))
         if a1 - a0 < 2 or b1 - b0 < 2:
             continue
         x, y = X[a0:a1, b0:b1] - px, Y[a0:a1, b0:b1] - py
@@ -43,7 +57,7 @@ def holes(X, Y, Z, at, turn, size, deep, kind):
 def ground(add):
     rng = np.random.default_rng(271)
     # the near place: a web fine enough for a print
-    x, y = np.arange(-9, 10.01, .03), np.arange(-19, 1.6, .03)
+    x, y = threads(-9, 10, .2, 6.6, .025, .09), threads(-19, 1.5, -14, -5.5, .025, .08)
     X, Y = np.meshgrid(x, y)
     d, t = ruts(X, Y)
     walk = np.maximum(sm(3.2, 4.1, np.abs(X)) * sm(-8.5, -6., Y), sm(5.2, 6.2, np.abs(X)))   # where people walk, not sledges
@@ -59,6 +73,9 @@ def ground(add):
     bare = np.clip(bare + .9 * sm(.22, .5, fbm(X * 1.1, Y * .7, 36)) * np.exp(-((Y + 3.0) / .8) ** 2) * (np.abs(X) < 3.6), 0, 1)
     Z = Z * (1 - bare) + bare * (.004 + .022 * stone + .008 * fbm(X * 3, Y * 3, 38))
     # prints: hoofs down the middle of a track, feet along the walk and across
+    edge = np.minimum(np.minimum(X + 9, 10 - X), Y + 19)                              # it goes out into the wide web without a step
+    out = sm(.9, .05, edge)
+    Z = Z * (1 - out) + .045 * out
     P, A, S, H = [], [], [], []
     for x0, a, p in ((1.75, .22, 0.), (2.35, .30, 2.1), (-1.85, .25, 4.), (-2.5, .18, 1.2)):
         for yy in np.arange(-19, 1.3, .42):
@@ -94,9 +111,11 @@ def ground(add):
     w.grid(np.stack([X, Y, Z], -1), c=C.reshape(-1, 3))
     add('ground-near', w)
     near = (X, Y, Z)
+    gx, gy = x, y
+    f = lambda px, py: float(near[2][min(len(gy) - 1, np.searchsorted(gy, py)), min(len(gx) - 1, np.searchsorted(gx, px))])
     # the way over the bridge and both banks further off
     w = Web('snow')
-    x, y = np.arange(-5.2, 5.21, .06), np.arange(1.45, SPAN + 1, .09)
+    x, y = np.arange(-5.2, 5.21, .08), np.concatenate([np.arange(1.4, 14, .10), np.arange(14, SPAN + 1, .22)])
     X, Y = np.meshgrid(x, y)
     d, t = ruts(X, Y)
     side = sm(3.6, 4.0, np.abs(X))
@@ -104,10 +123,15 @@ def ground(add):
     dirty = np.clip(.5 * t * (.6 + .6 * fbm(X * 1.2, Y * .3, 41)), 0, 1)
     C = SNOW + (TRODDEN - SNOW) * np.clip(t + .5 * side, 0, 1)[..., None] + (DIRT - TRODDEN) * dirty[..., None] * .7
     w.grid(np.stack([X, Y, Z], -1), c=C.reshape(-1, 3))
-    def sheet(x0, x1, y0, y1, step, h, seed, shade=0., track=False):
-        X, Y = np.meshgrid(np.linspace(x0, x1, int((x1 - x0) / step) + 2), np.linspace(y0, y1, int((y1 - y0) / step) + 2))
+    def sheet(x0, x1, y0, y1, step, h, seed, shade=0., track=False, road=False):
+        X, Y = np.meshgrid(np.linspace(x0, x1, int((x1 - x0) / (.11 if road else step)) + 2), np.linspace(y0, y1, int((y1 - y0) / step) + 2))
         Z = h + .05 * fbm(X * .22, Y * .22, seed) + .02 * fbm(X * .9, Y * .9, seed + 3)
         C = np.broadcast_to(SNOW + (TRODDEN - SNOW) * shade, X.shape + (3,)).copy()
+        if road:                                                                    # the ruts go on to the west
+            d, t = ruts(X, Y)
+            Z, C = Z * .5 + h * .5 + d * .8 - t * .015, C + (TRODDEN - C) * t[..., None] + (DIRT - TRODDEN) * (.32 * t * (.6 + .6 * fbm(X * 1.2, Y * .3, 41)))[..., None]
+        for lo_, q in ((x0, X - x0), (x1, x1 - X), (y0, Y - y0), (y1, y1 - Y)):       # the edges dive a little, so that no seam is seen
+            Z = Z - .05 * sm(step * 1.2, 0, q) * (h > -1)
         if track:
             r = np.zeros_like(X)
             for k in range(6):                                                     # paths over the ice and the street: people cut corners
@@ -116,15 +140,19 @@ def ground(add):
                 r = np.maximum(r, np.exp(-((Y - c) / .35) ** 2))
             Z, C = Z - r * .05, C + (TRODDEN - C) * r[..., None] + (DIRT - TRODDEN) * r[..., None] * .18
         w.grid(np.stack([X, Y, Z], -1), c=C.reshape(-1, 3))
-    sheet(-60, -8.9, -30, .0, .35, .05, 71, .3, True), sheet(9.9, 60, -30, .0, .35, .05, 73, .3, True), sheet(-9.2, 10.2, -60, -18.9, .3, .045, 74, .4, True)
-    sheet(-190, 190, 1.2, SPAN - 1.2, .5, ICE + .05, 75, .0, True)
-    sheet(-190, 190, SPAN + .3, SPAN + YARD + 3, .6, .05, 77, .45, True), sheet(-19, 13.8, SPAN + YARD, 330, .8, .05, 79, .55)
+    sheet(MOIKA[1], -8.1, -30, .0, .6, .05, 71, .3, True), sheet(9.1, 60, -30, .0, .6, .05, 73, .3, True), sheet(-9.4, 10.4, -60, -18.2, .45, .040, 74, .4, True, True)
+    sheet(MOIKA[1], -8.2, -230, -28.6, 1.8, .045, 81, .5), sheet(-9.4, 10.4, -200, -59.0, 1.2, .040, 88, .4, False, True), sheet(-9.3, 230, -230, -58.6, 2.6, .045, 82, .4), sheet(9.0, 230, -60, -28.6, 1.8, .045, 83, .4), sheet(58.6, 230, -30, .0, 1.8, .045, 84, .3)
+    sheet(-230, MOIKA[0], -230, .0, 2.0, .12, 85, .0), sheet(MOIKA[0], MOIKA[1], -230, 1.4, 1.2, ICE + .05, 86, .0, True)
+    sheet(-190, 190, 1.2, SPAN - 1.2, .8, ICE + .05, 75, .0, True)
+    sheet(-190, 190, SPAN + .3, SPAN + YARD + 3, 1.0, .05, 77, .45, True), sheet(-19, 13.8, SPAN + YARD, 330, 1.6, .05, 79, .55)
     add('ground-far', w)
     g = Web('granite', 0x9a8c84, False)
     for y0, s in ((.95, -1), (SPAN - .95, 1)):                                      # the walls of the river, course over course
         for k in range(5):
             z1, z0 = .02 - k * .55, .02 - (k + 1) * .55
             for i, x0 in enumerate(np.arange(-150 - .6 * (k % 2), 150, 1.7)):
+                if s < 0 and MOIKA[0] - 1 < x0 < MOIKA[1] - .5:
+                    continue
                 q = float(noise(x0 * 3.1, k * 5.3 + y0, 80))
                 g.box((x0 + .008, min(y0, y0 + s * .5), z0 + .008), (x0 + 1.69, max(y0, y0 + s * .5) + 0 * q, z1), c=lin(0x93867f) * (1 + .22 * q))
     add('ground-walls', g)
@@ -133,10 +161,9 @@ def ground(add):
         side = rng.choice((-1, 1))
         px, py = (side * (3.55 + rng.normal(0, .42)), rng.uniform(-11, -.8)) if rng.random() < .7 else (rng.uniform(-8.5, 9.5), rng.uniform(-18, -.8))
         r = .010 + .036 * rng.random() ** 4
-        lumps.ball((px, py, near[2][int((py + 19) / .03), int((px + 9) / .03)] + r * .2), r * rng.uniform(.6, 1.35, 3) * [1, 1, .7], 6, R=rot(rng.uniform(0, 3)))
+        lumps.ball((px, py, f(px, py) + r * .2), r * rng.uniform(.6, 1.35, 3) * [1, 1, .7], 6, R=rot(rng.uniform(0, 3)))
     add('ground-lumps', lumps)
     bits = Web('straw', 0x9c7f3e)                                                   # what horses leave behind and what falls off a cart
-    f = lambda px, py: float(near[2][int(np.clip((py + 19) / .03, 0, near[2].shape[0] - 1)), int(np.clip((px + 9) / .03, 0, near[2].shape[1] - 1))])
     for cx, cy, n, sp in ((1.9, -13.2, 80, .5), (-1.6, -4.6, 60, .6), (2.9, -2.1, 40, .45), (-3.4, -10.5, 70, .7)):
         for _ in range(n):
             px, py, a, l = cx + rng.normal(0, sp), cy + rng.normal(0, sp * 1.5), rng.uniform(0, math.pi), rng.uniform(.03, .15)
@@ -283,7 +310,11 @@ def lamp(iron, glass, snow, x, y):
     snow.lathe((x, y, z), [(.31, .44), (.20, .57), (.07, .67)], 8)
 
 
+from west import west
+
+
 def build(add):
+    west(add, house, MOIKA, ICE)
     f = ground(add)
     Y0 = SPAN + YARD
     house(add, 'salt', (-19 - 62, Y0), 0, 62, 17, 2, 0xd8b45f, ground_h=3.2, h=2.9, axes=23, seed=1, arch=(6, 17))        # the Salt Town's stores: long, low, yellow

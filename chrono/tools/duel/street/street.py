@@ -1,4 +1,4 @@
-"""The street by the chain bridge, 27 January 1837, a little after one: the first place of the duel.
+"""The street by the chain bridge, 27 January 1837, a quarter to one: the first place of the duel.
   node horse.mjs <work>                                             once: the horse's head
   python street.py <work> build                                     everything into <work>/street.blend
   python street.py <work> shot <out.png> [w h spp] [x y z az pitch fov]   a Cycles picture out of it"""
@@ -15,11 +15,7 @@ from web import Web, rot
 
 W, what = sys.argv[1:3]
 T0 = time.time()
-# the sun: 59.94 N, declination -15.0, an hour after the true noon: 14 degrees up, azimuth 196; the bridge looks to azimuth 98
-SUN_UP, SUN_AZ, AXIS = math.radians(14.), math.radians(196.), math.radians(98.)
-SUN = np.array([math.sin(SUN_AZ - AXIS) * math.cos(SUN_UP), math.cos(SUN_AZ - AXIS) * math.cos(SUN_UP), math.sin(SUN_UP)])
-SLEIGH, SLEIGH_TURN = (1.75, -8.4), .06
-EYE = (4.55, -11.6, 1.60)
+from street_axes import EYE, SLEIGH, SLEIGH_TURN, SUN, SUN_UP
 
 
 def add(name, w):
@@ -120,7 +116,7 @@ if what == 'build':
 elif what == 'shot':
     out = sys.argv[3]
     w, h, spp = [int(v) for v in sys.argv[4:7]] if len(sys.argv) > 6 else (960, 540, 24)
-    x, y, z, az, pitch, fov = [float(v) for v in sys.argv[7:13]] if len(sys.argv) > 12 else (*EYE, -19, 1.5, 52)
+    x, y, z, az, pitch, fov = [float(v) for v in sys.argv[7:13]] if len(sys.argv) > 12 else (*EYE, -20, 2.5, 54)
     bpy.ops.wm.open_mainfile(filepath=f'{W}/street.blend')
     sc = bpy.context.scene
     sc.render.engine, sc.cycles.samples = 'CYCLES', spp

@@ -233,13 +233,14 @@ def quay_rail(iron, granite, snow, x0, x1, y, seed=0):
         a, b = min(a, b) + .36, max(a, b) - .36
         for z, r in ((.98, .034), (.80, .013), (.16, .020)):
             iron.rod((a, y, z), (b, y, z), r, 7)
-        k = int((b - a) / .17)
+        off = max(0, min(abs(a), abs(b)) - 22)                                       # far along the quay fewer rods will do
+        k = int((b - a) / (.17 if off <= 0 else .34))
         for j in range(1, k):
             x = a + j * (b - a) / k
             iron.rod((x, y, .16), (x, y, .80), .0105, 5)
-            if j % 2:
+            if j % 2 and off <= 0:
                 iron.ring((x + (b - a) / k / 2, y, .89), .075, .009, 'y', 12, 5)
-        cap(snow, a, b, y - .035, y + .035, .995, .035, seed=int(a * 3), cell=.03)
+        cap(snow, a, b, y - .035, y + .035, .995, .035, seed=int(a * 3), cell=.03 if off <= 0 and y < 5 else .12)
 
 
 def build(add):
@@ -267,6 +268,6 @@ def build(add):
         if w.n:
             add('bridge-' + w.mat, w)
     more, stone, white = Web('iron', IRON), Web('granite', 0x9a8c84, False), Web('snow', 0xe9edf3)
-    for y, x0, x1, s in ((.35, -5.95, -60, 0), (.35, 5.95, 60, 3), (SPAN - .35, -5.95, -120, 7), (SPAN - .35, 5.95, 120, 11)):
+    for y, x0, x1, s in ((.35, -5.95, -42.6, 0), (.35, -63.4, -150, 5), (.35, 5.95, 60, 3), (SPAN - .35, -5.95, -120, 7), (SPAN - .35, 5.95, 120, 11)):
         quay_rail(more, stone, white, x0, x1, y, s)
     add('quay-iron', more), add('quay-granite', stone), add('quay-snow', white)
