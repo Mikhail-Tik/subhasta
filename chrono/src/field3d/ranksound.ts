@@ -96,8 +96,9 @@ export function clipOf(e: Pick<SoundEvent, 'kind' | 'far' | 'level'>): { clip: s
 }
 /** which take of a recording a sound is given (by the sound's own number: the same sound, the same take), and its pitch beside the recording's */
 export const takeOf = (seed: number, takes: number): { take: number; rate: number } => ({ take: Math.floor(own(seed, 31) * takes) % Math.max(1, takes), rate: 0.96 + 0.08 * own(seed, 33) });
-/** how loud the whole is set: the scenes are to stand near −16 LUFS (chrono/SOUND.md) */
-export const MASTER = 2.4;
+/** how loud the whole is set, before the limiter and after it: the scenes are to stand near −16 LUFS, their peaks under −1 dB (chrono/SOUND.md;
+ *  measured on the count's first order with the recorded set: −16 LUFS) */
+export const MASTER = 1.4, AFTER = 0.78;
 /** how loud a thing `far` metres off is beside the same thing at `near` metres: the inverse of the distance, never over one */
 export const loudAt = (far: number, near: number): number => Math.min(1, near / Math.max(near, far));
 
@@ -214,9 +215,9 @@ export function wind(r: Rig, when: number, seconds: number): void {
 }
 function rigOf(ctx: BaseAudioContext): Rig {
   /* the loudest gun must not break the loudspeaker: everything goes through one soft limiter */
-  const out = ctx.createGain(), limit = ctx.createDynamicsCompressor();
-  out.gain.value = MASTER; limit.threshold.value = -10; limit.knee.value = 10; limit.ratio.value = 9; limit.attack.value = 0.002; limit.release.value = 0.22;
-  out.connect(limit).connect(ctx.destination);
+  const out = ctx.createGain(), limit = ctx.createDynamicsCompressor(), after = ctx.createGain();
+  out.gain.value = MASTER; limit.threshold.value = -10; limit.knee.value = 10; limit.ratio.value = 9; limit.attack.value = 0.002; limit.release.value = 0.22; after.gain.value = AFTER;
+  out.connect(limit).connect(after).connect(ctx.destination);
   return { ctx, out, noise: noiseOf(ctx) };
 }
 
