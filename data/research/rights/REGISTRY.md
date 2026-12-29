@@ -2,7 +2,7 @@
 
 Written by `tools/rights_registry.py` from the harvest records; do not edit by hand. Every picture is taken only where the holding institution itself marks it free to reuse, and the line below is its own wording. "Original" is the institution's full-resolution file; the website shows a web copy.
 
-**381 pictures**: 381 open, 0 to check, 0 without a file; 145 web copies of 2000 px or more, 223 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
+**384 pictures**: 384 open, 0 to check, 0 without a file; 145 web copies of 2000 px or more, 223 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
 
 | Picture | Institution | Rights, as the institution gives them | Web copy | Used in |
 |---|---|---|---|---|
@@ -29,6 +29,9 @@ Written by `tools/rights_registry.py` from the harvest records; do not edit by h
 | [L’Amour s’éprend de la beauté de Psyché](https://archive.org/details/gazette-des-beaux-arts_1908_40) · Maurice Denis | Gazette des Beaux-Arts, т. 40, 1908, табл. с. 403 (Internet  | archive.org: a plate printed in Paris in 1908 after a painting by Maurice Denis (1870–1943) — public domain by | 820×1202, 266 KB | chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова) |
 | [Epreuves de Psyché](https://archive.org/details/art-et-decoration-23-and-24) · Maurice Denis | Art et Décoration, т. 24, 1908, с. 161 (Internet Archive) | archive.org: a plate printed in Paris in 1908 after a painting by Maurice Denis (1870–1943) — public domain by | 820×1188, 114 KB | chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова) |
 | [L’Amour transporte Psyché dans une île enchantée](https://archive.org/details/art-et-decoration-23-and-24) · Maurice Denis | Art et Décoration, т. 24, 1908, с. 160 (Internet Archive) | archive.org: a plate printed in Paris in 1908 after a painting by Maurice Denis (1870–1943) — public domain by | 820×1188, 79 KB | chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова) |
+| Сон о таблице: рельеф кожи рук | ChronoGlobe | Made in this project (chrono/tools/mendeleev, Blender). The only outside part is the human body and its skin:  | 494×768, 39 KB | chrono/src/mendeleev (ChronoGlobe, Менделеев, сон о таблице) |
+| Сон о таблице: цвет кожи рук | ChronoGlobe | Made in this project (chrono/tools/mendeleev, Blender). The only outside part is the human body and its skin:  | 494×768, 28 KB | chrono/src/mendeleev (ChronoGlobe, Менделеев, сон о таблице) |
+| Сон о таблице: спящий за столом, лица не видно | ChronoGlobe | Made in this project (chrono/tools/mendeleev, Blender). The only outside part is the human body and its skin:  | 1200×600, 53 KB | chrono/src/mendeleev (ChronoGlobe, Менделеев, сон о таблице) |
 | [Der Raucher. Sammlung Morosoff, Moskau](https://archive.org/details/cezanneundseinkr00meie) · Paul Cézanne | J. Meier-Graefe, Cézanne und sein Kreis, München, 1918, с. 1 | archive.org: a plate printed in Munich in 1918 after a painting by Paul Cézanne (1839–1906) — public domain by | 760×966, 211 KB | chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова) |
 | Лаборатория Ломоносова: цвет вещей у стола | ChronoGlobe | Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (M | 4096×4096, 808 KB | chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова) |
 | Лаборатория Ломоносова: цвет зала | ChronoGlobe | Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (M | 4096×4096, 1414 KB | chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова) |
