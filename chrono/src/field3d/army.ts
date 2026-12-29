@@ -23,7 +23,7 @@ import type { Masonry } from './plan1812';
 import { chainsOf, type Crenel, crenelsOf, downFrom, FIRST, GAP, footOf, type Garrison, lineOf, onward, type Post, postsOf, type WayDown, within } from './shared/rampart';
 import { FIGURE, heightOf, HEIGHTS, statureOf } from './shared/stature';
 import { garrisonOf, gunsOf, type Outline, outlinesOf, type Station } from './shared/banquette';
-import { type House, nooksOf, postAt, type Posted, type Seeker } from './shared/posts';
+import { type House, nooksOf, POST_KIND, postAt, type Posted, type Seeker } from './shared/posts';
 import { type Exodus, type Home, type Hit, passes, ROLE, Wounded } from './shared/wounded';
 import { type Aim, LAY, laying, type Mark, markOf } from './shared/laying';
 import { gunSeed, LATE, lateOf, READY, ROUND, type Rounds } from './shared/gunners';
@@ -2111,7 +2111,8 @@ export class Army {
           const mounted = part.kind === 'horse', lone = mounted && alone(part.row, j), own = lone ? saddleOf(saddles(part.row, part.men), part.empty![j]!) : 0;
           const seat = lone ? slotOf(form, own, seedOf(part.row, own), alive, { ...part.spec, crewPerGun: 8 }) : null, tail = (Math.max(1, part.spec.ranks) - 1) * part.spec.rankSpacing;
           if (seat && ((pose.blend ?? 0) > 0.5 ? pose.flipTo : pose.flip)) seat.x = mirror(form, own, seat.x, { ...part.spec, crewPerGun: 8 });
-          const ahead = seat ? seat.rank === 0 : h(0.2) < 0.5;
+          /* (L-124: who is hit behind a parapet goes down behind it) */
+          const ahead = seat ? seat.rank === 0 : h(0.2) < 0.5 && !(part.seat && !part.seat.open) && !('kind' in s && s.kind === POST_KIND.low);
           let lx = seat ? seat.x + (h(0.8) - 0.5) * 0.9 : s.x, lz = s.z;
           if (mounted && form === 'line') lz = seat ? (ahead ? -2.6 - h(0.3) * 1.1 : tail + 2.2 + h(0.3) * 1.1) : ahead ? -3.6 - h(0.3) * 2.6 : tail + 3.4 + h(0.3) * 2.6;
           else if (mounted && form === 'open') lz = seat ? seat.z - 2.6 - h(0.3) * 1.1 : s.z - 3.6 - h(0.3) * 2.6;
@@ -2142,6 +2143,12 @@ export class Army {
     /* L-109: in the order they fell, each on ground of his own (shared/lying.ts); who lies farther off has come there himself: a horse that broke out of the
        ranks, a rider from his saddle (L-96), a man who left them wounded */
     const lying = new Lying(down.length); for (const q of this.stands) lying.stands(q.b, q.from, q.to);
+    /* L-124: nor on the parapet of a work, nor under the feet of a man at his post */
+    for (const o of this.forts.flatMap((f) => f.lines)) for (const f of o.faces) lying.stands(groundBlock((f.a.x + f.b.x) / 2 + f.nx * 1.8, (f.a.z + f.b.z) / 2 + f.nz * 1.8, Math.atan2(f.nx, -f.nz), f.len / 2 + 1, 2.4), -Infinity, Infinity);
+    for (const a of this.units) { const p = this.plans.get(a.u.id)!; p.recs.forEach((r, i) => a.parts.forEach((part, k) => {
+      const nook = this.manned.has(`${a.u.id}:${i}:${k}`) ? this.nooks.get(`${part.row}:${i}`) : undefined, q = this.laid.get(a)![i]![k]!, c = Math.cos(q.yaw), sn = Math.sin(q.yaw); if (!nook) return;
+      for (let n = 0; n < part.men; n++) { const e = postAt(nook, n); lying.stands(groundBlock(q.x + c * e.x - sn * e.z, q.z + sn * e.x + c * e.z, q.yaw, 0.1, 0.1), r.m * 60, i < p.legs.length ? p.recs[i + 1]!.m * 60 : Infinity); }
+    })); }
     const order = Float64Array.from(down, (q, i) => Math.round(q.rec.t * 16) * 131072 + i).sort();
     for (const n of order) {
       const { rec, falls, home } = down[n % 131072]!;

@@ -7,7 +7,7 @@ import { loadEra } from '../src/core/load';
 import { GROUNDS } from '../src/data/eras';
 import { era1812 } from '../src/data/eras/1812';
 import { Army, ARMY_NOTES } from '../src/field3d/army';
-import { Crowd, type UnitPose } from '../src/field3d/crowd';
+import { Crowd, type Fallen, type UnitPose } from '../src/field3d/crowd';
 import { Footing } from '../src/field3d/footing';
 import { Ground, readGrounds } from '../src/field3d/ground';
 import { AXLE, garrisonOf, gunsOf, gunsTold, type Outline, outlinesOf, RANK, Rise, RISE_GLSL, sectionAt, type Station, STEP } from '../src/field3d/shared/banquette';
@@ -127,6 +127,19 @@ describe('the men', () => {
     const { o, guns } = of('fleches'), where = { x: o.gorge.x - o.fx * 45, z: o.gorge.z - o.fz * 45, yaw: Math.atan2(o.fx, -o.fz) }, a = garrisonOf(o, guns, where, 417, 10, 4, 0.3)!, b = garrisonOf(o, guns, where, 417, 10, 4, 0.3)!;
     expect(a.row).toEqual(b.row); expect(a.fire + a.wait).toBe(417); expect(RANK[1] - RANK[0]).toBeGreaterThan(0.55);
     at(330); expect(garrisons().filter((q) => q.id === 'ru-2-comb-gren').length).toBe(3);
+  });
+  it('who falls there lies behind the parapet, not across it, and not under the feet of the others', () => {
+    at(660); const men = garrisons().filter((q) => q.id === 'ru-7-corps').flatMap(({ part, pose }) => Array.from({ length: part.men }, (_, n) => world(pose, n)));
+    const lost = (army as unknown as { fallen: Fallen[] }).fallen; let near = 0, under = 0;
+    for (const e of lost) for (const { o } of forts) {
+      if (Math.hypot(e.x - o.c.x, e.z - o.c.z) > 90) continue;
+      const dir = e.variant ? 1 : -1, bodies = [0.1, 0.85, 1.55].map((d) => ({ x: e.x + Math.sin(e.yaw) * dir * d, z: e.z - Math.cos(e.yaw) * dir * d }));
+      if (!e.alone && rise.over(e.x, e.z) > 0.2) near++;
+      for (const q of bodies) for (const f of o.faces) { const u = (q.x - f.a.x) * f.ux + (q.z - f.a.z) * f.uz, off = (q.x - f.a.x) * f.nx + (q.z - f.a.z) * f.nz; if (u > 0 && u < f.len && off > -0.5 && off < 3.9) under++; }
+    }
+    expect(near).toBeGreaterThan(8); expect(under).toBeLessThan(5);
+    const hit = lost.filter((e) => e.t > 420 * 60 && e.t < 700 * 60 && Math.hypot(e.x - 1070, e.z + 1180) < 90), on = hit.filter((e) => men.some((m) => Math.hypot(m.x - e.x - Math.sin(e.yaw) * (e.variant ? 0.85 : -0.85), m.z - e.z + Math.cos(e.yaw) * (e.variant ? 0.85 : -0.85)) < 0.3));
+    expect(hit.length).toBeGreaterThan(10); expect(on.length).toBeLessThan(hit.length * 0.05 + 1);
   });
   it('no other body takes its place on the banks', () => {
     for (const min of [450, 540, 640, 700, 840, 930]) {
