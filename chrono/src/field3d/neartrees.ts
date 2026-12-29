@@ -49,7 +49,7 @@ void main() {
   p.z += bend.x * 0.25 * sin(tl * 1.1 + ph * 2.3);
   p += normal * bend.y * (0.6 + 0.4 * gust) * sin(uTime * 5.1 + dot(position, vec3(47.0, 29.0, 37.0)) + ph);
   vec3 w = vec3(at.x, ground(at) - 0.12 - (kind > 4.5 ? 0.07 * H : 0.0), at.y) + p * H;
-  vW = w; vN = q; vCard = card; vOwn = position * H; vNeedle = kind < 1.5 ? 1.0 : 0.0;
+  vW = w; vN = q; vCard = card; vOwn = position * H; vNeedle = kind < 1.5 ? 1.0 : kind < 2.5 ? 0.25 : 0.0;   /* a birch between: its bark is of another kind */
   /* some birches and aspens have turned (the flat trees' own rule); everything turns by the end of the autumn */
   float now = kind > 1.5 ? (kind < 3.5 ? step(1.0 - max(0.06, 1.1 * uFoliage.x), h1(vec2(s, 3.0))) : smoothstep(0.35, 1.0, uFoliage.x)) : 0.0;
   vC = mix(tint, turned, now) * (0.9 + 0.2 * fract(s * 29.3));
@@ -108,6 +108,12 @@ void main() {
   vec3 n = normalize(vN);
   vec3 base = vC * tone;
   if (leafy) { base *= 0.72 + 0.56 * n2(vOwn.xy * 2.3 + vOwn.zz * 1.7); base = mix(base, base * vec3(1.45, 1.4, 1.15) + 0.012, fresh * 0.6); }
+  else if (vNeedle > 0.1 && vNeedle < 0.4 && vC.g > 0.3) {
+    /* a birch: white bark that peels round the trunk, with short dark dashes across it */
+    float th = atan(vOwn.z, vOwn.x), sheet = n2(vec2(th * 1.6 + 4.0, vOwn.y * 3.1)) * 0.6 + n2(vec2(th * 3.0, vOwn.y * 19.0)) * 0.4;
+    float dash = smoothstep(0.7, 0.8, n2(vec2(th * 3.4 + 9.0, vOwn.y * 26.0))) * smoothstep(0.35, 0.6, n2(vec2(th * 1.3, vOwn.y * 1.7 + 3.0)));
+    base *= (0.86 + 0.26 * sheet) * (1.0 - 0.62 * dash * (1.0 - smoothstep(14.0, 40.0, d)));
+  }
   else {
     /* bark: furrows up the trunk, moss at its foot on the shaded side */
     float r = n2(vec2(atan(vOwn.z, vOwn.x) * 9.0, vOwn.y * 2.2)) * 0.6 + n2(vec2(atan(vOwn.z, vOwn.x) * 23.0, vOwn.y * 5.0)) * 0.4;

@@ -328,7 +328,7 @@ export class Trees {
       if (!total) continue;
       standOf(k, nWood, cx, cz, g.dx, g.dz, this.places);
       for (let t = 0; t < total; t++) {
-        const r1 = hash(k, t * 1.31), r2 = hash(t * 2.17, k), r3 = t < nWood ? this.places[t]!.lot : hash(k * 0.37, t + 7.7);
+        const r1 = t < nWood ? 0 : hash(k, t * 1.31), r2 = t < nWood ? 0 : hash(t * 2.17, k), r3 = t < nWood ? this.places[t]!.lot : hash(k * 0.37, t + 7.7);
         let x: number, z: number;
         if (t < nWood) { x = this.places[t]!.x; z = this.places[t]!.z; }
         else { x = cx + (r1 - 0.5) * g.dx; z = cz + (r2 - 0.5) * g.dz; }

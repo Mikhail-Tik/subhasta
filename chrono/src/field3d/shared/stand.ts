@@ -77,40 +77,50 @@ vec3 ownTurn(vec3 q, float s, float y) {
 }
 `;
 
-const hash = (a: number, b: number): number => { const s = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return s - Math.floor(s); };
+/** a number of its own, 0–1, for two whole ones (whole numbers alone: a wood of thousands is set out in a frame) */
+const lot2 = (a: number, b: number): number => {
+  let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul((b + 0x7f4a7c15) | 0, 0xc2b2ae35);
+  h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d); h = Math.imul(h ^ (h >>> 12), 0x297a2d39); return ((h ^ (h >>> 15)) >>> 0) / 4294967296;
+};
 /** two trunks of a cell stand no closer, m; so many of a hundred sprang up beside another; a patch of one kind is so broad, m; so much of the
  *  cell to either side of its middle the trees take (the edge of the ploughland is reckoned by it) */
 const APART = 0.95, BESIDE = 0.24, PATCH = 34, IN = 0.46;
+/** the patches of ground that can lie under a cell, each its middle and its lot, three numbers a patch */
+const patches: number[] = [];
+function patchesAt(cx: number, cz: number, dx: number, dz: number): void {
+  patches.length = 0;
+  const i0 = Math.floor((cx - dx / 2) / PATCH) - 1, i1 = Math.floor((cx + dx / 2) / PATCH) + 1, j0 = Math.floor((cz - dz / 2) / PATCH) - 1, j1 = Math.floor((cz + dz / 2) / PATCH) + 1;
+  for (let a = i0; a <= i1; a++) for (let b = j0; b <= j1; b++) patches.push((a + lot2(a, b * 4 + 1)) * PATCH, (b + lot2(a, b * 4 + 2)) * PATCH, lot2(a, b * 4 + 3));
+}
 /** the lot the kind is drawn by, 0–1: most trees of a patch of ground have the patch's own, so a wood is spruce here and birch there, and
  *  the shares of the whole stay what they are */
-function lotAt(x: number, z: number, own: number, mine: number): number {
-  if (mine > 0.62) return own;
-  const i = Math.floor(x / PATCH), j = Math.floor(z / PATCH); let best = Infinity, lot = own;
-  for (let a = i - 1; a <= i + 1; a++) for (let b = j - 1; b <= j + 1; b++) {
-    const d = Math.hypot((a + hash(a, b * 1.7)) * PATCH - x, (b + hash(a * 2.3, b)) * PATCH - z);
-    if (d < best) { best = d; lot = hash(a * 0.71 + 3, b * 1.13); }
-  }
+function lotAt(x: number, z: number): number {
+  let best = Infinity, lot = 0;
+  for (let i = 0; i < patches.length; i += 3) { const u = patches[i]! - x, v = patches[i + 1]! - z, d = u * u + v * v; if (d < best) { best = d; lot = patches[i + 2]!; } }
   return lot;
 }
 export interface Place { x: number; z: number; lot: number }
-/** The places of a cell's `n` trees: by its own number `k`, within its `dx` by `dz` metres round (cx, cz). */
+/** The places of a cell's `n` trees: by its own number `k`, within its `dx` by `dz` metres round (cx, cz); `out` is filled again, and may be longer. */
 export function standOf(k: number, n: number, cx: number, cz: number, dx: number, dz: number, out: Place[] = []): Place[] {
-  out.length = 0;
+  if (n) patchesAt(cx, cz, dx, dz);
+  const X0 = cx - dx * IN, X1 = cx + dx * IN, Z0 = cz - dz * IN, Z1 = cz + dz * IN;
   for (let t = 0; t < n; t++) {
     let x = cx, z = cz, by = -1, best = -1;
     /* a place too near another is drawn again; after some draws the widest is taken: no tree is given up */
-    for (let q = 0; q < 6; q++) {
-      const e = t + q * 0.413, from = t > 0 && hash(k * 1.9, e * 5.3) < BESIDE ? Math.floor(hash(e * 3.7, k * 0.71) * t) : -1, r1 = hash(k, e * 1.31), r2 = hash(e * 2.17, k);
-      let X = cx + (r1 - 0.5) * 2 * IN * dx, Z = cz + (r2 - 0.5) * 2 * IN * dz;
-      if (from >= 0) { const a = r1 * TAU, d = APART + 2.3 * r2 * r2; X = out[from]!.x + Math.cos(a) * d; Z = out[from]!.z + Math.sin(a) * d; }
-      X = Math.min(cx + dx * IN, Math.max(cx - dx * IN, X)); Z = Math.min(cz + dz * IN, Math.max(cz - dz * IN, Z));
-      let near = Infinity; for (const o of out) near = Math.min(near, Math.hypot(o.x - X, o.z - Z));
+    for (let q = 0; q < 5; q++) {
+      const e = t * 40 + q * 4, r1 = lot2(k, e), r2 = lot2(k, e + 1), r3 = lot2(k, e + 2);
+      let X = X0 + r1 * (X1 - X0), Z = Z0 + r2 * (Z1 - Z0), from = -1;
+      if (t && r3 < BESIDE) {
+        from = Math.floor((r3 / BESIDE) * t); const a = r1 * TAU, d = APART + 2.3 * r2 * r2, o = out[from]!;
+        X = Math.min(X1, Math.max(X0, o.x + Math.cos(a) * d)); Z = Math.min(Z1, Math.max(Z0, o.z + Math.sin(a) * d));
+      }
+      let near = Infinity; for (let i = 0; i < t; i++) { const u = out[i]!.x - X, v = out[i]!.z - Z, w = u * u + v * v; if (w < near) near = w; }
       if (near > best) { best = near; x = X; z = Z; by = from; }
-      if (near >= APART) break;
+      if (near >= APART * APART) break;
     }
     /* what grew beside another is mostly of its kind */
-    const own = hash(k * 0.37, t + 7.7), lot = by >= 0 && hash(k * 0.53, t * 2.9) < 0.7 ? out[by]!.lot : lotAt(x, z, own, hash(t * 1.7, k * 0.29));
-    out.push({ x, z, lot });
+    const u = lot2(k, t * 40 + 30), lot = by >= 0 && u < 0.7 ? out[by]!.lot : u < 0.62 ? lotAt(x, z) : lot2(k, t * 40 + 31), to = out[t];
+    if (to) { to.x = x; to.z = z; to.lot = lot; } else out.push({ x, z, lot });
   }
   return out;
 }
@@ -118,9 +128,10 @@ export function standOf(k: number, n: number, cx: number, cz: number, dx: number
  *  can see through between them. */
 export function underOf(k: number, n: number, cx: number, cz: number, dx: number, dz: number): { x: number; z: number; kind: number; height: number }[] {
   const thick = 0.5 + 0.3 * Math.sin(cx * 0.031 + 1.7 * Math.sin(cz * 0.019)) + 0.2 * Math.sin(cz * 0.043 + cx * 0.011), many = Math.round(n * Math.max(0, 1.5 * (thick - 0.25)));
+  const within = (mid: number, own: number): number => Math.max(-0.5, Math.min(0.5, (mid - 0.5) * 0.8 + (own - 0.5) * 0.34));
   return Array.from({ length: many }, (_, t) => {
-    const r = hash(k * 0.83, t * 3.1), u = hash(t * 4.7, k * 0.61), a = hash(k * 1.3, t * 0.9), b = hash(t * 1.9, k * 2.1), mid = Math.floor(t / 3), ax = hash(k * 2.9, mid), az = hash(mid * 1.1, k * 3.7);
-    const x = cx + Math.max(-0.5, Math.min(0.5, (ax - 0.5) * 0.8 + (a - 0.5) * 0.34)) * dx, z = cz + Math.max(-0.5, Math.min(0.5, (az - 0.5) * 0.8 + (b - 0.5) * 0.34)) * dz;
+    const e = 5000 + t * 8, mid = 9000 + Math.floor(t / 3) * 2, r = lot2(k, e), u = lot2(k, e + 1);
+    const x = cx + within(lot2(k, mid), lot2(k, e + 2)) * dx, z = cz + within(lot2(k, mid + 1), lot2(k, e + 3)) * dz;
     return r < 0.44 ? { x, z, kind: 0, height: 0.9 + 4.6 * u * u } : r < 0.84 ? { x, z, kind: 5, height: 0.9 + 1.7 * u } : { x, z, kind: r < 0.94 ? 2 : 3, height: 2.6 + (LOW.tall - 2.6) * u };
   });
 }

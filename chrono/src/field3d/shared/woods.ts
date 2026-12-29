@@ -12,7 +12,7 @@ import { GIRTH, ownOf } from './stand';
 export interface TreeList { readonly list: Float32Array; readonly count: number; readonly listed: number; update(eye: THREE.Vector3): void }
 
 /** a square's side, m; squares along the sheet's side; trunks a square holds; the eye's own square, m */
-export const CELL = 4, SIDE = 72, DEEP = 6, HOP = 48;
+export const CELL = 4, SIDE = 72, DEEP = 8, HOP = 48;
 /** within the first nobody touches a trunk; past the second the trees are not looked at, m from the eye */
 export const NEAR = 90, FAR = 112;
 /* a man's half-breadth with his arm, a horse's with the rider's knee, m; over how many trunk-and-man widths the neighbours close up; how far
