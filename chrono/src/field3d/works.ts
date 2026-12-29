@@ -3,8 +3,9 @@
    Where each stands is the record's (the cartridge's point for the work or the village). What each looks like is a
    reconstruction, said so on the page:
      · a flèche — an arrow of two earthen faces opening to the rear; a lunette — a front and two flanks, open at the gorge; a
-       redoubt — closed all round; the rampart about 2.2 m high and 7 m at the foot, the ditch before it, fresh-dug earth
-       (thrown up in the days before the battle); the outline after the field-fortification drill of the time, not a survey;
+       redoubt — closed all round; the rampart about 2.2 m high and 8 m at the foot, a step behind the crest for its men and its
+       guns (shared/banquette.ts), the ditch before it, fresh-dug earth (thrown up in the days before the battle); the outline after
+       the field-fortification drill of the time, not a survey;
      · a work whose record carries its outline (the cartridge's `line`: its faces and flanks as measured or as the record
        reconstructs them) is raised along that outline, not the drill's; an open work whose record says its gorge was closed by a
        palisade («палисад») gets a double row of logs across the gorge;
@@ -19,6 +20,7 @@ import { isLandmark } from './landmarks';
 import { dnieperGate, portal } from './capitals/smolensk';
 import type { Footing } from './footing';
 import { deckOf } from './crossing';
+import { cutsOf, gunsOf, type Outline, outAt, outlinesOf, sectionAt, type Station, STEP, wrapYaw } from './shared/banquette';
 import type { Ground } from './ground';
 import type { Building, Masonry } from './plan1812';
 import { church, lot, settle, type Village, well, type Street } from './village';
@@ -29,6 +31,8 @@ export interface Work {
   trace?: { x: number; z: number }[];
   /** the record says the gorge was closed by a palisade */
   palisade?: boolean;
+  /** how many guns the record gives the work */
+  guns?: number;
 }
 export type { Village } from './village';
 
@@ -86,41 +90,18 @@ function* stages(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>,
   const masonry: Masonry | null = crossings.length ? { ...(plan ?? { walls: [], towers: [], buildings: [] }), buildings: [...(plan?.buildings ?? []), ...crossings.map((c) => ({ kind: 'bridge' as const, name: '', yaw: 0, l: 0, h: 0, logs: 'whole' as const, ...c }))] } : plan;
   const m = new Mesh();
   const V = (x: number, y: number, z: number): THREE.Vector3 => new THREE.Vector3(x, y, z);
-  /* a rampart along a polyline: a trapezoid in section, its outer side to the front, the ditch a dark band before it */
-  const rampart = (pts: [number, number][], closed: boolean, cx: number, cz: number, yaw: number): void => {
-    const r = [Math.cos(yaw), Math.sin(yaw)], f = [Math.sin(yaw), -Math.cos(yaw)];
-    raise(pts.map(([a, b]) => [cx + r[0]! * a + f[0]! * b, cz + r[1]! * a + f[1]! * b] as [number, number]), closed, cx, cz);
-  };
-  /* the same along an outline in local metres, its outer side away from (cx, cz) */
-  const raise = (W: [number, number][], closed: boolean, cx: number, cz: number): void => {
-    const n = W.length, nSeg = closed ? n : n - 1;
-    /* each face's outward normal (away from the work's middle); at each corner the mitred normal, so the faces meet without gaps */
-    const SN = Array.from({ length: nSeg }, (_, k) => {
-      const [ax, az] = W[k]!, [bx, bz] = W[(k + 1) % n]!;
-      const len = Math.hypot(bx - ax, bz - az) || 1;
-      let ox = -(bz - az) / len, oz = (bx - ax) / len;
-      if (ox * ((ax + bx) / 2 - cx) + oz * ((az + bz) / 2 - cz) < 0) { ox = -ox; oz = -oz; }
-      return [ox, oz] as [number, number];
-    });
-    const VN = W.map((_, i) => {
-      const p = closed ? SN[(i - 1 + nSeg) % nSeg]! : SN[i - 1] ?? SN[i]!, q = closed ? SN[i % nSeg]! : SN[i] ?? SN[i - 1]!;
-      let mx = p[0] + q[0], mz = p[1] + q[1];
-      const L = Math.hypot(mx, mz) || 1; mx /= L; mz /= L;
-      const c = Math.max(0.35, mx * q[0] + mz * q[1]);
-      return [mx / c, mz / c] as [number, number];
-    });
-    /* the section across, from the inner foot to beyond the ditch: a rounded crest 2.25 m high, the outer slope, the ditch's
-       band before it (fresh-dug earth lighter on the crest, darker at the foot and in the ditch) */
-    const prof: [number, number][] = [[-3.4, 0.03], [-2.4, 0.95], [-1.2, 1.85], [-0.3, 2.2], [0.7, 2.25], [1.8, 1.75], [3.0, 0.9], [4.0, 0.25], [4.6, 0.06], [7.6, 0.06], [8.4, 0.03]];
+  /* L-124: a bank along the crest of a work, its outer side to the front, the ditch a dark band before it; behind it the step its men stand on, broader where a
+     gun stands, and the crest cut down before the gun's muzzle (shared/banquette.ts, with the source) */
+  const raise = (o: Outline, guns: readonly Station[]): void => {
     const tint = (q: number): [number, number, number] => {
-      const k = q === 8 ? 1 : q === 3 || q === 4 ? 1.06 : q <= 2 ? 0.99 : q === 9 ? 0.9 : 1.0;
+      const k = q === 8 ? 1 : q === 3 || q === 4 ? 1.06 : q === 1 ? 0.93 : q <= 2 ? 0.99 : q === 9 ? 0.9 : 1.0;
       const b = q === 8 ? DITCH : EARTH;
       return [b[0] * k, b[1] * k, b[2] * k];
     };
-    const at = (x: number, z: number, nx: number, nz: number, off: number, up: number): THREE.Vector3 => {
+    const at = (x: number, z: number, nx: number, nz: number, off: number, up: number, uneven: number): THREE.Vector3 => {
       /* Допущение: местные неровности насыпи. Sample the same point at a joint from both sides.
-         Keep the surveyed trace, the feet and the bottom of the ditch in place. */
-      const weight = Math.min(1, Math.max(0, (up - 0.06) / 0.8));
+         Keep the surveyed trace, the feet and the bottom of the ditch in place; the step is trodden level. */
+      const weight = Math.min(1, Math.max(0, (up - 0.06) / 0.8)) * uneven;
       const spread = off + weight * (0.2 * Math.sin(x * 1.7 + z * 0.9) + 0.12 * Math.cos(z * 2.9 - x + off));
       const px = x + nx * spread, pz = z + nz * spread;
       const rise = 0.09 * Math.sin(2.4 * px + 1.9 * pz) + 0.07 * Math.cos(3.7 * pz - px * 1.35);
@@ -128,20 +109,12 @@ function* stages(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>,
     };
     /* Adjacent faces share a section and its lighting. A flat normal per triangle
        makes a small change of height look like a sharp crease in raking light. */
-    const sections: THREE.Vector3[][] = [];
-    for (let k = 0; k < nSeg; k++) {
-      const [ax, az] = W[k]!, [bx, bz] = W[(k + 1) % n]!, na = VN[k]!, nb = VN[(k + 1) % n]!;
-      const steps = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 1.1));
-      for (let st = 0; st < steps; st++) {
-        const t = st / steps, x = ax + (bx - ax) * t, z = az + (bz - az) * t;
-        const nx = na[0] + (nb[0] - na[0]) * t, nz = na[1] + (nb[1] - na[1]) * t;
-        sections.push(prof.map(([o, h]) => at(x, z, nx, nz, o, h)));
-      }
-    }
-    if (!closed) {
-      const [x, z] = W[n - 1]!, [nx, nz] = VN[n - 1]!;
-      sections.push(prof.map(([o, h]) => at(x, z, nx, nz, o, h)));
-    }
+    const sections: THREE.Vector3[][] = [], section = (k: number, u: number): void => {
+      const f = o.faces[k]!, [nx, nz] = outAt(o, k, u);
+      sections.push(sectionAt(o, guns, f.from + u).map(([a, h, r]) => at(f.a.x + f.ux * u, f.a.z + f.uz * u, nx, nz, a, h, r)));
+    };
+    o.faces.forEach((_, k) => { for (const u of cutsOf(o, guns, k)) section(k, u); });
+    if (!o.closed) section(o.faces.length - 1, o.faces.at(-1)!.len);
     // Допущение: вынутая земля придавила траву вдоль внутренней подошвы.
     // Lay the outer fringe on the actual survey, sharing the inner edge with the
     // bank. Its irregular edge is visual only, never a step for the walker.
@@ -151,34 +124,34 @@ function* stages(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>,
       const x = base!.x + dx * k, z = base!.z + dz * k;
       return V(x, g.heightAt(x, z) + .035, z);
     });
-    const colours = prof.map((_, q) => tint(q));
-    const count = sections.length;
+    const count = sections.length, across = sections[0]!.length, colours = Array.from({ length: across }, (_, q) => tint(q));
     const normals = sections.map((row, i) => {
-      const prev = sections[i - 1] ?? (closed ? sections[count - 1]! : row);
-      const next = sections[i + 1] ?? (closed ? sections[0]! : row);
+      const prev = sections[i - 1] ?? (o.closed ? sections[count - 1]! : row);
+      const next = sections[i + 1] ?? (o.closed ? sections[0]! : row);
       return row.map((p, j) => {
         const along = new THREE.Vector3().subVectors(next[j]!, prev[j]!);
-        const across = new THREE.Vector3().subVectors(row[j + 1] ?? p, row[j - 1] ?? p);
-        const normal = along.cross(across).normalize();
+        const side = new THREE.Vector3().subVectors(row[j + 1] ?? p, row[j - 1] ?? p);
+        const normal = along.cross(side).normalize();
         return normal.y < 0 ? normal.negate() : normal;
       });
     });
-    for (let i = 0; i < (closed ? count : count - 1); i++) {
+    for (let i = 0; i < (o.closed ? count : count - 1); i++) {
       const j = (i + 1) % count, a = sections[i]!, b = sections[j]!, u = normals[i]!, v = normals[j]!;
       m.quad(fringe[i]!, fringe[j]!, b[0]!, a[0]!, EARTH, -1);
-      for (let q = 0; q < prof.length - 1; q++) {
-        floor?.quad(a[q]!, b[q]!, b[q + 1]!, a[q + 1]!);
+      for (let q = 0; q < across - 1; q++) {
+        if (q < 8) floor?.bank(a[q]!, b[q]!, b[q + 1]!, a[q + 1]!); else floor?.quad(a[q]!, b[q]!, b[q + 1]!, a[q + 1]!);
         const c = colours[q]!;
         m.bank(a[q]!, u[q]!, c); m.bank(b[q]!, v[q]!, c); m.bank(b[q + 1]!, v[q + 1]!, c);
         m.bank(a[q]!, u[q]!, c); m.bank(b[q + 1]!, v[q + 1]!, c); m.bank(a[q + 1]!, u[q + 1]!, c);
       }
     }
-    /* an open work's two ends: the section closed down to the ground */
-    if (!closed) for (const i of [0, n - 1]) {
-      const [x, z] = W[i]!, [nx, nz] = VN[i]!;
-      const ring = prof.slice(0, 8).map(([o, h]) => at(x, z, nx, nz, o, h));
-      for (let q = 1; q < ring.length - 1; q++) m.tri(ring[0]!, ring[q]!, ring[q + 1]!, EARTH, 0);
-      for (let q = 1; q < ring.length - 1; q++) m.tri(ring[0]!, ring[q + 1]!, ring[q]!, EARTH, 0);
+    /* the planks under the wheels of a gun and under its trail, let into the earth of the step */
+    for (const p of guns) {
+      const s = Math.sin(p.yaw), c = Math.cos(p.yaw), P = (a: number, b: number): THREE.Vector3 => { const x = p.x + c * a - s * b, z = p.z + s * a + c * b; return V(x, g.heightAt(x, z) + STEP + 0.035, z); };
+      for (const [a, from, to, w] of [[-0.72, -0.95, 1.95, 0.17], [0.72, -0.95, 1.95, 0.17], [0, 0.35, 2.05, 0.2]] as const) for (const e of [-1, 1]) {
+        const x0 = a + (e < 0 ? -w : 0.01), x1 = a + (e < 0 ? -0.01 : w), k = 0.93 + 0.1 * Math.sin(p.x * 3.1 + a * 7 + e);
+        m.quad(P(x0, from), P(x0, to), P(x1, to), P(x1, from), [PLANK[0] * 1.35 * k, PLANK[1] * 1.35 * k, PLANK[2] * 1.35 * k], 10 + wrapYaw(p.yaw));
+      }
     }
   };
   /* a double row of logs 2.6 m high across an open work's gorge, 1.2 and 2.6 m inside the line between its ends */
@@ -200,28 +173,11 @@ function* stages(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>,
     }
   };
   for (const w of works) {
-    if (w.trace && w.trace.length >= 2) {
-      const T = w.trace.map((p) => [p.x, p.z] as [number, number]);
-      const last = T[T.length - 1]!, closed = T.length > 3 && Math.hypot(last[0] - T[0]![0], last[1] - T[0]![1]) < 0.5;
-      if (closed) T.pop();
-      const cx = T.reduce((q, p) => q + p[0], 0) / T.length, cz = T.reduce((q, p) => q + p[1], 0) / T.length;
-      raise(T, closed, cx, cz);
-      if (w.palisade && !closed) palisade(T[0]!, T[T.length - 1]!, cx, cz);
-      yield;
-      continue;
-    }
-    if (w.kind === 'fleche') {
-      /* three flèches side by side, the middle one a little back (reconstruction) */
-      for (const [dx, dz] of [[-170, 0], [0, -35], [170, 0]] as [number, number][]) {
-        rampart([[-34 + dx, -14 + dz], [dx, 16 + dz], [34 + dx, -14 + dz]], false, w.x, w.z, w.yaw);
-      }
-    } else if (w.kind === 'lunette') {
-      rampart([[-55, -28], [-38, 12], [38, 12], [55, -28]], false, w.x, w.z, w.yaw);
-    } else {
-      const pts: [number, number][] = [];
-      for (let k = 0; k < 5; k++) { const a = (k / 5) * Math.PI * 2; pts.push([Math.sin(a) * 26, Math.cos(a) * 26]); }
-      rampart(pts, true, w.x, w.z, w.yaw);
-    }
+    const lines = outlinesOf(w), guns = gunsOf(w);
+    lines.forEach((o, k) => {
+      raise(o, guns[k]!);
+      if (o.palisade) { const p = o.pts[0]!, q = o.pts.at(-1)!; palisade([p.x, p.z], [q.x, q.z], o.c.x, o.c.z); }
+    });
     yield;
   }
   /* a town's stone house: plastered walls under a hipped iron roof, one or two storeys (a scheme, not a surveyed house) */
@@ -958,6 +914,12 @@ export function workGround(w: Work, seed: number): { trodden: GroundStrip[]; mar
   /* the front: the way the work is turned (Work.yaw, to the enemy), x east and z south */
   const fx = Math.sin(w.yaw), fz = -Math.cos(w.yaw);
   const trodden: GroundStrip[] = [], marks: GroundStrip[] = [];
+  /* L-124: along the foot of the step, where the men go to and fro behind the guns, the grass is gone */
+  for (let k = 0; k < faces; k++) {
+    const a = T[k]!, b = T[(k + 1) % n]!, L = Math.hypot(b.x - a.x, b.z - a.z) || 1, ux = (b.x - a.x) / L, uz = (b.z - a.z) / L; let nx = -uz, nz = ux;
+    if (nx * ((a.x + b.x) / 2 - cx) + nz * ((a.z + b.z) / 2 - cz) < 0) { nx = -nx; nz = -nz; }
+    if (L > 10) trodden.push({ pts: [{ x: a.x + ux * 1.5 - nx * 5.8, z: a.z + uz * 1.5 - nz * 5.8 }, { x: b.x - ux * 1.5 - nx * 5.8, z: b.z - uz * 1.5 - nz * 5.8 }], width: 6.5 });
+  }
   const strip = (x: number, z: number, dx: number, dz: number, len: number, width: number, into: GroundStrip[]): void => {
     const l = Math.hypot(dx, dz) || 1;
     into.push({ pts: [{ x: x - (dx / l) * len / 2, z: z - (dz / l) * len / 2 }, { x: x + (dx / l) * len / 2, z: z + (dz / l) * len / 2 }], width });
@@ -984,7 +946,7 @@ export function workGround(w: Work, seed: number): { trodden: GroundStrip[]; mar
   /* the shell pits: two inside, clear of the rampart's inner slope, and six before the faces */
   for (let k = 0, tries = 0; k < 2 && tries < 80; tries++) {
     const x = cx + (rnd() - 0.5) * 60, z = cz + (rnd() - 0.5) * 60;
-    if (!inside(x, z) || fromFaces(x, z) < 5) continue;
+    if (!inside(x, z) || fromFaces(x, z) < (tries < 50 ? 7.5 : 5)) continue;   // (nor on the step, L-124)
     strip(x, z, rnd() - 0.5, rnd() - 0.5, 1.4 + rnd() * 0.8, 1.6 + rnd() * 0.8, marks); k++;
   }
   for (let k = 0; k < 6; k++) {

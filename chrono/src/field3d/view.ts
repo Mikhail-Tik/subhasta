@@ -73,6 +73,7 @@ import { tie } from '../ui/format';
 import { FieldThings, glassLine, glassOf, isMap, laidOn, lookAtWorn, lookDown, standBefore, standBy, type GlassMark, type Placed, type ThingState } from './things';
 import { builtOn, layOut, shelterOf, type Village, villagesOf } from './village';
 import { Footing } from './footing';
+import { gunsTold, Rise } from './shared/banquette';
 import { buildRoads, buildWorks, castleCut, prepareWorks, roadMaterial, workGround, worksMaterial, type GroundStrip, type Work } from './works';
 import { keepout, type Rect as KeepRect } from '../ui/keepout';
 import './view.css';
@@ -481,7 +482,7 @@ export class FieldView {
     const works: Work[] = this.o.battle.features.filter((f) => f.point && (f.kind === 'fleche' || f.kind === 'battery' || f.kind === 'redoubt')).map((f) => {
       const q = g.toLocal(f.point!.lat, f.point!.lng);
       const trace = f.line && f.line.length >= 2 ? f.line.map((p) => g.toLocal(p.lat, p.lng)) : undefined;
-      return { kind: f.kind === 'fleche' ? 'fleche' : f.kind === 'battery' ? 'lunette' : 'redoubt', x: q.x, z: q.z, yaw: this.facing(q.x, q.z), trace, palisade: /палисад/i.test(f.placed) };
+      return { kind: f.kind === 'fleche' ? 'fleche' : f.kind === 'battery' ? 'lunette' : 'redoubt', x: q.x, z: q.z, yaw: this.facing(q.x, q.z), trace, palisade: /палисад/i.test(f.placed), ...gunsTold(f.placed) };
     });
     await breathe(); if (this.dead) return;   // D-8: the page moves between the stages of the build
     /* the armies of the records, and the smoke of their fire */
@@ -653,6 +654,7 @@ export class FieldView {
       const over = crossings(brooks, roads).map((c) => ({ c, until: taken.find((t) => Math.hypot((c.x + c.to.x) / 2 - t.x, (c.z + c.to.z) / 2 - t.z) < 40)?.until }));
       const wg = await prepareWorks(breathe, this.lifetime.signal, g, works, villages, this.plan?.masonry ?? null, over.map(({ c, until }) => (until === undefined ? c : { ...c, logs: 'left' as const })), this.footing);
       if (!wg || this.dead) { wg?.dispose(); return; }
+      if (this.footing.banks.length) this.crowd!.banks(new Rise(this.footing.banks, (x, z) => g.heightAt(x, z)));   // L-124: the men of the field stand on the banks too
       const wm = worksMaterial(lightShared);
       for (const { c, until } of over) {
         if (until === undefined) continue;
@@ -2748,7 +2750,7 @@ export class FieldView {
     const cam = this.camera, fwd = cam.getWorldDirection(new THREE.Vector3());
     const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
     const from = cam.position.clone().addScaledVector(fwd, 1.3).addScaledVector(up, -0.03), yaw = Math.atan2(fwd.x, -fwd.z);
-    const ground = (x: number, z: number): number => g.heightAt(x, z);
+    const ground = (x: number, z: number): number => g.heightAt(x, z) + (this.crowd?.over(x, z) ?? 0);
     /* F-40: the men of the ranks near the muzzle, on a field where two sides stand: the piece's own side and the other. With
        comrades before the muzzle the trigger is not pulled; the ball can meet only a man of the other side. */
     const own = this.o.ix.equipment.get(arm.equipmentId)?.sides ?? [], field = new Set(this.o.battle.units.map((u) => u.side)).size > 1;

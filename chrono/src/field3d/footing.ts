@@ -1,5 +1,5 @@
 /* Walkable faces above the survey. Built with the visible mesh, queried by the
-   visitor's eye only. Keep the same diagonal as Mesh.quad on uneven banks. */
+   visitor's eye; the banks of the earthworks also by the men of the field. Keep the same diagonal as Mesh.quad on uneven banks. */
 import type { Vector3 } from 'three';
 
 interface Face { a: Vector3; b: Vector3; c: Vector3; inv: number; until: number; from: number }
@@ -10,6 +10,10 @@ const key = (i: number, j: number) => i * 65536 + j;
 
 export class Footing {
   private readonly faces = new Map<number, Face[]>();
+  /** L-124: the faces of the earthworks' banks: the men of the field stand on them too (shared/banquette.ts) */
+  readonly banks: [Vector3, Vector3, Vector3, Vector3][] = [];
+
+  bank(a: Vector3, b: Vector3, c: Vector3, d: Vector3): void { this.quad(a, b, c, d); this.banks.push([a, b, c, d]); }
 
   quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, until = Infinity, from = -Infinity): void {
     this.add(a, b, c, until, from);

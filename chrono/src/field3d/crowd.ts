@@ -31,6 +31,7 @@ import { napGlsl, napMain } from './shared/nap';
 import { B, BEARD, BEARDED, MOUSTACHE, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, Builder, gun, horseAndRider, horseBody, infantryman, officer, teamHorse } from './geometry';
 import { Around, AROUND_GLSL, type Rest, stepOf } from './shared/around';
 import type { Block } from './shared/elbowroom';
+import { Rise, RISE_GLSL } from './shared/banquette';
 import { BEND, HIDE, hidden, POST_FROM, POST_KIND, postAt, type Posted, PostRows, POSTS_GLSL } from './shared/posts';
 import { EACH_GLSL, type Wounded } from './shared/wounded';
 import { packShade, type Shade, TORN, TORN_BACK, TORN_GLSL, TORN_MOST, tornOf } from './shared/torn';
@@ -304,7 +305,7 @@ float mixA(float a, float b, float t) { return a + wrapA(b - a) * t; }
 /* the ground under a point: the heights stand on a grid (uHRect: the first point, the spacing), and between four points the
    ground is the same two triangles the terrain's mesh is cut into, so a man's feet rest exactly on the surface drawn; the
    earth's curve drops it by d²/2R from the field's centre */
-float hAt(ivec2 c) { return texelFetch(uHeight, c, 0).r; }
+${RISE_GLSL}float hAt(ivec2 c) { return texelFetch(uHeight, c, 0).r; }
 float ground(vec2 xz) {
   vec2 size = vec2(textureSize(uHeight, 0));
   vec2 g = clamp((xz - uHRect.xy) / uHRect.zw, vec2(0.0), size - 1.001);
@@ -312,7 +313,7 @@ float ground(vec2 xz) {
   ivec2 c = ivec2(i);
   float h00 = hAt(c), h10 = hAt(c + ivec2(1, 0)), h01 = hAt(c + ivec2(0, 1)), h11 = hAt(c + ivec2(1, 1));
   float h = f.x + f.y < 1.0 ? h00 + (h10 - h00) * f.x + (h01 - h00) * f.y : h11 + (h01 - h11) * (1.0 - f.x) + (h10 - h11) * (1.0 - f.y);
-  return h - uCurve * dot(xz, xz);
+  return h - uCurve * dot(xz, xz) + rise(xz);
 }
 
 /* men on foot, their shadows and their far pictures: the only ones who can serve a gun */
@@ -1951,7 +1952,7 @@ export class Crowd {
     this.palTex = new THREE.DataTexture(this.pal, PARTS, paletteRows, THREE.RGBAFormat, THREE.UnsignedByteType);
     this.palTex.needsUpdate = true;
     this.uniforms = {
-      uUnits: { value: this.tex }, uCrew: { value: this.crews }, uAround: { value: this.noHouses }, uPosts: { value: this.posts.texture }, uEach: { value: this.noHouses }, uWoods: { value: this.noHouses }, uWoodsAt: { value: new THREE.Vector4() }, uWoodsEye: { value: new THREE.Vector2() }, uWays: { value: this.ways.texture() }, uHeight: { value: height }, uHRect: { value: heightRect }, uCurve: { value: 0 }, uTime: { value: 0 },
+      uUnits: { value: this.tex }, uCrew: { value: this.crews }, uAround: { value: this.noHouses }, uPosts: { value: this.posts.texture }, uEach: { value: this.noHouses }, uWoods: { value: this.noHouses }, uWoodsAt: { value: new THREE.Vector4() }, uWoodsEye: { value: new THREE.Vector2() }, uWays: { value: this.ways.texture() }, uHeight: { value: height }, uHRect: { value: heightRect }, uRise: { value: this.noHouses }, uRiseAt: { value: new THREE.Vector4() }, uRiseRow: { value: 0 }, uCurve: { value: 0 }, uTime: { value: 0 },
       uRoad: { value: new THREE.Vector4(...ROAD.dust) }, uBare: { value: new THREE.Vector4(0, 0, 0, 0) }, uShade: { value: null }, uShadeOn: { value: 0 },
       uPalette: { value: this.palTex }, uSun: { value: new THREE.Vector3(0.6, 0.4, 0.5).normalize() }, uSunColour: { value: new THREE.Color(1.0, 0.93, 0.82) },
       uSky: { value: new THREE.Color(0.62, 0.68, 0.78) }, uGround: { value: new THREE.Color(0.36, 0.32, 0.25) }, uSkyHour: { value: new THREE.Color() }, uGroundHour: { value: new THREE.Color() }, uFog: { value: new THREE.Color(0.72, 0.75, 0.78) },
@@ -2137,8 +2138,13 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     const i = Math.floor(gx), j = Math.floor(gz), fx = gx - i, fz = gz - j, o = j * W + i;
     const h00 = h[o]!, h10 = h[o + 1]!, h01 = h[o + W]!, h11 = h[o + W + 1]!;
     const y = fx + fz < 1 ? h00 + (h10 - h00) * fx + (h01 - h00) * fz : h11 + (h01 - h11) * (1 - fx) + (h10 - h11) * (1 - fz);
-    return y - curve;
+    return y - curve + this.over(x, z);
   }
+  /* L-124: the banks of the earthworks over the ground (shared/banquette.ts) */
+  private bank: Rise | null = null;
+  banks(rise: Rise): void { this.bank?.dispose(); this.bank = rise; this.uniforms.uRise!.value = rise.texture; (this.uniforms.uRiseAt!.value as THREE.Vector4).copy(rise.at); this.uniforms.uRiseRow!.value = rise.row; }
+  /** how high one stands over the ground here, on the bank of a work, m */
+  over(x: number, z: number): number { return this.bank ? this.bank.over(x, z) : 0; }
 
   /* L-117: the height of the deck or of the wall the man last asked for stands on, m; NONE_UP — he stands on the ground */
   private deckAt = NONE_UP;
@@ -2651,6 +2657,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
   }
 
   dispose(): void {
+    this.bank?.dispose();
     for (const bk of this.buckets.values()) { bk.geometry.dispose(); bk.blob?.geometry.dispose(); }
     for (const fb of this.fallenBuckets.values()) fb.geometry.dispose();
     this.posts.dispose(); this.around?.dispose(); this.woods?.dispose(); this.noHouses.dispose(); this.crews.dispose();
