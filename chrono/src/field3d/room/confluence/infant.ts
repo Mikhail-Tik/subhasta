@@ -26,17 +26,20 @@ export function littleOne(b:Batch,seed:number){
       return wrap(u,Math.min(.998,t),.002+.004*j+.004*sin(Math.PI*v)+.002*sin(.9+v*4+6*u));
     },(u,v)=>.82+.14*sin(v*2.64)+.068*cos(2*u*tau+v)+.08*smooth(.84,1,v)),linen);
   }
-  b.oval([-.105,.046,.005],[.107,.082,.093],linen);
-  b.frame.multiply(new THREE.Matrix4().makeTranslation(-.122,.059,-.049)).multiply(new THREE.Matrix4().makeRotationX(.37+.09*cos(seed)))
+  b.oval([-.105,.031,.008],[.086,.071,.081],linen,0,0,15);
+  b.frame.multiply(new THREE.Matrix4().makeTranslation(-.123,.057,-.052)).multiply(new THREE.Matrix4().makeRotationX(.37+.09*cos(seed)))
     .multiply(new THREE.Matrix4().makeRotationY(-.18+.16*sin(seed)));
+  // A newborn's head circumference is about 34 cm. Scale cap and skin
+  // together, leaving enough space in the crook of the adult's arm.
+  b.frame.scale(new THREE.Vector3(.763,.788,.792));
   const skin=colour(0xe2b196).lerp(colour(0xd3a78c),.3+.3*cos(seed));
   const sx=.073+.0025*sin(seed), sy=.078+.002*sin(seed*.76);
   const fuzz=rng(Math.round(seed*717));
-  const cheek=(x:number,y:number)=>bulb(abs(x)-.032,.017)*bulb(y+.028,.018);
+  const cheek=(x:number,y:number)=>bulb(abs(x)-.031,.019)*bulb(y+.027,.019);
   function profile(x:number,y:number){
     const a=abs(x);
     const dome=.071*sqrt(Math.max(0,1-(x/sx)**2-(y/sy)**2));
-    return -dome-.0105*cheek(x,y)-.0061*bulb(x,.027)*bulb(y+.046,.023)
+    return -dome-.0163*cheek(x,y)-.0061*bulb(x,.027)*bulb(y+.046,.023)
       +.002*bulb(a-.022,.015)*bulb(y+.012,.009)-.003*bulb(a-.024,.02)*bulb(y-.001,.011)
       -.0111*bulb(x,.0097)*bulb(y+.027,.0087)-.0047*bulb(x,.0064)*bulb(y+.019,.012)
       -.0013*bulb(a-.0068,.0031)*bulb(y+.03,.003)
@@ -49,7 +52,7 @@ export function littleOne(b:Batch,seed:number){
   }
   b.add(surface(66,52,skull,(u,v)=>{
     const [x,y]=skull(u,v),flush=cheek(x,y);
-    return [1+.034*flush,.985-.17*flush,1-.098*flush];
+    return [1+.034*flush,.981-.143*flush,.96-.084*flush];
   }),skin);
   for(const k of [-1,1]){
     b.oval([k*.061,-.017,.001],[.011,.015,.008],skin);
@@ -57,8 +60,8 @@ export function littleOne(b:Batch,seed:number){
     // The four surfaces meet at the canthi. Keep the whites in half shadow.
     const eye=(u:number,v:number)=>{
       const x=k*(.0112+.020*u),w=sin(Math.PI*u)**.75;
-      const y=-.0148+.0005*u+w*((.00375+.0004*k)*v-.0021);
-      return [x,y,profile(x,y)-.00032-.00091*w*(.89+.19*sin(Math.PI*v))] as [number,number,number];
+      const y=-.0148+.0005*u+w*((.0049+.00038*k)*v-.0021);
+      return [x,y,profile(x,y)-.00032-.00137*w*(.89+.19*sin(Math.PI*v))] as [number,number,number];
     };
     b.add(surface(24,8,eye,(u,v)=>{
       const pupil=bulb((u-.506)*.02+.0012*k,.0056)*bulb((v-.74)*.004,.0054);
@@ -69,7 +72,7 @@ export function littleOne(b:Batch,seed:number){
       const lid=surface(21,6,(u,v)=>{
         const [x,edge,z]=eye(u,top),w=sin(Math.PI*u);
         const y=edge+(top?1:-1)*v*w*(top?.0078:.0053);
-        return [x,y,profile(x,y)+(1-v)**2*(z-.000087-profile(x,edge))-.0009*sin(3.14*v)*w+.0004*v*v];
+        return [x,y,profile(x,y)+(1-v)**2*(z-.000087-profile(x,edge))-.00178*sin(3.14*v)*w+.0004*v*v];
       },(_u,v)=>.89+.11*v,{open:true});
       // Blend the lid into the same normals as the adjacent cheek. A hard
       // lighting seam here is very visible when the player lifts the baby.
@@ -129,6 +132,16 @@ export function littleOne(b:Batch,seed:number){
     const x=d*cos(a), y=d*sin(a)*1.06;
     return [x,y,Math.min(profile(x,y),-.026)-.004-.006*sin(t)+.057*v*v];
   },(u,v)=>.81+.14*sin(4*v)+.057*cos(u*17+v*2),{open:true}),linen);
+  // The free wrist appears between the two folds. Four flexed fingers and
+  // thumb meet at a single fleshy pad below the near cheek.
+  b.oval([.078,-.061,-.038],[.028,.031,.047],linen,0,.23,10);
+  b.oval([.076,-.054,-.071],[.017,.023,.013],skin,.22,0,11);
+  for(let j=0;j<4;j++){
+    const x=.063+.0073*j,y=-.041+.004*sin(j*1.16);
+    b.oval([x,y,-.075-j*.001],[.0045,.0092-.00056*j,.0057],skin,-.27,0,8);
+    b.oval([x-.0022,y-.0028,-.081-j*.001],[.0043,.0057,.0036],skin,.36,0,7);
+  }
+  b.oval([.066,-.052,-.083],[.006,.012,.0063],skin,-.87,.12,9);
   const head=b.frame.clone();
   b.frame=pose;b.fabric=role;b.fold=fold;
   return head;

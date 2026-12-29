@@ -247,22 +247,26 @@ function encounter(group:THREE.Group, data:RoomScene, index:number,clock:THREE.I
     // Close from above along the curve of the cheek. Only vertices within
     // the palpebral fissure and the fold just above it take part in a blink.
     const inverse=head.clone().invert(), local=new THREE.Vector3();
-    const pos=bundle.geometry.getAttribute('position'), weights=new Float32Array(pos.count);
+    const pos=bundle.geometry.getAttribute('position'), weights=new Float32Array(pos.count),fist=new Float32Array(pos.count);
     for(let i=0;i<pos.count;i++){
       local.fromBufferAttribute(pos,i).applyMatrix4(inverse);
+      fist[i]=smooth(.052,.018,local.distanceTo(new THREE.Vector3(.077,-.044,-.077)));
       const u=(Math.abs(local.x)-.0112)/.02;
       if(u<0||u>1||local.z>-.055)continue;
       const w=sin(Math.PI*u)**.75,y=local.y+.0148-.0005*u+w*.0021;
-      weights[i]=Math.max(0,Math.min(w*.00375,y))*smooth(.011,.00375,y);
+      weights[i]=Math.max(0,Math.min(w*.0049,y))*smooth(.011,.0049,y)*.78;
     }
+    bundle.geometry.setAttribute('fist',new THREE.BufferAttribute(fist,1));
     bundle.geometry.setAttribute('lid',new THREE.BufferAttribute(weights,1));
     const direction=new THREE.Vector3(0,-1,.26).transformDirection(head);
     (bundle.material as THREE.MeshLambertMaterial).onBeforeCompile=s=>{
       s.uniforms.stir=clock;
       s.uniforms.down={value:direction};
-      s.vertexShader='attribute float lid; uniform float stir; uniform vec3 down;\n'+s.vertexShader.replace('#include <begin_vertex>',`
+      s.vertexShader='attribute float lid,fist; uniform float stir; uniform vec3 down;\n'+s.vertexShader.replace('#include <begin_vertex>',`
         #include <begin_vertex>
         float sleep=1.-smoothstep(.018,.067,abs(fract(stir*.267)-.39));
+        float move=fist*(.43+.57*sin(1.45*stir))*(.004+.003*sin(4.5*stir));
+        transformed+=move*vec3(.73,-1.,.36);
         transformed+=lid*down*(.14+.13*sin(stir*2.5)+.79*sleep);
       `);
     };
@@ -279,7 +283,7 @@ function encounter(group:THREE.Group, data:RoomScene, index:number,clock:THREE.I
       if(bundle) {
         const h=w.gesture;
         const breath=Math.sin(w.elapsed*3.95+.38);
-        bundle.position.set(.017*h,.174*h+.004*breath,-.638*h-.004*breath);
+        bundle.position.set(.017*h,.174*h+.004*breath,-.561*h-.004*breath);
         bundle.rotation.y=.042*Math.sin(1.75*w.elapsed);
         bundle.rotation.z=.014*Math.sin(2.8*w.elapsed+.37);
         bundle.rotation.x=-.081*h;

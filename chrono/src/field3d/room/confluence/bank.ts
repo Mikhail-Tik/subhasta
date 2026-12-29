@@ -97,9 +97,13 @@ export function bank(data:RoomScene, group:THREE.Group, contact?:Contact) {
   const shelf = new THREE.PlaneGeometry(30,39,92,112).rotateX(-Math.PI/2).translate(7,0,5);
   const p=shelf.getAttribute('position'),colors=[];
   for(let i=0;i<p.count;i++){
-    const x=p.getX(i),z=p.getZ(i), grain=noise2(x*7,z*7), edge=noise2(x,z*.66);
+    // Concentrate cross sections around the irregular lip of the water.
+    const dense=(n:number,lo:number,hi:number,k:number)=>n*(k+(1-k)*(n<0?-n/lo:n/hi));
+    const x=1+dense(p.getX(i)-1,9,21,.21),z=5+dense(p.getZ(i)-5,19.5,19.5,.2);
+    p.setX(i,x);p.setZ(i,z);
+    const grain=noise2(x*7,z*7),edge=noise2(x,z*.66);
     p.setY(i,bed(x,z));
-    const c=colour(0x644430).lerp(colour(0xb79b70),smooth(-1,4,-x+edge)).multiplyScalar(.62+.37*r()+.25*grain);
+    const c=colour(0x836445).lerp(colour(0xc9ab80),smooth(-2.6,1.2,-x+edge)).multiplyScalar(.84+.146*r()+.17*grain);
     colors.push(c.r,c.g,c.b);
   }
   shelf.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
@@ -204,7 +208,7 @@ export function bank(data:RoomScene, group:THREE.Group, contact?:Contact) {
         h+=dot(h,h.yzx+33.33);
         float dust=fract((h.x+h.y)*h.z);
         float ripple=sin(63.*p.x+3.*sin(9.*p.y)+.9*sin(16.*p.x))*.045;
-        diffuseColor.rgb*=mix(1.,.76+.41*dust+.44*pow(dust,10.)+ripple,1.-smoothstep(1.,9.,length(vViewPosition)));
+        diffuseColor.rgb*=mix(1.,.82+.32*dust+.24*pow(dust,10.)+ripple,1.-smoothstep(1.,9.,length(vViewPosition)));
       }
     `);
   };

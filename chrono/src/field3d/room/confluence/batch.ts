@@ -20,6 +20,7 @@ export class Batch {
   private readonly rest: number[] = [];
   private readonly thread: number[] = [];
   private readonly patches: number[] = [];
+  get count(){return this.p.length/3;}
   stride=0;
   fabric=3;
   fold=0;
