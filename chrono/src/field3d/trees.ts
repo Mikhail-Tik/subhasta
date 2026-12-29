@@ -63,7 +63,7 @@ uniform vec3 uEye; uniform float uTreeR;
 ${NEAR_GLSL}
 attribute vec4 aTree;
 ${LEAN_GLSL}
-varying float vYoung; varying float vNear; varying vec2 vUv; varying float vKind; varying float vSeed; varying vec3 vW; varying vec3 vRight; varying vec3 vUp; varying vec3 vTo;
+varying float vYoung; varying float vBole; varying float vNear; varying vec2 vUv; varying float vKind; varying float vSeed; varying vec3 vW; varying vec3 vRight; varying vec3 vUp; varying vec3 vTo;
 void main() {
   float kind = floor(aTree.w), seed = fract(aTree.w);
   vec2 xz = aTree.xy;
@@ -73,6 +73,7 @@ void main() {
   if (low <= 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   float H = abs(aTree.z) * low * (1.0 - smoothstep(uTreeR * 0.86, uTreeR, length(xz - uEye.xz)));
   float W = H * (kind < 0.5 ? 0.36 : kind < 1.5 ? 0.46 : kind < 2.5 ? 0.52 : kind < 3.5 ? 0.42 : kind < 4.5 ? 0.78 : 1.15) * broadOf(seed);
+  vBole = girthOf(kind, H) * stoutOf(kind, seed) * H / max(W, 0.01);   /* the trunk's half-breadth, a share of the quad's: the near tree's */
   vec3 base = vec3(xz.x, ground(xz) - 0.25, xz.y);
   vec3 to = uEye - base;
   float L = max(length(to), 1.0);
@@ -96,7 +97,7 @@ uniform vec4 uHRect; uniform vec2 uFoliage;   /* how far the autumn has come; 1 
 ${LIGHT_GLSL}
 ${GRAIN_GLSL}
 ${SPRUCE_FOOT}
-varying float vYoung; varying float vNear; varying vec2 vUv; varying float vKind; varying float vSeed; varying vec3 vW; varying vec3 vRight; varying vec3 vUp; varying vec3 vTo;
+varying float vYoung; varying float vBole; varying float vNear; varying vec2 vUv; varying float vKind; varying float vSeed; varying vec3 vW; varying vec3 vRight; varying vec3 vUp; varying vec3 vTo;
 float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
 void main() {
@@ -119,10 +120,10 @@ void main() {
     hw = pow(max(0.0, 1.0 - pow(abs(1.7 * t - 0.75), 2.2)), 0.6) * (0.75 + 0.25 * n2(vec2(y * 9.0, s * 9.0))) * (0.42 + 0.62 * smoothstep(0.0, 0.35, plate) * (1.0 - smoothstep(0.7, 1.0, plate))); cy = 0.8;
   } else if (k < 2.5) {     /* birch: an ovoid crown, narrow at the top, drooping twigs */
     lo = 0.28 + s * 0.1; float t = clamp((y - lo) / (1.0 - lo), 0.0, 1.0);
-    hw = sqrt(max(0.0, 1.0 - pow(2.0 * t - 1.0, 2.0))) * (1.0 - t * 0.35); cy = 0.65;
+    hw = sqrt(max(0.0, 1.0 - pow(2.0 * t - 1.0, 2.0))) * (1.0 - t * 0.35) * (1.0 - 0.4 * smoothstep(0.6, 1.0, t)); cy = 0.65;
   } else if (k < 3.5) {     /* aspen: a narrow crown */
     lo = 0.35; float t = clamp((y - lo) / (1.0 - lo), 0.0, 1.0);
-    hw = sqrt(max(0.0, 1.0 - pow(2.0 * t - 1.0, 2.0))) * 0.8; cy = 0.68;
+    hw = sqrt(max(0.0, 1.0 - pow(2.0 * t - 1.0, 2.0))) * 0.8 * (1.0 - 0.45 * smoothstep(0.5, 1.0, t)); cy = 0.68;
   } else if (k < 4.5) {     /* oak: broad and round */
     lo = 0.22; float t = clamp((y - lo) / (0.97 - lo), 0.0, 1.0);
     hw = sqrt(max(0.0, 1.0 - pow(2.0 * t - 1.0, 2.0))); cy = 0.6;
@@ -136,6 +137,11 @@ void main() {
   float r = abs(x) / 0.5;
   /* no two crowns alike: lobes along the height, clumps of leaves that fray the outline, gaps where the sky shows through */
   hw *= 0.8 + 0.34 * n2(vec2(y * 5.0 + s * 13.0, s * 7.0 + (x > 0.0 ? 3.0 : 0.0)));
+  if (k > 1.5) {
+    /* L-106: a crown is a few great boughs of leaf, not an egg: lobes round its middle, each tree its own */
+    float round_ = atan(x * 1.6, y - cy) + s * 6.2832;
+    hw *= .74 + .34 * n2(vec2(round_ * 1.9 + s * 43., s * 17.)) + .2 * n2(vec2(round_ * 4.7 + s * 71., s * 29.));
+  }
   vec2 q = vec2(x * 7.0, y * (k < 0.5 ? 14.0 : 9.0)) + s * 31.0;
   float clump = n2(q) * 0.5 + n2(q * 2.3) * 0.3 + n2(q * 5.1) * 0.2;
   float detail = 1.-smoothstep(.15,.89,length(fwidth(q)));
@@ -157,7 +163,8 @@ void main() {
     crown *= mix(1.,smoothstep(gap-.11,gap+.11,needles),detail);
     crown *= 1.-smoothstep(.90,1.,abs(vUv.x)*2.);
   } else {
-    crown *= step(lo-.02,y);
+    /* the lowest boughs hang each at its own height: no ruled edge under a crown */
+    crown *= smoothstep(-.012,.02, y - lo + .02 + .2*(clump-.56) + .05*(tuft-.5) - .05*n2(vec2(x*16. + s*37., s*7.)));
   }
   if (k > 1.5 && k < 4.5 && r < hw*.8)
     crown *= smoothstep(.08,.23,n2(q*1.6+7.) + .26*(tuft-.4));
@@ -184,8 +191,8 @@ void main() {
     crown = max(max(bough * step(first, y), leader * step(y, .95)), inside * fine);
   }
   /* the trunk */
-  float tw = (k < 1.5 ? .043 : .036) * (1.-.74*y);
-  float trunk = k < 4.5 ? (1.-smoothstep(tw*.65,tw,abs(x)))*step(y,k < .5 ? .25 : k < 1.5 ? .95 : cy) : 0.;
+  float tw = max(vBole * (1.-.74*y), .5*fwidth(x));
+  float trunk = k < 4.5 ? (1.-smoothstep(tw*.8,tw*1.05,abs(x)))*step(y,k < .5 ? .25 : k < 1.5 ? .95 : cy) : 0.;
   float a = max(crown, trunk);
   if (a < 0.4) discard;
   /* the crown's own shape for its light: a sphere-ish normal from the quad */
@@ -199,7 +206,13 @@ void main() {
   else if (k > 3.5) leaf = mix(leaf, vec3(0.45, 0.34, 0.16), smoothstep(0.35, 1.0, uFoliage.x));
   leaf *= (.7+.91*clump*clump)*(.79+.42*tuft);
   n = normalize(n + vRight*(tuft-.5)*.61 + vUp*(clump-.4)*.74);
-  vec3 bark = k > 1.5 && k < 2.5 ? mix(vec3(0.86, 0.85, 0.80), vec3(0.12, 0.11, 0.10), step(0.72, n2(vec2(x * 40.0, y * 70.0 + s * 9.0))))
+  /* L-106: every bunch of leaves has its lit side and its shaded one: the same relief read a step towards the sun */
+  vec2 toSun = vec2(dot(vRight, uSun), dot(vUp, uSun)); toSun /= max(length(toSun), .35);
+  vec2 at_ = q + (tuft - .5) * vec2(1.1, .7), far_ = at_ + toSun * .2;   /* frayed by the leaves, so that no round lump shows */
+  float relief = (n2(at_*2.3+5.)*.5 + n2(at_*5.7+9.)*.5) - (n2(far_*2.3+5.)*.5 + n2(far_*5.7+9.)*.5);
+  leaf *= 1. + clamp(relief*1.1, -.3, .36) * (1.-smoothstep(.1,.42,length(fwidth(q)))) * (k < 1.5 ? .5 : 1.);
+  if (crown <= .5) { float rx = clamp(x/tw, -1., 1.); n = normalize(vRight*rx + vTo*sqrt(max(.04, 1.-rx*rx))); }   /* a trunk is round */
+  vec3 bark = k > 1.5 && k < 2.5 ? mix(vec3(0.86, 0.85, 0.80), vec3(0.12, 0.11, 0.10), mix(.24, max(smoothstep(.66, .74, n2(vec2(x / tw * 1.3 + s * 19., y * 95.0 + s * 9.0))), 1. - smoothstep(.02, .075, y + .03*n2(vec2(x / tw * 2., s * 5.)))), detail))
             : k > 0.5 && k < 1.5 ? mix(vec3(0.33, 0.24, 0.17), vec3(0.62, 0.38, 0.22), smoothstep(0.3, 0.55, y)) : vec3(0.27, 0.24, 0.21);
   if (k > 1.5 && bare > 0.5) leaf = vec3(.27,.225,.19)*(.8+.4*tuft);
 #ifdef WINTER_SQUARE
