@@ -193,3 +193,31 @@ describe('G-3 · ответ на станции и выезд',()=>{
     expect(turn).toBeLessThan(.032);
   });
 });
+
+import { leafOfBook } from '../src/field3d/torzhok/register';
+
+describe('G-3 · разворот книги',()=>{
+  it('сохраняет весь лист в границах отрисовки, включая верхнюю точку над переплётом',()=>{
+    const {page,flip}=leafOfBook(),g=page.geometry;
+    const v=new Vector3();
+    expect(page.visible).toBe(false);
+    expect(flip(59)).toBe(false);
+    let high=0, near=Infinity, far=-Infinity;
+    const sphere=g.boundingSphere!;
+    for(let f=0;f<=120;f++){
+      if(!flip(61.4+f/60))continue;
+      for(let i=0;i<g.attributes.position.count;i++){
+        v.fromBufferAttribute(g.attributes.position,i);
+        high=Math.max(high,v.y);
+        near=Math.min(near,v.z);
+        far=Math.max(far,v.z);
+        if(!sphere.containsPoint(v))throw Error('Лист вышел за границу видимости');
+      }
+    }
+    expect(high).toBeGreaterThan(1.3);
+    expect(near).toBeLessThan(-7.70);
+    expect(far).toBeGreaterThan(-7.30);
+    expect(page.visible).toBe(false);
+    g.dispose();page.material.dispose();
+  });
+});

@@ -6,13 +6,42 @@ import type { Reaction } from './news';
 import { reach } from './reach';
 import { ease, mix, track } from './route';
 
+export function leafOfBook(){
+  const leaf=new T.PlaneGeometry(.323,.217,14,22);
+  const page=new T.Mesh(leaf,new T.MeshStandardMaterial({color:0xe0c8a0,roughness:.96,side:T.DoubleSide}));
+  // The room becomes visible half a second before the keeper starts
+  // moving. A bound taken then would enclose the undeformed plane at
+  // the world origin. Enclose the complete arc above the book instead.
+  leaf.boundingSphere=new T.Sphere(new T.Vector3(-1.72,1.21,-7.5),.309);
+  page.visible=false;
+  function flip(t:number) {
+    const turn=ease(61.49,63.27,t);
+    // Pick up the corner from the printed page. Tuck the last edge
+    // under the other side instead of flashing a blank rectangle.
+    page.visible=turn>0&&turn<1;
+    if(!page.visible)return false;
+    const fold=leaf.attributes.position;
+    const high=Math.sin(Math.PI*turn);
+    for(let i=0;i<fold.count;i++){
+      const f=(i%15)/14,h=Math.floor(i/15)/22;
+      const angle=Math.PI*turn+high*(.76*(f-.49)+.27*(1-h));
+      const curl=.021*h*h*high;
+      fold.setXYZ(i,-1.882+.323*f,1.1+.21*h*Math.sin(angle)+.002*high,
+        -7.5+.215*h*Math.cos(angle)+curl);
+    }
+    fold.needsUpdate=true;
+    leaf.computeVertexNormals();
+    return true;
+  }
+  return {page,flip};
+}
+
 // The original book, the warrant and both candles remain F-45 objects.
 // The only extra leaf is the one being turned, hinged on the binding.
 export function register(room:T.Group,scene:T.Scene,master:Walker,quill:T.Mesh){
   const paper=scene.getObjectByName('podorozhnaya')!;
   const home=paper.position.clone(),rest=paper.rotation.y;
-  const leaf=new T.PlaneGeometry(.323,.217,14,22);
-  const page=new T.Mesh(leaf,new T.MeshStandardMaterial({color:0xe0c8a0,roughness:.96,side:T.DoubleSide}));
+  const {page,flip}=leafOfBook();
   room.add(page);
   const tool=new Batch(),steel=0x645749;
   for(const s of [-1,1]){
@@ -59,17 +88,12 @@ export function register(room:T.Group,scene:T.Scene,master:Walker,quill:T.Mesh){
       palm(v,-.206,.718,.012);
       paper.position.lerp(v.add(reset.set(.071,-.028,-.013)),read);
     }
-    const turn=ease(61.49,63.27,t);
-    page.visible=turn<1;
-    const fold=leaf.attributes.position;
-    for(let i=0;i<fold.count&&page.visible;i++){
-      const f=(i%15)/14,h=Math.floor(i/15)/22;
-      const angle=Math.PI*turn+.49*Math.sin(Math.PI*turn)*(1.01-h+.13*Math.sin(f*3));
-      fold.setXYZ(i,-1.882+.323*f,1.107+.21*h*Math.sin(angle),-7.5+.215*h*Math.cos(angle));
-    }
-    if(page.visible){
-      fold.needsUpdate=true;leaf.computeVertexNormals();
-      if(turn>0)reach(master,'R',v.fromBufferAttribute(fold,14*20+2).add(reset.set(-.052,.069,0)),ease(61.44,61.83,t)-ease(62.97,63.56,t));
+    if(flip(t)){
+      const fold=page.geometry.attributes.position;
+      // Pinch the fore-edge and let go before reaching for the pen.
+      const pinch=ease(61.49,61.78,t)-ease(62.84,63.27,t);
+      grip(master,'R',.14+.484*pinch);
+      reach(master,'R',v.fromBufferAttribute(fold,15*20+6).add(reset.set(-.052,.033,-.006)),pinch);
     }
     const trim=ease(56.97,58.22,t)-ease(59.28,60.55,t);
     const clip=ease(58.63,58.91,t),up=Math.sin(Math.PI*trim);
