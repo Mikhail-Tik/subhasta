@@ -4,6 +4,7 @@ import * as T from 'three';
 import { air } from './air';
 import { card, page, parts, solved } from './card';
 import { FILLS, finishes } from './finish';
+import { hall } from './hall';
 import { aheadOf, laboratoryFiles } from './load';
 import { optics } from './optics';
 import { sound } from './sound';
@@ -27,6 +28,7 @@ export interface Arrival {
 export const door = {
   ahead(): void { void aheadOf(); },
   open: (layer: HTMLElement, o: { when: Promise<void>; up: () => void; since: number }) => laboratory(layer, o),
+  room: hall,
 };
 export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Promise<{ leave(): void; hide(): void; show(): void }> {
   const off = new AbortController(), signal = off.signal, over = !!arrival.when;
@@ -48,7 +50,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
   const f = finishes(files, lens.room, coals, ink), glass = new T.Scene();
   const same = new Map<string, [T.Material, T.Material]>();
   for (const p of files.still) {
-    const key = p.kind + p.set, two = (p.kind === 'solid' || p.kind === 'metal') ? same.get(key) ?? same.set(key, [f.material(p), f.depth(p)]).get(key)! : [f.material(p), f.depth(p)] as const;
+    const key = p.kind + p.set + (p.year ?? ''), two = (p.kind === 'solid' || p.kind === 'metal') ? same.get(key) ?? same.set(key, [f.material(p), f.depth(p)]).get(key)! : [f.material(p), f.depth(p)] as const;
     const m = new T.Mesh(p.geometry, two[0]);
     if ((p.kind === 'solid' || p.kind === 'metal') && p.set === 'a') f.reach(m);
     /* depth first: what a board hides is then never lit */

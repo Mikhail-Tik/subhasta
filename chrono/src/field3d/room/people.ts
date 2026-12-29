@@ -1396,6 +1396,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
     if (!g || gone) { g?.dispose(); return null; }
     const m = new THREE.Mesh(g, mesh.material);
     m.name = 'Лицо вблизи'; m.frustumCulled = false; m.receiveShadow = true; m.renderOrder = -3; m.visible = false;
+    m.layers.mask = mesh.layers.mask;
     mesh.add(m); finer[i] = m;
     return m;
   };

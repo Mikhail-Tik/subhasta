@@ -2,6 +2,8 @@
    same page and out of the same picture. The room shows where it is from its first frame and from any point of it: words over the
    place, or at the edge of the picture on its side when one looks away; one touch brings the eye there, the work comes in where the
    eye sat down, and standing up gives the room back as it was left. What the work is stands in WORKS; the room knows only the seat. */
+import type * as THREE from 'three';
+import type { Hall } from '../../lomonosov/hall';
 import type { RoomSpace } from '../../types/sandbox';
 
 export type Seat = NonNullable<RoomSpace['seat']>;
@@ -12,7 +14,11 @@ export interface WorkDoor {
   ahead(): void;
   /** opened over the room in `layer`, unseen until `when` (the eye has sat down); `up` is called when the viewer stands up */
   open(layer: HTMLElement, o: { when: Promise<void>; up: () => void; since: number }): Promise<Work>;
+  /** LAB-7: the room round the seat as the work itself has it, for the scene to draw in place of its own walls */
+  room?(renderer: THREE.WebGLRenderer, gone: AbortSignal): Promise<Hall>;
 }
+/** milliseconds the first look holds the seat alone */
+const FIRST = 14000;
 const WORKS: Record<string, () => Promise<WorkDoor>> = {
   lomonosov: () => import('../../lomonosov').then((m) => m.door),
 };
@@ -37,7 +43,10 @@ export function seatIn(host: HTMLElement, seat: Seat, year: number, signal: Abor
     .rm-seated{position:fixed;inset:0;z-index:60;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:none;overflow:hidden}
     .rm-seated[hidden]{display:none}
     .rm-host.rm-sitting>:not(canvas):not(.rm-seated){opacity:0!important;pointer-events:none!important;transition:opacity .5s}
-    :root.rm-at-work .cg-switch{opacity:0!important;pointer-events:none!important;transition:opacity .5s}`;
+    :root.rm-at-work .cg-switch{opacity:0!important;pointer-events:none!important;transition:opacity .5s}
+    .rm-host :is(.rm-head,.rm-quest,.rm-bar,.rm-coach,.rm-hint,.rm-marks){transition:opacity 1.2s ease,translate .9s ease}
+    .rm-host.rm-first :is(.rm-head,.rm-quest,.rm-bar,.rm-coach,.rm-hint,.rm-marks):not(:focus-within),:root.rm-first .cg-switch:not(:focus-within){opacity:0!important;pointer-events:none!important}
+    :root:has(.rm-seat) .cg-switch{transition:opacity 1.2s ease}`;
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'rm-seat'; b.style.opacity = '0';
   const words = document.createElement('small');
@@ -60,6 +69,16 @@ export function seatIn(host: HTMLElement, seat: Seat, year: number, signal: Abor
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) done();
     else layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease-in-out', fill: 'forwards' }).finished.then((a) => { done(); a.cancel(); }, done);
   };
+  /* LAB-7: the first look at the room holds the place to sit and nothing else; the title, the years and the search come in once the
+     viewer has done something of their own, or has looked about for a while */
+  const all = [host, document.documentElement];
+  let clock = 0, first: 'not yet' | 'now' | 'over' = 'not yet';
+  const rest = (): void => { first = 'over'; clearTimeout(clock); for (const e of all) e.classList.remove('rm-first'); };
+  const quiet = (): void => {
+    first = 'now'; for (const e of all) e.classList.add('rm-first');
+    host.addEventListener('pointerdown', (e) => { if (!b.contains(e.target as Node)) rest(); }, { signal });
+    addEventListener('keydown', (e) => { if (!layer.contains(e.target as Node) && e.target !== b) rest(); }, { signal });
+  };
   const sit = (): void => {
     if (busy || signal.aborted) return;
     busy = true; title = document.title;
@@ -74,17 +93,23 @@ export function seatIn(host: HTMLElement, seat: Seat, year: number, signal: Abor
     });
   };
   b.addEventListener('click', sit);
-  signal.addEventListener('abort', () => { work?.leave(); work = null; document.documentElement.classList.remove('rm-at-work'); });
+  signal.addEventListener('abort', () => { work?.leave(); work = null; document.documentElement.classList.remove('rm-at-work', 'rm-first'); });
   return {
     sit,
+    /** the eye opens on the seat's own room */
+    quiet(): void { if (first === 'not yet') quiet(); },
+    /** the viewer has done something of their own */
+    rest(): void { if (first === 'now') rest(); },
     /** the eye has come to the seat */
     arrived(): void { came?.(); came = null; },
     /** the page takes the eye elsewhere: the viewer stands up first */
     rise(): void { if (busy) up(); },
     get sitting(): boolean { return busy; },
+    room: (renderer: THREE.WebGLRenderer, gone: AbortSignal): Promise<Hall | null> => ask().then((d) => d.room?.(renderer, gone) ?? null),
     ahead(): void { void ask().then((d) => d.ahead(), () => {}); },
     /** each frame: the place on the screen, −1..1 */
     place(x: number, y: number, front: boolean, shown: boolean): void {
+      if (shown && first === 'now') clock ||= window.setTimeout(rest, FIRST);
       const p = wordsAt(x, y, front), w = host.clientWidth, h = host.clientHeight, half = b.offsetWidth / 2 + 8;
       b.style.opacity = shown && !busy ? '1' : '0'; b.style.pointerEvents = shown && !busy ? '' : 'none';
       b.dataset.aside = String(p.aside);

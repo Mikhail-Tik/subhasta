@@ -132,7 +132,10 @@ if step == 'atlas':
     sc = bpy.context.scene
     # where the eye may come: over the table, down the aisle by the hearth, along the far shelves, at the door
     EYES = [Vector(p) for p in [(.02, -.15, 1.4), (-.25, .10, 1.4), (.25, .05, 1.35), (.02, .14, 1.17), (-.3, .3, 1.5), (.35, .3, 1.5), (.0, -.6, 1.55), (-.35, -1.2, 1.6)] +
-            [(x, y, z) for x in (.85, 1.9) for y in (-1.6, -.4, .8, 2., 3.2, 4.4, 5.6, 6.6) for z in (1.6, 1.1)] + [(.1, 6.1, 1.6), (.3, 2.4, 1.6), (4., -1., 1.6), (3., -1.2, 1.6), (0., 4.0, 1.6), (4., 6.5, 1.6), (6.5, 6.3, 1.6), (6.8, 2., 1.6), (6.5, -1.2, 1.6)]]
+            [(x, y, z) for x in (.95, 2.1) for y in (-.4, .8, 2., 3.2, 4.4, 5.6, 6.8) for z in (1.6, 1.1)] +
+            # all round the hearth: in 1752 one comes in from the yard and may look down from under the vault
+            [(x, y, 1.6) for x in (6.6, 8.2) for y in (-.5, 1.2, 3., 4.8, 7.2)] + [(x, y, 1.6) for x in (.2, 3., 4.6) for y in (6.3, 7.3)] + [(4.6, -.4, 1.6), (.3, 2.4, 1.6), (0., 4.0, 1.6)] +
+            [(x, y, 3.) for x in (.6, 8.) for y in (-.2, 3.4, 7.)]]
     sets, out = {'a': [], 'b': []}, []
     near = {}
     for o in list(bpy.data.objects):
@@ -176,19 +179,20 @@ if step == 'atlas':
         d = min(np.linalg.norm(c - np.array(e), axis=1).min() for e in EYES)
         close = min(np.linalg.norm(c - np.array(e), axis=1).min() for e in EYES[:4])
         o['near'] = float(max(d, .42))
-        sets['a' if close < 1.75 and n not in ('floor', 'wall', 'far', 'beam', 'ceiling', 'hearth', 'slab', 'b', 'lintel', 'stool') else 'b'].append(o)
+        sets['a' if close < 1.75 and c[:, 1].max() > -.45 and n not in ('floor', 'wall', 'far', 'rear', 'side', 'vault', 'coalbox', 'coalbed', 'coal', 'hearth', 'slab', 'b', 'lintel', 'stool') else 'b'].append(o)
         o['kind'] = kind
         o['mat'] = mat
-    K = {'case': 1.25, 'cover': .4, 'apron': .3, 'cup': 1.5, 'coolstone': 1.2, 'sill': .5, 'leg': .5, 'floor': .8, 'wall': .75, 'far': .75, 'ceiling': .1, 'rear': .7, 'side': .3, 'lintel': .3, 'beam': .35,
+        o['when'] = o.get('year', 0)
+    K = {'case': 1.25, 'cover': .4, 'apron': .3, 'cup': 1.5, 'coolstone': 1.2, 'sill': .5, 'leg': .5, 'floor': .8, 'wall': .7, 'far': .55, 'vault': .35, 'rear': .5, 'side': .45, 'coalbox': .6, 'board2': .8, 'lintel': .3, 'beam': .35,
          'hood': .35, 'hearth': .25, 'coal': .5, 'crumb': .5, 'dust': .5, 'twig': .3, 'bar': .7}
     blob = Blob()
     for name, objs in sets.items():
         print(name, len(objs), sum(len(o.data.polygons) for o in objs))
         unwrap(objs, lambda o: K.get(stem(o), 1) / o['near'], .0009)
-        for kind in ('metal', 'solid'):
-            some = [arrays(o) for o in objs if o['kind'] == kind]
+        for kind, year in (('metal', 0), ('solid', 0), ('metal', 1756), ('solid', 1756)):
+            some = [arrays(o) for o in objs if o['kind'] == kind and o['when'] == year]
             if some:
-                write(blob, {'kind': kind, 'set': name, 'mat': ''}, some)
+                write(blob, {'kind': kind, 'set': name, 'mat': '', **({'year': year} if year else {})}, some)
     lots = {}
     for o, kind, mat in out:
         lots.setdefault((kind, mat), []).append(o)
@@ -341,7 +345,7 @@ def matte():
 
 if step == 'volume':
     # the light as it comes from six sides to points of the air: a fine lattice over the table, a coarse one through the hall
-    GRIDS = [((-.60, -.45, .775), .115, (16, 21, 9)), ((-.55, -2.2, .10), .5, (18, 20, 6))]
+    GRIDS = [((-.60, -.45, .775), .115, (16, 21, 9)), ((-.55, -1.05, .10), .5, (20, 19, 6))]
     DIRS = [Vector(d) for d in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, -1, 0), (0, 1, 0))]     # the page's +x −x +y −y +z −z
     pts = [Vector((o[0] + i * s, o[1] + j * s, o[2] + k * s)) for o, s, n in GRIDS for k in range(n[2]) for j in range(n[1]) for i in range(n[0])]
     w, count = 256, len(pts) * 6

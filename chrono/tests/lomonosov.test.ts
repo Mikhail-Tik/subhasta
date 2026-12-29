@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest';
+import * as T from 'three';
 import { AR, drachms, GRAIN, grains, grams, massOf, oxygenFor } from '../src/lomonosov/chemistry';
 import { AIR, Trial, WEIGHTS } from '../src/lomonosov/trial';
 import { LINES, parts, solved } from '../src/lomonosov/card';
@@ -174,7 +175,7 @@ describe('walking about', () => {
     for (let i = 0; i < 60 * 60; i++) {
       if (i % 45 === 0) { w.keys.clear(); n = n * 48271 % 2147483647; w.keys.add(keys[n % 4]!); w.look((n % 100 - 50) / 40, 0); }
       w.step(1 / 60, i / 60);
-      expect(inside(w)).toBe(false); expect(w.body.x).toBeGreaterThan(-.42); expect(w.body.x).toBeLessThan(7.7); expect(w.body.y).toBeGreaterThan(-6.72); expect(w.body.y).toBeLessThan(2.02);
+      expect(inside(w)).toBe(false); expect(w.body.x).toBeGreaterThan(-.42); expect(w.body.x).toBeLessThan(8.74); expect(w.body.y).toBeGreaterThan(-7.55); expect(w.body.y).toBeLessThan(.92);
     }
   });
 });
@@ -264,6 +265,21 @@ describe('the way to the table', () => {
     expect(Math.hypot(seat.eye[0] - table.at[0], seat.eye[2] - table.at[2])).toBeLessThan(1.4);
     const [x0, x1, z0, z1] = hall.bounds;
     for (const e of [hall.eye, seat.eye]) { expect(e[0]).toBeGreaterThan(x0); expect(e[0]).toBeLessThan(x1); expect(e[2]).toBeGreaterThan(z0); expect(e[2]).toBeLessThan(z1); }
+  });
+  test('the hall of 1752 and the room of the table are one room: what stands in the way in the one stands there in the other', async () => {
+    const { lomonosov1752: s } = await import('../src/data/eras/timemachine/lomonosov-1752'), { toLab } = await import('../src/lomonosov/hall');
+    const hall = s.spaces[0]!, w = new Walk(), V = T.Vector3;
+    for (const [x0, x1, z0, z1] of hall.blocks!) {
+      const c = toLab(new V((x0! + x1!) / 2, 0, (z0! + z1!) / 2)), p = new T.Vector2(c.x, c.z);
+      w.free(p);
+      expect(Math.hypot(p.x - c.x, p.y - c.z)).toBeGreaterThan(.05);
+    }
+    /* nobody of 1752 stands in the furniture of the common room, and what the room shows itself is one of the scene's own things */
+    for (const f of s.people!.filter((q) => q.space === 'hall')) { const c = toLab(new V(f.at[0], 0, f.at[1])), p = new T.Vector2(c.x, c.z); w.free(p); expect(Math.hypot(p.x - c.x, p.y - c.z)).toBeLessThan(.25); }
+    /* the eyes of the seat are the eyes at the table, turned with the room */
+    const e = toLab(new V(...hall.seat!.eye)), a = toLab(new V(...hall.seat!.aim)).sub(e);
+    expect(Math.hypot(e.x - DESK.x, e.z - DESK.z)).toBeLessThan(.2);
+    expect(Math.abs(Math.atan2(-a.x, -a.z))).toBeLessThan(.1);
   });
   test('from the far end of the hall one word brings the eyes back to the table', () => {
     const w = new Walk();

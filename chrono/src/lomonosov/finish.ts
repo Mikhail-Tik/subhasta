@@ -109,7 +109,7 @@ vec3 shade(vec3 p, vec3 n) {
 `;
 
 /* the light of the air at a point, on a surface that looks towards n: six sides of the lattice, the finer one over the table */
-const AIR = /* glsl */ `
+export const AIR = /* glsl */ `
 uniform highp sampler3D airA, airB;
 uniform vec3 airLoA, airLoB, airNA, airNB;
 uniform vec2 airStep;
@@ -133,7 +133,7 @@ const PROBE = /* glsl */ `
 uniform sampler2D probe;
 uniform float flicker;
 vec3 around(vec3 p, vec3 d, float blur) {
-  vec3 lo = vec3(-.64, 0., -7.2), hi = vec3(8., 4.6, 2.4);
+  vec3 lo = vec3(-.64, 0., -7.995), hi = vec3(8.96, 4.4, 1.13);
   vec3 t = max((lo - p) / d, (hi - p) / d);
   vec3 q = p + d * min(min(t.x, t.y), t.z) - vec3(-.02, 1.06, -.52);
   q = normalize(mix(d * 3., q, .7));
@@ -208,7 +208,7 @@ ${SHADE}
 void main() {
   vec3 base = texture2D(colour, vUv2).rgb;
   vec3 v = normalize(cameraPosition - vP), n = normalize(gl_FrontFacing ? vN : -vN);
-  #ifdef HALL
+  #if defined(HALL) && !defined(PEOPLED)
   vec3 s = vec3(1.);
   #else
   vec3 s = shade(vP, n);
@@ -460,7 +460,7 @@ const chance = (() => {
 })();
 export const CHANCE = { value: chance };
 
-export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.Texture) {
+export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.Texture, hearth?: T.Vector3) {
   const time = { value: 0 }, flicker = { value: 1 }, pixel = { value: new T.Vector2(1, 1) }, wide = { value: .0006 };
   const probe = { value: b.probe }, coal = { value: coals };
   const balls = { value: Array.from({ length: SHADES }, () => new T.Vector4(0, 0, 0, 0)) };
@@ -486,8 +486,8 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
     if (p.kind === 'solid' || p.kind === 'metal') {
       const m = p.set === 'b' ? b.b : b.a;
       return new T.ShaderMaterial({
-        vertexShader: VERT, fragmentShader: SOLID, side: T.DoubleSide, defines: p.set === 'b' ? { HALL: '' } : {},
-        uniforms: { ...box(p), probe, flicker, balls: { value: balls.value }, many: { value: SHADES }, coals: coal, mine: nobody, metal: { value: p.kind === 'metal' ? 1 : 0 }, colour: { value: m.colour }, rough: { value: m.rough }, day: { value: m.day }, fire: { value: m.fire } },
+        vertexShader: VERT, fragmentShader: SOLID, side: T.DoubleSide, defines: { ...(p.set === 'b' ? { HALL: '' } : {}), ...(hearth ? { PEOPLED: '' } : {}) },
+        uniforms: { ...box(p), probe, flicker, balls: { value: balls.value }, many: { value: SHADES }, coals: hearth && p.set === 'b' ? { value: hearth } : coal, mine: nobody, metal: { value: p.kind === 'metal' ? 1 : 0 }, colour: { value: m.colour }, rough: { value: m.rough }, day: { value: m.day }, fire: { value: m.fire } },
       });
     }
     if (p.kind === 'fire') return new T.ShaderMaterial({
@@ -541,5 +541,5 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
     m.frustumCulled = false;
     return { mesh: m, u };
   }
-  return { material, reach, depth, live, heap, look, time, flicker, pixel, wide, balls };
+  return { material, reach, depth, live, heap, air, look, time, flicker, pixel, wide, balls };
 }

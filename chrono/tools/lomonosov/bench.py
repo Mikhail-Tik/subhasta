@@ -127,10 +127,13 @@ def heap(name, r, h, mat, loc, kind='still', seed=1., grain=.0016, n=46):
 
 
 # ———————————————————————————————————————————————— the room
-XW, YB = -.64, 7.2                          # the window wall's face; the far wall
+# The hall of the building as dug up in 1988, 14.04 by 10.8 m, and as drawn in 1748: the same room in 1752 and in 1756, so the page has
+# one of it (chrono/src/data/eras/timemachine/lomonosov-1752.ts holds the shell; its x is this y - 5.29, its z this x - 4.16)
+XW, YB = -.64, 7.995                        # the window wall's face; the wall of the two small rooms
+XE, YR = 8.96, -1.13                        # the wall with the door to the yard; the wall behind the table
 wins = [(.62, 1.72), (3.35, 4.45), (5.7, 6.8)]
-Z0, Z1, H = 1.12, 2.92, 4.6
-prev = -2.4
+Z0, Z1, H, SPRING, CROWN = 1.12, 2.92, 3.7, 3.45, 5.05
+prev = YR - .6
 for i, (a, b) in enumerate(wins + [(YB + .2, YB + .2)]):
     box('wall', (.6, a - prev, H), (XW - .3, (a + prev) / 2, H / 2), plaster, bevel=.012, cuts=5, wear=.006)
     if a < YB:
@@ -157,36 +160,82 @@ for i, (a, b) in enumerate(wins + [(YB + .2, YB + .2)]):
         k.b.inputs['Emission Strength'].default_value = 1.5
         y0.data.materials.append(k.m)
         prev = b
-box('floor', (9, 10, .1), (3.6, 2.4, -.05), floor, bevel=0, cuts=3)
-box('ceiling', (9, 10, .1), (3.6, 2.4, H + .05), plaster, bevel=0, cuts=3)
-box('far', (9, .4, H), (3.6, YB + .2, H / 2), plaster, bevel=0, cuts=8, wear=.012)
-box('rear', (9, .2, H), (3.6, -2.4, H / 2), plaster, bevel=0)
-box('side', (.2, 10, H), (8.1, 2.4, H / 2), plaster, bevel=0)
-box('beam', (9, .26, .3), (3.6, 1.9, H - .15), oakX, bevel=.02, wear=.01, cuts=3)
-box('beam', (9, .26, .3), (3.6, 4.9, H - .15), oakX, bevel=.02, wear=.01, cuts=3)
+MX, MY, LX, LY = (XW + XE) / 2, (YR + YB) / 2, XE - XW, YB - YR
+box('floor', (LX + .1, LY + .1, .1), (MX, MY, -.05), floor, bevel=0, cuts=3)
+
+
+def pierced(name, face, along, holes, ends):
+    """a wall with windows: `face` the plane it stands in, `along` 0 for x, 1 for y; the light of day behind the panes"""
+    lo, hi = ends
+    out = -1 if face < 2 else 1
+    where = lambda t, d, z: ((t, face + out * d, z) if along == 0 else (face + out * d, t, z))
+    size = lambda t, d, z: ((t, d, z) if along == 0 else (d, t, z))
+    at = lo
+    for a, b in holes + [(hi, hi)]:
+        if a - at > .01:
+            box(name, size(a - at, .6, H), where((a + at) / 2, .3, H / 2), plaster, bevel=0, cuts=5, wear=.006)
+        if b > a:
+            m = (a + b) / 2
+            box(name, size(b - a, .6, Z0), where(m, .3, Z0 / 2), plaster, bevel=0, cuts=4, wear=.005)
+            box(name, size(b - a, .6, H - Z1), where(m, .3, (H + Z1) / 2), plaster, bevel=0, cuts=4, wear=.005)
+            box('board', size(b - a - .01, .42, .035), where(m, .19, Z0 + .017), oakY, bevel=.006, wear=.002)
+            for k in range(4):
+                box('bar', size(.055 if k in (0, 3) else .026, .045, Z1 - Z0), where(a + .03 + k * (b - a - .06) / 3, .42, (Z0 + Z1) / 2), plankZ, bevel=.005)
+            for k in range(6):
+                box('bar', size(b - a, .045, .06 if k in (0, 5) else .026), where(m, .42, Z0 + .05 + k * (Z1 - Z0 - .1) / 5), plank, bevel=.005)
+            c, w = where(m, 1.32, 0), (1 if along == 0 else 0, 1 if along == 1 else 0)
+            e = -1 if (along == 0) == (out > 0) else 1            # the picture is read from inside: its left is the viewer's left
+            v = mesh('yard', [(c[0] + w[0] * t, c[1] + w[1] * t, z) for t, z in ((-2.1, .2), (2.1, .2), (2.1, 3.6), (-2.1, 3.6))], [(0, 1, 2, 3)], bpy.data.materials['yard'], 'yard',
+                     uv=lambda q, c=c, w=w, e=e: (.5 + e * ((q.x - c[0]) * w[0] + (q.y - c[1]) * w[1]) / 4.2, (q.z - .2) / 3.4))
+            DAYS.append((where(m, .55, (Z0 + Z1) / 2 + .1), (78 * -out, 0, 0) if along == 0 else (0, 78 * out, 0), along))
+        at = b
+
+
+DAYS = []
+pierced('rear', YR, 0, [(1.21, 2.31), (6.01, 7.11)], (XW - .1, XE + .1))
+pierced('side', XE, 1, [(-.46, .64), (6.04, 7.14)], (YR - .1, YB + .1))
+box('far', (LX + .2, .4, H), (MX, YB + .2, H / 2), plaster, bevel=0, cuts=8, wear=.012)
+# the vault: the building had vaults until 1811 (Lomonosov, a short encyclopaedic dictionary, 1999, p. 216); their shape is ours: four
+# sides that rise from the walls and meet over the hood
+v, f, n = [], [], 40
+for j in range(n + 1):
+    for i in range(n + 1):
+        g = lambda t: math.sqrt(max(0, 1 - abs(t) ** 2.6))
+        q = lambda t: math.copysign(1 - (1 - abs(t)) ** 1.5, t)          # closer steps towards the walls, where it bends most
+        u, w = q(i / n * 2 - 1), q(j / n * 2 - 1)
+        v.append((MX + u * (LX / 2 + .01), MY + w * (LY / 2 + .01), SPRING + (CROWN - SPRING) * min(g(u), g(w))))
+for j in range(n):
+    for i in range(n):
+        q = j * (n + 1) + i
+        f.append((q, q + n + 1, q + n + 2, q + 1))
+rough(mesh('vault', v, f, plaster), .010, .8)
 # the hearth in the middle of the hall: 2 by 1½ sazhens, waist high; the hood on four iron rods
-hx, hy = 3.95, 3.5
-for row in range(6):                        # courses of brick on the two faces that show
+hx, hy, HX, HY = 4.16, 3.39, 3.2, 4.27
+for row in range(6):                        # courses of brick on all four sides
     z = .07 + row * .135
     for i in range(17):
-        ox = hx - 1.6 + (.13 if row % 2 else 0) + i * .27
-        if ox < hx + 1.55:
-            box('b', (.255, .13, .12), (ox + .1, hy - 1.95 + R.gauss(0, .003), z), brick, (0, 0, R.gauss(0, .5)), .008, seg=1)
-        oy = hy - 1.93 + (.13 if row % 2 else 0) + i * .27
-        if oy < hy + 1.9:
-            box('b', (.13, .255, .12), (hx - 1.62 + R.gauss(0, .003), oy + .1, z), brick, (0, 0, R.gauss(0, .5)), .008, seg=1)
-box('hearth', (3.33, 3.99, .8), (hx, hy, .4), brick, bevel=.012, cuts=8, wear=.004)
-box('slab', (3.36, 4.06, .06), (hx, hy, .85), sooty, bevel=.02, cuts=4, wear=.008)
+        ox = hx - HX / 2 - .03 + (.13 if row % 2 else 0) + i * .27
+        if ox < hx + HX / 2 - .05:
+            for e in (-1, 1):
+                box('b', (.255, .13, .12), (ox + .1, hy + e * (HY / 2 - .045) + R.gauss(0, .003), z), brick, (0, 0, R.gauss(0, .5)), .008, seg=1)
+        oy = hy - HY / 2 - .03 + (.13 if row % 2 else 0) + i * .27
+        if oy < hy + HY / 2 - .05:
+            for e in (-1, 1):
+                box('b', (.13, .255, .12), (hx + e * (HX / 2 - .045) + R.gauss(0, .003), oy + .1, z), brick, (0, 0, R.gauss(0, .5)), .008, seg=1)
+box('hearth', (HX, HY, .8), (hx, hy, .4), brick, bevel=.012, cuts=8, wear=.004)
+box('slab', (HX + .03, HY + .07, .06), (hx, hy, .85), sooty, bevel=.02, cuts=4, wear=.008)
 for sx in (-1, 1):
     for sy in (-1, 1):
-        box('rod', (.06, .06, 1.6), (hx + sx * 1.55, hy + sy * 1.9, 1.66), iron, bevel=.012)
+        box('rod', (.06, .06, 1.6), (hx + sx * (HX / 2 - .08), hy + sy * (HY / 2 - .1), 1.66), iron, bevel=.012)
 v = []
-for z, a, b in ((2.42, 1.78, 2.13), (2.7, 1.74, 2.09), (H + .05, .7, .75)):
+for z, a, b in ((2.42, HX / 2 + .13, HY / 2 + .13), (2.7, HX / 2 + .09, HY / 2 + .09), (CROWN + .1, .7, .75)):
     v += [(hx - a, hy - b, z), (hx + a, hy - b, z), (hx + a, hy + b, z), (hx - a, hy + b, z)]
 rough(solid((lambda o: (modifier(o, 'SUBSURF', subdivision_type='SIMPLE', levels=5, render_levels=5), o)[1])(
     mesh('hood', v, [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 9, 8), (5, 6, 10, 9), (6, 7, 11, 10), (7, 4, 8, 11)], sooty, smooth=False))), .01, .4)
-box('hoodrim', (3.6, .1, .12), (hx, hy - 2.14, 2.44), oakX, bevel=.012, wear=.004, cuts=3)
-box('hoodrim', (.1, 4.3, .12), (hx - 1.79, hy, 2.44), oak, bevel=.012, wear=.004, cuts=3)
+for e in (-1, 1):
+    box('hoodrim', (HX + .28, .1, .12), (hx, hy + e * (HY / 2 + .13), 2.44), oakX, bevel=.012, wear=.004, cuts=3)
+    box('hoodrim', (.1, HY + .3, .12), (hx + e * (HX / 2 + .14), hy, 2.44), oak, bevel=.012, wear=.004, cuts=3)
+FIRST = set(bpy.data.objects)
 # furnaces standing on it: a brick wind furnace with its fire, an iron-bound athanor, a sand bath
 box('furnace', (.74, .72, .74), (2.95, 4.45, 1.25), brick, bevel=.03, cuts=5, wear=.012)
 box('mouth', (.34, .05, .26), (2.95, 4.085, 1.12), embers, bevel=.02, cuts=6, wear=.03, kind='fire')
@@ -195,6 +244,7 @@ lathe('athanor', [(.27, 0), (.28, .5), (.24, .95), (.16, 1.12), (.13, 1.3), (.0,
 for z in (1.1, 1.55):
     lathe('hoop', [(.283, 0), (.296, 0), (.296, .04), (.283, .04), (.283, 0)], iron, (3.6, 3.2, z))
 lathe('bath', [(.0, 0), (.24, 0), (.27, .2), (.25, .2), (.22, .16), (0, .17)], iron, (2.75, 3.25, .88))
+SHIFT = Vector((.26, -.20, 0))
 # the forge fire: a bed of ash, dark dead coals heaped in the middle, live ones round them, ash and cinders at the rim
 CX, CY, CZ = 2.72, 1.95, .885
 lots = R.getstate()                         # what is added later does not reshuffle the rest of the room
@@ -211,6 +261,7 @@ scatter('soot', 200, lambda: (CX + R.gauss(0, .24), CY + R.gauss(0, .24), CZ + .
 # Klementyev's place at the hearth, autumn 1756: he looks for a green fire for the fireworks (Lomonosov's own report, vol. 10, p. 393).
 # What lay before him is ours: copper salt ground on a tile, rolled stars drying on a paper, a long iron spoon, a mortar
 KLEM = Vector((1.93, 2.62, 0))
+MINE = set(bpy.data.objects)
 box('tile', (.24, .24, .02), (2.40, 2.66, .892), stone, (0, 0, 8), .003, .001, 4)
 place(heap('verdi', .062, .024, green, (0, 0, 0), 'still', 11, .008), (2.41, 2.67, .902))
 scatter('verdis', 90, lambda: (2.40 + R.gauss(0, .05), 2.66 + R.gauss(0, .05), .902), .0016, green)
@@ -221,14 +272,20 @@ for i in range(11):
 tube('firespoon', [(2.27, 2.52, .895), (2.44, 2.50, .892), (2.62, 2.47, .897)], .005, iron, 'metal', 8)
 lathe('firespoon', rounded([(0, 0), (.02, .002), (.028, .012), (.026, .013), (.018, .005), (0, .003)]), iron, (2.645, 2.465, .884), kind='metal', seg=28)
 lathe('mortar2', rounded([(0, 0), (.045, 0), (.047, .01), (.036, .02), (.058, .085), (.053, .088), (.036, .035), (0, .028)]), iron, (2.44, 2.93, .882), seg=40, wear=.0012, kind='metal')
+for o in set(bpy.data.objects) - MINE:           # not there yet in 1752
+    o['year'] = 1756
 R.setstate(lots)
-# shelves of glass along the far wall, a door
+for o in set(bpy.data.objects) - FIRST:
+    o.location = o.location + SHIFT
+KLEM = KLEM + SHIFT
+# shelves of glass along the far wall, the doors of the study and of the store
 for z in (1.25, 1.75, 2.25):
     box('shelf', (2.7, .3, .035), (.95, YB - .16, z), plankX, bevel=.006, cuts=4, wear=.006)
 for x in (-.35, .95, 2.25):
     box('post', (.05, .3, 1.7), (x, YB - .16, 1.7), plankZ, bevel=.006)
-box('doorframe', (1.15, .12, 2.2), (3.4, YB - .02, 1.1), oak, bevel=.02)
-box('door', (.95, .1, 2.05), (3.4, YB - .07, 1.03), plankZ, bevel=.01, cuts=4, wear=.004)
+for x in (3.4, 6.6):
+    box('doorframe', (1.15, .12, 2.2), (x, YB - .02, 1.1), oak, bevel=.02)
+    box('door', (.95, .1, 2.05), (x, YB - .07, 1.03), plankZ, bevel=.01, cuts=4, wear=.004)
 
 
 def retort(loc, turn, r, kind='glass', m=greenish, tilt=0):
@@ -255,10 +312,24 @@ for a in range(4):
     q = math.radians(24 + 45 + 90 * a)
     box('leg', (.04, .04, .5), (1.55 + math.cos(q) * .19, 3.1 + math.sin(q) * .19, .25), plankZ)
 place(tube('rope', [(1.4, 5.2, 0), (1.5, 5.3, .02), (1.65, 5.15, 0), (1.5, 5.05, .02)], .02, cork), (0, 0, .02))
-box('coalbox', (.7, 1.3, .55), (.25, 4.9, .28), plank, (0, 0, 6), .01, .006, 4)
-place(heap('coal', .42, .22, char, (0, 0, 0), 'still', 8, .09), (.25, 4.9, .5), scale=(.7, 1.35, 1))
+for sy in (-1, 1):
+    box('coalbox', (2.13, .035, .86), (2.56, YR + .47 + sy * .42, .45), plankX, bevel=.006, wear=.004, cuts=4)
+for sx in (-1, 1):
+    box('coalbox', (.035, .84, .86), (2.56 + sx * 1.045, YR + .47, .45), plank, bevel=.006, wear=.004, cuts=4)
+box('coalbed', (2.02, .80, .04), (2.56, YR + .47, .55), char)
+place(heap('coal', .42, .17, char, (0, 0, 0), 'still', 8, .09), (2.56, YR + .47, .56), scale=(2.3, .92, 1))
+# the second pine table and the bench of three arshins ordered with it (15 October 1748)
+for i, w in enumerate((.17, .19, .16, .20, .17)):
+    box('board2', (w - .003, 1.78, .045), (8.11 - .445 + sum((.17, .19, .16, .20, .17)[:i]) + w / 2, 6.19 + R.gauss(0, .004), .7375 + R.gauss(0, .0006)), pine, (R.gauss(0, .05), 0, 0), .0035, .0012, 7, seg=3)
+for sx in (-1, 1):
+    for sy in (-1, 1):
+        box('leg', (.07, .07, .715), (8.11 + sx * .38, 6.19 + sy * .8, .3575), pineZ)
+box('longbench', (.40, 2.13, .06), (8.41, -.01, .45), pine, bevel=.01, wear=.003, cuts=6)
+for y in (-.91, .89):
+    box('leg', (.36, .08, .42), (8.41, y, .21), pineZ, bevel=.006)
 
-# the end of the hall behind the viewer: the way out, water, wood for the furnaces, a big mortar, the coat he came in
+# the door to the yard, in the wall across the hall; behind the viewer wood for the furnaces, a big mortar, the coat he came in
+FIRST = set(bpy.data.objects)
 box('doorframe', (1.2, .12, 2.25), (1.2, -2.30, 1.12), oak, bevel=.02)
 for i in range(4):
     box('door', (.233, .06, 2.06), (.85 + i * .235, -2.235 + R.gauss(0, .002), 1.04), plankZ, bevel=.006, cuts=3, wear=.003)
@@ -267,7 +338,12 @@ for z in (.42, 1.62):
     for i in range(5):
         lathe('nail', rounded([(0, 0), (.011, 0), (.008, .006), (0, .008)]), iron, (.85 + i * .165, -2.193, z), (-90, 0, 0), 14)
 tube('latch', [(1.58, -2.19, 1.06), (1.58, -2.15, 1.07), (1.58, -2.15, 1.15), (1.58, -2.19, 1.16)], .008, iron)
-BXR = Vector((2.35, -1.95, 0))
+DOOR = Matrix.Translation((XE - .02, 1.89, 0)) @ Matrix.Rotation(math.radians(90), 4, 'Z') @ Matrix.Translation((-1.2, 2.30, 0))
+for o in set(bpy.data.objects) - FIRST:
+    bpy.context.view_layer.update()
+    o.data.transform(DOOR @ o.matrix_world)
+    o.matrix_world = Matrix()
+BXR = Vector((8.52, 3.05, 0))
 staves = 18
 for i in range(staves):
     a = math.tau * i / staves
@@ -292,18 +368,18 @@ for row in range(6):                         # split birch against the wall
         f = [(k, (k + 1) % m, m + (k + 1) % m, m + k) for k in range(m)] + [tuple(range(m))[::-1], tuple(range(m, 2 * m))]
         o = mesh('log', v, f, plank, smooth=False)
         rough(o, .006, .1, R.random() * 30)
-        place(o, (3.35 + i * .118 + row * .055 + R.gauss(0, .006), -2.0 + R.gauss(0, .02), .055 + row * .083), (0, R.random() * 360, R.gauss(0, 2)))
-box('stump', (.42, .42, .5), (.18, -1.75, .25), oak, (0, 0, 12), .05, .012, 5)
-lathe('bigmortar', rounded([(0, 0), (.10, 0), (.105, .02), (.085, .05), (.10, .09), (.135, .25), (.15, .27), (.142, .28), (.12, .25), (.085, .10), (0, .08)]), iron, (.18, -1.75, .5), seg=56, wear=.001, kind='metal')
-tube('bigpestle', [(.17, -1.75, .60), (.12, -1.80, .82), (.05, -1.87, 1.10)], .024, iron, 'metal', 18, taper=lambda t: 1.5 - 1.6 * t if t < .3 else 1. + .25 * (t > .92))
-tube('broom', [(-.52, -1.98, .30), (-.55, -2.06, .9), (-.575, -2.12, 1.52)], .013, plankZ, steps=6)
+        place(o, (4.10 + i * .118 + row * .055 + R.gauss(0, .006), YR + .30 + R.gauss(0, .02), .055 + row * .083), (0, R.random() * 360, R.gauss(0, 2)))
+box('stump', (.42, .42, .5), (.98, YR + .36, .25), oak, (0, 0, 12), .05, .012, 5)
+lathe('bigmortar', rounded([(0, 0), (.10, 0), (.105, .02), (.085, .05), (.10, .09), (.135, .25), (.15, .27), (.142, .28), (.12, .25), (.085, .10), (0, .08)]), iron, (.98, YR + .36, .5), seg=56, wear=.001, kind='metal')
+tube('bigpestle', [(.97, YR + .36, .60), (.92, YR + .31, .82), (.85, YR + .24, 1.10)], .024, iron, 'metal', 18, taper=lambda t: 1.5 - 1.6 * t if t < .3 else 1. + .25 * (t > .92))
+tube('broom', [(-.52, YR + .31, .30), (-.55, YR + .23, .9), (-.575, YR + .17, 1.52)], .013, plankZ, steps=6)
 for i in range(130):
     a, q = R.random() * math.tau, R.random() ** .5
-    top = Vector((-.52 + math.cos(a) * .018 * q, -1.98 + math.sin(a) * .018 * q, .36))
+    top = Vector((-.52 + math.cos(a) * .018 * q, YR + .31 + math.sin(a) * .018 * q, .36))
     tube('twig', [top, top + Vector((math.cos(a) * .05 * q, math.sin(a) * .04 * q, -.17)), top + Vector((math.cos(a) * .10 * q + R.gauss(0, .01), math.sin(a) * .07 * q, -.345))], .0016, cork, 'still', 3, 2)
-box('pegboard', (.9, .025, .09), (-.10, -2.288, 1.74), oakX, bevel=.006)
+box('pegboard', (.9, .025, .09), (-.10, YR + .013, 1.74), oakX, bevel=.006)
 for x in (-.42, -.1, .22):
-    tube('peg', [(x, -2.28, 1.74), (x, -2.22, 1.75), (x, -2.185, 1.785)], .010, oak)
+    tube('peg', [(x, YR + .02, 1.74), (x, YR + .08, 1.75), (x, YR + .115, 1.785)], .010, oak)
 
 
 def hung(x, y, z, w, h, m, seed, deep=.07):
@@ -327,8 +403,8 @@ def hung(x, y, z, w, h, m, seed, deep=.07):
     return solid(o)
 
 
-hung(-.42, -2.27, 1.80, .52, 1.12, cloth_b, 1.)
-hung(.22, -2.27, 1.80, .34, .72, linen, 4., .04)
+hung(-.42, YR + .03, 1.80, .52, 1.12, cloth_b, 1.)
+hung(.22, YR + .03, 1.80, .34, .72, linen, 4., .04)
 # a bench with crucibles under the far windows; the aisle by the hearth is left clear for walking
 box('longbench', (.44, 1.5, .05), (-.36, 3.05, .74), plank, bevel=.01, wear=.003, cuts=6)
 for y in (2.4, 3.7):
@@ -344,7 +420,7 @@ for s in (-1, 1):
     v = [(math.sin(t / 12 * math.pi) ** .7 * .15 * k, -.28 + t / 12 * .56, s * .055 * (1 - t / 12 * .75)) for t in range(13) for k in (-1, 1)]
     o = mesh('bellow', v, [(2 * t, 2 * t + 1, 2 * t + 3, 2 * t + 2) for t in range(12)], oak)
     modifier(o, 'SOLIDIFY', thickness=.016)
-    place(solid(o), (2.52, 3.55, .98), (0, 8, 20))
+    place(solid(o), Vector((2.52, 3.55, .98)) + SHIFT, (0, 8, 20))
 
 # ———————————————————————————————————————————————— the table: ten chetverts by five, boards not quite flush
 x = -.56
@@ -602,8 +678,11 @@ item('shards', P1, *bits)
 R.setstate(lots)
 R.random()
 FX, FY = FLASK.x, FLASK.y
+MINE = set(bpy.data.objects)
 for k in range(3):
     lathe('straw', [(.034 + .006 * math.cos(a), .006 * math.sin(a)) for a in [i * math.tau / 10 for i in range(11)]], cork, (FX, FY, TOP + .006 + .0085 * k), (0, 0, k * 30), 40, .0016)
+for o in set(bpy.data.objects) - MINE:
+    o['year'] = 1756
 
 # blue vitriol in a stoppered phial, a tall glass with the green settling in it
 lathe('phial', rounded([(0, .0), (.032, 0), (.0335, .006), (.0335, .066), (.022, .083), (.0115, .092), (.0112, .108), (.0165, .111), (.0165, .114)], 3), clear, (.25, 1.02, TOP), seg=56, kind='glass', wear=.0007)
@@ -755,6 +834,10 @@ for i, (a, b) in enumerate(wins):
     area('day%d' % i, (XW - .55, (a + b) / 2, (Z0 + Z1) / 2 + .1), (0, -78, 0), (1.9, 1.2), (230, 90, 60)[i], (.80, .90, 1.))
 
 
+for i, (loc, rot, along) in enumerate(DAYS):
+    area('day-%d' % i, loc, rot, (1.2, 1.9) if along == 0 else (1.9, 1.2), (30, 40, 55, 55)[i], (.80, .90, 1.))
+
+
 def lamp(name, loc, power, radius, colour=(1., .47, .16)):
     l = bpy.data.lights.new(name, 'POINT')
     l.energy, l.color, l.shadow_soft_size = power, colour, radius
@@ -765,8 +848,8 @@ def lamp(name, loc, power, radius, colour=(1., .47, .16)):
 
 
 lamp('glow', (GX, GY, GZ + .03), 3.4, .07)
-lamp('forge', (2.95, 3.95, 1.16), 26, .14)
-lamp('forge2', (2.72, 1.95, 1.12), 22, .16)
+lamp('forge', Vector((2.95, 3.95, 1.16)) + SHIFT, 26, .14)
+lamp('forge2', Vector((2.72, 1.95, 1.12)) + SHIFT, 22, .16)
 
 cam = bpy.data.cameras.new('eye')
 cam.lens_unit = 'FOV'

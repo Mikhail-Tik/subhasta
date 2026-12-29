@@ -2,15 +2,17 @@ import * as T from 'three';
 
 /* The viewer's own feet and head. Page axes: x along the window wall's normal, −z away down the hall. */
 type Box = [number, number, number, number];           // x0, z0, x1, z1
-const HALL: Box = [-.42, -6.72, 7.7, 2.02];
+const HALL: Box = [-.42, -7.55, 8.74, .92];
 const SOLID: Box[] = [
   [-.70, -1.98, .40, -.10],                            // the table
-  [2.16, -5.68, 5.76, -1.30],                          // the hearth
+  [2.56, -5.53, 5.76, -1.25],                          // the hearth
   [-.64, -3.85, -.10, -2.25],                          // the bench with crucibles
-  [-.20, -5.60, .66, -4.20],                           // the coal box
-  [3.20, 1.60, 4.95, 2.4],                             // firewood
+  [1.47, .22, 3.65, 1.13],                             // the coal box
+  [4.00, .55, 5.70, 1.13],                             // firewood
+  [7.62, -7.12, 8.60, -5.26],                          // the second table
+  [8.18, -1.10, 8.96, 1.13],                           // the bench of three arshins
 ];
-const ROUND: [number, number, number][] = [[.485, -.735, .23], [1.55, -3.1, .27], [2.35, 1.95, .33], [.18, 1.75, .30], [-.5, 2.0, .2]];
+const ROUND: [number, number, number][] = [[.485, -.735, .23], [1.55, -3.1, .27], [8.52, -3.05, .33], [.98, .77, .30], [-.5, .88, .2]];
 const BODY = .19, TALL = 1.62;
 /** where one stands to work, and how high the head is, bent over the table */
 export const DESK = { x: .02, z: .20, yaw: 0, pitch: -.585 };
