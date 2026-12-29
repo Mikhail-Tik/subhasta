@@ -1,0 +1,32 @@
+{
+  "files": [
+    [
+      200,
+      "river-5f6f66e89f.bin"
+    ]
+  ],
+  "skin": {
+    "type": "image/webp",
+    "size": 697742,
+    "width": 1536,
+    "height": 3456
+  },
+  "audio": [
+    [
+      "valley.mp3",
+      26,
+      4
+    ],
+    [
+      "hum.mp3",
+      20,
+      4
+    ],
+    [
+      "riverbank.mp3",
+      88,
+      4
+    ]
+  ],
+  "errors": []
+}
