@@ -32,7 +32,7 @@ export interface Soldier {
 
 type Shares = Record<string, number>;
 /** a key by its share (the shares need not add to 100) */
-export function pick(shares: Shares, u: number): string {
+export function pick(shares: Shares | readonly number[], u: number): string {
   const all = Object.entries(shares).filter(([, x]) => x > 0), sum = all.reduce((s, [, x]) => s + x, 0);
   let at = u * sum;
   for (const [k, x] of all) { if (at < x) return k; at -= x; }
@@ -55,7 +55,8 @@ export function soldierOf(fig: { id: string; dress: Dress; years?: number }): So
   if (!army) return null;
   const u = (k: number): number => habit(fig.id, 700 + k), ru = army.side === 'russia';
   const age = ru ? RU_AGE : { bands: FR_GUARD_AGE.bands, privates: FR_GUARD_AGE.shares };
-  const band = Number(pick(Object.fromEntries(age.privates.map((x, i) => [String(i), x])), u(1))), [a, b] = age.bands[band]!;
+  // Object.entries already yields the string indices of the age bands in order.
+  const band = Number(pick(age.privates, u(1))), [a, b] = age.bands[band]!;
   // Figure.years (2.25) takes precedence over a draw from the age bands.
   const years = fig.years ?? (a! + (b! - a! + 1) * u(2));
   /* [Р] heights: the Russian grenadier 170 ± 5, the gunner of the horse artillery 167 ± 3 (the rule 164,5–169), the Old Guard's grenadier

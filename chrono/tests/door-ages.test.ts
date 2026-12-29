@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { fili1812 } from '../src/data/eras/timemachine/fili-1812';
 import { tarutino1812 } from '../src/data/eras/timemachine/tarutino-1812';
 import { maloyaroslavets1812 } from '../src/data/eras/timemachine/maloyaroslavets-1812';
-import { soldierOf } from '../src/field3d/room/peoples';
+import { pick, soldierOf } from '../src/field3d/room/peoples';
 import { inScene, looksOf } from '../src/field3d/room/people';
 
 for (const [scene, first, second] of [
@@ -38,5 +38,14 @@ it('uses the six ages in the scenes without rerolling the soldiers or the tilt o
       expect(fixed[key], person.id + ' ' + key).toEqual(drawn[key]);
     }
     expect(soldierOf({ ...person, years: undefined })).toEqual(drawn);
+  }
+});
+
+it('keeps the age-band draw identical for numbered weights, including empty bands and boundaries', () => {
+  for (const weights of [[30, 35, 25, 10], [0, 1, 0, 2, 1, 0], [1, 1, 1]]) {
+    const indexed = Object.fromEntries(weights.map((x, i) => [String(i), x]));
+    for (let i = 0; i <= 1200; i++) {
+      expect(pick(weights, i / 1200)).toBe(pick(indexed, i / 1200));
+    }
   }
 });
