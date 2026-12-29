@@ -114,7 +114,9 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
   /* ── a shot of the battery before them: two young soldiers start at it, the old one beside them does not. Who is young and who is old among these
         men is ours ── */
   const fr2 = M(2, -1), fr3 = M(3, -1), bl2 = M(-2, 1), young = new Set([fr2, bl2].filter((m): m is Around => !!m)), old = fr3;
-  const cast = new Set([left, l2, l3, right, r2, r3, front, frontL, frontR, fl2, fl3, fr2, fr3, bl2].filter((m): m is Around => !!m));
+  /* (the one who yawns stands in the third rank, behind and to the left: the viewer sees him when he looks round for the count) */
+  const bl1 = M(-1, 1);
+  const cast = new Set([left, l2, l3, right, r2, front, frontL, frontR, fl2, fl3, fr2, fr3, bl2, bl1].filter((m): m is Around => !!m));
   const years = new Map<Around, number>(), rest = mates.filter((m) => !young.has(m) && m !== old && m !== fl2 && m !== fl3).sort((a, b) => own01(a.row, a.man, 2) - own01(b.row, b.man, 2));
   /* (the one who bows to a ball is young too, the one who checks him is old) */
   const pool = [...ages];
@@ -249,14 +251,14 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
       cast: parts });
   }
   /* one yawns and cannot help it: it is the waiting, not the hour */
-  if (r3) stories.push({ id: 'yawn', round: 150,
+  if (bl1) stories.push({ id: 'yawn', round: 150,
     tells: ours('Зевнул в кулак. Это не скука: так бывает, когда долго ждёшь.', 'Зевок перед делом — наше допущение: свидетели этого утра о нём не пишут. Человек и место — наши.', BOG),
-    cast: { [id(r3)]: { steps: [
+    cast: { [id(bl1)]: { steps: [
       { t: 0, face: ahead, does: wait('Ждёт.') },
       { t: 21, does: { act: 'yawn', note: ours('Зевает в кулак.', 'Зевок перед делом — наше допущение: свидетели этого утра о нём не пишут.', BOG), for: 4.6 } },
       { t: 25.8, face: ahead, does: 0 },
-      { t: 96, does: 1 },
-      { t: 100.8, face: ahead, does: 0 }] } } });
+      { t: 75, does: 1 },
+      { t: 79.8, face: ahead, does: 0 }] } } });
   stories.push({ id: 'unter', round: 84,
     tells: ours('Унтер-офицер проходит перед шеренгой и ровняет её.', 'Кто и как проходил перед этим батальоном, не записано. Человек, его путь и жест — наши.', BOG),
     cast: { unter: { steps: [
