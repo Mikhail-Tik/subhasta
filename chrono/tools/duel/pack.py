@@ -109,6 +109,31 @@ def even(L, tint, P, k):
     return np.median((L.astype(float) / t)[i], 1) * t
 
 
+def opened(a, g):
+    """the skirts of one who walks open and show what lay folded away from all light while he stood: it gets the light of the cloth beside it"""
+    from PIL import ImageDraw
+    from scipy.ndimage import binary_dilation, gaussian_filter
+    h, w = a.shape[:2]
+    m = Image.new('1', (w, h))
+    pen = ImageDraw.Draw(m)
+    uv = g['UV'] * [w, h]
+    for f in g['F'][(g['M'][g['F']] < -.02).all(1)]:
+        pen.polygon([tuple(q) for q in uv[f]], fill=1)
+    m = np.asarray(m)                                             # row 0 at v = 0, as the light is kept
+    y = a.mean(-1)
+    lit = np.median(y[m & (y > 1e-5)])
+    dark = m & binary_dilation(m & (y < lit * .22), iterations=2)
+    out, need = a.copy(), dark
+    for s in (4, 12, 40, 160):
+        k = gaussian_filter((m & ~dark).astype('f4'), s)
+        fill = np.stack([gaussian_filter(np.where(m & ~dark, a[..., c], 0).astype('f4'), s) for c in range(3)], -1) / np.maximum(k, 1e-6)[..., None]
+        now = need & (k > .06)
+        out[now] = np.maximum(a[now], fill[now] * .62)
+        need = need & ~now
+    print('opened', round(float(dark.sum() / m.sum()), 3), 'left', int(need.sum()))
+    return out
+
+
 ranges = {}
 def picture(name, a, q=88):
     r = float(np.quantile(a, .9997)) + 1e-6
@@ -127,7 +152,7 @@ for who in ('pushkin', 'greatcoat', 'dantes', 'darchiac', 'second'):
         lie = [page(v[None])[0].round(3).tolist() for v in (c, b[r > np.quantile(r, .85)].mean(0))]
     more |= dict(low=fewer(g['V'], g['F'], g['N'], g['UV'], .014 if who == 'second' else .009), lowAt=5. if who == 'second' else 6.)
     shape('solid', who, g['V'], g['F'], N=g['N'], M=g['M'], UV=g['UV'], **more)
-    picture(who, light(who), 90)
+    picture(who, opened(light(who), g) if who in d['rig'] else light(who), 90)
 # the web of the snow in three states, as they found it, with the way trodden, with his coat on it; its light lies in the web's own threads
 g = np.load(f'{W}/geo-ground.npz')
 X, Y = g['X'], g['Y']

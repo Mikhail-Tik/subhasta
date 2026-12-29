@@ -29,9 +29,15 @@ const ROUND_LEGS = /* glsl */ `
   vec3 cleared(vec3 p, vec3 n, float r) {
     for (int i = 0; i < 6; i++) { if (i == 2 || i == 5) continue;
       vec3 a = legs[i], d = legs[i + 1] - a; float k = clamp(dot(p - a, d) / dot(d, d), 0., 1.); vec3 v = p - (a + d * k); float l = length(v), w = r * (i == 0 || i == 3 ? smoothstep(-.1, .55, k) * (1. - .12 * k) : .74 - .12 * k);
-      if (l < w) { vec3 o = normalize(v + n * w * .9); p += o * (w - l) ; }
+      if (l < w) { vec3 o = normalize(v + n * w * .9); p += o * (w - l) * .74; }   /* what lay under stays under */
     }
     return p;
+  }
+  /** the leg goes in under the hem and not through it */
+  vec3 tucked(vec3 p, float k) {
+    vec3 c = p; float least = .125;
+    for (int i = 0; i < 6; i++) { if (i == 2 || i == 5) continue; vec3 a = legs[i], d = legs[i + 1] - a, q = a + d * clamp(dot(p - a, d) / dot(d, d), 0., 1.); float l = distance(p, q); if (l < least) { least = l; c = q; } }
+    return mix(p, c, k);
   }`;
 /** the snow under a place, as the web's own shader finds it */
 export const TRACE = /* glsl */ `
@@ -69,6 +75,9 @@ export function matter(f: Files, s: Shared) {
     }`;
   const box = (p: Part) => ({ lo: { value: new T.Vector3(...p.min as [number, number, number]) }, span: { value: new T.Vector3(...p.size as [number, number, number]) } });
 
+  /** the lowest edge of the cloth that swings, as he stood when he was dressed */
+  const hemOf = (p: Part): number => { const at = p.geometry.getAttribute('position'), m = p.geometry.getAttribute('moved'); let y = 9; for (let i = 0; i < at.count; i++) if (m.getW(i) < -.02) y = Math.min(y, at.getY(i)); return p.min[1]! + y * p.size[1]!; };
+
   const headOf = (w: Who | undefined): T.IUniform<T.Matrix4> => (w === 'dantes' || w === 'darchiac' ? { get value(): T.Matrix4 { return s.men[w].bones.value[2]!; }, set value(_: T.Matrix4) { /* his */ } } : { value: new T.Matrix4() });
 
   function solid(p: Part): T.Material {
@@ -76,22 +85,22 @@ export function matter(f: Files, s: Shared) {
     const who = heads[p.name as Who] ?? { turn: { value: new T.Vector3() }, neck: { value: new T.Vector3() }, chest: { value: 0 } };
     return new T.ShaderMaterial({
       side: T.DoubleSide,
-      uniforms: { ...box(p), ...who, time: s.time, gust: s.gust, ...(walks ? { bone: s.men[p.name as 'dantes'].bones, legs: s.men[p.name as 'dantes'].legs } : {}), settled: s.settled, mid: { value: COAT }, map: { value: f.light[p.name as keyof Files['light']] }, range: { value: f.place.ranges[p.name] }, lying: { value: p.name === 'greatcoat' || p.name === 'second' ? 1 : 0 } },
+      uniforms: { ...box(p), ...who, time: s.time, gust: s.gust, ...(walks ? { bone: s.men[p.name as 'dantes'].bones, legs: s.men[p.name as 'dantes'].legs, hem: { value: hemOf(p) } } : {}), settled: s.settled, mid: { value: COAT }, map: { value: f.light[p.name as keyof Files['light']] }, range: { value: f.place.ranges[p.name] }, lying: { value: p.name === 'greatcoat' || p.name === 'second' ? 1 : 0 } },
       vertexShader: /* glsl */ `
         attribute float extra; uniform vec3 lo, span; uniform float time, gust; varying vec2 vUv; varying vec3 vN, vP; varying float vFace;
-        attribute vec4 moved; ${walks ? `attribute vec4 bones, weights; uniform mat4 bone[${BONES.length}]; ${ROUND_LEGS}` : ''}
+        attribute vec4 moved; ${walks ? `attribute vec4 bones, weights; uniform mat4 bone[${BONES.length}]; uniform float hem; ${ROUND_LEGS}` : ''}
         ${falls ? 'uniform float settled; uniform vec2 mid;' : ''}
         ${HEAD}
         void main() {
           vec3 p = lo + position * span, n = moved.xyz; float m = moved.w;
           vUv = uv;
-          float w = max(0., m), flap = max(0., -m);
+          float w = max(0., m), flap = max(0., -m), low = p.y;
           /* every layer goes out from the spine together, or the lining would come through the cape */
           p += normalize(vec3(p.x - neck.x, .001, p.z - neck.z)) * (chest * .5 + .5) * (1. - w) * smoothstep(.55, .25, distance(p.y, neck.y - .22)) * .0045;
           p = headed(p, w);
           float ph = p.y * 7. + p.x * 5. - time * 5.2;
           p.xz += vec2(${WIND.x}, ${WIND.y}) * flap * flap * gust * (.013 * sin(ph) + .009 * sin(ph * 2.3 + p.z * 9.) + .014);
-          ${walks ? 'mat4 b = bone[int(bones.x)] * weights.x + bone[int(bones.y)] * weights.y + bone[int(bones.z)] * weights.z + bone[int(bones.w)] * weights.w; p = (b * vec4(p, 1.)).xyz; n = mat3(b) * n; if (flap > .02) p = cleared(p, normalize(n), .106);' : ''}
+          ${walks ? 'mat4 b = bone[int(bones.x)] * weights.x + bone[int(bones.y)] * weights.y + bone[int(bones.z)] * weights.z + bone[int(bones.w)] * weights.w; p = (b * vec4(p, 1.)).xyz; n = mat3(b) * n; if (flap > .02) p = cleared(p, normalize(n), .116); else if (m == 0. && low < hem + .22) p = tucked(p, .72 * smoothstep(hem - .035, hem + .055, low));' : ''}
           ${falls ? /* glsl */ `if (settled < 1.) {                     /* the air goes out from under it: the middle first, then the edges */
             float k = settled * settled * (3. - 2. * settled), far = length(p.xz - mid);
             p.xz = mix(mid + (p.xz - mid) * .74, p.xz, k); p.y += (1. - k) * (.10 + .13 * smoothstep(.0, .9, far) + .05 * sin(p.x * 7. + p.z * 5. + settled * 6.));

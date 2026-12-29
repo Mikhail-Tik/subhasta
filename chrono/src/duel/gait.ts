@@ -56,6 +56,8 @@ export class Walker {
   /** hip, knee, ankle, left then right */
   readonly legs = Array.from({ length: 6 }, () => new T.Vector3(0, -9, 0));
   readonly steps: Step[] = [];
+  /** he lifts his feet no higher than he must */
+  spare = false;
   readonly stand: { L: Foot; R: Foot };                              // where the feet will be when all steps are taken
   readonly rest: Record<string, T.Vector3>;
   readonly F: T.Vector3; readonly S: T.Vector3;
@@ -90,7 +92,8 @@ export class Walker {
     const v = (q: Foot): T.Vector3 => new T.Vector3(q.x, q.y + this.sole, q.z);
     if (!on) return { at: v(p), yaw: p.yaw, dip: 0, up: 0 };
     const u = (t - on.at) / on.long, b = boot(u), rough = sm(.05, .25, Math.max(on.from.deep, on.to.deep)), a = v(on.from), c = v(on.to);
-    const top = Math.max(a.y + on.from.deep, c.y + on.to.deep) + on.lift * (1 - .35 * rough), k = b.high;
+    const out = this.spare ? sm(.02, .30, Math.hypot(on.to.x - on.from.x, on.to.z - on.from.z)) * .75 + .25 : 1;        // to stamp again in his own hole he need not lift the boot out of it
+    const top = Math.max(a.y + on.from.deep * out, c.y + on.to.deep * out) + on.lift * (1 - .35 * rough), k = b.high;
     const at = a.lerp(c, b.over); at.y = at.y * (1 - k) + Math.max(at.y, top) * k;
     const up = at.y - (on.from.y + (on.to.y - on.from.y) * b.over) - this.sole;
     return { at, yaw: on.from.yaw + (on.to.yaw - on.from.yaw) * b.over, dip: b.dip * RAD * (.55 + .45 * rough), up };
