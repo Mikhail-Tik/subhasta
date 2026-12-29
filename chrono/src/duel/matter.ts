@@ -60,6 +60,8 @@ function crust(): T.DataTexture {
 
 /** where his coat lies, x and z (tools/duel/ground.py, COAT) */
 export const COAT = new T.Vector2(.90, -3.42);
+/** which way it lies: from the hem to the collar */
+const spine = (f: Files): T.Vector2 => { const [c, h] = f.place.own.lie; return new T.Vector2(c![0]! - h![0]!, c![2]! - h![2]!).normalize(); };
 
 export function matter(f: Files, s: Shared) {
   const heads = Object.fromEntries((['pushkin', 'dantes', 'darchiac'] as Who[]).map((w) => [w, { turn: { value: new T.Vector3() }, neck: { value: new T.Vector3(...f.place.people[w].neck as [number, number, number]) }, chest: { value: 0 } }])) as Record<Who, { turn: T.IUniform<T.Vector3>; neck: T.IUniform<T.Vector3>; chest: T.IUniform<number> }>;
@@ -85,11 +87,11 @@ export function matter(f: Files, s: Shared) {
     const who = heads[p.name as Who] ?? { turn: { value: new T.Vector3() }, neck: { value: new T.Vector3() }, chest: { value: 0 } };
     return new T.ShaderMaterial({
       side: T.DoubleSide,
-      uniforms: { ...box(p), ...who, time: s.time, gust: s.gust, ...(walks ? { bone: s.men[p.name as 'dantes'].bones, legs: s.men[p.name as 'dantes'].legs, hem: { value: hemOf(p) } } : {}), settled: s.settled, mid: { value: COAT }, map: { value: f.light[p.name as keyof Files['light']] }, range: { value: f.place.ranges[p.name] }, lying: { value: p.name === 'greatcoat' || p.name === 'second' ? 1 : 0 } },
+      uniforms: { ...box(p), ...who, time: s.time, gust: s.gust, ...(walks ? { bone: s.men[p.name as 'dantes'].bones, legs: s.men[p.name as 'dantes'].legs, hem: { value: hemOf(p) } } : {}), settled: s.settled, mid: { value: COAT }, spine: { value: spine(f) }, map: { value: f.light[p.name as keyof Files['light']] }, range: { value: f.place.ranges[p.name] }, lying: { value: p.name === 'greatcoat' || p.name === 'second' ? 1 : 0 } },
       vertexShader: /* glsl */ `
         attribute float extra; uniform vec3 lo, span; uniform float time, gust; varying vec2 vUv; varying vec3 vN, vP, vR; varying float vFace, vSkin;
         attribute vec4 moved; ${walks ? `attribute vec4 bones, weights; uniform mat4 bone[${BONES.length}]; uniform float hem; ${ROUND_LEGS}` : ''}
-        ${falls ? 'uniform float settled; uniform vec2 mid;' : ''}
+        ${falls ? 'uniform float settled; uniform vec2 mid, spine;' : ''}
         ${HEAD}
         void main() {
           vec3 p = lo + position * span, n = moved.xyz; float m = moved.w;
@@ -103,7 +105,8 @@ export function matter(f: Files, s: Shared) {
           ${walks ? 'mat4 b = bone[int(bones.x)] * weights.x + bone[int(bones.y)] * weights.y + bone[int(bones.z)] * weights.z + bone[int(bones.w)] * weights.w; p = (b * vec4(p, 1.)).xyz; n = mat3(b) * n; if (flap > .02) p = cleared(p, normalize(n), .116); else if (m == 0. && low < hem + .22) p = tucked(p, .72 * smoothstep(hem - .035, hem + .055, low));' : ''}
           ${falls ? /* glsl */ `if (settled < 1.) {                     /* the air goes out from under it: the middle first, then the edges */
             float k = settled * settled * (3. - 2. * settled), far = length(p.xz - mid);
-            p.xz = mix(mid + (p.xz - mid) * .74, p.xz, k); p.y += (1. - k) * (.30 + .07 * smoothstep(.0, .9, far) + .05 * sin(p.x * 7. + p.z * 5. + settled * 6.));
+            vec2 d = p.xz - mid, side = vec2(-spine.y, spine.x);                 /* it comes folded along its length, as it hung, and falls open */
+            p.xz = mix(mid + spine * dot(d, spine) * .92 + side * dot(d, side) * .40, p.xz, k); p.y += (1. - k) * (.40 + .07 * smoothstep(.0, .9, far) + .05 * sin(p.x * 7. + p.z * 5. + settled * 6.));
           }` : ''}
           vN = n; vP = p; vFace = w;
           gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
