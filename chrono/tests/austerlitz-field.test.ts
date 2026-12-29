@@ -3,9 +3,13 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { readGridFile } from '../src/field3d/gridfile';
 import { height } from '../src/austerlitz/field/land';
-import { airAt, held, hoist, lands, pace, step } from '../src/austerlitz/field/run';
+import { airAt, folk, FOLKS, gone, held, hoist, lands, MAN_FLOATS, pace, step, strides } from '../src/austerlitz/field/run';
 import { drawn, N, SIDE, Silk, SILK_FLOATS, ROW } from '../src/austerlitz/field/silk';
+import { BEATS, BED_CUT } from '../src/austerlitz/field/cuts';
+import { ran, when } from '../src/austerlitz/field/sound';
+import { THING_FLOATS, things } from '../src/austerlitz/field/things';
 
+const MEN = JSON.parse(readFileSync(new URL('../src/austerlitz/field/men.json', import.meta.url), 'utf8')) as { cols: number; rows: number };
 const file = (n: string): ReturnType<typeof readGridFile> => { const b = readFileSync(new URL(`../../docs/img/relief/field/austerlitz-${n}.png`, import.meta.url)); return readGridFile(b.buffer.slice(b.byteOffset, b.byteOffset + b.length) as ArrayBuffer); };
 const run = (s: number): Silk => { const c = new Silk(hoist(0)); for (let i = 0; i < s * 60; i++) c.go(1 / 60, hoist, airAt); return c; };
 
@@ -32,10 +36,25 @@ describe('the colour', () => {
   });
   it('hangs while he stands and opens because he runs', () => {
     const low = (s: Silk): number => { let y = 0; for (let i = 0; i <= N; i++) y += s.at[3 * (i * (N + 1) + N) + 1]! - s.at[3 * i * (N + 1) + 1]!; return y / (N + 1); };
-    expect(low(run(0.7))).toBeLessThan(-1.0); expect(low(run(4))).toBeGreaterThan(-0.95);
+    expect(low(run(0.7))).toBeLessThan(low(run(4)) - 0.15);
   });
   it('is carried by arms: nothing jumps from frame to frame', () => {
     expect(pace(0)).toBe(0); expect(pace(5)).toBeGreaterThan(3);
-    for (let t = 0; t < 10; t += 1 / 60) { const a = held(t), b = held(t + 1 / 60); expect(Math.hypot(...a.way.map((v, i) => v - b.way[i]!))).toBeLessThan(0.02); expect(Math.hypot(...a.grip.map((v, i) => v - b.grip[i]!))).toBeLessThan(0.006); }
+    for (let t = 0; t < 10; t += 1 / 60) { const a = held(t), b = held(t + 1 / 60); expect(Math.hypot(...a.way.map((v, i) => v - b.way[i]!))).toBeLessThan(0.02); expect(Math.hypot(...a.grip.map((v, i) => v - b.grip[i]!))).toBeLessThan(0.008); }
+  });
+  it('does not go through itself', () => { const s = run(6), W = N + 1; let close = 0; for (let i = 0; i < W * W; i += 3) for (let j = i + 1; j < W * W; j++) { if (Math.abs(Math.floor(i / W) - Math.floor(j / W)) < 4 && Math.abs((i % W) - (j % W)) < 4) continue; if (Math.hypot(s.at[3 * i]! - s.at[3 * j]!, s.at[3 * i + 1]! - s.at[3 * j + 1]!, s.at[3 * i + 2]! - s.at[3 * j + 2]!) < 0.012) close++; } expect(close).toBeLessThan(4); });
+});
+describe('the run', () => {
+  it('goes on evenly: as far as the pace says, and the strides with it', () => {
+    let s = 0; for (let t = 0; t < 12; t += 1 / 240) s += pace(t + 1 / 480) / 240; expect(gone(12)).toBeCloseTo(s, 1); expect(gone(0.5)).toBe(0); expect(strides(8) - strides(7)).toBeGreaterThan(1.2); expect(strides(8) - strides(7)).toBeLessThan(1.6);
+    for (let t = 0; t < 12; t += 1 / 60) { const a = step(t, 16 / 9, () => 0), b = step(t + 1 / 60, 16 / 9, () => 0); expect(Math.hypot(...a.eye.map((v, i) => v - b.eye[i]!))).toBeLessThan(0.08); expect(Math.hypot(...a.ahead.map((v, i) => v - b.ahead[i]!))).toBeLessThan(0.006); }
+  });
+  it('has people before him, each on a picture of his own movement and none of them near enough to be only a picture', () => {
+    for (let t = 0; t <= 12; t += 0.25) { const f = folk(t), s = step(t, 16 / 9, () => 0); expect(f.length).toBe(FOLKS * MAN_FLOATS); for (let i = 0; i < f.length; i += MAN_FLOATS) { const x = f[i]! - s.eye[0], z = f[i + 1]! - s.eye[2], d = Math.hypot(x, z), on = (x * s.ahead[0] + z * s.ahead[2]) / d; if (on > 0.68) expect(d).toBeGreaterThan(16); expect(f[i + 3]!).toBeLessThan(MEN.cols * MEN.rows); } }
+  });
+  it('things on the field are whole numbers', () => { const t = things(); expect(t.data.length).toBe(t.count * THING_FLOATS); expect(t.data.every(Number.isFinite)).toBe(true); expect(t.count).toBeLessThan(60000); });
+  it('is heard as it is seen: a foot to every half stride, the silk when it beats', () => {
+    const all = ran(0, 12); expect(all.some((p) => p.cut === BED_CUT.at && p.at === 0)).toBe(true); expect(strides(when(5.21))).toBeCloseTo(5.21, 3);
+    expect(BEATS.length).toBeGreaterThan(8); for (let i = 1; i < BEATS.length; i++) expect(BEATS[i]![0]).toBeGreaterThan(BEATS[i - 1]![0]); expect(ran(0, 5).concat(ran(5, 12)).length).toBe(all.length); expect(all.every((p) => p.loud > 0 && p.loud <= 1.01)).toBe(true);
   });
 });

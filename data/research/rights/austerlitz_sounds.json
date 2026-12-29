@@ -108,6 +108,54 @@
    "used": [
     "стебель"
    ]
+  },
+  {
+   "file": "rundirt.flac",
+   "item": "https://archive.org/details/Red_Library_Footsteps_3",
+   "name": "R11-11-Running on Dirt.flac",
+   "by": "звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "человек бежит по земле",
+   "thing": true,
+   "used": [
+    "шаги"
+   ]
+  },
+  {
+   "file": "menrun.flac",
+   "item": "https://archive.org/details/Red_Library_Footsteps_3",
+   "name": "R11-30-Men Running Together.flac",
+   "by": "звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "несколько мужчин бегут вместе",
+   "thing": true,
+   "used": [
+    "батальон бежит за ним"
+   ]
+  },
+  {
+   "file": "shake.flac",
+   "item": "https://archive.org/details/Red_Library_Foley_Props_3",
+   "name": "R26-10-Shaking Heavy Cloth.flac",
+   "by": "звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "встряхивают тяжёлую ткань; нужен шёлк знамени",
+   "thing": false,
+   "used": [
+    "знамя бьётся"
+   ]
+  },
+  {
+   "file": "flut.flac",
+   "item": "https://archive.org/details/Red_Library_Foley_Props_5",
+   "name": "R27-32-Heavy Cloth Fluttering or Torch.flac",
+   "by": "звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "тяжёлая ткань полощется (или факел, говорит архив); нужен шёлк знамени",
+   "thing": false,
+   "used": [
+    "знамя шумит"
+   ]
   }
  ]
 }

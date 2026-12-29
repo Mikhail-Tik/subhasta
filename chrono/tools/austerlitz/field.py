@@ -26,7 +26,7 @@ heaps, mists, land, held = tex((hw, hh), 4), tex((hw, hh), 4), tex((W, H), 4), t
 many = gl.framebuffer([gl.renderbuffer((W, H), 4, samples=4, dtype='f2')], gl.depth_renderbuffer((W, H), samples=4)); one = gl.framebuffer([land])
 heap_f, mist_f, held_f = gl.framebuffer([heaps]), gl.framebuffer([mists]), gl.framebuffer([held]); held_f.clear()
 def picture(n): a = Image.open(Path(__file__).parent / '../../src/austerlitz/field' / n).convert('RGBA'); t = gl.texture(a.size, 4, a.tobytes()); t.build_mipmaps(); t.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR); t.repeat_x = t.repeat_y = False; t.anisotropy = 8.; return t
-eagle, leaf, band = picture('eagle.webp'), picture('leaf.webp'), picture('band.webp')
+eagle, leaf, band, men = picture('eagle.webp'), picture('leaf.webp'), picture('band.webp'), picture('men.webp')
 own = gl.framebuffer([gl.renderbuffer((W, H), 4, samples=4, dtype='f2')], gl.depth_renderbuffer((W, H), samples=4))
 dark = gl.texture((1024, 1024), 4, dtype='f2'); dark.filter = (moderngl.NEAREST, moderngl.NEAREST); dark.repeat_x = dark.repeat_y = False; dark_f = gl.framebuffer([dark], gl.depth_renderbuffer((1024, 1024)))
 cloths = open(src / 'silk.bin', 'rb'); weave = read('weave', 'u4'); one_ = (int(weave.max()) + 1) * 36; cloth = gl.buffer(reserve=one_, dynamic=True); two_ = 2 * 40 * 6 * 36; ends = gl.buffer(reserve=two_, dynamic=True); iw = gl.buffer(weave.tobytes()); pole = gl.buffer(read('staff').tobytes())
@@ -36,7 +36,9 @@ silk_v, silk_d, pole_v, pole_d = parts(held_p, cloth, iw), parts(dark_p, cloth, 
 pic = gl.texture((W, H), 4); pf = gl.framebuffer([pic])
 ground = gl.vertex_array(land_p, [(gl.buffer(read('net').tobytes()), '2f', 'at')], gl.buffer(read('index', 'u4').tobytes()))
 r = read('roots'); grass = gl.vertex_array(grass_p, [(gl.buffer(read('blade').tobytes()), '2f', 'blade'), (gl.buffer(r.tobytes()), '4f/i', 'root')])
-TEX = {'tile': tile, 'soil': soil, 'near_': near_, 'wide_': wide_, 'heaps': heaps, 'mists': mists, 'land': land, 'held': held, 'dark': dark, 'eagle': eagle, 'leaf': leaf, 'band': band}
+thing_p, men_p = prog('THING_VS', 'THING_FS'), prog('MEN_VS', 'MEN_FS'); th = read('things'); FOLK = read('folk').reshape(len(plan['frames']), -1); folk_b = gl.buffer(reserve=FOLK.shape[1] * 4, dynamic=True)
+laid = gl.vertex_array(thing_p, [(gl.buffer(th.tobytes()), '3f 3f 4f 2f', 'spot', 'face', 'paint', 'stand')]); folk_v = gl.vertex_array(men_p, [(gl.buffer(np.array([-1, 0, 1, 0, -1, 1, 1, 1], 'f4').tobytes()), '2f', 'corner'), (folk_b, '4f 3f/i', 'man', 'more')])
+TEX = {'men': men, 'tile': tile, 'soil': soil, 'near_': near_, 'wide_': wide_, 'heaps': heaps, 'mists': mists, 'land': land, 'held': held, 'dark': dark, 'eagle': eagle, 'leaf': leaf, 'band': band}
 def tell(p, u):
     i = 0
     for k in p:
@@ -49,12 +51,12 @@ if film:
 else: Path(out).mkdir(parents=True, exist_ok=True)
 t0 = time.time()
 for i, f in enumerate(plan['frames']):
-    u = {**f, 'nearAt': plan['nearAt'], 'wideAt': plan['wideAt'], 'staffAxis': [f['bodyRight'][k] * f['staffDown'][0] + (f['staffDown'][1] if k == 1 else 0) + f['bodyAhead'][k] * f['staffDown'][2] for k in range(3)], 'lens': plan['lens'], 'lens2': plan['lens2'], 'patch_': plan['patch'], 'tall': float(H), 'grain': [1 / hw, 1 / hh]}
-    cloth.write(cloths.read(one_)); ends.write(cloths.read(two_)); gl.disable(moderngl.BLEND); gl.enable(moderngl.DEPTH_TEST)
+    u = {**f, 'nearAt': plan['nearAt'], 'wideAt': plan['wideAt'], 'staffAxis': [f['bodyRight'][k] * f['staffDown'][0] + (f['staffDown'][1] if k == 1 else 0) + f['bodyAhead'][k] * f['staffDown'][2] for k in range(3)], 'lens': plan['lens'], 'lens2': plan['lens2'], 'patch_': plan['patch'], 'tall': float(H), 'sheet': plan['sheet'], 'grain': [1 / hw, 1 / hh]}
+    cloth.write(cloths.read(one_)); ends.write(cloths.read(two_)); folk_b.write(FOLK[i].tobytes()); gl.disable(moderngl.BLEND); gl.enable(moderngl.DEPTH_TEST)
     dark_f.use(); dark_f.clear(-1e3, 0, 0, 1, depth=1.); tell(dark_p, {**u, 'silk': 1.}); silk_d.render(); tell(dark_p, {**u, 'silk': 0.}); pole_d.render()
-    own.use(); own.clear(0, 0, 0, 0, depth=1.); tell(held_p, {**u, 'silk': 1.}); silk_v.render(); tell(held_p, {**u, 'silk': 0.}); pole_v.render(); tell(held_p, {**u, 'silk': 2.}); ends_v.render(); gl.copy_framebuffer(held_f, own)
+    gl.enable(moderngl.BLEND); gl.blend_func = moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA; own.use(); own.clear(0, 0, 0, 0, depth=1.); tell(held_p, {**u, 'silk': 1.}); silk_v.render(); tell(held_p, {**u, 'silk': 0.}); pole_v.render(); tell(held_p, {**u, 'silk': 2.}); ends_v.render(); gl.copy_framebuffer(held_f, own)
     gl.disable(moderngl.DEPTH_TEST | moderngl.BLEND); heap_f.use(); tell(heap_p, u); full(heap_p)
-    many.use(); many.clear(0, 0, 0, 15.6, depth=1.); gl.enable(moderngl.DEPTH_TEST); tell(land_p, u); ground.render(); 
+    many.use(); many.clear(0, 0, 0, 15.6, depth=1.); gl.enable(moderngl.DEPTH_TEST); tell(land_p, u); ground.render(); tell(thing_p, u); laid.render(); tell(men_p, u); folk_v.render(moderngl.TRIANGLE_STRIP, instances=plan['folks'])
     for size, inner in ((plan['patch'], 0.), (plan['patch'] * 5., plan['patch'] * .8)): tell(grass_p, {**u, 'patch_': size, 'inner': inner}); grass.render(moderngl.TRIANGLE_STRIP, instances=len(r) // 4)
     gl.copy_framebuffer(one, many); gl.disable(moderngl.DEPTH_TEST)
     mist_f.use(); tell(fog_p, u); full(fog_p); pf.use(); tell(whole_p, u); full(whole_p)

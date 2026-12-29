@@ -119,4 +119,4 @@ def main():
     for k, (i, n, w, t) in SOURCES.items(): lic += [w, f'  {USC}', f'  https://archive.org/details/{i}  «{n}»', f'  CC0 1.0  {CC0}', f'  звучит как: {use[k]}' + ('' if t else ' (замена)'), '']
     (OUT / 'LICENSE.txt').write_text('\n'.join(lic))
     print(f'{at / SR:.1f} s, {(OUT / "lying.mp3").stat().st_size // 1024} KB, peak {abs(y).max():.2f}'); print('\n'.join(ts[3:]))
-main()
+if __name__ == "__main__": main()

@@ -22,11 +22,25 @@ float lie(vec2 p) {
 `;
 /** where dead grass stands thick and where the clay is bare; and what stands up from the smooth ground */
 const SOIL = /* glsl */ `
-float grassy(vec2 p) { return smoothstep(.30, .54, textureLod(tile, p / 31., 0.).r * .55 + textureLod(tile, mat2(.8, .6, -.6, .8) * p / 7.3, 0.).g * .45); }
+uniform vec2 track;   /* the way that he and those before him have gone: north, east of it */
+/* how much a place has been trodden: strips where they went by in crowds, never straight */
+float trodden(vec2 p) {
+  vec2 q = vec2(dot(p, track), dot(p, vec2(-track.y, track.x))); q.y += 5. * (textureLod(tile, vec2(q.x / 90., .31), 0.).r - .5); float a = textureLod(tile, vec2(q.x / 140. + .2, q.y / 23.), 0.).g, b = textureLod(tile, q / 11. + .7, 0.).r;
+  return clamp(smoothstep(.50, .66, a + .20 * (b - .5)) + .85 * smoothstep(2.6, .4, abs(q.y - .7)) * smoothstep(.25, .60, b), 0., 1.);
+}
+float grassy(vec2 p) { return smoothstep(.40, .60, textureLod(tile, p / 31., 0.).r * .50 + textureLod(tile, mat2(.8, .6, -.6, .8) * p / 7.3, 0.).g * .50) * (1. - .85 * trodden(p)); }
+/* a print of a boot: x how deep, y how wet the heel stands; each cell has its own foot, or none */
+vec2 print_(vec2 p, float many) {
+  vec2 q = vec2(dot(p, track), dot(p, vec2(-track.y, track.x))) / vec2(.46, .30), i = floor(q); vec2 r = vec2(0.);
+  vec4 h = fract(sin(vec4(dot(i, vec2(12.99, 78.23)), dot(i, vec2(39.35, 11.14)), dot(i, vec2(73.16, 52.24)), dot(i, vec2(9.15, 47.85)))) * 43758.5); if (h.x > many) return r;
+  vec2 f = (q - i - .5 - .22 * (h.yz - .5)) * vec2(.46, .30); float a = (h.w - .5) * 1.1, c = cos(a), s = sin(a); f = vec2(c * f.x + s * f.y, c * f.y - s * f.x); f.y += .010 * sin(f.x * 14.);
+  float sole = length(f / vec2(.148, mix(.036, .050, smoothstep(-.05, .06, f.x)))), heel = length((f + vec2(.085, 0.)) / vec2(.045, .036));
+  return vec2(smoothstep(1.08, .86, sole) - .35 * exp(-pow((sole - 1.18) / .13, 2.)) + .4 * smoothstep(1.1, .8, heel), smoothstep(1., .5, heel) * step(.5, h.y));
+}
 /* metres: tussocks, clods, the grain of the clay; w how much of the fine is kept */
 float rough(vec2 p, float w) {
   float t = textureLod(tile, p / 9.1 + .3, 0.).r, c = texture(soil, p / 2.6).r, f = texture(soil, mat2(.6, .8, -.8, .6) * p / .83).r;
-  return .15 * (t - .5) + .034 * c + .013 * f * w;
+  return .17 * (t - .5) + .034 * c + .013 * f * w - (w > 0. ? .030 * w * print_(p, .72 * trodden(p) + .10).x : 0.);
 }
 `;
 /** The soil's tile: clods pressed and broken by feet, cracks between them, grit. r height, g how wet the hollow lies. */
@@ -97,7 +111,7 @@ void main() {
   vec3 clay = mix(vec3(.060, .044, .031), vec3(.175, .130, .088), hollow * (.65 + .5 * t.b)) * (.85 + .3 * m.g);
   float mat_ = g * smoothstep(.30, .62, .5 * t.r + .5 * m.b + .25 * s.b);
   vec3 straw = mix(vec3(.150, .118, .066), vec3(.270, .222, .130), t.b) * (.75 + .5 * m.r);
-  vec3 dye = mix(clay, straw, mat_ * .85);
+  vec3 dye = mix(clay, straw, mat_ * .85); vec2 foot = far < 26. ? print_(p, .72 * trodden(p) + .10) * w : vec2(0.); dye *= 1. - .34 * max(foot.x, 0.); dye *= mix(1., .80, trodden(p) * w);
   /* farther off only strips of tillage and grass are told apart */
   vec2 q = mat2(.94, .34, -.34, .94) * p; float strip = fract(sin(floor(q.x / 38. + 3. * b.r) * 12.9 + floor(q.y / 420. + 2. * b.g) * 7.7) * 4375.5);
   vec3 away = mix(mix(vec3(.115, .088, .060), vec3(.200, .168, .098), smoothstep(.25, .75, strip)), vec3(.120, .128, .070), step(.86, strip)) * (.8 + .4 * m.r);
@@ -107,7 +121,7 @@ void main() {
   float lit = smoothstep(-.02, .10, dot(vec3(-big.x, 1., -big.y), sun)) * under(p) * behind(place - eye, .006 * min(far, 30.) + .02, .2, TURN);
   vec3 c = shone(dye, n, mix(.55, 1., hollow), lit);
   /* water in the footprints: the sky in it */
-  vec3 v = normalize(place - eye); float wet = s.g * smoothstep(.55, .8, m.r) * (1. - mat_) * smoothstep(60., 10., far), fr = pow(1. - max(-v.y, 0.), 5.);
+  vec3 v = normalize(place - eye); float wet = max(s.g * smoothstep(.55, .8, m.r), .8 * foot.y) * (1. - mat_) * smoothstep(60., 10., far), fr = pow(1. - max(-v.y, 0.), 5.);
   c = mix(c, mix(rim, zenith, .5) * .9, wet * (.05 + .8 * fr)); c += (rim * .45) * (1. - mat_) * .16 * fr * hollow * w;
   seen = vec4(c, log2(far));
 }`;
@@ -124,8 +138,9 @@ void main() {
   /* thinner with the distance, and each then stands for more; at the rim of the patch they sink into the ground */
   float keep = inner > 0. ? 1. : mix(1., .30, smoothstep(5., 22., far)), rimmed = 1. - smoothstep(patch_ * .40, patch_ * .5, max(abs(o.x - p.x), abs(o.y - p.y)));
   float h1 = root.z, h2 = root.w, h3 = fract(h1 * 57.3 + h2 * 13.7), h4 = fract(h1 * 113.1 + h2 * 71.9);
-  float long_ = (.06 + .24 * h1 * h1) * (.35 + .9 * g) * rimmed; if (far < inner * (.8 + .4 * h4) || h3 > keep || g < .02 + .8 * h4 * h4 || rimmed <= 0.) { gl_Position = vec4(2., 2., 2., 1.); return; }
-  float tuft = 6.2832 * textureLod(tile, o / 1.9, 0.).g * 2.3, turn = tuft + 5. * (h2 - .5), lean = .35 + 1.15 * h4; vec2 way = vec2(cos(turn), sin(turn));
+  float t0 = trodden(o), weed = step(.955, fract(h2 * 91.7)) * smoothstep(.45, .7, textureLod(tile, o / 13. + .4, 0.).g), long_ = (.06 + .24 * h1 * h1 + .30 * weed) * (.35 + .9 * g) * rimmed; if (far < inner * (.8 + .4 * h4) || h3 > keep || g < .02 + .8 * h4 * h4 || rimmed <= 0.) { gl_Position = vec4(2., 2., 2., 1.); return; }
+  /* the wind of many weeks has laid it one way here and another there; feet have laid it flat */
+  float flow = 12.57 * textureLod(tile, o / 17. + .6, 1.).r, tuft = flow + 7. * (textureLod(tile, o / 1.9, 0.).g - .5), turn = tuft + mix(5., 1.8, smoothstep(.35, .7, textureLod(tile, o / 9., 0.).g)) * (h2 - .5), lean = (.30 + 1.3 * h4) * (1. + 2.6 * t0 + 1.4 * smoothstep(.55, .75, textureLod(tile, o / 5.3 + .1, 0.).r)) * (1. - .7 * weed); vec2 way = vec2(cos(turn), sin(turn));
   vec3 foot = vec3(o.x, lie(o) + rough(o, 0.) - .012, o.y); float u = blade.x;
   float stir = wind.z * (sin(time * 5.1 + dot(o, vec2(1.7, 2.3))) * .5 + sin(time * 8.3 + 9. * h2) * .25 + .6);
   vec2 bow = way * lean * u * u + wind.xy * stir * u * u * .6; float down = 1. / sqrt(1. + dot(bow, bow));
@@ -133,7 +148,7 @@ void main() {
   float z = max(dot(v, ahead), .05), width = (.0013 + .0019 * h2) * (1. - .85 * u) * (inner > 0. ? 4.5 : mix(1., 2.6, smoothstep(5., 22., far))), least = 1.1 * wide.y * z / tall, w = max(width, least * .5);
   vec3 side = normalize(cross(along, v)); q += side * blade.y * w; v = q - eye; z = dot(v, ahead);
   bent = normalize(cross(side, along)); if (dot(bent, v) > 0.) bent = -bent;
-  dye = mix(vec3(.170, .128, .068), vec3(.43, .355, .215), h3 * .7 + .3 * h1) * mix(.38, 1.05, u); dye = mix(dye, vec3(.20, .165, .10) * mix(.6, 1., u), 1. - min(1., width / w));
+  dye = mix(vec3(.150, .112, .066), vec3(.40, .335, .215), clamp(h3 * .6 + .9 * (textureLod(tile, o / 6.1 + .2, 0.).g - .35), 0., 1.)); dye = mix(dye, vec3(.165, .155, .078), .7 * smoothstep(.55, .72, textureLod(tile, o / 11. + .5, 0.).r)); dye *= mix(.38, 1.05, u) * mix(1., .62, t0); dye = mix(dye, vec3(.20, .165, .10) * mix(.6, 1., u), 1. - min(1., width / w));
   dist_ = log2(length(v)); up_ = u; lit_ = under(o) * (far < 34. ? behind(q - eye, .006 * far + .02, .2, 6.28 * h3) : 1.);
   gl_Position = vec4(dot(v, right) / wide.x, dot(v, up) / wide.y, (z * (lens.y + lens.x) - 2. * lens.x * lens.y) / (lens.y - lens.x), z);
 }`;
@@ -143,19 +158,60 @@ in vec3 dye; in vec3 bent; in float dist_; in float up_; in float lit_; layout(l
 ${TOLD}${LIGHT}
 void main() { vec3 n = normalize(bent + vec3(0., .8, 0.)); float through = max(-dot(bent, sun), 0.); seen = vec4(min(vec3(1.2), shone(dye, n, .35 + .65 * up_, (.25 + .75 * up_) * lit_) + dye * sunlight * through * 1.6 * up_ * lit_), dist_); }`;
 
+/** Far people: lit pictures of living men's movement (tools/austerlitz/men.py), each a whole man on the ground where run.ts puts him. */
+export const MEN_VS = /* glsl */ `#version 300 es
+precision highp float; precision highp int;
+layout(location = 0) in vec2 corner;     /* −1..1 across, 0..1 up */
+layout(location = 1) in vec4 man;        /* north, east; the picture now and the next */
+layout(location = 2) in vec3 more;       /* how far between them, his height as a share, his own shade */
+${TOLD}${LAND}${SOIL}
+uniform vec2 lens; uniform vec4 sheet;   /* cells across and down; how high a cell is, metres, and how much of it lies under the feet */
+out vec4 at_; out float mix_; out float dist_; out float lit_;
+void main() {
+  float h = sheet.z * more.y; vec3 foot = vec3(man.x, lie(man.xy) + rough(man.xy, 0.), man.y), side = normalize(vec3(right.x, 0., right.z)), q = foot + side * corner.x * h * .5 + vec3(0., corner.y * h - sheet.w * more.y, 0.), v = q - eye;
+  vec2 c = vec2(corner.x * .5 + .5, 1. - corner.y); at_ = vec4((vec2(mod(man.z, sheet.x), floor(man.z / sheet.x)) + c) / sheet.xy, (vec2(mod(man.w, sheet.x), floor(man.w / sheet.x)) + c) / sheet.xy); mix_ = more.x;
+  float z = max(dot(v, ahead), .05); dist_ = log2(length(v)); lit_ = more.z * mix(.55, 1., under(man.xy)); gl_Position = vec4(dot(v, right) / wide.x, dot(v, up) / wide.y, (z * (lens.y + lens.x) - 2. * lens.x * lens.y) / (lens.y - lens.x), z);
+}`;
+export const MEN_FS = /* glsl */ `#version 300 es
+precision highp float; precision highp int;
+in vec4 at_; in float mix_; in float dist_; in float lit_; uniform sampler2D men; layout(location = 0) out vec4 seen;
+void main() { vec4 a = texture(men, at_.xy), b = texture(men, at_.zw), c = vec4(mix(a.rgb * a.a, b.rgb * b.a, mix_), mix(a.a, b.a, mix_)); if (c.a < .5) discard; c.rgb /= c.a; seen = vec4(c.rgb * c.rgb * lit_, dist_); }`;
+
+/** Things that stand and lie on the field (things.ts). */
+export const THING_VS = /* glsl */ `#version 300 es
+precision highp float; precision highp int;
+layout(location = 0) in vec3 spot; layout(location = 1) in vec3 face; layout(location = 2) in vec4 paint; layout(location = 3) in vec2 stand;   /* from its own place on the ground; its colour, and how much it shines */
+${TOLD}${LAND}${SOIL}${SHADE}
+uniform vec2 lens; out vec3 n; out vec3 v; out vec4 dye; out float open_; out float lit_;
+void main() {
+  /* what lies follows the ground under it; what stands keeps its own level */
+  vec2 p = stand + spot.xz; float flat_ = smoothstep(.55, .25, abs(spot.y)); vec3 q = vec3(p.x, mix(lie(stand) + rough(stand, 0.), lie(p) + rough(p, 0.), flat_) + spot.y, p.y); v = q - eye; n = face; dye = paint; open_ = smoothstep(-.05, .35, spot.y); lit_ = under(stand) * behind(v, .03, .2, 1.);
+  float z = dot(v, ahead); gl_Position = vec4(dot(v, right) / wide.x, dot(v, up) / wide.y, (z * (lens.y + lens.x) - 2. * lens.x * lens.y) / (lens.y - lens.x), z);
+}`;
+export const THING_FS = /* glsl */ `#version 300 es
+precision highp float; precision highp int;
+in vec3 n; in vec3 v; in vec4 dye; in float open_; in float lit_; layout(location = 0) out vec4 seen;
+${TOLD}${LIGHT}
+void main() {
+  vec3 e = -normalize(v), m = normalize(n); if (dot(m, e) < 0.) m = -m; vec3 h = normalize(sun + e), r = reflect(-e, m); float g = texture(tile, (v.xz + v.y) * 1.7).g;
+  vec3 c = shone(dye.rgb * (.72 + .55 * g), m, mix(.45, 1., open_), lit_) + dye.a * (sunlight * 2.6 * lit_ * pow(max(dot(m, h), 0.), 40.) * 1.6 + mix(vec3(.06), zenith * .5 + rim * .6, smoothstep(-.2, .4, r.y)) * .5) * mix(vec3(1.), dye.rgb * 2.2, .7);
+  seen = vec4(c, log2(length(v)));
+}`;
+
 /** What he carries. The silk is told by silk.ts in his own axes from the eye; the staff in its own (staff.ts), laid where his arms hold it. */
 const HOLD = /* glsl */ `
 uniform vec3 bodyRight, bodyAhead, staffTop, staffDown;   /* his course on the ground; the point of the staff's head from the eye and the way down it, in his axes */
+uniform vec3 nod;               /* how far his head is from its even way at this step, in his axes */
 vec3 fromHis(vec3 p) { return bodyRight * p.x + vec3(0., p.y, 0.) + bodyAhead * p.z; }
 `;
 const HELD_IN = /* glsl */ `
 layout(location = 0) in vec3 spot; layout(location = 1) in vec3 face; layout(location = 2) in vec3 thing;
 uniform float silk;
 void lay(out vec3 p, out vec3 n) {
-  if (silk > .5) { p = fromHis(spot); n = fromHis(face); return; }
+  if (silk > .5) { p = fromHis(spot - nod); n = fromHis(face); return; }
   /* the leaf stands in the plane of the silk's upper edge as it hangs */
   vec3 y = staffDown, x = normalize(cross(y, vec3(0., 0., 1.))), z = cross(x, y);
-  p = fromHis(staffTop + x * spot.x + y * spot.y + z * spot.z); n = fromHis(x * face.x + y * face.y + z * face.z);
+  p = fromHis(staffTop - nod + x * spot.x + y * spot.y + z * spot.z); n = fromHis(x * face.x + y * face.y + z * face.z);
 }
 `;
 export const HELD_VS = /* glsl */ `#version 300 es
@@ -184,8 +240,8 @@ void main() {
   vec3 e = -normalize(v), m = normalize(n), S = sunlight * vec3(2.9, 2.55, 2.1), c;
   if (silk > 1.5) {
     /* silver thread, worked in zigzags; the tassel's fringe */
-    vec4 g = texture(band, what.xy); if (g.a < .5) discard; if (dot(m, e) < 0.) m = -m; m = normalize(m + fromHis(vec3(1., 0., 0.)) * (what.x - .5) * 1.5); float lit = behind(v, .006, .05, TURN), on = max(dot(m, sun), 0.) * lit;
-    c = vec3(.50, .485, .45) * (.10 + .95 * g.r) * (S * on * .9 + round_(m)) + vec3(.6, .58, .54) * g.r * g.r * (S * shine(m, sun, e, .38) * on * .5 + round_(reflect(-e, m)) * .25); seen = vec4(c, 1.); return;
+    vec4 g = texture(band, what.xy); if (g.a < .03) discard; if (dot(m, e) < 0.) m = -m; m = normalize(m + fromHis(vec3(1., 0., 0.)) * (what.x - .5) * 1.5); float lit = behind(v, .006, .05, TURN), on = max(dot(m, sun), 0.) * lit;
+    c = vec3(.50, .485, .45) * (.10 + .95 * g.r) * (S * on * .9 + round_(m)) + vec3(.6, .58, .54) * g.r * g.r * (S * shine(m, sun, e, .38) * on * .5 + round_(reflect(-e, m)) * .25); seen = vec4(c * g.a, g.a); return;
   }
   if (silk > .5) {
     /* metres down the staff and away from it; the fine creases of a cloth long rolled up, the ribs of the damask */
@@ -200,16 +256,24 @@ void main() {
     vec3 white = vec3(.50, .465, .385), dye = mix(white, o.x > o.y ? vec3(.36, .125, .130) : vec3(.150, .240, .325), smoothstep(-aa, aa, off) * step(.262, mid));
     vec4 em = texture(eagle, (p - .711) / .528 * vec2(1., 1.) + .5); vec2 r = (p.yx - .711) / .528 + .5; em = texture(eagle, vec2(r.x, r.y)); float paint = em.a * step(mid, .268); dye = mix(dye, mix(em.rgb * em.rgb, vec3(.42, .34, .25), .16) * .80, paint * (1. - .22 * smoothstep(.70, .95, texture(tile, p * 6.3).g)));
     float worn = texture(tile, p * .7 + .3).r, dirt = texture(tile, p * 1.9 + .6).g; dye *= 1. - .10 * smoothstep(.45, .8, worn) - .05 * smoothstep(.5, .9, dirt); dye = mix(dye, vec3(.23, .185, .13), .55 * smoothstep(1.05, 1.42, p.y + .35 * (dirt - .5)) * smoothstep(.45, .75, worn));
-    float thread = .5 + .5 * sin(p.x * 3800.) * sin(p.y * 3800.); dye *= 1. - .05 * thread * smoothstep(.0009, .0002, aa); dye *= 1. - .22 * drawn_;
+    /* gros de Tours: a fine rib across the cloth, a little over a millimetre, the warp thin over a thick weft; no two wefts quite alike. Close by the ribs are told one by one, farther off only
+       as a dull lustre that goes with them */
+    float rib = p.y * 5240. + .9 * sin(p.x * 31. + 4. * k0), near2 = smoothstep(.0011, .0003, aa), slub = textureLod(tile, vec2(p.x * .8, p.y * 41.), 0.).g - .5; dye *= 1. + near2 * (.10 * sin(rib) + .07 * sin(p.x * 9100.) * (.5 + .5 * sin(rib))) + .07 * slub * smoothstep(.004, .0008, aa);
+    m = normalize(m + du * (.30 * cos(rib) * near2 + .07 * slub)); f = m * side;
+    /* rubbed along the folds in which it lay in its case, and thin at the edge that beats in the wind */
+    float lay_ = min(abs(fract(p.x / .356 + .5) - .5), 1.) * .356, rubbed = exp(-pow(lay_ / .006, 2.)) * smoothstep(.35, .7, texture(tile, p * vec2(1.3, 2.9)).r) + .8 * smoothstep(1.34, 1.42, p.x) * smoothstep(.4, .7, dirt); dye = mix(dye, dye * 1.18 + .02, .5 * rubbed); dye *= 1. - .22 * drawn_;
     float lit = behind(v, .012, .035, TURN), fold = clamp(1. + 26. * what.z * side, .42, 1.12), on = dot(f, sun);
     /* the sun on this side of it, or through it from the other; the sky and the field on both */
-    c = dye * (S * (max(on, 0.) * lit * .86 + max(-on, 0.) * mix(.30, .12, paint) * mix(.45, 1., lit)) + round_(f) * fold * .92 + round_(-f) * .16);
-    float rough_ = mix(.42, .30, paint); c += S * lit * max(on, 0.) * shine(f, sun, e, rough_) * .15 + round_(reflect(-e, f)) * fold * (.06 + .34 * pow(1. - max(dot(f, e), 0.), 4.));
-    seen = vec4(c, 1.); return;
+    /* through a single silk the light comes in the silk's own colour, deeper than on its face; where it is sewn double, or painted, hardly at all */
+    float thin = mix(.46, .10, paint) * (1. - .55 * drawn_) * (1. + .35 * rubbed + .25 * slub); vec3 through = pow(dye, vec3(1.25)) * 1.5 * S * max(-on, 0.) * thin * mix(.40, 1., lit);
+    c = dye * (S * max(on, 0.) * lit * .86 + round_(f) * fold * .92 + round_(-f) * .16) + through;
+    float rough_ = mix(.52, .32, paint); c += S * lit * max(on, 0.) * shine(f, sun, e, rough_) * .15 + round_(reflect(-e, f)) * fold * (.06 + .34 * pow(1. - max(dot(f, e), 0.), 4.));
+    /* the hem that flies has lost some threads */
+    float edge_ = 1.4215 - .010 * smoothstep(.50, .80, texture(tile, vec2(p.y * 1.7, .2)).r) * (.4 + .6 * texture(tile, vec2(p.y * 19., .6)).g), a_ = clamp((edge_ - p.x) / aa + .5, 0., 1.); if (a_ < .02) discard; seen = vec4(c * a_, a_); return;
   }
-  if (dot(m, e) < 0. && what.z > 1.5) m = -m; float lit = behind(v, .006, .03, TURN), on = max(dot(m, sun), 0.) * lit;
+  float leafy = 1.; if (dot(m, e) < 0. && what.z > 1.5) m = -m; float lit = behind(v, .006, .03, TURN), on = max(dot(m, sun), 0.) * lit;
   if (what.z > 1.5) {
-    vec4 g = texture(leaf, what.xy); float a = smoothstep(.35, .65, g.a); if (a < .5) discard; float s = .006; vec2 d = vec2(textureLod(leaf, what.xy + vec2(s, 0.), 0.).r - textureLod(leaf, what.xy - vec2(s, 0.), 0.).r, textureLod(leaf, what.xy + vec2(0., s), 0.).r - textureLod(leaf, what.xy - vec2(0., s), 0.).r);
+    vec4 g = texture(leaf, what.xy); leafy = clamp((g.a - .5) / max(fwidth(g.a), .02) + .5, 0., 1.); leafy = mix(leafy, g.a, smoothstep(1.5, 5., length(fwidth(what.xy)) * 512.)); if (leafy < .02) discard; float s = .006; vec2 d = vec2(textureLod(leaf, what.xy + vec2(s, 0.), 0.).r - textureLod(leaf, what.xy - vec2(s, 0.), 0.).r, textureLod(leaf, what.xy + vec2(0., s), 0.).r - textureLod(leaf, what.xy - vec2(0., s), 0.).r);
     vec3 x = normalize(cross(m, vec3(0., 1., 0.))); m = normalize(m + 1.2 * (x * d.x + cross(m, x) * d.y)); on = max(dot(m, sun), 0.) * lit;
     vec3 gold = vec3(.83, .56, .22) * (.45 + .75 * g.r); c = gold * (S * (on * .42 + shine(m, sun, e, .34) * on * .9) + round_(reflect(-e, m)) * .95 + round_(m) * .25);
   } else if (what.z > .5) {
@@ -217,14 +281,14 @@ void main() {
   } else {
     /* black paint on ash, rubbed to the wood where hands have held it; the silk's sleeve nailed over its upper part with small brass nails (drawing 1224) */
     float y = what.y - .244, a = what.x; vec4 g = texture(tile, vec2(y * 1.3, a * .30)), h = texture(tile, vec2(y * 2.1, a * .12 + .2)); float bare = smoothstep(.62, .84, g.a * .6 + h.g * .5) * (.25 + .65 * smoothstep(1.35, 1.9, y)), sleeve = step(y, 1.424) * smoothstep(.001, .003, y);
-    vec3 dye = mix(vec3(.024, .021, .020), vec3(.30, .21, .125) * (.7 + .6 * g.a), bare * .8); /* the sleeve is the edge of the same silk, drawn in between the nails */
-    float o = y < .711 ? y : 1.422 - y; vec3 cloth = o < .284 ? (o < .012 ? vec3(.36, .125, .130) : vec3(.150, .240, .325)) : vec3(.50, .465, .385); cloth = mix(cloth, vec3(.50, .465, .385), smoothstep(.281, .287, o));
+    vec3 dye = mix(vec3(.024, .021, .020), vec3(.30, .21, .125) * (.7 + .6 * g.a), bare * .8); 
+    vec3 cloth = vec3(.50, .465, .385);   /* the sleeve goes by the colour of the cross, all of it (p. 42) */
     float pull = sin(y / .083 * 6.283 + 2.5 * sin(a * 6.283) + 3. * g.r) * .5 + (h.g - .5) * 1.6; m = normalize(m + sleeve * staffAxis * pull * .30); on = max(dot(m, sun), 0.) * lit;
     dye = mix(dye, cloth * (.80 + .3 * g.g) * (1. - .3 * smoothstep(.55, .85, h.r)), sleeve);
     float r = mix(.52, .8, sleeve) + .16 * (h.g - .5); c = dye * (S * on + round_(m)) + (S * shine(m, sun, e, r) * on + round_(reflect(-e, m)) * (.03 + .30 * pow(1. - max(dot(m, e), 0.), 5.))) * mix(1., .25, sleeve) * .7;
     float n_ = y / .083, f = (fract(n_) - .5) * .083; vec2 q = vec2(f, (fract(a * 2.) - .5) * .055); float nail = sleeve * smoothstep(.0046, .0036, length(q)); c = mix(c, vec3(.70, .47, .19) * (S * on * .6 + round_(m) * 1.1 + S * on * smoothstep(.0025, .0, length(q - .0012)) * .8), nail);
   }
-  seen = vec4(c, 1.);
+  seen = vec4(c * leafy, leafy);
 }`;
 
 /** The fog in the hollows, at half the size: rgb its light, a what is still seen through it. */
@@ -264,7 +328,7 @@ void main() {
     for (int i = 0; i < 26; i++) {
       vec3 p = eye + ray * (s0 + (float(i) + start) * len); float over = p.y - lie(p.xz); if (over < -.5 || over > smoke.w * 5.) continue;
       vec2 q = p.xz + vec2(.9, -.5) * time; float where = textureLod(tile, q / 340. + .13, 1.).r, a = textureLod(tile, vec2(q.x + .4 * p.y, q.y) / 61. + vec2(0., .012 * time), 1.).g, b = textureLod(tile, vec2(q.y - .5 * p.y, q.x) / 19. - vec2(.02 * time, 0.), 1.).g, off = (length(p.xz - eye.xz) - smoke.y) / smoke.z;
-      float tall_ = smoke.w * (.5 + 2.2 * a), d = smoke.x * smoothstep(.34, .64, where) * smoothstep(tall_, tall_ * .25, over + 2.2 * (b - .5)) * (.35 + 1.3 * b) * exp(-off * off); if (d <= 0.) continue;
+      float tall_ = smoke.w * (.5 + 2.2 * a), d = smoke.x * smoothstep(.30, .56, where) * smoothstep(tall_, tall_ * .25, over + 2.2 * (b - .5)) * (.35 + 1.3 * b) * exp(-off * off); if (d <= 0.) continue;
       vec3 c = sunlight * under(p.xz) * (.62 + .5 * smoothstep(0., tall_, over)) * 1.05 + mix(zenith * .6 + rim * .62, dusk, .25) * mix(.6, 1., smoothstep(0., tall_, over));
       float cut = exp(-d * len); puffs += through * (1. - cut) * c; through *= cut;
     }
@@ -283,13 +347,15 @@ ${BEYOND}
 ${LIDS}
 /* the pattern of the steps' beginnings is even over any nine neighbours: they are taken together */
 vec4 laid(sampler2D t, vec2 p) { vec4 s = vec4(0.); for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) s += texture(t, p + grain * vec2(x, y)); return s / 9.; }
+/* the air before a thing is taken only from beside things as far off as it is */
+vec4 before(sampler2D t, vec2 p, float far) { vec4 s = vec4(0.); float n = 0.; for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) { vec2 q = p + grain * vec2(x, y); float w = (exp(-abs(texture(land, q).a - far) * 9.) + 1e-4) * exp(-.22 * float(x * x + y * y)); s += w * texture(t, q); n += w; } return s / n; }
 void main() {
   vec2 s = uv * 2. - 1.; vec3 ray = normalize(ahead + right * s.x * wide.x + up * s.y * wide.y);
   vec4 g = texture(land, uv); float far = exp2(g.a), mu = max(dot(ray, sun), 0.);
   vec3 air = mix(rim * 1.02, rim * .92 + sunlight * .55, .35 + .5 * mu * mu); vec3 c;
   if (g.a > 15.3) { c = beyond(ray); vec4 h = laid(heaps, uv); c = c * h.a + h.rgb + (1. - h.a) * rim * .035; c = mix(c, air, .75 * exp(-max(ray.y, 0.) * 13.)); }
   else { float thick = fog.w * exp(-max(0., eye.y + ray.y * far * .5) / 180.); vec3 cut = exp(-far * thick * vec3(.85, 1., 1.22)); c = g.rgb * cut + air * (1. - cut); }
-  vec4 m = laid(mists, uv); c = c * m.a + m.rgb;
+  vec4 m = before(mists, uv, g.a); c = c * m.a + m.rgb;
   vec4 f = texture(held, uv); c = c * (1. - f.a) + f.rgb;
   c *= 1. - .12 * dot(s, s) * .5; float shut = shutAt(s); if (shut > 0.) c = mix(c, vec3(.02, .015, .013), shut);
   c *= 1.12; c = c / (1. + .22 * dot(c, vec3(.2126, .7152, .0722))); c = pow(clamp(c, 0., 1.), vec3(1. / 2.2));

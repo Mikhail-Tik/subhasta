@@ -49,8 +49,23 @@ export class Silk {
         const f = ((long - rest) / (long || 1)) * 0.5 * k[i]!; at[p]! += f * x; at[p + 1]! += f * y; at[p + 2]! += f * z; at[q]! -= f * x; at[q + 1]! -= f * y; at[q + 2]! -= f * z;
       }
     }
+    this.apart();
     /* no thread is longer than itself: from its nail nothing goes farther than the silk reaches */
     for (let i = 0; i <= N; i++) { const o = 3 * i * W; for (let j = 1; j <= N; j++) { const e = o + 3 * j, x = at[e]! - at[o]!, y = at[e + 1]! - at[o + 1]!, z = at[e + 2]! - at[o + 2]!, l2 = Math.hypot(x, y, z), most = j * d * 1.012; if (l2 > most) { const f = most / l2; at[e] = at[o]! + x * f; at[e + 1] = at[o + 1]! + y * f; at[e + 2] = at[o + 2]! + z * f; } } }
+  }
+  /** One part of the silk does not go through another: points that are not neighbours along the threads keep a finger's breadth between them. They are sought by the box of air they are in. */
+  private boxes = new Map<number, number[]>();
+  private apart(): void {
+    const { at, boxes } = this, W = N + 1, B = 0.036, L = 0.030; boxes.clear(); const key = (x: number, y: number, z: number): number => (x + 512) * 1048576 + (y + 512) * 1024 + (z + 512);
+    for (let i = 0; i < W * W; i++) {
+      const p = 3 * i, x = Math.floor(at[p]! / B), y = Math.floor(at[p + 1]! / B), z = Math.floor(at[p + 2]! / B), row = Math.floor(i / W), col = i % W;
+      for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let c = -1; c <= 1; c++) for (const j of boxes.get(key(x + a, y + b, z + c)) ?? []) {
+        if (Math.abs(Math.floor(j / W) - row) < 3 && Math.abs((j % W) - col) < 3) continue;
+        const q = 3 * j, dx = at[p]! - at[q]!, dy = at[p + 1]! - at[q + 1]!, dz = at[p + 2]! - at[q + 2]!, l = Math.hypot(dx, dy, dz); if (l >= L || l < 1e-6) continue;
+        const f = (0.5 * 0.7 * (L - l)) / l, fi = col ? f : 0, fj = j % W ? f : 0; at[p]! += dx * fi; at[p + 1]! += dy * fi; at[p + 2]! += dz * fi; at[q]! -= dx * fj; at[q + 1]! -= dy * fj; at[q + 2]! -= dz * fj;
+      }
+      const k = key(x, y, z), box = boxes.get(k); if (box) box.push(i); else boxes.set(k, [i]);
+    }
   }
 }
 
@@ -82,11 +97,14 @@ const KNOTS = 12, ENDS = [0.80, 0.71] as const;
 export class Band {
   private at = ENDS.map(() => new Float64Array((KNOTS + 1) * 3)); private was: Float64Array[]; private left = 0; t = 0;
   constructor(h: Hoist) { this.at.forEach((p, e) => { for (let i = 0; i <= KNOTS; i++) p.set([h.top[0] + 0.03 * e, h.top[1] - (ENDS[e]! * i) / KNOTS, h.top[2] - 0.03], 3 * i); }); this.was = this.at.map((p) => p.slice()); }
-  go(dt: number, hoist: (t: number) => Hoist, air: (t: number) => V3): void {
+  /** `silk`, if told, is a thing the ends lie against and do not go through */
+  go(dt: number, hoist: (t: number) => Hoist, air: (t: number) => V3, silk?: Silk): void {
     this.left += dt; while (this.left > STEP * 0.5) { this.left -= STEP; this.t += STEP; const h = hoist(this.t), w = air(this.t);
       this.at.forEach((p, e) => { const o = this.was[e]!, d = ENDS[e]! / KNOTS;
         for (let i = 1; i <= KNOTS; i++) for (let c = 0; c < 3; c++) { const k = 3 * i + c, x = p[k]!, v = (x - o[k]!) * 0.9985, light = i > KNOTS - 3 ? 0.25 : 1; o[k] = x; p[k] = x + v + ((w[c]! - v / STEP) * 0.9 * light + (c === 1 ? -9.81 : 0) + 0.8 * light * gust(p[0]!, i * 0.2, e * 3, this.t + c)) * STEP * STEP; }
-        for (let n = 0; n < 24; n++) { p[0] = h.top[0] + 0.012 * (e ? 1 : -1); p[1] = h.top[1]; p[2] = h.top[2] - 0.024; for (let i = 0; i < KNOTS; i++) { const a = 3 * i, b = a + 3, x = p[b]! - p[a]!, y = p[b + 1]! - p[a + 1]!, z = p[b + 2]! - p[a + 2]!, l = Math.hypot(x, y, z) || 1, f = (l - d) / l, m = i ? 0.5 : 0, q = 1 - m; p[a]! += x * f * m; p[a + 1]! += y * f * m; p[a + 2]! += z * f * m; p[b]! -= x * f * q; p[b + 1]! -= y * f * q; p[b + 2]! -= z * f * q; } } }); }
+        for (let n = 0; n < 24; n++) { p[0] = h.top[0] + 0.012 * (e ? 1 : -1); p[1] = h.top[1]; p[2] = h.top[2] - 0.024; for (let i = 0; i < KNOTS; i++) { const a = 3 * i, b = a + 3, x = p[b]! - p[a]!, y = p[b + 1]! - p[a + 1]!, z = p[b + 2]! - p[a + 2]!, l = Math.hypot(x, y, z) || 1, f = (l - d) / l, m = i ? 0.5 : 0, q = 1 - m; p[a]! += x * f * m; p[a + 1]! += y * f * m; p[a + 2]! += z * f * m; p[b]! -= x * f * q; p[b + 1]! -= y * f * q; p[b + 2]! -= z * f * q; } }
+        if (silk) for (let i = 2; i <= KNOTS; i++) { const k = 3 * i, s = silk.at; let near = 0.0016 * (i > KNOTS - 3 ? 1.6 : 1), at = -1; for (let j = 0; j < s.length; j += 6) { const x = p[k]! - s[j]!, y = p[k + 1]! - s[j + 1]!, z = p[k + 2]! - s[j + 2]!, l = x * x + y * y + z * z; if (l < near) { near = l; at = j; } }
+          if (at >= 0) { const l = Math.sqrt(near) || 1e-4, f = (0.042 - l) / l; if (f > 0) for (let c = 0; c < 3; c++) p[k + c]! += (p[k + c]! - s[at + c]!) * f * 0.6; } } }); }
   }
   /** strips that face him, in the silk's own form of a point: [place, normal, across 0..1, down the drawing 0..1, 0] */
   drawn(): Float32Array<ArrayBuffer> {

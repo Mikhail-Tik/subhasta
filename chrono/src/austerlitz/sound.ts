@@ -23,10 +23,10 @@ export function pieces(from: number, to: number): Piece[] {
 /** A decoder may put a few hundredths of a second before the file: the click at its head says how many. Seconds. */
 export function lead(d: Float32Array, rate: number): number { for (let i = 0, n = Math.min(d.length, rate * 0.18); i < n; i++) if (Math.abs(d[i]!) > 0.2) return i / rate; return 0; }
 
-/** The scene's seconds [from, from + seconds) on a tape: what the recording carries. `file` is lying.mp3 decoded, two sides at RATE. */
-export function tape(file: readonly [Float32Array, Float32Array], from: number, seconds: number): [Float32Array, Float32Array] {
+/** The scene's seconds [from, from + seconds) on a tape: what the recording carries. `file` is lying.mp3 (or the file of another `list`) decoded, two sides at RATE. */
+export function tape(file: readonly [Float32Array, Float32Array], from: number, seconds: number, list: (from: number, to: number) => Piece[] = pieces): [Float32Array, Float32Array] {
   const n = Math.ceil(seconds * RATE), out: [Float32Array, Float32Array] = [new Float32Array(n), new Float32Array(n)], skip = lead(file[0], RATE);
-  for (const p of pieces(0, from + seconds)) for (const c of [0, 1] as const) {
+  for (const p of list(0, from + seconds)) for (const c of [0, 1] as const) {
     const a = Math.round((skip + p.cut) * RATE), i0 = Math.round((p.at - from) * RATE), m = Math.round(p.long * RATE);
     for (let i = Math.max(0, -i0); i < m && i0 + i < n; i++) out[c][i0 + i]! += file[c][a + i]! * p.loud;
   }
