@@ -30,9 +30,14 @@ const evening = q.get('light') === 'evening';
 /* light=fili (P-16): inside a peasant's izba by day, as at Fili: the light of a small window from one side, warm logs all round, a
    little of the sky's blue in the shadows */
 const izba = q.get('light') === 'fili';
-scene.add(izba ? new THREE.HemisphereLight(0xb8b4ac, 0x5a4232, 0.75) : evening ? new THREE.HemisphereLight(0x52608a, 0x2a2018, 0.9) : new THREE.HemisphereLight(0xdfe6ee, 0x5a4a3a, 1.3));
-const sun = izba ? new THREE.DirectionalLight(0xfff0dc, 2.2) : evening ? new THREE.DirectionalLight(0xffa860, 2.4) : new THREE.DirectionalLight(0xfff1dc, 2.6); sun.position.set(izba ? -3 : evening ? -3 : -2, izba ? 1.6 : evening ? 1.2 : 4, -3); scene.add(sun);
-const fill = new THREE.DirectionalLight(izba ? 0xd89a62 : evening ? 0x8090c0 : 0xc8d4e8, izba ? 0.5 : evening ? 0.45 : 0.7); fill.position.set(3, 2, -2); scene.add(fill);
+/* light=borodino (P-17): the field in the morning of 26 August (7 September) 1812 as the research gives it: the sun up at about 5:18, low
+   in the east-south-east some hours after, a haze of fog and smoke over the field (data/research: Borodino's morning); a stand's light,
+   not the scene's */
+const field = q.get('light') === 'borodino';
+if (field) { scene.background = new THREE.Color(0x8e8d86); scene.add(new THREE.HemisphereLight(0xc9ccc8, 0x6a6150, 1.15)); const s0 = new THREE.DirectionalLight(0xffe2bc, 2.1); s0.position.set(-2.6, 0.75, -2.2); scene.add(s0); const f0 = new THREE.DirectionalLight(0xb8c2cc, 0.55); f0.position.set(3, 1.5, 1); scene.add(f0); }
+if (!field) scene.add(izba ? new THREE.HemisphereLight(0xb8b4ac, 0x5a4232, 0.75) : evening ? new THREE.HemisphereLight(0x52608a, 0x2a2018, 0.9) : new THREE.HemisphereLight(0xdfe6ee, 0x5a4a3a, 1.3));
+const sun = field ? new THREE.DirectionalLight(0, 0) : izba ? new THREE.DirectionalLight(0xfff0dc, 2.2) : evening ? new THREE.DirectionalLight(0xffa860, 2.4) : new THREE.DirectionalLight(0xfff1dc, 2.6); sun.position.set(izba ? -3 : evening ? -3 : -2, izba ? 1.6 : evening ? 1.2 : 4, -3); scene.add(sun);
+const fill = new THREE.DirectionalLight(izba ? 0xd89a62 : evening ? 0x8090c0 : 0xc8d4e8, field ? 0 : izba ? 0.5 : evening ? 0.45 : 0.7); fill.position.set(3, 2, -2); scene.add(fill);
 if (izba) scene.background = new THREE.Color(0x3a2a1e);
 const GAP = 12;
 const figures: Figure[] = who.map((w, i) => ({ id: w.id, space, dress: w.dress, pose: 'stand', at: [i * GAP, 0], turn: 0, ...(w.height ? { height: w.height } : soldierOf({ id: w.id, dress: w.dress }) ? { height: soldierOf({ id: w.id, dress: w.dress })!.height } : {}), ...(w.act ? { does: [{ act: w.act, note: { text: 'stand' } }] } : {}), note: { text: w.id } as never } as Figure));
