@@ -105,7 +105,10 @@ describe('the rumour ends with a meeting', () => {
       const q = rank(placeAt(count, t));
       expect(q.right).toBeCloseTo(1, 1); expect(q.behind).toBeCloseTo(lane, 1);
       expect(dir(q)).toBeGreaterThan(dir(front) + 9); expect(dir(q)).toBeLessThan(dir(next) - 9);
-      const d = doing(count, t)!; expect(d.act).toBe('look-out'); expect(d.at).toEqual([0, 0]); expect(d.note.text).toMatch(/Взгляд задержался на вас/);
+      const d = doing(count, t)!; expect(d.act).toBe('look-out'); expect(d.note.text).toMatch(/Взгляд задержался на вас/);
+      /* he looks along the line that goes through the viewer's place, level: at his face, not at the ground before him */
+      const far = rank({ x: d.at![0], z: d.at![1] }), to = { right: far.right - q.right, behind: far.behind - q.behind }, me = { right: -q.right, behind: -q.behind };
+      expect(Math.hypot(to.right, to.behind)).toBeGreaterThan(15); expect((to.right * me.behind - to.behind * me.right) / Math.hypot(to.right, to.behind)).toBeCloseTo(0, 1);
     }
     /* and he is within the nearer sight the rumour allows: a look within thirty-two degrees, at under five metres */
     const sight = c.life.rumour!.sight; expect(sight).toEqual({ who: 'vorontsov', within: 10, near: { reach: 5, within: 32 } });

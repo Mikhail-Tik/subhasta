@@ -340,13 +340,15 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
          two shakos while he is asked «А сам-то видал его?»; then he comes; then his round again, four times */
       const his = roleIn(walk.cast[COUNT_ID]!), [looksOut, talks, shows, hears, home] = his(0) as [Step, Step, Step, Step, Step];
       const comes: Doing = { act: 'wait', note: ours('Идёт вдоль фронта своих гренадер.', PASSING + 'Путь и минута — наши.', BOG) };
-      const sees: Doing = { act: 'look-out', at: here, note: ours('Остановился перед шеренгой и оглядывает её. Взгляд задержался на вас.', PASSING + 'Жест — наш.', BOG) };
+      /* (his eyes are on the viewer's face: a spot far behind the viewer on the same line, since a spot near by is looked at on the ground) */
+      const past = spot(1 - 8.9, lane + 17.9);
+      const sees: Doing = { act: 'look-out', at: past, note: ours('Остановился перед шеренгой и оглядывает её. Взгляд задержался на вас.', PASSING + 'Жест — наш.', BOG) };
       const guns: Doing = { act: 'look-out', at: spot(4.6, -30), note: ours('Смотрит на батарею у бруствера.', PASSING + 'Жест — наш.', BOG) };
       const cast: Story['cast'] = { [COUNT_ID]: { steps: [
         { ...looksOut, t: 0 }, { ...talks, t: 14 }, { ...shows, t: 32 }, { ...hears, t: 48 },
         /* round the three grenadiers by their north, to the left flank of the company and along its front, to the gap before the viewer's file */
         { t: 85, by: [from([2.6, 0.2]), from([0.4, 0.1]), spot(-5.2, 3), spot(-4.4, lane), spot(1, lane)], face: spot(1, 0), does: comes },
-        { t: 103, face: here, does: sees },
+        { t: 103, face: past, does: sees },
         { t: 110.5, by: [spot(4.6, lane)], face: spot(4.6, -30), does: guns },
         /* and back behind the ranks, wide of the grenadiers */
         { t: 119, by: [spot(4.9, 2.5), spot(-3.6, 2.5), spot(-5.5, 9.5), home.by![home.by!.length - 1]!], face: home.face!, does: looksOut.does! },
