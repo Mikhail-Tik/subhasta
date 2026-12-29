@@ -23,7 +23,9 @@ const READ_AHEAD = 4;
 /** Under this distance of the camera (km) level 1's detail tells on the screen. */
 const NEAR_KM = { high: 20000 };
 /** Levels 2–6: 45° / 2^k a tile, 512 px; the places for them in one picture (desktop, light device). */
-const FINE = { px: 512, levels: [2, 3, 4, 5, 6], slots: { cols: 8, rows: 4 }, lightSlots: { cols: 4, rows: 2 } };
+/* level 7 (≈80 m a pixel) is in the list only over a few towns (tools/globe_water.py --deep: Petersburg's delta, board A-39);
+   elsewhere the ray finds no tile of 7 and takes 6, as it takes 5 where 6 is missing */
+const FINE = { px: 512, levels: [2, 3, 4, 5, 6, 7], slots: { cols: 8, rows: 4 }, lightSlots: { cols: 4, rows: 2 } };
 export const MAX_SLOTS = 32;
 /** km of ground a pixel of a level-k tile covers north–south */
 export const kmPerPx = (k: number): number => ((k === 1 ? 45 : 45 / 2 ** k) / FINE.px) * 111.32;   /* level 1: 45° in 512 px */

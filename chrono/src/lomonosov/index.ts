@@ -135,6 +135,9 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
       const u = 1 - coming / Math.max(whole, .001), k = u * u * u * (u * (u * 6 - 15) + 10), q = new T.Quaternion().setFromEuler(new T.Euler(start.pitch, start.yaw, 0, 'YXZ'));
       camera.position.lerpVectors(v.set(start.x, start.y, start.z), camera.position.clone(), k); camera.quaternion.slerpQuaternions(q, camera.quaternion.clone(), k);
     }
+    /* the arms are his, at the table: drawn once the eyes have all but sat down, not as two arms with no one under the ceiling */
+    const sat = !start || coming <= whole * .12;
+    bench.R.show(sat); bench.L.show(sat);
     camera.updateMatrixWorld();
     if (sheet.step(dt)) ink.needsUpdate = true;
     noise.step(time, Math.max(.12, Math.min(1, 1.1 / walk.eye.distanceTo(coals))));
