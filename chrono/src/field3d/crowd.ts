@@ -701,7 +701,8 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
       vec2 gun_ = c + r2(vec2((hash11(gs * 91.7) - 0.5) * 0.14, (hash11(gs * 37.3) - 0.5) * 0.13), u0.z + gAim);
       float lies = u0.z + (hash11(gs * 13.1) - 0.5) * 0.05 + gAim * (abs(m - 6.0) > 0.5 && m > 4.5 ? 1.0 - smoothstep(0.8, 6.2, gMan.y) : 1.0); vec3 e = easeOf(seed) * (1.0 - gReady);
       p = gun_ + r2(gMan.xy + e.xy, lies); yaw = lies + gMan.z + e.z; own = goes.w; moving = gGoes > 0.01 ? 1.0 : 0.0;
-      gLift = ground(u0.xy + gun_) - ground(u0.xy + p);
+      /* what he does at the gun is as high as the gun stands; away from it he carries his things at his own height (L-124: down behind the platform of a work) */
+      gLift = (ground(u0.xy + gun_) - ground(u0.xy + p)) * (1.0 - smoothstep(2.5, 3.8, gMan.y));
     }
 #endif
   }
