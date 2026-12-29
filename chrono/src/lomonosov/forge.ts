@@ -128,8 +128,10 @@ export class Smelt {
     const y = back.clone().normalize(), xx = x.clone().addScaledVector(y, -x.dot(y)).normalize(), z = new T.Vector3().crossVectors(xx, y);
     this.m.makeBasis(xx, y, z).setPosition(tip.clone().addScaledVector(y, along)); this.arm.aimFor(hold, this.m, out);
   }
+  /** the way of the tongs from what they hold: pouring, they come in from the side, off the drop */
+  private along(roll: number): T.Vector3 { return this.dir(.24 + .46 * Math.min(1, roll), .30, .93).normalize(); }
   private aimTongs(tip: T.Vector3, out: Aim, roll = 0): void {
-    const back = this.dir(.24, .30, .93).normalize(); this.tool('tongs', tip, back, this.dir(.95, .10, -.28).applyAxisAngle(back, roll), .290, out);
+    const back = this.along(roll); this.tool('tongs', tip, back, this.dir(.95, .10, -.28).applyAxisAngle(back, roll), .290, out);
   }
   private aimPinch(tip: T.Vector3, out: Aim): void { this.tool('pinch', tip, this.back(.34, .80, .50), this.side(.62, -.62, .48), 0, out); }
   /** a bottle by its lip, tipped to the right by `tilt` */
@@ -233,6 +235,8 @@ export class Smelt {
   // ——— what may be pressed
   private list(): void {
     const m = this.melt, add = (x: Target): void => { this.targets.push(x); }, bare = (): boolean => this.right === null || this.right === 'bellows';
+    /** a clear drop with gold in it wants the fire again, not the fingers */
+    const fires = (d: Drop): boolean => name(d.glass) === 'clear' && d.glass.in.purple > .5;
     const tongs = (): boolean => this.right === 'tongs' && !this.pot && !this.bit;
     for (const [i, p] of m.pots.entries()) add({ id: 'pot' + i, r: .036, at: () => this.potPlace(p).add(V(0, .030, 0)), say: () => {
       if (p.at === 'hand') return null;
@@ -253,8 +257,8 @@ export class Smelt {
     add({ id: 'stand', r: .060, at: () => (this.pot ? STAND[this.pot.spot]! : STAND[1]!).clone().add(V(0, .02, 0)), say: () => this.pot ? ['камень очага', 'поставить'] : null, act: () => { if (this.pot) this.setPot(this.pot, 'stone'); } });
     for (let i = 0; i < SPOTS * 2 + 2; i++) { const it = (): Drop | undefined => m.drops[i]; add({ id: 'drop' + i, r: .024, at: () => { const d = it(); return d && d.at !== 'hand' ? this.dropPlace(d).add(V(0, .004, 0)) : V(0, -9, 0); }, say: () => {
       const d = it(); if (!d || d.at === 'hand' || this.pot || this.bit || !(bare() || tongs())) return null;
-      const hot = d.glass.heat > 62; return [d.glass.heat > 420 ? 'капля стекла' : called(d), d.size < .999 && hot ? '' : tongs() || d.at === 'coals' || hot ? 'взять щипцами' : 'взять'];
-    }, act: () => { const d = it(); if (d) this.takeDrop(d, !(tongs() || d.at === 'coals' || d.glass.heat > 62)); } }); }
+      const hot = d.glass.heat > 62; return [d.glass.heat > 420 ? 'капля стекла' : called(d), d.size < .999 && hot ? '' : tongs() || d.at === 'coals' || hot || fires(d) ? 'взять щипцами' : 'взять'];
+    }, act: () => { const d = it(); if (d) this.takeDrop(d, !(tongs() || d.at === 'coals' || d.glass.heat > 62 || fires(d))); } }); }
     add({ id: 'mosaic', r: .10, at: () => MOSAIC.clone().add(V(0, .012, 0)), say: () => this.bit ? ['мозаика', this.bit.glass.heat > 120 ? 'капля ещё горяча' : 'вставить своё стекло'] : this.right === null ? ['мозаика', m.done ? '' : `не хватает ${m.set.length === 2 ? 'одного лепестка' : m.set.length === 1 ? 'двух лепестков' : 'трёх лепестков'}`] : null, act: () => { if (this.bit && this.bit.glass.heat <= 120) this.setDrop(this.bit, 'set'); } });
     add({ id: 'tongs', r: .055, at: () => TONGS_AT.tip.clone().addScaledVector(TONGS_AT.back, .22), say: () => this.right === 'tongs' ? this.pot || this.bit ? null : ['', 'положить щипцы'] : bare() ? ['щипцы', 'взять'] : null, act: () => { if (this.right === 'tongs') this.free(() => undefined); else this.tongs(() => undefined); } });
     const see = (id: string, at: T.Vector3, r: number, what: string, line: string): void => add({ id, r, far: true, at: () => at, say: () => this.right && this.right !== 'bellows' ? null : [what, 'рассмотреть'], act: () => this.say(line, 5) });
@@ -315,6 +319,9 @@ export class Smelt {
       } else if (this.pumping < -.7) { this.right = null; this.rest(); } else this.wr.follow((o) => this.aimBellows(o));
       if (this.right === 'bellows') this.wr.follow((o) => this.aimBellows(o));
     } else this.open += (.06 - this.open) * (1 - Math.exp(-dt * 1.6));
+    /* the head goes with the arm to the bellows */
+    if (this.right === 'bellows' && this.pumping > 0) this.headed = 1.6; else this.headed = Math.max(0, this.headed - dt);
+    if (this.headed > 0 && !w.going) { const e = 1 - Math.exp(-dt * 2.4), to = this.right === 'bellows' ? 1 : 0; w.yaw += (HEARTH.yaw - .24 * to - w.yaw) * e; w.pitch += (HEARTH.pitch - .05 * to - w.pitch) * e; }
     this.blowing += (blow - this.blowing) * (1 - Math.exp(-dt * 4));
     m.step(dt, blow);
     const white = Math.min(1, Math.max(0, (m.forge.heat - 740) / 480)); this.f.blow.value = white; this.noise.draught(this.blowing * .75 + white * .25);
@@ -330,7 +337,7 @@ export class Smelt {
     if (!this.pot || this.pouring === null) this.flow.mesh.visible = false;
     if (this.right !== 'lye' && this.right !== 'spirit') this.thread.mesh.visible = false;
     /* the head stays over the drop while it turns from fire to glass, and comes back by itself */
-    if (this.stare > 0) { const d = m.drops[m.drops.length - 1]; if (d && d.glass.heat > 120) this.stare = 2.4; this.stare -= dt; if (this.stare <= 0) w.lean(-1); }
+    if (this.stare > 0) { const d = m.drops[m.drops.length - 1]; if (d && d.at === 'slab' && d.glass.heat > 120) this.stare = 2.4; this.stare -= dt; if (this.stare <= 0) w.lean(-1); }
     this.wr.most = this.wl.most = 1.8; this.wr.step(dt); this.wl.step(dt);
     this.arms(dt); this.place(); this.grains.step(dt, (x, _z, y) => (y > TOP - .02 && x > 2.56 ? TOP : 0)); this.story(dt);
   }
@@ -340,6 +347,7 @@ export class Smelt {
     this.roll += ((go ? 1.72 : 0) - this.roll) * (1 - Math.exp(-dt * (go ? 3.4 : 6)));
     const lip = go || this.roll > .3 && this.over?.id.startsWith('glass') ? GLASSES[i >= 0 ? i : Number(this.over!.id[5])]!.clone().add(V(.030, .200, -.014)) : this.carry(.24);
     this.way.follow((o) => this.aimBottle(k, this.bottleAt(k, lip, this.roll, new T.Matrix4()), o));
+    if (go && b) { this.walk.heed(GLASSES[i]!.clone().add(V(-.02, .05, .05)), .72); this.stare = 1.6; }
     const runs = go && this.roll > 1.28 && !this.way.busy; this.thread.mesh.visible = runs;
     if (runs && b) {
       b.pour(k === 'lye' ? 'fixed' : 'volatile', dt / (k === 'lye' ? 2.6 : 1.9)); this.noise.trickle(dt);
@@ -357,7 +365,7 @@ export class Smelt {
     const n = this.pouring, on = n !== null;
     this.roll += ((on ? 1.86 : 0) - this.roll) * (1 - Math.exp(-dt * (on ? 2.6 : 5)));
     if (on) {
-      const back = this.dir(.24, .30, .93).normalize(), side = new T.Vector3().crossVectors(back, Y).normalize(), up = new T.Vector3().crossVectors(side, back).normalize(), c = Math.cos(this.roll), s = Math.sin(this.roll);
+      const back = this.along(this.roll), side = new T.Vector3().crossVectors(back, Y).normalize(), up = new T.Vector3().crossVectors(side, back).normalize(), c = Math.cos(this.roll), s = Math.sin(this.roll);
       const lip = up.clone().multiplyScalar(LIP - HOLD).addScaledVector(side, WIDE), turned = lip.clone().multiplyScalar(c).addScaledVector(new T.Vector3().crossVectors(back, lip), s).addScaledVector(back, back.dot(lip) * (1 - c)), at = this.spot(n!);
       this.wr.follow((o) => this.aimTongs(at.clone().add(V(0, .050, 0)).sub(turned), o, this.roll)); this.walk.heed(at.clone().add(V(0, .01, 0)), .82); this.stare = 3.2;
       if (this.roll > 1.45 && p.glass.runs && p.left > 0) {
@@ -381,13 +389,14 @@ export class Smelt {
     if (bowl) { this.melt.refill(p); this.go((o) => this.aimBowl(BOWL, 0, o), .8, .05, () => { this.bowling = 0; this.noise.clink(.2, 600); this.rest(); }); } else { this.melt.sprinkle(p); this.right = null; this.rest(); }
   }
   private arms(dt: number): void {
-    const w = this.walk, side = (s: 1 | -1): T.Vector3 => V(s * .235, -.31, .10).applyAxisAngle(Y, w.yaw).add(w.eye), pole = (s: 1 | -1): T.Vector3 => V(s * .62, -.90, .10).applyAxisAngle(Y, w.yaw);
+    const w = this.walk, side = (s: 1 | -1): T.Vector3 => (s < 0 ? V(-.235 - .46 * this.wide, -.31 + .02 * this.wide, .10 - .36 * this.wide) : V(.235, -.31, .10)).applyAxisAngle(Y, w.yaw).add(w.eye), /* with a bottle in it the elbow goes out to the side, so that the arm does not hide the glass */
+      out = this.wide += ((this.right === 'lye' || this.right === 'spirit' ? 1 : 0) - this.wide) * (1 - Math.exp(-dt * 4)), pole = (s: 1 | -1): T.Vector3 => V(s * (.62 + (s < 0 ? .5 * out : 0)), -.90 + (s < 0 ? .5 * out : 0), .10 + (s < 0 ? .5 * out : 0)).applyAxisAngle(Y, w.yaw);
     this.R.set(this.wr.now, side(1), pole(1), dt); this.L.set(this.wl.now, side(-1), pole(-1), dt);
     const l = this.R.lean.lengthSq() > this.L.lean.lengthSq() ? this.R.lean : this.L.lean;
     w.pull.lerp(V(w.pull.x * .306 + l.x, Math.min(0, l.y) * .4, w.pull.z * .306 + l.z).clampLength(0, .34), 1 - Math.exp(-dt * 6));
   }
   private readonly ball = (i: number, p: T.Vector3 | null, r = 0): void => { this.f.balls.value[i]!.set(p?.x ?? 0, p?.y ?? 0, p?.z ?? 0, p ? r : 0); };
-  private shut = 0;
+  private shut = 0; private wide = 0; private headed = 0;
   private place(): void {
     const th = this.things, m = this.melt, set = (g: T.Group, x: T.Matrix4): void => { g.matrix.copy(x); g.matrixWorldNeedsUpdate = true; };
     if (this.right === 'tongs') this.R.held('tongs', this.tongsM).multiply(TONGS_FIT);

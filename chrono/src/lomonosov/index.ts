@@ -15,7 +15,7 @@ import { DESK, HEARTH, Walk } from './walk';
 
 /* «Прожить опыт Ломоносова»: the laboratory from his own eyes, `#lomonosov` in place of the film. The viewer walks where he likes,
    takes the weights, the spoon and the tongs in his own hands, and the copper answers (trial.ts). */
-declare global { interface Window { __lab?: { bench: Bench | Smelt; walk: Walk; scene: T.Scene; camera: T.Camera; glass: T.Scene; lens: ReturnType<typeof optics>; renderer: T.WebGLRenderer; frame(dt: number): void; run(seconds: number): void; cost(): number; at(x: number, y: number): void; on(id: string): void } } }
+declare global { interface Window { __lab?: { bench: Bench | Smelt; walk: Walk; scene: T.Scene; camera: T.Camera; glass: T.Scene; lens: ReturnType<typeof optics>; renderer: T.WebGLRenderer; frame(dt: number): void; run(seconds: number, seen?: boolean): void; cost(): number; at(x: number, y: number): void; on(id: string): void } } }
 
 /** `from`: where the eyes are when the room opens (page axes: x from the window wall, y up, −z down the hall); they come to the table by
  *  themselves. `leave` stops everything and gives the page back. */
@@ -224,7 +224,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     /** milliseconds of one picture, waited for to its last point */
     cost() { const gl = renderer.getContext(), t = performance.now(); draw(0); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); return performance.now() - t; },
     frame(dt) { still = true; tick(dt); draw(dt); },
-    run(seconds) { still = true; for (let i = 0; i < Math.round(seconds * 60); i++) tick(1 / 60); draw(0); },
+    run(seconds, seen = true) { still = true; for (let i = 0; i < Math.round(seconds * 60); i++) tick(1 / 60); if (seen) draw(0); },
     at(x, y) { at.set(x, y); },
     on(id) { const x = bench.find(id); if (x) { const p = onPage(x.at()); at.set(p[0] / innerWidth * 2 - 1, 1 - p[1] / innerHeight * 2); } },
   };
