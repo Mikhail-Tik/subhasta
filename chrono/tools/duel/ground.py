@@ -5,7 +5,7 @@ import numpy as np
 
 DEEP = .47
 WAY = (np.array([.62, -.35]), np.array([-1.62, 13.55]))          # the trodden strip, end to end: 14 m
-COAT = np.array([.30, 3.05])
+COAT = np.array([1.02, 3.12])
 D = (WAY[1] - WAY[0]) / np.linalg.norm(WAY[1] - WAY[0])
 N = np.array([D[1], -D[0]])
 
@@ -103,7 +103,7 @@ def _prints():
     trail([(1.9, -2.6), (1.05, -.9), (.75, -.2)], .30, .27, .62, 6)
     trail([(7.8, 9.4), (4.6, 10.6), (1.6, 11.7), (-1.0, 12.2)], .30, .31, .66, 7)                                  # from the road to the far end: two men in one track, nearly
     trail([(8.0, 9.9), (4.4, 10.9), (1.4, 12.2), (-1.25, 12.9)], .295, .29, .70, 8)
-    trail([(.95, 2.35), (1.35, 3.0), (1.05, 3.85), (.35, 4.35)], .30, .27, .5, 9)                                   # round the coat
+    trail([(.42, 1.0), (.98, 1.55), (1.75, 1.95)], .30, .25, .5, 9)                                   # round the coat
     trail([(-1.5, 9.9), (-2.2, 10.7), (-1.9, 11.6)], .29, .28, .55, 10)
     return out
 
@@ -137,10 +137,10 @@ def height(x, y, fine=True):
         wide = wi * .5 * (1 - .22 * np.exp(-((uu + .15) / .3) ** 2) + .06 * uu)            # a waist between the sole and the heel
         r = np.sqrt((np.abs(uu) ** 3.2) ** 1 + (np.abs(v) / wide) ** 2.6)
         if deep:
-            jag = 1 + .16 * noise(dx * 21 + px * 9, dy * 21, 91)
+            jag = 1 + .10 * noise(dx * 11 + px * 9, dy * 11, 91) + .04 * noise(dx * 31, dy * 31 + px, 93)
             back = np.where(uu < 0, uu / (1 + drag * .55), uu)                       # the drag of the leg
             r = np.sqrt(np.abs(back) ** 2.6 + (np.abs(v) / (wide * 1.28)) ** 2.4) * jag
-            cut = dep * (1 - .32 * np.clip(-uu - .8, 0, 1)) * sm(1.32, .72, r)
+            cut = dep * (1 - .32 * np.clip(-uu - .8, 0, 1)) * sm(1.36, .66, r)
             rim = .032 * np.exp(-((r - 1.42) / .24) ** 2) * (1 + .7 * noise(dx * 17, dy * 17 + px, 92))
             hole[near] = np.maximum(hole[near], cut)
             h[near] += rim * sm(.02, .0, hole[near]) * (1 - inn[near])
