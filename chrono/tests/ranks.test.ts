@@ -301,7 +301,7 @@ describe('the seams', () => {
     expect(crowd).toMatch(/if \(uAway\.z > 0\.0 && slotKind\(aSlot\) < 0\.5 && distance\(xz, uAway\.xy\) < uAway\.z\) return false;/);
     expect(vignettes).toMatch(/this\.room\.set\(room\.x, room\.z, room\.r\); nearest = -1;/);
     expect(vignettes).toMatch(/put\(own: \{ v: Vignette; p: \{ x: number; z: number \}; room: \{ x: number; z: number; r: number \}; books:/);
-    expect(view).toMatch(/this\.keepRanks\(\);\s+if \(this\.vignettes\) \{ this\.vignettes\.update\(this\.told, this\.sec \/ 60, this\.camera\.position\);/);
+    expect(view).toMatch(/this\.keepRanks\(\);\s+this\.keepCommand\(\);\s+if \(this\.vignettes\) \{ this\.vignettes\.update\(this\.told, this\.sec \/ 60, this\.camera\.position\);/);
   });
 
   it('he is in the ranks while he stands in his place and the battalion in its own; out of them the men are the army\'s again', () => {
