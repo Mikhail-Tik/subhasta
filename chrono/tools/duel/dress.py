@@ -13,8 +13,9 @@ from faces import PEOPLE
 
 who, W = sys.argv[1:3]
 bpy.ops.wm.read_factory_settings(use_empty=True)
-m = Man(**PEOPLE[who])
-P = {k: dict(v) for k, v in poses.POSES[who].items()}
+man = who.split('-')[0]                                               # danzas has two coats: the greatcoat, and danzas-frock under it
+m = Man(**PEOPLE[man])
+P = {k: dict(v) for k, v in poses.POSES[man].items()}
 if who == 'darchiac':
     from people import reach
     reach(m, P)
@@ -29,6 +30,8 @@ def seat(x, y, z):
 
 CUT = {'pushkin': dict(ease=.040, waist=.60, hem=.17, flare=.20, sleeve=.9),
        'dantes': dict(ease=.024, waist=.615, hem=.185, flare=.19, sleeve=1.05),
+       'danzas': dict(ease=.030, waist=.615, hem=.19, flare=.20, sleeve=1.0),
+       'danzas-frock': dict(ease=.012, waist=.605, hem=.40, flare=.09, sleeve=.75, open_front=.03),
        'darchiac': dict(ease=.013, waist=.605, hem=.315, flare=.10, sleeve=.75, open_front=.045)}[who]
 V, F, I = cloth.cut(m, **CUT)
 V, F = cloth.subdivided(V, F, 1)
@@ -63,6 +66,7 @@ if who == 'pushkin':
     d.value = 0
     d.keyframe_insert('value', frame=36)
 SET = {'pushkin': dict(mass=1.5, bend=9, stiff=22, gap=.012, frames=40, settle=34), 'dantes': dict(mass=.8, bend=3.2, stiff=20, gap=.007, frames=30, settle=30, wind=(260, (math.radians(90), 0, math.radians(70)))),
+       'danzas': dict(mass=.8, bend=3.4, stiff=20, gap=.009, frames=30, settle=26), 'danzas-frock': dict(mass=.5, bend=1.8, stiff=18, gap=.005, frames=30, settle=24),
        'darchiac': dict(mass=.5, bend=1.6, stiff=18, gap=.005, frames=30, settle=30, wind=(330, (math.radians(90), 0, math.radians(80))))}[who]
 C, B, bf = cloth.drape(m, V, F, lambda t: m.pose(**P, t=t), pins, extra=extra, **SET)
 np.savez_compressed(f'{W}/{who}-coat.npz', V=C, F=np.array(F), rest=V, under=under if who == 'pushkin' else 0.)

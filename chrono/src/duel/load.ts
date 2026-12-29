@@ -3,20 +3,24 @@ import farUrl from './far.webp?url&no-inline';
 import darchiac from './light-darchiac.webp?url&no-inline';
 import dantes from './light-dantes.webp?url&no-inline';
 import greatcoat from './light-greatcoat.webp?url&no-inline';
-import groundLight from './light-ground.webp?url&no-inline';
+import bare from './light-bare.webp?url&no-inline';
+import laid from './light-laid.webp?url&no-inline';
+import trodden from './light-way.webp?url&no-inline';
 import pushkin from './light-pushkin.webp?url&no-inline';
 import second from './light-second.webp?url&no-inline';
 import needlesUrl from './needles.webp?url&no-inline';
 import bin from './place.bin?url&no-inline';
 import placeUrl from './place.json?url&no-inline';
-import type { Joints } from './tread';
+import type { Joints } from './gait';
 
 export type Who = 'pushkin' | 'dantes' | 'darchiac';
-interface Raw { kind: 'solid' | 'hair' | 'eye' | 'needles' | 'bark'; name: string; min: number[]; size: number[]; n: number; position: number; normal?: number; uv?: number; colour?: number; range?: number; index?: number; count: number; wide?: number; strip?: number; bones?: number; weights?: number; who?: Who; head?: number; at?: number[] }
+interface Raw { kind: 'solid' | 'hair' | 'eye' | 'needles' | 'bark' | 'own'; name: string; min: number[]; size: number[]; n: number; position: number; normal?: number; uv?: number; colour?: number; range?: number; index?: number; count: number; wide?: number; strip?: number; bones?: number; weights?: number; held?: number; grip?: number; who?: Who; head?: number; at?: number[] }
 export interface Part extends Raw { geometry: T.BufferGeometry }
 export interface Place {
   gamma: number; parts: Raw[]; ranges: Record<string, number>; eye: number[];
-  ground: { nx: number; ny: number; x: number; y: number; z: number; lo: number; span: number; u: number[]; v: number[] };
+  /** the web of the snow in three states: as they found it, with the way trodden, with his coat on it (that one only round the coat: `patch` in threads, `rect` in the picture) */
+  ground: { nx: number; ny: number; x: number; y: number; bare: number; way: number; laid: number; patch: [number, number, number, number]; rect: number[]; lo: number; span: number; u: number[]; v: number[] };
+  own: { joints: Joints; eye: number[]; sole: number; buttons: number[][]; finger: number[]; palm: number[] };
   people: Record<Who, { neck: number[]; eyes: number[]; way: number; joints?: Joints; sole?: number }>;
   /** crumbs of snow: x, z, half the size */
   clods: { at: number; n: number };
@@ -38,33 +42,49 @@ function shape(p: Raw, b: ArrayBuffer): Part {
   if (p.uv !== undefined) g.setAttribute('uv', new T.BufferAttribute(new Uint16Array(b, p.uv, p.n * 2), 2, true));
   if (p.colour !== undefined) g.setAttribute('lit', new T.BufferAttribute(new Uint8Array(b, p.colour, p.n * 4), 4, true));
   if (p.bones !== undefined) { g.setAttribute('bones', new T.BufferAttribute(new Uint8Array(b, p.bones, p.n * 4), 4)); g.setAttribute('weights', new T.BufferAttribute(new Uint8Array(b, p.weights, p.n * 4), 4, true)); }
+  for (const k of ['held', 'grip'] as const) if (p[k] !== undefined) g.setAttribute(k, new T.BufferAttribute(new Int16Array(b, p[k], p.n * 4), 4, true));
   g.setIndex(new T.BufferAttribute(p.strip ? ribbons(p.n, p.strip) : p.wide === 4 ? new Uint32Array(b, p.index, p.count) : new Uint16Array(b, p.index, p.count), 1));
   g.boundingSphere = new T.Sphere(vec(p.min).addScaledVector(vec(p.size), .5), vec(p.size).length() / 2 + .3);
   return { ...p, geometry: g };
 }
 
 /** the snow as one web, fine by the viewer; its light lies in the threads' own numbers */
-function snow(p: Place, b: ArrayBuffer): T.BufferGeometry {
-  const { nx, ny, lo, span, u, v } = p.ground, x = new Float32Array(b, p.ground.x, nx), y = new Float32Array(b, p.ground.y, ny), z = new Uint16Array(b, p.ground.z, nx * ny);
-  const at = new Float32Array(nx * ny * 3), uv = new Float32Array(nx * ny * 2), ix = new Uint32Array((nx - 1) * (ny - 1) * 6);
+function snow(p: Place, b: ArrayBuffer): { web: T.BufferGeometry; x: Float32Array; z: Float32Array; bare: Float32Array; way: Float32Array; laid: Float32Array } {
+  const { nx, ny, lo, span, u, v, patch: [pi, pj, pn, pm] } = p.ground, x = new Float32Array(b, p.ground.x, nx), y = new Float32Array(b, p.ground.y, ny), z = y.map((q) => -q), n = nx * ny;
+  const real = (at: number, m: number): Float32Array => { const q = new Uint16Array(b, at, m), out = new Float32Array(m); for (let i = 0; i < m; i++) out[i] = lo + q[i]! / 65535 * span; return out; };
+  const bare = real(p.ground.bare, n), way = real(p.ground.way, n), laid = way.slice(), own = real(p.ground.laid, pn * pm);
+  for (let j = 0; j < pm; j++) laid.set(own.subarray(j * pn, (j + 1) * pn), (pj + j) * nx + pi);
+  const at = new Float32Array(n * 2), high = new Float32Array(n * 3), uv = new Float32Array(n * 2), lean = [new Int8Array(n * 4), new Int8Array(n * 4)] as const, ix = new Uint32Array((nx - 1) * (ny - 1) * 6);
   for (let j = 0, k = 0; j < ny; j++) for (let i = 0; i < nx; i++, k++) {
-    at[k * 3] = x[i]!; at[k * 3 + 1] = lo + z[k]! / 65535 * span; at[k * 3 + 2] = -y[j]!;
+    at[k * 2] = x[i]!; at[k * 2 + 1] = z[j]!; high[k * 3] = bare[k]!; high[k * 3 + 1] = way[k]!; high[k * 3 + 2] = laid[k]!;
     uv[k * 2] = u[0]! + i * u[1]!; uv[k * 2 + 1] = v[0]! + j * v[1]!;
   }
+  /* the slopes across and along of each state, half a unit to the byte */
+  const slope = (h: Float32Array, out: Int8Array, c: number): void => {
+    for (let j = 0, k = 0; j < ny; j++) { const a = Math.max(0, j - 1), e = Math.min(ny - 1, j + 1), dz = z[e]! - z[a]!; for (let i = 0; i < nx; i++, k++) { const l = Math.max(0, i - 1), r = Math.min(nx - 1, i + 1), f = (q: number): number => Math.max(-127, Math.min(127, Math.round(q / (1 + Math.abs(q)) * 127))); out[k * 4 + c] = f((h[j * nx + r]! - h[j * nx + l]!) / (x[r]! - x[l]!)); out[k * 4 + c + 1] = f((h[e * nx + i]! - h[a * nx + i]!) / dz); } }
+  };
+  slope(bare, lean[0], 0); slope(way, lean[0], 2); slope(laid, lean[1], 0);
   for (let j = 0, k = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
     /* the fold of a square goes along the slope, not across it, or a steep wall shows teeth */
     const a = j * nx + i, b = a + 1, c = a + nx + 1, d = a + nx;
-    if (Math.abs(z[a]! - z[c]!) <= Math.abs(z[b]! - z[d]!)) { ix[k++] = a; ix[k++] = b; ix[k++] = c; ix[k++] = a; ix[k++] = c; ix[k++] = d; }
+    if (Math.abs(laid[a]! - laid[c]!) <= Math.abs(laid[b]! - laid[d]!)) { ix[k++] = a; ix[k++] = b; ix[k++] = c; ix[k++] = a; ix[k++] = c; ix[k++] = d; }
     else { ix[k++] = a; ix[k++] = b; ix[k++] = d; ix[k++] = b; ix[k++] = c; ix[k++] = d; }
   }
-  const g = new T.BufferGeometry();
-  g.setAttribute('position', new T.BufferAttribute(at, 3)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setIndex(new T.BufferAttribute(ix, 1));
-  g.computeVertexNormals();
-  return g;
+  const web = new T.BufferGeometry();
+  web.boundingSphere = new T.Sphere(new T.Vector3(), 1e3);
+  web.setAttribute('position', new T.BufferAttribute(at, 2)); web.setAttribute('high', new T.BufferAttribute(high, 3)); web.setAttribute('uv', new T.BufferAttribute(uv, 2));
+  web.setAttribute('leanA', new T.BufferAttribute(lean[0], 4, true)); web.setAttribute('leanB', new T.BufferAttribute(lean[1], 4, true)); web.setIndex(new T.BufferAttribute(ix, 1));
+  return { web, x, z, bare, way, laid };
 }
 
+/** place.bin is packed; the browser unpacks it as it comes */
+const unpack = async (r: Response): Promise<ArrayBuffer> => {
+  const a = await r.arrayBuffer(), h = new Uint8Array(a, 0, 2);
+  return h[0] === 0x1f && h[1] === 0x8b ? new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : a;
+};
+
 export async function files(renderer: T.WebGLRenderer, done?: (share: number) => void) {
-  const lights = { pushkin, greatcoat, dantes, darchiac, second, ground: groundLight };
+  const lights = { pushkin, greatcoat, dantes, darchiac, second, bare, way: trodden, laid };
   let n = 0;
   const all = Object.keys(lights).length + 4, tick = <X>(x: X): X => { done?.(++n / all); return x; };
   const get = async (url: string): Promise<Response> => { const r = await fetch(url); if (!r.ok) throw new Error(url); return r; };
@@ -74,7 +94,7 @@ export async function files(renderer: T.WebGLRenderer, done?: (share: number) =>
     return tick(t);
   };
   const [place, bytes, needles, far, ...maps] = await Promise.all([
-    get(placeUrl).then((r) => r.json() as Promise<Place>).then(tick), get(bin).then((r) => r.arrayBuffer()).then(tick), image(needlesUrl), image(farUrl), ...Object.values(lights).map(image)]);
+    get(placeUrl).then((r) => r.json() as Promise<Place>).then(tick), get(bin).then(unpack).then(tick), image(needlesUrl), image(farUrl), ...Object.values(lights).map(image)]);
   return { place, needles, far, clods: new Float32Array(bytes, place.clods.at, place.clods.n * 3), light: Object.fromEntries(Object.keys(lights).map((k, i) => [k, maps[i]!])) as Record<keyof typeof lights, T.Texture>, parts: place.parts.map((p) => shape(p, bytes)), snow: snow(place, bytes) };
 }
 export type Files = Awaited<ReturnType<typeof files>>;

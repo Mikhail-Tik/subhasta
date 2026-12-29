@@ -93,14 +93,14 @@ class Carry:
 
 
 class Person:
-    def __init__(self, who, W):
+    def __init__(self, who, W, coat=None):
         self.who = who
         self.rng = np.random.default_rng(sum(map(ord, who)))
         self.m = m = Man(**PEOPLE[who])
         self.pose = {k: dict(v) for k, v in poses.POSES[who].items()}
         self.fingers()
         self.X = m.pose(**self.pose)
-        d = np.load(f'{W}/{who}-coat.npz')
+        d = np.load(f'{W}/{coat or who}-coat.npz')
         ok = lambda p: p[:, 2].min() > -.3
         self.CV, self.CF, u = tidy(d['V'], d['F'].tolist(), ok)
         self.CR = d['rest'][u]
@@ -120,7 +120,7 @@ class Person:
     def fingers(self):
         P, m = self.pose, self.m
         t = dict(P['turns'])
-        bend = {'pushkin': dict(R=(48, 62, 40), L=(18, 24, 16)), 'dantes': dict(R=(16, 24, 16), L=(9, 18, 12)), 'darchiac': dict(R=(30, 48, 30), L=(20, 30, 20))}[self.who]
+        bend = {'pushkin': dict(R=(48, 62, 40), L=(18, 24, 16)), 'dantes': dict(R=(16, 24, 16), L=(9, 18, 12)), 'darchiac': dict(R=(30, 48, 30), L=(20, 30, 20)), 'danzas': dict(R=(16, 22, 14), L=(30, 44, 28))}[self.who]
         for s, (a, b, c) in bend.items():
             i, k = m.head(f'finger2-1.{s}'), m.head(f'finger5-1.{s}')
             ax = (k - i) / np.linalg.norm(k - i)
@@ -164,7 +164,7 @@ class Person:
         q, e = stand, self.mid
         blob = lambda x, y, z, a, b, c: np.exp(-(((np.abs(q[:, 0]) - x) / a) ** 2 + ((q[:, 1] - e[1] - y) / b) ** 2 + ((q[:, 2] - e[2] - z) / c) ** 2))
         red = np.clip(.9 * blob(0, -.035, -.040, .014, .03, .014) + .62 * blob(.044, .01, -.038, .020, .04, .018) + .7 * blob(.078, .09, -.015, .02, .03, .04), 0, 1)
-        jaw = np.clip(blob(0, .01, -.105, .060, .07, .030) + .6 * blob(.045, .04, -.085, .025, .05, .03), 0, 1) * {'pushkin': .8, 'dantes': .35, 'darchiac': .6}[self.who]
+        jaw = np.clip(blob(0, .01, -.105, .060, .07, .030) + .6 * blob(.045, .04, -.085, .025, .05, .03), 0, 1) * {'pushkin': .8, 'dantes': .35, 'darchiac': .6}.get(self.who, 0.)
         for s in (-1, 1):                                           # and the brow's own shadow on the skin under its hairs
             c = self.eyes['l' if s > 0 else 'r'][0]
             t = ((q[:, 0] - c[0]) * s + .0165) / .047
@@ -173,7 +173,7 @@ class Person:
         if self.who == 'pushkin':                                     # thirty-seven, and a bad winter: shadow under the eyes and beside the mouth
             line = lambda x0, z0, x1, z1, w: np.exp(-((np.abs(np.abs(q[:, 0]) - x0 - (x1 - x0) * np.clip((q[:, 2] - e[2] - z0) / (z1 - z0), 0, 1))) / w) ** 2) * sm(z1 - .006, z1 + .006, q[:, 2] - e[2]) * sm(z0 + .006, z0 - .006, q[:, 2] - e[2]) * (q[:, 1] < e[1] + .02)
             jaw = jaw + .60 * blob(.030, -.005, -.0165, .016, .03, .0060) + .35 * line(.0205, -.036, .031, -.066, .0032) + .35 * blob(.050, .02, -.052, .014, .04, .020)
-        pale = {'pushkin': np.array([.90, .85, .83]), 'dantes': np.array([1.04, .98, .95]), 'darchiac': np.array([.96, .90, .84])}[self.who]
+        pale = {'pushkin': np.array([.90, .85, .83]), 'dantes': np.array([1.04, .98, .95]), 'darchiac': np.array([.96, .90, .84])}.get(self.who, np.ones(3))
         self.solid[-1]['tint'] = pale * (1 - red[:, None] * np.array([.02, .30, .26])) * (1 - jaw[:, None] * np.array([.26, .20, .13]))
         cuff = np.abs(m.head('wrist.L')[0]) - .035
         hand = [q for q in self.bf if (np.abs(P[q][:, 0]) > cuff).all()]
@@ -198,7 +198,7 @@ class Person:
         # eyes
         for s, gaze in (('l', None), ('r', None)):
             c, r = self.eyes[s]
-            yaw, pitch = {'pushkin': (-6, -2), 'dantes': (3, 9), 'darchiac': (7, 1)}[self.who]
+            yaw, pitch = {'pushkin': (-6, -2), 'dantes': (3, 9), 'darchiac': (7, 1)}.get(self.who, (0, 0))
             f = rot((0, 0, 1), yaw) @ rot((1, 0, 0), pitch) @ np.array([0, -1., 0])
             a = np.cross(f, [0, 0, 1.])
             a /= np.linalg.norm(a)
@@ -208,7 +208,7 @@ class Person:
             r_ = r * .985 * (1 + .045 * np.maximum(0, 1 - (th / math.radians(27)) ** 2))            # the cornea stands out
             V = c + (np.cos(th)[:, None, None] * f + np.sin(th)[:, None, None] * (np.cos(ph)[None, :, None] * a + np.sin(ph)[None, :, None] * b)) * r_[:, None, None]
             V, F = grid(V, True)
-            iris = {'pushkin': lin(0x47565f), 'dantes': lin(0x46566a), 'darchiac': lin(0x4d3524)}[self.who]
+            iris = {'pushkin': lin(0x47565f), 'dantes': lin(0x46566a), 'darchiac': lin(0x4d3524)}.get(self.who, lin(0x4d3524))
             d = np.degrees(np.repeat(th, 28))
             streak = 1 + .35 * np.sin(np.tile(ph, len(th)) * 9 + 1) * np.sin(np.tile(ph, len(th)) * 5)
             C = np.where((d < 9.6)[:, None], .004, np.where((d < 25)[:, None], iris * (streak * (1.15 - .7 * sm(20, 25, d)))[:, None], np.array([.40, .35, .33]) * (1 - .35 * sm(38, 70, d))[:, None]))
@@ -526,6 +526,26 @@ def pushkin(W):
     return p
 
 
+def cape(p):
+    """to the elbow, open in front, over whatever the coat does under it"""
+    cape_rows = []
+    zt = p.CR[(np.abs(p.CR[:, 0]) < .13)][:, 2].max()
+    c = p.CR[(np.abs(p.CR[:, 0]) < .13) & (p.CR[:, 2] > zt - .05)].mean(0)
+    w = np.linspace(.10, math.tau - .10, 84)
+    for j in range(18):
+        u = j / 17
+        R_ = .07 + .235 * u
+        g = np.stack([c[0] + np.sin(w) * R_ * 1.12, c[1] - np.cos(w) * R_ * (.72 + .1 * np.cos(w)), np.full(len(w), zt + .02 - .40 * u ** 1.55)], 1)
+        cape_rows.append(p.carry.many(g, .009 + .012 * u + .007 * u * np.sin(w * 6 + 1) + .004 * u * np.sin(w * 13)))
+    Q = np.array(cape_rows)
+    for _ in range(5):
+        Q[1:-1] = (Q[:-2] + 2 * Q[1:-1] + Q[2:]) / 4
+        Q[:, 1:-1] = (Q[:, :-2] + 2 * Q[:, 1:-1] + Q[:, 2:]) / 4
+    V, F = grid(Q)
+    V, F = cloth.solidify(V, F, .004)
+    return V, F
+
+
 def dantes(W):
     p = Person('dantes', W)
     r = p.rng
@@ -580,22 +600,7 @@ def dantes(W):
     p.put('peak', fr(V), F, 'patent', smooth=1)
     # collar and cape
     p.collar([(.0, .0), (.002, .03), (.006, .062), (.012, .070), (.022, .064), (.030, .034), (.034, .006)], 'collar', 'greycoat', .18, .002)
-    cape_rows = []
-    zt = p.CR[(np.abs(p.CR[:, 0]) < .13)][:, 2].max()
-    c = p.CR[(np.abs(p.CR[:, 0]) < .13) & (p.CR[:, 2] > zt - .05)].mean(0)
-    w = np.linspace(.10, math.tau - .10, 84)
-    for j in range(18):
-        u = j / 17
-        R_ = .07 + .235 * u
-        g = np.stack([c[0] + np.sin(w) * R_ * 1.12, c[1] - np.cos(w) * R_ * (.72 + .1 * np.cos(w)), np.full(len(w), zt + .02 - .40 * u ** 1.55)], 1)
-        cape_rows.append(p.carry.many(g, .009 + .012 * u + .007 * u * np.sin(w * 6 + 1) + .004 * u * np.sin(w * 13)))
-    Q = np.array(cape_rows)
-    for _ in range(5):
-        Q[1:-1] = (Q[:-2] + 2 * Q[1:-1] + Q[2:]) / 4
-        Q[:, 1:-1] = (Q[:, :-2] + 2 * Q[:, 1:-1] + Q[:, 2:]) / 4
-    V, F = grid(Q)
-    V, F = cloth.solidify(V, F, .004)
-    p.put('cape', V, F, 'greycoat', smooth=1)
+    p.put('cape', *cape(p), 'greycoat', smooth=1)
     return p
 
 

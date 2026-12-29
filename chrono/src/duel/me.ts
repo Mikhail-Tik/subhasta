@@ -1,0 +1,190 @@
+import * as T from 'three';
+import type { Files } from './load';
+import { axis, RAD, sm, swing, UP, Walker } from './gait';
+import { along } from './ground';
+import { MARK, type Stage } from './men';
+import { matter, type Shared } from './matter';
+import type { Heard } from './sound';
+import { Stride, wrap } from './walk';
+
+/* The viewer is Danzas: a heavy greatcoat, one good hand, the other in a sling since Brailov. He treads the snow, he is free to go to anyone;
+   where the tenth pace falls his hand goes to the buttons by itself. Nothing is written over the picture until the coat lies there. */
+export interface Will { /** where he wants to go, by his own eyes: to the right, ahead */ x: number; y: number; /** the finger or the button is held */ press: boolean }
+type Story = Generator<undefined, void, undefined>;
+const LINE = 'Барьер. Это ваша шинель.';
+
+export class Me {
+  readonly walker: Walker; readonly stride: Stride;
+  readonly will: Will = { x: 0, y: 0, press: false };
+  /** worn, being undone, in the hand, thrown, lying */
+  state: 'worn' | 'undo' | 'slip' | 'held' | 'fly' | 'off' = 'worn';
+  /** how hard he breathes 0…1, how cold it has become */
+  toil = 0; cold = 0;
+  /** where the eyes would like to go if the viewer leaves them alone: yaw, pitch, how much */
+  drawn: { x: number; y: number; z: number; k: number } | null = null;
+  readonly eye = new T.Vector3();
+  roll = 0;
+  readonly breath = { value: new T.Vector3(9, 1, 0) };
+  private hand: { at: T.Vector3; turn: T.Quaternion; k: number } = { at: new T.Vector3(), turn: new T.Quaternion(), k: 0 };
+  private goal: { at: () => T.Vector3; turn: () => T.Quaternion; k: number; quick: number } | null = null;
+  private story: Story | null = null;
+  private undone = 0; private shut = 0; private slip = 0; private puff = 0; private long = 2.6; private stood = 0; private wrist = new T.Vector3(); private was = new T.Vector3(); private sway = new T.Vector2(); private swayV = new T.Vector2();
+  private readonly rest: { finger: T.Vector3; palm: T.Vector3; eye: T.Vector3 };
+  private readonly parts: Record<string, T.Mesh> = {};
+  private readonly skin: ReturnType<typeof matter>['mine'];
+  /** the body's own directions, as he stands now */
+  readonly F = new T.Vector3(0, 0, 1); readonly S = new T.Vector3(1, 0, 0);
+
+  constructor(scene: T.Scene, private readonly f: Files, m: ReturnType<typeof matter>, private readonly s: Shared, walker: Walker, private readonly stage: Stage, private readonly tell: (h: Heard) => void, private readonly say: (line: string) => void) {
+    const o = f.place.own;
+    this.walker = walker; this.stride = new Stride(walker, stage.ground, 5, .105);
+    walker.lags = [.03, .12, .21, .30, .39]; walker.arms = { L: 0, R: .45 };
+    this.rest = { finger: new T.Vector3(...o.finger as [number, number, number]), palm: new T.Vector3(...o.palm as [number, number, number]), eye: new T.Vector3(...o.eye as [number, number, number]) };
+    this.skin = m.mine;
+    for (const p of f.parts) if (p.kind === 'own') { const q = new T.Mesh(p.geometry, m.own(p)); q.frustumCulled = false; q.name = p.name; this.parts[p.name] = q; scene.add(q); }
+  }
+  /** set him on his feet at a place, facing a way */
+  stand(x: number, z: number, yaw: number): void {
+    const w = this.walker, side = (k: number) => { const px = x + Math.cos(yaw) * k * .12, pz = z - Math.sin(yaw) * k * .12, y = yaw - w.way + k * .1; return { x: px, z: pz, yaw: y, ...this.stage.ground.bed(px, pz, y + w.way) }; };
+    w.place(side(1), side(-1));
+    for (const q of [w.stand.L, w.stand.R]) this.stage.ground.press(q.x, q.z, q.yaw + w.way, q.deep, 0);
+  }
+  /** as it is when all is done: the coat lies there */
+  after(): void { this.state = 'off'; this.cold = 1; this.s.laid.value = 1; this.s.coat.fly.value = 1; }
+  get steps(): number { return this.stride.taken; }
+
+  tick(dt: number, look: { yaw: number; pitch: number }): void {
+    const t = this.stage.time, h = this.stride.here, w = this.will, busy = this.state === 'slip' || this.state === 'held' || this.state === 'fly', face = look.yaw + Math.PI;
+    const n = Math.hypot(w.x, w.y);
+    if (n > .1 && !busy) {
+      const f = [Math.sin(face), Math.cos(face)] as const, dx = (f[0] * w.y - f[1] * w.x) / n, dz = (f[1] * w.y + f[0] * w.x) / n;      // his right is (−cos, sin)
+      if (this.stride.ready(t)) { const turn = Math.max(-.6, Math.min(.6, wrap(face - h.yaw))); this.stride.go(t, dx, dz, h.yaw + turn); }
+      this.stood = 0;
+    } else { this.stride.still(t, face); if (t > this.walker.busyTill) this.stood += dt; }
+    /* the mark: d'Archiac has stamped it, or the viewer has paced it out himself; he only has to stand there */
+    const [s, l] = along(h.x, h.z);
+    if (this.state === 'worn' && this.stage.marked && Math.abs(s - MARK) < 1.05 && Math.abs(l) < .6 && this.stood > .5) { this.state = 'undo'; this.story = this.take(); }
+    this.story?.next();
+
+    const cold = this.state === 'off' ? 1 : this.state === 'undo' ? this.undone / 6 * .35 : busy ? .7 : 0;
+    this.cold += (cold - this.cold) * (1 - Math.exp(-dt * .9));
+    this.breathe(dt, look);
+  }
+
+  private breathe(dt: number, look: { yaw: number; pitch: number }): void {
+    const steps = this.walker.steps, last = steps[steps.length - 1], t = this.stage.time;
+    const work = last && t < last.at + last.long ? .25 + .75 * sm(.05, .28, Math.max(last.from.deep, last.to.deep)) : 0;
+    this.toil += (work - this.toil) * (1 - Math.exp(-dt * (work > this.toil ? .16 : .07)));
+    this.puff += dt;
+    if (this.puff > this.long) {
+      this.puff = 0; this.long = 3.4 - 1.75 * this.toil - .5 * this.cold;
+      const out = 1 - .12 * this.toil;
+      this.tell({ t: t + .02, voice: 'out', loud: .05 + .16 * this.toil + .10 * this.cold, pan: 0, rate: out + .25 * this.toil });
+      this.tell({ t: t + this.long * .55, voice: 'in', loud: .025 + .11 * this.toil + .06 * this.cold, pan: 0, rate: 1 + .3 * this.toil });
+    }
+    this.breath.value.set(this.puff + .05, .75 + .35 * this.toil, (.30 + .45 * this.toil + .75 * this.cold) * (look.pitch > -.75 ? 1 : .5));
+  }
+
+  /** posture, hand, eyes; after all have moved */
+  pose(dt: number, look: { yaw: number; pitch: number }): void {
+    const t = this.stage.time, w = this.walker, h = this.stride.here, off = wrap(look.yaw + Math.PI - h.yaw) / RAD, head = Math.max(-80, Math.min(80, off));
+    const g = this.goal, k = 1 - Math.exp(-dt * (g?.quick ?? 5));
+    if (g) { const at = g.at(), q = g.turn(); if (this.hand.k < .02) { this.hand.at.copy(at); this.hand.turn.copy(q); } this.hand.at.lerp(at, k); this.hand.turn.slerp(q, k); }
+    this.hand.k += ((g?.k ?? 0) - this.hand.k) * (1 - Math.exp(-dt * (g ? 4.5 : 3)));
+    const shake = this.cold * (this.state === 'off' ? 1 : .45), trembling = new T.Vector3(Math.sin(t * 53) * .0012 + Math.sin(t * 31) * .0010, Math.sin(t * 47 + 1) * .0014, Math.sin(t * 41 + 2) * .0010).multiplyScalar(shake * (1 + .5 * Math.sin(t * 1.7)));
+    const r = w.pose(t, [0, 0, 0], { chest: head * .28, head: head * .72, up: Math.max(-40, Math.min(30, look.pitch / RAD)) * .5 }, this.hand.k > .01 ? { at: this.hand.at.clone().add(trembling), k: sm(0, 1, this.hand.k), hand: this.hand.turn } : undefined);
+    this.F.set(Math.sin(r.yaw + w.way), 0, Math.cos(r.yaw + w.way)); this.S.set(this.F.z, 0, -this.F.x);
+    this.wrist.copy(r.wrist);
+    /* the eyes: over the neck, forward of it, and lower when he looks down */
+    const from = this.rest.eye.clone().sub(w.rest.neck!), q = new T.Quaternion().setFromEuler(new T.Euler(look.pitch * .8, look.yaw, 0, 'YXZ'));
+    this.eye.copy(r.neck).add(new T.Vector3(from.x, from.y, -Math.abs(from.z)).applyQuaternion(q));
+    this.eye.y += .0045 * Math.sin(t * 1.7) + .006 * this.toil * Math.sin(t * 6.283 / Math.max(1, this.long));
+    this.roll = -.012 * r.side * Math.cos(look.yaw + Math.PI - r.yaw - w.way) + .0016 * Math.sin(t * .43);
+    /* clothes */
+    const b = this.f.place.own.buttons, u = this.undone, i = Math.min(5, Math.floor(u)), y0 = i === 0 ? 1.75 : b[i - 1]![1]! - .055, y1 = i >= 5 && u >= 5 ? -1 : b[i]![1]! - .055;
+    this.skin.undone.value = u <= 0 ? 9 : u >= 6 ? -1 : y0 + (y1 - y0) * Math.min(1, u - i);
+    this.skin.slip.value = this.slip; this.skin.shut.value += (this.shut - this.skin.shut.value) * (1 - Math.exp(-dt * 9));
+    this.skin.at.value.copy(this.bone('chest', w.rest.chest!)); this.skin.right.value.copy(this.S).negate(); this.skin.ahead.value.copy(this.F);
+    const on = this.state === 'worn' || this.state === 'undo' || this.state === 'slip';
+    this.parts.coat!.visible = on; this.parts.frock!.visible = !on || u > 0;
+    const thing = this.coat; if (thing) thing.visible = !on;
+    if (this.state === 'held' || (this.state === 'fly' && this.s.coat.fly.value < .02)) this.hang(dt);
+  }
+  coat: T.Object3D | null = null;
+  private bone(n: 'chest' | 'pelvis' | 'handR', v: T.Vector3): T.Vector3 { return v.clone().applyMatrix4(this.walker.bone[n]); }
+  /** the coat hangs from the fist: down, across his front, and lags behind the hand */
+  private hang(dt: number): void {
+    const p = this.fist(), v = p.clone().sub(this.was).divideScalar(Math.max(dt, 1e-3)); this.was.copy(p);
+    if (v.length() < 6) { const ax = v.dot(this.S), az = v.dot(this.F); this.swayV.x += (-ax * .30 - this.sway.x) * 34 * dt - this.swayV.x * 3.4 * dt; this.swayV.y += (-az * .30 - this.sway.y) * 34 * dt - this.swayV.y * 3.4 * dt; this.sway.addScaledVector(this.swayV, dt); this.sway.clampLength(0, .45); }
+    this.s.coat.sway.value.copy(this.sway);
+    this.s.coat.hold.value.makeBasis(this.S, UP, this.F).setPosition(p);
+  }
+  private fist(): T.Vector3 { return this.bone('handR', this.walker.rest.wristR!.clone().addScaledVector(this.rest.finger, .085).addScaledVector(this.rest.palm, .025)); }
+
+  /** fingers this way, palm that way, in his own frame: to his left, up, ahead */
+  private turned(finger: [number, number, number], palm: [number, number, number], twist = 0): T.Quaternion {
+    const v = (a: [number, number, number]): T.Vector3 => new T.Vector3().addScaledVector(this.S, a[0]).addScaledVector(UP, a[1]).addScaledVector(this.F, a[2]).normalize(), d = v(finger);
+    return axis(d, twist).multiply(swing(this.rest.finger, this.rest.palm, d, v(palm)));
+  }
+  private place(left: number, up: number, ahead: number, of: 'chest' | 'pelvis' = 'chest'): T.Vector3 { return this.bone(of, this.walker.rest[of]!).addScaledVector(this.S, left).addScaledVector(UP, up).addScaledVector(this.F, ahead); }
+  private *until(s: number, also?: (u: number) => void): Story { const a = this.stage.time; for (;;) { const u = (this.stage.time - a) / s; also?.(Math.min(1, u)); if (u >= 1) return; yield; } }
+  private sound(voice: Heard['voice'], loud: number, rate = 1, late = 0, pan = .15): void { this.tell({ t: this.stage.time + late, voice, loud, pan, rate }); }
+
+  /** the coat: six buttons with one hand, off, and down on the snow. It can be left half undone; from the shoulders on it goes by itself */
+  private *take(): Story {
+    const away = (): boolean => { const h = this.stride.here, [s, l] = along(h.x, h.z); return this.stood === 0 || Math.abs(s - MARK) > 1.3 || Math.abs(l) > .8; };
+    for (;;) {
+      const i = Math.floor(this.undone + 1e-3); if (i >= 6) break;
+      if (away()) { this.goal = null; this.drawn = null; this.shut = 0; while (away() || this.stood < .5) yield; }
+      const b = this.f.place.own.buttons[i]!, low = i > 3;
+      let twist = 0;
+      const finger: [number, number, number] = [.78, .42 - .10 * i, -.30], palm: [number, number, number] = [-.25, .1, -1];
+      this.goal = { k: 1, quick: 11, turn: () => this.turned(finger, palm, twist), at: () => this.bone(low ? 'pelvis' : 'chest', new T.Vector3(...b as [number, number, number])).sub(new T.Vector3().addScaledVector(this.S, finger[0]).addScaledVector(UP, finger[1]).addScaledVector(this.F, finger[2]).normalize().multiplyScalar(.155)).addScaledVector(this.F, .022) };
+      const look = (): T.Vector3 => this.bone('chest', new T.Vector3(...b as [number, number, number])).addScaledVector(this.F, .10), p = look(); this.drawn = { x: p.x, y: p.y, z: p.z, k: i === 0 ? 1.6 : .8 };
+      this.shut = .45;
+      yield* this.until(i === 0 ? .95 : .34);
+      /* it gives at the second try; quicker if the viewer holds on */
+      let u = 0; this.sound('cloth', .10, 1.3 + .1 * i);
+      while (u < 1) { u += (this.last ?? 1 / 60) * (this.will.press ? 2.4 : 1.25); twist = 16 * Math.sin(u * 9.4) * (1 - u * .4); yield; }
+      this.sound('button', .30, .92 + .05 * i); this.sound('cloth', .16, 1 + .07 * i, .05);
+      const from = i; yield* this.until(.22, (k) => { this.undone = from + sm(0, 1, k); });
+      this.undone = i + 1;
+    }
+    /* off the left shoulder first, that arm cannot help; then round the back into the right hand */
+    this.state = 'slip'; this.shut = 1; this.sound('cloth', .42, .8); this.sound('cloth', .36, .66, .55); this.sound('cloth', .3, .9, 1.1);
+    let u = 0;
+    const path = (): T.Vector3 => { const a = sm(0, .34, u), c = sm(.34, 1, u); return this.place(.10 - .18 * a - .36 * c, .27 + .05 * a - .28 * c, .22 + .10 * a * (1 - c) - .30 * c); };
+    this.goal = { k: 1, quick: 9, at: path, turn: () => { const c = sm(.3, 1, u); return this.turned([.8 * (1 - c) - .2 * c, .5 - 1.1 * c, -.1 - .2 * c], [-.1 + .9 * c, 0, -1 + .8 * c]); } };
+    this.drawn = { x: .62, y: -.1, z: -4.2, k: 1.1 };
+    yield* this.until(.45);
+    yield* this.until(1.45, (k) => { u = k; this.slip = sm(.12, 1, k); });
+    this.state = 'held'; this.was.copy(this.fist()); this.sway.set(0, -.3);
+    /* round from behind and out before him; there it hangs a moment, heavier than one thinks */
+    let v = 0;
+    this.goal = { k: 1, quick: 8, at: () => this.place(-.26 - .24 * Math.sin(Math.PI * v) - .02 * v, -.01 + .13 * v, -.08 + .50 * v), turn: () => this.turned([-.2 + .5 * v, -.6 - .1 * v, .2 + .6 * v], [.8, -.2, -.2]) };
+    this.sound('cloth', .32, .75);
+    yield* this.until(1.15, (k) => { v = sm(0, 1, k); });
+    const t = this.stage.time; let let_ = false; while (this.stage.time < t + 3.2 && !let_) { if (this.stage.time > t + .7 && (this.will.press || this.will.y > .3)) let_ = true; yield; }
+    /* thrown: back a little, forward, and gone */
+    let q = 0; this.state = 'fly';
+    this.goal = { k: 1, quick: 15, at: () => this.place(-.28 - .14 * sm(0, .5, q) + .26 * sm(.5, 1, q), .12 - .10 * sm(0, .5, q) + .26 * sm(.5, 1, q), .42 - .26 * sm(0, .5, q) + .34 * sm(.5, 1, q)), turn: () => this.turned([.3, -.7 + .8 * sm(.5, 1, q), .8], [.7, -.5, 0]) };
+    this.sound('cloth', .5, .7, .25);
+    yield* this.until(.72, (k) => { q = k; });
+    this.shut = 0; this.sound('cloth', .45, .6, .1);
+    let down = false; const g = this.stage.ground;
+    yield* this.until(.86, (k) => {
+      this.s.coat.fly.value = Math.max(.021, k);
+      this.s.laid.value = sm(.70, .96, k); g.laid = this.s.laid.value;
+      if (k > .74 && !down) { down = true; this.sound('fall', .85, 1, 0, .25); this.fell = this.stage.time; }
+    });
+    this.s.coat.fly.value = 1; this.s.laid.value = 1; g.laid = 1; this.state = 'off'; this.stage.me.off = true; this.goal = null; this.shut = .15;
+    yield* this.until(1.1);
+    this.say(LINE); this.drawn = null; this.walker.arms.R = .7;
+    yield* this.until(3); this.shut = .55;
+    for (;;) yield;
+  }
+  /** when the coat touched the snow */
+  fell = -99;
+  /** the last frame's length, for what is counted by frames */
+  last: number | null = null;
+}

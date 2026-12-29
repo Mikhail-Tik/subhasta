@@ -27,8 +27,8 @@ def seat_of(p, at, a):
 
 class Snow:
     """the ground's height with all that lies, sits and stands in it"""
-    def __init__(self, people, coats):
-        self.people, self.coats = people, coats
+    def __init__(self, people, coats, way=True):
+        self.people, self.coats, self.way = people, coats, way
         self.at = {}
         for who, p in people.items():
             (x, y), a = STAND[who]
@@ -45,7 +45,7 @@ class Snow:
             self.at[who] = (np.array([x, y, z]), turn(a), a)
         self.boots = []
         for who, p in people.items():
-            if who == 'dantes':                                       # he walks: the page presses his feet in
+            if who in ('dantes', 'darchiac'):                                       # he walks: the page presses his feet in
                 continue
             t, R, a = self.at[who]
             b = next(s for s in p.solid if s['name'].endswith('boots'))['V'] @ R.T + t
@@ -60,7 +60,7 @@ class Snow:
 
     def __call__(self, x, y):
         x, y = np.asarray(x, float), np.asarray(y, float)
-        h = G.height(x, y)
+        h = G.height(x, y, way=self.way)
         if 'pushkin' in self.people:
             t, R, a = self.at['pushkin']
             f = seat_of(self.people['pushkin'], t[:2], a)

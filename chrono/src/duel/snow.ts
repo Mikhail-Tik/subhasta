@@ -1,8 +1,8 @@
 import * as T from 'three';
 import type { Files } from './load';
-import type { Shared } from './matter';
+import type { Beat } from './gait';
+import { TRACE, type Shared } from './matter';
 import { SKY } from './sky';
-import type { Tread } from './tread';
 
 /* Loose snow: the lumps that lie along the way and crumble in it, and what a boot throws when it is torn out or stamped in. */
 const lump = (detail: number, seed: number): T.BufferGeometry => {
@@ -16,16 +16,19 @@ const lump = (detail: number, seed: number): T.BufferGeometry => {
 };
 
 /** the lumps take the light of the snow they lie on */
-export function crumbs(f: Files, ground: (x: number, z: number) => number, uv: (x: number, z: number) => [number, number]): T.Group {
+export function crumbs(f: Files, s: Shared, ground: (x: number, z: number) => number, uv: (x: number, z: number) => [number, number]): T.Group {
   const out = new T.Group();
   let k = 271837;
   const rand = (): number => { k = Math.imul(k ^ (k >>> 15), 2246822519) + 0x9e3779b9 | 0; return ((k ^ (k >>> 13)) >>> 0) / 4294967296; };
   const some = [...Array(f.place.clods.n).keys()].map((i) => [f.clods[i * 3]!, f.clods[i * 3 + 1]!, f.clods[i * 3 + 2]!] as const);
   const mat = new T.ShaderMaterial({
-    uniforms: { map: { value: f.light.ground }, range: { value: f.place.ranges.ground } },
+    uniforms: { map: { value: f.light.way }, range: { value: f.place.ranges.way }, trace: s.trace },
     vertexShader: /* glsl */ `
       attribute vec2 on; varying vec3 vN, vP; varying vec2 vOn;
-      void main() { vec4 p = instanceMatrix * vec4(position, 1.); vP = p.xyz; vN = normalize(mat3(instanceMatrix) * normal); vOn = on; gl_Position = projectionMatrix * viewMatrix * p; }`,
+      ${TRACE}
+      void main() {
+        /* they come as the way is made */
+        vec4 o = instanceMatrix * vec4(0., 0., 0., 1.), p = instanceMatrix * vec4(position * smoothstep(.45, .95, traced(o.xz).r), 1.); vP = p.xyz; vN = normalize(mat3(instanceMatrix) * normal); vOn = on; gl_Position = projectionMatrix * viewMatrix * p; }`,
     fragmentShader: /* glsl */ `
       uniform sampler2D map; uniform float range; varying vec3 vN, vP; varying vec2 vOn;
       ${SKY}
@@ -35,8 +38,8 @@ export function crumbs(f: Files, ground: (x: number, z: number) => number, uv: (
         gl_FragColor = vec4(aired(c, to, length(to)), 1.);
       }`,
   });
-  for (const [kind, from, to] of [[0, 0, .011], [1, .011, 1]] as const) for (let s = 0; s < 3; s++) {
-    const mine = some.filter(([, , r], i) => r >= from && r < to && i % 3 === s), g = lump(kind, s * 2.1 + 1), on = new Float32Array(mine.length * 2), m = new T.InstancedMesh(g, mat, mine.length), q = new T.Object3D();
+  for (const [kind, from, to] of [[0, 0, .011], [1, .011, 1]] as const) for (let c = 0; c < 3; c++) {
+    const mine = some.filter(([, , r], i) => r >= from && r < to && i % 3 === c), g = lump(kind, c * 2.1 + 1), on = new Float32Array(mine.length * 2), m = new T.InstancedMesh(g, mat, mine.length), q = new T.Object3D();
     mine.forEach(([x, z, r], i) => {
       q.position.set(x, ground(x, z) + r * .18, z); q.rotation.set(rand() * 6.3, rand() * 6.3, rand() * 6.3); q.scale.set(r * (.8 + rand() * .7), r * (.6 + rand() * .5), r * (.8 + rand() * .6)); q.updateMatrix(); m.setMatrixAt(i, q.matrix);
       on.set(uv(x, z), i * 2);
@@ -47,27 +50,27 @@ export function crumbs(f: Files, ground: (x: number, z: number) => number, uv: (
   return out;
 }
 
-const BEATS = 6, EACH = 130;
-/** clods and powder off his boots; each grain flies by its own throw from the beat it belongs to */
-export function thrown(s: Shared, tread: Tread): { points: T.Points; follow(time: number): void } {
+const BEATS = 10, EACH = 130;
+/** clods and powder off boots, and off the coat when it falls; each grain flies by its own throw from the beat it belongs to */
+export function thrown(s: Shared, beats: (time: number) => Beat[]): { points: T.Points; follow(time: number): void } {
   const n = BEATS * EACH, seed = new Float32Array(n * 4), beat = new Float32Array(n);
   let k = 903;
   const rand = (): number => { k = Math.imul(k ^ (k >>> 15), 2246822519) + 0x9e3779b9 | 0; return ((k ^ (k >>> 13)) >>> 0) / 4294967296; };
   for (let i = 0; i < n; i++) { beat[i] = Math.floor(i / EACH); for (let j = 0; j < 4; j++) seed[i * 4 + j] = rand(); }
-  const g = new T.BufferGeometry(), at = Array.from({ length: BEATS }, () => new T.Vector4(0, -9, 0, -9)), how = Array.from({ length: BEATS }, () => new T.Vector2());
+  const g = new T.BufferGeometry(), at = Array.from({ length: BEATS }, () => new T.Vector4(0, -9, 0, -9)), how = Array.from({ length: BEATS }, () => new T.Vector3());
   g.setAttribute('position', new T.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('seed', new T.BufferAttribute(seed, 4)); g.setAttribute('beat', new T.BufferAttribute(beat, 1));
   const points = new T.Points(g, new T.ShaderMaterial({
     transparent: true, depthWrite: false, uniforms: { time: s.time, gust: s.gust, tall: { value: 1080 }, at: { value: at }, how: { value: how } },
     vertexShader: /* glsl */ `
-      attribute vec4 seed; attribute float beat; uniform vec4 at[${BEATS}]; uniform vec2 how[${BEATS}]; uniform float time, gust, tall; varying float vA, vDust; varying vec3 vP;
+      attribute vec4 seed; attribute float beat; uniform vec4 at[${BEATS}]; uniform vec3 how[${BEATS}]; uniform float time, gust, tall; varying float vA, vDust; varying vec3 vP;
       void main() {
-        vec4 b = at[int(beat)]; vec2 h = how[int(beat)];
+        vec4 b = at[int(beat)]; vec3 h = how[int(beat)];
         float t = time - b.w, dust = step(.62, seed.w), a = seed.x * 6.2832;
         vec3 p = b.xyz; vA = 0.;
         if (t >= 0. && t < 1.6) {
           vec2 out_ = vec2(cos(a), sin(a));
           if (h.x > .5) {                                            /* stamped in: low and outwards */
-            p.xz += out_ * (.07 + t * mix(.25, .95, seed.y) * h.y * mix(1., .55, dust) * (1. - .28 * t));
+            p.xz += out_ * (h.z * mix(.7, 1.1, seed.z) + t * mix(.25, .95, seed.y) * h.y * mix(1., .55, dust) * (1. - .28 * t));
             p.y += t * mix(.35, 1.25, seed.z) * h.y * mix(1., .35, dust) - mix(4.6, .5, dust) * t * t;
           } else {                                                   /* torn out: it falls from the boot as that goes up */
             float late = seed.y * .34; t -= late;
@@ -94,5 +97,5 @@ export function thrown(s: Shared, tread: Tread): { points: T.Points; follow(time
       }`,
   }));
   points.frustumCulled = false; points.renderOrder = 17;
-  return { points, follow(time) { const b = tread.beats(time, BEATS); at.forEach((v, i) => { const q = b[i]; if (q) { v.set(q.x, q.y, q.z, q.t); how[i]!.set(q.stamp ? 1 : 0, q.hard); } else v.set(0, -9, 0, -9); }); } };
+  return { points, follow(time) { const b = beats(time).sort((p, q) => q.t - p.t).slice(0, BEATS); at.forEach((v, i) => { const q = b[i]; if (q) { v.set(q.x, q.y, q.z, q.t); how[i]!.set(q.stamp ? 1 : 0, q.hard * (.55 + .45 * Math.min(1, q.deep / .15)), q.wide ?? .07); } else v.set(0, -9, 0, -9); }); } };
 }

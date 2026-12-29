@@ -1,0 +1,185 @@
+import * as T from 'three';
+
+/* How they walk in this snow. Nothing slides: a foot stands where it was put until it is pulled out, and the body goes over it first. A walker
+   is a list of steps in time; his whole posture at any moment follows from the steps about that moment, so a recording and a live view agree. */
+const J = ['pelvis', 'chest', 'neck', 'shoulderL', 'elbowL', 'wristL', 'shoulderR', 'elbowR', 'wristR', 'hipL', 'kneeL', 'ankleL', 'hipR', 'kneeR', 'ankleR'] as const;
+export type Joints = Record<(typeof J)[number], number[]>;
+/** the order the weights in place.bin count by (tools/duel/rig.py) */
+export const BONES = ['pelvis', 'chest', 'head', 'upperL', 'foreL', 'handL', 'upperR', 'foreR', 'handR', 'thighL', 'shinL', 'footL', 'thighR', 'shinR', 'footR', 'kneeL', 'kneeR', 'lateL', 'lateR'] as const;
+type Bone = (typeof BONES)[number];
+
+export const sm = (a: number, b: number, x: number): number => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+export const RAD = Math.PI / 180, UP = new T.Vector3(0, 1, 0);
+
+/** an ankle's place, the turn of the foot from how he was set, the height of the bed it stands on, how deep that is */
+export interface Foot { x: number; z: number; yaw: number; y: number; deep: number }
+export interface Step { at: number; long: number; left: boolean; from: Foot; to: Foot; lift: number; hard: number }
+/** what the snow feels: a boot torn out or stamped in */
+export interface Beat { t: number; x: number; y: number; z: number; stamp: boolean; hard: number; deep: number; yaw: number; /** how far round it starts, metres */ wide?: number }
+/** where he looks beyond his work, degrees: the breast's turn, the head's on top of it, and up */
+export interface Look { chest: number; head: number; up: number }
+
+/** a boot in deep snow: the heel peels, it holds, comes away at once, goes over, is stamped down and sinks. u 0…1 -> how far over, how high, the toe's dip */
+export function boot(u: number): { over: number; high: number; dip: number; sink: number } {
+  const free = sm(.26, .46, u), down = u < .60 ? 0 : Math.min(1, (u - .60) / .13);
+  return {
+    over: sm(.30, .66, u),
+    high: Math.max(0, .10 * sm(.05, .27, u) + .90 * free - down * down),
+    dip: 26 * sm(.02, .24, u) * (1 - sm(.36, .52, u)) - 9 * sm(.44, .58, u) * (1 - sm(.62, .72, u)),
+    sink: sm(.70, .82, u),
+  };
+}
+export const HIT = .725;                                              // when in a step the sole meets its bed
+
+/** two bones from a to b with the joint bent towards `pole` */
+export function bend(a: T.Vector3, b: T.Vector3, l1: number, l2: number, pole: T.Vector3): T.Vector3 {
+  const d = b.clone().sub(a), D = Math.min(d.length(), (l1 + l2) * .9995); d.normalize();
+  const out = pole.clone(); out.addScaledVector(d, -out.dot(d)).normalize();
+  const x = (l1 * l1 - l2 * l2 + D * D) / (2 * D), y = Math.sqrt(Math.max(0, l1 * l1 - x * x));
+  return a.clone().addScaledVector(d, x).addScaledVector(out, y);
+}
+/** the turn that takes a bone lying along d0 (front f0) to one along d1 (front f1) */
+export function swing(d0: T.Vector3, f0: T.Vector3, d1: T.Vector3, f1: T.Vector3): T.Quaternion {
+  const basis = (d: T.Vector3, f: T.Vector3): T.Matrix4 => { const z = d.clone().normalize(), x = f.clone().cross(z).normalize(); return new T.Matrix4().makeBasis(x, z.clone().cross(x), z); };
+  return new T.Quaternion().setFromRotationMatrix(basis(d1, f1).multiply(basis(d0, f0).transpose()));
+}
+export const axis = (a: T.Vector3, deg: number): T.Quaternion => new T.Quaternion().setFromAxisAngle(a, deg * RAD);
+const set = (m: T.Matrix4, from: T.Vector3, to: T.Vector3, q: T.Quaternion): void => { m.makeRotationFromQuaternion(q); const o = from.clone().applyMatrix4(m); m.setPosition(to.x - o.x, to.y - o.y, to.z - o.z); };
+const put = (n: T.Vector3, from: T.Vector3, to: T.Vector3, q: T.Quaternion): T.Vector3 => n.clone().sub(from).applyQuaternion(q).add(to);
+
+export class Walker {
+  readonly bones = BONES.map(() => new T.Matrix4());
+  readonly bone = Object.fromEntries(BONES.map((n, i) => [n, this.bones[i]!])) as Record<Bone, T.Matrix4>;
+  /** where each sole is, and how high over its bed */
+  readonly feet = [new T.Vector4(), new T.Vector4()];
+  readonly hips = new T.Vector3();
+  /** hip, knee, ankle, left then right */
+  readonly legs = Array.from({ length: 6 }, () => new T.Vector3(0, -9, 0));
+  readonly steps: Step[] = [];
+  readonly stand: { L: Foot; R: Foot };                              // where the feet will be when all steps are taken
+  readonly rest: Record<string, T.Vector3>;
+  readonly F: T.Vector3; readonly S: T.Vector3;
+  /** how freely each arm goes: 1 to catch the balance, 0 when the hand is at something */
+  arms = { L: 1, R: 1 };
+  /** how the hips follow the feet: late, and evenly over a few moments, or a stride would jerk */
+  lags = [.08, .16, .24];
+  /** the right hand keeps the hat on, wherever the head turns */
+  hat = false;
+  private told = 0;
+  private readonly first: { L: Foot; R: Foot };
+  constructor(joints: Joints, readonly way: number, readonly sole: number) {
+    this.rest = Object.fromEntries(J.map((n) => [n, new T.Vector3(...joints[n] as [number, number, number])]));
+    this.F = new T.Vector3(Math.sin(way), 0, Math.cos(way)); this.S = new T.Vector3(Math.cos(way), 0, -Math.sin(way));
+    const foot = (a: T.Vector3): Foot => ({ x: a.x, z: a.z, yaw: 0, y: a.y - sole, deep: .1 });
+    this.first = { L: foot(this.rest.ankleL!), R: foot(this.rest.ankleR!) };
+    this.stand = { L: { ...this.first.L }, R: { ...this.first.R } };
+  }
+  /** set him down elsewhere, before any step */
+  place(L: Foot, R: Foot): void { this.steps.length = 0; this.told = 0; Object.assign(this.first.L, L); Object.assign(this.first.R, R); this.stand.L = { ...L }; this.stand.R = { ...R }; }
+  get busyTill(): number { const s = this.steps[this.steps.length - 1]; return s ? s.at + s.long : -9; }
+  step(at: number, long: number, left: boolean, to: Foot, lift: number, hard: number): Step {
+    const from = this.stand[left ? 'L' : 'R'], s: Step = { at, long, left, from: { ...from }, to: { ...to }, lift, hard };
+    this.steps.push(s); this.stand[left ? 'L' : 'R'] = { ...to };
+    if (this.steps.length > 90) { for (const q of this.steps.splice(0, 40)) this.first[q.left ? 'L' : 'R'] = { ...q.to }; this.told = Math.max(0, this.told - 40); }
+    return s;
+  }
+
+  private foot(left: boolean, t: number): { at: T.Vector3; yaw: number; dip: number; up: number } {
+    let p = this.first[left ? 'L' : 'R'], on: Step | null = null;
+    for (const s of this.steps) { if (s.left !== left) continue; if (t < s.at) break; if (t < s.at + s.long) on = s; else on = null; p = s.to; }
+    const v = (q: Foot): T.Vector3 => new T.Vector3(q.x, q.y + this.sole, q.z);
+    if (!on) return { at: v(p), yaw: p.yaw, dip: 0, up: 0 };
+    const u = (t - on.at) / on.long, b = boot(u), rough = sm(.05, .25, Math.max(on.from.deep, on.to.deep)), a = v(on.from), c = v(on.to);
+    const top = Math.max(a.y + on.from.deep, c.y + on.to.deep) + on.lift * (1 - .35 * rough), k = b.high;
+    const at = a.lerp(c, b.over); at.y = at.y * (1 - k) + Math.max(at.y, top) * k;
+    const up = at.y - (on.from.y + (on.to.y - on.from.y) * b.over) - this.sole;
+    return { at, yaw: on.from.yaw + (on.to.yaw - on.from.yaw) * b.over, dip: b.dip * RAD * (.55 + .45 * rough), up };
+  }
+
+  /** over which foot he is: −1 the right, 1 the left; and what the last stamp still does to him */
+  private weight(t: number): { side: number; load: number; jolt: number; pull: number; busy: number } {
+    let side = 0, load = 0, jolt = 0, pull = 0, busy = 0;
+    const from = Math.max(0, this.steps.findIndex((s) => s.at + s.long > t - 3));
+    for (let i = from; i < this.steps.length; i++) {
+      const s = this.steps[i]!, next = this.steps[i + 1], to = s.left ? -1 : 1, end = s.at + s.long;
+      if (s.at - .4 > t) break;
+      const deep = .35 + .65 * sm(.03, .25, s.from.deep), u = (t - s.at) / s.long;
+      side += (to - side) * sm(s.at - .30, s.at + .24, t);
+      if (!next || next.at - end > 1.2) side += (0 - side) * sm(end - .1, end + .9, t);
+      load += deep * sm(-.25, .05, u) * (1 - sm(.22, .36, u)); pull += deep * sm(.08, .27, u) * (1 - sm(.28, .44, u));
+      busy = Math.max(busy, sm(-.5, .1, u) * (1 - sm(1., 1.7, u)));
+      const hit = t - (s.at + s.long * (HIT + .005));
+      if (hit > 0 && hit < 1.6) jolt += s.hard * Math.exp(-hit * 6.5) * Math.cos(hit * 15) * sm(0, .05, hit);
+    }
+    return { side, load, jolt, pull, busy };
+  }
+
+  private solve(t: number): { hip: [T.Vector3, T.Vector3]; knee: [T.Vector3, T.Vector3]; ankle: ReturnType<Walker['foot']>[]; pelvis: T.Vector3; yaw: number; w: ReturnType<Walker['weight']>; turn: T.Quaternion } {
+    const w = this.weight(t), a = [this.foot(true, t), this.foot(false, t)] as const, r = this.rest;
+    const mid0 = r.ankleL!.clone().add(r.ankleR!).multiplyScalar(.5), mid = new T.Vector3(); let yaw = 0;
+    for (const l of this.lags) for (const left of [true, false]) { const q = this.foot(left, t - l); mid.addScaledVector(q.at, .5 / this.lags.length); yaw += q.yaw * .5 / this.lags.length; }
+    const off = r.pelvis!.clone().sub(mid0).applyAxisAngle(UP, yaw), pelvis = new T.Vector3(mid.x + off.x, 0, mid.z + off.z);
+    pelvis.addScaledVector(this.S.clone().applyAxisAngle(UP, yaw), .062 * w.side);
+    const low = (q: ReturnType<Walker['foot']>): number => q.at.y - q.up, bed = Math.max(Math.min(low(a[0]), low(a[1])), (low(a[0]) + low(a[1])) / 2 - .06);
+    pelvis.y = bed + off.y - .020 * w.load + .014 * w.pull - .026 * w.jolt + .003 * Math.sin(t * 2.33) - .010;
+    const turn = new T.Quaternion().setFromAxisAngle(UP, yaw).multiply(new T.Quaternion().setFromAxisAngle(this.F, .030 * w.side));
+    const hip = (['hipL', 'hipR'] as const).map((n) => r[n]!.clone().sub(r.pelvis!).applyQuaternion(turn).add(pelvis)) as [T.Vector3, T.Vector3];
+    /* a leg is only so long: he comes down rather than have it stretch */
+    let drop = 0;
+    hip.forEach((h, i) => { const n = i ? 'R' : 'L', long = (r[`hip${n}`]!.distanceTo(r[`knee${n}`]!) + r[`knee${n}`]!.distanceTo(r[`ankle${n}`]!)) * .9965, at = a[i]!.at, flat = Math.hypot(h.x - at.x, h.z - at.z); drop = Math.max(drop, h.y - at.y - Math.sqrt(Math.max(0, long * long - flat * flat))); });
+    pelvis.y -= drop; hip[0].y -= drop; hip[1].y -= drop;
+    const knee = hip.map((h, i) => { const n = i ? 'R' : 'L'; return bend(h, a[i]!.at, r[`hip${n}`]!.distanceTo(r[`knee${n}`]!), r[`knee${n}`]!.distanceTo(r[`ankle${n}`]!), this.F.clone().applyAxisAngle(UP, a[i]!.yaw * .6 + yaw * .4).addScaledVector(this.S.clone().applyAxisAngle(UP, yaw), i ? -.10 : .10)); }) as [T.Vector3, T.Vector3];
+    return { hip, knee, ankle: [...a], pelvis, yaw, w, turn };
+  }
+
+  /** `own` is the small turn of his own that every head here has (yaw, pitch, roll); `look` where he turns from his work.
+      `reach`: a place the right wrist goes to instead of swinging, how much, and how the hand is turned from its rest */
+  pose(t: number, own: readonly [number, number, number], look: Look, reach?: { at: T.Vector3; k: number; hand: T.Quaternion }): { yaw: number; neck: T.Vector3; wrist: T.Vector3; load: number; pull: number; jolt: number; side: number } {
+    const r = this.rest, p = this.solve(t), lag = this.solve(t - .13), M = this.bone;
+    set(M.pelvis, r.pelvis!, p.pelvis, p.turn);
+    const side = p.w.side, S = this.S.clone().applyAxisAngle(UP, p.yaw), F = this.F.clone().applyAxisAngle(UP, p.yaw), away = Math.min(1, Math.abs(look.chest) / 24);
+    const chest = axis(UP, look.chest + 3.5 * side + 2 * Math.sin(t * .6)).multiply(axis(F, -3.2 * side)).multiply(axis(S, -5 * away + 4.5 * p.w.pull + 2.4 * p.w.load - 1.6 * p.w.jolt)).multiply(p.turn);
+    const breast = put(r.chest!, r.pelvis!, p.pelvis, p.turn);
+    set(M.chest, r.chest!, breast, chest);
+    const neck = put(r.neck!, r.chest!, breast, chest);
+    const head = axis(UP, look.head - own[0] / RAD).multiply(axis(S, -look.up + own[1] / RAD - 3 * p.w.pull + 2 * p.w.jolt)).multiply(axis(F, 2 * side + own[2] / RAD)).multiply(chest);
+    set(M.head, r.neck!, neck, head);
+    const wrist = new T.Vector3();
+    /* the arms go out against the weight and are thrown by the pull and the stamp */
+    for (const [n, s] of [['L', 1], ['R', -1]] as const) {
+      const away_ = Math.max(0, -side * s), able = this.arms[n], free = able * p.w.busy, lifted = (6 + 17 * away_ + 9 * p.w.pull + 5 * lag.w.jolt) * free - (5 * away + 2) * able, sw = (7 * side * s + 6 * lag.w.pull) * free + 2 * Math.sin(t * 1.1 + s) * able;
+      const up = axis(F, lifted * s).multiply(axis(S, -sw)).multiply(chest), fore = axis(F, (4 * away_ + 7 * lag.w.pull) * s * free).multiply(axis(S, -9 * away_ * free - 5 * lag.w.jolt * able)).multiply(up);
+      const S0 = r[`shoulder${n}`]!, E0 = r[`elbow${n}`]!, W0 = r[`wrist${n}`]!, sh = put(S0, r.chest!, breast, chest);
+      let el = put(E0, S0, sh, up), wr = put(W0, E0, el, fore), qu = up, qf = fore, qh = axis(F, 6 * away_ * s * able).multiply(fore);
+      const pole0 = E0.clone().sub(S0.clone().add(W0).multiplyScalar(.5)).normalize(), hand = n === 'L' ? null : this.hat ? { at: put(W0, r.neck!, neck, head), k: 1, hand: head } : reach && reach.k > 0 ? reach : null;
+      if (hand) {
+        const to = wr.clone().lerp(hand.at, hand.k), pole = this.hat ? pole0.clone().applyQuaternion(chest) : UP.clone().multiplyScalar(-1).addScaledVector(S, -.55).addScaledVector(F, -.25);
+        el = bend(sh, to, S0.distanceTo(E0), E0.distanceTo(W0), pole);
+        const d = to.clone().sub(el).normalize(); wr = el.clone().addScaledVector(d, E0.distanceTo(W0));
+        const now = el.clone().sub(sh.clone().add(wr).multiplyScalar(.5)).normalize();
+        qu = swing(E0.clone().sub(S0), pole0, el.clone().sub(sh), now); qf = swing(W0.clone().sub(E0), pole0, wr.clone().sub(el), now);
+        qh = qh.slerp(hand.hand, hand.k);
+      }
+      if (n === 'R') wrist.copy(wr);
+      set(M[`upper${n}`], S0, sh, qu); set(M[`fore${n}`], E0, el, qf); set(M[`hand${n}`], W0, wr, qh);
+    }
+    for (const [i, n] of [[0, 'L'], [1, 'R']] as const) {
+      const hip0 = r[`hip${n}`]!, knee0 = r[`knee${n}`]!, ank0 = r[`ankle${n}`]!, a = p.ankle[i]!, f = this.F.clone().applyAxisAngle(UP, a.yaw);
+      set(M[`thigh${n}`], hip0, p.hip[i], swing(knee0.clone().sub(hip0), this.F, p.knee[i].clone().sub(p.hip[i]), f));
+      set(M[`shin${n}`], knee0, p.knee[i], swing(ank0.clone().sub(knee0), this.F, a.at.clone().sub(p.knee[i]), f));
+      set(M[`foot${n}`], ank0, a.at, axis(this.S.clone().applyAxisAngle(UP, a.yaw), a.dip / RAD).multiply(axis(UP, a.yaw / RAD)));
+      const still = new T.Quaternion().setFromAxisAngle(UP, p.yaw);
+      set(M[`knee${n}`], knee0, p.knee[i], still); set(M[`late${n}`], knee0, lag.knee[i].clone().add(p.pelvis).sub(lag.pelvis), still);
+      this.feet[i]!.set(a.at.x + f.x * .055, a.at.y - this.sole, a.at.z + f.z * .055, a.up);
+    }
+    for (const i of [0, 1] as const) { this.legs[i * 3]!.copy(p.hip[i]); this.legs[i * 3 + 1]!.copy(p.knee[i]); this.legs[i * 3 + 2]!.copy(p.ankle[i]!.at); }
+    this.hips.copy(p.pelvis);
+    return { yaw: p.yaw, neck, wrist, load: p.w.load, pull: p.w.pull, jolt: p.w.jolt, side };
+  }
+
+  private beat(s: Step, stamp: boolean): Beat { const q = stamp ? s.to : s.from, yaw = q.yaw + this.way; return { t: s.at + s.long * (stamp ? HIT : .30), x: q.x + Math.sin(yaw) * .055, y: q.y + .02 + (stamp ? 0 : Math.min(.12, q.deep * .5)), z: q.z + Math.cos(yaw) * .055, stamp, hard: s.hard, deep: q.deep, yaw }; }
+  /** the stamps and pulls of the last seconds */
+  beats(time: number): Beat[] { return this.steps.filter((s) => s.at < time && s.at > time - 4.5).flatMap((s) => [this.beat(s, false), this.beat(s, true)]).filter((b) => b.t <= time && time - b.t < 2.5); }
+  /** each sole that has come down since this was last asked, once */
+  landed(time: number, tell: (b: Beat, s: Step) => void): void { while (this.told < this.steps.length) { const s = this.steps[this.told]!; if (s.at + s.long * HIT > time) return; this.told++; tell(this.beat(s, true), s); } }
+}

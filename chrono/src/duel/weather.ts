@@ -49,10 +49,12 @@ export function spindrift(s: Shared, count = 5200): T.Points {
 }
 
 /** breath: each man's own, in his own time; the wind takes it at once */
-export function breath(f: Files, s: Shared): T.Mesh {
-  const PUFFS = 26, who: [Who, number, number][] = [['pushkin', 3.9, .3], ['dantes', 2.7, 1.2], ['darchiac', 3.4, 2.1]];
+export function breath(f: Files, s: Shared, mine: { carry: T.Matrix4; how: T.IUniform<T.Vector3> }): T.Mesh {
+  const PUFFS = 26, who: [Who | 'me', number, number][] = [['pushkin', 3.9, .3], ['dantes', 2.7, 1.2], ['darchiac', 3.4, 2.1], ['me', 1, 0]];
   const g = new T.InstancedBufferGeometry(), at: number[] = [], own: number[] = [];
   for (const [w, beat, off] of who) {
+    /* the viewer's own goes from under his eyes, ahead and down; how often and how thick is told each frame */
+    if (w === 'me') { for (let i = 0; i < PUFFS; i++) { at.push(0, -.085, -.10, i / PUFFS); own.push(beat, off, 0, -1); } continue; }
     const p = f.place.people[w], a = p.way + (w === 'pushkin' ? -.5 : w === 'darchiac' ? .4 : 0);
     const out = [Math.sin(a), -Math.cos(a)] as const;                 // he faces −y in Blender: (sin a, −cos a) there, z = −y here
     for (let i = 0; i < PUFFS; i++) {
@@ -64,22 +66,22 @@ export function breath(f: Files, s: Shared): T.Mesh {
   g.setIndex([0, 1, 2, 0, 2, 3]);
   g.setAttribute('at', new T.InstancedBufferAttribute(new Float32Array(at), 4));
   g.setAttribute('own', new T.InstancedBufferAttribute(new Float32Array(own), 4));
-  g.setAttribute('walks', new T.InstancedBufferAttribute(new Float32Array(who.flatMap(([w]) => new Array<number>(PUFFS).fill(w === 'dantes' ? 1 : 0))), 1));
+  g.setAttribute('walks', new T.InstancedBufferAttribute(new Float32Array(who.flatMap(([w]) => new Array<number>(PUFFS).fill(w === 'dantes' ? 1 : w === 'darchiac' ? 2 : w === 'me' ? 3 : 0))), 1));
   g.instanceCount = at.length / 4;
   const m = new T.Mesh(g, new T.ShaderMaterial({
-    transparent: true, depthWrite: false, uniforms: { time: s.time, gust: s.gust, carry: { get value(): T.Matrix4 { return s.bones.value[2]!; } } },
+    transparent: true, depthWrite: false, uniforms: { time: s.time, gust: s.gust, how: mine.how, carry: { value: [new T.Matrix4(), s.men.dantes.bones.value[2]!, s.men.darchiac.bones.value[2]!, mine.carry] } },
     vertexShader: /* glsl */ `
-      uniform mat4 carry; attribute float walks; attribute vec4 at, own; uniform float time, gust; varying vec2 q; varying float vA, vS; varying vec3 vP;
+      uniform mat4 carry[4]; uniform vec3 how; attribute float walks; attribute vec4 at, own; uniform float time, gust; varying vec2 q; varying float vA, vS; varying vec3 vP;
       void main() {
-        float t = mod(time + own.y - at.w * 1.15, own.x), life = t / 1.7;          /* a breath out lasts a little over a second */
+        float me = step(2.5, walks), t = mix(mod(time + own.y - at.w * 1.15, own.x), how.x - at.w * how.y * .8, me), life = t / 1.7;          /* a breath out lasts a little over a second */
         float turn = sin(at.w * 91.) * .5;
         vec3 from = at.xyz, way = vec3(own.z, -.25, own.w);
-        if (walks > .5) { from = (carry * vec4(from, 1.)).xyz; way = mat3(carry) * way; }
+        mat4 b = carry[int(walks + .5)]; from = (b * vec4(from, 1.)).xyz; way = mat3(b) * way;
         vec3 p = from + way * ((.26 + .16 * sin(at.w * 57.)) * (1. - exp(-t * 3.2)));
         p.xz += vec2(${WIND.x}, ${WIND.y}) * gust * (t * t * .30 + t * .10);
         p.y += t * .05 + turn * .13 * t; p.x += sin(at.w * 143.) * .10 * t; p.z += cos(at.w * 77.) * .08 * t;
         float r = .016 + .15 * sqrt(max(t, 0.)) * (1. + .3 * turn);
-        vA = life < 1. ? smoothstep(0., .06, life) * pow(1. - life, 1.5) * .11 : 0.;
+        vA = (me > .5 ? how.z : 1.) * (t > 0. && life < 1. ? 1. : 0.) * (life < 1. ? smoothstep(0., .06, life) * pow(1. - life, 1.5) * .11 : 0.);
         vS = at.w * 37.; q = position.xy; vP = p;
         vec4 e = viewMatrix * vec4(p, 1.); e.xy += position.xy * r;
         gl_Position = projectionMatrix * e;

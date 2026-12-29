@@ -19,6 +19,7 @@ PEOPLE = {
         'nose/nose-scale-vert-incr': .2, 'nose/nose-width2-decr': .3, 'nose/nose-greek-incr': .3, 'nose/nose-point-up': .05, 'nose/nose-point-width-decr': .2,
         'mouth/mouth-scale-horiz-decr': .2, 'mouth/mouth-angles-up': .45, 'mouth/mouth-lowerlip-volume-incr': .3, 'mouth/mouth-cupidsbow-incr': .3,
         '*/eyes/eye-eyefold-down': .3, '*/eyes/eye-corner2-down': .15, '*/cheek/cheek-volume-incr': .25, 'eyebrows/eyebrows-angle-up': .3, 'asym/asym-brown-1-r': .3}),
+    'danzas': dict(age=36, weight=.12, muscle=.55, height=1.80, face={}),                  # the viewer: his face is never seen; his height is a guess
     'darchiac': dict(age=30, weight=-.35, muscle=.42, height=1.74, face={
         'head/head-invertedtriangular': .35, 'head/head-scale-horiz-decr': .35, 'head/head-fat-decr': .5, 'chin/chin-height-incr': .35, 'chin/chin-width-decr': .3,
         'nose/nose-scale-vert-incr': .35, 'nose/nose-hump-incr': .45, 'nose/nose-width2-decr': .4, 'nose/nose-scale-depth-incr': .3, 'nose/nose-width3-decr': .3,

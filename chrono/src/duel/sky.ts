@@ -28,6 +28,14 @@ export const SKY = /* glsl */ `
     return mix(c, mix(dusk(d) * .72, vec3(.21, .25, .36), .45), k);
   }`;
 
+/** what the whole sky and the snow under it give to a white face turned to n (spherical harmonics of the sky above, reckoned from sky.py) */
+export const BATHED = /* glsl */ `
+  vec3 bathed(vec3 n) {
+    return vec3(.1899, .2157, .3258) + n.y * vec3(-.0249, -.0109, .0219) + n.z * vec3(-.0396, -.0199, -.0038) + n.x * vec3(.0109, .0057, .0017)
+      + n.x * n.y * vec3(.0016, .0015, .0011) + n.y * n.z * vec3(-.0058, -.0052, -.0028) + (3. * n.z * n.z - 1.) * vec3(.0116, .0069, .0034)
+      + n.x * n.z * vec3(-.0067, -.0026, 0.) + (n.x * n.x - n.y * n.y) * vec3(.0240, .0169, .0114);
+  }`;
+
 export function heaven(time: T.IUniform<number>): T.Mesh {
   const m = new T.ShaderMaterial({
     side: T.BackSide, depthWrite: false, depthTest: false, uniforms: { time, moon: { value: moonAt }, sunWay: { value: new T.Vector3(Math.sin(SUN), Math.sin(-1.6 * rad), -Math.cos(SUN)) } },

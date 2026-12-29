@@ -1,4 +1,5 @@
 """python pack.py <work> <chrono/src/duel>: the shapes into place.bin / place.json, the light and the pictures into webp"""
+import gzip
 import json
 import os
 import pickle
@@ -6,10 +7,11 @@ import sys
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from scipy.ndimage import zoom
 from scipy.spatial import cKDTree
 import place
 import rig
-from ground import CLODS
+from ground import CLODS, COAT
 import scene
 import wood
 from ground import sm
@@ -52,6 +54,12 @@ def shape(kind, name, V, F, **k):
         e['normal'] = put(n)
     if 'UV' in k:
         e['uv'] = put(np.round(np.clip(k.pop('UV'), 0, 1) * 65535).astype('u2'))
+    for key, far in (('held', 2.), ('grip', .1)):
+        if key in k:
+            q = np.zeros((len(P), 4), 'i2')
+            h = np.asarray(k.pop(key), float)
+            q[:, :h.shape[1]] = np.round(np.clip(h / far, -1, 1) * 32767)
+            e[key] = put(q)
     if 'J' in k:
         j, w = k.pop('J')
         e['bones'], e['weights'] = put(j), put(w)
@@ -85,6 +93,32 @@ def even(L, tint, P, k):
     return np.median((L.astype(float) / t)[i], 1) * t
 
 
+def hung(g):
+    """where each point of the coat is while he holds it by the collar: (across, down from the hand, in depth), and 0…1 how dark its stuff is"""
+    c = np.load(f'{W}/greatcoat.npz')
+    out = np.zeros((len(g['V']), 4))
+    for i in range(int(c['n'])):
+        w = g['K'] == i
+        r, k = c[f'shape{i}']
+        fine = lambda a: zoom(a.reshape(r, k, -1), (3, 3, 1), order=1).reshape(9 * r * k, -1)
+        _, j = cKDTree(fine(c[f'V{i}'].astype(float))).query(g['V'][w])
+        f = fine(c[f'flat{i}'].astype(float))[j]
+        name = str(c[f'name{i}'])
+        if name.startswith('sleeve'):                             # the sleeves hang from the shoulders
+            s = -1 if name.endswith('l') else 1
+            x, y, z = s * (.21 + f[:, 1] * .45), .48 - f[:, 0], .02 + f[:, 1] * .3
+        elif name == 'collar':
+            x, y, z = f[:, 0] * .25, .60 + f[:, 1] * .6, 0 * f[:, 0] - .02
+        else:
+            x, y, z = f[:, 0], f[:, 1], np.full(len(f), {'back': -.05, 'front': .05, 'cape': .075}[name.split('-')[0]])
+        out[w] = np.stack([x, .62 - y, z, np.full(len(f), 1. if name == 'collar' else 0.)], 1)
+    L = np.load(f'{W}/light-greatcoat.npy').astype('f4')          # the red edging keeps its colour in the air too
+    s = L.shape[0]
+    c = L[np.clip((g['UV'][:, 1] * s).astype(int), 0, s - 1), np.clip((g['UV'][:, 0] * s).astype(int), 0, s - 1)]
+    out[(c[:, 0] > c[:, 2] * 2.2) & (c[:, 0] > .004), 3] = 2.
+    return out
+
+
 ranges = {}
 def picture(name, a, q=88):
     r = float(np.quantile(a, .9997)) + 1e-6
@@ -95,20 +129,30 @@ def picture(name, a, q=88):
 for who in ('pushkin', 'greatcoat', 'dantes', 'darchiac', 'second'):
     g = np.load(f'{W}/geo-{who}.npz')
     more = {}
-    if who == 'dantes':
-        names = ['face', 'gloves', 'trousers', 'boots', 'coat', 'edge', 'b', 'band', 'cap', 'peak', 'collar', 'cape']      # bake.py PARTS
-        more['J'] = rig.weigh(d['rig'], g['V'].astype(float), np.array(names)[g['K']], d['neck']['dantes']['a'])
+    if who in d['rig']:
+        more['J'] = rig.weigh(d['rig'][who], g['V'].astype(float), np.array(rig.PARTS)[g['K']], d['neck'][who]['a'])
+    if who == 'greatcoat':
+        more['held'] = hung(g)
     shape('solid', who, g['V'], g['F'], N=g['N'], M=g['M'], UV=g['UV'], **more)
     picture(who, light(who), 90)
+# the web of the snow in three states, as they found it, with the way trodden, with his coat on it; its light lies in the web's own threads
 g = np.load(f'{W}/geo-ground.npz')
-picture('ground', light('ground'), 90)
-# the web of the snow, the same as its light was reckoned on
-X, Y, Z = g['X'], g['Y'], g['Z'].astype(float)
-ix, iy = np.arange(len(X)), np.arange(len(Y))
-z = Z[np.ix_(iy, ix)]
-lo, hi = z.min(), z.max()
-ground = dict(nx=len(ix), ny=len(iy), x=put(X[ix].astype('f4')), y=put(Y[iy].astype('f4')), z=put(np.round((z - lo) / (hi - lo) * 65535).astype('u2')), lo=float(lo), span=float(hi - lo),
-              u=[float(.5 / len(X)), float(1 / len(X))], v=[float(.5 / len(Y)), float(1 / len(Y))])
+X, Y = g['X'], g['Y']
+three = [g[k].astype(float) for k in ('bare', 'way', 'Z')]
+lo, hi = min(z.min() for z in three), max(z.max() for z in three)
+u2 = lambda z: np.round((z - lo) / (hi - lo) * 65535).astype('u2')
+i0, i1 = np.searchsorted(X, [COAT[0] - 1.55, COAT[0] + 1.75])
+j0, j1 = np.searchsorted(Y, [COAT[1] - 2.7, COAT[1] + 1.6])
+nx, ny = len(X), len(Y)
+ground = dict(nx=nx, ny=ny, x=put(X.astype('f4')), y=put(Y.astype('f4')), bare=put(u2(three[0])), way=put(u2(three[1])), laid=put(u2(three[2][j0:j1, i0:i1])), patch=[int(i0), int(j0), int(i1 - i0), int(j1 - j0)], lo=float(lo), span=float(hi - lo),
+              u=[float(.5 / nx), float(1 / nx)], v=[float(.5 / ny), float(1 / ny)])
+picture('bare', light('bare'), 88)
+picture('way', light('way'), 90)
+a = light('ground')
+n = a.shape[0]
+r = [int(i0 / nx * n), int(j0 / ny * n), int(np.ceil(i1 / nx * n)), int(np.ceil(j1 / ny * n))]
+ground['rect'] = [r[0] / n, r[1] / n, (r[2] - r[0]) / n, (r[3] - r[1]) / n]
+picture('laid', a[r[1]:r[3], r[0]:r[2]], 92)
 
 # hair and fur
 for who in ('pushkin', 'dantes', 'darchiac'):
@@ -155,10 +199,37 @@ ranges['far'] = r
 c = np.clip(f[..., :3] / np.maximum(a, .05) / r, 0, 1) ** (1 / GAMMA)
 Image.fromarray((np.concatenate([c, a], -1)[::-1] * 255 + .5).astype('u1'), 'RGBA').save(f'{OUT}/far.webp', quality=86, method=6, exact=True)
 people = {w: dict(neck=page(np.array(k['at'])[None])[0].round(4).tolist(), eyes=page(np.array(k['eyes'])[None])[0].round(4).tolist(), way=k['a']) for w, k in d['neck'].items()}
-people['dantes']['joints'] = {k: page(np.array(v)[None])[0].round(4).tolist() for k, v in d['rig']['joints'].items()}
-g = np.load(f'{W}/geo-dantes.npz')
-people['dantes']['sole'] = round(float((d['rig']['joints']['ankleL'][2] + d['rig']['joints']['ankleR'][2]) / 2 - g['V'][:, 2].min()), 4)
+for who, r in d['rig'].items():
+    J = r['joints']
+    people[who]['joints'] = {k: page(np.array(v)[None])[0].round(4).tolist() for k, v in J.items()}
+    people[who]['sole'] = round(float((J['ankleL'][2] + J['ankleR'][2]) / 2 - np.load(f'{W}/geo-{who}.npz')['V'][:, 2].min()), 4)
+# the viewer's own body: no light, only its colour and how much of the sky each point sees (own.py)
+o = np.load(f'{W}/own.npz')
+own = {'joints': {k: page(v[None])[0].round(4).tolist() for k, v in zip(o['names'].tolist(), o['joints'])}, 'eye': page(o['eye'][None])[0].round(4).tolist(), 'sole': round(float(-o['sole'] + o['joints'][o['names'].tolist().index('ankleL')][2]), 4), 'buttons': []}
+for i in range(int(o['n'])):                                      # the right hand hanging: where its fingers point, where its palm looks
+    if str(o[f'name{i}']) == 'body-gloves':
+        V, g, wrist = o[f'V{i}'], o[f'grip{i}'], o['joints'][o['names'].tolist().index('wristR')]
+        w = (V[:, 0] < -.15) & (V[:, 2] < wrist[2] - .02)
+        f = V[w][np.argsort(V[w][:, 2])[:400]].mean(0) - wrist
+        q = g[w].mean(0)
+        f /= np.linalg.norm(f)
+        q -= f * (q @ f)
+        own['finger'], own['palm'] = (page((v / np.linalg.norm(v))[None])[0].round(4).tolist() for v in (f, q))
+group = {}
+for i in range(int(o['n'])):
+    name = str(o[f'name{i}'])
+    if name.startswith('coat-b') and name[6:].isdigit():
+        own['buttons'].append(page(o[f'V{i}'].mean(0)[None])[0].round(4).tolist())
+    group.setdefault(name.split('-')[0] + ('-hands' if name.endswith('gloves') else ''), []).append(i)
+for name, some in group.items():
+    n, F = 0, []
+    for i in some:
+        F.append(o[f'F{i}'] + n)
+        n += len(o[f'V{i}'])
+    k = {q: np.concatenate([o[f'{q}{i}'] for i in some]) for q in ('V', 'N', 'C', 'J', 'w', 'more', 'grip', 'ao')}
+    shape('own', name, k['V'], np.concatenate(F), N=k['N'], M=k['more'][:, 0] * 2 - 1, C=k['C'], A=k['more'][:, 1], top=1., extra=np.nan_to_num(k['ao'], nan=.5), J=(k['J'], k['w']), **({'grip': page(k['grip'])} if name.endswith('hands') else {}))
 clods = np.array([[c[0], -c[1], r] for c, r in CLODS if -1.5 < c[0] < 3.5])
-json.dump(dict(gamma=GAMMA, clods=dict(at=put(clods.astype('f4')), n=len(clods)), parts=parts, ground=ground, ranges=ranges, people=people, eye=page(place.EYE[None])[0].tolist()), open(f'{OUT}/place.json', 'w'), separators=(',', ':'))
-open(f'{OUT}/place.bin', 'wb').write(b''.join(buf))
-print('place.bin', at // 1024, 'KB', len(parts), 'parts', sum(p['count'] for p in parts) // 3 + ground['nx'] * ground['ny'] * 2, 'triangles')
+json.dump(dict(gamma=GAMMA, clods=dict(at=put(clods.astype('f4')), n=len(clods)), parts=parts, ground=ground, ranges=ranges, people=people, own=own, eye=page(place.EYE[None])[0].tolist()), open(f'{OUT}/place.json', 'w'), separators=(',', ':'))
+raw = b''.join(buf)
+open(f'{OUT}/place.bin', 'wb').write(gzip.compress(raw, 9, mtime=0))      # the page unpacks it itself (load.ts)
+print('place.bin', os.path.getsize(f'{OUT}/place.bin') // 1024, 'KB packed', at // 1024, 'KB', len(parts), 'parts', sum(p['count'] for p in parts) // 3 + nx * ny * 2, 'triangles')

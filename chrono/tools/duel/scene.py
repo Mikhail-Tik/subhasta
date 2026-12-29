@@ -108,7 +108,9 @@ def data(W, cache=True):
         for s in p.ribbon:
             ribbon.append({**s, 'V': snow.world(who, s['V']), 'who': who})
     solid += [{**s, 'who': 'greatcoat'} for s in coat] + [{**s, 'who': 'second'} for s in two]
-    X, Y, Z = place.grids(snow)
+    X, Y, Z = place.grids(snow)                                       # with everything lying in it
+    Zway = place.grids(place.Snow(P, [CV2]))[2]                       # trodden, before the viewer's coat
+    Zbare = place.grids(place.Snow(P, [CV2], way=False))[2]           # as they found it
     print('snow', X.shape, round(time.time() - t, 1), flush=True)
     trees = []
     for k in wood.layout():
@@ -122,8 +124,8 @@ def data(W, cache=True):
     far = place.road(snow)
     neck = {who: dict(at=snow.world(who, p.m.O['neck02'][None])[0], eyes=snow.world(who, p.Hd(p.mid)[None])[0], a=snow.at[who][2], t=snow.at[who][0]) for who, p in P.items()}
     import rig
-    walker = rig.of(P['dantes'], lambda V: snow.world('dantes', V))
-    out = dict(rig=walker, solid=solid, ribbon=ribbon, ground=(X, Y, Z), trees=trees, far=far, neck=neck)
+    walker = {w: rig.of(P[w], lambda V, w=w: snow.world(w, V)) for w in ('dantes', 'darchiac')}
+    out = dict(rig=walker, solid=solid, ribbon=ribbon, ground=(X, Y, Z), way=Zway, bare=Zbare, trees=trees, far=far, neck=neck)
     pickle.dump(out, open(fn, 'wb'))
     print('all', round(time.time() - t, 1), flush=True)
     return out
@@ -188,7 +190,8 @@ def build(W, trees=True, cache=True, far=True):
     X, Y, Z = d['ground']
     n, m = X.shape
     i = (np.arange(n - 1)[:, None] * m + np.arange(m - 1)).ravel()
-    ob = {'ground': mesh_np('ground', np.stack([X, Y, Z], -1).reshape(-1, 3), np.stack([i, i + 1, i + m + 1, i + m], 1), stuff.get('snow')), 'solid': [], 'ribbon': []}
+    quads = np.stack([i, i + 1, i + m + 1, i + m], 1)
+    ob = {**{k: mesh_np(k, np.stack([X, Y, d[k]], -1).reshape(-1, 3), quads, stuff.get('snow')) for k in ('way', 'bare')}, 'ground': mesh_np('ground', np.stack([X, Y, Z], -1).reshape(-1, 3), np.stack([i, i + 1, i + m + 1, i + m], 1), stuff.get('snow')), 'solid': [], 'ribbon': []}
     for s in d['solid']:
         o = cloth.new(s['name'], s['V'], s['F'])
         o.data.materials.append(stuff.get(s['mat']))

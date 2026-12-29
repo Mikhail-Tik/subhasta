@@ -18,7 +18,7 @@ import wood
 from ground import sm
 
 W, what = sys.argv[1:3]
-SIZE = {'pushkin': 3072, 'greatcoat': 3072, 'dantes': 2048, 'darchiac': 1536, 'second': 512, 'ground': 3072}
+SIZE = {'pushkin': 3072, 'greatcoat': 3072, 'dantes': 2048, 'darchiac': 1536, 'second': 512, 'ground': 2048, 'way': 3072, 'bare': 2048}
 Q = float(os.environ.get('Q', 1))                              # a quick look: Q=.5
 SIZE = {k: int(v * Q) for k, v in SIZE.items()}
 T0 = time.time()
@@ -39,7 +39,8 @@ def only(o):
     bpy.context.view_layer.objects.active = o
 
 
-PARTS = ['face', 'gloves', 'trousers', 'boots', 'coat', 'edge', 'b', 'band', 'cap', 'peak', 'collar', 'cape']            # of the man who walks
+from rig import PARTS
+PIECES = ['back', 'sleeve-l', 'sleeve-r', 'front-r', 'front-l', 'cape-r', 'cape-l', 'collar']                            # of the greatcoat, as greatcoat.py cuts them
 HEAD = ('hat', 'ribbon', 'band', 'cap', 'peak', 'brows', 'lashes', 'curls', 'whiskers', 'hair', 'eye')
 
 
@@ -81,7 +82,12 @@ if what == 'sets':
             me = o.data
             V = cloth.coords(o)
             a = me.attributes.new('part', 'FLOAT', 'POINT')
-            a.data.foreach_set('value', np.full(len(V), float(PARTS.index(part.rstrip('0123456789-') if part.startswith('b') and part[1:].isdigit() else part)) if who == 'dantes' else 0., 'f4'))
+            if who in ('dantes', 'darchiac'):
+                kind = PARTS.index('b' if part[0] == 'b' and part[1:].isdigit() else part)
+            else:
+                full = o.name.split('-', 1)[1].split('.')[0]
+                kind = next((i for i, q in enumerate(PIECES) if full.startswith(q)), 7 if full == 'piping' else 3) if who == 'greatcoat' else 0
+            a.data.foreach_set('value', np.full(len(V), float(kind), 'f4'))
             a = me.attributes.new('move', 'FLOAT', 'POINT')
             a.data.foreach_set('value', motion(o.name, V, d, who).astype('f4'))
             u = me.uv_layers.new(name='bake')
@@ -148,15 +154,16 @@ if what == 'sets':
         N /= np.linalg.norm(N, axis=1)[:, None] + 1e-9
         np.savez_compressed(f'{W}/geo-{who}.npz', V=V[vi[first]], N=N, UV=uv.reshape(-1, 2)[first], F=inv[tri].reshape(-1, 3), M=mv[vi[first]], K=np.round(pt[vi[first]]).astype('u1'))
         say(who, len(first), 'points', len(tri) // 3, 'tris')
-    g = bpy.data.objects[ground]
     X, Y, Z = d['ground']
     n, m = X.shape
-    u = g.data.uv_layers.new(name='bake')
-    vi = np.empty(len(g.data.loops), 'i4')
-    g.data.loops.foreach_get('vertex_index', vi)
-    u.data.foreach_set('uv', (np.stack([(vi % m + .5) / m, (vi // m + .5) / n], 1)).astype('f4').ravel())
-    g.name = 'set-ground'
-    np.savez_compressed(f'{W}/geo-ground.npz', X=X[0], Y=Y[:, 0], Z=Z.astype('f4'))
+    for g, name in [(bpy.data.objects[ground], 'set-ground'), (bpy.data.objects['way'], 'set-way'), (bpy.data.objects['bare'], 'set-bare')]:
+        u = g.data.uv_layers.new(name='bake')
+        vi = np.empty(len(g.data.loops), 'i4')
+        g.data.loops.foreach_get('vertex_index', vi)
+        u.data.foreach_set('uv', (np.stack([(vi % m + .5) / m, (vi // m + .5) / n], 1)).astype('f4').ravel())
+        g.name = name
+        g.hide_render = name != 'set-ground'
+    np.savez_compressed(f'{W}/geo-ground.npz', X=X[0], Y=Y[:, 0], Z=Z.astype('f4'), way=d['way'].astype('f4'), bare=d['bare'].astype('f4'))
     for im in bpy.data.images:
         if im.name.split('.')[0] in ('sky', 'needles'):
             im.pack()                                                # pictures made here live only in memory
@@ -168,10 +175,12 @@ elif what == 'light':
     bpy.ops.wm.open_mainfile(filepath=f'{W}/bake.blend')
     sc = cycles(spp)
     o = bpy.data.objects['set-' + who]
-    if who == 'ground':                                              # he walks: his shade on the snow is the page's
+    if who in ('ground', 'way', 'bare'):                              # those who walk: their shade on the snow is the page's
         for q in bpy.data.objects:
-            if q.name == 'set-dantes' or q.name.startswith('dantes-'):
+            if q.name.startswith(('set-dantes', 'dantes-', 'set-darchiac', 'darchiac-')) or who != 'ground' and q.name.startswith('set-greatcoat'):
                 q.hide_render = True
+            if q.name in ('set-ground', 'set-way', 'set-bare'):
+                q.hide_render = q.name != 'set-' + who
     s = SIZE[who]
     im = bpy.data.images.new('light', s, s, float_buffer=True, is_data=True)
     for sl in o.material_slots:

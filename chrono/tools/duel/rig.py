@@ -7,6 +7,9 @@ BONES = ['pelvis', 'chest', 'head', 'upperL', 'foreL', 'handL', 'upperR', 'foreR
 B = {n: i for i, n in enumerate(BONES)}
 
 
+PARTS = ['face', 'gloves', 'trousers', 'boots', 'coat', 'edge', 'b', 'band', 'cap', 'peak', 'collar', 'cape', 'hat', 'ribbon', 'cravat', 'cuff', 'sling', 'hem']
+
+
 def bone(name):
     n, s = (name.split('.') + [''])[:2]
     if n in ('root', 'pelvis', 'spine05', 'spine04'):
@@ -45,10 +48,10 @@ def weigh(r, V, part, a):
     arms = [f'{k}{s}' for k in ('upper', 'fore', 'hand') for s in 'LR']
     for name in np.unique(part):
         w = part == name
-        if name in ('face', 'band', 'cap', 'peak', 'hair', 'brows', 'lashes') or name.startswith('eye'):
+        if name in ('face', 'band', 'cap', 'peak', 'hat', 'ribbon', 'hair', 'brows', 'lashes') or name.startswith('eye'):
             t = sm(J['neck'][2] - .03, J['neck'][2] + .05, V[w, 2]) if name == 'face' else np.ones(w.sum())
             W[w, B['head']], W[w, B['chest']] = t, 1 - t
-        elif name == 'collar':
+        elif name in ('collar', 'cravat', 'sling'):
             W[w, B['chest']], W[w, B['head']] = .8, .2
         elif name == 'gloves':
             W[w] = near[w] * only(*arms)

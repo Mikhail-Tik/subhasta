@@ -65,6 +65,9 @@ def drifts(x, y):
 rng = np.random.default_rng(1837)
 
 
+LATER = set()                                                     # the prints made while the coat was laid down
+
+
 def _prints():
     """(x, y, way, depth, long, wide, drag, whose): walking to and fro on the strip, stepping off it, the ways to the coats and to the drift"""
     P = []
@@ -103,7 +106,10 @@ def _prints():
     trail([(1.9, -2.6), (1.05, -.9), (.75, -.2)], .30, .27, .62, 6)
     trail([(7.8, 9.4), (4.6, 10.6), (1.6, 11.7), (-1.0, 12.2)], .30, .31, .66, 7)                                  # from the road to the far end: two men in one track, nearly
     trail([(8.0, 9.9), (4.4, 10.9), (1.4, 12.2), (-1.25, 12.9)], .295, .29, .70, 8)
+    LATER.update(range(len(out), len(out) + 9))
+    n = len(out)
     trail([(.42, 1.0), (.98, 1.65), (1.75, 2.15)], .30, .25, .5, 9)                                   # round the coat
+    LATER.intersection_update(range(n, len(out)))
     trail([(-1.5, 9.9), (-2.2, 10.7), (-1.9, 11.6)], .29, .28, .55, 10)
     return out
 
@@ -114,14 +120,16 @@ CLODS = [(WAY[0] + D * rng.uniform(-.1, 14.1) + N * rng.choice([-1, 1]) * (.36 +
 CLODS += [(WAY[0] + D * rng.uniform(0, 14) + N * rng.normal() * .16, rng.uniform(.004, .013)) for _ in range(900)]
 
 
-def height(x, y, fine=True):                                      # `fine` is kept for callers; there are no single points in it any more
+def height(x, y, fine=True, way=True):
+    """way=False: as they found it. Only the far end is begun and nobody has gone round the coat yet"""
     x, y = np.asarray(x, float), np.asarray(y, float)
     h0 = drifts(x, y)
     h = h0.copy()
     s, l = along(x, y)
     # the strip: its edges wander, its ends are ragged; the walls stand steep where the crust broke and slump where it was loose
     edge = .355 + .055 * noise(s * 1.3, 0 * s + np.sign(l) * 3, 71) + .035 * noise(s * 4.1, np.sign(l) * 5 + 0 * s, 72) + .014 * noise(s * 8.5, l * 7, 73)
-    ends = sm(-.22, .10, s + .12 * noise(l * 6, 0 * l, 74)) * sm(14.22, 13.9, s + .12 * noise(l * 6, 0 * l + 9, 75))
+    begun = 1. if way else sm(11.0, 11.7, s + .25 * noise(l * 5, 0 * l, 77))
+    ends = begun * sm(-.22, .10, s + .12 * noise(l * 6, 0 * l, 74)) * sm(14.22, 13.9, s + .12 * noise(l * 6, 0 * l + 9, 75))
     soft = .035 + .055 * (noise(s * 1.9, np.sign(l) * 7 + 0 * s, 76) * .5 + .5)
     inn = sm(edge + soft, edge - soft, np.abs(l)) * ends
     # trodden snow is pressed, not torn: broad soft humps; the crumbs on it are the page's own (src/duel/snow.ts)
@@ -130,7 +138,9 @@ def height(x, y, fine=True):                                      # `fine` is ke
     berm = .055 * np.exp(-((np.abs(l) - edge - .10) / .085) ** 2) * ends * (.45 + .8 * (noise(s * 2.3, np.sign(l) * 4 + 0 * s, 84) * .5 + .5)) * (1 + .4 * noise(x * 8, y * 8, 85))
     h = h * (1 - inn) + floor * inn + berm * (1 - inn)
     hole = np.zeros_like(h)
-    for px, py, a, dep, lo, wi, drag, deep in PRINTS:
+    for k, (px, py, a, dep, lo, wi, drag, deep) in enumerate(PRINTS):
+        if not way and (along(px, py)[0] < 11.4 if not deep else k in LATER):
+            continue
         near = np.hypot(x - px, y - py) < .62
         if not near.any():
             continue
