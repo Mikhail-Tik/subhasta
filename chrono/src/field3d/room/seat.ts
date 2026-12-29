@@ -50,8 +50,8 @@ export function seatIn(host: HTMLElement, seat: Seat, year: number, signal: Abor
     .rm-host :is(.rm-head,.rm-quest,.rm-bar,.rm-coach,.rm-hint,.rm-marks){transition:opacity 1.2s ease,translate .9s ease}
     .rm-host.rm-first :is(.rm-head,.rm-quest,.rm-bar,.rm-coach,.rm-hint,.rm-marks):not(:focus-within),:root.rm-first .cg-switch:not(:focus-within){opacity:0!important;pointer-events:none!important}
     :root:has(.rm-seat) .cg-switch{transition:opacity 1.2s ease}
-    /* the search stands under the ribbon of years, not behind its end */
-    @media (min-width:900px) and (max-width:1560px){.rm-host:has(.rm-seat) .rm-quest{top:max(122px,calc(env(safe-area-inset-top) + 114px))}}`;
+    /* the title and the search stand under the ribbon of years, not behind its ends */
+    @media (min-width:900px) and (max-width:1560px){.rm-host:has(.rm-seat) :is(.rm-head,.rm-quest){top:max(122px,calc(env(safe-area-inset-top) + 114px))}}`;
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'rm-seat'; b.style.opacity = '0';
   const words = document.createElement('small');
