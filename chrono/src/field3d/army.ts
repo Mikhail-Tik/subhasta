@@ -1634,12 +1634,13 @@ export class Army {
     const under = (m: number): number => (p.first && grid?.[m - this.gridFrom] && near![m - this.gridFrom]! < VOLLEY_RANGE ? deep : POST.rank);
     /* each battalion at its own second of the minute it comes under fire in */
     const t = sec / 60 - p.seed * 0.8, M = Math.floor(t), rest = under(M - 1) + (under(M) - under(M - 1)) * ease(((t - M) * 60) / 7);
-    const w = this.waves.get(p)?.find((e) => sec >= e.at && sec < e.to);
+    /* it steps out before the battalion does («Bataillon en avant», then «Marche»), stays out when the attack checks or gives ground, and is back in time for the volley */
+    const w = this.waves.get(p)?.find((e) => sec + 5 >= e.at && sec + 5 < e.to + 9);
     if (w) {
-      let s = sec - w.at, k = 0;
-      while (k < w.steps.length - 1 && s >= w.steps[k]!.t) s -= w.steps[k++]!.t;
-      const to = (j: number): number => (w.steps[j]?.do === 'go' ? POST.ahead : rest);
-      return rest + (to(k - 1) - rest + (to(k) - to(k - 1)) * ease(s / 9)) * ease((w.to - sec) / 9);
+      let s = sec + 5 - w.at, k = 0;
+      while (k < w.steps.length && s >= w.steps[k]!.t) s -= w.steps[k++]!.t;
+      const out = (j: number): number => { const e = w.steps[j]?.do; return e === 'go' || e === 'check' || e === 'give' ? 1 : 0; }, far = out(k - 1) + (out(k) - out(k - 1)) * ease(s / Math.min(9, w.steps[k]?.t ?? 9));
+      return rest + (POST.ahead - rest) * far;
     }
     const q = this.strikes.get(p)?.find((e) => e.mine && sec >= e.at && sec < e.at + e.out);
     return q ? rest - 2.2 * ease((sec - q.at) / 5) * ease((q.at + q.out - sec) / 5) : rest;
