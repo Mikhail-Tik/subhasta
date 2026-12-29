@@ -1,12 +1,12 @@
 import * as T from 'three';
 import type { card } from './card';
 import type { finishes } from './finish';
-import { FRIT, name, type Name } from './glass';
+import { FRIT, FULL, name, PINCH, type Name } from './glass';
 import { Grains } from './grains';
 import { Arm, Way, type Aim } from './hands';
 import type { Files, ForgeFiles } from './load';
 import { Melt, SPOTS, type Answer, type Drop, type Pinch, type Pot } from './melt';
-import { DUST, molten } from './molten';
+import { DUST, levelOf, molten } from './molten';
 import type { sound } from './sound';
 import { Bench, fit, type Target } from './things';
 import { HEARTH, type Walk } from './walk';
@@ -15,7 +15,7 @@ import { HEARTH, type Walk } from './walk';
    frit, blows the coals up, pours a drop on the marble and sees what copper has become. melt.ts answers; nobody is told he is wrong. */
 const TOP = .88, V = (x = 0, y = 0, z = 0): T.Vector3 => new T.Vector3(x, y, z), Y = V(0, 1, 0);
 /** a place on the hearth from the viewer: `r` to his right, `up` over the stone, `far` from him */
-const P = (r: number, up: number, far: number): T.Vector3 => V(HEARTH.x + far, TOP + up, HEARTH.z + r);
+const P = (r: number, up: number, far: number): T.Vector3 => V(2.33 + far, TOP + up, HEARTH.z + r);
 /** the sizes the things are used in: small pots for a trial of four drachms, small bellows for one hand */
 const POT = .82, BLOW = .62, LIP = .0855 * POT, HOLD = .066 * POT, WIDE = .0320 * POT;
 const COALS = P(.40, .06, .65), SLAB = P(-.06, 0, .38), MOSAIC = P(-.58, 0, .38), BOWL = P(-.17, 0, .80);
@@ -29,12 +29,12 @@ type Bottle = 'lye' | 'spirit';
 type Held = 'tongs' | Bottle | 'pinch' | 'bellows' | 'drop' | null;
 const PINCHES: Record<Pinch, [string, string]> = { fixed: ['сухой осадок № 65', 'взять щепоть'], volatile: ['сухой осадок № 5', 'взять щепоть'], purple: ['минеральный пурпур, золото', 'взять щепоть'] };
 export const CALLED: Record<Name, string> = { sea: 'стекло цвета моря', liver: 'стекло цвета печени', clear: 'прозрачное, а в нём золото', ruby: 'красное стекло с золотом', white: 'белое стекло', dark: 'чёрное: краски слишком много', raw: 'спёкшийся порошок' };
-const called = (d: Drop): string => { const n = name(d.glass), c = d.glass.in; return n === 'clear' && c.purple < .5 ? c.fixed + c.volatile > 0 ? 'почти бесцветное: краски мало' : 'стекло без краски' : CALLED[n]; };
-const ANSWERS: [Answer, string][] = [['less', 'меди меньше'], ['other', 'это не медь'], ['oxygen', 'у меди отняли кислород']];
+const called = (d: Drop): string => { const n = name(d.glass), c = d.glass.in; return d.glass.crowded ? 'мутное, бурое: золота слишком много' : n === 'clear' && c.purple < .5 ? c.fixed + c.volatile > 0 ? 'почти бесцветное: краски мало' : 'стекло без краски' : CALLED[n]; };
+const ANSWERS: [Answer, string][] = [['less', 'меди меньше'], ['other', 'это не медь'], ['oxygen', 'у меди отняли часть кислорода']];
 const REPLY: Record<Answer, string> = {
-  less: 'Щепоти равные: по три грана. Меди в обеих каплях поровну.',
-  other: 'Оба осадка вы видели: и тот и другой выпал из одного купороса.',
-  oxygen: 'Да. В морском стекле медь Cu⁺², в печёночном почти вся Cu⁺¹: аммиак отнял кислород.',
+  less: 'Когда краски меньше, стекло светлее, но того же цвета. А здесь цвет другой: дело не в количестве.',
+  other: 'Медь и там и там: оба осадка получены из одного медного купороса. Цвет решает не только металл.',
+  oxygen: 'Да, цвет решает не только металл. В стекле цвета моря степень окисления меди +2, а в буром у большей части меди +1.',
 };
 
 export class Smelt {
@@ -47,7 +47,7 @@ export class Smelt {
   private lefty = false; private get arm(): Arm { return this.lefty ? this.L : this.R; } private get way(): Way { return this.lefty ? this.wl : this.wr; }
   private busy = false; private roll = 0; private jaw = 0; private shy = 0; private pumping = 0; private phase = 0; private open = .06; private blowing = 0;
   private pouring: number | null = null; private onto = 0; private sifting = 0; private crumbs = 0; private bowling = 0; private stare = 0; private tried = 0;
-  private pending: (() => void) | null = null; private lookLine = ''; private lookFor = 0; private asking = false; private replied = 0;
+  private pending: (() => void) | null = null; private lookLine = ''; private lookFor = 0; private asking = false; private told = false; private deepSaid = false; private replied = 0;
   private readonly targets: Target[] = []; private readonly ray = new T.Ray(); private readonly aimed = V();
   private readonly things: Record<string, T.Group> = {}; private readonly pots: { g: T.Group; hot: T.IUniform; in: ReturnType<ReturnType<typeof molten>['dome']> }[] = [];
   private readonly heaps: Record<Pinch, ReturnType<ReturnType<typeof molten>['dome']>>; private readonly crumb: ReturnType<ReturnType<typeof molten>['dome']>;
@@ -57,7 +57,7 @@ export class Smelt {
   private readonly want: { at: T.Vector3; turn: number }[]; private readonly M; private readonly scene: T.Scene;
   readonly coals = COALS;
 
-  constructor(files: Files, forge: ForgeFiles, private readonly f: ReturnType<typeof finishes>, scene: T.Scene, glass: T.Scene, private readonly walk: Walk, private readonly words: ReturnType<typeof card>, private readonly noise: ReturnType<typeof sound>) {
+  constructor(files: Files, forge: ForgeFiles, private readonly f: ReturnType<typeof finishes>, scene: T.Scene, glass: T.Scene, private readonly walk: Walk, private readonly words: ReturnType<typeof card>, private readonly noise: ReturnType<typeof sound>, private readonly on: () => void) {
     const no = new T.Vector2(-1, -1); this.scene = scene; this.M = molten(f);
     const group = (key: string): T.Group => { const g = this.things[key] ??= new T.Group(); g.matrixAutoUpdate = false; if (!g.parent) scene.add(g); return g; };
     const put = (key: string, item: string, mine: T.Vector2, more: Record<string, T.IUniform> = {}, hot = false): T.Group => {
@@ -95,6 +95,26 @@ export class Smelt {
     this.lay(); for (const k of ['lye', 'spirit'] as const) this.bottleM[k].makeRotationY(k === 'lye' ? .6 : 2).setPosition(FOOT[k]);
     this.bowlM.makeScale(.82, .82, .82).setPosition(BOWL);
     this.list(); this.R.pose('rest', true); this.L.pose('rest', true); this.wr.go((o) => this.restAim(1, o), .001); this.wl.go((o) => this.restAim(-1, o), .001);
+  }
+
+  /** the same things as they lie on the hearth with nobody at work: for the hall of that year (hall.ts) */
+  static still(files: Files, forge: ForgeFiles, f: ReturnType<typeof finishes>, scene: T.Scene, glass: T.Scene): void {
+    const no = new T.Vector2(-1, -1), M = molten(f), put = (item: string, m: T.Matrix4, from = forge.parts, own: Pick<Files['own'], 'colour' | 'rough' | 'normal'> = forge.own): T.Group => {
+      const g = new T.Group(); g.matrixAutoUpdate = false; g.matrix.copy(m); scene.add(g);
+      for (const p of from) if (p.item === item && p.kind !== 'glass') g.add(new T.Mesh(p.geometry, f.live(p, no, {}, {}, own)));
+      return g;
+    }, at = (p: T.Vector3, turn = 0, k = 1): T.Matrix4 => new T.Matrix4().makeRotationY(turn).scale(V(k, k, k)).setPosition(p);
+    const heap = (p: T.Vector3, what: keyof typeof DUST, wide: number, high: number, seed: number): void => { const d = M.dome(seed, no); d.u.dust.value = what === 'frit' ? 0 : 1; d.u.dustC.value.copy(DUST[what]); d.u.size.value.setScalar(wide); d.u.high.value = high; d.mesh.position.copy(p); scene.add(d.mesh); };
+    STAND.forEach((p, i) => { put('pot', at(p, i * 2.1 + 2.62, POT)); heap(p.clone().add(V(0, .028, 0)), 'frit', .0165, .003, i); });
+    for (const p of GLASSES) {
+      const w = M.fill(no); w.mesh.position.copy(p).y += .0088; w.u.level.value = .052; scene.add(w.mesh);
+      for (const q of forge.parts) if (q.item === 'tumbler') { const m = new T.Mesh(q.geometry, f.material(q)); m.position.copy(p); glass.add(m); }
+    }
+    put('bowl', at(BOWL, 0, .82)); heap(BOWL.clone().add(V(0, .0185, 0)), 'frit', .039, .010, 41);
+    put('lye', at(FOOT.lye, .6)); put('spirit', at(FOOT.spirit, 2)); put('slab', at(SLAB, Math.PI / 2 + .05)); put('mosaic', at(MOSAIC, -Math.PI / 2));
+    (['fixed', 'volatile', 'purple'] as const).forEach((k, i) => { put('dish', at(SAUCER[k], i * 1.9), files.moving, files.own); heap(SAUCER[k].clone().add(V(0, .0046, 0)), k, k === 'purple' ? .014 : .021, k === 'purple' ? .0055 : .0085, 20 + i * 5); });
+    const yaw = at(ROOT, Math.atan2(-WAY.x, -WAY.z), BLOW);
+    put('low', yaw); put('top', yaw.clone().multiply(new T.Matrix4().makeRotationX(.06))); put('hide', yaw.clone().multiply(new T.Matrix4().makeScale(1, Math.sin(.06) / Math.sin(.30), 1)));
   }
 
   // ——— the hand
@@ -224,8 +244,8 @@ export class Smelt {
     for (const k of ['fixed', 'volatile', 'purple'] as const) add({ id: k, r: .036, at: () => SAUCER[k].clone().add(V(0, .010, 0)), say: () => this.right === 'pinch' ? m.held?.what === k ? [PINCHES[k][0], 'ссыпать назад'] : null : bare() || tongs() ? PINCHES[k] : null, act: () => { if (this.right === 'pinch') this.free(() => undefined); else this.takePinch(k); } });
     for (const k of ['lye', 'spirit'] as const) add({ id: k, r: .040, at: () => (this.right === k ? FOOT[k] : V().setFromMatrixPosition(this.bottleM[k])).clone().add(V(0, .085, 0)), say: () => this.right === k ? ['', 'поставить'] : bare() || tongs() ? k === 'lye' ? ['щёлок', 'взять'] : ['нашатырный спирт', 'взять'] : null, act: () => { if (this.right === k) this.free(() => undefined); else this.takeBottle(k); } });
     for (const [i, at] of GLASSES.entries()) add({ id: 'glass' + i, r: .046, hold: true, at: () => at.clone().add(V(0, .055, 0)), say: () => {
-      const b = m.beakers[i]!, what = b.poured === 0 ? 'раствор медного купороса' : b.fallen > .3 ? b.kind === 'volatile' && b.blue > 1.2 ? 'осадок растворился' : 'осадок меди' : 'раствор мутнеет';
-      return this.right === 'lye' || this.right === 'spirit' ? [what, b.poured < 1.3 ? 'держите, чтобы лить' : 'полон'] : this.right === 'pinch' ? null : [what, ''];
+      const b = m.beakers[i]!, what = b.poured === 0 ? 'раствор медного купороса' : b.fallen > .3 ? b.dissolved > .6 ? 'осадок растворился' : 'осадок с медью' : 'раствор мутнеет';
+      return this.right === 'lye' || this.right === 'spirit' ? [what, b.takes(this.right === 'lye' ? 'fixed' : 'volatile') ? 'держите, чтобы лить' : b.poured < FULL ? 'щёлока уже довольно' : 'полон'] : this.right === 'pinch' ? null : [what, ''];
     }, act: () => undefined });
     add({ id: 'bellows', r: .060, hold: true, ring: () => this.handle(), at: () => this.handle(), say: () => this.right === 'pinch' || this.right === 'drop' || this.right === 'lye' || this.right === 'spirit' ? null : ['мехи', this.pot || this.bit ? '' : 'держите, чтобы качать'], act: () => { if (this.pot || this.bit || this.right === 'bellows') return; this.free(() => { this.use(false, 'round'); this.go((o) => this.aimBellows(o), .55, .04, () => { this.right = 'bellows'; this.phase = 0; }); }); } });
     add({ id: 'coals', r: .13, at: () => P(.38, .06, .60), say: () => this.pot ? ['угли', 'поставить в огонь'] : this.bit ? ['угли', this.right === 'drop' ? 'рукой не подойти' : 'вернуть в огонь'] : null, act: () => { if (this.pot) this.setPot(this.pot, 'coals'); else if (this.bit && this.right === 'tongs') { if (!m.drops.some((d) => d.at === 'coals')) this.setDrop(this.bit, 'coals'); } else if (this.bit) { this.shy = 1; this.say('К углям голой рукой не подойти. Возьмите каплю щипцами.'); } } });
@@ -238,10 +258,10 @@ export class Smelt {
     add({ id: 'mosaic', r: .10, at: () => MOSAIC.clone().add(V(0, .012, 0)), say: () => this.bit ? ['мозаика', this.bit.glass.heat > 120 ? 'капля ещё горяча' : 'вставить своё стекло'] : this.right === null ? ['мозаика', m.done ? '' : `не хватает ${m.set.length === 2 ? 'одного лепестка' : m.set.length === 1 ? 'двух лепестков' : 'трёх лепестков'}`] : null, act: () => { if (this.bit && this.bit.glass.heat <= 120) this.setDrop(this.bit, 'set'); } });
     add({ id: 'tongs', r: .055, at: () => TONGS_AT.tip.clone().addScaledVector(TONGS_AT.back, .22), say: () => this.right === 'tongs' ? this.pot || this.bit ? null : ['', 'положить щипцы'] : bare() ? ['щипцы', 'взять'] : null, act: () => { if (this.right === 'tongs') this.free(() => undefined); else this.tongs(() => undefined); } });
     const see = (id: string, at: T.Vector3, r: number, what: string, line: string): void => add({ id, r, far: true, at: () => at, say: () => this.right && this.right !== 'bellows' ? null : [what, 'рассмотреть'], act: () => this.say(line, 5) });
-    see('frit', BOWL.clone().add(V(0, .02, 0)), .05, 'белая фритта', 'Стекло из белого песка и поташа, истолчённое в порошок. Цвет ему даёт щепоть металла.');
+    see('frit', BOWL.clone().add(V(0, .02, 0)), .05, 'белая фритта', 'Стекло из белого песка и поташа, истолчённое в порошок. Цвет ему даёт щепоть соединения металла.');
     see('furnace', V(3.21, 1.35, -4.0), .42, 'ветряная печь', 'Тяга сама раздувает жар. Здесь плавили стекло.');
     see('athanor', V(3.76, 1.6, -3.0), .4, 'атанор', 'Уголь сыплется сверху сам, и печь держит ровный жар долго.');
-    see('coalbox', V(2.56, .6, .66), .6, 'древесный уголь', 'Горит без пламени и почти без дыма.');
+    see('coalbox', V(2.56, .6, .66), .6, 'древесный уголь', 'Горит почти без пламени и дыма, но даёт угарный газ: без тяги нельзя.');
     see('table', V(-.1, .9, -1.0), .7, 'стол у окна', 'Точные весы держали подальше от огня. Через четыре года здесь будет другой опыт.');
     see('door', V(8.9, 1.1, -1.89), .55, 'дверь', 'За ней двор под снегом и Ботанический сад.');
     see('shelf', V(.95, 1.75, -7.75), .9, 'полки с посудой', 'Стекло трескалось от жара, запас держали большой.');
@@ -316,14 +336,14 @@ export class Smelt {
   }
   private spark(): void { this.dust.value.forEach((v) => v.set(.9, .5, .2)); const a = Math.random() * 6.28, r = .16 * Math.sqrt(Math.random()); this.grains.drop(COALS.clone().add(V(Math.cos(a) * r, .03, Math.sin(a) * r)), .004, 0, 1300, TOP, false, V((Math.random() - .5) * .4, .7 + Math.random() * .8, (Math.random() - .5) * .4)); }
   private bottle(dt: number, k: Bottle, over: string): void {
-    const i = over.startsWith('glass') ? Number(over[5]) : -1, b = i >= 0 ? this.melt.beakers[i]! : null, go = !!b && b.poured < 1.3;
+    const i = over.startsWith('glass') ? Number(over[5]) : -1, b = i >= 0 ? this.melt.beakers[i]! : null, go = !!b && b.takes(k === 'lye' ? 'fixed' : 'volatile');
     this.roll += ((go ? 1.72 : 0) - this.roll) * (1 - Math.exp(-dt * (go ? 3.4 : 6)));
     const lip = go || this.roll > .3 && this.over?.id.startsWith('glass') ? GLASSES[i >= 0 ? i : Number(this.over!.id[5])]!.clone().add(V(.030, .200, -.014)) : this.carry(.24);
     this.way.follow((o) => this.aimBottle(k, this.bottleAt(k, lip, this.roll, new T.Matrix4()), o));
     const runs = go && this.roll > 1.28 && !this.way.busy; this.thread.mesh.visible = runs;
     if (runs && b) {
-      b.pour(k === 'lye' ? 'fixed' : 'volatile', dt / 2.6); this.noise.trickle(dt);
-      const from = V(0, TALL[k], 0).applyMatrix4(this.bottleM[k]); this.thread.u.a.value.copy(from).add(V(0, 0, .006)); this.thread.u.b.value.set(from.x, GLASSES[i]!.y + .0088 + .052 + .030 * Math.min(1.3, b.poured), from.z + .012); this.thread.u.wide.value.set(.0034, .0018);
+      b.pour(k === 'lye' ? 'fixed' : 'volatile', dt / (k === 'lye' ? 2.6 : 1.9)); this.noise.trickle(dt);
+      const from = V(0, TALL[k], 0).applyMatrix4(this.bottleM[k]); this.thread.u.a.value.copy(from).add(V(0, 0, .006)); this.thread.u.b.value.set(from.x, GLASSES[i]!.y + .0088 + levelOf(b), from.z + .012); this.thread.u.wide.value.set(.0034, .0018);
     }
   }
   private potOver(dt: number, over: string): void {
@@ -413,24 +433,27 @@ export class Smelt {
     const m = this.melt, w = this.words, b = m.beakers[0]!, hot = m.pots.find((p) => p.at === 'coals'), last = m.drops[m.drops.length - 1], ask = m.pair && m.answer !== 'oxygen';
     this.lookFor -= dt; this.replied = Math.max(0, this.replied - dt);
     if (ask !== this.asking && (ask ? this.stare <= 0 : true)) { this.asking = ask; w.choose(ask ? ANSWERS.map(([a, text]) => [text, () => { m.choose(a); this.replied = a === 'oxygen' ? 12 : 6; }] as const) : []); }
+    if (m.done && !this.told && !ask) { this.told = true; w.choose([['Дальше: стол у окна, осень 1756 года', this.on]]); }
     if (this.lookFor > 0) { w.say(this.lookLine); return; }
     if (m.lost > 0) { w.say('Жар слишком силён: капля растеклась и ушла в угли. Отлейте другую.'); return; }
     if (this.replied > 0 && m.answer) { w.say(REPLY[m.answer]); return; }
     if (last && last.at === 'slab' && last.was === null) { w.say(last.glass.heat > 640 ? 'Капля стынет. Смотрите.' : ''); return; }
-    if (m.done) { w.say('Это сделали вы. Три стекла, три записи в журнале.'); return; }
-    if (this.asking) { w.say('Металл тот же, а цвет другой. Что изменилось?'); return; }
+    if (m.done) { w.say('Это сделали вы. Три ваших стекла в мозаике.'); return; }
+    if (this.asking) { w.say('Два осадка из одного купороса, а стёкла разные. Что изменилось?'); return; }
     const gold = m.drops.find((d) => d.glass.in.purple > .5 && d.at !== 'set'), n = gold ? name(gold.glass) : null;
     if (gold?.at === 'coals') { w.say(gold.glass.struck > .3 ? 'Краснеет! Вынимайте щипцами.' : 'Ждите. Мехи не нужны: хватит красных углей.'); return; }
     if (hot) { w.say(hot.glass.runs ? 'Потекло. Берите щипцами и лейте на мрамор.' : m.forge.heat < 980 ? 'Угли красные, стеклу этого мало. Качайте мехи.' : hot.glass.melt > .2 ? 'Плавится. Держите жар.' : 'Держите жар.'); return; }
     if (this.pot) { w.say(this.pot.left === 0 ? 'Тигель пуст. Поставьте его на камень.' : this.pot.glass.runs ? 'Лейте на мрамор.' : 'В угли.'); return; }
-    if (n === 'ruby' || m.set.length) { w.say(m.drops.filter((d) => d.at !== 'set' && d.at !== 'hand').length + m.set.length >= SPOTS || m.set.length ? 'Золото было внутри всё время. Теперь вставьте свои стёкла в мозаику.' : 'Золото было внутри всё время.'); return; }
-    if (n === 'clear') { w.say('В нём три грана пурпура с золотом, а оно прозрачно. Не вышло? Верните каплю в огонь.'); return; }
-    if (m.answer === 'oxygen') { w.say('Третий тигель: щепоть минерального пурпура. В нём золото.'); return; }
-    if (last?.was) { const x = last.was; w.say(x === 'sea' ? 'Медь стала морем. А осадок от нашатырного спирта, № 5?' : x === 'liver' ? 'Бурое, как печень. А осадок от щёлока, № 65?' : x === 'dark' ? 'Краски слишком много: стекло почти чёрное.' : 'Стекло без краски остаётся бесцветным. Нужна щепоть.'); return; }
+    if (n === 'ruby' || m.set.length) { const all = m.set.length || m.drops.length >= SPOTS; w.say(n === 'ruby' ? `Золото было внутри всё время.${all ? ' Теперь вставьте свои стёкла в мозаику.' : ''}` : 'Вставьте свои стёкла в мозаику.'); return; }
+    if (n === 'clear') { w.say(m.forge.heat > 1000 ? 'В этом стекле пурпур с золотом, а оно прозрачное. Не вышло? Дайте углям покраснеть.' : 'В этом стекле пурпур с золотом, а оно прозрачное. Не вышло? Верните каплю в огонь.'); return; }
+    if (m.answer === 'oxygen') { w.say('Третий тигель: щепоть минерального пурпура, в пурпуре золото.'); return; }
+    if (last?.was) { const x = last.was; w.say(x === 'sea' ? 'Медь стала морем. А осадок от нашатырного спирта, № 5?' : x === 'liver' ? 'Бурое, как печень. А осадок от щёлока, № 65?' : x === 'dark' ? last.glass.crowded ? 'Золота слишком много: стекло вышло бурым. Хватит одной щепоти.' : 'Краски слишком много: стекло почти чёрное.' : 'Стекло без краски остаётся бесцветным. Нужна щепоть.'); return; }
+    const deep = m.beakers.find((x) => x.dissolved > .6);
+    if (deep && !this.deepSaid) { this.deepSaid = true; this.say('Нашатырного спирта с избытком: осадок растворился, раствор стал густо-синим.', 6); return; }
     const charged = m.pots.find((p) => p.glass.mass > FRIT + .5);
-    if (charged) { w.say('Щепоть меди на горсть белого стекла. Теперь щипцами в угли.'); return; }
+    if (charged) { w.say(`Щепоть ${charged.glass.in.purple > .5 ? 'пурпура' : 'осадка'} на горсть белого стекла. Теперь щипцами в угли.`); return; }
     if (this.right === 'pinch') { w.say('Всыпьте в тигель с белой фриттой.'); return; }
-    w.say(b.poured < .1 ? 'В стакане медный купорос. Долейте щёлок.' : b.fallen < .55 ? '' : b.settled < .45 ? 'Был синий раствор. Откуда зелёное?' : 'Медь выпала осадком. Вот такой же, уже высушенный: возьмите щепоть.');
+    w.say(b.poured < .1 ? 'В стакане раствор медного купороса. Долейте щёлок.' : b.fallen < .55 ? '' : b.settled < .45 ? 'Был синий раствор. Откуда зелёное?' : 'Ионы меди ушли из раствора в осадок. Вот такой же, уже высушенный: возьмите щепоть.');
   }
   /** what the coals say of their heat, as one who works with them would */
   tags(on: (p: T.Vector3) => [number, number]): void {
@@ -440,10 +463,13 @@ export class Smelt {
   /** the sums of what the viewer has done, for whoever asks (key I) */
   sums(): string[] {
     const m = this.melt, out: string[] = [];
-    if (m.beakers.some((b) => b.fallen > .4)) out.push('Что вы видели в стакане: Cu²⁺ + 2OH⁻ = Cu(OH)₂↓. Выпал осадок, значит, реакция идёт до конца. В учебнике осадок голубой, у него в журнале светло-зелёный: в щёлоке был ещё и поташ.');
-    if (m.seen.has('sea') || m.seen.has('liver')) out.push('В огне осадок отдаёт воду и углекислый газ: (CuOH)₂CO₃ = 2CuO + CO₂↑ + H₂O. Из 222 частей остаётся 160 частей чёрного оксида, а стекло от него зеленеет.');
-    if (m.answer === 'oxygen') out.push('Аммиак здесь восстановитель. Азот: N⁻³ − 3e⁻ → N⁰. Медь: Cu⁺² + 1e⁻ → Cu⁺¹. 2NH₃ + 6CuO = N₂ + 3Cu₂O + 3H₂O.');
-    if (m.drops.length) out.push(`Задача по вашей капле. В ${FRIT} гранах фритты сплавили 3 грана осадка (CuOH)₂CO₃. Сколько оксида меди(II) в стекле и какова его массовая доля? Решение: 3 · 160 : 222 = 2,16 грана; 2,16 : 242,16 = 0,9 %.`);
+    const had = (k: 'fixed' | 'volatile'): boolean => m.beakers.some((b) => b.kind === k && b.fallen > .4);
+    if (had('fixed')) out.push('Из учебника: Cu²⁺ + 2OH⁻ = Cu(OH)₂↓, осадок голубой. А в стакане светло-зелёный, как в журнале. Вероятно, в щёлоке был и поташ: 2Cu²⁺ + 2OH⁻ + CO₃²⁻ = (CuOH)₂CO₃↓. Выпал осадок, значит, реакция идёт практически до конца.');
+    if (had('volatile')) out.push('Аммиак в воде — слабое основание, поэтому в ионном уравнении его пишут целиком: Cu²⁺ + 2NH₃·H₂O = Cu(OH)₂↓ + 2NH₄⁺. В журнале этот осадок серо-зеленоватый: состав его был сложнее.');
+    if (this.deepSaid) out.push('Густо-синий раствор в избытке аммиака: Cu(OH)₂ + 4NH₃ = [Cu(NH₃)₄](OH)₂. Так узнают ионы меди(II). В разбавленном щёлоке осадок остаётся.');
+    if (m.seen.has('sea')) out.push('В огне осадок отдаёт воду и углекислый газ: (CuOH)₂CO₃ = 2CuO + CO₂↑ + H₂O. Из 222 частей по массе остаётся 160 частей чёрного оксида меди(II). Расплавленное стекло растворяет его и становится зелёно-голубым.');
+    if (m.answer === 'oxygen') out.push('Наша схема, у Ломоносова её нет: 6CuO + 2NH₃ = 3Cu₂O + N₂ + 3H₂O. Cu⁺² + 1e⁻ → Cu⁺¹, умножаем на 6. 2N⁻³ − 6e⁻ → N₂⁰, умножаем на 1. Окислитель — медь Cu⁺² в CuO, восстановитель — азот N⁻³ в NH₃.');
+    if (m.drops.some(({ glass: { in: c } }) => c.fixed === PINCH && !c.volatile && !c.purple)) out.push(`Задача по вашей капле. ${FRIT} гран фритты сплавили с 3 гранами осадка (CuOH)₂CO₃. Сколько оксида меди(II) в стекле и какова его массовая доля? Решение: m(CuO) = 3 · 160 : 222 ≈ 2,16 грана; масса стекла 240 + 2,16 = 242,16 грана; доля 2,16 : 242,16 · 100 % ≈ 0,9 %.`);
     return out;
   }
 }

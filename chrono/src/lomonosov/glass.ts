@@ -16,7 +16,7 @@ export const oxideOf = (grains: number): number => grains * 2 * (AR.Cu + AR.O) /
 
 /** what a millimetre of glass takes out of red, green and blue for each part in a hundred of the thing in it (ours, by eye to the words
  *  of the journal: «берилловое», «цвета печени», clear and then red) */
-const TAKES: Record<'sea' | 'liver' | 'gold', RGB> = { sea: [.60, .055, .115], liver: [.34, .92, 1.35], gold: [.05, 1.05, .52] };
+const TAKES: Record<'sea' | 'liver' | 'gold', RGB> = { sea: [.58, .072, .078], liver: [.34, .92, 1.35], gold: [.05, 1.05, .52] };
 /** how cloudy it is for each part in a hundred: copper drawn out of its oxide stands in the glass as fine red-brown grains */
 const CLOUD = { sea: .02, liver: 1.1, gold: .10 };
 /** the volatile alkali takes oxygen from the copper: most of it is one charge short (the edition's note, vol. 2, p. 684) */
@@ -37,8 +37,10 @@ export class Glass {
   /** parts in a hundred of the glass: copper that has all its oxygen, copper that has lost half of it, gold */
   get share(): { sea: number; liver: number; gold: number } {
     const m = Math.max(this.mass, 1e-6), c = this.in;
-    return { sea: 100 * oxideOf(c.fixed + c.volatile * (1 - SHORT)) / m, liver: 100 * oxideOf(c.volatile * SHORT) / m, gold: 100 * c.purple / m };
+    return { sea: 100 * oxideOf(c.fixed + c.volatile * (1 - SHORT)) / m, liver: 100 * oxideOf(c.volatile * SHORT) / m + (this.crowded ? .8 : 0), gold: 100 * c.purple / m };
   }
+  /** seven grains of the purple to four drachms already gave no ruby but a half-clear glass the colour of liver (VIII, 1) */
+  get crowded(): boolean { return 100 * this.in.purple / Math.max(this.mass, 1e-6) > 2.4; }
   /** what is left of white light after `deep` millimetres, as linear red, green and blue */
   tint(deep: number): RGB {
     const s = this.share, g = s.gold * this.struck;
@@ -70,23 +72,32 @@ export class Forge {
   step(dt: number, blow: number): void {
     this.air += (Math.min(1, blow) - this.air) * (1 - Math.exp(-dt * 1.6));
     const to = 720 + 560 * Math.min(1, this.air * 1.25);
-    this.heat += (to - this.heat) * (1 - Math.exp(-dt * (to > this.heat ? .42 : .10)));
+    this.heat += (to - this.heat) * (1 - Math.exp(-dt * (to > this.heat ? .42 : .065)));
   }
 }
 
-/** alkali poured into the blue solution of copper vitriol: 0 clear blue, 1 all the copper has fallen out */
+/** alkali poured into the blue solution of copper vitriol, each by how much of it the copper there needs to fall out: 1 is just enough */
+export const FULL = 2.8;
 export class Beaker {
-  poured = 0; fallen = 0; settled = 0;
-  /** `kind` of the alkali that went in first: it gives the sediment its colour and its fate in the fire */
+  lye = 0; spirit = 0; fallen = 0; settled = 0;
+  /** the alkali that went in first: it gives the sediment its colour */
   kind: 'fixed' | 'volatile' | null = null;
-  pour(kind: 'fixed' | 'volatile', share: number): void { if (this.poured < 1.3) { this.kind ??= kind; this.poured += share; } }
+  /** spirit of sal ammoniac takes the sediment back into a deep blue solution once there is twice what the falling needed (2 of ammonia to
+   *  one of copper for the falling, 4 and more for the blue): how fast it goes on from there is ours */
+  dissolved = 0;
+  get poured(): number { return this.lye + this.spirit; }
+  /** a glass takes lye until all has fallen and a little more, the spirit until it is full */
+  takes(kind: 'fixed' | 'volatile'): boolean { return kind === 'fixed' ? this.lye < 1.3 && this.poured < FULL : this.poured < FULL; }
+  pour(kind: 'fixed' | 'volatile', share: number): void { if (!this.takes(kind)) return; this.kind ??= kind; if (kind === 'fixed') this.lye += share; else this.spirit += share; }
   step(dt: number): void {
     const to = Math.min(1, this.poured);
     this.fallen += (to - this.fallen) * (1 - Math.exp(-dt * 2.2));
     this.settled += ((this.poured > 0 ? 1 : 0) - this.settled) * (1 - Math.exp(-dt * .16));
+    this.dissolved += (smooth(1.9, 2.3, this.spirit) - this.dissolved) * (1 - Math.exp(-dt * .9));
   }
-  /** too much of the volatile alkali takes the sediment back into a deep blue solution: seen at any school desk */
-  get blue(): number { return this.kind === 'volatile' && this.poured > 1.1 ? 1.6 : 1 - this.fallen; }
+  /** the sediment that is there now, 0..1 of all the copper */
+  get mud(): number { return this.fallen * (1 - this.dissolved); }
+  get blue(): number { return 1 - this.fallen + this.dissolved * 1.7; }
 }
 
 /** what a drop is called, for the line on the screen and the journal */
@@ -94,7 +105,7 @@ export type Name = 'sea' | 'liver' | 'clear' | 'ruby' | 'white' | 'dark' | 'raw'
 export function name(g: Glass): Name {
   const s = g.share;
   if (g.in.frit < 1 || g.melt < .5) return 'raw';
-  if (s.sea + s.liver > 9) return 'dark';
+  if (s.sea + s.liver > 9 || g.crowded) return 'dark';
   if (s.liver > .25) return 'liver';
   if (s.sea > .12) return 'sea';
   if (s.gold > .3) return g.struck > .45 ? 'ruby' : 'clear';

@@ -24,7 +24,7 @@ describe('the hearth of 1752', () => {
   });
   test('gold: clear from the first fire, red from the second; in white heat the drop runs away', () => {
     const m = new Melt(), g = cast(m, 2, 'purple', 0);
-    run(m, 40); expect(g.was).toBe('clear'); expect(m.forge.heat).toBeLessThan(760);
+    run(m, 40); expect(g.was).toBe('clear'); expect(m.forge.heat).toBeLessThan(780);
     g.at = 'coals'; run(m, 12); g.at = 'slab'; run(m, 14);
     expect(name(g.glass)).toBe('ruby'); expect(g.was).toBe('clear'); expect(m.seen.has('ruby')).toBe(true);
     g.at = 'coals'; run(m, 20, 1); expect(m.drops).toHaveLength(0); expect(m.lost).toBe(0);

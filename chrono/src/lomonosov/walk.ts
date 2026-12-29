@@ -18,7 +18,7 @@ const BODY = .19, TALL = 1.62;
 export interface Place { x: number; z: number; yaw: number; pitch: number; high: number; /** the floor round it from which the hands reach: x0, z0, x1, z1 */ near: Box }
 export const DESK: Place = { x: .02, z: .20, yaw: 0, pitch: -.585, high: 1.42, near: [-9, -2.3, .75, .55] };
 /** before the forge on the hearth, the glass experiment of 1752 */
-export const HEARTH: Place = { x: 2.33, z: -2.15, yaw: -Math.PI / 2, pitch: -.77, high: 1.50, near: [1.75, -3.0, 2.45, -1.35] };
+export const HEARTH: Place = { x: 2.25, z: -2.15, yaw: -Math.PI / 2, pitch: -.77, high: 1.50, near: [1.75, -3.0, 2.45, -1.35] };
 
 export class Walk {
   readonly eye: T.Vector3;

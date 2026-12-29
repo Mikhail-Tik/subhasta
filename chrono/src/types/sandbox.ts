@@ -121,7 +121,9 @@ export interface RoomSpace {
   sees?: Id[];
   /** a seat (LAB-6, field3d/room/seat.ts): a place of the room where one sits down to a work of one's own hands. `work` names it, `mark` is where its
    *  words stand, `eye`, `aim` and `fov` are the view on sitting down, `light` how much more of the window's day falls there (0 if absent) */
-  seat?: { work: string; label: string; note: string; mark: [number, number, number]; eye: [number, number, number]; aim: [number, number, number]; fov: number; light?: { at: [number, number, number]; level: number } };
+  seat?: { work: string; label: string; note: string; mark: [number, number, number]; eye: [number, number, number]; aim: [number, number, number]; fov: number; light?: { at: [number, number, number]; level: number };
+    /** LAB-9: another work of the same room, at a place of its own: its words come in after the first look, once the viewer has done something */
+    also?: { work: string; label: string; note: string; mark: [number, number, number]; eye: [number, number, number]; aim: [number, number, number]; fov: number } };
   /** doors to other spaces: where one stands to pass, and which space it opens */
   doors: { to: Id; at: [number, number]; label: string }[];
 }

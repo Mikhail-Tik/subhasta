@@ -27,6 +27,8 @@ export interface Arrival {
   up?: () => void;
   /** the hearth of 1752 and its glass, in place of the table of 1756 */
   hearth?: boolean;
+  /** goes over to the room's other work, once this one is done */
+  on?: () => void;
 }
 /** where the hearth's own light comes from in the hall (hall.ts) */
 const FIRE = new T.Vector3(3.9, 1.0, -3.4);
@@ -35,6 +37,11 @@ export const door = {
   ahead(): void { void aheadOf(); },
   open: (layer: HTMLElement, o: { when: Promise<void>; up: () => void; since: number; hearth?: boolean }) => laboratory(layer, o),
   room: hall,
+};
+/** the other place of that room: the hearth, where the glass of 1752 is made (forge.ts) */
+export const hearth = {
+  ahead(): void { void aheadOf(); },
+  open: (layer: HTMLElement, o: { when: Promise<void>; up: () => void; since: number; on?: () => void }) => laboratory(layer, { ...o, hearth: true }),
 };
 export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Promise<{ leave(): void; hide(): void; show(): void }> {
   const off = new AbortController(), signal = off.signal, over = !!arrival.when, hearth = !!arrival.hearth;
@@ -68,7 +75,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
   air(scene, f.time, f.flicker, coals, coals.clone().add(new T.Vector3(0, .05, 0)));
 
   const walk = new Walk(hearth ? HEARTH : DESK), words = card(host, signal, { up: arrival.from && !arrival.up ? undefined : stand, home: () => { bench.home(); canvas.focus({ preventScroll: true }); }, since: arrival.since, keys, hearth }, () => bench.sums()), noise = sound();
-  const bench: Bench | Smelt = wares ? new Smelt(files, wares, f, scene, glass, walk, words, noise) : new Bench(files, f, scene, glass, walk, words, sheet, noise), fire = bench instanceof Smelt ? bench.coals : coals;
+  const bench: Bench | Smelt = wares ? new Smelt(files, wares, f, scene, glass, walk, words, noise, arrival.on ?? ((): void => { location.hash = '#lomonosov'; location.reload(); })) : new Bench(files, f, scene, glass, walk, words, sheet, noise), fire = bench instanceof Smelt ? bench.coals : coals;
   host.prepend(canvas);
   let ratio = Math.min(devicePixelRatio, 2);
   const resize = (): void => {
@@ -210,7 +217,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
   /* over the globe's page its own `__chrono` stays */
   const alone = !window.__chrono;
   if (alone) window.__chrono = { stage: { renderer }, firstFrame: true, seek(t: number) { still = true; time = t; tick(0); draw(0); } };
-  window.__lab = {
+  const mine: NonNullable<Window['__lab']> = window.__lab = {
     scene, glass, lens, renderer, camera,
     bench, walk,
     /** for the checks: the same steps as by the clock, one picture at the end */
@@ -235,19 +242,25 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     tick(dt); draw(dt);
     gate.submit(0);
   });
+  const maps = (): T.Texture[] => [files.a, files.b, files.own, ...(wares ? [wares.own] : [])].flatMap((m) => Object.values(m) as T.Texture[]).concat(files.probe, files.yard, ink, files.air.map((g) => g.map));
   return {
     /** the viewer has stood up: the table waits as it was left */
-    hide() { away = true; noise.hush(true); walk.keys.clear(); bench.release(); },
-    show() { away = false; last = 0; noise.hush(false); since = 0; canvas.focus({ preventScroll: true }); words.open(); },
+    hide() {
+      away = true; noise.hush(true); walk.keys.clear(); bench.release();
+      /* the card's memory goes back to the room, or to its other work; the next picture takes it again */
+      for (const t of maps()) t.dispose();
+      for (const s of [scene, glass]) s.traverse((o) => (o as T.Mesh).geometry?.dispose());
+      lens.resize(1, 1);
+    },
+    show() { window.__lab = mine; resize(); away = false; last = 0; noise.hush(false); since = 0; canvas.focus({ preventScroll: true }); words.open(); },
     /** everything given back: the maps, the shapes and the canvas's own context */
     leave() {
       /* a plain reason: the browser's own error keeps the call's stack, and with it the whole hall this table stood in */
       off.abort('left'); gate.dispose(); renderer.setAnimationLoop(null); noise.stop();
       for (const s of [scene, glass]) { s.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose(); for (const x of [m.material ?? []].flat()) x.dispose(); }); s.clear(); }
-      for (const m of [files.a, files.b]) for (const t of Object.values(m)) t.dispose();
-      for (const t of [...Object.values(files.own), files.probe, files.yard, ink, ...files.air.map((g) => g.map), ...(wares ? Object.values(wares.own) : [])]) t.dispose();
+      for (const t of maps()) t.dispose();
       files.still.length = files.moving.length = 0; lens.dispose();
-      renderer.dispose(); renderer.forceContextLoss(); canvas.remove(); words.remove(); delete window.__lab;
+      renderer.dispose(); renderer.forceContextLoss(); canvas.remove(); words.remove(); if (window.__lab === mine) delete window.__lab;
       if (alone) delete window.__chrono;
     },
   };

@@ -63,7 +63,7 @@ export class Melt {
   step(dt: number, blow: number): void {
     this.forge.step(dt, blow); this.lost = Math.max(0, this.lost - dt);
     for (const b of this.beakers) b.step(dt);
-    for (const p of this.pots) p.glass.step(dt, p.at === 'coals' ? this.forge.heat : 16, p.at === 'coals' ? 1 : .32);
+    for (const p of this.pots) p.glass.step(dt, p.at === 'coals' ? this.forge.heat : 16, p.at === 'coals' ? 1 : p.at === 'hand' ? .15 : .32);
     for (const d of [...this.drops]) {
       const g = d.glass, on = d.at === 'coals';
       /* put back among the coals it reddens on the way up; a thin drop follows the fire fast */

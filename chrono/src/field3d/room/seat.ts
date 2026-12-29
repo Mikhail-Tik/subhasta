@@ -6,14 +6,14 @@ import type * as THREE from 'three';
 import type { Hall } from '../../lomonosov/hall';
 import type { RoomSpace } from '../../types/sandbox';
 
-export type Seat = NonNullable<RoomSpace['seat']>;
+export type Seat = Omit<NonNullable<RoomSpace['seat']>, 'light' | 'also'>;
 /** a work that is open: put away for a while (its state kept), taken up again, or ended for good */
 export interface Work { hide(): void; show(): void; leave(): void }
 export interface WorkDoor {
   /** its files begin to come in before they are asked for */
   ahead(): void;
   /** opened over the room in `layer`, unseen until `when` (the eye has sat down); `up` is called when the viewer stands up */
-  open(layer: HTMLElement, o: { when: Promise<void>; up: () => void; since: number }): Promise<Work>;
+  open(layer: HTMLElement, o: { when: Promise<void>; up: () => void; since: number; /** the viewer goes on from this work to the room's other one */ on?: () => void }): Promise<Work>;
   /** LAB-7: the room round the seat as the work itself has it, for the scene to draw in place of its own walls */
   room?(renderer: THREE.WebGLRenderer, gone: AbortSignal): Promise<Hall>;
 }
@@ -21,6 +21,7 @@ export interface WorkDoor {
 const FIRST = 14000;
 const WORKS: Record<string, () => Promise<WorkDoor>> = {
   lomonosov: () => import('../../lomonosov').then((m) => m.door),
+  'lomonosov-1752': () => import('../../lomonosov').then((m) => m.hearth),
 };
 
 /** where the words stand: over the place when it is in the picture, else at the edge on its side; x and y in 0..1 of the screen.
@@ -29,10 +30,12 @@ export function wordsAt(x: number, y: number, front: boolean): { x: number; y: n
   const inside = front && Math.abs(x) < 0.86 && y > -0.62 && y < 0.7;
   if (inside) return { x: x / 2 + 0.5, y: 0.5 - y / 2, aside: false };
   const right = front ? x > 0 : x < 0;
-  return { x: right ? 0.9 : 0.1, y: front ? Math.min(0.7, Math.max(0.3, 0.5 - y / 2)) : 0.5, aside: true };
+  /* on the left the room's own title and its lines hang down to the middle: the words stand under them */
+  const high = right ? 0.3 : 0.58;
+  return { x: right ? 0.9 : 0.1, y: Math.min(0.7, Math.max(high, front ? 0.5 - y / 2 : 0.5)), aside: true };
 }
 
-export function seatIn(host: HTMLElement, seat: Seat, year: number, signal: AbortSignal, on: { sit(): void; seated(): void; up(): void }) {
+export function seatIn(host: HTMLElement, seat: Seat, year: number, signal: AbortSignal, on: { sit(): void; seated(): void; up(): void; /** goes over to the room's other work */ over?(): void }) {
   const style = document.createElement('style');
   style.textContent = `
     .rm-seat{position:absolute;left:0;top:0;z-index:3;margin:0;padding:.5em 1em;border:0;background:none;cursor:pointer;color:#fff4dc;text-align:center;white-space:nowrap;
@@ -88,7 +91,7 @@ export function seatIn(host: HTMLElement, seat: Seat, year: number, signal: Abor
     on.sit();
     host.classList.add('rm-sitting'); document.documentElement.classList.add('rm-at-work');
     layer.hidden = false; layer.show();
-    const opened = work ? when.then(() => { work!.show(); layer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease-out' }); }) : ask().then((d) => d.open(layer, { when, up, since: year })).then((w) => { if (signal.aborted) w.leave(); else work = w; });
+    const opened = work ? when.then(() => { work!.show(); layer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, easing: 'ease-out' }); }) : ask().then((d) => d.open(layer, { when, up, since: year, on: on.over })).then((w) => { if (signal.aborted) w.leave(); else work = w; });
     /* the room stands still only when both the work has come in and the eye has sat down: stopped sooner, the eye would never arrive (LAB-8) */
     Promise.all([opened, when]).then(() => { if (!signal.aborted) setTimeout(() => { if (busy) on.seated(); }, 1300); }, (e: unknown) => {
       console.error(e); layer.hidden = true; layer.close(); host.classList.remove('rm-sitting'); document.documentElement.classList.remove('rm-at-work'); busy = false; on.up();
@@ -107,15 +110,18 @@ export function seatIn(host: HTMLElement, seat: Seat, year: number, signal: Abor
     /** the page takes the eye elsewhere: the viewer stands up first */
     rise(): void { if (busy) up(); },
     get sitting(): boolean { return busy; },
+    /** the first look at the room is over */
+    get looked(): boolean { return first !== 'now'; },
     room: (renderer: THREE.WebGLRenderer, gone: AbortSignal): Promise<Hall | null> => ask().then((d) => d.room?.(renderer, gone) ?? null),
     ahead(): void { void ask().then((d) => d.ahead(), () => {}); },
-    /** each frame: the place on the screen, −1..1 */
-    place(x: number, y: number, front: boolean, shown: boolean): void {
+    /** each frame: the place on the screen, −1..1; `under`: the other work's words stand at the same edge already. Answers with the edge its own stand at */
+    place(x: number, y: number, front: boolean, shown: boolean, under = 0): number {
       if (shown && first === 'now') clock ||= window.setTimeout(rest, FIRST);
       const p = wordsAt(x, y, front), w = host.clientWidth, h = host.clientHeight, half = b.offsetWidth / 2 + 8;
       b.style.opacity = shown && !busy ? '1' : '0'; b.style.pointerEvents = shown && !busy ? '' : 'none';
       b.dataset.aside = String(p.aside);
-      b.style.transform = `translate(${Math.max(half, Math.min(w - half, p.x * w)).toFixed(1)}px,${(p.y * h).toFixed(1)}px) translate(-50%,-100%)`;
+      b.style.transform = `translate(${Math.max(half, Math.min(w - half, p.x * w)).toFixed(1)}px,${((p.y + (p.aside && p.x === under ? 0.13 : 0)) * h).toFixed(1)}px) translate(-50%,-100%)`;
+      return p.aside ? p.x : 0;
     },
   };
 }

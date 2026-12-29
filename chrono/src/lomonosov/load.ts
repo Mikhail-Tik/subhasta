@@ -73,7 +73,7 @@ function pieces(p: Part, wide: number): Part[] {
    windows' and the fires' apart; what moves takes its light from a lattice of the air (`air`). */
 /** the files read into the browser's own store while the viewer still looks about the hall: sitting down then waits for nothing */
 let ahead: Promise<void> | null = null;
-export const aheadOf = (): Promise<void> => (ahead ??= Promise.all([bin, liveBin, airBin, colourA, roughA, dayA, fireA, colourB, roughB, dayB, fireB, colourOwn, roughOwn, normalOwn, probe, yard]
+export const aheadOf = (): Promise<void> => (ahead ??= Promise.all([bin, liveBin, airBin, colourA, roughA, dayA, fireA, colourB, roughB, dayB, fireB, colourOwn, roughOwn, normalOwn, probe, yard, forgeBin, colourForge, roughForge, normalForge]
   .map((url) => fetch(url, { priority: 'low' } as RequestInit).then((r) => r.arrayBuffer()))).then(() => undefined, () => { ahead = null; }));
 
 const reader = (renderer: T.WebGLRenderer) => ({

@@ -114,6 +114,8 @@ void main() {
   gl_FragColor = vec4(c, 1.);
 }`;
 
+/** how high it stands in the glass, metres */
+export const levelOf = (b: Beaker): number => .050 + .016 * b.poured;
 export function molten(f: Finishes) {
   const base = { ...f.mirror, chance: CHANCE, time: f.time };
   /** a mound of powder, the glass in a pot, or a drop: one skin over what glass.ts knows */
@@ -126,13 +128,13 @@ export function molten(f: Finishes) {
     return { mesh, u,
       /** takes on the look of this glass */
       of(g: Glass): void {
-        const one = g.tint(1), c = g.in, all = c.fixed + c.volatile + c.purple, lit = g.tint(1.6);
+        const one = g.tint(1), c = g.in, all = c.fixed + c.volatile + c.purple, lit = g.tint(3.4);
         u.takes.value.set(-Math.log(one[0]), -Math.log(one[1]), -Math.log(one[2]));
         u.heat.value = g.heat; u.melt.value = g.melt; u.cloud.value = g.melt > .98 ? Math.max(0, g.cloud) : 0;
         u.dust.value = Math.min(.8, all / 14);
         if (all > 0) u.dustC.value.set(0, 0, 0).addScaledVector(DUST.fixed, c.fixed / all).addScaledVector(DUST.volatile, c.volatile / all).addScaledVector(DUST.purple, c.purple / all);
         /* what a cloudy glass throws back: the light that has gone a millimetre or two into it */
-        u.body.value.set(lit[0] * .50, lit[1] * .46, lit[2] * .42);
+        u.body.value.set(lit[0] * .52, lit[1] * .50, lit[2] * .50);
       } };
   }
   const water = ((): T.BufferGeometry => {
@@ -146,7 +148,7 @@ export function molten(f: Finishes) {
     const mesh = new T.Mesh(water, new T.ShaderMaterial({ vertexShader: FILL_V, fragmentShader: FILL_F, uniforms: u }));
     mesh.frustumCulled = false;
     return { mesh, u, of(b: Beaker): void {
-      u.level.value = .052 + .030 * Math.min(1.3, b.poured); u.blue.value = b.blue; u.fallen.value = b.kind === 'volatile' && b.poured > 1.1 ? Math.max(0, b.fallen - (b.poured - 1.1) * 5) : b.fallen;
+      u.level.value = levelOf(b); u.blue.value = b.blue; u.fallen.value = b.mud;
       u.settled.value = b.settled; u.fresh.value = Math.max(0, 1 - b.settled * 1.4); u.sediment.value.copy(b.kind === 'volatile' ? DUST.volatile : DUST.fixed);
     } };
   }
