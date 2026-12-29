@@ -187,7 +187,7 @@ function instrumentsAndPorts(still:T.Scene,live:T.Scene,sky:Sky,rig?:ChairRig){
   for(const [r,d,m] of [[198,22,f.black],[178,11,f.ivory],[165,8,f.blue],[153,7,f.rubber],[102,8,f.black]] as const)ring(vz,m,0,0,0,r,d);
   for(let i=0;i<16;i++)f.screw(vz,180*Math.cos(tau*i/16),180*Math.sin(tau*i/16),11,4.5,i);
   part(vz,sky.port(1),new T.CircleGeometry(154,168),0,0,-7);
-  const panel=instruments(rigid,live,f,sky.earth.uniforms.baked.value,rig?.panel);
+  const panel=instruments(rigid,live,f,sky.earth.uniforms.baked.value,rig?.panel,!!rig?.rooms);
   const hands=group(live),move=gloves(hands,f,!!rig,!!rig?.rooms);
   rig?.mount(live,hands,right,vz,f);
   const write=notebook(rigid,live,f,rig);

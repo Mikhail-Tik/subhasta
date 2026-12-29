@@ -51,6 +51,15 @@ describe('E-6 · за стеклом',()=>{
     expect(c.place.cut).toBe(0);
     expect(c.busy).toBe(false);
   });
+  it('после пяти длинных кадров возвращает непрозрачную оболочку',()=>{
+    const c=new OrbitControls();
+    c.begin(true,false);
+    for(const target of [1,0]){
+      c.cut();
+      for(let i=0;i<5&&c.busy;i++)c.advance(.2,true);
+      expect(c.place.cut).toBe(target);
+    }
+  });
   it('по команде отходит от стекла, сохраняя верх',()=>{
     const c=new OrbitControls();
     c.begin(false);

@@ -188,6 +188,7 @@ try {
   }
   if(flag('roam'))await (await import('./zhizn-six.mjs')).roam(page,dir);
   if(flag('outer'))await (await import('./zhizn-six.mjs')).exterior(page,dir);
+  if(flag('touch'))await (await import('./zhizn-six.mjs')).finger(page,dir);
   if(flag('fifth')){
     for(const s of process.env.TIMES.trim().split(/\s+/).map(Number)){
       await seek(s);

@@ -119,7 +119,10 @@ export class OrbitControls {
       v.block=g.block;
       if(f===1)this.goal=undefined;
     }
-    v.cut+=clamp(this.target-v.cut,-dt,dt);
+    // Stop exactly on the detent. A residual positive opacity would
+    // keep the hidden hull, clipping planes and transparent pass alive.
+    const remaining=this.target-v.cut;
+    v.cut=Math.abs(remaining)<=dt+.0001?this.target:v.cut+Math.sign(remaining)*dt;
     v.angle+=this.rate.x*dt;
     v.height=v.pad?clamp(v.height+this.rate.y*13*dt,-4.95,38):clamp(v.height+this.rate.y*dt,-1.31,1.31);
     const min=v.pad?(v.height<0?7:v.height<17?10:4.1):v.zoom>.1?1.34:v.block?3.4:4;

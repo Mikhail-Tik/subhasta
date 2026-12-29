@@ -142,6 +142,7 @@ export async function exterior(page,dir){
   await shot('stage');
   assert.equal((await click('#stage')).block,false);
   assert.equal((await click('#peek')).zoom,1);
+  assert.ok(await page.locator('button.info').isHidden());
   await shot('peek');
   assert.equal((await press('h')).mode,'seat');
   assert.equal((await press('0')).mode,'film');
@@ -158,4 +159,45 @@ export async function exterior(page,dir){
   await page.keyboard.press('x');
   assert.equal((await press('h')).active,false);
   assert.equal((await press('0')).mode,'film');
+}
+
+// Chromium touch emulation. The browser synthesises pointer capture,
+// including the change from two contacts back to one.
+export async function finger(page,dir){
+  const cdp=await page.context().newCDPSession(page);
+  await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
+  await page.setViewportSize({width:390,height:844});
+  await page.evaluate(()=>window.__life.seek(281));
+  const touch=(type,...points)=>cdp.send('Input.dispatchTouchEvent',{
+    type,touchPoints:points.map(([x,y],i)=>({x,y,id:i+1}))});
+  const state=async()=>{
+    await page.waitForFunction(()=>window.__life.settled&&!window.__life.observe.busy);
+    return page.evaluate(()=>window.__life.observe.eye);
+  };
+  await touch('touchStart',[200,350]);
+  await touch('touchMove',[148,320]);
+  await touch('touchEnd');
+  const start=await state();
+  assert.ok(start&&!start.free);
+  await page.keyboard.press('o');
+  const before=await state();
+  assert.ok(before.free);
+  await touch('touchStart',[125,352],[245,352]);
+  await touch('touchMove',[114,362],[266,362]);
+  await touch('touchEnd');
+  const moved=await state();
+  console.log('touch',before,moved);
+  assert.ok(Math.hypot(moved.x-before.x,moved.y-before.y,moved.z-before.z)>1);
+  assert.equal(moved.yaw,before.yaw);
+  await touch('touchStart',[150,270]);
+  await touch('touchMove',[185,303]);
+  await touch('touchEnd');
+  await page.screenshot({type:'jpeg',quality:94,path:join(dir,'touch.jpg')});
+  assert.notEqual((await state()).yaw,before.yaw);
+  await page.mouse.move(175,275);
+  const {x,y,width,height}=await page.locator('#home').boundingBox();
+  assert.ok(x>=0&&y>=0&&x+width<=390&&y+height<=844);
+  await touch('touchStart',[x+width/2,y+height/2]);await touch('touchEnd');
+  assert.equal((await state()).free,false);
+  await cdp.detach();
 }

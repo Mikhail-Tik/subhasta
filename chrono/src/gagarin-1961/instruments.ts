@@ -148,7 +148,7 @@ export function alignGlobe(rotation:T.Euler, seconds:number) {
 }
 
 export type PanelHook=(live:T.Group,bank:T.Group,f:Finishes)=>void;
-export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Texture,hook?:PanelHook) {
+export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Texture,hook?:PanelHook,shared=false) {
   const {ivory,black,blue,steel,copper,red,rubber,screw}=f;
   const fixed=group(root,-250,-24,-874);
   fixed.rotation.set(-.08,.41,-.065);
@@ -222,6 +222,14 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
   });
   const reflection=new T.MeshBasicMaterial({map:glass,transparent:true,depthWrite:false});
   const hands:T.Group[]=[];
+  // Four batches on the long route. The same pivot angles, hub sizes,
+  // local depths and bump maps are used for the individually drawn dials.
+  const bars=new Map<T.Material,T.InstancedMesh>();
+  const pivots:{bar:T.InstancedMesh,slot:number,blade:T.Matrix4,pin:T.Matrix4}[]=[];
+  const hubs=shared?new T.InstancedMesh(new T.CylinderGeometry(1,1,1,16).rotateX(Math.PI/2),copper,13):null;
+  const transform=new T.Matrix4();
+  if(hubs)live.add(hubs);
+  const bounds=new T.Sphere(new T.Vector3(-4,-123,15),186);
   for(const [j,[u,v]] of [[-137,-108],[-42,-108],[51,-108],[129,-139]].entries()){
     disc(fixed,black,u,v,5,42,10,72);
     ring(fixed,blue,u,v,12,38,4);
@@ -230,8 +238,21 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
     part(fixed,reflection,new T.CircleGeometry(35,80),u,v,18);
     const hand=(dx:number,dy:number,h:number,a:number,colour:T.Material,width:number,depth:number)=>{
       const pivot=group(live,u+dx,v+dy,depth);
-      box(pivot,colour,0,h*.36,0,width,h*1.26,.65);
-      disc(pivot,copper,0,0,.6,width*1.34,.7,16);
+      if(hubs){
+        let bar=bars.get(colour);
+        if(!bar){
+          bar=new T.InstancedMesh(new T.BoxGeometry(),colour,13);
+          bar.boundingSphere=bounds;
+          bar.count=0;bars.set(colour,bar);live.add(bar);
+        }
+        const r=width*1.34;
+        pivots.push({bar,slot:bar.count++,blade:new T.Matrix4().makeScale(width,h*1.26,.65).setPosition(0,h*.36,0),
+          pin:new T.Matrix4().makeScale(r,r,.7).setPosition(0,0,.6)});
+        pivot.matrixAutoUpdate=false;
+      }else{
+        box(pivot,colour,0,h*.36,0,width,h*1.26,.65);
+        disc(pivot,copper,0,0,.6,width*1.34,.7,16);
+      }
       pivot.rotation.z=-a;
       hands.push(pivot);pivot.userData.rest=-a;
     };
@@ -247,6 +268,10 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
       hand(-13,-11,12,[0,angle(65,100),angle(.4,2),automatic][j],copper,1,14);
       hand(13,-11,12,[0,angle(1,2),angle(1,2),automatic][j],ivory,1,14);
     }
+  }
+  if(hubs){
+    hubs.count=pivots.length;hubs.boundingSphere=bounds;
+    for(const mesh of [hubs,...bars.values()])mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
   }
   // Narrow hinged switch bank at the left of the instrument panel.
   const bank=group(fixed,-193,0,-8);bank.rotation.y=.47;
@@ -294,6 +319,16 @@ export function instruments(root:T.Group,scene:T.Scene,f:Finishes,baked:T.Textur
     hands[2].rotation.z=-tau*Math.floor(seconds*5)/300;
     hands[3].rotation.z=-tau*Math.max(0,14*60+.3+seconds)/3600; // flight minutes from 09:06:59.7
     if(reading)for(let j=0;j<4;j++)hands[j].rotation.z+=.024*reading.chatter;
+    if(hubs){
+      for(let j=0;j<pivots.length;j++){
+        const pivot=hands[j],{bar,slot,blade,pin}=pivots[j];
+        pivot.updateMatrix();
+        bar.setMatrixAt(slot,transform.multiplyMatrices(pivot.matrix,blade));
+        hubs.setMatrixAt(j,transform.multiplyMatrices(pivot.matrix,pin));
+      }
+      for(const bar of bars.values())bar.instanceMatrix.needsUpdate=true;
+      hubs.instanceMatrix.needsUpdate=true;
+    }
     pointer.position.x=-148+(t>=184?0:Math.max(0,152+seconds)%3600*108/3600);
   };
 }

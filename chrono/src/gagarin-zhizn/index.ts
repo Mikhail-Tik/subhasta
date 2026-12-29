@@ -129,7 +129,7 @@ export async function life(host:HTMLElement){
     // Looking through a closed pane is an optical aid only. Keep the
     // actual shutter setting, including when the user returns with H.
     if(travel?.eye&&!pad)f.right=1;
-    const key=[legacy,started,s>=seatAt,pad,available,!!eye,!!eye?.free,!!out,!!directed,!!showHull,around.active].join('.');
+    const key=[legacy,started,s>=seatAt,pad,available,!!eye,!!eye?.free,!!out,!!directed,!!showHull,around.active,out?.block,out?.turn===1].join('.');
     if(modeKey!==key){
       modeKey=key;
       panel.hidden=legacy||!started||!!directed||!!showHull;
@@ -140,10 +140,11 @@ export async function life(host:HTMLElement){
       for(const b of openings)b.hidden=s<seatAt||around.active;
       exit.hidden=!available||around.active;
       exit.textContent=pad?'Ракета':'Наружу';
-      cut.hidden=!out;
+      const flying=out?.turn!==1;
+      cut.hidden=flying||!!out?.block;
       cut.textContent=pad?'Под обтекатель':'Разрез';
-      stage.hidden=peek.hidden=!out||pad;
-      for(const b of heights)b.hidden=!out||!pad;
+      stage.hidden=peek.hidden=flying||pad;
+      for(const b of heights)b.hidden=flying||!pad;
       panel.classList.toggle('away',!!eye||around.active);
     }
     if(out&&!showHull){
@@ -338,6 +339,8 @@ export async function life(host:HTMLElement){
     around.begin(s<contact,s>=seatAt);wake();reveal();
   };
   cut.onclick=()=>{
+    if(cut.hidden||!around.view?.out)return;
+    info.hidden=true;
     around.cut();wake();reveal();
     if(!toldOutside&&!around.place.pad){
       toldOutside=true;
@@ -345,12 +348,14 @@ export async function life(host:HTMLElement){
     }
   };
   stage.onclick=()=>{
+    const returning=around.place.block;
     around.stage();wake();reveal();
+    if(returning){info.hidden=true;return;}
     detail('Блок Е','Модель после 09:18:28. Две орбиты от общего перигея. Ступень на '+deltaV.toLocaleString('ru')+
       ' м/с медленнее корабля. Это учебное допущение, реальная скорость расхождения не установлена. В программе отделение через 684,68 с. Время отчёта и программа '+source(308,728)+' · '+source(109,431));
   };
-  peek.onclick=()=>{around.pane();wake();reveal();};
-  for(const b of heights)b.onclick=()=>{around.lift(Number(b.dataset.height));wake();reveal();};
+  peek.onclick=()=>{info.hidden=true;around.pane();wake();reveal();};
+  for(const b of heights)b.onclick=()=>{info.hidden=true;around.lift(Number(b.dataset.height));wake();reveal();};
   home.onclick=()=>{around.reset();if(s<seatAt)observe.reset();else observe.board();notice.hidden=info.hidden=true;wake();reveal();};
   course.onclick=()=>view(-1);
   wrist.onclick=toggleMirror;explore.onclick=roam;
@@ -447,7 +452,7 @@ export async function life(host:HTMLElement){
     if(manual&&!held)return;
     reveal();
     if(!held){
-      canvas.style.cursor=s>=seatAt&&deck.pick(e.clientX/innerWidth,e.clientY/innerHeight)>=0?'pointer':'grab';return;
+      canvas.style.cursor=!around.active&&s>=seatAt&&deck.pick(e.clientX/innerWidth,e.clientY/innerHeight)>=0?'pointer':'grab';return;
     }
     const before=touch.size===2?pair():null;
     touch.get(e.pointerId)?.set(e.clientX,e.clientY);
@@ -455,8 +460,11 @@ export async function life(host:HTMLElement){
     distance+=Math.hypot(dx,dy);
     if(distance>4){
       if(around.active){
-        const scale=(before?before.r-pair().r:0)/innerHeight;
-        around.drag(3.7*dx/innerHeight,2.15*dy/innerHeight,scale*2.8);
+        if(before){
+          const after=pair();
+          around.drag(3.7*(before.x-after.x)/innerHeight,2.15*(after.y-before.y)/innerHeight,
+            2.8*(before.r-after.r)/innerHeight);
+        }else around.drag(3.7*dx/innerHeight,2.15*dy/innerHeight);
       }else if(!legacy&&s>=seatAt){
         take();
         if(before){
@@ -477,6 +485,7 @@ export async function life(host:HTMLElement){
     if(touch.size){const v=[...touch.values()][0];x=v.x;y=v.y;distance=100;return;}
     held=false;if(distance>4)return;
     if(around.active){
+      if(!around.view?.out||around.view.out.turn<1)return;
       if(around.place.pad)cut.click();
       else if(around.place.cut>.5)detail('Воздух и тяга','Воздух для дыхания оставался в герметичном шаре. Под ним приборы и ТДУ. Положение аппаратуры восстановлено приближённо. '+source(163,'113–114'));
       else if(!around.place.block)peek.click();

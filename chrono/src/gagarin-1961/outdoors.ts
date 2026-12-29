@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { batch, box, group, painted, part, randomSequence, tau, type XYZ } from './workshop';
+import { batch, box, group, painted, part, randomSequence, ring, tau, type XYZ } from './workshop';
 import type { Wardrobe } from './skins';
 import { shift } from './people';
 import { plating } from './coating';
@@ -104,7 +104,8 @@ function machine(g:T.Group,scene:T.Scene,occupied=false) {
       const [h,w]=points[i];
       const cryogenic=material===skin&&(p===body?h>=12:h>=2.5);
       rod(p,cryogenic?cold:material,[0,h,0],[0,y,0],w,64,r);
-      rod(p,pipe,[0,h,0],[0,h+.048,0],w+.016,48);
+      if(occupied&&material===nose)ring(p,pipe,0,h+.024,0,w,.024).rotation.x=Math.PI/2;
+      else rod(p,pipe,[0,h,0],[0,h+.048,0],w+.016,48);
     });
   }
   profile(body,[[-3,1.03],[1,1.03],[5,1.03],[8.4,1.11],[12.4,1.23],[14,1.35],[17,1.475],[20,1.475],[23.8,1.475],[24.65,1.28]],skin);
@@ -385,7 +386,7 @@ export function pad(assets:Wardrobe,ride?:(camera:T.PerspectiveCamera,scene:T.Sc
     camera.aspect=renderer.domElement.width/renderer.domElement.height;
     camera.fov=(lift?(look.side?24:62):distant?6.9:look.side?62:60-focus*21-30*second)/look.zoom;
     if(study)camera.fov=study.fov;
-    camera.near=study?.shade.visible?.004:.05;
+    camera.near=study?.shade.visible ? .004 : .05;
     camera.updateProjectionMatrix();
     exhaust(t,camera,rise);
     if(!distant)for(const move of crew)move(t);

@@ -131,10 +131,12 @@ export function controls(legacy=false){
     const handle=group(live,73,-214,-528);handle.rotation.x=-.29;
     const grip=group(handle);
     add(21,grip,38);
-    disc(grip,f.black,0,14,0,26,127,36).rotation.x=Math.PI/2;
-    disc(grip,f.blue,0,-160,0,15,253,20).rotation.x=Math.PI/2;
-    for(const y of [22,11,0,-11,-22])disc(grip,f.rubber,0,y,0,27,5).rotation.x=Math.PI/2;
-    for(const y of [-38,49,68])disc(grip,f.blue,0,y,0,29,10).rotation.x=Math.PI/2;
+    const fixedGrip=legacy?grip:new T.Group();
+    disc(fixedGrip,f.black,0,14,0,26,127,36).rotation.x=Math.PI/2;
+    disc(fixedGrip,f.blue,0,-160,0,15,253,20).rotation.x=Math.PI/2;
+    for(const y of [22,11,0,-11,-22])disc(fixedGrip,f.rubber,0,y,0,27,5).rotation.x=Math.PI/2;
+    for(const y of [-38,49,68])disc(fixedGrip,f.blue,0,y,0,29,10).rotation.x=Math.PI/2;
+    if(!legacy){batch(fixedGrip);grip.add(fixedGrip);}
     add(16,disc(grip,f.red,0,65,23,13,21),25);
     const port=(o:T.Group)=>{
       const root=group(live);root.position.copy(o.position);root.quaternion.copy(o.quaternion);return root;
