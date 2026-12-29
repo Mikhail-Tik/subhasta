@@ -162,6 +162,9 @@ class Person:
             t = ((q[:, 0] - c[0]) * s + .0165) / .047
             b = np.exp(-((q[:, 2] - c[2] - .0118 - self.brow_line(np.clip(t, 0, 1), 1.)) / .0034) ** 2) * sm(-.06, .14, t) * sm(1.06, .70, t) * (q[:, 1] < c[1] + .03)
             jaw = np.maximum(jaw, 0) + b * 1.7
+        if self.who == 'pushkin':                                     # thirty-seven, and a bad winter: shadow under the eyes and beside the mouth
+            line = lambda x0, z0, x1, z1, w: np.exp(-((np.abs(np.abs(q[:, 0]) - x0 - (x1 - x0) * np.clip((q[:, 2] - e[2] - z0) / (z1 - z0), 0, 1))) / w) ** 2) * sm(z1 - .006, z1 + .006, q[:, 2] - e[2]) * sm(z0 + .006, z0 - .006, q[:, 2] - e[2]) * (q[:, 1] < e[1] + .02)
+            jaw = jaw + .75 * blob(.030, -.005, -.0165, .015, .03, .0045) + .55 * line(.0205, -.036, .031, -.066, .0032)
         pale = {'pushkin': np.array([.90, .85, .83]), 'dantes': np.array([1.04, .98, .95]), 'darchiac': np.array([.96, .90, .84])}[self.who]
         self.solid[-1]['tint'] = pale * (1 - red[:, None] * np.array([.02, .30, .26])) * (1 - jaw[:, None] * np.array([.26, .20, .13]))
         cuff = np.abs(m.head('wrist.L')[0]) - .035
@@ -369,7 +372,7 @@ def curls_under_hat(p, tone, warm, seed, spread=1.):
             out /= np.linalg.norm(out)
             down = np.array([s * r.uniform(-.1, .35), r.uniform(-.15, .45), -1])
             down /= np.linalg.norm(down)
-            c = hair.curl(q - n * .003, out, down, r.uniform(.026, .046) * spread, r.uniform(.0062, .0105), r.uniform(1.1, 2.1), r, n=13, strands=15, spread=.0030, lift=r.uniform(.006, .020))
+            c = hair.curl(q - n * .003, out, down, r.uniform(.028, .050) * spread, r.uniform(.0062, .0105), r.uniform(1.1, 2.1), r, n=13, strands=15, spread=.0030, lift=r.uniform(.006, .020))
             paths += c
             v = r.uniform(.65, 1.3)
             col += [tone * v * r.uniform(.7, 1.3) + warm * r.random() ** 3 for _ in c]
@@ -449,7 +452,7 @@ def pushkin(W):
     p.put('coat', V, F, 'shuba', smooth=1)
     dark, warm = lin(0x2a1d16), lin(0x5b3c27)
     p.brows(lin(0x4b3726), .0015, 1.05, 270)
-    c, col = curls_under_hat(p, dark, warm, 37)
+    c, col = curls_under_hat(p, dark, warm, 37, 1.22)
     p.strands('curls', [p.Hd(q) for q in c], .00075, lambda t, k: col[k] * (.45 + .75 * t)[:, None])
     c2, col2 = whiskers(p, 12, dark * 1.15, warm)
     p.strands('whiskers', c2, .00055, lambda t, k: col2[k] * (.5 + .7 * t)[:, None])

@@ -41,7 +41,8 @@ describe('the duel, ten minutes to five', () => {
       for (let i = 0; i < p.n; i++) { const h = p.min[1]! + pos[i * 4 + 1]! / 65535 * p.size[1]!; if (h < foot) { foot = h; fx = p.min[0]! + pos[i * 4]! / 65535 * p.size[0]!; fz = p.min[2]! + pos[i * 4 + 2]! / 65535 * p.size[2]!; } }
       const ground = lo + z[near(y, -fz) * nx + near(x, fx)]! / 65535 * span;
       expect(foot, `${who}: ${foot.toFixed(3)} over ${ground.toFixed(3)}`).toBeLessThan(ground + .02);
-      expect(foot, who).toBeGreaterThan(ground - .12);
+      /* d'Archiac has stepped off the way and stands in whole snow to his shins */
+      expect(foot, who).toBeGreaterThan(ground - (who === 'darchiac' ? .32 : .12));
     }
   });
   it('turns a head once in a while and always brings it back', () => {
