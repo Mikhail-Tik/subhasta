@@ -1780,14 +1780,15 @@ export class Army {
     }
   }
 
-  /* L-111: the smoke of the fire by files: at first a puff of every platoon where its fire has run to, from the right to the left; then here and there along the front */
+  /* L-111: the smoke of the fire by files: at first a puff of every platoon where its fire has run to, from the right to the left; then here and there along the front. The last of it is gone
+     by the time the battalion may leave its place: nothing of it vanishes at once */
   private fileSmoke(p: Part, home: { x: number; z: number; yaw: number }, q: { at: number; span: number } | undefined, sec: number, out: Emission[]): void {
     if (!q) return;
     const life = 44, s = p.spec, platoon = Math.max(4, Math.floor(s.columnFiles / 2)), many = Math.max(1, Math.round(s.files / platoon)), wide = p.front / many, fx = Math.sin(home.yaw), fz = -Math.cos(home.yaw), y = this.g.heightAt(home.x, home.z) + 1.5;
     const run = platoon * FILES.step;
     for (let n = Math.max(0, Math.ceil((sec - life - q.at) / PUFF)); q.at + n * PUFF <= sec && n * PUFF < q.span + 3; n++) {
       const t = n * PUFF, h = hash11(p.seed * 61.3 + n * 0.731), aside = t < run ? (0.5 - (t + 0.5 * PUFF) / run) * wide : (h - 0.5) * wide;
-      out.push({ t: q.at + t + 1.2 + h, x: home.x + fx * 1.5 - fz * aside, y, z: home.z + fz * 1.5 + fx * aside, yaw: home.yaw, width: p.front - wide, count: many, size: 2.9, life, push: 2.2 });
+      out.push({ t: q.at + t + 1.2 + h, x: home.x + fx * 1.5 - fz * aside, y, z: home.z + fz * 1.5 + fx * aside, yaw: home.yaw, width: p.front - wide, count: many, size: 2.9, life: Math.min(life, q.span + FILES_AFTER - 1.2 - h - t), push: 2.2 });
     }
   }
 
