@@ -11,16 +11,18 @@ const roles=new Set(['little-son','grandfather','listener','father','sister','ne
 // Author wrist paths in the wearer's own (1.70 m) coordinates. Positive
 // x is the wearer's right. The pole gives the elbow a side of the bend.
 // Blend the directions as well as the points, so a palm never flips.
-function target(id:string,k:number,t:number,clock:number,bank:boolean,phase:number) {
+type Goal={reach:THREE.Vector3;hand:THREE.Vector3;pole:THREE.Vector3;shrug:number;curl:number};
+function target(id:string,k:number,t:number,clock:number,bank:boolean,phase:number,goal:Goal,point:THREE.Vector3) {
   const elapsed=t<0?clock:t;
   const wave=sin(elapsed*.97+phase), slow=cos(.571*elapsed+phase);
-  const reach=v(k*(.193+.017*slow),.846+.012*wave,-.12+.041*wave);
-  const hand=v(-k*.16,-1,-.12);
-  const pole=v(k*.64,-.86,.53);
+  const reach=goal.reach.set(k*(.193+.017*slow),.846+.012*wave,-.12+.041*wave);
+  const hand=goal.hand.set(-k*.16,-1,-.12);
+  const pole=goal.pole.set(k*.64,-.86,.53);
   let shrug=.009*sin(clock*1.49+phase),curl=.08;
   function to(amount:number,x:number,y:number,z:number,hx:number,hy:number,hz:number,grasp=.15){
-    reach.lerp(v(x,y,z),amount);
-    hand.lerp(v(hx,hy,hz),amount);
+    if(amount===0)return;
+    reach.lerp(point.set(x,y,z),amount);
+    hand.lerp(point.set(hx,hy,hz),amount);
     curl+=(grasp-curl)*amount;
   }
   if(id==='little-son'){
@@ -79,7 +81,8 @@ function target(id:string,k:number,t:number,clock:number,bank:boolean,phase:numb
   }else{
     to(k<0?.54+.3*wave:.2,k*.37,1.14,-.301,-.44*k,.42,-.771);
   }
-  return {reach,hand:hand.normalize(),pole,shrug,curl};
+  hand.normalize();goal.shrug=shrug;goal.curl=curl;
+  return goal;
 }
 
 type Driver=(t:number,clock:number,bank:boolean)=>void;
@@ -98,38 +101,43 @@ export class Sleeves {
     const joints=[new THREE.Matrix4(),new THREE.Matrix4(),new THREE.Matrix4()];
     const bend=new THREE.Vector4();
     this.matrices.push(...joints);this.fingers.push(bend);
+    // Reuse each arm's workspace between frames. The delayed grip may
+    // reuse the goal only after all three matrices have been written.
+    const goal:Goal={reach:v(0,0,0),hand:v(0,0,0),pole:v(0,0,0),shrug:0,curl:0};
+    const point=v(0,0,0),anchor=v(0,0,0),elbow=v(0,0,0),wrist=v(0,0,0);
+    const shoulder=v(0,0,0),axis=v(0,0,0),side=v(0,0,0),normal=v(0,0,0);
+    const q=new THREE.Quaternion(),roll=new THREE.Quaternion(),basis=new THREE.Matrix4();
     const bind=(m:THREE.Matrix4,rotation:THREE.Quaternion,start:THREE.Vector3,end:THREE.Vector3)=>{
-      m.makeRotationFromQuaternion(rotation).setPosition(end.clone().sub(start.clone().applyQuaternion(rotation)));
+      m.makeRotationFromQuaternion(rotation).setPosition(anchor.copy(end).sub(point.copy(start).applyQuaternion(rotation)));
       m.premultiply(frame).multiply(inverse);
     };
     this.drivers.push((t,clock,bank)=>{
-      const now=target(id,k,t,clock,bank,phase);
-      const shoulder=a.clone().add(v(.003*k,now.shrug,.006*cos(clock+phase)));
-      const axis=now.reach.clone().sub(shoulder);
+      const now=target(id,k,t,clock,bank,phase,goal,point);
+      shoulder.copy(a).add(point.set(.003*k,now.shrug,.006*cos(clock+phase)));
+      axis.copy(now.reach).sub(shoulder);
       const span=Math.min(lengths[0]!+lengths[1]!-.003,Math.max(.099,axis.length()));
       axis.normalize();
       const d=(span*span+lengths[0]!**2-lengths[1]!**2)/(2*span);
       const offset=now.pole.addScaledVector(axis,-now.pole.dot(axis)).normalize();
-      const elbow=shoulder.clone().addScaledVector(axis,d).addScaledVector(offset,sqrt(Math.max(0,lengths[0]!**2-d*d)));
-      const wrist=shoulder.clone().addScaledVector(axis,span);
-      const q=new THREE.Quaternion();
-      bind(joints[0]!,q.setFromUnitVectors(upper,elbow.clone().sub(shoulder).normalize()),a,shoulder);
-      bind(joints[1]!,q.setFromUnitVectors(lower,wrist.clone().sub(elbow).normalize()),b,elbow);
+      elbow.copy(shoulder).addScaledVector(axis,d).addScaledVector(offset,sqrt(Math.max(0,lengths[0]!**2-d*d)));
+      wrist.copy(shoulder).addScaledVector(axis,span);
+      bind(joints[0]!,q.setFromUnitVectors(upper,point.copy(elbow).sub(shoulder).normalize()),a,shoulder);
+      bind(joints[1]!,q.setFromUnitVectors(lower,point.copy(wrist).sub(elbow).normalize()),b,elbow);
       // Resolve palm roll about the bend, including the instant the fingers point up.
-      const side=v(1,0,0).applyQuaternion(q);
+      side.set(1,0,0).applyQuaternion(q);
       const across=side.addScaledVector(now.hand,-side.dot(now.hand)).normalize();
-      const back=across.clone().cross(now.hand).negate();
-      q.setFromRotationMatrix(new THREE.Matrix4().makeBasis(across,now.hand.negate(),back));
+      const back=normal.copy(across).cross(now.hand).negate();
+      q.setFromRotationMatrix(basis.makeBasis(across,now.hand.negate(),back));
       const turn=id==='little-son'&&bank?beat(t,61.86,63.51,66.9,68.42):0;
       if(turn){
-        const edge=v(.47,0,-.86*k);
+        const edge=side.set(.47,0,-.86*k);
         edge.addScaledVector(now.hand,-edge.dot(now.hand)).normalize();
-        const width=edge.clone().cross(now.hand);
-        q.slerp(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(edge,now.hand,width)),turn);
+        const width=normal.copy(edge).cross(now.hand);
+        q.slerp(roll.setFromRotationMatrix(basis.makeBasis(edge,now.hand,width)),turn);
       }
       bind(joints[2]!,q.multiply(rotation),c,wrist);
       // Finger flexion follows the wrist and closes on the edge of the linen.
-      const grip=target(id,k,t-.118,clock-.118,bank,phase).curl;
+      const grip=target(id,k,t-.118,clock-.118,bank,phase,goal,point).curl;
       const closed=turn*beat(t+.067*k,63.34,63.91,66.48,67.37);
       bend.set(k*grip*(1-closed),closed,0,0);
     });

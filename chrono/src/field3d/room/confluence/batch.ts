@@ -5,21 +5,73 @@ export const tau = 2 * Math.PI;
 export const colour = (hex: number, value = 1) => new THREE.Color(hex).multiplyScalar(value);
 export type Paint = THREE.Color | number;
 
+// Write the same Float32 values that the mesh will upload. Growing JS
+// number arrays first used to keep several copies of every actor alive.
+class Stream {
+  private values=new Float32Array(0);
+  length=0;
+  private grow(n:number) {
+    const data=new Float32Array(Math.max(768,this.values.length*2,n));
+    data.set(this.values);this.values=data;
+  }
+  set4(i:number,x:number,y:number,z:number,w:number){
+    const a=this.values;
+    a[i]=x;a[i+1]=y;a[i+2]=z;a[i+3]=w;
+  }
+  push(x:number,y:number,z:number,w?:number){
+    const i=this.length;
+    this.length+=w===undefined?3:4;
+    if(this.length>this.values.length)this.grow(this.length);
+    const a=this.values;
+    a[i]=x;a[i+1]=y;a[i+2]=z;
+    if(w!==undefined)a[i+3]=w;
+  }
+  attribute(size:number){
+    return new THREE.Float32BufferAttribute(this.values.subarray(0,this.length),size);
+  }
+}
+
+// Avoid boxing the indices for every fork, fold and fingertip. Reserve
+// per shape and narrow the result exactly as BufferGeometry.setIndex does.
+class Indices {
+  private values=new Uint32Array(0);
+  private length=0;
+  private wide=false;
+  append(base:number,count:number,index:THREE.BufferAttribute|null){
+    const n=index?.count??count, end=this.length+n;
+    if(end>this.values.length){
+      const data=new Uint32Array(Math.max(end,1536,this.values.length*2));
+      data.set(this.values);this.values=data;
+    }
+    const a=this.values;
+    for(let i=0;i<n;i++){
+      const v=base+(index?index.getX(i):i);
+      if(v>=65535)this.wide=true;
+      a[this.length+i]=v;
+    }
+    this.length=end;
+  }
+  attribute(){
+    const values=this.values.subarray(0,this.length);
+    return this.wide?new THREE.Uint32BufferAttribute(values,1):new THREE.Uint16BufferAttribute(values,1);
+  }
+}
+
 /** Join indexed parts without flattening the normals of cloth, limbs or foliage into one another.
  *  A batch is built once. Its frame is the local coordinate system of a person, boat or building. */
 export class Batch {
   // End caps of joined twigs and branches are buried inside the next fork.
   constructor(private readonly openJoints=false) {}
   frame = new THREE.Matrix4();
-  private readonly p: number[] = [];
-  private readonly n: number[] = [];
-  private readonly rgb: number[] = [];
-  private readonly ix: number[] = [];
-  private readonly motion: number[] = [];
-  private readonly joints: number[] = [];
-  private readonly rest: number[] = [];
-  private readonly thread: number[] = [];
-  private readonly patches: number[] = [];
+  private readonly p = new Stream();
+  private readonly n = new Stream();
+  private readonly rgb = new Stream();
+  private readonly ix = new Indices();
+  private readonly motion = new Stream();
+  private readonly joints = new Stream();
+  private readonly rest = new Stream();
+  private readonly thread = new Stream();
+  private readonly patches = new Stream();
   get count(){return this.p.length/3;}
   stride=0;
   fabric=3;
@@ -31,9 +83,7 @@ export class Batch {
   // including the blend around the elbow and a delayed fingertip weight.
   sleeve(start:number,index:number,bend:number,hand:number,tip=0,end=this.count) {
     for(let i=start;i<end;i++){
-      const j=i*4;
-      this.joints[j]=index;this.joints[j+1]=-12-tip;
-      this.joints[j+2]=bend;this.joints[j+3]=hand;
+      this.joints.set4(i*4,index,-12-tip,bend,hand);
     }
   }
   place(x: number, y: number, z: number, angle = 0, scale = 1) {
@@ -66,8 +116,7 @@ export class Batch {
         this.joints.push(this.neck?.x ?? 0,this.neck?.y ?? -10,this.neck?.z ?? 0,this.eye);
       }
     }
-    if (g.index) for (let i = 0; i < g.index.count; i++) this.ix.push(base + g.index.getX(i));
-    else for (let i = 0; i < pos.count; i++) this.ix.push(base + i);
+    this.ix.append(base,pos.count,g.index);
     g.dispose();
   }
   box(x: number, y: number, z: number, w: number, h: number, d: number, paint: Paint, tilt = 0, roll = 0) {
@@ -87,10 +136,10 @@ export class Batch {
     for (const [key, list] of [['position', this.p], ['normal', this.n], ['color', this.rgb], ['sway', this.motion], ['rest',this.rest], ['thread',this.thread],['atlas',this.patches]] as const) {
       if (!list.length) continue;
       if (list.length !== this.p.length) throw Error('Incomplete vertex attribute: ' + key);
-      g.setAttribute(key, new THREE.Float32BufferAttribute(list, 3));
+      g.setAttribute(key, list.attribute(3));
     }
-    if (this.joints.length) g.setAttribute('joint',new THREE.Float32BufferAttribute(this.joints,4));
-    g.setIndex(this.ix);
+    if (this.joints.length) g.setAttribute('joint',this.joints.attribute(4));
+    g.setIndex(this.ix.attribute());
     return g;
   }
 }
