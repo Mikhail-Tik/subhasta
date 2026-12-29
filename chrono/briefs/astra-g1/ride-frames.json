@@ -1,0 +1,692 @@
+{
+  "replayIdentical": true,
+  "controls": [
+    {
+      "input": "mount",
+      "pos": [
+        -1.15,
+        0,
+        0
+      ],
+      "yaw": -1.76,
+      "fov": 70,
+      "eye": [
+        -1.037,
+        2.297,
+        0.022
+      ],
+      "look": [
+        -1.954,
+        -1.097,
+        -1.996
+      ]
+    },
+    {
+      "input": "turn",
+      "pos": [
+        -1.098,
+        0.006,
+        0.024
+      ],
+      "yaw": -0.43,
+      "fov": 70,
+      "eye": [
+        -1.031,
+        2.304,
+        -0.122
+      ],
+      "look": [
+        -0.477,
+        -0.387,
+        -0.193
+      ]
+    },
+    {
+      "input": "walk",
+      "pos": [
+        -0.958,
+        -0.007,
+        -0.56
+      ],
+      "yaw": -0.303,
+      "fov": 70,
+      "eye": [
+        -0.918,
+        2.299,
+        -0.689
+      ],
+      "look": [
+        -0.453,
+        -0.274,
+        -0.131
+      ]
+    },
+    {
+      "input": "rear",
+      "pos": [
+        -0.45,
+        0.006,
+        -2.186
+      ],
+      "yaw": -0.303,
+      "fov": 55,
+      "eye": [
+        -1.624,
+        3.093,
+        1.564
+      ],
+      "look": [
+        -0.277,
+        -0.292,
+        -0.082
+      ]
+    },
+    {
+      "input": "stop",
+      "pos": [
+        -0.396,
+        0,
+        -2.41
+      ],
+      "yaw": -0.303,
+      "fov": 55,
+      "eye": [
+        -1.583,
+        3.086,
+        1.383
+      ],
+      "look": [
+        -0.275,
+        -0.293,
+        -0.081
+      ]
+    },
+    {
+      "input": "look",
+      "pos": [
+        -0.396,
+        0,
+        -2.41
+      ],
+      "yaw": -0.303,
+      "fov": 55,
+      "eye": [
+        2.831,
+        3.086,
+        -5.052
+      ],
+      "look": [
+        -2.715,
+        0.891,
+        2.802
+      ]
+    },
+    {
+      "input": "eyes",
+      "pos": [
+        -0.396,
+        0,
+        -2.41
+      ],
+      "yaw": -0.303,
+      "fov": 70,
+      "eye": [
+        -0.361,
+        2.297,
+        -2.52
+      ],
+      "look": [
+        -0.455,
+        -0.274,
+        -0.132
+      ]
+    },
+    {
+      "input": "reset",
+      "pos": [
+        -1.15,
+        0,
+        0
+      ],
+      "yaw": -1.76,
+      "fov": 34,
+      "eye": [
+        -0.38,
+        1.43,
+        5.05
+      ],
+      "look": [
+        -0.077,
+        -0.098,
+        -0.008
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "view": "main",
+      "t": 2,
+      "triangles": 1559290,
+      "calls": 26,
+      "programs": 23
+    },
+    {
+      "view": "walk",
+      "t": 0.31,
+      "triangles": 1493340,
+      "calls": 27,
+      "programs": 23
+    },
+    {
+      "view": "trot",
+      "t": 0.47,
+      "triangles": 1382828,
+      "calls": 22,
+      "programs": 23
+    },
+    {
+      "view": "gallop",
+      "t": 0.39,
+      "triangles": 1379913,
+      "calls": 22,
+      "programs": 23
+    },
+    {
+      "view": "walk-rear",
+      "t": 0.48,
+      "triangles": 1502609,
+      "calls": 26,
+      "programs": 23
+    },
+    {
+      "view": "hand",
+      "t": 2,
+      "triangles": 1248184,
+      "calls": 23,
+      "programs": 23
+    },
+    {
+      "view": "face",
+      "t": 2,
+      "triangles": 920367,
+      "calls": 20,
+      "programs": 23
+    },
+    {
+      "view": "fire",
+      "t": 2,
+      "triangles": 1410197,
+      "calls": 33,
+      "programs": 23
+    },
+    {
+      "view": "horse",
+      "t": 2,
+      "triangles": 1383483,
+      "calls": 21,
+      "programs": 23
+    },
+    {
+      "view": "head",
+      "t": 2,
+      "triangles": 1259033,
+      "calls": 23,
+      "programs": 23
+    },
+    {
+      "view": "mount",
+      "t": 0.925,
+      "triangles": 1525912,
+      "calls": 26,
+      "programs": 23
+    },
+    {
+      "view": "repeat",
+      "t": 0.31,
+      "triangles": 1493340,
+      "calls": 27,
+      "programs": 23
+    },
+    {
+      "view": "walk-side-00",
+      "t": 0.03,
+      "triangles": 1551304,
+      "calls": 22,
+      "programs": 23
+    },
+    {
+      "view": "walk-side-01",
+      "t": 0.11333333333333333,
+      "triangles": 1551304,
+      "calls": 22,
+      "programs": 23
+    },
+    {
+      "view": "walk-side-02",
+      "t": 0.19666666666666666,
+      "triangles": 1551304,
+      "calls": 22,
+      "programs": 23
+    },
+    {
+      "view": "walk-side-03",
+      "t": 0.28,
+      "triangles": 1551304,
+      "calls": 22,
+      "programs": 23
+    },
+    {
+      "view": "walk-side-04",
+      "t": 0.3633333333333333,
+      "triangles": 1524336,
+      "calls": 22,
+      "programs": 23
+    },
+    {
+      "view": "walk-side-05",
+      "t": 0.44666666666666666,
+      "triangles": 1524901,
+      "calls": 23,
+      "programs": 23
+    },
+    {
+      "view": "walk-side-06",
+      "t": 0.53,
+      "triangles": 1524901,
+      "calls": 23,
+      "programs": 23
+    },
+    {
+      "view": "walk-side-07",
+      "t": 0.6133333333333334,
+      "triangles": 1524901,
+      "calls": 23,
+      "programs": 23
+    },
+    {
+      "view": "walk-side-08",
+      "t": 0.6966666666666667,
+      "triangles": 1525188,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "walk-side-09",
+      "t": 0.78,
+      "triangles": 1525188,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "walk-side-10",
+      "t": 0.8633333333333334,
+      "triangles": 1525188,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "walk-side-11",
+      "t": 0.9466666666666667,
+      "triangles": 1525188,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "walk-side-12",
+      "t": 1.03,
+      "triangles": 1503769,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "walk-side-13",
+      "t": 1.1133333333333333,
+      "triangles": 1503769,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "walk-side-14",
+      "t": 1.1966666666666668,
+      "triangles": 1503769,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "walk-side-15",
+      "t": 1.28,
+      "triangles": 1504056,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "walk-side-16",
+      "t": 1.3633333333333333,
+      "triangles": 1504056,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "walk-side-17",
+      "t": 1.4466666666666668,
+      "triangles": 1504056,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "walk-side-18",
+      "t": 1.53,
+      "triangles": 1506684,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "walk-side-19",
+      "t": 1.6133333333333333,
+      "triangles": 1488034,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "trot-side-00",
+      "t": 0.03,
+      "triangles": 1503769,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "trot-side-01",
+      "t": 0.11333333333333333,
+      "triangles": 1503769,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "trot-side-02",
+      "t": 0.19666666666666666,
+      "triangles": 1504056,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "trot-side-03",
+      "t": 0.28,
+      "triangles": 1485406,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "trot-side-04",
+      "t": 0.3633333333333333,
+      "triangles": 1488608,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "trot-side-05",
+      "t": 0.44666666666666666,
+      "triangles": 1488608,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "trot-side-06",
+      "t": 0.53,
+      "triangles": 1474749,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "trot-side-07",
+      "t": 0.6133333333333334,
+      "triangles": 1475036,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "trot-side-08",
+      "t": 0.6966666666666667,
+      "triangles": 1437582,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "trot-side-09",
+      "t": 0.78,
+      "triangles": 1437582,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "trot-side-10",
+      "t": 0.8633333333333334,
+      "triangles": 1427277,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "trot-side-11",
+      "t": 0.9466666666666667,
+      "triangles": 1427564,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "trot-side-12",
+      "t": 1.03,
+      "triangles": 1430766,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "trot-side-13",
+      "t": 1.1133333333333333,
+      "triangles": 1430766,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "trot-side-14",
+      "t": 1.1966666666666668,
+      "triangles": 1430898,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "trot-side-15",
+      "t": 1.28,
+      "triangles": 1419059,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "trot-side-16",
+      "t": 1.3633333333333333,
+      "triangles": 1419107,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "trot-side-17",
+      "t": 1.4466666666666668,
+      "triangles": 1419959,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "trot-side-18",
+      "t": 1.53,
+      "triangles": 1420246,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "trot-side-19",
+      "t": 1.6133333333333333,
+      "triangles": 1420246,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "gallop-side-00",
+      "t": 0.03,
+      "triangles": 1488608,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "gallop-side-01",
+      "t": 0.11333333333333333,
+      "triangles": 1474749,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "gallop-side-02",
+      "t": 0.19666666666666666,
+      "triangles": 1437295,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "gallop-side-03",
+      "t": 0.28,
+      "triangles": 1424362,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "gallop-side-04",
+      "t": 0.3633333333333333,
+      "triangles": 1427564,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "gallop-side-05",
+      "t": 0.44666666666666666,
+      "triangles": 1430114,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "gallop-side-06",
+      "t": 0.53,
+      "triangles": 1419107,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "gallop-side-07",
+      "t": 0.6133333333333334,
+      "triangles": 1419959,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "gallop-side-08",
+      "t": 0.6966666666666667,
+      "triangles": 1420533,
+      "calls": 25,
+      "programs": 23
+    },
+    {
+      "view": "gallop-side-09",
+      "t": 0.78,
+      "triangles": 1396279,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "gallop-side-10",
+      "t": 0.8633333333333334,
+      "triangles": 1396566,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "gallop-side-11",
+      "t": 0.9466666666666667,
+      "triangles": 1399481,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "gallop-side-12",
+      "t": 1.03,
+      "triangles": 1400055,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "gallop-side-13",
+      "t": 1.1133333333333333,
+      "triangles": 1402970,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "gallop-side-14",
+      "t": 1.1966666666666668,
+      "triangles": 1403544,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "gallop-side-15",
+      "t": 1.28,
+      "triangles": 1406172,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "gallop-side-16",
+      "t": 1.3633333333333333,
+      "triangles": 1409087,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "gallop-side-17",
+      "t": 1.4466666666666668,
+      "triangles": 1410445,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "gallop-side-18",
+      "t": 1.53,
+      "triangles": 1410732,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "gallop-side-19",
+      "t": 1.6133333333333333,
+      "triangles": 1411297,
+      "calls": 24,
+      "programs": 23
+    },
+    {
+      "view": "eye",
+      "t": 0.51,
+      "triangles": 1481191,
+      "calls": 26,
+      "programs": 23
+    },
+    {
+      "view": "eye-2560",
+      "t": 0.51,
+      "triangles": 1481191,
+      "calls": 26,
+      "programs": 23
+    },
+    {
+      "view": "eye-1366",
+      "t": 0.51,
+      "triangles": 1481191,
+      "calls": 26,
+      "programs": 23
+    }
+  ]
+}

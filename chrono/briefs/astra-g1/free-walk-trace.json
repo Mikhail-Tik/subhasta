@@ -1,0 +1,369 @@
+[
+ {
+  "frame": "ride38-begin",
+  "duration": 20.456,
+  "thread": 20.066,
+  "top": []
+ },
+ {
+  "frame": "ride40-begin",
+  "duration": 11.014,
+  "thread": 3.299,
+  "top": []
+ },
+ {
+  "frame": "ride42-begin",
+  "duration": 16.394,
+  "thread": 8.244,
+  "top": []
+ },
+ {
+  "frame": "ride44-begin",
+  "duration": 27.663,
+  "thread": 15.754,
+  "top": [
+   [
+    "V8.GCIncrementalMarking",
+    9.817,
+    5.165
+   ],
+   [
+    "V8.GC_MC_INCREMENTAL",
+    9.809,
+    5.161
+   ],
+   [
+    "Major concurrent marking rescheduled",
+    4.625,
+    0.012
+   ],
+   [
+    "V8.GCIncrementalMarking",
+    1.48,
+    1.475
+   ],
+   [
+    "V8.GC_MC_INCREMENTAL",
+    1.474,
+    1.471
+   ],
+   [
+    "V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING",
+    1.289,
+    1.291
+   ],
+   [
+    "V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING",
+    0.771,
+    0.773
+   ],
+   [
+    "V8.GCIncrementalMarking",
+    0.325,
+    0.322
+   ]
+  ]
+ },
+ {
+  "frame": "ride46-begin",
+  "duration": 64.226,
+  "thread": 46.896,
+  "top": [
+   [
+    "V8.GCHandleGCRequest",
+    57.777,
+    40.482
+   ],
+   [
+    "MajorGC",
+    57.719,
+    40.43
+   ],
+   [
+    "V8.GCFinalizeMCReduceMemory",
+    54.946,
+    37.665
+   ],
+   [
+    "V8.GC_MARK_COMPACTOR",
+    54.915,
+    37.637
+   ],
+   [
+    "V8.GC_HEAP_EPILOGUE_SAFEPOINT",
+    27.801,
+    20.94
+   ],
+   [
+    "V8.GC_MC_EVACUATE",
+    17.578,
+    9.566
+   ],
+   [
+    "V8.GC_MC_EVACUATE_COPY",
+    10.774,
+    3.925
+   ],
+   [
+    "MarkCompactCollector::EvacuatePagesInParallel",
+    10.62,
+    3.773
+   ]
+  ]
+ },
+ {
+  "frame": "ride48-begin",
+  "duration": 6.008,
+  "thread": 5.415,
+  "top": []
+ },
+ {
+  "frame": "ride50-begin",
+  "duration": 12.378,
+  "thread": 10.41,
+  "top": []
+ },
+ {
+  "frame": "ride52-begin",
+  "duration": 2.773,
+  "thread": 2.506,
+  "top": []
+ },
+ {
+  "frame": "ride54-begin",
+  "duration": 4.088,
+  "thread": 4.085,
+  "top": []
+ },
+ {
+  "frame": "ride56-begin",
+  "duration": 6.606,
+  "thread": 4.259,
+  "top": []
+ },
+ {
+  "frame": "ride58-begin",
+  "duration": 63.718,
+  "thread": 22.815,
+  "top": [
+   [
+    "MinorGC",
+    16.862,
+    7.089
+   ],
+   [
+    "V8.GCScavenger",
+    15.061,
+    5.297
+   ],
+   [
+    "V8.GC_SCAVENGER",
+    7.633,
+    2.479
+   ],
+   [
+    "V8.GC_SCAVENGER_SCAVENGE",
+    7.478,
+    2.328
+   ],
+   [
+    "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE",
+    6.272,
+    1.135
+   ],
+   [
+    "V8.GC_HEAP_EXTERNAL_PROLOGUE",
+    2.199,
+    0.093
+   ],
+   [
+    "V8.GC_HEAP_ENSURE_SWEEPING_COMPLETED",
+    1.595,
+    1.596
+   ],
+   [
+    "V8.GC_SCAVENGER_SCAVENGE_ROOTS",
+    0.871,
+    0.886
+   ]
+  ]
+ },
+ {
+  "frame": "ride60-begin",
+  "duration": 2.946,
+  "thread": 2.222,
+  "top": []
+ },
+ {
+  "frame": "ride62-begin",
+  "duration": 2.997,
+  "thread": 3,
+  "top": []
+ },
+ {
+  "frame": "ride64-begin",
+  "duration": 4.622,
+  "thread": 4.581,
+  "top": []
+ },
+ {
+  "frame": "ride66-begin",
+  "duration": 12.762,
+  "thread": 12.058,
+  "top": []
+ },
+ {
+  "frame": "ride68-begin",
+  "duration": 12.759,
+  "thread": 12.717,
+  "top": []
+ },
+ {
+  "frame": "ride70-begin",
+  "duration": 17.206,
+  "thread": 12.159,
+  "top": [
+   [
+    "MinorGC",
+    3.088,
+    2.012
+   ],
+   [
+    "V8.GCScavenger",
+    2.641,
+    1.571
+   ],
+   [
+    "V8.GC_SCAVENGER",
+    2.604,
+    1.537
+   ],
+   [
+    "V8.GC_SCAVENGER_SCAVENGE",
+    2.566,
+    1.502
+   ],
+   [
+    "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE",
+    1.563,
+    0.856
+   ],
+   [
+    "V8.GC_SCAVENGER_SCAVENGE_ROOTS",
+    0.827,
+    0.827
+   ],
+   [
+    "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY",
+    0.364,
+    0.014
+   ],
+   [
+    "V8.GC_SCAVENGER_SCAVENGE_COLLECT_OLD_TO_NEW_PAGES",
+    0.272,
+    0.271
+   ]
+  ]
+ },
+ {
+  "frame": "ride71-begin",
+  "duration": 1.12,
+  "thread": 0.185,
+  "top": []
+ },
+ {
+  "frame": "ride72-begin",
+  "duration": 10.027,
+  "thread": 6.051,
+  "top": []
+ },
+ {
+  "frame": "ride74-begin",
+  "duration": 5.932,
+  "thread": 3.482,
+  "top": []
+ },
+ {
+  "frame": "ride76-begin",
+  "duration": 3.553,
+  "thread": 3.558,
+  "top": []
+ },
+ {
+  "frame": "ride78-begin",
+  "duration": 5.224,
+  "thread": 3.291,
+  "top": []
+ },
+ {
+  "frame": "ride80-begin",
+  "duration": 16.876,
+  "thread": 13.263,
+  "top": []
+ },
+ {
+  "frame": "ride82-begin",
+  "duration": 23.236,
+  "thread": 12.616,
+  "top": []
+ },
+ {
+  "frame": "ride84-begin",
+  "duration": 4.673,
+  "thread": 3.391,
+  "top": []
+ },
+ {
+  "frame": "ride86-begin",
+  "duration": 13.028,
+  "thread": 9.931,
+  "top": [
+   [
+    "MinorGC",
+    7.36,
+    4.653
+   ],
+   [
+    "V8.GCScavenger",
+    4.299,
+    4.278
+   ],
+   [
+    "V8.GC_SCAVENGER",
+    4.246,
+    4.227
+   ],
+   [
+    "V8.GC_SCAVENGER_SCAVENGE",
+    4.209,
+    4.192
+   ],
+   [
+    "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE",
+    2.172,
+    2.168
+   ],
+   [
+    "V8.GC_SCAVENGER_SCAVENGE_ROOTS",
+    2.087,
+    2.09
+   ],
+   [
+    "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY",
+    1.023,
+    1.02
+   ],
+   [
+    "V8.GC_SCAVENGER_TRACED_HANDLES_COMPUTE_WEAKNESS_PARALLEL",
+    0.978,
+    0.98
+   ]
+  ]
+ },
+ {
+  "frame": "ride88-begin",
+  "duration": 4.097,
+  "thread": 4.075,
+  "top": []
+ }
+]

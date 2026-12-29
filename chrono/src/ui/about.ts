@@ -49,6 +49,7 @@ export class About {
     const map = this.section('Карта и рельеф', [
       'Глобус: рельеф и вода — Natural Earth II и серый рельеф Natural Earth; реки и берега — векторные данные Natural Earth. Общественное достояние.',
       'Рельеф крупным планом (до ≈150 м на пиксель у мест эпохи): высоты ETOPO1 (NOAA), SRTM и GMTED2010 (U.S. Geological Survey) — общественное достояние; в Европе EU-DEM: produced using Copernicus data and information funded by the European Union — EU-DEM layers. На равнинах теневая отмывка усилена, чтобы долины и холмы были видны; их места — по данным высот. Высоты прочитаны из AWS Terrain Tiles (Tilezen); цвет — Natural Earth.',
+      'Вода у Петербурга на глобусе (Нева, рукава дельты, Ладога, Финский залив): ESA WorldCover 10 m 2021 v200, CC BY 4.0 — © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Слой изменён: взяты только постоянные воды, мелкие реки нарисованы шире, как на карте, дамба 2011 года снята. Берег показан нынешний: намывы XX–XXI веков на западе Васильевского острова ещё не исправлены по плану 1753 года.',
     ]);
     /* the relief of the fields, by its source: the notice and the disclaimer its licence asks for, word for word */
     const bySource = new Map<string, GroundManifest[]>();
