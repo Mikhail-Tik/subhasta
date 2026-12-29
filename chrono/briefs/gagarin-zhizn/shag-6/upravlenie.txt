@@ -1,0 +1,227 @@
+controls 24
+{
+  i: 24,
+  x: 0.6093396840490308,
+  y: 0.4709815331631401,
+  z: 0.8381853882942145,
+  result: 24
+}
+{
+  i: 25,
+  x: 0.5022772175309143,
+  y: 0.5223210217054038,
+  z: 0.7079835011534211,
+  result: 25
+}
+{
+  i: 26,
+  x: 0.5647947993632931,
+  y: 0.5082975116442497,
+  z: 0.8397129583699797,
+  result: 26
+}
+roam {
+  time: 283,
+  mode: 'seat',
+  eye: {
+    x: 0,
+    y: 0,
+    z: 0,
+    yaw: 0.33590690481562163,
+    pitch: 0.0598107809954283,
+    fov: 14.65,
+    mirror: 0,
+    back: 0,
+    free: false,
+    depart: 0
+  }
+} {
+  time: 285.0730999999911,
+  mode: 'seat',
+  eye: {
+    x: 0,
+    y: 0,
+    z: 0,
+    yaw: 0.33590690481562163,
+    pitch: 0.0598107809954283,
+    fov: 14.65,
+    mirror: 0,
+    back: 0,
+    free: false,
+    depart: 0
+  }
+}
+x {
+  mode: 'inside',
+  active: true,
+  pad: false,
+  angle: 0.44,
+  height: 0.3085,
+  distance: 6.332,
+  turn: 1,
+  cut: 0,
+  block: false,
+  zoom: 0,
+  calls: 28,
+  triangles: 174330
+}
+c {
+  mode: 'inside',
+  active: true,
+  pad: false,
+  angle: 0.44,
+  height: 0.3085,
+  distance: 6.332,
+  turn: 1,
+  cut: 1,
+  block: false,
+  zoom: 0,
+  calls: 38,
+  triangles: 444074
+}
+#stage {
+  mode: 'inside',
+  active: true,
+  pad: false,
+  angle: -5.551115123125783e-17,
+  height: 0.29,
+  distance: 8,
+  turn: 1,
+  cut: 0,
+  block: true,
+  zoom: 0,
+  calls: 35,
+  triangles: 202498
+}
+#stage {
+  mode: 'inside',
+  active: true,
+  pad: false,
+  angle: 0,
+  height: 0.29,
+  distance: 8,
+  turn: 1,
+  cut: 0,
+  block: false,
+  zoom: 0,
+  calls: 35,
+  triangles: 202498
+}
+#peek {
+  mode: 'inside',
+  active: true,
+  pad: false,
+  angle: 0,
+  height: 0.03855,
+  distance: 1.47,
+  turn: 1,
+  cut: 0,
+  block: false,
+  zoom: 1,
+  calls: 28,
+  triangles: 415578
+}
+h { mode: 'seat', active: false, calls: 106, triangles: 901322 }
+0 { mode: 'film', active: false, calls: 33, triangles: 764502 }
+x {
+  mode: 'inside',
+  active: true,
+  pad: true,
+  angle: 2.2580263860912213,
+  height: 31.83259557913869,
+  distance: 6.2433659004818,
+  turn: 1,
+  cut: 1,
+  block: false,
+  zoom: 0,
+  opening: 1,
+  calls: 132,
+  triangles: 846326
+}
+c {
+  mode: 'inside',
+  active: true,
+  pad: true,
+  angle: 2.2580263860912213,
+  height: 31.83259557913869,
+  distance: 6.2433659004818,
+  turn: 1,
+  cut: 0,
+  block: false,
+  zoom: 0,
+  opening: 1,
+  calls: 87,
+  triangles: 531414
+}
+[data-height="-2.8"] {
+  mode: 'inside',
+  active: true,
+  pad: true,
+  angle: 0.4099999999999999,
+  height: -2.8,
+  distance: 9.15,
+  turn: 1,
+  cut: 0,
+  block: false,
+  zoom: 0,
+  opening: 1,
+  calls: 112,
+  triangles: 636158
+}
+[data-height="31.6"] {
+  mode: 'inside',
+  active: true,
+  pad: true,
+  angle: 2.33,
+  height: 31.6,
+  distance: 6.6,
+  turn: 1,
+  cut: 0,
+  block: false,
+  zoom: 0,
+  opening: 1,
+  calls: 87,
+  triangles: 531414
+}
+c {
+  mode: 'inside',
+  active: true,
+  pad: true,
+  angle: 2.33,
+  height: 31.6,
+  distance: 6.6,
+  turn: 1,
+  cut: 1,
+  block: false,
+  zoom: 0,
+  opening: 1,
+  calls: 132,
+  triangles: 846326
+}
+h { mode: 'seat', active: false, calls: 103, triangles: 899986 }
+h { mode: 'seat', active: false, calls: 106, triangles: 901322 }
+0 { mode: 'film', active: false, calls: 40, triangles: 768966 }
+touch {
+  x: 0,
+  y: 68,
+  z: -318,
+  yaw: 0,
+  pitch: -0.24901741338060493,
+  fov: 65,
+  mirror: 0,
+  back: 1,
+  free: true,
+  depart: 1
+} {
+  x: 21.971712903827207,
+  y: -27.927120386942942,
+  z: -522.4223665212562,
+  yaw: 0,
+  pitch: -0.24901741338060493,
+  fov: 65,
+  mirror: 0,
+  back: 1,
+  free: true,
+  depart: 1
+}
+{ peak: { triangles: 1170982, calls: 155 }, errors: [] }
