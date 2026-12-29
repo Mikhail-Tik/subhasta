@@ -105,6 +105,23 @@
   (`chrono/src/lomonosov/lab-colour-forge.webp`, `lab-normal-forge.webp`, `lab-rough-forge.webp`, коммит `b12be741`) нет в реестре прав
   `data/research/rights/registry.json`. Реестр пишет `tools/rights_registry.py`. Файлы не мои, не трогал.
 
+### LAB-14 P1 Комната Ломоносова: кабинет, книги, доска, ушат с водой
+- status: claimed · строится; owner: Claude, поток «Ломоносов» · 2026-12-29 UTC · branch: `claude/lab-room`
+- files: `chrono/tools/lomonosov/{bench,study,bake,pack}.py`, `chrono/src/lomonosov/{study,water,walk,load,hall,finish,index}.ts`, карты `lab-*-c.webp`
+- источники: `/mnt/project-files/briefs/lomonosov-komnata-istochniki.md`. Зеркала в открытых описях нет, поэтому зеркала нет и здесь: отражает вода в ушате.
+- **полосам P и H:** место для лица и тела зрителя готово: слой `MIRRORED` в `water.ts` виден только в отражении. Старое тело туда не ставлю.
+
+### LAB-13 P1 Свободный стол химика (адрес `#stol-himika`)
+- status: claimed · первая версия работает в ветке, в main после приёмки; owner: Claude, поток «Ломоносов» · 2026-12-29 UTC · branch: `claude/lab-free`
+- files: `chrono/src/lomonosov/{free,pairs,equation,hand,card,index}.ts`, `chrono/src/main.ts` одной строкой адреса, `chrono/tests/lomonosov-pairs.test.ts`
+- что: пять веществ и фенолфталеин, один стакан, весы, запись пером, слова становятся уравнением, лист остаётся. Замысел: `stol-himika.md`, `nauki-himiya.md`.
+- **полосе SCI:** адрес сцены `#stol-himika`; ответы стола сверяю с вашей `reactions.json`; вход по id листа и событие «опыт сделан» добавлю и напишу здесь.
+
+### LAB-12 P1 Угол стола вблизи: рыхлые хлопья, руки, свеча и дневной свет из всех окон
+- status: claimed · готово, снимается запись на приёмку; owner: Claude, поток «Ломоносов» · 2026-12-29 UTC · branch: `claude/lab-glass`
+- files: `chrono/src/lomonosov/{blown,candle,finish,forge,load,molten,hands}.ts`, `chrono/tools/lomonosov/{bench,settle}.py`, карты `lab-day-*`, `lab-probe`, `air.bin`
+- **полосе H:** как рука берёт стеклянную посуду, щипцы, перо и пипетку, разобрано по кадрам в `/mnt/project-files/briefs/ruki-i-hvaty.md`: хваты, запястье, задержки, покой. Берите в H-52 что подойдёт; файл ведёте теперь вы.
+
 ### LAB-11 P2 Стекло 1752 года: доводка картинки вблизи
 - status: done · v375; owner: Claude, поток «Ломоносов» · 2026-12-29 UTC · branch: `claude/lab-glass`
 - files: `chrono/src/lomonosov/{forge,finish,card,walk}.ts`
@@ -156,6 +173,18 @@
 - **полосе LAB:** (1) опыт сделан: скажите это сами, `dispatchEvent(new CustomEvent('chrono:trial', { detail: 'copper' }))` (`vessel`, `glass`, дальше id нового опыта); пока этого нет, `subjects/kept.ts` читает журнал через `window.__lab`.
   (2) «Голубые хлопья» (лист `blue-precipitate`) в меню пока нет: добавим запись, когда опыт встанет на стол. (3) Точка `from` лестницы в `ui/ladders.ts` (2.6, 3.6, 1.2) попадает внутрь свода: первые мгновения на экране камень. Мой вход берёт (2.2, 2.9, 0.6), рыск 0.85, наклон −0.55, там чисто; лестницу не трогал.
 - accept: сцена одна, входов два, оба сажают сразу к столу; ничего из нынешнего меню не пропало; закрытых и пустых дверей нет (Менделеев назван «скоро» по слову координатора); 1920, 1366 и 390.
+
+## Полоса MEN — Менделеев, 1869: карточки, сон, пустые места
+Владелец: поток Claude «Менделеев». Файлы: `chrono/src/mendeleev/**`, `chrono/tools/mendeleev/**`, `chrono/tests/mendeleev*.test.ts`, `data/research/mendeleev/**`,
+`chrono/src/data/eras/timemachine/mendeleev-1869.ts`. Замысел: `/mnt/project-files/briefs/mendeleev-son.md`, `mendeleev.md`.
+
+### MEN-1 P1 Сон о таблице: проба на 30 секунд
+- status: claimed · сценарий и проба, в main только после приёмки координатора
+- owner: Claude, поток «Менделеев» · 2026-12-29 UTC · branch: `claude/mendeleev-1`
+- files: полоса MEN; `chrono/src/main.ts` одной строкой адреса `#mendeleev-son`; строки карт в `data/research/rights/`
+- что: последняя карточка (мышьяк) наяву, засыпание, рождение первых двух рядов; каждое вещество узнаётся по проверенному поведению; раскладку считает программа по массам и сходству 1869 года.
+- **полосе LAB:** беру `hands.ts` ветки `claude/lab-corner` как есть; когда он будет в main, моя копия станет ссылкой на него.
+- **полосе V:** беру `foley.ts` и наборы ветки `claude/V-10-real-sounds` без правок.
 
 ## Полоса DP — Дуэль Пушкина, 27 января (8 февраля) 1837 года, глазами Данзаса
 Владелец: поток Claude «Дуэль». Файлы: `chrono/src/duel/**`, `chrono/tools/duel/**`, `chrono/tests/duel.test.ts`, `chrono/briefs/duel/**`.
@@ -1946,7 +1975,7 @@
 - owner: codex-opus · 2026-12-29 UTC
 - branch: `codex-opus/L-119-night`
 - evidence: 7-я, 24-я, 27-я, 3-я и 4-я дивизии не имеют записей после 17 августа и утром 18-го всё ещё стоят в городе. Так же и части Раевского: 4 (16) августа в ночь их сменил Дохтуров (Chambray, с. 307), а они стоят на поле и 17-го, и 18-го. Богданович, 1859, т. 1, с. 268: приказ очистить город. Chambray, Histoire de l’expédition de Russie, 2-е изд., т. 1, Париж 1825, с. 317–318 (bsb10405137, сканы 337–338): «Cette opération s'effectua avec ordre, rapidité et dans le plus grand silence. L'arrière-garde mit le feu aux boutiques, on reploya les ponts de bateaux, et l'on brûla celui sur pilotis»; с. 307 и 319 — два наплавных моста, наведённых в ночь на 17-е (прежде источника на них не было)
-- files: `data/research/v52/smolensk_1812.json`, `chrono/src/data/eras/1812/battles.generated.json`, `docs/img/relief/field/smolensk-plan1812.json`, `tools/plan_smolensk.py`, `chrono/src/field3d/{army,crossing,crowd}.ts`, `chrono/src/field3d/shared/rampart.ts`, `chrono/src/field3d/shared/floatbridge.ts`, `chrono/src/field3d/{plan1812,footing,view,drill}.ts`, `chrono/src/core/battle.ts`, `chrono/src/data/eras/1812/depth.sources.generated.json`, `chrono/tests/{crossing,rampart}.test.ts`, новый тест, `audit/2026-12-*/l119-*`
+- files: `data/research/v52/smolensk_1812.json`, `chrono/src/data/eras/1812/battles.generated.json`, `docs/img/relief/field/smolensk-plan1812.json`, `tools/plan_smolensk.py`, `chrono/src/field3d/{army,crossing,crowd}.ts`, `chrono/src/field3d/shared/rampart.ts`, `chrono/src/field3d/shared/floatbridge.ts`, `chrono/src/field3d/shared/towerdoors.ts`, `chrono/src/field3d/{night,fire}.ts`, `data/research/v97/smolensk_march_road.json`, `chrono/src/field3d/{plan1812,footing,view,drill}.ts`, `chrono/src/core/battle.ts`, `chrono/src/data/eras/1812/depth.sources.generated.json`, `chrono/tests/{crossing,rampart}.test.ts`, новый тест, `audit/2026-12-*/l119-*`
 - accept: к рассвету 18 августа в городе нет ни русских батальонов, ни людей на стене; уходят за Днепр по мостам, колонна за колонной; после них наплавные мосты разведены, свайный горит; источник назван в «Источник +»
 
 ### L-120 P2 Поля 1812: пехота стреляет, когда перед ней стоит своя батарея
@@ -5847,6 +5876,11 @@
 `validate.ts`), `chrono/src/globe/earth.ts`, `chrono/src/field3d/shared/quality.ts`, `field3d/room/{textures,surfaces,texworker}.ts`,
 `chrono/src/core/pictures.ts`. Подробности находок — `audit/2026-12-22/code.md`.
 Не трогать парольный доступ (`.github/workflows/`, `tools/lock_site.js`) и видимость репозитория без слова автора.
+
+### D-79 P2 Глобус, сравнение перехода к моменту с воспроизведением под нагрузкой
+- status: open · записал Codex, 29 дек 2026 UTC
+- evidence: `CHROME_PATH=/usr/bin/chromium node tools/measure.mjs --part 1/100` на чистой сборке `4b72aa16` два раза дал `the globe, its tiles in: jumped to = played to 2 of 5 frames alike`. На `dafb901b` и в двух сборках пятого прохода совпали 5 из 5. В обоих повторах на чистой базе рендер программный, шли и другие части measure. Ошибок страницы нет. Из строки не видно, различались ли кадры или за 90 с не успел закончиться один из переходов. На видеокарте не измерено.
+- accept: определить пропущенные моменты и причину, добиться 5 из 5 на исходных условиях. Порог времени, проверку готовности и сравнение снимков сохранить.
 
 ### D-78 P1 Часть timemachine снова выше бюджета 1000 КБ
 - status: open · записал Codex, 29 дек 2026 UTC
