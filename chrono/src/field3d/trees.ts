@@ -17,6 +17,7 @@ import { BrookWindow, type Near } from './brook';
 import { STRIP_GLSL, type Cover } from './cover';
 import type { Ground } from './ground';
 import { NOISE, OPEN_TONE_GLSL } from './materials';
+import { LEAN_GLSL, LOW, type Place, standOf, underOf } from './shared/stand';
 
 export const GROUND_GLSL = /* glsl */ `
 uniform sampler2D uHeight; uniform vec4 uHRect; uniform float uCurve;
@@ -61,12 +62,17 @@ ${GROUND_GLSL}
 uniform vec3 uEye; uniform float uTreeR;
 ${NEAR_GLSL}
 attribute vec4 aTree;
-varying float vNear; varying vec2 vUv; varying float vKind; varying float vSeed; varying vec3 vW; varying vec3 vRight; varying vec3 vUp; varying vec3 vTo;
+${LEAN_GLSL}
+varying float vYoung; varying float vNear; varying vec2 vUv; varying float vKind; varying float vSeed; varying vec3 vW; varying vec3 vRight; varying vec3 vUp; varying vec3 vTo;
 void main() {
   float kind = floor(aTree.w), seed = fract(aTree.w);
   vec2 xz = aTree.xy;
-  float H = aTree.z * (1.0 - smoothstep(uTreeR * 0.86, uTreeR, length(xz - uEye.xz)));
-  float W = H * (kind < 0.5 ? 0.36 : kind < 1.5 ? 0.46 : kind < 2.5 ? 0.52 : kind < 3.5 ? 0.42 : kind < 4.5 ? 0.78 : 1.15);
+  /* a young tree under the canopy: listed with its height below nought, there only round the eye */
+  vYoung = aTree.z < 0.0 ? 1.0 : 0.0;
+  float low = vYoung > 0.5 ? lowStands(length(vec3(xz.x, ground(xz), xz.y) - uEye)) : 1.0;
+  if (low <= 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  float H = abs(aTree.z) * low * (1.0 - smoothstep(uTreeR * 0.86, uTreeR, length(xz - uEye.xz)));
+  float W = H * (kind < 0.5 ? 0.36 : kind < 1.5 ? 0.46 : kind < 2.5 ? 0.52 : kind < 3.5 ? 0.42 : kind < 4.5 ? 0.78 : 1.15) * broadOf(seed);
   vec3 base = vec3(xz.x, ground(xz) - 0.25, xz.y);
   vec3 to = uEye - base;
   float L = max(length(to), 1.0);
@@ -76,6 +82,8 @@ void main() {
   /* turned round its trunk to the eye; seen from high above, leaning back so it still shows its crown */
   vec3 up = normalize(mix(vec3(0.0, 1.0, 0.0), upB, smoothstep(0.35, 0.9, f.y)));
   vec3 p = base + right * position.x * W + up * position.y * H;
+  /* it leans the way it leans in the round (shared/stand.ts), from whichever side it is seen */
+  p.xz += leanOf(kind, seed) * position.y * H;
   vUv = vec2(position.x, position.y);
   vNear = nearShare(xz, seed, uEye);
   if (vNear >= 1.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
@@ -88,7 +96,7 @@ uniform vec4 uHRect; uniform vec2 uFoliage;   /* how far the autumn has come; 1 
 ${LIGHT_GLSL}
 ${GRAIN_GLSL}
 ${SPRUCE_FOOT}
-varying float vNear; varying vec2 vUv; varying float vKind; varying float vSeed; varying vec3 vW; varying vec3 vRight; varying vec3 vUp; varying vec3 vTo;
+varying float vYoung; varying float vNear; varying vec2 vUv; varying float vKind; varying float vSeed; varying vec3 vW; varying vec3 vRight; varying vec3 vUp; varying vec3 vTo;
 float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
 void main() {
@@ -102,7 +110,7 @@ void main() {
   /* the crown: its half-width at this height, as a share of the quad's half-width, by kind */
   float lo, hw, cy;
   if (k < 0.5) {            /* spruce: a cone of drooping tiers down to the ground */
-    lo = spruceFoot(s); float t = clamp((y - lo) / (1.0 - lo), 0.0, 1.0);
+    lo = spruceFoot(s); if (vYoung > 0.5) lo = 0.01; float t = clamp((y - lo) / (1.0 - lo), 0.0, 1.0);
     hw = pow(1.0 - t, 0.95) * (0.78 + 0.22 * fract(y * (11.0 + s * 4.0) + s)); cy = 0.4;
   } else if (k < 1.5) {     /* pine: a tall bare trunk, a flat, broken crown */
     lo = 0.55 + s * 0.1; float t = clamp((y - lo) / (1.0 - lo), 0.0, 1.0);
@@ -122,9 +130,9 @@ void main() {
     lo = 0.0; float t = clamp(y / 0.95, 0.0, 1.0);
     hw = sqrt(max(0.0, 1.0 - pow(1.6 * t - 0.6, 2.0))); cy = 0.45;
   }
-  // Lean the upper crown relative to the planted trunk. Break the outline
+  // The tree leans in the world (TREE_VS), not on the screen. Break the outline
   // into lobes at two scales, retaining the species' underlying shape.
-  x -= (s-.5)*.14*y + .018*sin(y*9.+s*21.)*y;
+  x -= .018*sin(y*9.+s*21.)*y;
   float r = abs(x) / 0.5;
   /* no two crowns alike: lobes along the height, clumps of leaves that fray the outline, gaps where the sky shows through */
   hw *= 0.8 + 0.34 * n2(vec2(y * 5.0 + s * 13.0, s * 7.0 + (x > 0.0 ? 3.0 : 0.0)));
@@ -224,6 +232,7 @@ export class Trees {
   // Reuse the staging space on subsequent crossings, including rewinds.
   private staging = new Float32Array(4 * 4096);
   private spareSpans?: Int32Array;
+  private readonly places: Place[] = [];
   private grow(min: number): Float32Array<ArrayBuffer> {
     const next = new Float32Array(Math.max(min, 2 * this.staging.length));
     next.set(this.staging);
@@ -235,7 +244,7 @@ export class Trees {
   private cells?: { i0: number; j0: number; i1: number; j1: number; spans: Int32Array };
   readonly uniforms: Record<string, THREE.IUniform>;
   count = 0;
-  /** the trees listed now, four numbers each — x, z, height, kind + its own number — and how many times they were listed */
+  /** the trees listed now, four numbers each — x, z, height (a young tree's under the canopy below nought), kind + its own number — and how many times they were listed */
   get list(): Float32Array { return this.attr.array as Float32Array; }
   listed = 0;
 
@@ -268,21 +277,22 @@ export class Trees {
     const j0 = Math.max(1, Math.floor((at.z - R - g.z0) / g.dz)), j1 = Math.min(g.rows - 2, Math.ceil((at.z + R - g.z0) / g.dz));
     const old = this.cells, list = this.list;
     const width = Math.max(0, i1 - i0 + 1);
-    const need = 2 * width * Math.max(0, j1 - j0 + 1);
+    const need = 3 * width * Math.max(0, j1 - j0 + 1);
     const spans = this.spareSpans && this.spareSpans.length >= need ? this.spareSpans.fill(0, 0, need) : new Int32Array(need);
     this.spareSpans = old?.spans;
-    const cell = g.dx * g.dz;
+    const cell = g.dx * g.dz, wet = (x: number, z: number, off: number): boolean => g.waterAt(x, z) > 0.4 || !!(g.brooks && g.brooks.near(x, z) < 0.8) || !!(g.lanes && g.lanes.near(x, z) < off);
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
       const k = j * g.cols + i, cx = g.x0 + i * g.dx, cz = g.z0 + j * g.dz;
       if (Math.hypot(cx - at.x, cz - at.z) > R) continue;
       // Reuse the intersection of the two discs in exactly the original
       // row and cell order. Zero means outside the disc, hence start + 1.
-      const slot = 2 * ((j - j0) * width + i - i0);
-      spans[slot] = used + 1;
+      const slot = 3 * ((j - j0) * width + i - i0), low = Math.hypot(cx - at.x, cz - at.z) <= LOW.cells ? 1 : 0;
+      spans[slot] = used + 1; spans[slot + 2] = low;
       if (old && i >= old.i0 && i <= old.i1 && j >= old.j0 && j <= old.j1) {
-        const prev = 2 * ((j - old.j0) * (old.i1 - old.i0 + 1) + i - old.i0);
+        const prev = 3 * ((j - old.j0) * (old.i1 - old.i0 + 1) + i - old.i0);
         const start = old.spans[prev]! - 1;
-        if (start >= 0) {
+        // The undergrowth is listed near the eye alone: a cell that gains or loses it is listed afresh.
+        if (start >= 0 && old.spans[prev + 2] === low) {
           const length = old.spans[prev + 1]!;
           if (used + length > out.length) out = this.grow(used + length);
           for (let p = start; p < start + length; p++) out[used++] = list[p]!;
@@ -303,11 +313,11 @@ export class Trees {
       const gd = c.garden ? c.garden[k]! : 0, nGarden = gd > 0.5 ? 2 + Math.floor(hash(i * 2.3, j * 1.13) * 3) : 0;
       const total = nWood + nBush + nYoung + nYard + nBrook + nGarden;
       if (!total) continue;
-      const side = Math.ceil(Math.sqrt(Math.max(nWood, 1)));
+      standOf(k, nWood, cx, cz, g.dx, g.dz, this.places);
       for (let t = 0; t < total; t++) {
-        const r1 = hash(k, t * 1.31), r2 = hash(t * 2.17, k), r3 = hash(k * 0.37, t + 7.7);
+        const r1 = hash(k, t * 1.31), r2 = hash(t * 2.17, k), r3 = t < nWood ? this.places[t]!.lot : hash(k * 0.37, t + 7.7);
         let x: number, z: number;
-        if (t < nWood) { const a = t % side, b = Math.floor(t / side); x = cx + ((a + 0.15 + r1 * 0.7) / side - 0.5) * g.dx; z = cz + ((b + 0.15 + r2 * 0.7) / side - 0.5) * g.dz; }
+        if (t < nWood) { x = this.places[t]!.x; z = this.places[t]!.z; }
         else { x = cx + (r1 - 0.5) * g.dx; z = cz + (r2 - 0.5) * g.dz; }
         let kind: number, height: number;
         if (t < nWood) {
@@ -317,10 +327,16 @@ export class Trees {
         else if (t < nWood + nBush + nYoung) { kind = r3 < 0.65 ? 2 : 3; height = 6 + 5 * r3; }
         else if (t >= total - nGarden) { if (!c.inOrchard(x, z)) continue; kind = 4; height = 5 + 3 * r3; }
         else { kind = r3 < 0.6 ? 2 : 5; height = kind === 2 ? 12 + 8 * r3 : 5 + 4 * r3; }
-        if (g.waterAt(x, z) > 0.4 || (g.brooks && g.brooks.near(x, z) < 0.8) || (g.lanes && g.lanes.near(x, z) < 1.2)) continue;   /* a town's river (field3d/river.ts), a field's brook (field3d/brook.ts), a road */
+        if (wet(x, z, 1.2)) continue;   /* a town's river (field3d/river.ts), a field's brook (field3d/brook.ts), a road */
         if (used + 4 > out.length) out = this.grow(used + 4);
         out[used++] = x; out[used++] = z; out[used++] = height;
         out[used++] = kind + 0.01 + hash(k * 3.3, t) * 0.98;
+      }
+      /* L-106: what grows under the canopy, its height below nought */
+      if (low && nWood) for (const [t, u] of underOf(k, nWood, cx, cz, g.dx, g.dz).entries()) {
+        if (wet(u.x, u.z, 2.2)) continue;
+        if (used + 4 > out.length) out = this.grow(used + 4);
+        out[used++] = u.x; out[used++] = u.z; out[used++] = -u.height; out[used++] = u.kind + 0.01 + hash(k * 2.7, t + 0.5) * 0.98;
       }
       spans[slot + 1] = used - (spans[slot]! - 1);
     }
