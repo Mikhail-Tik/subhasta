@@ -73,7 +73,7 @@ export function solved(notes: readonly Entry[]): string[] {
   ];
 }
 
-export interface CardActs { up?: () => void; home(): void; since?: number; keys: Pick<Window, 'addEventListener'>; /** the hearth of 1752 in place of the table of 1756 */ hearth?: boolean; /** the viewer's own table */ free?: boolean }
+export interface CardActs { up?: () => void; home(): void; since?: number; keys: Pick<Window, 'addEventListener'>; /** the hearth of 1752 in place of the table of 1756 */ hearth?: boolean; /** the viewer's own table */ free?: boolean; /** what he came for */ want?: string }
 export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums: () => string[] = () => []) {
   const year = act.hearth ? 1752 : 1756;
   document.title = act.free ? 'Свободный стол химика' : `Лаборатория Ломоносова · ${year}`;
@@ -123,7 +123,7 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
   back.addEventListener('click', act.home);
   /* where one is, and who: said once on sitting down */
   open.innerHTML = `<b>${year}</b><span>${act.since && act.since !== year ? 'Та же лаборатория, четыре года спустя.' : 'Петербург, химическая лаборатория.'}<br>Вы Михаил Ломоносов.</span>`;
-  if (act.free) open.innerHTML = '<b>Ваш стол</b><span>Лаборатория Ломоносова. Пять веществ и один стакан.<br>Смешайте любые два.</span>';
+  if (act.free) open.innerHTML = '<b>Ваш стол</b><span>Лаборатория Ломоносова. Пять веществ и один стакан.<br>' + (act.want ?? 'Смешайте любые два.') + '</span>';
   keys.textContent = matchMedia('(pointer: coarse)').matches ? 'Ведите пальцем, чтобы смотреть. Коснитесь вещи, чтобы взять. Коснитесь пола, чтобы подойти.'
     : 'Нажмите на вещь, чтобы взять. Тяните мышью, чтобы осмотреться. W A S D, чтобы ходить. Колесо, чтобы наклониться.';
   let story = '', fact = -1, timer = 0;

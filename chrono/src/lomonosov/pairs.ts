@@ -58,9 +58,16 @@ export const PAIRS: Record<string, Pair> = {
   [key('vitriol', 'acid')]: { no: 0, answer: 'silent', why: 'Не получается ни осадка, ни газа, ни воды: все ионы остались в растворе.' },
   [key('potash', 'ammonia')]: { no: 0, answer: 'silent', why: 'Обе склянки щелочные, меняться им нечем.' },
   [key('potash', 'iron')]: { no: 0, answer: 'silent', why: 'С разбавленной щёлочью железо не реагирует.' },
-  [key('ammonia', 'iron')]: { no: 0, answer: 'silent', why: 'С разбавленным раствором аммиака железо не реагирует.' },
+/* ammonia and iron: one source only, and that not straight to the point (data/research/chemistry/reactions.json 6-9): «не посчитали» */
 };
 export const pair = (a: Stuff, b: Stuff): Pair => PAIRS[key(a, b)] ?? { no: -1, answer: 'unknown', why: '' };
+/** The trials one may be sent to by the menu of Chemistry (board SCI-2): the sheet's own name (data/research/chemistry/sheets.json), the
+ *  two that make it, in the order they are taken, and what is said on the threshold. Any other two may still be mixed. */
+export const SHEETS: Readonly<Record<string, { no: number; of: readonly [Stuff, Stuff]; says: string }>> = {
+  'blue-precipitate': { no: 1, of: ['vitriol', 'potash'], says: 'Начните с купороса и щёлочи.' },
+  'copper-nail': { no: 4, of: ['vitriol', 'iron'], says: 'Начните с купороса и железного гвоздя.' },
+  neutral: { no: 18, of: ['potash', 'acid'], says: 'Начните со щёлочи и кислоты.' },
+};
 /** the exact words of the four answers */
 export const SAYS = {
   silent: 'Изменений нет. Здесь эти вещества не реагируют.',

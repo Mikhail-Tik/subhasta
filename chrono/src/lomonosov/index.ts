@@ -8,6 +8,7 @@ import { FILLS, finishes } from './finish';
 import { hall } from './hall';
 import { Smelt } from './forge';
 import { Free } from './free';
+import { SHEETS } from './pairs';
 import { aheadOf, forgeFiles, laboratoryFiles } from './load';
 import { optics } from './optics';
 import { sound } from './sound';
@@ -30,6 +31,8 @@ export interface Arrival {
   hearth?: boolean;
   /** the viewer's own table on the same hearth: any two of five substances (free.ts) */
   free?: boolean;
+  /** the trial he came to that table for, by the name of its sheet (pairs.ts SHEETS); `chrono:trial` tells when it is written down */
+  sheet?: string;
   /** goes over to the room's other work, once this one is done */
   on?: () => void;
 }
@@ -77,8 +80,8 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
   }
   air(scene, f.time, f.flicker, coals, coals.clone().add(new T.Vector3(0, .05, 0)));
 
-  const walk = new Walk(hearth ? HEARTH : DESK), words = card(host, signal, { up: arrival.from && !arrival.up ? undefined : stand, home: () => { bench.home(); canvas.focus({ preventScroll: true }); }, since: arrival.since, keys, hearth, free: !!arrival.free }, () => bench.sums()), noise = sound();
-  const bench: Bench | Smelt | Free = wares && arrival.free ? new Free(files, wares, f, scene, glass, walk, words, noise, lens.room) : wares ? new Smelt(files, wares, f, scene, glass, walk, words, noise, arrival.on ?? ((): void => { location.hash = '#lomonosov'; location.reload(); }), lens.room) : new Bench(files, f, scene, glass, walk, words, sheet, noise), fire = 'coals' in bench && !(bench instanceof Bench) ? bench.coals : coals;
+  const walk = new Walk(hearth ? HEARTH : DESK), words = card(host, signal, { up: arrival.from && !arrival.up ? undefined : stand, home: () => { bench.home(); canvas.focus({ preventScroll: true }); }, since: arrival.since, keys, hearth, free: !!arrival.free, want: SHEETS[arrival.sheet ?? '']?.says }, () => bench.sums()), noise = sound();
+  const bench: Bench | Smelt | Free = wares && arrival.free ? new Free(files, wares, f, scene, glass, walk, words, noise, lens.room, arrival.sheet) : wares ? new Smelt(files, wares, f, scene, glass, walk, words, noise, arrival.on ?? ((): void => { location.hash = '#lomonosov'; location.reload(); }), lens.room) : new Bench(files, f, scene, glass, walk, words, sheet, noise), fire = 'coals' in bench && !(bench instanceof Bench) ? bench.coals : coals;
   host.prepend(canvas);
   let ratio = Math.min(devicePixelRatio, 2);
   const resize = (): void => {

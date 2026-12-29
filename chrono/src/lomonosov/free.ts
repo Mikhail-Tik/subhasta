@@ -8,7 +8,7 @@ import { Grains } from './grains';
 import { drawn, script, Sheet, type Stroke } from './hand';
 import { Arm, Way, type Aim } from './hands';
 import type { Files, ForgeFiles } from './load';
-import { Glass, NAIL, OF, problem, SAYS, STOCK, type Equation, type Stuff } from './pairs';
+import { Glass, NAIL, OF, problem, SAYS, SHEETS, STOCK, type Equation, type Stuff } from './pairs';
 import type { sound } from './sound';
 import { Bench, fit, type Target } from './things';
 import { HEARTH, type Walk } from './walk';
@@ -67,7 +67,7 @@ export class Free {
   private readonly nail = new T.Mesh(); private readonly nailM = new T.Matrix4(); private readonly dropper = new T.Group(); private readonly beam = new T.Group(); private readonly pans: T.Group[] = []; private readonly weights: T.Mesh[] = []; private readonly fizz: T.Points; private readonly bead: T.Mesh;
   readonly sheet = new Sheet(); /** the leaves already written, the newest last */ readonly leaves: { no: number; picture: string }[] = []; private readonly leaf: T.CanvasTexture; private readonly pen = new T.Group(); private readonly penM = new T.Matrix4(); private readonly nib = V(); private penning: (() => void) | null = null; private lifted = 0; private inked = 0;
 
-  constructor(files: Files, forge: ForgeFiles, private readonly f: ReturnType<typeof finishes>, private readonly scene: T.Scene, glass: T.Scene, private readonly walk: Walk, private readonly words: ReturnType<typeof card>, private readonly noise: ReturnType<typeof sound>, room: T.Texture) {
+  constructor(files: Files, forge: ForgeFiles, private readonly f: ReturnType<typeof finishes>, private readonly scene: T.Scene, glass: T.Scene, private readonly walk: Walk, private readonly words: ReturnType<typeof card>, private readonly noise: ReturnType<typeof sound>, room: T.Texture, /** the trial the viewer came for, if for one (pairs.ts SHEETS) */ private readonly first?: string) {
     this.R = new Arm('R', files, f, scene, new T.Vector2(6, 12)); this.L = new Arm('L', files, f, scene, new T.Vector2(0, 6));
     this.taper = candle(f, CANDLE); scene.add(this.taper.group);
     const blow = blower(f, room, COALS, TOP);
@@ -260,7 +260,8 @@ export class Free {
   cue(): Target | null {
     if (this.busy) return null; const g = this.glass, k = this.right;
     if (this.stage === 'test' && !g.drops) return this.find(k === 'dropper' ? 'glass0' : 'dropper') ?? null;
-    return !g.order.length ? this.find(this.pour ? 'glass0' : 'vitriol') ?? null : null;
+    const want = SHEETS[this.first ?? '']?.of, id = (s: Stuff): string => s === 'iron' ? 'nail' : s, next = want && !this.leaves.length ? want.find((s) => !g.order.includes(s)) : g.order.length ? undefined : 'vitriol';
+    return next && (g.order.length < 2) ? this.find(k ? 'glass0' : id(next)) ?? null : null;
   }
 
   // ——— every moment
@@ -382,7 +383,7 @@ export class Free {
     const p = this.glass.pair!, a = ASKED[p.no]!, w = this.words; this.stage = 'ask'; w.say(a.q);
     w.choose(a.all.map(([text, no]) => [text, () => { if (no) { w.say(no); return; } w.choose([]); this.stage = 'write'; w.say(p.why); const seed = 3 + this.leaves.length * 11 + p.no;
       if (this.sheet.part > 0 && this.leaves.length) { this.sheet.clear(); this.leaf.needsUpdate = true; }
-      this.write([...WORDS[p.no]!.flatMap((l, i) => script(l, 84, 170 + i * 98, 32, seed + i)), ...this.sketch(p.no)], OLD, () => { w.say('Так записали бы тогда. А сегодня? Поставьте числа.'); w.lay(equation(p.equation!, () => { w.lay(null); w.say(''); this.write(this.modern(p.equation!, seed), TODAY, () => { this.leaves.push({ no: p.no, picture: this.sheet.canvas.toDataURL('image/jpeg', .85) }); this.free(() => this.known()); }); })); }); }] as const));
+      this.write([...WORDS[p.no]!.flatMap((l, i) => script(l, 84, 170 + i * 98, 32, seed + i)), ...this.sketch(p.no)], OLD, () => { w.say('Так записали бы тогда. А сегодня? Поставьте числа.'); w.lay(equation(p.equation!, () => { w.lay(null); w.say(''); this.write(this.modern(p.equation!, seed), TODAY, () => { this.leaves.push({ no: p.no, picture: this.sheet.canvas.toDataURL('image/jpeg', .85) }); const id = Object.keys(SHEETS).find((s) => SHEETS[s]!.no === p.no); /* the notebook of the subject hears of it (board SCI-2) */ if (id) dispatchEvent(new CustomEvent('chrono:trial', { detail: id })); this.free(() => this.known()); }); })); }); }] as const));
   }
   /** the glass as it stood, drawn beside the words */
   private sketch(no: number): Stroke[] {

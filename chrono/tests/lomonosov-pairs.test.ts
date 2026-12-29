@@ -8,8 +8,8 @@ const weight = (g: Glass): number => (Object.entries(g.lot()) as [What, number][
 describe('the free table answers only out of the checked table', () => {
   it('has an answer for each of the ten pairs, six with an equation', () => {
     const two = ALL.flatMap((a, i) => ALL.slice(i + 1).map((b) => pair(a, b)));
-    expect(two).toHaveLength(10); expect(two.every((p) => p.answer !== 'unknown')).toBe(true);
-    expect(two.filter((p) => p.equation)).toHaveLength(6); expect(two.filter((p) => p.answer === 'silent')).toHaveLength(4); expect(two.filter((p) => p.answer === 'hidden')).toHaveLength(2);
+    expect(two).toHaveLength(10); /* ammonia with iron: one indirect source, so it says «не посчитали» */ expect(two.filter((p) => p.answer === 'unknown')).toHaveLength(1); expect(pair('ammonia', 'iron').answer).toBe('unknown');
+    expect(two.filter((p) => p.equation)).toHaveLength(6); expect(two.filter((p) => p.answer === 'silent')).toHaveLength(3); expect(two.filter((p) => p.answer === 'hidden')).toHaveLength(2);
   });
   it('writes only equations whose atoms agree', () => {
     for (const p of Object.values(PAIRS)) if (p.equation) { const q = p.equation; expect(balanced(q, q.left.map((x) => x[1]), q.right.map((x) => x[1]))).toBe(true); expect(balanced(q, q.left.map((x) => x[1] + (x === q.left[0] ? 1 : 0)), q.right.map((x) => x[1]))).toBe(false); }
