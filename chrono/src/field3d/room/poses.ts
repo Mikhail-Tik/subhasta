@@ -22,7 +22,7 @@ export interface Person { id: string; woman: boolean;
   /** a belt or a sash to put a thumb in; the season: hands go into the sleeves */
   belted: boolean; cold: boolean;
   /** P-10: a historical person's own bearing from their card: more stoop, the shoulders let down */
-  bearing?: { stoop?: number; shoulders?: number } }
+  bearing?: { stoop?: number; shoulders?: number; slump?: number } }
 
 const DRILLED = /grenadier|gunner|warrior|greatcoat|chasseur/, OFFICER = /general|officer/;
 export function personOf(f: Pick<Figure, 'id' | 'dress'>, o: { old?: number; stout?: number; woman?: boolean; belted?: boolean; cold?: boolean; bearing?: Person['bearing'] } = {}): Person {
@@ -231,6 +231,10 @@ export function stanceOf(f: Figure, p: Person, m: Moment, arms: Arms | null = nu
   posed(m, f.holds && f.holds !== 'buckets' && !low ? 'carry' : as, st);
   if (low) { st.shift = 0; st.tilt = 0; st.hips = 0; st.roll *= 0.3; }
   if (sit) { st.lean = sit.lean + 0.012 * Math.sin(mine * 1.3); st.stoop = 0.04 + 0.5 * st.stoop; st.right = sit.right; st.left = sit.left; }
+  /* P-20: a heavy tired man sinks into his chair: the back rounds, the hips slide a little forward under it, the shoulders come up round a
+     head let forward and down (Kutuzov at Fili and on the plates of 1812: grown stout, «тучный»), not a parade's straight back */
+  const slump = sit ? p.bearing?.slump ?? 0 : 0;
+  if (slump) { st.stoop += 0.24 * slump; st.lean += 0.03 * slump; st.shrug += 0.022 * slump; st.reach += 0.015 * slump; }
   if (f.holds === 'buckets') st[own(p, 83) < 0.5 ? 'left' : 'right'] = GRIP.yoke;
   if (arms) { if (arms === 'shouldered') st.left = GRIP.shouldered; else st.right = GRIP[arms]; st.shrug += arms === 'shouldered' ? 0.006 : 0; }
   const doing = !!now?.laid.length && !f.holds, free = (as === 'stand' || as === 'walk') && !f.holds && !arms && !(doing && now!.k >= 1), armed = !!arms;

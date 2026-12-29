@@ -66,7 +66,9 @@ export interface Likeness {
    *  lower in the collar), how much broader the chest (0 the usual), how much heavier the belly than `stout` alone gives (0 none) */
   build?: { head?: number; neck?: number; chest?: number; belly?: number;
     /** P-10: the bearing at rest: a stoop of the back over the years (0 none … 0.3 bowed), the shoulders let down (metres, negative: lower) */
-    stoop?: number; shoulders?: number };
+    stoop?: number; shoulders?: number;
+    /** P-20: how a heavy, tired man sinks into a chair (0 upright … 1): the back rounded, the head forward and down into the shoulders */
+    slump?: number };
   wear?: Wear;
   /** one line for the card: what the likeness rests on */
   basis: string;
@@ -105,8 +107,10 @@ export const LIKENESSES: readonly Likeness[] = [
     /* P-9: «so very corpulent and unwieldy» (Wilson); on the 1912 plate the head sits low on a heavy trunk, the neck hardly seen */
     /* P-20: a big head on that trunk, as every lifetime type shows it (Hopwood's and Orłowski's heads are a fifth of the shoulders' breadth
        and more): a reconstruction of the measure */
-    build: { head: 1.06, neck: 0.02, chest: 0.35, belly: 0.75, stoop: 0.16, shoulders: -0.018 },
-    /* the stoop and the let-down shoulders are ours (a reconstruction): a heavy man of 65 «unwieldy» (Wilson), bent forward on the 1912 plate */
+    build: { head: 1.075, neck: 0.034, chest: 0.35, belly: 0.75, stoop: 0.2, shoulders: -0.012, slump: 0.8 },
+    /* the stoop and the let-down shoulders are ours (a reconstruction): a heavy man of 65 «unwieldy» (Wilson), bent forward on the 1912 plate;
+       P-20: the neck not seen on any lifetime type, the double chin resting on the collar (Cardelli's profile, Hopwood); sunk into his chair
+       at Fili, the head down in the shoulders (a reconstruction of a tired, heavy man; no witness tells how he sat) */
     /* a broad fleshy face, heavy jowls and a double chin, a small mouth, a short round nose; the right eye narrowed since the wounds */
     /* P-10: rounder and puffier, as on the 1912 plate — heavy cheeks hanging over the jaw, the double chin, bags under the eyes; a fleshy nose,
        not a sharp one; the right eye nearly shut */
@@ -114,13 +118,16 @@ export const LIKENESSES: readonly Likeness[] = [
        sloping back, brows in a high arch, a straight nose with a fleshy round tip, a small mouth with the upper lip forward, soft cheeks
        and a soft double chin with no edge; Hopwood after Saint-Aubin (London, 1813): a round heavy face, the brows raised, both eyes open,
        the right one smaller; Orłowski–Cardelli (1812): the right eye's slit narrower and lower. The face lively, as Mme de Staël and
-       Wilson saw it («vivacité dans la physionomie», «engagingly intellectual»): not the half-shut eyes of before */
+       Wilson saw it («vivacité dans la physionomie», «engagingly intellectual»): not the half-shut eyes of before. The brows thick and dark
+       (Hopwood's), not a drawn line; the scars of 1774 and 1788 healed thirty and more years before: pale and faint, no plate shows them;
+       the skin even and warm, as all three show it (a painter's kindness, perhaps: the spots of his years fainter, not gone) */
     face: { wide: 1.02, long: 0.99, full: 1.35, jowl: 1.4, chin2: 1.15, chin: -0.3, jaw: 1.02, noseLen: 1.04, hook: 0.05, noseW: 1.08, bulb: 0.6, lips: 0.86, mouth: 0.86,
-      eyeGap: 1.0, eyeSize: 1.04, lid: 0.15, squint: [0.5, 0], browH: 1.5, browArch: 2.4, browTail: 0.5, browThick: 0.75, forehead: 0.85, scar: 1, cheek: 0.35, old: 0.3 },
+      eyeGap: 1.0, eyeSize: 1.04, lid: 0.15, squint: [0.5, 0], browH: 1.5, browArch: 2.4, browTail: 0.5, browThick: 1.6, browHead: 0.45, forehead: 0.85, scar: 0.35, even: 0.8, cheek: 0.35, old: 0.3 },
     /* P-20: not bald: every lifetime image of 1812–1813 shows grey hair over the whole head — on Cardelli's profile curled and brought up
        and forward over the temple in rolls, on Hopwood's brushed up off a high forehead; the line gone back from the brow and the temples,
        short hair before the ears, no whiskers (the bald crown of before came from the 1912 plate, where a cap hides the head) */
-    hair: { colour: 0xc8c3b8, grey: 1, bald: 0.4, temple: 0.35, fringe: 0.2, volume: 0.1, curl: 0.6, curly: 0.5, nape: 0.15, burn: 0.25, burnW: 0.12 },
+    /* (P-20, second look: brushed up and back off the brow, not combed forward in a fringe, and fuller over the ears, in curls, as on both) */
+    hair: { colour: 0xc8c3b8, grey: 1, bald: 0.4, temple: 0.35, back: 0.85, sides: 0.75, volume: 0.12, curl: 0.6, curly: 0.6, nape: 0.15, burn: 0.25, burnW: 0.12 },
     eyes: 0x4a4a42,
     /* P-14: the brows darker than the grey hair, as on the 1912 plate; a pale grey of their own read blue in the evening light of a room */
     browColour: 0x5c554c,

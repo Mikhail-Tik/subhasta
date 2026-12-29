@@ -94,7 +94,7 @@ def main():
         # our frame: metres from the eyes' middle; MakeHuman faces +z with its left at +x, we face -z with the left at -x
         Q = [[-(P[i][0] - mid[0]) * 0.1, (P[i][1] - mid[1]) * 0.1, -(P[i][2] - mid[2]) * 0.1] for i in used]
         Q = taubin(Q, tris, p.get('smooth', 4))
-        tint, mouth_y, nose = skin_tint(Q, tris)
+        tint, mouth_y, nose = skin_tint(Q, tris, p.get('spots', 1))
         enc = lambda xs: base64.b64encode(struct.pack('<%dh' % len(xs), *[int(round(x * 20000)) for x in xs])).decode()
         people[pid] = {
             'pos': enc([x for q in Q for x in q]),
@@ -201,7 +201,7 @@ def taubin(Q, tris, rounds):
             Q = new
     return Q
 
-def skin_tint(Q, tris):
+def skin_tint(Q, tris, spots=1):
     """what the skin's colour does at each point: creases and folds darker (the points about lie in front of it), the lips and the
     cheeks warmer, the bags under the eyes a little dark and violet; 1 is the skin itself"""
     n = len(Q); nb = [set() for _ in range(n)]; N = [[0.0, 0.0, 0.0] for _ in range(n)]
@@ -253,7 +253,8 @@ def skin_tint(Q, tris):
         mot = math.sin(x * 97 + 1.3) * math.sin(y * 83 + 0.7) * math.sin(z * 71 + 2.1) + 0.5 * math.sin(x * 211 + y * 173 + z * 157)
         r *= 1 + 0.04 * mot; g *= 1 - 0.03 * mot; b *= 1 - 0.035 * mot
         # an old skin: brown spots a centimetre or so across on the brow, the temples and the bald crown, and small red veins on the cheeks
-        spot = max(0.0, math.sin(x * 173 + 0.4) * math.sin(y * 151 + 1.9) * math.sin(z * 137 + 0.8)) ** 3 * (1 if y > 0.02 or abs(x) > 0.05 else 0.3)
+        # (P-20: `spots` in the spec, a person's own: fainter where the lifetime images show an even skin)
+        spot = spots * max(0.0, math.sin(x * 173 + 0.4) * math.sin(y * 151 + 1.9) * math.sin(z * 137 + 0.8)) ** 3 * (1 if y > 0.02 or abs(x) > 0.05 else 0.3)
         vein = max(0.0, math.sin(x * 420 + y * 90) * math.sin(y * 380 - x * 60)) ** 4 * math.exp(-(((abs(x) - 0.045) / 0.02) ** 2 + ((y + 0.025) / 0.02) ** 2))
         r *= 1 - 0.1 * spot + 0.06 * vein; g *= 1 - 0.2 * spot - 0.05 * vein; b *= 1 - 0.28 * spot - 0.04 * vein
         out.append([r, g, b])

@@ -1376,7 +1376,7 @@ export function buildPeople(figures: Figure[], o: { year?: number; scene?: strin
   const tall = list.map((f) => THREE.MathUtils.clamp(f.height ?? 1.68, SMALLEST, TALLEST) / 1.7), wide = list.map((f) => (WOMEN.has(f.dress) ? SHOULDER.woman : SHOULDER.man));
   const winter = !!o.cold, people: Person[] = list.map((f) => { const l = likenessOf(f.id), k = l ? looksOfPerson(l, o.year) : looksOf(f), e = DRESSES[f.dress].extras;
     const man = l ? null : soldierOf(f);
-    const bear = l?.build && (l.build.stoop || l.build.shoulders) ? { stoop: l.build.stoop, shoulders: l.build.shoulders } : man ? { stoop: man.stoop, shoulders: man.shoulders } : undefined;
+    const bear = l?.build && (l.build.stoop || l.build.shoulders || l.build.slump) ? { stoop: l.build.stoop, shoulders: l.build.shoulders, slump: l.build.slump } : man ? { stoop: man.stoop, shoulders: man.shoulders } : undefined;
     return personOf(f, { old: k?.old, stout: k?.stout, woman: WOMEN.has(f.dress), belted: e.includes('belt') || e.includes('sash'), cold: winter, bearing: bear }); });
   const arms = list.map(armsOf);
   const at = busy(list, people, (f) => 0.93 * (f.height ?? 1.68) - (f.pose === 'sit' ? (SEAT * (f.height ?? 1.68)) / 1.7 : 0));

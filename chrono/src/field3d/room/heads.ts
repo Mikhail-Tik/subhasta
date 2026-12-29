@@ -136,7 +136,7 @@ export function headSourceFor(id: string, face: Face, mixed?: { seed: number; ol
 export function detailedHead(id: string, face: Face, drop = 0, mixed?: { seed: number; old: number; heavy: number; woman?: boolean; mood?: number }, hooded = false, scale = 1, hatAt?: number, made?: HeadSource | null, earsHidden = false, hairAt?: (c: number, s: number) => number, collarLow = 0): DetailedHead | null {
   const src: HeadSource | null = made !== undefined ? made : headSourceFor(id, face, mixed);
   if (!src) return null;
-  return laid(src, face, drop, hooded, !!mixed?.woman, scale, hatAt, earsHidden, hairAt, mixed?.old ?? face.old ?? 0, collarLow);
+  return laid(src, face, drop, hooded, !!mixed?.woman, scale, hatAt, earsHidden, hairAt, (mixed?.old ?? face.old ?? 0) * (1 - 0.25 * (face.even ?? 0)), collarLow);
 }
 /** a head baked for a key person (heads.generated.json) as a source */
 function bakedOf(b: Baked): HeadSource {
@@ -283,7 +283,8 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     if (face.scar) {
       /* the bullet's marks: by the right eye's outer corner and at the left temple */
       const sc = face.scar * (Math.exp(-(((mx - 0.046) / 0.005) ** 2) - ((my / 0.005) ** 2)) + 0.8 * Math.exp(-(((mx + 0.064) / 0.006) ** 2) - (((my - 0.02) / 0.007) ** 2)));
-      r *= 1 + 0.05 * sc; g *= 1 - 0.14 * sc; bl *= 1 - 0.12 * sc;
+      /* (P-20: healed long ago, a pale mark, a little paler than the skin about it: drawn red, it read on the brow's sides as a rash) */
+      r *= 1 + 0.05 * sc; g *= 1 + 0.01 * sc; bl *= 1 + 0.02 * sc;
     }
     if (b.cut && mz < 0.03 && mx * b.cut[0][0] > 0) {
       /* P-17: an old cut healed: a pale line, a little pinker at its middle (its groove: faces.ts) */
