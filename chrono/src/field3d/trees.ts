@@ -17,7 +17,7 @@ import { BrookWindow, type Near } from './brook';
 import { STRIP_GLSL, type Cover } from './cover';
 import type { Ground } from './ground';
 import { NOISE, OPEN_TONE_GLSL } from './materials';
-import { LEAN_GLSL, LOW, type Place, standOf, underOf } from './shared/stand';
+import { bushOf, bushTall, type Bush, clumpsAt, LEAN_GLSL, LOW, type Place, standOf, underOf } from './shared/stand';
 
 export const GROUND_GLSL = /* glsl */ `
 uniform sampler2D uHeight; uniform vec4 uHRect; uniform float uCurve;
@@ -294,6 +294,7 @@ export class Trees {
     const spans = this.spareSpans && this.spareSpans.length >= need ? this.spareSpans.fill(0, 0, need) : new Int32Array(need);
     this.spareSpans = old?.spans;
     const cell = g.dx * g.dz, wet = (x: number, z: number, off: number): boolean => g.waterAt(x, z) > 0.4 || !!(g.brooks && g.brooks.near(x, z) < 0.8) || !!(g.lanes && g.lanes.near(x, z) < off);
+    const slope = (b: Bush): boolean => c.at(c.shrub, b.x, b.z) > 0.3 && c.at(c.wood, b.x, b.z) < 0.3 && !wet(b.x, b.z, 2.2);
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
       const k = j * g.cols + i, cx = g.x0 + i * g.dx, cz = g.z0 + j * g.dz;
       if (Math.hypot(cx - at.x, cz - at.z) > R) continue;
@@ -326,17 +327,23 @@ export class Trees {
       const gd = c.garden ? c.garden[k]! : 0, nGarden = gd > 0.5 ? 2 + Math.floor(hash(i * 2.3, j * 1.13) * 3) : 0;
       const total = nWood + nBush + nYoung + nYard + nBrook + nGarden;
       if (!total) continue;
+      let bush: Bush = { x: cx, z: cz, out: 0 };
+      if (nBush + nYoung) clumpsAt(cx, cz, g.dx, g.dz);
       standOf(k, nWood, cx, cz, g.dx, g.dz, this.places);
       for (let t = 0; t < total; t++) {
         const r1 = t < nWood ? 0 : hash(k, t * 1.31), r2 = t < nWood ? 0 : hash(t * 2.17, k), r3 = t < nWood ? this.places[t]!.lot : hash(k * 0.37, t + 7.7);
         let x: number, z: number;
         if (t < nWood) { x = this.places[t]!.x; z = this.places[t]!.z; }
-        else { x = cx + (r1 - 0.5) * g.dx; z = cz + (r2 - 0.5) * g.dz; }
+        else {
+          x = cx + (r1 - 0.5) * g.dx; z = cz + (r2 - 0.5) * g.dz;
+          /* L-107: bushes and what rises out of them stand in thickets; where the thicket's place is no slope of bushes, a road or water, the bush stays */
+          if (t < nWood + nBush + nYoung) { bush = bushOf(k, t - nWood, x, z); if (slope(bush)) { x = bush.x; z = bush.z; } else bush.out = 0.7; }
+        }
         let kind: number, height: number;
         if (t < nWood) {
           kind = r3 < 0.34 ? 0 : r3 < 0.46 ? 1 : r3 < 0.8 ? 2 : r3 < 0.9 ? 3 : 4;
           height = [22, 24, 19, 21, 17][kind]! * (0.72 + 0.5 * hash(t, k * 0.11));
-        } else if (t < nWood + nBush) { kind = 5; height = 2.4 + 2.8 * r3; }
+        } else if (t < nWood + nBush) { kind = 5; height = bushTall(bush, r3); }
         else if (t < nWood + nBush + nYoung) { kind = r3 < 0.65 ? 2 : 3; height = 6 + 5 * r3; }
         else if (t >= total - nGarden) { if (!c.inOrchard(x, z)) continue; kind = 4; height = 5 + 3 * r3; }
         else { kind = r3 < 0.6 ? 2 : 5; height = kind === 2 ? 12 + 8 * r3 : 5 + 4 * r3; }
@@ -350,6 +357,13 @@ export class Trees {
         if (wet(u.x, u.z, 2.2)) continue;
         if (used + 4 > out.length) out = this.grow(used + 4);
         out[used++] = u.x; out[used++] = u.z; out[used++] = -u.height; out[used++] = u.kind + 0.01 + hash(k * 2.7, t + 0.5) * 0.98;
+      }
+      /* L-107: seedlings and shoots round the clumps, lower than a man's belt to his shoulder */
+      if (low && nBush) for (let t = 0, many = Math.round(nBush * 2.2); t < many; t++) {
+        const b = bushOf(k, nBush + nYoung + t, cx + (hash(k * 5.3, t) - 0.5) * g.dx, cz + (hash(k * 0.71, t + 3.1) - 0.5) * g.dz), u = hash(k * 1.9, t + 0.7);
+        if (!slope(b)) continue;
+        if (used + 4 > out.length) out = this.grow(used + 4);
+        out[used++] = b.x; out[used++] = b.z; out[used++] = -(0.55 + 1.15 * u * (1.1 - 0.5 * b.out)); out[used++] = 5.01 + hash(k * 4.1, t) * 0.98;
       }
       spans[slot + 1] = used - (spans[slot]! - 1);
     }

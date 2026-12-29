@@ -5,7 +5,7 @@ import type { Cover } from '../src/field3d/cover';
 import type { Ground } from '../src/field3d/ground';
 import { LEAF, SWAY, treeGeometry, TREE_HEIGHT } from '../src/field3d/room/treekit';
 import { NearTrees, SHAPES, unitShape } from '../src/field3d/neartrees';
-import { LEAN_GLSL, LOW, offAt, ownOf, STAND_GLSL, standOf, STOUT, underOf } from '../src/field3d/shared/stand';
+import { LEAN_GLSL, LOW, offAt, ownOf, STAND_GLSL, standOf, STOUT, underOf, bushOf, bushTall, clumpsAt } from '../src/field3d/shared/stand';
 import { trunkOf } from '../src/field3d/shared/woods';
 import { Trees } from '../src/field3d/trees';
 
@@ -86,5 +86,29 @@ describe('the wood', () => {
       for (const u of underOf(k, n, k * 20, 50, 20, 24)) { expect(Math.abs(u.x - k * 20)).toBeLessThanOrEqual(10); expect(u.height).toBeGreaterThan(0.8); }
     }
     expect(trunkOf(-3, 0.4)).toBeCloseTo(0.3, 6); expect(trunkOf(-2, 5.4)).toBe(0);
+  });
+});
+
+describe('L-107: the scrub of an open slope', () => {
+  const fall = (n: number, i0 = 0): { x: number; z: number; out: number }[] => Array.from({ length: n }, (_, i) => i + i0).flatMap((k) => {
+    const cx = (k % 20) * 26, cz = Math.floor(k / 20) * 31; clumpsAt(cx, cz, 26, 31);
+    return Array.from({ length: 5 }, (_, t) => bushOf(k, t, cx + (((k * 7 + t * 13) % 23) / 23 - 0.5) * 26, cz + (((k * 5 + t * 17) % 29) / 29 - 0.5) * 31));
+  });
+  const nearest = (P: { x: number; z: number }[]): number => { const d = P.map((p) => Math.min(...P.filter((q) => q !== p).map((q) => Math.hypot(p.x - q.x, p.z - q.z)))); return d.reduce((a, b) => a + b, 0) / d.length; };
+  it('stands in thickets with grass between them, some bushes by themselves', () => {
+    const P = fall(400), even = 0.5 * Math.sqrt((26 * 31) / 5);
+    expect(P.length).toBe(2000);
+    expect(nearest(P) / even).toBeLessThan(0.62);
+    /* grass: of the squares of twelve metres more than half are bare, where an even scatter leaves four in ten */
+    const taken = new Set(P.map((p) => `${Math.floor(p.x / 12)},${Math.floor(p.z / 12)}`));
+    expect(taken.size / ((20 * 26 * 20 * 31) / 144)).toBeLessThan(0.45);
+    const alone = P.filter((p) => P.every((q) => q === p || Math.hypot(p.x - q.x, p.z - q.z) > 7)).length;
+    expect(alone).toBeGreaterThan(60);
+  });
+  it('is the same whatever cells were asked for before, and is highest in its middle', () => {
+    const all = fall(60), late = fall(20, 40);
+    expect(late).toEqual(all.slice(200));
+    expect(bushTall({ x: 0, z: 0, out: 0 }, 0.5)).toBeGreaterThan(1.8 * bushTall({ x: 0, z: 0, out: 1 }, 0.5));
+    for (const p of all) { const h = bushTall(p, 0.5); expect(h).toBeGreaterThan(1.1); expect(h).toBeLessThan(5.31 / 1.2); }
   });
 });

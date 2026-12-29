@@ -135,3 +135,28 @@ export function underOf(k: number, n: number, cx: number, cz: number, dx: number
     return r < 0.44 ? { x, z, kind: 0, height: 0.9 + 4.6 * u * u } : r < 0.84 ? { x, z, kind: 5, height: 0.9 + 1.7 * u } : { x, z, kind: r < 0.94 ? 2 : 3, height: 2.6 + (LOW.tall - 2.6) * u };
   });
 }
+
+/** L-107: bushes on an open slope grow in thickets — where one took root the next has shade and seed — with grass between them. A thicket may lie
+ *  in every square of so many metres; some squares have none; its half-breadth, m; so many of a hundred bushes stand by themselves */
+const CLUMP = 40, BARE = 0.22, WIDE = [3.5, 10.5] as const, ALONE = 0.14;
+export interface Bush { x: number; z: number; /** 0 in the middle of its thicket, 1 at its edge */ out: number }
+/** the thickets round a cell, four numbers each: the middle, the half-breadth, which way it is drawn out */
+const clumps: number[] = [];
+/** finds the thickets round a cell: before its bushes are asked for */
+export function clumpsAt(cx: number, cz: number, dx: number, dz: number): void {
+  clumps.length = 0;
+  const a0 = Math.floor((cx - dx / 2) / CLUMP) - 1, a1 = Math.floor((cx + dx / 2) / CLUMP) + 1, b0 = Math.floor((cz - dz / 2) / CLUMP) - 1, b1 = Math.floor((cz + dz / 2) / CLUMP) + 1;
+  for (let a = a0; a <= a1; a++) for (let b = b0; b <= b1; b++) if (lot2(a, b * 5 + 1) >= BARE)
+    clumps.push((a + 0.08 + 0.84 * lot2(a, b * 5 + 2)) * CLUMP, (b + 0.08 + 0.84 * lot2(a, b * 5 + 3)) * CLUMP, WIDE[0] + (WIDE[1] - WIDE[0]) * lot2(a, b * 5 + 4) ** 1.4, lot2(a, b * 5 + 5) * Math.PI);
+}
+/** Where a bush stands whose seed fell at (x, z): in the thicket nearest to it; one in seven stays where it fell. `k`, `t`: its cell's number and its own. */
+export function bushOf(k: number, t: number, x: number, z: number): Bush {
+  const e = 20000 + t * 4;
+  let best = Infinity, c = -1;
+  for (let i = 0; i < clumps.length; i += 4) { const u = clumps[i]! - x, v = clumps[i + 1]! - z, d = u * u + v * v; if (d < best) { best = d; c = i; } }
+  if (c < 0 || lot2(k, e) < ALONE) return { x, z, out: 0.7 };
+  const out = Math.sqrt(lot2(k, e + 1)), a = lot2(k, e + 2) * TAU, r = clumps[c + 2]! * out, p = Math.cos(a) * r * 1.4, q = Math.sin(a) * r * 0.72, C = Math.cos(clumps[c + 3]!), S = Math.sin(clumps[c + 3]!);
+  return { x: clumps[c]! + p * C - q * S, z: clumps[c + 1]! + p * S + q * C, out };
+}
+/** a bush's height by its place: the oldest in the middle; `lot` its own, 0–1 */
+export const bushTall = (b: Bush, lot: number): number => (2.4 + 2.8 * lot) * (1.06 - 0.56 * b.out * b.out);
