@@ -1,0 +1,192 @@
+bank n = 2550 distinct = 2550
+[{"codec_name": "h264", "width": 1280, "height": 720, "r_frame_rate": "30/1", "duration": "85.000000", "nb_frames": "2550", "side_data_list": [{}]}, {"codec_name": "aac", "sample_rate": "24000", "r_frame_rate": "0/0", "duration": "85.000000", "nb_frames": "1994"}]
+sha256 c3a8d3b5a6305da5805a6a08a164a640e12cf73439689f91b254e9d8bd83f515
+{'fps': 30, 'seconds': 85, 'frames': 2550, 'maxClockError': 8.00540189693777e-14, 'maxCalls': 103, 'maxTris': 2219446, 'audio': {'bytes': 4080000, 'events': 147, 'rate': 24000}, 'peakCallsAt': 74.9, 'peakTrisAt': 74.3}
+
+{
+ "bytes": 27749923,
+ "source_clock_error": 8.00540189693777e-14,
+ "input_i": -16.11,
+ "input_tp": -3.07,
+ "input_lra": 4.1,
+ "touch": {
+  "key": "lake0",
+  "frame": 27,
+  "at": 0.91,
+  "frameMs": 23.33,
+  "attackMs": 3.11,
+  "lagMs": 26.44
+ },
+ "contacts": {
+  "n": 137,
+  "below_threshold": 0,
+  "frame_ms": {
+   "median": 10,
+   "p95": 30,
+   "max": 32.99
+  },
+  "onset_ms": {
+   "median": 1.86,
+   "p95": 12.2,
+   "max": 12.2
+  },
+  "total_ms": {
+   "median": 11.86,
+   "p95": 30.39,
+   "max": 34.6
+  }
+ },
+ "clothes": {
+  "n": 19,
+  "below_threshold": 0,
+  "frame_ms": {
+   "median": 23.33,
+   "p95": 30,
+   "max": 30
+  },
+  "onset_ms": {
+   "median": 1.09,
+   "p95": 3.29,
+   "max": 3.29
+  },
+  "total_ms": {
+   "median": 24.13,
+   "p95": 31.38,
+   "max": 31.38
+  }
+ },
+ "splashes": {
+  "n": 118,
+  "below_threshold": 0,
+  "frame_ms": {
+   "median": 10.0,
+   "p95": 26.67,
+   "max": 32.99
+  },
+  "onset_ms": {
+   "median": 1.86,
+   "p95": 12.2,
+   "max": 12.2
+  },
+  "total_ms": {
+   "median": 11.78,
+   "p95": 28.46,
+   "max": 34.6
+  }
+ },
+ "all_events": {
+  "n": 147,
+  "below_threshold": 0,
+  "frame_ms": {
+   "median": 10,
+   "p95": 30,
+   "max": 32.99
+  },
+  "onset_ms": {
+   "median": 1.86,
+   "p95": 12.2,
+   "max": 67.55
+  },
+  "total_ms": {
+   "median": 11.86,
+   "p95": 30.41,
+   "max": 80.88
+  }
+ }
+}
+river n = 2550 distinct = 2550
+[{"codec_name": "h264", "width": 1280, "height": 720, "r_frame_rate": "30/1", "duration": "85.000000", "nb_frames": "2550", "side_data_list": [{}]}, {"codec_name": "aac", "sample_rate": "24000", "r_frame_rate": "0/0", "duration": "85.000000", "nb_frames": "1994"}]
+sha256 c1db3d383913c974244bc5e37c45e6dc60a9165ceadbf42b16394856036665d0
+{'fps': 30, 'seconds': 85, 'frames': 2550, 'maxClockError': 8.00540189693777e-14, 'maxCalls': 137, 'maxTris': 2337860, 'audio': {'bytes': 4080000, 'events': 173, 'rate': 24000}, 'peakCallsAt': 44.2, 'peakTrisAt': 64.8}
+
+{
+ "bytes": 27741184,
+ "source_clock_error": 8.00540189693777e-14,
+ "input_i": -15.65,
+ "input_tp": -1.69,
+ "input_lra": 4.4,
+ "touch": {
+  "key": "lake0",
+  "frame": 27,
+  "at": 0.91,
+  "frameMs": 23.33,
+  "attackMs": 3.11,
+  "lagMs": 26.44
+ },
+ "contacts": {
+  "n": 160,
+  "below_threshold": 12,
+  "frame_ms": {
+   "median": 10.0,
+   "p95": 29.77,
+   "max": 33.33
+  },
+  "onset_ms": {
+   "median": 1.69,
+   "p95": 12.2,
+   "max": 15.94
+  },
+  "total_ms": {
+   "median": 11.86,
+   "p95": 31.4,
+   "max": 38.32
+  }
+ },
+ "clothes": {
+  "n": 4,
+  "below_threshold": 0,
+  "frame_ms": {
+   "median": 18.34,
+   "p95": 30,
+   "max": 30
+  },
+  "onset_ms": {
+   "median": 1.08,
+   "p95": 1.32,
+   "max": 1.32
+  },
+  "total_ms": {
+   "median": 18.95,
+   "p95": 31.09,
+   "max": 31.09
+  }
+ },
+ "splashes": {
+  "n": 156,
+  "below_threshold": 12,
+  "frame_ms": {
+   "median": 10.0,
+   "p95": 29.52,
+   "max": 33.33
+  },
+  "onset_ms": {
+   "median": 1.7,
+   "p95": 12.2,
+   "max": 15.94
+  },
+  "total_ms": {
+   "median": 11.86,
+   "p95": 31.4,
+   "max": 38.32
+  }
+ },
+ "all_events": {
+  "n": 173,
+  "below_threshold": 12,
+  "frame_ms": {
+   "median": 10,
+   "p95": 29.77,
+   "max": 33.33
+  },
+  "onset_ms": {
+   "median": 1.68,
+   "p95": 12.2,
+   "max": 67.55
+  },
+  "total_ms": {
+   "median": 11.86,
+   "p95": 32.57,
+   "max": 80.88
+  }
+ }
+}
