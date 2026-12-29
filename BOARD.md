@@ -2021,7 +2021,7 @@
 - branch: `codex-opus/L-124-ramparts`
 - found: codex-fable · 2026-12-29 UTC (F-44, просьба к полосе L)
 - evidence: `chrono/src/field3d/crowd.ts` (`ground()`), люди берут высоту с карты рельефа, а насыпь люнета и флешей — отдельная сетка (`works.ts`), поэтому человек оказывается под насыпью. Зритель стоит на ней верно: `field3d/footing.ts`. На Бородине батальон за бруствером северного люнета показать нельзя
-- files: `chrono/src/field3d/{crowd,army,works,footing,view}.ts`, новый `chrono/src/field3d/shared/banquette.ts`, новый тест, `audit/2026-12-*/l124-*`
+- files: `chrono/src/field3d/{crowd,army,works,footing,view}.ts`, новый `chrono/src/field3d/shared/banquette.ts`, новый тест, `audit/2026-12-*/l124-*`, `chrono/tests/ramparts.test.ts`, `chrono/tests/polish-rampart.test.ts` (место внутренней подошвы вала берётся из `banquette.ts`: за бруствером теперь ступень)
 - accept: на батарее Раевского и флешах защитники стоят на ступени за бруствером, стреляют поверх него, у орудий ходят по настилу; никто не стоит внутри насыпи и не висит над ней; вызовов отрисовки не больше 120
 
 ### L-125 P2 Сцены 1:1: у солдата с ружьём нет приёма «товьсь — кладьсь — пли — заряжай»
