@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v364 (29 Dec 2026): ChronoGlobe — L-104 and L-105, men who wait under fire and batteries that aim** (codex-opus; code `569a0c3f`, `c4607408`, docs `799b8419`; the author: «это не роботы а реальные люди»). A battalion under fire follows the ball with its eyes (Radozhitsky, 1835, p. 153), some men whisper, Russians with a free right hand cross themselves, neighbours turn to one another, most stand still. A battery lays its guns on a body of the enemy it can see, turns with its crew between rounds and holds its fire behind its own people: at 13:00 on Borodino 131 of 193 balls go at the enemy (87 of 265 before), 30 through friends (95 before). Which mark a battery had is our reconstruction and says so. Left: barrels are not raised or lowered.
 - **v363 (29 Dec 2026): ChronoGlobe — LAB-6, every way into the laboratory leads to the table** (lane LAB, Claude; the author: people get lost there).
   The door of 1752 opens on the table by the window, the brightest thing in the hall, with its words «Сесть за стол Ломоносова»; one press and the
   eye sits down at the experiment of 1756 on the same page, and stands up again the same way (`RoomSpace.seat`, `field3d/room/seat.ts`,
