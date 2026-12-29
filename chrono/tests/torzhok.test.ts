@@ -140,3 +140,56 @@ describe('G-3 · остановка во дворе',()=>{
     expect(scene.getObjectByName('samovar')).toBe(item);
   });
 });
+
+import { end, sectionTime } from '../src/field3d/torzhok/route';
+import { News, choices } from '../src/field3d/torzhok/news';
+import { asking, forget } from '../src/story/courier/station';
+import { decode } from '../src/story/courier/memory';
+
+describe('G-3 · ответ на станции и выезд',()=>{
+  it('показывает все доступные ответы F-45, по два и молчание',()=>{
+    forget(decode('01238'));
+    const a=asking('torzhok-1812','torzhok-driver',()=>{})!;
+    const all=[];
+    for(let i=0;i<choices(a,0).pages;i++){
+      const {shown}=choices(a,i);
+      expect(shown.length).toBeLessThanOrEqual(3);
+      expect(shown[shown.length-1].fact).toBe(null);
+      all.push(...shown.slice(0,-1));
+    }
+    expect(all).toEqual(a.question!.options.slice(0,-1));
+    forget();
+  });
+  it('останавливает молоток только после вести о ранении, продолжает с того же взмаха',()=>{
+    const news=new News(),q={question:'bagration',to:'torzhok-driver'};
+    news.hear({...q,fact:null},36,true);
+    expect(news.pose(38).work).toBe(38);
+    expect(news.pose(38).hush).toBe(2);
+    news.hear({...q,fact:'left-wing'},40,true);
+    expect(news.pose(41).work).toBeCloseTo(news.pose(43).work,6);
+    let previous=39;
+    for(let i=0;i<=420;i++){
+      const w=news.pose(39+i/60).work;
+      expect(w-previous).toBeGreaterThanOrEqual(-1e-10);
+      expect(w-previous).toBeLessThanOrEqual(1/60+1e-10);
+      previous=w;
+    }
+    expect(news.pose(47).work-previous).toBeCloseTo(1);
+  });
+  it('выходит в ту же дверь, садится в седло и проходит в створе ворот и моста',()=>{
+    let last=sight(duration),max=0,turn=0;
+    for(let i=duration*60+1;i<=end*60;i++){
+      const t=i/60,v=sight(t);
+      max=Math.max(max,Math.hypot(v.cx-last.cx,v.cy-last.cy,v.cz-last.cz));
+      turn=Math.max(turn,Math.abs(v.look-last.look));
+      if(v.cz> -5.97&&v.cz< -5.25)expect(Math.abs(v.cx-.10)).toBeLessThan(.14);
+      if(v.cz> -5.23)expect(sectionTime(t)).toBeLessThan(48.5);
+      if(v.cz>14&&v.cz<25.6)expect(Math.abs(v.cx)).toBeLessThan(1.22);
+      last=v;
+    }
+    expect(last.cz).toBeGreaterThan(26);
+    expect(route(end).progress).toEqual(1);
+    expect(max).toBeLessThan(.05);
+    expect(turn).toBeLessThan(.032);
+  });
+});

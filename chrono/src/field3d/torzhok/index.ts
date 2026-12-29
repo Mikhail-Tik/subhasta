@@ -10,7 +10,7 @@ import { approach } from './approach';
 import { meeting } from './meet';
 import { riding } from './riding';
 import { travel } from './travel';
-import { ease, sight } from './route';
+import { ease, sectionTime, sight } from './route';
 import { bay, croup, gloves } from './cloth';
 import { dusk } from './dusk';
 import { waiting, led } from './stable';
@@ -142,19 +142,20 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
     get exposure(){return trip ? .908+.122*ease(3,12,trip.time)+.09*ease(48,54,trip.time) : after ? 1.03 : 1.2;},
     frame(camera: T.PerspectiveCamera, now:number) {
       if(trip&&town&&gate&&meet&&move){
-        const {t,clock,third,pat,focus,offset,voice}=trip.tick(now);
+        const {t,clock,third,pat,focus,offset,voice,reaction}=trip.tick(now);
         air.time.value=clock;
         const visitor=sight(t);
         eye.set(visitor.cx,visitor.cy,visitor.cz);
         if(offset)eye.set(eye.x+offset.x,eye.y+offset.bob,eye.z+offset.z);
-        if(t<52.8){
+        const section=sectionTime(t);
+        if(section<52.8){
           mare?.(clock,t);
           dog?.(t,clock);
           shadow?.(t);
-          if(lead&&workers)lead(clock,bit=>workers(t,clock,eye,bit));
+          if(lead&&workers)lead(reaction.work,bit=>workers(t,reaction.work,eye,bit));
         }
         gate(t);
-        meet(t,clock,eye,trip.speaking,focus);
+        meet(t,clock,eye,trip.speaking,focus,reaction);
         faces?.(clock,voice);
         move(t,clock,pat,camera,third);
         if(mist) {
@@ -168,11 +169,11 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
           pos.set(pos.x+offset.x,pos.y+offset.bob,pos.z+offset.z);
           if(third<.07)rider.mesh.visible=false;
         }
-        const enter=ease(48.67,54.81,t);
-        office?.(t,clock,camera.position,town.lamps);
-        outside.visible=t<threshold;
-        town.front.visible=t<52.8;
-        pair.visible=t<threshold;
+        const enter=ease(48.67,54.81,section);
+        office?.(section,clock,camera.position,town.lamps,t);
+        outside.visible=section<threshold;
+        town.front.visible=section<52.8;
+        pair.visible=section<threshold;
         ambient.intensity=.84+.51*(1-ease(4,12,t))-.085*enter;
         ambient.groundColor.set(0x967861);
         sun.intensity=1.5-1.42*enter;

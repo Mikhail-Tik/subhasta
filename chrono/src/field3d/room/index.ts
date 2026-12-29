@@ -587,11 +587,11 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     heed?.address(who.id);
     if (road) {
       road.address(who.id, a.reply.length + (a.question?.line.length ?? 0));
-      ui.talk({ ...a, who: a.who + ' · реконструкция' }, {
+      road.speech(a, view => ui.talk(view, {
         source: () => showCard(who, true),
         close: () => { endTalk(); road.depart(); },
         report: () => openDesk(who),
-      });
+      }));
     } else ui.talk(a, { source: () => showCard(who, true), close: () => endTalk(), report: () => openDesk(who) });
     dirty = true;
   };

@@ -18,10 +18,10 @@ export function steam(root:T.Group,air:Air,muzzle:boolean) {
       varying vec2 uvw;
       varying vec3 mist;
       void main(){
-        float p=fract(.39*time+seed.x*.29);
+        float p=fract(.45*time+seed.x*.42);
         float falloff=sin(3.14159*p);
-        vec3 centre=vec3((seed.y-.5)*.264-.36*p*p,(seed.z-.56)*.171+p*.44,-.37*p);
-        float size=.13+p*.66;
+        vec3 centre=vec3((seed.y-.5)*.218-.56*p*p,(seed.z-.56)*.146+p*.19-.12*falloff,-.78*p);
+        float size=.047+p*.49;
         if(steam>.5){
           p=fract(seed.x+time*.53);
           falloff=sin(3.14159*p);
@@ -33,7 +33,7 @@ export function steam(root:T.Group,air:Air,muzzle:boolean) {
           centre=vec3(.59*(seed.y-.5),.19+p*.57,.52+1.23*seed.x);
         }
         vec4 v=modelViewMatrix*vec4(centre,1.);
-        v.xy+=size*position.xy;
+        v.xy+=size*position.xy*vec2(1.17,.68+.32*steam);
         uvw=position.xy;mist=vec3(seed.y,p,falloff*power);
         gl_Position=projectionMatrix*v;
       }`,
@@ -45,7 +45,7 @@ export function steam(root:T.Group,air:Air,muzzle:boolean) {
       void main(){
         float tex=texture2D(grain,uvw*.022+mist.xy*.047).r;
         float f=max(0.,1.-4.*dot(uvw,uvw));
-        gl_FragColor=vec4(mix(vec3(.64,.64,.72),vec3(1.,.77,.46),steam),mist.z*f*f*(.031+.108*tex));
+        gl_FragColor=vec4(mix(vec3(.91,.727,.516),vec3(1.,.77,.46),steam),mist.z*f*f*(.007+.123*tex*tex)*mix(.68,1.,steam));
       }`
   }));
   mist.frustumCulled=false;

@@ -1,18 +1,21 @@
+import { News, speech } from './news';
+import type { Asked } from '../../story/courier/station';
 import { arrows, Stroll } from './walk';
 import { sound } from './sound';
 import * as T from 'three';
-import { duration, ease, sight, stop } from './route';
+import { end, sectionTime, duration, ease, sight, stop } from './route';
 
 export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   const host=canvas.parentElement!, params=new URLSearchParams(location.search);
   const taking=params.get('take')==='1';
   const dialogue=!taking||params.get('dialogue')==='1';
+  const news=new News();
   const stroll=new Stroll();
   const track=taking?null:sound(signal);
   let release=()=>{}, speaker='', reading=false, focus=0, paper=0, voiceUntil=0;
   let select:(e:PointerEvent)=>boolean=()=>false;
   const hint=document.createElement('button');
-  hint.textContent='Путь / пауза — пробел  ·  По двору — WASD  ·  Взгляд — мышь  ·  Вид — V  ·  Погладить коня — E';
+  hint.textContent='Реконструкция · Путь / пауза — пробел  ·  По двору — WASD  ·  Взгляд — мышь  ·  Вид — V  ·  Погладить коня — E';
   hint.style.cssText='position:absolute;z-index:105;left:50%;bottom:6%;transform:translateX(-50%);width:max-content;max-width:93%;font:17px/1.5 Georgia,serif;color:#fff0cd;text-shadow:0 1px 4px black;border:1px solid #efdcb366;background:#1c140ed9;border-radius:5px;padding:9px 20px;cursor:pointer';
   if(!taking)host.append(hint);
   const style=document.createElement('style');
@@ -20,11 +23,25 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   style.textContent='.rm-host[data-road] .rm{z-index:102!important;pointer-events:none}.rm-host[data-road] .rm>:not(.rm-talk,.rm-desk,.rm-sheet){visibility:hidden!important}.rm-host[data-road] .rm :is(.rm-talk,.rm-desk,.rm-sheet){pointer-events:auto}';
   style.textContent+=`
     .rm-host[data-road] .rm-talk-foot{flex-wrap:wrap;gap:6px 14px;white-space:normal;color:#ffdc9e}
-    .rm-host[data-road] .rm-talk{width:min(28rem,36vw)}
+    .rm-host[data-road] .rm-talk{width:34%;left:auto!important;right:2.35%;top:49%!important;translate:0 -50%!important;transform:none!important;max-height:88%;overflow:auto;padding:2.4% 1.65%;box-sizing:border-box;border-radius:6px;background:linear-gradient(110deg,#1d150fec,#18120edb);box-shadow:0 9px 46px #100a0694;text-shadow:0 1px 2px #000}
+    .rm-host[data-road] .rm-talk .rm-talk-foot{letter-spacing:.02em;text-transform:none}
+    .rm-host[data-road] .rm-talk :is(.rm-talk-reply,.rm-talk-line){font:clamp(19px,1.56vw,35px)/1.27 Georgia,serif;color:#ffefd2;margin:0 0 .6em}
+    .rm-host[data-road] .rm-talk .rm-talk-opt{font:clamp(18px,1.31vw,31px)/1.34 Georgia,serif;padding:.34em 0;text-align:left;color:#ffe4b7}
+    .rm-host[data-road] .rm-talk .rm-talk-opt:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px;color:white}
+    .rm-host[data-road] .rm-talk .rm-talk-hush{font-style:italic}
+    .rm-host[data-road] .rm-talk .rm-talk-foot{font:clamp(14px,.99vw,23px)/1.35 Georgia,serif;border-top:1px solid #e6bc754f;padding-top:.7em}
+    .rm-host[data-road] .rm-talk .rm-talk-who{width:100%;font:inherit}
+    .rm-host[data-road] .rm-talk .rm-talk-src{font:inherit;letter-spacing:normal;text-transform:none;text-decoration:underline;text-underline-offset:3px}
+    .rm-host[data-road] .rm-talk::before{display:none}
+    @media(min-width:821px) and (max-width:1150px){
+      .rm-host[data-road] .rm-talk{padding:1.1% 1.35%}
+      .rm-host[data-road] .rm-talk .rm-talk-opt{font-size:16px;line-height:1.21}
+      .rm-host[data-road] .rm-talk :is(.rm-talk-reply,.rm-talk-line){font-size:17px;line-height:1.24}
+    }
     .rm-host[data-road] .rm-talk-says{line-height:1.4}
     .rm-host[data-road] .rm-talk::before{background:radial-gradient(ellipse,#100d0aed 16%,#100d0ac7 48%,transparent 73%);inset:-24% -13%;backdrop-filter:none;-webkit-backdrop-filter:none;mask-image:none;border-radius:22%}
     @media(max-width:820px),(max-height:480px){
-      .rm-host[data-road] .rm-talk{width:94%;left:3%!important;top:auto!important;bottom:3%;translate:none;max-height:48%;overflow:auto;background:#160f0bd9;padding:12px;box-sizing:border-box}
+      .rm-host[data-road] .rm-talk{width:94%;left:3%!important;top:auto!important;bottom:3%;translate:none!important;max-height:48%;overflow:auto;background:#160f0bd9;padding:12px;box-sizing:border-box}
       .rm-host[data-road] .rm-talk::before{display:none}
     }`;
   host.dataset.road='';
@@ -34,7 +51,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   let back:boolean|undefined, returning=false, shift=0, az=0, el=0, dragging=false, x=0, y=0, delta=0;
   let page=0, handover=0, free=0, eyeView=0;
   const begin=()=>{
-    if(played>=duration)return;
+    if(played>=end)return;
     if(stroll.active&&!stroll.porch){stroll.resume();return;}
     hint.hidden=true;
     started=true;
@@ -97,7 +114,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
     const at=canvas.getBoundingClientRect();
     const u=(e.clientX-at.left)/at.width;
     if(!running&&played>=29.6&&played<34.4&&u>.51&&stroking<0){stroke();return;}
-    if(played<duration)begin();
+    if(played<end&&!speaker)begin();
   },life);
   document.addEventListener('visibilitychange',reset,life);
   signal.addEventListener('abort',()=>{hint.remove();style.remove();delete host.dataset.road;delete canvas.dataset.walk;},{once:true});
@@ -118,10 +135,16 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
         dragging=false;
       }
     },
-    depart(){
-      if(!taking&&!running&&played===stop)begin();
+    speech(a:Asked,show:(view:Asked)=>void){
+      const time=()=>taking?Number(canvas.dataset.clock??clock):clock;
+      if(played===duration&&!isFinite(news.start))news.start=time();
+      // F-45 repaints synchronously inside pick, including its report button.
+      speech(host,a,show,line=>news.hear(line,time(),!!host.querySelector('.rm-talk .rm-talk-go')),played===duration);
     },
-    get time(){return played;},
+    depart(){
+      if(!taking&&!running&&(played===stop||played===duration))begin();
+    },
+    get time(){return sectionTime(played);},
     get dragged(){return delta>6;},
     tick(now:number){
       const lastClock=clock;
@@ -130,13 +153,15 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
       clock+=elapsed;
       if(taking){
         const at=Number(canvas.dataset.seek??params.get('at')??0);
-        played=T.MathUtils.clamp(at,0,duration);
+        played=T.MathUtils.clamp(at,0,end);
         clock=Number(canvas.dataset.clock??played);
         stroking=Number(canvas.dataset.pat??30.94);
       }else if(running){
-        played=Math.min(duration,played+elapsed);
+        const before=played;
+        played=Math.min(end,played+elapsed);
         if(autoStop&&played>=stop){autoStop=false;running=false;played=stop;}
-        if(played===duration)running=false;
+        if(before<duration&&played>=duration){played=duration;running=false;}
+        if(played===end)running=false;
         if(!dragging){az*=Math.exp(-2.1*elapsed);el*=Math.exp(-2.1*elapsed);}
       }
       const dt=taking?Math.min(.1,Math.max(0,clock-lastClock)):elapsed;
@@ -157,6 +182,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
       if(offset)canvas.dataset.walk=stroll.x.toFixed(2)+','+stroll.z.toFixed(2);
       else if(canvas.dataset.walk)delete canvas.dataset.walk;
       free=mixView(free,Number(stroll.active),elapsed);
+      const reaction=news.pose(clock);
       track?.update(played,running);
       const pat=stroking<0?0:ease(0,.8,clock-stroking)*(1-ease(2.4,3.37,clock-stroking));
       const over=sight(played).over;
@@ -170,12 +196,12 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
       const pass=ease(28.99,31,played)*(1-ease(31.54,34.72,played));
       const preset=over*(1-pass);
       shift=back===undefined&&!returning ? preset : mixView(shift,back===undefined?preset:Number(back),elapsed);
-      const third=shift*(1-ease(45,48,played))*(1-free);
+      const third=shift*(1-ease(45,48,sectionTime(played)))*(1-free);
       eyeView=third;
       handover=pass*(1-free)*(back===undefined?1:1-shift);
       canvas.dataset.time=played.toFixed(4);
       canvas.dataset.paused=String(!running);
-      return {t:played,clock,third,pat,focus,offset,voice:clock<voiceUntil?speaker:''};
+      return {t:played,clock,reaction,third,pat,focus,offset,voice:clock<voiceUntil?speaker:''};
     },
     aim(camera:T.PerspectiveCamera) {
       camera.rotation.y+=az;
@@ -193,14 +219,14 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
         const yaw=camera.rotation.y;
         camera.rotation.y+=Math.atan2(Math.sin(angle-yaw),Math.cos(angle-yaw))*(1-joint);
       }
-      if(played===duration&&focus+paper>.0001) {
+      if(played>=duration&&focus+paper>.0001) {
         // The listener leans over the ledger. Leave the keeper's face clear
         // on the left and make room for his words in the shadows by the stove.
-        camera.rotation.y-=.134*focus+.11*paper;
-        camera.rotation.x+=.015*focus-.52*paper;
+        camera.rotation.y-=.111*focus+.11*paper;
+        camera.rotation.x+=.021*focus-.52*paper+.085*focus*news.pose(clock).rise;
         camera.position.x-=.19*focus+.39*paper;
         camera.position.y+=.31*paper;
-        camera.fov+=-6*focus+9*paper;
+        camera.fov+=4*focus+9*paper;
         camera.updateProjectionMatrix();
       }
       const shot=taking?canvas.dataset.shot:'';

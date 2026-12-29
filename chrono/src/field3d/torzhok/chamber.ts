@@ -84,6 +84,12 @@ export function chamber(root:T.Group,assets:Wardrobe,air:Air) {
   for(let i=0;i<6;i++)entry.box([.04,2.314+i*.034,-6.244],[1.14,.052,.153],oak);
   entry.add(new T.TorusGeometry(.074,.012,7,20),0xad8146,[.5,1.161,-6.472],[0,Math.PI/2,0]);
   entry.finish(hall,timber,false);
+  const oakDoor=new Batch(true);
+  for(let i=0;i<7;i++)oakDoor.box([-.066-i*.128,1.301,0],[.126,1.98,.073],i%3?0x754431:0x674032);
+  for(const y of [.578,2.042])oakDoor.box([-.456,y,-.047],[.867,.086,.031],black);
+  oakDoor.add(new T.TorusGeometry(.056,.008,7,20),0x915a2a,[-.784,1.203,-.069]);
+  const door=oakDoor.finish(hall,timber,false);
+  door.position.set(.564,0,-5.636);
   // Wall crowns on the inside and the unfinished ends at the door.
   for(let i=0;i<13;i++){
     const y=.414+i*.196;
@@ -184,10 +190,12 @@ export function chamber(root:T.Group,assets:Wardrobe,air:Air) {
   const vapour=steam(room,air,false);
   vapour.position.set(-1.05,1.438,-10.95);
   const point=new T.Vector3(),emberColor=new T.Color(0xff7126);
-  return (t:number,c:number,eye:T.Vector3,lamps:T.PointLight[])=>{
+  return (t:number,c:number,eye:T.Vector3,lamps:T.PointLight[],out:number)=>{
     const k=ease(48.67,54.81,t);
     room.visible=t>=48.5;
     hall.visible=t>=9;
+    // Shut behind the traveller. Only open once the courtyard has drawn.
+    door.rotation.y=-1.62*(out>64?ease(66.04,67.39,out):1-ease(53.11,55.07,t));
     tick.rotation.z=.185*Math.sin(c*Math.PI);
     follow(visitor,eye,.09,.31,c);
     visitor.turn('spine',.09+.017*Math.sin(c*1.69),.107);
@@ -199,12 +207,13 @@ export function chamber(root:T.Group,assets:Wardrobe,air:Air) {
     // A constant light list. At the door the same two sources that lit the
     // windows outside are progressively screened by the porch and shutters.
     lamps[0].intensity=8*(1-.96*k);
-    lamps[1].intensity=2+.13*k;
+    lamps[1].intensity=5.2-3.07*k;
+    lamps[1].distance=6.7;
     candle.position.set(.08-1.15*ease(27,42,t),1.76,-6.5).lerp(point.set(-1.357,1.496,-7.77),k);
     candle.intensity=(12-8.63*ease(26,43,t)-2.04*k)*honey;
-    lamps[3].position.set(-3.12,2.38,.47).lerp(point.set(-.76,1.49,-10.55),k);
-    lamps[3].intensity=6-4.62*k;
-    lamps[3].color.set(0xffb161).lerp(emberColor,k);
+    lamps[3].position.set(-4.86,2.93,1.65).lerp(point.set(-.76,1.49,-10.55),k);
+    lamps[3].intensity=3.08-1.70*k;
+    lamps[3].color.set(0xb2c7e5).lerp(emberColor,k);
     lamps[4].position.set(-.51,1.86,-2.33).lerp(point.set(-2.61,2.023,-6.06),k);
     lamps[4].intensity=3.75-1.88*k;
   };

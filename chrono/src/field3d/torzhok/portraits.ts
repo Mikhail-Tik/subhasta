@@ -21,7 +21,7 @@ interface Part {
 }
 export const roles: Part[] = [
   {id:'torzhok-master',dress:'frockcoat-19c',years:50,hat:'none',moustache:true,width:1.06},
-  {id:'torzhok-driver',dress:'peasant-19c',years:35,hat:'cap',beard:true,width:1.09},
+  {id:'torzhok-driver',dress:'peasant-19c',years:35,hat:'none',beard:true,width:1.09},
   {id:'keeper-wife',dress:'rus-woman',years:43,hat:'kerchief',width:1.03,scale:.964},
   {id:'torzhok-groom',dress:'peasant-19c',years:17,hat:'none',width:.91,scale:.893},
   {id:'wheelwright',dress:'worker-19c',years:58,hat:'none',beard:true,width:1.17},
@@ -101,8 +101,9 @@ function surface(expression:T.Vector2) {
       .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+clothNormal(true)+'\n'+SKIN_FRAGMENT.normal)
       .replace('#include <lights_fragment_end>','#include <lights_fragment_end>\n'+CLOTH_EDGE)
       .replace('#include <opaque_fragment>',`
-        float bounce=.51+.49*max(0.,normal.z);
-        outgoingLight += diffuseColor.rgb * vec3(.205,.162,.121)*bounce;
+        vec3 nw=inverseTransformDirection(normal,viewMatrix);
+        float bounce=.34+.62*max(0.,nw.y)+.27*max(0.,dot(nw,vec3(-.47,.31,-.82)));
+        outgoingLight += diffuseColor.rgb * vec3(.168,.164,.166)*bounce;
         if(vCloth.x>8.5){
           vec3 glint=normalize(normalize(vViewPosition)+vec3(-.33,.46,1.));
           outgoingLight+=vec3(2.85,2.46,1.91)*pow(max(dot(normal,glint),0.),118.);
@@ -116,20 +117,20 @@ function surface(expression:T.Vector2) {
 // chest, so turning one's head never turns the shirt with it.
 function stock(chest:T.Bone, inverse:T.Matrix4, i:number) {
   const b=new Batch();
-  const colour=[0x493427,0x8f422a,0xb89b74,0x596038,0x675745,0x503c2d][i];
+  const colour=[0x76624e,0x324362,0xb89b74,0x596038,0x675745,0x503c2d][i];
   const strip=new T.PlaneGeometry(1,1,72,12), edge:Point[]=[];
   const pos=strip.attributes.position;
   for(let k=0;k<=12;k++)for(let j=0;j<=72;j++){
     const a=j*Math.PI/36, h=k/12;
-    const around=.091-.019*h+.004*Math.sin(a*3+h*4)+.0025*Math.sin(12*h+2*a);
-    const y=1.403+h*(i===2?.061:.091)+.008*Math.sin(a*2+1.3*h)+.012*Math.cos(a+1)-.013*Math.cos(a);
-    const point:Point=[around*Math.sin(a),y,.032+around*1.14*Math.cos(a)];
+    const around=.109-.057*Math.pow(h,.68)+.002*Math.sin(a*3+h*4)+.0025*Math.sin(12*h+2*a);
+    const y=1.383+h*(i===2?.061:.08)+.005*Math.sin(a*2+1.3*h)+.006*Math.cos(a+1)-.013*Math.cos(a);
+    const point:Point=[around*Math.sin(a),y,.018+around*1.05*Math.cos(a)];
     pos.setXYZ(73*k+j,...point);
     if(k===12&&j<72)edge.push(point);
   }
   strip.computeVertexNormals();
   b.add(strip,colour);
-  b.line(edge,.0038,i===0?0x9e8863:colour,72,true);
+  b.line(edge,.0017,i===0?0x9e8863:colour,72,true);
   const sweater=b.finish(chest,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.95}),false);
   sweater.matrixAutoUpdate=false;
   sweater.matrix.copy(inverse);
@@ -142,6 +143,22 @@ export function portraits(root:T.Group) {
     const bone=man.getObjectByName('skull') as T.Bone;
     const bind=skin.skeleton.boneInverses[skin.skeleton.bones.indexOf(bone)];
     // In the courier's combined Face + Hands draw, the hands are panel 1.
+    // Pull the G-1 uniform collar down onto the shoulders, below the
+    // shared neck. Keep the brass and seams out of the throat on a turn.
+    const coat=man.getObjectByName('Coat') as T.SkinnedMesh;
+    if(i>=2)coat.geometry=coat.geometry.clone();
+    const p=coat.geometry.attributes.position;
+    for(let j=0;j<p.count;j++){
+      const x=p.getX(j),y=p.getY(j),z=p.getZ(j);
+      if(y>1.383&&Math.abs(x)<.15){
+        const k=T.MathUtils.smoothstep(y,1.383,1.457);
+        p.setXYZ(j,x*(1-.18*k),1.383+(y-1.383)*.33,z*(1-.16*k));
+      }else if(i>=2&&y>.839&&y<1.407&&Math.abs(x)>.166){
+        const axis=Math.sign(x)*.212, k=.21*T.MathUtils.smoothstep(Math.abs(x),.166,.21);
+        p.setXYZ(j,x-(x-axis)*k,y,z*(1-k));
+      }
+    }
+    coat.geometry.computeVertexNormals();
     const hands=skin.geometry.clone(), panel=hands.getAttribute('panel'), idx=hands.index!;
     let start=0;
     while(start<idx.count&&!panel.getX(idx.getX(start)))start+=3;

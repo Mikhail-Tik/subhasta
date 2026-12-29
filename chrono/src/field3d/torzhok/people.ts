@@ -26,17 +26,17 @@ function skirt(rig: Walker, coat: boolean) {
     }
   }
   g.computeVertexNormals();
-  cloth.add(g, coat ? 0x253831 : 0x9d3723);
+  cloth.add(g, coat ? 0x253831 : 0x2f4962);
   for (let i = 0;i<6;i++) {
     const path: Point[] = [];
     for (let j = 0;j<36;j++) {
       const a = j*tau/36;
       path.push([.199*Math.sin(a), 1.052-.009*i+.019*Math.cos(a-2), .161*Math.cos(a)]);
     }
-    cloth.line(path, .006, coat ? 0x38241a : i===2 ? 0x8a4424 : 0x483329, 48, true);
+    cloth.line(path, .006, coat ? 0x38241a : i===2 ? 0xcb7442 : 0x9b3324, 48, true);
   }
   if (!coat) for (const x of [.075, .09]) {
-    cloth.line([[x, 1, .15], [x+.04, .91, .215], [x+.018, .835, .253], [x+.058, .762, .24]], .012, 0x793920);
+    cloth.line([[x, 1, .15], [x+.04, .91, .215], [x+.018, .835, .253], [x+.058, .762, .24]], .012, 0x9b3222);
   }
   const mesh = cloth.finish(new T.Group(), new T.MeshStandardMaterial({vertexColors:true, side: T.DoubleSide, roughness:.94}));
   const {position:pos,color:col}=mesh.geometry.attributes;
@@ -50,16 +50,16 @@ function skirt(rig: Walker, coat: boolean) {
   return mesh;
 }
 
-function grip(rig: Walker, side: 'L'|'R', k: number) {
+export function grip(rig: Walker, side: 'L'|'R', k: number) {
   const s = side === 'L' ? 1 : -1;
   for (let i = 2;i<=5;i++) {
-    rig.turn('d'+i+'1'+side, (3.5-i)*.045, 0, -s*(.16+.83*k));
-    rig.turn('d'+i+'2'+side, 0, 0, -s*(.16+1.08*k));
-    rig.turn('d'+i+'3'+side, 0, 0, -s*(.08+.49*k));
+    rig.turn('d'+i+'1'+side, (3.5-i)*.045, 0, -s*(.26+.73*k));
+    rig.turn('d'+i+'2'+side, 0, 0, -s*(.38+.96*k));
+    rig.turn('d'+i+'3'+side, 0, 0, -s*(.16+.49*k));
   }
-  rig.turn('d11'+side, .49*k, .08*s, -.1*s);
-  rig.turn('d12'+side, .49*k, .12*s);
-  rig.turn('d13'+side, .53*k);
+  rig.turn('d11'+side, .38*k, .02*s, -.08*s);
+  rig.turn('d12'+side, .54*k, .17*s, -.18*s);
+  rig.turn('d13'+side, .64*k,-.14*s);
 }
 
 // Wooden hames on a stuffed pad, rawhide bindings, two traces. The handle
@@ -116,7 +116,7 @@ export interface Actor {
 export function greeters(root: T.Group, assets: Wardrobe, eye: T.Vector3) {
   const feet: T.Vector3[] = [], cast: Actor[] = [];
   for (const master of [false, true]) {
-    const r = master ? person(assets, 2, 'bare', 0x284432, 0x392d28) : person(assets, 0, 'cap', 0x90301c, 0x37425c);
+    const r = master ? person(assets, 2, 'bare', 0x284432, 0x392d28) : person(assets, 0, 'cap', 0x334d6b, 0x37425c);
     const { man, turn } = r;
     // Reuse the rig, but give the keeper greying temples, a darker collar
     // and turned-back cuffs. The stitched shirts have their own trim.
@@ -125,7 +125,7 @@ export function greeters(root: T.Group, assets: Wardrobe, eye: T.Vector3) {
     const compile = coat.material.onBeforeCompile;
     coat.material.onBeforeCompile = function(shader, renderer) {
       compile.call(this, shader, renderer);
-      shader.uniforms.dyes.value[1].set(master ? 0x563e28 : 0x903822);
+      shader.uniforms.dyes.value[1].set(master ? 0x563e28 : 0x24435b);
     };
     const hem=skirt(r, master);
     let paper:T.Object3D|null=null;
@@ -148,7 +148,7 @@ export function greeters(root: T.Group, assets: Wardrobe, eye: T.Vector3) {
         for (let j = 0;j<16;j++) {
           const y = .13+.019*j, x = s*.103;
           const radius = .068+.018*Math.sin(j*.16);
-          wrap.stick([x, y, -.013], [x, y+.023, -.013], radius, j%4 ? 0xbaa789 : 0x91826c, radius-.003, 18);
+          wrap.stick([x, y, -.013], [x, y+.023, -.013], radius, j%4 ? 0x3e2d22 : 0x31221b, radius-.003, 18);
         }
         const strips = wrap.finish(new T.Group());
         r.attach(s===1?'shinL':'shinR', strips);
@@ -174,7 +174,7 @@ export function greeters(root: T.Group, assets: Wardrobe, eye: T.Vector3) {
       turn('upperR', -.45, .25, -.32); turn('armR', -1.46, .14, .1); turn('handR', .07, .22);
       turn('upperL', -.26, -.01, .48); turn('armL', -1.42, -.031); turn('handL', -.22, -.39);
     }
-    grip(r, 'L', master ? .39 : 1); grip(r, 'R', master ? .015 : .65);
+    grip(r, 'L', master ? .39 : 1); grip(r, 'R', master ? .015 : 1.09);
     man.scale.setScalar(master ? 1.05 : .996);
     man.position.set(x, 0, z);
     man.updateMatrixWorld(true);

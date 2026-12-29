@@ -36,6 +36,9 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
   straps:ReturnType<typeof reins>, r:Ride, cast:Cast) {
   const local=new T.Matrix4(), gait=new T.Quaternion(), stepAxis=new T.Vector3(1,0,0);
   const hand=new T.Vector3(), guide=cast.driver.body.bones.handR;
+  const skin=cast.driver.body.man.getObjectByName('Face') as T.SkinnedMesh;
+  const bind=skin.skeleton.boneInverses[skin.skeleton.bones.indexOf(guide)];
+  const clasp=new T.Matrix4();
   const rig=skeleton(rider.mesh), ghost=new T.Vector3();
   const body=rider.mesh;
   const inverse=new T.Matrix4(), q=new T.Quaternion(), v=new T.Vector3();
@@ -57,6 +60,8 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
   return (t:number,clock:number,pat:number,camera:T.PerspectiveCamera,over:number)=>{
     const {x,z,yaw,pace,px,pz,walking,floor,progress}=route(t);
     const view=sight(t), {look,pitch,bob,settled}=view;
+    const fresh=t>64;
+    horse.mesh.material.uniforms.fresh.value=Number(fresh);
     const wave=clock*1.91, turns=22+t*1.071;
     // Solve in horse space, as in the approved still.
     pair.position.set(0,0,0);
@@ -66,26 +71,31 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
     r.hands=.039*pace*Math.sin(turns*tau-.62)-.156*ease(22,24.71,t)+.039*ease(32,37,t)+.014*Math.cos(wave);
     r.turn=.63*Math.sin(wave*.785)*pace+.66*ease(26,30,t);
     r.lean=.056*pace+.17*ease(26,28,t)*(1-ease(29,32,t));
+    if(fresh){
+      r.turn=.28*Math.sin(wave*.75)*pace;
+      r.hands=.046*pace*Math.sin(turns*tau-.62);
+    }
     const bit=horse.pose(clock,r);
     const grip=rider.pose(clock,horse.mesh,r,progress,over<.067);
-    const altitude=.015+.083*ease(4.2,4.71,t)*(1-ease(7.93,8.46,t));
+    const altitude=.015+.083*(fresh?ease(18,18.6,z)-ease(25.45,26,z):ease(4.2,4.71,t)*(1-ease(7.93,8.46,t)));
     local.makeRotationY(yaw).setPosition(x-r.x*Math.cos(yaw),altitude-base,z+r.x*Math.sin(yaw));
     inverse.copy(local).invert();
-    const transfer=ease(28.77,30.93,t);
-    guide.getWorldPosition(hand).applyMatrix4(inverse);
+    const transfer=ease(28.77,30.93,t)*(1-ease(76.84,78.54,t));
+    guide.updateWorldMatrix(true,false);
+    clasp.copy(inverse).multiply(guide.matrixWorld).multiply(bind);
     for(const g of [grip.left,grip.right]) {
-      g.palm.lerp(hand,transfer);
-      g.exit.lerp(v.copy(hand).addScalar(-.023),transfer);
-      g.top.lerp(v.copy(hand).addScalar(.024),transfer);
+      g.palm.lerp(hand.set(-.206,.718,.012).applyMatrix4(clasp),transfer);
+      g.exit.lerp(hand.set(-.209,.723,-.032).applyMatrix4(clasp),transfer);
+      g.top.lerp(hand.set(-.216,.715,.056).applyMatrix4(clasp),transfer);
     }
     straps.update(bit,grip.right,clock,grip.left,grip.split,grip.reverse);
     pair.position.setFromMatrixPosition(local);
     pair.quaternion.setFromRotationMatrix(local);
-    const free=ease(28.36,30.06,t);
+    const free=ease(28.36,30.06,t)*(1-ease(74.72,76.41,t));
     const limp=ease(27.8,29.5,t)*(1-ease(29.75,31.34,t));
     if(free>0){
       body.position.lerp(v.set(px,.012+floor+.014*walking-.108*limp+.88*bob,pz).applyMatrix4(inverse),free);
-      const face=track(t,[[28,.82],[31,1.55],[34,1.38],[37,.105],[40,-.16],[43,.81],[47,.13],[50,.014],[54,-.26],[57,-1.53]]);
+      const face=fresh?track(t,[[64,1.54],[67,3.14],[73,2.93],[74,2.18],[76,3.12]]):track(t,[[28,.82],[31,1.55],[34,1.38],[37,.105],[40,-.16],[43,.81],[47,.13],[50,.014],[54,-.26],[57,-1.53]]);
       body.quaternion.slerp(q.setFromAxisAngle(v.set(0,1,0),Math.PI-face-yaw),free);
       const stride=Math.sin(6.42*t)*walking;
       for(const s of [-1,1]){
@@ -105,9 +115,9 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
     const eye=shoulder(t,view,over);
     const {arc,inward}=eye;
     camera.position.set(eye.x,eye.y,eye.z);
-    const pan=track(t,[[0,.19],[20,-.26],[23,-.38],[26,-.885],[30,-.67],[32,-.662],[34,-.62],[37,.155],[39,.465],[40,.394],[43,-.782],[46,-.617]]);
+    const pan=fresh?track(t,[[64,2.67],[74,2.41],[77,2.47],[81,2.75]]):track(t,[[0,.19],[20,-.26],[23,-.38],[26,-.885],[30,-.67],[32,-.662],[34,-.62],[37,.155],[39,.465],[40,.394],[43,-.782],[46,-.617]]);
     camera.rotation.set(mix(pitch,-.226,over)+bob*.18-.089*inward,mix(look,pan,over)-.12*arc+.202*inward,-.26*r.roll+.004*walking*Math.cos(6.42*t),'YXZ');
-    camera.fov=74-12*over+5*inward-9*ease(45,51,t)-16*settled;
+    camera.fov=74-12*over+5*inward-9*(ease(45,51,t)-ease(65,69,t))-16*settled;
     camera.near=.034;
     camera.updateProjectionMatrix();
     pair.updateMatrixWorld(true);
@@ -117,6 +127,6 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
     // At a walk the shoulder has already left the frustum when the eye
     // comes level with the collar. Keep the cheek outside the near plane.
     const pastShoulder = over > (walking > 0 ? .16 : .067);
-    body.visible=t<49 && (pastShoulder || t<28 || (pat>.02 && ghost.distanceTo(body.position)<1.75));
+    body.visible=fresh?(pastShoulder||t>77.2&&t<80.8||t>=80.8&&Math.abs(look-yaw)<.78):t<49 && (pastShoulder || t<28 || (pat>.02 && ghost.distanceTo(body.position)<1.75));
   };
 }

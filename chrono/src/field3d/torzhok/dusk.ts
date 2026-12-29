@@ -62,9 +62,15 @@ export function dusk(continuous=false) {
       }`
   });
   if(continuous){
+    // A continuous filter around the same wick at three scales. Scattered
+    // offset taps were leaving recognisable copies against dark timber.
+    glow.texture.generateMipmaps=true;
+    glow.texture.minFilter=T.LinearMipmapLinearFilter;
     material.fragmentShader=material.fragmentShader.replace('uniform sampler2D light;','uniform sampler2D light,shine;')
-      .replace('vec3 s=texture2D(light,v+q).rgb;', 'vec3 s=texture2D(shine,v+q).rgb;')
-      .replace('halo+=clamp(s-.39,0.,1.95);','halo+=min(s,vec3(1.,.56,.17));');
+      .replace(/vec2 dir=[\s\S]*?c\+=halo/, `
+        halo=4.1*textureLod(shine,v,1.25).rgb+5.9*textureLod(shine,v,2.35).rgb+
+          7.6*textureLod(shine,v,3.55).rgb;
+        c+=halo`);
   }
   const plane = new T.PlaneGeometry(2, 2);
   small.add(new T.Mesh(plane,spread));

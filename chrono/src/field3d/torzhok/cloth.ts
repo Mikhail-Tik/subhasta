@@ -53,14 +53,14 @@ export function tailor(r: Body, frock: boolean) {
     const phase=(arm?83:72)*y+2*Math.sin(a*1.7+s*2+y*8)+s*.6;
     const pinch=Math.pow(Math.max(0,Math.cos(phase)),3);
     const fold=k*(.072*Math.sin(phase)-.127*pinch+.049*Math.sin(2.73*phase));
-    const bag=frock?.024:.13;
-    const f=1+fold+(arm?.085+.047*Math.sin(a*5+y*8):bag*Math.exp(-(((y-1.112)*12)**2)));
+    const bag=frock?.009:.081;
+    const f=1+fold+(arm?-.212+.034*Math.sin(a*5+y*8):bag*Math.exp(-(((y-1.112)*12)**2)));
     p.setXYZ(i,x+s*dx*(f-1),y+.006*k*Math.cos(phase*.8)-(arm?0:bag*k*.22),z+dz*(f-1));
     const shade=1-.37*pinch*k+.07*k*Math.sin(phase);
     c.setXYZ(i,c.getX(i)*shade,c.getY(i)*shade,c.getZ(i)*shade);
   }
   coat.geometry.computeVertexNormals();
-  const neck=new Batch(), tone=frock?0x3d5640:0xa03d29;
+  const neck=new Batch(), tone=frock?0x3d5640:0x314463;
   for (const s of [-1,1]) {
     neck.line([[s*.093,1.459,.054],[s*.066,1.439,.112],[s*.021,1.37,.131],[s*.012,1.294,.146]],.011,tone);
     neck.box([s*.063,1.431,.106],[.059,.11,.014],tone,[-.29,s*.28,-s*.49]);
@@ -70,12 +70,12 @@ export function tailor(r: Body, frock: boolean) {
   const v=linen.attributes.position;
   for(let j=0;j<=18;j++)for(let i=0;i<=24;i++){
     const u=i/24-.5, t=j/18;
-    v.setXYZ(j*25+i,(.097-.089*t)*u,1.473-.146*t+.003*Math.sin(u*16),
-      .11+.034*t+.0018*Math.cos(u*26+3*t)+.002*Math.sin(t*11));
+    v.setXYZ(j*25+i,(.097-.089*t)*u,1.438-.119*t+.003*Math.sin(u*16),
+      .095+.049*t+.0018*Math.cos(u*26+3*t)+.002*Math.sin(t*11));
   }
   linen.computeVertexNormals();
   neck.add(linen,0xa69572);
-  if(frock)neck.line([[-.071,1.463,.051],[-.04,1.456,.105],[.002,1.446,.119],[.051,1.457,.102],[.062,1.463,.06]],.019,0x563426,24);
+  if(frock)neck.line([[-.071,1.463,.051],[-.04,1.456,.105],[.002,1.446,.119],[.051,1.457,.102],[.062,1.463,.06]],.012,0x594536,24);
   r.attach('chest',neck.finish(new T.Group()));
   return coat;
 }
@@ -93,13 +93,16 @@ export function bay(material:T.ShaderMaterial) {
       p.z+=h*.024*sin(1.7*time+side);
     }
     if(surface==1){`);
-  material.fragmentShader=material.fragmentShader.replace('vec3(1.57,.8,2.24)','vec3(1.18,2.98,-3.96)')
+  material.uniforms.fresh={value:0};
+  material.fragmentShader='uniform float fresh;\n'+material.fragmentShader.replace('vec3(1.57,.8,2.24)','vec3(1.18,2.98,-3.96)')
     .replace('if(surface==7)rgb=c;',`
       if(surface==0 || surface==5){
         // Diffuse, short hair. The yard lantern reaches the near shoulder
         // but the hindquarters pick up the cold sky above the palisade.
         float ripple=noise2(vec2(rest.z+.43*rest.y,rest.y-.29*rest.z)*vec2(62.,530.));
         vec3 bay=mix(c,vec3(dot(c,vec3(.31,.53,.16))),.105)*vec3(.86,.95,.78);
+        float dapple=noise2(rest.yz*13.+rest.x*.64);
+        bay=mix(bay,vec3(.21,.185,.151)*(.68+.19*ripple+.43*dapple),fresh);
         vec3 coatLight=vec3(.36,.32,.295)+max(0.,n.y)*vec3(.28,.30,.36)
             +vec3(.52,.43,.28)*smoothstep(-.5,1.,dot(sky,n))+amber*.47*max(0.,dot(fire,n));
         float sheen=pow(max(0.,dot(normalize(eye+sky),n)),12.)*(.48+.52*ripple);
