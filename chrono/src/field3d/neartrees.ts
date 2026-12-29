@@ -11,7 +11,6 @@ import type { Tree } from '../types/sandbox';
 import type { Season } from '../core/season';
 import { DAPPLE_GLSL } from './materials';
 import { STAND_GLSL } from './shared/stand';
-import { GIRTH } from './shared/woods';
 import { GRAIN_GLSL, GROUND_GLSL, LIGHT_GLSL, NEAR_GLSL, type Trees } from './trees';
 
 /** the shapes that stand for the kinds of the list (trees.ts: 0 spruce, 1 pine, 2 birch, 3 aspen, 4 oak, 5 bush); an orchard's low «oak» is
@@ -35,14 +34,13 @@ attribute vec3 tint; attribute vec3 turned; attribute vec3 bend; attribute vec2 
 varying vec3 vW; varying vec3 vN; varying vec3 vC; varying vec2 vCard; varying vec4 vHow;   /* x in leaf 1, a twig .5, bark 0; y how much of it stands; z height above its foot (m); w the height the lowest boughs begin at */
 varying vec3 vOwn; varying float vNeedle;
 float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-float girth(float kind, float H) { return kind < 4.5 ? (kind > 3.5 && H < 9.0 ? ${GIRTH[6]} : ${[0, 1, 2, 3].map((k) => `kind < ${k}.5 ? ${GIRTH[k]} : `).join('')}${GIRTH[4]}) : H > 5.3 ? ${GIRTH[7]} : 0.0; }
 void main() {
   float kind = floor(aTree.w), s = fract(aTree.w), H = abs(aTree.z);
   vec2 at = aTree.xy;
   float keep = nearShare(at, s, uEye);
   if (keep <= 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   /* L-106: its own trunk and crown out of its kind's one shape, and then its lean */
-  vec3 p = ownShape(position, kind, s, girth(kind, H), H), q = ownTurn(normal, s, position.y);
+  vec3 p = ownShape(position, kind, s, girthOf(kind, H), H), q = ownTurn(normal, s, position.y);
   p.xz += trunkOff(kind, s, clamp(p.y, 0.0, 1.0));
   /* the wind along x, as the grass has it: a lean with the gust, a swing across it, the leaves' own flutter */
   float tl = uTime - at.x * 0.08, ph = s * 6.2832;
@@ -50,7 +48,7 @@ void main() {
   p.x += bend.x * gust * (0.55 + 0.45 * sin(tl * 1.3 + ph) + 0.15 * sin(tl * 2.9 + ph * 1.7));
   p.z += bend.x * 0.25 * sin(tl * 1.1 + ph * 2.3);
   p += normal * bend.y * (0.6 + 0.4 * gust) * sin(uTime * 5.1 + dot(position, vec3(47.0, 29.0, 37.0)) + ph);
-  vec3 w = vec3(at.x, ground(at) - 0.12, at.y) + p * H;
+  vec3 w = vec3(at.x, ground(at) - 0.12 - (kind > 4.5 ? 0.07 * H : 0.0), at.y) + p * H;
   vW = w; vN = q; vCard = card; vOwn = position * H; vNeedle = kind < 1.5 ? 1.0 : 0.0;
   /* some birches and aspens have turned (the flat trees' own rule); everything turns by the end of the autumn */
   float now = kind > 1.5 ? (kind < 3.5 ? step(1.0 - max(0.06, 1.1 * uFoliage.x), h1(vec2(s, 3.0))) : smoothstep(0.35, 1.0, uFoliage.x)) : 0.0;

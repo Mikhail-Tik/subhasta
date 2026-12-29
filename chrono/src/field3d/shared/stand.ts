@@ -9,6 +9,11 @@
 /** by the kinds of the list (spruce, pine, birch, aspen, oak, bush): how far the top may stand off its foot, how far the trunk bows between
  *  them and how much it crooks, shares of the height; how much fuller one side of the crown may be */
 const LEAN = [0.03, 0.075, 0.11, 0.06, 0.05, 0.12], BOW = [0.01, 0.034, 0.05, 0.024, 0.03, 0], CROOK = [0.002, 0.007, 0.009, 0.005, 0.01, 0], SIDED = [0.14, 0.34, 0.3, 0.26, 0.32, 0.3];
+/** a trunk's half-breadth at a man's height for a metre of the tree's height, by the shapes of field3d/neartrees.ts (spruce, pine, birch, lime,
+ *  oak, bush, apple, willow; a birch and a willow lean); a bush has none: a man pushes through it. Kept true by tests/woods.test.ts. */
+export const GIRTH: readonly number[] = [0.0145, 0.0175, 0.0195, 0.0225, 0.0285, 0, 0.034, 0.05];
+/* those shapes stood alone in a yard: in a wood a trunk is thinner, by the kinds of the list */
+const SLIM = [0.84, 0.86, 0.66, 0.56, 0.92, 1];
 /** a trunk's stoutness against its height, and a crown's breadth, the least and the most */
 export const STOUT = [0.52, 1.24] as const, BROAD = [0.78, 1.26] as const;
 /** a young tree under the canopy is listed with its height below nought; how high they stand, m; they are drawn whole to the first distance
@@ -23,7 +28,7 @@ export function ownOf(kindSeed: number): Own {
   /* most stand nearly straight, one in a few leans */
   const lean = LEAN[kind]! * u * u, bow = BOW[kind]! * v;
   return { leanX: Math.cos(a) * lean, leanZ: Math.sin(a) * lean, bowX: Math.cos(b) * bow, bowZ: Math.sin(b) * bow, crook: CROOK[kind]! * fr(s * 67.7), phase: s * TAU,
-    stout: (STOUT[0] + (STOUT[1] - STOUT[0]) * fr(s * 13.7)) * (kind === 3 ? 0.72 : 1), broad: (BROAD[0] + (BROAD[1] - BROAD[0]) * fr(s * 31.1)) * (kind === 3 ? 0.72 : 1) };
+    stout: (STOUT[0] + (STOUT[1] - STOUT[0]) * fr(s * 13.7)) * SLIM[kind]!, broad: (BROAD[0] + (BROAD[1] - BROAD[0]) * fr(s * 31.1)) * (kind === 3 ? 0.72 : 1) };
 }
 /** how far the trunk stands off its foot at a share `y` of the height, in heights */
 export function offAt(o: Own, y: number): [number, number] {
@@ -36,6 +41,8 @@ const pick = (t: readonly number[]): string => t.slice(0, 5).reduceRight((rest, 
 /** the same for the shaders: `leanOf` alone for the flat tree, which is sheared */
 export const LEAN_GLSL = /* glsl */ `
 vec2 leanOf(float kind, float s) { float a = fract(s * 97.3) * 6.2831853, u = fract(s * 41.9); return vec2(cos(a), sin(a)) * (${pick(LEAN)}) * u * u; }
+float stoutOf(float kind, float s) { return (${f(STOUT[0])} + ${f(Number((STOUT[1] - STOUT[0]).toFixed(4)))} * fract(s * 13.7)) * (${pick(SLIM)}); }
+float girthOf(float kind, float H) { return kind < 4.5 ? (kind > 3.5 && H < 9.0 ? ${f(GIRTH[6]!)} : ${pick(GIRTH.slice(0, 5).concat(0))}) : H > 5.3 ? ${f(GIRTH[7]!)} : 0.0; }
 float broadOf(float s) { return ${f(BROAD[0])} + ${f(Number((BROAD[1] - BROAD[0]).toFixed(4)))} * fract(s * 31.1); }
 /* a young tree under the canopy is there round the eye alone, m */
 float lowStands(float d) { return 1.0 - smoothstep(${f(LOW.whole)}, ${f(LOW.gone)}, d); }
@@ -49,9 +56,11 @@ vec2 trunkOff(float kind, float s, float y) {
 /* one tree's own shape out of its kind's: p in heights, r0 the trunk's half-breadth in heights; the trunk is made stouter or thinner by
    itself, spread at the foot, the crown broader or narrower, fuller to one side, its boughs set round the trunk in their own turns */
 vec3 ownShape(vec3 p, float kind, float s, float r0, float H) {
-  float r = length(p.xz), slim = kind > 2.5 && kind < 3.5 ? 0.72 : 1.0, stout = (${f(STOUT[0])} + ${f(Number((STOUT[1] - STOUT[0]).toFixed(4)))} * fract(s * 13.7)) * slim, out_ = smoothstep(r0 * 1.1, r0 * 2.6 + 0.012, r);
+  float r = length(p.xz), stout = stoutOf(kind, s), out_ = smoothstep(r0 * 1.1, r0 * 2.6 + 0.012, r);
   float th = atan(p.z, p.x), to = fract(s * 17.9) * 6.2831853, y = max(p.y, 0.0);
-  float broad = broadOf(s) * slim * (1.0 + (${pick(SIDED)}) * fract(s * 37.7) * cos(th - to));
+  float broad = broadOf(s) * (kind > 2.5 && kind < 3.5 ? 0.72 : 1.0) * (1.0 + (${pick(SIDED)}) * fract(s * 37.7) * cos(th - to));
+  /* a birch's and an aspen's crown draws in to a leader; an oak's stays round */
+  broad *= 1.0 - (kind < 1.5 ? 0.0 : kind < 3.5 ? 0.62 : 0.2) * smoothstep(0.72, 1.0, y);
   float foot = 1.0 + (0.34 + 0.16 * cos(th * 3.0 + s * 40.0) + 0.1 * cos(th * 5.0 + s * 90.0)) * exp(-max(p.y, 0.0) * H * 2.6);
   p.xz *= mix(stout * foot, broad, out_);
   /* the whorls higher or lower than its neighbours' */

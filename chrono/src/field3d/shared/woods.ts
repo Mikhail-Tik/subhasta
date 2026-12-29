@@ -6,7 +6,7 @@
    it. The figures' shader and the page (crowd.ts manAt()) read the same sheet and reckon by the same rule, a function of a man's place, of the
    way he faces and of the eye: farther than FAR from the eye, where a trunk is a line a few dots wide, nobody goes round anything. */
 import * as THREE from 'three';
-import { ownOf } from './stand';
+import { GIRTH, ownOf } from './stand';
 
 /** the list of trees as field3d/trees.ts gives it: x, z, height, kind + its own number, four numbers a tree */
 export interface TreeList { readonly list: Float32Array; readonly count: number; readonly listed: number; update(eye: THREE.Vector3): void }
@@ -19,9 +19,7 @@ export const NEAR = 90, FAR = 112;
    before and behind the trunk he leaves his file, m; how near to the very middle of the trunk the two sides meet, m */
 const MAN = 0.34, HORSE = 0.56, SPREAD = 4, LEAD = 2.4, SPLIT = 0.03;
 
-/** a trunk's half-breadth at a man's height for a metre of the tree's height, by the shapes of field3d/neartrees.ts (spruce, pine, birch, lime,
- *  oak, bush, apple, willow; a birch and a willow lean); a bush has none: a man pushes through it. Kept true by tests/woods.test.ts. */
-export const GIRTH: readonly number[] = [0.0145, 0.0175, 0.0195, 0.0225, 0.0285, 0, 0.034, 0.05];
+export { GIRTH } from './stand';
 /** the half-breadth of a listed tree's trunk, m (its own breadth as field3d/neartrees.ts draws it); 0 — a bush.
  *  A young spruce under the canopy (listed with its height below nought) is boughs to the ground: one goes round the whole of it. */
 export function trunkOf(height: number, kind: number): number {
