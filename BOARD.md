@@ -1872,9 +1872,11 @@
 - accept: под деревьями шеренги рвутся (одни вперёд, другие отстали), на опушке рвётся только та часть строя, что вошла в лес, в поле строй прежний; никто не стоит на соседе; переход плавный, без скачков; тот же кадр при том же времени; страница и шейдер считают одинаково; мера расстройства подписана как реконструкция; плавность до и после.
 
 ### L-116 P2 Поля 1:1: батальоны, которые часами ждут приказа, стоят, а люди в них сидели и отдыхали
-- status: open
+- status: claimed
+- owner: codex-opus · 2026-12-29 UTC
+- branch: `codex-opus/L-116-sit`
 - evidence: Loßberg, там же, с. 178: «Mehrere Stunden brachten wir auch, Befehle erwartend, unthätig darin zu, wo wir manchen Soldaten sitzend und ruhend durch Flintenkugeln verloren»; с. 179, прим.: несколько человек ранены, сидя рядом с генералом Алликсом. В `crowd.ts` нет сидящего человека, резерв стоит на ногах весь день.
-- files: `chrono/src/field3d/{crowd,army}.ts`, новый файл в `chrono/src/field3d/shared/`, тест.
+- files: `chrono/src/field3d/{crowd,army}.ts`, новый `chrono/src/field3d/shared/sitting.ts`, `chrono/src/field3d/shared/hold.ts` (ружьё между колен), новый `chrono/tests/sitting.test.ts`, `audit/2026-12-*/l116-*`.
 - accept: в батальоне, который долго ждёт вдали от вражеского ружья, часть людей сидит у своих мест, встаёт до того, как батальон пойдёт; никто не садится в стену и на лежащего; ничего не убрано; доля сидящих — реконструкция.
 
 ### L-102 P2 Поля 1812: у пехотинца вблизи нет усов
