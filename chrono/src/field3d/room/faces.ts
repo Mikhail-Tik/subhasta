@@ -197,7 +197,12 @@ const NAMELESS_CAP: Record<string, number> = { 'nose/nose-hump': 0.6, 'nose/nose
   'head/head-fat': 0.55, 'cheek/r-cheek-volume': 0.45, 'cheek/l-cheek-volume': 0.45, 'nose/nose-volume': 0.5,
   /* (and the mouth's width and the lower jaw drawn back: summed to the full, a wide thin mouth over a jaw drawn back read as a frown over
      no chin, on the grey heads as on the dressed) */
-  'mouth/mouth-scale-horiz': 0.45, 'chin/chin-prognathism': 0.2, 'mouth/mouth-lowerlip-volume': 0.6 };
+  'mouth/mouth-scale-horiz': 0.45, 'chin/chin-prognathism': 0.2, 'mouth/mouth-lowerlip-volume': 0.6,
+  /* (and the chin's length, width, jut and the jaw's drop and bones: tuned while the chin was drawn into the collar, and summed to the full
+     once it hung free, most men had a long square chin, P-17) */
+  'chin/chin-prominent': 0.45, 'chin/chin-width': 0.5, 'chin/chin-height': 0.35, 'chin/chin-jaw-drop': 0.3, 'chin/chin-bones': 0.55, 'head/head-square': 0.6,
+  /* (and the back of the head made shallower: at 0.7 its edge stood above the ear as a fold in the skull, P-17) */
+  'head/head-back-scale-depth': 0.3 };
 function net(w: [string, number][], more?: Record<string, number>): [string, number][] {
   const sum = new Map<string, number>(), order: string[] = [];
   for (const [n, x] of w) {

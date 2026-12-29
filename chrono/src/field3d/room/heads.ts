@@ -157,6 +157,16 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     const A = NECK[j]!, B = NECK[j + 1]!, f = (v - A[0]!) / (B[0]! - A[0]!);
     return [A[1]! + (B[1]! - A[1]!) * f, A[2]! + (B[2]! - A[2]!) * f, 0.018 - 0.014 * v];
   };
+  /* P-17: how far behind the nape lies under the skull's foot, down to the collar (a heavier face's a little further) */
+  const nape = 0.047 + 0.03 * Math.max(0, (face.wide ?? 1) - 1);
+  /* P-17: the neck inside the collar: at its top edge nearly as full as the collar's own ring (a stand collar hooked shut sits against the
+     throat: drawn in all round to the thin core below, the throat stood 8 cm behind the chin, a gap of light before it in profile, and
+     the face hung over a post); below that the thin core, which keeps inside the collar when the head bows (its skin half to the chest) */
+  const ringIn = (abs: number, x: number, z: number): [number, number, number] => {
+    const full = S(abs, COLLAR_TOP - 0.022, COLLAR_TOP - 0.006), front = z < 0.012 + (0.008 - 0.012) * full;
+    const cz = 0.012 + (0.008 - 0.012) * full, ax = 0.046 + (0.054 - 0.046) * full, az = front ? 0.042 + (0.055 - 0.042) * full : 0.042 + (0.05 - 0.042) * full;
+    void x; return [cz, ax, az];
+  };
   /* its eyes on ours: the same middle between them; as broad as the face is broad */
   const L = eyeAt(face, -1), R = eyeAt(face, 1), mid = new THREE.Vector3().addVectors(L, R).multiplyScalar(0.5);
   const k = 1, kx = 1 + 0.3 * ((face.wide ?? 1) - 1), sk = skullOf(face), long = face.long;
@@ -230,6 +240,10 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
     /* (P-16: no longer: the neck's skirt, P-15, takes its cut edge down into the collar; drawn down as well, the throat folded on itself
        under the chin into dark ragged creases at the collar) */
     if (STRETCHED && stretch > 1 && neckOnly > 0 && HEAD_Y + y < STRETCH_TOP) y += (STRETCH_TOP - HEAD_Y - (STRETCH_TOP - HEAD_Y - y) * stretch - y) * neckOnly;
+    /* P-17: the nape under the skull's foot goes in, as a neck's back does, and is never the skull's roll: let as this head has it, it stood
+       out behind our hair's line, a round bare roll of skin over the collar's back in profile, where a man's neck runs in under the skull */
+    { const back = S(z, 0.03, 0.05) * (1 - S(Math.abs(x), 0.05, 0.07)), w = (1 - S(y, -0.07, -0.042)) * back;
+      if (w > 0) { const lim = nape, e = z - lim; if (e > 0) z += (lim + e / (1 + e / 0.006) - z) * w; } }
     /* the neck goes into the collar: below the collar's top (after the head is let down into it, people.ts) inside its ring */
     const abs = HEAD_Y + y, down = abs - drop * S(abs, 1.43, 1.51), dz = z - 0.012, rn = Math.hypot(x, dz / 0.92);
     /* as thin there as our own neck is (people.ts), which keeps inside a collar when the figure stoops and the head bows: all round below
@@ -243,7 +257,7 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
        back into the collar, the face's lower third came out half as long as the head's own, and every man had a short jaw and a mouth
        pressed down over it; a chin hangs over a stand collar's front, as on the plates) */
     const chin = ahead * S(rn, 0.078, 0.088), tucked = tuck * (1 - chin);
-    if (tucked > 0) { const most = 0.046; if (rn > most) { const k2 = 1 + (most / rn - 1) * tucked; x *= k2; z = 0.012 + dz * k2; } }
+    if (tucked > 0) { const [rc, ax, az] = ringIn(down, x, z), q = Math.hypot(x / ax, (z - rc) / az); if (q > 1) { const k2 = 1 + (1 / q - 1) * tucked; x *= k2; z = rc + (z - rc) * k2; } }
     P[3 * i] = x; P[3 * i + 1] = y; P[3 * i + 2] = z;
     /* the jaw's part goes down with the lower lip: most at the lip's middle, less to the chin, none at the corners of the jaw nor down the neck */
     const below = mouthY - my;
@@ -321,15 +335,23 @@ function laid(b: HeadSource, face: Face, drop: number, hooded = false, woman = f
            straight down from the cut, which lies at the jaw's widest, the neck was a cylinder as wide as the jaw, the jaw's lower edge and
            its angle were lost in it, and every head read as one block on a post; at the nape, where the cut is the neck's own, as it was) */
         {
-          const [ra, rb, rc] = neckAt(HEAD_Y + P2[o + 1]! * inner), rxa = ra / inner, rzb = rb / inner, czc = rc / inner, nx = rxa * Math.cos(th), nz = c5 + czc + rzb * Math.sin(th);
-          const under = S(-Math.sin(th), -0.35, 0.25), w = under * (1 - (1 - t) ** 3) * (1 - S(t, 0.75, 1));
-          if (w > 0 && Math.hypot(P2[o]!, P2[o + 2]! - c5 - czc) > Math.hypot(nx, nz - c5 - czc)) { P2[o] += (nx - P2[o]!) * w; P2[o + 2] += (nz - P2[o + 2]!) * w; }
+          /* (and in front deeper than our own neck there, as a throat is, toward the collar's front: P-17) */
+          const [ra, rb, rc] = neckAt(HEAD_Y + P2[o + 1]! * inner), rxa = ra / inner, rzb = (rb + 0.012 * S(-Math.sin(th), 0.1, 0.8)) / inner, czc = rc / inner, nx = rxa * Math.cos(th), nz = c5 + czc + rzb * Math.sin(th);
+          /* (in front the throat slopes from the chin back and down to the collar, not a shelf then a post: drawn in at once there, the face
+             hung before the neck like a peak; and the ring itself a little forward toward the head, as a neck leans forward to it) */
+          const under = S(-Math.sin(th), -0.35, 0.25), fore = S(-Math.sin(th), 0.3, 0.8), w = under * (1 - (1 - t) ** (3 - 1.6 * fore)) * (1 - S(t, 0.75, 1));
+          const lean = -0.008 * (1 - t);
+          if (w > 0 && Math.hypot(P2[o]!, P2[o + 2]! - c5 - czc - lean) > Math.hypot(nx, nz - c5 - czc)) { P2[o] += (nx - P2[o]!) * w; P2[o + 2] += (nz + lean - P2[o + 2]!) * w; }
         }
+        /* (P-17: and at the back no further out than the nape over it, down to the collar: let out toward the foot's ring, 6.7 cm behind, the
+           strip at the nape stood out behind the hair's line as a round roll of skin over the collar's back) */
+        { const back = S(P2[o + 2]!, 0.03, 0.05) * (1 - S(Math.abs(P2[o]!), 0.05, 0.07)), lim = nape, e = P2[o + 2]! - lim;
+          if (back > 0 && e > 0) P2[o + 2] += (lim + e / (1 + e / 0.006) - P2[o + 2]!) * back; }
         /* (P-16: and inside the collar below its top, as the neck's own skin goes, by the same ring: from a cut wider than the ring the strip's
            first rows went down outside it and came out through the cloth below its edge as two needles) */
-        { const abs2 = HEAD_Y + P2[o + 1]!, down2 = abs2 - drop * S(abs2, 1.43, 1.51), dz2 = P2[o + 2]! - 0.012, rn2 = Math.hypot(P2[o]!, dz2 / 0.92), most2 = 0.044;
-          const tuck2 = 1 - S(down2, COLLAR_TOP - 0.006, COLLAR_TOP + 0.01);
-          if (tuck2 > 0 && rn2 > most2) { const k2 = 1 + (most2 / rn2 - 1) * tuck2; P2[o] *= k2; P2[o + 2] = 0.012 + dz2 * k2; } }
+        { const abs2 = HEAD_Y + P2[o + 1]!, down2 = abs2 - drop * S(abs2, 1.43, 1.51);
+          const tuck2 = 1 - S(down2, COLLAR_TOP - 0.006, COLLAR_TOP + 0.01), [rc, ax, az] = ringIn(down2, P2[o]!, P2[o + 2]!), q = Math.hypot(P2[o]! / (ax - 0.002), (P2[o + 2]! - rc) / (az - 0.002));
+          if (tuck2 > 0 && q > 1) { const k2 = 1 + (1 / q - 1) * tuck2; P2[o] *= k2; P2[o + 2] = rc + (P2[o + 2]! - rc) * k2; } }
         tint2[o] = tint[3 * v]!; tint2[o + 1] = tint[3 * v + 1]!; tint2[o + 2] = tint[3 * v + 2]!;
       });
     });

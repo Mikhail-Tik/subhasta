@@ -177,7 +177,10 @@ const h = (fig: Pick<Figure, 'id'>, k: number): number => habit(fig.id, 300 + k)
 function styleOf(fig: Pick<Figure, 'id'>, plainHead: boolean): HairStyle {
   if (plainHead) return {};
   return { fringe: h(fig, 1) < 0.35 ? 0.15 + 0.55 * h(fig, 2) : 0, curl: h(fig, 3) < 0.3 ? 0.3 + 0.6 * h(fig, 4) : 0.12 * h(fig, 4), volume: 0.45 * h(fig, 5) ** 1.5,
-    temple: 0.6 * h(fig, 6) ** 2, part: h(fig, 7) < 0.4 ? (h(fig, 8) < 0.5 ? 0.8 : -0.8) : 0, burnW: 0.45 * h(fig, 9) };
+    temple: 0.6 * h(fig, 6) ** 2, part: h(fig, 7) < 0.4 ? (h(fig, 8) < 0.5 ? 0.8 : -0.8) : 0, burnW: 0.45 * h(fig, 9),
+    /* (P-17: and down the nape to a man's own hairline, about the earlobes' foot or a little under it: ended at the ear's middle, the skull's
+       lower back showed bare over the collar, a round roll of skin in profile) */
+    nape: 0.22 + 0.25 * h(fig, 10) };
 }
 /** S-9: how a woman wears it: before, one way for all, parted in the middle with a knot at the nape. In the town dress of 1880–1920 there are
  *  five, by the name: the knot low, a coil, a plait round the head, after 1895 the hair brushed up into a knot on the crown; a girl's plait */
