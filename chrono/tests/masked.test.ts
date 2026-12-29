@@ -5,13 +5,13 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { loadEra } from '../src/core/load';
 import { GROUNDS } from '../src/data/eras';
 import { era1812 } from '../src/data/eras/1812';
-import { Army, ARMY_NOTES } from '../src/field3d/army';
+import { Army, ARMY_NOTES, nearerThan } from '../src/field3d/army';
 import { Crowd, type UnitPose } from '../src/field3d/crowd';
 import { RoadNet } from '../src/field3d/crossing';
 import { extentOf } from '../src/field3d/drill';
 import { Ground, readGrounds } from '../src/field3d/ground';
 import { readPlan } from '../src/field3d/plan1812';
-import { type Block, blockOf } from '../src/field3d/shared/elbowroom';
+import { type Block, block as standsOn, blockOf } from '../src/field3d/shared/elbowroom';
 import { groundOf, planOf, relief } from './relief';
 
 interface Part { row: number; kind: string; men: number; front: number; first: boolean; wall?: unknown; spec: { files: number; ranks: number; fileSpacing: number; rankSpacing: number; columnFiles: number } }
@@ -99,5 +99,27 @@ describe('Poniatowski\'s battery at Smolensk, 17 August, 15:30', () => {
   it('and the same second is the same from whatever hour one comes to it', () => {
     const f = fields.smolensk!, sec = 2375 * 60 + 11, told = (): string => f.units.flatMap((a) => a.parts.filter((p) => p.kind === 'foot').map((p) => { const q = f.crowd.pose(p.row); return `${q.gait} ${q.volley ?? '-'} ${q.files ?? '-'} ${q.colours?.z.toFixed(3) ?? '-'}`; })).join('|');
     f.army.update(sec, eye); const one = told(); f.army.update(2300 * 60, eye); f.army.update(2680 * 60, eye); f.army.update(sec, eye); expect(told()).toBe(one);
+  });
+});
+
+describe('what of a front a body before it shuts (L-126)', () => {
+  const at = { x: 0, z: 0, yaw: 0 };   // he looks north: forward is -z, his right is +x
+  it('a battery square before it: all of it or nothing, as the enemy is farther or nearer', () => {
+    const b = standsOn(10, -100, 0, 20, 4);
+    expect(nearerThan(b, at, 200, 40)).toEqual({ lo: -10, hi: 30 }); const none = nearerThan(b, at, 90, 40); expect(none.hi).toBeLessThan(none.lo);
+  });
+  it('a battery aslant, its middle beyond the enemy, shuts the front with its near end only', () => {
+    const b = standsOn(0, -163, -0.72, 108, 4), q = nearerThan(b, at, 156, 200); let lo = Infinity, hi = -Infinity;
+    for (let i = -108; i <= 108; i += 0.25) for (const j of [-4, 4]) { const x = b.x + b.c * i - b.s * j, z = b.z + b.s * i + b.c * j; if (-z < 156) { lo = Math.min(lo, x); hi = Math.max(hi, x); } }
+    expect(q.lo).toBeCloseTo(lo, 0); expect(q.hi).toBeCloseTo(hi, 0); expect(q.hi - q.lo).toBeGreaterThan(50); expect(q.hi - q.lo).toBeLessThan(120);
+  });
+});
+describe('among the houses of a town (L-126)', () => {
+  it('a battalion keeps the place and the ranks its streets give it; out in the fields it does not', () => {
+    const f = fields.smolensk!, inside = f.army as unknown as { amongHouses(x: number, z: number): boolean }; let town = 0, out = 0;
+    for (const m of [2360, 2420]) { f.army.update(m * 60, eye);
+      for (const a of f.units) for (const p of a.parts) { const q = f.crowd.pose(p.row); if (p.kind !== 'foot' || p.wall || !(q.alive > 0) || q.gait !== 'order' && q.gait !== 'fire' || q.formTo) continue;
+        if (inside.amongHouses(q.x, q.z)) { town++; expect(q.loose ?? 0, `${a.u.id} ${p.row}`).toBeLessThanOrEqual(1); } else if ((q.loose ?? 0) > 1.2) out++; } }
+    expect(town).toBeGreaterThan(20); expect(out).toBeGreaterThan(10);
   });
 });

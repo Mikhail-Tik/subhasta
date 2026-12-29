@@ -164,7 +164,14 @@ export const ASTRAY = 1000;
 /* (ours) L-116: nobody of the second line sits down with the enemy nearer than this, m; of the first, within the reach of its fire */
 const WAITS_FROM = 400;
 /* L-126: how long a body takes to dress its ranks when it has come, s; and the number that holds both: how far each man is off his place (0…1), and over it the whole body (shared/dressing.ts) */
-const STRAIGHT = { ahead: 0, turn: 0 }, DRESSES = 45, lost = (each: number, k: number): number => each + (1 - each) * Math.min(1, k / 0.15) + k;
+/** What of a front (`half` of it to either hand of `at`) the ground of `b` shuts, m along the front, as far as it lies nearer than `far`: a battery that stands aslant shuts it with its near end */
+export function nearerThan(b: Block, at: { x: number; z: number; yaw: number }, far: number, half: number): { lo: number; hi: number } {
+  const c = Math.cos(at.yaw), s = Math.sin(at.yaw), P = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => { const x = b.x + b.c * b.hx * i! - b.s * b.hz * j! - at.x, z = b.z + b.s * b.hx * i! + b.c * b.hz * j! - at.z; return { u: c * x + s * z, f: s * x - c * z }; });
+  let lo = Infinity, hi = -Infinity; const take = (u: number): void => { lo = Math.min(lo, u); hi = Math.max(hi, u); };
+  P.forEach((p, k) => { const n = P[(k + 1) % 4]!; if (p.f < far) take(p.u); if (p.f < far !== n.f < far) take(p.u + ((far - p.f) / (n.f - p.f)) * (n.u - p.u)); });
+  return { lo: Math.max(-half, lo), hi: Math.min(half, hi) };
+}
+const STRAIGHT = { ahead: 0, turn: 0 }, HOUSES_NEAR = 100, DRESSES = 45, lost = (each: number, k: number): number => each + (1 - each) * Math.min(1, k / 0.15) + k;
 /* L-120: what of its own may stand before a battalion */
 const OWN = ['foot', 'gun', 'horse'] as const, OWN_WORDS = ['свой батальон', 'своя батарея', 'своя конница'];
 const VOLLEY = 24, SHOT = ROUND, VOLLEY_RANGE = 600, GUN_RANGE = 1000, SKIRMISH_RANGE = 1200, AHEAD = 150, /* L-120 (ours): how far ahead a body of its own keeps a battalion from firing */ MASKED = 300, SKIRMISH_SHARE = 1 / 6, TURN = 20, OUT = 120;
@@ -1674,6 +1681,17 @@ export class Army {
 
   /* where a unit's parts stand at a record: its layout on the record's front; a work it holds has its batteries in it and its
      battalions behind the parapet (a scheme: the sources name the work, not the ground behind it) */
+  /* L-126: in a town and in a village's street the houses, the walls and the lots say where a battalion stands, not the lie of the ground */
+  private readonly built = new Set<string>();
+  private amongHouses(x: number, z: number): boolean {
+    if (!this.built.size) { this.built.add('-'); for (const h of this.houses) for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) this.built.add(`${Math.floor(h.x / HOUSES_NEAR) + i},${Math.floor(h.z / HOUSES_NEAR) + j}`); }
+    return this.built.has(`${Math.floor(x / HOUSES_NEAR)},${Math.floor(z / HOUSES_NEAR)}`) || (!!this.keepers && this.town(groundBlock(x, z, 0, HOUSES_NEAR, HOUSES_NEAR)));
+  }
+  private readonly opens = new Map<Part, number[]>();
+  private inOpen(a: ArmyUnit, part: Part, i: number): number {
+    let at = this.opens.get(part); if (!at) this.opens.set(part, (at = []));
+    return (at[i] ??= ((q) => (!q || !this.amongHouses(q.x, q.z) ? 1 : 0))(this.laid.get(a)?.[i]?.[a.parts.indexOf(part)]));
+  }
   private places(a: ArmyUnit, r: Rec, lay: number, mirrored: boolean): { x: number; z: number; yaw: number; seat?: boolean }[] {
     const fx = Math.sin(lay), fz = -Math.cos(lay), rx = Math.cos(lay), rz = Math.sin(lay);
     let work = null as Seat | null;
@@ -1685,7 +1703,7 @@ export class Army {
     const placed = a.parts.map((part, k) => {
       const ox = mirrored ? -part.ox : part.ox;
       /* L-126: the front of a corps is not ruled over the field either */
-      const even = part.wall ? STRAIGHT : unevenAt(part.ox, part.oz, this.index.get(a)!), oz = part.oz + (mirrored ? even.ahead : -even.ahead);
+      const even = part.wall || this.amongHouses(r.x + rx * ox - fx * part.oz, r.z + rz * ox - fz * part.oz) ? STRAIGHT : unevenAt(part.ox, part.oz, this.index.get(a)!), oz = part.oz + (mirrored ? even.ahead : -even.ahead);
       let x = r.x + rx * ox - fx * oz, z = r.z + rz * ox - fz * oz;
       const post = mans(part.bat ? a.parts.indexOf(part.bat) : k);
       /* L-124: the battalion that mans a work forms behind its gorge */
@@ -1893,10 +1911,14 @@ export class Army {
           const own = this.rows.near(ahead, r.m * 60, (to + this.gridFrom) * 60).filter((b) => { const e = (b as unknown as { own: Row }).own; return e.a.u.side === a.u.side && e.group !== part && e.part.kind !== 'skirm'; }) as (Block & { from: number; to: number })[];
           if (!own.length) return;
           /* how much of its front each of them shuts, and how far ahead it stands */
-          const cuts = own.map((b) => { const dx = b.x - q.x, dz = b.z - q.z, u = c * dx + s * dz, w = Math.abs(b.hx * (b.c * c + b.s * s)) + Math.abs(b.hz * (b.c * s - b.s * c)); return { lo: Math.max(-half, u - w), hi: Math.min(half, u + w), far: s * dx - c * dz, from: b.from, to: b.to, what: OWN.indexOf((b as unknown as { own: Row }).own.part.kind as typeof OWN[number]) }; }).filter((e) => e.hi > e.lo && e.far > 4).sort((x, y) => x.lo - y.lo);
+          const cuts = own.map((b) => { const dx = b.x - q.x, dz = b.z - q.z, u = c * dx + s * dz, w = Math.abs(b.hx * (b.c * c + b.s * s)) + Math.abs(b.hz * (b.c * s - b.s * c)); return { lo: Math.max(-half, u - w), hi: Math.min(half, u + w), far: s * dx - c * dz, deep: Math.abs(b.hx * (b.c * s - b.s * c)) + Math.abs(b.hz * (b.c * c + b.s * s)), b, from: b.from, to: b.to, what: OWN.indexOf((b as unknown as { own: Row }).own.part.kind as typeof OWN[number]) }; }).filter((e) => e.hi > e.lo && e.far > 4).sort((x, y) => x.lo - y.lo);
+          const counts = (e: typeof cuts[number], t: number, d: number): boolean => e.from <= t && e.to > t && e.far < d;
           for (let m = from; m < to; m++) {
             const t = (m + this.gridFrom + 0.5) * 60; let sum = 0, end = -half; of.fill(0);
-            for (const e of cuts) if (e.from <= t && e.to > t && e.far < near[m]! && e.hi > end) { const more = e.hi - Math.max(end, e.lo); sum += more; of[e.what]! += more; end = e.hi; }
+            /* who stands across the enemy's distance shuts only what of him is nearer; they are few, and only then the order may change */
+            let there: { lo: number; hi: number; what: number }[] = cuts;
+            if (cuts.some((e) => e.from <= t && e.to > t && Math.abs(e.far - near[m]!) < e.deep)) there = cuts.filter((e) => e.from <= t && e.to > t && e.far - e.deep < near[m]!).map((e) => (e.far + e.deep <= near[m]! ? e : { what: e.what, ...nearerThan(e.b, q, near[m]!, half) })).sort((x, y) => x.lo - y.lo);
+            for (const e of there) if ((there !== cuts || counts(e as typeof cuts[number], t, near[m]!)) && e.hi > end) { const more = e.hi - Math.max(end, e.lo); sum += more; of[e.what]! += more; end = e.hi; }
             if (sum > half) { let g = this.shut.get(part); if (!g) this.shut.set(part, (g = new Uint8Array(minutes))); g[m] = 1 + of.indexOf(Math.max(...of)); }
           }
         });
@@ -1946,6 +1968,8 @@ export class Army {
       const s = (v: number): number => { const q = Math.min(1, Math.max(0, v)); return q * q * (3 - 2 * q); };
       k = Math.max(k, k + (1.1 + 0.5 * fire - k) * s((sec - leg.go0) / 120) * s((leg.go1 + DRESSES - sec) / DRESSES));
     }
+    /* among houses the streets hold a body together, and who stands by a wall has his place there (shared/around.ts): by and by as it comes in and goes out */
+    const here = this.inOpen(a, part, i), leg = p.legs[i]; k *= leg && sec > leg.go0 ? here + (this.inOpen(a, part, i + 1) - here) * Math.min(1, (sec - leg.go0) / Math.max(1, leg.go1 - leg.go0)) : here;
     if (k > 0.01 && !at.stale) pose.loose = lost(pose.loose, k);
     for (const j of [i - 1, i]) {
       const leg = p.legs[j], to = p.recs[j + 1];
