@@ -147,6 +147,17 @@ class Person:
         self.ribbon.append(dict(name=f'{self.who}-{name}', V=V, F=F, C=colour(t, k), t=t, kind=kind))
 
     # ---- the body's own parts
+    def hands(self):
+        """the faces beyond each wrist, reckoned along the hand itself: by the breadth of the body alone the thumbs were cut off"""
+        m, out = self.m, []
+        for s in 'LR':
+            w = m.head(f'wrist.{s}')
+            d = m.head(f'finger3-1.{s}') - w
+            d /= np.linalg.norm(d)
+            near = np.linalg.norm(m.P - w, axis=1) < .26
+            out += [q for q in self.bf if near[q].all() and ((m.P[q] - w) @ d > -.040).all()]
+        return out
+
     def flesh(self):
         m, X, P = self.m, self.X, self.m.P
         zn = m.head('neck01')[2] - .045
@@ -175,8 +186,7 @@ class Person:
             jaw = jaw + .60 * blob(.030, -.005, -.0165, .016, .03, .0060) + .35 * line(.0205, -.036, .031, -.066, .0032) + .35 * blob(.050, .02, -.052, .014, .04, .020)
         pale = {'pushkin': np.array([.90, .85, .83]), 'dantes': np.array([1.04, .98, .95]), 'darchiac': np.array([.96, .90, .84])}.get(self.who, np.ones(3))
         self.solid[-1]['tint'] = pale * (1 - red[:, None] * np.array([.02, .30, .26])) * (1 - jaw[:, None] * np.array([.26, .20, .13]))
-        cuff = np.abs(m.head('wrist.L')[0]) - .035
-        hand = [q for q in self.bf if (np.abs(P[q][:, 0]) > cuff).all()]
+        hand = self.hands()
         V, F, u = tidy(X + normals(X, self.bf) * .0022, hand)
         self.put('gloves', V, F, 'glove', scale=1.3)
         leg = [q for q in faces(m, ['helper-tights'])[0] if (P[q][:, 2] < .56 * self.H).all() and (np.abs(P[q][:, 0]) < .3).all()]

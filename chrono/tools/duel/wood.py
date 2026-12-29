@@ -178,7 +178,7 @@ def bush(seed, H, stems=14, spread=.55, birch=False):
         if depth < 3:                                        # a living limb has no corners; the stem has room for its black marks
             stem = birch and depth == 0
             fine = np.linspace(0, 1, 170 if stem else 16 if birch and depth < 2 else 11 if depth < 2 else 8)
-            g.tube(CubicSpline(s, P)(fine), rad * (1 - fine * .72), 10 if stem else 4 if birch and depth < 2 else 3, snow, .3 + .2 * depth + (2 if stem else 0))
+            g.tube(CubicSpline(s, P)(fine), rad * ((1 - fine ** 1.25 * .96) if stem else 1 - fine * .72), 10 if stem else 4 if birch and depth < 2 else 3, snow, .3 + .2 * depth + (2 if stem else 0))
         else:
             g.tube(P, rad * (1 - s * .72), 5 if depth == 0 else 3 if depth < 3 else 2, snow, .3 + .2 * min(depth, 3) + (2 if birch and depth == 0 else 0))
         if depth >= (4 if birch else 3) or L < .09:

@@ -7,7 +7,6 @@ import sys
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from scipy.ndimage import zoom
 from scipy.spatial import cKDTree
 import place
 import rig
@@ -54,7 +53,7 @@ def shape(kind, name, V, F, **k):
         e['normal'] = put(n)
     if 'UV' in k:
         e['uv'] = put(np.round(np.clip(k.pop('UV'), 0, 1) * 65535).astype('u2'))
-    for key, far in (('held', 2.), ('grip', .1)):
+    for key, far in (('grip', .1),):
         if key in k:
             q = np.zeros((len(P), 4), 'i2')
             h = np.asarray(k.pop(key), float)
@@ -93,32 +92,6 @@ def even(L, tint, P, k):
     return np.median((L.astype(float) / t)[i], 1) * t
 
 
-def hung(g):
-    """where each point of the coat is while he holds it by the collar: (across, down from the hand, in depth), and 0…1 how dark its stuff is"""
-    c = np.load(f'{W}/greatcoat.npz')
-    out = np.zeros((len(g['V']), 4))
-    for i in range(int(c['n'])):
-        w = g['K'] == i
-        r, k = c[f'shape{i}']
-        fine = lambda a: zoom(a.reshape(r, k, -1), (3, 3, 1), order=1).reshape(9 * r * k, -1)
-        _, j = cKDTree(fine(c[f'V{i}'].astype(float))).query(g['V'][w])
-        f = fine(c[f'flat{i}'].astype(float))[j]
-        name = str(c[f'name{i}'])
-        if name.startswith('sleeve'):                             # the sleeves hang from the shoulders
-            s = -1 if name.endswith('l') else 1
-            x, y, z = s * (.21 + f[:, 1] * .45), .48 - f[:, 0], .02 + f[:, 1] * .3
-        elif name == 'collar':
-            x, y, z = f[:, 0] * .25, .60 + f[:, 1] * .6, 0 * f[:, 0] - .02
-        else:
-            x, y, z = f[:, 0], f[:, 1], np.full(len(f), {'back': -.05, 'front': .05, 'cape': .075}[name.split('-')[0]])
-        out[w] = np.stack([x, .62 - y, z, np.full(len(f), 1. if name == 'collar' else 0.)], 1)
-    L = np.load(f'{W}/light-greatcoat.npy').astype('f4')          # the red edging keeps its colour in the air too
-    s = L.shape[0]
-    c = L[np.clip((g['UV'][:, 1] * s).astype(int), 0, s - 1), np.clip((g['UV'][:, 0] * s).astype(int), 0, s - 1)]
-    out[(c[:, 0] > c[:, 2] * 2.2) & (c[:, 0] > .004), 3] = 2.
-    return out
-
-
 ranges = {}
 def picture(name, a, q=88):
     r = float(np.quantile(a, .9997)) + 1e-6
@@ -131,8 +104,10 @@ for who in ('pushkin', 'greatcoat', 'dantes', 'darchiac', 'second'):
     more = {}
     if who in d['rig']:
         more['J'] = rig.weigh(d['rig'][who], g['V'].astype(float), np.array(rig.PARTS)[g['K']], d['neck'][who]['a'])
-    if who == 'greatcoat':
-        more['held'] = hung(g)
+    if who == 'greatcoat':                                        # where its collar and its hem came to lie: it is thrown so
+        c, b = g['V'][g['K'] == 7].mean(0), g['V'][g['K'] == 0]
+        r = np.linalg.norm(b - c, axis=1)
+        lie = [page(v[None])[0].round(3).tolist() for v in (c, b[r > np.quantile(r, .85)].mean(0))]
     shape('solid', who, g['V'], g['F'], N=g['N'], M=g['M'], UV=g['UV'], **more)
     picture(who, light(who), 90)
 # the web of the snow in three states, as they found it, with the way trodden, with his coat on it; its light lies in the web's own threads
@@ -205,7 +180,7 @@ for who, r in d['rig'].items():
     people[who]['sole'] = round(float((J['ankleL'][2] + J['ankleR'][2]) / 2 - np.load(f'{W}/geo-{who}.npz')['V'][:, 2].min()), 4)
 # the viewer's own body: no light, only its colour and how much of the sky each point sees (own.py)
 o = np.load(f'{W}/own.npz')
-own = {'joints': {k: page(v[None])[0].round(4).tolist() for k, v in zip(o['names'].tolist(), o['joints'])}, 'eye': page(o['eye'][None])[0].round(4).tolist(), 'sole': round(float(-o['sole'] + o['joints'][o['names'].tolist().index('ankleL')][2]), 4), 'buttons': []}
+own = {'joints': {k: page(v[None])[0].round(4).tolist() for k, v in zip(o['names'].tolist(), o['joints'])}, 'eye': page(o['eye'][None])[0].round(4).tolist(), 'sole': round(float(-o['sole'] + o['joints'][o['names'].tolist().index('ankleL')][2]), 4), 'buttons': [], 'lie': lie}
 for i in range(int(o['n'])):                                      # the right hand hanging: where its fingers point, where its palm looks
     if str(o[f'name{i}']) == 'body-gloves':
         V, g, wrist = o[f'V{i}'], o[f'grip{i}'], o['joints'][o['names'].tolist().index('wristR')]

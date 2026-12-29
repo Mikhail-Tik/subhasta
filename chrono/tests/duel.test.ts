@@ -1,12 +1,18 @@
 import { existsSync, readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
+import { Ground, along, onWay } from '../src/duel/ground';
+import { Walker, type Joints } from '../src/duel/gait';
+import type { Files } from '../src/duel/load';
+import { Man, MARK, FAR, joining, measuring, reached, type Stage } from '../src/duel/men';
+import { Stride } from '../src/duel/walk';
 import { bump } from '../src/duel/motion';
 import { MOON, MOON_UP, SUN, moonAt } from '../src/duel/sky';
 
 const at = (n: string): string => new URL(`../src/duel/${n}`, import.meta.url).pathname;
 interface Shape { kind: string; name: string; min: number[]; size: number[]; n: number; position: number; index?: number; count: number; wide?: number; strip?: number }
-const place = JSON.parse(readFileSync(at('place.json'), 'utf8')) as { parts: Shape[]; eye: number[]; people: Record<string, { neck: number[]; eyes: number[] }>; ground: { nx: number; ny: number; x: number; y: number; z: number; lo: number; span: number } };
-const bytes = readFileSync(at('place.bin')), buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length) as ArrayBuffer;
+const place = JSON.parse(readFileSync(at('place.json'), 'utf8')) as { parts: Shape[]; eye: number[]; people: Record<string, { neck: number[]; eyes: number[] }>; ground: { nx: number; ny: number; x: number; y: number; bare: number; way: number; laid: number; patch: [number, number, number, number]; lo: number; span: number }; own: { joints: Joints; buttons: number[][]; sole: number } };
+const bytes = gunzipSync(readFileSync(at('place.bin')) as unknown as Uint8Array), buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length) as ArrayBuffer;
 
 describe('the duel, ten minutes to five', () => {
   it('has the moon to the left of the glow, thin and a hand above the wood', () => {
@@ -33,7 +39,7 @@ describe('the duel, ten minutes to five', () => {
     }
   });
   it('gives the men their own heights and stands them in the snow, not over it', () => {
-    const { nx, ny, lo, span } = place.ground, x = new Float32Array(buffer, place.ground.x, nx), y = new Float32Array(buffer, place.ground.y, ny), z = new Uint16Array(buffer, place.ground.z, nx * ny);
+    const { nx, ny, lo, span } = place.ground, x = new Float32Array(buffer, place.ground.x, nx), y = new Float32Array(buffer, place.ground.y, ny), z = new Uint16Array(buffer, place.ground.way, nx * ny);
     const near = (a: Float32Array, v: number): number => { let b = 0; for (let i = 1; i < a.length; i++) if (Math.abs(a[i]! - v) < Math.abs(a[b]! - v)) b = i; return b; };
     for (const who of ['pushkin', 'dantes', 'darchiac']) {
       const p = place.parts.find((q) => q.name === who)!, pos = new Uint16Array(buffer, p.position, p.n * 4);
@@ -54,7 +60,41 @@ describe('the duel, ten minutes to five', () => {
   });
   it('stays a light place to open', () => {
     let sum = 0;
-    for (const n of ['place.bin', 'place.json', 'far.webp', 'needles.webp', ...['ground', 'greatcoat', 'pushkin', 'dantes', 'darchiac', 'second'].map((w) => `light-${w}.webp`)]) { expect(existsSync(at(n)), n).toBe(true); sum += readFileSync(at(n)).length; }
+    for (const n of ['place.bin', 'place.json', 'far.webp', 'needles.webp', ...['bare', 'way', 'laid', 'greatcoat', 'pushkin', 'dantes', 'darchiac', 'second'].map((w) => `light-${w}.webp`)]) { expect(existsSync(at(n)), n).toBe(true); sum += readFileSync(at(n)).length; }
     expect(sum / 1048576).toBeLessThan(32);
   });
+
+  /* the snow, the walkers and their stories without the page */
+  const heights = (at: number, n: number): Float32Array => Float32Array.from(new Uint16Array(buffer, at, n), (q) => place.ground.lo + q / 65535 * place.ground.span);
+  const field = (): Ground => {
+    const g = place.ground, n = g.nx * g.ny, x = new Float32Array(buffer, g.x, g.nx), z = new Float32Array(buffer, g.y, g.ny).map((q) => -q), way = heights(g.way, n);
+    return new Ground({ place, snow: { x, z, bare: heights(g.bare, n), way, laid: way } } as unknown as Files);
+  };
+  it('keeps the snow whole until somebody steps on it, then holds the hole', () => {
+    const g = field(), [x, z] = onWay(4, 0), before = g.height(x, z), bed = g.bed(x, z, 0);
+    expect(bed.deep).toBeGreaterThan(.24); expect(bed.deep).toBeLessThan(.36);
+    g.press(x, z, 0, bed.deep);
+    expect(before - g.height(x, z)).toBeGreaterThan(.2);
+    expect(g.height(x + .8, z)).toBeCloseTo(g.base(x + .8, z)[0], 1);
+    for (let i = 0; i < 6; i++) g.press(x, z, 0, .05);
+    expect(g.made(x, z)).toBeGreaterThan(.9);
+    expect(g.bed(x, z, 0).deep).toBeLessThan(.08);
+  });
+  it('walks without sliding: a foot that stands does not move', () => {
+    const g = field(), w = new Walker(place.own.joints, 0, place.own.sole), s = new Stride(w, g, 3), pose = (t: number) => { w.pose(t, [0, 0, 0], { chest: 0, head: 0, up: 0 }); return w.feet.map((f) => f.clone()); };
+    const [x, z] = onWay(0, 0), foot = (k: number) => ({ x: x + k * .12, z, yaw: Math.PI, ...g.bed(x + k * .12, z, Math.PI) }); w.place(foot(-1), foot(1));
+    let last = pose(0), slid = 0;
+    for (let t = 0; t < 14; t += 1 / 60) { s.go(t, 0, -1, Math.PI); w.landed(t, (_, q) => g.press(q.to.x, q.to.z, q.to.yaw, q.to.deep)); const now = pose(t); now.forEach((f, i) => { if (f.w < .004 && last[i]!.w < .004) slid = Math.max(slid, Math.hypot(f.x - last[i]!.x, f.z - last[i]!.z)); }); last = now; }
+    expect(s.here.z).toBeLessThan(z - 5); expect(slid).toBeLessThan(.012);
+  });
+  it('is trodden without the viewer: the paces are measured and the way is made', () => {
+    const g = field(), people = place.people as unknown as Record<'dantes' | 'darchiac', { joints: Joints; way: number; sole: number }>, man = (who: 'dantes' | 'darchiac'): Walker => new Walker(people[who].joints, people[who].way, people[who].sole);
+    const stage: Stage = { time: 0, ground: g, me: { x: .02, z: .28, steps: 0, off: false }, marked: false }, a = new Man(man('darchiac'), stage, 23), b = new Man(man('dantes'), stage, 11);
+    a.play(measuring(a)); b.play(joining(b, reached(a)));
+    let mark = 0;
+    for (let i = 0; i < 60 * 130; i++) { stage.time += 1 / 60; a.tick(1 / 60); b.tick(1 / 60); for (const m of [a, b]) m.w.landed(stage.time, (_, q) => g.press(q.to.x, q.to.z, q.to.yaw + m.w.way, q.to.deep)); if (stage.marked && !mark) { const h = a.stride.here; mark = along(h.x, h.z)[0]; } }
+    expect(stage.marked).toBe(true); expect(Math.abs(mark - MARK)).toBeLessThan(.6);
+    for (let s = 4.5; s < FAR - .5; s += .5) expect(g.made(...onWay(s, 0)), `at ${s} m`).toBeGreaterThan(.75);
+    for (const m of [a, b]) for (const k of ['L', 'R'] as const) expect(Math.hypot(m.w.stand[k].x - m.home[k].x, m.w.stand[k].z - m.home[k].z), 'home').toBeLessThan(.75);
+  }, 60000);
 });

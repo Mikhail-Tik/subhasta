@@ -16,7 +16,7 @@ from people import Person, grid, lin, normals, sm, tidy
 
 W = sys.argv[1]
 bpy.ops.wm.read_factory_settings(use_empty=True)
-TONE = {'greatcoat': lin(0x8d897f), 'frock': lin(0x2f4038), 'trousers': lin(0x3a3f3d), 'boot': lin(0x221d1b), 'glove': lin(0x8d7a5f), 'sling': lin(0x1d1c20), 'silver': lin(0xb4b2aa), 'velvet': lin(0x17161a)}
+TONE = {'greatcoat': lin(0x8d897f), 'frock': lin(0x2f4038), 'trousers': lin(0x3a3f3d), 'boot': lin(0x221d1b), 'glove': lin(0x8d7a5f), 'sling': lin(0x1d1c20), 'silver': lin(0xb4b2aa), 'velvet': lin(0x17161a), 'cravat': lin(0x15151a)}
 
 
 def made(coat):
@@ -43,6 +43,9 @@ def made(coat):
         p.flesh()
         p.solid = [s for s in p.solid if not s['name'].endswith('-face')]
         p.ribbon = []
+        # a black silk stock fills the collar, or he would look down into an empty coat
+        n0, th = m.O['neck01'], np.arange(28) * math.tau / 28
+        p.put('cravat', *grid(np.array([n0 + np.stack([np.cos(th) * r * .92, np.sin(th) * r + y, 0 * th + z], 1) for r, z, y in ((.100, -.055, .01), (.078, -.015, 0), (.068, .020, -.006), (.066, .050, -.012), (.052, .064, -.016), (.004, .068, -.018))]), True), 'cravat')
         # the sling: a black kerchief from the right side of the neck, under the left forearm and back up
         J = {k: m.O[k] for k in ('neck01', 'lowerarm01.L', 'wrist.L', 'spine01')}
         a, b, n = J['lowerarm01.L'], J['wrist.L'], J['neck01']
@@ -97,10 +100,19 @@ for coat in ('danzas', 'danzas-frock'):
                     ax, deg = t[b][0]
                     sign = 1 if deg > 0 else -1
                     t[b] = [(ax, sign * (src[s][j] if n > 1 else (22, 34, 38)[j]))]
+            # the thumb comes over against the bent fingers
+            h, e = p.m.head, p.m.tail
+            sg = 1 if t[f'finger3-1.{s}'][0][1] > 0 else -1
+            f = e(f'finger3-1.{s}') - h(f'finger3-1.{s}')
+            to = h(f'finger3-1.{s}') + folk.rot(t[f'finger3-1.{s}'][0][0], sg * 90) @ (f / np.linalg.norm(f)) * .050 - h(f'finger1-1.{s}')
+            d = e(f'finger1-3.{s}') - h(f'finger1-1.{s}')
+            ax = np.cross(d, to)
+            ax /= np.linalg.norm(ax)
+            for j, deg in enumerate((26, 20, 26)):
+                t[f'finger1-{j + 1}.{s}'] = [(ax, deg)]
         shut = p.m.pose(turns=t, aims=p.pose['aims'])
         p.m.pose(**p.pose)
-        cuff = np.abs(p.m.head('wrist.L')[0]) - .035
-        hand = [f for f in p.bf if (np.abs(p.m.P[f][:, 0]) > cuff).all()]
+        hand = p.hands()
         SV, SF, _ = tidy(shut + normals(shut, p.bf) * .0022, hand)
     cr = p.CR
     end = np.abs(cr[:, 0]).max()

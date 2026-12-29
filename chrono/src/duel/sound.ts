@@ -57,11 +57,11 @@ function wind(ctx: BaseAudioContext, to: AudioNode): Wind {
     src.connect(filter).connect(gain).connect(into); src.start(0, off);
     return [gain, filter];
   };
-  const side = ctx.createStereoPanner(); side.connect(to);
-  const [low] = voice('lowpass', 210, .4, 1, to, .3), [wood, tone] = voice('bandpass', 520, 1.6, .87, side, 2.1), [hiss] = voice('highpass', 3600, .3, 1.13, side, 4.2), [ear] = voice('bandpass', 760, .7, .7, to, 1.2);
+  const side = ctx.createStereoPanner(), bed = ctx.createGain(); bed.gain.value = .40; bed.connect(to); side.connect(bed);
+  const [low] = voice('lowpass', 210, .4, 1, bed, .3), [wood, tone] = voice('bandpass', 520, .75, .87, side, 2.1), [hiss] = voice('highpass', 3600, .3, 1.13, side, 4.2), [ear] = voice('bandpass', 760, .7, .7, bed, 1.2);
   return {
     set(t, g, yaw, cold) {
-      low.gain.setTargetAtTime((.20 + .28 * g) * (1 + .55 * cold), t, .5); wood.gain.setTargetAtTime((.05 + .24 * g * g) * (1 + .5 * cold), t, .35); hiss.gain.setTargetAtTime((.010 + .034 * g * g) * (1 + .8 * cold), t, .25);
+      low.gain.setTargetAtTime((.20 + .28 * g) * (1 + .55 * cold), t, .5); wood.gain.setTargetAtTime((.035 + .17 * g * g) * (1 + .5 * cold), t, .35); hiss.gain.setTargetAtTime((.010 + .034 * g * g) * (1 + .8 * cold), t, .25);
       ear.gain.setTargetAtTime(.10 * cold * g, t, .4); tone.frequency.setTargetAtTime(380 + 260 * g, t, .4);
       side.pan.setTargetAtTime(-.55 * Math.cos(yaw - .6), t, .2);                 // it comes from ahead and to the left
     },

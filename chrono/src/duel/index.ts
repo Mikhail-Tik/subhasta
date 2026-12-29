@@ -56,7 +56,7 @@ export async function duel(host: HTMLElement): Promise<Duel> {
     if (p.kind === 'own') continue;
     const o = new T.Mesh(p.geometry, p.kind === 'solid' ? m.solid(p) : p.kind === 'hair' || p.kind === 'eye' ? m.hair(p) : m.wood(p));
     o.name = p.name; o.renderOrder = p.kind === 'needles' ? 2 : p.kind === 'bark' ? 1 : 0;
-    if (p.bones !== undefined || p.held !== undefined || p.who === 'dantes' || p.who === 'darchiac') o.frustumCulled = false;
+    if (p.bones !== undefined || p.who === 'dantes' || p.who === 'darchiac') o.frustumCulled = false;
     if (p.name === 'greatcoat') coat = o;
     scene.add(o);
   }
@@ -77,7 +77,7 @@ export async function duel(host: HTMLElement): Promise<Duel> {
   const eye0 = f.place.eye as [number, number, number];
   if (still) { ground.clean(true); ground.laid = 1; s.whole.value = 1; stage.me.off = stage.marked = true; me.after(); foot(feet.darchiac); men.dantes.play(treading(men.dantes)); me.stand(eye0[0], eye0[2], Math.PI); }
   else {
-    s.coat.fly.value = 0;
+    if (coat) coat.visible = false;
     me.stand(eye0[0], eye0[2] + .1, Math.PI);
     /* the two came by the road to the far end, and stand there as he sets out */
     const at = (who: 'dantes', ps: number, pl: number, to: number): void => { const w = feet[who], [x, z] = onPlace(ps, pl), side = (k: number) => { const px = x + Math.cos(to) * k * .115, pz = z - Math.sin(to) * k * .115, yaw = to - w.way + k * .1; return { x: px, z: pz, yaw, ...ground.bed(px, pz, yaw + w.way) }; }; w.place(side(1), side(-1)); };
@@ -117,8 +117,10 @@ export async function duel(host: HTMLElement): Promise<Duel> {
     const side = on('ArrowLeft') - on('ArrowRight'); if (side) { want.yaw += side * dt * 1.5; turned = stage.time; }
   };
 
+  /** the picture's fineness: a slow machine gets a coarser one rather than a jerky walk */
+  let fine = 1, slack = 0;
   const size = (): void => {
-    const r = slow ? 1 : Math.min(devicePixelRatio, 2), w = innerWidth, h = innerHeight;
+    const r = slow ? 1 : Math.min(devicePixelRatio, 2) * fine, w = innerWidth, h = innerHeight;
     renderer.setPixelRatio(r); renderer.setSize(w, h, false);
     camera.aspect = w / h;
     /* a tall screen keeps the coat, the way and the man on the drift in one frame */
@@ -141,10 +143,10 @@ export async function duel(host: HTMLElement): Promise<Duel> {
     for (const w of all) {
       const seenStep = known.get(w), st = w.steps; let i = st.length; while (i > 0 && st[i - 1] !== seenStep) i--;
       for (; i < st.length; i++) {
-        const p = st[i]!, dx = p.to.x - camera.position.x, dz = p.to.z - camera.position.z, d = w === feet.me ? 0 : Math.hypot(dx, dz), near = 1 / (1 + d * d * .10), pan = w === feet.me ? (p.left ? -.16 : .16) : .8 * Math.sin(Math.atan2(dx, -dz) + look.yaw), low = d ? 9000 / (1 + d * .35) : undefined, k = Math.sin(p.at * 91.7) * .5 + .5;
+        const p = st[i]!, dx = p.to.x - camera.position.x, dz = p.to.z - camera.position.z, d = w === feet.me ? 0 : Math.hypot(dx, dz), near = 1 / (1 + d * d * .13), pan = w === feet.me ? (p.left ? -.16 : .16) : .8 * Math.sin(Math.atan2(dx, -dz) + look.yaw), low = d ? 9000 / (1 + d * .35) : undefined, k = Math.sin(p.at * 91.7) * .5 + .5;
         const deep = p.to.deep, was = p.from.deep;
-        if (was > .06) air.hear({ t: p.at + p.long * .26, voice: 'pull', loud: near * .42 * Math.min(1, was / .22), pan, rate: .85 + .3 * k, ...(low ? { low } : {}) });
-        air.hear({ t: p.at + p.long * .70 - (deep > .12 ? .06 : 0), voice: deep > .12 ? 'stamp' : 'tread', loud: near * (deep > .12 ? .55 : .40) * (.75 + .4 * p.hard), pan, rate: .88 + .24 * k, ...(low ? { low } : {}) });
+        if (was > .06) air.hear({ t: p.at + p.long * .26, voice: 'pull', loud: near * .60 * Math.min(1, was / .22), pan, rate: .85 + .3 * k, ...(low ? { low } : {}) });
+        air.hear({ t: p.at + p.long * .70 - (deep > .12 ? .06 : 0), voice: deep > .12 ? 'stamp' : 'tread', loud: near * (deep > .12 ? .80 : .62) * (.75 + .4 * p.hard), pan, rate: .88 + .24 * k, ...(low ? { low } : {}) });
       }
       known.set(w, st[st.length - 1]);
     }
@@ -158,7 +160,7 @@ export async function duel(host: HTMLElement): Promise<Duel> {
     if (!still) me.tick(dt, look);
     const h = me.stride.here; stage.me.x = h.x; stage.me.z = h.z; stage.me.steps = me.steps;
     men.darchiac.tick(dt); men.dantes.tick(dt);
-    for (const w of all) w.landed(t, (b, q) => { ground.press(q.to.x, q.to.z, q.to.yaw + w.way, q.to.deep, still ? 0 : .30); bits.drop(b.x, b.z, q.to.deep); });
+    for (const w of all) w.landed(t, (b, q) => { ground.press(q.to.x, q.to.z, q.to.yaw + w.way, q.to.deep, still ? 0 : .35); bits.drop(b.x, b.z, q.to.deep); });
     if (me.state === 'fly') ground.lay(2.2, 5.2);
     if (me.fell > 0 && extra.length === 0) extra = [0, 1, 2].map((i) => ({ t: me.fell + i * .03, x: COAT.x + [-.25, .3, .05][i]!, y: made(COAT.x, COAT.y) + .06, z: COAT.y + [.35, .1, -.4][i]!, stamp: true, hard: .9, deep: .3, yaw: 0, wide: .55 }));
     listen(); ground.send();
@@ -191,7 +193,8 @@ export async function duel(host: HTMLElement): Promise<Duel> {
     look.yaw += (want.yaw - look.yaw) * k; look.pitch += (want.pitch - look.pitch) * k;
     live(dt); show();
   };
-  const loop = (now: number): void => { raf = requestAnimationFrame(loop); if (document.hidden) { last = now; return; } const dt = Math.min(.1, (now - last) / 1000); last = now; frame(dt); };
+  const loop = (now: number): void => { raf = requestAnimationFrame(loop); if (document.hidden) { last = now; return; } const dt = Math.min(.1, (now - last) / 1000); last = now; frame(dt);
+    slack = dt > .024 ? slack + dt : Math.max(0, slack - dt * .5); if (slack > 1.4 && fine > .55) { fine *= .84; slack = 0; size(); } };
   host.append(canvas, line);
   const view: Duel = {
     scene, camera, renderer, look: want, eye, frame,

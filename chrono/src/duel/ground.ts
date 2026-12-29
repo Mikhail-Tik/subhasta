@@ -66,7 +66,7 @@ export class Ground {
   }
 
   /** a sole comes down: whole snow keeps the hole it goes through; along the way every tread brings the way itself nearer */
-  press(x: number, z: number, yaw: number, deep: number, tread = .30): void {
+  press(x: number, z: number, yaw: number, deep: number, tread = .35): void {
     const { x0, z0, dx, nx, nz } = FIELD, d = this.d, fx = Math.sin(yaw), fz = Math.cos(yaw), R = deep > .08 ? .52 : .24;
     const wob = Math.sin(x * 31 + z * 17);
     const each = (r: number, fn: (px: number, pz: number, k: number) => void): void => {

@@ -14,13 +14,13 @@ import placeUrl from './place.json?url&no-inline';
 import type { Joints } from './gait';
 
 export type Who = 'pushkin' | 'dantes' | 'darchiac';
-interface Raw { kind: 'solid' | 'hair' | 'eye' | 'needles' | 'bark' | 'own'; name: string; min: number[]; size: number[]; n: number; position: number; normal?: number; uv?: number; colour?: number; range?: number; index?: number; count: number; wide?: number; strip?: number; bones?: number; weights?: number; held?: number; grip?: number; who?: Who; head?: number; at?: number[] }
+interface Raw { kind: 'solid' | 'hair' | 'eye' | 'needles' | 'bark' | 'own'; name: string; min: number[]; size: number[]; n: number; position: number; normal?: number; uv?: number; colour?: number; range?: number; index?: number; count: number; wide?: number; strip?: number; bones?: number; weights?: number; grip?: number; who?: Who; head?: number; at?: number[] }
 export interface Part extends Raw { geometry: T.BufferGeometry }
 export interface Place {
   gamma: number; parts: Raw[]; ranges: Record<string, number>; eye: number[];
   /** the web of the snow in three states: as they found it, with the way trodden, with his coat on it (that one only round the coat: `patch` in threads, `rect` in the picture) */
   ground: { nx: number; ny: number; x: number; y: number; bare: number; way: number; laid: number; patch: [number, number, number, number]; rect: number[]; lo: number; span: number; u: number[]; v: number[] };
-  own: { joints: Joints; eye: number[]; sole: number; buttons: number[][]; finger: number[]; palm: number[] };
+  own: { joints: Joints; eye: number[]; sole: number; buttons: number[][]; finger: number[]; palm: number[]; /** the lying coat's collar and hem */ lie: number[][] };
   people: Record<Who, { neck: number[]; eyes: number[]; way: number; joints?: Joints; sole?: number }>;
   /** crumbs of snow: x, z, half the size */
   clods: { at: number; n: number };
@@ -42,7 +42,7 @@ function shape(p: Raw, b: ArrayBuffer): Part {
   if (p.uv !== undefined) g.setAttribute('uv', new T.BufferAttribute(new Uint16Array(b, p.uv, p.n * 2), 2, true));
   if (p.colour !== undefined) g.setAttribute('lit', new T.BufferAttribute(new Uint8Array(b, p.colour, p.n * 4), 4, true));
   if (p.bones !== undefined) { g.setAttribute('bones', new T.BufferAttribute(new Uint8Array(b, p.bones, p.n * 4), 4)); g.setAttribute('weights', new T.BufferAttribute(new Uint8Array(b, p.weights, p.n * 4), 4, true)); }
-  for (const k of ['held', 'grip'] as const) if (p[k] !== undefined) g.setAttribute(k, new T.BufferAttribute(new Int16Array(b, p[k], p.n * 4), 4, true));
+  if (p.grip !== undefined) g.setAttribute('grip', new T.BufferAttribute(new Int16Array(b, p.grip, p.n * 4), 4, true));
   g.setIndex(new T.BufferAttribute(p.strip ? ribbons(p.n, p.strip) : p.wide === 4 ? new Uint32Array(b, p.index, p.count) : new Uint16Array(b, p.index, p.count), 1));
   g.boundingSphere = new T.Sphere(vec(p.min).addScaledVector(vec(p.size), .5), vec(p.size).length() / 2 + .3);
   return { ...p, geometry: g };
