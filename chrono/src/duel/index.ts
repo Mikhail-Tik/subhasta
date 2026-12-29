@@ -48,15 +48,16 @@ export async function duel(host: HTMLElement): Promise<Duel> {
   camera.rotation.order = 'YXZ';
   scene.add(heaven(s.time));
   const made = (x: number, z: number): number => ground.base(x, z)[1];
-  const web = new T.Mesh(f.snow.web, m.snow());
-  web.frustumCulled = false; web.renderOrder = -5;
-  scene.add(web, skyline(f, s, made));
+  const web = m.snow();
+  for (const t of f.snow.tiles) { const o = new T.Mesh(t, web); o.renderOrder = -5; scene.add(o); }
+  scene.add(skyline(f, s, made));
   let coat: T.Mesh | null = null;
+  const clad = { dantes: [] as T.Mesh[], darchiac: [] as T.Mesh[] }, seenBy = new T.Frustum(), about = new T.Sphere(new T.Vector3(), 1.45), M4 = new T.Matrix4();
   for (const p of f.parts) {
     if (p.kind === 'own') continue;
     const o = new T.Mesh(p.geometry, p.kind === 'solid' ? m.solid(p) : p.kind === 'hair' || p.kind === 'eye' ? m.hair(p) : m.wood(p));
     o.name = p.name; o.renderOrder = p.kind === 'needles' ? 2 : p.kind === 'bark' ? 1 : 0;
-    if (p.bones !== undefined || p.who === 'dantes' || p.who === 'darchiac') o.frustumCulled = false;
+    if (p.bones !== undefined || p.who === 'dantes' || p.who === 'darchiac') { o.frustumCulled = false; const w = p.who ?? p.name; if (w === 'dantes' || w === 'darchiac') clad[w].push(o); }
     if (p.name === 'greatcoat') coat = o;
     scene.add(o);
   }
@@ -183,7 +184,13 @@ export async function duel(host: HTMLElement): Promise<Duel> {
     const said = t - saidAt; line.style.opacity = String(said < 0 || said > 6.5 ? 0 : slow ? Math.min(1, said / 1.2, (6.5 - said) / 1.2) : said < 5.3 ? 1 : 0);
     air.follow(t, s.gust.value, look.yaw, me.cold);
   };
-  const show = (): void => { lens.draw(scene, camera); if (!seen) { seen = true; bar.remove(); canvas.style.opacity = '1'; } };
+  /** those who walk are drawn only where they can be seen */
+  const draw = (): void => {
+    camera.updateMatrixWorld(); seenBy.setFromProjectionMatrix(M4.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+    for (const w of ['dantes', 'darchiac'] as const) { about.center.copy(feet[w].hips); const on = seenBy.intersectsSphere(about); for (const o of clad[w]) o.visible = on; }
+    lens.draw(scene, camera);
+  };
+  const show = (): void => { draw(); if (!seen) { seen = true; bar.remove(); canvas.style.opacity = '1'; } };
   const frame = (dt: number): void => {
     wish(dt);
     /* where his hands are busy the eyes follow, unless the viewer is looking elsewhere */
@@ -199,7 +206,7 @@ export async function duel(host: HTMLElement): Promise<Duel> {
   const view: Duel = {
     scene, camera, renderer, look: want, eye, frame,
     will: me.will, me, men, stage, score: (from, to) => air.score(from, to),
-    redraw() { lens.draw(scene, camera); },
+    redraw() { draw(); },
     seek(t) { look.yaw = want.yaw; look.pitch = want.pitch; while (stage.time < t - 1e-6) live(Math.min(1 / 30, t - stage.time)); live(0); show(); },
     leave() { cancelAnimationFrame(raf); off.abort(); air.stop(); scene.traverse((o) => { if (o instanceof T.Mesh || o instanceof T.Points) { o.geometry.dispose(); (o.material as T.Material).dispose(); } }); for (const t of [f.far, f.needles, ...Object.values(f.light), ground.trace]) t.dispose(); lens.dispose(); renderer.dispose(); canvas.remove(); line.remove(); delete window.__duel; },
   };

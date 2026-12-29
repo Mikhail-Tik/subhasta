@@ -49,12 +49,12 @@ function shape(p: Raw, b: ArrayBuffer): Part {
 }
 
 /** the snow as one web, fine by the viewer; its light lies in the threads' own numbers */
-function snow(p: Place, b: ArrayBuffer): { web: T.BufferGeometry; x: Float32Array; z: Float32Array; bare: Float32Array; way: Float32Array; laid: Float32Array } {
+function snow(p: Place, b: ArrayBuffer): { tiles: T.BufferGeometry[]; x: Float32Array; z: Float32Array; bare: Float32Array; way: Float32Array; laid: Float32Array } {
   const { nx, ny, lo, span, u, v, patch: [pi, pj, pn, pm] } = p.ground, x = new Float32Array(b, p.ground.x, nx), y = new Float32Array(b, p.ground.y, ny), z = y.map((q) => -q), n = nx * ny;
   const real = (at: number, m: number): Float32Array => { const q = new Uint16Array(b, at, m), out = new Float32Array(m); for (let i = 0; i < m; i++) out[i] = lo + q[i]! / 65535 * span; return out; };
   const bare = real(p.ground.bare, n), way = real(p.ground.way, n), laid = way.slice(), own = real(p.ground.laid, pn * pm);
   for (let j = 0; j < pm; j++) laid.set(own.subarray(j * pn, (j + 1) * pn), (pj + j) * nx + pi);
-  const at = new Float32Array(n * 2), high = new Float32Array(n * 3), uv = new Float32Array(n * 2), lean = [new Int8Array(n * 4), new Int8Array(n * 4)] as const, ix = new Uint32Array((nx - 1) * (ny - 1) * 6);
+  const at = new Float32Array(n * 2), high = new Float32Array(n * 3), uv = new Float32Array(n * 2), lean = [new Int8Array(n * 4), new Int8Array(n * 4)] as const;
   for (let j = 0, k = 0; j < ny; j++) for (let i = 0; i < nx; i++, k++) {
     at[k * 2] = x[i]!; at[k * 2 + 1] = z[j]!; high[k * 3] = bare[k]!; high[k * 3 + 1] = way[k]!; high[k * 3 + 2] = laid[k]!;
     uv[k * 2] = u[0]! + i * u[1]!; uv[k * 2 + 1] = v[0]! + j * v[1]!;
@@ -64,17 +64,23 @@ function snow(p: Place, b: ArrayBuffer): { web: T.BufferGeometry; x: Float32Arra
     for (let j = 0, k = 0; j < ny; j++) { const a = Math.max(0, j - 1), e = Math.min(ny - 1, j + 1), dz = z[e]! - z[a]!; for (let i = 0; i < nx; i++, k++) { const l = Math.max(0, i - 1), r = Math.min(nx - 1, i + 1), f = (q: number): number => Math.max(-127, Math.min(127, Math.round(q / (1 + Math.abs(q)) * 127))); out[k * 4 + c] = f((h[j * nx + r]! - h[j * nx + l]!) / (x[r]! - x[l]!)); out[k * 4 + c + 1] = f((h[e * nx + i]! - h[a * nx + i]!) / dz); } }
   };
   slope(bare, lean[0], 0); slope(way, lean[0], 2); slope(laid, lean[1], 0);
-  for (let j = 0, k = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
-    /* the fold of a square goes along the slope, not across it, or a steep wall shows teeth */
-    const a = j * nx + i, b = a + 1, c = a + nx + 1, d = a + nx;
-    if (Math.abs(laid[a]! - laid[c]!) <= Math.abs(laid[b]! - laid[d]!)) { ix[k++] = a; ix[k++] = b; ix[k++] = c; ix[k++] = a; ix[k++] = c; ix[k++] = d; }
-    else { ix[k++] = a; ix[k++] = b; ix[k++] = d; ix[k++] = b; ix[k++] = c; ix[k++] = d; }
-  }
-  const web = new T.BufferGeometry();
-  web.boundingSphere = new T.Sphere(new T.Vector3(), 1e3);
+  /* laid out in patches, so that what is behind the viewer is not drawn */
+  const web = new T.BufferGeometry(), tiles: T.BufferGeometry[] = [], M = 58;
   web.setAttribute('position', new T.BufferAttribute(at, 2)); web.setAttribute('high', new T.BufferAttribute(high, 3)); web.setAttribute('uv', new T.BufferAttribute(uv, 2));
-  web.setAttribute('leanA', new T.BufferAttribute(lean[0], 4, true)); web.setAttribute('leanB', new T.BufferAttribute(lean[1], 4, true)); web.setIndex(new T.BufferAttribute(ix, 1));
-  return { web, x, z, bare, way, laid };
+  web.setAttribute('leanA', new T.BufferAttribute(lean[0], 4, true)); web.setAttribute('leanB', new T.BufferAttribute(lean[1], 4, true));
+  for (let J = 0; J < ny - 1; J += M) for (let I = 0; I < nx - 1; I += M) {
+    const j1 = Math.min(ny - 1, J + M), i1 = Math.min(nx - 1, I + M), ix = new Uint32Array((j1 - J) * (i1 - I) * 6); let k = 0, low = 9, top = -9;
+    for (let j = J; j < j1; j++) for (let i = I; i < i1; i++) {
+      /* the fold of a square goes along the slope, not across it, or a steep wall shows teeth */
+      const a = j * nx + i, b = a + 1, c = a + nx + 1, d = a + nx; low = Math.min(low, way[a]!, way[c]!); top = Math.max(top, bare[a]!, bare[c]!);
+      if (Math.abs(laid[a]! - laid[c]!) <= Math.abs(laid[b]! - laid[d]!)) { ix[k++] = a; ix[k++] = b; ix[k++] = c; ix[k++] = a; ix[k++] = c; ix[k++] = d; }
+      else { ix[k++] = a; ix[k++] = b; ix[k++] = d; ix[k++] = b; ix[k++] = c; ix[k++] = d; }
+    }
+    const t = new T.BufferGeometry(); for (const n of ['position', 'high', 'uv', 'leanA', 'leanB']) t.setAttribute(n, web.getAttribute(n));
+    t.setIndex(new T.BufferAttribute(ix, 1));
+    const p = new T.Vector3(x[I]!, low - .5, z[J]!), q = new T.Vector3(x[i1]!, top + .3, z[j1]!); t.boundingSphere = new T.Sphere(p.clone().add(q).multiplyScalar(.5), p.distanceTo(q) / 2); tiles.push(t);
+  }
+  return { tiles, x, z, bare, way, laid };
 }
 
 /** place.bin is packed; the browser unpacks it as it comes */

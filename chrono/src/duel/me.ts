@@ -1,7 +1,7 @@
 import * as T from 'three';
 import type { Files } from './load';
 import { axis, RAD, sm, swing, UP, Walker } from './gait';
-import { along } from './ground';
+import { along, onWay } from './ground';
 import { MARK, type Stage } from './men';
 import { COAT, matter, type Shared } from './matter';
 import type { Heard } from './sound';
@@ -62,10 +62,13 @@ export class Me {
       const f = [Math.sin(face), Math.cos(face)] as const, dx = (f[0] * w.y - f[1] * w.x) / n, dz = (f[1] * w.y + f[0] * w.x) / n;      // his right is (−cos, sin)
       if (this.stride.ready(t)) { const turn = Math.max(-.6, Math.min(.6, wrap(face - h.yaw))); this.stride.go(t, dx, dz, h.yaw + turn); }
       this.stood = 0;
+    } else if (this.state !== 'worn' && this.state !== 'off' && Math.hypot(h.x - COAT.x, h.z - COAT.y) < .98) {
+      /* he makes room for it: a step back to the way */
+      const [mx, mz] = onWay(MARK, -.35), d = Math.hypot(mx - h.x, mz - h.z) || 1; this.stride.go(t, (mx - h.x) / d, (mz - h.z) / d, h.yaw, .75);
     } else { this.stride.still(t, face); if (t > this.walker.busyTill) this.stood += dt; }
     /* the mark: d'Archiac has stamped it, or the viewer has paced it out himself; he only has to stand there */
     const [s, l] = along(h.x, h.z);
-    if (this.state === 'worn' && this.stage.marked && Math.abs(s - MARK) < 1.05 && Math.abs(l) < .6 && this.stood > .5) { this.state = 'undo'; this.story = this.take(); }
+    if (this.state === 'worn' && this.stage.marked && Math.hypot(s - MARK, l) < 1.45 && this.stood > .5) { this.state = 'undo'; this.story = this.take(); }
     this.story?.next();
 
     const cold = this.state === 'off' ? 1 : this.state === 'undo' ? this.undone / 6 * .35 : busy ? .7 : 0;
@@ -136,7 +139,7 @@ export class Me {
 
   /** the coat: six buttons with one hand, off, and down on the snow. It can be left half undone; from the shoulders on it goes by itself */
   private *take(): Story {
-    const away = (): boolean => { const h = this.stride.here, [s, l] = along(h.x, h.z); return this.stood === 0 || Math.abs(s - MARK) > 1.3 || Math.abs(l) > .8; };
+    const away = (): boolean => { const h = this.stride.here, [s, l] = along(h.x, h.z); return this.stood === 0 || Math.hypot(s - MARK, l) > 1.7; };
     for (;;) {
       const i = Math.floor(this.undone + 1e-3); if (i >= 6) break;
       if (away()) { this.goal = null; this.drawn = null; this.shut = 0; while (away() || this.stood < .5) yield; }

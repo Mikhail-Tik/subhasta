@@ -40,6 +40,18 @@ export const TRACE = /* glsl */ `
 /** the wind comes from the left and from ahead (north-west over the gulf): its way over the ground, x and z */
 export const WIND = new T.Vector2(.80, .60);
 
+/** the crust of the snow, 64 cm square and seamless: how it leans to x and to z, in the scale the light is turned by */
+function crust(): T.DataTexture {
+  const N = 512, SIZE = .64, STEP = .0035, d = new Uint8Array(N * N * 4), layers = [[20, .5, 1], [53, .32, 7], [135, .18, 3]] as const;
+  const hash = (x: number, y: number, s: number): number => { let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s, 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const at = (u: number, v: number): number => { let r = 0; for (const [n, k, s] of layers) { const x = ((u % 1) + 1) % 1 * n, y = ((v % 1) + 1) % 1 * n, i = Math.floor(x), j = Math.floor(y); let a = x - i, b = y - j; a = a * a * a * (a * (a * 6 - 15) + 10); b = b * b * b * (b * (b * 6 - 15) + 10); const p = (i + 1) % n, q = (j + 1) % n; r += k * ((hash(i, j, s) * (1 - a) + hash(p, j, s) * a) * (1 - b) + (hash(i, q, s) * (1 - a) + hash(p, q, s) * a) * b); } return r; };
+  const h = new Float32Array(N * N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) h[j * N + i] = at(i / N, j / N);
+  const o = Math.round(STEP / SIZE * N), k = .0044 / (o * SIZE / N);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = h[j * N + i]!, q = (j * N + i) * 4; d[q] = 127.5 + 127.5 * Math.max(-1, Math.min(1, (h[j * N + (i + o) % N]! - a) * k)); d[q + 1] = 127.5 + 127.5 * Math.max(-1, Math.min(1, (h[(j + o) % N * N + i]! - a) * k)); d[q + 3] = 255; }
+  const t = new T.DataTexture(d, N, N); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true;
+  return t;
+}
+
 /** where his coat lies, x and z (tools/duel/ground.py, COAT) */
 export const COAT = new T.Vector2(.90, -3.42);
 
@@ -178,7 +190,7 @@ export function matter(f: Files, s: Shared) {
     return new T.ShaderMaterial({
       uniforms: {
         bare: { value: f.light.bare }, way: { value: f.light.way }, lain: { value: f.light.laid }, range: { value: new T.Vector3(f.place.ranges.bare, f.place.ranges.way, f.place.ranges.laid) }, rect: { value: new T.Vector4(...f.place.ground.rect as [number, number, number, number]) },
-        trace: s.trace, laid: s.laid, whole: s.whole, coat: { value: COAT }, time: s.time, gust: s.gust,
+        grain: { value: crust() }, trace: s.trace, laid: s.laid, whole: s.whole, coat: { value: COAT }, time: s.time, gust: s.gust,
         feet: { value: men.flatMap((m) => m.feet.value) }, hips: { value: men.map((m) => m.hips.value) } },
       vertexShader: /* glsl */ `
         attribute vec3 high; attribute vec4 leanA, leanB; uniform float laid, whole; uniform vec2 coat;
@@ -192,9 +204,10 @@ export function matter(f: Files, s: Shared) {
           gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
         }`,
       fragmentShader: /* glsl */ `
-        uniform sampler2D bare, way, lain; uniform vec3 range; uniform vec4 rect; uniform float time, gust; uniform vec4 feet[6]; uniform vec3 hips[3]; varying vec2 vUv; varying vec4 vS; varying vec3 vP, vK;
+        uniform sampler2D bare, way, lain, grain; uniform vec3 range; uniform vec4 rect; uniform float time, gust; uniform vec4 feet[6]; uniform vec3 hips[3]; varying vec2 vUv; varying vec4 vS; varying vec3 vP, vK;
         ${SKY} ${BATHED} ${HASH} ${TRACE}
-        float crust(vec2 p) { return noise(p * 31.) * .5 + noise(p * 83. + 7.) * .32 + noise(p * 211. + 3.) * .18; }
+        /* the crust's own slopes, worked out once (crust()); two layers of unlike size, so that they never repeat together */
+        vec2 grains(vec2 p) { return ((texture2D(grain, p / .64).rg - .5) * .72 + (texture2D(grain, vec2(p.y, -p.x) / .8765 + .37).rg - .5) * .60) * 2.; }
         void main() {
           vec3 to = vP - cameraPosition; float far = length(to);
           vec4 t = traced(vP.xz);
@@ -212,14 +225,13 @@ export function matter(f: Files, s: Shared) {
           for (int i = 0; i < 3; i++) { float dh = length(vP.xz - hips[i].xz) + max(0., hips[i].y - vP.y - 1.6) * 9. + max(0., -hips[i].y - 3.) * 9.; c *= 1. - .34 * exp(-dh * dh / .11) - .15 * exp(-dh * dh / .75); }
           for (int i = 0; i < 6; i++) { float d = length((vP - feet[i].xyz) * vec3(1., .5, 1.)); c *= 1. - .62 * exp(-d * d / .013) * exp(-feet[i].w * 9.); }
           float near = smoothstep(9., 1.2, far);
-          /* grains and small crumbs: they turn a little to the glow or to the blue */
+          /* grains and small crumbs: they turn a little to the glow or to the blue; on a steep wall they are laid from the side */
           vec2 g = vec2(0.);
           if (near > 0.) {
-            float e = .0035; vec3 k = abs(n); k = max(k - .2, 0.); k /= k.x + k.y + k.z;
-            float h = crust(vP.xz) * k.y + crust(vP.zy) * k.x + crust(vP.xy) * k.z;
-            vec3 a = vP + vec3(e, 0., 0.), b = vP + vec3(0., 0., e), d = vP + vec3(0., e, 0.);
-            g = vec2(crust(a.xz) * k.y + crust(a.zy) * k.x + crust(a.xy) * k.z - h, crust(b.xz) * k.y + crust(b.zy) * k.x + crust(b.xy) * k.z - h);
-            g += (crust(d.xz) * k.y + crust(d.zy) * k.x + crust(d.xy) * k.z - h) * .6; g *= .0044 / e * near * (1. + 1.3 * t.b * (1. - t.r));
+            vec3 k = abs(n); k = max(k - .2, 0.); k /= k.x + k.y + k.z;
+            g = grains(vP.xz) * k.y;
+            if (k.y < .97) { vec2 a = grains(vP.zy) * k.x, b = grains(vP.xy) * k.z; g += vec2(b.x, a.x) + (a.y + b.y) * .6; }
+            g *= near * (1. + 1.3 * t.b * (1. - t.r));
           }
           float warm = dot(g, vec2(-.26, .97)), blue = -length(g) * .25;
           c *= 1. + (warm + blue) * vec3(1.25, .85, .62);
