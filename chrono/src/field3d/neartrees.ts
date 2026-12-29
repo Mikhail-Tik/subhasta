@@ -9,7 +9,9 @@
 import * as THREE from 'three';
 import type { Tree } from '../types/sandbox';
 import type { Season } from '../core/season';
+import { Deadwood } from './deadwood';
 import { DAPPLE_GLSL } from './materials';
+import { STAND_GLSL } from './shared/stand';
 import { GRAIN_GLSL, GROUND_GLSL, LIGHT_GLSL, NEAR_GLSL, type Trees } from './trees';
 
 /** the shapes that stand for the kinds of the list (trees.ts: 0 spruce, 1 pine, 2 birch, 3 aspen, 4 oak, 5 bush); an orchard's low «oak» is
@@ -27,34 +29,35 @@ const NEAR_VS = /* glsl */ `
 ${GROUND_GLSL}
 uniform vec3 uEye; uniform float uTime; uniform vec2 uFoliage;
 ${NEAR_GLSL}
+${STAND_GLSL}
 attribute vec4 aTree;
 attribute vec3 tint; attribute vec3 turned; attribute vec3 bend; attribute vec2 card;
 varying vec3 vW; varying vec3 vN; varying vec3 vC; varying vec2 vCard; varying vec4 vHow;   /* x in leaf 1, a twig .5, bark 0; y how much of it stands; z height above its foot (m); w the height the lowest boughs begin at */
 varying vec3 vOwn; varying float vNeedle;
 float h1(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 void main() {
-  float kind = floor(aTree.w), s = fract(aTree.w), H = aTree.z;
+  float kind = floor(aTree.w), s = fract(aTree.w), H = abs(aTree.z);
   vec2 at = aTree.xy;
   float keep = nearShare(at, s, uEye);
   if (keep <= 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
-  float a = fract(s * 71.3) * 6.2832, c = cos(a), n = sin(a), broad = 0.86 + 0.28 * fract(s * 13.7);
-  if (kind > 2.5 && kind < 3.5) broad *= 0.72;
-  vec3 p = position * vec3(broad, 1.0, broad);
-  p.xz = mat2(c, n, -n, c) * p.xz;
-  vec3 q = normal; q.xz = mat2(c, n, -n, c) * q.xz;
+  /* L-106: its own trunk and crown out of its kind's one shape, and then its lean */
+  vec3 p = ownShape(position, kind, s, girthOf(kind, H), H), q = ownTurn(normal, s, position.y);
+  p.xz += trunkOff(kind, s, clamp(p.y, 0.0, 1.0));
   /* the wind along x, as the grass has it: a lean with the gust, a swing across it, the leaves' own flutter */
   float tl = uTime - at.x * 0.08, ph = s * 6.2832;
   float gust = 0.75 + 0.15 * sin(tl * 0.21) + 0.1 * sin(tl * 0.53 + 1.3);
   p.x += bend.x * gust * (0.55 + 0.45 * sin(tl * 1.3 + ph) + 0.15 * sin(tl * 2.9 + ph * 1.7));
   p.z += bend.x * 0.25 * sin(tl * 1.1 + ph * 2.3);
   p += normal * bend.y * (0.6 + 0.4 * gust) * sin(uTime * 5.1 + dot(position, vec3(47.0, 29.0, 37.0)) + ph);
-  vec3 w = vec3(at.x, ground(at) - 0.12, at.y) + p * H;
-  vW = w; vN = q; vCard = card; vOwn = position * H; vNeedle = kind < 1.5 ? 1.0 : 0.0;
+  vec3 w = vec3(at.x, ground(at) - 0.12 - (kind > 4.5 ? 0.07 * H : 0.0), at.y) + p * H;
+  vW = w; vN = q; vCard = card; vOwn = position * H; vNeedle = kind < 1.5 ? 1.0 : kind < 2.5 ? 0.25 : 0.0;   /* a birch between: its bark is of another kind */
   /* some birches and aspens have turned (the flat trees' own rule); everything turns by the end of the autumn */
   float now = kind > 1.5 ? (kind < 3.5 ? step(1.0 - max(0.06, 1.1 * uFoliage.x), h1(vec2(s, 3.0))) : smoothstep(0.35, 1.0, uFoliage.x)) : 0.0;
   vC = mix(tint, turned, now) * (0.9 + 0.2 * fract(s * 29.3));
+  /* bark: one trunk browner, the next greyer with lichen, darker or lighter */
+  if (bend.z < 0.25) vC = mix(vC, vec3(dot(vC, vec3(0.36, 0.42, 0.22))) * vec3(0.99, 1.02, 0.97), 0.75 * fract(s * 83.1)) * (0.8 + 0.42 * fract(s * 19.7));
   /* in the depth of a wood a spruce has lost its lowest boughs: each at its own height */
-  vHow = vec4(bend.z, keep, p.y * H, kind < 0.5 ? spruceFoot(s) * H : 0.0);
+  vHow = vec4(bend.z, keep, p.y * H, kind < 0.5 && aTree.z > 0.0 ? spruceFoot(s) * H : 0.0);
   gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0);
 }`;
 
@@ -106,6 +109,12 @@ void main() {
   vec3 n = normalize(vN);
   vec3 base = vC * tone;
   if (leafy) { base *= 0.72 + 0.56 * n2(vOwn.xy * 2.3 + vOwn.zz * 1.7); base = mix(base, base * vec3(1.45, 1.4, 1.15) + 0.012, fresh * 0.6); }
+  else if (vNeedle > 0.1 && vNeedle < 0.4 && vC.g > 0.3) {
+    /* a birch: white bark that peels round the trunk, with short dark dashes across it */
+    float th = atan(vOwn.z, vOwn.x), sheet = n2(vec2(th * 1.6 + 4.0, vOwn.y * 3.1)) * 0.6 + n2(vec2(th * 3.0, vOwn.y * 19.0)) * 0.4;
+    float dash = smoothstep(0.7, 0.8, n2(vec2(th * 3.4 + 9.0, vOwn.y * 26.0))) * smoothstep(0.35, 0.6, n2(vec2(th * 1.3, vOwn.y * 1.7 + 3.0)));
+    base *= (0.86 + 0.26 * sheet) * (1.0 - 0.62 * dash * (1.0 - smoothstep(14.0, 40.0, d)));
+  }
   else {
     /* bark: furrows up the trunk, moss at its foot on the shaded side */
     float r = n2(vec2(atan(vOwn.z, vOwn.x) * 9.0, vOwn.y * 2.2)) * 0.6 + n2(vec2(atan(vOwn.z, vOwn.x) * 23.0, vOwn.y * 5.0)) * 0.4;
@@ -125,9 +134,41 @@ void main() {
   gl_FragColor = vec4(inAir(col, vW, d), 1.0);
 }`;
 
+/** L-106: the long sides of a trunk cut across, so that it can bend and spread at the foot: every one at the same heights, so no seam opens */
+const RINGS = [0.3, 0.8, 1.7, 3, 4.8, 7, 9.5, 12.5, 16, 19];
+type Corner = number[];
+function ringed(g: THREE.BufferGeometry): THREE.BufferGeometry {
+  const names = ['position', 'normal', 'color', 'leaf', 'sway', 'card'] as const, from = names.map((n) => g.getAttribute(n)), out: number[][] = names.map(() => []);
+  const corner = (i: number): Corner => from.flatMap((a) => Array.from({ length: a.itemSize }, (_, c) => a.getComponent(i, c)));
+  const put = (v: Corner): void => { let o = 0; from.forEach((a, n) => { for (let c = 0; c < a.itemSize; c++) out[n]!.push(v[o++]!); }); };
+  const leaf = g.getAttribute('leaf'), n = g.getAttribute('position').count;
+  for (let i = 0; i < n; i += 3) {
+    let whole: Corner[][] = [[corner(i), corner(i + 1), corner(i + 2)]];
+    const ys = whole[0]!.map((v) => v[1]!), lo = Math.min(...ys), hi = Math.max(...ys);
+    if (leaf.getX(i) === 0 && hi - lo > 3) for (const y of RINGS) {
+      if (y <= lo + 0.05 || y >= hi - 0.05) continue;
+      const next: Corner[][] = [];
+      for (const poly of whole) {
+        const under: Corner[] = [], over: Corner[] = [];
+        poly.forEach((a, k) => {
+          const b = poly[(k + 1) % poly.length]!;
+          (a[1]! < y ? under : over).push(a);
+          if ((a[1]! < y) !== (b[1]! < y)) { const u = (y - a[1]!) / (b[1]! - a[1]!), m = a.map((v, c) => v + (b[c]! - v) * u); m[1] = y; under.push(m); over.push(m); }
+        });
+        if (under.length > 2) next.push(under); if (over.length > 2) next.push(over);
+      }
+      whole = next;
+    }
+    for (const poly of whole) for (let k = 1; k + 1 < poly.length; k++) { put(poly[0]!); put(poly[k]!); put(poly[k + 1]!); }
+  }
+  const made = new THREE.BufferGeometry();
+  names.forEach((name, k) => made.setAttribute(name, new THREE.Float32BufferAttribute(out[k]!, from[k]!.itemSize)));
+  return made;
+}
+
 /** the shape made a unit tall, in the field's own colours: what the shader needs a vertex, the rest let go */
-export function unitShape(g: THREE.BufferGeometry, shape: number, H: number, summerG: number, sway: readonly [number, number]): THREE.InstancedBufferGeometry {
-  const out = new THREE.InstancedBufferGeometry(), p = g.getAttribute('position'), n = p.count;
+export function unitShape(kit: THREE.BufferGeometry, shape: number, H: number, summerG: number, sway: readonly [number, number]): THREE.InstancedBufferGeometry {
+  const g = ringed(kit), out = new THREE.InstancedBufferGeometry(), p = g.getAttribute('position'), n = p.count;
   const pos = g.getAttribute('position').array as Float32Array, col = g.getAttribute('color').array as Float32Array, leaf = g.getAttribute('leaf').array as Float32Array, sw = g.getAttribute('sway').array as Float32Array;
   const P = new Float32Array(n * 3), T = new Uint8Array(n * 4), F = new Uint8Array(n * 4), B = new Float32Array(n * 3);
   const [green, gold] = LEAVES[shape]!, byte = (v: number): number => Math.round(255 * Math.max(0, Math.min(1, v)));
@@ -147,7 +188,7 @@ export function unitShape(g: THREE.BufferGeometry, shape: number, H: number, sum
   out.setAttribute('normal', g.getAttribute('normal').clone());
   out.setAttribute('tint', new THREE.BufferAttribute(T, 4, true)); out.setAttribute('turned', new THREE.BufferAttribute(F, 4, true));
   out.setAttribute('bend', new THREE.BufferAttribute(B, 3)); out.setAttribute('card', g.getAttribute('card').clone());
-  out.instanceCount = 0;
+  out.instanceCount = 0; g.dispose();
   return out;
 }
 
@@ -158,6 +199,7 @@ export class NearTrees {
   readonly mesh: THREE.Mesh;
   private readonly kinds: (THREE.Mesh<THREE.InstancedBufferGeometry> | null)[] = SHAPES.map(() => null);
   private readonly material: THREE.ShaderMaterial;
+  readonly fallen: Deadwood;
   private readonly at = new THREE.Vector3(1e9, 1e9, -1);
   private sheet: { drop(): void } | null = null;
   private season: Season | null = null;
@@ -172,6 +214,8 @@ export class NearTrees {
       vertexShader: NEAR_VS, fragmentShader: NEAR_FS, side: THREE.DoubleSide });
     this.mesh = new THREE.Mesh(new THREE.BufferGeometry(), this.material);
     this.mesh.name = 'Деревья вокруг зрителя'; this.mesh.frustumCulled = false;
+    /* L-107: what has fallen lies among them */
+    this.fallen = new Deadwood(trees, shared); this.mesh.add(this.fallen.mesh);
   }
 
   /** D-72: the build under way, so that whoever asks while it runs waits for the same one */
@@ -225,6 +269,7 @@ export class NearTrees {
     (this.trees.uniforms.uNear!.value as THREE.Vector2).set(on ? this.radius * 0.66 : 0, on ? this.radius : 0);
     this.mesh.visible = on;
     if (!on) return;
+    this.fallen.update(eye, this.radius + 16);
     const x = Math.round(eye.x / 12) * 12, z = Math.round(eye.z / 12) * 12;
     if (x === this.at.x && z === this.at.y && this.at.z === this.trees.listed) return;
     this.at.set(x, z, this.trees.listed);
@@ -235,7 +280,7 @@ export class NearTrees {
     }
     /* the nearest first: what stands behind them is then not painted */
     found.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
-    for (const [, i] of found) by[shapeOf(Math.floor(L[i + 3]!), L[i + 2]!)]!.push(L[i]!, L[i + 1]!, L[i + 2]!, L[i + 3]!);
+    for (const [, i] of found) by[shapeOf(Math.floor(L[i + 3]!), Math.abs(L[i + 2]!))]!.push(L[i]!, L[i + 1]!, L[i + 2]!, L[i + 3]!);
     this.count = 0;
     this.kinds.forEach((m, k) => {
       if (!m) return;
@@ -255,6 +300,6 @@ export class NearTrees {
   dispose(): void {
     this.dead = true;
     for (const m of this.kinds) m?.geometry.dispose();
-    this.mesh.geometry.dispose(); this.material.dispose(); this.sheet?.drop(); this.sheet = null;
+    this.mesh.geometry.dispose(); this.material.dispose(); this.fallen.dispose(); this.sheet?.drop(); this.sheet = null;
   }
 }

@@ -5,6 +5,7 @@ through a low town, a lake cut by a tile's edge (board A-39: the descent's rung 
 
     python3 -I tools/globe_water.py --mask data/globe/water/petersburg.json --build /tmp/wc    the mask from ESA WorldCover tiles
     python3 -I tools/globe_water.py                                                           every tile under every mask
+    python3 -I tools/globe_water.py --deep data/globe/water/petersburg.json                    levels 7 and 8 over the town (its `deep`)
 
 A mask is data/globe/water/<name>.png, the share of water 0..255 in a plate carrée box, with its <name>.json: the box, the source,
 the licence and what was taken out of it. Within the box the mask decides, faded out over its last 10 km so no edge shows: its water
@@ -210,16 +211,158 @@ def build(meta_path, tiles_dir):
     print(meta['mask'], cols, rows)
 
 
+# ---- level 7 over a town: the level-6 picture carried down, the elevations' sharp light, then the mask's water ----------
+DEM_URL = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'
+DEM_CACHE = os.environ.get('DEM_CACHE', '/tmp/globe-dem')
+DEM_ZOOM = {7: 11}
+
+
+def dem_tile(z, x, y):
+    import time
+    import urllib.request
+    path = os.path.join(DEM_CACHE, str(z), str(x), f'{y}.png')
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(DEM_URL.format(z=z, x=x, y=y), headers={'User-Agent': 'chronoglobe-relief'}), timeout=60) as r:
+                    data = r.read()
+                with open(path + '.part', 'wb') as f:
+                    f.write(data)
+                os.replace(path + '.part', path)
+                break
+            except Exception as e:
+                if attempt == 3:
+                    raise RuntimeError(f'elevations {z}/{x}/{y}: {e}')
+                time.sleep(2 * (attempt + 1))
+    a = np.asarray(Image.open(path).convert('RGB')).astype(np.float32)
+    return a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768
+
+
+def merc(lon, lat, z):
+    n = 2 ** z * 256
+    x = (lon + 180) / 360 * n
+    y = (1 - np.log(np.tan(np.radians(lat)) + 1 / np.cos(np.radians(lat))) / math.pi) / 2 * n
+    return x, y
+
+
+def bilinear(img, x, y):
+    h, w = img.shape[:2]
+    x, y = np.clip(x, 0, w - 1.001), np.clip(y, 0, h - 1.001)
+    x0, y0 = x.astype(int), y.astype(int)
+    fx, fy = x - x0, y - y0
+    if img.ndim == 3:
+        fx, fy = fx[..., None], fy[..., None]
+    return img[y0, x0] * (1 - fx) * (1 - fy) + img[y0, x0 + 1] * fx * (1 - fy) + img[y0 + 1, x0] * (1 - fx) * fy + img[y0 + 1, x0 + 1] * fx * fy
+
+
+def sample_dem(lon, lat, z):
+    x, y = merc(lon, lat, z)
+    x, y = x - 0.5, y - 0.5
+    tx0, tx1 = int(np.floor(x.min() / 256)), int(np.floor(x.max() / 256)) + 1
+    ty0, ty1 = int(np.floor(y.min() / 256)), int(np.floor(y.max() / 256)) + 1
+    mosaic = np.zeros(((ty1 - ty0 + 1) * 256, (tx1 - tx0 + 1) * 256), np.float32)
+    for tx in range(tx0, tx1 + 1):
+        for ty in range(ty0, ty1 + 1):
+            mosaic[(ty - ty0) * 256:(ty - ty0 + 1) * 256, (tx - tx0) * 256:(tx - tx0 + 1) * 256] = dem_tile(z, tx % 2 ** z, ty)
+    return bilinear(mosaic, x - tx0 * 256, y - ty0 * 256)
+
+
+def hillshade(elev, lat, step_deg, az=315.0, alt=45.0):
+    """as tools/globe_fine.py draws it"""
+    dx = step_deg * 111320.0 * np.cos(np.radians(lat))
+    dy = step_deg * 110574.0
+    gy, gx = np.gradient(elev)
+    sx, sy = gx / dx, -gy / dy
+    slope = np.arctan(np.hypot(sx, sy))
+    aspect = np.arctan2(-sx, -sy)
+    a, z = np.radians(az), np.radians(90 - alt)
+    return np.clip(np.cos(z) * np.cos(slope) + np.sin(z) * np.sin(slope) * np.cos(a - aspect), 0, 1)
+
+
+class Six:
+    """the finest tiles under a point (level 6, or 5 or 4 where the page has none finer) read once: their colour and their light"""
+    def __init__(self):
+        self.cache = {}
+
+    def tile(self, k, c, r):
+        if (k, c, r) not in self.cache:
+            p = os.path.join(FINE, str(k), f'{c}_{r}.jpg')
+            self.cache[(k, c, r)] = np.asarray(Image.open(p).convert('RGB'), np.float32) / 255.0 if os.path.exists(p) else None
+        return self.cache[(k, c, r)]
+
+    def at(self, lon, lat):
+        rgb, shade = np.zeros(lon.shape + (3,), np.float32), np.zeros(lon.shape, np.float32)
+        left = np.ones(lon.shape, bool)
+        for k in (6, 5, 4, 3):
+            d = deg(k)
+            c, r = np.floor((lon + 180) / d).astype(int), np.floor((90 - lat) / d).astype(int)
+            for cc, rr in set(zip(c[left].tolist(), r[left].tolist())):
+                img = self.tile(k, cc, rr)
+                if img is None:
+                    continue
+                sel = left & (c == cc) & (r == rr)
+                x = (lon[sel] + 180 - cc * d) / d * N + M - 0.5
+                y = (90 - lat[sel] - rr * d) / d * N + M - 0.5
+                rgb[sel] = bilinear(img[:S], x, y)
+                shade[sel] = bilinear(img[S:, :, 0], x, y)
+                left &= ~sel
+            if not left.any():
+                return rgb, shade
+        raise SystemExit('no fine tile under a part of the box: run globe_fine.py for it first')
+
+
+def deep(k, c, r, six):
+    """a tile of level 7 or 8: level 6 carried down, with the elevations' own light at this scale (as globe_fine.py lays it)"""
+    lon, lat = grid(k, c, r)
+    step = deg(k) / N
+    rgb6, shade6 = six.at(lon, lat)
+    hs = hillshade(sample_dem(lon, lat, DEM_ZOOM[k]), lat, step)
+    hs_c = blur(hs, 2 ** (k - 6))
+    shade = np.clip(shade6 + 0.6 * 1.1 * (hs - hs_c), 0, 1)
+    lr = 0.3 * np.log(np.maximum(shade, 0.02) / np.maximum(shade6, 0.02))
+    detail = np.exp(0.26 * np.tanh(lr / 0.26))
+    out = np.clip(rgb6 * detail[..., None], 0, 1)
+    os.makedirs(os.path.join(FINE, str(k)), exist_ok=True)
+    pic = np.zeros((2 * S, S, 3), np.uint8)
+    pic[:S] = (out * 255 + 0.5).astype(np.uint8)
+    pic[S:] = (np.repeat(shade[..., None], 3, -1) * 255 + 0.5).astype(np.uint8)
+    Image.fromarray(pic).save(os.path.join(FINE, str(k), f'{c}_{r}.jpg'), 'JPEG', quality=Q, optimize=True, progressive=True, subsampling=0)
+
+
+def listed(k, names):
+    """the page's list of fine tiles (fine.json) gets the new ones"""
+    p = os.path.join(os.path.dirname(FINE), 'fine.json')
+    m = json.load(open(p, encoding='utf-8'))
+    have = set(m['tiles'].get(str(k), []))
+    m['tiles'][str(k)] = sorted(have | set(names), key=lambda s: tuple(int(x) for x in s.split('_')))
+    m['degrees'][str(k)] = deg(k)
+    json.dump(m, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--mask', help='a mask\'s json, with --build: make its picture')
     ap.add_argument('--build', help='the folder of the ESA WorldCover tiles')
     ap.add_argument('--levels', default='3,4,5,6')
+    ap.add_argument('--deep', help='levels 7 and 8 under a mask: the json\'s `deep` boxes, level by level')
     a = ap.parse_args()
     if a.build:
         build(a.mask, a.build)
         return
     masks = load_masks()
+    if a.deep:
+        meta = json.load(open(a.deep, encoding='utf-8'))
+        six = Six()
+        for k, box in sorted((int(k), b) for k, b in meta['deep'].items()):
+            names = []
+            for c, r in tiles_over(k, *box):
+                deep(k, c, r, six)
+                lay(k, c, r, masks)
+                names.append(f'{c}_{r}')
+            listed(k, names)
+            print(f'level {k}: {len(names)} tiles', flush=True)
+        return
     for k in [int(x) for x in a.levels.split(',')]:
         done = sum(lay(k, c, r, masks) for meta, _ in masks for c, r in tiles_over(k, *meta['box']))
         print(f'level {k}: {done} tiles', flush=True)

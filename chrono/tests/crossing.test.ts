@@ -20,7 +20,7 @@ interface Inside { track(a: ArmyUnit): { ways: { over?: { way: number; form: num
 interface Men { alive: number[]; manAt(row: number, n: number, out: Float64Array): boolean }
 
 /** a way over the bridge, not one of a column that winds between the others on the field (L-76) */
-const onDeckWay = (inside: Inside, way: number): boolean => inside.ways.lines[way]!.p.some((q) => q.y > -9000);
+const onDeckWay = (inside: Inside, way: number): boolean => !inside.ways.lines[way]!.across && inside.ways.lines[way]!.p.some((q) => q.y > -9000);
 
 const field = async (id: string) => {
   const b = ix.battles.get(id)!, m = (grounds.grounds as unknown as GroundManifest[]).find((q) => q.battleId === id)!, { heights, marks } = await groundOf(m);
@@ -29,7 +29,7 @@ const field = async (id: string) => {
   const plan = readPlan(relief(planOf(m.files.ground)), g, b.date.start)!;
   g.roads = RoadNet.of(g, plan.masonry, plan.city?.march);
   const crowd = new Crowd(new THREE.DataTexture(new Float32Array(4), 2, 2, THREE.RedFormat, THREE.FloatType), new THREE.Vector4(0, 0, 1, 1), 1024, 16);
-  const army = new Army(b, g, crowd, ix, 1);
+  const army = new Army(b, g, crowd, ix, 1, [], [], undefined, plan.masonry);
   return { b, g, plan, crowd, army, inside: army as unknown as Inside, men: crowd as unknown as Men };
 };
 const smolensk = field('smolensk');

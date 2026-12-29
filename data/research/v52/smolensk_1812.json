@@ -38,6 +38,12 @@
    "author_or_institution": "Полное собрание законов Российской империи (Собрание первое). Книга чертежей и рисунков. Планы городов; экземпляр Библиотеки Конгресса",
    "title": "План губернскому городу Смоленску, конфирмован 16 ноября 1779 г. (литография изд. 1839 г.; LOC 2018759698)",
    "read_url": "https://www.loc.gov/item/2018759698/"
+  },
+  "chambray-1825-1": {
+   "source_type": "memoirs_letters",
+   "author_or_institution": "Ж. де Шамбре (G. de Chambray)",
+   "title": "Histoire de l’expédition de Russie. Seconde édition. Tome premier. Paris, 1825",
+   "read_url": "https://www.digitale-sammlungen.de/de/view/bsb10405137"
   }
  },
  "plans": {
@@ -1518,6 +1524,26 @@
        }
       ],
       "time_label": "до рассвета, правое крыло: Красненское предместье и Королевский бастион"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "01:00",
+      "px": [
+       756,
+       1932
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "268",
+        "flag": "S"
+       }
+      ],
+      "time_label": "снимаются по приказу очистить город",
+      "note": "по приказу в ночь на 6 (18) августа; место до приказа — допущение"
      }
     ],
     "commander": "П. Г. Лихачёв",
@@ -1548,6 +1574,26 @@
        }
       ],
       "time_label": "в Королевском бастионе"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "01:00",
+      "px": [
+       803,
+       2080
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "268",
+        "flag": "S"
+       }
+      ],
+      "time_label": "снимаются по приказу очистить город",
+      "note": "по приказу в ночь на 6 (18) августа; место до приказа — допущение"
      }
     ],
     "unit_id": "ru-c6"
@@ -1626,6 +1672,26 @@
        }
       ],
       "time_label": "левое крыло: Никольское предместье и Рачевка"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "01:00",
+      "px": [
+       1183,
+       1900
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "268",
+        "flag": "S"
+       }
+      ],
+      "time_label": "снимаются по приказу очистить город",
+      "note": "по приказу в ночь на 6 (18) августа; место до приказа — допущение"
      }
     ],
     "commander": "Д. П. Неверовский",
@@ -2837,6 +2903,16 @@
       "flag": "S"
      }
     ]
+   },
+   {
+    "value": "от 30 до 35 футов (≈9,7–11,4 м)",
+    "sources": [
+     {
+      "edition": "chambray-1825-1",
+      "page": "310",
+      "flag": "V"
+     }
+    ]
    }
   ],
   "thickness": [
@@ -2857,6 +2933,16 @@
       "edition": "bogdanovich-1859-1",
       "page": "251",
       "flag": "S"
+     }
+    ]
+   },
+   {
+    "value": "18 футов у основания (≈5,8 м)",
+    "sources": [
+     {
+      "edition": "chambray-1825-1",
+      "page": "310",
+      "flag": "V"
      }
     ]
    }
@@ -2907,6 +2993,31 @@
      "edition": "grachev-1911",
      "page": "1–5",
      "flag": "S"
+    }
+   ]
+  },
+  "guard": {
+   "units": [
+    "smol-ru-24",
+    "smol-ru-7",
+    "smol-ru-27"
+   ],
+   "evidence": "mentioned",
+   "text": "Войска Дохтурова 5 (17) августа 1812 г. — за зубцами стены",
+   "placed": "источник говорит о войсках Дохтурова вообще; какие батальоны стояли на стене и у каких зубцов — реконструкция",
+   "sources": [
+    {
+     "edition": "chambray-1825-1",
+     "page": "312–313",
+     "flag": "V",
+     "quote": "Cependant Doktorof avait réparti les troupes avec lesquelles il devait défendre Smolensk dans les faubourgs, les ouvrages extérieurs, dans les chemins couverts et derrière les créneaux du sommet de la muraille",
+     "quote_ru": "в предместьях, в наружных укреплениях, в прикрытых путях и за зубцами на верху стены (перевод редакции)"
+    },
+    {
+     "edition": "chambray-1825-1",
+     "page": "316",
+     "flag": "V",
+     "note": "пушки, бессильные против стены, направили на зубцы"
     }
    ]
   }

@@ -20,7 +20,9 @@ export interface LadderSpec {
   /** the scene's route id (data/eras GroundRoute, engine 'room') */
   route: string;
   country: { name: string; fly: Pose };
-  town: { name: string; fly: Pose };
+  town: { name: string; fly: Pose;
+    /** what stood there in the ladder's year and is known where it stood: small names on the town, shown on this rung only */
+    marks?: { name: string; lat: number; lng: number; side: 'left' | 'right'; dy: number }[] };
   /** the quarter: from the globe (`fly`) where the globe is sharp enough, or from the scene's own air over its yard (`sight`) */
   quarter?: { name: string; fly?: Pose; sight?: InSight };
   /** the last rung's name: what the eyes find there (a table, a bench) */
@@ -43,9 +45,16 @@ export const LADDERS: Record<string, LadderSpec> = {
     route: 'lomonosov-lab-1752',
     earth: [54, 26, 9800, 0, 0],
     country: { name: 'Россия', fly: [59.2, 33.5, 2300, 22, 0] },
-    town: { name: 'Петербург', fly: [59.94, 30.3, 70, 38, 0] },
-    /* at a few kilometres the globe's ground is a blur: the island is seen from the scene's own air, over the yard on the 2-я линия */
-    quarter: { name: 'Васильевский остров', sight: { space: 'yard', x: -30, y: 12, z: 10, bearing: 65, tilt: -17, lens: 55 } },
+    /* the town to the right of the words, the gulf under them; low enough that the delta's islands read (fine tiles of level 6) */
+    town: { name: 'Петербург', fly: [59.95, 30.18, 48, 36, 0],
+      /* both stand where they stood in 1756 (the fortress from 1703, the Admiralty from 1704): their places are today's */
+      marks: [
+        { name: 'Петропавловская крепость', lat: 59.9500, lng: 30.3167, side: 'right', dy: -26 },
+        { name: 'Адмиралтейство', lat: 59.9375, lng: 30.3086, side: 'right', dy: 22 },
+      ] },
+    /* at a few kilometres the globe's ground is a blur: the island is seen from the scene's own air, over the yard on the 2-я линия, from
+       26 m over the neighbours' roofs, so the spires and the Kunstkamera stand over them (board LAB-4: the quarter is built round it) */
+    quarter: { name: 'Васильевский остров', sight: { space: 'yard', x: -48, y: 26, z: 17, bearing: 65, tilt: -12, lens: 55 } },
     /* the last rung is the experiment with copper and fire (src/lomonosov, board LAB-2): the eyes come in under the ceiling at the hall's
        door and sit down at the table by themselves in 2.6 s (the point the LAB lane gave on the board, 28 Dec); the report that records
        such experiments is of 1756, so the whole ladder is of 1756 (the coordinator, 28 Dec) */

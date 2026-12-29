@@ -37,7 +37,7 @@ import ERAS from 'virtual:chrono-eras';
 import type { See } from './core/fieldpauses';
 import type { FindsLayer } from './ui/finds';
 import type { EntityRef } from './core/links';
-import type { LatLng } from './core/math';
+import { llToVec, type LatLng } from './core/math';
 import { sameTimeOf } from './core/sametime';
 import { readGrounds } from './field3d/manifest';
 import type { FieldView } from './field3d/atlasView';
@@ -885,6 +885,38 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     const s = scene.spaces[0]!, [x, y, z] = s.eye, [ax, ay, az] = s.aim, h = Math.hypot(ax - x, az - z);
     return { mode: 'room' as const, space: s.id, x, y, z, bearing: (Math.atan2(ax - x, -(az - z)) * 180) / Math.PI, tilt: (Math.atan2(ay - y, h) * 180) / Math.PI, lens: s.fov ?? 60 };
   };
+  /* the town's own names (LadderSpec.town.marks): drawn over the globe on the town rung, each with a thin leader to its point */
+  type V3 = typeof stage.camera.position;
+  let ladderMarks: { el: HTMLElement; v: V3; side: 'left' | 'right'; dy: number }[] = [];
+  const ladderMarksOff = (): void => { for (const m of ladderMarks) m.el.remove(); ladderMarks = []; };
+  const ladderMarksOn = (): void => {
+    ladderMarksOff();
+    for (const m of ladder?.spec.town.marks ?? []) {
+      const el = document.createElement('div'); el.className = `cg-ds-mark cg-ds-mark-${m.side}`;
+      const name = document.createElement('span'); name.textContent = m.name; el.append(document.createElement('i'), name);
+      spuskHost?.append(el);
+      const u = llToVec(m.lat, m.lng);
+      ladderMarks.push({ el, v: stage.camera.position.clone().set(u[0], u[1], u[2]), side: m.side, dy: m.dy });
+    }
+  };
+  const ladderMarksAt = (): void => {
+    if (!ladderMarks.length) return;
+    const cam = stage.camera, w = innerWidth, h = innerHeight, p = cam.position.clone();
+    /* the names come once the camera has come down to the rung (not on the way, when the town passes under the words), and none
+       stands under the words themselves */
+    const want = ladder?.spec.town.fly[2] ?? 0, settled = Math.abs((stage.distanceKm ?? 0) - want) < want * 0.1;
+    const words = (spuskHost ?? shell.element).querySelector('.cg-ds-words')?.getBoundingClientRect();
+    for (const m of ladderMarks) {
+      const front = m.v.dot(p.copy(cam.position).sub(m.v)) > 0;
+      p.copy(m.v).project(cam);
+      const x = (p.x + 1) / 2 * w, y = (1 - p.y) / 2 * h, span = (m.el.lastElementChild as HTMLElement | null)?.offsetWidth ?? 200;
+      const x0 = m.side === 'right' ? x - 8 : x - span - 28, x1 = m.side === 'right' ? x + span + 28 : x + 8, y0 = y + Math.min(0, m.dy) - 14, y1 = y + Math.max(0, m.dy) + 14;
+      const under = !!words && x0 < words.right + 12 && x1 > words.left - 12 && y0 < words.bottom + 12 && y1 > words.top - 12;
+      const on = settled && !under && front && p.z < 1 && x > 0 && x < w && y > 0 && y < h;
+      m.el.style.opacity = on ? '1' : '0';
+      if (on) { m.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`; m.el.style.setProperty('--dy', `${m.dy}px`); }
+    }
+  };
   const ladderGo = (stop: Stop): void => {
     const L = ladder, d = descent;
     if (!d || !L) return;
@@ -892,6 +924,8 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (!rung || !route) return;
     const pose = rung.fly, inScene = !!paris && standaloneId === route.id, inLab = !!lab, out = inScene || inLab;
     spuskHost?.classList.toggle('cg-ds-in-scene', !pose);
+    if (rung.id === 'town') ladderMarksOn(); else ladderMarksOff();
+    stage.riversQuiet = rung.id === 'town';
     document.documentElement.classList.toggle('cg-spusk-man', !pose);
     if (pose) {
       let left = !out;
@@ -950,6 +984,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     if (descent) stopSpusk();
     ladder = spec ? { spec, scene: null } : null;
     /* a scene hides the page's own layer while it is open (field3d/room/index.ts): a ladder's rail stands in a layer of its own beside it */
+    if (spec) document.documentElement.dataset.ladder = spec.route; else delete document.documentElement.dataset.ladder;
     if (spec) { spuskHost = document.createElement('div'); spuskHost.className = 'cg-spusk cg-ds-float'; shell.element.parentElement!.append(spuskHost); }
     descent = spec ? new Descent(spuskHost!, { go: ladderGo, leave: () => stopSpusk() }, ladderRungs(spec)) : new Descent(shell.element, { go: spuskGo, leave: () => stopSpusk() });
     if (spec) {
@@ -961,7 +996,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       const far = ix.chapters.map((c, i) => ({ c, i })).filter(({ c }) => !(year(c.date.start) <= y && year(c.date.end ?? c.date.start) >= y));
       spuskDim = document.createElement('style');
       spuskDim.textContent = [...far.map(({ i }) => `.cg-spot[data-chapter="${i}"]`), ...[...ix.fields.values()].filter((b) => year(b.date.start) !== y).map((b) => `.cg-spot[data-battle="${b.id}"]`),
-        `.cg-pin[data-year]:not([data-year="${y}"])`, '.cg-fig-scene'].map((q) => `${q}:is(.cg-spot-on,.cg-pin-on,.cg-fig-on)`)
+        `.cg-pin[data-year]:not([data-year="${y}"])`, '.cg-pin-group', '.cg-pin:not(.cg-pin-time)', '.cg-fig-scene'].map((q) => `${q}:is(.cg-spot-on,.cg-pin-on,.cg-fig-on)`)
         .map((q) => `:root.cg-spusk-on ${q}`).join(',') + '{opacity:0!important;pointer-events:none!important;transition:opacity .6s}'
         /* the sovereigns' medallions are those of the globe's own day, not of the scene's year (Catherine II over 1752 would read as a mistake);
            on a scene's ladder, and on it only, what is of another age is off the globe: the globe itself keeps all of it */
@@ -988,7 +1023,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     spuskVeil?.remove(); spuskVeil = null; spuskWarOff();
     if (!descent) return;
     clearInterval(spuskWait);
-    labLeave(); descent.dispose(); descent = null; ladder = null; spuskHost?.remove(); spuskHost = null; stage.minard = false; stage.descent = false;
+    labLeave(); ladderMarksOff(); stage.riversQuiet = false; delete document.documentElement.dataset.ladder; descent.dispose(); descent = null; ladder = null; spuskHost?.remove(); spuskHost = null; stage.minard = false; stage.descent = false;
     shell.element.classList.remove('cg-spusk', 'cg-spusk-ground'); document.documentElement.classList.remove('cg-spusk-on', 'cg-spusk-man'); spuskDim?.remove(); spuskDim = null;
     if (/^#spusk(?:-|$)/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     dirty = true;
@@ -1610,7 +1645,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     links?.update(frame.day); pauses?.update(frame, clock.playing); findsMoment();
     if (!pausesAsk && clock.playing) readyPauses().catch(() => {});
     timeline.update(frame, clock.playing);
-    stage.draw(frame, dt, shell.keep());
+    /* a ladder's globe is of its own year and close to the ground: the green calmer and darker than the globe's day near the ground */
+    stage.draw(ladder && descent ? { ...frame, air: { ...frame.air, saturation: frame.air.saturation * 0.74, exposure: frame.air.exposure * 0.88 } } : frame, dt, shell.keep());
+    if (ladder && descent) ladderMarksAt();
     lessonGate?.submit(0);
     if (diving && cloud && !cloudHeld) { const u = stage.diveProgress; cloud.style.opacity = (u <= 0.5 ? 0 : u >= 0.97 ? 1 : ((x) => x * x * (3 - 2 * x))((u - 0.5) / 0.47)).toFixed(3); }
     /* the first screen is drawn (tools/measure.mjs weighs what was asked for before it); the finds' rings come after it */
@@ -1753,7 +1790,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   function diveInto(route: GroundRoute): Promise<void> {
     const same = !!paris && (route.engine === 'paris' ? paris.kind !== 'room' : route.engine === 'room' && standaloneId === route.id);
     if (same) return Promise.resolve();
-    const label = { title: route.title, note: yearOf(route.year) };
+    /* on a ladder the rail says where one is and in which year: the scene's own name and year (1752 under a ladder of 1756) are not
+       put on its cloud */
+    const label = ladder && descent ? undefined : { title: route.title, note: yearOf(route.year) };
     /* D-58: a page opened at a scene's own address has no globe to fly from. The scene's name stands on the haze at once, before
        its scripts are read and its picture is built (seconds on a machine without a graphics card), and the haze stays until the
        scene's first frame thins it (`shown`) */
@@ -2013,7 +2052,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         const [[{ mountRoom }, data]] = await Promise.all([Promise.all([import('./field3d/room'), scene]), dive]);
         if (token !== generation) return;
         /* …and its opening words come under the name while the picture is built */
-        if (cloud && !(paris && standaloneId === id)) { hazeLine(data.lede.text); await painted(); if (token !== generation) return; }
+        if (cloud && !(paris && standaloneId === id) && !(ladder && descent)) { hazeLine(data.lede.text); await painted(); if (token !== generation) return; }
         comparing = '';
         leaveOrCancel();
         closeScene();
@@ -2027,7 +2066,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         else {
           const stops = routes.filter((r) => r.engine === 'room').map((r) => ({ id: r.id, title: r.title, year: r.year, place: r.place ?? '' }));
           /* where one can go on from the scene: the grounds and the scenes of its year near it (field3d/shared/doors.ts) */
-          paris = mountRoom(rail.parentElement!, stage.renderer, data, calls => shown(id, calls), stops, neighboursOf(route, routes, placeOf)); standaloneId = id; roomData = data;
+          /* on a ladder's rung over the scene, the eye comes down onto the rung's own view (ui/ladders.ts) */
+          const onto = ladder && descent && ladder.spec.route === id ? ladderRungs(ladder.spec).find((r) => r.id === descent!.stop)?.sight : undefined;
+          paris = mountRoom(rail.parentElement!, stage.renderer, data, calls => shown(id, calls), stops, neighboursOf(route, routes, placeOf), onto ? { mode: 'room', ...onto } : undefined); standaloneId = id; roomData = data;
         }
         /* the scene is under its own haze now: the globe's cloud thins away over it */
         cloudOff();
@@ -2294,9 +2335,9 @@ if (host && location.hash === '#gagarin-1961') {
     console.error(error);
     host.textContent = 'Кабина не загрузилась. Обновите страницу.';
   });
-} else if (host && location.hash === '#lomonosov') {
+} else if (host && /^#lomonosov(-1752)?$/.test(location.hash)) {
   /* «Прожить опыт Ломоносова»: a place of its own, read only when it is asked for */
-  import('./lomonosov').then((m) => m.laboratory(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Лаборатория не открылась. Обновите страницу.'; });
+  import('./lomonosov').then((m) => m.laboratory(host, { hearth: location.hash === '#lomonosov-1752' })).catch((e: unknown) => { console.error(e); host.textContent = 'Лаборатория не открылась. Обновите страницу.'; });
 } else if (host) {
   /* the cartridge: its core first — the film is drawn from it — and its shelves when something asks for them, files beside the page */
   const era = window.__CHRONO_ERA && ERAS.eras[window.__CHRONO_ERA] ? window.__CHRONO_ERA : ERAS.default;

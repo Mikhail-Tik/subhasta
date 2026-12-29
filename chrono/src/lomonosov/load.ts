@@ -1,6 +1,8 @@
 import * as T from 'three';
 import airBin from './air.bin?url&no-inline';
 import grids from './air.json';
+import forgeBin from './forge.bin?url&no-inline';
+import forge from './forge.json';
 import bin from './bench.bin?url&no-inline';
 import bench from './bench.json';
 import liveBin from './live.bin?url&no-inline';
@@ -12,6 +14,9 @@ import dayA from './lab-day-a.webp?url&no-inline';
 import dayB from './lab-day-b.webp?url&no-inline';
 import fireA from './lab-fire-a.webp?url&no-inline';
 import fireB from './lab-fire-b.webp?url&no-inline';
+import colourForge from './lab-colour-forge.webp?url&no-inline';
+import normalForge from './lab-normal-forge.webp?url&no-inline';
+import roughForge from './lab-rough-forge.webp?url&no-inline';
 import normalOwn from './lab-normal-own.webp?url&no-inline';
 import probe from './lab-probe.webp?url&no-inline';
 import roughA from './lab-rough-a.webp?url&no-inline';
@@ -19,10 +24,10 @@ import roughB from './lab-rough-b.webp?url&no-inline';
 import roughOwn from './lab-rough-own.webp?url&no-inline';
 import yard from './lab-yard.webp?url&no-inline';
 
-export interface Part { kind: string; set: string; item: string; mat: string; tint?: string; geometry: T.BufferGeometry }
+export interface Part { kind: string; set: string; item: string; mat: string; tint?: string; /** the year it came into the room, if later than 1752 */ year?: number; geometry: T.BufferGeometry }
 export interface Maps { colour: T.Texture; rough: T.Texture; day: T.Texture; fire: T.Texture }
 export interface Air { map: T.Data3DTexture; lo: T.Vector3; step: number; n: T.Vector3 }
-interface Raw { kind: string; set?: string; item?: string; mat?: string; tint?: string; min: number[]; size: number[]; vertices: number; indices: number; position: number; normal: number; uv: number; index: number; joints?: number; weights?: number }
+interface Raw { kind: string; year?: number; set?: string; item?: string; mat?: string; tint?: string; min: number[]; size: number[]; vertices: number; indices: number; position: number; normal: number; uv: number; index: number; joints?: number; weights?: number }
 
 const vec = (a: number[]): T.Vector3 => new T.Vector3(a[0], a[1], a[2]);
 
@@ -42,7 +47,7 @@ function shape(p: Raw, buffer: ArrayBuffer): Part {
   /* the box the positions are counted in goes to the shader (finish.ts `lo`, `span`) */
   g.userData = { lo: vec(p.min), span: vec(p.size) };
   g.boundingSphere = new T.Sphere(vec(p.min).addScaledVector(vec(p.size), .5), vec(p.size).length() / 2);
-  return { kind: p.kind, set: p.set ?? '', item: p.item ?? '', mat: p.mat ?? '', ...(p.tint ? { tint: p.tint } : {}), geometry: g };
+  return { kind: p.kind, set: p.set ?? '', item: p.item ?? '', mat: p.mat ?? '', ...(p.tint ? { tint: p.tint } : {}), ...(p.year ? { year: p.year } : {}), geometry: g };
 }
 
 /* one great shape cut into pieces a metre or so wide, so that what is behind the viewer or beyond the frame is not drawn */
@@ -66,15 +71,24 @@ function pieces(p: Part, wide: number): Part[] {
 
 /* The laboratory is modelled and its light reckoned in Blender (tools/lomonosov/). What stands still carries its light in maps, the
    windows' and the fires' apart; what moves takes its light from a lattice of the air (`air`). */
-export async function laboratoryFiles(renderer: T.WebGLRenderer) {
-  const image = async (url: string, srgb = false, up = true): Promise<T.Texture> => {
+/** the files read into the browser's own store while the viewer still looks about the hall: sitting down then waits for nothing */
+let ahead: Promise<void> | null = null;
+export const aheadOf = (): Promise<void> => (ahead ??= Promise.all([bin, liveBin, airBin, colourA, roughA, dayA, fireA, colourB, roughB, dayB, fireB, colourOwn, roughOwn, normalOwn, probe, yard, forgeBin, colourForge, roughForge, normalForge]
+  .map((url) => fetch(url, { priority: 'low' } as RequestInit).then((r) => r.arrayBuffer()))).then(() => undefined, () => { ahead = null; }));
+
+const reader = (renderer: T.WebGLRenderer) => ({
+  async image(url: string, srgb = false, up = true): Promise<T.Texture> {
     const t = await new T.TextureLoader().loadAsync(url);
     t.flipY = up;
     if (srgb) t.colorSpace = T.SRGBColorSpace;
     t.anisotropy = Math.min(new URLSearchParams(location.search).has('plain') ? 1 : 8, renderer.capabilities.getMaxAnisotropy());
     return t;
-  };
-  const bytes = async (url: string): Promise<ArrayBuffer> => { const r = await fetch(url); if (!r.ok) throw new Error(url); return r.arrayBuffer(); };
+  },
+  async bytes(url: string): Promise<ArrayBuffer> { const r = await fetch(url); if (!r.ok) throw new Error(url); return r.arrayBuffer(); },
+});
+
+export async function laboratoryFiles(renderer: T.WebGLRenderer) {
+  const { image, bytes } = reader(renderer);
   const [still, moving, lattice, ...m] = await Promise.all([
     bytes(bin), bytes(liveBin), bytes(airBin),
     image(colourA, true), image(roughA), image(dayA), image(fireA),
@@ -98,6 +112,13 @@ export async function laboratoryFiles(renderer: T.WebGLRenderer) {
     places: bench.places, items: live.items as Record<string, { origin: number[]; gran?: number; r?: number }>, rig: live.rig as Rig,
   };
 }
+/** the things of the glass experiment of 1752, each about its own middle, with maps of their own (tools/lomonosov/forge.py) */
+export async function forgeFiles(renderer: T.WebGLRenderer) {
+  const { image, bytes } = reader(renderer), [b, colour, rough, normal] = await Promise.all([bytes(forgeBin), image(colourForge, true), image(roughForge), image(normalForge)]);
+  return { parts: (forge.parts as Raw[]).map((p) => shape(p, b)), own: { colour, rough, normal }, items: forge.items as unknown as Record<string, { origin: number[]; open?: number; want?: [number, number, number][] }> };
+}
+export type ForgeFiles = Awaited<ReturnType<typeof forgeFiles>>;
+
 export interface Pose { turns: number[][]; at?: number[]; turn?: number[] }
 export interface Rig { fingers: string[]; joints: Record<'L' | 'R', number[][]>; poses: Record<'L' | 'R', Record<string, Pose>> }
 export type Files = Awaited<ReturnType<typeof laboratoryFiles>>;

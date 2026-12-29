@@ -21,7 +21,7 @@ import type { Footing } from './footing';
 import { deckOf } from './crossing';
 import type { Ground } from './ground';
 import type { Building, Masonry } from './plan1812';
-import { church, lot, settle, type Village, well } from './village';
+import { church, lot, settle, type Village, well, type Street } from './village';
 
 export interface Work {
   kind: 'fleche' | 'lunette' | 'redoubt'; x: number; z: number; yaw: number;
@@ -835,6 +835,12 @@ export function worksMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
                     sod * smoothstep(.18,.64,clay + .25*stalk - .29*stone) * relief);
           }
         }
+        else if (vK > 1.1 && vK < 1.4) {                                                                     /* L-108: rods woven round stakes: over one, under the next */
+          float along = dot(vW.xz, normalize(vec2(-n.z, n.x) + 1e-4)), h = vW.y / 0.055 + 0.6 * n2(vec2(along * 1.4, vW.y * 2.0)), row = floor(h), f = fract(h) - 0.5;
+          float over = sin(along * 6.98 + row * 3.1416 + n2(vec2(row, 3.0)) * 0.9), fine = 1.0 - smoothstep(9.0, 34.0, d);
+          c *= mix(0.82, (0.42 + 0.62 * (1.0 - 4.0 * f * f)) * (0.8 + 0.3 * over) * (0.8 + 0.42 * h1(vec2(row, floor(along * 0.9)))), fine);
+          c *= 0.86 + 0.28 * n2(vec2(along * 0.8, vW.y * 5.0));
+        }
         else if (vK < 1.5) c *= 1.0 - 0.28 * near_ * smoothstep(0.35, 0.5, abs(fract(vW.y / 0.24) - 0.5));  /* log courses */
         else if (vK < 2.5) c *= 0.82 + 0.3 * n2(vec2(vW.x + vW.z, vW.y * 6.0) * 3.0) * near_;                /* thatch */
         else if (vK > 3.5 && vK < 4.5) c *= 0.9 + 0.35 * pow(max(dot(n, normalize(uSun + normalize(uEye - vW))), 0.0), 12.0);     /* metal and glaze catch the sun */
@@ -1014,14 +1020,24 @@ export function buildRoads(g: Pick<Ground, 'heightAt'>, roads: GroundStrip[], fi
       pts[k] = { x: (pts[k - 1]!.x + 2 * pts[k]!.x + pts[k + 1]!.x) / 4, z: (pts[k - 1]!.z + 2 * pts[k]!.z + pts[k + 1]!.z) / 4 };
     }
     const w = r.width / 2;
+    /* L-108: two lengths of a road meet in one edge at a bend, the sideways reach halfway between theirs: each with its own left a wedge
+       of grass across the road on the outer side */
+    const way = pts.slice(1).map((b, k) => { const a = pts[k]!, len = Math.hypot(b.x - a.x, b.z - a.z) || 1; return { x: -(b.z - a.z) / len, z: (b.x - a.x) / len }; });
+    const reach = pts.map((_, k) => {
+      const a = way[Math.max(0, k - 1)]!, b = way[Math.min(way.length - 1, k)]!, x = a.x + b.x, z = a.z + b.z, l = Math.hypot(x, z);
+      if (l < 1e-6) return b;
+      const long = Math.min(1.5, 2 / l) / l; return { x: x * long, z: z * long };
+    });
+    /* a street that ends in the grass wears out over its last ten metres: -1 the road, -2 its very end */
+    const run = [0]; for (let k = 1; k < pts.length; k++) run.push(run[k - 1]! + Math.hypot(pts[k]!.x - pts[k - 1]!.x, pts[k]!.z - pts[k - 1]!.z));
+    const worn = (k: number): number => (r.pts as Street).open ? -1 - Math.max(0, 1 - Math.min(run[k]!, run[run.length - 1]! - run[k]!) / 10) : -1;
     for (let k = 0; k < pts.length - 1; k++) {
-      const a = pts[k]!, b = pts[k + 1]!, len = Math.hypot(b.x - a.x, b.z - a.z) || 1, nx = -(b.z - a.z) / len, nz = (b.x - a.x) / len;
-      const v = (p: { x: number; z: number }, s: number): [number, number, number] => { const x = p.x + nx * w * s, z = p.z + nz * w * s; return [x, g.heightAt(x, z) + 0.14, z]; };
+      const v = (i: number, s: number): [number, number, number] => { const p = pts[i]!, n = reach[i]!, x = p.x + n.x * w * s, z = p.z + n.z * w * s; return [x, g.heightAt(x, z) + 0.14, z]; };
       const quad: [number, number, number, number][] = [];
-      for (const [p, s] of [[a, -1], [b, 1], [b, -1], [a, -1], [a, 1], [b, 1]] as [{ x: number; z: number }, number][]) { const q = v(p, s); quad.push([q[0], q[1], q[2], s]); }
+      for (const [i, s] of [[k, -1], [k + 1, 1], [k + 1, -1], [k, -1], [k, 1], [k + 1, 1]] as [number, number][]) { const q = v(i, s); quad.push([q[0], q[1], q[2], s]); }
       for (const q of quad) { pos.push(q[0], q[1], q[2]); side.push(q[3]); }
-      const start = offset < 0 ? -1 : offset + k / (pts.length - 1);
-      const end = offset < 0 ? -1 : offset + (k + 1) / (pts.length - 1);
+      const start = offset < 0 ? worn(k) : offset + k / (pts.length - 1);
+      const end = offset < 0 ? worn(k + 1) : offset + (k + 1) / (pts.length - 1);
       wear.push(start, end, end, start, start, end);
     }
   }
@@ -1061,7 +1077,8 @@ export function roadMaterial(shared: Record<string, THREE.IUniform>): THREE.Shad
         c *= 1.+.2*grains-.14*wet;
         c = mix(c,vec3(.26,.195,.135),rut*(.51+.34*wet));
         c = mix(c, vec3(0.44, 0.47, 0.30), (1.0 - smoothstep(0.0, 0.14, s)) * 0.35);
-        float a = 1.0 - smoothstep(0.7, 1.0, s + (n2(vW.xz * 0.35) - 0.5) * 0.25);
+        /* L-108: past -1 the open end of a street runs out into the grass */
+        float a = 1.0 - smoothstep(0.7, 1.0, s + (n2(vW.xz * 0.35) - 0.5) * 0.25 + max(0.0, -1.0 - vWear) * (0.95 + 0.5 * hollow));
         if (vWear > 5.5) {
           // Следы ног и колёс внутри люнета. Направление, шаг,
           // ширина колеи и степень вытаптывания — допущение.

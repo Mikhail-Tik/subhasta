@@ -17,12 +17,13 @@ describe('the level a pixel of the screen needs', () => {
     expect(kmPerPx(6)).toBeCloseTo(0.153, 2);
     for (let k = 2; k < 6; k++) expect(kmPerPx(k + 1) / kmPerPx(k)).toBeCloseTo(0.5, 9);
   });
-  it('is the finest not finer than the screen, never past 6, never below 1', () => {
+  it('is the finest not finer than the screen, never past 7 (a few towns only), never below 1', () => {
     expect(levelFor(20)).toBe(1);
     expect(levelFor(2)).toBe(2);
     expect(levelFor(0.5)).toBe(4);
     expect(levelFor(0.11)).toBe(6);
-    expect(levelFor(0.001)).toBe(6);
+    expect(levelFor(0.06)).toBe(7);
+    expect(levelFor(0.001)).toBe(7);
   });
   it('finds the tile under a point, at the edges of the earth too', () => {
     expect(tileAt(2, 90, -180)).toEqual({ c: 0, r: 0 });
