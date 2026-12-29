@@ -26,7 +26,7 @@ export async function street(host: HTMLElement): Promise<Street> {
   renderer.toneMapping = T.NoToneMapping;
   Object.assign(canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', background: '#8fa6bd', cursor: 'grab', touchAction: 'none', outline: 'none', opacity: '0', transition: slow ? '' : 'opacity 2s ease' });
   canvas.tabIndex = 0; canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', 'Реконструкция. 27 января 1837 года, первый час дня, Цепной мост через Фонтанку у Летнего сада. Ясно, ветер, солнце стоит низко справа. Вы, Данзас, идёте пешком; левая рука на перевязи. У моста остановились сани, и из них вас окликает Пушкин. Проведите пальцем, чтобы осмотреться; держите палец или нажмите W, чтобы идти.');
+  canvas.setAttribute('aria-label', 'Реконструкция. 27 января 1837 года, первый час дня, Цепной мост через Фонтанку у Летнего сада. Ясно, ветер, солнце стоит низко справа. Вы, Данзас, идёте пешком; левая рука на перевязи. У моста остановились сани, и из них вас окликает Пушкин. За мостом улицу замыкает Преображенский собор Стасова; его цвет и расстояние до него: реконструкция. Проведите пальцем, чтобы осмотреться; держите палец или нажмите W, чтобы идти.');
   host.style.background = '#8fa6bd';
   const bar = document.createElement('div'); Object.assign(bar.style, { position: 'fixed', left: '50%', top: '62%', width: '9rem', height: '1px', transform: 'translateX(-50%)', background: 'rgba(255,255,255,.25)' });
   const fill = bar.appendChild(document.createElement('div')); Object.assign(fill.style, { width: '0', height: '100%', background: 'rgba(255,255,255,.85)', transition: 'width .4s' }); host.append(bar);
