@@ -1769,7 +1769,7 @@ export class Army {
   private volleys(p: Part, home: NonNullable<PartPose['home']>, files: { at: number; span: number } | undefined, sec: number, out: Emission[]): void {
     const life = 48, cloud = (t: number, x: number, z: number, yaw: number): void => {
       const fx = Math.sin(yaw), fz = -Math.cos(yaw);
-      out.push({ t, x: x + fx * 1.5, y: this.g.heightAt(x, z) + 1.5, z: z + fz * 1.5, yaw, width: p.front, count: 14, size: 4.5, life, push: 2.5 });
+      out.push({ t, x: x + fx * 1.5, y: this.g.heightAt(x, z) + 1.5, z: z + fz * 1.5, yaw, width: p.front * this.whole(p, t), count: 14, size: 4.5, life, push: 2.5 });
     };
     if (home.stays) this.fileSmoke(p, home, files, sec, out);
     else for (let t = this.beat(p, sec); t > sec - life; t -= VOLLEY) if (this.shot(p, t)) cloud(t, home.x, home.z, home.yaw);
@@ -1780,15 +1780,17 @@ export class Army {
     }
   }
 
+  /* the ranks close up on those who are left, and so does their smoke */
+  private whole(p: Part, t: number): number { return Math.max(0.1, 1 - countBy(p.falls, t) / Math.max(1, p.men)); }
   /* L-111: the smoke of the fire by files: at first a puff of every platoon where its fire has run to, from the right to the left; then here and there along the front. The last of it is gone
      by the time the battalion may leave its place: nothing of it vanishes at once */
   private fileSmoke(p: Part, home: { x: number; z: number; yaw: number }, q: { at: number; span: number } | undefined, sec: number, out: Emission[]): void {
     if (!q) return;
-    const life = 44, s = p.spec, platoon = Math.max(4, Math.floor(s.columnFiles / 2)), many = Math.max(1, Math.round(s.files / platoon)), wide = p.front / many, fx = Math.sin(home.yaw), fz = -Math.cos(home.yaw), y = this.g.heightAt(home.x, home.z) + 1.5;
+    const life = 44, s = p.spec, platoon = Math.max(4, Math.floor(s.columnFiles / 2)), fx = Math.sin(home.yaw), fz = -Math.cos(home.yaw), y = this.g.heightAt(home.x, home.z) + 1.5;
     const run = platoon * FILES.step;
     for (let n = Math.max(0, Math.ceil((sec - life - q.at) / PUFF)); q.at + n * PUFF <= sec && n * PUFF < q.span + 3; n++) {
-      const t = n * PUFF, h = hash11(p.seed * 61.3 + n * 0.731), aside = t < run ? (0.5 - (t + 0.5 * PUFF) / run) * wide : (h - 0.5) * wide;
-      out.push({ t: q.at + t + 1.2 + h, x: home.x + fx * 1.5 - fz * aside, y, z: home.z + fz * 1.5 + fx * aside, yaw: home.yaw, width: p.front - wide, count: many, size: 2.9, life: Math.min(life, q.span + FILES_AFTER - 1.2 - h - t), push: 2.2 });
+      const t = n * PUFF, h = hash11(p.seed * 61.3 + n * 0.731), front = p.front * this.whole(p, q.at + t), many = Math.max(1, Math.round((s.files * front) / p.front / platoon)), wide = front / many, aside = t < run ? (0.5 - (t + 0.5 * PUFF) / run) * wide : (h - 0.5) * wide;
+      out.push({ t: q.at + t + 1.2 + h, x: home.x + fx * 1.5 - fz * aside, y, z: home.z + fz * 1.5 + fx * aside, yaw: home.yaw, width: front - wide, count: many, size: 2.9, life: Math.min(life, q.span + FILES_AFTER - 1.2 - h - t), push: 2.2 });
     }
   }
 
