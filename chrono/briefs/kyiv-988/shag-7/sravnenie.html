@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Крещение Руси · Сравнение по времени</title>
+<style>
+:root{color-scheme:dark;background:#191b19;color:#f5eddf;font:16px/1.45 system-ui,sans-serif}
+body{margin:auto;padding:clamp(14px,2.2vw,42px);max-width:2250px}
+header,nav,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header div{flex:auto}
+p,h1{margin:0}
+h1{font:400 clamp(32px,3vw,58px)/1.18 Georgia,serif}
+p,footer,figcaption,#count{color:#cbbca8;font-size:14px}
+button,select{color:inherit;background:#272923;border:1px solid #776449;border-radius:6px;padding:.55em .85em;font:inherit;cursor:pointer}
+button:hover,select:hover,button[aria-pressed=true]{color:#281b14;background:#f4d6a3}
+nav{margin:24px auto 14px}#count{margin-left:auto}
+a{color:#ffda99;text-underline-offset:.28em}
+main{display:grid;grid-template-columns:1fr 1fr;gap:1vw}figure{margin:0;position:relative}
+figcaption{padding:0 0 7px}img{display:block;width:100%;aspect-ratio:16/9;background:#222}
+main.wipe{display:block;position:relative}
+.wipe figure+figure{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut))}
+.wipe figure+figure figcaption{text-align:right}
+#scrub{width:100%;margin:0;accent-color:#ffc476;cursor:ew-resize}
+#line{border-left:2px solid #ffeecc;position:absolute;top:27px;bottom:0;left:var(--cut);pointer-events:none}
+footer{margin-top:18px;padding-top:10px;border-top:1px solid #594b3b}
+@media(max-width:850px){main{grid-template-columns:1fr}nav{gap:6px}button,select{font-size:14px}}
+</style>
+<header>
+<div><h1>Крещение Руси</h1><p>Киев · 988 год по летописи · 06:30</p></div>
+<a href="vstrecha.mp4">Встреча с сыном</a><a href="raskadrovka.jpg">160 кадров</a><a href="river.mp4">Войти в воду</a><a href="bank.mp4">Остаться на берегу</a><a href="README.md">Границы реконструкции</a><a href="../istochniki.md">Источники</a>
+</header>
+<nav aria-label="Выбор кадра">
+<button id="prev">Назад</button><select aria-label="Кадр"></select><button id="next">Дальше</button>
+<button id="switch" aria-pressed="false">Совместить</button><span id="count"></span>
+</nav>
+<main>
+<figure><figcaption></figcaption><a target="_blank" rel="noopener"><img alt=""></a></figure>
+<figure><figcaption></figcaption><a target="_blank" rel="noopener"><img alt=""></a></figure>
+<div id="line" hidden></div>
+</main>
+<input id="scrub" aria-label="Граница сравнения" type="range" min="0" max="100" value="50" hidden>
+<footer>Нажмите на снимок, чтобы открыть 1280 × 720. Клавиши ← и → меняют пару. В режиме совмещения потяните ползунок под кадром.</footer>
+<script>
+const pairs=[
+ [
+  "balance",
+  "Берег · 0:55,70 · Первые шаги, руки в стороны"
+ ],
+ [
+  "wipe",
+  "Берег · 0:57,40 · Ладонь у глаз"
+ ],
+ [
+  "cold",
+  "Берег · 1:02,37 · Мальчик обхватил себя, рядом отжимают рукав"
+ ],
+ [
+  "close",
+  "Берег · 1:04,43 · Мокрые волосы и рубаха на мелководье"
+ ],
+ [
+  "steps",
+  "Берег · 1:06,23 · След на песке"
+ ],
+ [
+  "bow",
+  "Берег · 1:08,53 · Голова под полотном"
+ ],
+ [
+  "take",
+  "Берег · 1:09,73 · Сын берёт края"
+ ],
+ [
+  "embrace",
+  "Берег · 1:10,63 · Плечи под руками родителя"
+ ],
+ [
+  "hem",
+  "Берег · 1:11,83 · Мягкая кромка, родитель отпускает полотно"
+ ],
+ [
+  "hold",
+  "Берег · 0:09,30 · Полотно в руках родителя"
+ ],
+ [
+  "wait",
+  "Берег · 0:14,27 · Мужчина у отмели"
+ ],
+ [
+  "light",
+  "Берег · 0:30,70 · Переход от отражения к дальней воде"
+ ],
+ [
+  "father",
+  "Берег · 0:39,00 · Взгляд рыжебородого вдоль реки"
+ ],
+ [
+  "air",
+  "Берег · 0:45,33 · Пузырьки над вторым погружением"
+ ],
+ [
+  "depth",
+  "Берег · 0:49,73 · Последнее погружение"
+ ],
+ [
+  "drips",
+  "Берег · 0:51,53 · Выход, вода с волос"
+ ],
+ [
+  "guests",
+  "Берег · 1:01,73 · Юноша с поднятой рукой за женщиной"
+ ],
+ [
+  "wide",
+  "Вода · 0:27,53 · Семьи, чтец и крест"
+ ],
+ [
+  "son",
+  "Вода · 0:43,27 · Первый вдох мальчика"
+ ],
+ [
+  "rise",
+  "Вода · 0:47,43 · Старик решился"
+ ],
+ [
+  "breathe",
+  "Вода · 0:51,40 · Мальчик после выхода"
+ ],
+ [
+  "elder",
+  "Вода · 0:57,37 · Вдох и мокрая борода"
+ ],
+ [
+  "eyes",
+  "Берег · 0:58,57 · Старик слева проводит рукой по лицу"
+ ],
+ [
+  "scarf",
+  "Вода · 1:00,47 · Девушка в тёмном платке"
+ ],
+ [
+  "edge",
+  "Вода · 1:01,30 · Край платка у подбородка"
+ ],
+ [
+  "crossing",
+  "Вода · 1:01,77 · Юноша крестится, вид с воды"
+ ],
+ [
+  "final",
+  "Вода · 1:23,00 · Тихая река после огня"
+ ]
+];
+const menu=document.querySelector('select'),main=document.querySelector('main');
+const switcher=document.querySelector('#switch'),scrub=document.querySelector('#scrub');
+for(const [id,label] of pairs)menu.add(new Option(label,id));
+function frame(){
+  const [id,label]=pairs[menu.selectedIndex];
+  document.querySelectorAll('figure').forEach((el,i)=>{
+    const url=(i?'after/':'before/')+id+'.jpg',caption=(i?'Шаг 7':'Шаг 6')+' · '+label;
+    el.querySelector('figcaption').textContent=caption;
+    const img=el.querySelector('img');
+    img.alt=caption;img.src=el.querySelector('a').href=url;
+  });
+  document.querySelector('#count').textContent=(menu.selectedIndex+1)+' / '+pairs.length;
+  history.replaceState(null,'','#'+id);
+}
+function step(by){menu.selectedIndex=(menu.selectedIndex+by+pairs.length)%pairs.length;frame()}
+menu.onchange=frame;
+switcher.onclick=()=>{
+  const on=main.classList.toggle('wipe');
+  scrub.hidden=document.querySelector('#line').hidden=!on;
+  switcher.textContent=on?'Показать рядом':'Совместить';
+  switcher.setAttribute('aria-pressed',String(on));
+};
+scrub.oninput=()=>main.style.setProperty('--cut',scrub.value+'%');
+document.querySelector('#prev').onclick=()=>step(-1);
+document.querySelector('#next').onclick=()=>step(1);
+document.onkeydown=e=>{
+  if(e.target===menu||e.target===scrub)return;
+  if(e.key==='ArrowLeft')step(-1);
+  if(e.key==='ArrowRight')step(1);
+};
+menu.selectedIndex=Math.max(0,pairs.findIndex(([id])=>id===location.hash.slice(1)));
+scrub.oninput();frame();
+</script>
+</html>
