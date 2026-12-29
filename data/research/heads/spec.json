@@ -7,6 +7,32 @@
     "targets": "https://raw.githubusercontent.com/makehumancommunity/makehuman/master/makehuman/data/targets/",
     "licence_file": "https://raw.githubusercontent.com/makehumancommunity/makehuman/master/LICENSE.md"
   },
+  "cut": {
+    "what": "Где голова отрезана по шее (одна сетка на всех): по Кутузову, каким был первый срез (P-11 — P-17); правка его лица срез не двигает (P-20).",
+    "age": 65,
+    "weight": 0.85,
+    "targets": {
+      "head/head-fat-incr": 0.75,
+      "neck/neck-double-incr": 1,
+      "head/head-age-incr": 1,
+      "nose/nose-width1-incr": 0.4,
+      "head/head-round": 0.1,
+      "mouth/mouth-lowerlip-volume-incr": 0.2,
+      "eyes/r-eye-height2-decr": 1,
+      "eyes/r-eye-bag-incr": 0.8,
+      "eyes/l-eye-bag-incr": 0.45,
+      "eyes/r-eye-eyefold-down": 1,
+      "eyes/l-eye-eyefold-down": 0.15,
+      "eyes/r-eye-height1-decr": 1,
+      "nose/nose-volume-incr": 0.5,
+      "nose/nose-point-width-incr": 0.5,
+      "mouth/mouth-scale-horiz-decr": 0.3,
+      "cheek/l-cheek-volume-incr": 0.35,
+      "cheek/r-cheek-volume-incr": 0.35,
+      "eyes/r-eye-height3-decr": 0.7,
+      "mouth/mouth-angles-up": 0.35
+    }
+  },
   "people": {
     "kutuzov": {
       "age": 56,

@@ -72,8 +72,20 @@ def main():
         er = sum(math.dist(P[i], eye['l']) for i in eyes_of['l']) / len(eyes_of['l'])
         mid = [(eye['l'][k] + eye['r'][k]) / 2 for k in range(3)]
         if topo is None:
-            cut = mid[1] - 1.22
-            kept = [k for k, f in enumerate(body) if all(P[i][1] > cut for i in f)]; keep = [body[k] for k in kept]
+            # P-20: where the head is cut off, and so the one topology of all heads and of the traits of the nameless, comes from the
+            # spec's `cut` (the first person as the cut was first made), not from whoever stands first now: refitting Kutuzov moved the
+            # cut by a row of faces under his double chin, and with it every nameless face's points
+            if 'cut' in spec:
+                C = [v[:] for v in V]
+                for name, w in {**macro(spec['cut']['age'], spec['cut']['weight']), **spec['cut']['targets']}.items():
+                    if not w: continue
+                    for i, (dx, dy, dz) in target(src['targets'], name).items(): C[i][0] += w * dx; C[i][1] += w * dy; C[i][2] += w * dz
+                ce = {s: [sum(C[i][k] for i in eyes_of[s]) / len(eyes_of[s]) for k in range(3)] for s in 'lr'}
+                cmid = [(ce['l'][k] + ce['r'][k]) / 2 for k in range(3)]
+            else:
+                C, cmid = P, mid
+            cut = cmid[1] - 1.22
+            kept = [k for k, f in enumerate(body) if all(C[i][1] > cut for i in f)]; keep = [body[k] for k in kept]
             used = sorted(set(i for f in keep for i in f)); m = {i: k for k, i in enumerate(used)}
             tris = []
             for f in keep: a, b, c, d = [m[i] for i in f]; tris += [a, b, c, a, c, d]
