@@ -50,7 +50,7 @@ export function spindrift(s: Shared, count = 5200): T.Points {
 
 /** breath: each man's own, in his own time; the wind takes it at once */
 export function breath(f: Files, s: Shared): T.Mesh {
-  const PUFFS = 15, who: [Who, number, number][] = [['pushkin', 3.9, .3], ['dantes', 2.7, 1.2], ['darchiac', 3.4, 2.1]];
+  const PUFFS = 26, who: [Who, number, number][] = [['pushkin', 3.9, .3], ['dantes', 2.7, 1.2], ['darchiac', 3.4, 2.1]];
   const g = new T.InstancedBufferGeometry(), at: number[] = [], own: number[] = [];
   for (const [w, beat, off] of who) {
     const p = f.place.people[w], a = p.way + (w === 'pushkin' ? -.5 : w === 'darchiac' ? .4 : 0);
@@ -72,11 +72,11 @@ export function breath(f: Files, s: Shared): T.Mesh {
       void main() {
         float t = mod(time + own.y - at.w * 1.15, own.x), life = t / 1.7;          /* a breath out lasts a little over a second */
         float turn = sin(at.w * 91.) * .5;
-        vec3 p = at.xyz + vec3(own.z, -.25, own.w) * (.30 * (1. - exp(-t * 3.2)));
+        vec3 p = at.xyz + vec3(own.z, -.25, own.w) * ((.26 + .16 * sin(at.w * 57.)) * (1. - exp(-t * 3.2)));
         p.xz += vec2(${WIND.x}, ${WIND.y}) * gust * (t * t * .30 + t * .10);
-        p.y += t * .035 + turn * .04 * t; p.x += turn * .05 * t;
-        float r = .014 + .105 * sqrt(max(t, 0.)) * (1. + .3 * turn);
-        vA = life < 1. ? smoothstep(0., .06, life) * pow(1. - life, 1.9) * .21 : 0.;
+        p.y += t * .05 + turn * .13 * t; p.x += sin(at.w * 143.) * .10 * t; p.z += cos(at.w * 77.) * .08 * t;
+        float r = .016 + .15 * sqrt(max(t, 0.)) * (1. + .3 * turn);
+        vA = life < 1. ? smoothstep(0., .06, life) * pow(1. - life, 1.5) * .135 : 0.;
         vS = at.w * 37.; q = position.xy; vP = p;
         vec4 e = viewMatrix * vec4(p, 1.); e.xy += position.xy * r;
         gl_Position = projectionMatrix * e;
@@ -87,7 +87,7 @@ export function breath(f: Files, s: Shared): T.Mesh {
       float h(vec2 p) { return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); }
       float n(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1., 0.)), f.x), mix(h(i + vec2(0., 1.)), h(i + 1.), f.x), f.y); }
       void main() {
-        float r = length(q), a = smoothstep(1., .0, r); a *= a * mix(.45, 1.25, n(q * 2.1 + vS)) * vA;
+        float r = length(q), a = smoothstep(1., .0, r); a *= smoothstep(.18, .85, n(q * 1.7 + vS) * .62 + n(q * 4.3 - vS) * .38) * 1.5 * vA;
         if (a < .003) discard;
         vec3 v = normalize(vP - cameraPosition);
         gl_FragColor = vec4(dusk(vec3(v.x, .22, v.z)) * .85 + vec3(.02), a);
