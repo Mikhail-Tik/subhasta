@@ -1,0 +1,310 @@
+"""Both banks of the Fontanka by the chain bridge, 27 January 1837, a little after one: the ground under the snow, the river, the houses."""
+import math
+import numpy as np
+from web import Web, cap, fbm, lin, noise, rot, sm
+from bridge import SPAN, deck
+
+SNOW, TRODDEN, DIRT = lin(0xe9edf3), lin(0xd6d4d0), lin(0xa89a86)
+YARD = 14.                                                                          # the embankment street on the far side
+ICE = -2.7
+
+
+def ruts(x, y):
+    """how the way is cut by runners: -1 in a rut … and where it is trodden (0…1)"""
+    d, t = 0., 0.
+    for k, (x0, w, a, p) in enumerate(((1.75, .37, .22, 0.), (2.35, .37, .30, 2.1), (-1.85, .37, .25, 4.), (-2.5, .38, .18, 1.2), (1.2, .39, .5, 3.3))):
+        c = x0 + a * np.sin(y * .11 + p) + .06 * noise(y * .35 + k * 9, 0 * y, 3)
+        c = c + (sm(-7., -26., y) * (k - 1.6) * 2.4)                                 # on the open place they part
+        for s in (-1, 1):
+            e = np.abs(x - c - s * w)
+            d = d - np.exp(-(e / .055) ** 2) * (.05 + .014 * noise(y * 1.7 + k, x, 4)) + np.exp(-((e - .10) / .05) ** 2) * .013
+        t = np.maximum(t, np.exp(-((x - c) / .52) ** 2))
+    return d, t
+
+
+def holes(X, Y, Z, at, turn, size, deep, kind):
+    """prints pressed into a web of heights: feet and hoofs"""
+    dx, dy = X[0, 1] - X[0, 0], Y[1, 0] - Y[0, 0]
+    n = int(.26 / dx) + 2
+    for (px, py), a, s, h in zip(at, turn, size, deep):
+        i, j = int(round((px - X[0, 0]) / dx)), int(round((py - Y[0, 0]) / dy))
+        a0, a1, b0, b1 = max(0, j - n), min(Z.shape[0], j + n + 1), max(0, i - n), min(Z.shape[1], i + n + 1)
+        if a1 - a0 < 2 or b1 - b0 < 2:
+            continue
+        x, y = X[a0:a1, b0:b1] - px, Y[a0:a1, b0:b1] - py
+        u, v = x * math.cos(a) + y * math.sin(a), -x * math.sin(a) + y * math.cos(a)
+        if kind == 'foot':
+            r = np.minimum(np.hypot(u / .052, (v - .062) / .085), np.hypot(u / .037, (v + .098) / .044)) / s
+        else:
+            r = np.hypot(u / .066, v / .072) / s
+        Z[a0:a1, b0:b1] += -h * (1 - sm(.75, 1.12, r)) + h * .30 * np.exp(-((r - 1.32) / .22) ** 2)
+
+
+def ground(add):
+    rng = np.random.default_rng(271)
+    # the near place: a web fine enough for a print
+    x, y = np.arange(-9, 10.01, .03), np.arange(-19, 1.6, .03)
+    X, Y = np.meshgrid(x, y)
+    d, t = ruts(X, Y)
+    walk = np.maximum(sm(3.2, 4.1, np.abs(X)) * sm(-8.5, -6., Y), sm(5.2, 6.2, np.abs(X)))   # where people walk, not sledges
+    t = t * (1 - walk)
+    Z = .035 + .030 * fbm(X * .55, Y * .55, 11) + .012 * fbm(X * 2.3, Y * 2.3, 14) + .006 * fbm(X * 8, Y * 8, 17)
+    bank = np.exp(-((np.abs(X) - 3.55 - .22 * noise(Y * .5, X * 0 + np.sign(X) * 3, 21)) / .33) ** 2) * sm(-11.5, -8., Y) * sm(-.6, -2.6, Y)
+    Z = Z + bank * (.17 + .13 * noise(Y * .9, X * .9, 22) + .05 * noise(Y * 3.1, X * 3.1, 23)) + d * (1 - .7 * walk) - t * .022
+    # stones that come out where runners and hoofs have worn the snow away
+    row = np.floor(Y / .17)
+    cx, cy = (X / .19 + .5 * (row % 2) + .28 * noise(row * 3.7, np.floor(X / .19) * 1.3, 31)) % 1 - .5, (Y / .17) % 1 - .5
+    stone = 1 - sm(.62, 1.0, np.hypot(cx, cy) * 2.05)
+    bare = sm(.34, .62, fbm(X * .42 + 3, Y * .30, 33) + .45 * t - .1 - .5 * walk) * sm(-1.2, -3.2, Y) * (1 - bank)
+    bare = np.clip(bare + .9 * sm(.22, .5, fbm(X * 1.1, Y * .7, 36)) * np.exp(-((Y + 3.0) / .8) ** 2) * (np.abs(X) < 3.6), 0, 1)
+    Z = Z * (1 - bare) + bare * (.004 + .022 * stone + .008 * fbm(X * 3, Y * 3, 38))
+    # prints: hoofs down the middle of a track, feet along the walk and across
+    P, A, S, H = [], [], [], []
+    for x0, a, p in ((1.75, .22, 0.), (2.35, .30, 2.1), (-1.85, .25, 4.), (-2.5, .18, 1.2)):
+        for yy in np.arange(-19, 1.3, .42):
+            for q in (0, 1):
+                P.append((x0 + a * math.sin(yy * .11 + p) + (yy < -7) * 0 + rng.normal(0, .07) + (q - .5) * .20, yy + q * .19 + rng.normal(0, .05)))
+                A.append(rng.normal(0, .15)), S.append(rng.uniform(.85, 1.15)), H.append(rng.uniform(.010, .034))
+    holes(X, Y, Z, P, A, S, H, 'hoof')
+    Z += (.022 * np.abs(fbm(X * 1.7, Y * 1.7, 24)) + .010 * fbm(X * 6.5, Y * 6.5, 26)) * walk * (1 - bare)      # trodden and frozen, trodden again
+    P, A, S, H = [], [], [], []
+    for _ in range(110):                                                             # some thirty people since the snow was last swept
+        side = rng.choice((-1, 1))
+        px, py, a = side * rng.uniform(4.2, 5.0), rng.uniform(-19, -8), rng.choice((0, math.pi))
+        if rng.random() < .55:
+            px, py, a = rng.uniform(-8, 9), rng.uniform(-18, -8.5), rng.uniform(0, math.tau)
+        foot, size, pace = 1, rng.uniform(.8, 1.12), rng.uniform(.58, .74)
+        for k in range(44):
+            u = np.array([-math.sin(a), math.cos(a)])
+            v = np.array([math.cos(a), math.sin(a)])
+            q = np.array([px, py]) + v * foot * rng.normal(.085, .02)
+            P.append(q), A.append(a - foot * rng.normal(.16, .06)), S.append(size), H.append(rng.uniform(.006, .034))
+            px, py = np.array([px, py]) + u * pace * rng.normal(1, .05)
+            a += rng.normal(0, .045) - (.10 * (px - side * 4.65) * math.cos(a) * -1 if rng.random() < .5 else 0) * (py > -8)
+            foot = -foot
+    keep = [i for i, q in enumerate(P) if abs(q[0]) > 3.2 or q[1] < -7]
+    holes(X, Y, Z, [P[i] for i in keep], [A[i] for i in keep], [S[i] for i in keep], [H[i] for i in keep], 'foot')
+    dirty = np.clip(.55 * t * (.55 + .6 * fbm(X * 1.2, Y * .35, 41)) + .25 * sm(.1, .7, fbm(X * 2, Y * 2, 43)) * t, 0, 1)
+    C = SNOW + (TRODDEN - SNOW) * np.clip(t + .55 * walk, 0, 1)[..., None] + (DIRT - TRODDEN) * dirty[..., None] * .75
+    pebble = np.stack([noise(np.floor(X / .19) * 2.1, row * 1.7, 50 + k) for k in range(3)], -1)
+    G = lin(0x6d6660) * (1 + .22 * pebble[..., :1] + .06 * pebble)
+    C = C * (1 - (bare * stone)[..., None]) + G * (bare * stone)[..., None]
+    C = C * (1 - .28 * (bare * (1 - stone))[..., None] * np.array([1, 1.05, 1.15]))
+    w = Web('snow')
+    w.grid(np.stack([X, Y, Z], -1), c=C.reshape(-1, 3))
+    add('ground-near', w)
+    near = (X, Y, Z)
+    # the way over the bridge and both banks further off
+    w = Web('snow')
+    x, y = np.arange(-5.2, 5.21, .06), np.arange(1.45, SPAN + 1, .09)
+    X, Y = np.meshgrid(x, y)
+    d, t = ruts(X, Y)
+    side = sm(3.6, 4.0, np.abs(X))
+    Z = deck(Y) + .035 + .022 * fbm(X * .8, Y * .5, 11) + .010 * fbm(X * 3, Y * 2, 14) + d * .8 * (1 - side) - t * .02 + .05 * np.exp(-((np.abs(X) - 3.6) / .25) ** 2) * (1 + noise(Y, X, 5)) + .05 * np.exp(-(X / .3) ** 2)
+    dirty = np.clip(.5 * t * (.6 + .6 * fbm(X * 1.2, Y * .3, 41)), 0, 1)
+    C = SNOW + (TRODDEN - SNOW) * np.clip(t + .5 * side, 0, 1)[..., None] + (DIRT - TRODDEN) * dirty[..., None] * .7
+    w.grid(np.stack([X, Y, Z], -1), c=C.reshape(-1, 3))
+    def sheet(x0, x1, y0, y1, step, h, seed, shade=0., track=False):
+        X, Y = np.meshgrid(np.linspace(x0, x1, int((x1 - x0) / step) + 2), np.linspace(y0, y1, int((y1 - y0) / step) + 2))
+        Z = h + .05 * fbm(X * .22, Y * .22, seed) + .02 * fbm(X * .9, Y * .9, seed + 3)
+        C = np.broadcast_to(SNOW + (TRODDEN - SNOW) * shade, X.shape + (3,)).copy()
+        if track:
+            r = np.zeros_like(X)
+            for k in range(6):                                                     # paths over the ice and the street: people cut corners
+                a, b = rng.uniform(y0, y1), rng.uniform(y0, y1)
+                c = a + (b - a) * (X - x0) / (x1 - x0) + 1.3 * noise(X * .12, X * 0 + k, 60)
+                r = np.maximum(r, np.exp(-((Y - c) / .35) ** 2))
+            Z, C = Z - r * .05, C + (TRODDEN - C) * r[..., None] + (DIRT - TRODDEN) * r[..., None] * .18
+        w.grid(np.stack([X, Y, Z], -1), c=C.reshape(-1, 3))
+    sheet(-60, -8.9, -30, .0, .35, .05, 71, .3, True), sheet(9.9, 60, -30, .0, .35, .05, 73, .3, True), sheet(-9.2, 10.2, -60, -18.9, .3, .045, 74, .4, True)
+    sheet(-190, 190, 1.2, SPAN - 1.2, .5, ICE + .05, 75, .0, True)
+    sheet(-190, 190, SPAN + .3, SPAN + YARD + 3, .6, .05, 77, .45, True), sheet(-19, 13.8, SPAN + YARD, 330, .8, .05, 79, .55)
+    add('ground-far', w)
+    g = Web('granite', 0x9a8c84, False)
+    for y0, s in ((.95, -1), (SPAN - .95, 1)):                                      # the walls of the river, course over course
+        for k in range(5):
+            z1, z0 = .02 - k * .55, .02 - (k + 1) * .55
+            for i, x0 in enumerate(np.arange(-150 - .6 * (k % 2), 150, 1.7)):
+                q = float(noise(x0 * 3.1, k * 5.3 + y0, 80))
+                g.box((x0 + .008, min(y0, y0 + s * .5), z0 + .008), (x0 + 1.69, max(y0, y0 + s * .5) + 0 * q, z1), c=lin(0x93867f) * (1 + .22 * q))
+    add('ground-walls', g)
+    lumps = Web('snow', 0xe6eaf1)                                                    # what the shovels threw up breaks into clods
+    for _ in range(620):
+        side = rng.choice((-1, 1))
+        px, py = (side * (3.55 + rng.normal(0, .42)), rng.uniform(-11, -.8)) if rng.random() < .7 else (rng.uniform(-8.5, 9.5), rng.uniform(-18, -.8))
+        r = .010 + .036 * rng.random() ** 4
+        lumps.ball((px, py, near[2][int((py + 19) / .03), int((px + 9) / .03)] + r * .2), r * rng.uniform(.6, 1.35, 3) * [1, 1, .7], 6, R=rot(rng.uniform(0, 3)))
+    add('ground-lumps', lumps)
+    bits = Web('straw', 0x9c7f3e)                                                   # what horses leave behind and what falls off a cart
+    f = lambda px, py: float(near[2][int(np.clip((py + 19) / .03, 0, near[2].shape[0] - 1)), int(np.clip((px + 9) / .03, 0, near[2].shape[1] - 1))])
+    for cx, cy, n, sp in ((1.9, -13.2, 80, .5), (-1.6, -4.6, 60, .6), (2.9, -2.1, 40, .45), (-3.4, -10.5, 70, .7)):
+        for _ in range(n):
+            px, py, a, l = cx + rng.normal(0, sp), cy + rng.normal(0, sp * 1.5), rng.uniform(0, math.pi), rng.uniform(.03, .15)
+            z = f(px, py) + .006
+            bits.rod((px, py, z), (px + math.cos(a) * l, py + math.sin(a) * l, z + rng.uniform(-.002, .012)), .0018, 4, c=lin(0x9c7f3e) * rng.uniform(.6, 1.2))
+    add('ground-straw', bits)
+    dung = Web('straw', 0x4a3a22)
+    for cx, cy in ((-2.1, -7.4), (2.1, -15.0)):
+        for _ in range(11):
+            px, py = cx + rng.normal(0, .09), cy + rng.normal(0, .12)
+            dung.ball((px, py, f(px, py) + .022), rng.uniform(.022, .036) * np.array([1, 1.1, .85]), 8, c=lin(0x4a3a22) * rng.uniform(.7, 1.3))
+    add('ground-dung', dung)
+    return f
+
+
+def house(add, name, at, turn, w, d, floors, colour, trim=0xe8e4d8, roof=0x5a3f36, axes=None, ground_h=3.4, h=3.3, attic=0., arch=(), gable=False, seed=0, fine=True, portico=False):
+    """a house of Alexander's and Nicholas's Petersburg, its face along local x (0…w) looking to -y; at: its left near corner"""
+    R = rot(turn)
+    at = np.array([at[0], at[1], 0.])
+    wall, white, pane, snow, tin, iron = Web('plaster', colour, False), Web('plaster', trim, False), Web('pane', 0x27303a, False), Web('snow', 0xe9edf3), Web('iron', roof, False), Web('iron', 0x23262a)
+    H = ground_h + h * (floors - 1) + attic
+    n = axes or max(3, int(w / 2.7))
+    cell = w / n
+    rng = np.random.default_rng(seed + 400)
+    ww = 1.12
+    for side, L in ((0, w), (1, d), (2, d)):                                        # the face and both ends
+        S = {0: np.eye(3), 1: rot(math.pi / 2), 2: rot(-math.pi / 2)}[side]
+        o = {0: np.zeros(3), 1: np.array([w, 0, 0]), 2: np.array([0, d, 0])}[side]
+        m = max(2, int(round(L / cell)))
+        c = L / m
+        b = lambda web, lo, hi, col=None: web.box(lo, hi, col, R=R @ S, at=at + R @ o)
+        for f in range(floors):
+            z0 = 0 if f == 0 else ground_h + (f - 1) * h
+            z1 = ground_h + f * h if f < floors - 1 else H
+            wh = {0: 1.65}.get(f, 2.05 if f == 1 and floors > 2 else 1.55)
+            s0 = z0 + (1.15 if f == 0 else .85)
+            for i in range(m):
+                x = i * c
+                door = f == 0 and side == 0 and i in arch
+                a0, a1, t0, t1 = x + (c - ww) / 2, x + (c + ww) / 2, s0, s0 + wh
+                if door:
+                    a0, a1, t0, t1 = x + c / 2 - 1.45, x + c / 2 + 1.45, 0, min(ground_h - .35, 3.3)
+                b(wall, (x, 0, z0), (a0, .3, z1)), b(wall, (a1, 0, z0), (x + c, .3, z1)), b(wall, (a0, 0, t1), (a1, .3, z1))
+                if t0 > z0:
+                    b(wall, (a0, 0, z0), (a1, .3, t0))
+                dark = 1 + .5 * rng.uniform(-1, 1)
+                if door:
+                    b(pane, (a0, .26, 0), (a1, .30, t1), lin(0x3b2c1e))
+                    for q in (.0, .5):
+                        b(white, (a0 + .12 + q * 2.8, .22, .15), (a0 + 1.28 + q * 2.8, .27, t1 - .2), lin(0x4a3826))
+                    continue
+                b(pane, (a0, .20, t0), (a1, .22, t1), lin(0x27303a) * dark)
+                q = rng.random()                                                    # nobody's windows are alike: curtains, a blind half down, a vent left open
+                if q < .34:
+                    for u in (0, 1):
+                        k = rng.uniform(.16, .36)
+                        b(white, (a0 + u * (ww - k), .185, t0 + .05), (a0 + u * (ww - k) + k, .199, t1), lin(0xc9c2b0) * rng.uniform(.6, 1))
+                elif q < .50:
+                    b(white, (a0, .185, t1 - wh * rng.uniform(.2, .7)), (a1, .199, t1), lin(rng.choice((0xd9d2bd, 0x8f9d86, 0xb98f6d))))
+                elif q < .56:
+                    b(white, (a0 - .55, -.03, t0), (a0 - .02, .0, t1), lin(0x5d6b58)), b(white, (a1 + .02, -.03, t0), (a1 + .55, .0, t1), lin(0x5d6b58))
+                if fine:
+                    fr = lin(0xd8d3c4)
+                    for u in (a0, a1 - .07, (a0 + a1) / 2 - .025):
+                        b(white, (u, .13, t0), (u + (.07 if u != (a0 + a1) / 2 - .025 else .05), .20, t1), fr)
+                    for v in (t0, t1 - .07, t0 + wh * .62):
+                        b(white, (a0, .13, v), (a1, .20, v + .06), fr)
+                    b(white, (a0 - .08, -.10, t0 - .10), (a1 + .08, .1, t0))
+                    b(snow, (a0 - .06, -.09, t0), (a1 + .06, .12, t0 + .05 + .03 * rng.random()))
+                    if f == 1 and floors > 1:                                       # the best floor has shelves over its windows
+                        b(white, (a0 - .16, -.16, t1 + .16), (a1 + .16, .05, t1 + .26)), b(snow, (a0 - .14, -.15, t1 + .26), (a1 + .14, .05, t1 + .32))
+        b(white, (-.05, -.06, ground_h - .16), (L + .05, .02, ground_h - .02)) if floors > 1 else None
+        b(wall, (0, -.05, 0), (L, .0, .62), lin(0x8e867c))
+        for z, o_ in ((H - .16, .10), (H, .24), (H + .12, .40)):
+            b(white, (-o_, -o_, z), (L + o_, .05, z + .13))
+        for x in np.linspace(.3, L - .3, max(2, int(L / 9) + 1)):                   # spouts
+            e = at + R @ (o + S @ np.array([x, -.12, 0]))
+            iron.tube([e + [0, 0, H - .05], e + [0, 0, .35]], .055, 7)
+            iron.tube([e + [0, 0, .35], e + (R @ S) @ np.array([0, -.22, .12])], .06, 7)
+    b = lambda web, lo, hi, col=None: web.box(lo, hi, col, R=R, at=at)
+    b(wall, (.31, .31, 0), (w - .31, d - .31, H))
+    e, rise = .42, min(w, d) * .24
+    ridge = [(d / 2 + .0, d / 2), (w - d / 2, d / 2)] if w > d else [(w / 2, w / 2), (w / 2, d - w / 2)]
+    if gable:
+        ridge = [(-.2, d / 2), (w + .2, d / 2)]
+    z = H + .25
+    P = np.array([(-e, -e, z), (w + e, -e, z), (w + e, d + e, z), (-e, d + e, z), (*ridge[0], z + rise), (*ridge[1], z + rise)])
+    f = [[0, 1, 5, 4], [2, 3, 4, 5], [1, 2, 5, 5], [3, 0, 4, 4]] if w > d else [[0, 1, 4, 4], [1, 2, 5, 4], [2, 3, 5, 5], [3, 0, 4, 5]]
+    for q in f:                                                                     # snow on the roof, thin near the ridge and over the warm garret
+        a, b1, c1, d1 = P[q]
+        u, v = np.meshgrid(np.linspace(0, 1, 40), np.linspace(0, 1, 14))
+        S = ((a * (1 - u[..., None]) + b1 * u[..., None]) * (1 - v[..., None]) + (d1 * (1 - u[..., None]) + c1 * u[..., None]) * v[..., None])
+        t = .13 + .05 * fbm(u * 9 + seed, v * 4, 91)
+        slid = sm(.35, .6, fbm(u * 5 + seed * 3, v * 1.6, 95))                       # where it has slid off the iron is seen
+        S[..., 2] += t * (1 - slid) - .02
+        C = lin(0xe9edf3) * (1 - slid[..., None]) + lin(roof) * slid[..., None]
+        snow.grid(S @ R.T + at, c=C.reshape(-1, 3))
+    for k in range(max(2, int(w / 9))):                                             # chimneys, most of them smoking on such a day
+        x, y = (k + .5 + rng.uniform(-.25, .25)) * w / max(2, int(w / 9)), d * rng.uniform(.4, .62)
+        zz = H + rise * .72
+        b(wall, (x - .38, y - .28, H), (x + .38, y + .28, zz + 1.0 + rng.uniform(0, .5)), lin(0xb8aa98))
+        b(snow, (x - .42, y - .32, zz + 1.25), (x + .42, y + .32, zz + 1.36))
+    for q in (wall, white, pane, snow, tin, iron):
+        if q.n:
+            add(f'house-{name}-{q.mat}{"" if q is not white else "-trim"}', q)
+
+
+def church(add, x, y):
+    """St Panteleimon's, 1735–39: seen over the roofs as the sheet shows it, a bell tower with a spire and a domed drum"""
+    wall, white, tin, gilt, pane = Web('plaster', 0xd9b778, False), Web('plaster', 0xe9e4d6, False), Web('iron', 0x4f5a58), Web('gilt', 0xb8842c), Web('pane', 0x1d242b, False)
+    for z0, z1, r in ((0, 11, 3.3), (11, 17.5, 2.9), (17.5, 22, 2.3)):
+        wall.box((x - r, y - r, z0), (x + r, y + r, z1))
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                white.box((x + sx * r - .32, y + sy * r - .32, z0), (x + sx * r + .32, y + sy * r + .32, z1))
+        white.box((x - r - .45, y - r - .45, z1 - .35), (x + r + .45, y + r + .45, z1 + .1))
+        pane.box((x - .75, y - r - .03, z0 + (z1 - z0) * .28), (x + .75, y - r + .1, z0 + (z1 - z0) * .75))
+    tin.lathe((x, y, 0), [(2.6, 22), (2.5, 22.8), (1.5, 24), (.95, 24.6), (.95, 25.6), (1.1, 25.8), (.5, 27), (.12, 33), (.05, 34)], 8)
+    gilt.ball((x, y, 34.2), .3, 10), gilt.box((x - .05, y - .05, 34.4), (x + .05, y + .05, 36)), gilt.box((x - .5, y - .05, 35.3), (x + .5, y + .05, 35.42))
+    X, Y = x - 1, y + 21
+    wall.box((X - 7, Y - 13, 0), (X + 7, Y + 9, 10.5)), white.box((X - 7.5, Y - 13.5, 10.2), (X + 7.5, Y + 9.5, 10.8))
+    wall.lathe((X, Y, 0), [(4.4, 10), (4.4, 16.5)], 8), white.lathe((X, Y, 0), [(4.9, 16.3), (4.9, 16.9), (4.4, 17)], 8)
+    tin.lathe((X, Y, 0), [(4.8, 16.9), (4.9, 18.2), (4.2, 20.4), (2.4, 22.2), (1.0, 22.9), (.8, 25.2), (1.1, 25.6), (.75, 26.6), (.1, 27.3)], 16)
+    gilt.box((X - .06, Y - .06, 27.2), (X + .06, Y + .06, 29.3)), gilt.box((X - .55, Y - .06, 28.4), (X + .55, Y + .06, 28.54))
+    for i in range(8):
+        a = (i + .5) / 8 * math.tau
+        pane.box((-.5, 4.0, 12), (.5, 4.12, 15.2), R=rot(a), at=(X, Y, 0))
+    for q in (wall, white, tin, gilt, pane):
+        add('church-' + q.mat + ('-trim' if q is white else ''), q)
+
+
+def lamp(iron, glass, snow, x, y):
+    """an oil lamp on a wooden post"""
+    n = 26
+    iron.box((x - .085, y - .085, 0), (x + .085, y + .085, n * .13), c=lin(0x4c4a40), top=(.86, .86))
+    iron.box((x - .13, y - .13, 0), (x + .13, y + .13, .25), c=lin(0x23262a))
+    z = n * .13
+    q = [(x + sx * r, y + sy * r, z + h) for r, h in ((.12, .02), (.20, .42)) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    for i in range(4):
+        j = (i + 1) % 4
+        iron.rod(q[i], q[i + 4], .011, 5, c=lin(0x23262a)), iron.rod(q[i + 4], q[j + 4], .013, 5, c=lin(0x23262a))
+        glass.add([q[i], q[j], q[j + 4], q[i + 4]], [[0, 1, 2, 3]])
+    iron.lathe((x, y, z), [(.30, .42), (.10, .60), (.10, .66), (.05, .72), (0, .74)], 8, c=lin(0x23262a))
+    snow.lathe((x, y, z), [(.31, .44), (.20, .57), (.07, .67)], 8)
+
+
+def build(add):
+    f = ground(add)
+    Y0 = SPAN + YARD
+    house(add, 'salt', (-19 - 62, Y0), 0, 62, 17, 2, 0xd8b45f, ground_h=3.2, h=2.9, axes=23, seed=1, arch=(6, 17))        # the Salt Town's stores: long, low, yellow
+    house(add, 'salt-b', (-19, Y0 + 17), math.pi / 2, 74, 16, 2, 0xd2ae5c, ground_h=3.2, h=2.9, axes=27, seed=2)
+    house(add, 'blue', (13.8, Y0), 0, 21, 14, 3, 0xa9b9bd, axes=7, seed=3, arch=(3,))
+    house(add, 'yellow', (36.5, Y0 + .4), 0, 24, 13, 2, 0xd9c07a, axes=8, seed=4, arch=(1,))
+    house(add, 'grey', (62.5, Y0), 0, 30, 14, 3, 0xc7bba4, axes=10, seed=5, arch=(4,))
+    k = Y0 + 14
+    for i, (w, fl, c) in enumerate(((22, 3, 0xcdbb93), (17, 2, 0xc99f8a), (26, 3, 0xd6cdb4), (20, 3, 0xb9b89a), (30, 3, 0xd3bd85))):
+        house(add, f'right{i}', (13.8, k + w), -math.pi / 2, w, 13, fl, c, seed=10 + i, arch=(1,), fine=i < 2)
+        k += w + (.0 if i % 2 else 3.4)
+    k = Y0 + 17 + 74 + 40
+    for i, (w, fl, c) in enumerate(((24, 3, 0xcfc3a6), (28, 3, 0xc7a878))):
+        house(add, f'left{i}', (-19, k), math.pi / 2, w, 13, fl, c, seed=20 + i, fine=False)
+        k += w
+    house(add, 'end', (-9, 330), 0, 26, 14, 3, 0xd8cfb8, seed=30, fine=False)
+    for i, (x, w, fl, c) in enumerate(((-112, 29, 3, 0xcfbf9c), (-146, 32, 3, 0xb7b9a8), (-190, 42, 2, 0xd3b06a), (96, 26, 3, 0xd8c79a), (124, 34, 3, 0xc4a68c), (160, 30, 2, 0xd9ccb0))):
+        house(add, f'bank{i}', (x, Y0 + (i % 3) * .5), 0, w, 14, fl, c, seed=40 + i, arch=(2,), fine=False)
+    church(add, -25.5, Y0 + 17 + 74 + 9)
+    iron, glass, snow = Web('paint', 0x23262a, False), Web('glass', 0xaebfc4, False), Web('snow', 0xe9edf3)
+    for x, y in ((-8.6, -2.6), (9.3, -2.2), (-8.4, SPAN + 2.6), (8.8, SPAN + 2.4), (-17, SPAN + 34), (12.4, SPAN + 40), (-17, SPAN + 66), (12.4, SPAN + 74), (30, SPAN + 2.4), (-33, SPAN + 2.6)):
+        lamp(iron, glass, snow, x, y)
+    add('lamp-posts', iron), add('lamp-glass', glass), add('lamp-snow', snow)
+    return f

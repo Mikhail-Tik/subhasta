@@ -63,7 +63,7 @@ export async function duel(host: HTMLElement): Promise<Duel> {
   }
   const air = ear(signal, slow);
   const line = document.createElement('p'); line.setAttribute('role', 'status');
-  Object.assign(line.style, { position: 'fixed', left: '50%', bottom: '11%', transform: 'translateX(-50%)', margin: '0', width: 'min(92vw, 60rem)', textAlign: 'center', font: '500 clamp(1.75rem, 3.7vw, 4rem)/1.2 "Cormorant Garamond", "PT Serif", Georgia, serif', letterSpacing: '.01em', color: '#fffaf1', textShadow: '0 0 2px rgba(8,12,24,.6), 0 1px 18px rgba(8,12,24,.85)', opacity: '0', transition: slow ? '' : 'opacity 1.2s ease', pointerEvents: 'none' });
+  Object.assign(line.style, { position: 'fixed', left: '50%', bottom: '11%', transform: 'translateX(-50%)', margin: '0', width: 'min(92vw, 60rem)', textAlign: 'center', textWrap: 'balance', font: '500 clamp(1.75rem, 3.7vw, 4rem)/1.2 "Cormorant Garamond", "PT Serif", Georgia, serif', letterSpacing: '.01em', color: '#fffaf1', textShadow: '0 0 2px rgba(8,12,24,.6), 0 1px 18px rgba(8,12,24,.85)', opacity: '0', transition: slow ? '' : 'opacity 1.2s ease', pointerEvents: 'none' });
   let saidAt = -99;
   const me = new Me(scene, f, m, s, feet.me, stage, (h) => air.hear(h), (text) => { line.textContent = text; saidAt = stage.time; });
   me.coat = coat;
