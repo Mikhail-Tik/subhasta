@@ -7,12 +7,12 @@ import type { Motion } from './data';
 import type { Cap, CapState } from './cap';
 import { adding, at, isArm, isHead, isLeg, isTrunk, over } from './motion';
 import type { Asked, Grip, Led, Pose, Rig } from './rig';
-import { about, clamp, cross, ID, inv, lerp, minus, mix, mul, own, plus, reach, rot, smooth, times, unit, wander, type Q, type V } from './q';
+import { about, clamp, cross, ID, inv, len, lerp, minus, mix, mul, own, plus, reach, rot, smooth, times, unit, wander, type Q, type V } from './q';
 
-export interface Manner { id: string; /** the hand that leads */ lead: 'L' | 'R'; /** how slowly he does things (1 as recorded) */ slow: number; base: string; baseFrom: number; mirror: boolean; /** how deep he bows */ bow: number; stoop: number; /** when he sees the rider */ sees: number; /** how long he fingers the cap */ holds: number; /** one hand or both on the cap while he waits */ both: boolean; tremble?: number }
+export interface Manner { id: string; /** the hand that leads */ lead: 'L' | 'R'; /** how slowly he does things (1 as recorded) */ slow: number; base: string; /** which second of the recorded waiting goes at which second of his: quiet standing drawn out, steps at their own tempo */ through: [t: number, clip: number][]; mirror: boolean; /** how deep he bows */ bow: number; stoop: number; /** when he sees the rider */ sees: number; /** how long he fingers the cap */ holds: number; /** one hand or both on the cap while he waits */ both: boolean; tremble?: number }
 interface Hand { at: V; turn: Q }
-export interface Moment { pose: Pose; ask: Asked; cap: CapState; feel: [glad: number, worry: number] }
-const EASY: Grip = { f: [0.22, 0.27, 0.32, 0.37], thumb: [0.25, 0.22], apart: 0.45 }, OPEN: Grip = { f: [0.1, 0.08, 0.1, 0.16], tip: 0.5, thumb: [0.05, 0.05], apart: 0.95 }, HOLD: Grip = { f: [0.42, 0.46, 0.5, 0.54], tip: 0.55, thumb: [0.75, 0.42], apart: 0.4 };
+export interface Moment { pose: Pose; ask: Asked; cap: CapState; feel: [glad: number, worry: number]; /** how far the cap has come off the head, m (over 0.3: off) */ off: number }
+const EASY: Grip = { f: [0.22, 0.27, 0.32, 0.37], thumb: [0.25, 0.22], apart: 0.45 }, OPEN: Grip = { f: [0.1, 0.08, 0.1, 0.16], tip: 0.5, thumb: [0.08, 0.08], apart: 0.62 }, HOLD: Grip = { f: [0.42, 0.46, 0.5, 0.54], tip: 0.55, thumb: [0.75, 0.42], apart: 0.4 };
 const grips = (a: Grip, b: Grip, k: (f: number) => number): Grip => { const m = (x: number, y: number, f: number): number => x + (y - x) * k(f); return { f: [m(a.f[0], b.f[0], 0), m(a.f[1], b.f[1], 1), m(a.f[2], b.f[2], 2), m(a.f[3], b.f[3], 3)], tip: m(a.tip ?? 0.75, b.tip ?? 0.75, 1), thumb: [m(a.thumb[0], b.thumb[0], 0.5), m(a.thumb[1], b.thumb[1], 0.5)], apart: m(a.apart, b.apart, 1) }; };
 const bump = (a: number, b: number, c: number, d: number, x: number): number => smooth(a, b, x) * (1 - smooth(c, d, x));
 
@@ -21,11 +21,11 @@ export class Doff {
   private readonly g: number; private readonly other: 'L' | 'R';
   constructor(private readonly rig: Rig, private readonly m: Motion, private readonly w: Manner, private readonly cap: Cap, private readonly crown: V, private readonly eyes: V) {
     this.g = w.lead === 'L' ? 1 : -1; this.other = w.lead === 'L' ? 'R' : 'L';
-    const k = w.slow, see = w.sees, tr = see + 0.62 * k, go = tr + 0.72 * k, touch = go + 0.82 * k, lift = touch + 0.26 * k, held = lift + 1.05 * k, join = lift + 0.4 * k, joined = join + 0.75 * k, up = held + w.holds, on = up + 1.0 * k, free = on + 0.85 * k, down = free + 0.95 * k, bow = held + w.holds * 0.34;
+    const k = w.slow, see = w.sees, tr = see + 0.62 * k, go = tr + 0.72 * k, touch = go + 0.76 * k, lift = touch + 0.17 * k, held = lift + 1.05 * k, join = lift + 0.4 * k, joined = join + 0.75 * k, up = held + w.holds, on = up + 1.0 * k, free = on + 0.85 * k, down = free + 0.95 * k, bow = held + w.holds * (w.both ? 0.34 : 0.2);
     this.T = { see, try: tr, go, touch, lift, held, join, joined, bow, bowed: bow + 2.5 * k, up, on, free, down };
   }
   /** the recorded waiting, with the arms of another piece on it */
-  private base(t: number): Pose { return at(this.m, this.w.base, this.w.baseFrom + t, this.w.mirror); }
+  private base(t: number): Pose { return at(this.m, this.w.base, along(this.w.through, t), this.w.mirror); }
   private arms(p: Pose, clip: string, ct: number): Pose { return over(this.m, p, at(this.m, clip, ct, this.g > 0), (b) => (isArm(b) ? 1 : 0)); }
   private hands(p: Pose, ask: Asked): { L: Hand; R: Hand } { this.rig.solve(p, { ...ask, led: {} }); const { X, W, i } = this.rig; return { L: { at: X[i.handL!]!, turn: W[i.handL!]! }, R: { at: X[i.handR!]!, turn: W[i.handR!]! } }; }
 
@@ -37,7 +37,7 @@ export class Doff {
     if (armUp + armUp2 > 0) p = adding(m, p, at(m, 'cap', swing, g > 0), rest, (b) => (isTrunk(b) ? 0.7 : isHead(b) ? 0.25 : 0) * Math.max(armUp, armUp2));
     if (t > T.bow && t < T.bowed) { const from = at(m, 'bow', 0, w.mirror), to = at(m, 'bow', bowT, w.mirror), s = bump(T.bow, T.bow + 0.2, T.bowed - 0.5, T.bowed, t); p = adding(m, p, to, from, (b) => (b === 'hips' || isTrunk(b) ? w.bow : isHead(b) ? w.bow * 0.8 : 0) * s); }
     /* (his own head's waiting is let go of when there is something to look at) */
-    const aware = smooth(T.see, T.see + 0.4, t), tr = p, still = at(m, w.base, w.baseFrom, w.mirror); p = over(m, tr, still, (b) => (isHead(b) ? 0.75 * aware : isArm(b) ? 0.25 : 0));
+    const aware = smooth(T.see, T.see + 0.4, t), tr = p, still = at(m, w.base, w.through[0]![1], w.mirror); p = over(m, tr, still, (b) => (isHead(b) ? 0.75 * aware : isArm(b) ? 0.25 : 0));
     const breath = Math.sin(t * (1.55 / Math.sqrt(k)) + 6.28 * own(id, 40)) * (0.8 + 0.5 * smooth(T.see, T.go, t));
     p.at = plus(p.at, [0.006 * wander(id, 1, t, 2.2) - g * 0.012 * Math.max(armUp, armUp2), 0.0012 * breath, 0.004 * wander(id, 2, t, 1.8)]);
     /* ---- where he looks: the eyes go at once, the head after them, the breast last and least ---- */
@@ -75,7 +75,7 @@ export class Doff {
     const settle = (s: number): number => 0.006 * Math.exp(-6 * s) * Math.sin(16 * s);
     if (t < T.go) { /* the hand starts and stops: is it he? */ const u = bump(T.try, T.try + 0.3 * k, T.try + 0.38 * k, T.go, t); if (u > 0) { L = { at: plus(natural[lead].at, [-g * 0.02 * u, 0.055 * u, 0.06 * u]), turn: natural[lead].turn }; kL = 1; gL = grips(EASY, OPEN, () => 0.45 * u); } }
     else if (t < T.touch) { const u = clamp((t - T.go) / (T.touch - T.go)), e = reach(0, 1, u), goal = onHead(worn, lead, A0), q = way('cap', 0.62, 1.12, e, lead, null, goal); L = between(natural[lead], q, smooth(0, 0.3, u)); /* (a little past, and back) */ L = { at: plus(L.at, [0, 0.012 * bump(0.6, 0.85, 0.9, 1, u), 0.02 * bump(0.55, 0.8, 0.85, 1, u)]), turn: L.turn }; kL = 1; gL = grips(EASY, OPEN, () => smooth(0.25, 0.7, u)); clip = ['cap', 0.62 + 0.5 * e]; mixArms = smooth(0, 0.4, u); }
-    else if (t < T.lift) { L = onHead(worn, lead, A0); kL = 1; gL = grips(OPEN, HOLD, (f) => smooth(0, 0.12 * k, t - T.touch - 0.028 * f)); clip = ['cap', 1.12]; mixArms = 1; }
+    else if (t < T.lift) { L = onHead(worn, lead, A0); kL = 1; gL = grips(OPEN, HOLD, (f) => smooth(0, 0.09 * k, t - T.touch + 0.05 - 0.024 * f)); clip = ['cap', 1.12]; mixArms = 1; }
     else if (t < T.held) {
       const u = clamp((t - T.lift) / (T.held - T.lift)), e = reach(0, 1, u), a = onHead(worn, lead, A0), z = inHand(held, lead, 0), o0 = offset(worn, a), o1 = offset(held, z); L = way('cap', 2.12, 2.5, e, lead, a, z);
       L = { at: plus(L.at, [0, 0.035 * bump(0, 0.22, 0.25, 0.6, u), 0.07 * bump(0.05, 0.4, 0.5, 1, u)]), turn: L.turn }; kL = 1; gL = HOLD; clip = ['cap', 2.12 + 0.38 * e]; mixArms = 1 - 0.8 * smooth(0.5, 1, u);
@@ -98,7 +98,8 @@ export class Doff {
     if (w.tremble) { const s = w.tremble * 0.0016; for (const h of [L, O]) h.at = plus(h.at, [s * Math.sin(t * 31 + 1), s * Math.sin(t * 37), s * Math.sin(t * 29 + 2)]); if (kL && cap !== worn) cap = { ...cap, at: plus(cap.at, [s * Math.sin(t * 31 + 1), s * Math.sin(t * 37), 0]) }; }
     const ledL: Led = { ...L, k: kL }, ledO: Led = { ...O, k: kO }; ask.led = lead === 'L' ? { L: ledL, R: ledO } : { R: ledL, L: ledO }; ask.grip = lead === 'L' ? { L: gL, R: gO } : { R: gL, L: gO };
     rig.solve(p, ask); void rec; void ID; void isLeg; void cross;
-    return { pose: p, ask, cap, feel: [0.5 * bump(T.see + 0.7, T.see + 1.3, T.bowed, T.bowed + 1.5, t) + 0.12 * aware, 0.22 * bump(T.see + 0.1, T.see + 0.3, T.see + 0.7, T.see + 1.1, t)] };
+    const off = cap === worn || (t >= T.on && t < T.free) ? 0 : t < T.lift || t >= T.on ? 0 : Math.max(0, len(minus(cap.at, worn.at)) - 0.004);
+    return { pose: p, ask, cap, off, feel: [0.5 * bump(T.see + 0.7, T.see + 1.3, T.bowed, T.bowed + 1.5, t) + 0.12 * aware, 0.22 * bump(T.see + 0.1, T.see + 0.3, T.see + 0.7, T.see + 1.1, t)] };
   }
   /** a turn that lays +X along one line and +Y (the crown) along another */
   private turnOf(x: V, y: V): Q { const z = cross(x, y), m = [x[0], y[0], z[0], x[1], y[1], z[1], x[2], y[2], z[2]] as const, w = Math.sqrt(Math.max(1e-9, 1 + m[0] + m[4] + m[8])) / 2; if (w > 0.2) return [(m[7] - m[5]) / (4 * w), (m[2] - m[6]) / (4 * w), (m[3] - m[1]) / (4 * w), w]; const a = Math.sqrt(Math.max(1e-9, 1 + m[0] - m[4] - m[8])) / 2; return [a, (m[1] + m[3]) / (4 * a), (m[2] + m[6]) / (4 * a), (m[7] - m[5]) / (4 * a)]; }
@@ -123,5 +124,10 @@ export class Doff {
   private blinks(t: number): number {
     const { T, w } = this, one = (a: number): number => { const s = t - a; return s < 0 || s > 0.24 ? 0 : s < 0.07 ? smooth(0, 0.07, s) : 1 - smooth(0.09, 0.24, s); }; let a = 0.6 * own(w.id, 90), v = Math.max(one(T.see - 0.02), one(T.bow + 0.35), one(T.bowed - 0.3), one(T.on - 0.1)); for (let n = 0; n < 30 && a < t; n++) { a += 1.6 + 3.4 * own(w.id, 100 + n); v = Math.max(v, one(a)); if (own(w.id, 140 + n) > 0.82) v = Math.max(v, one(a + 0.32)); } return v;
   }
+}
+/** a smooth way through points that never turns back (Fritsch and Carlson) */
+function along(P: [number, number][], t: number): number {
+  let i = 0; while (i < P.length - 2 && P[i + 1]![0] < t) i++; const s = (k: number): number => (P[k + 1]![1] - P[k]![1]) / (P[k + 1]![0] - P[k]![0]), m = (k: number): number => { if (k <= 0) return s(0); if (k >= P.length - 1) return s(P.length - 2); const a = s(k - 1), b = s(k); return a * b <= 0 ? 0 : (2 * a * b) / (a + b); };
+  const [x0, y0] = P[i]!, [x1, y1] = P[i + 1]!, h = x1 - x0, u = clamp((t - x0) / h), u2 = u * u, u3 = u2 * u; return y0 * (2 * u3 - 3 * u2 + 1) + h * m(i) * (u3 - 2 * u2 + u) + y1 * (3 * u2 - 2 * u3) + h * m(i + 1) * (u3 - u2);
 }
 const part1 = (q: Q, k: number): Q => mix(ID, q, k);

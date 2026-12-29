@@ -49,7 +49,9 @@ function lay(b) { /* how each of our bones is turned to lie as its joint does in
   const T = b.at(0).P, C = Object.fromEntries(NAMES.map((n) => [n, [0, 0, 0, 1]])), dir = (P, a, c) => M.unit(M.sub(P[c], P[a]));
   for (const [s, S, g] of [['L', 'Left', 1], ['R', 'Right', -1]]) {
     const step = (n, child, tn, tc, up) => { const q0 = up ? C[up] : [0, 0, 0, 1], ours = M.qrot(q0, dir(R, n, child)), theirs = dir(T, tn, tc); C[n] = M.qmul(M.qaim(ours, theirs), q0); };
-    step('arm' + s, 'fore' + s, S + 'Arm', S + 'ForeArm'); step('fore' + s, 'hand' + s, S + 'ForeArm', S + 'Hand', 'arm' + s);
+    step('arm' + s, 'fore' + s, S + 'Arm', S + 'ForeArm');
+    /* (their elbow's hinge lies 25° round the arm from ours: measured over every piece, the same to a degree) */
+    C['arm' + s] = M.qmul(C['arm' + s], M.qaxis(M.sub(R['fore' + s], R['arm' + s]), (-g * 25 * Math.PI) / 180)); step('fore' + s, 'hand' + s, S + 'ForeArm', S + 'Hand', 'arm' + s);
     /* the hand: along the fingers, the palm down in the T-pose */
     const h = 'hand' + s, q0 = C['fore' + s], q1 = M.qmul(M.qaim(M.qrot(q0, dir(R, h, 'f31' + s)), [g, 0, 0]), q0), palm = M.qrot(q1, M.unit(M.cross(M.sub(R['f51' + s], R[h]), M.sub(R['f21' + s], R[h]))).map((x) => x * g)), a = Math.atan2(palm[2], -palm[1]);
     C[h] = M.qmul(M.qaxis([1, 0, 0], a * 1), q1); const t = M.qrot(C[h], M.unit(M.cross(M.sub(R['f51' + s], R[h]), M.sub(R['f21' + s], R[h]))).map((x) => x * g)); if (t[1] > -0.9) C[h] = M.qmul(M.qaxis([1, 0, 0], -a), q1);

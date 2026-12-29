@@ -5,10 +5,10 @@ import motionUrl from './motion.bin?url';
 
 type Span = [from: number, length: number];
 interface PartHead { n: number; pos: Span; bone: Span; weight: Span; by: Span; scale: number[]; lods: Span[]; uv?: Span; face?: Span; weld?: Span }
-interface BodyHead { bones: [string, string | null][]; joints: number[][]; shapes: string[]; jointsBy: number[][][]; parts: Record<string, PartHead> }
+interface BodyHead { bones: [string, string | null][]; joints: number[][]; shapes: string[]; hang: number[][]; jointsBy: number[][][]; parts: Record<string, PartHead> }
 interface MotionHead { fps: number; bones: string[]; parents: (string | null)[]; clips: Record<string, { n: number; q: number; p: number; feet: number; from: string; what: string }> }
 export interface Part { n: number; pos: Int16Array; bone: Uint8Array; weight: Uint8Array; by: Int8Array; scale: number[]; lods: (Uint16Array | Uint32Array)[]; uv?: Uint16Array; face?: Uint16Array; weld?: Uint16Array }
-export interface Body { bones: [string, string | null][]; index: Record<string, number>; joints: number[][]; shapes: string[]; jointsBy: number[][][]; parts: Record<string, Part> }
+export interface Body { bones: [string, string | null][]; index: Record<string, number>; joints: number[][]; shapes: string[]; /** each bone's turn in the pose the clothes were hung in (body.mjs `stand`) */ hang: number[][]; jointsBy: number[][][]; parts: Record<string, Part> }
 export interface Clip { n: number; q: Int16Array; p: Float32Array; feet: Float32Array }
 export interface Motion { fps: number; bones: string[]; parents: number[]; clips: Record<string, Clip> }
 
@@ -24,7 +24,7 @@ export function readBody(file: ArrayBuffer): Body {
     lods: p.lods.map((l) => (p.n > 65535 ? new Uint32Array(b, at + l[0], l[1]) : new Uint16Array(b, at + l[0], l[1]))),
     ...(p.uv ? { uv: new Uint16Array(b, at + p.uv[0], p.uv[1]) } : {}), ...(p.face ? { face: new Uint16Array(b, at + p.face[0], p.face[1]) } : {}), ...(p.weld ? { weld: new Uint16Array(b, at + p.weld[0], p.weld[1]) } : {}),
   };
-  return { bones: head.bones, index: Object.fromEntries(head.bones.map((x, i) => [x[0], i])), joints: head.joints, shapes: head.shapes, jointsBy: head.jointsBy, parts };
+  return { bones: head.bones, index: Object.fromEntries(head.bones.map((x, i) => [x[0], i])), joints: head.joints, shapes: head.shapes, hang: head.hang, jointsBy: head.jointsBy, parts };
 }
 export function readMotion(file: ArrayBuffer): Motion {
   const { head, at, b } = open<MotionHead>(file), N = head.bones.length;

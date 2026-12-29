@@ -44,11 +44,16 @@ const I = [0, 0, 0, 1], d = (a, b) => M.sub(J[bi[b]], J[bi[a]]);
 const stand = (k) => {
   const t = {}, S = (q) => M.slerp(I, q, k);
   for (const [s, g] of [['L', 1], ['R', -1]]) {
-    const a = M.qaim(d('arm' + s, 'fore' + s), [g * 0.2, -1, 0.02]), f = M.qmul(M.qaim(M.qrot(a, d('fore' + s, 'hand' + s)), [g * 0.02, -1, 0.25]), a);
+    let a = M.qaim(d('arm' + s, 'fore' + s), [g * 0.2, -1, 0.02]);
+    { /* the arm turned about its own line so that the elbow bends the way it bends at rest */ const ax = M.unit(d('arm' + s, 'fore' + s)), flat = (v) => M.unit(M.sub(v, ax.map((x) => x * M.dot(v, ax)))), rest = flat(d('fore' + s, 'hand' + s)), now = flat(M.qrot(M.qinv(a), [g * 0.02, -1, 0.25])); a = M.qmul(a, M.qaxis(ax, Math.atan2(M.dot(M.cross(rest, now), ax), M.dot(rest, now)))); }
+    const f = M.qmul(M.qaim(M.qrot(a, d('fore' + s, 'hand' + s)), [g * 0.02, -1, 0.25]), a);
     t['clav' + s] = S(M.qaxis([0, 0, 1], -g * 0.1)); t['shou' + s] = t['clav' + s]; t['arm' + s] = S(a); t['fore' + s] = S(f);
     t['thigh' + s] = S(M.qaim(d('thigh' + s, 'shin' + s), [g * 0.03, -1, 0.02])); t['shin' + s] = S(M.qaim(d('shin' + s, 'foot' + s), [g * 0.03, -1, -0.03])); t['foot' + s] = I;
   }
-  return M.posed(J, t);
+  const q = M.posed(J, t);
+  /* (the turn about the arm's own line shared out as the rig shares it: field3d/living/rig.ts) */
+  for (const s of ['L', 'R']) { const a = bi['arm' + s], f = bi['fore' + s], wa = q.Q[a], wf = q.Q[f], tw = M.qtwist(M.qmul(M.qinv(q.Q[bi['clav' + s]]), wa), M.unit(d('arm' + s, 'fore' + s))), roll = M.qtwist(M.qmul(M.qinv(wa), wf), M.unit(d('fore' + s, 'hand' + s))); q.Q[a] = M.qmul(wa, M.qpart(tw, -0.62)); q.Q[bi['shou' + s]] = M.slerp(q.Q[bi['clav' + s]], q.Q[a], 0.22); q.Q[f] = M.qmul(wf, M.qpart(roll, -0.8)); }
+  return q;
 };
 const fine = M.subdivide(tights), bP = pos(fine), bW = wei(fine), bT = M.trisOf(fine.quads);
 const bodyAt = (k) => ({ P: M.skin(bP, M.blend(J, stand(k), bW, fine.n)), tris: bT });
@@ -155,14 +160,14 @@ const PARTS = {
   },
   /* the woven belt over the shirt, its ends let down at the left; the cords of the bast shoes wound crosswise up the foot-cloths */
   belt() {
-    const g = JSON.parse(readFileSync(join(made, 'shirt.json'), 'utf8')), H = g.hang, y = BELT + 0.022, r = new Float64Array(72);
+    const g = JSON.parse(readFileSync(join(made, 'shirt.json'), 'utf8')), H = g.hang, y = BELT + 0.026, r = new Float64Array(72);
     for (let v = 0; v < g.n; v++) if (Math.abs(H[3 * v + 1] - y) < 0.016 && Math.abs(H[3 * v]) < 0.2) { const t = Math.floor((Math.atan2(H[3 * v + 2], H[3 * v]) / (2 * Math.PI) + 1) * 72) % 72, l = Math.hypot(H[3 * v], H[3 * v + 2]); if (l < 0.19) r[t] = Math.max(r[t], l); }
     const base = girth(BELT); for (let k = 0; k < 72; k++) { const a = ((k + 0.5) / 72) * 2 * Math.PI, b = base(Math.cos(a), Math.sin(a)) + 0.01; r[k] = Math.min(Math.max(r[k], b), b + 0.012); }
     const s = Array.from(r, (_, k) => (r[(k + 71) % 72] + 2 * r[k] + r[(k + 1) % 72]) / 4), X = [], W = [], quads = [], wt = (w) => { const a = new Array(nB).fill(0); for (const [n, k] of w) a[bi[n]] = k; W.push(...a); };
     const tube = (pts, ry, rn, wOf, closed) => { /* pts: [point, outward, along] */ const S = 8, o0 = X.length / 3; pts.forEach(([p, out, t], i) => { const u = M.unit(M.cross(t, out)); for (let j = 0; j < S; j++) { const a = (j / S) * 2 * Math.PI, c = Math.cos(a), q = Math.sin(a), f = (x) => Math.sign(x) * Math.abs(x) ** 0.6; X.push(...p.map((c0, k) => c0 + u[k] * ry * f(q) + out[k] * rn * f(c))); wt(wOf(p, i)); } }); const L = pts.length; for (let i = 0; i < (closed ? L : L - 1); i++) for (let j = 0; j < S; j++) { const a = o0 + i * S, b = o0 + ((i + 1) % L) * S; quads.push([a + j, b + j, b + ((j + 1) % S), a + ((j + 1) % S)]); } };
     const at = (a) => { const f = ((a / (2 * Math.PI)) * 72 + 720 - 0.5) % 72, i = Math.floor(f), R = s[i] * (1 - f + i) + s[(i + 1) % 72] * (f - i) + 0.004; return [Math.cos(a) * R, y + 0.004 * Math.sin(a * 2 + 1), Math.sin(a) * R]; };
     const waistW = () => [['hips', 0.35], ['sp1', 0.65]];
-    tube(Array.from({ length: 72 }, (_, k) => { const a = (k / 72) * 2 * Math.PI, p = at(a), t = M.unit(M.sub(at(a + 0.05), at(a - 0.05))); return [p, M.unit(M.cross(t, [0, -1, 0])), t]; }), 0.012, 0.0042, waistW, true);
+    tube(Array.from({ length: 72 }, (_, k) => { const a = (k / 72) * 2 * Math.PI, p = at(a), t = M.unit(M.sub(at(a + 0.05), at(a - 0.05))); return [p, M.unit(M.cross(t, [0, -1, 0])), t]; }), 0.0165, 0.0045, waistW, true);
     const a0 = 1.02, k0 = at(a0), n0 = M.unit([k0[0], 0, k0[2]]);
     tube(Array.from({ length: 7 }, (_, i) => { const t = (i / 6) * Math.PI * 2; return [M.sub(k0, [-n0[0] * 0.009 - 0.007 * Math.cos(t) * n0[2], -0.009 * Math.sin(t), -n0[2] * 0.009 + 0.007 * Math.cos(t) * n0[0]]), n0, M.unit([Math.sin(t) * n0[2], Math.cos(t), -Math.sin(t) * n0[0]])]; }), 0.008, 0.006, waistW, false);
     for (const [dx, len] of [[-0.008, 0.2], [0.012, 0.165]]) tube(Array.from({ length: 12 }, (_, i) => { const t = i / 11, w = 0.012 * Math.sin(t * 3) * t; return [[k0[0] + n0[0] * (0.01 + 0.012 * t) + dx * (1 + 1.2 * t) + w, k0[1] - 0.006 - len * t, k0[2] + n0[2] * (0.01 + 0.012 * t)], n0, [0, -1, 0]]; }), 0.0095, 0.0025, (_, i) => { const t = Math.min(0.55, i * 0.06); return [['hips', 1 - t], ['thighL', t]]; }, false);

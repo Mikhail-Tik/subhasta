@@ -155,6 +155,10 @@ export const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 export const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 export const qaim = (a, b) => { a = unit(a); b = unit(b); const c = cross(a, b); return unit([...c, 1 + dot(a, b)]); };
 export const qaxis = (ax, ang) => { const s = Math.sin(ang / 2); ax = unit(ax); return [ax[0] * s, ax[1] * s, ax[2] * s, Math.cos(ang / 2)]; };
+export const qinv = (q) => [-q[0], -q[1], -q[2], q[3]];
+/** the part of a turn about a line, and a share of a turn (as field3d/living/q.ts has them) */
+export const qtwist = (q, ax) => { const d = q[0] * ax[0] + q[1] * ax[1] + q[2] * ax[2], l = Math.hypot(d, q[3]); return l < 1e-9 ? [0, 0, 0, 1] : [(ax[0] * d) / l, (ax[1] * d) / l, (ax[2] * d) / l, q[3] / l]; };
+export const qpart = (q, k) => { const s = q[3] < 0 ? -1 : 1, a = 2 * Math.acos(Math.min(1, q[3] * s)), l = Math.hypot(q[0], q[1], q[2]); if (l < 1e-9) return [0, 0, 0, 1]; const h = (a * k) / 2, m = (Math.sin(h) * s) / l; return [q[0] * m, q[1] * m, q[2] * m, Math.cos(h)]; };
 export const slerp = (a, b, t) => { let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]; const s = d < 0 ? -1 : 1; return unit(a.map((x, i) => x * (1 - t) + s * b[i] * t)); };
 /** pose: bone → world turn (missing: as the parent). Gives the turn and the joint of each bone. */
 export function posed(J, turns) {

@@ -4,12 +4,12 @@ import * as THREE from 'three';
 import type { Face } from '../room/figure';
 import { faceSource } from '../room/faces';
 import type { Body, Motion, Part } from './data';
-import { cloth, eye, flesh, hair, thighs, type Mood, type Thighs } from './look';
+import { cloth, eye, flesh, hair, thighs, type Mood, type Thighs, type Under } from './look';
 import { Man, mixOf, type Shape } from './man';
 import { clamp, cross, dot, len, minus, own, plus, rot, smooth, times, unit, type V } from './q';
 
 export interface Looks { id: string; seed: number; shape: Shape; face: Face; old: number; skin: number; hair: number; tips: number; iris: number; beard: number; bald?: number; shirt: number; trousers: number; stripe?: number; belt: number }
-export interface Person { man: Man; mood: Mood; thighs: Thighs; eyesAt: V; /** the head's own outline where a hat sits: its half-breadth by the angle from the front, in the head's bind place */ brim: (a: number) => number; crown: V; hairMeshes: THREE.SkinnedMesh[] }
+export interface Person { man: Man; mood: Mood; thighs: Thighs; eyesAt: V; under: Under; /** the head's own outline where a hat sits: its half-breadth by the angle from the front, in the head's bind place */ brim: (a: number) => number; crown: V; hairMeshes: THREE.SkinnedMesh[] }
 
 export function makePerson(body: Body, motion: Motion, L: Looks): Person {
   const by = mixOf(body, L.shape), src = faceSource(L.face, L.seed, L.old, L.shape.fat ?? 0.2, false, 0), feel = (f: Face['feel']): Float32Array => faceSource({ ...L.face, feel: f }, L.seed, L.old, L.shape.fat ?? 0.2, false, 0).q, gladQ = feel('laugh'), worryQ = feel('pain');
@@ -39,12 +39,16 @@ export function makePerson(body: Body, motion: Motion, L: Looks): Person {
   const eyes = new THREE.BufferGeometry(); eyes.setAttribute('position', new THREE.Float32BufferAttribute(eg, 3)); eyes.setAttribute('normal', new THREE.Float32BufferAttribute(ea, 3)); eyes.setAttribute('ahead', new THREE.Float32BufferAttribute(ea, 3)); eyes.setAttribute('skinIndex', new THREE.Uint8BufferAttribute(ei, 4)); eyes.setAttribute('skinWeight', new THREE.Float32BufferAttribute(ew, 4)); eyes.setIndex(ix); man.add(eyes, eye(L.iris));
   /* ---- the hair ---- */
   const p = body.parts.skin!, tris = p.lods[0]!, grow = new Locks(skinP, man.meshes[0]!.geometry.getAttribute('normal').array as Float32Array, tris, p, E);
-  const pal = hair(L.hair, L.tips), hairMeshes = [man.add(grow.head(L), pal), man.add(grow.beard(L), pal), man.add(grow.brows(L), hair(L.hair, L.hair))];
+  const under: Under = { uBand: { value: new THREE.Vector4(99, 0, 0, 0) } }, pal = hair(L.hair, L.tips, under), hairMeshes = [man.add(grow.head(L), pal), man.add(grow.beard(L), pal), man.add(grow.brows(L), hair(L.hair, L.hair, { uBand: { value: new THREE.Vector4(99, 0, 0, 0) } }))];
+  /* the skin the hair grows out of is dark with it: between the locks one sees roots, not bare skin */
+  { const base = new THREE.Color(L.skin), dark = new THREE.Color(L.hair).multiplyScalar(0.62), t3 = [dark.r / base.r, dark.g / base.g, dark.b / base.b], near = (f: (q: V) => number, q: V): number => { let s = 0; for (const [a, b] of [[0, 0], [0.005, 0], [-0.005, 0], [0, 0.005], [0, -0.005]] as const) s += clamp(f([q[0] + a, q[1] + b, q[2]])) / 5; return s; };
+    for (let i = 0; i < p.n; i++) { const q: V = [skinP[3 * i]! - E[0], skinP[3 * i + 1]! - E[1], skinP[3 * i + 2]! - E[2]]; if (q[1] < -0.15 || Math.abs(q[0]) > 0.12) continue; const k = Math.max(0.8 * near((v) => grow.scalpAt(L, v), q), 0.62 * near((v) => grow.beardAt(v), q)); if (k > 0) for (let c = 0; c < 3; c++) tint[3 * i + c]! *= 1 + k * (t3[c]! - 1); }
+    (man.meshes[0]!.geometry.getAttribute('tint') as THREE.BufferAttribute).needsUpdate = true; }
   const crown: V = [0, E[1] + 0.043, E[2] - 0.093];
   /* the head's outline at the height of a hat's band */
   const rim = new Float32Array(48); for (let i = 0; i < p.n; i++) { const x = skinP[3 * i]!, y = skinP[3 * i + 1]!, z = skinP[3 * i + 2]! - crown[2]; if (Math.abs(y - (crown[1] - 0.12 * z * 0.6)) > 0.012 || Math.abs(x) > 0.12) continue; const a = Math.round((Math.atan2(x, z) / (2 * Math.PI) + 1) * 48) % 48; rim[a] = Math.max(rim[a]!, Math.hypot(x, z) + 0.004); }
   for (let q = 0; q < 8; q++) for (let k = 0; k < 48; k++) if (!rim[k]) rim[k] = Math.max(rim[(k + 47) % 48]!, rim[(k + 1) % 48]!); for (let q = 0; q < 3; q++) { const c = rim.slice(); for (let k = 0; k < 48; k++) rim[k] = (c[(k + 47) % 48]! + 2 * c[k]! + c[(k + 1) % 48]!) / 4; }
-  return { man, mood, thighs: th, eyesAt: E, crown, hairMeshes, brim: (a) => { const f = (((a / (2 * Math.PI)) % 1) + 1) * 48, i = Math.floor(f), u = f - i; return rim[i % 48]! * (1 - u) + rim[(i + 1) % 48]! * u; } };
+  return { man, mood, thighs: th, eyesAt: E, under, crown, hairMeshes, brim: (a) => { const f = (((a / (2 * Math.PI)) % 1) + 1) * 48, i = Math.floor(f), u = f - i; return rim[i % 48]! * (1 - u) + rim[(i + 1) % 48]! * u; } };
 }
 
 /** hair laid lock by lock: each a ribbon that starts at the skin and lies over it the way hair falls */
@@ -78,10 +82,13 @@ class Locks {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('along', new THREE.Float32BufferAttribute(al, 3)); g.setAttribute('lock', new THREE.Float32BufferAttribute(lk, 4)); g.setAttribute('skinIndex', new THREE.Uint8BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4)); g.setIndex(ix); return g;
   }
   /** the head: parted in the middle, cut round at the lobe of the ear, as peasants wore it; flattened by the hat */
-  head(L: Looks): THREE.BufferGeometry {
+  scalpAt(L: Looks, q: V): number {
     const line = (q: V): number => { const a = Math.abs(Math.atan2(q[0], q[2] + 0.09)), f = [[0, 0.064], [0.5, 0.06], [0.95, 0.034], [1.25, 0.006], [1.5, -0.012], [1.9, -0.026], [2.4, -0.07], [3.15, -0.08]] as const; for (let i = 1; i < f.length; i++) if (a <= f[i]![0]) { const [x0, y0] = f[i - 1]!, [x1, y1] = f[i]!; return y0 + ((y1 - y0) * (a - x0)) / (x1 - x0); } return -0.08; };
     const ear = (q: V): boolean => Math.abs(q[0]) > 0.068 && q[1] < 0.014 && q[1] > -0.055 && q[2] > -0.12 && q[2] < -0.05, bald = L.bald ?? 0;
-    const list = this.roots(L.id + 'h', 1700, (q) => (ear(q) ? 0 : smooth(-0.006, 0.006, q[1] - line(q)) * (1 - bald * smooth(0.075, 0.11, q[1]) * 0.96))).map((r, k) => {
+    return ear(q) ? 0 : smooth(-0.006, 0.006, q[1] - line(q)) * (1 - bald * smooth(0.075, 0.11, q[1]) * 0.96);
+  }
+  head(L: Looks): THREE.BufferGeometry {
+    const list = this.roots(L.id + 'h', 1700, (q) => this.scalpAt(L, q)).map((r, k) => {
       const q = minus(r.p, this.E), side = Math.sign(q[0] - 0.006 + 0.004 * Math.sin(k)) || 1, back = smooth(-0.06, -0.13, q[2]), wob = own(L.id, 900 + k) - 0.5;
       const end = -0.026 - 0.034 * back + 0.016 * (own(L.id, 3000 + k) - 0.5), fore = smooth(-0.045, -0.015, q[2]) * smooth(0.066, 0.05, Math.abs(q[0])), long = clamp(Math.min((q[1] - end) * (1.12 + 0.12 * own(L.id, 5000 + k)), fore > 0.3 ? 0.045 + 0.05 * (1 - fore) + 0.8 * Math.max(0, q[1] - 0.07) : 1), 0.02, 0.17);
       const flow = (p: V, v: number): V => { const e = minus(p, this.E), top = smooth(0.07, 0.115, e[1]), front = smooth(-0.03, 0.02, e[2]); return [side * (0.02 + 1.1 * top + 1.3 * front * (1 - top)) * (1 - 0.75 * back) + 0.3 * wob * (1 - v) - side * 0.25 * (1 - top) * v, -0.95 + 0.5 * top, -0.55 * front * (1 - top) - 0.25 * front - 0.7 * back * top + 0.2 * wob]; };
@@ -89,22 +96,24 @@ class Locks {
     });
     return this.ribbons(L.id + 'h', list, 7);
   }
-  beard(L: Looks): THREE.BufferGeometry {
-    const M = this.mouth(), lip = (q: V): boolean => ((q[0] / 0.029) ** 2 + ((q[1] - M[1]) / 0.0095) ** 2) < 1 && q[2] > M[2] - 0.03;
-    const where = (q: V): number => {
+  private lips: V | null = null;
+  beardAt(q: V): number {
+    const M = (this.lips ??= this.mouth()), lip = (v: V): boolean => ((v[0] / 0.029) ** 2 + ((v[1] - M[1]) / 0.0095) ** 2) < 1 && v[2] > M[2] - 0.03;
       const x = Math.abs(q[0]); if (q[2] < -0.095 || lip(q)) return 0;
       const top = x < 0.034 ? M[1] + 0.017 : M[1] + 0.012 + (x - 0.034) * 0.62; /* the cheek's edge climbs to the ear */
-      const m = x < 0.034 && q[1] > M[1] ? 1.6 * smooth(M[1] + 0.022, M[1] + 0.015, q[1]) : smooth(0.006, -0.006, q[1] - top); return q[1] < -0.128 + 0.25 * Math.max(0, -q[2] - 0.03) ? 0 : m; };
-    const list = this.roots(L.id + 'b', Math.round(1050 * clamp(L.beard + 0.25)), where).map((r, k) => {
+      const m = x < 0.034 && q[1] > M[1] ? 1.6 * smooth(M[1] + 0.0165, M[1] + 0.012, q[1]) : smooth(0.006, -0.006, q[1] - top); return q[1] < -0.128 + 0.25 * Math.max(0, -q[2] - 0.03) ? 0 : m;
+  }
+  beard(L: Looks): THREE.BufferGeometry {
+    const M = (this.lips ??= this.mouth()), list = this.roots(L.id + 'b', Math.round(1250 * clamp(L.beard + 0.3)), (q) => this.beardAt(q)).map((r, k) => {
       const q = minus(r.p, this.E), x = Math.abs(q[0]), s = Math.sign(q[0]) || 1, tache = q[1] > M[1] + 0.002 && x < 0.036, chin = smooth(0.05, 0.0, x) * smooth(M[1], M[1] - 0.03, q[1]), wob = own(L.id, 11000 + k) - 0.5;
       const long = tache ? 0.03 + 0.016 * own(L.id, 12000 + k) : (0.02 + 0.055 * chin + 0.018 * own(L.id, 13000 + k)) * (0.6 + 0.8 * L.beard);
-      const flow = (_p: V, v: number): V => (tache ? [s * (0.9 - 0.2 * v), -0.35 - 0.7 * v, 0.25 - 0.3 * v] : [-s * 0.12 * chin + 0.35 * wob, -1, 0.42 * chin * (1 - v) + 0.1 + 0.25 * wob - 0.25 * smooth(0.03, 0.07, x)]);
+      const flow = (_p: V, v: number): V => (tache ? [s * (0.75 - 0.1 * v), -0.6 - 0.5 * v, 0.1 - 0.3 * v] : [-s * 0.12 * chin + 0.35 * wob, -1, 0.42 * chin * (1 - v) + 0.1 + 0.25 * wob - 0.25 * smooth(0.03, 0.07, x)]);
       return { ...r, long, wide: tache ? 0.006 : 0.007 + 0.004 * own(L.id, 14000 + k), rise: tache ? 0.0035 : 0.007 + 0.011 * chin, flow, shade: 0.75 + 0.4 * own(L.id, 15000 + k) };
     });
     return this.ribbons(L.id + 'b', list, 6);
   }
   brows(L: Looks): THREE.BufferGeometry {
-    const thick = L.face.browThick ?? 1, list = this.roots(L.id + 'w', 420, (q) => { const x = Math.abs(q[0]); if (x < 0.012 || x > 0.052 || q[2] < -0.03) return 0; const y = 0.0195 + 0.006 * Math.sin(((x - 0.012) / 0.04) * 2.2) - 0.1 * Math.max(0, x - 0.04); return smooth(0.0052 * thick, 0.002, Math.abs(q[1] - y)); }).map((r, k) => { const s = Math.sign(r.p[0]), x = Math.abs(r.p[0]); return { ...r, long: 0.009 + 0.005 * own(L.id, 16000 + k), wide: 0.0032, rise: 0.0008, flow: (): V => [s, 0.55 - 14 * (x - 0.012) * 1.6 + 0.3 * (own(L.id, 17000 + k) - 0.5), 0], shade: 0.8 }; });
+    const thick = L.face.browThick ?? 1, list = this.roots(L.id + 'w', 420, (q) => { const x = Math.abs(q[0]); if (x < 0.012 || x > 0.052 || q[2] < -0.03) return 0; const y = 0.0195 + 0.006 * Math.sin(((x - 0.012) / 0.04) * 2.2) - 0.1 * Math.max(0, x - 0.04); return smooth(0.0052 * thick, 0.002, Math.abs(q[1] - y)); }).map((r, k) => { const s = Math.sign(r.p[0]), x = Math.abs(r.p[0]); return { ...r, long: 0.009 + 0.005 * own(L.id, 16000 + k), wide: 0.0026, rise: 0.0006, flow: (): V => [s, 0.55 - 14 * (x - 0.012) * 1.6 + 0.3 * (own(L.id, 17000 + k) - 0.5), 0], shade: 0.8 }; });
     return this.ribbons(L.id + 'w', list, 3);
   }
   /** the middle of the mouth, from the eyes' middle: the most forward point under the nose is the lips' line */

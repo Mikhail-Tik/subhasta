@@ -7,7 +7,7 @@ import { own, type Q, type V } from './q';
 
 export interface CapState { at: V; turn: Q; /** 1 on the head … 0 held by the edge */ worn: number; /** half the way between the hands, m */ spread: number; /** 0…1 */ crush: number; /** how far the edge has gone round in the fingers */ spin: number }
 /* from the band's inside out over the turned-up edge and up the crown: how wide (of the band), how high (m) */
-const PROFILE: [number, number][] = [[0.96, 0.03], [0.97, 0.004], [1.0, -0.004], [1.055, 0.001], [1.1, 0.014], [1.13, 0.033], [1.115, 0.04], [1.08, 0.034], [1.035, 0.018], [1.02, 0.015], [1.02, 0.04], [1.0, 0.06], [0.955, 0.08], [0.87, 0.097], [0.72, 0.11], [0.5, 0.118], [0.25, 0.121], [0.01, 0.122]];
+const PROFILE: [number, number][] = [[0.96, 0.03], [0.97, 0.004], [1.0, -0.004], [1.055, 0.001], [1.1, 0.014], [1.13, 0.033], [1.115, 0.04], [1.08, 0.034], [1.035, 0.018], [1.02, 0.015], [1.02, 0.04], [1.0, 0.06], [0.955, 0.08], [0.87, 0.097], [0.72, 0.11], [0.5, 0.118], [0.25, 0.121], [0, 0.1215]];
 const AROUND = 44;
 export class Cap {
   readonly mesh: THREE.Mesh; private readonly pos: THREE.BufferAttribute; private readonly n = AROUND * PROFILE.length;
@@ -26,7 +26,7 @@ export class Cap {
     const R = this.brim(a) + 0.004, wx = Math.sin(a) * R * r, wz = Math.cos(a) * R * r; if (s.worn >= 1 && !dents) return [wx, y, wz];
     /* held: an oval between the hands, the length of its edge the same */
     const c = s.crush, A = s.spread * (1 - 0.1 * c), B = Math.sqrt(Math.max(0.0012, 0.0186 - A * A)) * (1 - 0.35 * c), hi = Math.min(1, Math.max(0, (y - 0.025) / 0.097)), buckle = 1 + (0.06 + 0.16 * c) * hi * Math.sin(3 * a + 1.3 + 2 * own(this.id, 1)) + 0.05 * c * Math.sin(7 * a + 0.6);
-    const lx = Math.sin(a) * A * r * buckle * (1 - 0.12 * hi), lz = Math.cos(a) * B * r * buckle - 0.016 * hi * hi, ly = y * (1 - 0.3 * hi - 0.22 * c * hi) + dents * (0.35 + c) * 0.012 * hi * Math.sin(2 * a + 5 * y / 0.12 + 1.7), k = s.worn;
+    const lx = Math.sin(a) * A * r * buckle * (1 - 0.12 * hi), lz = Math.cos(a) * B * r * buckle - 0.016 * hi * hi, ly = y * (1 - 0.3 * hi - 0.22 * c * hi) + dents * (0.35 + c) * 0.012 * hi * Math.min(1, 1.6 * r) * Math.sin(2 * a + 5 * y / 0.12 + 1.7), k = s.worn;
     return [lx + (wx - lx) * k, ly + (y - ly) * k, lz + (wz - lz) * k];
   }
   set(s: CapState): void {

@@ -62,7 +62,7 @@ export function cloth(s: Stuff): THREE.MeshStandardMaterial {
         diffuseColor.rgb *= (.5 + .55 * gHeight) * (.82 + .3 * fract(sin(dot(c, vec2(12.9, 78.2))) * 43758.5)) * (.92 + .1 * sin(e * 40.));`}
       ${s.stripe === undefined ? '' : /* glsl */ `{ float a = atan(vRest.z, abs(vRest.x) - .13) * .1, k = fract(a / .02); float in1 = smoothstep(.0, .06, k) * smoothstep(.36, .3, k); diffuseColor.rgb = mix(diffuseColor.rgb, uStripe * diffuseColor.rgb / max(vec3(.001), diffuse), .8 * in1); }`}
       /* the folds hold the shade, the ridges are rubbed paler */
-      float fold = clamp(vHollow * 7., -.6, 1.); diffuseColor.rgb *= 1. - .62 * max(0., fold) + .16 * max(0., -fold);
+      float fold = clamp(vHollow * ${s.kind === 3 ? '0.' : '8.'}, -.6, 1.); diffuseColor.rgb *= 1. - .62 * max(0., fold) + .16 * max(0., -fold);
       /* the road's dust from the feet up, and what a week of wearing leaves */
       float low = smoothstep(.62, .0, vRest.y); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.33, .26, .185) * (.75 + .5 * fineN), uDust.x * clamp(low * (.35 + .9 * wearN) + .28 * smoothstep(.52, .72, wearN), 0., .85));
       diffuseColor.rgb *= .9 + .2 * wearN;
@@ -124,15 +124,17 @@ const locks = once(() => {
   for (let y = 0; y < H; y++) { const v = y / H; for (let x = 0; x < W; x++) { let a = 0, c = 0.5; for (const l of lines) { if (v > l.end || v < l.from) continue; const cx = l.x + l.bend * Math.sin(v * 3 + l.ph) + (64 - l.x) * 0.42 * Math.max(0, v - 0.45), k = 1 - Math.abs(x - cx) / (l.w * (1 - 0.55 * (v / l.end) ** 3) * (0.35 + 0.65 * Math.min(1, (v - l.from) / 0.07))); if (k > a) { a = k; c = l.c; } } const o = 4 * (y * W + x); d[o] = d[o + 1] = d[o + 2] = Math.round(255 * c); d[o + 3] = Math.round(255 * Math.min(1, a * 1.6)); } }
   const t = new THREE.DataTexture(d, W, H); t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8; t.needsUpdate = true; return t;
 });
-export function hair(color: number, tips: number): THREE.MeshStandardMaterial {
-  const m = new THREE.MeshStandardMaterial({ color, roughness: 0.72, side: THREE.DoubleSide, alphaTest: 0.32 }), c = new THREE.Color(tips);
+/** what a hat hides of the hair: all that stands above a slanting plane of the head at rest (y over z), while the hat is on */
+export interface Under { uBand: { value: THREE.Vector4 } }
+export function hair(color: number, tips: number, under: Under): THREE.MeshStandardMaterial {
+  const m = new THREE.MeshStandardMaterial({ color, roughness: 0.72, side: THREE.DoubleSide, alphaTest: 0.3 }), c = new THREE.Color(tips);
   m.customProgramCacheKey = () => 'living-hair';
   m.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, { uLocks: { value: locks() }, uTips: { value: c } });
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 lock; attribute vec3 along; varying vec4 vLock; varying vec3 vAlong;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLock = lock;').replace('#include <skinnormal_vertex>', /* glsl */ `#include <skinnormal_vertex>
+    Object.assign(sh.uniforms, { uLocks: { value: locks() }, uTips: { value: c }, ...under });
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 lock; attribute vec3 along; uniform vec4 uBand; varying float vOver; varying vec4 vLock; varying vec3 vAlong;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLock = lock; vOver = position.y - uBand.x - (position.z - uBand.y) * uBand.z;').replace('#include <skinnormal_vertex>', /* glsl */ `#include <skinnormal_vertex>
       vAlong = normalize(mat3(modelViewMatrix) * (mat3(skinMatrix) * along));`);
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vLock; varying vec3 vAlong; uniform sampler2D uLocks; uniform vec3 uTips;').replace('#include <color_fragment>', /* glsl */ `#include <color_fragment>
-      vec4 k4 = texture2D(uLocks, vLock.xy); diffuseColor.a = k4.a * (1. + .35 * smoothstep(.0008, .004, fwidth(vLock.x) * .02)); diffuseColor.rgb = mix(diffuseColor.rgb, uTips, .55 * vLock.y * vLock.y + .25 * (vLock.z - .5)) * (.5 + .62 * k4.r) * (.45 + .55 * smoothstep(0., .4, vLock.y)) * vLock.w;`)
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vLock; varying vec3 vAlong; varying float vOver; uniform sampler2D uLocks; uniform vec3 uTips;').replace('#include <color_fragment>', /* glsl */ `#include <color_fragment>
+      if (vOver > 0.) discard; vec4 k4 = texture2D(uLocks, vLock.xy); diffuseColor.a = k4.a * (1. + .35 * smoothstep(.0008, .004, fwidth(vLock.x) * .02)); diffuseColor.rgb = mix(diffuseColor.rgb, uTips, .55 * vLock.y * vLock.y + .25 * (vLock.z - .5)) * (.5 + .62 * k4.r) * (.45 + .55 * smoothstep(0., .4, vLock.y)) * vLock.w;`)
       .replace('#include <normal_fragment_begin>', /* glsl */ `#include <normal_fragment_begin>
       normal = normalize(vNormal);`)
       .replace('#include <opaque_fragment>', /* glsl */ `
