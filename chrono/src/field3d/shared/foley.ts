@@ -8,10 +8,14 @@
      kit.hit('pot-stone', .6, { x, y, z });         // in the very frame the thing touches; without a place it is at arm's length
      const fire = kit.bed('coals', { x, y, z }); fire(.5);   // a sound that lasts: 0 is silence                               */
 export interface Spot { x: number; y: number; z: number }
-export type Strike = 'tongs-up' | 'tongs-down' | 'grip' | 'pot-stone' | 'pot-coals' | 'coal' | 'bellows' | 'glass' | 'scrape' | 'scratch' | 'crack' | Duel;
+export type Strike = 'tongs-up' | 'tongs-down' | 'grip' | 'pot-stone' | 'pot-coals' | 'coal' | 'bellows' | 'glass' | 'scrape' | 'scratch' | 'crack' | Duel | River | Station;
 /** the pack 'duel/': snow under a boot, heavy cloth, a black powder shot */
 export type Duel = 'snow' | 'cloth' | 'rustle' | 'breath-in' | 'breath-out' | 'shot';
-export type Bed = 'coals' | 'coals-near' | 'draught' | 'pour' | 'pour-2' | 'grains' | 'hiss' | 'wind';
+/** the pack 'river/': a person goes under the water and comes up, breath, a fire on the bank */
+export type River = 'plunge' | 'rise' | 'drip' | 'gasp' | 'breath-in' | 'breath-out' | 'breath-woman' | 'spark';
+/** the pack 'station/': smithy, well, hooves, doors and gates of a post station */
+export type Station = 'anvil' | 'quench' | 'coal-add' | 'hoof-boards' | 'mud-bridle' | 'windlass' | 'bucket' | 'door-shut' | 'door-hut' | 'latch' | 'knock' | 'gate-creak' | 'scratch';
+export type Bed = 'coals' | 'coals-near' | 'draught' | 'pour' | 'pour-2' | 'grains' | 'hiss' | 'wind' | 'shore' | 'ripple' | 'splashing' | 'campfire' | 'campfire-2' | 'forge' | 'hooves-mud' | 'bucket-pour';
 export interface Hall { /** metres: width, height, depth */ size: [number, number, number]; /** the share of sound the walls and the people keep at each touch, 0..1: stone .05, a hall with goods and people .12, hangings .3 */ soaks: number }
 interface Kit { strikes: Record<string, { what: string; at: [number, number][] }>; beds: Record<string, { what: string; at: [number, number] }> }
 
@@ -58,7 +62,7 @@ export function onset(d: Float32Array, rate: number, at: number, secs: number): 
   return at;
 }
 
-/** `hall` null is the open air: no echo. `pack` is the folder of the kit: '' the forge, 'duel/' the snow. */
+/** `hall` null is the open air: no echo. `pack` is the folder of the kit: '' the forge, 'duel/' the snow, 'river/' the Baptism, 'station/' the post station. */
 export function foley(hall: Hall | null, level = 1, pack = '') {
   let ac: AudioContext | null = null, out: GainNode | null = null, wet: GainNode | null = null, kit: Kit | null = null, one: AudioBuffer | null = null, two: AudioBuffer | null = null;
   let ear: Spot = { x: 0, y: 1.6, z: 0 }, yaw = 0, gone = false, failed = false;

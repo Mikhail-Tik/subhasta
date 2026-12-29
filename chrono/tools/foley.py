@@ -41,6 +41,29 @@ SOURCES = {
     'flint.flac': ('SSE_Library_GUNS', 'GUNAntq_Flintlock fire_CS_USC.flac', USC, CC0, 'выстрел из кремнёвого ружья'),
     'wi_blizz.src': ('aporee_59354_68115', 'blizzardplane.flac', 'alas23/sala, Грибеляй, Литва, 4 марта 2023', PD, 'метель'),
     'br1.flac': ('Red_Library_Voices_Men_1', 'R15-52-Man Breathing In and Out.flac', USC, CC0, 'мужчина вдыхает и выдыхает'),
+    'u_tub.flac': ('Red_Library_Water_2', 'R27-11-Water Splash Into and Out of Tub..flac', USC, CC0, 'человека окунают в чан и поднимают из воды'),
+    'u_heavy.flac': ('Red_Library_Water_2', 'R27-12-Heavy Splashing in Water.flac', USC, CC0, 'сильный плеск в воде'),
+    'u_pourtub.flac': ('Red_Library_Water_2', 'R27-10-Water Pours into Tub.flac', USC, CC0, 'воду льют в чан'),
+    'u_outbreath.flac': ('Red_Library_Voices_Men_1', 'R15-33-Man Out of Breath.flac', USC, CC0, 'мужчина запыхался'),
+    'u_wbreath.flac': ('Red_Library_Voices_Women', 'R15-55-Woman Breathing.flac', USC, CC0, 'женщина дышит'),
+    'fi_marley.src': ('aporee_40321_46050', 'marleylagoonfire.mp3', 'Jeremy Hegge, Роял-парк, Новый Южный Уэльс, 26 мая 2018', PD, 'небольшой костёр под деревьями'),
+    'fi_dusk.src': ('aporee_51228_58465', '20201004RolleyLakePark.mp3', 'speltier, Роллей-Лейк, Канада, 3 октября 2020', PD, 'костёр в сумерках'),
+    'fi_lit.src': ('aporee_43670_49721', 'smallfireplace.wav', 'alas23/sala, Литва, 12 апреля 2019', PD, 'маленький костёр, вокруг птицы'),
+    'lap_lake.src': ('aporee_55366_63266', '20220105LacdeButgenbachPCMD100Wide.wav', 'Flavien Gillié, озеро Бютгенбах, 5 января 2022', PD, 'мелкая волна у берега озера'),
+    'lap_vltava.src': ('aporee_56670_64826', '15371423Vlatavalandingstageedit.mp3', 'Peter Cusack, Прага, 7 апреля 2022', PD, 'рябь Влтавы у причала'),
+    'sow/16_lokomo-a-100kg_1-red-glow4_4bar.wav': ('sow-blacksmith-ed1', 'anvil/16_lokomo-a-100kg_1-red-glow4_4bar.wav', *SOW, 'молот по раскалённому железу на наковальне, красный жар'),
+    'sow/17_lokomo-a-100kg_1-yellow-glow4_4bar.wav': ('sow-blacksmith-ed1', 'anvil/17_lokomo-a-100kg_1-yellow-glow4_4bar.wav', *SOW, 'молот по раскалённому железу на наковальне, жёлтый жар'),
+    'sow/18_lokomo-a-100kg_1-white-glow4_4bar.wav': ('sow-blacksmith-ed1', 'anvil/18_lokomo-a-100kg_1-white-glow4_4bar.wav', *SOW, 'молот по раскалённому железу на наковальне, белый жар'),
+    'sow/110_steel_hot-to-water_4bar.wav': ('sow-blacksmith-ed1', 'misc/steel/110_steel_hot-to-water_4bar.wav', *SOW, 'раскалённое железо опускают в воду'),
+    'u_wood2.flac': ('GOLD_TAPE_38_Horses', 'G38-05-Horse Walks on Wood Floor.flac', USC, CC0, 'лошадь идёт по доскам'),
+    'u_mudstep.flac': ('Red_Library_Footsteps_4', 'R25-21-Muddy Footsteps with Bridle Rattles.flac', USC, CC0, 'шаги по грязи, брякает узда'),
+    'u_mud.flac': ('Red_Library_Animals_Horses_4', 'R23-63-Horses in Mud.flac', USC, CC0, 'лошади идут по грязи'),
+    'u_pulley.flac': ('GOLD_TAPE_27_Creaks', 'G27-04-Wood Pulley Creak.flac', USC, CC0, 'скрипит деревянный блок'),
+    'u_barrel.flac': ('SSE_Library_WOOD', 'IMPACT/WOODImpt_Wooden barrel drop; several_CS_USC.flac', USC, CC0, 'роняют деревянную бочку'),
+    'u_doors.flac': ('GOLD_TAPE_31_Doors', 'G31-08-Wooden Door Sounds.flac', USC, CC0, 'деревянная дверь'),
+    'u_hardware.flac': ('Red_Library_Doors', 'R30-22-Wood Door Hardware Variety.flac', USC, CC0, 'ручка, щеколда, стук в деревянную дверь'),
+    'door_hut.src': ('aporee_46305_52604', 'thehutatwatertower.wav', 'alas23/sala, Утена, Литва, 18 сентября 2019', PD, 'двери старой деревянной хибары хлопают на ветру'),
+    'gate_marsh.src': ('aporee_55554_63501', '14921611Westwoodmarshgatecreakstrongwindsedit.mp3', 'Peter Cusack, Уэствудское болото, Англия, 29 января 2022', PD, 'деревянная калитка скрипит на ветру'),
     'pen.flac': ('Red_Library_Foley_Props_1', 'R09-64-Pen or Tape Scratches.flac', USC, CC0, 'царапанье пера'),
 }
 L = lambda f, t, d, rate=1., lo=60, hi=None, fade=None, soft=False: dict(f=f, t=t, d=d, rate=rate, lo=lo, hi=hi, fade=fade, soft=soft)
@@ -58,7 +81,7 @@ KIT = {
     'bellows': ('мехи: выдох и вдох', 'like', 'ножной насос для матраса; нужны кузнечные мехи', [L(A, t, 1.04, .92, 70, 9000, soft=True) for t in (101.05, 102.12, 103.18, 104.25, 105.35, 106.42)]),
     'glass': ('взяли или поставили стекло', 'thing', 'стекло в мастерской стекла', [L('glasslab.flac', t, d, fade=.06, hi=12000) for t, d in ((98.15, .35), (109.31, .16), (110.98, .3), (449.02, .19), (523.23, .16), (554.35, .35), (592.83, .17))]),
     'scrape': ('металл повели по металлу', 'like', 'металл скользит', [L('slide.flac', t, .32, 1.1, 200, fade=.09) for t in (.85, 3.3, 6.15, 8.8, 11.2, 13.6)]),
-    'scratch': ('перо по бумаге', 'thing', 'царапанье пера', 'pen'),
+    'scratch': ('перо по бумаге', 'like', 'царапанье пера; какого, не сказано, нужно гусиное', 'pen'),
     'crack': ('сосуд лопнул', 'thing', 'мелкое стекло бьётся и сыплется', [L('glassbreak.flac', a, 1.2, fade=.4) for a in (3.66, 13.72, 9.92)]),
 }
 # a drop of molten glass on marble: no recording, and by itself it is all but silent, so the kit has none (see chrono/SOUND.md)
@@ -85,7 +108,48 @@ DUEL = {
 DUEL_BEDS = {
     'wind': ('ветер в открытом поле зимой', 'thing', 'метель, Грибеляй, 4 марта 2023', 'wi_blizz.src', 76.0, 17.4, 60, None),
 }
-PACKS = {'forge': ('', KIT, BEDS), 'duel': ('duel/', DUEL, DUEL_BEDS)}      # folder under docs/audio/foley/, strikes, beds
+TUB, GLOW = 'u_tub.flac', [f'sow/{n}_4bar.wav' for n in ('16_lokomo-a-100kg_1-red-glow4', '17_lokomo-a-100kg_1-yellow-glow4', '18_lokomo-a-100kg_1-white-glow4')]
+S = lambda f, *at, **k: [L(f, t, d, soft=True, **k) for t, d in at]
+H = lambda f, *at, **k: [L(f, t, d, **k) for t, d in at]
+# the river: a person goes under and comes up, breath, a fire on the bank
+RIVER = {
+    'plunge': ('человек уходит под воду', 'like', 'человека окунают в чан; нужна река', H(TUB, (4.10, 1.0), (17.72, 1.6), (31.85, 1.45))),
+    'rise': ('человек встаёт из воды, с него льёт', 'like', 'человека поднимают из чана; нужна река', S(TUB, (8.85, 3.3), (21.0, 3.3), (36.4, 3.3))),
+    'drip': ('капля падает в воду', 'thing', 'капли в воду', H(TUB, (47.88, .16), (48.21, .16), (48.53, .14), (48.86, .16), (49.22, .16), (49.58, .18), lo=300)),
+    'gasp': ('сбитое дыхание', 'thing', 'мужчина запыхался', S('u_outbreath.flac', (3.54, .55), (4.88, .62), (6.03, .72), (7.50, .78), lo=120, hi=9000)),
+    'breath-in': DUEL['breath-in'], 'breath-out': DUEL['breath-out'],
+    'breath-woman': ('дышит женщина', 'thing', 'женщина дышит', S('u_wbreath.flac', (2.82, .72), (4.05, .5), (5.72, .66), (8.18, .7), (10.14, .7), lo=180, hi=6000)),
+    'spark': ('треснуло в костре', 'thing', 'костёр', ('cracks', 'fi_marley.src', 'fi_lit.src')),
+}
+RIVER_BEDS = {
+    'shore': ('волна у берега', 'thing', 'мелкая волна на озере в ветер', 'lap_lake.src', 62.0, 15.0, 110, None),
+    'ripple': ('рябь у самой воды', 'thing', 'рябь Влтавы у причала', 'lap_vltava.src', 44.0, 15.0, 900, None),
+    'splashing': ('плещутся в воде', 'thing', 'сильный плеск в воде', 'u_heavy.flac', 3.4, 5.6, 90, None),
+    'campfire': ('костёр', 'thing', 'небольшой костёр', 'fi_marley.src', 206.0, 16.0, 120, None),
+    'campfire-2': ('костёр, треск пореже', 'thing', 'костёр в сумерках у озера', 'fi_dusk.src', 64.5, 15.0, 120, None),
+}
+# the post station: smithy, well, horses, doors
+STATION = {
+    'anvil': ('молот по наковальне', 'thing', 'молот по раскалённому железу на наковальне', [L(f, t, 1.1, lo=80) for f in GLOW for t in ((2.98, 5.98, 8.97) if '16' in f else (2.98, 5.97) if '17' in f else (2.98, 5.98, 8.97))]),
+    'quench': ('раскалённое железо в воду', 'thing', 'раскалённое железо опускают в воду', S('sow/110_steel_hot-to-water_4bar.wav', (.62, 4.0))),
+    'coal-add': ('в горн подсыпали угля', 'thing', 'в горн подсыпают уголь', S(HEAP, (.18, 2.3))),
+    'hoof-boards': ('копыто по доскам', 'thing', 'лошадь идёт по доскам', H('u_wood2.flac', (14.59, .22), (16.75, .22), (19.96, .24), (20.28, .24), (22.59, .26), (23.46, .22), (25.61, .22), (33.87, .26), fade=.08)),
+    'mud-bridle': ('шаг по грязи, брякнула узда', 'thing', 'шаги по грязи с уздой', H('u_mudstep.flac', (8.95, .45), (11.55, .3), (13.95, .32), (21.50, .34), (23.71, .34), (29.55, .36))),
+    'windlass': ('ворот колодца', 'like', 'скрипит деревянный блок; нужен колодезный ворот', S('u_pulley.flac', (1.76, 1.3), (8.0, 1.35), (19.88, 1.6), (22.18, .92), (27.53, 1.3))),
+    'bucket': ('ведро стукнуло о сруб', 'like', 'роняют деревянную бочку; нужно деревянное ведро', H('u_barrel.flac', (1.34, .4), (6.98, .4), (18.55, .4), (22.68, .4), (30.95, .4), rate=1.25, fade=.1)),
+    'door-shut': ('дверь закрыли', 'thing', 'деревянная дверь', H('u_doors.flac', (2.95, .48), (10.42, .4), (17.01, .4), (23.54, .45), (36.89, .45), (45.40, .45))),
+    'door-hut': ('дверь избы на ветру', 'thing', 'двери старой деревянной хибары', H('door_hut.src', (14.08, .6), (27.05, .7), (27.98, 1.0), (102.04, .45), (106.26, .5), (138.38, .6))),
+    'latch': ('щеколда, ручка двери', 'thing', 'ручка и щеколда деревянной двери', H('u_hardware.flac', (1.47, .36), (2.01, .3), (14.52, .28), (18.0, .3), (37.12, .4), (37.76, .2))),
+    'knock': ('постучали в дверь', 'thing', 'стук в деревянную дверь', S('u_hardware.flac', (20.57, 1.2), (22.89, 1.3), (26.41, .65), (28.71, 1.05))),
+    'gate-creak': ('скрипнули ворота', 'like', 'скрипит деревянная калитка; нужны ворота двора', S('gate_marsh.src', (35.95, 1.0), (8.62, .45), (92.45, .45), (187.33, .34), (61.77, .6), (84.24, .26), lo=200)),
+    'scratch': KIT['scratch'],
+}
+STATION_BEDS = {
+    'forge': BEDS['coals'][:1] + ('thing', 'уголь горит в кузнечном горне') + BEDS['coals'][3:],
+    'hooves-mud': ('лошади идут по грязи', 'thing', 'лошади в грязи', 'u_mud.flac', 17.0, 13.0, 80, None),
+    'bucket-pour': ('льют воду из ведра', 'like', 'воду льют в чан; нужно ведро в колоду', 'u_pourtub.flac', 5.5, 14.0, 120, None),
+}
+PACKS = {'forge': ('', KIT, BEDS), 'duel': ('duel/', DUEL, DUEL_BEDS), 'river': ('river/', RIVER, RIVER_BEDS), 'station': ('station/', STATION, STATION_BEDS)}      # folder under docs/audio/foley/, strikes, beds
 cache = {}
 def load(src, f):
     if f not in cache:
@@ -116,16 +180,16 @@ def layer(src, l):
     return y / (loud(y) + 1e-9)
 def loud(y, w=2400):
     p = np.convolve(y ** 2, np.ones(w) / w); return float(np.sqrt(p.max()))
-def cracks(src, n=9):
-    """single cracks that stand clear in the burning forge"""
+def cracks(src, n=9, a=HEARTH, b=BLOWN):
+    """single cracks that stand clear in a fire; `a` and `b` are two recordings of it"""
     got = []
-    for f in (HEARTH, BLOWN):
+    for f in (a, b):
         x = band(load(src, f), 700, None); h = 96; m = len(x) // h; e = 20 * np.log10(abs(x[:m * h].reshape(m, h)).max(1) + 1e-7); base = np.median(e)
         for k in np.argsort(-e)[:400]:
             if k < 60 or k > m - 80 or e[k] - base < 16 or e[k - 25:k - 3].max() > e[k] - 13 or e[k + 25:k + 60].max() > e[k] - 13: continue
             if any(g[1] == f and abs(g[2] - k * h) < SR for g in got): continue
             got.append((e[k] - base, f, int(k * h)))
-    pick = sorted([g for g in got if g[1] == BLOWN], reverse=True)[:5]; pick += sorted([g for g in got if g[1] == HEARTH], reverse=True)[:n - len(pick)]
+    pick = sorted([g for g in got if g[1] == b], reverse=True)[:5]; pick += sorted([g for g in got if g[1] == a], reverse=True)[:n - len(pick)]
     return [L(f, round(p / SR - .012, 3), .13, lo=250, fade=.022) for _, f, p in pick]
 def pen(src):
     x = band(load(src, 'pen.flac'), 800, None); h = 480; e = abs(x[:len(x) // h * h].reshape(-1, h)).max(1); out = []
@@ -153,7 +217,7 @@ def pack(src, out, KIT, BEDS, used):
     os.makedirs(out, exist_ok=True); man = {'strikes': {}, 'beds': {}}; buf = [np.zeros(4800)]; at = 4800
     GAP = 4800
     for k, (what, true, rec, v) in KIT.items():
-        v = cracks(src) if v == 'cracks' else pen(src) if v == 'pen' else v; rows = []
+        v = cracks(src, 9, *v[1:]) if v[0] == 'cracks' else cracks(src) if v == 'cracks' else pen(src) if v == 'pen' else v; rows = []
         for l in v:
             y = layer(src, l); y *= min(10 ** (-15 / 20) / loud(y), .84 / abs(y).max())
             rows.append([round(at / SR, 4), round(len(y) / SR, 4)]); buf += [y, np.zeros(GAP)]; at += len(y) + GAP
