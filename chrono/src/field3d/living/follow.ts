@@ -61,7 +61,7 @@ export class Follow {
     /* ---- the eyes: they are where the head will be a quarter of a second later; and they are never quite still ---- */
     const f = rot(Qh, Z), hy = Math.atan2(f[0], f[2]) + yaw, hp = Math.asin(clamp(f[1], -1, 1)); if (this.was && dt > 1e-6) { const k = 1 - Math.exp(-dt * 10), v = [wrap(hy - this.was.yaw) / dt, (hp - this.was.pitch) / dt]; this.lead[0]! += (clamp(0.3 * v[0]!, -0.5, 0.5) - this.lead[0]!) * k; this.lead[1]! += (clamp(0.3 * v[1]!, -0.3, 0.3) - this.lead[1]!) * k; } this.was = { t, yaw: hy, pitch: hp };
     const n0 = Math.floor(t / 1.7 + own(id, 60)), dart: [number, number] = [0.1 * (own(id, 200 + n0) - 0.5), 0.06 * (own(id, 300 + n0) - 0.5)], blinkAt = (Math.floor(t / 3.3 + own(id, 61)) + 0.2 + 0.6 * own(id, 400 + Math.floor(t / 3.3 + own(id, 61))) - own(id, 61)) * 3.3, wink = Math.max(0, 1 - Math.abs(t - blinkAt) / 0.085);
-    const ask: Asked = { led: {}, feet: turn, grip: { L: EASY, R: EASY }, add, breath, face: { lids: clamp(wink + 0.1, 0, 1), squint: 0.18, brow: 0.12, jaw: 0.1 + 0.1 * Math.max(0, breath) * this.toil, eyes: [this.lead[0]! + dart[0] + 0.01 * wander(id, 20, t, 0.35), clamp(this.lead[1]! + dart[1] - 0.03, -0.35, 0.3)] } };
+    const ask: Asked = { led: {}, feet: turn, grip: { L: EASY, R: EASY }, add, breath, face: { lids: clamp(wink + 0.2, 0, 1), squint: 0.06, brow: 0.12, jaw: 0.1 + 0.1 * Math.max(0, breath) * this.toil, eyes: [this.lead[0]! + dart[0] + 0.01 * wander(id, 20, t, 0.35), clamp(this.lead[1]! + dart[1] - 0.03, -0.35, 0.3)] } };
     /* ---- the hands ---- */
     const busy = (['L', 'R'] as const).filter((s) => w.hands[s] && w.hands[s]!.k > 0.002);
     if (busy.length) {

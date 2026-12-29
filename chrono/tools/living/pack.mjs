@@ -3,7 +3,7 @@
    four bones a point. The clothes' far views are the same points with fewer faces (each refinement of the net keeps the points it began
    from); the skin's are found by folding edges into their ends.
      node tools/living/pack.mjs <folder with MakeHuman's files> [1837]
-   With 1837 the clothes of dress1837.mjs go into dress1837.bin instead, with the gloves cut from the skin's own net and the two faces the
+   With 1837 the clothes of dress1837.mjs go into <folder>/made/dress1837.bin instead (crush.mjs takes from it what a scene needs), with the gloves cut from the skin's own net and the two faces the
    duel's lane weighed against the portraits (tools/duel/faces.py there), as changes of the same skin. */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -87,4 +87,4 @@ function fold(tris, X, weld, want) {
 }
 let text = JSON.stringify(head); while ((text.length + 8) % 4) text += ' ';
 const len = Buffer.alloc(8); len.writeUInt32LE(0x564c4731, 0); len.writeUInt32LE(text.length, 4); const file = Buffer.concat([len, Buffer.from(text), ...chunks]);
-const named = late ? 'dress1837.bin' : 'body.bin'; writeFileSync(join(out, named), file); console.log(named, (file.length / 1024).toFixed(0), 'KB');
+const named = late ? 'dress1837.bin' : 'body.bin'; writeFileSync(join(late ? made : out, named), file); console.log(named, (file.length / 1024).toFixed(0), 'KB');

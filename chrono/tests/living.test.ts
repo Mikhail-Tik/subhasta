@@ -2,7 +2,7 @@
    holds the cap by its edge; a standing foot stands; nobody jerks; two men do the same thing each in his own way. */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { readBody, readMotion } from '../src/field3d/living/data';
+import { readBody, readMotion, unpack } from '../src/field3d/living/data';
 import { Cap } from '../src/field3d/living/cap';
 import { Doff, type Moment } from '../src/field3d/living/doff';
 import { mixOf } from '../src/field3d/living/man';
@@ -54,4 +54,9 @@ describe.each(men)('the greeting of $name', ({ rig, doff, way }) => {
 it('two men do the same thing each in his own way', () => {
   expect(YOUNGER_WAY.lead).not.toBe(OLDER_WAY.lead); const a = men[0]!.doff.T, b = men[1]!.doff.T; expect((b.held - b.see) / (a.held - a.see)).toBeGreaterThan(1.15);
   expect(men[1]!.rig.X.length).toBe(men[0]!.rig.X.length); expect(men[0]!.rig.J[body.index.head!]![1] - men[1]!.rig.J[body.index.head!]![1]).toBeGreaterThan(0.05);
+});
+it('a packed file of one scene is laid back exactly, and stays small', async () => {
+  const small = file('duel1837.bin'), d = await unpack(small), a = body.parts.skin!, b = d.body.parts.skin!;
+  expect(small.byteLength).toBeLessThan(3e6); for (const k of ['pos', 'bone', 'weight', 'by', 'uv', 'face', 'weld'] as const) { const p = a[k]!, q = b[k]!; expect(q.length).toBe(p.length); expect(p.every((x: number, i: number) => x === q[i]), k).toBe(true); }
+  expect(Object.keys(d.motion!.clips).sort()).toEqual(['oldWait', 'snow']); const m = motion.clips.snow!; expect([...d.motion!.clips.snow!.q]).toEqual([...m.q]); expect([...d.motion!.clips.snow!.feet]).toEqual([...m.feet]);
 });
