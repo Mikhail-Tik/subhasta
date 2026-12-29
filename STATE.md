@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v369 (29 Dec 2026): ChronoGlobe — P-17, six grenadiers who are six different men** (lane P, Claude; code `551b0265`, docs `d3738f95`). Up close the nameless soldiers of 1812 take their faces by the shares of the armies (Z-8: who served, from where, how tall, what skin): skulls, jaws, noses and chins each their own, the hair lower at the nape, each a shade of his own; the brows grow as brows and the moustaches are finer; the head sits in its collar at the collar's real height (the infantry's of 1812 1 cm lower, after Viskovatov); no dark holes at the throat any more (the shared heads of P-16 cut the skin's inside away). Generals beside their portraits: `shots/portraits/p17-17-merge-check.jpg`. Smoothness: two runs each, the one long frame on entering a scene moves between Fili (main) and Maloyaroslavets (branch), D-76.
 - **v368 (29 Dec 2026): ChronoGlobe — LAB-7, the hall of 1752 and the table of 1756 are one room** (lane LAB, Claude; the coordinator: «зал 1752 и стол 1756 не похожи на одну комнату»).
   The hall is drawn as the laboratory itself: the same vault, floor, walls, hearth, furnaces, tables and ware with their own reckoned light, in the page's own
   renderer (`src/lomonosov/hall.ts`, `field3d/room/seat.ts` `room`); its people and things stand in that light. What came by 1756 (Klementyev's place, the open
