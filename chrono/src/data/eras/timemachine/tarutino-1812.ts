@@ -289,7 +289,9 @@ export const tarutino1812: RoomScene = {
         ...WEST.filter((z) => z > -45 && z < 50).map((z): [number, number, number, number] => [-15.5, -7.5, z - 4.5, z + 4.5]),
         ...EAST.filter((z) => z > -45 && z < 50).map((z): [number, number, number, number] => [7.5, 15.5, z - 4.5, z + 4.5]),
       ],
-      eye: [0.9, 1.7, 0.5], aim: [2.4, 1.25, 30], fov: 56, doors: [{ to: 'bivouac', at: [-28.6, 27], label: 'К биваку за деревней' }, { to: 'izba', at: [SQ.x - SQ.w / 2 - 2.2, DOOR_Z], label: 'В избу Кутузова' }] },
+      /* Z-9. Допущение. Со стороны дороги видны часы у освещённого окна.
+         Шаг проходит между бочонком у крыльца и солдатом, который несёт дрова. */
+      eye: [3.18, 1.7, 5.55], aim: [5.05, 1.05, 10.55], fov: 56, doors: [{ to: 'bivouac', at: [-28.6, 27], label: 'К биваку за деревней' }, { to: 'izba', at: [SQ.x - SQ.w / 2 - 2.2, DOOR_Z], label: 'В избу Кутузова' }] },
     /* B-51: the bivouac fire west of the village, with its shelters (the fire and the shelters as in `clutter`: the places ours) */
     { id: 'bivouac', name: 'Бивак за деревней', kind: 'yard', bounds: [-50, -28, 12, 42], ceiling: 30,
       blocks: [[-36.9, -35.1, 25.1, 26.9], [-42.6, -39.3, 30.1, 33.3], [-38.5, -35.3, 20.3, 23.5], [CHAIR.x - 0.4, CHAIR.x + 0.4, CHAIR.z - 0.4, CHAIR.z + 0.4]],
@@ -305,7 +307,7 @@ export const tarutino1812: RoomScene = {
       /* B-59: from the door the eye looks along the room, not into the red corner alone: the table and the icons on the left, the
          bed ahead on the right, the orderly at the stove at the right edge */
       /* U-19 (25 Dec): the entry a step towards the middle of the room, so that a turn of the head does not stop at a wall an arm away (the repeat walk, shots/investor-walk/after/) */
-      eye: [IN.x0 + LT + 2.2, FLOOR + 1.7, DOOR_Z - 2.0], aim: [IN.x1 - 0.5, FLOOR + 1.05, DOOR_Z - 0.2], fov: 62,
+      eye: [IN.x0 + LT + 2.2, FLOOR + 1.7, DOOR_Z - 2.0], aim: [IN.x1 - 0.5, FLOOR + 0.81, DOOR_Z - 1.58], fov: 62,
       doors: [{ to: 'street', at: [IN.x0 + LT + 1.0, DOOR_Z - 0.55], label: 'На крыльцо, на улицу' }] },
   ],
   fabric: {
