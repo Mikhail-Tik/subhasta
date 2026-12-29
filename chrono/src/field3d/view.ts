@@ -1042,6 +1042,7 @@ export class FieldView {
     if (this.dead) return;
     this.dead = true;
     this.lifetime.abort();
+    this.byScene(false);
     clearTimeout(this.tapTimer);
     this.film?.dispose();
     this.tactics?.dispose(); this.planLaid?.dispose(); this.planLaid = null;
@@ -2045,8 +2046,23 @@ export class FieldView {
     this.taleNow = id;
     if (id) el.textContent = best!.tells.text;
     el.classList.toggle('cg-on', !!id);
+    this.byScene(!!id);
   }
   private readonly taleBox = document.createElement('p'); private taleNow = '';
+  /** F-44: while he stands by a small scene and looks at its people, the page's upper strips and the names over the field step aside, as they do in
+   *  the ranks; they are back when he looks away from the people or brings the pointer to the picture's edge. Nothing is removed. */
+  private sceneOn = false;
+  private byScene(on: boolean): void {
+    if (on === this.sceneOn) return;
+    this.sceneOn = on;
+    document.documentElement.classList.toggle('cg-scene', on);
+    if (on) this.o.host.addEventListener('pointermove', this.sceneEdge);
+    else { this.o.host.removeEventListener('pointermove', this.sceneEdge); document.documentElement.classList.remove('cg-scene-edge'); }
+  }
+  private readonly sceneEdge = (e: PointerEvent): void => {
+    const r = this.o.host.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    document.documentElement.classList.toggle('cg-scene-edge', y < 104 || x < 72 || x > r.width - 24);
+  };
 
   private drawPick(): void {
     const p = this.picked, el = this.pickCard;

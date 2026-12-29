@@ -11,7 +11,7 @@ import type { Doing, Figure, Sourced as Note } from '../types/sandbox';
 import type { Tales } from '../core/stories';
 import { AIR_GLSL } from './common';
 import { SURFACE_GLSL } from './materials';
-import { gun, P } from './geometry';
+import { B, Builder, gun, horseBody, infantryman, P } from './geometry';
 import { CASTS } from './sunshadow';
 
 /** One place of a field with its people. `at`: the point their metres are counted from (x to the east, z to the south). */
@@ -29,7 +29,18 @@ export interface Vignette {
   /** F-44: a spent ball that comes rolling over the ground, by the seconds of the vignette's clock, every `round` of them: it is seen from `from`,
    *  rolls from the first point to the second losing its way all the time, lies there, and is gone at `to`. `r`: its radius, metres */
   rolls?: Roll[];
+  /** F-44: what stands about the scene with no part in it — the rest of a company: guns with their limbers, chests, team horses, men too far to be told
+   *  apart. Drawn as one thing, standing still; those farther than PARK_FAR from the zero in the field's plainer shapes */
+  park?: Stood[];
+  /** F-44: what the ground bears where a company has stood and driven */
+  ground?: Ground;
 }
+/** `tone`: a horse's coat or a man's cloth, hex (none: the kind's own) */
+export interface Stood { kind: 'gun' | 'chest' | 'horse' | 'man'; at: [number, number]; turn: number; tone?: number }
+/** `trodden`: earth worn bare — x, z, half sizes, turn in degrees; `ruts`: where wheels went, from a point to a point (a pair of them is laid, a track
+ *  apart); `sward`: the grass told blade by blade within so many metres of the zero, and `tufts` of it left standing there, so many */
+export interface Ground { trodden?: [number, number, number, number, number][]; ruts?: [[number, number], [number, number]][]; sward?: number; tufts?: number }
+export const PARK_FAR = 26;
 export interface Roll { r: number; path: [[number, number], [number, number]]; round: number; from: number; stops: number; to: number }
 /** Where a rolling ball is at a second of the clock, and how far it has come (m); null while it is not there. The way falls off evenly to a stop:
  *  it comes on at twice the speed it has in the mean and lies still at the end. */
@@ -135,7 +146,7 @@ function shades(count: number, heightAt: (x: number, z: number) => number, mater
 const FEET: Record<NonNullable<Vignette['things']>[number]['kind'], [number, number, number, number][]> = {
   gun: [[-0.74, 0, 0.24, 0.62], [0.74, 0, 0.24, 0.62], [0, 1.0, 0.55, 1.35], [-0.74, 7.5, 0.22, 0.5], [0.74, 7.5, 0.22, 0.5], [0, 7.6, 0.75, 0.8]], chest: [[0, 0, 0.75, 0.5]], grave: [[0, 0, 0.66, 1.25]] };
 /** a thing's geometry (colour, and what catches the sun) */
-function thing(kind: NonNullable<Vignette['things']>[number]['kind']): THREE.BufferGeometry {
+function thing(kind: NonNullable<Vignette['things']>[number]['kind'], far = false): THREE.BufferGeometry {
   const paint = (g: THREE.BufferGeometry, colour: number, shine = WOOD): THREE.BufferGeometry => {
     const n = g.getAttribute('position').count, c = new THREE.Color(colour).convertLinearToSRGB(), col = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) col.set([c.r, c.g, c.b], i * 3);
@@ -145,7 +156,7 @@ function thing(kind: NonNullable<Vignette['things']>[number]['kind']): THREE.Buf
   if (kind === 'gun') {
     /* the iron hoop on the rim of a wheel */
     const tyre = (x: number, y: number, z: number): boolean => Math.abs(Math.abs(x) - 0.74) < 0.06 && (Math.hypot(y - 0.73, z) > 0.718 || Math.hypot(y - 0.62, z - 7.5) > 0.606 && z > 5);
-    const q = gun('light', false, true), part = q.getAttribute('part'), idx = q.index!, pos: number[] = [], nrm: number[] = [], col: number[] = [], shine: number[] = [], a = q.getAttribute('position'), b = q.getAttribute('normal'), c = new THREE.Color();
+    const q = gun('light', far, !far), part = q.getAttribute('part'), idx = q.index!, pos: number[] = [], nrm: number[] = [], col: number[] = [], shine: number[] = [], a = q.getAttribute('position'), b = q.getAttribute('normal'), c = new THREE.Color();
     for (let i = 0; i < idx.count; i += 3) {
       const three = [0, 1, 2].map((k) => idx.getX(i + k));
       if (three.some((v) => part.getX(v) === P.flash)) continue;
@@ -167,6 +178,60 @@ function thing(kind: NonNullable<Vignette['things']>[number]['kind']): THREE.Buf
   return mergeGeometries([paint(mound, 0x4e3d2c), box(0.05, 0.95, 0.045, 0, 0.42, -0.98, 0x8a7350, WOOD, 0.05), box(0.4, 0.035, 0.03, -0.03, 0.74, -0.98, 0x9a835c, WOOD, -0.09)])!;
 }
 
+/** F-44: a man or a horse of the field's own plain shapes (geometry.ts) as a thing that stands still: its parts painted, and what the field's shader
+ *  would have put into a hand or on a back left out (the rammer, the linstock, the pouch, the charge, a musket, a driver's seat) */
+const LEFT_OUT: ReadonlySet<number> = new Set([B.musket, B.rammer, B.linstock, B.pouch, B.charge, B.seat]);
+const GUNNER: Partial<Record<number, number>> = { [P.collar]: 0x18181a, [P.cuffs]: 0x18181a, [P.trousers]: 0x1b2b22, [P.headgear]: 0x151515, [P.plume]: 0x121212, [P.skin]: 0xc79f82, [P.belts]: 0xd3ccbc,
+  [P.metal]: 0xa89f86, [P.boots]: 0x1d1b19, [P.pack]: 0x5b4d3f, [P.epaulettes]: 0xa3302a, [P.cords]: 0xcdc6b6, [P.wood]: 0x6b4a2e, [P.steel]: 0x8b9096 };
+const HORSE: Partial<Record<number, number>> = { [P.boots]: 0x1d1b19, [P.belts]: 0x2a211a, [P.cloth]: 0x504a43, [P.metal]: 0xa89f86 };
+function standing(kind: 'man' | 'horse', far: boolean, tone: number): THREE.BufferGeometry {
+  let q: THREE.BufferGeometry;
+  if (kind === 'man') q = infantryman(far ? 'far' : 'near', 'shako', { crew: true, pack: false });
+  else { const b = new Builder(); horseBody(b, far ? 'far' : 'near', { tack: 'team' }); q = b.geometry(); }
+  const part = q.getAttribute('part'), bone = q.getAttribute('bone'), idx = q.index!, a = q.getAttribute('position'), n = q.getAttribute('normal'), own = kind === 'man' ? GUNNER : HORSE;
+  const pos: number[] = [], nrm: number[] = [], col: number[] = [], shine: number[] = [], c = new THREE.Color();
+  for (let i = 0; i < idx.count; i += 3) {
+    const three = [0, 1, 2].map((k) => idx.getX(i + k));
+    if (three.some((v) => LEFT_OUT.has(bone.getX(v)) || part.getX(v) === P.flash)) continue;
+    for (const v of three) {
+      const k = part.getX(v);
+      c.setHex(own[k] ?? tone).convertLinearToSRGB();
+      pos.push(a.getX(v), a.getY(v), a.getZ(v)); nrm.push(n.getX(v), n.getY(v), n.getZ(v)); col.push(c.r, c.g, c.b); shine.push(k === P.metal || k === P.steel ? IRON : WOOD);
+    }
+  }
+  q.dispose();
+  const g = new THREE.BufferGeometry();
+  for (const [name, list, size] of [['position', pos, 3], ['normal', nrm, 3], ['color', col, 3], ['aKind', shine, 1]] as const) g.setAttribute(name, new THREE.Float32BufferAttribute(list, size));
+  return g;
+}
+/** where a standing thing of a park touches the ground, in its own frame (a gun's as FEET) */
+const PARK_FEET: Record<Stood['kind'], [number, number, number, number][]> = { gun: FEET.gun, chest: FEET.chest, horse: [[0, -0.15, 0.36, 1.15]], man: [[0, 0, 0.3, 0.3]] };
+/** F-44: earth worn bare and the ruts of wheels: crumbs of soil in the ground's light, soft at the edge, told by the point of the ground and so sharp
+ *  at any nearness; and the sward, the same way: blades and straws laid over the grass the field has, which from a pace off is a blur */
+const soilMaterial = (light: Record<string, THREE.IUniform>, sward: boolean): THREE.ShaderMaterial => new THREE.ShaderMaterial({
+  uniforms: light, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: sward ? -1 : -1.5, polygonOffsetUnits: sward ? -2 : -3,
+  vertexShader: /* glsl */ `varying vec2 vUv; varying vec3 vW; void main() { vUv = uv * 2. - 1.; vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+  fragmentShader: /* glsl */ `${PARS}
+    varying vec2 vUv; varying vec3 vW;
+    float h21(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+    float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h21(i), h21(i + vec2(1., 0.)), f.x), mix(h21(i + vec2(0., 1.)), h21(i + vec2(1., 1.)), f.x), f.y); }
+    void main() {
+      vec3 w = vW, n = vec3(0., 1., 0.); float r = length(vUv), far = length(w - uEye), lit = 1.;
+      if (uShadeOn > .5) { vec2 s = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((w.xz - uHRect.xy) / uHRect.zw + .5) / s).r; }
+      ${sward ? /* glsl */ `
+      /* blades: short streaks, each patch of ground combed its own way; straws among them; nothing where the eye is too far to tell them */
+      float turn = n2(w.xz * .35) * 6.283, c = cos(turn), s = sin(turn); vec2 q = vec2(w.x * c - w.z * s, w.x * s + w.z * c);
+      float blades = n2(q * vec2(46., 7.)) * .6 + n2(q.yx * vec2(38., 9.) + 7.) * .4, straw = smoothstep(.78, .9, n2(q * vec2(9., 70.) + 3.));
+      float near = 1. - smoothstep(9., 22., far), edge = 1. - smoothstep(.72, 1., r);
+      vec3 base = mix(vec3(.13, .17, .07), vec3(.52, .47, .26), straw);
+      float a = (smoothstep(.56, .82, blades) * .5 + straw * .45) * near * edge;
+      gl_FragColor = vec4(inAir(matt(base, n, w, lit), w, far), a);` : /* glsl */ `
+      float grain = n2(w.xz * 3.1) * .55 + n2(w.xz * 13.) * .3 + n2(w.xz * 47.) * .15;
+      float a = (1. - smoothstep(.3, 1., r + (grain - .5) * .7)) * (.55 + .4 * grain);
+      vec3 base = mix(vec3(.2, .16, .11), vec3(.4, .33, .23), grain);
+      gl_FragColor = vec4(inAir(matt(base, n, w, lit), w, far), a * .9);`}
+    }`,
+});
 /** the litter: two pikes and a grey greatcoat between them, sunk under a man's weight or slack without; a pike's length along z, the head end at +z */
 function litter(loaded: boolean): THREE.BufferGeometry {
   const paint = (g: THREE.BufferGeometry, colour: number): THREE.BufferGeometry => { const n = g.getAttribute('position').count, c = new THREE.Color(colour).convertLinearToSRGB(), col = new Float32Array(n * 3); for (let i = 0; i < n; i++) col.set([c.r, c.g, c.b], i * 3);
@@ -261,7 +326,7 @@ export class Vignettes {
   cites(n: Note): { text: string; url: string }[] { return n.provenance.flatMap((p) => { const b = this.books.get(p.sourceId); return b ? [{ text: `${b.title}. ${p.citationDetail ?? ''}`.trim(), url: b.url }] : []; }); }
   private placeAt: ((f: Figure, t: number) => { x: number; z: number }) | null = null;
   private building = new Set<string>();
-  private stuff: THREE.ShaderMaterial | null = null; private dark: THREE.ShaderMaterial | null = null;
+  private stuff: THREE.ShaderMaterial | null = null; private dark: THREE.ShaderMaterial | null = null; private soil: THREE.ShaderMaterial | null = null; private blades: THREE.ShaderMaterial | null = null;
   private async build(v: Vignette, p: { x: number; z: number }): Promise<void> {
     if (this.building.has(v.id)) return;
     this.building.add(v.id);
@@ -281,7 +346,9 @@ export class Vignettes {
     built.mesh.updateMatrixWorld(true);
     this.stuff ??= wornMaterial(this.o.light); this.dark ??= shadeMaterial(this.o.light);
     const land = (x: number, z: number): number => this.o.heightAt(p.x + x, p.z + z), feet = (v.things ?? []).flatMap((q) => FEET[q.kind].map((f) => ({ q, f })));
-    const rolls = v.rolls ?? [], under = shades(people.length + feet.length + rolls.length, land, this.dark);
+    const rolls = v.rolls ?? [], park = v.park ?? [], stood = park.flatMap((q) => PARK_FEET[q.kind].map((f) => ({ q, f })));
+    const under = shades(people.length + feet.length + rolls.length + stood.length, land, this.dark);
+    stood.forEach(({ q, f }, k) => { const a = (q.turn * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); under.put(people.length + feet.length + rolls.length + k, q.at[0] + f[0] * c + f[1] * s, q.at[1] - f[0] * s + f[1] * c, f[2], f[3], a); });
     feet.forEach(({ q, f }, k) => { const a = (q.turn * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); under.put(people.length + k, q.at[0] + f[0] * c + f[1] * s, q.at[1] - f[0] * s + f[1] * c, f[2], f[3], a); });
     built.mesh.add(under.mesh);
     for (const [k, q] of (v.things ?? []).entries()) {
@@ -290,6 +357,64 @@ export class Vignettes {
       const a = (q.turn * Math.PI) / 180, fx = -Math.sin(a), fz = -Math.cos(a), front = this.o.heightAt(x + fx, z + fz), back = this.o.heightAt(x - fx, z - fz);
       m.rotation.set(Math.atan2(front - back, 2), a, 0, 'YXZ'); m.position.set(q.at[0], this.o.heightAt(x, z), q.at[1]);
       m.name = q.kind; m.layers.enable(CASTS); built.mesh.add(m); made.push(m);
+    }
+    /* F-44: the rest of the company, standing still: one thing for all of it (each shape made once, set in its place on the slope) */
+    if (park.length) {
+      const shapes = new Map<string, THREE.BufferGeometry>(), laid: THREE.BufferGeometry[] = [], m4 = new THREE.Matrix4(), yaw = new THREE.Matrix4(), tilt = new THREE.Matrix4();
+      for (const q of park) {
+        const plain = Math.hypot(q.at[0], q.at[1]) > PARK_FAR, made1 = q.kind === 'gun' || q.kind === 'chest', tone = q.tone ?? (q.kind === 'horse' ? 0x5e3f29 : 0x1e3126), key = `${q.kind}/${plain}/${made1 ? 0 : tone}`;
+        let g = shapes.get(key);
+        if (!g) { g = q.kind === 'gun' || q.kind === 'chest' ? thing(q.kind, plain) : standing(q.kind, plain, tone); shapes.set(key, g); await pause(); }
+        const x = p.x + q.at[0], z = p.z + q.at[1], a = (q.turn * Math.PI) / 180, fx = -Math.sin(a), fz = -Math.cos(a);
+        /* a gun and a horse stand on the slope as it is, a man upright */
+        const pitch = q.kind === 'man' ? 0 : Math.atan2(this.o.heightAt(x + fx, z + fz) - this.o.heightAt(x - fx, z - fz), 2);
+        laid.push(g.clone().applyMatrix4(m4.makeTranslation(q.at[0], this.o.heightAt(x, z), q.at[1]).multiply(yaw.makeRotationY(a)).multiply(tilt.makeRotationX(pitch))));
+      }
+      for (const g of shapes.values()) g.dispose();
+      const all = mergeGeometries(laid); for (const g of laid) g.dispose();
+      if (this.dead) { all?.dispose(); return; }
+      if (all) { const m = new THREE.Mesh(all, this.stuff); m.name = 'park'; m.layers.enable(CASTS); built.mesh.add(m); made.push(m); }
+    }
+    /* F-44: the ground of it: the sward told blade by blade about the scene, earth worn bare where they stand, the ruts of their wheels with the marks
+       of hoofs between them, tufts of grass left standing */
+    const gr = v.ground;
+    if (gr) {
+      this.soil ??= soilMaterial(this.o.light, false); this.blades ??= soilMaterial(this.o.light, true);
+      const reach = gr.sward ?? 0, rnd = (i: number, k: number): number => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };
+      if (reach > 0) {
+        const n = Math.ceil(reach), pos: number[] = [], uv: number[] = [], idx: number[] = [];
+        for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const x = (i / n * 2 - 1) * reach, z = (j / n * 2 - 1) * reach; pos.push(x, land(x, z) + 0.02, z); uv.push(i / n, j / n); if (i < n && j < n) { const a = j * (n + 1) + i; idx.push(a, a + n + 1, a + 1, a + 1, a + n + 1, a + n + 2); } }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+        const m = new THREE.Mesh(g, this.blades); m.name = 'sward'; m.frustumCulled = false; m.renderOrder = -4; built.mesh.add(m); made.push(m);
+      }
+      const pieces: [number, number, number, number, number][] = (gr.trodden ?? []).map(([x, z, rx, rz, t]) => [x, z, rx, rz, (t * Math.PI) / 180]);
+      (gr.ruts ?? []).forEach(([a, b], r) => {
+        const dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz) || 1, ux = dx / len, uz = dz / len, turn = Math.atan2(dx, dz), n = Math.ceil(len / 1.7);
+        /* two tracks an axle apart, in overlapping lengths; and hoofs between them, where the team went */
+        for (const side of [-1, 1]) for (let k = 0; k < n; k++) { const t = (k + 0.5) / n * len; pieces.push([a[0] + ux * t - uz * side * 0.74, a[1] + uz * t + ux * side * 0.74, 0.085 + 0.03 * rnd(r * 97 + k, side + 3), 1.25, turn]); }
+        for (let k = 0; k < len / 0.45; k++) { const t = rnd(r * 131 + k, 1) * len, off = (rnd(r * 131 + k, 2) - 0.5) * 0.9; pieces.push([a[0] + ux * t - uz * off, a[1] + uz * t + ux * off, 0.07, 0.08, turn]); }
+      });
+      if (pieces.length) { const earth = shades(pieces.length, land, this.soil); pieces.forEach((q, k) => earth.put(k, ...q)); earth.done(); earth.mesh.name = 'soil'; earth.mesh.renderOrder = -3; built.mesh.add(earth.mesh); made.push(earth.mesh); }
+      if (gr.tufts && reach > 0) {
+        const pos: number[] = [], nrm: number[] = [], col: number[] = [], kind: number[] = [], c = new THREE.Color();
+        const bare = (x: number, z: number): boolean => pieces.some(([tx, tz, rx, rz, a]) => { const dx = x - tx, dz = z - tz, u = dx * Math.cos(a) - dz * Math.sin(a), w = dx * Math.sin(a) + dz * Math.cos(a); return (u / (rx + 0.15)) ** 2 + (w / (rz + 0.15)) ** 2 < 0.85; });
+        for (let i = 0; i < gr.tufts; i++) {
+          const far = reach * 0.95 * Math.pow(rnd(i, 1), 0.7), a = rnd(i, 2) * 6.2832, x = Math.cos(a) * far, z = Math.sin(a) * far;
+          if (bare(x, z)) continue;
+          const y = land(x, z), tall = 0.1 + 0.2 * rnd(i, 3), n = 4 + Math.floor(3 * rnd(i, 4));
+          for (let b = 0; b < n; b++) {
+            const d = rnd(i, 10 + b) * 6.2832, lean = 0.03 + 0.09 * rnd(i, 20 + b), h = tall * (0.6 + 0.4 * rnd(i, 30 + b)), wd = 0.01 + 0.011 * rnd(i, 40 + b), ox = Math.cos(d), oz = Math.sin(d), sx = ox * 0.03, sz = oz * 0.03;
+            c.setHex(rnd(i, 50 + b) < 0.35 ? 0x8a8245 : 0x566a2c).convertLinearToSRGB();
+            pos.push(x + sx - oz * wd, y, z + sz + ox * wd, x + sx + oz * wd, y, z + sz - ox * wd, x + sx + ox * lean, y + h, z + sz + oz * lean);
+            for (let k = 0; k < 3; k++) { const lift = k === 2 ? 1.25 : 0.8; nrm.push(ox * 0.25, 0.95, oz * 0.25); col.push(c.r * lift, c.g * lift, c.b * lift); kind.push(WOOD); }
+          }
+        }
+        if (pos.length) {
+          const g = new THREE.BufferGeometry();
+          for (const [name, list, size] of [['position', pos, 3], ['normal', nrm, 3], ['color', col, 3], ['aKind', kind, 1]] as const) g.setAttribute(name, new THREE.Float32BufferAttribute(list, size));
+          const m = new THREE.Mesh(g, this.stuff); m.name = 'tufts'; built.mesh.add(m); made.push(m);
+        }
+      }
     }
     /* F-44: a ball of cast iron that rolls in over the ground: dark, with the rust and the scorch of it in patches, so that one sees it turn */
     const balls = rolls.map((q) => {
@@ -334,5 +459,5 @@ export class Vignettes {
     this.stands.set(v.id, { v, x: p.x, z: p.z, mesh: built.mesh, people, update: (t) => { built.update(t, people[0]!.space, none); people.forEach((f, k) => { const q = placeAt(f, t); under.put(k, q.x, q.z, f.pose === 'sit' ? 0.66 : 0.5, f.pose === 'sit' ? 0.66 : 0.5); }); roll(t); under.done(); carry(t); }, dispose: () => { built.dispose(); under.mesh.geometry.dispose(); lying?.dispose(); for (const m of made) m.geometry.dispose(); },
       now: (t) => people.flatMap((f) => { const b = f.part ? beatAt(f, t) : null, d = b && b.since > 0.4 && b.left > 0.4 ? f.does![b.does] : undefined, q = placeAt(f, t); return d ? [{ f, d, x: p.x + q.x, z: p.z + q.z }] : []; }) });
   }
-  dispose(): void { this.dead = true; for (const s of this.stands.values()) { this.group.remove(s.mesh); s.dispose(); } this.stands.clear(); this.stuff?.dispose(); this.dark?.dispose(); }
+  dispose(): void { this.dead = true; for (const s of this.stands.values()) { this.group.remove(s.mesh); s.dispose(); } this.stands.clear(); this.stuff?.dispose(); this.dark?.dispose(); this.soil?.dispose(); this.blades?.dispose(); }
 }

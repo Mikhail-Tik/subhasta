@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { withStories } from '../src/core/stories';
 import { VIGNETTES as FIELD } from '../src/data/stories/borodino-1812';
 import { BALL, SOURCES, VIGNETTES } from '../src/data/stories/reserve-borodino-1812';
+import { PARK_FAR } from '../src/field3d/vignettes';
 import { beatAt, placeAt } from '../src/field3d/room/gait';
 import { rollAt } from '../src/field3d/vignettes';
 import type { Figure, RoomScene } from '../src/types/sandbox';
@@ -37,12 +38,15 @@ describe('the Guard artillery in reserve, after Норов', () => {
     expect(readme).toMatch(/медленно катящееся ядро и рука капитана Полиньяка, с\. 45–46/);
     for (const n of notes) {
       expect(n.text).toBeTruthy(); expect(n.basis).toBeTruthy(); expect(n.provenance.length).toBeGreaterThan(0);
-      for (const q of n.provenance) { expect(q.sourceId).toBe('norov-1903'); expect(q.citationDetail).toMatch(/^с\. (45|45—46|55)$/); }
+      for (const q of n.provenance) { if (q.sourceId === 'nilus-1904') { expect(q.citationDetail).toBe('с. 20'); expect(q.certainty).toBe('S'); continue; } expect(q.sourceId).toBe('norov-1903'); expect(q.citationDetail).toMatch(/^с\. (45|45—46|55)$/); }
+      /* (every note still stands on Норов's page) */
+      expect(n.provenance.some((q) => q.sourceId === 'norov-1903')).toBe(true);
       expect(['mentioned', 'reconstruction']).toContain(n.evidence);
     }
     /* each of the four stories says that the spot and the minutes are ours */
     for (const s of v.tales.stories) expect(s.tells.basis, s.id).toMatch(/место и минуты — наши/);
-    expect(v.tales.stories.map((s) => s.id)).toEqual(['lid', 'bow', 'ball', 'idle']);
+    expect(v.tales.stories.map((s) => s.id)).toEqual(['lid', 'bow', 'ball', 'idle', 'company']);
+    expect(SOURCES.map((s) => s.id)).toEqual(['norov-1903', 'nilus-1904']);
   });
 
   it('nothing is put into anyone\'s mouth; the one sentence quoted is the research base\'s, with his name', () => {
@@ -85,11 +89,63 @@ describe('the Guard artillery in reserve, after Норов', () => {
     let nearest = 9, when = 0;
     for (let t = BALL.from; t < BALL.to; t += 0.1) {
       const b = rollAt(BALL, t)!;
-      for (const p of people) { const q = placeAt(p, t), d = Math.hypot(q.x - b.x, q.z - b.z); expect(d, `${p.id} at ${t.toFixed(1)}`).toBeGreaterThan(0.55); if (p === norov && d < nearest) { nearest = d; when = t; } }
+      for (const p of people) { const q = placeAt(p, t), d = Math.hypot(q.x - b.x, q.z - b.z); expect(d, `${p.id} at ${t.toFixed(1)}`).toBeGreaterThan(0.55); if (p === norov && t < BALL.stops && d < nearest) { nearest = d; when = t; } }
     }
     expect(nearest).toBeLessThan(1.6); expect(when).toBeGreaterThan(30.5); expect(when).toBeLessThan(34.5); expect(speed(when)).toBeLessThan(1.3);
     /* and at the end it settles into the ground, not vanishing at a stroke */
     expect(rollAt(BALL, BALL.to - 7)!.sunk).toBe(0); expect(rollAt(BALL, BALL.to - 3)!.sunk).toBeGreaterThan(0.3); expect(rollAt(BALL, BALL.to - 0.01)!.sunk).toBeGreaterThan(0.99);
+  });
+
+  it('after he is pulled back the two do not stand like posts: a breath, a gesture at the ball, a look at it where it lies', () => {
+    const norov = people.find((p) => p.id === 'norov')!, officer = people.find((p) => p.id === 'ofitser')!;
+    const at = (f: Figure, t: number): string | null => { const b = beatAt(f, t); return b ? f.does![b.does]!.note.text : null; };
+    expect(at(norov, 40)).toBe('Перевёл дух.'); expect(at(officer, 39)).toBe('Показывает на ядро: и такое отрывает ногу.');
+    expect(at(norov, 47)).toBe('Слушает. Запомнит на всю жизнь.'); expect(at(norov, 60)).toBe('Подошёл и смотрит на ядро. Рукой не трогает.');
+    expect(at(norov, 91)).toBe('Оглянулся на ядро ещё раз.');
+    /* he goes to it and does not touch it: a pace away, while it lies still */
+    const q = placeAt(norov, 60), b = rollAt(BALL, 60)!; expect(b.still).toBe(true); expect(Math.hypot(q.x - b.x, q.z - b.z)).toBeGreaterThan(0.7); expect(Math.hypot(q.x - b.x, q.z - b.z)).toBeLessThan(1.3);
+    /* between the pull and the end of the telling neither is at one thing for longer than half a minute but at his place, looking out */
+    for (const f of [norov, officer]) { let was = '', since = 0; for (let t = 34; t < 100; t += 0.5) { const now = at(f, t) ?? 'on the way'; if (now !== was) { was = now; since = t; } if (!/Смотрит, что впереди|Ждёт приказа/.test(now)) expect(t - since, `${f.id}: ${now}`).toBeLessThan(30); } }
+  });
+
+  it('a company stands about them: twelve guns in a row by the measure of a light company, each with its team; the card says what is ours', () => {
+    const park = v.park!, guns = park.filter((q) => q.kind === 'gun'), horses = park.filter((q) => q.kind === 'horse'), men = park.filter((q) => q.kind === 'man');
+    /* eleven stand still, the twelfth is the scene's own gun: eight metres apart, muzzles to the west */
+    expect(guns.length + v.things!.filter((q) => q.kind === 'gun').length).toBe(12);
+    const row = [...guns.map((q) => q.at[1]), 0].sort((a, b) => a - b);
+    for (let i = 1; i < row.length; i++) expect(row[i]! - row[i - 1]!).toBe(8);
+    for (const q of guns) { expect(q.at[0]).toBe(0); expect(q.turn).toBe(90); }
+    expect(horses.length).toBe(48); expect(new Set(horses.map((q) => q.tone)).size).toBeGreaterThan(3);
+    expect(men.length).toBeGreaterThan(30); expect(men.length).toBeLessThan(50);
+    /* those by the two guns next to the scene's own are people of the scene, not standing shapes */
+    for (const q of men) if (q.at[0] < 8) expect(Math.abs(q.at[1]) > 12, JSON.stringify(q.at)).toBe(true);
+    expect(v.people.filter((p) => /^kanonir-[c-g]$/.test(p.id)).length).toBe(5);
+    /* nothing of it stands where anyone of the scene stands or goes, or where the ball rolls */
+    for (let t = 0; t < 300; t += 0.5) {
+      const at = people.map((p) => placeAt(p, t)), ball = rollAt(BALL, t);
+      for (const q of park) { const reach = q.kind === 'gun' ? 1.3 : q.kind === 'horse' ? 1.0 : 0.5;
+        at.forEach((a, i) => expect(Math.hypot(a.x - q.at[0], a.z - q.at[1]), `${people[i]!.id} and a ${q.kind} at ${t}`).toBeGreaterThan(reach));
+        if (ball) expect(Math.hypot(ball.x - q.at[0], ball.z - q.at[1])).toBeGreaterThan(reach); }
+    }
+    /* the far ones are in the plainer shapes, so the frame is kept */
+    expect(park.filter((q) => Math.hypot(q.at[0], q.at[1]) > PARK_FAR).length).toBeGreaterThan(park.length * 0.4);
+    const told = v.tales.stories.find((s) => s.id === 'company')!;
+    expect(told.tells.evidence).toBe('reconstruction');
+    expect(told.tells.basis).toMatch(/Сколько орудий было в роте Норова, источники этой сценки не говорят\. Лёгкая пешая рота — восемь шестифунтовых пушек и четыре четвертьпудовых единорога \(Нилус, с\. 20\)/);
+    expect(told.tells.basis).toMatch(/Передки, упряжки, ездовые, расстояния и занятия людей — наше допущение/);
+    /* the cartridge's own record of the 6-pounder says the same of a light company */
+    const eq = readFileSync(join(__dirname, '..', 'src', 'data', 'eras', '1812', 'equipment.generated.json'), 'utf8');
+    expect(eq).toContain('лёгкая пешая рота — восемь 6-фунтовых пушек и четыре ¼-пудовых единорога, конная — по шесть тех и других (Нилус, с. 20)');
+  });
+
+  it('the ground bears them: earth worn bare at the guns and the teams, ruts to the east, sward and tufts about', () => {
+    const g = v.ground!;
+    expect(g.sward).toBe(30); expect(g.tufts).toBeGreaterThan(1000);
+    expect(g.trodden!.length).toBe(14); expect(g.ruts!.length).toBe(7);
+    for (const [a, b] of g.ruts!) { expect(a[0]).toBeGreaterThan(14); expect(b[0]).toBeGreaterThan(a[0] + 10); expect(Math.abs(b[1] - a[1])).toBeLessThan(3); }
+    const src = readFileSync(join(__dirname, '..', 'src', 'field3d', 'vignettes.ts'), 'utf8');
+    for (const name of ["m.name = 'park'", "m.name = 'sward'", "earth.mesh.name = 'soil'", "m.name = 'tufts'"]) expect(src).toContain(name);
+    expect(src).toContain('this.soil?.dispose(); this.blades?.dispose();');
   });
 
   it('the field reads this file beside the other', () => {

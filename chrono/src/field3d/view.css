@@ -300,6 +300,12 @@
 .cg-ranks :is(.cg-path,.cg-dtabs,.cg-tools,.cg-ts,.cg-chip,.cg-switch,.eu-bar,.cg-fb,.cg-g-verse,.cg-g-caption,.cg-g-credit),.cg-ranks .cg-g-marks>:not(.cg-g-said){opacity:0!important;pointer-events:none!important;transition:opacity .5s}
 .cg-ranks.cg-ranks-edge :is(.cg-path,.cg-dtabs,.cg-tools,.cg-ts,.cg-chip,.cg-switch,.eu-bar,.cg-fb){opacity:1!important;pointer-events:auto!important;transition:opacity .25s}
 
+/* F-44, by a small scene of the field (the line that tells of it is on at the picture's foot): the page's upper strips and the names over the field
+   step aside as they do in the ranks, so that the people are not written over; the time's strip stays. They are back when he looks away from the
+   people, or while the pointer is at the picture's upper edge or its sides. Nothing is removed. */
+.cg-scene :is(.cg-path,.cg-dtabs,.cg-tools,.cg-chip,.cg-switch,.eu-bar,.cg-fb),.cg-scene .cg-g-marks>:not(.cg-g-said):not(.cg-g-near){opacity:0!important;pointer-events:none!important;transition:opacity .5s}
+.cg-scene.cg-scene-edge :is(.cg-path,.cg-dtabs,.cg-tools,.cg-chip,.cg-switch,.eu-bar,.cg-fb){opacity:1!important;pointer-events:auto!important;transition:opacity .25s}
+
 /* F-44, the words of the ranks (field3d/ranklife.ts). A line by the speaker's head is set as the scene's own said words are; a line said out of
    sight stands at the edge it comes from. His own turn: lines of speech, no panel. Under them, one touch to whose words these are. */
 .cg-g-rank{position:absolute;inset:0;pointer-events:none;z-index:4}
