@@ -303,16 +303,19 @@ vec3 tilth(vec2 p, Strip st, float h2, float d) {
         + fine * 0.32 * (surfNoise(along * 22.0 + slip) - 0.5);
     }
   } else if (st.use < 2.5) {
-    /* Two directions, neither on the grid of the field. Let soil show between
-       clusters instead of giving every tuft an equally bright square. */
-    vec2 q = mat2(0.8, 0.6, -0.6, 0.8) * p;
-    vec2 knot = vec2(n2(p * 2.1), n2(q * 2.1 + 9.0)) - 0.5;
-    float stalks = surfNoise(q * vec2(7.2, 13.7) + 2.4 * knot);
-    float tuft = smoothstep(0.15, 0.85, surfNoise(p * 5.3 + 1.6 * knot) * 0.45 + stalks * 0.55);
-    k *= mix(vec3(1.0), mix(vec3(0.76, 0.74, 0.70), vec3(1.17, 1.16, 1.09), tuft), 0.75 * clod);
-    if (fine > 0.0) {
-      float strawK = straw(q * 6.0 + knot * 0.33, span) * (0.45 + stalks);
-      k *= 1.0 + fine * (0.26 * (surfNoise(q * 31.0) - 0.5) + vec3(1.1, 0.92, 0.55) * strawK);
+    // fine fades at 6 cm per pixel, before clod fades at 22 cm.
+    if (clod > 0.0) {
+      /* Two directions, neither on the grid of the field. Let soil show between
+         clusters instead of giving every tuft an equally bright square. */
+      vec2 q = mat2(0.8, 0.6, -0.6, 0.8) * p;
+      vec2 knot = vec2(n2(p * 2.1), n2(q * 2.1 + 9.0)) - 0.5;
+      float stalks = surfNoise(q * vec2(7.2, 13.7) + 2.4 * knot);
+      float tuft = smoothstep(0.15, 0.85, surfNoise(p * 5.3 + 1.6 * knot) * 0.45 + stalks * 0.55);
+      k *= mix(vec3(1.0), mix(vec3(0.76, 0.74, 0.70), vec3(1.17, 1.16, 1.09), tuft), 0.75 * clod);
+      if (fine > 0.0) {
+        float strawK = straw(q * 6.0 + knot * 0.33, span) * (0.45 + stalks);
+        k *= 1.0 + fine * (0.26 * (surfNoise(q * 31.0) - 0.5) + vec3(1.1, 0.92, 0.55) * strawK);
+      }
     }
     /* gone to weeds in patches, and bare where feet went */
     k = mix(k, k * vec3(0.8, 0.98, 0.72), 0.6 * smoothstep(0.56, 0.74, n2(p * 0.33 + h2 * 9.0) * 0.7 + n2(p * 1.3) * 0.3) * (1.0 - smoothstep(0.3, 1.2, span)));
@@ -352,28 +355,40 @@ vec3 arable(vec2 p, float d) {
   float field = 1.0 - smoothstep(1.6 - 0.86 * fringe, 1.6 + 0.85 * fringe + fw * 2.0, st.edge + scatter * fringe);
   float g = max(balk * (1.0 - smoothstep(0.6, 3.0, fw)), field);
   vec3 turf = mix(vec3(0.46, 0.50, 0.32), vec3(0.49, 0.46, 0.33), 0.7 * uFoliage.y);
-  if (d < 60.0) turf *= 1.0 + fringe * (vec3(0.5, 0.42, 0.5) * (n2(p * 3.1) - 0.5) + 0.36 * (n2(p * 11.0) - 0.5));
+  if (g > 0.0 && d < 60.0) turf *= 1.0 + fringe * (vec3(0.5, 0.42, 0.5) * (n2(p * 3.1) - 0.5) + 0.36 * (n2(p * 11.0) - 0.5));
   return mix(c, turf, g * (0.85 + 0.15 * fringe));
 }
 /* the land's mix at a point: returns the colour, and how much of it is wood (for the canopy's light) */
 vec3 landPaint(vec2 p, vec2 uv, float d, float canopy, out float woodK) {
   vec4 lu = landUse(p, uv);
+  // Keep the strip derivatives on every lane. The following overlays have
+  // no derivatives and a zero weight is an exact identity for mix().
   vec3 c = arable(p, d);
   /* meadows: the aftergrass of late summer, greener by the brooks */
-  vec3 me = mix(vec3(0.47, 0.52, 0.31), vec3(0.38, 0.48, 0.29), n2(p * 0.03)) * (0.92 + 0.16 * n2(p * 0.6));
-  me = mix(me, vec3(0.49, 0.46, 0.32), 0.65 * uFoliage.y);
-  c = mix(c, me, lu.y);
+  if (lu.y > 0.0) {
+    vec3 me = mix(vec3(0.47, 0.52, 0.31), vec3(0.38, 0.48, 0.29), n2(p * 0.03)) * (0.92 + 0.16 * n2(p * 0.6));
+    me = mix(me, vec3(0.49, 0.46, 0.32), 0.65 * uFoliage.y);
+    c = mix(c, me, lu.y);
+  }
   /* shrub: hazel and willow, dark and mottled */
-  float clump = n2(p * 0.06) * 0.6 + n2(p * 0.23) * 0.4;
-  vec3 sh = mix(vec3(0.25, 0.31, 0.18), vec3(0.40, 0.42, 0.26), clump) * (0.82 + 0.3 * n2(p * 1.7));
-  sh = mix(sh, vec3(0.34, 0.29, 0.23) * (0.8 + 0.4 * clump), 0.8 * uFoliage.y);
-  c = mix(c, sh, lu.z * (0.7 + 0.3 * smoothstep(0.3, 0.7, clump)));
+  if (lu.z > 0.0) {
+    float clump = n2(p * 0.06) * 0.6 + n2(p * 0.23) * 0.4;
+    vec3 sh = mix(vec3(0.25, 0.31, 0.18), vec3(0.40, 0.42, 0.26), clump) * (0.82 + 0.3 * n2(p * 1.7));
+    sh = mix(sh, vec3(0.34, 0.29, 0.23) * (0.8 + 0.4 * clump), 0.8 * uFoliage.y);
+    c = mix(c, sh, lu.z * (0.7 + 0.3 * smoothstep(0.3, 0.7, clump)));
+  }
   /* yards: trodden ground, kitchen gardens */
-  float plot = smoothstep(0.6, 0.66, n2(vec2(dot(p, vec2(0.8, 0.6)) / 6.0, dot(p, vec2(-0.6, 0.8)) / 18.0))) * smoothstep(0.55, 0.85, lc_yard(uv));
-  vec3 yd = mix(vec3(0.45, 0.46, 0.31), vec3(0.39, 0.33, 0.24), plot * 0.5) * (0.92 + 0.16 * n2(p * 0.5));
-  c = mix(c, yd, lu.w);
+  // Sample before branching: the mip level depends on neighbouring fragments.
+  float yard = lc_yard(uv);
+  if (lu.w > 0.0) {
+    float plot = smoothstep(0.6, 0.66, n2(vec2(dot(p, vec2(0.8, 0.6)) / 6.0, dot(p, vec2(-0.6, 0.8)) / 18.0))) * smoothstep(0.55, 0.85, yard);
+    vec3 yd = mix(vec3(0.45, 0.46, 0.31), vec3(0.39, 0.33, 0.24), plot * 0.5) * (0.92 + 0.16 * n2(p * 0.5));
+    c = mix(c, yd, lu.w);
+  }
   /* the wood: its floor close by (the trees stand there as trees), its canopy from afar — spruce dark, birch and aspen lighter,
      a yellowing birch here and there in early September, more as the autumn comes; bare boughs after it (core/season.ts) */
+  woodK = lu.x;
+  if (woodK == 0.0) return c;
   float crowns = n2(p * 0.16) * 0.6 + n2(p * 0.5) * 0.4;
   float kind = n2(p * 0.011 + 3.0);
   vec3 can = mix(vec3(0.16, 0.22, 0.15), vec3(0.29, 0.36, 0.19), smoothstep(0.35, 0.65, kind));
@@ -393,6 +408,5 @@ vec3 landPaint(vec2 p, vec2 uv, float d, float canopy, out float woodK) {
   /* under the trees the eye opens to the shade */
   floor_ *= 1.0 + 0.4 * (1.0 - smoothstep(20.0, 90.0, d));
   c = mix(c, mix(floor_, can, clamp(canopy / 10.0, 0.0, 1.0)), lu.x);
-  woodK = lu.x;
   return c;
 }`;
