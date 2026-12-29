@@ -82,26 +82,73 @@ export function verges(scene: T.Scene, u: Air) {
         paint(air(c,pos));
       }`,
   }));
-  const batches: { mesh: T.Mesh; x: number; range: number }[] = [];
-  function batch(src: T.BufferGeometry, data: number[], kind: number, x: number) {
-    if (!data.length) return;
-    const g = new T.InstancedBufferGeometry();
-    g.setIndex(src.index);
-    g.setAttribute('position', src.attributes.position);
-    const buf = new T.InstancedInterleavedBuffer(new Float32Array(data), 8);
-    g.setAttribute('origin', new T.InterleavedBufferAttribute(buf, 4, 0));
-    g.setAttribute('end', new T.InterleavedBufferAttribute(buf, 4, 4));
-    g.instanceCount = buf.count;
-    const mesh = new T.Mesh(g, materials[kind]);
-    // One world-space bound for this patch, including the full
-    // wind throw. Three can then reject the whole stand behind the eye.
-    const box = new T.Box3(), at = new T.Vector3();
-    for (let i = 0; i<data.length; i += 8) box.expandByPoint(at.fromArray(data, i));
-    box.expandByScalar(kind === 2 ? 2 : 12);
-    g.boundingSphere = box.getBoundingSphere(new T.Sphere());
-    scene.add(mesh);
-    batches.push({mesh, x, range: kind === 2 ? 64 : 226});
+  // Keep the old 40 m boundaries, but draw all the visible trees of a
+  // kind together. Each patch keeps its own bounds including wind throw.
+  // Only a change in the visible set needs a write to the instance buffer.
+  function layer(src:T.BufferGeometry,kind:number) {
+    const pieces:{x:number; box:T.Box3; data:Float32Array; start:number}[]=[];
+    const range=kind===2?64:226;
+    function add(rows:number[],x:number) {
+      const bins:number[][]=[[],[],[]];
+      for(let i=0;i<rows.length;i+=8){
+        const side=rows[i+2]-centre(rows[i]);
+        const a=bins[side< -37?0:side>37?2:1];
+        for(let j=0;j<8;j++)a.push(rows[i+j]);
+      }
+      const at=new T.Vector3();
+      for(const bin of bins){
+        if(!bin.length)continue;
+        const box=new T.Box3();
+        for(let i=0;i<bin.length;i+=8){
+          box.expandByPoint(at.fromArray(bin,i));
+          if(kind===0)box.expandByPoint(at.fromArray(bin,i+4));
+        }
+        box.expandByScalar(kind===1?12:2);
+        pieces.push({x,box,data:new Float32Array(bin),start:-1});
+      }
+    }
+    function build() {
+      const geometry=new T.InstancedBufferGeometry();
+      geometry.setIndex(src.index);geometry.setAttribute('position',src.attributes.position);
+      // Bound capacity by the widest possible window of consecutive patches.
+      let size=0;
+      for(const first of pieces){
+        let available=0;
+        for(const p of pieces)if(p.x>=first.x&&p.x-first.x<range*2)available+=p.data.length;
+        size=Math.max(size,available);
+      }
+      const buf=new T.InstancedInterleavedBuffer(new Float32Array(size),8).setUsage(T.DynamicDrawUsage);
+      geometry.setAttribute('origin',new T.InterleavedBufferAttribute(buf,4,0));
+      geometry.setAttribute('end',new T.InterleavedBufferAttribute(buf,4,4));
+      const mesh=new T.Mesh(geometry,materials[kind]);
+      mesh.frustumCulled=false;mesh.matrixAutoUpdate=false;
+      scene.add(mesh);
+      return (x:number,warm:boolean,view?:T.Frustum)=>{
+        let end=0,changed=size;
+        for(const p of pieces) {
+          if(Math.abs(x-p.x)>=range || (view&&!view.intersectsBox(p.box))) {
+            p.start=-1;
+            continue;
+          }
+          if(p.start!==end) {
+            buf.array.set(p.data,end);
+            changed=Math.min(changed,end);
+            p.start=end;
+          }
+          end+=p.data.length;
+        }
+        if(changed<end){
+          buf.clearUpdateRanges();
+          buf.addUpdateRange(changed,end-changed);
+          buf.needsUpdate=true;
+        }
+        geometry.instanceCount=end/8;
+        mesh.visible=warm||end>0;
+      };
+    }
+    return {add,build};
   }
+  const trunks=layer(stem,0), leaves=layer(crown,1), sprigs=layer(twigs,1), grass=layer(stalks,2);
   clumpsAt(610,-133,1220,342);
   const young=dice(49325);
   for (let lo = 42; lo < 1202; lo += 40) {
@@ -166,12 +213,13 @@ export function verges(scene: T.Scene, u: Air) {
       if (h<.037) continue;
       tufts.push(x, rise(x, z)-.036, z, h, 0, .35+(.7-patch)*rnd(), rnd()-.5, .27+.42*patch+.32*rnd());
     }
-    batch(stem, stems, 0, lo+20);
-    batch(crown, crowns, 1, lo+20);
-    batch(twigs, fine, 1, lo+20);
-    batch(stalks, tufts, 2, lo+20);
+    trunks.add(stems,lo+20);
+    leaves.add(crowns,lo+20);
+    sprigs.add(fine,lo+20);
+    grass.add(tufts,lo+20);
   }
-  return (x: number, warm: boolean) => {
-    for (const b of batches) b.mesh.visible = warm || Math.abs(x-b.x)<b.range;
+  const layers=[trunks,leaves,sprigs,grass].map(l=>l.build());
+  return (x:number,warm:boolean,view?:T.Frustum)=>{
+    for(const draw of layers)draw(x,warm,view);
   };
 }

@@ -226,7 +226,6 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       if (p.x>78.&&p.x<181.) {
         float weeds=.15*billow(p*.32);
         c*=1.-weeds;
-
       }
       paint(air(mix(c,farCrop,smoothstep(58.,92.,dist)),pos));
     }`});
@@ -240,7 +239,9 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       p.setXYZ(i, x, x > 38 ? rise(x, z) : surfaceHeight(x, z), z);
     }
     g.computeBoundingSphere();
+    g.computeBoundingBox();
     const mesh=new T.Mesh(g,groundMaterial);
+    mesh.matrixAutoUpdate=false;
     // The road winds through strips. Distant strips use the same edge
     // vertices and a coarser interior, with no cracks along their banks.
     if (xs.length===81) {

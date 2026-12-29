@@ -87,6 +87,7 @@ export async function startCourier(host: HTMLElement) {
   const journey = new Journey(course());
   const folk = roadfolk(scene, camera, u);
   const water=watering(scene,camera),handle=new T.Vector3();
+  const roadView=new T.Frustum(),projection=new T.Matrix4();
   let riding = false, observer: Mark | undefined;
   function pose(s: number,warm=false) {
     clock.value = s;
@@ -108,16 +109,19 @@ export async function startCourier(host: HTMLElement) {
     if(nearWater)optics.focus(nearWater,.115);
     optics.light(day, watch.iris);
     const x = camera.position.x;
+    camera.updateMatrixWorld();
+    roadView.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
     dome.position.copy(camera.position);
     copse.visible = x<345;
     blades.visible = branches.visible = x<133;
     for (let i = 0; i<field.children.length; i++) {
       const dx = x-38-50*(i-1);
       const mesh = field.children[i] as T.Mesh;
-      mesh.visible = i === 0 ? x<314 : dx >= -267 && dx<317;
+      mesh.visible = (i === 0 ? x<314 : dx >= -267 && dx<317)
+        && roadView.intersectsBox(mesh.geometry.boundingBox!);
       if (i && mesh.visible)mesh.geometry.setIndex(dx < -63 || dx > 113 ? mesh.userData.far : mesh.userData.near);
     }
-    road(x);
+    road(x,warm,roadView);
     u.mountFrame.value.set(horse.mesh.position.x, horse.mesh.position.z,
       Math.sin(horse.mesh.rotation.y), Math.cos(horse.mesh.rotation.y));
     u.riderFrame.value.set(man.mesh.position.x, man.mesh.position.z, journey.progress, journey.ride.lean);

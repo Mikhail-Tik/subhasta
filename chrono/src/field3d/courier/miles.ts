@@ -270,8 +270,8 @@ export function miles(scene: T.Scene, u: Air) {
   houses(scene, material);
   traces(scene, material);
   const column = lookoutSite(scene, u, material), verge = verges(scene, u);
-  return (x: number, warm = false) => {
+  return (x: number, warm = false,view?:T.Frustum) => {
     column.visible = warm || x<310;
-    verge(x, warm);
+    verge(x,warm,view);
   };
 }

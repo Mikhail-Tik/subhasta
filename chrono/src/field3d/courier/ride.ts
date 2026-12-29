@@ -153,7 +153,7 @@ export class Ride {
     this.speed = approach(this.speed, Math.min(limit, pace[target] * rate), (target === 0 ? 7.8 : 4.6) * tick);
     this.turn = steer * 1.52 / (1 + .14 * this.speed);
     const angle = this.yaw + this.turn * tick;
-    if (this.clear(this.x, this.z, angle)) this.yaw = angle;
+    if (angle===this.yaw || this.clear(this.x, this.z, angle)) this.yaw = angle;
     else this.turn = 0;
     const dx = -Math.sin(this.yaw), dz = -Math.cos(this.yaw);
     const x = this.x + this.speed * tick * dx, z = this.z + this.speed * tick * dz;
