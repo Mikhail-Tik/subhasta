@@ -132,7 +132,10 @@ if step == 'atlas':
     sc = bpy.context.scene
     # where the eye may come: over the table, down the aisle by the hearth, along the far shelves, at the door
     EYES = [Vector(p) for p in [(.02, -.15, 1.4), (-.25, .10, 1.4), (.25, .05, 1.35), (.02, .14, 1.17), (-.3, .3, 1.5), (.35, .3, 1.5), (.0, -.6, 1.55), (-.35, -1.2, 1.6)] +
-            [(x, y, z) for x in (.85, 1.9) for y in (-1.6, -.4, .8, 2., 3.2, 4.4, 5.6, 6.6) for z in (1.6, 1.1)] + [(.1, 6.1, 1.6), (.3, 2.4, 1.6), (4., -1., 1.6), (3., -1.2, 1.6), (0., 4.0, 1.6), (4., 6.5, 1.6), (6.5, 6.3, 1.6), (6.8, 2., 1.6), (6.5, -1.2, 1.6)]]
+            [(x, y, z) for x in (.95, 2.1) for y in (-.4, .8, 2., 3.2, 4.4, 5.6, 6.8) for z in (1.6, 1.1)] +
+            # all round the hearth: in 1752 one comes in from the yard and may look down from under the vault
+            [(x, y, 1.6) for x in (6.6, 8.2) for y in (-.5, 1.2, 3., 4.8, 7.2)] + [(x, y, 1.6) for x in (.2, 3., 4.6) for y in (6.3, 7.3)] + [(4.6, -.4, 1.6), (.3, 2.4, 1.6), (0., 4.0, 1.6)] +
+            [(x, y, 3.) for x in (.6, 8.) for y in (-.2, 3.4, 7.)]]
     sets, out = {'a': [], 'b': []}, []
     near = {}
     for o in list(bpy.data.objects):
@@ -176,19 +179,20 @@ if step == 'atlas':
         d = min(np.linalg.norm(c - np.array(e), axis=1).min() for e in EYES)
         close = min(np.linalg.norm(c - np.array(e), axis=1).min() for e in EYES[:4])
         o['near'] = float(max(d, .42))
-        sets['a' if close < 1.75 and n not in ('floor', 'wall', 'far', 'beam', 'ceiling', 'hearth', 'slab', 'b', 'lintel', 'stool') else 'b'].append(o)
+        sets['a' if close < 1.75 and c[:, 1].max() > -.45 and n not in ('floor', 'wall', 'far', 'rear', 'side', 'vault', 'coalbox', 'coalbed', 'coal', 'hearth', 'slab', 'b', 'lintel', 'stool') else 'b'].append(o)
         o['kind'] = kind
         o['mat'] = mat
-    K = {'case': 1.25, 'cover': .4, 'apron': .3, 'cup': 1.5, 'coolstone': 1.2, 'sill': .5, 'leg': .5, 'floor': .8, 'wall': .75, 'far': .75, 'ceiling': .1, 'rear': .7, 'side': .3, 'lintel': .3, 'beam': .35,
+        o['when'] = o.get('year', 0)
+    K = {'case': 1.25, 'cover': .4, 'apron': .3, 'cup': 1.5, 'coolstone': 1.2, 'sill': .5, 'leg': .5, 'floor': .8, 'wall': .7, 'far': .55, 'vault': .35, 'rear': .5, 'side': .45, 'coalbox': .6, 'board2': .8, 'lintel': .3, 'beam': .35,
          'hood': .35, 'hearth': .25, 'coal': .5, 'crumb': .5, 'dust': .5, 'twig': .3, 'bar': .7}
     blob = Blob()
     for name, objs in sets.items():
         print(name, len(objs), sum(len(o.data.polygons) for o in objs))
         unwrap(objs, lambda o: K.get(stem(o), 1) / o['near'], .0009)
-        for kind in ('metal', 'solid'):
-            some = [arrays(o) for o in objs if o['kind'] == kind]
+        for kind, year in (('metal', 0), ('solid', 0), ('metal', 1756), ('solid', 1756)):
+            some = [arrays(o) for o in objs if o['kind'] == kind and o['when'] == year]
             if some:
-                write(blob, {'kind': kind, 'set': name, 'mat': ''}, some)
+                write(blob, {'kind': kind, 'set': name, 'mat': '', **({'year': year} if year else {})}, some)
     lots = {}
     for o, kind, mat in out:
         lots.setdefault((kind, mat), []).append(o)
@@ -207,12 +211,17 @@ if step == 'atlas':
     sys.exit()
 
 if step == 'live':
-    bpy.ops.wm.open_mainfile(filepath=f'{W}/arms.blend')
-    with bpy.data.libraries.load(f'{W}/bench.blend') as (src, dst):
+    # `live`: the hands and what lies on the table; `live forge`: the things of the glass experiment, a set of their own
+    bag = sys.argv[3] if len(sys.argv) > 3 else 'live'
+    if bag == 'live':
+        bpy.ops.wm.open_mainfile(filepath=f'{W}/arms.blend')
+    else:
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+    with bpy.data.libraries.load(f'{W}/{ {"live": "bench"}.get(bag, bag) }.blend') as (src, dst):
         dst.objects = src.objects
         dst.scenes = src.scenes
     info = json.loads(next(s for s in dst.scenes if s and s.get('items'))['items'])
-    rigged = json.load(open(f'{W}/poses.json'))
+    rigged = json.load(open(f'{W}/poses.json')) if bag == 'live' else None
     for o in dst.objects:
         if o and o.type == 'MESH' and o.get('item'):
             bpy.context.scene.collection.objects.link(o)
@@ -238,7 +247,7 @@ if step == 'live':
         o.matrix_world = Matrix()
     clears = [o for o in objs if o.data.materials[0].name == 'clear']      # glass carries no map
     objs = [o for o in objs if o not in clears]
-    K = {'handL': 1.5, 'handR': 1.5, 'sleeveL': .55, 'sleeveR': .55, 'dish': 1.6, 'tare': 1.2, 'pan': 1.2, 'spoon': 1.6, 'beam': 1.3, 'tongsA': .8, 'tongsB': .8, 'lead': 1.4}
+    K = {'handL': 1.5, 'handR': 1.5, 'sleeveL': .55, 'sleeveR': .55, 'dish': 1.6, 'tare': 1.2, 'mosaic': 1.3, 'slab': .9, 'hide': 1., 'low': .9, 'top': .9, 'bowl': 1.1, 'pan': 1.2, 'spoon': 1.6, 'beam': 1.3, 'tongsA': .8, 'tongsB': .8, 'lead': 1.4}
     unwrap(objs, lambda o: K.get(o['item'], 1.8) * (1.6 if o['item'].startswith('sleeve') and len(o.data.polygons) < 9000 else 1), .0012)
     blob = Blob()
     names = sorted({o['item'] for o in objs})
@@ -270,27 +279,27 @@ if step == 'live':
         write(blob, {'item': n, 'kind': 'glass', 'mat': 'clear', 'tint': '%06x' % int(bpy.data.materials['clear']['tint'])}, [arrays(o, info['items'][n]['origin']) for o in clears if o['item'] == n])
     for o in clears:
         bpy.data.objects.remove(o)
-    json.dump({'parts': blob.parts, 'items': info['items'], 'rig': rigged}, open(f'{W}/live.json', 'w'))
-    open(f'{W}/live.bin', 'wb').write(blob.b)
+    json.dump({'parts': blob.parts, 'items': info['items'], **({'rig': rigged} if rigged else {})}, open(f'{W}/{bag}.json', 'w'))
+    open(f'{W}/{bag}.bin', 'wb').write(blob.b)
     print(len(blob.parts), 'parts', len(blob.b) // 1024, 'KB', sum(p['indices'] for p in blob.parts) // 3, 'triangles', names)
     for i, n in enumerate(names):            # apart from one another, so that none shades its neighbour
         for o in objs:
             if o['item'] == n:
                 o.data.transform(Matrix.Translation((i * 3., 0, 0)))
-    fuse(objs, 'own')
-    bpy.ops.wm.save_as_mainfile(filepath=f'{W}/live.blend', compress=True)
+    fuse(objs, 'own' if bag == 'live' else bag)
+    bpy.ops.wm.save_as_mainfile(filepath=f'{W}/{bag if bag == "live" else bag + "-live"}.blend', compress=True)
     sys.exit()
 
 # ———————————————————————————————————————————————— maps
 if step == 'own':
-    name, which = sys.argv[3], 'own'
+    name, which = (sys.argv[3].split('-') + ['own'])[:2]        # `own colour`, or `own colour-forge`
 elif step == 'map':
     name, which = sys.argv[3].split('-')
 else:
     name = which = step
 arg = 5 if step in ('own',) else 4 if step == 'map' else 3
 samples = lambda d: int(sys.argv[arg]) if len(sys.argv) > arg else d
-bpy.ops.wm.open_mainfile(filepath=f'{W}/{ {"probe": "bench", "own": "live"}.get(step, "atlas") }.blend')
+bpy.ops.wm.open_mainfile(filepath=f'{W}/{ {"probe": "bench", "own": "live" if which == "own" else which + "-live"}.get(step, "atlas") }.blend')
 sc = bpy.context.scene
 sc.render.engine = 'CYCLES'
 cy = sc.cycles
@@ -341,7 +350,7 @@ def matte():
 
 if step == 'volume':
     # the light as it comes from six sides to points of the air: a fine lattice over the table, a coarse one through the hall
-    GRIDS = [((-.60, -.45, .775), .115, (16, 21, 9)), ((-.55, -2.2, .10), .5, (18, 20, 6))]
+    GRIDS = [((-.60, -.45, .775), .115, (16, 21, 9)), ((-.55, -1.05, .10), .5, (20, 19, 6))]
     DIRS = [Vector(d) for d in ((1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, -1, 0), (0, 1, 0))]     # the page's +x −x +y −y +z −z
     pts = [Vector((o[0] + i * s, o[1] + j * s, o[2] + k * s)) for o, s, n in GRIDS for k in range(n[2]) for j in range(n[1]) for i in range(n[0])]
     w, count = 256, len(pts) * 6

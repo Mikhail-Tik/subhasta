@@ -17,6 +17,10 @@ const from = (b: number[]): T.Vector3 => V(b[0]!, b[2]!, -b[1]!);
 /** how a thing sits in the fingers: the images of its own x, y (up) and z (away from the maker's end) in the grip, and its shift along the handle */
 const fit = (x: T.Vector3, y: T.Vector3, z: T.Vector3, at: T.Vector3): T.Matrix4 => new T.Matrix4().makeBasis(x, y, z).setPosition(at);
 const X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1), neg = (v: T.Vector3): T.Vector3 => v.clone().negate();
+interface Rest { tip: T.Vector3; back: T.Vector3 }
+/** where the tools lie: their tips, and the way their handles point */
+const SPOON_REST: Rest = { tip: V(.075, TOP + .0085, -.292), back: V(.13, .035, .99) }, TONGS_REST: Rest = { tip: V(.572, .8425, -.80), back: V(-.05, .012, 1) }, PEN_REST: Rest = { tip: V(-.318, TOP + .0245, -.158), back: V(.70, .035, -.71) };
+const laid = (m: T.Matrix4, r: Rest): T.Matrix4 => { const z = neg(r.back).normalize(), x = new T.Vector3().crossVectors(Y, z).normalize(); return m.makeBasis(x, new T.Vector3().crossVectors(z, x), z).setPosition(r.tip); };
 type RightTool = 'spoon' | 'tongs' | 'dish' | 'flask' | 'pen' | null;
 /** a weight, or the lead cast to the sealed vessel */
 type LeftHeld = Weight | 'lead';
@@ -83,6 +87,27 @@ export class Bench {
     this.lay();
     this.list();
     this.idle(true);
+  }
+
+  /** the scales, the weights in their box and the tools as they lie on the table with nobody at work (hall.ts); the answer moves the beam */
+  static still(files: Files, f: ReturnType<typeof finishes>, scene: T.Scene): (tilt: number) => void {
+    const p = files.places, knife = from(p.piv), no = new T.Vector2(-1, -1), groups: Record<string, T.Group> = {};
+    const lie = { spoon: SPOON_REST, pen: PEN_REST, tongsA: TONGS_REST, tongsB: TONGS_REST } as Record<string, Rest>;
+    const add = (key: string, item: string): T.Group => {
+      const g = groups[key] = new T.Group();
+      g.matrixAutoUpdate = false; scene.add(g);
+      for (const part of files.moving) if (part.item === item && part.kind !== 'glass') { const m = new T.Mesh(part.geometry, f.live(part, no)); m.frustumCulled = false; g.add(m); }
+      return g;
+    };
+    for (const k of Object.keys(p.beds)) add(k, k).matrix.makeRotationY((WEIGHTS[k as Weight] ?? 1) * 1.7).setPosition(from(p.beds[k as keyof typeof p.beds] as number[]).add(V(0, .0005, 0)));
+    for (const [k, r] of Object.entries(lie)) laid(add(k, k).matrix, r);
+    const beam = add('beam', 'beam'), left = add('left', 'pan'), right = add('right', 'pan');
+    return (tilt) => {
+      const a = Math.cos(tilt) * p.arm, b = Math.sin(tilt) * p.arm;
+      beam.matrix.makeRotationZ(-tilt).setPosition(knife);
+      left.matrix.makeTranslation(knife.x - a, knife.y + b, knife.z); right.matrix.makeRotationY(.5).setPosition(knife.x + a, knife.y - b, knife.z);
+      for (const g of [beam, left, right]) g.matrixWorldNeedsUpdate = true;
+    };
   }
 
   // ——— where things are
@@ -164,13 +189,12 @@ export class Bench {
     this.rightBusy = true;
     this.wr.go(aim, secs, rise, () => { this.rightBusy = false; done(); });
   }
-  private readonly spoonRest = { tip: V(.075, TOP + .0085, -.292), back: V(.13, .035, .99) };
-  private readonly tongsRest = { tip: V(.572, .8425, -.80), back: V(-.05, .012, 1) };
+  private readonly spoonRest = SPOON_REST;
+  private readonly tongsRest = TONGS_REST;
   private lay(): void {
-    const put = (m: T.Matrix4, r: { tip: T.Vector3; back: T.Vector3 }): void => { const z = neg(r.back).normalize(), x = new T.Vector3().crossVectors(Y, z).normalize(); m.makeBasis(x, new T.Vector3().crossVectors(z, x), z).setPosition(r.tip); };
-    put(this.spoonM, this.spoonRest); put(this.tongsM, this.tongsRest); put(this.penM, this.penRest);
+    laid(this.spoonM, this.spoonRest); laid(this.tongsM, this.tongsRest); laid(this.penM, this.penRest);
   }
-  private readonly penRest = { tip: V(-.318, TOP + .0245, -.158), back: V(.70, .035, -.71) };
+  private readonly penRest = PEN_REST;
   private grab(tool: 'spoon' | 'tongs', done?: () => void): void {
     const rest = tool === 'spoon' ? this.spoonRest : this.tongsRest;
     this.R.pose(tool === 'spoon' ? 'pinch' : 'tongs');
@@ -351,19 +375,20 @@ export class Bench {
     see('vitriol', .25, .81, 1.02, .045, 'медный купорос', 'Синий от меди и воды. Без воды он белый.');
     see('books', -.86, 1.20, 1.36, .13, 'книги', 'Телячья кожа и пергамен. Что именно он держал у окна, неизвестно.');
     see('window', -1.0, 2.0, 1.17, .5, 'окно', 'Свет нужен слева: рука с гирей не бросает тень на чашу.');
-    see('furnace', 2.95, 1.35, 4.2, .42, 'ветряная печь', 'Тяга сама раздувает жар. Здесь плавили стекло.');
-    see('athanor', 3.5, 1.6, 3.2, .4, 'атанор', 'Уголь сыплется сверху сам, и печь держит ровный жар долго.');
-    see('fire', 2.72, .95, 1.95, .3, 'горн на очаге', 'Жар до белого, если работать мехами.');
-    see('stars', 2.40, .91, 2.52, .24, 'место Клементьева', 'Лаборатор Клементьев ищет зелёный огонь для фейерверков. Отчёт за 1756 год, т. 10, с. 393.');
-    see('bellows', 2.52, 1.0, 3.55, .2, 'мехи', 'Больше воздуха, жарче огонь.');
-    see('shelf', .95, 1.75, 7.0, .9, 'полки с посудой', 'Стекло трескалось от жара, запас держали большой.');
+    see('furnace', 3.21, 1.35, 4.0, .42, 'ветряная печь', 'Тяга сама раздувает жар. Здесь плавили стекло.');
+    see('athanor', 3.76, 1.6, 3.0, .4, 'атанор', 'Уголь сыплется сверху сам, и печь держит ровный жар долго.');
+    see('fire', 2.98, .95, 1.75, .3, 'горн на очаге', 'Жар до белого, если работать мехами.');
+    see('stars', 2.66, .91, 2.32, .24, 'место Клементьева', 'Лаборатор Клементьев ищет зелёный огонь для фейерверков. Отчёт за 1756 год, т. 10, с. 393.');
+    see('bellows', 2.78, 1.0, 3.35, .2, 'мехи', 'Больше воздуха, жарче огонь.');
+    see('table2', 8.11, .85, 6.19, .6, 'второй стол', 'Два сосновых стола заказаны 15 октября 1748 года. Пишут и считают здесь, у другого окна.');
+    see('shelf', .95, 1.75, 7.75, .9, 'полки с посудой', 'Стекло трескалось от жара, запас держали большой.');
     see('crucibles', -.36, .82, 3.0, .45, 'тигли', 'Глина с песком. Каждый живёт несколько плавок.');
-    see('coalbox', .25, .6, 4.9, .45, 'древесный уголь', 'Горит без пламени и почти без дыма.');
-    see('barrel', 2.35, .5, -1.95, .4, 'бочка с водой', 'На случай пожара и для холодильника реторты.');
-    see('logs', 3.9, .3, -2.0, .55, 'берёзовые дрова', '');
-    see('bigmortar', .18, .7, -1.75, .25, 'чугунная ступа', 'Для руды и битого стекла.');
-    see('coat', -.42, 1.3, -2.2, .3, 'кафтан на колышке', 'У печей работали в рубахе.');
-    see('door', 1.18, 1.1, -2.2, .55, 'дверь', 'За ней двор под снегом и Ботанический сад.');
+    see('coalbox', 2.56, .6, -.66, .6, 'древесный уголь', 'Горит без пламени и почти без дыма.');
+    see('barrel', 8.52, .5, 3.05, .4, 'бочка с водой', 'На случай пожара и для холодильника реторты.');
+    see('logs', 4.9, .3, -.83, .55, 'берёзовые дрова', '');
+    see('bigmortar', .98, .7, -.77, .25, 'чугунная ступа', 'Для руды и битого стекла.');
+    see('coat', -.42, 1.3, -1.08, .3, 'кафтан на колышке', 'У печей работали в рубахе.');
+    see('door', 8.9, 1.1, 1.89, .55, 'дверь', 'За ней двор под снегом и Ботанический сад.');
   }
   find(id: string): Target | undefined { return this.targets.find((x) => x.id === id); }
   /** what the ray meets, the nearest to its line first */

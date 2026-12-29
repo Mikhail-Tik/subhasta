@@ -38,6 +38,7 @@ import { buildNooks } from './nooks';
 import { buildLamplight, pixels, roomNight } from './lamplight';
 import { surfaceSize } from './surfaces';
 import { buildOutdoors, seasonOf } from './nature';
+import type { Hall } from '../../lomonosov/hall';
 import { seatIn } from './seat';
 import type { Ahead } from './throng';
 import { seenAcross } from './sightline';
@@ -441,6 +442,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     dirty = true;
   }
   function take(id: string) {
+    seating?.rest();
     const item = data.items.find((i) => i.id === id), t = things.get(id);
     if (!item || !t) return;
     if (inHand) putBack();
@@ -594,9 +596,34 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       eye.enter(boundsOf(seatOf!.id), at4!.clone(), v3(seat.aim), seat.fov, true);
       dirty = true;
     },
-    seated() { still4 = true; },
+    seated() { still4 = true; made?.rest(); },
     up() { still4 = false; eye.enter(boundsOf(seatOf!.id), v3(seatOf!.eye), v3(seatOf!.aim), seatOf!.fov); dirty = true; },
   }) : null;
+  /* LAB-7: the room as the work of its seat has it (WorkDoor.room): drawn in place of the fabric's walls while the eye is in that
+     space; the people and the things of the scene are drawn into it. The fabric stays: for the yard, for the feet, for the touch. */
+  let made: Hall | null = null;
+  const inMade = (): Hall | null => (made && state.space === seatOf?.id ? made : null);
+  /** the made room stands: it takes the place of the fabric's own, under the haze or in a short dissolve */
+  const making = seating ? seating.room(renderer, signal).then(async (room) => {
+    if (!room) return;
+    if (signal.aborted) { room.dispose(); return; }
+    for (const o of [people?.mesh, ...data.items.filter((i) => i.space === seatOf!.id).map((i) => things.get(i.id)!.mesh)]) o?.traverse((c) => {
+      /* the spots under the feet are the sun's; the made room shades its own floor */
+      if (c.name === 'Тени у ног') return;
+      c.layers.enable(2);
+      for (const m of [(c as THREE.Mesh).material ?? []].flat()) room.light(m);
+    });
+    await room.meet(scene);
+    if (signal.aborted) { room.dispose(); return; }
+    if (warm && hazeGone && state.space === seatOf!.id && !paused) canvas.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 900, easing: 'ease-out' });
+    made = room;
+    host.dataset.made = 'true'; dirty = true;
+  }).catch((e: unknown) => { if (!signal.aborted) console.error(e); }) : Promise.resolve();
+  const madeHow = (meets: number) => ({ fire: fireLevel() + ((state.acts.bellows ?? 0) > 0 ? 0.35 + 0.35 * Math.sin(seconds * 2.6) : 0), tilt: (state.acts.balance ?? 0) > 0 ? 0.075 : 0, wrote: (state.acts.journal ?? 0) > 0, open: 1 + (meets - 1) * 0.8 });
+  const inHall = (): [number, number, number][] => (data.people ?? []).filter((f) => f.space === seatOf!.id).map((f) => {
+    const a = heed?.aside(inScene(data.id, [f])[0]!.id);
+    return [f.at[0] + (a && a.back === null ? a.dx : 0), f.at[1] + (a && a.back === null ? a.dz : 0), f.height ?? 1.7];
+  });
   ui.setQuality(preference());
   function setShadow() {
     const size = tiers[resolution.tier].shadow;
@@ -644,6 +671,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     const first = spaceOf(state.space);
     eye.start(boundsOf(first.id), v3(first.eye), v3(first.aim), first.fov);
   }
+  if (state.space === seatOf?.id || plan?.then === seatOf?.id && seatOf) seating?.quiet();
   host.dataset.arrival = plan ? (plan.then ? 'door' : 'sky') : 'room';
   light();
   applyThings();
@@ -962,6 +990,13 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     renderer.info.autoReset = false;
     renderer.info.reset();
     const { toneMapping, toneMappingExposure } = renderer;
+    const day = sun.intensity;
+    if (inMade()) {
+      /* no sun falls through the snow cloud here: its map is not drawn anew for a room that has its own light */
+      sun.intensity = 0;
+      for (const t of data.items) if (made!.shows.has(t.id)) { const own = things.get(t.id)!.mesh; own.visible = holding === t.id && handK > 0.01; }
+      made!.stand(inHall());
+    }
     try {
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       /* the thing in hand has its own studio light: the eye closes to it as the thing comes up */
@@ -979,13 +1014,17 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
         if (!focus) focus = makeFocus();
         if (focus.target.width !== size.x || focus.target.height !== size.y) focus.target.setSize(size.x, size.y);
         veil.visible = false;
-        renderer.setRenderTarget(focus.target);
-        renderer.render(scene, camera);
+        const own = inMade();
+        if (own) own.draw(scene, camera, seconds, madeHow(meets), focus.target);
+        else { renderer.setRenderTarget(focus.target); renderer.render(scene, camera); }
         renderer.setRenderTarget(null);
         focus.material.uniforms.tMap!.value = focus.target.texture;
         focus.material.uniforms.uTexel!.value.set(1 / size.x, 1 / size.y);
         focus.material.uniforms.uK!.value = handK;
+        /* the made room comes developed already */
+        if (own) renderer.toneMapping = THREE.NoToneMapping;
         renderer.render(focus.scene, focus.camera);
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
         const autoClear = renderer.autoClear;
         renderer.autoClear = false;
         renderer.clearDepth();
@@ -1000,8 +1039,11 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
         scene.background = background;
         renderer.autoClear = autoClear;
         held.layers.set(0);
-      } else renderer.render(scene, camera);
+        if (made && seatOf!.id === data.items.find((i) => i.id === holding)?.space) held.layers.enable(2);
+      } else if (inMade()) inMade()!.draw(scene, camera, seconds, madeHow(meets));
+      else renderer.render(scene, camera);
     } finally {
+      sun.intensity = day;
       renderer.toneMapping = toneMapping;
       renderer.toneMappingExposure = toneMappingExposure;
     }
@@ -1026,7 +1068,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     gate.dispose();
     clearTimeout(paintTimer);
     sound?.dispose();
-    fabric.dispose(); disc?.dispose(); nooks.dispose(); lamplight.dispose();
+    fabric.dispose(); disc?.dispose(); nooks.dispose(); lamplight.dispose(); made?.dispose(); made = null;
     heedIn(null);
     sky.dispose(); shafts.dispose(); skyline?.dispose(); people?.dispose(); breath?.dispose(); rays?.dispose(); outdoors?.dispose();
     veil.geometry.dispose(); (veil.material as THREE.Material).dispose();
@@ -1065,7 +1107,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   let compiled: Promise<unknown>;
   try { compiled = renderer.compileAsync(scene, camera).catch(() => undefined); } finally { renderer.toneMapping = curve; }
   /* D-64: and linked before the first frame, one program to a task, where the GPU links them only when asked (linked.ts) */
-  void Promise.race([compiled, new Promise((r) => setTimeout(r, 4000))]).then(() => linked(renderer, () => !signal.aborted)).then(() => { warm = true; if (seating && !signal.aborted) setTimeout(() => { if (!signal.aborted) seating.ahead(); }, 1500); });   // made within 4 s
+  /* the scene that opens in the made room, or walks into it from the sky, waits for it a while under its haze */
+  const first = seating && (plan?.then ?? state.space) === seatOf!.id ? Promise.race([making, new Promise((r) => setTimeout(r, 15000))]) : null;
+  void Promise.all([first, Promise.race([compiled, new Promise((r) => setTimeout(r, 4000))])]).then(() => linked(renderer, () => !signal.aborted)).then(() => { warm = true; if (seating && !signal.aborted) setTimeout(() => { if (!signal.aborted) seating.ahead(); }, 1500); });   // made within 4 s
   return {
     kind: 'room' as const,
     draw, dispose,
