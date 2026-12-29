@@ -13,7 +13,8 @@ const kit = JSON.parse(readFileSync(join(DIR, 'foley.json'), 'utf8')) as { strik
 const duel = JSON.parse(readFileSync(join(DIR, 'duel', 'foley.json'), 'utf8')) as typeof kit;
 const river = JSON.parse(readFileSync(join(DIR, 'river', 'foley.json'), 'utf8')) as typeof kit, station = JSON.parse(readFileSync(join(DIR, 'station', 'foley.json'), 'utf8')) as typeof kit;
 const cabin = JSON.parse(readFileSync(join(DIR, 'cabin', 'foley.json'), 'utf8')) as typeof kit, table = JSON.parse(readFileSync(join(DIR, 'table', 'foley.json'), 'utf8')) as typeof kit;
-const both = [kit, duel, river, station, cabin, table], later = [river, station, cabin, table];
+const field = JSON.parse(readFileSync(join(DIR, 'field', 'foley.json'), 'utf8')) as typeof kit;
+const both = [kit, duel, river, station, cabin, table, field], later = [river, station, cabin, table, field];
 const rights = JSON.parse(readFileSync(join(ROOT, 'data', 'research', 'rights', 'sounds.json'), 'utf8')) as { sounds: { item: string; by: string; rights: string; used: string[] }[] };
 
 describe('набор живых звуков', () => {
@@ -30,15 +31,15 @@ describe('набор живых звуков', () => {
   it('у каждого звука сказано, тот ли это предмет, и ни один не сложен из двух записей', () => {
     for (const [k, v] of both.flatMap((p) => [...Object.entries(p.strikes), ...Object.entries(p.beds)])) { expect(['thing', 'like'], k).toContain((v as { true?: string }).true); expect((v as { recorded?: string }).recorded, k).toBeTruthy(); }
   });
-  it('каждый набор легче 2,2 мегабайта', () => { for (const p of ['', 'duel', 'river', 'station', 'cabin', 'table']) expect(readFileSync(join(DIR, p, 'strikes.mp3')).length + readFileSync(join(DIR, p, 'beds.mp3')).length, p).toBeLessThan(2.2e6); });
+  it('каждый набор легче 2,2 мегабайта', () => { for (const p of ['', 'duel', 'river', 'station', 'cabin', 'table', 'field']) expect(readFileSync(join(DIR, p, 'strikes.mp3')).length + readFileSync(join(DIR, p, 'beds.mp3')).length, p).toBeLessThan(2.2e6); });
 });
 
-describe('наборы для Крещения, Торжка, «Востока» и стола Ломоносова', () => {
+describe('наборы для Крещения, Торжка, «Востока», стола Ломоносова и Бородина', () => {
   // the names a scene may call are written as types: a name without a recording would be silence nobody notices
   const src = readFileSync(join(__dirname, '..', 'src', 'field3d', 'shared', 'foley.ts'), 'utf8');
   const named = (t: string): string[] => [...src.match(new RegExp(`export type ${t} = ([^;]+);`))![1]!.matchAll(/'([^']+)'/g)].map((m) => m[1]!);
   it('каждое имя, которое может позвать сцена, есть в наборе, и наоборот', () => {
-    for (const [p, t] of [[river, 'River'], [station, 'Station'], [cabin, 'Cabin'], [table, 'Table']] as const) expect(Object.keys(p.strikes).sort(), t).toEqual(named(t).sort());
+    for (const [p, t] of [[river, 'River'], [station, 'Station'], [cabin, 'Cabin'], [table, 'Table'], [field, 'Field']] as const) expect(Object.keys(p.strikes).sort(), t).toEqual(named(t).sort());
     for (const b of later.flatMap((p) => Object.keys(p.beds))) expect(named('Bed'), b).toContain(b);
   });
   it('звуки в файле не налезают друг на друга', () => {

@@ -13,6 +13,215 @@
    ]
   },
   {
+   "file": "b/bridle.flac",
+   "item": "https://archive.org/details/Red_Library_Foley_Props_1",
+   "name": "R12-62-Bridle and Leather Foley.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "уздечка и кожа в руках",
+   "used": [
+    "bridle"
+   ]
+  },
+  {
+   "file": "b/can1.flac",
+   "item": "https://archive.org/details/SSE_Library_GUNS",
+   "name": "CANNON/GUNCano_Cannon shot_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "выстрел из пушки",
+   "used": [
+    "gun-near"
+   ]
+  },
+  {
+   "file": "b/can2.flac",
+   "item": "https://archive.org/details/SSE_Library_GUNS",
+   "name": "CANNON/GUNCano_Big cannon with reverb_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "выстрел большой пушки",
+   "used": [
+    "gun-near"
+   ]
+  },
+  {
+   "file": "b/candist.flac",
+   "item": "https://archive.org/details/SSE_Library_GUNS",
+   "name": "CANNON/GUNCano_Distant cannon fire_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "пушки вдали",
+   "used": [
+    "gun-mid"
+   ]
+  },
+  {
+   "file": "b/gear2.flac",
+   "item": "https://archive.org/details/Red_Library_Foley_Props_5",
+   "name": "R27-43-Metal Gear Rattles on Army.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "железное снаряжение брякает на солдатах",
+   "used": [
+    "gear"
+   ]
+  },
+  {
+   "file": "b/janiculum.src",
+   "item": "https://archive.org/details/aporee_24933_28927",
+   "name": "cannin.mp3",
+   "by": "maciej janasik, Рим, холм Яникул, 2 сентября 2014",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "полуденный выстрел из орудия рядом с толпой",
+   "used": [
+    "gun-near"
+   ]
+  },
+  {
+   "file": "b/march1.flac",
+   "item": "https://archive.org/details/Red_Library_Footsteps_3",
+   "name": "R11-19-Army Marching Steadily.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "отряд идёт в ногу",
+   "used": [
+    "march"
+   ]
+  },
+  {
+   "file": "b/marchgravel.flac",
+   "item": "https://archive.org/details/Red_Library_Footsteps_4",
+   "name": "R27-40-March on Gravel Road.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "отряд идёт в ногу по щебню",
+   "used": [
+    "march-road"
+   ]
+  },
+  {
+   "file": "b/nyhavn.src",
+   "item": "https://archive.org/details/aporee_41239_47055",
+   "name": "Aporee170416001Cannonsandslidingbridge.mp3",
+   "by": "Benjamin Trimoreau, Копенгаген, 16 апреля 2017",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "пушечный салют издалека",
+   "used": [
+    "gun-far"
+   ]
+  },
+  {
+   "file": "b/rockroll.flac",
+   "item": "https://archive.org/details/GOLD_TAPE_43_Seismic_Effects",
+   "name": "G43-08-Large Rock Rolls Down Hill.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "большой камень катится с холма",
+   "used": [
+    "ball-roll"
+   ]
+  },
+  {
+   "file": "b/roll.flac",
+   "item": "https://archive.org/details/Red_Library_Music",
+   "name": "R16-11-Snare Drum Roll.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "барабанная дробь",
+   "used": [
+    "drum-roll"
+   ]
+  },
+  {
+   "file": "b/sigh.flac",
+   "item": "https://archive.org/details/Red_Library_Voices_Men_1",
+   "name": "R15-42-Man Sighing.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "мужчина вздыхает",
+   "used": [
+    "sigh"
+   ]
+  },
+  {
+   "file": "b/snare.flac",
+   "item": "https://archive.org/details/Red_Library_Music",
+   "name": "R17-07-Snare Drum.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "малый барабан",
+   "used": [
+    "drum-beat"
+   ]
+  },
+  {
+   "file": "b/snort4.flac",
+   "item": "https://archive.org/details/GOLD_TAPE_38_Horses",
+   "name": "G38-16-Four Horse Snorts.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "лошадь фыркает",
+   "used": [
+    "snort"
+   ]
+  },
+  {
+   "file": "b/snorts.flac",
+   "item": "https://archive.org/details/GOLD_TAPE_38_Horses",
+   "name": "G38-08-Horses Snorting.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "лошади фыркают",
+   "used": [
+    "snort"
+   ]
+  },
+  {
+   "file": "b/soldierwalk.flac",
+   "item": "https://archive.org/details/Red_Library_Footsteps_4",
+   "name": "R17-22-Cowboy or Soldier Walking.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "идёт человек в сапогах и снаряжении",
+   "used": [
+    "step"
+   ]
+  },
+  {
+   "file": "b/stone.flac",
+   "item": "https://archive.org/details/SSE_Library_ROCKS",
+   "name": "CRASH & DEBRIS/ROCKCrsh_Heavy stone falling onto stone_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "тяжёлый камень падает",
+   "used": [
+    "ball-hit"
+   ]
+  },
+  {
+   "file": "b/throat.flac",
+   "item": "https://archive.org/details/Red_Library_Voices_Men_1",
+   "name": "R15-24-Man Clearing Throat and Coughing.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "мужчина откашливается",
+   "used": [
+    "cough"
+   ]
+  },
+  {
+   "file": "b/wheat.src",
+   "item": "https://archive.org/details/aporee_14377_16731",
+   "name": "LongsdorfnordlichKornfeldimWind.mp3",
+   "by": "Frank Schulte, Лонгсдорф, Люксембург, 7 августа 2012",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "ветер в пшеничном поле",
+   "used": [
+    "wheat"
+   ]
+  },
+  {
    "file": "br1.flac",
    "item": "https://archive.org/details/Red_Library_Voices_Men_1",
    "name": "R15-52-Man Breathing In and Out.flac",
@@ -363,6 +572,17 @@
    "what": "роняют деревянную бочку",
    "used": [
     "bucket"
+   ]
+  },
+  {
+   "file": "u_dirt.flac",
+   "item": "https://archive.org/details/Red_Library_Animals_Horses_4",
+   "name": "R22-05-Two Horses on Dirt Road.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "две лошади идут по грунтовой дороге",
+   "used": [
+    "hoof"
    ]
   },
   {

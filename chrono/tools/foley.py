@@ -82,6 +82,26 @@ SOURCES = {
     'v/l_coins.flac': ('Red_Library_Foley_Props_1', 'R15-81-Metal Clanking Coins.flac', USC, CC0, 'звякают монеты'),
     'v/l_pages.flac': ('Red_Library_Foley_Props_2', 'R17-54-Turning Magazine Pages.flac', USC, CC0, 'листают журнал'),
     'v/l_bubbling.flac': ('Red_Library_Water_2', 'R23-30-Water Bubbling.flac', USC, CC0, 'вода пузырится'),
+    'b/nyhavn.src': ('aporee_41239_47055', 'Aporee170416001Cannonsandslidingbridge.mp3', 'Benjamin Trimoreau, Копенгаген, 16 апреля 2017', PD, 'пушечный салют издалека'),
+    'b/janiculum.src': ('aporee_24933_28927', 'cannin.mp3', 'maciej janasik, Рим, холм Яникул, 2 сентября 2014', PD, 'полуденный выстрел из орудия рядом с толпой'),
+    'b/candist.flac': ('SSE_Library_GUNS', 'CANNON/GUNCano_Distant cannon fire_CS_USC.flac', USC, CC0, 'пушки вдали'),
+    'b/can1.flac': ('SSE_Library_GUNS', 'CANNON/GUNCano_Cannon shot_CS_USC.flac', USC, CC0, 'выстрел из пушки'),
+    'b/can2.flac': ('SSE_Library_GUNS', 'CANNON/GUNCano_Big cannon with reverb_CS_USC.flac', USC, CC0, 'выстрел большой пушки'),
+    'b/snort4.flac': ('GOLD_TAPE_38_Horses', 'G38-16-Four Horse Snorts.flac', USC, CC0, 'лошадь фыркает'),
+    'b/snorts.flac': ('GOLD_TAPE_38_Horses', 'G38-08-Horses Snorting.flac', USC, CC0, 'лошади фыркают'),
+    'u_dirt.flac': ('Red_Library_Animals_Horses_4', 'R22-05-Two Horses on Dirt Road.flac', USC, CC0, 'две лошади идут по грунтовой дороге'),
+    'b/bridle.flac': ('Red_Library_Foley_Props_1', 'R12-62-Bridle and Leather Foley.flac', USC, CC0, 'уздечка и кожа в руках'),
+    'b/gear2.flac': ('Red_Library_Foley_Props_5', 'R27-43-Metal Gear Rattles on Army.flac', USC, CC0, 'железное снаряжение брякает на солдатах'),
+    'b/soldierwalk.flac': ('Red_Library_Footsteps_4', 'R17-22-Cowboy or Soldier Walking.flac', USC, CC0, 'идёт человек в сапогах и снаряжении'),
+    'b/march1.flac': ('Red_Library_Footsteps_3', 'R11-19-Army Marching Steadily.flac', USC, CC0, 'отряд идёт в ногу'),
+    'b/marchgravel.flac': ('Red_Library_Footsteps_4', 'R27-40-March on Gravel Road.flac', USC, CC0, 'отряд идёт в ногу по щебню'),
+    'b/rockroll.flac': ('GOLD_TAPE_43_Seismic_Effects', 'G43-08-Large Rock Rolls Down Hill.flac', USC, CC0, 'большой камень катится с холма'),
+    'b/stone.flac': ('SSE_Library_ROCKS', 'CRASH & DEBRIS/ROCKCrsh_Heavy stone falling onto stone_CS_USC.flac', USC, CC0, 'тяжёлый камень падает'),
+    'b/snare.flac': ('Red_Library_Music', 'R17-07-Snare Drum.flac', USC, CC0, 'малый барабан'),
+    'b/roll.flac': ('Red_Library_Music', 'R16-11-Snare Drum Roll.flac', USC, CC0, 'барабанная дробь'),
+    'b/throat.flac': ('Red_Library_Voices_Men_1', 'R15-24-Man Clearing Throat and Coughing.flac', USC, CC0, 'мужчина откашливается'),
+    'b/sigh.flac': ('Red_Library_Voices_Men_1', 'R15-42-Man Sighing.flac', USC, CC0, 'мужчина вздыхает'),
+    'b/wheat.src': ('aporee_14377_16731', 'LongsdorfnordlichKornfeldimWind.mp3', 'Frank Schulte, Лонгсдорф, Люксембург, 7 августа 2012', PD, 'ветер в пшеничном поле'),
     'pen.flac': ('Red_Library_Foley_Props_1', 'R09-64-Pen or Tape Scratches.flac', USC, CC0, 'царапанье пера'),
 }
 L = lambda f, t, d, rate=1., lo=60, hi=None, fade=None, soft=False: dict(f=f, t=t, d=d, rate=rate, lo=lo, hi=hi, fade=fade, soft=soft)
@@ -202,7 +222,31 @@ TABLE_BEDS = {
     'pour': BEDS['pour'], 'pour-2': BEDS['pour-2'], 'hiss': BEDS['hiss'],
     'bubbles': ('газ идёт пузырями через жидкость', 'like', 'вода пузырится; нужен уксус с мелом', V + 'l_bubbling.flac', 8.0, 12.0, 120, None),
 }
-PACKS = {'forge': ('', KIT, BEDS), 'duel': ('duel/', DUEL, DUEL_BEDS), 'river': ('river/', RIVER, RIVER_BEDS), 'station': ('station/', STATION, STATION_BEDS), 'cabin': ('cabin/', CABIN, CABIN_BEDS), 'table': ('table/', TABLE, TABLE_BEDS)}      # folder under docs/audio/foley/, strikes, beds
+B = 'b/'
+# the ranks and the reserve at Borodino. Muskets, a cry and a fall stand in Austerlitz's own track; no command is recorded, and none is made up
+FIELD = {
+    'gun-far': ('пушка далеко', 'like', 'пушечный салют издалека; из каких орудий, не сказано, нужно орудие с чёрным порохом', S(B + 'nyhavn.src', (45.36, 2.1), (50.32, 2.1), (15.48, 2.0), (35.32, 2.0), lo=35, hi=700)),
+    'gun-mid': ('пушка в нескольких сотнях шагов', 'like', 'пушки вдали; какие, не сказано, нужно орудие с чёрным порохом', S(B + 'candist.flac', (3.38, 2.1), (8.96, 1.5), (12.58, 1.3), (14.34, 1.2), (28.93, 2.0), lo=30)),
+    'gun-near': ('своя батарея рядом', 'like', 'выстрелы из более поздних орудий; нужно орудие с чёрным порохом', S(B + 'janiculum.src', (164.02, 1.8), lo=30) + S(B + 'can1.flac', (0, 2.8), lo=30) + S(B + 'can2.flac', (.22, 2.6), lo=30)),
+    'ball-roll': ('ядро катится', 'like', 'большой камень катится с холма; нужен чугунный шар по дёрну', S(B + 'rockroll.flac', (11.05, 1.1), (12.8, .7), (17.9, 1.4), (19.5, 1.0), lo=60, hi=7000)),
+    'ball-hit': ('ядро ударило в землю', 'like', 'тяжёлый камень падает на камень; нужен чугунный шар в дёрн', H(B + 'stone.flac', (.27, .6), (2.63, .6), (4.52, .6), (6.66, .6), lo=30, hi=2500, rate=.8)),
+    'snort': ('лошадь фыркнула', 'thing', 'лошади фыркают', S(B + 'snort4.flac', (2.04, .45), (4.36, .47), (6.2, .5), (8.55, .47), lo=120) + S(B + 'snorts.flac', (8.38, .48), (10.0, .4), (28.6, .45), (30.15, .4), lo=120)),
+    'hoof': ('лошадь переступила', 'thing', 'лошади идут по грунтовой дороге', H('u_dirt.flac', (5.23, .16), (6.30, .16), (7.37, .16), (10.19, .18), (13.84, .18), (9.36, .16), fade=.06, lo=60)),
+    'bridle': ('уздечка, ремни', 'thing', 'уздечка и кожа в руках', S(B + 'bridle.flac', (3.92, .35), (9.83, .32), (12.26, .8), (14.45, .8), (17.05, .8), (20.46, .65), lo=200)),
+    'gear': ('звякнуло железо на солдате', 'like', 'железное снаряжение на солдатах 20 века; нужны ружьё, тесак, манерка', S(B + 'gear2.flac', (5.61, .25), (6.55, .32), (9.92, .6), (12.61, .5), (17.01, .22), (22.30, .33), lo=250)),
+    'rustle': DUEL['rustle'],
+    'step': ('шаг по земле, сапог и ремни', 'thing', 'человек в сапогах и снаряжении', H(B + 'soldierwalk.flac', (2.88, .32), (4.42, .34), (5.81, .22), (7.45, .33), (8.12, .3), (9.67, .33), (11.03, .34), (12.58, .32), lo=60)),
+    'cough': ('закашлялся в шеренге', 'thing', 'мужчина откашливается', S(B + 'throat.flac', (.38, .55), (2.0, .42), lo=100)),
+    'sigh': ('вздохнул', 'thing', 'мужчина вздыхает', S(B + 'sigh.flac', (8.55, .75), (13.25, .9), (25.1, 1.0), (29.6, .75), lo=180)),
+    'drum-beat': ('барабан бьёт', 'like', 'малый барабан 20 века; нужен глубокий армейский барабан', S(B + 'snare.flac', (4.86, 2.7), (24.1, 2.9), lo=60)),
+}
+FIELD_BEDS = {
+    'wheat': ('ветер в поле', 'thing', 'ветер в пшеничном поле, август', B + 'wheat.src', 40.0, 9.5, 60, None),
+    'march': ('отряд идёт в ногу', 'like', 'отряд в ногу, 89 шагов в минуту; нужен строй по земле', B + 'march1.flac', 5.0, 5.423, 50, None),
+    'march-road': ('отряд идёт по дороге', 'thing', 'отряд в ногу по щебню, около 107 шагов в минуту', B + 'marchgravel.flac', 5.0, 5.045, 50, None),
+    'drum-roll': ('барабанная дробь', 'like', 'дробь на малом барабане; нужен глубокий армейский барабан', B + 'roll.flac', 1.5, 4.5, 40, None),
+}
+PACKS = {'forge': ('', KIT, BEDS), 'duel': ('duel/', DUEL, DUEL_BEDS), 'river': ('river/', RIVER, RIVER_BEDS), 'station': ('station/', STATION, STATION_BEDS), 'cabin': ('cabin/', CABIN, CABIN_BEDS), 'table': ('table/', TABLE, TABLE_BEDS), 'field': ('field/', FIELD, FIELD_BEDS)}      # folder under docs/audio/foley/, strikes, beds
 cache = {}
 def load(src, f):
     if f not in cache:

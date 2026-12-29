@@ -10,6 +10,120 @@
   CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
   звучит как: воздух уходит через узкое горло (замена)
 
+уздечка и кожа в руках
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Foley_Props_1  «R12-62-Bridle and Leather Foley.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: уздечка, ремни
+
+выстрел из пушки
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_GUNS  «CANNON/GUNCano_Cannon shot_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: своя батарея рядом (замена)
+
+выстрел большой пушки
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_GUNS  «CANNON/GUNCano_Big cannon with reverb_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: своя батарея рядом (замена)
+
+пушки вдали
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_GUNS  «CANNON/GUNCano_Distant cannon fire_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: пушка в нескольких сотнях шагов (замена)
+
+железное снаряжение брякает на солдатах
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Foley_Props_5  «R27-43-Metal Gear Rattles on Army.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: звякнуло железо на солдате (замена)
+
+полуденный выстрел из орудия рядом с толпой
+  maciej janasik, Рим, холм Яникул, 2 сентября 2014
+  https://archive.org/details/aporee_24933_28927  «cannin.mp3»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: своя батарея рядом (замена)
+
+отряд идёт в ногу
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Footsteps_3  «R11-19-Army Marching Steadily.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: отряд идёт в ногу (замена)
+
+отряд идёт в ногу по щебню
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Footsteps_4  «R27-40-March on Gravel Road.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: отряд идёт по дороге
+
+пушечный салют издалека
+  Benjamin Trimoreau, Копенгаген, 16 апреля 2017
+  https://archive.org/details/aporee_41239_47055  «Aporee170416001Cannonsandslidingbridge.mp3»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: пушка далеко (замена)
+
+большой камень катится с холма
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/GOLD_TAPE_43_Seismic_Effects  «G43-08-Large Rock Rolls Down Hill.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: ядро катится (замена)
+
+барабанная дробь
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Music  «R16-11-Snare Drum Roll.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: барабанная дробь (замена)
+
+мужчина вздыхает
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Voices_Men_1  «R15-42-Man Sighing.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: вздохнул
+
+малый барабан
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Music  «R17-07-Snare Drum.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: барабан бьёт (замена)
+
+лошадь фыркает
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/GOLD_TAPE_38_Horses  «G38-16-Four Horse Snorts.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: лошадь фыркнула
+
+лошади фыркают
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/GOLD_TAPE_38_Horses  «G38-08-Horses Snorting.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: лошадь фыркнула
+
+идёт человек в сапогах и снаряжении
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Footsteps_4  «R17-22-Cowboy or Soldier Walking.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: шаг по земле, сапог и ремни
+
+тяжёлый камень падает
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_ROCKS  «CRASH & DEBRIS/ROCKCrsh_Heavy stone falling onto stone_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: ядро ударило в землю (замена)
+
+мужчина откашливается
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Voices_Men_1  «R15-24-Man Clearing Throat and Coughing.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: закашлялся в шеренге
+
+ветер в пшеничном поле
+  Frank Schulte, Лонгсдорф, Люксембург, 7 августа 2012
+  https://archive.org/details/aporee_14377_16731  «LongsdorfnordlichKornfeldimWind.mp3»
+  Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
+  звучит как: ветер в поле
+
 мужчина вдыхает и выдыхает
   звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
   https://archive.org/details/Red_Library_Voices_Men_1  «R15-52-Man Breathing In and Out.flac»
@@ -195,6 +309,12 @@
   https://archive.org/details/SSE_Library_WOOD  «IMPACT/WOODImpt_Wooden barrel drop; several_CS_USC.flac»
   CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
   звучит как: ведро стукнуло о сруб (замена)
+
+две лошади идут по грунтовой дороге
+  звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Animals_Horses_4  «R22-05-Two Horses on Dirt Road.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: лошадь переступила
 
 деревянная дверь
   звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)

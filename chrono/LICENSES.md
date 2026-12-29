@@ -54,7 +54,7 @@
 - **Песня сцены «Ходынское поле, 1896»** (`docs/audio/khodynka-1896/`): ноты и слова — Е. Э. Линёва, 1905, № 19 и № 23, общественное достояние; голоса —
   RHVoice 1.8 (О. Яковлева), «Aleksandr», «Anna», «Elena», «Irina», LGPL-2.1+; пение — WORLD (pyworld, MIT); гармонь и гул синтезированы нами.
 - **«Последний нынешний денёчек»**, Нью-Йорк, 18 мая 1922 г., Victor 73532: Library of Congress, National Jukebox; общественное достояние в США по сроку.
-- **Общий набор живых звуков** (`docs/audio/foley/`): 61 запись с микрофона с archive.org, все в общественном достоянии (Public Domain Mark) или CC0. Кто записал, страница, права
+- **Общий набор живых звуков** (`docs/audio/foley/`): 81 запись с микрофона с archive.org, все в общественном достоянии (Public Domain Mark) или CC0. Кто записал, страница, права
   и что из записи взято — `data/research/rights/sounds.json` и `docs/audio/foley/LICENSE.txt`; нарезка — `chrono/tools/foley.py`; проверка — `tests/foley.test.ts`.
 - Полный текст — `docs/audio/khodynka-1896/LICENSE.txt`. Правила для следующих сцен — `chrono/SOUND.md`.
 
