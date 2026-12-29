@@ -28,6 +28,15 @@ export async function record(page,root) {
   const start=await page.evaluate(()=>{
     // Keep the three audio layers and the Web Audio Foley in step with slow
     // offscreen rendering. Capture the game's actual buffer envelopes offline.
+    // The room treats wait(true) during an automatic draw as a hidden
+    // window and resets its previous time. Let only the capture clock call
+    // draw in this tab. Otherwise the camera moves but the water stands still.
+    const room=window.__chrono.standalone;
+    if(room.held)throw Error('Use --last-minute to allow movement in the scene');
+    const clock=window.take.scene.getObjectByName('Огонь у воды').material.uniforms.t;
+    window.captureTick={draw:room.draw.bind(room),clock};
+    room.draw=()=>{};
+    room.wait(false);
     const tracks=[],events=[];
     const audio=window.Audio;
     window.Audio=class extends audio{
@@ -45,7 +54,7 @@ export async function record(page,root) {
     return performance.now();
   });
   const rows=[];
-  let maxCalls=0,maxTris=0;
+  let maxCalls=0,maxTris=0,previousTime,previousImage,maxClockError=0;
   for(let i=0;i<length;i++) {
     if(i<offset && !marks.has(i) && !marks.has(i+1))continue;
     const row=await page.evaluate(async({i,now,cmd})=>{
@@ -55,20 +64,27 @@ export async function record(page,root) {
         if(!btn)throw Error('Missing '+cmd+' at '+i);
         btn.click();
       }
-      const room=window.__chrono.standalone, canvas=document.querySelector('.rm-host canvas');
+      const {draw,clock}=window.captureTick,canvas=document.querySelector('.rm-host canvas');
       const old=canvas.dataset.frame;
       for(let count=0;count<4500;count++){
-        room.wait(false);
-        try{room.draw(now,false);}finally{room.wait(true);}
+        draw(now,false);
         if(canvas.dataset.frame!==old)break;
         await new Promise(r=>setTimeout(r,24));
       }
       if(canvas.dataset.frame===old)throw Error('Missed frame '+i);
       const {mode,meeting,end}=document.querySelector('.river-view').dataset;
-      return {mode,meeting,end,triangles:+canvas.dataset.triangles,calls:+canvas.dataset.calls,volume:window.sound.tracks.map(a=>a.volume)};
+      return {mode,meeting,end,seconds:clock.value,triangles:+canvas.dataset.triangles,calls:+canvas.dataset.calls,volume:window.sound.tracks.map(a=>a.volume)};
     },{i:i-offset,now:start+i*1000/fps,cmd:marks.get(i)});
     if(i<offset)continue;
+    if(previousTime!==undefined && fps>=10){
+      const error=Math.abs(row.seconds-previousTime-1/fps);
+      if(!(error<1e-6))throw Error('Scene clock drift at '+(i-offset)+': '+error);
+      maxClockError=Math.max(maxClockError,error);
+    }
+    previousTime=row.seconds;
     const frame=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:94,fromSurface:true});
+    if(rite && frame.data===previousImage)throw Error('Identical frames at '+(i-offset));
+    previousImage=frame.data;
     writeFileSync(join(dir,String(i-offset).padStart(5,'0')+'.jpg'),Buffer.from(frame.data,'base64'));
     maxCalls=Math.max(maxCalls,row.calls);maxTris=Math.max(maxTris,row.triangles);
     if(i%(fps*5)===0||marks.has(i)||row.calls>200||row.triangles>3000000)
@@ -136,7 +152,7 @@ export async function record(page,root) {
       return {at:i/fps,action,meeting:rows[i].meeting,frames:stop-i,
         calls:Math.max(...segment.map(r=>r.calls)),triangles:Math.max(...segment.map(r=>r.triangles))};
     });
-    const summary={fps,seconds:report.seconds,frames:length,maxCalls,maxTris,audio,
+    const summary={fps,seconds:report.seconds,frames:length,maxClockError,maxCalls,maxTris,audio,
       peakCallsAt:rows.findIndex(r=>r.calls===maxCalls)/fps,peakTrisAt:rows.findIndex(r=>r.triangles===maxTris)/fps,intervals};
     writeFileSync(join(root,rite?end+'.json':'put.json'),JSON.stringify(summary,null,2)+'\n');
   }

@@ -10,7 +10,7 @@ const browser = await chromium.launch({ executablePath:process.env.CHROME_PATH,
   args:['--use-gl=angle','--use-angle=gl-egl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader','--no-sandbox'] });
 try {
   const width=Number(process.env.WIDTH||1920);
-  const page = await browser.newPage({viewport:{width,height:Math.round(width*9/16)},reducedMotion:process.argv.includes('--last-minute')?'no-preference':'reduce'});
+  const page = await browser.newPage({viewport:{width,height:Math.round(width*9/16)},reducedMotion:process.argv.includes('--film')||process.argv.includes('--last-minute')?'no-preference':'reduce'});
   page.setDefaultTimeout(260000);
   const errors=[];
   const streams=new Set();
