@@ -28,10 +28,11 @@
 import * as THREE from 'three';
 import { AIR_GLSL, airUniforms, NEUTRAL } from './common';
 import { napGlsl, napMain } from './shared/nap';
-import { B, BEARD, BEARDED, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, Builder, gun, horseAndRider, horseBody, infantryman, officer, teamHorse } from './geometry';
+import { B, BEARD, BEARDED, MOUSTACHE, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, Builder, gun, horseAndRider, horseBody, infantryman, officer, teamHorse } from './geometry';
 import { Around, AROUND_GLSL, type Rest, stepOf } from './shared/around';
 import { type TreeList, Woods, WOODS_GLSL } from './shared/woods';
 import { type Height, HEIGHTS, packHeight, STATURE_GLSL } from './shared/stature';
+import { type Lip, packLip, WHISKERS_GLSL } from './shared/whiskers';
 import { HAIR_GLSL, ROAD, WORN_GLSL, wornMain } from './shared/worn';
 import { HOLD_GLSL } from './shared/hold';
 import { type Banner, madeWay, packColours, partyOf, PARTY_GLSL } from './shared/colours';
@@ -87,6 +88,8 @@ export interface UnitSpec {
   colours?: readonly Banner[];
   /** L-101: how tall its men are (shared/stature.ts) */
   height?: Height;
+  /** L-102: who of them wears a moustache (shared/whiskers.ts) */
+  lip?: Lip;
   /** a man's step in metres (a horse's: its whole stride, all four feet) */
   stride: number;
 }
@@ -475,7 +478,7 @@ vec3 onWay(vec4 u7, float form, float n, vec4 a, vec4 g, vec4 h, bool rigid, out
    own: metres he has walked by himself (to a new place in the ranks, a skirmisher to a new spot), moving: 1 while he does */
 /* H-38: where people of the field's small scenes stand, the men of the ranks leave them room (x, z, how wide; 0: nowhere) */
 uniform vec3 uAway;
-${AROUND_GLSL}${WOODS_GLSL}${STATURE_GLSL}
+${AROUND_GLSL}${WOODS_GLSL}${STATURE_GLSL}${WHISKERS_GLSL}
 /* L-75: how much farther back this man stands than his place in the ranks, for a house across his file */
 float gBack = 0.0;
 bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own, out float moving) {
@@ -748,6 +751,10 @@ ${STARTLE_GLSL}${BEARER_VS.own}void main() {
   int b = int(bone + 0.5);
   float build = hash11(seed * 23.7);
   vec3 n = normal, p = shaven(position, n, tint.y, seed);
+  /* L-102: his place in the ranks (none — an officer, a sergeant), and whether his lip is shaved */
+  float nth = slotKind(aSlot) < 0.5 ? aSlot.y : -1.0;
+  vec4 u9 = U(9, row);
+  if (abs(tint.y - ${MOUSTACHE.toFixed(1)}) < 0.1 && !moustached(seed, lipOf(nth, slotKind(aSlot), U(1, row), u4, u9.y))) p -= n * 0.05;
 ${BEARER_VS.start}
   /* the gait: whether he walks (with his unit, or by himself to a new place), and how */
   bool unitWalks = gait > 0.5 && gait < 3.5;
@@ -1004,11 +1011,12 @@ ${BEARER_VS.hold}  /* the wounded man's arm is over the shoulders of the man who
   p.x *= 1.0 + 0.1 * stout;
   if (upper || b == ${B.root}) p.z *= 1.0 + 0.09 * stout;
   /* L-101: his own height, by the lists of 1812 and by his place in the company (shared/stature.ts) */
-  p *= statureOf(slotKind(aSlot) < 0.5 ? aSlot.y : -1.0, seed, U(1, row), u4, u6.y > 5.5, U(9, row).x);
+  p *= statureOf(nth, seed, U(1, row), u4, u6.y > 5.5, tallOf(nth, U(1, row), u4, u9));
   vec3 w = ry(p, yaw) + at;
   vN = ry(n, yaw);
   vW = w;
   vPart = part; vOpen = tint.x; vOwn = manOf(seed, part, tint);
+  if (abs(tint.y - ${MOUSTACHE.toFixed(1)}) < 0.1) vOwn.rgb = waxed(vOwn.rgb, waxOf(u9.y));
   vRow = u2.w;
   vNap = vec4(position, float(b) + (tint.y > 4.5 ? floor(tint.y + 0.5) * 100.0 : 0.0));
   vFlash = flash;
@@ -1288,6 +1296,9 @@ void main() {
   if (age < 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   int b = int(bone + 0.5);
   vec3 n = normal, p = shaven(position, n, tint.y, aWho.z);
+  /* L-102: of a man on foot w says who of his unit wears a moustache, and whether it is waxed (gatherFallen()) */
+  float wax = step(0.21, aWho.w) * step(aWho.w, 0.5);
+  if (abs(tint.y - ${MOUSTACHE.toFixed(1)}) < 0.1 && !moustached(aWho.z, (aWho.w - 0.22 * wax) * 5.0)) p -= n * 0.05;
   float seed = aWho.z, k = min(1.0, age / 0.75);
   float fall = k * k, air = 0.0;
   if (aWho.w > 0.5) {
@@ -1359,6 +1370,7 @@ void main() {
   vN = ry(n, aBody.z);
   vW = w;
   vPart = part; vOpen = tint.x; vOwn = aWho.w < 0.5 || b == ${B.head} || (part > ${P.skin - 0.5} && part < ${P.skin + 0.5}) ? manOf(seed, part, tint) : hideOf(seed, part, tint);
+  if (abs(tint.y - ${MOUSTACHE.toFixed(1)}) < 0.1) vOwn.rgb = waxed(vOwn.rgb, wax);
   vRow = aWho.x;
   vNap = vec4(position, float(b) + (tint.y > 4.5 ? floor(tint.y + 0.5) * 100.0 : 0.0));
   vFlash = 0.0;
@@ -1519,7 +1531,7 @@ void main() {
   vec4 u2 = U(2, row), u3 = U(3, row);
   float kind = slotKind(aSlot);
   vec2 size = kind < 0.5 ? vec2(0.72, 1.9) : kind < 1.5 ? vec2(2.7, 2.6) : vec2(3.2, 1.5);
-  size *= kind < 0.5 ? statureOf(aSlot.y, aSlot.z, U(1, row), U(4, row), U(6, row).y > 5.5, U(9, row).x) : 0.95 + 0.09 * hash11(aSlot.z * 23.7);
+  size *= kind < 0.5 ? statureOf(aSlot.y, aSlot.z, U(1, row), U(4, row), U(6, row).y > 5.5, tallOf(aSlot.y, U(1, row), U(4, row), U(9, row))) : 0.95 + 0.09 * hash11(aSlot.z * 23.7);
   vec3 to = uEye - at; float d = max(length(to), 1.0);
   vec3 f = to / d;
   vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), f) + vec3(1e-5, 0.0, 0.0));
@@ -2088,7 +2100,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       if (p.bout && !p.formTo && !p.gate) { const q = p.bout; d[o + 20] = q.count; d[o + 21] = q.clash; d[o + 22] = q.turn; d[o + 23] = q.face; d[o + 27] = -1; }
       if (p.gate && !p.formTo) { const q = p.gate; d[o + 20] = q.off; d[o + 21] = q.half; d[o + 22] = q.lean; d[o + 23] = q.closing ? -Math.max(q.t, 1e-3) : q.t; d[o + 27] = packGate(q); }
       if (s.colours) { d[o + 34] = packColours(s.colours); d[o + 35] = p.colours?.air ?? 0; d[o + 38] = p.colours?.z ?? 0; d[o + 39] = p.colours?.v ?? 0; }
-      if (s.kind === 'foot') d[o + 36] = packHeight(s.height ?? HEIGHTS.privates);
+      if (s.kind === 'foot') { d[o + 36] = packHeight(s.height ?? HEIGHTS.privates); d[o + 37] = s.lip ? packLip(s.lip) : 0; }
       if (s.kind === 'horse') { d[o + 34] = p.riderless ?? 0; if (p.riderless) d[o + 35] = packSaddles(this.saddlesOf(r)); d[o + 36] = Math.max(-1e6, p.stood?.from ?? 1e6); d[o + 37] = Math.min(1e6, p.stood?.to ?? 1e6); }
       /* the distance to the unit's nearest man, not to its middle: the eye at the flank of a battalion, or among the last pairs of an
          open order half a kilometre wide, is as near as the eye at its centre (the ground a formation covers is its own, so it depends
@@ -2355,7 +2367,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       const b = fb.body.array as Float32Array, w = fb.who.array as Float32Array;
       l.items.forEach((f, j) => {
         b.set([f.x, f.z, f.yaw, f.t], j * 4);
-        w.set([this.units[f.row]!.palette, (f.variant & 1) + 2 * (f.from ?? 0), f.seed, l.spec.kind === 'horse' ? (f.alone ? 2 : 1) : 0], j * 4);
+        w.set([this.units[f.row]!.palette, (f.variant & 1) + 2 * (f.from ?? 0), f.seed, l.spec.kind === 'horse' ? (f.alone ? 2 : 1) : ((q) => (q ? q.share * 0.2 + (q.waxed ? 0.22 : 0) : 0))(this.units[f.row]!.lip)], j * 4);
       });
       fb.body.needsUpdate = true; fb.who.needsUpdate = true;
       fb.geometry.instanceCount = l.items.length;

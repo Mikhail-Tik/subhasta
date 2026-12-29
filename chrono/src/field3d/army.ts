@@ -19,7 +19,8 @@ import type { BattleUnit, FactionId, TacticalBattle, Provenance, UniformDrawing,
 import { fromPlate, MATERIAL, type Palette } from './common';
 import { BACK_FOR, CLASH, type Crowd, type Fallen, type Formation, type Gait, hash11, seedOf, type UnitPose, type UnitSpec } from './crowd';
 import { type Deck, lengthOnWay, onWay, WayLine, Ways } from './crossing';
-import { FIGURE, heightOf, statureOf } from './shared/stature';
+import { FIGURE, heightOf, HEIGHTS, statureOf } from './shared/stature';
+import { lipOf, onRight } from './shared/whiskers';
 import { type Lines, aside, BATTALION_INTERVAL, behind, depthOf, divided, divisionFiles, evenly, extentOf, GATE, mirror, MIX, rideOf, slotOf, type Bout, waveOf, type WaveStep } from './drill';
 import { coloursOf, coloursTold, madeWay, partyOf, POST } from './shared/colours';
 import { SHOT_LIFE, type Shot } from './fire';
@@ -145,6 +146,8 @@ const workName = (n: string): string => n.replace(/\s*\([^()]*(?:\([^()]*\)[^()]
 /** What a touch on a figure shows: short lines for the screen, the sources and the editors' notes for «Источник». */
 export interface FigureCard { title: string; lines: { label: string; text: string }[]; provenance: Provenance[]; note: string }
 
+/** L-102: and of his moustache */
+const LIP_NOTE = 'Усы — реконструкция. В ранце русского солдата с 14 июля 1808 г. лежала фабра, чёрная краска для усов (А. В. Висковатов, «Историческое описание одежды и вооружения российских войск», ч. 10, 1900, с. 210–211); у гренадер и унтер-офицеров усы показаны почти у всех, у рядовых — примерно у половины, у офицеров пехоты их нет. У французов усы полагались одним гренадерам: «Les seuls grenadiers porteront des moustaches» (É.-A. Bardin, Mémorial de l’officier d’infanterie, 1813, с. 156). Их рота показана на правом фланге батальона: так устав ставит её в первом батальоне полка (Règlement 1791 г., изд. 1793, с. 6), для остальных это допущение.';
 /** L-101: what the card and «Источник» say of a soldier's height */
 const HEIGHT_NOTE = 'Рост солдат — реконструкция по измеренным долям. Средний рост 1022 русских рядовых 1812 г. — 165 см, у французской линейной пехоты — столько же, у лёгкой — 162 (Д. Г. Целорунго, «Офицеры и солдаты российской армии эпохи Отечественной войны 1812 года», Бородино, 2017, с. 176–177). Насколько выше были гренадеры и ниже стрелки — наше допущение. Рота строилась по росту справа налево: самая рослая треть — первая шеренга, самая малорослая — вторая, остальные — третья (Règlement concernant l’exercice et les manœuvres de l’infanterie, 1 августа 1791 г., изд. 1793, с. 7). К дню боя порядок нарушен: место павшего занимал тот, кто стоял сзади, поэтому почти треть людей стоит не по росту — это допущение.';
 export const ARMY_NOTES: readonly string[] = [
@@ -160,6 +163,7 @@ export const ARMY_NOTES: readonly string[] = [
   'Конница на месте — реконструкция: в долгом ожидании лошадь отдыхает то одной, то другой задней ногой, опускает шею, мотает головой, отмахивается хвостом, изредка бьёт копытом. Всадник оглядывается, опускает руку с саблей на бедро, наклоняется к шее лошади. Перед маршем и атакой все подбираются. Кто, когда и как долго — наше допущение.',
   'Под огнём — реконструкция по свидетельству очевидца. Л. Рот фон Шрекенштейн пишет, что при Бородине люди «чрезвычайно спокойно» выдерживали сильнейший огонь, и всё же «пригибание (когда ядра проносились вплотную над рядами) не прекращалось совсем» — даже у старых солдат, хотя опасность к этому мигу уже миновала; оглядывались на тех, кого убивало совсем рядом (изд. 1855 г., с. 42, прим. 28, перевод редакции). Поэтому там, где ядро летит низко, люди и всадники клонятся, каждый по-своему, и выпрямляются, а соседи оборачиваются на упавшего. Кто, насколько и как долго — наше допущение.',
   HEIGHT_NOTE,
+  LIP_NOTE,
   'Знамёна — реконструкция по уставу и статье. Знаменосец стоит в первой шеренге, пятка древка у правого бедра, стража по сторонам; при наступлении они идут в шести шагах впереди, во время огня отходят на уровень третьей шеренги и не стреляют (французский устав 1 августа 1791 г., с. 10, 150, 157–158, 245). В русском батальоне два знамени, у егерей их не было («Военная энциклопедия», СПб., 1911–1915, статья «Знамя»). У какого полка какие цвета, мы не знаем; ветра в день Бородина прочитанные источники не называют, поэтому шёлк висит и раскрывается на ходу.',
   'Рукопашная — реконструкция: батальон первой линии бросается в штыки на линию, стоящую против него, около минуты дерётся и отходит к своему месту. Который, когда и сколько раз — наше допущение.',
   'Ружьё в руках — реконструкция: в ожидании его держат по-разному — у ноги, двумя руками на стволе, на сгибе руки, на плече — и перекладывают каждый в свою минуту; к залпам берут на плечо. Приёмы заряжания идут от устройства ружья: патрон скусить, порох на полку, порох и пулю в ствол, прибить шомполом. Сколько длится каждый — наше допущение.',
@@ -359,7 +363,7 @@ export class Army {
   }
 
   private add(spec: Omit<UnitSpec, 'id' | 'name'>, a: ArmyUnit, k: number): { row: number; spec: UnitSpec } {
-    const full = { ...spec, id: `${a.u.id}:${k}`, name: a.u.name, ...(spec.kind === 'foot' && !spec.crewPerGun ? { height: heightOf(a.u, !spec.officers) } : {}) } as UnitSpec;
+    const full = { ...spec, id: `${a.u.id}:${k}`, name: a.u.name, ...(spec.kind !== 'foot' ? {} : spec.crewPerGun ? { lip: { ...lipOf(a.u), right: false } } : { height: heightOf(a.u, !spec.officers), lip: lipOf(a.u, !spec.officers) }) } as UnitSpec;
     return { row: this.crowd.add(full), spec: full };
   }
 
@@ -1832,9 +1836,10 @@ export class Army {
       notes.push(`Офицеры и унтер-офицеры: места в строю — по французскому уставу 1 августа 1791 г., с. 8–9 (поручик и подпоручик — в двух шагах за третьей шеренгой, фельдфебель — за правым флангом второго отделения, сержанты держат ружьё в правой руке). Реконструкция: одна рота на ${COMPANY} человек; шпага, шарф и эполеты офицера; цвет шарфа таблицы мундиров не называют — он дан нейтральным тоном.`);
     }
     if (part.spec.kind === 'foot') {
-      const s = part.spec, cm = Math.round(statureOf(best.man, Math.fround(seedOf(part.row, best.man)), s, (s.officers ?? 0) > 5, s.height) * FIGURE);
+      const s = part.spec, cm = Math.round(statureOf(best.man, Math.fround(seedOf(part.row, best.man)), s, (s.officers ?? 0) > 5, s.lip?.right && onRight(best.man, s) ? HEIGHTS.frGrenadiers : s.height) * FIGURE);
       lines.push({ label: 'Рост', text: `${cm} см без сапог` });
-      notes.push(HEIGHT_NOTE);
+      if (s.lip?.right && onRight(best.man, s)) lines.push({ label: 'Рота', text: 'гренадерская, на правом фланге батальона' });
+      notes.push(HEIGHT_NOTE, LIP_NOTE);
     }
     if (part.kind === 'foot') { const told = coloursTold(part.spec.colours, a.u, Number(this.b.date.start.slice(0, 4))); if (told) { lines.push({ label: 'Знамёна', text: told.text }); notes.push(told.note); } }
     const served = part.kind === 'gun' || part.kind === 'crew' || part.kind === 'team', plate = served ? a.crew : part.wears?.plate ?? a.plate;

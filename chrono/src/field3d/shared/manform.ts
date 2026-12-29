@@ -158,6 +158,18 @@ export const beard = (detail: 'hero' | 'near'): Spot[][] => once(`beard ${detail
     return { p: [p[0] * s * (1 - 0.12 * t * t), p[1] - hang, p[2] - hang * 0.35], n: [o[0] * s, o[1] + 0.25 * (lock - 0.8), o[2]] };
   }));
 });
+/** A moustache: a strip of hair from under the nose over the upper lip, parted in the middle, its ends lower than its middle (L-102). */
+export const moustache = (detail: 'hero' | 'near'): Spot[][] => once(`moustache ${detail}`, () => {
+  const rows = detail === 'hero' ? [[-20, 0, 0], [-24.5, 1, 0.45], [-29.2, 0.55, 1]] as const : [[-20, 0, 0], [-28.6, 1, 1]] as const;
+  return rows.map(([el, thick, low]) => [-35, -14, 0, 14, 35].map((az): Spot => {
+    const a = Math.abs(az), end = a / 35, off = 0.0008 + thick * (a < 1 ? 0.0045 : a < 20 ? 0.0075 : 0.0028), { p, n } = onHead(el - 2.6 * end - 1.4 * low * end, a, off), s = Math.sign(az) || 1;
+    return { p: [p[0] * s, p[1], p[2]], n: [n[0] * s, n[1] + 0.35 - 0.75 * low, n[2]] };
+  }));
+});
+/** An eyebrow: a low arch of hair along the ridge of the brow, its lower edge standing out; `s` — which side. */
+export const eyebrow = (s: number): Spot[][] => once(`brow ${s}`, () => [[16.4, 0.0006], [13.2, 0.0036]].map(([el, off], r) => (s < 0 ? [36, 22, 8] : [8, 22, 36]).map((az): Spot => {
+  const { p, n } = onHead(el! + (az === 22 ? 0.9 : az > 30 ? -1.1 + 0.6 * r : -0.3), az, off!); return { p: [p[0] * s, p[1], p[2]], n: [n[0] * s, n[1] + 0.3 - 0.5 * r, n[2]] };
+})));
 /** How red the skin is: the lips, the end of the nose, the cheeks, the ears (0…1). */
 export const blush = (x: number, y: number, z: number): number => {
   const ax = Math.abs(x), near = (px: number, py: number, pz: number, r: number): number => step(r, r * 0.3, Math.hypot(ax - px, (y - py) * 1.2, z - pz));
