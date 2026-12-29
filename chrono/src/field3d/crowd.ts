@@ -39,6 +39,7 @@ import { type TreeList, Woods, WOODS_GLSL } from './shared/woods';
 import { type Height, HEIGHTS, packHeight, STATURE_GLSL } from './shared/stature';
 import { type Lip, packLip, WHISKERS_GLSL } from './shared/whiskers';
 import { HAIR_GLSL, ROAD, WORN_GLSL, wornMain } from './shared/worn';
+import { DRESS_GLSL } from './shared/dressing';
 import { FILES_GLSL } from './shared/filefire';
 import { HOLD_GLSL } from './shared/hold';
 import { type Banner, madeWay, packColours, partyOf, PARTY_GLSL } from './shared/colours';
@@ -412,10 +413,10 @@ vec4 oslot(float form, float k, float K, float alive, vec4 g, vec4 h, float lead
   return vec4(0.0, 0.0, 0.0, -1.0);
 }
 
-/* living ranks (drill.ts stray(), the same reckoning): how far a man has strayed from his place, to his right and back, and his turn; w — how far
+${DRESS_GLSL}/* living ranks (drill.ts stray(), the same reckoning): how far a man has strayed from his place, to his right and back, and his turn; w — how far
    he is for himself. The row's last number holds the hundredths of loose and, in its fraction, scatter */
 vec4 stray(float form, float n, float alive, float seed, float row, vec2 a, float both) {
-  float loose = floor(abs(both)) * 0.01, scatter = both > 0.0 ? fract(both) / 0.99 : 0.0;
+  float lost = floor(abs(both)) * 0.01, loose = min(1.0, lost), k = lost - loose, scatter = both > 0.0 ? fract(both) / 0.99 : 0.0;
   float h1 = hash11(seed * 53.9) - 0.5, h2 = hash11(seed * 67.3), h3 = hash11(seed * 79.1);
   vec4 q = vec4(0.0);
   if (form < 1.5) {
@@ -426,6 +427,7 @@ vec4 stray(float form, float n, float alive, float seed, float row, vec2 a, floa
     float last = max(0.0, (n + 1.0) / max(alive, 1.0) - 0.88) / 0.12;
     q.y = loose * (last * last * (6.0 + 34.0 * h2) + (h2 - 0.5) * 0.5); q.x = loose * h1 * 0.5;
   }
+  if (k > 0.0) q.xy += form < 0.5 ? bentLine(a.x, row, k) : form < 1.5 || form > 3.5 && form < 4.5 ? woundColumn(a.y, row, k) : vec2(0.0);
   if (scatter > 0.0 && (form < 1.5 || form > 3.5 && form < 4.5)) {
     q.w = clamp(scatter * 1.5 - h3 * 0.75, 0.0, 1.0);
     q.x += q.w * h1 * 30.0; q.y += q.w * (h2 * h2 * 40.0 - 7.0); q.z += q.w * h1 * 0.5;
@@ -550,7 +552,7 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   vec4 a = postA ? vec4(pA_.xyz, 0.0) : off ? oslot(u0.w, -n - 1.0, u6.y, u3.z, u1, u4, u9.z) : slot(u0.w, n, seed, u3.z, u1, u4);
   if (a.w < -0.5) return false;
   float both = U(7, row).w;
-  vec4 st = both != 0.0 && !postA ? stray(u0.w, off ? 0.0 : n, u3.z, seed, u0.w > 3.5 ? 0.0 : float(row), a.xy, both) : vec4(0.0);
+  vec4 st = both != 0.0 && !postA ? stray(u0.w, off ? 0.0 : n, u3.z, seed, float(row), a.xy, both) : vec4(0.0);
   gAlone = st.w;
   bool flipA = mod(u6.z, 2.0) > 0.5, flipB = u6.w > 0.5, rigid = mod(floor(u6.z * 0.5), 2.0) > 0.5;
   vec4 u7 = U(7, row);
@@ -591,7 +593,7 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   if (u3.y > 0.0) {
     vec4 b = postB ? vec4(pB_.xyz, 0.0) : off ? oslot(u3.x, -n - 1.0, u6.y, u3.z, u1, u4, u9.z) : slot(u3.x, n, seed, u3.z, u1, u4);
     if (b.w < -0.5) return false;
-    vec4 sb = both != 0.0 && !postB ? stray(u3.x, off ? 0.0 : n, u3.z, seed, u3.x > 3.5 ? 0.0 : float(row), b.xy, both) : vec4(0.0);
+    vec4 sb = both != 0.0 && !postB ? stray(u3.x, off ? 0.0 : n, u3.z, seed, float(row), b.xy, both) : vec4(0.0);
     gAlone = mix(gAlone, sb.w, u3.y);
     if (onB) b.xyz += sb.xyz;
     vec3 wb = onB ? onWay(u7, u3.x, n, b, u1, u4, rigid, none) : vec3(0.0);
@@ -2162,7 +2164,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     const a = p.post ? this.atPost(r, false, n, seed) : at(p.form);
     if (!a || a.z > 5e4) return false;
     const w31 = Math.fround(packStray(p.loose ?? 0, p.scatter ?? 0, p.leave, p.last)), { loose, scatter, leave, last } = unpackStray(w31), time = this.uniforms.uTime!.value as number;
-    const off = (form: Formation, q: { x: number; z: number }): { x: number; z: number } => (w31 !== 0 && form !== 'posts' ? stray(form, n < 0 ? 0 : n, alive, seed, FORM[form] > 3.5 ? 0 : r, q.x, loose, scatter, time) : NOWHERE);
+    const off = (form: Formation, q: { x: number; z: number }): { x: number; z: number } => (w31 !== 0 && form !== 'posts' ? stray(form, n < 0 ? 0 : n, alive, seed, r, q.x, q.z, loose, scatter, time) : NOWHERE);
     const way = p.way !== undefined ? this.ways.lines[p.way] : undefined, oa = off(p.form, a), wa = way && p.on ? onWay(way, p.s!, s, p.form, n, { x: a.x + oa.x, z: a.z + oa.z }, p.turned) : null;
     if (wa && !(p.formTo && (p.blend ?? 0) > 0)) this.deckAt = wa.y;
     const ca = Math.cos(p.yaw), sa = Math.sin(p.yaw);
