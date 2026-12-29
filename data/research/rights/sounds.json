@@ -13,17 +13,6 @@
    ]
   },
   {
-   "file": "airwaves.flac",
-   "item": "https://archive.org/details/Red_Library_Air_Industry",
-   "name": "R18-50-Air Hisses in Waves.flac",
-   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
-   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "what": "воздух волнами",
-   "used": [
-    "bellows"
-   ]
-  },
-  {
    "file": "crunch.flac",
    "item": "https://archive.org/details/Red_Library_Foley_Props_4",
    "name": "R04-38-Crackling and Crunching.flac",
@@ -32,21 +21,6 @@
    "what": "хруст",
    "used": [
     "pot-coals"
-   ]
-  },
-  {
-   "file": "cup.flac",
-   "item": "https://archive.org/details/Red_Library_Foley_Props_2",
-   "name": "R19-11-Set Cup Down on Table.flac",
-   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
-   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "what": "чашку ставят на стол",
-   "used": [
-    "drop",
-    "grip",
-    "pot-coals",
-    "pot-stone",
-    "tongs-down"
    ]
   },
   {
@@ -81,9 +55,7 @@
    "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
    "what": "работа в мастерской стекла",
    "used": [
-    "drop",
-    "glass",
-    "pot-stone"
+    "glass"
    ]
   },
   {
@@ -96,6 +68,17 @@
    "used": [
     "coal",
     "coals"
+   ]
+  },
+  {
+   "file": "mattress.src",
+   "item": "https://archive.org/details/aporee_64564_74510",
+   "name": "pumper.mp3",
+   "by": "maciej janasik, Барселона, 14 июня 2024",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "насосом надувают матрас",
+   "used": [
+    "bellows"
    ]
   },
   {
@@ -117,8 +100,7 @@
    "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
    "what": "металл о металл",
    "used": [
-    "grip",
-    "tongs-down"
+    "grip"
    ]
   },
   {
@@ -130,17 +112,6 @@
    "what": "царапанье пера",
    "used": [
     "scratch"
-   ]
-  },
-  {
-   "file": "pottery.wav",
-   "item": "https://archive.org/details/SSE_Library_CERAMICS",
-   "name": "CERMCrsh_Pottery fall and breaks; several takes_CS_USC.flac",
-   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
-   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "what": "глиняная посуда",
-   "used": [
-    "pot-stone"
    ]
   },
   {
@@ -178,25 +149,14 @@
    ]
   },
   {
-   "file": "stone.flac",
-   "item": "https://archive.org/details/SSE_Library_ROCKS",
-   "name": "ROCKCrsh_Heavy stone falling onto stone_CS_USC.flac",
-   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
-   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "what": "камень падает на камень",
+   "file": "sortcups.src",
+   "item": "https://archive.org/details/aporee_66902_77410",
+   "name": "cupsror.mp3",
+   "by": "maciej janasik, Познань, 21 января 2025",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "на кухне разбирают кружки",
    "used": [
-    "crack"
-   ]
-  },
-  {
-   "file": "tarp.flac",
-   "item": "https://archive.org/details/Red_Library_Foley_Props_3",
-   "name": "R24-18-Tent or Tarp Whoosh.flac",
-   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
-   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "what": "полотнище набирает и отдаёт воздух",
-   "used": [
-    "bellows"
+    "pot-stone"
    ]
   },
   {
@@ -207,6 +167,7 @@
    "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
    "what": "железный инструмент по камню",
    "used": [
+    "tongs-down",
     "tongs-up"
    ]
   }

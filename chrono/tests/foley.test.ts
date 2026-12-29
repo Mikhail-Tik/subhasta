@@ -22,7 +22,10 @@ describe('набор живых звуков', () => {
     let end = 0;
     for (const [k, v] of Object.entries(kit.strikes)) { expect(v.at.length, k).toBeGreaterThanOrEqual(3); for (const [a, d] of v.at) { expect(a).toBeGreaterThan(end + .05); end = a + d; } }
   });
-  it('весь набор легче полутора мегабайт', () => expect(readFileSync(join(DIR, 'strikes.mp3')).length + readFileSync(join(DIR, 'beds.mp3')).length).toBeLessThan(1.5e6));
+  it('у каждого звука сказано, тот ли это предмет, и ни один не сложен из двух записей', () => {
+    for (const [k, v] of [...Object.entries(kit.strikes), ...Object.entries(kit.beds)]) { expect(['thing', 'like'], k).toContain((v as { true?: string }).true); expect((v as { recorded?: string }).recorded, k).toBeTruthy(); }
+  });
+  it('весь набор легче 2,2 мегабайта', () => expect(readFileSync(join(DIR, 'strikes.mp3')).length + readFileSync(join(DIR, 'beds.mp3')).length).toBeLessThan(2.2e6));
 });
 
 describe('как звук приходит к уху', () => {

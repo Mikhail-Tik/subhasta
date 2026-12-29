@@ -8,7 +8,7 @@
      kit.hit('pot-stone', .6, { x, y, z });         // in the very frame the thing touches; without a place it is at arm's length
      const fire = kit.bed('coals', { x, y, z }); fire(.5);   // a sound that lasts: 0 is silence                               */
 export interface Spot { x: number; y: number; z: number }
-export type Strike = 'tongs-up' | 'tongs-down' | 'grip' | 'pot-stone' | 'pot-coals' | 'coal' | 'bellows' | 'drop' | 'glass' | 'scrape' | 'scratch' | 'crack';
+export type Strike = 'tongs-up' | 'tongs-down' | 'grip' | 'pot-stone' | 'pot-coals' | 'coal' | 'bellows' | 'glass' | 'scrape' | 'scratch' | 'crack';
 export type Bed = 'coals' | 'coals-near' | 'draught' | 'pour' | 'pour-2' | 'grains' | 'hiss';
 export interface Hall { /** metres: width, height, depth */ size: [number, number, number]; /** the share of sound the walls and the people keep at each touch, 0..1: stone .05, a hall with goods and people .12, hangings .3 */ soaks: number }
 interface Kit { strikes: Record<string, { what: string; at: [number, number][] }>; beds: Record<string, { what: string; at: [number, number] }> }

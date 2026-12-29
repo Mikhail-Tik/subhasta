@@ -4,8 +4,8 @@ domain or CC0, and writes docs/audio/foley/ (strikes.mp3, beds.mp3, foley.json, 
 
     python3 chrono/tools/foley.py <folder with the recordings>          (numpy, scipy, soundfile, ffmpeg)
 
-Nothing here is computed as a sound: every clip is a recording, cut, filtered, slowed or laid over another recording. What is laid
-over what stands in KIT, and the page of every recording, with its rights as they stand there, in SOURCES."""
+Nothing here is computed as a sound: every clip is a recording, cut, filtered or slowed. What is cut
+from what stands in KIT, and the page of every recording, with its rights as they stand there, in SOURCES."""
 import json, os, subprocess, sys, tempfile
 import numpy as np, soundfile as sf
 from scipy.signal import butter, resample_poly, sosfiltfilt, stft, istft
@@ -20,50 +20,46 @@ SOURCES = {
     'kamin2.x': ('aporee_51595_58876', None, 'Hoerma, Нойфен, 2020', PD, 'камин: треск'),
     'fire945.flac': ('aporee_60408_69386', None, 'Piotrek Zyla, 1 декабря 2022', PD, 'камин вблизи'),
     'roar.flac': ('SSE_Library_FIRE', 'FIREBurn_Fire burning with rumble; without crackle_CS_USC.flac', USC, CC0, 'ровный гул огня'),
-    'tarp.flac': ('Red_Library_Foley_Props_3', 'R24-18-Tent or Tarp Whoosh.flac', USC, CC0, 'полотнище набирает и отдаёт воздух'),
-    'airwaves.flac': ('Red_Library_Air_Industry', 'R18-50-Air Hisses in Waves.flac', USC, CC0, 'воздух волнами'),
+    'mattress.src': ('aporee_64564_74510', 'pumper.mp3', 'maciej janasik, Барселона, 14 июня 2024', PD, 'насосом надувают матрас'),
     'tools_stone.flac': ('Red_Library_Tools', 'R26-21-Metal Hand Tools on Stone.flac', USC, CC0, 'железный инструмент по камню'),
     'metalstone.wav': ('SSE_Library_METAL', 'METLCrsh_Heavy metal objets crashing on stone floor;_CS_USC.flac', USC, CC0, 'тяжёлый металл на каменном полу'),
     'miscmetal.wav': ('SSE_Library_METAL', 'METLImpt_Misc metal hitting metal; good tone; bad_CS_USC.flac', USC, CC0, 'металл о металл'),
     'slide.flac': ('SSE_Library_METAL', 'METLFric_Sliding metal scrapes_CS_USC.flac', USC, CC0, 'металл скользит'),
-    'pottery.wav': ('SSE_Library_CERAMICS', 'CERMCrsh_Pottery fall and breaks; several takes_CS_USC.flac', USC, CC0, 'глиняная посуда'),
-    'cup.flac': ('Red_Library_Foley_Props_2', 'R19-11-Set Cup Down on Table.flac', USC, CC0, 'чашку ставят на стол'),
+    'sortcups.src': ('aporee_66902_77410', 'cupsror.mp3', 'maciej janasik, Познань, 21 января 2025', PD, 'на кухне разбирают кружки'),
     'crunch.flac': ('Red_Library_Foley_Props_4', 'R04-38-Crackling and Crunching.flac', USC, CC0, 'хруст'),
     'pour1.flac': ('Red_Library_Water_2', 'R29-25-Pouring Water into Bottles.flac', USC, CC0, 'воду льют в бутыли'),
     'glasslab.flac': ('aporee_70353_82019', None, 'collettivocromocinque, мастерская стекла Элизы Бонифачо, Куорнье', PD, 'работа в мастерской стекла'),
     'glassbreak.flac': ('SSE_Library_GLASS', 'GLASCrsh_Small glass breaks_CS_USC.flac', USC, CC0, 'мелкое стекло бьётся и сыплется'),
-    'stone.flac': ('SSE_Library_ROCKS', 'ROCKCrsh_Heavy stone falling onto stone_CS_USC.flac', USC, CC0, 'камень падает на камень'),
     'airhiss.flac': ('SSE_Library_WATER', 'WATRStm_Steam or air hissing_CS_USC.flac', USC, CC0, 'шипение пара или воздуха'),
     'pen.flac': ('Red_Library_Foley_Props_1', 'R09-64-Pen or Tape Scratches.flac', USC, CC0, 'царапанье пера'),
 }
-L = lambda f, t, d, db=0., rate=1., lo=60, hi=None, fade=None, at=0.: dict(f=f, t=t, d=d, db=db, rate=rate, lo=lo, hi=hi, fade=fade, at=at)
-G, M, C, T = 'glasslab.flac', 'miscmetal.wav', 'cup.flac', 'tools_stone.flac'
-KIT = {  # kind: (what the hand does, [variant = [layers]])
-    'tongs-up': ('щипцы сняли с камня', [[L(T, t, d, fade=.16)] for t, d in ((2.15, .30), (4.57, .42), (7.47, .32), (10.55, .40), (20.10, .34), (23.12, .36))]),
-    'tongs-down': ('щипцы положили на камень', [[L(M, t, .5, rate=.72, fade=.12), L(C, k, .3, -9, .85, fade=.06)] for t, k in ((20.84, 5.55), (23.78, 11.46), (27.37, 10.09), (33.57, 5.55), (31.16, 11.46))]
-                   + [[L('metalstone.wav', 3.90, .5, -2, .9, fade=.1)]]),
-    'grip': ('губки щипцов взяли сосуд', [[L(M, t, .25, rate=.9, fade=.05), L(C, 7.30, .2, -14, fade=.04)] for t in (21.80, 25.00, 28.39, 30.30, 32.07, 34.49)]),
-    'pot-stone': ('горшок стал на камень', [[L(C, t, .4, rate=r, fade=.08), L('pottery.wav', 10.02, .09, -12, r, 300, fade=.02), L(G, g, .3, -10, r, 80, 2500, .07)]
-                  for t, r, g in ((5.55, 1., 313.93), (10.09, .92, 316.66), (11.46, .96, 313.93), (12.76, .88, 149.03), (5.55, .84, 235.61))]),
-    'pot-coals': ('горшок сел в угли', [[L('crunch.flac', t, .5, -3, .8, 120, fade=.13), L(C, k, .3, -5, .8, 60, 1800, .07)] for t, k in ((1.02, 3.92), (1.78, 7.31), (4.86, 3.92), (6.90, 7.31), (8.92, 3.92))]),
-    'coal': ('треснул уголь', 'cracks'),
-    'bellows': ('вздох мехов', [[L('tarp.flac', t, d, 0, r, 90, 3200, .5), L('airwaves.flac', a, 1.1, -7, 1., 200, 5200, .45, .10)]
-                for t, d, r, a in ((4.42, 1.25, .92, 4.25), (8.32, 1.2, .88, 6.1), (12.85, 1.3, .84, 8.8), (4.42, 1.25, .80, 11.45), (8.32, 1.2, 1.0, 4.25))]),
-    'drop': ('капля стекла легла на мрамор', [[L(C, k, .2, 0, r, 60, 1500, .045), L(G, g, .16, -13, .9, 500, 9000, .035, .004)] for k, r, g in ((7.31, 1.2, 98.15), (3.92, 1.35, 554.35), (7.31, 1.05, 109.31), (3.92, 1.15, 110.98), (7.31, 1.35, 592.83))]),
-    'glass': ('взяли или поставили стекло', [[L(G, t, d, fade=.06, hi=12000)] for t, d in ((98.15, .35), (109.31, .16), (110.98, .3), (449.02, .19), (523.23, .16), (554.35, .35), (592.83, .17))]),
-    'scrape': ('металл повели по камню', [[L('slide.flac', t, .32, rate=1.1, lo=200, fade=.09)] for t in (.75, 3.2, 6.05, 8.7, 11.1, 13.5)]),
-    'scratch': ('перо по бумаге', 'pen'),
-    'crack': ('сосуд лопнул', [[L('glassbreak.flac', a, 1.2, fade=.4), L('stone.flac', 4.55, .4, -3, 1.3, 60, 2500, .06)] for a in (3.66, 13.72, 9.92)]),
+L = lambda f, t, d, rate=1., lo=60, hi=None, fade=None, soft=False: dict(f=f, t=t, d=d, rate=rate, lo=lo, hi=hi, fade=fade, soft=soft)
+C, T, A = 'sortcups.src', 'tools_stone.flac', 'mattress.src'
+# One strike is one recording: nothing is laid over anything (29 Dec 2026, the author's ear: «режет слух», look for the thing itself).
+# kind: (what the hand does, 'thing' = the very thing recorded, 'like' = another thing in its place, what was recorded, [takes])
+KIT = {
+    'tongs-up': ('щипцы сняли с камня', 'thing', 'железный ручной инструмент по камню', [L(T, t, d, fade=f) for t, d, f in ((14.02, .16, .05), (17.07, .24, .07), (13.94, .08, .04), (2.24, .30, .12), (20.19, .36, .12))]),
+    'tongs-down': ('щипцы положили на камень', 'thing', 'железо упало на каменный пол', [L('metalstone.wav', 3.90, .55, .92, fade=.13), L('metalstone.wav', 2.19, .55, .92, fade=.13), L(T, 24.45, .4, fade=.08), L(T, 16.30, .12, fade=.05), L(T, 17.88, .3, fade=.08)]),
+    'grip': ('губки щипцов взяли сосуд', 'like', 'железо о железо; нужно железо по глине', [L('miscmetal.wav', t, .25, .9, fade=.05) for t in (21.80, 25.00, 28.39, 30.30, 32.07, 34.49)]),
+    'pot-stone': ('горшок стал на камень', 'like', 'керамическую кружку ставят на полку', [L(C, t, d, .94, fade=.07) for t, d in ((36.16, .17), (39.16, .15), (42.53, .12), (22.30, .25), (20.20, .2))]),
+    'pot-coals': ('горшок сел в угли', 'like', 'хруст; нужны древесные угли под горшком', [L('crunch.flac', t, .5, .8, 120, fade=.13) for t in (1.02, 1.78, 4.86, 6.90, 8.92)]),
+    'coal': ('треснул уголь', 'like', 'дрова в камине; нужен древесный уголь', 'cracks'),
+    'bellows': ('мехи: выдох и вдох', 'like', 'ножной насос для матраса; нужны кузнечные мехи', [L(A, t, 1.04, .92, 70, 9000, soft=True) for t in (101.05, 102.12, 103.18, 104.25, 105.35, 106.42)]),
+    'glass': ('взяли или поставили стекло', 'thing', 'стекло в мастерской стекла', [L('glasslab.flac', t, d, fade=.06, hi=12000) for t, d in ((98.15, .35), (109.31, .16), (110.98, .3), (449.02, .19), (523.23, .16), (554.35, .35), (592.83, .17))]),
+    'scrape': ('металл повели по металлу', 'like', 'металл скользит', [L('slide.flac', t, .32, 1.1, 200, fade=.09) for t in (.85, 3.3, 6.15, 8.8, 11.2, 13.6)]),
+    'scratch': ('перо по бумаге', 'thing', 'царапанье пера', 'pen'),
+    'crack': ('сосуд лопнул', 'thing', 'мелкое стекло бьётся и сыплется', [L('glassbreak.flac', a, 1.2, fade=.4) for a in (3.66, 13.72, 9.92)]),
 }
-# beds: kind: (what it is, file, start, seconds, lo, hi, level dB rms)
+# a drop of molten glass on marble: no recording, and by itself it is all but silent, so the kit has none (see chrono/SOUND.md)
+# beds: kind: (what it is, thing or like, what was recorded, file, start, seconds, lo, hi)
 BEDS = {
-    'coals': ('угли тлеют и потрескивают', 'kamin2.x', 103.0, 15.0, 90, None),
-    'coals-near': ('жар вблизи', 'fire945.flac', 14.0, 19.0, 120, None),
-    'draught': ('гул углей под мехами', 'roar.flac', 19.2, 9.6, 50, 2500),
-    'pour': ('жидкость льётся в сосуд', 'pour1.flac', 7.6, 3.6, 150, None),
-    'pour-2': ('жидкость льётся в сосуд, вторая', 'pour1.flac', 21.6, 3.4, 150, None),
-    'grains': ('сыплется стеклянная крошка', 'shards', 0, 3.0, 1800, None),
-    'hiss': ('воздух уходит через узкое горло', 'airhiss.flac', 8.0, 3.0, 400, None),
+    'coals': ('угли тлеют и потрескивают', 'like', 'дрова в камине; нужен древесный уголь в горне', 'kamin2.x', 103.0, 15.0, 90, None),
+    'coals-near': ('жар вблизи', 'like', 'дрова в камине; нужен древесный уголь в горне', 'fire945.flac', 14.0, 19.0, 120, None),
+    'draught': ('гул углей под мехами', 'like', 'ровный гул огня', 'roar.flac', 19.2, 9.6, 50, 2500),
+    'pour': ('жидкость льётся в сосуд', 'thing', 'воду льют в бутыль', 'pour1.flac', 7.6, 3.6, 150, None),
+    'pour-2': ('жидкость льётся в сосуд, вторая', 'thing', 'воду льют в бутыль', 'pour1.flac', 21.6, 3.4, 150, None),
+    'grains': ('сыплется стеклянная крошка', 'thing', 'осколки стекла сыплются', 'shards', 0, 3.0, 1800, None),
+    'hiss': ('воздух уходит через узкое горло', 'like', 'пар или воздух под давлением', 'airhiss.flac', 8.0, 3.0, 400, None),
 }
 cache = {}
 def load(src, f):
@@ -86,17 +82,15 @@ def layer(src, l):
     x = load(src, l['f']); a = int(l['t'] * SR); n = int(l['d'] * SR)
     y = quieten(np.r_[x[a:a + n], np.zeros(512)], x[max(0, a - 9600):max(0, a - 960)])[:n]
     if l['rate'] != 1: y = resample_poly(y, 100, round(100 * l['rate']))
-    y = band(y, l['lo'], l['hi']); e = abs(y); on = int(np.argmax(e > e.max() * .06)); y = y[max(0, on - 96):]
+    y = band(y, l['lo'], l['hi'])
+    if not l['soft']:                                  # the blow is heard in the frame of the touch: what swells before it is cut
+        e = np.sqrt(np.convolve(y ** 2, np.ones(96) / 96, 'same')); on = int(np.argmax(e > e.max() * .5)); y = y[max(0, on - 72):]
     if l['fade']:
         p = min(int(np.argmax(abs(y) > abs(y).max() * .9)), int(.09 * SR)); t = (np.arange(len(y)) - p).clip(0) / SR; y = y * np.exp(-t / l['fade'])
-    y[:48] *= np.linspace(0, 1, 48); k = int(len(y) * .45); y[-k:] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2      # nothing recorded ends at a cut
-    return y / (loud(y) + 1e-9) * 10 ** (l['db'] / 20)
+    y[:48] *= np.linspace(0, 1, 48); k = int(len(y) * (.12 if l['soft'] else .45)); y[-k:] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2      # nothing recorded ends at a cut
+    return y / (loud(y) + 1e-9)
 def loud(y, w=2400):
     p = np.convolve(y ** 2, np.ones(w) / w); return float(np.sqrt(p.max()))
-def mix(src, layers):
-    ys = [(int(l['at'] * SR), layer(src, l)) for l in layers]; out = np.zeros(max(a + len(y) for a, y in ys))
-    for a, y in ys: out[a:a + len(y)] += y
-    return out
 def cracks(src, n=9):
     """single cracks that stand clear in the two fires"""
     got = []
@@ -107,13 +101,13 @@ def cracks(src, n=9):
             if any(g[1] == f and abs(g[2] - k * h) < SR for g in got): continue
             got.append((e[k] - base, f, int(k * h)))
     pick = sorted([g for g in got if g[1] == 'kamin2.x'], reverse=True)[:n - 3] + sorted([g for g in got if g[1] != 'kamin2.x'], reverse=True)[:3]
-    return [([L(f, round(p / SR - .012, 3), .13, lo=250, fade=.022)]) for _, f, p in pick]
+    return [L(f, round(p / SR - .012, 3), .13, lo=250, fade=.022) for _, f, p in pick]
 def pen(src):
     x = band(load(src, 'pen.flac'), 800, None); h = 480; e = abs(x[:len(x) // h * h].reshape(-1, h)).max(1); out = []
     for k in np.argsort(-e):
         if all(abs(k - q) > 22 for q in out) and 3 < k < len(e) - 16: out.append(int(k))
         if len(out) == 6: break
-    return [[L('pen.flac', k * h / SR - .02, .13, lo=900, fade=.05)] for k in out]
+    return [L('pen.flac', k * h / SR - .02, .13, lo=900, fade=.05) for k in out]
 def loop(x, n, xf):
     """n samples that run on into themselves: the end is laid over what comes before the start"""
     y = x[xf:xf + n].copy(); r = np.linspace(0, 1, xf); y[-xf:] = y[-xf:] * np.cos(r * np.pi / 2) + x[:xf] * np.sin(r * np.pi / 2); return y
@@ -133,29 +127,29 @@ def mp3(path, y, rate):
 def main(src):
     os.makedirs(OUT, exist_ok=True); used = {}; man = {'strikes': {}, 'beds': {}}; buf = [np.zeros(4800)]; at = 4800
     GAP = 4800
-    for k, (what, v) in KIT.items():
+    for k, (what, true, rec, v) in KIT.items():
         v = cracks(src) if v == 'cracks' else pen(src) if v == 'pen' else v; rows = []
-        for layers in v:
-            y = mix(src, layers); y *= min(10 ** (-15 / 20) / loud(y), .84 / abs(y).max())
+        for l in v:
+            y = layer(src, l); y *= min(10 ** (-15 / 20) / loud(y), .84 / abs(y).max())
             rows.append([round(at / SR, 4), round(len(y) / SR, 4)]); buf += [y, np.zeros(GAP)]; at += len(y) + GAP
-            for l in layers: used.setdefault(l['f'], set()).add(k)
-        man['strikes'][k] = {'what': what, 'at': rows}
-    mp3(os.path.join(OUT, 'strikes.mp3'), np.concatenate(buf), '96k')
+            used.setdefault(l['f'], set()).add(k)
+        man['strikes'][k] = {'what': what, 'true': true, 'recorded': rec, 'at': rows}
+    mp3(os.path.join(OUT, 'strikes.mp3'), np.concatenate(buf), '192k')
     buf, at, wrap = [np.zeros(2400)], 2400, SR // 4
-    for k, (what, f, t, d, lo, hi) in BEDS.items():
+    for k, (what, true, rec, f, t, d, lo, hi) in BEDS.items():
         n = int(d * SR); xf = int(min(1.2, d / 5) * SR)
         x = shards(src, n, xf) if f == 'shards' else load(src, f)[int(t * SR):int(t * SR) + n + xf + 10]
         x = band(x, lo, hi); y = loop(x, n, xf); y *= 10 ** (-23 / 20) / np.sqrt((y ** 2).mean())
         big = abs(y) > .4; y = np.where(big, np.sign(y) * (.4 + .3 * np.tanh((abs(y) - .4) / .3)), y)
-        man['beds'][k] = {'what': what, 'at': [round((at + wrap) / SR, 4), round(n / SR, 4)]}
+        man['beds'][k] = {'what': what, 'true': true, 'recorded': rec, 'at': [round((at + wrap) / SR, 4), round(n / SR, 4)]}
         buf += [y[-wrap:], y, y[:wrap], np.zeros(2400)]; at += n + 2 * wrap + 2400; used.setdefault('glassbreak.flac' if f == 'shards' else f, set()).add(k)
-    mp3(os.path.join(OUT, 'beds.mp3'), np.concatenate(buf), '96k')
+    mp3(os.path.join(OUT, 'beds.mp3'), np.concatenate(buf), '160k')
     json.dump(man, open(os.path.join(OUT, 'foley.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     rows = [{'file': f, 'item': f'https://archive.org/details/{SOURCES[f][0]}', 'name': SOURCES[f][1], 'by': SOURCES[f][2], 'rights': SOURCES[f][3], 'what': SOURCES[f][4], 'used': sorted(ks)} for f, ks in sorted(used.items())]
     json.dump({'checked': '2026-12-29', 'sounds': rows}, open(os.path.join(ROOT, 'data', 'research', 'rights', 'sounds.json'), 'w'), ensure_ascii=False, indent=1)
     with open(os.path.join(OUT, 'LICENSE.txt'), 'w') as o:
-        o.write('Общий набор живых звуков ChronoGlobe (docs/audio/foley/)\n\nВсе звуки записаны микрофоном. Записи в общественном достоянии (Public Domain Mark) или отданы без условий (CC0);\nправа прочитаны на странице каждой записи 29 декабря 2026. Нарезка, сведение и громкость: chrono/tools/foley.py.\nСинтеза нет, но часть звуков составная: например, вздох мехов сложен из полотнища и струи воздуха, это не запись мехов.\n\n')
-        for r in rows: o.write(f"{r['what']}\n  {r['by']}\n  {r['item']}" + (f"  «{r['name']}»" if r['name'] else '') + f"\n  {'CC0 1.0' if 'zero' in r['rights'] else 'Public Domain Mark 1.0'}  {r['rights']}\n  звучит как: {', '.join(KIT[k][0] if k in KIT else BEDS[k][0] for k in r['used'])}\n\n")
+        o.write('Общий набор живых звуков ChronoGlobe (docs/audio/foley/)\n\nВсе звуки записаны микрофоном. Записи в общественном достоянии (Public Domain Mark) или отданы без условий (CC0);\nправа прочитаны на странице каждой записи 29 декабря 2026. Нарезка, сведение и громкость: chrono/tools/foley.py.\nКаждый удар взят из одной записи, ничто ни на что не наложено. Помета «замена» значит, что записан похожий предмет, а не тот самый.\n\n')
+        for r in rows: o.write(f"{r['what']}\n  {r['by']}\n  {r['item']}" + (f"  «{r['name']}»" if r['name'] else '') + f"\n  {'CC0 1.0' if 'zero' in r['rights'] else 'Public Domain Mark 1.0'}  {r['rights']}\n  звучит как: {', '.join(((KIT.get(k) or BEDS[k])[0]) + (' (замена)' if (KIT.get(k) or BEDS[k])[1] == 'like' else '') for k in r['used'])}\n\n")
     for f in ('strikes.mp3', 'beds.mp3'): print(f, os.path.getsize(os.path.join(OUT, f)) // 1024, 'KB')
     print({k: len(v['at']) for k, v in man['strikes'].items()})
 if __name__ == '__main__': main(sys.argv[1])
