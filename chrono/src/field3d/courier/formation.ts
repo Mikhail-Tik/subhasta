@@ -25,7 +25,9 @@ export function present(i: number, x: number, t: number) {
 const file = order.length;
 const step = .83;
 const offsets = [-.63, .63, 1.96, 2.99];
-type Disc = [number, number, number, true];
+// Keep moving footprints in packed numeric arrays. Mixing in a boolean
+// boxes each new x and z at 120 Hz. One marks a tall obstacle, like true.
+type Disc = [number, number, number, 1];
 export type Motion = { lag: number; side: number; angle: number; pace: number; signal: number };
 const straight = { lag: 0, side: 0, angle: 0, pace: 1, signal: 0 };
 const index = (i: number) => i < file ? i : file + 4 * (i - file);
@@ -58,8 +60,8 @@ function place(items: Disc[], i: number, x: number, side: number, angle: number)
 
 export function column() {
   const items: Disc[] = [];
-  for (const _ of order) items.push([0, 0, .34, true]);
-  for (let i = 0; i < 4; i++) for (const radius of [.86, .86, .54, .54]) items.push([0, 0, radius, true]);
+  for (const _ of order) items.push([0, 0, .34, 1]);
+  for (let i = 0; i < 4; i++) for (const radius of [.86, .86, .54, .54]) items.push([0, 0, radius, 1]);
   return (seconds: number, eye = 0, motion?: Motion[]) => {
     for (let i = 0; i < file + 4; i++) {
       const m = motion?.[i] ?? straight;
@@ -82,26 +84,37 @@ export class Passage {
   readonly motion = Array.from({ length: file + 4 }, () => ({ ...straight }));
   private readonly positions = column();
   private readonly roadside: Obstacle[];
+  private readonly roadsideReach: number;
   private active = false;
   private sx = 0;
   private sz = 0;
   constructor(objects: readonly Obstacle[], trees: readonly Obstacle[]) {
     const near = (o: Obstacle) => Math.abs(roadOffset(o[0], o[1]) + 1.5) < 8;
     this.roadside = objects.filter(near).concat(trees.filter(near)).sort((a, b) => a[0] - b[0]);
+    this.roadsideReach = .86 + this.roadside.reduce((max, o) => Math.max(max, o[2]), 0);
   }
 
   private clear(r: Ride, items: Disc[], i: number) {
     const a = index(i), b = index(i + 1);
     for (let k = a; k < b; k++) {
-      const [x, z, radius] = items[k];
+      const d = items[k], x = d[0], z = d[1], radius = d[2];
       const dx = r.x - x, dz = r.z - z;
       const t = Math.max(-.685, Math.min(1.245, dx * this.sx + dz * this.sz));
       if ((dx - t * this.sx) ** 2 + (dz - t * this.sz) ** 2 < (.347 + radius) ** 2) return false;
       if (r.beside.side && (r.beside.x - x) ** 2 + (r.beside.z - z) ** 2 < (.335 + radius) ** 2) return false;
       for (let j = 0; j < items.length; j++)
         if ((j < a || j >= b) && hits(x, z, radius, items[j])) return false;
-      for (const o of this.roadside) {
-        if (o[0] > x + 5) break;
+      // The verge is sorted once. Check every possible overlapping
+      // obstacle without walking from the camp to the town at each tick.
+      let lo = 0, hi = this.roadside.length;
+      while (lo < hi) {
+        const mid = (lo + hi) >>> 1;
+        if (this.roadside[mid][0] < x - this.roadsideReach) lo = mid + 1;
+        else hi = mid;
+      }
+      for (let j = lo; j < this.roadside.length; j++) {
+        const o = this.roadside[j];
+        if (o[0] > x + this.roadsideReach) break;
         if (hits(x, z, radius, o)) return false;
       }
     }
@@ -121,8 +134,10 @@ export class Passage {
     this.active = false;
     for (let i = 0; i < this.motion.length; i++) {
       const m = this.motion[i], cart = i >= file;
-      const x = marcherX(i,loop(along(i) + step * (r.columnTime + m.lag), r.x),r.columnTime);
-      if (!present(i, x, r.columnTime + m.lag)) {
+      // No earlier move changes this person's centre. Only a cart has
+      // multiple discs with a separate centre between the wheels.
+      const x = cart ? loop(along(i) + step * (r.columnTime + m.lag), r.x) : items[i][0];
+      if (cart ? !present(i, x, r.columnTime + m.lag) : x === -1e5) {
         Object.assign(m, straight);
         continue;
       }
@@ -134,6 +149,12 @@ export class Passage {
       // At a gallop there is no time to step aside before contact.
       // Hold the line and let the horse brake, then open a way through.
       const conflict = r.speed < 4.12 && (cart ? low < .78 && high > -.98 : low < -1.14 && high > -3.75);
+      // People outside the bend usually just take one ordinary step.
+      // Still test the proposed footprint against the rider and traffic.
+      if ((!near || !conflict) && !m.lag && !m.side && !m.angle && !m.signal && m.pace === 1) {
+        place(items, i, x + step * dt, 0, 0);
+        if (this.clear(r, items, i)) continue;
+      }
       const blend = cart ? ramp((span - ahead) / 5.4) * ramp((6.9 + ahead) / 4.7)
         : ramp((span - Math.abs(ahead)) / (span - 2));
       let target = conflict ? blend * (cart ? high + 1.03 : Math.min(0, low + 1.13)) : 0;
@@ -202,15 +223,22 @@ export class Queue {
     motion:{...straight},
   }));
   readonly fast=[{x:638,d:-5.06},{x:633,d:-5.28}];
-  readonly discs:Disc[]=Array.from({length:54},()=>[0,0,.34,true]);
+  readonly discs:Disc[]=Array.from({length:54},()=>[0,0,.34,1]);
   step(r:Ride,dt:number) {
     if(r.x<507&&!this.active)return;
     this.active=true;
     const t=this.clock || r.columnTime;
     // Wait if the messenger or his dismounted body is in the narrow file.
-    const blocked=this.discs.some(([x,z,radius])=>Math.abs(x-r.x)<4 &&
-      (Math.hypot(x-r.x,z-r.z)<radius+1.64 ||
-        (r.beside.side && Math.hypot(x-r.beside.x,z-r.beside.z)<radius+.57)));
+    let blocked = false;
+    for (let i = 0; i < this.discs.length; i++) {
+      const d = this.discs[i], dx = d[0] - r.x;
+      if (Math.abs(dx) >= 4) continue;
+      if (Math.hypot(dx,d[1]-r.z)<d[2]+1.64 ||
+          (r.beside.side && Math.hypot(d[0]-r.beside.x,d[1]-r.beside.z)<d[2]+.57)) {
+        blocked = true;
+        break;
+      }
+    }
     this.clock=t+(blocked?0:dt);
     let k=0;
     const put=(x:number,d:number,w:number)=>{

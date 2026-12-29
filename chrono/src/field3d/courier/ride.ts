@@ -7,7 +7,7 @@ import { surfaceHeight, woodland } from './land';
 
 export const headings = { walk: 1, trot: 2, gallop: 3 } as const;
 export type Gait = keyof typeof headings;
-export type Obstacle = readonly [x: number, z: number, radius: number, tall?: boolean];
+export type Obstacle = readonly [x: number, z: number, radius: number, tall?: boolean | 1];
 export const origin = { x: -1.15, z: 0, yaw: -1.76 };
 export const mountTime = 2.16;
 export const tick = 1 / 120;
