@@ -44,6 +44,6 @@ if (q.get('mode') === 'scene') {
     soft.p.lerp(h, 0.14); const y = soft.y + a, up = view === 'full' ? 0.05 : 0.5; from.set(soft.p.x + Math.sin(y) * dist, soft.p.y + up + 0.25, soft.p.z + Math.cos(y) * dist); look.set(soft.p.x, soft.p.y + (view === 'full' ? -0.02 : 0.46), soft.p.z); D.camera.position.copy(from); D.camera.fov = view === 'full' ? 34 : 38; D.camera.aspect = innerWidth / innerHeight; D.camera.updateProjectionMatrix(); D.camera.lookAt(look); D.camera.updateMatrixWorld();
   };
   window.frame = (t) => { const step = 1 / 30; let n = Math.round((t - now) / step); if (n <= 0 && now > 0) return; const draw = D.renderer.render; for (; n > 0; n--) { D.renderer.render = () => {}; D.seek(now + step); D.renderer.render = draw; now += step; pose(step); if (view !== 'own') camera(); } D.redraw(); };
-  window.__mine = mine; D.camera.near = 0.1; pose(0); window.frame(Number(q.get('t') ?? 0.1)); document.body.dataset.ready = '1';
+  window.__mine = mine; (window as unknown as { __pose: typeof pose }).__pose = pose; D.camera.near = 0.1; pose(0); window.frame(Number(q.get('t') ?? 0.1)); document.body.dataset.ready = '1';
 }
 declare global { interface Window { __mine?: unknown } }

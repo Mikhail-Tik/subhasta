@@ -22,7 +22,7 @@ const Y: V = [0, 1, 0], X: V = [1, 0, 0], Z: V = [0, 0, 1], up = (a: number): Q 
 
 export class Follow {
   /** where the head pointed a moment ago: the eyes are ahead of it */
-  private was: { t: number; yaw: number; pitch: number } | null = null; private lead = [0, 0]; private stepping = 0; private toil = 0;
+  private was: { t: number; yaw: number; pitch: number } | null = null; private lead = [0, 0]; private stepping = 0; private toil = 0; private ph = 0; private before = 0; private broke = 0;
   constructor(readonly man: Man, readonly way: Way) {}
   /** the scene's walker as he is posed at second t; `deed` names what his hands are at (men.ts) */
   at(w: Going, t: number, dt: number, deed: string | null = null): void {
@@ -40,7 +40,10 @@ export class Follow {
     this.stepping += (on - this.stepping) * (1 - Math.exp(-dt * 9)); this.toil += (on - this.toil) * (1 - Math.exp(-dt * (on > this.toil ? 0.25 : 0.08))); const go = this.stepping;
     const [clip, c0, c1, mir] = this.way.wait, span = c1 - c0, back = (t * 0.93 + 3 * own(id, 1)) % (2 * span), idle = at(m, clip, c0 + (back < span ? back : 2 * span - back), mir), still = at(m, clip, c0, mir);
     /* (a stride of the record: the right foot goes from 0.5 s, the left from 1.42 s, and it closes at 2.63 s) */
-    const st = ph < 0.5 ? 0.5 + ph * 2 * 0.92 : 1.42 + (ph - 0.5) * 2 * 1.21, seam = smooth(2.2, 2.63, st); let walk = at(m, 'snow', st); if (seam > 0) { const first = at(m, 'snow', Math.max(0, st - 2.13)); walk = { ...walk, loc: walk.loc.map((q, b) => mix(q, first.loc[b]!, seam)) }; }
+    const stride = (ph: number): Pose => { const st = ph < 0.5 ? 0.5 + ph * 2 * 0.92 : 1.42 + (ph - 0.5) * 2 * 1.21, seam = smooth(2.2, 2.63, st), one = at(m, 'snow', st); if (seam <= 0) return one; const first = at(m, 'snow', Math.max(0, st - 2.13)); return { ...one, loc: one.loc.map((q, b) => mix(q, first.loc[b]!, seam)) }; };
+    /* (one who treads twice with the same foot, or in place, breaks the order of the record: the arms go over from the one to the other in half a second) */
+    const leap = Math.abs(ph - this.ph - Math.round(ph - this.ph)); if (leap > 0.12) { this.before = this.ph; this.broke = 1; } this.ph = ph; this.broke = Math.max(0, this.broke - dt / 0.5);
+    let walk = stride(ph); if (this.broke > 0) { const was = stride(this.before), k = smooth(0, 1, this.broke); walk = { ...walk, loc: walk.loc.map((q, b) => mix(q, was.loc[b]!, k)) }; }
     const evens = this.even(rig.motion);
     /* ---- the leg left behind: before the hips sink for it, its heel comes up and it stands on the ball of the foot, sunk or not ---- */
     (['L', 'R'] as const).forEach((s, n) => {

@@ -9,7 +9,7 @@ import type { V } from './q';
 
 const wool = (color: number, more: object = {}): THREE.Material => cloth({ color, kind: 1, dust: 0, rough: 0.96, ...more });
 const leather = (color: number, rough: number): THREE.Material => cloth({ color, kind: 1, dust: 0, rough });
-const metal = (color: number): THREE.Material => new THREE.MeshStandardMaterial({ color, roughness: 0.42, metalness: 0.65 });
+const metal = (color: number): THREE.Material => new THREE.MeshStandardMaterial({ color, roughness: 0.5, metalness: 0.15 });
 export type Outfit = 'frock' | 'officer' | 'greatcoat';
 export interface Suit { coat: Outfit; color: number; collar: number; trousers: number; gloves: number; buttons: number; /** the coat under the greatcoat */ }
 export const dressed = (s: Suit): Dress => (th) => [
@@ -22,7 +22,7 @@ const face = { jaw: 1, nose: 1, brow: 1, long: 1, wide: 1, cheek: 0.2, noseLen: 
 export interface Gentleman { looks: Looks; suit: Suit; hat: 'top' | 'forage' | null; /** how high he is, m, with his boots off */ high: number }
 export const DARCHIAC: Gentleman = { high: 1.74, hat: 'top', suit: { coat: 'frock', color: 0x2b2b32, collar: 0x222228, trousers: 0x2b2b31, gloves: 0x54473a, buttons: 0x14141a },
   looks: { id: 'darchiac', seed: 23, own: 'darchiac', shape: { thin: 0.5 }, face, old: 0.2, skin: 0xd8ae92, hair: 0x2e2018, tips: 0x5a4130, iris: 0x4c4234, beard: 0.5, shaven: 'whiskers', cut: 0.55, shirt: 0, trousers: 0, belt: 0 } };
-export const DANTES: Gentleman = { high: 1.8, hat: 'forage', suit: { coat: 'greatcoat', color: 0x7b7f86, collar: 0x7b7f86, trousers: 0x4a4e58, gloves: 0x4e4236, buttons: 0xb9bcc2 },
+export const DANTES: Gentleman = { high: 1.8, hat: 'forage', suit: { coat: 'greatcoat', color: 0x77766f, collar: 0x6c6b65, trousers: 0x4a4e58, gloves: 0x4e4236, buttons: 0xb9bcc2 },
   looks: { id: 'dantes', seed: 11, own: 'dantes', shape: { strong: 0.35 }, face, old: 0.05, skin: 0xdcb096, hair: 0x7a5432, tips: 0xb08a58, iris: 0x54687c, beard: 0.5, shaven: 'moustache', cut: 0.5, shirt: 0, trousers: 0, belt: 0 } };
 /** the viewer: his face is not shown */
 export const DANZAS: Gentleman = { high: 1.8, hat: null, suit: { coat: 'greatcoat', color: 0x7f8074, collar: 0x7f8074, trousers: 0x3a3f3c, gloves: 0x4e4236, buttons: 0xa9a9a4 },
@@ -63,7 +63,7 @@ function skylit(m: THREE.Material, brimAt: number, nap: number): void {
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vAt0, vAtN; uniform float uSkylit;').replace('#include <opaque_fragment>', /* glsl */ `if (uSkylit > .001) {
       vec3 a = vAt0, b = normalize(vAtN); float k = 1.;
       if (a.y > 1.42 && abs(a.x) < .13) { k *= 1. - .52 * smoothstep(${(brimAt - 0.13).toFixed(3)}, ${(brimAt - 0.005).toFixed(3)}, a.y) * (1. - .55 * max(0., b.z)); k *= 1. - .5 * max(0., -b.y) - .35 * smoothstep(1.56, 1.5, a.y) * step(a.z, .09); }
-      float side = smoothstep(.09, .17, abs(a.x)) * smoothstep(.27, .2, abs(a.x)) * smoothstep(.78, .95, a.y) * smoothstep(1.42, 1.3, a.y); k *= 1. - .5 * side * abs(b.x); k *= 1. - .3 * smoothstep(.75, .3, a.y);
+      float side = smoothstep(.09, .17, abs(a.x)) * smoothstep(.27, .2, abs(a.x)) * smoothstep(.78, .95, a.y) * smoothstep(1.42, 1.3, a.y); k *= 1. - .5 * side * abs(b.x); k *= 1. - .35 * smoothstep(.9, .3, a.y); if (a.y < 1.42) k *= .72 + .28 * smoothstep(-.7, .5, b.y + .35 * b.z); k *= 1. - .3 * smoothstep(1.12, 1.2, a.y) * smoothstep(1.3, 1.2, a.y) * step(.12, abs(a.x));
       outgoingLight *= mix(1., k, uSkylit); ${nap > 0 ? `{ float e = 1. - abs(dot(normalize(vViewPosition), normal)); outgoingLight += uSkylit * k * reflectedLight.indirectDiffuse / max(diffuseColor.rgb, vec3(.004)) * ${nap.toFixed(3)} * pow(e, 2.6); }` : ''}
     }
     #include <opaque_fragment>`);
@@ -74,7 +74,7 @@ export function gentleman(body: Body, motion: Motion, g: Gentleman): Dressed {
   /* (his height by that of his eyes: the body's own tall or short net, as much of it as it takes) */
   const base = body.joints[body.index.eyeL!]![1]! / 0.936, want = g.high - base, tall = body.jointsBy[body.shapes.indexOf('tall')]![body.index.eyeL!]![1]! / 0.936, short = -body.jointsBy[body.shapes.indexOf('short')]![body.index.eyeL!]![1]! / 0.936;
   const looks: Looks = { ...g.looks, shape: { ...g.looks.shape, ...(want > 0 ? { tall: want / tall } : { short: -want / short }) } }, person = makePerson(body, motion, looks, dressed(g.suit)), h = g.hat ? hat(g.hat, person.brim) : null, head = body.index.head!, rig = person.man.rig;
-  person.man.group.traverse((o) => { if (o instanceof THREE.Mesh) for (const m of [o.material].flat() as THREE.Material[]) if (!m.userData.sky) { m.userData.sky = 1; skylit(m, person.crown[1], (m as THREE.MeshStandardMaterial).roughness > 0.9 ? 0.035 : 0); } });
+  person.man.group.traverse((o) => { if (o instanceof THREE.Mesh) for (const m of [o.material].flat() as THREE.Material[]) if (!m.userData.sky) { m.userData.sky = 1; skylit(m, person.crown[1], (m as THREE.MeshStandardMaterial).roughness > 0.9 ? 0.055 : 0); } });
   person.man.group.userData.long = g.suit.coat === 'greatcoat';
   if (h) { person.man.group.add(h); person.under.uBand.value.set(person.crown[1] + 0.01, person.crown[2], 0.1, 0); }
   const J = rig.J[head]!, off: V = [person.crown[0] - J[0], person.crown[1] - J[1] + (g.hat === 'top' ? 0.012 : 0.008), person.crown[2] - J[2]], q = new THREE.Quaternion(), tip = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -0.1);
