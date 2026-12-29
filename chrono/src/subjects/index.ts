@@ -184,7 +184,8 @@ export function subjects(ops: SubjectOps): Subjects {
     if (mine !== asked || !subject) return;
     leaveHere();
     ops.rise(was.stop.at, look(subject)); ops.address(`#${subject.id}`);
-    if (panel) { panel.hidden = false; paint(); }
+    /* to the very card one went in by: its slip is written now */
+    if (panel) { panel.hidden = false; paint(); panel.querySelector(`[data-trial="${was.trial.id}"]`)?.scrollIntoView({ block: 'center' }); }
     ops.clear();
   }
 
