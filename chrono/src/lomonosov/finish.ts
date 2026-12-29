@@ -262,16 +262,17 @@ void main() {
       float lump = n3(w * 26.) - .5, mid = (n3(w * 84. + 2.) - .5) * shown(w * 84.), small = (n3(w * 240. + 5.) - .5) * shown(w * 240.);
       if (iron) { fine += near * (lump * .34 + mid * .50 + small * .44); base = mix(base, base * vec3(1.25, .86, .62), near * .7 * smoothstep(.05, .28, mid + lump * .5)); }
       else {
-        float crack = (1. - smoothstep(.0, .035, abs(n3(w * 13. + 3.) - .5))) * smoothstep(.52, .70, n3(w * 7.)) * shown(w * 84.), pit = smoothstep(.13, .20, n3(w * 260. + 9.) - .5) * smoothstep(-.10, .22, mid) * shown(w * 260.);
+        float wide = n3(w * 7.), crack = (1. - smoothstep(.0, .035, abs(n3(w * 13. + 3.) - .5))) * smoothstep(.52, .70, wide) * shown(w * 84.), pit = smoothstep(.13, .20, n3(w * 260. + 9.) - .5) * smoothstep(-.10, .22, mid) * shown(w * 260.);
         float grit = (e3(vP * 620.) - .5) * shown(vP * 620.);
         /* the smears of the map give way to grains with an edge: dark ones, pale ones, and soot lying in the hollows */
         bool slab = vP.y > .815 && vP.y < .885;
         base = mix(base, texture2D(colour, vUv2, slab ? 6. : 3.).rgb, (slab ? .80 : .62) * near);
-        float g1 = n3(vP * 390. + 11.), g2 = n3(vP * 460. + 23.), g3 = n3(vP * 170. + 31.), sharp = near * shown(vP * 390.);
-        base *= 1. - sharp * (.34 * smoothstep(.60, .68, g1) - .42 * smoothstep(.63, .70, g2)) - near * .26 * smoothstep(.70, .75, g3);
+        /* the slab has grains of its own, below: these are for the rest */
+        if (!slab) { float g1 = n3(vP * 390. + 11.), g2 = n3(vP * 460. + 23.), g3 = n3(vP * 170. + 31.), sharp = near * shown(vP * 390.);
+        base *= 1. - sharp * (.34 * smoothstep(.60, .68, g1) - .42 * smoothstep(.63, .70, g2)) - near * .26 * smoothstep(.70, .75, g3); }
         base *= 1. + near * ((slab ? .34 : .55) * (n3(w * 9. + 1.) - .5) + .28 * lump);
         /* granular: pale feldspar, grey quartz and black mica a few millimetres across, worn level by use; soot has gone into the low places */
-        if (slab) { vec3 k = vP * 176. + 1.5 * vec3(n3(vP * 60.), n3(vP * 60. + 5.), n3(vP * 60. + 9.)); float s1 = shown(k), one = n3(k), two = n3(k * 1.9 + 13.), low = smoothstep(.40, .66, n3(w * 5.3 + 2.) * .6 + n3(w * 17. + 6.) * .4);
+        if (slab) { vec3 k = vP * 176. + 2.2 * vec3(mid, small, -mid); float s1 = shown(k), one = n3(k), two = n3(k * 1.9 + 13.), low = smoothstep(.40, .66, wide * .6 + (lump + .5) * .4);
           base *= 1. + near * s1 * (.34 * smoothstep(.58, .70, one) - .40 * smoothstep(.63, .72, two) + .14 * (one - .5));
           base = mix(base, base * vec3(.42, .39, .38), near * .70 * low); }
         fine += near * (lump * .20 + mid * .34 + small * .50 + grit * .60 - crack * .34 - pit * .42);
