@@ -134,6 +134,8 @@ const RIDE = { horse: 460, foot: 560, short: 62, chain: 30, least: 58, again: 66
 interface Lies { turn: number; meet: number; range: number | null; masked: boolean }
 /* L-105: every so many seconds the bodies on the field are looked over for the batteries */
 const SEEN = 40;
+/* L-114: whose the ground of a yard is */
+const YARD = {};
 /* how far a unit's men are ever from their places by its centre, m: an attack, a way round (tests/laying.test.ts looks at every battle) */
 export const ASTRAY = 1000;
 const VOLLEY = 24, SHOT = ROUND, VOLLEY_RANGE = 600, GUN_RANGE = 1000, SKIRMISH_RANGE = 1200, AHEAD = 150, SKIRMISH_SHARE = 1 / 6, TURN = 20, OUT = 120;
@@ -287,7 +289,7 @@ export class Army {
 
   /** `works`: the earthworks' places — a defending unit within 600 m sets its batteries in the nearest */
   constructor(private readonly b: TacticalBattle, private readonly g: Ground, private readonly crowd: Crowd, private readonly ix: EraIndex, firstRow: number,
-    private readonly works: Seat[] = []) {
+    private readonly works: Seat[] = [], /** L-114: the yards of the villages: nobody takes his place in one */ private readonly yards: readonly Block[] = []) {
     crowd.trodden = (b) => this.trodden(b);
     const plates = [...ix.uniforms.values()];
     const day0 = isoToJdn(b.date.start), day1 = isoToJdn(b.date.end ?? b.date.start);
@@ -536,6 +538,7 @@ export class Army {
     stands.sort((p, q) => Number(q.seat) - Number(p.seat) || p.from - q.from || p.men - q.men || (p.a === q.a ? p.far - q.far : this.index.get(p.a)! - this.index.get(q.a)!));
     const taking = this.standing, river = this.g.river, brooks = this.g.brooks;
     const wet = (x: number, z: number): boolean => (!!brooks && brooks.near(x, z) < BROOK) || (!!river && this.g.waterAt(x, z) > EDGE * 0.6);
+    for (const y of this.yards) taking.add(y, -Infinity, Infinity, YARD);
     for (const r of roads) taking.add(r.b, r.from, r.to, r.own);
     for (const s of stands) {
       const laid = this.laid.get(s.a)!, k = s.own[0]!;
@@ -543,7 +546,7 @@ export class Army {
       const i0 = s.at[0]!.i, leg = this.plans.get(s.a.u.id)!.legs[i0 - 1], was = laid[i0 - 1]?.[k], q0 = laid[i0]![k]!, far = leg && leg.D > 1 && was ? leg.going * (s.a.parts[k]!.kind === 'horse' ? 8 : 2) : Infinity;
       const inTime = (dx: number, dz: number): boolean => far === Infinity || Math.hypot(q0.x + dx - was!.x, q0.z + dz - was!.z) < Math.max(far, Math.hypot(q0.x - was!.x, q0.z - was!.z));
       const go = s.seat ? null : standAside(taking, s.at, s.a, (dx, dz) => inTime(dx, dz) && (!(river || brooks) || s.at.every(({ i, b }) => { const q = laid[i]![k]!; return !wetAt(wet, { x: q.x + dx, z: q.z + dz, yaw: q.yaw }, { front: 2 * b.hx, deep: 2 * b.hz }); })),
-        this.plans.get(s.a.u.id)!.recs[i0]!.state === 'attacking' ? (own) => !!own && (own as ArmyUnit).u.side !== s.a.u.side : undefined);
+        this.plans.get(s.a.u.id)!.recs[i0]!.state === 'attacking' ? (own) => !!own && own !== YARD && (own as ArmyUnit).u.side !== s.a.u.side : undefined);
       if (go && (go[0] || go[1])) for (const q of s.at) { q.b = { ...q.b, x: q.b.x + go[0], z: q.b.z + go[1] }; for (const j of s.own) { const w = laid[q.i]![j]!; laid[q.i]![j] = { x: w.x + go[0], z: w.z + go[1], yaw: w.yaw }; } }
       for (const q of s.at) taking.add(q.b, q.from, q.to);
     }

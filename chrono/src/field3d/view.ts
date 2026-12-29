@@ -68,7 +68,7 @@ import { Vignettes } from './vignettes';
 import { sourceButton } from '../ui/source';
 import { tie } from '../ui/format';
 import { FieldThings, glassLine, glassOf, isMap, laidOn, lookAtWorn, lookDown, standBefore, standBy, type GlassMark, type Placed, type ThingState } from './things';
-import { settle, type Village } from './village';
+import { builtOn, settle, type Village, villagesOf } from './village';
 import { Footing } from './footing';
 import { buildRoads, buildWorks, castleCut, prepareWorks, roadMaterial, workGround, worksMaterial, type GroundStrip, type Work } from './works';
 import { keepout, type Rect as KeepRect } from '../ui/keepout';
@@ -482,7 +482,12 @@ export class FieldView {
     });
     await breathe(); if (this.dead) return;   // D-8: the page moves between the stages of the build
     /* the armies of the records, and the smoke of their fire */
-    this.army = new Army(this.o.battle, g, crowd, this.o.ix, 1, works);
+    /* the villages the plan draws: the church where it marks one; the houses in two rows along the road (their number a scheme). Before the army takes
+       its places: no body stands in a yard, and where there is no other place its files step round the izbas (L-114; a town's houses: below) */
+    const villages = (this.villages = plan ? villagesOf(plan) : []), settled = villages.map((v) => settle(v, (x, z) => g.heightAt(x, z)));
+    this.army = new Army(this.o.battle, g, crowd, this.o.ix, 1, works, plan?.city ? [] : settled.flatMap((q) => q.yards));
+    const izba = builtOn(settled);
+    if (!plan?.city && settled.length) crowd.among(izba);
     for (const t of this.army.ledgerNotes()) { const p = document.createElement('p'); p.textContent = t; this.card.querySelector('.cg-g-how')?.append(p); }
     this.smoke = new Smoke(crowd.uniforms, 14000);
     this.scene.add(this.smoke.mesh);
@@ -591,19 +596,6 @@ export class FieldView {
     };
     this.light = lightShared;
     const roads = (this.plan?.roads ?? []).map((r) => ({ pts: r.pts, width: r.id.startsWith('new') ? 12 : 8 }));
-    /* the villages the plan draws: the church where it marks one; the houses in two rows along the road (their number a scheme) */
-    const roadsNear = (x: number, z: number): number | undefined => {
-      let best = 300, yaw: number | undefined;
-      for (const r of this.plan?.roads ?? []) for (let k = 0; k < r.pts.length - 1; k++) {
-        const a = r.pts[k]!, b = r.pts[k + 1]!, vx = b.x - a.x, vz = b.z - a.z, L2 = vx * vx + vz * vz || 1;
-        const t = Math.max(0, Math.min(1, ((x - a.x) * vx + (z - a.z) * vz) / L2)), d = Math.hypot(a.x + vx * t - x, a.z + vz * t - z);
-        if (d < best) { best = d; yaw = Math.atan2(vx, -vz); }
-      }
-      return yaw;
-    };
-    const villages: Village[] = (this.plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, houses: v.houses ?? 14, church: v.church, stone: v.stone, town: v.town, yaw: roadsNear(v.x, v.z) }));
-    this.villages = villages;
-    const settled = villages.map((v) => settle(v, (x, z) => g.heightAt(x, z)));
     const ways = [...roads, ...settled.flatMap((q) => q.streets.map((pts) => ({ pts, width: 5 })))];
     /* no tree and no grass on a road, in a street, in a house */
     g.lanes = new BrookMap([...ways.map((r) => ({ pts: r.pts, half: r.pts.map(() => r.width / 2) })), ...settled.flatMap((q) => q.shells)]);
@@ -699,7 +691,7 @@ export class FieldView {
         const city = new City(g, layout, this.plan.masonry, wm, lightShared, this.plan.blazes, this.compact,
           focus ? g.toLocal(focus.lat, focus.lng) : undefined);
         this.city = city;
-        this.crowd.among((x, z) => city.solidAt(x, z));   // L-75: the troops stand among the houses
+        this.crowd.among((x, z) => city.solidAt(x, z) || izba(x, z));   // L-75: the troops stand among the houses; L-114: and among those of the suburbs
         this.blaze?.on(city.roofs);
         this.scene.add(city.group);
         /* the houses cast (the river does not) */
