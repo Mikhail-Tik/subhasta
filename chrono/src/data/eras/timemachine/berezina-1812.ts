@@ -376,7 +376,8 @@ export const berezina1812: RoomScene = {
     /* the Russian side: Vlastov's battery on the heights beyond the stream, its guns laid on the bridge */
     { id: 'battery', name: 'Батарея Властова', kind: 'yard', bounds: [BAT.x - 34, BAT.x + 34, BAT.z - 22, BAT.z + 22], ceiling: 40, floor: BAT.y,
       blocks: [[BOX.x - 0.55, BOX.x + 0.55, BOX.z - 0.4, BOX.z + 0.4]],
-      eye: [BAT.x + 9, BAT.y + 1.7, BAT.z + 6], aim: [BAT.x - 61, BAT.y - 4, BAT.z - 150], fov: 50, doors: [{ to: 'bank', at: [BAT.x + 30, BAT.z + 18], label: 'К мосту под Студянкой' }] },
+      /* Z-9. Допущение. Проход к орудиям между планом слева и Властовым справа. */
+      eye: [BAT.x + 6.9, BAT.y + 1.7, BAT.z + 4.8], aim: [BAT.x + 1, BAT.y + 0.44, BAT.z - 1], fov: 50, doors: [{ to: 'bank', at: [BAT.x + 30, BAT.z + 18], label: 'К мосту под Студянкой' }] },
   ],
   fabric: {
     parts: fabric,
