@@ -31,6 +31,7 @@ import { napGlsl, napMain } from './shared/nap';
 import { B, BEARD, BEARDED, OWN_SASH, WORN, type Worn, type Cut, cutKey, type Headgear, GUN, HORSE, JOINT, LIMBER, P, PARTS, PLAIN, TEAM, Builder, gun, horseAndRider, horseBody, infantryman, officer, teamHorse } from './geometry';
 import { Around, AROUND_GLSL, type Rest, stepOf } from './shared/around';
 import { type TreeList, Woods, WOODS_GLSL } from './shared/woods';
+import { type Height, HEIGHTS, packHeight, STATURE_GLSL } from './shared/stature';
 import { HAIR_GLSL, ROAD, WORN_GLSL, wornMain } from './shared/worn';
 import { HOLD_GLSL } from './shared/hold';
 import { type Banner, madeWay, packColours, partyOf, PARTY_GLSL } from './shared/colours';
@@ -84,6 +85,8 @@ export interface UnitSpec {
   officers?: number;
   /** L-99: the battalion's colours (shared/colours.ts): their bearers and guards are counted after the officers, over `men` */
   colours?: readonly Banner[];
+  /** L-101: how tall its men are (shared/stature.ts) */
+  height?: Height;
   /** a man's step in metres (a horse's: its whole stride, all four feet) */
   stride: number;
 }
@@ -289,9 +292,12 @@ vec4 slot(float form, float n, float seed, float alive, vec4 g, vec4 h) {
     return vec4((f - (F - 1.0) * 0.5) * sf + j1 * 0.14, r * sr + j2 * 0.13, 0.0, r);
   }
   if (form < 1.5) {
-    /* the attack column: ranks as wide as a division, three ranks to a division and three paces between divisions */
-    float cf = max(h.x, 1.0), f = mod(n, cf), r = floor(n / cf);
-    return vec4((f - (cf - 1.0) * 0.5) * sf + j1 * 0.15, r * sr + floor(r / R) * 1.95 + j2 * 0.14, 0.0, mod(r, R));
+    /* the attack column: ranks as wide as a division, three ranks to a division and three paces between divisions; a division is the same men as in
+       the line, each in his own file and rank (L-101, drill.ts slotOf()) */
+    float cf = max(h.x, 1.0);
+    if (R < 2.5 || cf < 11.5) { float f = mod(n, cf), r = floor(n / cf); return vec4((f - (cf - 1.0) * 0.5) * sf + j1 * 0.15, r * sr + floor(r / R) * 1.95 + j2 * 0.14, 0.0, mod(r, R)); }
+    float d = floor(n / (cf * R) + 0.0001), m = n - d * cf * R, F = min(cf, max(1.0, ceil((alive - d * cf * R) / R))), f = floor(m / R + 0.0001), r = m - f * R;
+    return vec4((f - (F - 1.0) * 0.5) * sf + j1 * 0.15, (d * R + r) * sr + d * 1.95 + j2 * 0.14, 0.0, r);
   }
   if (form < 2.5) {
     float per = ceil(h.z / 4.0);
@@ -444,7 +450,7 @@ vec4 gateOf(vec4 w, float code, vec2 a, float form, float alive, float seed, boo
   vec2 d;
   if (mode < 0.5) {
     if (abs(u) >= w.y) return vec4(0.0);
-    float last = ceil(alive / max(h.x, 1.0)) - 1.0;
+    float Q = R > 2.5 && h.x > 11.5 ? R : 1.0, last = ceil(alive / (max(h.x, 1.0) * Q)) * Q - 1.0;
     d.y = form > 0.5 && form < 1.5 ? last * g.w + floor(last / R) * 1.95 + 1.6 : R * g.w + 1.0; d.x = (m + d.y * S) / C;
   } else if (mode < 1.5) d = vec2(m * C, -m * S);
   else { float X = (ceil(alive / R) - 1.0) * 0.5 * g.z, side = a.x < split * X ? -1.0 : 1.0; d = vec2(side * (X + a.y) - a.x, X - side * a.x - a.y); gTurn = -side * PI * 0.5; }
@@ -469,7 +475,7 @@ vec3 onWay(vec4 u7, float form, float n, vec4 a, vec4 g, vec4 h, bool rigid, out
    own: metres he has walked by himself (to a new place in the ranks, a skirmisher to a new spot), moving: 1 while he does */
 /* H-38: where people of the field's small scenes stand, the men of the ranks leave them room (x, z, how wide; 0: nowhere) */
 uniform vec3 uAway;
-${AROUND_GLSL}${WOODS_GLSL}
+${AROUND_GLSL}${WOODS_GLSL}${STATURE_GLSL}
 /* L-75: how much farther back this man stands than his place in the ranks, for a house across his file */
 float gBack = 0.0;
 bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own, out float moving) {
@@ -999,6 +1005,8 @@ ${BEARER_VS.hold}  /* the wounded man's arm is over the shoulders of the man who
   float stout = hash11(seed * 45.3) - 0.5;
   p.x *= 1.0 + 0.1 * stout;
   if (upper || b == ${B.root}) p.z *= 1.0 + 0.09 * stout;
+  /* L-101: his own height, by the lists and by his place in the company, in place of the even one above (shared/stature.ts) */
+  tall = statureOf(slotKind(aSlot) < 0.5 ? aSlot.y : -1.0, seed, U(1, row), u4, u6.y > 5.5, U(9, row).x);
   p *= tall;
   vec3 w = ry(p, yaw) + at;
   vN = ry(n, yaw);
@@ -1514,7 +1522,7 @@ void main() {
   vec4 u2 = U(2, row), u3 = U(3, row);
   float kind = slotKind(aSlot);
   vec2 size = kind < 0.5 ? vec2(0.72, 1.9) : kind < 1.5 ? vec2(2.7, 2.6) : vec2(3.2, 1.5);
-  size *= 0.95 + 0.09 * hash11(aSlot.z * 23.7);
+  size *= kind < 0.5 ? statureOf(aSlot.y, aSlot.z, U(1, row), U(4, row), U(6, row).y > 5.5, U(9, row).x) : 0.95 + 0.09 * hash11(aSlot.z * 23.7);
   vec3 to = uEye - at; float d = max(length(to), 1.0);
   vec3 f = to / d;
   vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), f) + vec3(1e-5, 0.0, 0.0));
@@ -2083,6 +2091,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       if (p.bout && !p.formTo && !p.gate) { const q = p.bout; d[o + 20] = q.count; d[o + 21] = q.clash; d[o + 22] = q.turn; d[o + 23] = q.face; d[o + 27] = -1; }
       if (p.gate && !p.formTo) { const q = p.gate; d[o + 20] = q.off; d[o + 21] = q.half; d[o + 22] = q.lean; d[o + 23] = q.closing ? -Math.max(q.t, 1e-3) : q.t; d[o + 27] = packGate(q); }
       if (s.colours) { d[o + 34] = packColours(s.colours); d[o + 35] = p.colours?.air ?? 0; d[o + 38] = p.colours?.z ?? 0; d[o + 39] = p.colours?.v ?? 0; }
+      if (s.kind === 'foot') d[o + 36] = packHeight(s.height ?? HEIGHTS.privates);
       if (s.kind === 'horse') { d[o + 34] = p.riderless ?? 0; if (p.riderless) d[o + 35] = packSaddles(this.saddlesOf(r)); d[o + 36] = Math.max(-1e6, p.stood?.from ?? 1e6); d[o + 37] = Math.min(1e6, p.stood?.to ?? 1e6); }
       /* the distance to the unit's nearest man, not to its middle: the eye at the flank of a battalion, or among the last pairs of an
          open order half a kilometre wide, is as near as the eye at its centre (the ground a formation covers is its own, so it depends
