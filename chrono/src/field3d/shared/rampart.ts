@@ -1,4 +1,4 @@
-/* field3d/shared/rampart.ts — BOARD L-117: the men on a fortress wall. G. de Chambray, who was there with the artillery of the Guard, says how Smolensk was
+/* field3d/shared/rampart.ts — BOARD L-117: the men on a fortress wall. G. de Chambray, a captain in the horse artillery of the Guard in that campaign (his preface), says how Smolensk was
    held on 17 August 1812: Doctorov had placed his troops «in the suburbs, the outer works, the covered ways and behind the crenels of the wall's top»
    (Histoire de l'expédition de Russie. 2e éd. T. 1. Paris, 1825, p. 312—313, the editors' translation); the guns that could not breach it were turned
    on the crenels (p. 316). On our field the wall stood empty, and the battalions behind it fired into it from the kitchen gardens.
@@ -99,11 +99,14 @@ export function within(ring: readonly XZ[], x: number, z: number): boolean {
   return odd;
 }
 
-/** (ours) how far from the foot of the wall the first line of those who have come up to it stands, m, and how far before it its skirmishers are */
-export const FOOT = { line: 75, chains: [45, 35, 55, 28] } as const;
+/** (ours) how far from the foot of the wall the first line of those who have come up to it stands, m, and how near to it its skirmishers come */
+export const FOOT = { line: 75, near: 30 } as const;
+/** How far before their battalion the skirmishers may be, whose first line is `far` m from the wall: the farthest they would go in the field is `most`. */
+export const chainsOf = (far: number, most: number): number[] => { const d = Math.min(most, far - FOOT.near); return [0, -10, 10, -20].map((k) => d + k); };
 /** The place of a battalion before a wall it has come up to: `along` metres to the right of the point of the wall nearest to (x, z), as one sees it who looks at
- *  the wall, `back` metres behind the first line, its front `wide` m: it stands along the wall and nobody in it is nearer than FOOT.line. */
-export function footOf(ring: readonly XZ[], x: number, z: number, along: number, back: number, wide: number): { x: number; z: number; yaw: number } {
+ *  the wall, `back` metres behind the first line (below zero — before it, as a battery is), its front `wide` m: it stands along the wall, the first line as far from it as (x, z) is, and nobody in it
+ *  nearer than FOOT.line; `far` — how far that is. */
+export function footOf(ring: readonly XZ[], x: number, z: number, along: number, back: number, wide: number): { x: number; z: number; yaw: number; far: number } {
   const n = ring.length, at: number[] = [0];
   for (let i = 1; i < n; i++) at.push(at[i - 1]! + Math.hypot(ring[i]!.x - ring[i - 1]!.x, ring[i]!.z - ring[i - 1]!.z));
   const L = at[n - 1]!, on = (s0: number): XZ => { const s = s0 - L * Math.floor(s0 / L); let i = 1; while (i < n - 1 && at[i]! < s) i++; const a = ring[i - 1]!, b = ring[i]!, f = (s - at[i - 1]!) / (at[i]! - at[i - 1]! || 1); return { x: a.x + (b.x - a.x) * f, z: a.z + (b.z - a.z) * f }; };
@@ -115,6 +118,6 @@ export function footOf(ring: readonly XZ[], x: number, z: number, along: number,
   /* he looks in, along (rz, -rx); the wall between its ends may stand out before the chord */
   let out = 0;
   for (let i = 0; i <= 8; i++) { const c = on(s + round * (i / 8 - 0.5) * wide); out = Math.max(out, -((c.x - p.x) * rz - (c.z - p.z) * rx)); }
-  const d = out + FOOT.line + back;
-  return { x: (p.x + q.x) / 2 - rz * d, z: (p.z + q.z) / 2 + rx * d, yaw: Math.atan2(rz, rx) };
+  const far = Math.max(FOOT.line, within(ring, x, z) ? 0 : least), d = out + Math.max(FOOT.line, far + back);
+  return { x: (p.x + q.x) / 2 - rz * d, z: (p.z + q.z) / 2 + rx * d, yaw: Math.atan2(rz, rx), far };
 }

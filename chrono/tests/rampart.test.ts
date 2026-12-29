@@ -100,6 +100,9 @@ describe('the men on the wall', () => {
     const { army } = await field;
     for (const id of ['smol-ru-24', 'smol-ru-7']) { const a = army.units.find((q) => q.u.id === id)!; expect(a.men).toBe(4000); expect(a.whole?.men).toBe(30000); expect(a.parts.filter((p) => p.kind === 'foot').reduce((n, p) => n + p.men, 0) + a.parts.filter((p) => p.kind === 'skirm').reduce((n, p) => n + p.men, 0)).toBe(4000); }
     expect(ARMY_NOTES.some((q) => q.includes('Шамбре'))).toBe(true);
+    /* the men on the wall are of the unit's own number: nobody is added, nobody is lost */
+    const { b, g } = await field, bare = new Army(b, g, new Crowd(new THREE.DataTexture(new Float32Array(4), 2, 2, THREE.RedFormat, THREE.FloatType), new THREE.Vector4(0, 0, 1, 1), 1024, 16), ix, 1), count = (q: Army): Record<string, number> => Object.fromEntries(q.units.map((u) => [u.u.id, u.parts.filter((p) => p.kind === 'foot' || p.kind === 'skirm').reduce((n, p) => n + p.men, 0)]));
+    expect(count(army)).toEqual(count(bare));
   });
 });
 

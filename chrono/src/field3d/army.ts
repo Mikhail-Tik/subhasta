@@ -20,7 +20,7 @@ import { fromPlate, MATERIAL, type Palette } from './common';
 import { BACK_FOR, CLASH, type Crowd, type Fallen, type Formation, type Gait, hash11, seedOf, type UnitPose, type UnitSpec } from './crowd';
 import { type Deck, lengthOnWay, onWay, WayLine, Ways } from './crossing';
 import type { Masonry } from './plan1812';
-import { type Crenel, crenelsOf, FIRST, FOOT, GAP, footOf, type Garrison, lineOf, type Post, postsOf, within } from './shared/rampart';
+import { chainsOf, type Crenel, crenelsOf, FIRST, GAP, footOf, type Garrison, lineOf, type Post, postsOf, within } from './shared/rampart';
 import { FIGURE, heightOf, HEIGHTS, statureOf } from './shared/stature';
 import { type Aim, LAY, laying, type Mark, markOf } from './shared/laying';
 import { gunSeed, LATE, lateOf, READY, ROUND, type Rounds } from './shared/gunners';
@@ -191,7 +191,7 @@ const WAIT_NOTE = 'Ожидание под огнём — реконструкц
 /** L-101: what the card and «Источник» say of a soldier's height */
 const HEIGHT_NOTE = 'Рост солдат — реконструкция по измеренным долям. Средний рост 1022 русских рядовых 1812 г. — 165 см, у французской линейной пехоты — столько же, у лёгкой — 162 (Д. Г. Целорунго, «Офицеры и солдаты российской армии эпохи Отечественной войны 1812 года», Бородино, 2017, с. 176–177). Насколько выше были гренадеры и ниже стрелки — наше допущение. Рота строилась по росту справа налево: самая рослая треть — первая шеренга, самая малорослая — вторая, остальные — третья (Règlement concernant l’exercice et les manœuvres de l’infanterie, 1 августа 1791 г., изд. 1793, с. 7). К дню боя порядок нарушен: место павшего занимал тот, кто стоял сзади, поэтому почти треть людей стоит не по росту — это допущение.';
 /** L-117: of the men behind the teeth of a fortress wall */
-const WALL_NOTE = 'Люди на крепостной стене — реконструкция по свидетельству участника похода. Ж. де Шамбре о Смоленске 5 (17) августа 1812 г.: Дохтуров разместил войска «в предместьях, в наружных укреплениях, в прикрытых путях и за зубцами на верху стены» («dans les faubourgs, les ouvrages extérieurs, dans les chemins couverts et derrière les créneaux du sommet de la muraille»; G. de Chambray. Histoire de l’expédition de Russie. 2e éd. T. 1. Paris, 1825, p. 312–313; перевод редакции). Какие батальоны стояли наверху, у каких зубцов и сколько людей — наше допущение: по ряду в три человека на промежуток между зубцами. Потери стоявших на стене отдельно не показаны: они в общем числе части.';
+const WALL_NOTE = 'Люди на крепостной стене — реконструкция по свидетельству участника похода. Капитан конной артиллерии императорской гвардии Ж. де Шамбре о Смоленске 5 (17) августа 1812 г.: Дохтуров разместил войска «в предместьях, в наружных укреплениях, в прикрытых путях и за зубцами на верху стены» («dans les faubourgs, les ouvrages extérieurs, dans les chemins couverts et derrière les créneaux du sommet de la muraille»; G. de Chambray. Histoire de l’expédition de Russie. 2e éd. T. 1. Paris, 1825, p. 312–313; перевод редакции). Какие батальоны стояли наверху, у каких зубцов и сколько людей — наше допущение: по ряду в три человека на промежуток между зубцами. Потери стоявших на стене отдельно не показаны: они в общем числе части.';
 export const ARMY_NOTES: readonly string[] = [
   WALL_NOTE,
   'Знаки частей стоят там, куда их ставят записи плана, между записями — по прямой, и к минуте записи часть всегда на месте. Шаг — по уставу, где устав называет число: шаг в два фута (0,65 м), походом по дороге 85–90 шагов в минуту, скорым шагом 100 (французский устав 1 августа 1791 г., с. 22, 65, 130, 189–190); конь шагом 50–55, рысью 100–110, галопом 160–170 туазов в минуту (французский устав конницы 1788 г., с. 120); в атаку — рысью, после 500–600 шагов галопом, за 80–100 шагов «марш! марш!» (русский устав кавалерии 1797 г., с. 40). Реконструкция: последние 120 м атаки бегом (3 м/с), колонна к атаке строится в 600 м от цели, перестроение — 2,5 минуты, рысь — с 600 м, карьер — 8 м/с; один устав для обеих армий (русский пехотный устав 1797 г. даёт шаг не более ¾ аршина и 75 шагов в минуту — для церемониального марша).',
@@ -584,7 +584,10 @@ export class Army {
     const wet = (x: number, z: number): boolean => (!!brooks && brooks.near(x, z) < BROOK) || (!!river && this.g.waterAt(x, z) > EDGE * 0.6);
     for (const y of this.yards) taking.add(y, -Infinity, Infinity, YARD);
     /* L-117: nobody stands in the brick of a wall, and no enemy within the walls while they are held */
-    const clear = (s: Stand, dx: number, dz: number): boolean => !this.walls.length || s.at.every(({ i, b }) => { const q = { ...b, x: b.x + dx, z: b.z + dz }; return !this.brick(q) && !(this.besieges(s.a, this.plans.get(s.a.u.id)!.recs[i]!) && this.town(q)); });
+    const clear = (s: Stand, dx: number, dz: number): boolean => !this.walls.length || s.at.every(({ i, b }) => { const q = { ...b, x: b.x + dx, z: b.z + dz };
+      /* (a battery's teams may stand behind the wall its guns stand before) */
+      if (s.a.parts[s.own[0]!]!.kind === 'gun') { const w = this.laid.get(s.a)![i]![s.own[0]!]!, line = groundBlock(w.x + dx, w.z + dz, w.yaw, b.hx, 7); return !this.brick(line) && !(this.besieges(s.a, this.plans.get(s.a.u.id)!.recs[i]!) && this.town(line)); }
+      return !this.brick(q) && !(this.besieges(s.a, this.plans.get(s.a.u.id)!.recs[i]!) && this.town(q)); });
     for (const r of roads) taking.add(r.b, r.from, r.to, r.own);
     for (const s of stands) {
       const laid = this.laid.get(s.a)!, k = s.own[0]!;
@@ -605,8 +608,8 @@ export class Army {
       if (part.kind !== 'skirm' || !part.bat || !out.length) continue;
       const at = (d: number): { b: Block; from: number; to: number }[] => out.map(({ i, from, to }) => { const q = this.laid.get(s.a)![i]![s.own[0]!]!, lay = q.yaw; return { b: blockOf({ x: q.x + Math.sin(lay) * d, z: q.z - Math.cos(lay) * d, yaw: lay }, box), from, to }; });
       let best = AHEAD, least = Infinity;
-      const near = out.some(({ i }) => this.before.has(`${s.a.u.id}:${i}`));
-      for (const d of near ? FOOT.chains : CHAINS) {
+      const near = Math.min(...out.map(({ i }) => this.before.get(`${s.a.u.id}:${i}`) ?? 1e9));
+      for (const d of near < 1e9 ? chainsOf(near, AHEAD) : CHAINS) {
         let n = 0;
         for (const q of at(d)) n += taking.near(q.b, q.from, q.to).filter((t) => touch(q.b, t, 1)).length * 3 + chains.near(q.b, q.from, q.to).filter((t) => touch(q.b, t)).length + (this.walls.length && this.brick(q.b) ? 2 : 0);
         if (n < least) { least = n; best = d; }
@@ -619,8 +622,8 @@ export class Army {
 
   /* ───────── L-117: a fortress wall and those who stand about it ───────── */
   private readonly bricks: Block[] = [];
-  /** the records of the units that have come up to the wall */
-  private readonly before = new Set<string>();
+  /** the records of the units that have come up to the wall, and how far from it their first line is, m */
+  private readonly before = new Map<string, number>();
   private keepers: { side: FactionId; to: number; ring: Masonry['walls'][number]['pts'] } | null = null;
   private brick(b: Block): boolean { return this.bricks.some((w) => touch(b, w, 1)); }
   private town(b: Block): boolean {
@@ -632,9 +635,8 @@ export class Army {
   /* who has come up to the wall stands along its foot, his first line in one line with it: laid out across the field it went through the wall into the town */
   private outside<T extends { x: number; z: number; yaw: number }>(a: ArmyUnit, r: Rec, i: number, lay: number, at: T[]): T[] {
     if (!this.besieges(a, r) || !a.parts.some((p, k) => { if (p.kind !== 'foot' && p.kind !== 'horse' && p.kind !== 'gun') return false; const b = blockOf(at[k]!, this.ground(a, k, r.state)); return this.brick(b) || this.town(b); })) return at;
-    this.before.add(`${a.u.id}:${i}`);
     const c = Math.cos(lay), s = Math.sin(lay);
-    return a.parts.map((p, k) => { const q = at[k]!, dx = q.x - r.x, dz = q.z - r.z; return { ...q, ...footOf(this.keepers!.ring, r.x, r.z, dx * c + dz * s, Math.max(0, dz * c - dx * s), p.front) }; });
+    return a.parts.map((p, k) => { const q = at[k]!, dx = q.x - r.x, dz = q.z - r.z, { x, z, yaw, far } = footOf(this.keepers!.ring, r.x, r.z, dx * c + dz * s, dz * c - dx * s, p.front); this.before.set(`${a.u.id}:${i}`, far); return { ...q, x, z, yaw }; });
   }
 
   /** L-80: how far a unit stands from the spot of its record, to put its sign over its men, m */
