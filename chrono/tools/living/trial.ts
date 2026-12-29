@@ -33,29 +33,31 @@ const sun = new THREE.DirectionalLight(0xffe6c4, 2.9); sun.castShadow = true; su
 /** the rider's head, from the man's own place: comes along the road from his right, checks the horse for a moment, goes on */
 const rider = (t: number): V => { const s = -15 + 2.6 * Math.min(t, 4) + (t > 4 ? 4.2 * (1 - Math.exp(-(t - 4) * 0.62)) : 0) + (t > 9 ? 0.5 * 2.2 * Math.min(t - 9, 1.6) ** 2 / 1.6 + (t > 10.6 ? 2.2 * (t - 10.6) : 0) : 0); return [s, 2.25, 3.6]; };
 const { body, motion } = await loadLiving(); await skinReady();
-interface Seat { kind: string; person?: Person; doff?: Doff; cap?: Cap; draw: (t: number) => void; head: () => V }
+interface Seat { kind: string; /** the cameraman goes with the man, late and softly */ path?: V[]; person?: Person; doff?: Doff; cap?: Cap; draw: (t: number) => void; head: () => V }
 const seats: Seat[] = who.map((k, i) => {
   if (k === 'old') {
     const id = q.get('oldid') ?? 'peasant-host', f = { id, space: 'stand', dress: 'peasant-19c', pose: 'stand', at: [i * GAP, 0], turn: 180, height: 1.7, note: { text: id } } as unknown as Figure, see = YOUNGER_WAY.sees;
     const h = { attention: () => 1, way: () => ({ manner: 'idle' }), look: (_f: Figure, o: Parameters<typeof blend>[0], t: number) => { const r = rider(t), k1 = smooth(see, see + 0.6, t); return blend(o, { yaw: -Math.atan2(r[0], r[2]) * 0.75, pitch: 0.05, chest: -Math.atan2(r[0], r[2]) * 0.2 }, k1); } } as unknown as Heed;
-    let now = 0; h.attention = () => (now >= see ? 1 : 0); heedIn(h); const people = buildPeople([f], { year: 1812 })!; scene.add(people.mesh); people.mesh.traverse((o) => { o.castShadow = true; });
+    let now = 0; h.attention = () => (now >= see && now < see + 3.4 ? 1 : 0); heedIn(h); const people = buildPeople([f], { year: 1812 })!; scene.add(people.mesh); people.mesh.traverse((o) => { o.castShadow = true; });
     return { kind: k, draw: (t) => { now = t; people.update(t, 'stand', new Set()); }, head: () => [0, 1.58, 0] };
   }
   const L = k === 'ivan' ? YOUNGER : OLDER, w = k === 'ivan' ? YOUNGER_WAY : OLDER_WAY, person = makePerson(body, motion, L), cap = new Cap(L.felt, person.brim, L.id), doff = new Doff(person.man.rig, motion, w, cap, person.crown, person.eyesAt), g = new THREE.Group(); g.add(person.man.group, cap.mesh); g.position.x = i * GAP; scene.add(g);
   if (q.get('lod')) { person.man.look(Number(q.get('lod'))); if (Number(q.get('lod')) > 1) person.hairMeshes[2]!.visible = false; } if (q.get('bare')) cap.mesh.visible = false;
   return { kind: k, person, doff, cap, head: () => person.man.rig.X[body.index.head!]!, draw: (t) => {
-    const s = doff.at(t, rider); cap.set(s.cap); person.under.uBand.value.set(person.crown[1] + 0.004 + s.off * 1.5, person.crown[2], 0.17, 0); person.mood.uFeel.value.set(s.feel[0], s.feel[1], 0, 0); const R = person.man.rig; (['L', 'R'] as const).forEach((d, n) => { const a = R.X[R.i['thigh' + d]!]!, b = R.X[R.i['shin' + d]!]!; person.thighs.uThigh.value[n]!.set(a[0], a[1], a[2], 0.1); person.thighs.uKnee.value[n]!.set(b[0], b[1], b[2], 0.088); });
+    const s = doff.at(t, rider); cap.set(s.cap); person.under.uBand.value.set(person.crown[1] + 0.004 + s.off * 1.5, person.crown[2], 0.17, 0); person.mood.uFeel.value.set(s.feel[0], s.feel[1], 0, 0); const R = person.man.rig; (['L', 'R'] as const).forEach((d, n) => { const a = R.X[R.i['thigh' + d]!]!, b = R.X[R.i['shin' + d]!]!; person.thighs.uThigh.value[n]!.set(a[0], a[1], a[2], 0.112); person.thighs.uKnee.value[n]!.set(b[0], b[1], b[2], 0.106); });
   } };
 });
 await looksReady();
+for (const s of seats) if (s.doff) { const raw: V[] = []; for (let k = 0; k <= 40; k++) { s.doff.at(k / 2, rider); raw.push([...s.person!.man.rig.X[body.index.hips ?? 0]!] as V); } s.path = raw.map((_, k) => { const o: V = [0, 0, 0]; let w = 0; raw.forEach((p, j) => { const g = Math.exp(-(((j - k) / 2.2) ** 2)); w += g; o[0] += g * p[0]; o[2] += g * p[2]; }); return [o[0] / w, 0, o[2] / w]; }); }
+const along = (s: Seat, t: number): V => { if (!s.path) return [0, 0, 0]; const f = Math.min(39.99, Math.max(0, t * 2)), i = Math.floor(f), u = f - i, a = s.path[Math.max(0, i - 1)]!, b = s.path[i]!, c = s.path[i + 1]!, d = s.path[Math.min(40, i + 2)]!, cr = (k: 0 | 2): number => b[k] + 0.5 * u * (c[k] - a[k] + u * (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k] + u * (3 * (b[k] - c[k]) + d[k] - a[k]))); return [cr(0), 0, cr(2)]; };
 const cols = who.length, tw = W / cols, cams = who.map(() => new THREE.PerspectiveCamera(view === 'full' || view === 'back' ? 26 : view === 'face' ? 15 : view === 'hands' ? 19 : 24, tw / H, 0.05, 400)); renderer.setScissorTest(true);
 if (q.get('labels') !== '0') document.getElementById('labels')!.innerHTML = who.map((k, i) => `<div class="l" style="left:${i * tw}px;width:${tw}px">${name[k]}</div>`).join('');
-const yaw0 = q.get('yaw') ? (Number(q.get('yaw')) * Math.PI) / 180 : view === 'back' ? Math.PI - 0.55 : view === 'full' ? 0.32 : view === 'face' ? 0.1 : -0.3;
+const yaw0 = q.get('yaw') ? (Number(q.get('yaw')) * Math.PI) / 180 : view === 'back' ? Math.PI - 0.55 : view === 'full' ? 0.32 : view === 'face' ? 0.1 : view === 'close' ? 0.06 : -0.3;
 function frame(t: number): void {
   seats.forEach((s, i) => {
-    s.draw(t); const x = i * GAP, c = cams[i]!, tall = s.kind === 'yefim' ? 0.94 : 1, aim: V = view === 'full' || view === 'back' ? [0, 0.93 * tall, 0] : view === 'face' ? [0, 1.6 * tall, 0.05] : view === 'hands' ? [0, 1.12 * tall, 0.25] : [0, 1.34 * tall, 0.08], d = view === 'full' || view === 'back' ? 5.0 : view === 'face' ? 2.2 : view === 'hands' ? 2.0 : 2.45;
-    c.position.set(x + aim[0] + Math.sin(yaw0) * d, aim[1] + (view === 'full' ? 0.35 : view === 'back' ? 0.45 : 0.12), aim[2] + Math.cos(yaw0) * d); c.lookAt(x + aim[0], aim[1], aim[2]);
-    sun.target.position.set(x, 0.9, 0); sun.position.set(x - 2.6, 4.2, 3.1); (scene.getObjectByName('sky') as THREE.Object3D).position.copy(c.position);
+    s.draw(t); const go = along(s, t), soft = view === 'full' || view === 'back' ? 0.6 : 1, x = i * GAP + go[0] * soft, z = go[2] * soft, c = cams[i]!, tall = s.kind === 'yefim' ? 0.94 : 1, aim: V = view === 'full' || view === 'back' ? [0, 0.93 * tall, 0] : view === 'face' ? [0, 1.6 * tall, 0.05] : view === 'hands' ? [0, 1.12 * tall, 0.25] : [0, 1.4 * tall, 0.08], d = view === 'full' || view === 'back' ? 5.0 : view === 'face' ? 2.2 : view === 'hands' ? 2.0 : 2.7;
+    c.position.set(x + aim[0] + Math.sin(yaw0) * d, aim[1] + (view === 'full' ? 0.35 : view === 'back' ? 0.45 : 0.12), z + aim[2] + Math.cos(yaw0) * d); c.lookAt(x + aim[0], aim[1], z + aim[2]);
+    sun.target.position.set(x, 0.9, z); sun.position.set(x - 2.6, 4.2, z + 3.1); (scene.getObjectByName('sky') as THREE.Object3D).position.copy(c.position);
     renderer.setViewport(i * tw, 0, tw, H); renderer.setScissor(i * tw, 0, tw, H); renderer.render(scene, c);
   });
 }

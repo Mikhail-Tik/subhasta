@@ -31,10 +31,10 @@ const wear = once(() => {
 /** the two thighs as the shirt's skirt feels them: from the hip to the knee, with their thickness (man.ts sets them each picture) */
 export interface Thighs { uThigh: { value: THREE.Vector4[] }; uKnee: { value: THREE.Vector4[] } }
 export const thighs = (): Thighs => ({ uThigh: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uKnee: { value: [new THREE.Vector4(), new THREE.Vector4()] } });
-export interface Stuff { color: number; /** 0 linen, 1 felt, 2 bast plait, 3 braid */ kind: 0 | 1 | 2 | 3; stripe?: number; dust?: number; seed?: number; under?: Thighs; rough?: number }
+export interface Stuff { color: number; /** 0 linen, 1 felt, 2 bast plait, 3 braid */ kind: 0 | 1 | 2 | 3; stripe?: number; /** not drawn above this height (m, at rest): what the shirt covers */ hide?: number; dust?: number; seed?: number; under?: Thighs; rough?: number }
 export function cloth(s: Stuff): THREE.MeshStandardMaterial {
   const m = new THREE.MeshStandardMaterial({ color: s.color, roughness: s.rough ?? 0.92, side: THREE.DoubleSide }), stripe = new THREE.Color(s.stripe ?? s.color);
-  m.customProgramCacheKey = () => `living-cloth-${s.kind}-${s.under ? 1 : 0}-${s.stripe === undefined ? 0 : 1}`;
+  m.customProgramCacheKey = () => `living-cloth-${s.kind}-${s.under ? 1 : 0}-${s.stripe === undefined ? 0 : 1}-${s.hide?.toFixed(4) ?? ''}`;
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, { uLinen: { value: linen() }, uWear: { value: wear() }, uDust: { value: new THREE.Vector4(s.dust ?? 0.5, s.seed ?? 0, 0, 0) }, uStripe: { value: stripe }, ...(s.under ?? {}) });
     sh.vertexShader = sh.vertexShader.replace('#include <common>', /* glsl */ `#include <common>
@@ -60,6 +60,7 @@ export function cloth(s: Stuff): THREE.MeshStandardMaterial {
         /* strips of bast a finger wide, plaited aslant over and under */
         vec2 q = (abs(normalize(vRestN).y) > .6 ? vRest.xz : vec2(vRest.x + vRest.z, vRest.y)) / .0135; q = mat2(.707, -.707, .707, .707) * q; vec2 c = floor(q), f = fract(q); float over = mod(c.x + c.y, 2.); float e = over > .5 ? f.x : f.y, l = over > .5 ? f.y : f.x; gHeight = sqrt(max(0., 1. - pow(2. * e - 1., 2.))) * (.65 + .35 * sin(3.1416 * l));
         diffuseColor.rgb *= (.5 + .55 * gHeight) * (.82 + .3 * fract(sin(dot(c, vec2(12.9, 78.2))) * 43758.5)) * (.92 + .1 * sin(e * 40.));`}
+      ${s.hide === undefined ? '' : `if (vRest.y > ${s.hide.toFixed(4)}) discard; /* (under the shirt: never seen, and never through it) */`}
       ${s.stripe === undefined ? '' : /* glsl */ `{ float a = atan(vRest.z, abs(vRest.x) - .13) * .1, k = fract(a / .02); float in1 = smoothstep(.0, .06, k) * smoothstep(.36, .3, k); diffuseColor.rgb = mix(diffuseColor.rgb, uStripe * diffuseColor.rgb / max(vec3(.001), diffuse), .8 * in1); }`}
       /* the folds hold the shade, the ridges are rubbed paler */
       float fold = clamp(vHollow * ${s.kind === 3 ? '0.' : '8.'}, -.6, 1.); diffuseColor.rgb *= 1. - .62 * max(0., fold) + .16 * max(0., -fold);
@@ -131,7 +132,7 @@ export function hair(color: number, tips: number, under: Under): THREE.MeshStand
   m.customProgramCacheKey = () => 'living-hair';
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, { uLocks: { value: locks() }, uTips: { value: c }, ...under });
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 lock; attribute vec3 along; uniform vec4 uBand; varying float vOver; varying vec4 vLock; varying vec3 vAlong;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLock = lock; vOver = position.y - uBand.x - (position.z - uBand.y) * uBand.z;').replace('#include <skinnormal_vertex>', /* glsl */ `#include <skinnormal_vertex>
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 lock; attribute vec3 along; uniform vec4 uBand; varying float vOver; varying vec4 vLock; varying vec3 vAlong;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLock = lock; vOver = position.y - uBand.x - (position.z - uBand.y) * uBand.z;\n{ /* the hair that the edge of the hat presses to the head */ float k = smoothstep(-.085, -.02, vOver); vec2 c = vec2(transformed.x / .0885, (transformed.z - uBand.y) / .106); float l = length(c); if (l > 1.) transformed.xz = mix(transformed.xz, vec2(c.x * .0885 / l, c.y * .106 / l + uBand.y), .85 * k); }').replace('#include <skinnormal_vertex>', /* glsl */ `#include <skinnormal_vertex>
       vAlong = normalize(mat3(modelViewMatrix) * (mat3(skinMatrix) * along));`);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vLock; varying vec3 vAlong; varying float vOver; uniform sampler2D uLocks; uniform vec3 uTips;').replace('#include <color_fragment>', /* glsl */ `#include <color_fragment>
       if (vOver > 0.) discard; vec4 k4 = texture2D(uLocks, vLock.xy); diffuseColor.a = k4.a * (1. + .35 * smoothstep(.0008, .004, fwidth(vLock.x) * .02)); diffuseColor.rgb = mix(diffuseColor.rgb, uTips, .55 * vLock.y * vLock.y + .25 * (vLock.z - .5)) * (.5 + .62 * k4.r) * (.45 + .55 * smoothstep(0., .4, vLock.y)) * vLock.w;`)

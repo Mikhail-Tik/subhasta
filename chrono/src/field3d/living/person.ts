@@ -30,7 +30,7 @@ export function makePerson(body: Body, motion: Motion, L: Looks): Person {
   const dust = 0.55, linen = (color: number, more: object = {}): THREE.Material => cloth({ color, kind: 0, seed: L.seed, dust, ...more });
   const man = new Man(body, motion, by, [
     { part: 'skin', material: flesh(L.skin, mood), change, more: (g) => { g.setAttribute('tint', new THREE.BufferAttribute(tint, 3)); g.setAttribute('place', new THREE.BufferAttribute(place, 4)); g.setAttribute('glad', new THREE.BufferAttribute(glad, 3)); g.setAttribute('worry', new THREE.BufferAttribute(worry, 3)); } },
-    { part: 'shirt', material: linen(L.shirt, { under: th }) }, { part: 'trousers', material: linen(L.trousers, L.stripe === undefined ? {} : { stripe: L.stripe }) }, { part: 'wraps', material: linen(0xbdb398, { dust: 0.8 }) },
+    { part: 'shirt', material: linen(L.shirt, { under: th }) }, { part: 'trousers', material: linen(L.trousers, { hide: 0.67 * (J[ij.shinL!]![1] / body.joints[ij.shinL!]![1]!), ...(L.stripe === undefined ? {} : { stripe: L.stripe }) }) }, { part: 'wraps', material: linen(0xbdb398, { dust: 0.8 }) },
     { part: 'shoes', material: cloth({ color: 0xb4915a, kind: 2, dust: 0.75, seed: L.seed }) }, { part: 'belt', material: cloth({ color: L.belt, kind: 3, dust: 0.2 }) }, { part: 'cords', material: cloth({ color: 0x8a7350, kind: 1, dust: 0.6 }) },
   ]);
   /* ---- the eyes ---- */
@@ -39,7 +39,7 @@ export function makePerson(body: Body, motion: Motion, L: Looks): Person {
   const eyes = new THREE.BufferGeometry(); eyes.setAttribute('position', new THREE.Float32BufferAttribute(eg, 3)); eyes.setAttribute('normal', new THREE.Float32BufferAttribute(ea, 3)); eyes.setAttribute('ahead', new THREE.Float32BufferAttribute(ea, 3)); eyes.setAttribute('skinIndex', new THREE.Uint8BufferAttribute(ei, 4)); eyes.setAttribute('skinWeight', new THREE.Float32BufferAttribute(ew, 4)); eyes.setIndex(ix); man.add(eyes, eye(L.iris));
   /* ---- the hair ---- */
   const p = body.parts.skin!, tris = p.lods[0]!, grow = new Locks(skinP, man.meshes[0]!.geometry.getAttribute('normal').array as Float32Array, tris, p, E);
-  const under: Under = { uBand: { value: new THREE.Vector4(99, 0, 0, 0) } }, pal = hair(L.hair, L.tips, under), hairMeshes = [man.add(grow.head(L), pal), man.add(grow.beard(L), pal), man.add(grow.brows(L), hair(L.hair, L.hair, { uBand: { value: new THREE.Vector4(99, 0, 0, 0) } }))];
+  const under: Under = { uBand: { value: new THREE.Vector4(99, 0, 0, 0) } }, pal = hair(L.hair, L.tips, under), hairMeshes = [man.add(grow.head(L), pal), man.add(grow.beard(L), pal), man.add(grow.brows(L), hair(L.hair, L.tips, { uBand: { value: new THREE.Vector4(99, 0, 0, 0) } }))];
   /* the skin the hair grows out of is dark with it: between the locks one sees roots, not bare skin */
   { const base = new THREE.Color(L.skin), dark = new THREE.Color(L.hair).multiplyScalar(0.62), t3 = [dark.r / base.r, dark.g / base.g, dark.b / base.b], near = (f: (q: V) => number, q: V): number => { let s = 0; for (const [a, b] of [[0, 0], [0.005, 0], [-0.005, 0], [0, 0.005], [0, -0.005]] as const) s += clamp(f([q[0] + a, q[1] + b, q[2]])) / 5; return s; };
     for (let i = 0; i < p.n; i++) { const q: V = [skinP[3 * i]! - E[0], skinP[3 * i + 1]! - E[1], skinP[3 * i + 2]! - E[2]]; if (q[1] < -0.15 || Math.abs(q[0]) > 0.12) continue; const k = Math.max(0.8 * near((v) => grow.scalpAt(L, v), q), 0.62 * near((v) => grow.beardAt(v), q)); if (k > 0) for (let c = 0; c < 3; c++) tint[3 * i + c]! *= 1 + k * (t3[c]! - 1); }
@@ -113,7 +113,7 @@ class Locks {
     return this.ribbons(L.id + 'b', list, 6);
   }
   brows(L: Looks): THREE.BufferGeometry {
-    const thick = L.face.browThick ?? 1, list = this.roots(L.id + 'w', 420, (q) => { const x = Math.abs(q[0]); if (x < 0.012 || x > 0.052 || q[2] < -0.03) return 0; const y = 0.0195 + 0.006 * Math.sin(((x - 0.012) / 0.04) * 2.2) - 0.1 * Math.max(0, x - 0.04); return smooth(0.0052 * thick, 0.002, Math.abs(q[1] - y)); }).map((r, k) => { const s = Math.sign(r.p[0]), x = Math.abs(r.p[0]); return { ...r, long: 0.009 + 0.005 * own(L.id, 16000 + k), wide: 0.0026, rise: 0.0006, flow: (): V => [s, 0.55 - 14 * (x - 0.012) * 1.6 + 0.3 * (own(L.id, 17000 + k) - 0.5), 0], shade: 0.8 }; });
+    const thick = L.face.browThick ?? 1, list = this.roots(L.id + 'w', 900, (q) => { const x = Math.abs(q[0]); if (x < 0.012 || x > 0.052 || q[2] < -0.03) return 0; const y = 0.0195 + 0.006 * Math.sin(((x - 0.012) / 0.04) * 2.2) - 0.1 * Math.max(0, x - 0.04); return smooth(0.0052 * thick, 0.002, Math.abs(q[1] - y)); }).map((r, k) => { const s = Math.sign(r.p[0]), x = Math.abs(r.p[0]); return { ...r, long: 0.008 + 0.005 * own(L.id, 16000 + k), wide: 0.0015, rise: 0.0006, flow: (): V => [s, 0.55 - 14 * (x - 0.012) * 1.6 + 0.3 * (own(L.id, 17000 + k) - 0.5), 0], shade: 1.25 }; });
     return this.ribbons(L.id + 'w', list, 3);
   }
   /** the middle of the mouth, from the eyes' middle: the most forward point under the nose is the lips' line */

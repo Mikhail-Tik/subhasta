@@ -32,9 +32,9 @@ export class Cap {
   set(s: CapState): void {
     const P = this.pos.array as Float32Array;
     PROFILE.forEach(([r, y], j) => { for (let i = 0; i < AROUND; i++) {
-      const m = (i / AROUND) * 2 * Math.PI, a = m + s.spin, o = 3 * (j * AROUND + i), p = this.point(s, a, r, y, j > 9 ? 1 : 0), hi = Math.max(0, (y - 0.04) / 0.08);
+      const m = (i / AROUND) * 2 * Math.PI, a = m + s.spin, o = 3 * (j * AROUND + i), p = this.point(s, a, r, y, j > 9 ? 1 : 0), hi = Math.max(0, (y - 0.04) / 0.08), rim = Math.min(1, 1.7 * r);
       /* an old cap has its own shape: it leans, it is dented, its edge is not even */
-      p[0] += 0.007 * hi * Math.sin(2 * m + 6 * own(this.id, 4)) + 0.012 * hi * (own(this.id, 5) - 0.5); p[1] += 0.0045 * Math.sin(3 * m + 6 * own(this.id, 6)) * (j > 2 && j < 9 ? 1 : 0.3) - 0.012 * Math.min(1, hi) * Math.max(0, Math.sin(m * 1 + 6 * own(this.id, 7))); p[2] += 0.006 * hi * Math.sin(2 * m + 2);
+      p[0] += 0.007 * hi * rim * Math.sin(2 * m + 6 * own(this.id, 4)) + 0.012 * hi * (own(this.id, 5) - 0.5); p[1] += 0.0045 * rim * Math.sin(3 * m + 6 * own(this.id, 6)) * (j > 2 && j < 9 ? 1 : 0.3) - 0.012 * rim * Math.min(1, hi) * Math.max(0, Math.sin(m * 1 + 6 * own(this.id, 7))); p[2] += 0.006 * hi * rim * Math.sin(2 * m + 2);
       P[o] = p[0]; P[o + 1] = p[1]; P[o + 2] = p[2];
     } });
     this.pos.needsUpdate = true; this.mesh.geometry.computeVertexNormals(); this.mesh.position.set(...s.at); this.mesh.quaternion.set(...s.turn);

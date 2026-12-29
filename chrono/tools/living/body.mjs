@@ -160,14 +160,14 @@ const PARTS = {
   },
   /* the woven belt over the shirt, its ends let down at the left; the cords of the bast shoes wound crosswise up the foot-cloths */
   belt() {
-    const g = JSON.parse(readFileSync(join(made, 'shirt.json'), 'utf8')), H = g.hang, y = BELT + 0.026, r = new Float64Array(72);
+    const g = JSON.parse(readFileSync(join(made, 'shirt.json'), 'utf8')), H = g.hang, y = BELT + 0.035, r = new Float64Array(72);
     for (let v = 0; v < g.n; v++) if (Math.abs(H[3 * v + 1] - y) < 0.016 && Math.abs(H[3 * v]) < 0.2) { const t = Math.floor((Math.atan2(H[3 * v + 2], H[3 * v]) / (2 * Math.PI) + 1) * 72) % 72, l = Math.hypot(H[3 * v], H[3 * v + 2]); if (l < 0.19) r[t] = Math.max(r[t], l); }
     const base = girth(BELT); for (let k = 0; k < 72; k++) { const a = ((k + 0.5) / 72) * 2 * Math.PI, b = base(Math.cos(a), Math.sin(a)) + 0.01; r[k] = Math.min(Math.max(r[k], b), b + 0.012); }
     const s = Array.from(r, (_, k) => (r[(k + 71) % 72] + 2 * r[k] + r[(k + 1) % 72]) / 4), X = [], W = [], quads = [], wt = (w) => { const a = new Array(nB).fill(0); for (const [n, k] of w) a[bi[n]] = k; W.push(...a); };
     const tube = (pts, ry, rn, wOf, closed) => { /* pts: [point, outward, along] */ const S = 8, o0 = X.length / 3; pts.forEach(([p, out, t], i) => { const u = M.unit(M.cross(t, out)); for (let j = 0; j < S; j++) { const a = (j / S) * 2 * Math.PI, c = Math.cos(a), q = Math.sin(a), f = (x) => Math.sign(x) * Math.abs(x) ** 0.6; X.push(...p.map((c0, k) => c0 + u[k] * ry * f(q) + out[k] * rn * f(c))); wt(wOf(p, i)); } }); const L = pts.length; for (let i = 0; i < (closed ? L : L - 1); i++) for (let j = 0; j < S; j++) { const a = o0 + i * S, b = o0 + ((i + 1) % L) * S; quads.push([a + j, b + j, b + ((j + 1) % S), a + ((j + 1) % S)]); } };
     const at = (a) => { const f = ((a / (2 * Math.PI)) * 72 + 720 - 0.5) % 72, i = Math.floor(f), R = s[i] * (1 - f + i) + s[(i + 1) % 72] * (f - i) + 0.004; return [Math.cos(a) * R, y + 0.004 * Math.sin(a * 2 + 1), Math.sin(a) * R]; };
     const waistW = () => [['hips', 0.35], ['sp1', 0.65]];
-    tube(Array.from({ length: 72 }, (_, k) => { const a = (k / 72) * 2 * Math.PI, p = at(a), t = M.unit(M.sub(at(a + 0.05), at(a - 0.05))); return [p, M.unit(M.cross(t, [0, -1, 0])), t]; }), 0.0165, 0.0045, waistW, true);
+    tube(Array.from({ length: 72 }, (_, k) => { const a = (k / 72) * 2 * Math.PI, p = at(a), t = M.unit(M.sub(at(a + 0.05), at(a - 0.05))); return [p, M.unit(M.cross(t, [0, -1, 0])), t]; }), 0.0195, 0.0045, waistW, true);
     const a0 = 1.02, k0 = at(a0), n0 = M.unit([k0[0], 0, k0[2]]);
     tube(Array.from({ length: 7 }, (_, i) => { const t = (i / 6) * Math.PI * 2; return [M.sub(k0, [-n0[0] * 0.009 - 0.007 * Math.cos(t) * n0[2], -0.009 * Math.sin(t), -n0[2] * 0.009 + 0.007 * Math.cos(t) * n0[0]]), n0, M.unit([Math.sin(t) * n0[2], Math.cos(t), -Math.sin(t) * n0[0]])]; }), 0.008, 0.006, waistW, false);
     for (const [dx, len] of [[-0.008, 0.2], [0.012, 0.165]]) tube(Array.from({ length: 12 }, (_, i) => { const t = i / 11, w = 0.012 * Math.sin(t * 3) * t; return [[k0[0] + n0[0] * (0.01 + 0.012 * t) + dx * (1 + 1.2 * t) + w, k0[1] - 0.006 - len * t, k0[2] + n0[2] * (0.01 + 0.012 * t)], n0, [0, -1, 0]]; }), 0.0095, 0.0025, (_, i) => { const t = Math.min(0.55, i * 0.06); return [['hips', 1 - t], ['thighL', t]]; }, false);
