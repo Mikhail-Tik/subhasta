@@ -10,7 +10,8 @@ import * as THREE from 'three';
 import { hash11 } from '../drill';
 
 /** What stands on a peasant's lot, in its own frame: (a) away from the street, (b) to its right. Walls a0, a1, b0, b1; rails a0, b0, a1, b1. */
-export interface House { x: number; z: number; yaw: number; walls: (readonly [number, number, number, number])[]; rails: (readonly [number, number, number, number])[] }
+export interface House { x: number; z: number; yaw: number; walls: (readonly [number, number, number, number])[]; rails: (readonly [number, number, number, number])[];
+  /** L-122: its yard's gate stands open: the way in from the street to the door, in its own frame; and the street it stands on */ home?: readonly (readonly [number, number])[]; street?: readonly { x: number; z: number }[] }
 /** what a man does at his post: in the open with room to go about, in the open without it, at a corner whose wall is to his left or his right, behind what he fires over, waiting */
 export const POST_KIND = { open: 0, shut: 1, left: 2, right: 3, low: 4, wait: 5 } as const;
 /** how far he steps behind the corner and back from it to load, m; how low he bends behind a fence, m; the row's length and the rows */

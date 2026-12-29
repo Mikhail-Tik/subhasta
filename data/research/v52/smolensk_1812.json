@@ -4866,5 +4866,29 @@
     }
    ]
   }
- ]
+ ],
+ "exodus": {
+  "gate": "Молоховские ворота",
+  "from": "1812-08-17T14:10",
+  "to": "1812-08-17T20:10",
+  "parties": 2000,
+  "units": [
+   "smol-ru-3",
+   "smol-ru-24",
+   "smol-ru-7",
+   "smol-ru-27"
+  ],
+  "evidence": "mentioned",
+  "text": "Раненые 5 (17) августа 1812 г. идут от Малаховских ворот к мосту и за реку",
+  "placed": "принц Евгений Вюртембергский видел их за мостом и на улицах до Малаховских ворот; сколько их шло в какой час, кто с кем, каким шагом и куда за рекой — реконструкция",
+  "sources": [
+   {
+    "edition": "eugen-1862-2",
+    "page": "4",
+    "flag": "V",
+    "quote": "Jenseits der Brücke befand ich mich alsbald von einer so gedrängten Masse von Verwundeten umgeben, daß mir das Durchwinden fast unmöglich wurde",
+    "note": "толпа «von den Brücken bis zum Malachówskischen Thore die ganzen breiten Straßen anfüllte»"
+   }
+  ]
+ }
 }

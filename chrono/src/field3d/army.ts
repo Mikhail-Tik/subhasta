@@ -23,6 +23,7 @@ import type { Masonry } from './plan1812';
 import { chainsOf, type Crenel, crenelsOf, downFrom, FIRST, GAP, footOf, type Garrison, lineOf, onward, type Post, postsOf, type WayDown, within } from './shared/rampart';
 import { FIGURE, heightOf, HEIGHTS, statureOf } from './shared/stature';
 import { type House, nooksOf, postAt, type Posted, type Seeker } from './shared/posts';
+import { type Exodus, type Home, type Hit, passes, Wounded } from './shared/wounded';
 import { type Aim, LAY, laying, type Mark, markOf } from './shared/laying';
 import { gunSeed, LATE, lateOf, READY, ROUND, type Rounds } from './shared/gunners';
 import { hotOf } from './shared/underfire';
@@ -204,6 +205,8 @@ const WALL_NOTE = 'Люди на крепостной стене — рекон
 /** L-119: how long the men on the wall take to turn to the right before they go off, s (ours) */
 const FACING = 3;
 const DOWN_NOTE = 'Уход со стены — реконструкция. Капитан конной артиллерии императорской гвардии Ж. де Шамбре пишет о ночи на 6 (18) августа 1812 г., что город оставили «в порядке, быстро и в глубочайшей тишине» (Histoire de l’expédition de Russie. 2e éd. T. 1. Paris, 1825, с. 317–318; перевод редакции). Как сходили со стены, источник не говорит: через ближайшую башню, по трое в ряд — наше допущение.';
+/** L-122: the wounded who go through the town */
+const WOUNDED_NOTE = 'Раненые на улицах Смоленска — реконструкция по свидетельству очевидца. Принц Евгений Вюртембергский, командир 4-й пехотной дивизии, пишет о 5 (17) августа 1812 г.: за мостом его окружила «такая густая масса раненых», что пробиться было почти невозможно; ушедшие из боя заполняли «все широкие улицы от мостов до Малаховских ворот», а неприятельские ядра всё время били вдоль этого пути (Memoiren des Herzogs Eugen von Württemberg. T. 2. Frankfurt a. O., 1862, с. 4; перевод редакции). Сколько их шло в какой час, кто кого вёл, кого несли на ружьях, где садились отдохнуть и в какие дворы за Днепром их вели, источник не говорит: это наше допущение. Всего их не больше двух тысяч: столько лежит между двумя счетами русского урона — 4000 убитыми и ранеными по донесению Барклая-де-Толли и 6000 за 5 августа по Бутурлину и Толю (М. И. Богданович. История Отечественной войны 1812 года. Т. 1. СПб., 1859, с. 269).';
 export const ARMY_NOTES: readonly string[] = [
   WALL_NOTE,
   'Знаки частей стоят там, куда их ставят записи плана, между записями — по прямой, и к минуте записи часть всегда на месте. Шаг — по уставу, где устав называет число: шаг в два фута (0,65 м), походом по дороге 85–90 шагов в минуту, скорым шагом 100 (французский устав 1 августа 1791 г., с. 22, 65, 130, 189–190); конь шагом 50–55, рысью 100–110, галопом 160–170 туазов в минуту (французский устав конницы 1788 г., с. 120); в атаку — рысью, после 500–600 шагов галопом, за 80–100 шагов «марш! марш!» (русский устав кавалерии 1797 г., с. 40). Реконструкция: последние 120 м атаки бегом (3 м/с), колонна к атаке строится в 600 м от цели, перестроение — 2,5 минуты, рысь — с 600 м, карьер — 8 м/с; один устав для обеих армий (русский пехотный устав 1797 г. даёт шаг не более ¾ аршина и 75 шагов в минуту — для церемониального марша).',
@@ -413,14 +416,15 @@ export class Army {
         for (let j = 0; j < guns; j++) { const key = `${wi}:${a.u.id}:${j}`; if (!this.seats.has(key)) this.seats.set(key, taken[wi]!++); }
       }
     }
+    this.exodus = this.wayOut(stone); const clear = this.exodus ? this.kept(this.exodus) : [];
     const held = this.ways.lines.length;
-    this.layOut([]);
+    this.layOut(clear);
     /* nobody stands on the road while a column goes over a bridge by it: the ways are reckoned first, then the places again */
     const over = this.units.filter((a) => this.plans.get(a.u.id)!.legs.some((l) => l.over));
     if (over.length) {
       const roads = over.flatMap((a) => this.roadOf(a));
       this.ways.lines.length = held; this.tracks.clear(); this.overs = null; this.standing = new Taking();
-      this.layOut(roads);
+      this.layOut([...clear, ...roads]);
     }
     this.wayRound();
     this.assaults();
@@ -431,10 +435,68 @@ export class Army {
     for (const a of this.units) if (this.plans.get(a.u.id)!.legs.some((l) => l.over)) this.track(a);
     if (this.ways.lines.length) crowd.setWays(this.ways);
     this.lodge();
+    this.carryOff();
     this.losses();
     this.watch();
   }
   private readonly walls: Masonry['walls'];
+
+  /* ───────── L-122: the wounded who go through the town and over its bridge (shared/wounded.ts) ───────── */
+  private readonly exodus: { x: Exodus; line: WayLine; homes: { s: number; side: number; way: Home }[] } | null = null;
+  /** who goes: the figures, their rows of the crowd, whose they are */
+  wounded: { of: Wounded; rows: number[]; side: FactionId } | null = null;
+  /* from the gate's arch over the bridge that stands all the time to the street of the suburb behind it, and along it; the yards there whose gates stand open */
+  private wayOut(stone?: Masonry | null): { x: Exodus; line: WayLine; homes: { s: number; side: number; way: Home }[] } | null {
+    const x = stone?.exodus, net = this.g.roads, gate = stone?.towers.find((t) => t.gate && t.name === x?.gate), deck = net?.decks.find((d) => d.from === undefined);
+    if (!x || !net || !gate || !deck) return null;
+    const near = Math.hypot(deck.a.x - gate.x, deck.a.z - gate.z) < Math.hypot(deck.b.x - gate.x, deck.b.z - gate.z), s = near ? 1 : -1, far = near ? deck.fb : deck.fa;
+    const beyond = this.houses.filter((h) => h.street && ((h.x - far.x) * deck.ux + (h.z - far.z) * deck.uz) * s > 0 && Math.hypot(h.x - far.x, h.z - far.z) < 900), first = [...beyond].sort((p, q) => Math.hypot(p.x - far.x, p.z - far.z) - Math.hypot(q.x - far.x, q.z - far.z))[0], street = first?.street;
+    if (!street) return null;
+    /* the stretch of the street between the first of its houses and the last */
+    const run = new WayLine([...street]), own = beyond.filter((h) => h.street === street), along = (p: { x: number; z: number }, l: WayLine): { s: number; side: number } => {
+      let best = Infinity, at = { s: 0, side: 1 };
+      for (let i = 1; i < l.p.length; i++) { const a = l.p[i - 1]!, b = l.p[i]!, dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1, f = Math.min(1, Math.max(0, ((p.x - a.x) * dx + (p.z - a.z) * dz) / L2)), d = Math.hypot(a.x + dx * f - p.x, a.z + dz * f - p.z); if (d < best) { best = d; at = { s: a.s + (b.s - a.s) * f, side: dx * (p.z - a.z) - dz * (p.x - a.x) > 0 ? 1 : -1 }; } }
+      return at;
+    };
+    const on = own.map((h) => along(h, run).s), lo = Math.min(...on) - 14, hi = Math.max(...on) + 6, ends = [run.at(lo), run.at(hi)], back = Math.hypot(ends[1]!.x - far.x, ends[1]!.z - far.z) < Math.hypot(ends[0]!.x - far.x, ends[0]!.z - far.z);
+    const steps = Array.from({ length: 9 }, (_, i) => { const w = run.at(back ? hi + ((lo - hi) * i) / 8 : lo + ((hi - lo) * i) / 8); return { x: w.x, z: w.z }; });
+    const way = net.over({ x: gate.x, z: gate.z }, deck, near ? deck.a : deck.b, steps[0]!, this.g).line;
+    /* they come out from under the gate's arch, into the town */
+    const under = way.p.filter((q) => q.narrow < 0.62 && q.s < 90), mid = under.length ? way.at((under[0]!.s + under.at(-1)!.s) / 2) : null, inside = mid ? way.p.filter((q) => q.s > under.at(-1)!.s - 1) : way.p;
+    const line = new WayLine([...(mid ? [{ x: mid.x, z: mid.z, narrow: under[0]!.narrow }] : []), ...inside.slice(0, -1).map((q) => ({ x: q.x, z: q.z, narrow: q.narrow, ...(q.y > -9000 ? { y: q.y } : {}) })), ...steps]);
+    const homes = own.filter((h) => h.home).map((h) => { const c = Math.cos(h.yaw), n = Math.sin(h.yaw), to = h.home!.map(([a, b]) => ({ x: h.x + c * a - n * b, z: h.z + n * a + c * b })); return { ...along(to[0]!, line), way: to }; }).sort((p, q) => p.s - q.s);
+    return { x, line, homes };
+  }
+  /* nobody else takes his place on that way while they go by it */
+  private kept(e: { x: Exodus; line: WayLine }): { b: Block; from: number; to: number; own: null }[] {
+    const out: { b: Block; from: number; to: number; own: null }[] = [];
+    for (let s = 10; s < e.line.length; s += 20) { const q = e.line.at(s); out.push({ b: groundBlock(q.x, q.z, q.yaw, 8.6, 11), from: e.x.from * 60, to: (e.x.until + 75) * 60, own: null }); }
+    return out;
+  }
+  /** the town's houses are built: how broad its streets are, the wounded know from now on */
+  housed(solid: (x: number, z: number) => boolean): void { this.wounded?.of.widen(solid); }
+  private carryOff(): void {
+    const e = this.exodus; if (!e) return;
+    const whose = e.x.units.map((id) => this.byId.get(id)).filter((a): a is ArmyUnit => !!a && a.parts.some((p) => p.kind === 'foot'));
+    if (!whose.length) return;
+    /* the columns that go the same streets, over the same bridge */
+    const columns: { line: WayLine; off: number; at: number; long: number; v: number; came: number; half: number }[] = [];
+    for (const a of this.units) if (this.plans.get(a.u.id)!.legs.some((l) => l.over)) for (const row of this.track(a).ways) a.parts.forEach((part, k) => {
+      const o = row[k]!.over; if (!o || part.kind === 'crew' || part.kind === 'team' || o.came < e.x.from * 60 || o.off > (e.x.until + 75) * 60) return;
+      const long = part.wall ? part.front : lengthOnWay(part.spec, 'march', depthOf('march', part.men, { ...part.spec, crewPerGun: 8 }));
+      /* a company of skirmishers goes behind its battalion's column */
+      const deep = part.kind === 'skirm' && part.bat ? depthOf('march', part.bat.men, { ...part.bat.spec, crewPerGun: 8 }) + 2 : 0;
+      columns.push({ line: this.ways.lines[o.way]!, off: o.off, at: (o.at ?? 0) - deep, long, v: o.v, came: o.came, half: part.kind === 'horse' ? 4.3 : 3.7 });
+    });
+    const men = 256, rows = 5, of = new Wounded(e.line, e.x, (p) => columns.flatMap((c) => { const w = passes(p, c, 6); return w ? [{ from: w.from, to: w.to, half: c.half * Math.min(1, p.narrow) + Math.min(w.off, 2) }] : []; }), e.homes, rows, men, (x, z) => this.g.heightAt(x, z));
+    const own = Array.from({ length: rows }, (_, r) => {
+      const { officers: _o, colours: _c, id: _i, name: _n, ...like } = whose[r % whose.length]!.parts.find((p) => p.kind === 'foot')!.spec;
+      return this.crowd.add({ ...like, id: `wounded:${r}`, name: 'Раненые', men, files: men, ranks: 1, columnFiles: men });
+    });
+    this.wounded = { of, rows: own, side: whose[0]!.u.side };
+    this.crowd.follow(of);
+  }
+  private readonly hitAgain = (h: Hit): Fallen => ({ x: h.x, z: h.z, yaw: h.yaw + (hash11(h.t * 0.013) - 0.5) * 0.8, t: h.t, row: this.wounded!.rows[h.row]!, variant: 1, seed: hash11(h.t * 0.0071 + h.man) });
 
   /* ───────── L-118: who holds a village fights from its houses (shared/posts.ts) ───────── */
   /** by a part's row and the record it stands at: the post of each of its men */
@@ -608,7 +670,7 @@ export class Army {
   /* L-76: the places of all the parts at all the records. The units take their ground in the order they come to it (at one minute the
      smaller body first: its record says more of where it stood), each battalion with its company of skirmishers, each battery with
      its teams; one whose ground is taken stands aside (shared/elbowroom.ts). A battery in a work stays in it. */
-  private layOut(roads: readonly { b: Block; from: number; to: number; own: ArmyUnit }[]): void {
+  private layOut(roads: readonly { b: Block; from: number; to: number; own: ArmyUnit | null }[]): void {
     interface Stand { a: ArmyUnit; own: number[]; at: { i: number; b: Block; from: number; to: number }[]; from: number; seat: boolean; men: number; far: number }
     const stands: Stand[] = [], turned = (from: number, to: number): boolean => Math.abs(wrap(to - from)) > Math.PI / 2 + 1e-6;
     for (const a of this.units) {
@@ -1900,9 +1962,11 @@ export class Army {
     }
     this.firedGrid = this.engagedGrid.map((grid) => { const out = new Uint16Array(grid.length); for (let m = 0, n = 0; m < grid.length; m++) out[m] = n += grid[m]!; return out; });
     /* the ceilings, and each unit's curve under them */
+    const again = this.wounded ? this.wounded.of.hits.map(this.hitAgain) : [];   // L-122: who is hit once more on his way is one of the day's losses
     const drawn = new Map<FactionId, number>();
     for (const a of this.units) drawn.set(a.u.side, (drawn.get(a.u.side) ?? 0) + a.men + a.gunners);
     this.ledger.push(...ceilings(b, drawn));
+    for (const l of this.ledger) if (l.side === this.wounded?.side) l.ceiling -= again.length;
     const men = this.units.map((a) => a.men + a.gunners);
     const curves = cumulate(exposure, men, this.units.map((a) => a.u.side), this.ledger);
     /* each part's share, the seconds its men fall, and where each one lies */
@@ -1994,7 +2058,9 @@ export class Army {
       if (home && (mounted || Math.hypot(dx, dz) > ROOM.walks + 1.2)) { const from = packFrom(dx, dz); if (from) rec.from = from; }
       fallen.push(rec);
     }
-    for (const l of this.ledger) l.fallen = this.units.filter((a) => a.u.side === l.side).reduce((s, a) => s + a.parts.reduce((q, p) => q + p.falls.length, 0), 0);
+    for (const l of this.ledger) if (l.side === this.wounded?.side) l.ceiling += again.length;
+    fallen.push(...again);
+    for (const l of this.ledger) l.fallen = (l.side === this.wounded?.side ? again.length : 0) + this.units.filter((a) => a.u.side === l.side).reduce((s, a) => s + a.parts.reduce((q, p) => q + p.falls.length, 0), 0);
     this.crowd.setFallen(fallen);
     this.fallen = fallen;
   }
@@ -2004,6 +2070,7 @@ export class Army {
   update(sec: number, eye: THREE.Vector3, reach = 3200, now = unitsAt(this.b, sec / 60)): Emission[] {
     const g = this.g, here = this.atFrame;
     this.lastSec = sec;
+    if (this.wounded) { const there = this.wounded.of.tell(sec); this.wounded.rows.forEach((row, r) => this.crowd.set(row, { x: 0, z: 0, yaw: 0, form: 'open', gait: 'order', odometer: 0, alive: there ? 1 : 0, each: { of: this.wounded!.of, row: r } })); }
     here.clear();
     for (const x of now) here.set(x.u.id, x);
     const pts = now.map((x) => ({ x, p: g.toLocal(x.lat, x.lng) }));
@@ -2301,7 +2368,7 @@ export class Army {
   /** The card's lines on the losses drawn: per side, the figure, its ceiling for the men drawn, and how many lie at nightfall. */
   ledgerNotes(): string[] {
     const name = (s: FactionId): string => (s === 'russia' ? 'русских' : s === 'coalition' ? 'войск Наполеона' : s);
-    return this.ledger.map((l) => `Павших ${name(l.side)} к ночи на земле ${l.fallen.toLocaleString('ru-RU')}: потолок ${l.ceiling.toLocaleString('ru-RU')} — ${l.figure.toLocaleString('ru-RU')} («${l.what}») в доле нарисованных ${l.drawn.toLocaleString('ru-RU')} из ${l.strength.toLocaleString('ru-RU')} по наибольшей записи численности.`);
+    return [...(this.exodus ? [WOUNDED_NOTE] : []), ...this.ledger.map((l) => `Павших ${name(l.side)} к ночи на земле ${l.fallen.toLocaleString('ru-RU')}: потолок ${l.ceiling.toLocaleString('ru-RU')} — ${l.figure.toLocaleString('ru-RU')} («${l.what}») в доле нарисованных ${l.drawn.toLocaleString('ru-RU')} из ${l.strength.toLocaleString('ru-RU')} по наибольшей записи численности.`)];
   }
 
   of(id: string): ArmyUnit | undefined { return this.byId.get(id); }

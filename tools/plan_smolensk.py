@@ -220,6 +220,8 @@ out = {
                        **({'to': ll(b['to_px'])} if 'to_px' in b else {})} for b in reg.get('buildings', [])],
         # L-119: the boat bridges, there from an hour to an hour (minutes from the first day of the battle)
         'floats': [{'name': b['name'], 'at': ll(b['px']), 'to': ll(b['to_px']), 'w': b['w'], 'from': mins(b['from']), 'until': mins(b['to']), 'evidence': b['evidence'], 'placed': b['placed']} for b in reg.get('floats', [])],
+        # L-122: the wounded who go from a gate through the town and over its bridge: who says so, which gate, whose men, the minutes
+        **({'exodus': {**{k: reg['exodus'][k] for k in ('gate', 'parties', 'units', 'evidence', 'placed', 'sources')}, 'from': mins(reg['exodus']['from']), 'until': mins(reg['exodus']['to'])}} if 'exodus' in reg else {}),
     },
 }
 path = os.path.join(ROOT, 'docs', 'img', 'relief', 'field', 'smolensk-plan1812.json')

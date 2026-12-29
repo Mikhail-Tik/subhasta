@@ -706,6 +706,7 @@ export class FieldView {
         const city = new City(g, layout, this.plan.masonry, wm, lightShared, this.plan.blazes, this.compact,
           focus ? g.toLocal(focus.lat, focus.lng) : undefined);
         this.city = city;
+        this.army.housed((x, z) => city.solidAt(x, z) || izba(x, z));   // L-122
         this.crowd.among((x, z) => city.solidAt(x, z) || izba(x, z));   // L-75: the troops stand among the houses; L-114: and among those of the suburbs
         this.blaze?.on(city.roofs);
         this.scene.add(city.group);
