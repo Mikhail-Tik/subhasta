@@ -52,7 +52,7 @@ export class Man {
     for (const w of worn) {
       const p = body.parts[w.part]!, P = shaped(p, by); w.change?.(P, p); const h = hung(body, this.rig.J, P, p), d = dressed(h.P, p.lods[0]!, p.weld); h.back(d.normal); const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(d.normal, 3)); g.setAttribute('hollow', new THREE.BufferAttribute(d.hollow, 1));
-      g.setAttribute('skinIndex', new THREE.BufferAttribute(p.bone, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(p.weight, 4, true)); if (p.uv) g.setAttribute('uv', new THREE.BufferAttribute(p.uv, 2, true)); w.more?.(g, p);
+      g.setAttribute('skinIndex', new THREE.BufferAttribute(p.bone, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(p.weight, 4, true)); if (p.mark) g.setAttribute('mark', new THREE.BufferAttribute(Float32Array.from(p.mark), 1)); if (p.uv) g.setAttribute('uv', new THREE.BufferAttribute(p.uv, 2, true)); w.more?.(g, p);
       this.lods.push(p.lods.map((l) => { const c = new THREE.BufferGeometry(); for (const [k, a] of Object.entries(g.attributes)) c.setAttribute(k, a); c.setIndex(new THREE.BufferAttribute(l, 1)); return c; })); this.add(this.lods.at(-1)![0]!, w.material);
     }
   }

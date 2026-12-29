@@ -5,22 +5,26 @@ import type { Face } from '../room/figure';
 import { faceSource } from '../room/faces';
 import type { Body, Motion, Part } from './data';
 import { cloth, eye, flesh, hair, thighs, type Mood, type Thighs, type Under } from './look';
-import { Man, mixOf, type Shape } from './man';
+import { Man, mixOf, type Shape, type Worn } from './man';
 import { clamp, cross, dot, len, minus, own, plus, rot, smooth, times, unit, type V } from './q';
 
-export interface Looks { id: string; seed: number; shape: Shape; face: Face; old: number; skin: number; hair: number; tips: number; iris: number; beard: number; bald?: number; shirt: number; trousers: number; stripe?: number; belt: number }
+export interface Looks { id: string; seed: number; shape: Shape; face: Face; old: number; skin: number; hair: number; tips: number; iris: number; beard: number; bald?: number; shirt: number; trousers: number; stripe?: number; belt: number; /** a face of his own out of the wardrobe's file (data.ts `faces`) instead of a card of field3d/room */ own?: string; /** hair cut shorter: 1 as peasants wore it */ cut?: number; /** where hair grows on the face, if not all of it */ shaven?: 'moustache' | 'whiskers' }
 export interface Person { man: Man; mood: Mood; thighs: Thighs; eyesAt: V; under: Under; /** the head's own outline where a hat sits: its half-breadth by the angle from the front, in the head's bind place */ brim: (a: number) => number; crown: V; hairMeshes: THREE.SkinnedMesh[] }
 
-export function makePerson(body: Body, motion: Motion, L: Looks): Person {
+/** what he has on: the parts and their cloth (the peasant's own if nothing is said) */
+export type Dress = (th: Thighs, J: readonly V[]) => Worn[];
+export function makePerson(body: Body, motion: Motion, L: Looks, dress?: Dress): Person {
+  const mine = L.own ? body.faces[L.own]! : null;
   const by = mixOf(body, L.shape), src = faceSource(L.face, L.seed, L.old, L.shape.fat ?? 0.2, false, 0), feel = (f: Face['feel']): Float32Array => faceSource({ ...L.face, feel: f }, L.seed, L.old, L.shape.fat ?? 0.2, false, 0).q, gladQ = feel('laugh'), worryQ = feel('pain'), knitQ = feel('anger'), wonderQ = faceSource({ ...L.face, browH: (L.face.browH ?? 0) + 1, browSlant: (L.face.browSlant ?? 0) + 0.35, squint: [(L.face.squint?.[0] ?? 0) - 0.3, (L.face.squint?.[1] ?? 0) - 0.24] }, L.seed, L.old, L.shape.fat ?? 0.2, false, 0).q;
   const mood: Mood = { uFeel: { value: new THREE.Vector4() } }, th = thighs(), ij = body.index, J = body.joints.map((j, b) => [0, 1, 2].map((k) => j[k]! + by.reduce((s, w, q) => s + w * body.jointsBy[q]![b]![k]!, 0)) as V), E = times(plus(J[ij.eyeL!]!, J[ij.eyeR!]!), 0.5);
   const n0 = body.parts.skin!.n, crease = new Float32Array(2 * n0), tint = new Float32Array(3 * n0).fill(1), glad = new Float32Array(3 * n0), worry = new Float32Array(3 * n0), wonder = new Float32Array(3 * n0), knit = new Float32Array(3 * n0), feels = { glad, worry, wonder, knit }, place = new Float32Array(4 * n0); let skinP!: Float32Array;
   const change = (P: Float32Array, p: Part): void => {
     for (let i = 0; i < p.n; i++) {
       const f = p.face![i]!, y = P[3 * i + 1]!, u = p.uv![2 * i]! / 65535, v = p.uv![2 * i + 1]! / 65535, hand = body.bones[p.bone[4 * i]!]![0], isHand = /^(hand|f\d|fore)/.test(hand);
+      if (mine) for (let c = 0; c < 3; c++) P[3 * i + c]! += mine.scale * mine.by[3 * i + c]!;
       if (f !== 65535) {
         const k = smooth(E[1] - 0.165, E[1] - 0.118, y), q = [-src.q[3 * f]!, src.q[3 * f + 1]!, -src.q[3 * f + 2]!] as const;
-        for (let c = 0; c < 3; c++) { P[3 * i + c]! += k * (E[c]! + q[c]! - P[3 * i + c]!); const s = c === 1 ? 1 : -1; glad[3 * i + c] = s * k * (gladQ[3 * f + c]! - src.q[3 * f + c]!); worry[3 * i + c] = s * k * (worryQ[3 * f + c]! - src.q[3 * f + c]!); wonder[3 * i + c] = s * k * (wonderQ[3 * f + c]! - src.q[3 * f + c]!); knit[3 * i + c] = s * k * (knitQ[3 * f + c]! - src.q[3 * f + c]!); tint[3 * i + c] = src.tint[3 * f + c]!; }
+        for (let c = 0; c < 3; c++) { if (!mine) P[3 * i + c]! += k * (E[c]! + q[c]! - P[3 * i + c]!); const s = c === 1 ? 1 : -1; glad[3 * i + c] = s * k * (gladQ[3 * f + c]! - src.q[3 * f + c]!); worry[3 * i + c] = s * k * (worryQ[3 * f + c]! - src.q[3 * f + c]!); wonder[3 * i + c] = s * k * (wonderQ[3 * f + c]! - src.q[3 * f + c]!); knit[3 * i + c] = s * k * (knitQ[3 * f + c]! - src.q[3 * f + c]!); tint[3 * i + c] = src.tint[3 * f + c]!; }
       } else if (isHand) { const m = [0.93, 0.86, 0.84]; for (let c = 0; c < 3; c++) tint[3 * i + c] = m[c]!; }
       const inHead = !isHand && u >= 0.64 && v <= 0.82, inHand = isHand && u > 0.36 && u < 0.78 && v < 0.21;
       place[4 * i] = inHand ? (u - 0.36) / 0.42 : (u - 0.64) / 0.36; place[4 * i + 1] = inHand ? v / 0.21 : v / 0.82; place[4 * i + 2] = inHand ? 1 : inHead ? 0 : -1; place[4 * i + 3] = clamp(L.old);
@@ -43,19 +47,19 @@ export function makePerson(body: Body, motion: Motion, L: Looks): Person {
   const dust = 0.55, linen = (color: number, more: object = {}): THREE.Material => cloth({ color, kind: 0, seed: L.seed, dust, ...more });
   const man = new Man(body, motion, by, [
     { part: 'skin', material: flesh(L.skin, mood), change, more: (g) => { g.setAttribute('tint', new THREE.BufferAttribute(tint, 3)); g.setAttribute('place', new THREE.BufferAttribute(place, 4)); g.setAttribute('crease', new THREE.BufferAttribute(crease, 2)); for (const [k, a] of Object.entries(feels)) g.setAttribute(k, new THREE.BufferAttribute(a, 3)); } },
-    { part: 'shirt', material: linen(L.shirt, { under: th }) }, { part: 'trousers', material: linen(L.trousers, { hide: 0.67 * (J[ij.shinL!]![1] / body.joints[ij.shinL!]![1]!), ...(L.stripe === undefined ? {} : { stripe: L.stripe }) }) }, { part: 'wraps', material: linen(0xbdb398, { dust: 0.8 }) },
-    { part: 'shoes', material: cloth({ color: 0xb4915a, kind: 2, dust: 0.75, seed: L.seed }) }, { part: 'belt', material: cloth({ color: L.belt, kind: 3, dust: 0.2 }) }, { part: 'cords', material: cloth({ color: 0x8a7350, kind: 1, dust: 0.6 }) },
+    ...(dress ? dress(th, J) : [{ part: 'shirt', material: linen(L.shirt, { under: th }) }, { part: 'trousers', material: linen(L.trousers, { hide: 0.67 * (J[ij.shinL!]![1] / body.joints[ij.shinL!]![1]!), ...(L.stripe === undefined ? {} : { stripe: L.stripe }) }) }, { part: 'wraps', material: linen(0xbdb398, { dust: 0.8 }) },
+    { part: 'shoes', material: cloth({ color: 0xb4915a, kind: 2, dust: 0.75, seed: L.seed }) }, { part: 'belt', material: cloth({ color: L.belt, kind: 3, dust: 0.2 }) }, { part: 'cords', material: cloth({ color: 0x8a7350, kind: 1, dust: 0.6 }) }]),
   ]);
   /* ---- the eyes ---- */
   const ball = new THREE.SphereGeometry(1, 20, 14), eg: number[] = [], ea: number[] = [], ei: number[] = [], ew: number[] = [], ix: number[] = [], bp = ball.getAttribute('position');
-  (['L', 'R'] as const).forEach((s, k) => { const at = J[ij['eye' + s]!]!, e = src.eyes[k === 0 ? 0 : 1]!, c: V = [Math.sign(at[0]) * Math.abs(e[0]!), E[1] + e[1]!, E[2] - e[2]!], b = ij['eye' + s]!, r = src.eyeR * 0.985, o = eg.length / 3; for (let i = 0; i < bp.count; i++) { eg.push(c[0] + r * bp.getX(i), c[1] + r * bp.getY(i), c[2] + r * bp.getZ(i)); ea.push(bp.getX(i), bp.getY(i), bp.getZ(i)); ei.push(b, 0, 0, 0); ew.push(1, 0, 0, 0); } for (const q of ball.index!.array) ix.push(o + q); });
+  (['L', 'R'] as const).forEach((s, k) => { const at = J[ij['eye' + s]!]!, e = src.eyes[k === 0 ? 0 : 1]!, c: V = mine ? plus(at, minus(mine.eyes[k]!.at, body.joints[ij['eye' + s]!]! as V)) : [Math.sign(at[0]) * Math.abs(e[0]!), E[1] + e[1]!, E[2] - e[2]!], b = ij['eye' + s]!, r = mine ? mine.eyes[k]!.r * 0.985 : src.eyeR * 0.985, o = eg.length / 3; for (let i = 0; i < bp.count; i++) { eg.push(c[0] + r * bp.getX(i), c[1] + r * bp.getY(i), c[2] + r * bp.getZ(i)); ea.push(bp.getX(i), bp.getY(i), bp.getZ(i)); ei.push(b, 0, 0, 0); ew.push(1, 0, 0, 0); } for (const q of ball.index!.array) ix.push(o + q); });
   const eyes = new THREE.BufferGeometry(); eyes.setAttribute('position', new THREE.Float32BufferAttribute(eg, 3)); eyes.setAttribute('normal', new THREE.Float32BufferAttribute(ea, 3)); eyes.setAttribute('ahead', new THREE.Float32BufferAttribute(ea, 3)); eyes.setAttribute('skinIndex', new THREE.Uint8BufferAttribute(ei, 4)); eyes.setAttribute('skinWeight', new THREE.Float32BufferAttribute(ew, 4)); eyes.setIndex(ix); man.add(eyes, eye(L.iris));
   /* ---- the hair ---- */
   const p = body.parts.skin!, tris = p.lods[0]!, grow = new Locks(skinP, man.meshes[0]!.geometry.getAttribute('normal').array as Float32Array, tris, p, E, feels);
   const under: Under = { uBand: { value: new THREE.Vector4(99, 0, 0, 0) }, uTug: { value: new THREE.Vector4(0, 0, 0, E[1] + 0.043) } }, pal = hair(L.hair, L.tips, under), hairMeshes = [man.add(grow.head(L), pal, [1, 0.5, 0.14]), man.add(grow.beard(L), hair(L.hair, L.tips, under, mood), [1, 0.5, 0.18]), man.add(grow.brows(L), hair(L.hair, L.tips, { uBand: { value: new THREE.Vector4(99, 0, 0, 0) } }, mood), [1, 0.5, 0])];
   /* the skin the hair grows out of is dark with it: between the locks one sees roots, not bare skin */
   { const base = new THREE.Color(L.skin), dark = new THREE.Color(L.hair).multiplyScalar(0.62), t3 = [dark.r / base.r, dark.g / base.g, dark.b / base.b], near = (f: (q: V) => number, q: V): number => { let s = 0; for (const [a, b] of [[0, 0], [0.005, 0], [-0.005, 0], [0, 0.005], [0, -0.005]] as const) s += clamp(f([q[0] + a, q[1] + b, q[2]])) / 5; return s; };
-    for (let i = 0; i < p.n; i++) { const q: V = [skinP[3 * i]! - E[0], skinP[3 * i + 1]! - E[1], skinP[3 * i + 2]! - E[2]]; if (q[1] < -0.15 || Math.abs(q[0]) > 0.12) continue; const k = Math.max(0.8 * near((v) => grow.scalpAt(L, v), q), (L.beard ? 0.62 : 0) * near((v) => grow.beardAt(v), q)); if (k > 0) for (let c = 0; c < 3; c++) tint[3 * i + c]! *= 1 + k * (t3[c]! - 1); }
+    for (let i = 0; i < p.n; i++) { const q: V = [skinP[3 * i]! - E[0], skinP[3 * i + 1]! - E[1], skinP[3 * i + 2]! - E[2]]; if (q[1] < -0.15 || Math.abs(q[0]) > 0.12) continue; const k = Math.max(0.8 * near((v) => grow.scalpAt(L, v), q), (L.beard ? 0.62 : 0) * near((v) => grow.beardAt(v) * grow.kept(L, v), q)); if (k > 0) for (let c = 0; c < 3; c++) tint[3 * i + c]! *= 1 + k * (t3[c]! - 1); }
     (man.meshes[0]!.geometry.getAttribute('tint') as THREE.BufferAttribute).needsUpdate = true; }
   const crown: V = [0, E[1] + 0.043, E[2] - 0.093];
   /* the head's outline at the height of a hat's band */
@@ -112,7 +116,7 @@ class Locks {
       /* (at the edge of the forehead the hair is fine and short and grows by single locks; among the rest one in five is loose: longer or
          shorter than its neighbours, and off the head) */
       const edge = 1 - smooth(0.25, 1, this.scalpAt(L, q)), loose = own(L.id, 10000 + k) < 0.2 ? 1 : 0, vary = 0.78 + 0.5 * own(L.id, 10500 + k) ** 1.5;
-      return { ...r, long: long * vary * (1 - 0.35 * edge), wide: (0.0085 + 0.006 * own(L.id, 7000 + k)) * (1 - 0.6 * edge) * (1 - 0.45 * loose), rise: 0.003 + 0.005 * own(L.id, 8000 + k) + 0.007 * loose - 0.002 * edge, flow, shade: (0.72 + 0.42 * own(L.id, 9000 + k)) * (1 + 0.15 * edge) };
+      return { ...r, long: long * vary * (1 - 0.35 * edge) * (L.cut ?? 1), wide: (0.0085 + 0.006 * own(L.id, 7000 + k)) * (1 - 0.6 * edge) * (1 - 0.45 * loose), rise: 0.003 + 0.005 * own(L.id, 8000 + k) + 0.007 * loose - 0.002 * edge, flow, shade: (0.72 + 0.42 * own(L.id, 9000 + k)) * (1 + 0.15 * edge) };
     });
     return this.ribbons(L.id + 'h', list, 7);
   }
@@ -123,8 +127,10 @@ class Locks {
       const top = x < 0.034 ? M[1] + 0.017 : M[1] + 0.012 + (x - 0.034) * 0.62; /* the cheek's edge climbs to the ear */
       const m = x < 0.034 && q[1] > M[1] ? 1.6 * smooth(M[1] + 0.0165, M[1] + 0.012, q[1]) : smooth(0.004, -0.014, q[1] - top + 0.003 * Math.sin(q[0] * 260 + q[2] * 190)); return q[1] < -0.128 + 0.25 * Math.max(0, -q[2] - 0.03) ? 0 : m;
   }
+  /** a man of the town shaves all but his moustache, or all but the whiskers before the ear */
+  kept(L: Looks, q: V): number { if (!L.shaven) return 1; const M = (this.lips ??= this.mouth()), x = Math.abs(q[0]); return L.shaven === 'moustache' ? (x < 0.034 && q[1] > M[1] + 0.002 ? 1 : 0) : smooth(0.05, 0.058, x) * smooth(M[1] - 0.012, M[1] + 0.004, q[1]); }
   beard(L: Looks): THREE.BufferGeometry {
-    const M = (this.lips ??= this.mouth()), list = this.roots(L.id + 'b', L.beard ? Math.round(2100 * clamp(L.beard + 0.3)) : 0, (q) => this.beardAt(q)).map((r, k) => {
+    const M = (this.lips ??= this.mouth()), list = this.roots(L.id + 'b', L.beard ? Math.round(2100 * clamp(L.beard + 0.3)) : 0, (q) => this.beardAt(q) * this.kept(L, q)).map((r, k) => {
       const q = minus(r.p, this.E), x = Math.abs(q[0]), s = Math.sign(q[0]) || 1, tache = q[1] > M[1] + 0.002 && x < 0.036, chin = smooth(0.05, 0.0, x) * smooth(M[1], M[1] - 0.03, q[1]), wob = own(L.id, 11000 + k) - 0.5;
       const curl = 5 + 5 * own(L.id, 11500 + k), ph = 6.28 * own(L.id, 11700 + k), short = 0.45 + 0.75 * own(L.id, 13500 + k); const long = tache ? 0.03 + 0.016 * own(L.id, 12000 + k) : (0.016 + 0.058 * chin * short + 0.018 * own(L.id, 13000 + k)) * (0.6 + 0.8 * L.beard);
       const flow = (_p: V, v: number): V => (tache ? [s * (0.75 - 0.1 * v), -0.6 - 0.5 * v, 0.1 - 0.3 * v] : [-s * 0.12 * chin + 0.35 * wob + 0.42 * Math.sin(curl * v * 1.6 + ph) * (0.35 + v), -1, 0.42 * chin * (1 - v) + 0.1 + 0.25 * wob - 0.25 * smooth(0.03, 0.07, x)]);

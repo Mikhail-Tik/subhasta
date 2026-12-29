@@ -192,4 +192,4 @@ const PARTS = {
 };
 if (process.env.CHECK) { const S = M.blend(J, stand(1), rig.W, nv); writeFileSync('/tmp/liv/bodyP.json', JSON.stringify({ P: Array.from(M.skin(P, S)), T: M.trisOf(quadsOf('body')) })); }
 for (const [n, f] of Object.entries(PARTS)) if (only.length ? only.includes(n) : !existsSync(join(made, n + '.json'))) { console.time(n); f(); console.timeEnd(n); }
-export { M, o, P, J, jd, names, shapes, rig, nv, stand, made, out, bodyV, tights };
+export { M, o, P, J, jd, names, shapes, rig, nv, stand, made, out, bodyV, tights, fine, bP, bT, nB, bi, D, sst, armW, legW, mid, avg, pos, wei, putWei, letDown, loopAt, girth, save, refine, overAt, bodyAt, only };

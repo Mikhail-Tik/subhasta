@@ -31,17 +31,17 @@ const wear = once(() => {
 /** the two thighs as the shirt's skirt feels them: from the hip to the knee, with their thickness (man.ts sets them each picture) */
 export interface Thighs { uThigh: { value: THREE.Vector4[] }; uKnee: { value: THREE.Vector4[] } }
 export const thighs = (): Thighs => ({ uThigh: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uKnee: { value: [new THREE.Vector4(), new THREE.Vector4()] } });
-export interface Stuff { color: number; /** 0 linen, 1 felt, 2 bast plait, 3 braid */ kind: 0 | 1 | 2 | 3; stripe?: number; /** not drawn above this height (m, at rest): what the shirt covers */ hide?: number; dust?: number; seed?: number; under?: Thighs; rough?: number }
+export interface Stuff { color: number; /** 0 linen, 1 felt, 2 bast plait, 3 braid */ kind: 0 | 1 | 2 | 3; stripe?: number; /** not drawn above this height (m, at rest): what the shirt covers */ hide?: number; dust?: number; seed?: number; under?: Thighs; rough?: number; /** the collar's own cloth (points marked in the file) */ collar?: number; /** a coat buttoned over: how far to his right the edge lies, m, and from which height down */ front?: [x: number, top: number] }
 export function cloth(s: Stuff): THREE.MeshStandardMaterial {
-  const m = new THREE.MeshStandardMaterial({ color: s.color, roughness: s.rough ?? 0.92, side: THREE.DoubleSide }), stripe = new THREE.Color(s.stripe ?? s.color);
-  m.customProgramCacheKey = () => `living-cloth-${s.kind}-${s.under ? 1 : 0}-${s.stripe === undefined ? 0 : 1}-${s.hide?.toFixed(4) ?? ''}`;
+  const m = new THREE.MeshStandardMaterial({ color: s.color, roughness: s.rough ?? 0.92, side: THREE.DoubleSide }), neckColor = new THREE.Color(s.collar ?? s.color), stripe = new THREE.Color(s.stripe ?? s.color);
+  m.customProgramCacheKey = () => `living-cloth-${s.kind}-${s.under ? 1 : 0}-${s.stripe === undefined ? 0 : 1}-${s.hide?.toFixed(4) ?? ''}-${s.collar === undefined ? 0 : 1}-${s.front?.join() ?? ''}`;
   m.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, { uLinen: { value: linen() }, uWear: { value: wear() }, uDust: { value: new THREE.Vector4(s.dust ?? 0.5, s.seed ?? 0, 0, 0) }, uStripe: { value: stripe }, ...(s.under ?? {}) });
+    Object.assign(sh.uniforms, { uLinen: { value: linen() }, uWear: { value: wear() }, uDust: { value: new THREE.Vector4(s.dust ?? 0.5, s.seed ?? 0, 0, 0) }, uStripe: { value: stripe }, uCollar: { value: neckColor }, ...(s.under ?? {}) });
     sh.vertexShader = sh.vertexShader.replace('#include <common>', /* glsl */ `#include <common>
-      attribute float hollow; varying float vHollow; varying vec3 vRest, vRestN;
+      attribute float hollow; varying float vHollow; varying vec3 vRest, vRestN; ${s.collar === undefined ? '' : 'attribute float mark; varying float vMark;'}
       ${s.under ? 'uniform vec4 uThigh[2]; uniform vec4 uKnee[2];' : ''}`)
       .replace('#include <begin_vertex>', /* glsl */ `#include <begin_vertex>
-      vHollow = hollow; vRest = position; vRestN = normal;`)
+      vHollow = hollow; vRest = position; vRestN = normal; ${s.collar === undefined ? '' : 'vMark = mark;'}`)
       .replace('#include <skinning_vertex>', /* glsl */ `#include <skinning_vertex>
       ${s.under ? /* glsl */ `if (position.y < 1.0 && abs(position.x) < .32) {
         /* the skirt lies on the thighs: what would be inside them is laid out over them */
@@ -49,7 +49,7 @@ export function cloth(s: Stuff): THREE.MeshStandardMaterial {
         for (int k = 0; k < 2; k++) { vec3 a = uThigh[k].xyz, ab = uKnee[k].xyz - a; float t = clamp(dot(transformed - a, ab) / dot(ab, ab), 0., 1.15); vec3 c = a + ab * t, d = transformed - c; d -= ab * dot(d, ab) / dot(ab, ab); float r = mix(uThigh[k].w, uKnee[k].w, min(t, 1.)), l = max(length(d), 1e-4); float over = r - l; float push = over > 0. ? over : 0.; push = mix(push, .5 * (over + sqrt(over * over + 9e-5)), 1.); transformed += d / l * push * lie; }
       }` : ''}`);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', /* glsl */ `#include <common>
-      varying float vHollow; varying vec3 vRest, vRestN; uniform sampler2D uLinen, uWear; uniform vec4 uDust; uniform vec3 uStripe; float gHeight;`)
+      varying float vHollow; varying vec3 vRest, vRestN; ${s.collar === undefined ? '' : 'varying float vMark; uniform vec3 uCollar;'} uniform sampler2D uLinen, uWear; uniform vec4 uDust; uniform vec3 uStripe; float gHeight;`)
       .replace('#include <color_fragment>', /* glsl */ `#include <color_fragment>
       vec3 bw = pow(abs(normalize(vRestN)), vec3(4.)); bw /= bw.x + bw.y + bw.z;
       vec2 pz = vRest.xy, px = vRest.zy, py = vRest.xz;
@@ -62,6 +62,8 @@ export function cloth(s: Stuff): THREE.MeshStandardMaterial {
         diffuseColor.rgb *= (.5 + .55 * gHeight) * (.82 + .3 * fract(sin(dot(c, vec2(12.9, 78.2))) * 43758.5)) * (.92 + .1 * sin(e * 40.));`}
       ${s.hide === undefined ? '' : `if (vRest.y > ${s.hide.toFixed(4)}) discard; /* (under the shirt: never seen, and never through it) */`}
       ${s.stripe === undefined ? '' : /* glsl */ `{ float a = atan(vRest.z, abs(vRest.x) - .13) * .1, k = fract(a / .02); float in1 = smoothstep(.0, .06, k) * smoothstep(.36, .3, k); diffuseColor.rgb = mix(diffuseColor.rgb, uStripe * diffuseColor.rgb / max(vec3(.001), diffuse), .8 * in1); }`}
+      ${s.collar === undefined ? '' : 'diffuseColor.rgb = mix(diffuseColor.rgb, uCollar * diffuseColor.rgb / max(vec3(.001), diffuse), smoothstep(.45, .55, vMark));'}
+      ${s.front ? /* glsl */ `if (vRest.z > .02 && vRest.y < ${s.front[1].toFixed(3)}) { float at = vRest.x - (${s.front[0].toFixed(3)}) - .003 * sin(vRest.y * 11.); diffuseColor.rgb *= 1. - .7 * smoothstep(.0035, .0008, abs(at)) - .22 * smoothstep(.016, .0, at) * step(0., at); gHeight += 2.2 * smoothstep(-.002, .002, -at); }` : ''}
       /* the folds hold the shade, the ridges are rubbed paler */
       float fold = clamp(vHollow * ${s.kind === 3 ? '0.' : '8.'}, -.6, 1.); fold = min(fold, mix(1., .3, smoothstep(1.12, 1.24, vRest.y))); /* (under the arm the sleeve lies on the shirt only while the arm hangs) */ diffuseColor.rgb *= 1. - .62 * max(0., fold) + .16 * max(0., -fold);
       /* the road's dust from the feet up, and what a week of wearing leaves */

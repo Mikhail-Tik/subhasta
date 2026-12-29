@@ -2,7 +2,9 @@
    body.bin): a line of JSON, then the numbers. Positions int16 (metres × 17000), the changes of years, weight, build and height int8,
    four bones a point. The clothes' far views are the same points with fewer faces (each refinement of the net keeps the points it began
    from); the skin's are found by folding edges into their ends.
-     node tools/living/pack.mjs <folder with MakeHuman's files> */
+     node tools/living/pack.mjs <folder with MakeHuman's files> [1837]
+   With 1837 the clothes of dress1837.mjs go into dress1837.bin instead, with the gloves cut from the skin's own net and the two faces the
+   duel's lane weighed against the portraits (tools/duel/faces.py there), as changes of the same skin. */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { M, o, P, J, jd, names, shapes, stand, rig, nv, made, out, tights } from './body.mjs';
@@ -18,16 +20,17 @@ const add = (name, n, X, W, lods, by, extra = {}) => {
 /* the clothes: they follow the body under them */
 const cloud = new Float64Array(tights.n * 3); for (let v = 0; v < tights.n; v++) for (let k = 0; k < 3; k++) cloud[3 * v + k] = tights.A[v * tights.D + k];
 const near = (X, v) => { const l = []; for (let i = 0; i < tights.n; i++) { const d2 = (X[3 * v] - cloud[3 * i]) ** 2 + (X[3 * v + 1] - cloud[3 * i + 1]) ** 2 + (X[3 * v + 2] - cloud[3 * i + 2]) ** 2; l.push([d2, i]); } const dm = Math.min(...l.map((x) => x[0])), s = 0.0008 + 0.35 * dm; return l.filter((x) => x[0] < dm + 5 * s).map(([d2, i]) => [Math.exp(-(d2 - dm) / s), tights.from[i]]); };
-for (const [name, levels] of [['shirt', 3], ['trousers', 3], ['wraps', 3], ['shoes', 3], ['belt', 1], ['cords', 1]]) {
+const late = process.argv[3] === '1837';
+for (const [name, levels] of late ? [['trousers37', 3], ['boots', 3], ['stock', 1], ['frock', 3], ['officer', 3], ['greatcoat', 3], ['cape', 2], ['frockButtons', 1], ['officerButtons', 1], ['greatButtons', 1]] : [['shirt', 3], ['trousers', 3], ['wraps', 3], ['shoes', 3], ['belt', 1], ['cords', 1]]) {
   const g = JSON.parse(readFileSync(join(made, name + '.json'), 'utf8')), X = g.X;
   /* (what the shirt always covers of the trousers is not kept) */
-  const shown = name === 'trousers' ? (f) => f.some((v) => X[3 * v + 1] < 0.74) : () => true;
+  const shown = name === 'trousers' ? (f) => f.some((v) => X[3 * v + 1] < 0.74) : name === 'trousers37' ? (f) => f.some((v) => X[3 * v + 1] < 0.72) : name === 'boots' ? (f) => f.some((v) => X[3 * v + 1] < 0.2) : () => true;
   /* the points of the coarse net are enough: the finer ones lie between them, but the belt has no coarse net */
   const got = new Map(), of = (v) => { let r = got.get(v); if (!r) { const l = near(X, v), s = l.reduce((a, b) => a + b[0], 0); r = names.map((_, k) => { const c = [0, 0, 0]; for (const [w, i] of l) for (let q = 0; q < 3; q++) c[q] += (w / s) * (shapes[k][3 * i + q] - P[3 * i + q]); return c; }); got.set(v, r); } return r; };
   /* (a finer point takes the mean of its face's corners, walked down the levels) */
   const lv = g.levels.slice(0, levels), deep = lv.length;
   if (deep > 1) for (let q = deep - 2; q >= 0; q--) { const old = lv[q + 1], prev = old.length, fin = lv[q]; let f = 0; for (let i = 0; i < prev; i++) { const c = old[i], L = c.length; for (let k = 0; k < L; k++, f++) { const [a, e1, m, e0] = fin[f], b = c[(k + 1) % L], z = c[(k + L - 1) % L]; const mean = (vs) => names.map((_, s) => [0, 1, 2].map((x) => vs.reduce((t, v) => t + of(v)[s][x], 0) / vs.length)); if (!got.has(e1)) got.set(e1, mean([a, b])); if (!got.has(e0)) got.set(e0, mean([a, z])); if (!got.has(m)) got.set(m, mean(c)); } } }
-  add(name, g.n, X, g.W, lv.map((q) => M.trisOf(q.filter(shown))), (v, k) => of(v)[k]);
+  add(name, g.n, X, g.W, lv.map((q) => M.trisOf(q.filter(shown))), (v, k) => of(v)[k], g.collar ? { mark: Uint8Array.from(g.collar) } : {});
 }
 /* the skin that shows: the head and the neck down to the shirt, the hands and half the forearm; the eyes apart */
 {
@@ -36,10 +39,21 @@ for (const [name, levels] of [['shirt', 3], ['trousers', 3], ['wraps', 3], ['sho
   const key = new Map(), vs = [], uv = [], q = keep.map((f) => f.map(([v, t]) => { const k = v * 1e5 + t; let i = key.get(k); if (i === undefined) { key.set(k, (i = vs.length)); vs.push(v); uv.push(o.VT[2 * t], o.VT[2 * t + 1]); } return i; }));
   const n = vs.length, X = new Float64Array(3 * n), Wn = new Float32Array(n * nB); vs.forEach((v, i) => { for (let k = 0; k < 3; k++) X[3 * i + k] = P[3 * v + k]; Wn.set(W.subarray(v * nB, (v + 1) * nB), i * nB); });
   /* the point's place in the faces of field3d/room/faces.ts (the same MakeHuman head): any face laid there can be worn here */
-  const face = readFaces(vs);
+  const face = late ? null : readFaces(vs);
   const base = M.trisOf(q), lods = [base, fold(base, X, vs, Math.round(base.length / 3 / 4)), fold(base, X, vs, 420)];
   const UV = Uint16Array.from(uv, (x) => Math.round(Math.max(0, Math.min(1, x)) * 65535));
-  add('skin', n, X, Wn, lods, (v, k) => [0, 1, 2].map((c) => shapes[k][3 * vs[v] + c] - P[3 * vs[v] + c]), { uv: UV, face, weld: Uint16Array.from(vs) });
+  if (late) {
+    /* the gloves: the skin of the hand and the wrist, a leather's thickness out */
+    const isHand = (v) => w(vs[v], handB) + w(vs[v], foreB) > 0.7 && Math.abs(X[3 * v]) > 0.3, T0 = base.filter((_, i) => { const t = i - (i % 3); return isHand(base[t]) && isHand(base[t + 1]) && isHand(base[t + 2]); }), used = [...new Set(T0)], to = new Map(used.map((v, i) => [v, i])), tri = T0.map((v) => to.get(v)), un = used.length, all = M.normalsOf(X, base), sum = new Map();
+    for (const v of used) { const q = sum.get(vs[v]) ?? sum.set(vs[v], [0, 0, 0]).get(vs[v]); for (let k = 0; k < 3; k++) q[k] += all[3 * v + k]; }
+    const Xg = new Float64Array(3 * un), Wg = new Float32Array(un * nB); used.forEach((v, i) => { const q = M.unit(sum.get(vs[v])); for (let k = 0; k < 3; k++) Xg[3 * i + k] = X[3 * v + k] + 0.0016 * q[k]; Wg.set(Wn.subarray(v * nB, (v + 1) * nB), i * nB); });
+    const wd = used.map((v) => vs[v]); add('gloves', un, Xg, Wg, [tri, fold(tri, Xg, wd, Math.round(tri.length / 3 / 4)), fold(tri, Xg, wd, 160)], (v, k) => [0, 1, 2].map((c) => shapes[k][3 * wd[v] + c] - P[3 * wd[v] + c]), { weld: Uint16Array.from(wd) });
+    head.faces = {}; const ask = JSON.parse(readFileSync(new URL('./faces1837.json', import.meta.url))), eyeV = ['helper-l-eye', 'helper-r-eye'].map((g) => [...new Set(o.faces[g].flat().map(([v]) => v))]);
+    for (const [who, by] of Object.entries(ask)) { if (who === 'about') continue;
+      let d = new Float64Array(3 * nv); for (const [t, k] of Object.entries(by)) for (const f of t.startsWith('*/') ? ['l', 'r'].map((q) => t.slice(2).replace('/', `/${q}-`)) : [t]) d = M.add(d, M.readTarget(join(process.argv[2], 'face'), f.replace('/', '__'), 3 * nv), k);
+      let m = 0; vs.forEach((v) => { for (let k = 0; k < 3; k++) m = Math.max(m, Math.abs(d[3 * v + k])); }); const q = new Int8Array(3 * n); vs.forEach((v, i) => { for (let k = 0; k < 3; k++) q[3 * i + k] = Math.round((d[3 * v + k] / m) * 127); });
+      head.faces[who] = { by: put(q), scale: +(m / 127).toExponential(5), eyes: eyeV.map((l) => { const c = [0, 1, 2].map((k) => l.reduce((a, v) => a + P[3 * v + k] + d[3 * v + k], 0) / l.length); return { at: c.map((x) => +x.toFixed(5)), r: +(l.reduce((a, v) => a + Math.hypot(...c.map((x, k) => P[3 * v + k] + d[3 * v + k] - x)), 0) / l.length).toFixed(5) }; }) }; }
+  } else add('skin', n, X, Wn, lods, (v, k) => [0, 1, 2].map((c) => shapes[k][3 * vs[v] + c] - P[3 * vs[v] + c]), { uv: UV, face, weld: Uint16Array.from(vs) });
 }
 function readFaces(vs) {
   const d = JSON.parse(readFileSync(new URL('../../src/field3d/room/faces.generated.json', import.meta.url))), b = Buffer.from(d.pos, 'base64'), p = new Int16Array(b.buffer, b.byteOffset, b.length / 2);
@@ -73,4 +87,4 @@ function fold(tris, X, weld, want) {
 }
 let text = JSON.stringify(head); while ((text.length + 8) % 4) text += ' ';
 const len = Buffer.alloc(8); len.writeUInt32LE(0x564c4731, 0); len.writeUInt32LE(text.length, 4); const file = Buffer.concat([len, Buffer.from(text), ...chunks]);
-writeFileSync(join(out, 'body.bin'), file); console.log('body.bin', (file.length / 1024).toFixed(0), 'KB');
+const named = late ? 'dress1837.bin' : 'body.bin'; writeFileSync(join(out, named), file); console.log(named, (file.length / 1024).toFixed(0), 'KB');

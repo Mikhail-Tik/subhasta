@@ -18,6 +18,7 @@ export const CLIPS = {
   cap: ['79_28', 0.2, 3.0, 'putting a ball cap on', [0, 0.4]],
   fix: ['81_01', 0.3, 4.0, 'one hand goes up to put the hair right: the head leans to meet it, the weight goes over', [0, 0.3]],
   lower: ['81_18', 4.5, 6.2, 'the hand comes down from the hair', [1.3, 1.6]],
+  snow: ['36_11', 4.3, 7.4, 'over uneven ground: high steps, the arms out for the balance', [0, 3.1]],
   knead: ['80_17', 1.6, 11.4, 'mixing dough by hand', [0, 9.8]],
   dough: ['79_14', 0.5, 5.5, 'making dough', [0, 5]],
   sew: ['80_04', 0.5, 9.5, 'sewing', [0, 9]],
