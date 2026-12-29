@@ -691,5 +691,67 @@
       "programs": 40
     }
   ],
-  "recordings": {}
+  "recordings": {
+    "direct": {
+      "verification": {
+        "sha256": "ca8d73ece63b8aec6de26586eb5929134e00dea8178cd2ff3d575c58af00249b",
+        "checkedTimes": 6327,
+        "rate": 30,
+        "videoStart": 0.0,
+        "lastFrame": 210.866667,
+        "sameLength": true,
+        "pathEndsAt": 1039.983694186237,
+        "exhaustion": 0.9348249999999751,
+        "firstFrameWithTube": null,
+        "firstFrameOnPlanks": 2797
+      },
+      "scene": {
+        "frames": 6327,
+        "duration": 210.9,
+        "rate": 30,
+        "terrainFrames": {
+          "grass": 226,
+          "mud": 5979,
+          "wood": 122
+        },
+        "moving": 6046,
+        "contacts": 1474,
+        "samples": 5061600,
+        "peakAudio": 0.819538414478302,
+        "rms": 0.06287477537850253,
+        "peak": 2397621,
+        "peakFrame": 92,
+        "calls": 67,
+        "programs": 40
+      },
+      "media": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 960,
+            "height": 540,
+            "r_frame_rate": "30/1",
+            "duration": "210.900000",
+            "nb_frames": "6327",
+            "side_data_list": [
+              {}
+            ]
+          },
+          {
+            "codec_name": "aac",
+            "sample_rate": "48000",
+            "r_frame_rate": "0/0",
+            "duration": "210.900000",
+            "nb_frames": "9887"
+          }
+        ],
+        "format": {
+          "duration": "210.900000",
+          "size": "67526026"
+        }
+      }
+    }
+  }
 }
