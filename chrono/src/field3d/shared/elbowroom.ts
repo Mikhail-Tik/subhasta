@@ -71,8 +71,8 @@ export const CLEAR = 3;
 export const FOE = 90;
 /** The least shift that brings a body to free ground at all the places it takes one after another without leaving them (a change of front, of
  *  formation), the enemy (`foe`) kept at his distance: (0, 0) where it stands on it already; null where none is near. */
-export function standAside(taking: Taking, at: readonly { b: Block; from: number; to: number }[], own: unknown, may: (dx: number, dz: number) => boolean, foe?: (own: unknown) => boolean): readonly [number, number] | null {
-  const free = (dx: number, dz: number): boolean => at.every((q) => { const b = dx || dz ? { ...q.b, x: q.b.x + dx, z: q.b.z + dz } : q.b; return taking.free(b, q.from, q.to, CLEAR, own) && (!foe || taking.free(b, q.from, q.to, FOE, own, foe)); });
+export function standAside(taking: Taking, at: readonly { b: Block; from: number; to: number }[], own: unknown, may: (dx: number, dz: number) => boolean, foe?: (own: unknown) => boolean, /** L-117: what else the place must be */ must?: (dx: number, dz: number) => boolean): readonly [number, number] | null {
+  const free = (dx: number, dz: number): boolean => at.every((q) => { const b = dx || dz ? { ...q.b, x: q.b.x + dx, z: q.b.z + dz } : q.b; return taking.free(b, q.from, q.to, CLEAR, own) && (!foe || taking.free(b, q.from, q.to, FOE, own, foe)); }) && (!must || must(dx, dz));
   if (free(0, 0)) return [0, 0];
   const { c, s } = at[0]!.b;
   for (const [u, v] of PLACES) {

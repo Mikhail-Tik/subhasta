@@ -499,7 +499,7 @@ export class FieldView {
       clear: plan?.city?.paving?.rect,
       ...(plan?.city?.style === 'paris' ? { fade: FRINGE } : {}),
     }, plan);
-    this.army = new Army(this.o.battle, g, crowd, this.o.ix, 1, works, plan?.city ? [] : settled.flatMap((q) => q.yards), cover);
+    this.army = new Army(this.o.battle, g, crowd, this.o.ix, 1, works, plan?.city ? [] : settled.flatMap((q) => q.yards), cover, plan?.masonry);
     const izba = builtOn(settled);
     if (!plan?.city && settled.length) crowd.among(izba);
     for (const t of this.army.ledgerNotes()) { const p = document.createElement('p'); p.textContent = t; this.card.querySelector('.cg-g-how')?.append(p); }

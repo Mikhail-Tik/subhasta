@@ -51,6 +51,10 @@ const heading = (a: XZ, b: XZ): number => Math.atan2(b.x - a.x, -(b.z - a.z));
 export class WayLine {
   readonly p: { x: number; z: number; s: number; y: number; yaw: number; narrow: number }[] = [];
   readonly length: number;
+  /** L-117: men stand along it side by side, facing the way its points look, instead of marching down it (shared/rampart.ts) */
+  across = false;
+  /** L-117: a line whose points say themselves how far along each of them is */
+  static along(p: WayLine['p']): WayLine { const l = new WayLine([]); l.p.push(...p); l.across = true; (l as { length: number }).length = p.at(-1)?.s ?? 0; return l; }
   /** `turns`: the points of the way in order; its corners are rounded (14 m, between houses 2.5 to 5, or less where the stretches are short). */
   constructor(turns: Turn[]) {
     const t = turns.filter((q, i) => i === 0 || Math.hypot(q.x - turns[i - 1]!.x, q.z - turns[i - 1]!.z) > 0.5);
@@ -132,6 +136,7 @@ const perGun = (g: Goer, form: Formation): number => (form === 'team' ? 4 : form
 /** Where the man (horse, gun) `n` of a formation stands when its head is `s` metres along the way: `slot` — his place in the
  *  formation (drill.ts). A gun goes trail first behind its limber and team, so what is behind a gun in position goes before it. */
 export function onWay(l: WayLine, s: number, g: Goer, form: Formation, n: number, slot: { x: number; z: number; turn?: number }): OnWay {
+  if (l.across) { const w = l.at(s + slot.x), z = Math.max(0, slot.z); return { ...w, x: w.x - Math.sin(w.yaw) * z, z: w.z + Math.cos(w.yaw) * z, yaw: w.yaw + (slot.turn ?? 0) }; }
   const per = perGun(g, form);
   let at = s - slot.z, side = slot.x, turn = slot.turn ?? 0;
   if (per) {

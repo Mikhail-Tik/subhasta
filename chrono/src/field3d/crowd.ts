@@ -179,6 +179,8 @@ export interface Fallen {
   alone?: boolean; from?: number;
 }
 
+/** no deck under a man: he stands on the ground (crossing.ts gives such a height where a way has none) */
+const NONE_UP = -9000;
 /** how far a point (from a formation's own point, m) stands from the ground it covers; 0 inside */
 const outside = (x: number, z: number, yaw: number, e: readonly number[]): number => {
   const c = Math.cos(yaw), s = Math.sin(yaw), lx = x * c + z * s, lz = z * c - x * s;
@@ -491,6 +493,7 @@ ${WAY_GLSL}
 /* his place in a column on its way (crossing.ts onWay(), the same reckoning): on the ground, and his facing; u7 — the way's row and one,
    how far along it the column's head is */
 vec3 onWay(vec4 u7, float form, float n, vec4 a, vec4 g, vec4 h, bool rigid, out float y) {
+  if (u7.z > 3.5) { vec4 w = wayAt(u7.x - 1.0, u7.y + a.x, y); return vec3(w.xy + r2(vec2(0.0, max(a.y, 0.0)), w.z), w.z + a.z); }   // L-117: along a wall, side by side
   float per = form > 5.5 && form < 6.5 ? 4.0 : form > 6.5 ? max(h.y, 1.0) : rigid ? 1.0 : 0.0, s = u7.y - a.y, side = a.x, turn = a.z;
   if (per > 0.5) {
     float gi = floor(n / per), dir = form > 6.5 ? 1.0 : -1.0;
@@ -528,7 +531,7 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   gAlone = st.w;
   bool flipA = mod(u6.z, 2.0) > 0.5, flipB = u6.w > 0.5, rigid = mod(floor(u6.z * 0.5), 2.0) > 0.5;
   vec4 u7 = U(7, row);
-  bool onA = mod(u7.z, 2.0) > 0.5, onB = u7.z > 1.5;
+  bool onA = mod(u7.z, 2.0) > 0.5, onB = mod(u7.z, 4.0) > 1.5;
   float deck = -1e4, none;
   if (onA) a.xyz += st.xyz;
   vec3 wa = onA ? onWay(u7, u0.w, n, a, u1, u4, rigid, deck) : vec3(0.0);
@@ -676,7 +679,7 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   /* the colours go to another place in the battalion: they walk there, whatever it does */
   if (withColours) { own -= u9.z; if (abs(u9.w) > 0.04) moving = 1.0; }
   vec2 xz = u0.xy + p;
-  if (u0.w < 4.5) xz = roundTrunks(xz, sway, along, u6.z > 3.5);
+  if (u0.w < 4.5 && deck < -9000.0) xz = roundTrunks(xz, sway, along, u6.z > 3.5);
   if (uAway.z > 0.0 && slotKind(aSlot) < 0.5 && distance(xz, uAway.xy) < uAway.z) return false;
   at = vec3(xz.x, ground(xz), xz.y);
   /* on the deck of the bridge, not on the river's bed under it */
@@ -2087,9 +2090,12 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     return y - curve;
   }
 
+  /* L-117: the height of the deck or of the wall the man last asked for stands on, m; NONE_UP — he stands on the ground */
+  private deckAt = NONE_UP;
   /** Where a man of a unit stands now, on the CPU: the shader's place() without the skirmisher's round (n < 0: an officer or a
    *  sergeant). False when the formation does not show him. */
   private manAt(r: number, n: number, out: Float64Array): boolean {
+    this.deckAt = NONE_UP;
     const served = this.serving(r, n); if (served) { out[0] = served.x; out[1] = served.z; return true; }
     const s = this.units[r]!, p = this.poses[r]!, alive = this.alive[r]!;
     const g = this.lines[r]!;
@@ -2100,6 +2106,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     const w31 = Math.fround(packStray(p.loose ?? 0, p.scatter ?? 0, p.leave, p.last)), { loose, scatter, leave, last } = unpackStray(w31), time = this.uniforms.uTime!.value as number;
     const off = (form: Formation, q: { x: number; z: number }): { x: number; z: number } => (w31 !== 0 ? stray(form, n < 0 ? 0 : n, alive, seed, FORM[form] > 3.5 ? 0 : r, q.x, loose, scatter, time) : NOWHERE);
     const way = p.way !== undefined ? this.ways.lines[p.way] : undefined, oa = off(p.form, a), wa = way && p.on ? onWay(way, p.s!, s, p.form, n, { x: a.x + oa.x, z: a.z + oa.z }) : null;
+    if (wa && !(p.formTo && (p.blend ?? 0) > 0)) this.deckAt = wa.y;
     const ca = Math.cos(p.yaw), sa = Math.sin(p.yaw);
     const ax0 = madeWay(p.form, p.flip && n >= 0 ? mirror(p.form, n, a.x, g) : a.x, a.z, alive, g, wa ? 0 : party, lead);
     let swayX = ca * oa.x - sa * oa.z, swayZ = sa * oa.x + ca * oa.z;
@@ -2147,7 +2154,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     if (p.gait === 'melee' && n >= 0 && !p.bout) { const q = press(seed, n % s.ranks, time), t = time - (p.volley ?? 0), ease = (v: number): number => { const k = Math.min(1, Math.max(0, v)); return k * k * (3 - 2 * k); }, e = ease(t / 6) * (1 - ease((t - CLASH + 8) / 8)); const u = (ca * q.x - sa * q.z) * e, v = (sa * q.x + ca * q.z) * e; x += u; z += v; swayX += u; swayZ += v; }
     const laid = blend <= 0 && !wa ? this.aimed(r, n, x, z, ra) : null;
     if (laid) { x = laid.x; z = laid.z; }
-    if (this.woods && FORM[p.form] < 4.5) this.woods.round(x, z, along, s.kind === 'horse', out, false, swayX, swayZ); else { out[0] = x; out[1] = z; }
+    if (this.woods && FORM[p.form] < 4.5 && !(wa && wa.y > NONE_UP)) this.woods.round(x, z, along, s.kind === 'horse', out, false, swayX, swayZ); else { out[0] = x; out[1] = z; }
     return true;
   }
 
@@ -2202,9 +2209,11 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     if (this.woods && FORM[form] < 4.5) { this.woods.round(at.x, at.z, at.yaw, this.units[row]!.kind === 'horse', this.xz); at.x = this.xz[0]!; at.z = this.xz[1]!; }
     return at;
   }
+  /** what is built on the field, once it is known */
+  built: ((x: number, z: number) => boolean) | null = null;
   /** L-75: a town stands on the field: nobody at rest stands inside what is built (a predicate: a point, m, is built over). */
   among(built: (x: number, z: number) => boolean): void {
-    this.around?.dispose();
+    this.built = built; this.around?.dispose();
     this.around = new Around(built); this.uniforms.uAround!.value = this.around.texture;
     this.setFallen(this.given);
   }
@@ -2249,7 +2258,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       d[o + 20] = p.yawTo ?? p.yaw; d[o + 21] = p.toX ?? 0; d[o + 22] = p.toZ ?? 0; d[o + 23] = p.span ?? 6;
       d[o + 24] = p.cycle ?? 0; d[o + 25] = extrasOf(s); d[o + 26] = (p.flip ? 1 : 0) + (rigid(s) ? 2 : 0) + (s.kind === 'horse' ? 4 : 0) + (s.lance ? 8 : 0); d[o + 27] = p.flipTo ? 1 : 0;
       const goes = p.way !== undefined && (p.on || p.onTo) ? this.ways.lines[p.way] : undefined;
-      d[o + 28] = goes ? p.way! + 1 : 0; d[o + 29] = p.s ?? 0; d[o + 30] = goes ? (p.on ? 1 : 0) + (p.onTo ? 2 : 0) : 0; d[o + 31] = packStray(p.loose ?? 0, p.scatter ?? 0, p.leave, p.last);
+      d[o + 28] = goes ? p.way! + 1 : 0; d[o + 29] = p.s ?? 0; d[o + 30] = goes ? (p.on ? 1 : 0) + (p.onTo ? 2 : 0) + (goes.across ? 4 : 0) : 0; d[o + 31] = packStray(p.loose ?? 0, p.scatter ?? 0, p.leave, p.last);
       if (p.sits && !p.formTo && !p.gate && !p.bout) { d[o + 21] = p.sits.since; d[o + 22] = p.sits.till; d[o + 23] = -1; }
       if (p.bout && !p.formTo && !p.gate) { const q = p.bout; d[o + 20] = q.count; d[o + 21] = q.clash; d[o + 22] = q.turn; d[o + 23] = q.face; d[o + 27] = -1; }
       if (p.gate && !p.formTo) { const q = p.gate; d[o + 20] = q.off; d[o + 21] = q.half; d[o + 22] = q.lean; d[o + 23] = q.closing ? -Math.max(q.t, 1e-3) : q.t; d[o + 27] = packGate(q); }
@@ -2261,7 +2270,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
          open order half a kilometre wide, is as near as the eye at its centre (the ground a formation covers is its own, so it depends
          on the second and on nothing else); the height over the ground under the unit, not over the sea. While a unit changes its
          formation its men are between the two: the nearest of the grounds on the way */
-      const a = extentOf(p.form, alive, this.lines[r]!), up = eye.y - this.groundAt(p.x, p.z);
+      const a = extentOf(p.form, alive, this.lines[r]!); let up = eye.y - this.groundAt(p.x, p.z);
       if (this.around) this.aroundRow[r * 2] = this.roundHouses(s, p.on ? undefined : p.rest, p.form, alive, a, Math.hypot(eye.x - p.x, eye.z - p.z));
       /* a squadron in its fight covers the ground of the mêlée before its front and that of its open ranks behind it */
       if (p.bout && !p.formTo && !p.gate) { a[0] -= 4; a[1] += 4; if (p.bout.clash > 0) a[2] -= MIX.gap + MIX.rows * MIX.deep * 0.5 + 6; a[3] += MIX.rows * MIX.open; }
@@ -2277,8 +2286,9 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       if (goes) {
         /* a column on its way: the nearest of the road it covers */
         if (p.on && !p.formTo) near = Infinity;
-        const long = lengthOnWay(s, p.on ? p.form : p.formTo!, a[3] - a[2]);
-        for (let q = 0, n = Math.max(1, Math.ceil(long / 10)); q <= n; q++) { const w = goes.at((p.s ?? 0) - (long * q) / n); near = Math.min(near, Math.max(0, Math.hypot(eye.x - w.x, eye.z - w.z) - 8)); }
+        const long = goes.across ? a[1] - a[0] : lengthOnWay(s, p.on ? p.form : p.formTo!, a[3] - a[2]), head = (p.s ?? 0) + (goes.across ? a[1] : 0);
+        if (goes.across) up = eye.y - Math.max(this.groundAt(p.x, p.z), goes.at(p.s ?? 0).y);
+        for (let q = 0, n = Math.max(1, Math.ceil(long / 10)); q <= n; q++) { const w = goes.at(head - (long * q) / n); near = Math.min(near, Math.max(0, Math.hypot(eye.x - w.x, eye.z - w.z) - 8)); }
       }
       this.dist[r] = Math.hypot(near, up);
       const on = alive > 0;
@@ -2401,7 +2411,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       for (let q = -K; q < alive; q++) {
         const num = q < 0 ? -1 - (K + q) : q;
         if (!this.manAt(r, num, xz)) continue;
-        const dd = Math.hypot(xz[0]! - eye.x, this.groundAt(xz[0]!, xz[1]!) - eye.y, xz[1]! - eye.z);
+        const dd = Math.hypot(xz[0]! - eye.x, Math.max(this.groundAt(xz[0]!, xz[1]!), this.deckAt) - eye.y, xz[1]! - eye.z);
         this.sRow[c] = r; this.sNum[c] = num; this.sKind[c] = num < 0 ? extraKind(s, -1 - num) : kind; this.sDist[c] = dd;
         const bi = Math.floor(dd * 2); if (bi < bins.length) bins[bi]!++;
         c++;
