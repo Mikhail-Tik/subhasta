@@ -65,6 +65,24 @@ export function coloursOf(u: { side: string; arm: string; name: string; level: s
   }
   return [];
 }
+const FR_ENSIGN = ['белый', 'красный', 'синий'] as const;
+/** What the card says of a battalion's colours, and its sources; null where there is nothing to say */
+export function coloursTold(l: readonly Banner[] | undefined, u: { side: string; arm: string; name: string; level: string }, year: number): { text: string; note: string } | null {
+  const place = 'Место знамени в строю — по французскому уставу 1 августа 1791 г., с. 10, 150, 157–158, 245; для русского батальона — реконструкция по нему.';
+  if (l?.length && u.side === 'russia') {
+    const white = l[0]!.cross === WHITE, old = l[0]!.cloth === CLOTH.paul;
+    return { text: `${l.length === 2 ? white ? 'два при батальоне: белое полковое и цветное' : 'два при батальоне, оба цветные' : 'одно при батальоне'}; шёлк 1,42 × 1,42 м, древко 3,2 м`,
+      note: `Знамёна: ${old ? 'образец 1797 года — оранжевый круг, чёрный двуглавый орёл с московским гербом, зелёный лавр' : 'по образцу 1800 года, с вензелями Александра I'}; два при батальоне с 1802 года, одно — с 1814-го («Военная энциклопедия», СПб., 1911–1915, статья «Знамя»). Реконструкция: какой из образцов и какие цвета были у этого полка, источник не называет. ${place}` };
+  }
+  if (l?.length) {
+    const eagle = l[0]!.cloth === CLOTH.eagle;
+    return { text: eagle ? 'орёл полка — при его первом батальоне, полотнище в три полосы' : `значок батальона — ${FR_ENSIGN[[WHITE, RED, BLUE].indexOf(l[0]!.cross as 0)]}, без надписи`,
+      note: `Знамёна: орёл один на полк, при первом батальоне; у прочих батальонов — значки: у второго белый, у третьего красный, у четвёртого синий (Manuel d’infanterie, Париж, 1813, с. 209–210; Mémorial de l’officier d’infanterie, т. 1, Париж, 1809, с. 33). Три вертикальные полосы — «Военная энциклопедия», статья «Знамя». Реконструкция: счёт батальонов части, размер полотнища и древка, синяя полоса у древка; номер полка на полотнище не написан — мы его не знаем. ${place}` };
+  }
+  /* an infantry division's third pair of battalions, and the regiments of jaegers */
+  const light = u.side === 'russia' && year >= 1802 && year < 1826 && (u.arm === 'infantry' || u.arm === 'guard') && !/сводн|ополчен|дружин|казач|казак/i.test(u.name);
+  return light ? { text: 'нет: этот батальон — егерский, лёгкой пехоте знамён не давали', note: 'Знамёна: лёгкая пехота их не имела («Военная энциклопедия», СПб., 1911–1915, статья «Знамя»). Какие батальоны части считать егерскими — условная схема: в пехотной дивизии два егерских полка из шести.' } : null;
+}
 /** one number for the shader: up to two colours */
 export const packColours = (l: readonly Banner[]): number => l.reduce((n, b, i) => n + (1 + b.cloth * 100 + b.cross * 10 + b.corner) * (i ? 1000 : 1), 0);
 
