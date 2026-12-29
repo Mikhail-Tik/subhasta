@@ -58,7 +58,7 @@ if (rank) figures.forEach((f) => {
     line.position.set(f.at[0] + 0.31, y, 0); scene.add(line);
   }
 });
-const cam = new THREE.PerspectiveCamera(view === 'full' ? 30 : view === 'bust' ? 26 : 19, tw / th, 0.05, 100);
+const cam = new THREE.PerspectiveCamera(Number(q.get('fov') ?? 0) || (view === 'full' ? 30 : view === 'bust' ? 26 : 19), tw / th, 0.05, 100);   // (fov: a scene's own lens, P-20)
 const cap = document.getElementById('cap')!;
 cap.innerHTML = tiles.map((t, k) => `<div style="position:fixed;left:${(k % cols) * tw}px;top:${(Math.floor(k / cols) + 1) * th - 20}px;width:${tw}px;text-align:center;font:13px system-ui;color:#efe9dd;text-shadow:0 1px 2px #000">${t.w.id}${rank ? ` · ${Math.round(100 * (likenessOf(t.w.id)?.height ?? figures[t.i]!.height ?? 1.68))} см` : ''}</div>`).join('');
 renderer.setScissorTest(true);
@@ -69,7 +69,8 @@ tiles.forEach(({ w, i, yaw }, k) => {
   /* (dy, dz: the aim moved up or down, and toward the face (-dz) or back, by so many metres, for a head that sits lower and further
      forward than a straight man's, as Kutuzov's slumped in his shoulders; P-20) */
   const aim = new THREE.Vector3(i * GAP, (view === 'full' ? (rank ? 0.95 : 0.9 * s) : view === 'bust' ? head - 0.12 : head - 0.005) + Number(q.get('dy') ?? 0), Number(q.get('dz') ?? 0));
-  const d = view === 'full' ? 4.6 : view === 'bust' ? 1.5 : 0.95;
+  /* (d: the eye this many metres off, to see a head as from across a room: P-20 sheet, Kutuzov from three metres) */
+  const d = Number(q.get('d') ?? 0) || (view === 'full' ? 4.6 : view === 'bust' ? 1.5 : 0.95);
   /* (up: the eye raised by so many metres, to see the crown; P-16) */
   cam.position.set(aim.x - Math.sin(yaw) * d, aim.y + (view === 'face' ? 0.02 : 0.08) + Number(q.get('up') ?? 0), aim.z - Math.cos(yaw) * d);
   cam.lookAt(aim);
