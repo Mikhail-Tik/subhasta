@@ -7,8 +7,8 @@ import { hash11 } from '../drill';
 
 /** the ways to hold it: against the left shoulder; levelled; at the cheek; loading; by the right foot; none (a gunner); on the right shoulder;
  *  at the trail; none (it is in the viewer's hand); both hands on the muzzle; in the crook of the left arm; level at the right hip, the cartridge
- *  bitten and the pan primed */
-export const HOLD = { shoulder: 0, levelled: 1, aim: 2, load: 3, foot: 4, none: 5, right: 6, trail: 7, bare: 8, muzzle: 9, crook: 10, prime: 11 } as const;
+ *  bitten and the pan primed; upright by the right hip, held out behind him or before him, for the man there to take (L-111) */
+export const HOLD = { shoulder: 0, levelled: 1, aim: 2, load: 3, foot: 4, none: 5, right: 6, trail: 7, bare: 8, muzzle: 9, crook: 10, prime: 11, back: 12, forth: 13 } as const;
 /** a volley, in seconds from its moment: the musket is up, the shot is gone, it is down at the hip and primed, upright and the charge rammed, back at
  *  the shoulder; and how long before the first volley of a bout and after the last the ranks stand with shouldered arms. After the shot each loads at
  *  a pace of his own: `slow` to `slow` + `spread` of these seconds. The steps follow from

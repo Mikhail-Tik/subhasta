@@ -138,7 +138,7 @@ export function doorway(scene: RoomScene, target: string): RoomSpace[] | null {
 
 /** The plan of an arrival into `target` (a space id of the scene), or null when the scene has no sky to come down from (rooms
  *  only, with no yard or street that opens into them). `reduced`: a reader who asked for less motion gets short glides. */
-export function planArrival(scene: RoomScene, target: string, reduced = false): ArrivalPlan | null {
+export function planArrival(scene: RoomScene, target: string, reduced = false, onto?: { at: P3; aim: P3 }): ArrivalPlan | null {
   const S = scene.spaces.find((s) => s.id === target) ?? scene.spaces[0]!;
   const chain = outdoors(S) ? [S] : doorway(scene, S.id);
   if (!chain) return null;
@@ -150,7 +150,9 @@ export function planArrival(scene: RoomScene, target: string, reduced = false): 
   const after: Leg[] = [];
   const crossings: { at: number; space: string }[] = [];
   if (chain.length === 1) {
-    point = [...S.eye]; aim = [...S.aim];
+    /* `onto`: a view of the outdoor space to come down onto in place of its own (a descent's rung, ui/ladders.ts), so that the eye
+       does not land at the space's pose and then fly on to the view */
+    point = onto ? [...onto.at] : [...S.eye]; aim = onto ? [...onto.aim] : [...S.aim];
   } else {
     const firstRoom = chain[1]!, door = land.doors.find((d) => d.to === firstRoom.id)!;
     /* the door's outward side: from the room's middle towards the door, along the nearer axis of the room's wall */

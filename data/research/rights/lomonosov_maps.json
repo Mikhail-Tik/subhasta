@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-28",
+ "asof": "2026-12-29",
  "what": "Карты сцены «Лаборатория Ломоносова» (chrono/src/lomonosov). Это не чужие изображения: их считают программы проекта. Чужое в них одно — кисти рук и кожа MakeHuman, CC0.",
  "items": [
   {
@@ -140,6 +140,36 @@
    "year": "2026",
    "rights": "Made in this project: a frame of the scene «Химическая лаборатория Ломоносова» drawn by ChronoGlobe, blurred (no outside picture in it)",
    "used": "chrono/src/ui/styles/descent.css (ChronoGlobe, лестница спуска, полоса A)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "lab-colour-forge",
+   "file": "chrono/src/lomonosov/lab-colour-forge.webp",
+   "title": "Лаборатория Ломоносова: цвет вещей у огня, опыт со стеклом 1752 года",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/lomonosov/forge.py and bake.py, Blender): every shape and material is reckoned there, no outside image or model",
+   "used": "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "lab-rough-forge",
+   "file": "chrono/src/lomonosov/lab-rough-forge.webp",
+   "title": "Лаборатория Ломоносова: блеск и тени вещей у огня, опыт со стеклом 1752 года",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/lomonosov/forge.py and bake.py, Blender): every shape and material is reckoned there, no outside image or model",
+   "used": "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "lab-normal-forge",
+   "file": "chrono/src/lomonosov/lab-normal-forge.webp",
+   "title": "Лаборатория Ломоносова: рельеф вещей у огня, опыт со стеклом 1752 года",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/lomonosov/forge.py and bake.py, Blender): every shape and material is reckoned there, no outside image or model",
+   "used": "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)",
    "read": "2026-12-29"
   }
  ]

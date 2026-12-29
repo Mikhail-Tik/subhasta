@@ -9,7 +9,7 @@ const page = await browser.newPage({ viewport: { width: w, height: h } });
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-await page.goto(`http://127.0.0.1:${process.env.PORT ?? 5199}/tools/stand/index.html?${query}`);
+await page.goto(`http://127.0.0.1:${process.env.PORT ?? 5199}/tools/stand/${process.env.PAGE ?? "index"}.html?${query}`);
 await page.waitForFunction(() => document.body.dataset.ready === '1', null, { timeout: 120000 }).catch(() => {});
 await page.screenshot({ path: out });
 console.log(out, errors.length ? errors.join('\n') : 'ok');

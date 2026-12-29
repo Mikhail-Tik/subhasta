@@ -16,9 +16,27 @@ export const LINES = [
   'У огня время идёт в девяносто раз быстрее. Горячая реторта Лавуазье весила на гран меньше холодной; насколько легче кажется чашка, оценили мы.',
   'Ему помогали Василий Клементьев, его ученик, с 30 июля 1756 года лаборатор, и два истопника. Клементьев искал в тот год зелёные звёздки для фейерверков, а диссертацию написал об увеличении веса металлов после осаждения.',
   'Зал, стол, вещи на нём, рубаха, жаровня и погода — реконструкция. Точные весы держали подальше от огня.',
-  'М. В. Ломоносов. Полное собрание сочинений. Т. 10, с. 392–393. Т. 9, с. 34–43, 669, 676. Т. 2, с. 371–438. По электронному изданию ФЭБ, со сканом не сверено.',
+  'Очаг стоит посреди зала под кирпичным сводом: так просили строить в 1745 году, своды разобрали в 1811–1812. Из чего был пол, мы не нашли, плитки наши.',
+  'К августу 1752 года лабораторию перестроили. Что изменилось, мы не прочитали, поэтому стены и печи в 1752 и 1756 годах здесь одни и те же.',
+  'М. В. Ломоносов. Полное собрание сочинений. Т. 10, с. 392–393. Т. 9, с. 28, 34–43, 668–669, 676. Т. 2, с. 371–438. По электронному изданию ФЭБ, со сканом не сверено.',
   'R. Boyle. Works. London, 1772. Vol. III, p. 719–720. A. L. Lavoisier. Œuvres. Paris, 1862. T. II, p. 105–120. По распознанному тексту сканов archive.org.',
-  'Ломоносов: краткий энциклопедический словарь, 1999, с. 215. Рубаха: музей Виктории и Альберта, O13939, 1740–1780.',
+  'Ломоносов: краткий энциклопедический словарь, 1999, с. 215–216. Рубаха: музей Виктории и Альберта, O13939, 1740–1780.',
+];
+
+/** the same for the glass of 1752 */
+export const GLASS_LINES = [
+  'Осадки металлов он сплавлял с белой фриттой и искал стёкла для мозаики. Опытов вышло «больше четырех тысяч», напишет он в 1764 году.',
+  'Три стекла взяты из его лабораторного журнала 1751 года. № 65: купорос и постоянная щёлочь, осадок светло-зелёный, стекло «берилловое». № 5: купорос и животная щёлочь, осадок серо-зеленоватый, стекло «цвета печени».',
+  'Третье из таблицы VIII, № 3: пурпура минерального три грана, фритты четыре драхмы. Прозрачное, «после обжигания красное».',
+  'Сколько медного осадка он брал на пробу, мы в журнале не нашли. Три грана и для меди выбрали мы, как у золота.',
+  'Животная щёлочь — это аммиак. По примечаниям издания, он полностью или частично восстанавливает медь до закиси, Cu₂O, и стекло выходит бурым. Но в пробе № 74 тоже аммиак, а стекло голубое: правило не без исключений.',
+  'Уравнение с аммиаком составили мы. Думаем, что часть его осталась в сухом осадке. Состав осадка № 5 не записан, поэтому меди в нём мы кладём столько же, сколько в № 65. И то, что в буром стекле так изменилось 85 % меди, тоже наша цифра.',
+  'В учебнике гидроксид меди голубой, а у него осадок светло-зелёный. Вероятно, в щёлоке был поташ, и выпадала основная соль, как малахит: (CuOH)₂CO₃. Это наша догадка.',
+  'Золото краснит стекло, только когда вырастет в нём мельчайшими частицами. Для этого стекло греют второй раз. Что происходит с золотом до покраснения, изучали и в наше время: журнал Nature, 2000 год.',
+  'Жар печи, время плавки, вид капли, мехи, сосуды и мозаичный цветок придумали мы. Сколько нашатырного спирта растворяет осадок, показано условно. Для чего здесь бочка, полки и печи, рассказываем по общему устройству таких лабораторий. Время у огня идёт быстрее настоящего.',
+  'Журнал 1751 года лежит открытым на прошлогодней странице: зимой 1752 года вы повторяете его пробы. Так решили мы.',
+  'М. В. Ломоносов. Полное собрание сочинений. Т. 2, с. 371–438, 669, 681, 684–686. Т. 9, с. 28, 34–43. По электронному изданию ФЭБ, со сканом не сверено.',
+  'F. E. Wagner et al. Before striking gold in gold-ruby glass. Nature 407, 2000, p. 691–692.',
 ];
 
 /** the viewer's own number taken apart, for whoever asks: nothing is said of it unasked */
@@ -55,9 +73,10 @@ export function solved(notes: readonly Entry[]): string[] {
   ];
 }
 
-export interface CardActs { up?: () => void; home(): void; since?: number; keys: Pick<Window, 'addEventListener'> }
+export interface CardActs { up?: () => void; home(): void; since?: number; keys: Pick<Window, 'addEventListener'>; /** the hearth of 1752 in place of the table of 1756 */ hearth?: boolean }
 export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums: () => string[] = () => []) {
-  document.title = 'Лаборатория Ломоносова · 1756';
+  const year = act.hearth ? 1752 : 1756;
+  document.title = `Лаборатория Ломоносова · ${year}`;
   const style = document.createElement('style');
   style.textContent = `
     .lm { position:absolute; inset:0; pointer-events:none; color:#fff6e2; font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; text-shadow:0 1px 3px #0b0806,0 0 14px #0b0806cc; user-select:none; -webkit-user-select:none }
@@ -65,6 +84,8 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
     .lm button { font:inherit; color:inherit; background:none; border:0; padding:.4em .6em; cursor:pointer; pointer-events:auto; text-shadow:inherit }
     .lm button:focus-visible { outline:1px solid #e8c98a; outline-offset:2px }
     .lm-foot { position:absolute; left:0; right:0; bottom:max(1.5vh,env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:center; gap:.9vh }
+    .lm-ask { display:flex; flex-wrap:wrap; justify-content:center; gap:.35em 1.1em; max-width:94vw; font-size:clamp(23px,2.1vw,54px) } .lm-ask:empty { display:none }
+    .lm .lm-ask button { color:#ffd98f; min-height:44px; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.22em } .lm .lm-ask button:hover { color:#fff6e2 }
     .lm-line { position:relative; width:max-content; max-width:min(92vw,40em); font-size:clamp(23px,2.25vw,56px); letter-spacing:.012em; line-height:1.25; text-align:center; transition:opacity .45s }
     .lm-keys { position:relative; width:max-content; max-width:94vw; text-align:center; font-size:clamp(16px,1.35vw,34px); opacity:1; transition:opacity 1.2s }
     .lm .lm-i { position:absolute; right:1.2vw; top:1.6vh; font-size:clamp(19px,1.6vw,40px); min-width:44px; min-height:44px }
@@ -90,13 +111,13 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
     const e = document.createElement(tag); e.className = name; e.textContent = text; box.append(e); return e;
   };
   const left = add('div', 'lm-tag'), right = add('div', 'lm-tag'), pot = add('div', 'lm-tag'), name = add('div', 'lm-name');
-  const line = add('div', 'lm-line'), keys = add('div', 'lm-keys'), about = add('button', 'lm-i', 'Что здесь известно'), out = add('button', 'lm-out', 'Встать из-за стола'), back = add('button', 'lm-back', 'к столу'), ring = add('div', 'lm-ring'), open = add('div', 'lm-open');
+  const line = add('div', 'lm-line'), keys = add('div', 'lm-keys'), about = add('button', 'lm-i', 'Что здесь известно'), out = add('button', 'lm-out', act.hearth ? 'Отойти от огня' : 'Встать из-за стола'), back = add('button', 'lm-back', act.hearth ? 'к огню' : 'к столу'), ring = add('div', 'lm-ring'), open = add('div', 'lm-open');
   line.setAttribute('aria-live', 'polite');
   about.type = out.type = back.type = 'button';
   if (act.up) out.addEventListener('click', act.up); else out.remove();
   back.addEventListener('click', act.home);
   /* where one is, and who: said once on sitting down */
-  open.innerHTML = `<b>1756</b><span>${act.since && act.since !== 1756 ? 'Та же лаборатория, четыре года спустя.' : 'Петербург, химическая лаборатория.'}<br>Вы Михаил Ломоносов.</span>`;
+  open.innerHTML = `<b>${year}</b><span>${act.since && act.since !== year ? 'Та же лаборатория, четыре года спустя.' : 'Петербург, химическая лаборатория.'}<br>Вы Михаил Ломоносов.</span>`;
   keys.textContent = matchMedia('(pointer: coarse)').matches ? 'Ведите пальцем, чтобы смотреть. Коснитесь вещи, чтобы взять. Коснитесь пола, чтобы подойти.'
     : 'Нажмите на вещь, чтобы взять. Тяните мышью, чтобы осмотреться. W A S D, чтобы ходить. Колесо, чтобы наклониться.';
   let story = '', fact = -1, timer = 0;
@@ -106,25 +127,31 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
     clearTimeout(timer);
     timer = window.setTimeout(() => { line.textContent = s; line.style.opacity = '1'; }, line.textContent ? 380 : 0);
   };
-  const next = (): void => { const all = [...sums(), ...LINES]; fact = fact + 1 < all.length ? fact + 1 : -1; show(fact < 0 ? story : all[fact]!); about.textContent = fact < 0 ? 'Что здесь известно' : 'Дальше'; };
+  const next = (): void => { const all = [...sums(), ...(act.hearth ? GLASS_LINES : LINES)]; fact = fact + 1 < all.length ? fact + 1 : -1; show(fact < 0 ? story : all[fact]!); about.textContent = fact < 0 ? 'Что здесь известно' : 'Дальше'; };
   about.addEventListener('click', next);
   act.keys.addEventListener('keydown', (e) => { if (e.code === 'KeyI' && !e.repeat) next(); }, { signal });
   const foot = add('div', 'lm-foot'); foot.append(line, keys);
   host.append(style, box);
+  let opening = 0;
   const set = (e: HTMLElement, at: [number, number] | null, html: string, dy = '.35em'): void => {
     e.style.opacity = at && html ? '1' : '0';
     if (!at || !html) return;
     if (e.dataset.t !== html) { e.dataset.t = html; e.innerHTML = html; }
-    /* never down into the line at the foot, never off the side */
-    const w = e.offsetWidth / 2 + 12, y = Math.min(at[1], innerHeight * .885 - e.offsetHeight * 1.4), x = Math.max(w, Math.min(innerWidth - w, at[0]));
+    /* never down into the line at the foot, never up into the words in the corners, never off the side */
+    const w = e.offsetWidth / 2 + 12, y = Math.max(about.offsetTop + about.offsetHeight + (dy[0] === '-' ? e.offsetHeight * 1.6 : 0), Math.min(at[1], innerHeight * .885 - e.offsetHeight * 1.4)), x = Math.max(w, Math.min(innerWidth - w, at[0]));
     e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${dy})`;
   };
+  const ask = add('div', 'lm-ask'); foot.prepend(ask);
   return {
+    /** a question answered with one touch; an empty list takes it away */
+    choose(all: readonly (readonly [string, () => void])[]): void {
+      ask.replaceChildren(...all.map(([text, take]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', take); return b; }));
+    },
     /** the line that leads; facts called up by the viewer stand over it until they are turned through */
     say(s: string): void { if (s === story) return; story = s; if (fact < 0) show(s); },
     left: (at: [number, number] | null, small = '', big = '') => set(left, at, at ? `<small>${small}</small>${big}` : ''),
     right: (at: [number, number] | null, small = '', big = '') => set(right, at, at ? `<small>${small}</small>${big}` : ''),
-    pot: (at: [number, number] | null, small = '', big = '') => set(pot, at, at ? `<small>${small}</small>${big}` : ''),
+    pot: (at: [number, number] | null, small = '', big = '') => { if (performance.now() < opening) at = null; set(pot, at, at ? `<small>${small}</small>${big}` : ''); },
     name: (at: [number, number] | null, what = '', act = '') => set(name, at, at ? `${what}${act ? ` <b>${act}</b>` : ''}` : '', '-2.1em'),
     /** the ring of light round the thing to take first */
     ring(at: [number, number] | null): void { ring.style.opacity = at ? '1' : '0'; if (at) ring.style.transform = `translate(${at[0].toFixed(1)}px,${at[1].toFixed(1)}px)`; },
@@ -136,7 +163,7 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
       back.style.transform = `translate(${Math.max(w, Math.min(innerWidth - w, x)).toFixed(1)}px,${Math.max(innerHeight * .12, Math.min(innerHeight * .78, y)).toFixed(1)}px) translate(-50%,-50%)`;
     },
     /** the opening words: the year, the place, who one is; then they go */
-    open(): void { open.animate([{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: 4600, easing: 'ease-in-out' }); },
+    open(): void { opening = performance.now() + 4200; open.animate([{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: 4600, easing: 'ease-in-out' }); },
     quiet(): void { keys.style.opacity = '0'; },
     remove(): void { clearTimeout(timer); box.remove(); style.remove(); },
   };

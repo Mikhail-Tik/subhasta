@@ -13,6 +13,7 @@ import { DRILL } from '../core/battle';
 import { partyPlace } from './shared/colours';
 import type { Formation } from './crowd';
 import { LIMBER, TEAM } from './geometry';
+import { easeOf, gunnerAt, POSTS, READY } from './shared/gunners';
 
 const frac = (x: number): number => x - Math.floor(x);
 /** The shaders' hash (COMMON's hash11), on the CPU. */
@@ -62,8 +63,9 @@ export function slotOf(form: Formation, n: number, seed: number, alive: number, 
   if (form === 'crew' || form === 'escort') {
     const crew = Math.max(g.crewPerGun, 1), gi = Math.floor(n / crew), m = n % crew, gx = (gi - (g.files - 1) * 0.5) * sf;
     if (form === 'escort') return { x: gx + (m % 2 === 0 ? -1.55 : 1.55) + j1 * 0.25, z: -0.6 - Math.floor(m / 2) * 1.5 + j2 * 0.3, turn: j1 * 0.1, rank: 0 };
-    const o = [[-0.85, -2.3], [0.85, -2.3], [-1.15, 0.3], [1.15, 0.3], [0, 3.3], [-1.3, 3.1], [1.3, 3.1]][m] ?? [m % 2 === 0 ? -1.45 : 1.45, LIMBER - 0.6 + Math.floor((m - 7) / 2) * 0.9];
-    return { x: gx + o[0]! + j1 * 0.2, z: o[1]! + j2 * 0.2, turn: 0, rank: 0 };
+    /* L-110: at rest each man stands by his post at the gun, as far from it as he likes (shared/gunners.ts) */
+    if (m < POSTS) { const o = gunnerAt(m, READY), e = easeOf(seed); return { x: gx + o.x + e.x, z: o.z + e.z, turn: o.face + e.turn, rank: 0 }; }
+    return { x: gx + (m % 2 === 0 ? -1.45 : 1.45) + j1 * 0.2, z: LIMBER - 0.6 + Math.floor((m - 7) / 2) * 0.9 + j2 * 0.2, turn: 0, rank: 0 };
   }
   /* the square is not used by the armies on the field */
   return { x: 0, z: 0, turn: 0, rank: 0 };

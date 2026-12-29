@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 388,
-  "open": 388,
+  "pictures": 391,
+  "open": 391,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
-  "at_least_2000px": 143,
-  "original_at_least_2000px": 221
+  "at_least_2000px": 152,
+  "original_at_least_2000px": 230
  },
  "pictures": [
   {
@@ -495,7 +495,7 @@
    "use": "chronoglobe",
    "w": 4096,
    "h": 4096,
-   "kb": 839,
+   "kb": 808,
    "status": "open"
   },
   {
@@ -511,7 +511,23 @@
    "use": "chronoglobe",
    "w": 4096,
    "h": 4096,
-   "kb": 1152,
+   "kb": 1414,
+   "status": "open"
+  },
+  {
+   "key": "lab-colour-forge",
+   "file": "chrono/src/lomonosov/lab-colour-forge.webp",
+   "used": [
+    "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/lomonosov/forge.py and bake.py, Blender): every shape and material is reckoned there, no outside image or model",
+   "title": "Лаборатория Ломоносова: цвет вещей у огня, опыт со стеклом 1752 года",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 2048,
+   "h": 2048,
+   "kb": 297,
    "status": "open"
   },
   {
@@ -543,7 +559,7 @@
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
-   "kb": 216,
+   "kb": 227,
    "status": "open"
   },
   {
@@ -559,7 +575,7 @@
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
-   "kb": 169,
+   "kb": 223,
    "status": "open"
   },
   {
@@ -575,7 +591,7 @@
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
-   "kb": 127,
+   "kb": 121,
    "status": "open"
   },
   {
@@ -591,7 +607,23 @@
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
-   "kb": 139,
+   "kb": 148,
+   "status": "open"
+  },
+  {
+   "key": "lab-normal-forge",
+   "file": "chrono/src/lomonosov/lab-normal-forge.webp",
+   "used": [
+    "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/lomonosov/forge.py and bake.py, Blender): every shape and material is reckoned there, no outside image or model",
+   "title": "Лаборатория Ломоносова: рельеф вещей у огня, опыт со стеклом 1752 года",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 2048,
+   "h": 2048,
+   "kb": 425,
    "status": "open"
   },
   {
@@ -623,7 +655,7 @@
    "use": "chronoglobe",
    "w": 1024,
    "h": 512,
-   "kb": 15,
+   "kb": 16,
    "status": "open"
   },
   {
@@ -639,7 +671,7 @@
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
-   "kb": 167,
+   "kb": 160,
    "status": "open"
   },
   {
@@ -655,7 +687,23 @@
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
-   "kb": 134,
+   "kb": 164,
+   "status": "open"
+  },
+  {
+   "key": "lab-rough-forge",
+   "file": "chrono/src/lomonosov/lab-rough-forge.webp",
+   "used": [
+    "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/lomonosov/forge.py and bake.py, Blender): every shape and material is reckoned there, no outside image or model",
+   "title": "Лаборатория Ломоносова: блеск и тени вещей у огня, опыт со стеклом 1752 года",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 2048,
+   "h": 2048,
+   "kb": 376,
    "status": "open"
   },
   {
@@ -717,9 +765,9 @@
    "title": "Дуэль Пушкина: свет на снегу до первого шага",
    "year": "2026",
    "use": "chronoglobe",
-   "w": 1024,
-   "h": 1024,
-   "kb": 39,
+   "w": 2048,
+   "h": 2048,
+   "kb": 82,
    "status": "open"
   },
   {
@@ -733,9 +781,9 @@
    "title": "Дуэль Пушкина: свет на Дантесе",
    "year": "2026",
    "use": "chronoglobe",
-   "w": 1024,
-   "h": 1024,
-   "kb": 189,
+   "w": 3072,
+   "h": 3072,
+   "kb": 616,
    "status": "open"
   },
   {
@@ -749,9 +797,9 @@
    "title": "Дуэль Пушкина: свет на виконте д'Аршиаке",
    "year": "2026",
    "use": "chronoglobe",
-   "w": 768,
-   "h": 768,
-   "kb": 85,
+   "w": 3072,
+   "h": 3072,
+   "kb": 547,
    "status": "open"
   },
   {
@@ -765,9 +813,9 @@
    "title": "Дуэль Пушкина: свет на шинели Данзаса",
    "year": "2026",
    "use": "chronoglobe",
-   "w": 1536,
-   "h": 1536,
-   "kb": 413,
+   "w": 3072,
+   "h": 3072,
+   "kb": 945,
    "status": "open"
   },
   {
@@ -781,9 +829,9 @@
    "title": "Дуэль Пушкина: свет на снегу вокруг брошенной шинели",
    "year": "2026",
    "use": "chronoglobe",
-   "w": 291,
-   "h": 322,
-   "kb": 13,
+   "w": 580,
+   "h": 642,
+   "kb": 23,
    "status": "open"
   },
   {
@@ -797,9 +845,9 @@
    "title": "Дуэль Пушкина: свет на Пушкине",
    "year": "2026",
    "use": "chronoglobe",
-   "w": 1536,
-   "h": 1536,
-   "kb": 268,
+   "w": 3072,
+   "h": 3072,
+   "kb": 661,
    "status": "open"
   },
   {
@@ -813,9 +861,9 @@
    "title": "Дуэль Пушкина: свет на второй шинели",
    "year": "2026",
    "use": "chronoglobe",
-   "w": 256,
-   "h": 256,
-   "kb": 21,
+   "w": 512,
+   "h": 512,
+   "kb": 55,
    "status": "open"
   },
   {
@@ -829,9 +877,9 @@
    "title": "Дуэль Пушкина: свет на снегу, когда тропа готова",
    "year": "2026",
    "use": "chronoglobe",
-   "w": 1536,
-   "h": 1536,
-   "kb": 137,
+   "w": 3072,
+   "h": 3072,
+   "kb": 204,
    "status": "open"
   },
   {

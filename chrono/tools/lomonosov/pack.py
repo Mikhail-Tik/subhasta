@@ -1,4 +1,4 @@
-"""The baked maps as WebP and the shapes beside the page's code. python pack.py <work dir> <chrono/src/lomonosov>"""
+"""The baked maps as WebP and the shapes beside the page's code. python pack.py <work dir> <chrono/src/lomonosov> [forge]"""
 import json
 import sys
 import numpy as np
@@ -16,6 +16,16 @@ def light(a, r):
     return np.sqrt(np.clip(a / r, 0, 1))
 
 
+if len(sys.argv) > 3:                                      # `forge`: the things of the glass experiment alone
+    half = lambda a: (a[::2, ::2] + a[1::2, ::2] + a[::2, 1::2] + a[1::2, 1::2]) / 4
+    c = load('colour-forge')
+    save(half(c) if len(c) > 2048 else c, 'colour-forge', 86)
+    r, ao = load('rough-forge')[:, :, :1], load('ao-forge')[:, :, :1]
+    save(np.concatenate([r, ao, r], 2), 'rough-forge', 78)
+    save(load('normal-forge'), 'normal-forge', 88)
+    for n in ('forge.bin', 'forge.json'):
+        open(f'{OUT}/{n}', 'wb').write(open(f'{W}/{n}', 'rb').read())
+    sys.exit()
 for s in 'ab':
     save(load(f'colour-{s}'), f'colour-{s}', 82)          # already sRGB: Blender writes a colour image so
     save(np.repeat(load(f'rough-{s}')[:, :, :1], 3, 2), f'rough-{s}', 66)

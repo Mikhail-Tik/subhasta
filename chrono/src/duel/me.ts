@@ -4,7 +4,7 @@ import { axis, RAD, sm, swing, UP, Walker } from './gait';
 import { along, onWay } from './ground';
 import { MARK, type Stage } from './men';
 import { COAT, matter, type Shared } from './matter';
-import type { Heard } from './sound';
+import type { Heard } from '../field3d/shared/duelsound';
 import { Stride, wrap } from './walk';
 
 /* The viewer is Danzas: a heavy greatcoat, one good hand, the other in a sling since Brailov. He treads the snow, he is free to go to anyone;

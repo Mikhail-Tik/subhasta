@@ -9,7 +9,7 @@ import { bump } from './motion';
 import { picture } from './picture';
 import { heaven } from './sky';
 import { crumbs, litter, spread, thrown } from './snow';
-import { ear } from './sound';
+import { duelEar as ear } from '../field3d/shared/duelsound';
 import { breath, spindrift } from './weather';
 
 /* «Дуэль Пушкина, глазами Данзаса», `#duel`: the way is trodden and the greatcoat is thrown down as the mark (board DP-1, steps 1 and 2).
@@ -63,7 +63,7 @@ export async function duel(host: HTMLElement): Promise<Duel> {
   }
   const air = ear(signal, slow);
   const line = document.createElement('p'); line.setAttribute('role', 'status');
-  Object.assign(line.style, { position: 'fixed', left: '50%', bottom: '9%', transform: 'translateX(-50%)', margin: '0', width: 'min(92vw, 40rem)', textAlign: 'center', font: '400 clamp(1.05rem, 1.5vw, 1.5rem)/1.4 "Old Standard TT", "PT Serif", Georgia, serif', letterSpacing: '.01em', color: 'rgba(244,236,226,.94)', textShadow: '0 1px 14px rgba(8,12,24,.75)', opacity: '0', transition: slow ? '' : 'opacity 1.2s ease', pointerEvents: 'none' });
+  Object.assign(line.style, { position: 'fixed', left: '50%', bottom: '11%', transform: 'translateX(-50%)', margin: '0', width: 'min(92vw, 60rem)', textAlign: 'center', font: '500 clamp(1.75rem, 3.7vw, 4rem)/1.2 "Cormorant Garamond", "PT Serif", Georgia, serif', letterSpacing: '.01em', color: '#fffaf1', textShadow: '0 0 2px rgba(8,12,24,.6), 0 1px 18px rgba(8,12,24,.85)', opacity: '0', transition: slow ? '' : 'opacity 1.2s ease', pointerEvents: 'none' });
   let saidAt = -99;
   const me = new Me(scene, f, m, s, feet.me, stage, (h) => air.hear(h), (text) => { line.textContent = text; saidAt = stage.time; });
   me.coat = coat;
