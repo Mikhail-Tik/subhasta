@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v360 (29 Dec 2026) · ChronoGlobe, PR #48** (Codex, `50c84995`, docs `dafb901b`, from `d935e5a8`). Closed L-91, L-83, Z-7. Opening trees, gun crew tools, poses and wheel tracks at the battery, Smolensk street, Paris courtyard, first views and legibility in `chrono/src/field3d/`. L-94 from main retained. Frames and smooth pairs in `chrono/briefs/polish-1812-c/`. Types, 3370 tests plus the conditional Berezina test and pack passed. Fixed the walk heap overrun by releasing temporary geometry on exit (`1c9a4668`, room/fabric.ts, revisit test). Full walk passed with +38 MB on return, unchanged limit 40. Software rendering only.
 - **v359 (29 Dec 2026): ChronoGlobe — Z-8, who served in the armies of 1812** (Claude; code `7227dae5`; the author: «Мы хотим полностью отражать реальную
   демографию каждой армии»). `data/research/armies-1812/README.md` (for builders, Russian) and `demography.json`: height, age, origin, faces, moustaches,
   places in the ranks, feelings hour by hour, what must not be drawn; every number with its source, page and how it was read; what no source gives is marked a
