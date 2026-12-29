@@ -158,7 +158,7 @@ function movesOf(b: TacticalBattle): Move[] {
 function box(s: UnitSpec, form: Formation): [number, number, number, number] {
   const sf = s.fileSpacing, sr = s.rankSpacing, files = Math.max(1, s.files), ranks = Math.max(1, s.ranks);
   switch (form) {
-    case 'line': { const w = ((files - 1) / 2) * sf; return [-w, w, 0, (ranks - 1) * sr]; }
+    case 'line': case 'posts': { const w = ((files - 1) / 2) * sf; return [-w, w, 0, (ranks - 1) * sr]; }
     case 'column': case 'march': {
       /* the attack column from its head back, three paces between divisions; the column of route eight abreast, the ranks opened */
       const cf = form === 'column' ? Math.max(1, s.columnFiles) : 8, rows = Math.ceil(s.men / cf);

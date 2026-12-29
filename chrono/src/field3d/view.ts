@@ -71,7 +71,7 @@ import { Vignettes } from './vignettes';
 import { sourceButton } from '../ui/source';
 import { tie } from '../ui/format';
 import { FieldThings, glassLine, glassOf, isMap, laidOn, lookAtWorn, lookDown, standBefore, standBy, type GlassMark, type Placed, type ThingState } from './things';
-import { builtOn, settle, type Village, villagesOf } from './village';
+import { builtOn, layOut, shelterOf, type Village, villagesOf } from './village';
 import { Footing } from './footing';
 import { buildRoads, buildWorks, castleCut, prepareWorks, roadMaterial, workGround, worksMaterial, type GroundStrip, type Work } from './works';
 import { keepout, type Rect as KeepRect } from '../ui/keepout';
@@ -487,7 +487,7 @@ export class FieldView {
     /* the armies of the records, and the smoke of their fire */
     /* the villages the plan draws: the church where it marks one; the houses in two rows along the road (their number a scheme). Before the army takes
        its places: no body stands in a yard, and where there is no other place its files step round the izbas (L-114; a town's houses: below) */
-    const villages = (this.villages = plan ? villagesOf(plan) : []), settled = villages.map((v) => settle(v, (x, z) => g.heightAt(x, z)));
+    const laid = plan ? layOut(villagesOf(plan), (x, z) => g.heightAt(x, z), plan.roads, (x, z) => !!g.river && g.waterAt(x, z) > 0.05) : [], villages = (this.villages = laid), settled = laid.map((v) => v.laid);
     /* what grew on it: the reconstruction (cover.ts), cleared at the works and round the villages. Before the army: a wood tears its ranks, and nobody lies under their feet (L-115) */
     const local = (f: FieldFeature): { x: number; z: number } => g.toLocal(f.point!.lat, f.point!.lng);
     const placed = this.o.battle.features.filter((f) => f.point);
@@ -502,7 +502,7 @@ export class FieldView {
       clear: plan?.city?.paving?.rect,
       ...(plan?.city?.style === 'paris' ? { fade: FRINGE } : {}),
     }, plan);
-    this.army = new Army(this.o.battle, g, crowd, this.o.ix, 1, works, plan?.city ? [] : settled.flatMap((q) => q.yards), cover, plan?.masonry);
+    this.army = new Army(this.o.battle, g, crowd, this.o.ix, 1, works, plan?.city ? [] : settled.flatMap((q) => q.yards), cover, plan?.masonry, laid.flatMap((v) => v.laid.lots.map((q) => shelterOf(q, q.garden ?? v.houses <= 20))));
     const izba = builtOn(settled);
     if (!plan?.city && settled.length) crowd.among(izba);
     for (const t of this.army.ledgerNotes()) { const p = document.createElement('p'); p.textContent = t; this.card.querySelector('.cg-g-how')?.append(p); }

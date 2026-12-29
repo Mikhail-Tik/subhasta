@@ -237,9 +237,9 @@ function* stages(g: Pick<Ground, 'heightAt'> & Partial<Pick<Ground, 'waterAt'>>,
   };
   const height = (x: number, z: number): number => g.heightAt(x, z);
   for (const v of villages) {
-    const at = settle(v, height);
+    const at = v.laid ?? settle(v, height);
     /* an izba stands gable-end to the street, its yard and garden behind it (field3d/village.ts) */
-    for (const q of at.lots) if (q.stone) stoneHouse(q.x, q.z, q.yaw, q.stone.l, q.stone.w, q.stone.h); else lot(m, height, q.x, q.z, q.yaw, q.seed, { planks: v.town, garden: v.houses <= 20 });
+    for (const q of at.lots) if (q.stone) stoneHouse(q.x, q.z, q.yaw, q.stone.l, q.stone.w, q.stone.h); else lot(m, height, q.x, q.z, q.yaw, q.seed, { planks: v.town, garden: q.garden ?? v.houses <= 20, plain: v.houses > 20, stack: q.stack });
     /* an Orthodox church stands with its altar (the apse) to the east */
     if (v.church) church(m, height, v.x, v.z);
     for (const q of at.wells) well(m, height, q.x, q.z, q.yaw);
