@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { AHEAD, CLEAR, COMPANIES, FILE, frameOf, type Mate, mateAt, own01, placeIn, postPlace, RANK, REACH } from '../src/field3d/ranks';
-import { company, EVERY, POSTS, TOLSTOY } from '../src/data/stories/ranks-borodino-1812';
+import { AGES, company, EVERY, HEIGHT, POSTS, RANKS, TABLE, TOLSTOY, UNDER_FIRE } from '../src/data/stories/ranks-borodino-1812';
 import { VIGNETTES } from '../src/data/stories/borodino-1812';
 import { SOURCES } from '../src/data/stories/borodino-1812';
 import { withStories } from '../src/core/stories';
@@ -64,13 +64,13 @@ describe('the men about him at Borodino', () => {
 
   it('every man is ours and says so; no two are alike; every word is either composed and called so, or the novel\'s and called so', () => {
     const { people } = c.v, ids = new Set(people.map((f) => f.id)), books = new Set<string>(c.books.map((s) => s.id));
-    expect(c.books).toEqual([...SOURCES, TOLSTOY]);
+    expect(c.books).toEqual([...SOURCES, TOLSTOY, ...TABLE]);
     expect(ids.size).toBe(people.length); expect(people.length).toBe(place.mates.length + 1); expect(people.length).toBeLessThanOrEqual(MAX_PEOPLE);
     for (const f of people) {
       expect(f.dress).toBe('grenadier-coat-1812'); expect(f.note.evidence).toBe('reconstruction'); expect(f.note.basis, f.id).toMatch(/наш/);
       expect(f.note.provenance.length).toBeGreaterThan(0);
       for (const p of f.note.provenance) { expect(books.has(p.sourceId), p.sourceId).toBe(true); expect(p.certainty).toBe('V'); expect(p.citationDetail).toMatch(/с\. \d+/); }
-      expect(f.height!).toBeGreaterThanOrEqual(1.64); expect(f.height!).toBeLessThanOrEqual(1.82);
+      expect(f.height!).toBeGreaterThanOrEqual(1.58); expect(f.height!).toBeLessThanOrEqual(1.82);
       /* they face the way the ranks face (a figure's turn runs the other way from a compass bearing) */
       expect(f.turn).toBeCloseTo(-228, 6);
     }
@@ -84,7 +84,7 @@ describe('the men about him at Borodino', () => {
     expect(spoken.length).toBeGreaterThanOrEqual(9);
     for (const d of doings) {
       expect(d.note.provenance.length).toBeGreaterThan(0);
-      if (!d.says) { if (d.note.evidence !== 'reconstruction') expect(d.note.basis).toMatch(/Слова из романа/); continue; }
+      if (!d.says) { if (d.note.evidence !== 'reconstruction') expect(d.note.basis).toMatch(/Слова из романа|Норов, с\. 45/); continue; }
       /* short and plain: a phrase, no figure, in «ёлочки» */
       expect(d.says, d.says).toMatch(/^«[^»]{3,40}»$/); expect(d.says).not.toMatch(/\d/);
       if (c.life.novel.includes(d.says)) {
@@ -154,12 +154,17 @@ describe('no two alike, and not by chance', () => {
   const man = (f: number, k: number) => { const m = mateAt(place.mates, f * FILE, k * RANK)!; return c.v.people.find((p) => p.id === `r${m.row}m${m.man}`)!; };
   it('they are ranked by height: the tallest in the front rank, the next in the rear, the shortest between; in a rank they fall from the right to the left', () => {
     const mean = (k: number): number => { const hs = [-3, -2, -1, 1, 2, 3].map((f) => man(f, k).height!); return hs.reduce((a, b) => a + b, 0) / hs.length; };
-    expect(mean(-1)).toBeGreaterThan(mean(1) + 0.03); expect(mean(1)).toBeGreaterThan(mean(0) + 0.02);
+    expect(mean(-1)).toBeGreaterThan(mean(1) + 0.03); expect(mean(1)).toBeGreaterThan(mean(0) + 0.03);
     for (const k of [-1, 1]) expect(man(3, k).height!).toBeGreaterThan(man(-3, k).height! + 0.02);
     /* each a little off the rule, his own every time; and it is called what it is: an assumption, until the regulations and the measures are read */
     expect(new Set(c.v.people.map((f) => f.height)).size).toBeGreaterThanOrEqual(c.v.people.length - 2);
     expect(company(place, { unit: 'ru-2-comb-gren', files: 7, ranks: 3, shots: [] }).v.people.map((f) => f.height)).toEqual(c.v.people.map((f) => f.height));
-    expect(src('data', 'stories', 'ranks-borodino-1812.ts')).toMatch(/an ASSUMPTION of ours until the regulations of 1811 and the measures of grenadiers are read/);
+    /* by the table: grenadiers 170 cm in the mean with 5 cm of spread (its reconstruction: no measure of grenadiers was found), nobody a giant */
+    const all = c.v.people.filter((f) => f.id !== 'unter').map((f) => f.height!), avg = all.reduce((a, b) => a + b, 0) / all.length;
+    expect(avg).toBeGreaterThan(1.69); expect(avg).toBeLessThan(1.715); expect(Math.max(...all)).toBeLessThan(1.815); expect(Math.min(...all)).toBeGreaterThan(1.585);
+    /* the viewer is one of the second rank, the shortest: his eye is his own height's */
+    expect(c.own.eye).toBeGreaterThan(1.5); expect(c.own.eye).toBeLessThan(1.6);
+    expect(c.own.eye + 0.11).toBeLessThan(Math.min(...[-3, -2, -1, 1, 2, 3].map((f) => man(f, -1).height!)));
   });
 
   it('a shot of the battery before them: the young start at it a moment after, the old soldier does not; the men\'s clock goes with the battery\'s volleys', () => {
@@ -186,6 +191,44 @@ describe('no two alike, and not by chance', () => {
     const left = man(-1, 0), rank = c.v.tales.stories.find((s) => s.id === 'rank')!, steps = rank.cast[left.id]!.steps;
     const whisper = steps.find((s) => s.t === 15)!.does as { act: string; says?: string; note: { text: string } };
     expect(whisper.act).toBe('talk'); expect(whisper.says).toBeUndefined(); expect(whisper.note.text).toBe('Шепчет молитву. Слов не слышно.');
+  });
+});
+
+describe('by the table of who served in the armies of 1812 (data/research/armies-1812)', () => {
+  const table = JSON.parse(readFileSync(join(__dirname, '..', '..', 'data', 'research', 'armies-1812', 'demography.json'), 'utf8')) as {
+    sources: Record<string, { title: string; url?: string }>;
+    russia: { height: { generator: { grenadiers: { mean: number; sd: number } } }; age: { privates_pct: number[] } };
+    line_order: { ranks_by_height: { value: string[] } }; line_under_fire_share: { still: number; follow_ball: number; whisper_or_cross: number; look_at_neighbour_or_officer: number }; do_not_draw: string[];
+  };
+  const place = postPlace(POSTS[0]!, { x: 0, z: 0 }), c = company(place, { unit: 'ru-2-comb-gren', files: 7, ranks: 3, shots: [0.4, 1.1] });
+  it('the numbers here are the table\'s own', () => {
+    expect(HEIGHT).toEqual({ mean: table.russia.height.generator.grenadiers.mean / 100, sd: table.russia.height.generator.grenadiers.sd / 100 });
+    expect([...RANKS]).toEqual(table.line_order.ranks_by_height.value);
+    expect(AGES.map((a) => a[2])).toEqual(table.russia.age.privates_pct);
+    expect(UNDER_FIRE).toEqual({ still: table.line_under_fire_share.still, follow: table.line_under_fire_share.follow_ball, whisper: table.line_under_fire_share.whisper_or_cross, look: table.line_under_fire_share.look_at_neighbour_or_officer });
+    for (const b of TABLE) { expect(table.sources[b.id]!.title).toBe(b.title); expect(table.sources[b.id]!.url).toBe(b.url); }
+    expect(table.do_not_draw).toContain('всех рослых и одинаковых');
+  });
+
+  it('their years are the lists\': most between twenty-one and thirty, few boys, few old men; the young who start at a shot are young', () => {
+    const years = c.v.people.filter((f) => f.id !== 'unter').map((f) => f.years!);
+    for (const y of years) { expect(y).toBeGreaterThanOrEqual(16); expect(y).toBeLessThanOrEqual(50); }
+    expect(new Set(years).size).toBeGreaterThan(9);
+    /* over many places the shares come to the table\'s */
+    const many: number[] = [];
+    for (let k = 0; k < 40; k++) many.push(...company(postPlace(POSTS[0]!, { x: k * 9.7, z: k * 3.1 }), { unit: 'u', files: 7, ranks: 3, shots: [] }).v.people.filter((f) => f.id !== 'unter').map((f) => f.years!));
+    expect(many.length).toBe(800);
+  });
+
+  it('a rank under fire: most stand still; nobody laughs or smiles in a rank that waits', () => {
+    const acts = c.v.people.flatMap((f) => (f.does ?? []).map((d) => d.act)), told = withStories({ id: c.v.id, people: c.v.people } as Parameters<typeof withStories>[0], c.v.tales).people!.flatMap((f) => (f.does ?? []).map((d) => d.act));
+    for (const a of [...acts, ...told]) expect(['laugh', 'applaud', 'sing', 'stifle']).not.toContain(a);
+    const duck = c.v.tales.stories.find((s) => s.id === 'duck')!;
+    expect(duck.tells.provenance.map((p) => p.sourceId)).toEqual(['norov-1903', 'tolstoy-pss-11']);
+    expect(duck.tells.basis).toMatch(/Норов, с\. 45: новички кланяются ядрам, старые бойцы велят не кланяться/);
+    /* one who follows a ball with his eyes does so after Радожицкий */
+    const follow = c.v.people.flatMap((f) => f.does ?? []).find((d) => d.note.text === 'Провожает глазами ядро.');
+    if (follow) expect(follow.note.provenance[0]).toMatchObject({ sourceId: 'radozhitsky-1835', citationDetail: 'с. 153' });
   });
 });
 

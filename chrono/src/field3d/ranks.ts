@@ -100,8 +100,8 @@ export const own01 = (row: number, man: number, salt: number): number => { const
 /** The people of the ranks about a place, as the battle's data tell them. */
 export interface Company {
   v: Vignette; books: readonly { id: string; title: string; url: string }[];
-  /** the viewer's own: the shape of the piece he leans on (field3d/musket.ts FIREARMS), the cloth of his sleeve and the facing of his cuff */
-  own: { piece: string; cloth: number; cuff: number };
+  /** the viewer's own: the shape of the piece he leans on (field3d/musket.ts FIREARMS), the cloth of his sleeve and the facing of his cuff, his eye */
+  own: { piece: string; cloth: number; cuff: number; /** his eye over the ground, m: he is as tall as his place in the rank has him */ eye: number };
   /** what is said among them that depends on the viewer (story/ranks/rumour.ts), which of the lines are a novel's own words, and how the two kinds
    *  of words are named on the screen */
   life: { rumour: Rumour | null; novel: readonly string[]; composed: string; quoted: string };

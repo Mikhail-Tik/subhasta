@@ -22,6 +22,35 @@ import { at, once, ours } from './tell';
 import { SOURCES } from './borodino-1812';
 
 const BOG = at('bogdanovich1859', 'с. 183'), LYU = at('lyubenkov1837', 'с. 37'), TOL = at('tolstoy-pss-11', 'с. 234');
+const NOR = at('norov-1903', 'с. 45'), RAD = at('radozhitsky-1835', 'с. 153');
+/** The sources of the table «кто служил в армиях 1812 года» (data/research/armies-1812/demography.json, where each page is marked as read on its
+ *  image or in its recognised text) that the men here stand by; tests/ranks.test.ts holds these lines and the numbers below to the table. */
+export const TABLE = [
+  { id: 'norov-1903', title: 'Норов А. С. Война и мир (1805–1812), изд. 1903', url: 'https://archive.org/details/voinaimir1805181008800' },
+  { id: 'radozhitsky-1835', title: 'Радожицкий И. Т. Походные записки артиллериста, ч. 1, 1835', url: 'https://archive.org/details/pohodnyezapiskiartilleristas1812po1816go34' },
+  { id: 'tselorungo-2017', title: 'Целорунго Д. Г. Офицеры и солдаты российской армии эпохи Отечественной войны 1812 года. Бородино, 2017', url: 'https://www.borodino.ru/wp-content/uploads/2018/02/BORODINO-Monografiya-2017-Text_210917_print.pdf' },
+  { id: 'finland-1906', title: 'История лейб-гвардии Финляндского полка, ч. 1, 1906', url: 'https://archive.org/details/istorijalejbgvardiifinljandskagopolka130' },
+] as const;
+/** grenadiers, m: the table's reconstruction (no measure of grenadiers was found; the lists' privates are 165 cm in the mean) */
+export const HEIGHT = { mean: 1.7, sd: 0.05 } as const;
+/** the three ranks by height, first to third (the table's `line_order.ranks_by_height`) */
+export const RANKS = ['tallest', 'shortest', 'middle'] as const;
+/** the privates' ages, % by band of years (the table's `russia.age.privates_pct`) */
+export const AGES: readonly (readonly [number, number, number])[] = [[16, 18, 7], [19, 20, 8], [21, 25, 27], [26, 30, 23], [31, 35, 14], [36, 40, 9], [41, 45, 6], [46, 50, 7.4]];
+/** a rank under fire, shares (the table's `line_under_fire_share`, its own reconstruction) */
+export const UNDER_FIRE = { still: 0.6, follow: 0.2, whisper: 0.1, look: 0.1 } as const;
+/** a man's eye is so far under the crown of his head, m */
+const EYE_UNDER = 0.11;
+/** the standard normal's quantile (Acklam's approximation): the height that so many in a hundred fall under */
+function probit(p: number): number {
+  const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239], b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572];
+  const c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783], d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+  const lo = 0.02425;
+  if (p < lo) { const q = Math.sqrt(-2 * Math.log(p)); return (((((c[0]! * q + c[1]!) * q + c[2]!) * q + c[3]!) * q + c[4]!) * q + c[5]!) / ((((d[0]! * q + d[1]!) * q + d[2]!) * q + d[3]!) * q + 1); }
+  if (p > 1 - lo) return -probit(1 - p);
+  const q = p - 0.5, r = q * q;
+  return ((((((a[0]! * r + a[1]!) * r + a[2]!) * r + a[3]!) * r + a[4]!) * r + a[5]!) * q) / (((((b[0]! * r + b[1]!) * r + b[2]!) * r + b[3]!) * r + b[4]!) * r + 1);
+}
 /** Tolstoy's volume: a novel, not a witness — its words are called its own wherever they stand */
 export const TOLSTOY = { id: 'tolstoy-pss-11', title: 'Л. Н. Толстой. Полное собрание сочинений: в 90 т. Т. 11: Война и мир. Том третий. М.: ГИХЛ, 1940', url: 'https://tolstoy.ru/creativity/90-volume-collection-of-the-works/683/',
   note: 'Роман (1863–1869), не свидетельство. Страница 234 сверена по снимку печатного тома.' } as const;
@@ -54,29 +83,40 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
   const says = (text: string, to: string | undefined, what: string, basis = SAID): Doing => ({ act: 'talk', ...(to ? { with: to } : {}), says: text, note: ours(what, basis, BOG) });
   const M = (files: number, ranks: number): Around | null => mateAt(mates, files * 0.62, ranks * 0.66);
   const left = M(-1, 0), l2 = M(-2, 0), l3 = M(-3, 0), right = M(1, 0), r2 = M(2, 0), r3 = M(3, 0), front = M(0, -1), frontL = M(-1, -1), frontR = M(1, -1), fl2 = M(-2, -1), fl3 = M(-3, -1);
-  /* ── by height. The tallest stand in the front rank, the next in the rear, the shortest between them, and in each rank they fall from the right
-        flank to the left: an ASSUMPTION of ours until the regulations of 1811 and the measures of grenadiers are read (the sources lane is to lay
-        a file of the two armies' heights in the shared base; the numbers here are placeholders in the engine's own range and claim nothing).
-        Each man is a centimetre or so off the rule, his own every time. ── */
-  const span = Math.max(1, ...mates.map((m) => Math.abs(m.right))), rankOf = (m: Around): number => Math.round(m.behind / 0.66);
-  const tallOf = (m: Around): number => {
-    const k = rankOf(m), base = k < 0 ? 1.77 : k === 0 ? 1.685 : k === 1 ? 1.725 : 1.7;
-    return +(base + 0.022 * (m.right / span) + 0.014 * (own01(m.row, m.man, 1) - 0.5)).toFixed(3);
+  /* ── by height, as the lists and the regulations have it (data/research/armies-1812, the rule of AGENTS.md «Солдаты 1812 года строятся по
+        таблице»). A company in three ranks: the tallest in the first, the shortest in the second, those between in the third, and in each rank the
+        height falls from the right flank to the left (История л.-гв. Финляндского полка, ч. 1, 1906, с. 154, by the regulations of 1811 — read in
+        the page's recognised text). How tall: privates of the army's lists are 165 cm in the mean (Целорунго, 2017, с. 176, табл. 49); for
+        grenadiers no measure was found, and the table's own reconstruction is taken — 170 cm in the mean, 5 cm of spread. So many men as stand here
+        are given the heights such a spread has, in their order; each a few millimetres off, his own. The viewer is one of the second rank. ── */
+  const everyone = [...mates, { ...me, right: 0, behind: 0, far: 0 } as Around], rankOf = (m: Around): number => ((m.rank % 3) + 3) % 3;
+  const spread = everyone.map((_, i) => HEIGHT.mean + HEIGHT.sd * probit((i + 0.5) / everyone.length)).sort((a, b) => b - a);
+  const byRank = (k: number): Around[] => everyone.filter((m) => rankOf(m) === k).sort((a, b) => b.right - a.right);
+  const order = [...byRank(RANKS.indexOf('tallest')), ...byRank(RANKS.indexOf('middle')), ...byRank(RANKS.indexOf('shortest'))];
+  const heights = new Map(order.map((m, i) => [m.man * 1000 + m.row, +(spread[i]! + 0.006 * (own01(m.row, m.man, 1) - 0.5)).toFixed(3)]));
+  const tallOf = (m: { row: number; man: number }): number => Math.min(1.85, Math.max(1.55, heights.get(m.man * 1000 + m.row) ?? HEIGHT.mean));
+  /* how old: the privates of the lists (Целорунго, с. 184–185, табл. 54); a man's own place in that table, the same every time */
+  const yearsOf = (m: Around): number => {
+    const q = own01(m.row, m.man, 2) * 100; let sum = 0;
+    for (const [from, to, pct] of AGES) { if (q < sum + pct) return Math.round(from + ((q - sum) / pct) * (to - from)); sum += pct; }
+    return 47;
   };
   /* ── a shot of the battery before them: two young soldiers start at it, the old one beside them does not. Who is young and who is old among these
         men is ours ── */
   const fr2 = M(2, -1), fr3 = M(3, -1), bl2 = M(-2, 1), young = new Set([fr2, bl2].filter((m): m is Around => !!m)), old = fr3;
   const cast = new Set([left, l2, l3, right, r2, front, frontL, frontR, fl2, fl3, fr2, fr3, bl2].filter((m): m is Around => !!m));
   const people: Figure[] = mates.map((m): Figure => {
-    const tall = tallOf(m), years = young.has(m) ? 20 + Math.floor(3 * own01(m.row, m.man, 2)) : m === old ? 44 : 23 + Math.floor(21 * own01(m.row, m.man, 2));
+    const tall = tallOf(m), years = young.has(m) ? 19 + Math.floor(3 * own01(m.row, m.man, 2)) : m === old ? 44 : yearsOf(m);
     const f: Figure = { id: id(m), space: 'field', dress: 'grenadier-coat-1812', pose: 'stand', at: [m.x - me.x, m.z - me.z], turn, height: tall, years,
       note: ours(m === left ? 'Сосед слева. Гренадер сводной дивизии Воронцова.' : m === right ? 'Сосед справа. Гренадер сводной дивизии Воронцова.' : 'Гренадер сводной дивизии Воронцова.', NOBODY + WHERE, BOG) };
     if (cast.has(m)) return f;
-    /* each waits his own way and looks up at his own minute: no two stand alike */
-    const k = own01(m.row, m.man, 3), long = 16 + 22 * own01(m.row, m.man, 4);
-    const own: Doing = k < 0.34 ? { act: 'look-out', at: ahead, note: ours('Всматривается в дым впереди.', OURS, BOG), for: 7 + 6 * k }
-      : k < 0.6 ? { act: 'wait', at: spot(m.right + (own01(m.row, m.man, 5) < 0.5 ? -4 : 4), m.behind - 1), note: ours('Оглянулся на соседей.', OURS, BOG), for: 5 + 5 * k }
-        : { act: 'wait', at: spot(m.right, m.behind - 3), note: ours('Смотрит под ноги.', OURS, BOG), for: 6 };
+    /* a rank under fire, by the table's shares (its own reconstruction): six in ten stand still, two follow a ball with their eyes, one whispers or
+       crosses himself, one looks at a neighbour or at the non-commissioned officer. Each at his own minute: no two stand alike */
+    const k = own01(m.row, m.man, 3), long = 16 + 22 * own01(m.row, m.man, 4), side = own01(m.row, m.man, 5) < 0.5 ? -1 : 1;
+    const own: Doing = k < UNDER_FIRE.still ? { act: 'wait', at: spot(m.right, m.behind - 3), note: ours('Стоит не шевелясь. Смотрит под ноги.', OURS, BOG), for: 4 + 3 * k }
+      : k < UNDER_FIRE.still + UNDER_FIRE.follow ? { act: 'look-out', at: spot(m.right + side * 40, m.behind - 60), note: ours('Провожает глазами ядро.', 'Радожицкий, с. 153: «почти каждый солдат провожает ядро глазами» — о драгунах и артиллеристах того же дня. Сюда перенесено нами.', RAD), for: 5 + 4 * k }
+        : k < UNDER_FIRE.still + UNDER_FIRE.follow + UNDER_FIRE.whisper ? { act: 'cross-self', note: ours('Крестится.', 'Любенков, с. 37, — о других солдатах того же боя. Место и жест — наши.', LYU) }
+          : { act: 'wait', at: spot(m.right + side * 0.62, m.behind), note: ours('Глянул на соседа.', OURS, BOG), for: 4 + 4 * k };
     return { ...f, does: [wait('Ждёт в шеренге.', long), own] };
   });
   /* the non-commissioned officer who walks before the front: not a man of the army's ranks, one added */
@@ -144,17 +184,18 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
         { t: 16, face: id(frontR), does: { act: 'hand', holds: 'bread', with: id(frontR), says: '«Держи.»', note: ours('Отдаёт сухарь.', SAID + ' Жест — наш.', BOG) } },
         { t: 23, face: ahead, does: 0 }] },
     } });
-  /* one ducks, another laughs at him in the novel's words */
+  /* the young bow to a ball, the old tell them not to (Норов, с. 45 — of the first balls of that morning); the old one's word is the novel's */
   if (fl2 && fl3) stories.push({ id: 'duck', round: 74,
-    tells: once('Один пригнулся, другой над ним смеётся: «Что, знакомая?»', NOVEL, TOL),
+    tells: once('Молодой поклонился ядру. Старый рядом одёрнул: «Что, знакомая?»', 'Норов, с. 45: новички кланяются ядрам, старые бойцы велят не кланяться — о гвардейской артиллерии в то же утро. ' + NOVEL, NOR, TOL),
     cast: {
       [id(fl2)]: { steps: [
         { t: 0, face: ahead, does: wait('Ждёт.') },
-        { t: 30, does: { act: 'bow', note: ours('Пригнулся: что-то пролетело над рядами.', 'У Толстого так приседает под пролетевшим ядром мужик на батарее (ПСС, т. 11, с. 234); здесь это наш гренадер. Ядра в полёте сцена не показывает.', TOL), for: 2.6 } },
+        { t: 30, does: { act: 'bow', note: once('Поклонился ядру: голова в плечи.', 'Норов, с. 45: новички кланяются ядрам — о гвардейской артиллерии в то же утро; здесь это наш гренадер. Ядра в полёте у людей вблизи сцена не показывает.', NOR), for: 2.6 } },
         { t: 33, face: ahead, does: 0 }] },
       [id(fl3)]: { steps: [
         { t: 0, face: ahead, does: wait('Ждёт.') },
-        { t: 31.4, face: id(fl2), does: { act: 'laugh', with: id(fl2), says: '«Что, знакомая?»', note: once('Смеётся над пригнувшимся.', NOVEL, TOL) } },
+        /* said without a laugh: a rank that waits under fire does not smile (the table, «чего рисовать нельзя») */
+        { t: 31.4, face: id(fl2), does: { act: 'talk', with: id(fl2), says: '«Что, знакомая?»', note: once('Одёргивает молодого, не улыбаясь.', NOVEL, TOL) } },
         { t: 36.5, face: ahead, does: 0 }] },
     } });
   /* the battery's shots: the men's clock is in step with its volleys (field3d/view.ts sets it so), and a volley comes every EVERY seconds */
@@ -197,9 +238,9 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
     sight: { who: 'vorontsov', within: 10 } } : null;
   return {
     v: { id: `ranks/${o.unit}/${me.row}/${me.man}`, at: { lat: 0, lng: 0 }, from: 0, to: 24 * 60, people: [...people, unter], tales: { stories } },
-    books: [...SOURCES, TOLSTOY],
+    books: [...SOURCES, TOLSTOY, ...TABLE],
     /* the infantry musket of 1808 (field3d/musket.ts); the coat and its red cuff as the men about him wear them (room/people.ts `grenadier-coat-1812`) */
-    own: { piece: 'field-musket', cloth: 0x1f3a2a, cuff: 0xa3302a },
+    own: { piece: 'field-musket', cloth: 0x1f3a2a, cuff: 0xa3302a, eye: +(tallOf(me) - EYE_UNDER).toFixed(3) },
     life: { rumour, novel: ['«Что, знакомая?»', '«Своё дело гляди.»'], composed: 'слова — реконструкция', quoted: 'слова из романа Л. Н. Толстого' },
     every: EVERY,
   };

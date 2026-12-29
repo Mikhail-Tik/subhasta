@@ -2793,6 +2793,8 @@ export class FieldView {
       const guns = this.batteries().sort((a, b) => Math.hypot(a.x - place.me.x, a.z - place.me.z) - Math.hypot(b.x - place.me.x, b.z - place.me.z))[0];
       const near = guns && Math.hypot(guns.x - place.me.x, guns.z - place.me.z) < 80 ? guns : null;
       const c = m.company(place, { ...o, shots: near ? Array.from({ length: near.guns }, (_, k) => hash11(seedOf(near.row, k) * 2.3) * GUN_SPREAD).sort((a, b) => a - b) : [] });
+      /* he is as tall as his place in the rank has him (the shortest stand in the second rank) */
+      this.rig.eye = c.own.eye;
       const lead = (): number => { const b = near && this.batteries().find((q) => q.row === near.row); return b && b.volley !== undefined ? (((this.sec - b.volley) % c.every) + c.every) % c.every : 0; };
       this.vignettes?.put({ v: c.v, books: c.books, p: { x: place.me.x, z: place.me.z }, room: place.room, lead });
       /* his own hands and musket: read when he first stands in the ranks */
