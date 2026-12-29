@@ -107,6 +107,8 @@ describe('the recorded set (BOARD V-10)', () => {
     const given = { step: 'step', rustle: 'rustle', clink: 'gear', snort: 'snort', stamp: 'hoof', roll: 'ball-roll', drum: 'drum-beat' } as const;
     for (const [kind, clip] of Object.entries(given)) { const q = clipOf(e(kind, 3))!; expect(q.clip, kind).toBe(clip); expect(kit.strikes[clip]!.at.length, clip).toBeGreaterThan(1); expect(q.gain).toBeGreaterThan(0); expect(q.gain).toBeLessThan(1.3); }
     expect(clipOf(e('musket', 20))).toBeNull();
+    /* a horse's ring is its harness, a soldier's his iron */
+    expect(clipOf({ ...e('clink', 6), horse: true })!.clip).toBe('bridle'); expect(clipOf(e('clink', 2))!.clip).toBe('gear'); expect(kit.strikes.bridle!.at.length).toBeGreaterThan(2);
     /* a gun is one of three recordings by its distance, and within each the farther is the fainter */
     expect([clipOf(e('gun', 60))!.clip, clipOf(e('gun', 400))!.clip, clipOf(e('gun', 2200))!.clip]).toEqual(['gun-near', 'gun-mid', 'gun-far']);
     for (const [a, b] of [[20, 140], [160, 690], [710, 3900]] as const) expect(clipOf(e('gun', a))!.gain).toBeGreaterThan(clipOf(e('gun', b))!.gain);

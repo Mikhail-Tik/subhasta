@@ -22,7 +22,7 @@ import * as THREE from 'three';
 
 export type SoundKind = 'gun' | 'step' | 'rustle' | 'clink' | 'snort' | 'stamp' | 'roll' | 'musket' | 'drum';
 /** One sound: when (the scene's seconds) it is made, how late it is heard, how far off (m) and from which side (−1 left … 1 right). */
-export interface SoundEvent { kind: SoundKind; at: number; late: number; far: number; pan: number; seed: number; /** how hard (a rolling ball: by its speed), 0…1; 1 if none */ level?: number }
+export interface SoundEvent { kind: SoundKind; at: number; late: number; far: number; pan: number; seed: number; /** how hard (a rolling ball: by its speed), 0…1; 1 if none */ level?: number; /** a horse's (the ring of its harness, not of a soldier's iron) */ horse?: true }
 /** A battery as the army has it this frame. */
 export interface Battery { row: number; guns: number; x: number; z: number; volley: number | undefined; firing: boolean }
 
@@ -65,7 +65,7 @@ export function stirring(t0: number, t1: number, spots: readonly { x: number; z:
     const who = spots[Math.floor(own(k, 12) * spots.length)]!, dice = own(k, 13), { far, pan } = side(who.x, who.z);
     if (far > 45) continue;
     const kind: SoundKind | null = who.kind === 'horse' ? (dice < 0.2 ? 'snort' : dice < 0.48 ? 'stamp' : dice < 0.62 ? 'clink' : null) : dice < 0.3 ? 'rustle' : dice < 0.38 ? 'clink' : null;
-    if (kind) out.push({ kind, at, late: far / SOUND_SPEED, far, pan, seed: k });
+    if (kind) out.push({ kind, at, late: far / SOUND_SPEED, far, pan, seed: k, ...(who.kind === 'horse' ? { horse: true as const } : {}) });
   }
   return out;
 }
@@ -80,13 +80,13 @@ export const FIELD_KIT = 'foley/field/';
 /** Which recording a sound is given, and how loud beside the recording's own level, how much duller for the distance (a low-pass, Hz) — null: the
  *  set has none, the sound stays reckoned. A gun is one of three recordings by how far it is: they were recorded near, at some hundreds of paces and
  *  far off, so the distance is in the recording and only its remainder is in the gain. */
-export function clipOf(e: Pick<SoundEvent, 'kind' | 'far' | 'level'>): { clip: string; gain: number; cut: number } | null {
+export function clipOf(e: Pick<SoundEvent, 'kind' | 'far' | 'level' | 'horse'>): { clip: string; gain: number; cut: number } | null {
   const near = loudAt(e.far, 1.5), v = e.level ?? 1;
   switch (e.kind) {
     case 'gun': return e.far > 700 ? { clip: 'gun-far', gain: 0.9 * Math.min(1, 1100 / e.far) ** 0.6, cut: 2600 } : e.far > 150 ? { clip: 'gun-mid', gain: Math.min(1.25, (330 / e.far) ** 0.5), cut: 6000 } : { clip: 'gun-near', gain: 1.25 * loudAt(e.far, 30) ** 0.5, cut: 16000 };
     case 'step': return { clip: 'step', gain: 0.9 * near, cut: 9000 };
     case 'rustle': return { clip: 'rustle', gain: 0.55 * near, cut: 9000 };
-    case 'clink': return { clip: 'gear', gain: 0.6 * near, cut: 12000 };
+    case 'clink': return e.horse ? { clip: 'bridle', gain: 0.8 * loudAt(e.far, 4), cut: 10000 } : { clip: 'gear', gain: 0.6 * near, cut: 12000 };
     case 'snort': return { clip: 'snort', gain: 1.1 * loudAt(e.far, 4), cut: 9000 };
     case 'stamp': return { clip: 'hoof', gain: 1.1 * loudAt(e.far, 4), cut: 7000 };
     case 'roll': return { clip: 'ball-roll', gain: 0.9 * loudAt(e.far, 3) * (0.35 + 0.65 * v), cut: 5000 };
