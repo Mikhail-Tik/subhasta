@@ -2333,6 +2333,9 @@ const host = document.getElementById('chrono');
 if (host && /^#lomonosov(-1752)?$/.test(location.hash)) {
   /* «Прожить опыт Ломоносова»: a place of its own, read only when it is asked for */
   import('./lomonosov').then((m) => m.laboratory(host, { hearth: location.hash === '#lomonosov-1752' })).catch((e: unknown) => { console.error(e); host.textContent = 'Лаборатория не открылась. Обновите страницу.'; });
+} else if (host && location.hash === '#duel') {
+  /* «Дуэль Пушкина, глазами Данзаса» (board DP-1): a place of its own, read only when it is asked for */
+  import('./duel').then((m) => m.duel(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Место дуэли не открылось. Обновите страницу.'; });
 } else if (host) {
   /* the cartridge: its core first — the film is drawn from it — and its shelves when something asks for them, files beside the page */
   const era = window.__CHRONO_ERA && ERAS.eras[window.__CHRONO_ERA] ? window.__CHRONO_ERA : ERAS.default;
