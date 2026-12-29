@@ -94,7 +94,7 @@ export function script(text: string, x: number, y: number, size: number, seed = 
 }
 /** a cut quill: thick down and to the right, thin upwards, lighter where it sets on and lifts off */
 function thick(s: Stroke, size: number, chance: () => number): void {
-  const n = s.at.length, press = 1 + .25 * chance(); s.wide = s.at.map((p, i) => { const a = s.at[Math.max(0, i - 1)]!, b = s.at[Math.min(n - 1, i + 1)]!, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, down = Math.max(0, dy / l * .92 + dx / l * .30); void p; return size * press * (.030 + .074 * down ** 1.5) * Math.min(1, .55 + i * .15, .45 + (n - 1 - i) * .2); });
+  const n = s.at.length, press = 1 + .25 * chance(); s.wide = s.at.map((p, i) => { const a = s.at[Math.max(0, i - 1)]!, b = s.at[Math.min(n - 1, i + 1)]!, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, down = Math.max(0, dy / l * .92 + dx / l * .30); void p; return size * press * (.046 + .062 * down ** 1.5) * (n < 6 ? 1 : Math.min(1, .62 + i * .15, .55 + (n - 1 - i) * .2)); });
 }
 /** several lines of one hand, as large as the leaf lets the longest of them be */
 export function lines(all: readonly string[], x: number, y: number, step: number, size: number, seed: number, right = 965): Stroke[] {
