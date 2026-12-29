@@ -43,8 +43,8 @@ function target(id:string,k:number,t:number,clock:number,bank:boolean,phase:numb
     to(fold,-k*.116,1.206+.059*k-.018*wave,-.192+.019*k,-k,.49,.47,.34);
     const gather=bank?beat(t,61.64,62.55,63.06,63.67):0;
     to(gather,k*.251,1.063,-.379,-k*.42,.23,-.8,.23);
-    to(dry,k*(.139+.004*c.breath-.004*c.nest),1.258+.016*k+.019*c.nest,-.226+.012*c.nest,
-      -.123*k,.69,.51,.26+.66*smooth(63.28,64.32,t-.092*k));
+    to(dry,k*((k>0?.153:.111)+.004*c.breath-.007*c.nest),1.267+.014*k+.01*c.nest,-.257+.008*c.nest,
+      -.441*k,.869,.142,.26+.66*smooth(63.28,64.32,t-.092*k));
     pole.set(k*(.39+.71*balance+.15*fold-.28*dry),-1.12,.64-.76*fold-1.29*dry-.37*wipe);
   }else if(id==='grandfather'){
     const eye=k<0?beat(t,51.38,52.39,53.54,55.14):0;
@@ -121,11 +121,17 @@ export class Sleeves {
       const back=across.clone().cross(now.hand).negate();
       q.setFromRotationMatrix(new THREE.Matrix4().makeBasis(across,now.hand.negate(),back));
       const turn=id==='little-son'&&bank?beat(t,61.86,63.51,66.9,68.42):0;
-      if(turn)q.premultiply(new THREE.Quaternion().setFromAxisAngle(now.hand,k*.9*turn));
+      if(turn){
+        const edge=v(.47,0,-.86*k);
+        edge.addScaledVector(now.hand,-edge.dot(now.hand)).normalize();
+        const width=edge.clone().cross(now.hand);
+        q.slerp(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(edge,now.hand,width)),turn);
+      }
       bind(joints[2]!,q.multiply(rotation),c,wrist);
       // Finger flexion follows the wrist and closes on the edge of the linen.
       const grip=target(id,k,t-.118,clock-.118,bank,phase).curl;
-      bend.set(k*grip,0,0,0);
+      const closed=turn*beat(t+.067*k,63.34,63.91,66.48,67.37);
+      bend.set(k*grip*(1-closed),closed,0,0);
     });
     return index;
   }

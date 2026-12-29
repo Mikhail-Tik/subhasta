@@ -242,8 +242,26 @@ function sleeve(b:Batch, side:number, pose:string, paint:THREE.Color, skin:THREE
     b.add(grip.applyQuaternion(q).translate(...wrist),skin);
     b.sleeve(knuckle,index,1,1);
   }
+  const clasp=id==='little-son'?hand([0,0,0],side,.911):undefined;
   hand([0,0,0],side,id==='little-son'?.34:reach?.28:.14).forEach((g,i)=>{
     const first=b.count;
+    if(clasp){
+      // Store the displacement of each phalanx into a grip in the
+      // unused patch slot of the child's fingers. The wet hand and the
+      // closed one share the wrist, topology, knuckles and skin.
+      if(i){
+        const a=g.getAttribute('position'),bent=clasp[i]!.getAttribute('position');
+        const delta=new THREE.BufferAttribute(new Float32Array(a.count*3),3);
+        const axes=new THREE.Matrix3().setFromMatrix4(b.frame);
+        for(let j=0;j<a.count;j++){
+          const d=new THREE.Vector3().fromBufferAttribute(bent,j)
+            .sub(new THREE.Vector3().fromBufferAttribute(a,j)).applyQuaternion(q).applyMatrix3(axes);
+          delta.setXYZ(j,d.x,d.y,-15+d.z);
+        }
+        g.setAttribute('atlas',delta);
+      }
+      clasp[i]!.dispose();
+    }
     b.add(g.applyQuaternion(q).translate(...wrist),skin);
     if(index!==undefined){
       if(!i)b.sleeve(first,index,1,1);
@@ -498,7 +516,7 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
         float fingers=(-joint.y-12.)*flex[int(joint.x+.5)/3].x;
         vec2 inward=vec2(facing.y,-facing.x);
         transformed.xz+=inward*(.009*fingers);
-        if(boy)transformed.y+=.023*abs(fingers)*smoothstep(62.94,64.16,rite);
+        if(boy && atlas.z< -14.)transformed+=flex[int(joint.x+.5)/3].y*vec3(atlas.xy,atlas.z+15.);
         transformed=(armPose()*vec4(transformed,1.)).xyz;
       }
       float turn=sonTurn*(-2.48+.032*cos(clock*2.))-.14*child.w;
@@ -714,7 +732,7 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
         }
       }
       if(boy){
-        if(atlas.z<=-8.)transformed.y+=soaked*(atlas.z+8.);
+        if(atlas.z<=-8. && atlas.z> -10.)transformed.y+=soaked*(atlas.z+8.);
         if(thread.x==1. && atlas.z> -8. && rest.y>1.619){
           float fringe=(1.-smoothstep(1.63,1.705,rest.y))*smoothstep(.02,.08,-rest.z);
           transformed.y-=soaked*fringe*smoothstep(1.619,1.631,rest.y)*(.008+.004*sin(rest.x*276.));

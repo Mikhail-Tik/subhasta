@@ -363,7 +363,7 @@ export function traveller(world:THREE.Group) {
     edge.fromBufferAttribute(flat,i);
     if(i>=clothSize){
       const k=Math.sign(edge.x);
-      covered.setXYZ(i,.061*k+.46*(edge.x-.18*k),-.038-.59*edge.y,.139+.38*(edge.z+.033));
+      covered.setXYZ(i,.048*k+.46*(edge.x-.18*k),-.05-.49*edge.y,.137+.38*(edge.z+.033));
       continue;
     }
     const v=weft[i]!,u=warp[i]!,a=(u*2-1)*(2.762+.168*smooth(0,.35,v));
@@ -376,9 +376,9 @@ export function traveller(world:THREE.Group) {
     const shoulder=.021*sin(a)**2+.017*front;
     const drop=smooth(.059,.115,Math.abs(sin(a))*.122)*.009*(1-yoke);
     const drape=smooth(0,.52,v),ridge=.008*cos(39*u+3*v+.7*sin(27*u))+.006*sin(57*u-v*4);
-    covered.setXYZ(i,(width+fold+.65*ridge)*sin(a)+.008*held*Math.sign(a),
+    covered.setXYZ(i,(width+fold+.65*ridge)*sin(a)+.003*held*Math.sign(a),
       .022-tuck-.059*front-.023*yoke+shoulder*(1-.54*yoke)-.54*Math.max(0,v-.18)+.52*fold+.007*sin(17*u+v)+.46*ridge-drop-.01*curl,
-      -(.079+.014*yoke+.011*v+fold+ridge)*cos(a)+(.034-.042*drape)*front+.022*held-.007*curl+.009*smooth(1.19,1.86,Math.abs(a)));
+      -(.079+.014*yoke+.011*v+fold+ridge)*cos(a)+(.034-.042*drape)*front+.014*held-.007*curl+.009*smooth(1.19,1.86,Math.abs(a)));
   }
   let bent=false,previousWrap=-1;
   const drift=new Batch();
