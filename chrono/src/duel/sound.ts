@@ -92,7 +92,7 @@ export interface Ear {
 export function ear(signal: AbortSignal, keep: boolean): Ear {
   let live: { ctx: AudioContext; play: (h: Heard, at: number) => void; air: Wind } | null = null, now = 0;
   const past: Heard[] = [], air: [number, number, number, number][] = [];
-  const out = (ctx: BaseAudioContext): AudioNode => { const c = ctx.createDynamicsCompressor(), g = ctx.createGain(); c.threshold.value = -14; c.ratio.value = 3; g.gain.value = .9; c.connect(g).connect(ctx.destination); return c; };
+  const out = (ctx: BaseAudioContext): AudioNode => { const c = ctx.createDynamicsCompressor(), g = ctx.createGain(), top = ctx.createDynamicsCompressor(); c.threshold.value = -18; c.ratio.value = 3; g.gain.value = 1.55; top.threshold.value = -4; top.knee.value = 2; top.ratio.value = 20; top.attack.value = .001; top.release.value = .08; const last = ctx.createGain(); last.gain.value = .80; c.connect(g).connect(top).connect(last).connect(ctx.destination); return c; };
   if (!keep) {
     const start = (): void => { if (live) return; const ctx = new AudioContext(), to = out(ctx); live = { ctx, play: player(ctx, to), air: wind(ctx, to) }; };
     for (const n of ['pointerdown', 'keydown'] as const) addEventListener(n, start, { signal, once: true });

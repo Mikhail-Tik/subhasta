@@ -46,7 +46,10 @@ export class Me {
     this.rest = { finger: new T.Vector3(...o.finger as [number, number, number]), palm: new T.Vector3(...o.palm as [number, number, number]), eye: new T.Vector3(...o.eye as [number, number, number]) };
     this.skin = m.mine; { const a = this.rest.finger.clone().cross(this.rest.palm).normalize(); if (a.z < 0) a.negate(); this.skin.row.value.set(a.x, a.y, a.z, -a.dot(walker.rest.wristR!)); }
     for (const p of f.parts) if (p.kind === 'own') { const q = new T.Mesh(p.geometry, m.own(p)); q.frustumCulled = false; q.name = p.name; this.parts[p.name] = q; scene.add(q); }
+    /* the black neckcloth: without it the open collar shows that nobody is inside */
+    this.stock.scale.set(1.18, .62, 1.05); this.stock.frustumCulled = false; this.stock.name = 'stock'; scene.add(this.stock);
   }
+  private readonly stock = new T.Mesh(new T.SphereGeometry(.082, 28, 16), new T.MeshBasicMaterial({ color: new T.Color(.006, .006, .008) }));
   /** set him on his feet at a place, facing a way */
   stand(x: number, z: number, yaw: number): void {
     const w = this.walker, side = (k: number) => { const px = x + Math.cos(yaw) * k * .12, pz = z - Math.sin(yaw) * k * .12, y = yaw - w.way + k * .1; return { x: px, z: pz, yaw: y, ...this.stage.ground.bed(px, pz, y + w.way) }; };
@@ -120,7 +123,7 @@ export class Me {
     this.skin.undone.value = u <= 0 ? 9 : u >= 6 ? -1 : y0 + (y1 - y0) * Math.min(1, u - i);
     this.skin.slip.value = this.slip; this.skin.chin.value = this.chin; this.skin.tuck.value = this.state === 'undo' ? .45 : this.state === 'slip' ? .45 * (1 - sm(.05, .35, this.slip)) : 0; { const f = this.skin.shut.value, idle = this.shut + .035 * Math.sin(t * .9) * Math.sin(t * .37 + 2); f.x += (idle - f.x) * (1 - Math.exp(-dt * 13)); f.y += (f.x - f.y) * (1 - Math.exp(-dt * 17)); f.z += (f.y - f.z) * (1 - Math.exp(-dt * 17)); f.w += (f.z - f.w) * (1 - Math.exp(-dt * 17)); }
     this.skin.at.value.copy(this.bone('chest', w.rest.chest!)); this.skin.right.value.copy(this.S).negate(); this.skin.ahead.value.copy(this.F);
-    this.parts.coat!.visible = this.state !== 'off' && this.gone < 1; this.parts.frock!.visible = u > 0 || this.state === 'off';
+    this.parts.coat!.visible = this.state !== 'off' && this.gone < 1; this.parts.frock!.visible = this.stock.visible = this.state !== 'worn'; this.stock.position.copy(this.bone('chest', w.rest.neck!)).addScaledVector(this.F, -.012).addScaledVector(UP, -.072); this.stock.rotation.y = r.yaw + w.way;
     if (this.coat) this.coat.visible = this.gone >= 1 || this.state === 'off';
     if (this.state === 'held' || (this.state === 'fly' && this.gone === 0)) this.hang(dt);
     this.skin.hang.value = this.hung;
