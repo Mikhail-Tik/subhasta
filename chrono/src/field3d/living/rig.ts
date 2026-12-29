@@ -6,7 +6,7 @@ import { about, aim, clamp, cross, dot, frame, ID, inv, len, lerp, minus, mix, m
 
 export interface Pose { at: V; loc: Q[]; feet: number[] }
 /** what a hand is led to: the wrist's place and turn in the man's own frame, and how much (0 … 1) */
-export interface Led { at: V; turn: Q; k: number }
+export interface Led { at: V; turn: Q; k: number; /** how much the elbow is drawn down and a little out, where a tired arm keeps it */ low?: number }
 /** how far each finger is closed (0 open … 1 a fist), forefinger to little finger; the thumb across and bent; the fingers apart */
 export interface Grip { f: [number, number, number, number]; tip?: number; thumb: [across: number, bent: number]; apart: number }
 export interface Face { lids: number; squint: number; brow: number; jaw: number; eyes: [yaw: number, pitch: number] }
@@ -37,6 +37,10 @@ export class Rig {
     const mw: Q[] = []; X[0] = times(pose.at, this.size);
     m.bones.forEach((name, k) => { const p = m.parents[k]!; let w = p < 0 ? L[k]! : mul(mw[p]!, L[k]!); const e = ask.add[name]; if (e) w = mul(e, w); mw[k] = w; });
     const at = (name: string): Q => mw[m.bones.indexOf(name)]!;
+    /* the hips come down as far as the legs need to reach the ground: nobody stands on air. (Eased over a few millimetres, so that the
+       knees are never locked and never spring.) */
+    { const hq = at('hips'), need = SIDES.map((s, k) => { const th = i['thigh' + s]!, sh = i['shin' + s]!, ft = i['foot' + s]!, H = plus(X[0]!, rot(hq, minus(J[th]!, J[0]!))), full = 0.996 * (len(minus(J[sh]!, J[th]!)) + len(minus(J[ft]!, J[sh]!))), dx = Math.hypot(H[0] - pose.feet[4 * k]! * this.size, H[2] - pose.feet[4 * k + 2]! * this.size); return H[1] - J[ft]![1] - pose.feet[4 * k + 1]! - Math.sqrt(Math.max(0.01, full * full - dx * dx)); }), soft = 0.004;
+      X[0] = plus(X[0]!, [0, -soft * Math.log(1 + Math.exp(need[0]! / soft) + Math.exp(need[1]! / soft)), 0]); }
     /* the trunk; the breath lifts the breast and the collarbones and draws the belly out a little */
     const br = ask.breath, spine: [string, Q][] = [['hips', at('hips')], ['sp1', at('sp1')], ['sp2', at('sp2')], ['sp3', mul(about([1, 0, 0], -0.012 * br), mix(at('sp2'), at('sp4'), 0.5))], ['sp4', mul(about([1, 0, 0], -0.02 * br), at('sp4'))], ['nk1', at('nk1')], ['nk2', at('nk2')], ['head', at('head')]];
     for (const [b, w] of spine) set(i[b]!, w);
@@ -52,9 +56,9 @@ export class Rig {
       set(cl, mul(about([0, 0, 1], g * 0.02 * br), at('clav' + s))); set(so, W[cl]!); set(ar, at('arm' + s)); set(fo, at('fore' + s)); set(ha, at('hand' + s));
       if (led && led.k > 0) {
         /* (a reach the arm is too short for is helped by the collarbone, as a man helps himself) */
-        const near = lerp(X[ha]!, led.at, led.k), reach = len(minus(J[fo]!, J[ar]!)) + len(minus(J[ha]!, J[fo]!)), far = len(minus(near, X[ar]!));
-        if (far > 0.93 * reach) { const e = part(aim(minus(X[ar]!, X[cl]!), plus(minus(X[ar]!, X[cl]!), times(unit(minus(near, X[ar]!)), Math.min(0.06, far - 0.93 * reach)))), 1); set(cl, mul(e, W[cl]!)); set(so, W[cl]!); const wa = W[ar]!, wf = W[fo]!; set(ar, wa); set(fo, wf); set(ha, W[ha]!); }
-        this.two(ar, fo, ha, near, 1); set(ha, mix(at('hand' + s), led.turn, led.k));
+        const near = lerp(X[ha]!, led.at, led.k), reach = len(minus(J[fo]!, J[ar]!)) + len(minus(J[ha]!, J[fo]!)), far = len(minus(near, X[ar]!)), easy = Math.max(0.93 * reach, len(minus(X[ha]!, X[ar]!)));
+        if (far > easy) { const e = part(aim(minus(X[ar]!, X[cl]!), plus(minus(X[ar]!, X[cl]!), times(unit(minus(near, X[ar]!)), Math.min(0.06, far - easy)))), 1); set(cl, mul(e, W[cl]!)); set(so, W[cl]!); const wa = W[ar]!, wf = W[fo]!; set(ar, wa); set(fo, wf); set(ha, W[ha]!); }
+        this.two(ar, fo, ha, near, 1, times([g * 0.35, -1, -0.15], 0.09 * (led.low ?? 0))); set(ha, mix(at('hand' + s), led.turn, led.k));
       }
       /* the turn about the arm's own line comes on gradually down it; the roll of the hand is shared by the forearm */
       const a0 = unit(minus(J[fo]!, J[ar]!)), b0 = unit(minus(J[ha]!, J[fo]!)), wa = W[ar]!, wf = W[fo]!, wh = W[ha]!, tw = twist(mul(inv(W[cl]!), wa), a0), roll = twist(mul(inv(wa), wf), b0), hand = twist(mul(inv(wf), wh), b0);
@@ -79,12 +83,14 @@ export class Rig {
     this.write();
   }
   /** two bones brought to a goal: the middle joint stays on the side where the living man's was */
-  private two(a: number, b: number, c: number, goal: V, soft: number): void {
-    const { J, W, X } = this, l1 = len(minus(J[b]!, J[a]!)), l2 = len(minus(J[c]!, J[b]!)), A = X[a]!, way = minus(goal, A), far = clamp(len(way), Math.abs(l1 - l2) + 0.02, (l1 + l2) * 0.9992 * soft), u = unit(way), old = minus(X[b]!, A);
+  private two(a: number, b: number, c: number, goal: V, soft: number, draw?: V): void {
+    const { J, W, X } = this, l1 = len(minus(J[b]!, J[a]!)), l2 = len(minus(J[c]!, J[b]!)), A = X[a]!, way = minus(goal, A), far = clamp(len(way), Math.abs(l1 - l2) + 0.02, (l1 + l2) * 0.9992 * soft), u = unit(way), old = draw ? plus(this.carried(minus(X[b]!, A), minus(X[c]!, A), u), draw) : minus(X[b]!, A);
     let side = minus(old, times(u, dot(old, u))); if (len(side) < 1e-4) side = cross(u, [1, 0, 0]); side = unit(side);
     const x = (l1 * l1 - l2 * l2 + far * far) / (2 * far), y = Math.sqrt(Math.max(0, l1 * l1 - x * x)), B = plus(plus(A, u, x), side, y), C = plus(A, u, far), wa = W[a]!, wb = W[b]!, end = X[c]!, mid = X[b]!;
     W[a] = mul(aim(minus(mid, A), minus(B, A)), wa); X[b] = B; W[b] = mul(aim(minus(end, mid), minus(C, B)), wb); X[c] = C;
   }
+  /** the elbow goes along as the whole arm is swung to where the hand must be: it never changes sides on the way */
+  private carried(elbow: V, hand: V, u: V): V { const l = unit(hand), off = minus(elbow, times(l, dot(elbow, l))); return rot(aim(l, u), off); }
   private write(): void {
     const { out, W, X, J } = this;
     for (let b = 0; b < this.n; b++) {

@@ -23,6 +23,28 @@
    "page": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
    "rights": "CC0 1.0 (given at the pack's item)",
    "original": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+  },
+  {
+   "key": "living-hands",
+   "file": "chrono/src/field3d/living/hands.webp",
+   "title": "Light Skin Male Freckles: the island of the hands, colour",
+   "author": "MargaretToigo",
+   "used": "chrono/src/field3d/living/look.ts (ChronoGlobe, the hands of the living body; tools/living/hands.py)",
+   "inst": "MakeHuman Community, asset pack Skins 02",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+   "rights": "CC0 1.0 (given at the pack's item)",
+   "original": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+  },
+  {
+   "key": "living-hands-relief",
+   "file": "chrono/src/field3d/living/hands-n.webp",
+   "title": "Aksel: the island of the hands, normal map",
+   "author": "Mindfront",
+   "used": "chrono/src/field3d/living/look.ts (ChronoGlobe, the hands of the living body; tools/living/hands.py)",
+   "inst": "MakeHuman Community, asset pack Skins 02",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+   "rights": "CC0 1.0 (given at the pack's item)",
+   "original": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
   }
  ]
 }

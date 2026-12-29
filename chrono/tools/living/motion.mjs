@@ -75,7 +75,7 @@ function plant(n, p, Wf, feet) {
     for (let f = 0; f < n; f++) {
       let i = 0; while (i < spots.length - 1 && spots[i + 1].a <= f) i++; const c = spots[i], q = spots[i + 1] ?? c; let r;
       if (f <= c.b || !spots[i + 1]) r = f < c.a ? [c.x, 0, c.z, c.w, 0] : [c.x, 0, c.z, c.w, 0];
-      else { const u = (f - c.b) / (q.a - c.b), e = u * u * (3 - 2 * u), at = (g, k0, k1) => g + k0 * (1 - e) + k1 * e; r = [at(A[f][0], c.x - A[c.b][0], q.x - A[q.a][0]), Math.max(0, at(A[f][1], -A[c.b][1], -A[q.a][1])), at(A[f][2], c.z - A[c.b][2], q.z - A[q.a][2]), at(yaw[f], c.w - yaw[c.b], q.w - yaw[q.a]), 1]; }
+      else { const u = (f - c.b) / (q.a - c.b), e = u * u * (3 - 2 * u), at = (g, k0, k1) => g + k0 * (1 - e) + k1 * e; r = [at(A[f][0], c.x - A[c.b][0], q.x - A[q.a][0]), Math.max(0, at(A[f][1], -A[c.b][1], -A[q.a][1])), at(A[f][2], c.z - A[c.b][2], q.z - A[q.a][2]), at(yaw[f], c.w - yaw[c.b], q.w - yaw[q.a]), 1]; /* (a foot that goes to another spot is off the ground on the way: what the makers' markers show as a shuffle) */ r[1] += 0.014 * Math.sin(Math.PI * u) * Math.min(1, Math.hypot(q.x - c.x, q.z - c.z) / 0.04); }
       for (let k = 0; k < 4; k++) feet[8 * f + 4 * side + k] = r[k];
     }
     console.log('  foot', s, spots.map((x) => `${(x.a / FPS).toFixed(1)}–${(x.b / FPS).toFixed(1)}`).join(' '));
