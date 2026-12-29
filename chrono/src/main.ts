@@ -45,7 +45,7 @@ import type { Spot } from './globe/spots';
 import { planTactics } from './globe/plantactics';
 import { Arcs, pointUnder } from './globe/arcs';
 import { Stage } from './globe/stage';
-import { FrameGate } from './field3d/shared/frameGate';
+import { FrameGate, softwareRenderer } from './field3d/shared/frameGate';
 import { PALETTE } from './globe/tokens';
 import { type RiverData, riversOf } from './globe/riverpack';
 import { Altimeter } from './ui/altimeter';
@@ -80,7 +80,7 @@ import './ui/styles/dock.css';
 import './ui/styles/knowledge.css';
 import './ui/styles/descent.css';
 import { fetchRetry } from './core/retry';
-import { drawNow } from './field3d/shared/quality';
+import { drawNow, preference } from './field3d/shared/quality';
 import { lessonWanted } from './lesson/wake';
 import type { Lessons } from './lesson';
 import type { LessonHost } from './lesson/host';
@@ -1574,7 +1574,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
 
   let chapter = -1, last = performance.now(), firstFrame = 0, drawing = false;
   let drawnAt = 0;
-  let lessonGate: FrameGate | null = null;
+  let lessonGate: FrameGate | null = null, riverFlight = false;
   const tick = (now: number): void => {
     requestAnimationFrame(tick);
     /* no more than about 60 frames a second, whatever the panel: a 120 or 144 Hz laptop draws every second refresh (twice the
@@ -1586,7 +1586,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     // U-20. The two windows share a thread. Drain outstanding projector work
     // first and keep only one globe or plan draw in flight while presenting.
     // Check before advancing last so the next step includes skipped refreshes.
-    if (player?.teacherOpen && !paris && !ground) {
+    if ((player?.teacherOpen || riverFlight) && !paris && !ground) {
       if (!lessonGate) {
         lessonGate = new FrameGate(stage.renderer.getContext() as WebGL2RenderingContext);
         lessonGate.submit(0);
@@ -1793,6 +1793,19 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
       if (card) card.style.transition = 'none';   // read at once: there is no flight to wait for
       closed(c, 60000);
       return painted();
+    }
+    // On software rendering the normal 24-slow-frame scale adjustment
+    // comes too late for a single dive. Keep its usual floor while in
+    // motion and put the globe back on its own scale on arrival or cancel.
+    if (route.id === 'kyiv-988' && !paris && !ground && stage.ready && firstFrame &&
+        preference() === 'auto' && softwareRenderer(stage.renderer.getContext())) {
+      let fixed = false;
+      try { fixed = localStorage.getItem('cg-fixed-resolution') === '1'; } catch { /* storage off */ }
+      if (!fixed) {
+        riverFlight = true;
+        stage.holdScale(.55);
+        return descend(placeOf(route), label).finally(() => { riverFlight = false; stage.holdScale(null); });
+      }
     }
     return descend(placeOf(route), label);
   }
@@ -2041,10 +2054,16 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         if (!(stage.ready && firstFrame)) await dive;
         if (token !== generation) return;
         const scene = import.meta.env.DEV && id === '_sample' ? import('./data/eras/timemachine/_sample-baroque').then((m) => m.sampleBaroque) : ROOM_SCENES[id]!();
-        const [[{ mountRoom }, data]] = await Promise.all([Promise.all([import('./field3d/room'), scene]), dive]);
-        if (token !== generation) return;
+        const ready = Promise.all([import('./field3d/room'), scene]).then(([room, data]) => {
+          // Pure geometry can grow while the previous globe draw is on
+          // the GPU. The renderer and the canvas stay with the flight.
+          const bank = token === generation && !paris && diving ? room.prepareBank(data) : undefined;
+          return { mountRoom: room.mountRoom, data, bank };
+        });
+        const [{ mountRoom, data, bank }] = await Promise.all([ready, dive]);
+        if (token !== generation) { bank?.dispose(); return; }
         /* …and its opening words come under the name while the picture is built */
-        if (cloud && !(paris && standaloneId === id) && !(ladder && descent)) { hazeLine(data.lede.text); await painted(); if (token !== generation) return; }
+        if (cloud && !(paris && standaloneId === id) && !(ladder && descent)) { hazeLine(data.lede.text); await painted(); if (token !== generation) { bank?.dispose(); return; } }
         comparing = '';
         leaveOrCancel();
         closeScene();
@@ -2058,7 +2077,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
         else {
           const stops = routes.filter((r) => r.engine === 'room').map((r) => ({ id: r.id, title: r.title, year: r.year, place: r.place ?? '' }));
           /* where one can go on from the scene: the grounds and the scenes of its year near it (field3d/shared/doors.ts) */
-          paris = mountRoom(rail.parentElement!, stage.renderer, data, calls => shown(id, calls), stops, neighboursOf(route, routes, placeOf)); standaloneId = id; roomData = data;
+          paris = mountRoom(rail.parentElement!, stage.renderer, data, calls => shown(id, calls), stops, neighboursOf(route, routes, placeOf), bank); standaloneId = id; roomData = data;
         }
         /* the scene is under its own haze now: the globe's cloud thins away over it */
         cloudOff();

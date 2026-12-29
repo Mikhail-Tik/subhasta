@@ -88,16 +88,24 @@ const LAMPLIT = new THREE.Color(0xffc489);
 /** The fire's flicker: a function of time only, so a frame at a second is the same however it was reached. */
 export const flicker = (t: number): number => 0.82 + 0.1 * Math.sin(t * 9.1) * Math.sin(t * 3.7 + 1) + 0.08 * Math.sin(t * 23.3) * Math.sin(t * 5.9);
 
+// Optional CPU work for the river only. No GL state, timers or listeners
+// before the hand-off. An interrupted flight releases the same bank.
+export function prepareBank(scene:RoomScene) {
+  if(!riverPlans.has(scene.fabric))return;
+  performance.mark('k988-build');
+  return confluence(onTheirFloors(scene));
+}
+
 /** A 1:1 scene on the globe's canvas. A scene that fails while it is being built gives back everything it took from the globe
  *  (field3d/shared/borrow.ts) and takes its listeners off; the failure goes on as a PlaceBuildError, and the page shows the globe
  *  again with a line that says so — never a black screen. */
-export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomScene, onFrame: (calls: number) => void, stops: Stop[] = [], near: Neighbour[] = []) {
+export function mountRoom(parent: HTMLElement, renderer: THREE.WebGLRenderer, data: RoomScene, onFrame: (calls: number) => void, stops: Stop[] = [], near: Neighbour[] = [], bank?: ReturnType<typeof confluence>) {
   const loan = borrow(renderer, parent), lifetime = new AbortController();
-  try { return build(parent, renderer, data, onFrame, stops, lifetime, near); }
+  try { return build(parent, renderer, data, onFrame, stops, lifetime, near, bank); }
   catch (e) { lifetime.abort(); loan.giveBack(); throw placeBuildError(e); }
 }
 
-function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomScene, onFrame: (calls: number) => void, stops: Stop[], lifetime: AbortController, near: Neighbour[] = []) {
+function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomScene, onFrame: (calls: number) => void, stops: Stop[], lifetime: AbortController, near: Neighbour[] = [], bank?: ReturnType<typeof confluence>) {
   const data = onTheirFloors(given);
   const title = document.title;
   document.title = `${data.title} · ${yearLabel(data.year)} | ${PRODUCT_NAME}`;
@@ -129,7 +137,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   /* an environment for metal, glass and polish to reflect: a neutral room of light, made once, no picture loaded */
   const pmrem = new THREE.PMREMGenerator(renderer);
   const roomEnv = new RoomEnvironment();
-  const envTarget = pmrem.fromScene(roomEnv, 0.04), envMap = envTarget.texture;   /* the target is disposed whole on leaving */
+  // At the river only the little pieces of polished metal use the room probe.
+  // The Dnieper has its own live reflection of this scene.
+  const envTarget = riverPlans.has(data.fabric) ? pmrem.fromScene(roomEnv, 0.04, 0.1, 100, {size:64}) : pmrem.fromScene(roomEnv, 0.04), envMap = envTarget.texture;   /* the target is disposed whole on leaving */
   roomEnv.dispose?.();
   pmrem.dispose();
   scene.environment = envMap;
@@ -157,8 +167,8 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   scene.add(hemi, sun, sun.target, fire, lamp, ...gas, handLight, handLight.target, handRim, handRim.target);
   /* what stands beyond the panes, in the season of the scene's date */
   const year = seasonOf(data.date, data.lat);
-  if (riverPlans.has(data.fabric)) performance.mark('k988-build');
-  const river = confluence(data), kit = river?.rest ?? data;
+  const river = bank ?? prepareBank(data), kit = river?.rest ?? data;
+  if(river)performance.mark('k988-land');
   if (river) scene.add(river.group);
   const fabric = buildFabric(kit.fabric, true, data.view ?? 'city', { autumn: year.season === 'autumn' ? year.k : 0, bare: year.season === 'bare', snow: winter, open: !!data.groves?.length }, data, weather);
   scene.add(fabric.group);
