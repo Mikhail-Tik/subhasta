@@ -251,6 +251,13 @@ describe('by the table of who served in the armies of 1812 (data/research/armies
     expect(c.v.people.find((f) => f.id === 'unter')!.bearing).toBeUndefined();
   });
 
+  it('the steps of every part come in the order of their seconds, whatever the battery\'s shots are', () => {
+    for (const shots of [[0.4, 1.1], [0.33, 1.57, 2.2], [0.2], [0.1, 0.9, 1.0, 2.9]]) {
+      const k = company(place, { unit: 'ru-2-comb-gren', files: 7, ranks: 3, shots });
+      for (const s of k.v.tales.stories) for (const [who, part] of Object.entries(s.cast)) for (let n = 1; n < part.steps.length; n++) expect(part.steps[n]!.t, `${s.id}/${who}`).toBeGreaterThan(part.steps[n - 1]!.t);
+    }
+  });
+
   it('one yawns, and the card says no witness wrote of it', () => {
     const yawn = c.v.tales.stories.find((s) => s.id === 'yawn')!;
     expect(yawn.tells.evidence).toBe('reconstruction'); expect(yawn.tells.basis).toMatch(/Зевок перед делом — наше допущение: свидетели этого утра о нём не пишут/);

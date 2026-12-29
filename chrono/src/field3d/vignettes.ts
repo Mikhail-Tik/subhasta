@@ -26,9 +26,27 @@ export interface Vignette {
    *  from 0) in which he lies on it; in the others the litter is empty */
   borne?: { who: Figure; by: [string, string]; when: number[] };
   things?: { kind: 'gun' | 'chest' | 'grave'; at: [number, number]; turn: number }[];
+  /** F-44: a spent ball that comes rolling over the ground, by the seconds of the vignette's clock, every `round` of them: it is seen from `from`,
+   *  rolls from the first point to the second losing its way all the time, lies there, and is gone at `to`. `r`: its radius, metres */
+  rolls?: Roll[];
 }
+export interface Roll { r: number; path: [[number, number], [number, number]]; round: number; from: number; stops: number; to: number }
+/** Where a rolling ball is at a second of the clock, and how far it has come (m); null while it is not there. The way falls off evenly to a stop:
+ *  it comes on at twice the speed it has in the mean and lies still at the end. */
+export function rollAt(q: Roll, t: number): { x: number; z: number; far: number; still: boolean; sunk: number } | null {
+  const u = ((t % q.round) + q.round) % q.round;
+  if (u < q.from || u > q.to) return null;
+  const k = Math.min(1, (u - q.from) / (q.stops - q.from)), w = 1 - (1 - k) * (1 - k), [a, b] = q.path, len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  /* it does not vanish at a stroke: in its last seconds it settles into the ground it lies on */
+  const s = Math.min(1, Math.max(0, (u - (q.to - SINKS)) / SINKS));
+  return { x: a[0] + (b[0] - a[0]) * w, z: a[1] + (b[1] - a[1]) * w, far: len * w, still: k >= 1, sunk: s * s * (3 - 2 * s) };
+}
+const SINKS = 6;
 /** the grounds that have such people */
-const PLACES: Readonly<Record<string, () => Promise<{ VIGNETTES: readonly Vignette[]; SOURCES: readonly { id: string; title: string; url: string }[] }>>> = { borodino: () => import('../data/stories/borodino-1812') };
+const PLACES: Readonly<Record<string, () => Promise<{ VIGNETTES: readonly Vignette[]; SOURCES: readonly { id: string; title: string; url: string }[] }>>> = {
+  /* (F-44: the Guard artillery in reserve, after Норов, is a file of its own: data/stories/reserve-borodino-1812.ts) */
+  borodino: async () => { const [a, b] = await Promise.all([import('../data/stories/borodino-1812'), import('../data/stories/reserve-borodino-1812')]); return { VIGNETTES: [...a.VIGNETTES, ...b.VIGNETTES], SOURCES: [...a.SOURCES, ...b.SOURCES] }; },
+};
 
 /** how near (m) they are read, built, and drawn */
 const READ = 400, SEEN = 160, HEARD = 16;
@@ -263,7 +281,7 @@ export class Vignettes {
     built.mesh.updateMatrixWorld(true);
     this.stuff ??= wornMaterial(this.o.light); this.dark ??= shadeMaterial(this.o.light);
     const land = (x: number, z: number): number => this.o.heightAt(p.x + x, p.z + z), feet = (v.things ?? []).flatMap((q) => FEET[q.kind].map((f) => ({ q, f })));
-    const under = shades(people.length + feet.length, land, this.dark);
+    const rolls = v.rolls ?? [], under = shades(people.length + feet.length + rolls.length, land, this.dark);
     feet.forEach(({ q, f }, k) => { const a = (q.turn * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); under.put(people.length + k, q.at[0] + f[0] * c + f[1] * s, q.at[1] - f[0] * s + f[1] * c, f[2], f[3], a); });
     built.mesh.add(under.mesh);
     for (const [k, q] of (v.things ?? []).entries()) {
@@ -273,6 +291,24 @@ export class Vignettes {
       m.rotation.set(Math.atan2(front - back, 2), a, 0, 'YXZ'); m.position.set(q.at[0], this.o.heightAt(x, z), q.at[1]);
       m.name = q.kind; m.layers.enable(CASTS); built.mesh.add(m); made.push(m);
     }
+    /* F-44: a ball of cast iron that rolls in over the ground: dark, with the rust and the scorch of it in patches, so that one sees it turn */
+    const balls = rolls.map((q) => {
+      const whole = new THREE.IcosahedronGeometry(q.r, 3), g = whole.index ? whole.toNonIndexed() : whole, n = g.getAttribute('position').count, col = new Float32Array(n * 3), c = new THREE.Color();
+      for (let i = 0; i < n; i += 3) { const k = (Math.sin(i * 12.9898) * 43758.5453) % 1, dark = Math.abs(k) < 0.3; c.setHex(dark ? 0x2a2420 : 0x17181a).convertLinearToSRGB(); for (let j = 0; j < 3; j++) col.set([c.r, c.g, c.b], (i + j) * 3); }
+      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setAttribute('aKind', new THREE.Float32BufferAttribute(new Float32Array(n).fill(IRON), 1)); g.deleteAttribute('uv');
+      const m = new THREE.Mesh(g, this.stuff!); m.name = 'ball'; m.visible = false; m.layers.enable(CASTS); built.mesh.add(m); made.push(m);
+      const [a, b] = q.path, len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, axis = new THREE.Vector3((b[1] - a[1]) / len, 0, -(b[0] - a[0]) / len);
+      return { q, m, axis };
+    });
+    const roll = (t: number): void => {
+      balls.forEach(({ q, m, axis }, k) => {
+        const at = rollAt(q, t), n = people.length + feet.length + k;
+        m.visible = !!at;
+        if (!at) { under.put(n, 0, 0, 0, 0); return; }
+        m.position.set(at.x, land(at.x, at.z) + q.r - at.sunk * (2 * q.r + 0.01), at.z); m.quaternion.setFromAxisAngle(axis, at.far / q.r);
+        under.put(n, at.x, at.z, q.r * 1.5 * (1 - at.sunk), q.r * 1.5 * (1 - at.sunk));
+      });
+    };
     /* the one who is carried: the same body laid on its back between the bearers, the litter under it */
     const load = v.borne, bed = load ? [true, false].map((k) => new THREE.Mesh(litter(k), this.stuff!)) : [], raft = new THREE.Group(), lying = load ? buildPeople([load.who], { ...(other ? { bodies: other } : {}), year: this.o.year, scene: v.id, field: { uniforms: this.o.light, pars: PARS, main: MAIN, heightAt: () => 0 } }) : null;
     const pair = load ? load.by.map((id) => people.find((f) => f.id === id)!) : [];
@@ -289,13 +325,13 @@ export class Vignettes {
       if (on) lying.update(t, load.who.space, none);
     };
     const none = new Set<string>();
-    built.update(0, people[0]!.space, none); carry(0);
+    built.update(0, people[0]!.space, none); carry(0); roll(0);
     try { await Promise.race([this.o.warm(built.mesh), new Promise((r) => setTimeout(r, 5000))]); } catch { /* made at the first frame instead */ }
     if (this.dead) { built.dispose(); lying?.dispose(); for (const m of made) m.geometry.dispose(); return; }
     built.mesh.visible = false; this.group.add(built.mesh);
     /* (F-44: a set that was put away while it was being made is not kept) */
     if (this.own?.v !== v && !this.list?.includes(v)) { built.dispose(); under.mesh.geometry.dispose(); lying?.dispose(); for (const m of made) m.geometry.dispose(); return; }
-    this.stands.set(v.id, { v, x: p.x, z: p.z, mesh: built.mesh, people, update: (t) => { built.update(t, people[0]!.space, none); people.forEach((f, k) => { const q = placeAt(f, t); under.put(k, q.x, q.z, f.pose === 'sit' ? 0.66 : 0.5, f.pose === 'sit' ? 0.66 : 0.5); }); under.done(); carry(t); }, dispose: () => { built.dispose(); under.mesh.geometry.dispose(); lying?.dispose(); for (const m of made) m.geometry.dispose(); },
+    this.stands.set(v.id, { v, x: p.x, z: p.z, mesh: built.mesh, people, update: (t) => { built.update(t, people[0]!.space, none); people.forEach((f, k) => { const q = placeAt(f, t); under.put(k, q.x, q.z, f.pose === 'sit' ? 0.66 : 0.5, f.pose === 'sit' ? 0.66 : 0.5); }); roll(t); under.done(); carry(t); }, dispose: () => { built.dispose(); under.mesh.geometry.dispose(); lying?.dispose(); for (const m of made) m.geometry.dispose(); },
       now: (t) => people.flatMap((f) => { const b = f.part ? beatAt(f, t) : null, d = b && b.since > 0.4 && b.left > 0.4 ? f.does![b.does] : undefined, q = placeAt(f, t); return d ? [{ f, d, x: p.x + q.x, z: p.z + q.z }] : []; }) });
   }
   dispose(): void { this.dead = true; for (const s of this.stands.values()) { this.group.remove(s.mesh); s.dispose(); } this.stands.clear(); this.stuff?.dispose(); this.dark?.dispose(); }

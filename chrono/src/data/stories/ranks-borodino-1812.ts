@@ -235,8 +235,11 @@ export function company(place: Place, o: { unit: string; files: number; ranks: n
     const first = o.shots[0]!, second = o.shots.find((q) => q > first + 1.1), flinch = (text: string): Doing => ({ act: 'flinch', note: ours(text, 'Что молодые вздрагивают на выстрел своей батареи, а старые нет — наше предположение о людях этой шеренги; выстрелы — те, что видны у орудий.', BOG), for: 0.7 });
     const parts: Story['cast'] = {};
     starts.forEach((m, i) => {
-      const lag = 0.16 + 0.09 * i, steps: Step[] = [{ t: 0, face: ahead, does: wait('Ждёт. Плечи подняты.') }, { t: first + lag, does: flinch('Вздрогнул на выстрел.') }, { t: first + lag + 1.35, face: ahead, does: 0 }];
-      if (second !== undefined && i === 0) steps.push({ t: second + lag, does: flinch('Вздрогнул снова.') }, { t: second + lag + 1.35, face: ahead, does: 0 });
+      /* a start takes a second and a third to pass; one who starts a second time before the first has passed goes from the one into the other */
+      const lag = 0.16 + 0.09 * i, LASTS = 1.35, again = second !== undefined && i === 0 ? second + lag : null;
+      const steps: Step[] = [{ t: 0, face: ahead, does: wait('Ждёт. Плечи подняты.') }, { t: first + lag, does: flinch('Вздрогнул на выстрел.') }];
+      if (again === null || again > first + lag + LASTS) steps.push({ t: first + lag + LASTS, face: ahead, does: 0 });
+      if (again !== null) steps.push({ t: again, does: flinch('Вздрогнул снова.') }, { t: again + LASTS, face: ahead, does: 0 });
       steps.push({ t: 14 + 5 * i, does: { act: 'look-out', at: ahead, note: ours('Всматривается в дым.', OURS, BOG) } }, { t: 24 + 5 * i, face: ahead, does: 0 });
       parts[id(m)] = { steps };
     });
