@@ -2254,7 +2254,7 @@ export class FieldView {
     /* the figures in full (about 1300 triangles a man) and simplified (about 300): field3d/crowd.ts */
     const t = { high: { near: 1600, mid: 6000, far: 160000, trees: 1100, grass: 1 }, mid: { near: 700, mid: 2500, far: 80000, trees: 800, grass: 0.5 },
       low: { near: 200, mid: 900, far: 30000, trees: 500, grass: 0.14 } }[tier];
-    if (cpu) Object.assign(t, { near: 70, mid: 320, far: 10500, trees: 240, grass: 0.05 });
+    if (cpu) Object.assign(t, { near: 70, mid: 320, far: 10500, trees: 240, grass: 0.03 });
     if (this.crowd) Object.assign(this.crowd.budget, { near: t.near, mid: t.mid, far: t.far });
     this.trees?.setRadius(t.trees);
     this.wood?.setRadius(cpu ? 24 : { high: 60, mid: 44, low: 28 }[tier]);

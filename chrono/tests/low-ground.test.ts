@@ -7,11 +7,12 @@ import { describe, expect, it } from 'vitest';
 import { LAND_GLSL } from '../src/field3d/cover';
 import { TERRAIN_FS } from '../src/field3d/ground';
 import { Resolution } from '../src/field3d/shared/quality';
-import { Grass, grassVertexShader } from '../src/field3d/trees';
+import { cellsSeen, Grass, grassVertexShader } from '../src/field3d/trees';
 
 const view = readFileSync(join(__dirname, '../src/field3d/view.ts'), 'utf8'), at = view.indexOf('const t = { high: { near: 1600'), tiers = view.slice(at, view.indexOf('this.grass?.setShare', at));
 const share = (name: string): number => Number(new RegExp(`${name}: \\{[^}]*grass: ([\\d.]+)`).exec(tiers)?.[1]), cpu = Number(/if \(cpu\)[^;]*grass: ([\d.]+)/.exec(tiers)?.[1]);
 const make = (): Grass => new Grass({}, new THREE.Texture(), new THREE.Vector4(), { uCity: { value: null }, uCityRect: { value: new THREE.Vector4() }, uCityOn: { value: 0 }, uCover: { value: null } });
+const lens = (yaw: number, tilt: number, fov = 45, aspect = 16 / 9, at = new THREE.Vector3(1286.3, 201.7, -1266.8)): THREE.PerspectiveCamera => { const c = new THREE.PerspectiveCamera(fov, aspect, 0.3, 60000); c.rotation.set(tilt, yaw, 0, 'YXZ'); c.position.copy(at); c.updateMatrixWorld(true); return c; };
 const drawn = (g: Grass): number => { const q = g.mesh.geometry as THREE.InstancedBufferGeometry; return (q.instanceCount * q.getIndex()!.count) / 3; };
 
 describe('the grass by the tiers of quality', () => {
@@ -22,9 +23,10 @@ describe('the grass by the tiers of quality', () => {
   });
   it('and as many blades as the tier can bear', () => {
     const g = make();
-    for (const [k, least, most] of [[share('high'), 300_000, 700_000], [share('mid'), 150_000, 400_000], [share('low'), 40_000, 120_000], [cpu, 10_000, 45_000]] as const) {
+    for (const [k, least, most] of [[share('high'), 100_000, 420_000], [share('mid'), 50_000, 230_000], [share('low'), 12_000, 75_000], [cpu, 4_000, 32_000]] as const) {
       g.setShare(k); const u = g.uniforms, n = u.uN!.value as number, few = u.uFineN!.value as number;
-      expect((g.mesh.geometry as THREE.InstancedBufferGeometry).instanceCount).toBe(n * n + few * few); expect(drawn(g)).toBeGreaterThan(least); expect(drawn(g)).toBeLessThan(most);
+      /* whichever way he looks along the ground, not half of what lies round him is reckoned */
+      for (let yaw = 0; yaw < 6.3; yaw += 0.35) { g.sees(lens(yaw, -0.12)); expect(drawn(g)).toBeGreaterThan(least); expect(drawn(g)).toBeLessThan(most); expect((g.mesh.geometry as THREE.InstancedBufferGeometry).instanceCount).toBeLessThan((n * n + few * few) * (k > 0.3 ? 0.62 : 0.8)); }
       /* the fine lattice lies inside the wide one */
       expect(few * 0.5).toBeLessThan(n);
     }
@@ -45,6 +47,18 @@ describe('a blade', () => {
   it('on a strip left to grass is short grass in the colour of its paint, not oats', () => {
     const vs = grassVertexShader(), grazed = /else if \(st\.use > 2\.5\) \{ h = ([\d.]+); c = (mix\(vec3\([^)]*\), vec3\([^)]*\), st\.hs\));/.exec(vs)!;
     expect(Number(grazed[1])).toBeLessThan(0.2); expect(LAND_GLSL).toContain(grazed[2]!.replace('st.hs', 'hs')); expect(vs.indexOf(grazed[0])).toBeLessThan(vs.indexOf('bool stands'));
+  });
+  it('stands wherever the picture reaches, by any lens and tilt: no cell of the ground in sight is left out', () => {
+    const box = new THREE.Vector4(), q = new THREE.Vector3(); let seen = 0, whole = 0;
+    for (let n = 0; n < 160; n++) {
+      const h = (k: number): number => { const v = Math.sin(n * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); }, reach = 4 + h(1) * 29, sp = h(2) < 0.5 ? 0.36 : 0.18, eye = 0.5 + h(3) * 12;
+      const c = lens(h(4) * 6.3, 0.4 - h(5) * 1.9, 24 + h(6) * 60, 0.5 + h(7) * 2, new THREE.Vector3(h(8) * 3000 - 1500, eye, h(9) * 3000 - 1500)); cellsSeen(c, reach, sp, box);
+      if (box.z * sp > 2 * reach && box.w * sp > 2 * reach) whole++;
+      for (let i = 0; i < 300; i++) { const a = h(20 + i) * 6.3, d = Math.sqrt(h(400 + i)) * reach, x = c.position.x + Math.cos(a) * d, z = c.position.z + Math.sin(a) * d;
+        if (![0, 0.4, 0.9, 1.4].some((y) => { q.set(x, y, z).project(c); return Math.abs(q.x) <= 1 && Math.abs(q.y) <= 1 && q.z < 1 && q.z > -1; })) continue;
+        seen++; const ci = Math.floor(x / sp) - box.x, cj = Math.floor(z / sp) - box.y; expect(ci >= 0 && ci < box.z && cj >= 0 && cj < box.w, `${n} ${i}`).toBe(true); }
+    }
+    expect(seen).toBeGreaterThan(5000); expect(whole).toBeGreaterThan(3); expect(whole).toBeLessThan(80);
   });
   it('is not reckoned when out of the picture, and none in the picture is lost', () => {
     const vs = grassVertexShader(), margin = Number(/vec2\(foot\.w\) \+ ([\d.]+) \*/.exec(vs)![1]);
