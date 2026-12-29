@@ -175,7 +175,7 @@ export class Free {
     const x = up.multiplyScalar(-side), z = new T.Vector3().crossVectors(x, y);
     this.q.setFromRotationMatrix(this.m.makeBasis(x, y, z)); out.turn.copy(new T.Quaternion().setFromAxisAngle(Y, w.yaw)).multiply(this.q);
     /* while he writes and reads, the left hand holds the leaf by its very edge */ const holds = side < 0 && ['write', 'known', 'ion'].includes(this.stage);
-    if (by) out.at.copy(V(side * (holds ? .408 : .350), 0, holds ? -.252 : -.278)).applyAxisAngle(Y, HEARTH.yaw + (w.yaw - HEARTH.yaw) * .4).add(V(w.body.x, TOP + .0565, w.body.y));
+    if (by) out.at.copy(V(side * (holds ? .408 : .350), 0, holds ? -.252 : -.214)).applyAxisAngle(Y, HEARTH.yaw + (w.yaw - HEARTH.yaw) * .4).add(V(w.body.x, TOP + .0565, w.body.y));
     else out.at.copy(V(side * .27, 0, -.12)).applyAxisAngle(Y, w.yaw).add(V(w.body.x, w.eye.y - .74, w.body.y));
     out.at.y += (by ? .0012 : .010) * Math.sin(this.time * 1.35 + side);
   }
