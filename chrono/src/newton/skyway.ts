@@ -84,7 +84,7 @@ export async function skyway(r:T.WebGLRenderer,l:Light,garden:T.Scene,cam:T.Pers
       local.position.set(0,lerp(100,turning.radius*Math.cos(a)-R,step),-turning.radius*Math.sin(a)*step);
       const q=local.position.clone().add(new V(0,R,0)).normalize();
       const x=new V(1,0,0),along=new V(0,-Math.sin(a),-Math.cos(a));
-      const direction=along.multiplyScalar(-1).addScaledVector(q,-.25-.11*step).addScaledVector(x,.16*step);
+      const direction=along.multiplyScalar(-1).addScaledVector(q,-Math.tan(.25)-.11*step).addScaledVector(x,.16*step);
       local.up.copy(q);local.lookAt(focus.copy(local.position).add(direction));local.rotateZ(.15*step);
       local.fov=53;height=100+300*step;
       if(chart){
@@ -98,7 +98,7 @@ export async function skyway(r:T.WebGLRenderer,l:Light,garden:T.Scene,cam:T.Pers
     }else if(orbital){
       height=tracks.follow(local,u);
     }else{
-      const yaw=stage==='turn'?Math.PI*u.heading:around?Math.PI:0;
+      const yaw=stage==='turn'?Math.PI*Math.sign(u.heading)*blend(Math.abs(u.heading),1):around?Math.PI:0;
       local.position.copy(panorama);
       local.rotation.set(-.25+.15*u.lookY,yaw+.48*u.lookX,0,'YXZ');
       local.fov=53;
@@ -111,7 +111,7 @@ export async function skyway(r:T.WebGLRenderer,l:Light,garden:T.Scene,cam:T.Pers
     if(stationShot){
       const close=smoothstep(0,stationTime-2.5,zoom);
       outside.aspect=cam.aspect;outside.fov=45;outside.updateProjectionMatrix();
-      iss.position.set(lerp(-145,0,close),lerp(12,0,close),-lerp(670,Math.max(108,168/outside.aspect),close));
+      iss.position.set(lerp(-145,0,close)-(1-blend(zoom,3.85))*(72+310*cam.aspect),lerp(12,0,close),-lerp(670,Math.max(108,168/outside.aspect),close));
       iss.rotation.set(.34+close*.14,-.64+close*.53,-.29+close*.16);
       iss.rotateY(u.lookX*.46);iss.rotateX(u.lookY*.28);
       if(zoom<stationTime-.48){

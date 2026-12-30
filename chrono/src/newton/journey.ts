@@ -40,17 +40,17 @@ export function wide(u:State) {
   if(!flying(u))return 0;
   const t=flightTime(u),len=course(u.speed).length+outcomeTime(u);
   const start=outcomeTime(u)?len-5.5:.51*len-2.75;
-  const automatic=smoothstep(0,1.2,t-start)*(1-smoothstep(4.3,5.5,t-start));
-  const end=smoothstep(0,1.15,len-t);
-  if(u.mapStart<0||t<u.mapStart)return automatic*end;
+  const automatic=smoothstep(0,1.87,t-start)*(1-smoothstep(outcomeTime(u)?3.93:3.63,5.5,t-start));
+  const end=1-smoothstep(len-1.57,len-.01,t);
+  if(u.mapStart<0||t<u.mapStart)return automatic;
   const since=t-u.mapStart;
-  const next=u.mapOpen?(u.mapHeld?1:1-smoothstep(4.3,5.5,since)):0;
-  return (u.mapFrom+(next-u.mapFrom)*smoothstep(0,.86,since))*end;
+  const next=u.mapOpen?(u.mapHeld?1:1-smoothstep(3.65,5.5,since)):0;
+  return (u.mapFrom+(next-u.mapFrom)*smoothstep(0,1.85,since))*end;
 }
 export function releaseView(u:State){
   if(!u.mapHeld)return;
   u.mapHeld=false;
-  if(flying(u))u.mapStart=Math.max(u.mapStart,flightTime(u)-4.3);
+  if(flying(u))u.mapStart=Math.max(u.mapStart,flightTime(u)-3.65);
 }
 export function switchView(u:State,held=false) {
   if(!flying(u))return;

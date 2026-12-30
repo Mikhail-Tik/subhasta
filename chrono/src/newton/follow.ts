@@ -56,69 +56,49 @@ export function courses(scene:T.Scene,head:T.Sprite){
     return paint;
   }
   const path=ribbon(0xffd176),ghost=ribbon(0x9fdcff);
-  const zero=new V(0,-R,0),right=new V(1,0,0),up=new V(),along=new V(),eye=new V(),target=new V();
+  const zero=new V(0,-R,0),right=new V(1,0,0),up=new V();
   function follow(cam:T.PerspectiveCamera,u:State) {
     const t=flightTime(u),track=course(u.speed),f=clamp(t/track.length),p=track.at(f);
-    if(t>track.length&&track.result!=='orbit'){
-      // With a manually closed map the observer sees the return.
-      // Sweep around the limb, never through the interior.
-      const back=u.mapStart<0?1:mix(0,1.6,t-track.length);
-      const bearing=(1-back)*Math.atan2(p.y,p.x);
-      const radius=lerp(Math.hypot(p.x,p.y),R+100,back);
-      p.x=radius*Math.cos(bearing);p.y=radius*Math.sin(bearing);
-    }
-    const radius=Math.hypot(p.x,p.y);
-    const angle=Math.atan2(p.y,p.x)+(p.y<0?tau:0);
-    const k=wide(u),height=Math.max(0,radius-R);
-    // Track the actual radius vector. Only the observer is held a little
-    // above the ground on impact. View rotation is around the moving apple.
-    up.set(0,p.x/radius,-p.y/radius);
-    along.set(0,-p.y/radius,-p.x/radius);
-    const reset=track.result==='orbit'?1:1-mix(track.length,track.length+1.55,t);
-    const yaw=u.lookX*1.68*reset;
-    // From a high ellipse the limb may be almost straight below us.
-    // Set the unattended gaze first, then allow a free tilt either way.
-    const horizon=Math.acos(R/(R+height));
-    const pitch=Math.min(Math.PI/2-.002,Math.max(.25+(.11+.23*mix(140,3000,height))*mix(0,1.2,t)*reset,horizon+.13));
-
-    const dir=along.clone().multiplyScalar(Math.cos(yaw)).addScaledVector(right,Math.sin(yaw));
-    dir.multiplyScalar(Math.cos(pitch)).addScaledVector(up,-Math.sin(pitch));
-    eye.copy(zero).addScaledVector(up,R+Math.max(14,height));
-    target.copy(eye).addScaledVector(dir,240);
-    // Pull out to a side view along a curved path, never through the Earth.
-    if(k>0){
-      const scale=1/Math.min(1,Math.max(.33,cam.aspect*.92));
-      const span=Math.min(1.e9,Math.max(track.extent+460,R*1.33));
-      const range=span*2.83*scale;
-      const axis=right.clone().applyAxisAngle(new V(0,1,0),u.lookX*.4);
-      const center=zero.clone().addScaledVector(new V(0,1,0),-.42*(span-R*1.33));
-      const e=mix(.25,1,k);
-      eye.lerp(center,e).addScaledVector(axis,range*k*k);
-      eye.addScaledVector(up,1580*k*(1-k));
-      // Interpolate unit directions, not targets a few metres and
-      // several planetary radii away. Keep the limb in view on the way in.
-      const toward=zero.clone().lerp(center,mix(.45,1,k)).sub(eye).normalize();
-      target.copy(eye).add(dir.lerp(toward,mix(0,.36,k)));
-      const roll=angle>Math.PI?angle-tau:angle;
-      // Avoid a roll discontinuity when crossing the far side.
-      const corrected=f>.5?angle-tau:angle;
-      const theta=(track.result==='orbit'?corrected:roll)*(1-mix(.1,.75,k));
-      up.set(0,Math.cos(theta),-Math.sin(theta));
-    }
-    cam.position.copy(eye);cam.up.copy(up);cam.lookAt(target);
-    cam.rotateX(u.lookY*.56*(1-k)*reset);
+    const loop=track.result==='orbit',k=wide(u);
+    const back=loop?0:mix(0,1.6,t-track.length);
+    const reset=loop?1-mix(track.length-.94,track.length,t):1-back;
+    const phase=Math.atan2(p.y,p.x)+(loop&&f>.5?tau:0);
+    const angle=phase*(1-back);
+    const height=lerp(Math.max(14,Math.hypot(p.x,p.y)-R),100,back);
+    // Interpolate altitude logarithmically. Travel round the surface only
+    // after gaining height, so nearby shorelines don't whip past the eye.
+    const span=Math.min(1.e9,Math.max(track.extent+460,R*1.33));
+    const range=span*2.83/clamp(cam.aspect*.92,.33,1);
+    const h=height*Math.pow((range-R)/height,k);
+    const beta=Math.PI*.5*k*k;
+    up.set(0,Math.cos(angle),-Math.sin(angle));
+    cam.position.copy(zero).addScaledVector(up,(R+h)*Math.cos(beta))
+      .addScaledVector(right,(R+h)*Math.sin(beta));
+    const offset=.42*(span-R*1.33)*mix(.6,1,k);
+    cam.position.y-=offset;
+    const tilt=mix(0,1.14,t)*reset;
+    const pitch=Math.max(.25+(.11+.23*mix(140,3000,height))*tilt,
+      Math.acos(R/(R+h))+.072+.05*tilt);
+    // Rotate the local frame to the chart. Use a single branch of the
+    // angle throughout a pass, including the far side (phase = pi).
+    const bank=angle+Math.PI*.5-(loop?tau:0);
+    cam.quaternion.setFromAxisAngle(right,-angle);
+    cam.rotateZ(-beta);
+    cam.rotateY(-u.lookX*1.68*reset*(1-k));
+    cam.rotateX(-lerp(Math.min(Math.PI/2,pitch),Math.PI/2,k)+u.lookY*.56*(1-k)*reset);
+    cam.rotateZ(bank*mix(.13,.98,k));
     cam.fov=lerp(53,49,k);
-    return Math.max(1,eye.distanceTo(zero)-R);
+    return Math.max(1,cam.position.distanceTo(zero)-R);
   }
   function paint(u:State,camera:T.PerspectiveCamera){
-    const k=wide(u),alpha=mix(.12,.72,k);
+    const k=wide(u),alpha=mix(.69,.98,k);
     if(!alpha){path(0,0,0);ghost(0,0,0);return;}
     const track=course(u.speed),frac=clamp(flightTime(u)/track.length);
     const range=Math.max(3.76,camera.position.length());
     path(u.speed,frac,alpha,range);ghost(u.previousSpeed,1,alpha*.81,range);
     const point=track.at(frac);
     head.position.copy(polar(point.x,point.y)).setLength(magnify(point)*range/(R*Math.sqrt(range*range-1)));
-    head.visible=true;head.material.opacity=mix(.06,.25,k);
+    head.visible=true;head.material.opacity=mix(.77,.96,k);
     head.scale.setScalar(head.position.distanceTo(camera.position)*Math.tan(camera.fov*Math.PI/360)*.17);
     head.renderOrder=6;
   }

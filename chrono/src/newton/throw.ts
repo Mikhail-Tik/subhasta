@@ -300,7 +300,7 @@ export async function play(host:HTMLElement){
       }
       tip.hidden=u.held||u.auto||!((u.stage==='aim'&&u.turn===0)||(u.stage==='miss'&&u.age>2.8));
       pin.hidden=u.stage!=='catch'||u.age>2.4;
-      if(!pin.hidden)pin.style.opacity=String(clamp((2.4-u.age)*1.2));
+      if(!pin.hidden)pin.style.opacity=String(clamp(u.age*3)*clamp((2.4-u.age)*1.2));
       loupe.hidden=u.stage!=='end'||u.closer;
       turn.hidden=u.stage!=='turn'||u.rotate!==0||spinning;
       map.hidden=!flying(u);
@@ -334,7 +334,7 @@ export async function play(host:HTMLElement){
     if(take)return {...u,paused,wind,events:events.splice(0),stats:{...r.info.render},px:canvas.width*canvas.height,eye};
   }
   resize();
-  if(!saved)await space.ready();
+  if(!saved){await space.ready();await space.load();ready=true;}
   frame(0);
   if(saved)pause(true);
   root.dataset.ready='1';
@@ -354,10 +354,6 @@ export async function play(host:HTMLElement){
     if(e.persisted)return;
     r.setAnimationLoop(null);clearTimeout(wakeAt);calm.dispose();signal.abort();sound.enable(false);r.dispose();
   },how);
-  if(!saved){
-    await new Promise(resolve=>setTimeout(resolve,90));
-    await space.load();ready=true;
-  }
   wake();
   if(take)Object.assign(window,{__newton:{frame}});
 }

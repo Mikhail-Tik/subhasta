@@ -89,15 +89,15 @@ export function stage(r:T.WebGLRenderer){
     const lift=1-mix(.0,4,dt);
     const flySide=.035+.016*Math.sin(.71*dt)+u.side*.057*mix(0,2,dt);
     const orbit=mix(-1,1.5,sec),free=mix(.1,1.5,dt);
-    const distance=.448+1.05*(1-lift)*(1-orbit)+.17*free*orbit+5.36*mix(0,.18,k);
+    const distance=.448+1.05*(1-lift)*(1-orbit)+.17*free*orbit+4.72*mix(.08,.86,k);
     const x=flySide*(1-orbit)+(.03+.047*Math.sin(sec*.78)-.095*u.lookX)*orbit;
     const y=.011+.043*Math.sin(dt*1.12)*free-.086*u.lookY*orbit;
     const finish=u.velocity===5?mix(20.85,22,sec):0;
     const loss=u.velocity===4?mix(-1.1,0,sec-course(u.speed).length):0;
     const escape=u.velocity===6?mix(8.3,11,sec):0;
-    fruit.position.set(x-finish*.52,y-.59*loss+.36*escape,-distance-.42*finish-4.8*escape);
+    fruit.position.set(x-finish*(.83+.56*lens.aspect),y-.59*loss+.36*escape,-distance-.42*finish-4.8*escape);
     fruit.rotation.set(.27-1.85*dt,-.29+dt*1.15,.13+Math.sin(dt)*.39);
-    fruit.visible=k<.18&&(u.velocity===5||sec<course(u.speed).length);
+    fruit.visible=k<.96&&(u.velocity===5||sec<course(u.speed).length);
   }
   function near(u:State){
     const {stage,age,t}=u;
@@ -119,6 +119,7 @@ export function stage(r:T.WebGLRenderer){
   }
   function draw(u:State){
     const {stage,t,age,high,velocity:id}=u;
+    fruit.scale.setScalar(1);
     const cast=stage==='cast',dt=cast?age-swing:-1,airborne=dt>=0;
     const rising=cast&&id>=0&&!high&&dt<riseDuration(u);
     const night=stage==='night'?mix(1.56,1.62,age):+(stage==='end');
@@ -172,6 +173,14 @@ export function stage(r:T.WebGLRenderer){
     sun.intensity=2.74-2.56*night;fill.intensity=1.28-night;
     r.setClearColor(0x080e1b);r.info.reset();r.clear();
     sky?.draw(u,height,night);
+    // Keep the same subject on screen when the model becomes a point.
+    if(sky&&cast&&id>=0&&fruit.visible&&wide(u)>.68){
+      const k=wide(u),dot=sky.marker(u),z=-fruit.position.z;
+      const ref=z*Math.tan(lens.fov*Math.PI/360);
+      const a=mix(.69,.91,k);
+      if(dot)fruit.position.lerp(new V(dot.x*ref*lens.aspect,dot.y*ref,-z),a);
+      fruit.scale.setScalar(1-mix(.80,.96,k));
+    }
     if(local&&height<62500)r.render(s,cam);
     if(pivot.visible||fruit.parent===front&&fruit.visible||sky?.port.room.visible){
       r.clearDepth();r.render(front,lens);

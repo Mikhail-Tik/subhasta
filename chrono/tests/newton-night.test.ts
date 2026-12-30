@@ -33,9 +33,9 @@ describe('Полёт с яблоком',()=>{
   it('даёт вызвать дальний план на 5,5 секунд и прервать его',()=>{
     const u=initial();revisit(u,4);hold(u);u.power=1;letGo(u);
     seek(u,1);expect(wide(u)).toBe(0);
-    switchView(u);seek(u,2);expect(wide(u)).toBe(1);
-    switchView(u);seek(u,3);expect(wide(u)).toBe(0);
-    switchView(u);seek(u,8.51);expect(wide(u)).toBe(0);
+    switchView(u);seek(u,2);expect(wide(u)).toBeGreaterThan(.5);seek(u,2.86);expect(wide(u)).toBe(1);
+    switchView(u);seek(u,4.72);expect(wide(u)).toBe(0);
+    switchView(u);seek(u,10.23);expect(wide(u)).toBe(0);
     expect(u.auto).toBe(false);
   });
 });
@@ -138,7 +138,7 @@ it('можно самому задержать вид на дуге, пока д
   for(let i=0;i<540;i++)tick(u,1/60,()=>{});
   expect(wide(u)).toBe(1);
   releaseView(u);expect(wide(u)).toBe(1);
-  for(let i=0;i<75;i++)tick(u,1/60,()=>{});
+  for(let i=0;i<112;i++)tick(u,1/60,()=>{});
   expect(wide(u)).toBe(0);
 });
 
@@ -156,4 +156,22 @@ it('справка следует за перемоткой от станции 
   expect(lesson(u).lines.join(' ')).toContain('ловит');
   hold(u);letGo(u);seek(u,3.2);
   expect(lesson(u).lines.join(' ')).toContain('остаётся');
+});
+
+it('сохраняет горизонт между подъёмом, полётом и рукой для всех трёх исходов',async()=>{
+  const [{courses},{Scene,Sprite,PerspectiveCamera}]=await Promise.all([
+    import('../src/newton/follow'),import('three')]);
+  const track=courses(new Scene(),new Sprite());
+  const camera=new PerspectiveCamera(53,16/9);
+  const home=camera.clone();home.position.set(0,100,0);home.rotation.set(-.25,0,0);
+  for(const pull of [.877,1.032,1.388]){
+    const u=initial();revisit(u,4);hold(u);u.power=pull;letGo(u);
+    for(const at of [.39,duration(u)]){
+      seek(u,at);
+      track.follow(camera,u);
+      expect(camera.position.distanceTo(home.position)).toBeLessThan(.001);
+      expect(camera.quaternion.angleTo(home.quaternion)).toBeLessThan(.00001);
+      expect(camera.fov).toBe(53);
+    }
+  }
 });
