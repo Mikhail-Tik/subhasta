@@ -198,7 +198,7 @@ export async function play(host:HTMLElement){
     const dy=e.clientY-rect.top-(1-eye.y)*rect.height*.5;
     return Math.hypot(dx,dy)<=Math.max(36,rect.height*.14);
   }
-  canvas.onpointerdown=e=>{
+  function beginPointer(e:PointerEvent){
     if(!e.isPrimary||e.button!==0||paused)return;
     if(u.stage==='catch'&&!hitsFruit(e)){
       input();u.armed=false;
@@ -206,7 +206,11 @@ export async function play(host:HTMLElement){
     }
     canvas.setPointerCapture(e.pointerId);down(false);
     active=e.pointerId;x0=e.clientX;y0=e.clientY;
-  };
+  }
+  // A sweep can begin right on the arrow. Capture it on the canvas
+  // before the cue disappears so a short sweep keeps moving the view.
+  canvas.onpointerdown=beginPointer;
+  turn.onpointerdown=beginPointer;
   canvas.onpointermove=e=>{
     if(paused)return;
     // The first pointer event on entering the window can have zero delta.

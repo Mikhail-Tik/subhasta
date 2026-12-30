@@ -72,6 +72,7 @@ describe('Верни грузовик',()=>{
     pushShip(u,'ahead');expect(u.lastBurn).toBe('down');
     seek(u,.6);pushShip(u,'back');expect(u.age).toBe(0);
     expect(u.lastBurn).toBe('down');
+    seek(u,1);expect(lesson(u).lines.join(' ')).toMatch(/последний завершённый/);
     seek(u,duration(u));tick(u,.016,()=>{});expect(u.stage).toBe('night');
   });
 });
