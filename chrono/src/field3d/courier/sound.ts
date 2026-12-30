@@ -1,4 +1,4 @@
-import road from './roadside.mp3?url';
+import road from './roadside.mp3?url&no-inline';
 import url from './murmur.mp3?inline';
 import { ear, RoadSound, sampleRate } from './hoof';
 import type { Ride } from './ride';

@@ -85,6 +85,10 @@ export class Passage {
   private readonly positions = column();
   private readonly roadside: Obstacle[];
   private readonly roadsideReach: number;
+  // Longitudinal broad phase. Keep the full 52 m cohort for drawing
+  // and dismounts. Only the neighbouring bins can intersect a footprint.
+  private heads=new Int16Array(32);
+  private next=new Int16Array(file+16);
   private active = false;
   private sx = 0;
   private sz = 0;
@@ -102,8 +106,10 @@ export class Passage {
       const t = Math.max(-.685, Math.min(1.245, dx * this.sx + dz * this.sz));
       if ((dx - t * this.sx) ** 2 + (dz - t * this.sz) ** 2 < (.347 + radius) ** 2) return false;
       if (r.beside.side && (r.beside.x - x) ** 2 + (r.beside.z - z) ** 2 < (.335 + radius) ** 2) return false;
-      for (let j = 0; j < items.length; j++)
-        if ((j < a || j >= b) && hits(x, z, radius, items[j])) return false;
+      const bin=Math.floor(x/4);
+      for(let slot=bin-1;slot<=bin+1;slot++)
+        for(let j=this.heads[slot&31];j>=0;j=this.next[j])
+          if((j<a||j>=b)&&hits(x,z,radius,items[j]))return false;
       // The verge is sorted once. Check every possible overlapping
       // obstacle without walking from the camp to the town at each tick.
       let lo = 0, hi = this.roadside.length;
@@ -129,10 +135,21 @@ export class Passage {
     const companion = r.beside.side ? roadOffset(r.beside.x, r.beside.z) : centre;
     const low = Math.min(companion, centre - 1.245 * across, centre + .685 * across) - .38;
     const high = Math.max(companion, centre - 1.245 * across, centre + .685 * across) + .38;
+    // No possible overlap with the traffic corridor. Include full nose
+    // length and both dismount positions. The absolute clock still runs.
+    if(!this.active && !r.beside.side && centre>2.73 && (r.x<422||r.x>491))return empty;
     const items = this.positions(r.columnTime, r.x, this.motion);
     const call=r.encounters.visits.bridge.time;
     const rail=ramp((call-3.14)/1.41)*ramp((10.18-call)/2.24);
     if (!rail && !this.active && (low > 1 || high < -3.91)) return items;
+    // A tick is 1/120 s. Even a shaft tip moves less than 0.05 m,
+    // well inside the 4 m margin minus two maximum radii (2 × 0.86).
+    this.heads.fill(-1);
+    for(let i=0;i<items.length;i++){
+      const slot=Math.floor(items[i][0]/4)&31;
+      this.next[i]=this.heads[slot];
+      this.heads[slot]=i;
+    }
     this.active = false;
     for (let i = 0; i < this.motion.length; i++) {
       const m = this.motion[i], cart = i >= file;
@@ -140,7 +157,7 @@ export class Passage {
       // multiple discs with a separate centre between the wheels.
       const x = cart ? loop(along(i) + step * (r.columnTime + m.lag), r.x) : items[i][0];
       if (cart ? !present(i, x, r.columnTime + m.lag) : x === -1e5) {
-        Object.assign(m, straight);
+        if(m.lag||m.side||m.angle||m.signal||m.pace!==1)Object.assign(m,straight);
         continue;
       }
       const ahead = r.x - x;

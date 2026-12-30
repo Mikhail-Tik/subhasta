@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { Journey } from '../src/field3d/courier/journey';
 import { choices, urgent } from '../src/field3d/courier/crossings';
 import { centre } from '../src/field3d/courier/way';
+import { CatmullRomCurve3, Vector3 } from 'three';
+import { strapCurve } from '../src/field3d/courier/rein';
 
 function hailed() {
   const j=new Journey([]), r=j.ride, c=r.encounters;
@@ -43,4 +45,19 @@ describe('G-7 · Один голос и две реплики',()=>{
     expect(a.attention).toBe(0);
     expect([a.ride.x,a.ride.z,a.time]).toEqual([b.ride.x,b.ride.z,b.time]);
   });
+});
+
+
+it('shares the knot intervals without changing the centreline of the reins',()=>{
+  const curve=strapCurve();
+  curve.points.forEach((p,i)=>p.set(Math.sin(i*1.3),.81+.027*i,-.52*i+.49));
+  const original=new CatmullRomCurve3(curve.points);
+  for(const span of [true,false]){
+    if(!span)curve.points[3].copy(curve.points[4]);
+    curve.prepare();
+    for(let i=0;i<=80;i++){
+      const p=curve.getPoint(i/80,new Vector3());
+      expect(p.distanceTo(original.getPoint(i/80))).toBeLessThan(1e-8);
+    }
+  }
 });

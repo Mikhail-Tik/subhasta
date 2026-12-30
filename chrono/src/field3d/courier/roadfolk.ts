@@ -239,6 +239,7 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
       velvet+=vec3(.43,.233,.078)*edge*smoothstep(-.2,.69,dot(n,sun()));
       paint(air(velvet*k,w));`};
   const props=roadProps(scene,u);
+  const view=new T.Frustum(),projection=new T.Matrix4(),bound=new T.Sphere();
   const actors=people.map(p=>{
     const f=figure(p), s=f.height!/1.7;
     const human=buildPeople([f],{year:1812,field})!;
@@ -291,6 +292,12 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
       const dx=p.meeting==='friends'?5.4*ease(.2,10.2,t):p.meeting==='push'?wheelTravel(t)*(p.id==='nearWheel'?.79:.93):0;
       const xx=p.x+dx, z=centre(xx)+p.side+offset;
       mesh.position.set(xx,surfaceHeight(xx,z)+(p.lift??0),z);
+      bound.center.copy(mesh.position);bound.center.y+=1.06;bound.radius=1.61;
+      if(!warm&&!view.intersectsSphere(bound)){
+        mesh.visible=false;
+        if (p.id==='nearest')props.carry(mesh.position);
+        return;
+      }
       mesh.updateMatrixWorld();
       const d=camera.position.distanceTo(mesh.position);
       const close=warm||d<10;
@@ -354,7 +361,11 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
     }};
   });
   return {
-    update(j:Journey,t:number,warm=false) {props.update(j,t,warm);for(const a of actors) a.update(j,t,warm)},
+    update(j:Journey,t:number,warm=false) {
+      props.update(j,t,warm);
+      view.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+      for(const a of actors)a.update(j,t,warm);
+    },
     dispose(){for (const a of actors) a.human.dispose()},
   };
 }

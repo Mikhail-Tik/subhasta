@@ -61,7 +61,7 @@ export function card(host: HTMLElement, readSource: () => boolean, act: () => vo
     const speech=!index&&hint.startsWith('«')&&hint.endsWith('»');
     other.style.display=answering?'':'none';
     active=!index && (actions.has(hint) || answering);
-    line.style.background=other.style.background=answering?'linear-gradient(transparent,rgba(20,15,10,.74) 26% 77%,transparent)':'';
+    line.style.background=other.style.background=answering?'linear-gradient(transparent,rgba(20,15,10,.74) 26% 77%,transparent)':'none';
     line.style.padding=other.style.padding=answering?'.53em .55em':'0';
     line.style.fontStyle=speech?'italic':'normal';
     bar.style.fontSize = answering||speech?'clamp(25px,2.34vw,51px)':active ? 'clamp(23px,1.96vw,46px)' : 'clamp(17px,1.38vw,34px)';

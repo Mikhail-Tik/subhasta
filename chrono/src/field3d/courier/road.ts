@@ -524,7 +524,8 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
       const o = order[i], move = motion?.[i];
       const first = marcherX(i,loop(o.x + .83 * (t + (move?.lag ?? 0)), eye),t);
       const depth = eye < 36 ? 49 : 134;
-      for (let x = first - 156; x <= first + 156; x += 52) {
+      const repeat=depth===49?52:156;
+      for (let x = first - repeat; x <= first + repeat; x += 52) {
         if (Math.abs(x - eye) > depth || !present(i, x, t + (move?.lag ?? 0))) continue;
         const angle = o.turn + .087 * Math.sin(1.15 * t + i) + (move?.angle ?? 0);
         at(walking, i + 59 * Math.round((x - o.x - .83 * (t + (move?.lag ?? 0))) / 52), x, -19.52 - .19 * x + o.z + fileBend(x, -3.24 + o.z) + (move?.side ?? 0), o.h, angle, 0, move);
