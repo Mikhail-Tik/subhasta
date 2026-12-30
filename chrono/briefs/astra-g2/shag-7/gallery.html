@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рассвет гонца · 27 августа 1812</title>
+<style>
+*{box-sizing:border-box}
+html{background:#10181e;color:#faf4e9;color-scheme:dark;font:16px/1.5 system-ui,sans-serif}
+body{margin:0 auto;width:min(94%,1750px);padding:clamp(1rem,2.4vw,3rem) 0 5vh}
+header,nav,footer,.range,figcaption{display:flex;gap:.6em;align-items:center;flex-wrap:wrap}
+header,footer,figcaption{justify-content:space-between}
+header{margin-bottom:1.5em}
+h1{font:normal clamp(2.1rem,3vw,4rem) Georgia,serif;margin:0 0 .2em}
+p{margin:0;color:#c9c1b6;font-size:.94em}
+small,.range,output{color:#b1c3d2;font-variant-numeric:tabular-nums}
+button{font:inherit;background:transparent;color:#ddd3bf;border:1px solid #52595f;border-radius:4px;padding:.45em .9em;cursor:pointer}
+button:hover,button[aria-pressed=true]{color:#ffd199;border-color:#d3a774;background:#302923}
+button:focus-visible,input:focus-visible{outline:2px solid #ffc583;outline-offset:3px}
+figure{margin:0 auto 1.15em;width:min(100%,124vh)}
+.frame{position:relative;overflow:hidden}
+img{width:100%;height:auto;display:block}
+.cut{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split,50%))}
+.seam{position:absolute;top:0;bottom:0;background:#ffdb9e;width:2px;left:var(--split,50%);pointer-events:none}
+.range{font-size:.95rem;margin:.65em 0 .9em}
+input{margin:0 1em;flex:1;accent-color:#edbc81;cursor:ew-resize}
+.range span{color:#ffd199}
+figcaption{margin:.5em 0}
+b{font:normal clamp(1.25rem,2vw,1.9rem) Georgia,serif}
+footer{width:min(100%,124vh);margin:auto;border-top:1px solid #344048;padding-top:1em}
+footer span{display:flex;gap:.5em}
+.twins figure{width:100%}
+.twins .frame{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.twins .cut{position:static;clip-path:none}
+.twins .seam,.twins input{display:none}
+.twins .range{justify-content:space-between}
+@media(max-width:670px){html{font-size:14px}body{width:94%}nav{margin-top:.8em;gap:.45em}button{padding:.45em .62em}figcaption{gap:.4em}.twins .frame{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div><h1>Рассвет гонца</h1><p>Бородино — Можайск · 27 августа (8 сентября) 1812 года</p></div>
+<nav aria-label="Сравнение"><button id="twin" aria-pressed="true">Рядом</button><button id="split" aria-pressed="false">С ползунком</button><button id="light" aria-pressed="false">Гистограммы</button></nav></header>
+<main class="twins">
+<figure>
+<div class="frame"><img src="sun-before.jpg" width="1920" height="1080" alt="Против зари, шаг 6">
+<img class="cut" src="sun-after.jpg" width="1920" height="1080" alt="Против зари, шаг 7"><i class="seam"></i></div>
+<label class="range">Шаг 6 · было<input type="range" min="0" max="100" value="50" aria-label="Граница между снимками"><span>Шаг 7 · стало</span></label>
+<figcaption><b>Против зари</b><small>1920 × 1080 · медиана яркости 41 → 86</small></figcaption>
+<p>Холодное небо в колее. Уши коня развернулись в разные стороны.</p></figure>
+<figure>
+<div class="frame"><img src="prayer-before.jpg" width="1920" height="1080" alt="Встречный солдат, шаг 6">
+<img class="cut" src="prayer-after.jpg" width="1920" height="1080" alt="Встречный солдат, шаг 7"><i class="seam"></i></div>
+<label class="range">Шаг 6 · было<input type="range" min="0" max="100" value="50" aria-label="Граница между снимками"><span>Шаг 7 · стало</span></label>
+<figcaption><b>Встречный солдат</b><small>1920 × 1080 · медиана яркости 35 → 78</small></figcaption>
+<p>Кивер в левой руке. Солдат уступает колею и крестится.</p></figure>
+<figure>
+<div class="frame"><img src="sip-before.jpg" width="1920" height="1080" alt="Вода для коня, шаг 6">
+<img class="cut" src="sip-after.jpg" width="1920" height="1080" alt="Вода для коня, шаг 7"><i class="seam"></i></div>
+<label class="range">Шаг 6 · было<input type="range" min="0" max="100" value="50" aria-label="Граница между снимками"><span>Шаг 7 · стало</span></label>
+<figcaption><b>Вода для коня</b><small>1920 × 1080 · медиана яркости 43 → 88</small></figcaption>
+<p>Локоть у корпуса. Конь тянется к воде, дужка наклонена к руке.</p></figure>
+<figure>
+<div class="frame"><img src="start-before.jpg" width="1920" height="1080" alt="Из лагеря, шаг 6">
+<img class="cut" src="start-after.jpg" width="1920" height="1080" alt="Из лагеря, шаг 7"><i class="seam"></i></div>
+<label class="range">Шаг 6 · было<input type="range" min="0" max="100" value="50" aria-label="Граница между снимками"><span>Шаг 7 · стало</span></label>
+<figcaption><b>Из лагеря</b><small>1920 × 1080 · медиана яркости 31 → 66</small></figcaption>
+<p>Свет ложится на гриву. У дороги ещё горят костры.</p></figure>
+<figure>
+<div class="frame"><img src="say-before.jpg" width="1920" height="1080" alt="Узлы перед дорогой, шаг 6">
+<img class="cut" src="say-after.jpg" width="1920" height="1080" alt="Узлы перед дорогой, шаг 7"><i class="seam"></i></div>
+<label class="range">Шаг 6 · было<input type="range" min="0" max="100" value="50" aria-label="Граница между снимками"><span>Шаг 7 · стало</span></label>
+<figcaption><b>Узлы перед дорогой</b><small>1920 × 1080 · медиана яркости 46 → 63</small></figcaption>
+<p>Женщина отвлекается всего на несколько слов.</p></figure>
+</main>
+<aside hidden><img src="histograms.png" width="1920" height="1680" alt="Распределение яркости по пяти парам снимков"></aside>
+<footer><output aria-live="polite"></output><span><button id="prev">← Назад</button><button id="next">Дальше →</button></span></footer>
+<script>
+const el=s=>document.querySelector(s), shots=[...document.querySelectorAll('figure')];
+let ix=0;
+function show(i){
+  ix=(i+shots.length)%shots.length;
+  shots.forEach((f,n)=>f.hidden=n!==ix);
+  el('output').textContent=(ix+1)+' / '+shots.length;
+}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{
+  for(const a of document.querySelectorAll('nav button'))a.setAttribute('aria-pressed',String(a===b));
+  el('main').classList.toggle('twins',b.id==='twin');
+  el('main').hidden=b.id==='light';
+  el('footer').style.display=b.id==='light'?'none':'';
+  el('aside').hidden=b.id!=='light';
+};
+el('#prev').onclick=()=>show(ix-1);
+el('#next').onclick=()=>show(ix+1);
+for(const bar of document.querySelectorAll('input'))bar.oninput=()=>bar.closest('figure').style.setProperty('--split',bar.value+'%');
+addEventListener('keydown',e=>{
+ if(e.target.tagName==='INPUT'||el('main').hidden)return;
+ if(e.key==='ArrowRight')show(ix+1);
+ if(e.key==='ArrowLeft')show(ix-1);
+});
+show(0);
+</script>
+</body></html>
