@@ -417,7 +417,8 @@ export class Army {
       const dress = u.arm === 'cavalry' ? platesOfHorse(u, plates) : [], plate = dress[0]?.plate ?? this.plateFor(u, plates);
       const hat = (p: UniformPlate | null): Headgear => p ? HEADGEAR[p.drawing.headgear] ?? 'none' : u.arm === 'militia' || u.arm === 'cossacks' ? 'none' : u.side === 'russia' ? 'kiver' : 'shako';
       const palette = rowOf(plate), crew = plates.find((p) => p.side === u.side && p.arm === 'artillery') ?? null;
-      const cutBy = (p: UniformPlate | null): Cut => ({ ...cutOf(p?.drawing), lapped: lapped(p), straps: !!strapOf(p) }), cut = cutBy(plate), head = hat(plate);
+      /* (the crest of a helmet takes the plume's colour, and needs no other figure) */
+      const cutBy = (p: UniformPlate | null): Cut => { const c = cutOf(p?.drawing); return { ...c, plume: c.plume && p?.drawing.headgear !== 'helmet-crest', lapped: lapped(p), straps: !!strapOf(p) }; }, cut = cutBy(plate), head = hat(plate);
       const parts: Part[] = [];
       const a: ArmyUnit = { u, men: 0, source, whole, plate, dress, crew, parts, guns: 0, gunners: 0 };
       if (u.arm === 'artillery') {
@@ -426,7 +427,7 @@ export class Army {
         const per = u.arm === 'cossacks' ? 100 : 125;
         const n = source ? Math.max(2, Math.min(48, Math.round(source.men / per))) : SCHEME_SQUADRONS[u.level];
         const men = source ? Math.round(source.men / n) : per;
-        const look = (p: UniformPlate | null, wears?: Dress): Look => { const loose = u.arm === 'cossacks'; return { palette: rowOf(p), head: hat(p), cuirass: wears ? armoured(wears) : cuirassed(p), lance: loose || p?.arm === 'cossacks' || p?.drawing.weapon === 'lance', cut: cutBy(p), ...(wears ? { wears } : {}), loose }; };
+        const look = (p: UniformPlate | null, wears?: Dress): Look => { const loose = u.arm === 'cossacks'; return { palette: rowOf(p), head: hat(wears?.hat ?? p), cuirass: wears ? armoured(wears) : cuirassed(p), lance: loose || p?.arm === 'cossacks' || p?.drawing.weapon === 'lance', cut: cutBy(p), ...(wears ? { wears } : {}), loose }; };
         this.lines(a, n, men, 'horse', 160, dress.length ? dress.map((d) => look(d.plate, d)) : [look(plate)]);
       } else {
         const n = source ? Math.max(1, Math.min(40, Math.round(source.men / 520))) : SCHEME_BATTALIONS[u.level];
@@ -3063,7 +3064,8 @@ export class Army {
       if (dress.length > 110) notes.push(`Мундир по листу: ${dress}.`);
       provenance.push(plate.provenance);
       notes.push(`Мундир: лист «${plate.name}» (${plate.army}, ${plate.year}) — ${part.wears?.own && !served ? 'форма этого полка' : 'образец рода войск, не форма именно этой части'}. Чего лист не называет (ранец, чепрак, этишкет, шарф офицера), — нейтральный тон: реконструкция.`);
-      if (!served && part.wears?.instead === 'dragoon') notes.push('Листа драгун в альбоме этой стороны нет: каска и покрой взяты с листа кирасир, кирасы на драгуне нет — реконструкция.');
+      if (!served && part.wears?.instead === 'dragoon') notes.push('Листа драгун в альбоме этой стороны нет: покрой взят с листа кирасир, кирасы на драгуне нет — реконструкция.');
+      if (!served && part.wears?.hat) notes.push(`О каске этот лист молчит: она взята с листа «${workName(part.wears.hat.name)}», гребень тёмный — реконструкция. Красным гребнем карабинеры и отличались от кирасир (Музей армии, Париж, инв. 5077 I).`);
       if (plate.drawing.body === 'kaftan') notes.push(`Бороды у большей части людей${part.spec.pike ? ', длина пики и цвета кушаков' : ''} — реконструкция: лист их не описывает.`);
     } else notes.push('Мундир: образца для этой части в альбоме пакета нет — сукно, кожа и металл даны нейтральными тонами (реконструкция).');
     const kinds = served ? ['cannon', 'unicorn'] : part.kind === 'foot' && plate?.drawing.weapon === 'lance' ? [] : part.kind === 'horse' ? (plate?.drawing.weapon === 'lance' ? ['lance'] : ['sword', 'sabre']) : ['musket'];
