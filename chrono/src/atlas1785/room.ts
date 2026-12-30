@@ -67,7 +67,7 @@ function garden() {
   const t=new T.CanvasTexture(soft.canvas);t.colorSpace=T.SRGBColorSpace;return t;
 }
 
-function feather() {
+export function feather() {
   const c=surface(176,730),rng=random(333);
   for(let i=0;i<2;i++) {
     const s=i?1:-1;

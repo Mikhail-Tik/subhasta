@@ -14,7 +14,7 @@ export function turned(parent: T.Object3D, profile: number[][], mat: T.Material,
 
 // The same CC0 hand and joint order as the laboratory. Read only the two hands,
 // retaining skin coordinates and four weights per vertex, without loading the room.
-function hand(buf: ArrayBuffer, texture: T.Texture, side: 'L'|'R', hold: boolean) {
+export function hand(buf: ArrayBuffer, texture: T.Texture, side: 'L'|'R', hold: boolean) {
   const part=live.parts.find(p=>p.item==='hand'+side)!;
   const n=part.vertices, g=new T.BufferGeometry();
   const data=new Uint16Array(buf,part.position,n*4);
@@ -63,7 +63,7 @@ function hand(buf: ArrayBuffer, texture: T.Texture, side: 'L'|'R', hold: boolean
 }
 
 // Gathered lawn beneath a turned wool cuff. The sleeve can turn at the wrist.
-function sleeve(scene: T.Scene, colour:number, court=false) {
+export function sleeve(scene: T.Scene, colour:number, court=false) {
   const arm=new T.Group(), metal=gold(), cloth=silk(colour);
   const band=silk(0xffebc4);
   for(const [start,length,r0,r1,material,lobes] of [

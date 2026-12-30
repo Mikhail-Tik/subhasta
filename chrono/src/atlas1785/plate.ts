@@ -131,7 +131,7 @@ export function level(x:number,z:number,k:number,t:number){
   return paper+k*(rise+sea*.00135*Math.sin(z*625+x*150-t*2.8))+.00056;
 }
 
-function height(x: number,z: number) {
+export function height(x: number,z: number) {
   let amp=0;
   for (const [[cx,cz],w,h,a] of ranges) {
     const u=(x-cx)*Math.cos(a)+(z-cz)*Math.sin(a), v=(z-cz)*Math.cos(a)-(x-cx)*Math.sin(a);
