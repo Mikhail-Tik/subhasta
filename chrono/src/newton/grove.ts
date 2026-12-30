@@ -107,13 +107,22 @@ class Batch {
               c*=1.-streak*(.085+.28*drain)-.26*smoothstep(5.28,5.85,P.y)-.26*(1.-smoothstep(.13,1.39,P.y));
             }
           `:kind==='ground'?`
-            c*=.5+.6*texture2D(grain,P.xz*.11).r+.32*texture2D(grain,P.xz*.019).r+.16*texture2D(grain,P.xz*2.).r;
+            float swath=texture2D(grain,P.xz*.11).r,tuft=texture2D(grain,P.xz*.019).r;
+            float grit=texture2D(grain,P.xz*2.).r;
+            c*=.5+.6*swath+.32*tuft+.16*grit;
+            // Estimate cycles per pixel before branching or folding the row.
+            // Preserve the mean crop colour as the stubble falls below a pixel.
+            vec2 footprint=fwidth(P.xz);
+            float rows=dot(footprint,vec2(.71,.074));
             if(story>.5 && P.z< -14. && P.z> -76.){
-              float furrow=abs(fract(P.x*.71+.074*P.z+texture2D(grain,P.xz*.031).r)-.5);
-              float cut=texture2D(grain,P.xz*vec2(.26,1.64)).r;
-              float dry=smoothstep(.23,.61,cut)*.7+.27*smoothstep(.12,.36,furrow);
+              float furrow=abs(fract(P.x*.71+.074*P.z+tuft+.34*swath)-.5);
+              vec2 stalk=mat2(.97,-.23,.23,.97)*P.xz+vec2(tuft,swath)*1.4;
+              float cut=texture2D(grain,stalk*vec2(.72,.48)).r;
+              float ridge=mix(smoothstep(.08,.4,furrow),.52,smoothstep(.09,.42,rows));
+              float straw=mix(cut,.49,smoothstep(.05,.35,footprint.y));
+              float dry=.26+.25*swath+.23*straw+.19*ridge+.094*grit;
               c=mix(c,mix(vec3(.27,.24,.106),vec3(.83,.643,.32),dry),.72*smoothstep(14.,17.,-P.z)*(1.-smoothstep(68.,76.,-P.z)));
-              c*=.78+.21*dry+.08*texture2D(grain,P.xz*5.).r;
+              c*=.705+.21*dry+.23*texture2D(grain,P.xz*3.9+stalk.yx).r;
             }
           `:''}
           ${kind==='blade'||kind==='ground'?`
@@ -551,8 +560,8 @@ export function grove(light:Light,story=false) {
       const h=(.008+draw()**3*.079)*(boundary?1.74:.62);
       const w=.003+draw()*.011;
       const root=new V(x,y-.007,z),end=new V(x+.01+draw()*.03,y+h,z-.02);
-      const a=grass.point(root,tint(0x524327,.72)),b=grass.point(add(root,w,0,w),tint(0x594227,.82));
-      const tip=grass.point(end,tint(straw?0xeac97d:0x8d8631,.66+draw()*.43),y,0,.002);
+      const a=grass.point(root,tint(0x94682c,.83)),b=grass.point(add(root,w,0,w),tint(0xb27c37,.88));
+      const tip=grass.point(end,tint(straw?0xffdb89:0xd8af60,.76+draw()*.35),y,0,.002);
       grass.index.push(a,b,tip);
     }
   }

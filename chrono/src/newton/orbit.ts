@@ -1,4 +1,5 @@
 import { prepareAtlas } from './motor';
+import { surface } from './surface';
 import { clouds, ocean } from './air';
 import type { Light } from './light';
 import * as T from 'three';
@@ -108,11 +109,14 @@ export async function planet(renderer:T.WebGLRenderer,light:Light,observed=false
   const earth=new Earth(),air=new Air(),peak=mountain(),trails=flights.map(ribbon);
   const head=spark(),ends=trails.map(()=>head.clone()),size=new T.Vector2();
   const base=window.__CHRONO_TEX??'tex/';
-  await prepareAtlas(renderer,earth);
-  await earth.build(renderer,base,null,false,()=>{});
-  if(observed)ocean(earth.mesh.material as T.ShaderMaterial,light);
+  const atlas=observed?await surface(renderer):undefined;
+  if(!atlas){
+    await prepareAtlas(renderer,earth);
+    await earth.build(renderer,base,null,false,()=>{});
+  }
+  if(observed)ocean(earth.mesh.material as T.ShaderMaterial,light,atlas);
   const source=observed?new V(.77,.51,-.33).normalize().applyMatrix4(frame):sunlight;
-  const weather=clouds(light,source);
+  const weather=clouds(light,source,atlas);
   if(observed)await weather.read();
   scene.add(weather.sky,earth.mesh,air.group,peak,...trails,...ends,head);
   camera.up.copy(up);

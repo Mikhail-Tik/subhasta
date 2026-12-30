@@ -58,7 +58,11 @@ export function stage(r:T.WebGLRenderer){
       }
       const f=dt/a.slow/a.time;
       arc.geometry.setDrawRange(0,current?Math.min(121,Math.floor(f*120)):121);
-      arc.material.opacity=current?.52*(1-mix(.62,.97,f))+.65*back:.47;
+      // From the hand the long arcs are nearly vertical. Keep them
+      // low on the field, fade before they line up over the house.
+      const reveal=dt<0?0:mix(.1,1,dt)*(1-mix(.22,.96,back));
+      arc.material.opacity=current?.52*(1-mix(.62,.97,f))+.41*back*(1-back):.47*reveal;
+      arc.visible=arc.material.opacity>.001;
     }
   }
   const base=new V(.035,.011,-.448);

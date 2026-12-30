@@ -66,18 +66,26 @@ export function relief(light:Light,orchard?:T.Group) {
         float pixel=clamp(length(fwidth(m)),.29,400.);
         vec2 q=m*.00078;
         float bush=texture2D(grain,q*1.63).r;
-        float rough=texture2D(grain,q*14.2).r;
-        float leaf=texture2D(grain,q*55.).r;
+        // One furrow stops being resolved long before the whole field.
+        // Stagger the fine octaves and integrate their contrast out with
+        // the footprint in metres. A repeated 4.5 m tile must not paint
+        // a new set of parallel ridges over the original crop markings.
+        vec2 furrows=mat2(.735,.678,-.678,.735)*q+bush*.019;
+        float rough=texture2D(grain,furrows*14.2).r;
+        float leaf=texture2D(grain,q*55.+vec2(rough,bush)*.92).r;
+        rough=mix(rough,.49,smoothstep(2.,15.,pixel));
+        leaf=mix(leaf,.49,smoothstep(.8,5.,pixel));
         float broad=texture2D(grain,q*.24).r;
         // Interpolate the broad bend between vertices at low altitude:
         // a single 8-bit step in the grain shifts a field edge by 80 cm.
         vec2 uv=mat2(.957,.29,-.29,.957)*q+vec2(bush*.036,rough*.004+mix(bend,broad,smoothstep(150.,320.,length(m)))*.16);
-        vec3 crop=texture2D(farms,uv+vec2(.14,.03)).rgb;
+        vec3 crop=texture2D(farms,uv+vec2(.14,.03),.74*smoothstep(.36,3.,pixel)).rgb;
         vec3 forest=vec3(.187,.218,.117)*(.47+.44*rough+.43*leaf+.36*bush);
         float trees=smoothstep(.52,.617,.41*broad+.31*bush+.14*rough+.14*leaf);
         vec3 c=mix(crop,forest,trees);
         c*=vec3(1.073,1.025,.983)*(.41+.27*broad+.46*leaf+.45*rough)*slope;
-        float earthshine=texture2D(grain,m*.22).r;
+        float earthshine=texture2D(grain,m*.22+vec2(bush,rough)).r;
+        earthshine=mix(earthshine,.49,smoothstep(.29,1.26,pixel));
         c*=.81+.39*earthshine;
         float earth=texture2D(grain,q*vec2(.02,.048)).r;
         c=mix(c,vec3(.21,.264,.163)*(.54+.74*earth+.22*broad),smoothstep(3300.,25400.,d));
