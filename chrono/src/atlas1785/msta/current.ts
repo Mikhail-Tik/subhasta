@@ -79,20 +79,21 @@ export function current(){
      c.globalAlpha=fade((175-d)/77)
      for(const s of [-1,1]){
        for(let j=0;j<7;j++){
+         if(lip===248&&j===0&&s===-1)continue
          const zz=d+sin(lip+j*5+s)*1.27
          if(zz<1)continue
          const m=735/zz
-         const x=pan+(gap(lip,p.big)+s*((p.big?8.1:11.5)+j*2.63)-p.x)*m,v=225+3.25*m
+         const x=pan+((lip===248?(j===0?0:s*(13.8+(j-1)*2.63)):gap(lip,p.big)+s*((p.big?9.6:12.65)+j*2.63))-p.x)*m,v=225+3.25*m
          if(x< -6*m||x>1280+6*m)continue
-         const a=(1.25+.5*sin(j*8+s*lip))*m
-         c.drawImage(rock[(j+lip)%3],x-1.59*a,v-1.21*a,3.3*a,1.37*a)
+         const a=(1.47+.2*sin(j*8+s*lip))*m
+         c.drawImage(rock[(j+lip)%3],x-1.59*a,v-1.63*a,3.3*a,1.79*a)
          c.drawImage(foam[j%2],x-3.4*m+sin(t*3+j)*m*.4,v-m*(.94+.12*cos(t*6+j)),7*m,1.63*m)
        }
      }
      for(let i=0;i<16;i++){
        const f=(t*.8+i*.823)%1,dist=d+1+sin(i*29)*4+f*2
        if(dist<1.5)continue
-       const m=735/dist,x=pan+(gap(lip,p.big)+sin(i*31)*13-p.x)*m
+       const m=735/dist,x=pan+((lip===248?4:gap(lip,p.big))+sin(i*31)*13-p.x)*m
        if(x< -5*m||x>1280+5*m)continue
        c.globalAlpha=fade((175-d)/73)*sin(f*3.14)*.94
        c.drawImage(foam[i%2],x-4*m,225+m*(2.5-.18*sin(f*3.14)),8*m,1.45*m)
