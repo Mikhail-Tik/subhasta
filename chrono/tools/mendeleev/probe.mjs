@@ -59,6 +59,7 @@ try {
     for (const k of ['calls', 'triangles', 'points']) {
       if (!peak[k] || frame[k] > peak[k][k]) peak[k] = frame;
     }
+    return frame;
   }
   await measure(0, 'catch', 1);
   for (let i = 0; i < 14; i++) {
@@ -130,6 +131,44 @@ try {
   await page.keyboard.press('Backspace');
   assert.equal(await scene(),'quiet');
   assert.equal(await note.inputValue(),'68,47');
+  if (process.argv.includes('--all-endings')) {
+    // Keep the default desk checks on the first order. Follow the real replay
+    // path here, sampling only the first occurrence of each final specimen.
+    await seek(0, 'catch', 0);
+    const seen = new Set();
+    let samples = 0;
+    for (let round = 0; round < 180 && seen.size < 6; round++) {
+      const index = await page.evaluate(n => {
+        if (n) __menPlay.restart();
+        return __menPlay.state().order.at(-1);
+      }, round);
+      if (seen.has(index)) continue;
+      seen.add(index);
+      const duration = [3.05, 2.78, 2.78, 3.64, 3.52, 3.75][index - 8];
+      const first = duration - 1.25;
+      let best;
+      async function sample(t) {
+        const f = await measure(index, 'show', t);
+        if (!best || best.triangles < f.triangles) best = f;
+        samples++;
+      }
+      const times = Array.from({ length: 19 }, (_, k) => first + k / 15);
+      times.push(duration - .35, duration - .01);
+      if (index === 9) times.push(2.4333, 73 / 30);
+      for (const t of times.sort((a,b) => a-b)) await sample(t);
+      const at = best.age;
+      for (let k = -3; k <= 3; k++) {
+        const t = at + k / 60;
+        if (k && t > first && t < duration) await sample(t);
+      }
+      console.log('Last specimen', JSON.stringify(best));
+    }
+    assert.equal(seen.size, 6);
+    console.log('Extra frames', samples, JSON.stringify(peak));
+    assert.ok(peak.calls.calls <= 115);
+    assert.ok(peak.triangles.triangles <= 543600);
+    assert.ok(peak.points.points <= 2600);
+  }
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();
