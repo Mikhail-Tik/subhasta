@@ -8525,3 +8525,4 @@
 - files: полоса GEO, BOARD.md и только своя новая строка адреса `#karta-1785` в `chrono/src/main.ts` по поручению автора
 - accept: источники и права, утро за столом, живая гравюра с Волгой и горами, обратимый спуск, кадр 1920×1080 и запись со звуком 40–60 с.
 - просьба координатору при приёмке — совместить строку входа с соседними входами и добавить строку меню из отчёта. Общие модули и меню полоса не правит.
+- просьба владельцу реестра прав · 2026-12-30 UTC. Включить [запись листа Трускота и Шмидта](chrono/briefs/geografiya-karta/truscott.json) в `items` файла `data/research/rights/textures.json` и пересобрать реестр через `python3 -I tools/rights_registry.py`. У `chrono/tests/rights-registry.test.ts:34` сейчас ровно один пропуск — `chrono/src/atlas1785/truscott.webp`. [Сверка](chrono/briefs/geografiya-karta/istochniki.md). Проверка при приёмке — `cd chrono && npx vitest run tests/rights-registry.test.ts`. В GEO-1 общие файлы реестра не менялись.
