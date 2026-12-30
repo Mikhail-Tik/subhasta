@@ -25,7 +25,7 @@ describe('the plate of a body of horse', () => {
     expect(ids('russia', 'Новороссийский драгунский и Литовский уланский полки, 4 казачьих полка')).toEqual(['ru-dragoon-nizhny-novgorod-1812', 'ru-uhlan-polish-1812', 'ru-don-cossack-1812']);
     expect(ids('coalition', '9-й уланский полк')).toEqual(['fr-guard-polish-lancer']);
     expect(ids('coalition', 'Резервная кавалерия')).toEqual(['fr-cuirassier']);
-    /* L-133: the carabiniers are two regiments of the sixteen, and their brass cuirass and red crest are theirs alone */
+    /* L-133: the brass cuirass and the red crest are the carabiniers' alone; horse whose kind nobody names is not dressed as they are */
     expect(ids('coalition', 'Карабинеры и кирасиры Дефранса')).toEqual(['fr-carabinier', 'fr-cuirassier']); expect(ids('coalition', 'Кирасиры Ватье')).toEqual(['fr-cuirassier']);
     const [c, k] = platesOfHorse({ side: 'coalition', name: 'Карабинеры и кирасиры Дефранса' }, plates); expect(c!.plate.drawing.armour).toBe('cuirass-brass'); expect(k!.plate.drawing.armour).toBe('cuirass-steel'); expect(k!.hat?.id).toBe('fr-carabinier'); expect(c!.hat).toBeUndefined();
     expect(ids('coalition', 'Кирасирская дивизия')).not.toContain('fr-napoleon');
