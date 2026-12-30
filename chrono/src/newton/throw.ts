@@ -128,8 +128,20 @@ export async function play(host:HTMLElement){
     keyboard=looking=false;active=-1;
     letGo(u);wake();
   }
+  function hitsFruit(e:PointerEvent){
+    const rect=canvas.getBoundingClientRect();
+    const dx=e.clientX-rect.left-(eye.x+1)*rect.width*.5;
+    const dy=e.clientY-rect.top-(1-eye.y)*rect.height*.5;
+    return Math.hypot(dx,dy)<=Math.max(36,rect.height*.14);
+  }
   canvas.onpointerdown=e=>{
     if(!e.isPrimary||e.button!==0||paused)return;
+    if(u.stage==='catch'&&!hitsFruit(e)){
+      input();u.armed=false;
+      u.lookX=clamp((e.clientX/innerWidth-.5)*2,-1,1);
+      u.lookY=clamp(1-e.clientY/innerHeight*2,-1,1);
+      return;
+    }
     canvas.setPointerCapture(e.pointerId);down(false);
     active=e.pointerId;x0=e.clientX;y0=e.clientY;
   };
@@ -145,7 +157,11 @@ export async function play(host:HTMLElement){
       u.lookX=clamp(x-dx,-1,1);u.lookY=clamp(y+dy,-1,1);
     }
   };
-  canvas.onpointerup=e=>{if(e.pointerId===active)release();};
+  canvas.onpointerup=e=>{
+    if(e.pointerId!==active)return;
+    if(u.stage==='aim'&&u.power<.018&&!hitsFruit(e)){cancel();return;}
+    release();
+  };
   canvas.onpointercancel=cancel;
   canvas.onwheel=e=>{
     if(paused)return;
