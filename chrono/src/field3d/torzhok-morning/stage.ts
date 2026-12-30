@@ -33,7 +33,7 @@ export async function stage(): Promise<Stage> {
   const prince = makeKutuzov(body, motion), boy = makeGrishka(plain.body, motion), meeting = new Meeting(motion, boy, prince, voices);
   const pg = new THREE.Group(); pg.add(prince.person.man.group, prince.cap); pg.position.set(...PLACE.prince.at); pg.rotation.y = PLACE.prince.turn; scene.add(pg);
   const bg = new THREE.Group(); bg.add(boy.person.man.group); bg.position.set(...PLACE.boy.at); bg.rotation.y = PLACE.boy.turn; bg.scale.setScalar(boy.scale); scene.add(bg);
-  for (const g of [pg, bg]) g.traverse((o) => { o.castShadow = o.receiveShadow = true; });
+  for (const g of [pg, bg]) g.traverse((o) => { o.castShadow = true; o.receiveShadow = !o.userData.soft; });
   await looksReady();
   const frame = (t: number): void => { meeting.at(t); car.set(0, t, 0.25 + 0.2 * Math.sin(t * 0.9)); };
   frame(0);

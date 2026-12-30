@@ -103,7 +103,7 @@ export class Meeting {
     const part0 = (to: V): V => [prince[0] + 0.42 * (to[0] - prince[0]), prince[1] + 0.5 * (to[1] - prince[1]), prince[2] + 0.42 * (to[2] - prince[2])], headKeys: Look[] = keys.map(([k0, to]) => [k0, to === horses || to === ground ? part0(to) : to]);
     const [ey, ep] = follow(keys, eye, t, 0, 0.11), [hy0, hp0] = follow(headKeys, eye, t, 0.08, 0.4), [cy] = follow(headKeys, eye, t, 0.2, 0.7);
     const proud = smooth(T.answer - 0.3, T.answer + 0.25, t) * (1 - 0.6 * smooth(T.answered + 0.4, T.answered + 1.4, t)), beat = 0.07 * bump(T.answer + 0.05, T.answer + 0.2, T.answer + 0.28, T.answer + 0.6, t) + 0.05 * bump(T.second + 0.75, T.second + 0.95, T.second + 1.05, T.second + 1.5, t);
-    const chest = 0.16 * cy, hy = (hy0 - chest) * 0.85 + 0.02 * wander(id, 3, t, 1.1), hp = hp0 * 0.72 + 0.06 * proud - beat + 0.015 * wander(id, 4, t, 0.9), tilt = 0.06 * wander(id, 5, t, 1.6) - 0.07 * bump(T.asked + 0.1, T.asked + 0.5, T.answer - 0.1, T.answer + 0.3, t);
+    const chest = 0.16 * cy, hy = (hy0 - chest) * 0.85 + 0.02 * wander(id, 3, t, 1.1), hp = hp0 * 0.72 + 0.06 * proud - beat + 0.015 * wander(id, 4, t, 0.9), tilt = 0.02 * wander(id, 5, t, 1.6) - 0.03 * bump(T.asked + 0.1, T.asked + 0.5, T.answer - 0.1, T.answer + 0.3, t);
     const add: Record<string, Q> = { sp2: about(Y, 0.4 * chest), sp4: mul(about(Y, 0.6 * chest), about(X, -0.05 * proud)), ...necks(headTurn(chest, hy, hp, tilt)) };
     /* ---- «Коней запрягаю»: the look has gone to the horses; then the shoulder, the elbow, and the hand last, the thumb toward them. It
             comes down more slowly than it went up, by the way of the elbow ---- */
