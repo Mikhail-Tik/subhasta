@@ -108,7 +108,8 @@ describe('G-13 · the reins',()=>{
       expect(g.ending).toBeGreaterThanOrEqual(4.92);
       g.advance(20);
       expect(g.ended).toBe(true);
-      expect(prompt().words).toContain('О победе в донесении нет ни слова');
+      expect(prompt().words).toBe('«…я взял намерение отступить…» · Богданович, т. 2, 1859, с. 230');
+      expect(sources.join(' ')).toContain('О победе в донесении нет ни слова');
       return waited;
     };
     const one=run(1);

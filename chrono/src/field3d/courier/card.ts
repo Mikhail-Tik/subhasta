@@ -31,7 +31,7 @@ export const lines = [
   'Бородино  ·  27 августа (8 сентября) 1812 года',
   'E · сесть или спешиться     W / S · ход     A / D · поворот     Пробел · стой     V · вид',
   'Мышь · оглянуться     C · прямо     Shift · вглядеться     R · к началу     I · дальше',
-  dawn+' Пакет у вас.',
+  dawn+' Пакет у тебя.',
   ...fieldNotes,
   wellNote+' У предмета X · взять, I · источник.',
   'У трубы пробел · смотреть, колесо · навести резкость, Shift и колесо · приблизить, X · вернуть.',
@@ -55,7 +55,7 @@ export function card(host: HTMLElement, readSource: () => boolean, act: () => vo
     bar.append(back);
   }
   line.type = 'button';
-  line.setAttribute('aria-description', 'О донесении, источниках и допущениях. Нажмите для продолжения.');
+  line.setAttribute('aria-description', 'О донесении, источниках и допущениях. Нажми для продолжения.');
   bar.style.cssText = `
     display:flex; align-items:baseline; gap:1.2em;
     position: absolute; bottom: 3.7vh; left: 50%; transform:translateX(-50%);
@@ -109,7 +109,7 @@ export function card(host: HTMLElement, readSource: () => boolean, act: () => vo
         bar.style.pointerEvents=fading===1?'none':'auto';
       }
     }
-    const next = detail || (quiet?'': (blocked ? 'Тесно. Для спуска нужно место сбоку.' : standing ? 'В седло' : inSaddle ? '' : 'Вы — гонец. Пакет для государя у вас.   E · в седло   I · о донесении'));
+    const next = detail || (quiet?'': (blocked ? 'Тесно. Для спуска нужно место сбоку.' : standing ? 'В седло' : inSaddle ? '' : 'Ты гонец. У тебя пакет для государя.   E · в седло   I · о донесении'));
     if (next !== hint) { hint = next; show(index) }
     const nearby=active && hint!==choices;
     bar.style.top = nearby ? y+'%' : '';

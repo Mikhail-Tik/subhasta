@@ -179,7 +179,10 @@ export class Passage {
     const items = this.positions(r.columnTime, r.x, this.motion);
     const call=r.encounters.visits.bridge.time;
     const rail=ramp((call-3.14)/1.41)*ramp((10.18-call)/2.24);
-    if (!rail && !this.active && (low > 1 || high < -3.91)) return items;
+    // A galloping horse is heard well before its nose reaches the file.
+    // The outer rank moves first to leave a half-step for the second one.
+    const rush = r.gait===3 && r.x>12 && low>.19 ? ramp((r.speed-4.12)/3.9) : 0;
+    if (!rail && !rush && !this.active && (low > 1 || high < -3.91)) return items;
     // A tick is 1/120 s. Even a shaft tip moves less than 0.05 m,
     // well inside the 4 m margin minus two maximum radii (2 × 0.86).
     this.heads.fill(-1);
@@ -207,15 +210,16 @@ export class Passage {
       // bend leaves the second file a corridor even between close ranks.
       const span = cart ? 10.5 : i < 28 ? 8.7 : 6.7;
       const near = ahead > -span && ahead < span;
-      // At a gallop there is no time to step aside before contact.
-      // Hold the line and let the horse brake, then open a way through.
+      // An actual crossing still waits for the horse to brake. A warning
+      // from behind is not permission to walk through a wheel or a tree.
       const conflict = r.speed < 4.12 && (cart ? low < .78 && high > -.98 : low < -1.14 && high > -3.75);
       // People outside the bend usually just take one ordinary step.
       // Still test the proposed footprint against the rider and traffic.
       // The call travels along the two files. Use the normal traffic
       // solver so turning a shoulder never puts a foot through the rail.
       const closeRanks=rail&&!cart?rail*ramp((x-444)/9)*ramp((477-x)/8):0;
-      if (!closeRanks && (!near || !conflict) && !m.lag && !m.side && !m.angle && !m.signal && m.pace === 1) {
+      const warning = rush && !cart && !rail ? rush*ramp((ahead+(i<28?20:17))/12)*ramp((8-ahead)/7) : 0;
+      if (!closeRanks && !warning && (!near || !conflict) && !m.lag && !m.side && !m.angle && !m.signal && m.pace === 1) {
         place(items, i, marcherX(i,base+step*dt,clock+dt), 0, 0);
         if (this.clear(r, items, i)) continue;
       }
@@ -223,6 +227,7 @@ export class Passage {
         : ramp((span - Math.abs(ahead)) / (span - 2));
       let target = conflict ? blend * (cart ? high + 1.03 : Math.min(0, low + 1.13)) : 0;
       if (closeRanks)target-=closeRanks*(i<28?1.61:1.82);
+      if (warning)target-=warning*(i<28?.59:.71);
       if (cart && target > 0) target = this.room(x, target);
       const drift = clamp(target - m.side, (cart ? .45 : .97) * dt);
       const steering = cart ? .43 : .71;
@@ -254,7 +259,8 @@ export class Passage {
           }
         }
       }
-      const warn = !cart && i >= 28 && conflict && ahead > 1.05 && ahead < 2.16;
+      const warn = !cart && i >= 28 && (conflict && ahead > 1.05 && ahead < 2.16 ||
+        warning > .53 && i%7 === 2 && ahead < -1);
       m.signal += clamp((warn ? 1 : 0) - m.signal, dt * (warn ? 3.6 : 2.3));
       m.angle = bearing;
       m.side = side;

@@ -27,7 +27,8 @@ export class Guide {
   private reachRate=1;
   private movingOff=false;
   private stop=false;
-  private desired=3;
+  private desired=2;
+  private ran=false;
   private trim=0;
   private turn=0;
   private held=new Set<string>();
@@ -49,7 +50,11 @@ export class Guide {
   get ending(){return this.here}
   get offering(){return !this.accepted&&this.here>=2.46}
   get ended(){return this.here>=18}
-  get pace(){return this.stop?0:this.desired}
+  get pace(){return this.stop?0:this.hurry?3:this.desired}
+  get runHint(){
+    const j=this.journey;
+    return this.started&&j.inSaddle&&!this.ran&&!this.stop&&j.time<mountTime+12;
+  }
   get showingHint(){return !this.seenHint&&this.time<4.15}
   get ahead(){return this.hill && this.journey.ride.x<146}
   get leavingHill(){return this.summit>=21}
@@ -65,7 +70,7 @@ export class Guide {
   }
   release(){this.held.clear();this.turn=0}
   private pressed(a:string,b:string){return this.held.has(a)||this.held.has(b)}
-  private get hurry(){return this.pressed('ShiftLeft','ShiftRight')}
+  private get hurry(){return this.pressed('ShiftLeft','ShiftRight')||this.held.has('MouseRun')}
   paceBy(dir:number){
     if(!this.started){this.begin();return}
     if(this.here)return;
@@ -75,6 +80,7 @@ export class Guide {
       return;
     }
     this.desired=Math.max(1,Math.min(3,this.desired+dir));
+    if(this.desired===3)this.ran=true;
     this.adjusting=1.65;
     this.stop=false;
   }
@@ -126,6 +132,7 @@ export class Guide {
   }
   down(code:string) {
     this.held.add(code);
+    if(this.hurry||code==='Digit3')this.ran=true;
     if (code==='KeyE'||code==='KeyX'){this.act();return}
     if (code==='KeyZ')this.journey.ride.encounters.answer(true);
     if (code==='KeyV')this.journey.third=!this.journey.third;
@@ -165,12 +172,12 @@ export class Guide {
     let attention=0;
     if(close){
       const dx=close-x;
-      const side=(close===211?3.84:close===455?3.64:close===778.65?4.19:3.58)-roadOffset(x,j.ride.z);
-      const bearing=Math.atan2(side-.19*dx,dx-.235)+.17;
-      const b=ease(19,6,dx)*(1-ease(1.65,-1.45,dx));
-      yaw-=clamp(bearing,.802)*b;
-      pitch+=clamp(Math.atan2(.838,Math.hypot(side-.19*dx,dx-.22))-.281,.134)*b;
-      attention=close===550?.13*b:.35*b;
+      const side=(close===63?3.05:close===211?3.84:close===455?3.64:close===778.65?4.19:3.58)-roadOffset(x,j.ride.z);
+      const bearing=Math.atan2(side-.19*dx,dx-.235)+(close===63?.39:.17);
+      const b=ease(19,6,dx)*(1-ease(.97,-1.97,dx));
+      yaw-=clamp(bearing,close===63?1.17:1.135)*b;
+      pitch+=clamp(Math.atan2(.838,Math.hypot(side-.19*dx,dx-.22))-.205,.218)*b;
+      attention=close===550?.13*b:close===63?.31*b:.43*b;
     }
     if(x>459&&x<474){
       const b=windowAt(x,459,474,6);
@@ -222,12 +229,21 @@ export class Guide {
     if(i<1163 && j.inSaddle && (this.custom||j.look||j.tilt))this.gaze(x,0);
     if(i<260)return drive(0);
     if(i<390)return drive(0,1);
-    if(i<946)return drive(2);
+    // Start the run as soon as both feet reach the stirrups. The camp
+    // corner is a distance away, not a fixed count of frames at a trot.
+    // Let go or stop midway and the same corner is still ahead.
+    if(i<946){
+      this.ticks=i;
+      const braking=r.speed*r.speed/15.6;
+      if(-r.z+braking*Math.cos(r.yaw)<14.16)
+        return drive(this.stop?0:this.hurry?3:2);
+      this.ticks=947;
+    }
     if(i<1063)return drive(0);
     if(i<1163)return drive(0,-1);
     const face=faces.find(m=>x>m-26&&x<m+11)??0;
     const extra=gaps.find(m=>x>m-23&&x<m+12)??0;
-    this.gaze(x,face || (extra===550?550:0));
+    this.gaze(x,face || (extra===550||extra===63?extra:0));
     if(x>=finish||this.here){
       // Only the gesture slows down. The horse breathes, traffic passes
       // and both men look up. A tap releases the seal into the open hand.
@@ -268,14 +284,19 @@ export class Guide {
     this.trim=clamp(this.trim-this.turn*3.46*tick,5.2);
     if(!manual||wide<.1)this.trim*=1-tick*1.72;
     if(this.trim<0)this.trim=Math.max(this.trim,-.52);
-    const speed=this.hurry?3:this.desired;
-    let pace=x<9||x>610&&x<661||onHill&&x>107&&x<155||x>1030?Math.min(2,speed):speed;
-    if((face && x>face-10&&x<face+6)||(extra && x>extra-8&&x<extra+4))pace=Math.min(2,pace);
-    if((face && x>face-2.6&&x<face+2.7)||x>1037)pace=1;
-    r.care=face ? 1-.49*windowAt(x,face-3.18,face+.28,1.12) : 1;
-    const clear=windowAt(x,25,995,24)*(1-windowAt(x,416,498,23))*(1-windowAt(x,560,689,22));
-    const open=windowAt(x,228,426,20)+windowAt(x,682,765,14)+windowAt(x,801,965,18);
-    r.urgency=1+(this.hurry?.55:.32+.16*open)*clear*(face||onHill?0:extra?.43:1);
+    // The horse collects a dozen metres before a close meeting. The
+    // planks, yard and crowded street never take the galloping stride.
+    const crowd=extra===63&&x>49&&x<65||!!face&&x>face-12&&x<face+5;
+    const stream=x>443&&x<473;
+    const village=x>596&&x<662;
+    const narrow=onHill||x<8||crowd||stream||village||x>970||x>534&&x<554;
+    let pace=narrow ? Math.min(2,this.pace) : this.pace;
+    if((face&&x>face-2.28&&x<face+2.38)||x>1037)pace=1;
+    r.care=face ? 1-.44*windowAt(x,face-3.18,face+.28,1.12) : 1;
+    const open=windowAt(x,226,436,21)+windowAt(x,681,764,17)+windowAt(x,799,971,15);
+    r.urgency=1.81+.18*open;
+    const collected=crowd||village&&x>613||x>1029||onHill||x<8;
+    r.trot=stream ? 1.18 : collected ? 1 : narrow ? 1.45 : 2.04+.16*open;
     const ahead=3.65;
     const next=x+ahead;
     const d=onHill ? spur(next) : yardRun ? yard(next) : 2.03;

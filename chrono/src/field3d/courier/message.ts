@@ -6,9 +6,10 @@ import type { Guide } from './guide';
 
 const gaits=['Стой','Шаг','Рысь','Галоп'];
 const entry='Бородино  ·  рассвет 27 августа 1812 года';
-const question='Пока пакет у вас, присмотритесь к колонне. Куда идут солдаты?';
-const quote='«Я взял намерение отступить» — из рапорта Кутузова государю. Богданович, т. 2, 1859, с. 230.';
+const question='Пока пакет у тебя, присмотрись к колонне. Куда идут солдаты?';
+const quote='«…я взял намерение отступить…» — из рапорта Кутузова государю. Богданович, т. 2, 1859, с. 230.';
 const verdict='О победе в донесении нет ни слова. Михайловский-Данилевский, ч. 2, с. 253–254.';
+const last='«…я взял намерение отступить…» · Богданович, т. 2, 1859, с. 230';
 const source='Михайловский-Данилевский, ч. 2, 1840, с. 253–254. Богданович, т. 2, 1859, с. 230.';
 const reconstruction='Имя гонца неизвестно. Его путь, погода, встречи, слова и передача пакета в Можайске — реконструкция. Доля пути относится к сцене.';
 const acts=new Set(['Спешиться','В седло','Напоить','Зачерпнуть','Вернуть','Взять','Смотреть','Придержать']);
@@ -23,11 +24,11 @@ export function textAt(g:Guide,detail:string) {
   let sign='', words='';
   if(g.elapsed<10){
     if(g.showingHint)sign='В седло';
-    words=g.elapsed<5.1?'Вы гонец. У вас пакет Кутузова.':'Государь ждёт донесения. Конь сам идёт к Можайску.';
+    words=g.elapsed<5.1?'Ты гонец. У тебя пакет Кутузова.':'Государь ждёт донесения. Скачи к Можайску.';
   } else if(t) {
     if(g.offering)sign='Передать пакет';
     words=t<4.92?'Отсюда пакет повезут дальше, к государю.':t<8?'Пакет передан. Войска уже отходят.':
-      t<13?'Кутузов сообщает о намерении отступить за Можайск.':'О победе в донесении нет ни слова.';
+      t<13?'Кутузов сообщает о намерении отступить за Можайск.':last;
   } else if(j.noRoom) words='Здесь тесно. Чуть дальше будет место.';
   else if(j.standing&&!g.atWater)sign='В седло';
   else if(detail==='«'+well.person.first+'»')words='«Спасибо. Теперь я зачерпну.»';
@@ -61,9 +62,9 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
       <h2></h2><p></p><section>
       <p class="cg-report"></p><p class="cg-source"></p><p>${reconstruction}</p>
       <details><summary>Езда и взгляд</summary>
-        <p>Конь идёт сам. Нажмите на рисунок или E, чтобы сделать то, что показано. E в пути — спешиться. Пробел — стой или ехать дальше.</p>
-        <p>Ведите мышь с нажатой кнопкой или проведите двумя пальцами по трекпаду. C — прямо. V — вид сзади. Правая кнопка — всмотреться.</p>
-        <p>Стрелки или WASD — ход и поворот. Shift — быстрее. 1, 2, 3 — шаг, рысь, галоп. Вправо перед пригорком — к трубе.</p>
+        <p>Конь держит дорогу. Нажми на рисунок или E, чтобы сделать то, что показано. E в пути — спешиться. Пробел — стой или ехать дальше.</p>
+        <p>Веди мышь с нажатой кнопкой или проведи двумя пальцами по трекпаду. C — прямо. V — вид сзади. Правая кнопка — всмотреться.</p>
+        <p>Стрелки или WASD — ход и поворот. Держи левую кнопку или Shift для галопа. Отпусти, чтобы сбавить ход. 1, 2, 3 — шаг, рысь, галоп. Вправо перед пригорком — к трубе.</p>
         <p>X — действие или ответ. Z — «С пакетом. Пусти!» Колесо у трубы — резкость, с Shift — увеличение. R — сначала.</p>
       </details>
       <details><summary>Источники и допущения</summary></details></section>
@@ -72,6 +73,7 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
   const element=<N extends HTMLElement>(css:string)=>layer.querySelector<N>(css)!;
   const date=element<HTMLButtonElement>('.cg-date'), value=element('span'), back=element<HTMLButtonElement>('.cg-back');
   const words=element('.cg-words'), sign=element<HTMLButtonElement>('.cg-sign'), label=element('.cg-sign span');
+  const key=element('kbd');
   const sheet=element('.cg-sheet'), note=element('article > p'), info=element('article section'), title=element('h2');
   const fact=element('.cg-report'),page=element('.cg-source');
   const more=element<HTMLDetailsElement>('details:last-child'),[resume,again,leave]=layer.querySelectorAll<HTMLButtonElement>('footer button');
@@ -142,9 +144,19 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
     set(value,txt.where);
     words.hidden=!txt.words;
     set(words,txt.words);
-    sign.hidden=!txt.sign;
-    if(txt.sign){
+    const run=g.runHint&&!txt.sign;
+    sign.hidden=!txt.sign&&!run;
+    // Let the hold pass to the reins, even on top of the picture.
+    sign.classList.toggle('cg-run',run);
+    sign.tabIndex=run?-1:0;
+    if(run){
+      set(label,'Держи для галопа');
+      set(key,'Shift');
+      sign.style.left='24%';
+      sign.style.top='54%';
+    } else if(txt.sign){
       set(label,txt.sign);
+      set(key,'E');
       const action=g.atWater||g.ahead;
       const mount=g.atWater&&txt.sign==='В седло';
       const bucket=g.atWater&&['Напоить','Вернуть','Зачерпнуть'].includes(txt.sign);

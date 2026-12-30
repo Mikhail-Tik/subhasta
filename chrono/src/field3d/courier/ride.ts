@@ -71,6 +71,7 @@ export class Ride {
   yaw = origin.yaw;
   speed = 0;
   urgency = 1;
+  trot = 1;
   care = 1;
   listen = 0;
   delivery = 0;
@@ -158,7 +159,7 @@ export class Ride {
     const resistance = this.surface === 'grass' ? .114 : this.surface === 'wood' ? .28 : .012;
     const rate = 1 - far * (resistance + this.exertion * .086);
     const limit = Math.sqrt(Math.max(0, 9 * (town - this.x))) + (Math.sin(this.yaw) > -.1 ? 6 : 0);
-    this.speed = approach(this.speed, Math.min(limit, pace[target] * rate * (target===3 ? this.urgency : target===1 ? this.care : 1)), (target === 0 ? 7.8 : 4.6) * tick);
+    this.speed = approach(this.speed, Math.min(limit, pace[target] * rate * (target===3 ? this.urgency : target===1 ? this.care : this.trot)), (target === 0 ? 7.8 : 4.6) * tick);
     this.turn = steer * 1.52 / (1 + .14 * this.speed);
     const angle = this.yaw + this.turn * tick;
     if (angle===this.yaw || this.clear(this.x, this.z, angle)) this.yaw = angle;
@@ -179,9 +180,15 @@ export class Ride {
       this.arrival = Math.max(0, this.arrival - tick / 1.4);
 
     const moving = this.speed > .001 || this.turn !== 0;
-    const mode = this.speed > 4.12 ? 3 : this.speed > 2.15 ? 2 : moving ? 1 : 0;
+    // Extended trot keeps the diagonal beats. Do not switch to four
+    // beats for a fraction of a second just because a road narrows.
+    const run = target===3 || this.gait===3 && this.speed>pace[2]*this.trot+.02;
+    const mode = this.speed > 4.12 && run ? 3 : this.speed > 2.15 ? 2 : moving ? 1 : 0;
+    const extension = mode===2 ? ease(3.18,6.6,this.speed) : 0;
+    const support = duty[mode] - .156*extension;
     const stepRate = 1 + far * (this.surface === 'wood' ? .08 : this.surface === 'grass' ? -.046 : -.017 - .055 * this.exertion);
-    const hz = frequency[mode] * stepRate * (mode===1?.33+.67*this.care:1) * (1 + .82 * Math.max(0,this.speed / pace[3] - 1));
+    const cadence = mode===2 ? 1+.241*extension : 1+.694*Math.max(0,this.speed/pace[3]-1);
+    const hz = frequency[mode] * stepRate * (mode===1?.33+.67*this.care:1) * cadence;
     this.cycle += hz * tick;
     this.blend = approach(this.blend, moving ? 1 : 0, tick * 4.2);
     const phase = this.cycle * tau;
@@ -199,7 +206,7 @@ export class Ride {
     for (let i = 0; i < 4; i++) {
       const f = this.feet[i], fore = i < 2;
       const u = (this.cycle + 1 - beats[mode][i]) % 1;
-      const swing = moving && u >= duty[mode];
+      const swing = moving && u >= support;
       if (f.planted) {
         if (!swing) continue;
         f.ox = f.x; f.oy = f.y; f.oz = f.z; f.oa = f.yaw;
@@ -207,12 +214,12 @@ export class Ride {
         f.planted = false;
       }
       // Finish a swing already in flight when a command changes the beat.
-      const progress = swing ? (u - duty[mode]) / (1 - duty[mode]) : 1;
+      const progress = swing ? (u - support) / (1 - support) : 1;
       f.arc = Math.min(progress < f.arc ? 1 : progress, f.arc + tick * (moving ? 5.1 : 4.4));
       // Break over the toe sooner, especially behind, rather than
       // stretching the whole leg as the withers pass a trailing hoof.
       const w = smooth(f.arc) + (mode === 3 ? .086 * Math.sin(tau * f.arc) : 0);
-      const lead = (.5 * duty[mode] + (1 - duty[mode]) * (1 - f.arc)) / hz;
+      const lead = (.5 * support + (1 - support) * (1 - f.arc)) / hz;
       const heading = this.yaw + this.turn * lead;
       const fx = -Math.sin(heading), fz = -Math.cos(heading);
       const span = this.speed * lead + (fore ? .535 : -.62);

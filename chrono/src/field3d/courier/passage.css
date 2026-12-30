@@ -47,3 +47,7 @@ body:has(.cg-road .cg-sheet:not([hidden])) .op-home{visibility:hidden}
   .cg-road article{padding:1em 1em 0}
   .cg-road .cg-words{white-space:normal;width:93vw;padding:.6em 1em}
 }
+
+.cg-road .cg-sign.cg-run{pointer-events:none;background:#1d1913ce}
+.cg-road .cg-run svg{color:#ffdc92}
+.cg-road .cg-run kbd::before{content:'или ';font-family:Georgia,serif}
