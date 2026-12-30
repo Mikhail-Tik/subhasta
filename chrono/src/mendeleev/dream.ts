@@ -135,7 +135,13 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   const fires = { Al: flame([.13, .28], 'wood', 9), N: flame([.13, .28], 'wood', 6), Be: flame([.20, .26], 'magnesium', 2), Mg: flame([.24, .34], 'magnesium', 12), O: flame([.15, .34], 'wood', 3), Na: flame([.11, .20], 'sodium', 8), S: flame([.17, .27], 'sulphur', 5) };
   fires.O.mesh.position.copy(tip('O')).y -= .03; fires.N.mesh.position.copy(tip('N')).y -= .03; fires.S.mesh.position.set(things.S!.at.x - .30, .03, things.S!.at.z + .10); for (const f of Object.values(fires)) scene.add(f.mesh);
   /* what beryllium and magnesium leave alike: a white earth */
-  const earths = (['Be', 'Mg'] as const).map((g, n) => { const q = new T.CircleGeometry(.115, 60, 0), R2 = new T.PlaneGeometry(.30, .30, 32, 32).rotateX(-Math.PI / 2), a = R2.attributes.position as T.BufferAttribute; q.dispose(); for (let i = 0; i < a.count; i++) { const x = a.getX(i), z = a.getZ(i), r = Math.hypot(x, z) / (.115 * (1 + .16 * Math.sin(Math.atan2(z, x) * 3 + n * 2) + .08 * Math.sin(Math.atan2(z, x) * 7))); a.setY(i, Math.max(-.03, .060 * Math.pow(Math.max(0, 1 - r), .85) - (r > 1 ? .03 : 0) + .010 * (rnd(i + n) - .5) * Math.max(0, 1 - r * .8))); } R2.computeVertexNormals();
+  const earths = (['Be', 'Mg'] as const).map((g, n) => { const q = new T.CircleGeometry(.115, 60, 0), R2 = new T.PlaneGeometry(.30, .30, 32, 32).rotateX(-Math.PI / 2), a = R2.attributes.position as T.BufferAttribute; q.dispose(); for (let i = 0; i < a.count; i++) { const x = a.getX(i), z = a.getZ(i), r = Math.hypot(x, z) / (.115 * (1 + .16 * Math.sin(Math.atan2(z, x) * 3 + n * 2) + .08 * Math.sin(Math.atan2(z, x) * 7))); if(r>1){
+      // The edge is folded under the grains. A lifted pile has no square base.
+      const fold=Math.max(.01,1-(r-1)*1.8)/r;
+      a.setXYZ(i,x*fold,-.012,z*fold);
+      continue;
+    }
+    a.setY(i, Math.max(-.03, .060 * Math.pow(Math.max(0, 1 - r), .85) + .010 * (rnd(i + n) - .5) * Math.max(0, 1 - r * .8))); } R2.computeVertexNormals();
     const m = new T.Mesh(R2, new T.MeshStandardMaterial({ color: 0xe9e8e2, roughness: 1 })); m.position.set(things[g]!.at.x + (n ? -.34 : .30), .012, things[g]!.at.z + .12); m.castShadow = m.receiveShadow = true; scene.add(m); return m; });
   fires.Be.mesh.position.copy(earths[0]!.position); fires.Mg.mesh.position.copy(earths[1]!.position);
   // A separate magnesium ribbon, like the separate pinch beside beryllium.
@@ -173,6 +179,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
     if (!splinters.visible || !moving && flight === previousFlight) return;
     previousFlight = flight;
     const origin = things.S!.at;
+    splinters.boundingSphere!.center.copy(origin);
     for (let i = 0; i < splinters.count; ++i) {
       const k = Math.min(1, flight / (.30 + .12 * rnd(i)));
       const r = i * 2.4 + rnd(i), d = .22 + .26 * rnd(i + 30);
@@ -222,7 +229,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
     const paper = (x: number, z: number, w: number, d: number, turn: number, y: number, n: number): void => { const q = new T.PlaneGeometry(w, d, 22, 22).rotateX(-Math.PI / 2), a = q.attributes.position as T.BufferAttribute; for (let i = 0; i < a.count; i++) a.setY(i, .035 * Math.pow(Math.abs(a.getX(i) / w * 2), 3) * (.65 + .35 * a.getZ(i) / d * 2) + .010 * Math.sin(a.getX(i) * 3 + n) + .008 * Math.sin(a.getZ(i) * 4 + n * 2)); q.computeVertexNormals(); const m = new T.Mesh(q, new T.MeshStandardMaterial({ map: sums(n), color: 0x827863, roughness: .9, side: T.DoubleSide })); m.position.set(x, y + .05, z); m.rotation.y = turn; m.castShadow = m.receiveShadow = true; scene.add(m); };
     paper(-3.5, -4.9, 1.7, 2.4, .4, .01, 1); paper(-2.95, -5.9, 1.7, 2.4, -.25, .03, 2); paper(3.7, -4.6, .75, 1.1, .5, .012, 3); paper(3.35, -3.5, .75, 1.1, -.2, .012, 4); paper(4.0, -2.6, .75, 1.1, .15, .012, 5);
     const ink = new T.Mesh(lathe(eased([[0, 0], [.46, 0], [.50, .08], [.50, .46], [.36, .58], [.20, .62], [.20, .78], [.26, .80], [.15, .81], [.14, .5], [0, .5]])), new T.MeshStandardMaterial({ color: 0x10151c, roughness: .12 })); ink.position.set(-2.75, -.03, -3.4); ink.castShadow = true; writingKit.add(ink);
-    const pen = new T.Mesh(new T.CylinderGeometry(.045, .032, 1.9, 20).rotateZ(Math.PI / 2), new T.MeshStandardMaterial({ color: 0x5a2f1b, roughness: .4 })); pen.position.set(-2.35, .05, -2.0); pen.rotation.y = .5; pen.castShadow = true; writingKit.add(pen);
+    const pen = new T.Mesh(new T.CylinderGeometry(.045, .032, 1.9, 20).rotateZ(Math.PI / 2), new T.MeshStandardMaterial({ color: 0x5a2f1b, roughness: .4 })); pen.position.set(-3.30, .05, -1.67); pen.rotation.y = .5; pen.castShadow = true; writingKit.add(pen);
     /* three books, worn: boards, a round back, the leaves between them */
     let y = 0; for (const [i, [w, h, c, t]] of ([[4.6, .62, 0x3a1c12, .10], [4.3, .46, 0x17231f, -.13], [3.9, .66, 0x40301c, .07]] as const).entries()) {
       const b = new T.Group(), board = new T.MeshStandardMaterial({ color: c, roughness: .62 }), leaves = new T.MeshStandardMaterial({ color: 0x8f7f5f, roughness: .95 });
@@ -262,6 +269,8 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
     scene, cloth, things, tall, desk, writingKit, chip, ball, pond, fires, splints, own, guest, ember, rag, ribbon, raw:{still,deep,level,fill,rag,earths,amber,crumb,splinters,green,thread},
     rise(f:number){
       he.visible=true;
+      // The lower margin of the atlas sits below the cloth, not the wrists.
+      he.position.y=-.105;
       const frame=T.MathUtils.clamp(f*29,0,29);
       const k=Math.floor(frame), next=Math.min(k+1,29);
       mixPose.value=frame-k;
@@ -285,6 +294,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       const br = Math.sin(LIT.time.value * 1.35); breathing.value = 0; cloth.uniforms.breath.value = asleep ? .35 + .5 * Math.max(0, br) : 0;
       cloth.uniforms.grow.value = asleep ? .22 + .78 * ease(NIGHT.opens - .2, NIGHT.stands - .4, t) : .10;
       mixPose.value=0;
+      he.position.y=-.62;
       he.material.map=pic; he.material.color.setRGB(.74,.74,.78);
       he.visible = snow.visible = pond.visible = asleep && !shot?.bare;
       // Once the last crumb is gone the cloth takes up the water. Leave the
@@ -318,7 +328,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
           const up = ({ Al: .17, Si: .10, S: .07, F: .06, Mg: .06 } as Record<string, number>)[e.sign] ?? 0; if (up && a > 0) { const T1 = .30, T2 = .17, u = a < T1 ? a / T1 : a < T1 + T2 ? (a - T1) / T2 : 0; g.body.position.y += (a < T1 ? up : up * .22) * 4 * u * (1 - u); g.body.rotation.z = up * 1.5 * Math.sin(a * 13) * Math.exp(-a * 4.2); g.body.rotation.x = up * Math.sin(a * 10 + 1) * Math.exp(-a * 4.2); }
           if (e.sign === 'P') { g.body.position.y = .05 + dropHeight * (1 - (1 - f) ** 2) + (a > 0 ? .035 * Math.exp(-a * 2.4) * Math.sin(a * 9) : 0); g.body.rotation.z = .05 * Math.sin(a * 7) * Math.exp(-Math.max(0, a) * 2); } if (e.sign === 'Na') g.body.rotation.set(0, -.16, 0); if(shot && e.sign==='Li')g.body.rotation.set(0,.20,0); }
         const hit = gas || e.sign === 'P' ? (asleep ? 1 : 0) : a < 0 ? 0 : Math.min(1, a / .07) * (1 + .30 * burst(.05, .04, .16, a)); const open_ = g.slab ? smooth(.4, .75, a) : 0; cloth.dent(i, { x: g.at.x, z: g.at.z + .13 * open_, r: g.r * 1.02 + .12 * open_, deep: shot&&a===-30?0:Math.min(1,g.deep*hit)*(shot&&i===shot.index&&i>=7?
-          1-(shot.across??0):1) });
+          1-ease(0,.062,shot.across??0):1) });
         if (a >= 0) { if (!gas && a < near) { near = a; by = e.sign; } jolt += (gas ? 0 : e.sign === 'P' ? .25 : dense(e.sign)) * Math.exp(-a / .16) * Math.sin(a * 29) * .007; }
         const say = SAY[e.sign]!; w[i] = a < say ? -1 : 1.05 * smooth(0, 1, (a - say) / .75);
         if (spot(e.sign).column) w[14 + spot(e.sign).row] = a < say + .55 ? -1 : 1.05 * smooth(0, 1, (a - say - .55) / (e.sign === 'Na' ? .7 : .4));
@@ -387,7 +397,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       /* the water sinks, and where the air touches it, it shines: greenish, cold, uneven */
       const pAge=A('P');
       const pa=shot?.index===11&&shot.phase==='show'?T.MathUtils.lerp(.08,pAge,ease(0,.87,pAge-1.9)):pAge;
-      const wl = .37 + (pa > 0 ? .012 * Math.sin(pa * 15) * Math.exp(-pa * 2) : 0) - .27 * ease(1.05, 2.5, pa), ph = smooth(1.2, 2.2, pa) * (1 - .55 * smooth(3.4, 5, pa)); level.position.y = wl; deep.scale.y = Math.max(.01, wl - .03);
+      const wl = (shot?.115:.37) + (pa > 0 ? .012 * Math.sin(pa * 15) * Math.exp(-pa * 2) : 0) - (shot?.015:.27) * ease(1.05, 2.5, pa), ph = smooth(1.2, 2.2, pa) * (1 - .55 * smooth(3.4, 5, pa)); level.position.y = wl; deep.scale.y = Math.max(.01, wl - .03);
       things.P!.skin.forEach((s) => { s.own.over.value = wl * 1.02; s.own.self.value.setRGB(.13 * ph, .50 * ph, .21 * ph).multiplyScalar(.85 + .15 * Math.sin(t * 3.1) * Math.sin(t * 1.7)); });
       if (ph > .01 && pa > 0 && pa < 4) { guest.position.copy(things.P!.at).setY(.40); guest.color.setRGB(.35, 1, .5); guest.intensity = .42 * ph * (1-ease(3,4,pa)); }
       paneGlass.frost.value = .52 * smooth(.6, 2.6, A('F'));
@@ -395,7 +405,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       for (const g of ['N', 'O'] as const) { splints[g].visible = A(g) > -.10; splints[g].position.y = .75 * (1 - ease(-.10, .62, A(g))); }
       fires.N.mesh.position.y = tip('N').y - .03 + splints.N.position.y; fires.N.u.power.value = 1 - smooth(.52, .72, A('N')); fires.N.mesh.visible = A('N') > -.10 && A('N') < .75; fires.N.mesh.scale.setScalar(1 - .6 * smooth(.45, .72, A('N')));
       const flare = smooth(.58, .72, A('O')) * (1 + .8 * burst(.62, .08, .30, A('O'))); fires.O.mesh.position.y = tip('O').y - .03 + splints.O.position.y; fires.O.u.power.value = flare; fires.O.mesh.visible = flare > .01; fires.O.mesh.scale.setScalar(.7 + .3 * flare);
-      const n = tip('N'), sm = smooth(.6, .9, A('N')) * (1 - .8 * smooth(4, 12, A('N'))); for (let i = 0; i < smoke.count; i++) { const u = (t * .28 + i / smoke.count) % 1; smoke.set(i, n.x + .07 * Math.sin(u * 7 + t * .7) * u, n.y + u * .75, n.z + .05 * Math.cos(u * 6) * u, .12 + u * .8, (1 - u) * smooth(0, .1, u) * .8 * sm, rnd(i)); } smoke.done();
+      const n = tip('N'), sm = smooth(.6, .9, A('N')) * (1 - (shot?ease(2.3,4.6,A('N')):.8*smooth(4,12,A('N')))); for (let i = 0; i < smoke.count; i++) { const u = (t * .28 + i / smoke.count) % 1; smoke.set(i, n.x + .07 * Math.sin(u * 7 + t * .7) * u, n.y + u * .75, n.z + .05 * Math.cos(u * 6) * u, .12 + u * .8, (1 - u) * smooth(0, .1, u) * .8 * sm, rnd(i)); } smoke.done();
       const o = tip('O'); own.position.set(o.x, o.y + .16, o.z); own.color.setRGB(1, .52, .18); own.intensity = (1.5 + .25 * Math.sin(t * 17) * Math.sin(t * 7.3)) * flare;
       const sa = A('S'), su = smooth(.75, 1.2, sa) * (1 - (shot?ease(2.43,3.06,sa):.35 * smooth(4, 6, sa))); fires.S.u.power.value = su; fires.S.mesh.visible = su > .01; crumb.visible = sa > .06; { const k = Math.min(1, Math.max(0, sa / .40)); crumb.position.set(things.S!.at.x - .30 * k, .022 + .22 * 4 * k * (1 - k), things.S!.at.z + .10 * k); crumb.scale.setScalar(1 - .5 * smooth(1, 4, sa)); }
       amber.visible = sa > 1; { const k = .12 + .72 * smooth(1, 3.4, sa); amber.scale.set(k, k, k); } if (sa > .7 && (shot ? shot.index===12&&shot.phase==='show' : A('Cl') < .5)) { guest.position.copy(fires.S.mesh.position).setY(.22); guest.color.setRGB(.16, .30, 1); guest.intensity = 1.5 * su * (.96 + .04 * Math.sin(t * 13)) * (1-ease(2.58,3.01,sa)); }

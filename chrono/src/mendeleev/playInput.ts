@@ -99,7 +99,7 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
   canvas.addEventListener('pointerup',e=>{
     if(c.frozen()||!e.isPrimary||!down)return;
     c.access();
-    const x=e.clientX,y=e.clientY,[a,b]=c.targets();
+    const x=e.clientX,y=e.clientY,[a]=c.targets();
     const {moved,hit}=down;
     cancel();
     if(!a)return;
@@ -111,7 +111,7 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
       if(hit&&!moved||inside(x,y)(a)||(hit&&t.reach>.78))c.commit();
       else miss();
     }else if(s.phase==='try'){
-      if(hit&&(!moved||inside(x,y)(b)||(t.reach>.72&&Math.abs(t.cross)<.6)))c.commit();
+      if(hit&&(!moved||c.targets().slice(1).some(inside(x,y))||(t.reach>.72&&Math.abs(t.cross)<.6)))c.commit();
       else miss();
     }else if(!moved&&hit&&s.age>.65&&(s.phase==='show'||s.phase==='pair')){
       c.replay(s.index,s.phase==='pair'?(s.index===7?'place':'predict'):trial(s.index)?'try':first(s.index));

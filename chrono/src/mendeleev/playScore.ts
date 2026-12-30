@@ -18,8 +18,11 @@ export const trial=(i:number)=>i!==1&&i!==2;
 export const first=(i:number):Phase=>i===0?'catch':'come';
 export const impact=(i:number)=>i===0?2.44:i===7?.92:i>=8?.36:i<3?.30:.46;
 export const still=(i:number)=>i===0||i===7?.91:i===4||i===5?-.09:i===3?.11:i===6?.22:i===12?.42:i===13?.38:.08;
-export const writing=(i:number)=>i===0||i===7?3.35:i>=8?1.52:i===4||i===5?3.68:i<3?.32:1.4;
+export const writing=(i:number)=>i===0||i===7?3.35:i>=8?1.52:i===4||i===5?3.96:i<3?.32:i===6?2.43:1.67;
+export const linking=(i:number)=>i===7?2.13:.94;
+export const span=(i:number)=>i===7?.94:.52;
 export const showing=[6.7,1.86,1.86,5.9,5.45,5.65,5.45,7.9,3.05,2.78,2.78,3.64,3.52,3.75];
+export const taking=(s:Beat)=>s.phase==='show'&&s.index>=7&&s.age>showing[s.index]-1.37;
 export const journey=(i:number)=>i===6?1.75:i>=7?1.2:i===0?1.18:.8;
 export const exposure=(i:number)=>i===7?7.05:1.77;
 export function last(s:Beat){return s.index===s.order.at(-1)}
@@ -67,7 +70,7 @@ export function sequence(order:readonly number[]=openingOrder){
       case 'predict':case 'place':return 6.5;
       case 'try':return 4.9;
       case 'show':return showing[i];
-      case 'pair':return exposure(i);
+      case 'pair':return exposure(i)+(last(s)?2.05:0);
       case 'leave':return journey(i);
       case 'desk':return Infinity;
     }
@@ -84,9 +87,9 @@ export function sequence(order:readonly number[]=openingOrder){
     else b=contact+showing[i]+(choices(p)?0:a)+(p==='leave'&&i>=7?exposure(i):0);
     s.sample=b;
     const write=writing(i);
-    s.ink=p==='show'?smooth(write,write+.93,a)*1.08:['place','predict','pair','leave'].includes(p)?1.08:-1;
-    const start=i===7?2.13:.48;
-    s.line=p==='pair'?smooth(start,start+(i===7?.94:.76),a)*1.08:p==='leave'?1.08:-1;
+    s.ink=p==='show'&&a>=write?smooth(write,write+.93,a)*1.08:['place','predict','pair','leave'].includes(p)?1.08:-1;
+    const start=linking(i);
+    s.line=p==='pair'&&a>=start?smooth(start,start+span(i),a)*1.08:p==='leave'?1.08:-1;
     s.film=p==='prelude'?a*9.15/7.7:Math.max(12.62,COMES[g]+b);
   }
   return {

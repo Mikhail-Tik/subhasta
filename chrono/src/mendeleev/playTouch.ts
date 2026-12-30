@@ -3,7 +3,7 @@ import { FIRST } from './elements';
 import { ease, smooth } from './hours';
 import { bench, testing } from './puzzle';
 import { trialEnds } from './sketchTargets';
-import { across, impact, journey, showing, type Beat } from './playScore';
+import { across, impact, journey, showing, taking, type Beat } from './playScore';
 import type { Stage } from './playStage';
 
 export interface Touch {
@@ -118,7 +118,9 @@ export function trials({world}:Stage){
         raw.cloth.uniforms.wrote.value[i]=-1;
         raw.cloth.uniforms.wrote.value[14+i-7]=-1;
       }
-      const {still,fill,rag}=raw.raw;
+      const {still,fill,rag,splinters}=raw.raw;
+      splinters.position.setScalar(0);
+      splinters.scale.setScalar(1);
       still.scale.set(1.12*size,1.02*size,1.12*size);
       fill.scale.x=fill.scale.z=.8*size;
       rag.scale.setScalar(size);
@@ -150,7 +152,7 @@ export function trials({world}:Stage){
       const body=things[g].body,set=things[g].at;
       const reach=p==='show'?0:t.reach;
       // Keep the empty middle seat visible above the fingertips at rest.
-      const x=1.63-.81*reach;
+      const x=1.96-1.14*reach;
       const zoom=(6.0-.607*x-.24)/(6.396+.031*row)+.11*reach;
       body.position.x+=moved*(x-set.x);
       body.position.y+=moved*(.29+.015*Math.sin(s.clock*3.13))+.191*Math.sin(Math.PI*moved);
@@ -162,22 +164,35 @@ export function trials({world}:Stage){
         }else if(i===13){
           fill.position.copy(body.position).y+=.046;
           rag.position.copy(body.position).y+=.217;
-        }else if(i===8&&moved>.06)earths[1].visible=false;
-        else if(i===12&&moved>.06){
-          amber.visible=crumb.visible=raw.fires.S.mesh.visible=raw.raw.splinters.visible=false;
-          raw.guest.intensity=0;
+        }else if(i===8){
+          // The grains stay by the ribbon when the whole sample is taken.
+          earths[1].position.copy(body.position);
+          earths[1].position.x+=-.34+.24*moved;
+          earths[1].position.z+=.12;
+          earths[1].position.y+=.024+.035*moved;
+          earths[1].scale.multiplyScalar(1-.6*moved);
+        }else if(i===12){
+          const gather=1-.55*moved;
+          for(const piece of [amber,crumb,raw.raw.splinters]){
+            const shift=piece===raw.raw.splinters;
+            if(shift)piece.scale.setScalar(1);
+            const at=shift?set:piece.position;
+            piece.position.set(body.position.x+(at.x-set.x)*gather-(shift?set.x*gather:0),
+              body.position.y+.012+(shift?0:at.y),body.position.z+(at.z-set.z)*gather-(shift?set.z*gather:0));
+            piece.scale.multiplyScalar(gather);
+          }
         }
       }
       if(raw&&i===13&&moved>.01){
         raw.raw.green.mesh.visible=false;
         raw.raw.thread.mesh.visible=false;
       }
-      if(moved>.01){
+      if(moved>0||taking(s)||p==='pair'&&a<.62){
         grip.copy(body.position).y+=g==='Cl'||g==='P'?.25:.08;
         active=true;
       }
     }
-    if(z>.001&&i===7&&p!=='leave') {
+    if(i===7&&(z>0||taking(s)||p==='pair'&&a<1.26)) {
       const na=things.Na.body;
       const row=p==='pair'?t.row*(1-ease(0,.89,a)):t.row;
       const set=things.Na.at;
@@ -275,7 +290,9 @@ export function trials({world}:Stage){
         grip.copy(knob.position).z+=.051;
         grip.y+=.05*Math.sin(knob.rotation.z);
         grip.x+=.05*Math.cos(knob.rotation.z)+enter;
-        grip.y+=.58*enter;
+        // Pass in front of the globe before lowering to the wheel.
+        grip.z+=.52*smooth(0,.31,enter);
+        grip.y+=.42*enter;
         active=true;
       }
       return;
@@ -293,6 +310,7 @@ export function trials({world}:Stage){
       return;
     }
     if(g==='Si'||g==='Al'){
+      if(taking(s))return;
       const life=tryNow?Math.max(ease(.28,.72,a),smooth(0,.5,k)):1-ease(.75,1.34,a);
       if(tryNow||a<1.85){
         const body=things[g].body;

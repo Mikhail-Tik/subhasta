@@ -1,6 +1,6 @@
 import takeUrl from './touch.mp3?url&no-inline';
 import { cuts, type Touch } from './cuts';
-import { writing } from './playScore';
+import { linking, writing } from './playScore';
 import { GRAMS } from './hours';
 import type { Moment } from './lesson';
 
@@ -99,7 +99,7 @@ export function hear(root:HTMLElement, signal:AbortSignal) {
     if(first&&phase==='show'&&g==='Si')play('slip',.26,1.07);
     if(first&&phase==='show'&&g==='F')play('ring',.17,.94);
     if(phase==='show'||phase==='pair'){
-      const start=phase==='pair'?(g==='Na'?2.13:.48):writing(s.index);
+      const start=phase==='pair'?linking(s.index):writing(s.index);
       if(during(start))play('line',.47,.68);
       if(during(start+.32))play('pen',.39,.72);
       if(during(start+.58))play('line',.32,.79);

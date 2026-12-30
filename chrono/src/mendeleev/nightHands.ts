@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { facing, holds } from './hand';
 import { ease, smooth } from './hours';
-import { across, writing, type Beat } from './playScore';
+import { across, linking, showing, span, taking, writing, type Beat } from './playScore';
 import type { Stage } from './playStage';
 
 /** Poses are solved from the actual tool on every frame, including a scrub
@@ -21,7 +21,7 @@ export function nightHands({world}:Stage) {
   const q=new T.Quaternion(), palm=new T.Vector3(.259,-.79,-.03);
   const aim=new T.Vector3(), wrist=new T.Vector3(), shoulder=new T.Vector3(), elbow=new T.Vector3();
   const base=new T.Vector3(), up=new T.Vector3(), back=new T.Vector3(), axis=new T.Vector3();
-  const chalk=new T.Mesh(new T.CylinderGeometry(.022,.014,.215,11).translate(0,.1075,0),
+  const chalk=new T.Mesh(new T.CylinderGeometry(.019,.014,.164,11).translate(0,.082,0),
     new T.MeshStandardMaterial({color:0xf5efda,roughness:1}));
   chalk.visible=false;
   scene.add(chalk);
@@ -60,9 +60,9 @@ export function nightHands({world}:Stage) {
   function lettering(s:Beat) {
     const i=s.index, pair=s.phase==='pair', n=pair?14+i-7:i;
     if(!pair&&i>7)return false;
-    const start=pair?(i===7?2.13:.48):writing(i);
+    const start=pair?linking(i):writing(i);
     const elapsed=s.age-start;
-    const duration=pair?(i===7?.94:.76):.93;
+    const duration=pair?span(i):.93;
     if(elapsed<-.31 || elapsed>duration+.34) return false;
     const progress=pair?s.line:s.ink;
     if(!cloth.chalkTip(n,progress,base))return false;
@@ -94,18 +94,23 @@ export function nightHands({world}:Stage) {
     if(p==='prelude'||p==='catch'||p==='land'||p==='desk')return false;
     if(!active||!grip)return (p==='show'||p==='pair') && lettering(s);
     base.copy(grip);
-    if(p==='predict'||p==='place'||p==='pair'||(p==='show'&&across(s)>.001)) {
+    if(p==='predict'||p==='place'||p==='pair'||taking(s)) {
       base.copy(things[g].body.position);
-      if(g==='P')base.y-=.05;
+      if(g==='P')base.y-=.021;
+      if(g==='Mg'){base.x-=.056;base.z+=.026;base.y-=.027}
       const over=across(s);
       // As the sample comes to rest, the fingers relax and slip clear of it.
-      const leave=p==='pair'||p==='show'?1-smooth(.03,.19,base.y):0;
-      base.x+=1.52*leave;
+      const alreadyHeld=g==='Al'||g==='Si';
+      const leave=p==='pair'?(g==='Na'?ease(.95,1.24,a):ease(.355,.61,a)):
+        !alreadyHeld&&taking(s)?1-ease(-.41,0,a-(showing[s.index]-.96)):0;
+      if(alreadyHeld)base.y+=(g==='Al'?.03:.052)*(1-over);
+      base.x+=(1.72+1.46*over)*leave;
       base.y+=.28*leave;
       base.z+=.33*leave;
       const tilt=Math.sin(2.9*t);
       const sodium=s.index===7;
-      support(s,sodium?.61:.54,over,(sodium?.63+.12*tilt:.77+.08*tilt)*(1-leave));
+      const ribbon=g==='Mg';
+      support(s,sodium?.61:ribbon?.71:.54,over,(sodium?.63+.12*tilt:ribbon?.13:.77+.08*tilt)*(1-leave));
       return true;
     }
     if(p!=='try'&&p!=='show')return false;
@@ -133,11 +138,8 @@ export function nightHands({world}:Stage) {
       back.set(.89,1.59-.15*u,.39);
       pinch(s,.38,.063+.21*Math.max(lift,open));
     } else if(g==='Al'||g==='Si') {
-      const leave=show?ease(1.21,1.76,a):0;
-      base.x+=1.47*leave;
-      base.y+=(g==='Si'?.052:.03)+.30*leave;
-      base.z+=.38*leave;
-      support(s,.51,0,(.44+.43*u)*(1-leave));
+      base.y+=g==='Si'?.052:.03;
+      support(s,.51,0,.44+.43*u);
     } else {
       const vertical=g==='N'||g==='O'||g==='Cl';
       const knob=g==='P', pane=g==='F';
@@ -145,8 +147,13 @@ export function nightHands({world}:Stage) {
       const release=show?(g==='Cl'?ease(.50,.99,a):pane?ease(1.54,2.03,a):knob?ease(.51,1.02,a):0):0;
       base.x+=1.42*release;
       base.y+=.65*release;
+      if(knob)base.z+=.55*smooth(0,.30,release);
       up.set(vertical?.28:.18,vertical?.48:.84,-1);
       back.set(1,vertical?.62:pane||knob?1.24:.91,.47+.05*Math.sin(.98*t)+.14*u);
+      if(g==='N'||g==='O'){
+        up.set(.48,.09,-1);
+        back.set(1,.78,.38);
+      }
       if(pane){
         const rim=things.F.with!.children[0].quaternion;
         up.set(0,1,0).applyQuaternion(rim);

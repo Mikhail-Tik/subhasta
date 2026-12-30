@@ -32,7 +32,7 @@ function observe(i:number){
     return { ...sign, y, z:z-row*1.10, pitch:-Math.atan2(y-.058,z+.24), yaw:0, x:0,fov:42,focus:Math.hypot(z,y-.09) };
   }
   const gas=i===4||i===5;
-  return {...sign,x:-.36-row*.05,y:gas?.78:.94,z:1.86-row*1.1,pitch:gas?-.252:-.37,yaw:.194,fov:gas?42:39,focus:2.04};
+  return {...sign,x:-.36-row*.05+(gas?.57:0),y:gas?.78:.94,z:1.86-row*1.1,pitch:gas?-.252:-.37,yaw:gas?.448:.194,fov:gas?42:39,focus:2.04};
 }
 const right=(i:number):Look=>{
   if(i===7)return {...close,x:.12,yaw:-.109};

@@ -1,6 +1,6 @@
 import * as T from 'three';
 import { ease } from './hours';
-import { across, choices, showing, writing, type Beat } from './playScore';
+import { across, choices, last, showing, writing, type Beat } from './playScore';
 import type { Stage } from './playStage';
 import type { catcher } from './catch';
 import type { trials, Touch } from './playTouch';
@@ -28,7 +28,7 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     <path class="mp-icon" d="M-6 9 L-14 -1 C-16 -4 -14 -7 -11 -5 L-6 -2 L-6 -14 A2.6 2.6 0 0 1 -1 -14 L-1 -6 Q0 -9 3 -6 Q5 -8 8 -5 Q11 -6 12 -2 L12 3 L8 10 L8 13 L-5 13 Z"/></svg>
     <div class="mp-rack" hidden>
       ${FIRST.slice(0,7).map(e=>`<div class="mp-slot"><span>${e.sign}</span><small>${e.name}</small><b class="mp-traits ${e.hydride?"mp-h":"mp-cl"}">${"<i></i>".repeat(e.atomicity)}</b></div>`).join('')}
-      ${FIRST.slice(7).map(e=>`<div class="mp-gap"><small>${mass(e)}</small></div>`).join('')}
+      ${FIRST.slice(7).map(e=>`<div class="mp-gap"><small>${e.sign} ${mass(e)}</small></div>`).join('')}
       <div class="mp-token"><span></span><small></small></div>
       <svg class="mp-match" xmlns="http://www.w3.org/2000/svg"><path class="mp-old"/><path class="mp-new"/></svg>
     </div>
@@ -44,7 +44,7 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
   const proof=el('evidence'),value=el('mass');
   // Run fades on the same clock as the hand. Stopping the lesson freezes
   // the label at exactly the same point, including during a drag or replay.
-  const fades=new Map([rack,track,hint,legend,proof,value,line].map(node=>[node,{level:0,show:false}]));
+  const fades=new Map([rack,token,track,hint,legend,proof,value,line].map(node=>[node,{level:0,show:false}]));
   const hide=(el:Element,hidden:boolean)=>{
     const fade=fades.get(el as HTMLElement);
     if(fade)fade.show=!hidden;
@@ -88,7 +88,7 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     tip.setAttribute('d',`M${X+(dx*12-dy*6)*z} ${Y+(dy*12+dx*6)*z} L${X} ${Y} L${X+(dx*12+dy*6)*z} ${Y+(dy*12-dx*6)*z}`);
     circle.setAttribute('cx',String(a));circle.setAttribute('cy',String(b));
     circle.setAttribute('r',String(r*(1+.07*Math.sin(time*4))));
-    const u=label.includes('крошку')?.12+.058*(1-Math.cos(3.7*time)):.185+.18*(1-Math.cos(3.7*time));
+    const u=label.includes('крошку')?.015*(1-Math.cos(3.7*time)):.185+.18*(1-Math.cos(3.7*time));
     icon.setAttribute('transform',`translate(${x+(X-x)*u} ${y+(Y-y)*u}) scale(${z})`);
     hint.classList.remove('mp-key');
     write(hint,label);
@@ -99,6 +99,8 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     const h=root.clientHeight,w=root.clientWidth;
     const e=FIRST[s.index],na=s.index===7;
     const filled=occupied(s.order,s.index);
+    const complete=s.phase==='pair';
+    if(complete)filled.push(s.index-7);
     const centers=FIRST.slice(0,7).map(e=>project(stage.world.things[e.sign].at));
     const x=centers[0][0]+(centers[6][0]-centers[0][0])*t.row/6;
     const source:Point=project(stage.world.things[s.sign].body.position);
@@ -116,7 +118,11 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
       hide(gaps[i].children[0],!filled.includes(i));
       place(gaps[i],lower[i]);
       gaps[i].classList.toggle('mp-empty',!filled.includes(i));
-      gaps[i].classList.toggle('mp-selected',i===pick);
+      gaps[i].classList.toggle('mp-selected',i===pick&&!filled.includes(i));
+      const distance=Math.abs(source[0]-lower[i][0]);
+      const above=(lower[i][1]+.085*h-source[1])/h;
+      const cover=complete?0:(1-ease(.048,.128,distance/w))*ease(-.043,.02,above);
+      (gaps[i].children[0] as HTMLElement).style.opacity=String(1-cover);
 
       slot.classList.toggle('mp-picked',pick===i);
       slot.classList.toggle('mp-tried',s.sinceError<1.65&&s.error===i);
@@ -133,10 +139,11 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
       fresh.setAttribute('d',`M${x} ${source[1]} Q${x} ${mid} ${(a+x)/2} ${mid+split}`);
       old.classList.toggle('mp-faint',s.sinceError<1.65);
     }
-    hide(track,true);hide(hint,started||s.sinceError<5);
+    hide(token,complete||s.sinceError<5);
+    hide(track,true);hide(hint,complete||started||s.sinceError<5);
     if(!started&&s.sinceError>=5){
       hint.classList.add('mp-key');
-      write(hint,na?'Перетащи натрий к паре':'Золотая черта — атом хлора. Голубая — водорода.');
+      write(hint,na?'Кто ещё шипел на воде?\nПеретащи натрий к паре.':'Золотая черта — атом хлора.\nГолубая — атом водорода.');
       place(hint,[w*.788,h*.858]);
     }
   }
@@ -155,12 +162,12 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
       place(value,[x,h*(.826+.03*rise)]);
     }
     const start=i>=8?showing[i]-1.52:writing(i)+.3;
-    const ok=i!==7&&(p==='show'&&a>=start||p==='predict');
+    const ok=i!==7&&(p==='show'&&a>=start||p==='predict'&&s.sinceError>=5);
     hide(proof,!ok);
     if(!ok)return;
     const react=s.sinceError<.85?Math.sin(21*s.sinceError)*(1-s.sinceError/.85):0;
     const sign=e.hydride?1:-1;
-    const off=i>=8?.106:.153;
+    const off=i>=8?.106:i===6?.243:.153;
 
     proof.classList.toggle('mp-gold',!e.hydride);
     for(let k=0;k<proof.children.length;k++)hide(proof.children[k],k>=e.atomicity);
@@ -175,12 +182,14 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     draw(s:Beat,t:Touch,started:boolean){
       const p=s.phase,a=s.age,i=s.index,g=stage.world.things[s.sign];
       const first=p==='catch',investigate=p==='try';
-      hide(rack,!choices(p));
-      if(choices(p))family(s,t,started);
+      const settled=p==='pair'&&last(s)&&a>1.76;
+      hide(rack,!choices(p)&&!settled);
+      if(choices(p)||settled)family(s,t,settled||started);
       else if(first||investigate){
         const from=first?project(hand.palm):project(lab.start);
         const to=first?project(v(-.38,.42,.195)):project(lab.end);
         targets=first?[project(hand.centre),from]:[from,to];
+        if(i===10)targets.push(project(stage.world.things.C.body.position));
         if(!started)guide(from,to,first?'Подставь ладонь':instruction[i],a);
         else{hide(hint,true);hide(track,true)}
       }else{
@@ -200,8 +209,15 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
       }
       evidence(s);
       hide(legend,!first);
-      const legendBelow=choices(p)&&!started&&s.sinceError>=5;
-      captions(s,legendBelow?'':speech(s));
+      const placing=choices(p);
+      // The upper end of the sleeve follows the drag. Leave a free lane
+      // for the hand, with the explanation on the opposite side.
+      const quiet=placing&&s.sinceError>=5;
+      const error=placing&&s.sinceError<5;
+      line.classList.toggle('mp-reply',error);
+      if(error)line.style.left=(s.error<2.85?'57%':'3%');
+      else line.style.removeProperty('left');
+      captions(s,quiet?'':speech(s));
     }
   };
 }

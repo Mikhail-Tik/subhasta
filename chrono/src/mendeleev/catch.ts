@@ -37,9 +37,9 @@ export function catcher(stage:Stage) {
       const give=Math.max(0,(a-contact)*18), yieldBy=.07*give*Math.exp(1-give);
       const roll=lift*.12+letGo*.43;
       reach(progress+(1-progress)*go);
-      palm.x+=-.03*lift-.045*carry+1.34*away;
-      palm.y+=.013*Math.sin(t*1.88)-yieldBy+.05*lift-.187*carry-.47*away;
-      palm.z+=.08*lift-.12*carry+.97*away;
+      palm.x+=-.03*lift-.045*carry+2.45*away;
+      palm.y+=.013*Math.sin(t*1.88)-yieldBy+.05*lift-.187*carry+.18*away;
+      palm.z+=.08*lift-.12*carry+.54*away;
       up.set(-.04-roll,.98,.19+.18*lift);
       fingers.set(-.91,.10-.44*letGo,-.49-.12*lift);
       facing(up,fingers,turn);
@@ -56,7 +56,7 @@ export function catcher(stage:Stage) {
         const u=ease(1.49,2.42,a);
         const low=ease(1.59,1.98,a);
         const bounce=Math.max(0,(a-1.84)/.60);
-        lump.position.set(palm.x-1.34*away,palm.y+.47*away,palm.z-.97*away);
+        lump.position.set(palm.x-2.45*away,palm.y-.18*away,palm.z-.54*away);
         // The light metal leaves the rising palm briefly and settles again.
         const hop=Math.min(1,Math.max(0,(a-.91)/.50));
         lump.position.y+=.092*4*hop*(1-hop);
