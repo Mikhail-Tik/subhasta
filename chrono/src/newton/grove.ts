@@ -366,15 +366,29 @@ export function valley(light:Light) {
         float h=cameraPosition.y;
         vec2 q=metres*.00032;
         float low=texture2D(grain,q*.062).r,cloud=texture2D(grain,q*.38).r;
-        vec2 p=vec2(q.x*.86+q.y*.4,q.y-q.x*.36)*9.+low*2.;
-        float field=texture2D(grain,floor(p)*.031).r;
-        vec2 border=abs(fract(p)-.5);
-        float wood=1.-smoothstep(.43,.49,max(border.x,border.y));
-        vec3 crop=mix(vec3(.18,.23,.12),vec3(.84,.58,.26),field*.84);
-        vec3 col=crop*(.63+.37*wood)*(.76+.44*low);
-        float vapour=smoothstep(.46,.71,cloud*.48+low*.52);
-        col=mix(col,vec3(.95,.82,.68),vapour*.84);
-        col=mix(col,vec3(.47,.52,.62),smoothstep(1900.,22000.,h)*.54);
+        vec2 wind=vec2(low,texture2D(grain,q*.12+vec2(.19,.04)).r);
+        vec2 p=vec2(q.x*.86+q.y*.4,q.y-q.x*.36)*11.+wind*2.;
+        // Separate parcels by the bisectors of irregularly sited field centres.
+        vec2 cell=floor(p),f=fract(p),chosen=cell;
+        float d=8.,d2=9.;
+        for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
+          vec2 offset=vec2(float(i),float(j)),id=cell+offset;
+          vec2 site=.12+.76*fract(sin(vec2(dot(id,vec2(39.9,21.83)),dot(id,vec2(61.27,25.1))))*546.32);
+          vec2 v=offset+site-f;
+          float r=dot(v,v);
+          if(r<d){d2=d;d=r;chosen=id;}else d2=min(d2,r);
+        }
+        float seed=fract(sin(dot(chosen,vec2(23.52,39.1)))*197.43);
+        float furrow=texture2D(grain,q*vec2(1.7,4.3)+vec2(seed)).r;
+        float field=mix(seed,furrow,.36);
+        float bank=smoothstep(.0,.036,d2-d);
+        vec3 crop=mix(vec3(.33,.30,.145),vec3(.83,.59,.31),field);
+        vec3 col=crop*(.86+.14*bank)*(.65+.63*low);
+        float canopy=smoothstep(.37,.59,low*.64+cloud*.36);
+        col=mix(col,vec3(.24,.28,.145)*(.66+.73*furrow),.76*canopy);
+        float vapour=smoothstep(.41,.73,cloud*.51+low*.49);
+        col=mix(col,vec3(.95,.82,.68),vapour*.79);
+        col=mix(col,vec3(.47,.52,.62),smoothstep(1900.,22000.,h)*.6);
         float alpha=smoothstep(280.,820.,h)*(1.-smoothstep(10500.,34500.,h));
         gl_FragColor=vec4(col,alpha);
       }`
