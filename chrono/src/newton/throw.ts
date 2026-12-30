@@ -66,9 +66,16 @@ export async function play(host:HTMLElement){
   function showArrow(){
     const left=(1+clamp(eye.x,-.91,.91))*.5*innerWidth,top=(1-clamp(eye.y,-.87,.87))*.5*innerHeight;
     const wide=innerWidth>700;
-    panel.classList.toggle('ny-right',wide&&left<innerWidth/2);
+    // Keep the slider under the pointer. Change sides only if the subject
+    // approaches the panel, not each time it crosses the centre line.
+    if(!panel.querySelector('input:active')){
+      const edge=panel.classList.contains('ny-right')?.59:.41;
+      panel.classList.toggle('ny-right',wide&&left<innerWidth*edge);
+      panel.classList.toggle('ny-above',!wide&&top>innerHeight*.53);
+    }
     const start=panel.classList.contains('ny-right')?panel.offsetLeft:panel.offsetWidth;
-    const from=wide?Math.min(innerHeight*.4,240):panel.offsetTop;
+    const from=wide?Math.min(innerHeight*.4,240):
+      panel.classList.contains('ny-above')?panel.offsetHeight:panel.offsetTop;
     const path=wide?'M'+start+' '+from+' Q'+(left+start)*.5+' '+from+' '+left+' '+top:
       'M'+innerWidth*.5+' '+from+' L'+left+' '+top;
     arrow.innerHTML='<defs><marker id="ny-point" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L10 6L1 11"/></marker></defs><path d="'+path+'" marker-end="url(#ny-point)"/>';
@@ -76,7 +83,7 @@ export async function play(host:HTMLElement){
   function pause(v:boolean,info=false){
     paused=v;preview=false;cancel();wake();
     pauseButton.innerHTML=v?playMark:pauseMark;pauseButton.setAttribute('aria-label',v?'Продолжить':'Пауза');
-    panel.hidden=!v;arrow.replaceChildren();panel.classList.remove('ny-right');
+    panel.hidden=!v;arrow.replaceChildren();panel.classList.remove('ny-right','ny-above');
     if(v){
       const page=lesson(u);
       const max=duration(u);
@@ -100,6 +107,7 @@ export async function play(host:HTMLElement){
         revisit(u,+btn.dataset.step!);pause(false);
       });
       const dial=panel.querySelector('input');
+      if(dial&&info)dial.onchange=()=>showArrow();
       if(dial)dial.oninput=()=>{
         seek(u,dial.valueAsNumber);
         preview=true;wake();

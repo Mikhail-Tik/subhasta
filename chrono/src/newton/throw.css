@@ -16,7 +16,7 @@
 .ny-tip svg{height:14vh;filter:drop-shadow(0 2px 2px #261500);stroke-width:2}
 .ny-tip span{margin-right:8vh;margin-top:5vh;text-align:right;white-space:nowrap}
 .ny footer{position:absolute;bottom:4.8%;left:4%;right:4%;text-align:center;pointer-events:none;font:700 clamp(24px,2.55vw,48px)/1.15 var(--head);text-shadow:0 2px 5px #0a0909,0 2px 18px #0d090a}
-.ny aside{position:absolute;top:0;left:0;bottom:0;width:min(90vw,29em);overflow:auto;box-sizing:border-box;background:linear-gradient(120deg,#1c2934fa,#101821f5);padding:2em;touch-action:pan-y}
+.ny aside{position:absolute;top:0;left:0;bottom:0;width:min(36vw,29em);overflow:auto;box-sizing:border-box;background:linear-gradient(120deg,#1c2934fa,#101821f5);padding:min(2em,2.5vw);touch-action:pan-y}
 .ny aside h2{font:700 2.2em/1 var(--head)}
 .ny aside button,.ny aside a{margin:.25em .35em .25em 0}
 @media(max-width:650px){.ny header b{font-size:1.3em}.ny header small{font-size:.58em}.ny nav button{width:2.32em;height:2.32em}.ny .ny-tip{left:calc(50% + 22vw);top:58%}.ny-tip span{white-space:normal}.ny aside{padding:1em}}
@@ -32,4 +32,4 @@
 .ny aside p{margin:.45em 0 .75em}
 .ny input{display:block;width:100%;accent-color:#ffe19b}
 .ny-catch{position:absolute;pointer-events:none;transform:translate(-50%,-50%);width:15vh;height:15vh;border:1.6px solid #ffdf9c;border-radius:50%;box-shadow:0 0 25px #ffc96d44}
-@media(max-width:700px){.ny aside{top:56%;width:100%}}
+@media(max-width:700px){.ny aside{top:61%;width:100%}.ny aside.ny-above{top:0;bottom:61%}}

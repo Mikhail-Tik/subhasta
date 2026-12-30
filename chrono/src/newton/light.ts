@@ -1,6 +1,6 @@
 import * as T from 'three';
-import albedo from './lroc.jpg';
-import heights from './ldem.jpg';
+import albedo from './lroc.jpg?no-inline';
+import heights from './ldem.jpg?no-inline';
 
 export const V = T.Vector3;
 export const fruit = new V(-.092, 4, -Math.sqrt(9 ** 2 - 2.33 ** 2 - .092 ** 2));
