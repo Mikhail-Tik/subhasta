@@ -7,11 +7,24 @@ import {closest,xOf,yOf,cell,side,top,sy,rows} from './water'
 export const names=['','Мста','У берега','Лист 1776 года','Волочёк','У щита','Пороги Мсты','Новый порог','Нева']
 export const initial=(seed=1)=>({
  ...old(),...mapInitial(),p:launchHull(0,seed),tracing:[] as number[],drawing:false,pouring:false,target:0,front:0,
- planning:false,marks:[] as number[],hover:0,edit:-1,results:[] as {wet:number,matched:number,steep:boolean}[]
+ planning:false,marks:[] as number[],hover:0,edit:-1,results:[] as {wet:number,matched:number,steep:boolean,atFork:boolean}[]
 })
 export type Night=ReturnType<typeof initial>
 export const sailing=(s:Night)=>s.stage===1||((s.stage===6||s.stage===7)&&!s.planning)
 export const approaching=(s:Night)=>sailing(s)&&s.stage>1&&s.p.z>=split(s.p)-38&&!s.p.fork
+// Look only at recorded outcomes. No advance warning while choosing a course.
+export function lastIncident(past:Night[]){
+ for(let i=past.length-1;i>0;i--){
+   const a=past[i-1],b=past[i]
+   if(a.p.wet>=b.p.wet)continue
+   const where=b.p.struckSide===0?'носом':b.p.struckSide>0?'левым бортом':'правым бортом'
+   const cause=b.p.loss>a.p.loss?'До удара '+where:'До захлёста на скате'
+   let start=i-1
+   while(start>0&&past[start].time>b.time-5&&past[start-1].stage===b.stage&&!past[start-1].planning)start--
+   return {start,cause,time:b.time}
+ }
+ return null
+}
 export const profX=(p:Hull,z:number)=>187+906*z/lengths[p.leg]
 export const profZ=(p:Hull,x:number)=>clamp((x-187)/906)*lengths[p.leg]
 export function profile(p:Hull){
@@ -96,7 +109,7 @@ export function tick(s:Night,dt:number,dx:number,dy:number,auto=false){
     if(Math.abs(dx)>.025)s.moved=true
     helm(p,auto?coach(p):dx,dt)
     if(p.z>=lengths[p.leg]){
-       s.results.push({wet:p.wet,matched:hits(s),steep:p.rough>0})
+       s.results.push({wet:p.wet,matched:hits(s),steep:p.rough>0,atFork:s.marks.some(m=>Math.abs(m-split(p))<19)})
        go(s,s.stage+1)
     }
  }else if(s.planning){

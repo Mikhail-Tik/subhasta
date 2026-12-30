@@ -6,7 +6,7 @@ import {riverSound} from './sound'
 import {picture,advance,message} from './nightPicture'
 import {print} from './chart'
 import {library,notes,source,life} from './nightNotes'
-import {initial,point,action,touch,tick,approaching,names,sailing} from './nightJourney'
+import {initial,point,action,touch,tick,approaching,lastIncident,names,sailing} from './nightJourney'
 import {clamp} from './pilot'
 import './deck.css'
 
@@ -154,6 +154,8 @@ export function start(host:HTMLElement){
      for(let i=0;i<past.length;i++)if(i===0||past[i-1].stage!==past[i].stage)links+='<button data-stop="'+i+'">'+past[i].stage+' · '+names[past[i].stage]+'</button>'
      let fork=-1;for(let i=1;i<past.length;i++)if(approaching(past[i])&&!approaching(past[i-1]))fork=i
      if(fork>=0)links+='<button data-stop="'+fork+'">Снова выбрать рукав</button>'
+     const event=lastIncident(past)
+     if(event)links+='<button data-stop="'+event.start+'">'+event.cause+' · '+clock(event.time)+'</button>'
      pop.innerHTML=close+'<h2>Пауза</h2><button data-go>Продолжить</button><button data-hush></button><a href="?all">Выйти</a><h3>Вернуться к моменту · <output></output></h3><input type="range" min="0" max="'+(past.length-1)+'" aria-label="Момент пути"><div>'+links+'</div><small>Перетащи ползунок и продолжи с выбранного места. Shift ускоряет ход.</small>'+(s.stage===8?'<p>'+life+'</p>':'')
      const range=el<HTMLInputElement>('input[type=range]')
      range.value=String(index<0?past.length-1:index)

@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest'
-import {initial,action,point,tick,touch,profile,hits,type Night} from '../src/atlas1785/msta/nightJourney'
+import {initial,action,point,tick,touch,lastIncident,profile,hits,type Night} from '../src/atlas1785/msta/nightJourney'
 import {launchHull,helm,field,grades,coach,chezy,stones,lengths,bank,shortSide,gradeAt,split} from '../src/atlas1785/msta/flow'
 import {closest,xOf,yOf,side} from '../src/atlas1785/msta/water'
 
@@ -153,6 +153,19 @@ describe('Ночной рейс по Мсте',()=>{
      expect(b.wet-a.wet).toBe(2)
    }
  })
+ it('в паузе видны только случившиеся потери, возврат даёт пять секунд для манёвра',()=>{
+   const s=initial(4),past=[structuredClone(s)]
+   expect(lastIncident(past)).toBeNull()
+   for(let i=0;i<300&&!s.p.wet;i++){
+     for(let j=0;j<6;j++)tick(s,1/60,-.57,0)
+     past.push(structuredClone(s))
+   }
+   const e=lastIncident(past)!
+   expect(e.cause).toMatch(/удара/)
+   expect(e.time-past[e.start].time).toBeCloseTo(5,0)
+   expect(past[e.start].p.wet).toBe(0)
+   expect(lastIncident(past.slice(0,e.start+1))).toBeNull()
+ })
  it('автопоказ доходит сам, а без него выбор остаётся за человеком',()=>{
    for(let seed=1;seed<=6;seed++){
      const s=initial(seed)
@@ -161,6 +174,7 @@ describe('Ночной рейс по Мсте',()=>{
      run(unattended,200,true);expect(unattended.p.wet).toBe(unattended.results[0].wet)
      run(s,200,true)
      expect(s.stage).toBe(8);expect(s.p.wet).toBe(0)
+     expect(s.results.map(v=>v.atFork)).toEqual([false,true,true])
      expect(s.results.map(v=>v.matched)).toEqual([0,grades[1].length,grades[2].length])
    }
  })
