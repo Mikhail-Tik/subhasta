@@ -9028,3 +9028,11 @@
 - note: [Путь и проверки](chrono/briefs/geografiya-karta/etalon/README.md) · [Запись 3 мин 14 с](chrono/briefs/geografiya-karta/etalon/msta.mp4) · [Лист учителя](chrono/briefs/geografiya-karta/etalon/uchitel.pdf) · [Новичок](chrono/briefs/geografiya-karta/etalon/novichok.md). Вход `?all=1#karta-1785`, отдельная проверка на Mac через `#proverka`. Ждём решения Михаила. В main не влито.
 - note: 40 из 40 проверок географии, типы и pack прошли. В общем Vitest пять тайм-аутов в army-walk и gunners. У walk 19 из 21, D-81 и D-77. У smooth восемь из двенадцати маршрутов выше 16,7 мс по p95. На первом пороге в программной графике Chromium p95 кода 32,6 мс. Проверка нагрева на M1 впереди.
 - note: в GitHub код игры на `5601cf77`, короткая запись и лист учителя. Полная запись, итоговые отчёты, лист кадров, последние правки тестов и эти строки сохранены локально. Проверка разрешений отклонила отправку листа кадров и журнала просмотра.
+
+### GEO-4 P1 Проведи барку · ночная проба и новый ход
+- status: claimed
+- owner: Codex · 2026-12-30 UTC
+- branch: `codex/geografiya-karta` от GEO-3, обновлена от `b1d3a2cc`. В main не вливать.
+- files: только `chrono/src/atlas1785`, `chrono/tests/atlas1785*.test.ts`, `chrono/briefs/geografiya-karta/noch` и своя полоса доски.
+- note: [Вечерняя игра](chrono/briefs/geografiya-karta/etalon/msta.html), [полный проход](chrono/briefs/geografiya-karta/etalon/msta.mp4) и остальные материалы GEO-3 загружены по разрешению Михаила на `e73efb71`.
+- accept: объём и рисунок рядом, управление и столкновения, три метки и самостоятельный проход, карта и щит, три круга проверки и автономный урок.
