@@ -29,7 +29,7 @@ function joinery(u: Air) {
         vec2 uv=vec2(pos.x+pos.z*.31,pos.y+pos.z*.47);
         float knots=.46*billow(uv*3.)+.54*n(vec2(uv.x*6.,(pos.y+pos.z*abs(N.y)+.023*n(uv*6.))*75.));
         float k=.34+.21*N.y+.43*max(0.,dot(N,normalize(sun()+vec3(.0,.44,.0))));
-        vec3 planks=pow(dye,vec3(.4545))*vec3(.782,.822,.871)*k*(.72+.59*knots);
+        vec3 planks=pow(max(vec3(0.),dye),vec3(.4545))*vec3(.782,.822,.871)*k*(.72+.59*knots);
         float wet=1.-smoothstep(1.2,4.62,abs(pos.z+16.28+.19*pos.x+.97));
         if(pos.x>598.){
           float aged=.68+.46*billow(uv*.49)+.13*billow(uv*8.);
@@ -75,7 +75,7 @@ function span(scene: T.Scene, u: Air, mat: T.ShaderMaterial) {
         float swell=n(p*vec2(19.,4.)-time*.83);
         vec3 norm=normalize(vec3((swell-.5)*.096,1.,.073*(n(p*vec2(6.,14.)+time*.43)-.5)));
         vec3 reflection=overcast(reflect(ray,norm));
-        vec3 c=mix(vec3(.061,.071,.052),reflection,pow(1.-abs(ray.y),2.7));
+        vec3 c=mix(vec3(.061,.071,.052),reflection,pow(max(0.,1.-abs(ray.y)),2.7));
         c*=.37+.63*smoothstep(4.,10.,abs(p.y+.19*p.x+17.28));
         paint(air(c,pos));
       }`}));

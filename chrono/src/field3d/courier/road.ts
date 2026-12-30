@@ -305,7 +305,7 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
             p.x+=.109*sin(phase)*load;
             p.y+=load*(.126*sin(phase*2.23)-.048);
             p.z+=load*.117*cos(phase);
-            dye=pow(color,vec3(.4545))*(1.+.256*sin(phase+3.*p.x));
+            dye=pow(max(vec3(0.),color),vec3(.4545))*(1.+.256*sin(phase+3.*p.x));
           #elif KIND == 3
             float a=-(time+march.x)*.83/.55;
             p.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.yz;
@@ -361,7 +361,7 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
           #endif
           #if KIND == 1
             float nap=n(vec2(local.x+local.z*.47,local.y)*vec2(258.,112.));
-            float rim=pow(1.-abs(dot(normal,normalize(pos-cameraPosition))),3.);
+            float rim=pow(max(0.,1.-abs(dot(normal,normalize(pos-cameraPosition)))),3.);
             cloth+=detail*(cloth*.312*(nap-.5)+vec3(.089,.068,.037)*rim*(.36+edge)*(.31+nap));
           #endif
           #if KIND == 1 && COVER == 1

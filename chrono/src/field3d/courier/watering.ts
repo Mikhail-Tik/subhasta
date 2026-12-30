@@ -109,7 +109,7 @@ function surface(u:Air) {
         vec3 N=normalize(vec3(.066*ripple.x,1.,.054*ripple.y)+
           .19*wave*vec3(uv.x,0.,uv.y)/max(.002,r));
         vec3 mirror=reflect(ray,N);
-        float f=.16+.793*pow(1.-abs(dot(N,ray)),3.);
+        float f=.16+.793*pow(max(0.,1.-abs(dot(N,ray))),3.);
         float glint=pow(max(0.,dot(sun(),mirror)),53.);
         vec3 sky=overcast(mirror);
         vec3 c=mix(vec3(.111,.142,.109),sky,f)+vec3(.7,.54,.36)*glint+.09*wave;

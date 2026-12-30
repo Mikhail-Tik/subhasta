@@ -428,7 +428,7 @@ const coatShader = /* glsl */ `
       c*=vec3(.89,.89,.78)*(.41+.37*velvet+.46*whorl);
       c*=1.-.53*smoothstep(1.93,1.99,rest.y);
       n=normalize(n+vec3(.12*whorl,.03*skin,0.));
-      c+=vec3(.103,.042,.014)*pow(1.-abs(dot(n,eye)),3.);
+      c+=vec3(.103,.042,.014)*pow(max(0.,1.-abs(dot(n,eye))),3.);
       shine=.004;
     }else if(surface==2){
       c*=1.+skin*.34+fleck*.25;

@@ -1,3 +1,4 @@
+import { openBytes } from './cadence';
 import * as T from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -10,7 +11,8 @@ import models from './cavalry.gz?url&no-inline';
 async function unpack(loader: GLTFLoader) {
   const response = await fetch(models);
   if (!response.ok || !response.body) throw new Error('Не удалось загрузить модели гонца');
-  const data = await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const bytes = openBytes(await response.arrayBuffer());
+  const data = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   const header = new DataView(data);
   const loads = [];
   for (let at = 0; at < data.byteLength;) {

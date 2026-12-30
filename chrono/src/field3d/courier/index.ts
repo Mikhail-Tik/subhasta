@@ -1,3 +1,5 @@
+import { Calm } from '../shared/calm';
+import { Cadence, maxPixels } from './cadence';
 import { watering,handleAt } from './watering';
 import { roadfolk } from './roadfolk';
 import { miles } from './miles';
@@ -49,11 +51,17 @@ export async function startCourier(host: HTMLElement) {
   const renderer = new T.WebGLRenderer({ antialias: false });
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(36, 1, .025, 550);
   const optics = lens(renderer, camera);
+  const cadence = new Cadence(), life = new AbortController();
+  const calm = new Calm(renderer.getContext() as WebGL2RenderingContext, { resize, pixels:maxPixels, signal:life.signal });
+  renderer.domElement.style.cssText='display:block;width:100vw;height:100vh;touch-action:none';
+  const breathe = () => new Promise<void>(ok=>setTimeout(ok,0));
   function resize() {
-    camera.aspect = innerWidth / innerHeight;
+    const ratio = calm.ratio(), width = Math.max(1,Math.floor(innerWidth*ratio));
+    const height = Math.max(1,Math.floor(innerHeight*ratio));
+    camera.aspect = innerWidth / Math.max(1,innerHeight);
     camera.updateProjectionMatrix();
-    renderer.setSize(innerWidth, innerHeight);
-    optics.resize(innerWidth, innerHeight);
+    renderer.setSize(width, height, false);
+    optics.resize(width, height);
   }
   function frame(view: Mark) {
     const [x, y, z, a, b, c, f] = marks[view] ?? marks.main;
@@ -68,11 +76,15 @@ export async function startCourier(host: HTMLElement) {
   const clock = { value: 0 }, u = morning(clock);
   const [assets] = await Promise.all([wardrobe(), skinReady()]);
   warmSkin(renderer);
+  await breathe();
   const horse = mount(u, assets), man = officer(courier, assets), leather = reins(), mist = exhale(u);
+  await breathe();
   const atFire = camp(scene, u, assets, camera);
   scene.add(horse.mesh, man.mesh, leather.mesh, mist.mesh);
   scene.fog = new T.FogExp2(0x8797b8, .026);
+  await breathe();
   const dome = sky(u), field = land(u, assets.maps), copse = wood(u), blades = meadow(u), branches = boughs(u, assets.maps);
+  await breathe();
   const road = miles(scene, u), site = hill(scene, camera), audio = sound();
   scene.add(dome, copse, field, blades, branches);
   const rim = new T.DirectionalLight(0xffc688, 1.9);
@@ -85,6 +97,7 @@ export async function startCourier(host: HTMLElement) {
   const cold = new T.Color(0x8797b8), pale = new T.Color(0xc9c2ae);
 
   const journey = new Journey(course());
+  await breathe();
   const folk = roadfolk(scene, camera, u);
   const water=watering(scene,camera,u),handle=new T.Vector3();
   const roadView=new T.Frustum(),projection=new T.Matrix4();
@@ -157,7 +170,7 @@ export async function startCourier(host: HTMLElement) {
   const params = new URLSearchParams(location.search);
   let paused = params.has('still');
   const gait = params.get('gait') ?? '';
-  let seconds = 2, last = 0;
+  let seconds = 2;
   function reset() {
     observer = undefined;
     riding = false;
@@ -220,7 +233,8 @@ export async function startCourier(host: HTMLElement) {
     else journey.act();
   },()=>journey.ride.encounters.answer(true));
   caption(riding);
-  addEventListener('resize', () => { resize(); draw(seconds) });
+  let pendingSize = false;
+  addEventListener('resize', () => { pendingSize = true });
   addEventListener('keydown', e => {
     if (riding) return;
     const mark = (Object.keys(marks) as Mark[])[Number(e.key) - 1];
@@ -249,17 +263,29 @@ export async function startCourier(host: HTMLElement) {
     audio.dispose();
     site.dispose();
     folk.dispose();
+    life.abort();
+    optics.dispose();
+    calm.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
   }, { once: true });
   frameElement?.dispatchEvent(new Event('ready'));
+  document.addEventListener('visibilitychange', () => {
+    audio.suspend(document.hidden || paused);
+    if (document.hidden) calm.begin(performance.now());
+  },{signal:life.signal});
   renderer.setAnimationLoop(now => {
-    const dt = last ? Math.min(.08, Math.max(0, now - last) / 1000) : 0;
-    last = now;
-    if (paused) return;
+    if (paused || document.hidden) { calm.rest(); return }
+    if (!cadence.accepts(now)) return;
+    calm.wake();
+    const dt = calm.begin(now);
+    if (dt === null) return;
+    if (pendingSize) { pendingSize = false; resize() }
+    optics.spare(calm.spare,dt);
     if (riding) journey.advance(dt);
     audio.update(journey.ride, journey.watch.holding);
     seconds += dt;
     draw(seconds);
+    calm.end();
   });
 }

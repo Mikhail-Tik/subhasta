@@ -146,7 +146,7 @@ export function land(u: Air, maps: Wardrobe['maps']) {
         float lip=smoothstep(.16,.61,gritMask+.23*dry);
         vec3 ripple=vec3(.017*dry,0.,.025*(a-.5))*lip;
         vec3 ray=reflect(v,normalize(mix(N,vec3(0.,1.,0.),.966)+ripple));
-        float fresnel=.055+.84*pow(1.-abs(v.y),4.);
+        float fresnel=.055+.84*pow(max(0.,1.-abs(v.y)),4.);
         float openSky=smoothstep(.009,.179,ray.y+.078*lip);
         vec3 clouds=overcast(ray)*(.48+.36*lip);
         vec3 sky=mix(vec3(.139,.138,.12),clouds,openSky);
@@ -351,7 +351,7 @@ function crowns(u: Air) {
       void main(){
         branch=position;
         pos=origin+position*spread;
-        toward=(cameraPosition-pos)/spread;
+        toward=(cameraPosition-pos)/max(spread,vec3(.00001));
         gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
       }`,
     fragmentShader: atmosphere + /* glsl */ `
