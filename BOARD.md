@@ -9006,3 +9006,4 @@
 - branch: `codex/fizika-nyuton`
 - files: `chrono/src/newton/**`, `chrono/tests/newton*.test.ts`, одна запись в PLACES в `chrono/src/proverka/index.ts` по правилам Mac, `chrono/briefs/fizika-nyuton/etalon/**`
 - От руки в саду до Луны. Шаги 1–2 под «i». Сначала короткая запись. Только в своей ветке до проверки на Mac.
+- После обновления на f65fef88 отдельная ссылка на просмотр — `?all#nyuton`. Просьба координатору при открытии места подключить `#nyuton` в новом первом экране. Общие входы в этом шаге не менял.

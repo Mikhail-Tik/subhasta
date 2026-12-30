@@ -1,0 +1,22 @@
+.ny{position:absolute;inset:0;background:#112339;isolation:isolate;overflow:hidden;user-select:none;touch-action:none;color:#fff7df;font:600 clamp(16px,1.24vw,28px)/1.4 var(--sans,Manrope,sans-serif);--head:var(--serif,'Cormorant Garamond',Georgia,serif)}
+.ny [hidden]{display:none!important}
+.ny canvas{position:absolute;width:100%;height:100%;inset:0;cursor:grab;z-index:-2}
+.ny canvas:active{cursor:grabbing}
+.ny:before{content:"";pointer-events:none;position:absolute;inset:0;background:linear-gradient(#060e1c88,transparent 20%,transparent 69%,#120d15a1),radial-gradient(ellipse,transparent 59%,#12090d40);z-index:-1}
+.ny header{position:absolute;inset:4.6% 3.8% auto;display:flex;align-items:center;justify-content:space-between;pointer-events:none;text-shadow:0 2px 6px #100c11c9}
+.ny header b{font:700 1.68em/1 var(--head)}
+.ny header small{display:block;font:700 .74em/1 var(--sans,sans-serif);text-transform:uppercase;letter-spacing:.18em;color:#ffe4b3;margin:0 0 .5em}
+.ny nav{display:flex;gap:.56em}
+.ny button,.ny a{all:unset;pointer-events:auto;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;padding:.65em 1em;border-radius:2em;background:#10131c73;border:1px solid #f6dfbf68;color:#fff5d9;line-height:1.3}
+.ny button:hover,.ny a:hover,.ny button:focus-visible,.ny a:focus-visible{background:#352b20ce;outline:2px solid #ffda91;outline-offset:3px}
+.ny nav button{width:2.62em;height:2.62em;padding:0}
+.ny svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ny nav svg{width:53%;height:53%}
+.ny .ny-tip{position:absolute;pointer-events:none;left:59%;top:57%;color:#fff3cd;text-shadow:0 2px 5px #0c0708,0 2px 18px #0c0708;display:flex;align-items:center;flex-direction:row-reverse;transform:translateX(-100%);font-weight:700}
+.ny-tip svg{height:14vh;filter:drop-shadow(0 2px 2px #261500);stroke-width:2}
+.ny-tip span{margin-top:5vh;text-align:right;white-space:nowrap}
+.ny footer{position:absolute;bottom:4.8%;left:4%;right:4%;text-align:center;pointer-events:none;font:700 clamp(24px,2.55vw,48px)/1.15 var(--head);text-shadow:0 2px 5px #0a0909,0 2px 18px #0d090a}
+.ny aside{position:absolute;top:0;left:0;bottom:0;width:min(90vw,29em);overflow:auto;box-sizing:border-box;background:linear-gradient(120deg,#1c2934fa,#101821f5);padding:2em;touch-action:pan-y}
+.ny aside h2{font:700 2.2em/1 var(--head)}
+.ny aside button,.ny aside a{margin:.25em .35em .25em 0}
+@media(max-width:650px){.ny header b{font-size:1.3em}.ny header small{font-size:.58em}.ny nav button{width:2.32em;height:2.32em}.ny .ny-tip{left:49%;top:62%}.ny-tip span{white-space:normal}.ny aside{padding:1em}}

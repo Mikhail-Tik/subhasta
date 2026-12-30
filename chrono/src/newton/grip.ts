@@ -1,0 +1,30 @@
+import * as T from 'three';
+import { clamp, lerp, smoothstep } from '../core/math';
+import { V, picked, type Light } from './light';
+import { palm } from './palm';
+
+export function grip(light:Light) {
+  const pivot=new T.Group(),rig=new T.Group(),{hand,pose}=palm(),fruit=picked(light);
+  pivot.add(rig);rig.add(hand);rig.scale.x=-1;
+  rig.rotation.z=-.37;rig.rotation.y=.71;
+  const offset=new V(.022,.054,-.004);
+  const point=new V();
+  function move(t:number,center:T.Vector3,open:number,roll=0) {
+    pose(t,clamp(open));
+    rig.rotation.z=-.37+roll;rig.rotation.y=-.72+.27*open;
+    hand.position.copy(offset).applyQuaternion(hand.quaternion).negate();
+    pivot.position.copy(center);
+    fruit.position.copy(center);
+    fruit.rotation.set(.19+.02*Math.sin(3*t),-.29,-.13+roll);
+  }
+  function aim(t:number,aspect:number,pull:number,side:number,release:number,rise:number){
+    const n=clamp(aspect/1.43,.37,1);
+    const push=clamp(release), late=smoothstep(.71,1,push);
+    const r=push*push;
+    point.set((.088+.036*pull+.025*side)*n,-.033-.026*pull+.0017*Math.sin(2*t),-.339+.061*pull);
+    point.lerp(new V(.035,.011,-.448),r);
+    point.y-=(1-rise)*.28+.027*Math.sin(push*Math.PI);
+    move(t,point,.53*late,lerp(-pull*.19,.26,r));
+  }
+  return {pivot,fruit,aim,move};
+}
