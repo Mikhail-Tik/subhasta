@@ -31,4 +31,4 @@ writeFileSync(path.join(root,'briefs/mendeleev/etalon/urok.html'),`<!DOCTYPE htm
 <style>*{box-sizing:border-box}body{margin:0;background:#19150d;color:#fff7e4;font-family:Manrope,system-ui,sans-serif}button{font:inherit;color:inherit}${css}</style>
 </head><body><main id="app"></main>
 <script type="module">${code.replaceAll(/<\/script/gi,'<\\/script')}</script>
-<script type="text/plain" id="licenses">${licenses}</script></body></html>`.split('\n').map(line=>line.trimEnd()).join('\n')+'\n');
+<script type="text/plain" id="licenses">${licenses}</script></body></html>`.split('\n').map(line=>line.trimEnd().replace(/^[ \t]+/,indent=>indent.replaceAll('\t','  '))).join('\n')+'\n');
