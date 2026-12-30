@@ -210,26 +210,53 @@ describe('GEO-3 · Мста',()=>{
 })
 
 describe('Волочёк · сток воды',()=>{
-  it.each([30,50,60,90])('отделяет последствия выбора от прежних ошибок при %i Гц',hz=>{
-    const s=initial()
-    s.p=launch(true);s.stage=6
-    for(let i=0;i<120*hz&&!waiting(s);i++)tick(s,1/hz,0,0)
-    expect(waiting(s)).toBe(true)
-    expect(s.p.wet).toBeGreaterThan(0)
-    for(const [x,extra] of [[359,0],[921,2]]){
-      const run=structuredClone(s)
-      touch(run,x,343)
-      for(let i=0;i<40*hz&&run.stage===6;i++)tick(run,1/hz,0,0)
-      expect(run.stage).toBe(7)
-      expect(run.p.wet).toBe(s.p.wet+extra)
-    }
+  it('не называет границу до двух стоков и собственного касания гребня',()=>{
+    const s=initial();s.stage=4
+    const i=divide[0]
+    touch(s,xOf(i),yOf(i))
+    expect(s.found).toBe(false)
+    touch(s,side[i]===1?1010:270,323)
+    expect(s.seen).toBe(3)
+    expect(s.found).toBe(false)
+    touch(s,xOf(i),yOf(i))
+    expect(s.found).toBe(true)
   })
-  it('распознаёт саму реку и её название, включая верхнюю излучину Волги',()=>{
-    const s=initial();s.stage=3
-    for(const [x,y,k] of [[512,187,1],[189,458,1],[433,324,2],[477,376,2],[772,326,3],[855,353,3]]){
-      touch(s,x,y)
-      expect(s.route).toBe(k)
-    }
+  it('за пределами плана перемещает руку, но не выливает воду',()=>{
+    const s=initial();s.stage=4
+    for(const [x,y] of [[-9,212],[345,-50],[1561,155],[425,777]])touch(s,x,y)
+    expect(s.pours).toHaveLength(0)
+    expect(s.seen).toBe(0)
+  })
+  it('пробел даёт каплю там же, где касание',()=>{
+    const s=initial();s.stage=4
+    point(s,449,308)
+    const tap=structuredClone(s)
+    touch(tap,449,308);action(s)
+    expect(s).toEqual(tap)
+    expect(s.pours[0].i).toBe(cell(449,308))
+  })
+  it('после найденной границы можно лить ещё и повторять попытку',()=>{
+    const s=initial();s.stage=4
+    for(const x of [345,922])touch(s,x,312)
+    touch(s,xOf(divide[5]),yOf(divide[5]))
+    const before=structuredClone(s)
+    touch(s,515,418)
+    expect(s.stage).toBe(4)
+    expect(s.found).toBe(true)
+    expect(before.pours).toHaveLength(3)
+    expect(s.pours).toHaveLength(4)
+    action(before)
+    expect(before.stage).toBe(5)
+  })
+  it('новый выбор склона после автопоказа не заменяется следующим автоматическим действием',()=>{
+    const s=initial();s.stage=4
+    for(let i=0;i<180;i++)tick(s,dt,0,0,true)
+    expect(s.pours).toHaveLength(1)
+    touch(s,325,350)
+    for(let i=0;i<1000;i++)tick(s,dt,0,0,false)
+    expect(s.pours.map(d=>side[d.i])).toEqual([1,1])
+    expect(s.found).toBe(false)
+    expect(s.stage).toBe(4)
   })
   function neighbours(i:number){
     const list:number[]=[]
