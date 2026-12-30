@@ -36,7 +36,7 @@ export async function tape(){
 
 function rows(node:HTMLElement,explain:Explain){
   const log=document.createElement('article');
-  log.hidden=true;node.append(log);
+  log.hidden=true;log.setAttribute('aria-label','Приборы спуска');node.append(log);
   const info=[
     ['Москва','На часах в кабине московское время. Наддув в 10:25:04,2. Пилот засёк 40 с работы. До отсечки от наддува прошло 44 с.',source(308,'728, 730')+' · '+source(127,481)],
     ['Высота','До 7 км движение рассчитано с сопротивлением воздуха. Описание системы даёт 4 км для основного и 3 км для открытия запасного ранца.',source(172,'466–467, 471')],
@@ -117,6 +117,7 @@ export function descent(root:HTMLElement,renderer:T.WebGLRenderer,sky:Awaited<Re
   get('#follow').onclick=()=>choose(-1);get('#body').onclick=()=>choose(0);
   outside.onclick=toggle;
   const canvas=renderer.domElement;
+  const canReach=()=>current<ejection&&!external;
   function leave(){
     if(!active)return;
     active=external=false;automatic=true;clear();manualAim=undefined;
@@ -127,13 +128,14 @@ export function descent(root:HTMLElement,renderer:T.WebGLRenderer,sky:Awaited<Re
   function reset(){automatic=true;external=false;manualAim=undefined;clear();}
   function view(s:number,wall:number,quiet:boolean,manual:boolean,demo=false,subtitles=true){
     current=s;
-    const q=course(s),before=s<55;
+    const q=course(s),before=s<ejection;
     if(!active){
       active=true;shown=!inst.hidden;inst.hidden=true;
       choices.hidden=true;get('.radio').hidden=get('.info').hidden=get('.once').hidden=true;
     }
     if(!fireTime()&&external){external=false;Object.assign(look,saved);}
     const out=external||(demo&&s>=35&&s<40.25);
+    if(out||!before)get('.info').hidden=true;
     const impact=wave(s,39.8,41.1,41.9,43.15);
     const intense=before&&!out;
     renderer.info.reset();
@@ -173,7 +175,7 @@ export function descent(root:HTMLElement,renderer:T.WebGLRenderer,sky:Awaited<Re
       s>=70&&s<74?'Тросик клапана зажат под ремнём':
       s>=83&&s<86?'Волга · Саратовская область':s>=102?'12 апреля 1961 · у Смеловки':'';
     if(line.textContent!==hint)line.textContent=hint;
-    line.hidden=!hint||!subtitles||manual&&!demo||demo&&hint.includes('можно');
+    line.hidden=s>=end||!hint||!subtitles||manual&&!demo||demo&&hint.includes('можно');
     const gate=get('.gate');gate.hidden=s<end||manual;
     if(!gate.hidden)gate.innerHTML='<small>Смеловка · первые шаги</small>С начала';
     data(q,shown);
@@ -187,5 +189,8 @@ export function descent(root:HTMLElement,renderer:T.WebGLRenderer,sky:Awaited<Re
       'Оценка для двигателя — 15,8 кН × 40 с / 4 725 кг ≈ 134 м/с. До входа оставалось больше 7 км/с. Сопротивление воздуха растёт с плотностью и квадратом скорости. Центр тяжести сдвинут, поэтому поток разворачивает шар тяжёлой стороной вперёд. Вращение и нагрев реконструированы.',
       source(127,'481–482')+' · '+source(308,'730–731')+' · <a target="_blank" rel="noopener" href="https://www.kosmonavtika.com/vaisseaux/vostok/tech/gen/gen.html">Н. Пилле, § 1–2</a>');
   }
-  return {leave,view,turn,zoom,choose,toggle,reset,visible,readings,why};
+  const help=()=>explain('На спуске',
+    'Ведите взгляд мышью или пальцем. Колесо приближает. На клавиатуре 2 — доска, 3 — правое окно, 4 — «Взор». Когда отсеки разойдутся, X покажет шар снаружи. Повторное нажатие вернёт вас в кресло. Под куполом можно смотреть кругом. H — прямо перед собой, 0 — по ходу спуска. Пробел — пауза, Z — спокойнее, I — приборы, T — учителю. Время сжато. Движения рук и звуки реконструированы.',
+    'Доклад · '+source(127,'480–484')+'<br>Технический отчёт · '+source(308,'728, 730–731'));
+  return {leave,view,turn,zoom,choose,toggle,reset,visible,readings,why,help,canReach};
 }

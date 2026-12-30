@@ -56,6 +56,9 @@ try{
     await page.click('#begin');
     await page.keyboard.press('Space');
     await page.waitForFunction(()=>!window.__life.running);
+    await page.locator('#help').click();
+    await page.waitForFunction(()=>document.querySelector('#life aside h2').textContent==='На спуске');
+    await page.keyboard.press('Escape');
     await page.keyboard.press('t');
     await page.locator('[data-at="510"]').click();
     assert.equal(await page.evaluate(()=>window.__life.time),510);
@@ -65,6 +68,10 @@ try{
     await page.waitForFunction(()=>document.querySelector('#thermal').textContent.includes('Наружу'));
     await page.keyboard.press('t');
     await page.keyboard.press('i');
+    await page.evaluate(()=>window.__life.seek(467.9));
+    await page.waitForFunction(()=>!document.querySelector('#life select').hidden);
+    await page.evaluate(()=>window.__life.seek(468));
+    await page.waitForFunction(()=>document.querySelector('#life select').hidden);
     await page.evaluate(()=>window.__life.seek(562));
     await page.mouse.move(470,422);await page.mouse.down();await page.mouse.move(900,208);await page.mouse.up();
     await page.keyboard.press('h');await page.keyboard.press('q');
@@ -77,6 +84,12 @@ try{
     await page.waitForFunction(()=>document.querySelector('#life article:not([hidden])').innerText.includes('9,1'));
     writeFileSync(join(dir,'instruments.jpg'),await shot());
     await page.keyboard.press('i');
+    await page.evaluate(()=>window.__life.seek(586));
+    await page.waitForFunction(()=>document.querySelector('#life .gate').innerText.includes('С начала'));
+    await page.keyboard.press('Space');
+    await page.waitForFunction(()=>window.__life.running&&window.__life.time>=468&&window.__life.time<480);
+    await page.keyboard.press('Space');
+    console.log('OK · pause, help, teacher, X both ways, orbit seam, field turn, H, Q, I at peak, first steps, replay');
   }
   if(flag('motion')){
     await page.evaluate(()=>window.watch=true);
