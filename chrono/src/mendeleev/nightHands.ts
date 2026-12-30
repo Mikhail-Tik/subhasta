@@ -15,7 +15,8 @@ export function nightHands({world}:Stage) {
   const shadow = (on:boolean)=>{
     // The small hand is the shadow caster. Its sleeve has over 22,000
     // triangles and projects away from the trial itself, mostly offscreen.
-    for(const hand of [right,left])hand.whole.children[1].children[0].castShadow=on;
+    right.sleeveShadow(on);
+    left.sleeveShadow(on);
   };
   const q=new T.Quaternion(), palm=new T.Vector3(.259,-.79,-.03);
   const aim=new T.Vector3(), wrist=new T.Vector3(), shoulder=new T.Vector3(), elbow=new T.Vector3();
@@ -33,8 +34,8 @@ export function nightHands({world}:Stage) {
     arm.whole.position.setScalar(0);
     arm.whole.scale.set(arm===left?-scale:scale,scale,scale);
     if(chalk.visible&&over<.5) {
-      shoulder.set(2.16,.29,4.62).add(wrist);
-      elbow.set(.88,-.18,-.27);
+      shoulder.set(4.18,.38,3.05).add(wrist);
+      elbow.set(.84,-.16,-.62);
     } else {
       shoulder.set(3.84+1.11*over,1.77,.66+1.7*(1-over)).add(wrist);
       elbow.set(.86,.08,-.36-over);
@@ -61,7 +62,7 @@ export function nightHands({world}:Stage) {
     if(!pair&&i>7)return false;
     const start=pair?(i===7?2.13:.48):writing(i);
     const elapsed=s.age-start;
-    const duration=pair&&i!==7?.76:.93;
+    const duration=pair?(i===7?.94:.76):.93;
     if(elapsed<-.31 || elapsed>duration+.34) return false;
     const progress=pair?s.line:s.ink;
     if(!cloth.chalkTip(n,progress,base))return false;
@@ -70,7 +71,7 @@ export function nightHands({world}:Stage) {
     base.x+=away*(.85+over*.98);
     base.z+=away*(.95-1.16*over);
     base.y+=.50*away;
-    const scale=.29+over*.26;
+    const scale=.27+over*.28;
     axis.set(.49+.06*Math.sin(progress*8.3),1,.29-.74*over).normalize();
     chalk.position.copy(base);
     chalk.quaternion.setFromUnitVectors(vertical,axis);
@@ -78,8 +79,8 @@ export function nightHands({world}:Stage) {
     chalk.scale.setScalar(scale/.35);
     chalk.visible=true;
     base.addScaledVector(axis,.42*scale);
-    up.set(.69-1.21*over,.42+.16*over,-1);
-    back.set(.57+.43*over,.93+.31*over,1.39-2.37*over);
+    up.set(.24-.76*over,.54+.04*over,-1);
+    back.set(.93+.07*over,1+.24*over,.72-1.70*over);
     pinch(s,scale,.009,over);
     return true;
   }
@@ -98,9 +99,10 @@ export function nightHands({world}:Stage) {
       if(g==='P')base.y-=.05;
       const over=across(s);
       // As the sample comes to rest, the fingers relax and slip clear of it.
-      const leave=p==='pair'?1-smooth(.02,.26,base.y):0;
-      base.x+=1.05*leave;
-      base.y+=.23*leave;
+      const leave=p==='pair'||p==='show'?1-smooth(.03,.19,base.y):0;
+      base.x+=1.52*leave;
+      base.y+=.28*leave;
+      base.z+=.33*leave;
       support(s,.61,over,(.63+.12*Math.sin(2.9*t))*(1-leave));
       return true;
     }
@@ -123,9 +125,9 @@ export function nightHands({world}:Stage) {
       back.set(.89,1.59-.15*u,.39);
       pinch(s,.38,.063+.21*Math.max(lift,open));
     } else if(g==='Al'||g==='Si') {
-      const leave=show?ease(.91,1.4,a):0;
+      const leave=show?ease(1.01,1.4,a):0;
       base.x+=1.47*leave;
-      base.y+=.03+.30*leave;
+      base.y+=(g==='Si'?.052:.03)+.30*leave;
       base.z+=.38*leave;
       support(s,.51,0,(.44+.43*u)*(1-leave));
     } else {

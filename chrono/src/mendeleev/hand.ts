@@ -88,6 +88,7 @@ export async function hands(scene: T.Scene) {
     const E = new T.Vector3(), up = new T.Vector3(), X = new T.Vector3(), Z = new T.Vector3();
     return {
       whole,
+      sleeveShadow(on:boolean): void { a.castShadow=on; },
       contact(base: T.Vector3 | null): void {
         if (base) contact.value.set(base.x, base.y, base.z, 1);
         else contact.value.w = 0;

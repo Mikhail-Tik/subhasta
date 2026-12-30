@@ -155,10 +155,10 @@ export function nap(plain: boolean) {
           }
           dots.push(dot(head));
           for (let i = 1; i < l.length; i++) {
-          const a = P(l[i - 1]!), b = P(l[i]!), when = Math.round(++k / total * 250), id = n * 12;
-          dots.push(dot(b));
-          /* chalk skips over the threads: a stroke is a bundle of broken ones */
-          for (let q = 0; q < 7; q++) { if (rnd() < .12) continue; const o = (rnd() - .5) * m.high * .10 * S, e = (rnd() - .5) * m.high * .10 * S; g.strokeStyle = `rgba(255,${when},${id},${(.35 + .6 * rnd()).toFixed(2)})`; g.lineWidth = m.high * S * (.018 + .030 * rnd()); g.beginPath(); g.moveTo(a[0] + o, a[1] + e); g.lineTo(b[0] + o, b[1] + e); g.stroke(); }
+            const a = P(l[i - 1]!), b = P(l[i]!), when = Math.round(++k / total * 250), id = n * 12;
+            dots.push(dot(b));
+            /* chalk skips over the threads: a stroke is a bundle of broken ones */
+            for (let q = 0; q < 7; q++) { if (rnd() < .12) continue; const o = (rnd() - .5) * m.high * .10 * S, e = (rnd() - .5) * m.high * .10 * S; g.strokeStyle = `rgba(255,${when},${id},${(.35 + .6 * rnd()).toFixed(2)})`; g.lineWidth = m.high * S * (.018 + .030 * rnd()); g.beginPath(); g.moveTo(a[0] + o, a[1] + e); g.lineTo(b[0] + o, b[1] + e); g.stroke(); }
           }
         }
       });
