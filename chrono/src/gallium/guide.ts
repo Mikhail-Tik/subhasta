@@ -1,12 +1,14 @@
 import { clamp, lines } from './physics';
 import { position, signatures, visibleMarks } from './light';
 import { explain, type Context } from './explain';
-import { correct, questions } from './questions';
+import { correct, questions, withTables } from './questions';
 import './guide.css';
 
 export type XY=[number,number];
 interface Settings extends Context {
   centre:number;
+  record:string;
+  place:string;
   project:(key:string)=>XY;
   tryPalm:(temp:number)=>void;
 }
@@ -73,88 +75,91 @@ export function guide(root:HTMLElement,dialog:HTMLDialogElement,context:()=>Sett
   dialog.className='ga-guide';dialog.setAttribute('aria-label','Что я вижу');
   dialog.innerHTML=`<svg class="ga-arrows" aria-hidden="true"></svg>
     <article class="ga-answer" tabindex="-1" autofocus>
-      <div class="ga-heading"><button data-part="look">Что я вижу</button>
-      <button data-part="info" title="Об опыте и упрощениях" aria-label="Об опыте и упрощениях">i</button>
+      <div class="ga-heading"><h2>Что я вижу</h2>
       <button class="ga-dismiss" aria-label="Закрыть и продолжить">×</button></div>
       <section></section>
-      <div class="ga-more">
-        <button data-part="why">Почему так</button>
-        <button data-part="lesson">На уроке</button>
-        <button data-part="task">На экзамене</button>
-        <button data-part="ref">Источник</button>
-      </div>
     </article>`;
-  const box=dialog.querySelector<HTMLElement>('.ga-answer')!, area=box.querySelector('section')!;
+  const box=dialog.querySelector<HTMLElement>('.ga-answer')!,area=box.querySelector('section')!;
   const svg=dialog.querySelector<SVGElement>('svg')!;
-  const buttons=Array.from(box.querySelectorAll<HTMLButtonElement>('[data-part]'));
-  let active='', running:Animation[]=[];
+
   const draw=()=>{
     if(!dialog.open)return;
     const s=context();
-    svg.replaceChildren();
-    if(active==='look')arrows(root,box,svg,explain(s).targets.map(key=>locate(key,s,root)));
-    else{box.style.left='50%';box.style.top='50%';}
+    arrows(root,box,svg,explain(s).targets.map(key=>locate(key,s,root)));
   };
-  function set(part:string){
+  function show(){
     const s=context(),data=explain(s);
-    active=part;dialog.dataset.part=part;
-    for(const button of buttons)button.setAttribute('aria-pressed',String(part===button.dataset.part));
-    if(part==='look'){
-      area.replaceChildren();
-      for(const line of data.lines){
-        const p=document.createElement('p');p.textContent=line;area.append(p);
-      }
-    }else if(part==='info'){
-      area.innerHTML=original;
-      area.querySelector('button')!.onclick=()=>dialog.close();
-    }else if(part==='task'){
-      const tasks=Object.values(questions).filter(q=>q.view===s.view);
-      let i=0;
-      const ask=()=>{
-        const q=tasks[i];
-        area.innerHTML=`<small>${q.grade} класс · Тренировка</small><p>${q.ask}</p>
-          <form><input aria-label="Ваш ответ" autocomplete="off" inputmode="decimal"> ${q.unit}
-          <button>Сверить</button></form><p role="status"></p>
-          ${tasks.length>1?'<button class="ga-another">Ещё задача →</button>':''}<p class="ga-ref">${q.source}</p>`;
-        const form=area.querySelector('form')!;
-        form.onsubmit=e=>{
-          e.preventDefault();
-          area.querySelector('[role=status]')!.textContent=correct(q,form.querySelector('input')!.value)?q.explain:q.common;
-        };
-        const next=area.querySelector<HTMLButtonElement>('.ga-another');
-        if(next)next.onclick=()=>{i=(i+1)%tasks.length;ask();};
-      };
-      ask();
-    }else{
-      const p=document.createElement('p');
-      p.textContent=part==='lesson'?data.lesson:part==='why'?data.why:data.ref;
-      area.replaceChildren(p);
-      if(s.view==='palm'&&part==='why'){
-        area.insertAdjacentHTML('beforeend',`<label>Если изменить температуру кожи?<br>
-          <input aria-label="Температура ладони" type="range" min="26" max="36" value="${s.skin}"> <output>${s.skin} °C</output></label>
-          <button>Проверить с начала</button>`);
-        const r=area.querySelector('input')!;
-        r.oninput=()=>{area.querySelector('output')!.textContent=r.value+' °C';};
-        area.querySelector('button')!.onclick=()=>{dialog.close();s.tryPalm(Number(r.value));};
-      }
+    dialog.dataset.part='look';
+    area.innerHTML=`<details open><summary>Что передо мной</summary>
+      ${data.lines.map(line=>'<p>'+line+'</p>').join('')}
+      <details class="ga-why"><summary>Почему так</summary><p>${data.why}</p></details>
+      <details><summary>Источник</summary><p>${data.ref}</p></details>
+      </details>
+      <details><summary>Где я в уроке</summary><p>${s.place}</p>
+        ${s.record?'<p>'+s.record+'</p>':''}<p>${data.lesson}</p>
+        <details><summary>Об опыте и упрощениях</summary>${original}</details></details>
+      <details><summary>Проще</summary><p>${simple(s)}</p></details>
+      <details><summary>Проверь себя</summary><div class="ga-practice"></div></details>`;
+    const rows=Array.from(area.querySelectorAll<HTMLDetailsElement>(':scope > details'));
+    for(const row of rows)row.ontoggle=()=>{
+      if(row.open)for(const other of rows)if(other!==row)other.open=false;
+      area.scrollTop=0;draw();
+    };
+    area.querySelector<HTMLButtonElement>('button')!.onclick=()=>dialog.close();
+    if(s.view==='palm'){
+      const why=area.querySelector('.ga-why')!;
+      why.insertAdjacentHTML('beforeend',`<label>Если изменить температуру кожи?<br>
+        <input aria-label="Температура ладони" type="range" min="26" max="36" value="${s.skin}"> <output>${s.skin} °C</output></label>
+        <button>Проверить с начала</button>`);
+      const r=why.querySelector('input')!;
+      r.oninput=()=>{why.querySelector('output')!.textContent=r.value+' °C';};
+      why.querySelector('button')!.onclick=()=>{dialog.close();s.tryPalm(Number(r.value));};
     }
-    area.scrollTop=0;draw();
+    const task=area.querySelector('.ga-practice')!;
+    const tasks=Object.values(questions).filter(q=>q.view===s.view);
+    let i=0;
+    const ask=()=>{
+      const q=tasks[i];
+      task.innerHTML=`<p>${q.ask}</p><form><input aria-label="Ваш ответ" autocomplete="off" inputmode="decimal"> ${q.unit}
+        <button>Сверить</button></form><p role="status"></p>
+        ${tasks.length>1?'<button class="ga-another">Ещё вопрос →</button>':''}<p class="ga-ref">${q.grade} класс · ${q.source}</p>`;
+      const form=task.querySelector('form')!;
+      form.onsubmit=e=>{
+        e.preventDefault();
+        task.querySelector('[role=status]')!.textContent=correct(q,form.querySelector('input')!.value)?
+          q.explain+(q===questions.mass?' '+withTables:''):q.common;
+      };
+      const next=task.querySelector<HTMLButtonElement>('.ga-another');
+      if(next)next.onclick=()=>{i=(i+1)%tasks.length;ask();};
+    };
+    ask();area.scrollTop=0;draw();
   }
-  for(const button of buttons)button.onclick=()=>set(button.dataset.part!);
   box.querySelector<HTMLButtonElement>('.ga-dismiss')!.onclick=()=>dialog.close();
   dialog.onclick=e=>{if(e.target===dialog)dialog.close();};
   trigger.onclick=()=>{
     if(dialog.open)return;
-    running=root.getAnimations({subtree:true}).filter(a=>a.playState==='running');
-    running.forEach(a=>a.pause());
     root.classList.add('ga-reading');quiet(true);
-    dialog.showModal();set('look');
+    dialog.showModal();show();
   };
   dialog.onclose=()=>{
     root.classList.remove('ga-reading');quiet(false);
-    running.forEach(a=>a.play());running=[];
+
   };
   const observer=new ResizeObserver(draw);
   observer.observe(root);observer.observe(box);
   return ()=>observer.disconnect();
+}
+
+function simple(s:Context){
+  switch(s.view){
+    case 'desk':return 'Смотрите в трубку. В ней свет разложится на цвета.';
+    case 'eye':return s.optic.lesson==='lamp'?'Лампа даёт целую радугу. Сузьте щель, как будто прищурились.':
+      s.optic.lesson==='match'?'Наложите полоски друг на друга. Если совпали все, вы узнали пробу.':
+      s.sample==='ore'?'Спрячьте знакомые полоски. У цинка на месте фиолетовой полоски темно.':
+      'Узнать элемент можно по тому, где стоят цветные полоски.';
+    case 'article':return 'В таблице было пустое место. Менделеев описал, какой металл туда подойдёт. Подходит ли галлий?';
+    case 'balance':return 'Вода поддерживает металл. Чем он объёмнее, тем сильнее она его выталкивает. Так весы помогают измерить объём.';
+    case 'palm':return 'Лёд тает уже при нуле. Этому металлу нужно почти тридцать градусов. Тепла руки бывает достаточно.';
+    case 'pen':return 'Сосчитайте, сколько весят два атома галлия. Какая это часть массы всего оксида?';
+  }
 }

@@ -48,11 +48,11 @@ export function article(root:HTMLElement,act:Actions) {
   const print=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-left]'));
   const cell=root.querySelector<HTMLElement>('.ga-cell b')!;
   const reset=()=>{
-    fixed.clear();selected=-1;cell.textContent='';
+    fixed.clear();selected=-1;root.dataset.pairs='0';cell.textContent='';
     root.querySelector('.ga-print')!.classList.remove('ga-complete');
     order.splice(0,4,2,0,3,1);
     render();
-    message.textContent='Перетащите запись о галлии к строке прогноза';
+    message.textContent='Перенесите записку «Сегодня» к атомной массе';
   };
   function render(){
     notes.forEach((el,i)=>{
@@ -69,6 +69,7 @@ export function article(root:HTMLElement,act:Actions) {
   }
   function place(from:number,to:number){
     if(from<0||to<0||fixed.has(from))return;
+    if(!fixed.size&&order[from]!==0){message.textContent='Сначала сравните атомные массы';return;}
     const n=order[from];
     if(n!==to){
       message.textContent=evidence[to].theory+' и '+evidence[n].value+' — о разных свойствах';
@@ -76,8 +77,8 @@ export function article(root:HTMLElement,act:Actions) {
     }
     act.play('paper');selected=-1;
     [order[from],order[to]]=[order[to],order[from]];
-    fixed.add(to);render();
-    notes[to].animate([{transform:'translateX(-12%) rotate(-1deg)'},{transform:'none'}],{duration:350,easing:'ease-out'});
+    fixed.add(to);root.dataset.pairs=String(fixed.size);render();
+    notes[to].animate([{transform:'translateX(-21%) rotate(-1deg)'},{}],{duration:to===3?640:380,easing:'ease-out'});
     message.textContent=evidence[n].compare;
     if(fixed.size===4){
       cell.textContent='Ga?';
@@ -90,10 +91,10 @@ export function article(root:HTMLElement,act:Actions) {
   notes.forEach((el,i)=>{
     let start:{x:number;y:number}|undefined;
     el.onpointerdown=e=>{
-      if(fixed.has(i))return;
+      if(fixed.size||!e.isPrimary)return;
       el.setPointerCapture(e.pointerId);
       start={x:e.clientX,y:e.clientY};selected=i;render();act.play('move');
-      message.textContent='Подберите строку в статье';
+      message.textContent=order[i]===0?'К какой строке относится масса?':'Возьмите голубую записку с массой';
     };
     el.onpointermove=e=>{
       if(!start)return;
@@ -105,11 +106,23 @@ export function article(root:HTMLElement,act:Actions) {
     el.onpointerup=e=>{
       if(!start)return;
       const target=document.elementsFromPoint(e.clientX,e.clientY).map(n=>n.closest<HTMLElement>('[data-left]')).find(Boolean);
-      clear();if(target)place(i,Number(target.dataset.left));
+      const r=print[0].getBoundingClientRect();
+      const near=e.clientX>r.left-r.width*.12&&e.clientX<r.right+r.width*.24&&
+        Math.abs(e.clientY-r.top-r.height*.5)<r.height*.86;
+      clear();
+      if(near||target)place(i,near?0:Number(target!.dataset.left));
     };
     el.onclick=e=>{if(!e.detail&&!fixed.has(i)){selected=i;render();message.textContent='Выберите строку статьи';}};
     print[i].onclick=()=>{if(fixed.size===4)return;if(selected>=0)place(selected,i);else message.textContent='Сначала возьмите запись о галлии';};
   });
-  root.dataset.stage='post';
-  reset();
+  function mail(){
+    root.dataset.stage='post';post.hidden=false;papers.hidden=message.hidden=true;
+    reset();
+  }
+  mail();
+  return {mail,advance(){
+    if(!post.hidden){post.querySelector('button')!.click();return;}
+    if(fixed.size===4){act.next();return;}
+    place(order.indexOf(fixed.size),fixed.size);
+  }};
 }

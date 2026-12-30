@@ -71,3 +71,11 @@
 .ga-post p{margin:1em 0;font-style:italic;font-size:.87em}
 .ga-post h2{font-size:1.5em}
 @media(max-aspect-ratio:1/1){.ga-post article{padding:2em 1.2em;top:30%}.ga-post h2{font-size:1.54em}.ga-post .ga-imprint{font-size:.76em}}
+
+.ga-article[data-pairs="0"] .ga-notes button:not(.ga-today),.ga-article[data-pairs="0"] .ga-extract button:not(:first-child){opacity:.58}
+.ga .ga-notes .ga-difference{transform:translate(-9%,9%) rotate(-6deg);background:#ffe4ae;color:#742511;box-shadow:1px 3px 6px #2c170f44}
+.ga .ga-complete .ga-difference,.ga .ga-notes .ga-difference{font-size:1.13em}
+.ga .ga-complete button:not(:last-child),.ga .ga-notes:has(.ga-difference) button:not(:last-child){opacity:.57}
+.ga-article:not([data-pairs="0"]) .ga-notes button{pointer-events:none}
+.ga-post .ga-imprint{text-align:left}
+.ga .ga-article .ga-retry{display:none}

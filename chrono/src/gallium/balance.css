@@ -33,3 +33,21 @@
 @media(min-aspect-ratio:1001/1000){
  .ga-balance .ga-instruction{left:49%;width:49%;bottom:14%}
 }
+
+.ga .ga-log{height:auto;min-height:0;top:40%;padding:2.4% 1.8%;grid-template-rows:auto;text-align:center}
+.ga .ga-log>:not(.ga-headline),.ga-balance[data-stage=pick] .ga-log>.ga-headline{display:none}
+.ga .ga-balance[data-stage=pick] .ga-log{top:34%}
+.ga .ga-balance[data-stage=pick] .ga-inference{display:block}
+.ga .ga-log label,.ga-headline{font:600 1.83em/1.1 var(--serif)}
+.ga .ga-log input{margin:.52em auto 0;width:87%;height:1em}
+.ga .ga-log output{font-size:.62em;margin-top:.8em}
+.ga .ga-log small{display:none}
+.ga-balance .ga-log:after{content:'Реконструкция';background:none;position:static;font:500 .76em var(--sans);color:#634523;opacity:1;margin-top:1.1em;letter-spacing:.09em;text-transform:uppercase}
+.ga-balance .ga-instruction{bottom:21%}
+.ga .ga-retry{display:none}
+.ga-balance .ga-next:disabled{visibility:hidden}
+@media(max-aspect-ratio:1/1){
+ .ga .ga-log,.ga .ga-balance[data-stage=pick] .ga-log{top:48%;padding:4.5% 3%}
+ .ga-balance .ga-instruction{bottom:16%}
+ .ga .ga-log label,.ga-headline{font-size:1.62em}
+}

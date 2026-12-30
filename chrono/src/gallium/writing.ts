@@ -1,6 +1,6 @@
 import type { Actions } from './article';
 import { oxide } from './evidence';
-import { chemical, correct, exercises, questions } from './questions';
+import { chemical, correct, questions, withTables } from './questions';
 import './writing.css';
 
 // A light pencilled guide in page coordinates. Keep only the visitor's own strokes as ink.
@@ -45,16 +45,15 @@ export function writing(el:HTMLElement,act:Pick<Actions,'play'>){
       <div class="ga-local"></div>
     </article>
     <article class="ga-leaf ga-journal">
-      <div class="ga-sheet-cap">Тетрадь &ensp; / &ensp; Химия</div>
+      <div class="ga-sheet-cap">Химия &ensp; / &ensp; Задача в формате ОГЭ</div>
       <div class="ga-empty"><h2>Мои опыты</h2><p>Напишите формулу по бледным линиям и вложите лист в тетрадь.</p></div>
-      <form hidden autocomplete="off">
+      <form autocomplete="off">
         <label class="ga-fraction">${questions.mass.ask}
           <span><input data-q="mass" inputmode="decimal" maxlength="8" aria-label="Доля галлия в процентах"> %</span>
         </label>
-        <div class="ga-periodic"><span>31 <b>Ga</b></span><p>Галлий<br>[Ar] 3d¹⁰ 4s² 4p¹</p></div>
-        <div class="ga-fields">${['Период','Группа (1–18)','Электронов снаружи'].map((str,i)=>
-          `<label>${str}<input data-q="${exercises[i+1]}" inputmode="numeric" maxlength="3" aria-label="${questions[exercises[i+1]].ask}"></label>`).join('')}</div>
         <button type="submit">Проверить</button>
+        <div class="ga-maths"></div>
+        <button class="ga-step" type="button">Решение по шагам</button>
       </form>
     </article>
     <div class="ga-pencil" aria-hidden="true"></div>
@@ -64,7 +63,7 @@ export function writing(el:HTMLElement,act:Pick<Actions,'play'>){
   const pad=get<SVGSVGElement>('.ga-nib'),ink=get<SVGGElement>('.ga-ink');
   const typed=get<HTMLInputElement>('.ga-corrections input'), bind=get<HTMLButtonElement>('.ga-bind');
   const form=get<HTMLFormElement>('form'),hint=get('.ga-instruction'),buttons=get('.ga-corrections');
-  const prompts=Array.from(form.querySelectorAll('input'));
+  const input=get<HTMLInputElement>('[data-q=mass]');
   const samples=Array.from(pad.querySelectorAll<SVGPathElement>('[data-guide]'),path=>{
     const len=path.getTotalLength();
     return Array.from({length:36},(_,i)=>path.getPointAtLength(len*i/35));
@@ -86,7 +85,7 @@ export function writing(el:HTMLElement,act:Pick<Actions,'play'>){
     get('svg text').textContent=!typed.hidden&&ready?oxide:'';
     get<SVGGElement>('svg g').style.visibility=ready?'hidden':'visible';
     ink.style.visibility=typed.hidden?'visible':'hidden';
-    if(!sheet.book)hint.textContent=ready?'Формула готова':typed.hidden?
+    if(!sheet.book&&el.dataset.stage==='write')hint.textContent=ready?'Формула готова':typed.hidden?
       points.length?'Допишите выделенные знаки':'Обведите формулу рукой':'Введите формулу латиницей, индексы можно писать цифрами';
     samples.forEach((_,i)=>pad.querySelectorAll('[data-guide]')[i].setAttribute('stroke',hits[i]>=23?'transparent':'#5e719055'));
     return ready;
@@ -123,35 +122,44 @@ export function writing(el:HTMLElement,act:Pick<Actions,'play'>){
   typed.oninput=()=>{sheet.formula=typed.value;progress();save();};
   typed.onkeydown=e=>{if(e.key==='Enter')bind.click();};
   get('.ga-keyboard').onclick=()=>{type(!!typed.hidden);if(!typed.hidden)typed.focus();save();};
+  const math=get('.ga-maths'),solution=get('.ga-step');
+  const steps=[
+    '1. Два атома Ga дают 2 × 70 = 140.',
+    '2. С кислородом получим 140 + 3 × 16 = 188.',
+    '3. Доля Ga равна 140 / 188 × 100 % ≈ 74,5 %.',
+    withTables
+  ];
+  solution.onclick=()=>{
+    if(math.childElementCount===steps.length){math.replaceChildren();solution.textContent='Решение по шагам';return;}
+    const line=document.createElement('p');line.textContent=steps[math.childElementCount];math.append(line);
+    solution.textContent=['','Дальше →','Дальше →','С точными массами','Свернуть решение'][math.childElementCount];
+  };
   function check(){
-    const err=prompts.find(field=>!correct(questions[field.dataset.q!],field.value));
-    if(err){
-      const q=questions[err.dataset.q!];
-      hint.textContent=err.value?q.common:q.ask;err.focus();return;
+    if(!correct(questions.mass,input.value)){
+      hint.textContent=input.value?'Сравните массу двух Ga с массой всего оксида.':'Впишите долю галлия в процентах.';
+      input.focus();return;
     }
-    hint.textContent='Потом так же нашлись скандий и германий';
+    hint.textContent=input.value.replace(',','.').includes('74.4')?'С табличными массами получается 74,4 %.':'С округлёнными массами получается 74,5 %.';
     el.dataset.stage='done';get('form button').textContent='Проверено';
   }
   form.onsubmit=e=>{e.preventDefault();act.play('paper');check();};
-  prompts.forEach((field,i)=>{
-    field.value=sheet.values[i]??'';
-    field.oninput=()=>{
-      sheet.values=prompts.map(p=>p.value);save();
-      el.dataset.stage='quiz';get('form button').textContent='Проверить';
-      hint.textContent=field.dataset.q==='mass'?'Учебные атомные массы округлены':'Сверьтесь с электронной конфигурацией Ga';
-    };
-  });
+  input.value=sheet.values[0]??'';
+  input.oninput=()=>{
+    sheet.values[0]=input.value;save();
+    el.dataset.stage='quiz';get('form button').textContent='Проверить';
+    hint.textContent='';
+  };
   function show(){
     const bound=sheet.book;
-    el.dataset.stage=bound?'quiz':'write';
-    buttons.hidden=bound;form.hidden=!bound;get('.ga-empty').hidden=bound;
+    el.dataset.stage='quiz';
+    buttons.hidden=bound;get('.ga-empty').hidden=true;
     bind.textContent=bound?'Вернуть лист':'Лист в тетрадь →';
     get('.ga-local').textContent=bound?'Лист в тетради на этом устройстве':'';
-    if(bound){
-      hint.textContent='Найдите долю галлия и заполните три строки';
-      if(prompts.every(p=>correct(questions[p.dataset.q!],p.value)))check();
-    }else progress();
+    hint.textContent='';
+    if(correct(questions.mass,input.value))check();
   }
+  pad.addEventListener('pointerdown',()=>{if(!sheet.book){el.dataset.stage='write';progress();}});
+  typed.addEventListener('focus',()=>{el.dataset.stage='write';progress();});
   bind.onclick=()=>{
     if(!sheet.book&&!progress()){
       hint.textContent=typed.hidden?'Пройдите пером по каждому бледному знаку':'Проверьте регистр и индексы. На два Ga приходится три O.';return;

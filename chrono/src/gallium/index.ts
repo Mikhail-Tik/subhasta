@@ -1,6 +1,7 @@
 import { sound } from './audio';
 import { ocular } from './ocular';
 import { stage } from './stage';
+import { readingAlarm } from './pace';
 import { limits } from './sight';
 import { CALM_PIXELS_4X, calmRatio } from './calm';
 import { clamp, contrast, ease, type Sample, violet, warmth } from './physics';
@@ -12,6 +13,7 @@ import { article } from './article';
 import { balance } from './balance';
 import { guide } from './guide';
 import { writing } from './writing';
+import './trail.css';
 import type { View } from './questions';
 
 
@@ -21,14 +23,14 @@ const controls=`
   <div class="ga-shade"></div>
   <div class="ga-ui">
     <header>
-      <div><a href="#chemistry">Химия</a><time></time></div>
+      <div><button class="ga-stop" aria-label="Пауза и выход" title="Пауза · Esc"><svg viewBox="0 0 16 16" aria-hidden="true"><path stroke="currentColor" stroke-width="2.5" d="M5 2v12M11 2v12"/></svg></button><time></time></div>
       <div class="ga-tools">
         <button class="ga-sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="ga-waves"/></svg>Звук</button>
-        <button class="ga-about">Что я вижу</button>
+        <button class="ga-about"><i>i</i> Что я вижу</button>
         <button class="ga-hide" aria-label="Скрыть подписи" title="Вернуть касанием или клавишей H">⛶</button>
       </div>
     </header>
-    <div class="ga-intro"><small>Вам 37 лет</small>Вы — Поль Эмиль Лекок де Буабодран</div>
+    <div class="ga-intro">Вы — Лекок де Буабодран</div>
     <button class="ga-tip">Взглянуть в окуляр</button>
     <div class="ga-message" aria-live="polite"></div>
     <div class="ga-choices">
@@ -39,7 +41,11 @@ const controls=`
     <label class="ga-negative">Закройте цинк<input type="range" value="0" min="0" max="100" aria-label="Трафарет цинка"></label>
     <div class="ga-temp"><small>Галлий на ладони</small><output></output></div>
     <footer>
-      <nav aria-label="Место опыта">
+      <nav class="ga-thread" aria-label="Четыре шага">
+        <button data-step="1">Свет</button><i></i><button data-step="2">Галлий</button><i></i>
+        <button data-step="3">Клетка</button><i></i><button data-step="4">Ладонь</button>
+      </nav>
+      <nav class="ga-places" aria-label="Место опыта">
         <button data-view="desk">Стол</button><button data-view="eye">Окуляр</button><button data-view="article">Клетка</button><button data-view="balance">Весы</button><button data-view="palm">Ладонь</button><button data-view="pen">Перо</button>
       </nav>
       <span class="ga-note">Дома не повторяйте. Искра и соли — только в лаборатории.</span>
@@ -47,20 +53,29 @@ const controls=`
     </footer>
 
   </div>
+  <div class="ga-finale" hidden>
+    <p>По свету узнали галлий. По месту в таблице предсказали его свойства.</p>
+    <button class="ga-exam">Задача про галлий →</button>
+  </div>
   <div class="ga-cover"></div>
   <dialog aria-label="Об опыте">
     <h2>Две фиолетовые линии</h2>
-    <p>Вы у искрового спектроскопа во Франции. Поверните стол мышью или пальцем. Посмотрите в окуляр, смените пробу. Коснитесь деления или ведите шкалу под нитью. Стрелки ← → поворачивают трубку, ↑ ↓ меняют щель. Клавиша H скрывает подписи.</p>
+    <p>Вам 37 лет. Вы у искрового спектроскопа во Франции. Поверните стол мышью или пальцем. Посмотрите в окуляр, смените пробу. Коснитесь деления или ведите шкалу под нитью. Стрелки ← → поворачивают трубку, ↑ ↓ меняют щель. Клавиша H скрывает подписи.</p>
     <p><strong>27 августа 1875.</strong> В растворе из цинковой обманки рудника Пьерфит Лекок заметил слабую линию. Повторил опыт с большей пробой. К ночи на 28 августа был уверен, что нашёл новый элемент.</p>
     <p><strong>22 ноября.</strong> Дмитрий Менделеев предположил, что галлий и есть предсказанный им в России экаалюминий. Для него в таблице оставалось пустое место. Расчётная плотность — 5,9. Первое измерение дало 4,7, повторные на большей пробе — в среднем 5,935.</p>
     <p><strong>Источники.</strong> Лекок, «Световые спектры» (1874), с. 3, 9–10, 15–16. «О новом металле, галлии» (1877), с. 103–105, 114. Парижская академия наук, т. 81, с. 493–495, 969–972, 1104–1105, т. 82, с. 168, 1036–1037, т. 83, с. 612–613.</p>
-    <p><strong>Реконструкция.</strong> Обстановка, рука, записи и звук. Шкала в нанометрах и часть линий по справочнику NIST. Яркость условна. Температура кожи принята за 33 °C, время нагрева сокращено. Температура плавления по справочнику Королевского химического общества.</p>
+    <p><strong>Реконструкция.</strong> Обстановка, рука, записи и звук. Шкала в нанометрах и часть линий по справочнику NIST. Яркость условна. Почта показана условно. Лекок сообщает о получении ноябрьского выпуска в заметке от 6 декабря. Точный день неизвестен. Температура кожи принята за 33 °C, время нагрева сокращено. Температура плавления по справочнику Королевского химического общества.</p>
     <p><strong>Упрощения.</strong> Ход лучей, тень и положение зеркал условны. Сплошной свет лампы идеализирован. Прибор и шкала современные по расчёту. Показываем часть линий, их ширина и яркость усилены. Подвижный трафарет и сравнение проб придуманы для опыта.</p>
     <p>Статья изложена по печатному тексту. Масса 69,723 дана по современным данным. Вид весов, полости, слияние и показания в мг — реконструкция, размеры увеличены. Плотность воды принята за 1 г/см³, подвес обнулён, влиянием воздуха пренебрегаем.</p>
     <p>Металл в начале при 21 °C. Температуру кожи можно изменить во вкладке «Почему так» на ладони. Форма кристалла, плёнка и след пальца условны. Отражение комнаты записано в начале опыта. На листе Aᵣ округлены до 70 и 16. Запись хранится только в этом браузере.</p>
     <p>Кисть и кожа — MakeHuman HM08, MargaretToigo и Mindfront (CC0). Звук — USC, Крейг Смит (CC0), collettivocromocinque (общественное достояние). Голоса и музыки нет.</p>
     <p>Дома не повторяйте. Искра и соли — только в лаборатории.</p>
     <button>К опыту</button>
+  </dialog>
+  <dialog class="ga-pause" aria-label="Пауза">
+    <h2>Пауза</h2><div class="ga-slot"></div>
+    <p>Пробел ведёт дальше. Стрелки и WASD двигают прибор. Shift ускоряет шаг.</p>
+    <div class="ga-exit"><button class="ga-continue" autofocus>Продолжить</button><button class="ga-home">Выйти</button></div>
   </dialog>`;
 
 export async function gallium(host:HTMLElement) {
@@ -128,15 +143,27 @@ export async function gallium(host:HTMLElement) {
     audio.start(on);
   }
   select('.ga-waves').setAttribute('d','M16 9l6 6m0-6-6 6');
-  function touch(){ if(!started)listen(true); }
+  function touch(){ if(!started&&navigator.userActivation.isActive)listen(true); }
   speaker.onclick=()=>listen(!started||muted);
 
-  select('header a').onclick=()=>{location.hash='chemistry';location.reload();};
+  const menu=select<HTMLDialogElement>('.ga-pause');
+  select('.ga-slot').append(select('.ga-places'),select('.ga-hide'));
+  select('.ga-hide').textContent='Скрыть подписи · H';
+  const leave=()=>{history.replaceState(null,'',location.pathname);location.reload();};
+  select('.ga-home').onclick=leave;
+  select('.ga-continue').onclick=()=>menu.close();
+  function stopHere(){
+    if(menu.open||dialog.open)return;
+    if(clean)clutter(false);
+    pause(true);menu.showModal();
+  }
+  menu.onclose=()=>pause(false);
+  select('.ga-stop').onclick=stopHere;
   function clutter(off:boolean){
     clean=off;ui.hidden=off;
     canvas.style.cursor=glass.style.cursor=off?'none':'';
   }
-  select('.ga-hide').onclick=()=>clutter(true);
+  select('.ga-hide').onclick=()=>{menu.close();clutter(true);};
   labRestore();
   function labRestore(){
     select('.ga-lab').addEventListener('pointerdown',()=>{if(clean)clutter(false);},{capture:true});
@@ -152,7 +179,7 @@ export async function gallium(host:HTMLElement) {
     }else message.textContent=text;
   }
   const lab=select('.ga-lab');
-  article(select('.ga-article'),{play:audio.play,next:()=>go('balance')});
+  const pages=article(select('.ga-article'),{play:audio.play,next:()=>go('balance')});
   writing(select('.ga-pen'),{play:audio.play});
   const weigh=balance(select('.ga-balance'),{play:audio.play,next:()=>go('palm')});
   const removeGuide=guide(root,dialog,()=>({
@@ -160,11 +187,35 @@ export async function gallium(host:HTMLElement) {
     stage:lab.querySelector<HTMLElement>('.ga-'+view)?.dataset.stage??'',
     heat:warmth(clock-switched,handTemp).liquid,skin:handTemp,
     project:room.point,
+    place:select('time').textContent+' · '+where(),
+    record:view==='balance'?weigh.record():'',
     tryPalm:value=>{handTemp=value;go('palm');}
   }),pause);
-  select('.ga-write').onclick=()=>go('pen');
+  const finale=select('.ga-finale');
+  select('.ga-exam').onclick=select('.ga-write').onclick=()=>go('pen');
+  const page=select('.ga-article'),scale=select('.ga-balance');
+  function step(){
+    if(view==='desk')return 1;
+    if(view==='eye')return optic.lesson==='search'&&sample==='ore'?2:1;
+    return view==='palm'||view==='pen'?4:3;
+  }
+  function where(){
+    return view==='pen'?'Задача после опыта. Доля элемента в оксиде.':
+      ['','1 из 4. Различите свет лампы и искры. Затем найдём незнакомую линию.',
+      '2 из 4. Проверьте линию в новой пробе. Впереди прогноз Менделеева.',
+      '3 из 4. Сверьте свойства и проверьте плотность. Затем согреем металл рукой.',
+      '4 из 4. Проверьте, хватит ли тепла руки. После опыта можно решить задачу.'][step()];
+  }
+  function stamp(){
+    const date=view==='pen'?'Тетрадь  ·  Сегодня':
+      view==='article'?(page.dataset.stage==='post'?'Почта  ·  Ноябрьский выпуск 1875':'Франция  ·  1 мая 1876'):
+      view==='balance'?(['join','cooled','secondAir','secondWater'].includes(scale.dataset.stage!)?'Франция  ·  18 сентября 1876':'Франция  ·  1 мая 1876'):
+      view==='palm'?'Франция  ·  1876  ·  Реконструкция':
+      step()===2&&Number.isFinite(repeat)?'Франция  ·  Ночь на 28 августа 1875':'Франция  ·  27 августа 1875';
+    const label=select('time');if(label.textContent!==date)label.textContent=date;
+  }
   function labels() {
-    root.dataset.view=view;
+    root.dataset.view=view;root.dataset.gesture='';
     const palm=view==='palm', scope=view==='eye';
     const work=view==='article'||view==='balance'||view==='pen';
     glass.hidden=!scope;canvas.hidden=scope||work;lab.hidden=!work;
@@ -177,7 +228,11 @@ export async function gallium(host:HTMLElement) {
     select('.ga-negative').hidden=!scope||optic.lesson!=='search'||sample!=='ore'||optic.stencil>=1;
     select('.ga-actions').hidden=select('.ga-temp').hidden=!palm;
     select('.ga-note').hidden=view!=='desk';
-    select('time').textContent=view==='pen'?'Тетрадь':view==='article'?'Франция  ·  Выпуск от 22 ноября 1875':view==='balance'||palm?'Франция  ·  1876 год':'Франция  ·  27 августа 1875';
+    stamp();finale.hidden=true;
+    root.dataset.step=String(step());
+    root.querySelectorAll<HTMLElement>('[data-step]').forEach(b=>{
+      b.setAttribute('aria-current',Number(b.dataset.step)===step()?'step':'false');
+    });
     root.querySelectorAll<HTMLElement>('button[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
     root.querySelectorAll<HTMLElement>('[data-sample]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sample===(['lamp','match'].includes(optic.lesson)?optic.lesson:sample))));
     hint.hidden=intro.hidden=true;prompt('');
@@ -214,6 +269,8 @@ export async function gallium(host:HTMLElement) {
   function go(id:View){
     touch();audio.play(id==='palm'?'sleeve':id==='article'||id==='pen'?'page':'move');
     if(clean)clutter(false);
+    if(id==='article')pages.mail();
+    if(id==='balance')weigh.reset();
     view=id; switched=clock; heading=pitch=zoom=targetZoom=0;
     closer.textContent='Ближе';breath=0;
     if(id==='eye') {
@@ -221,7 +278,7 @@ export async function gallium(host:HTMLElement) {
       if(Number.isFinite(extinguished)&&optic.lesson==='lamp')teach('spark');
       adapted=clock;selected=clock;
     }
-    if(id==='desk'){extinguished=Infinity;optic.lesson='lamp';revisit=true;adjusted=false;jaws(.78);}
+    if(id==='desk'){found=repeat=extinguished=Infinity;optic.lesson='lamp';revisit=true;adjusted=false;jaws(.78);}
     labels();
   }
   function lamp(){
@@ -231,12 +288,23 @@ export async function gallium(host:HTMLElement) {
   }
   hint.onclick=lamp;
   picker.onclick=()=>{dropdown.hidden=!dropdown.hidden;picker.setAttribute('aria-expanded',String(!dropdown.hidden));};
-  negative.oninput=()=>{optic.stencil=Number(negative.value)/100;};
+  function mask(value:number){
+    optic.stencil=value>=.93?1:clamp(value);negative.value=String(Math.round(100*optic.stencil));
+  }
+  negative.oninput=()=>mask(Number(negative.value)/100);
   negative.onpointerdown=()=>{touch();audio.play('move');};
-  root.querySelectorAll<HTMLElement>('button[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view as View));
+  root.querySelectorAll<HTMLElement>('button[data-view]').forEach(b=>b.onclick=()=>{menu.close();go(b.dataset.view as View);});
   root.querySelectorAll<HTMLElement>('[data-sample]').forEach(b=>b.onclick=()=>{
     const id=b.dataset.sample!;
     if(id==='match'||id==='lamp'){touch();audio.play('glass');teach(id);}else choose(id as Sample);
+  });
+  root.querySelectorAll<HTMLElement>('button[data-step]').forEach(b=>b.onclick=()=>{
+    switch(b.dataset.step){
+      case '1':go('desk');break;
+      case '2':found=repeat=Infinity;choose('ore');go('eye');break;
+      case '3':go('article');break;
+      case '4':go('palm');break;
+    }
   });
   select('.ga-again').onclick=()=>go('palm');
   function magnify(x:number){
@@ -256,8 +324,12 @@ export async function gallium(host:HTMLElement) {
   slider.oninput=()=>{touch();jaws(Number(slider.value)/100);adjusted=true;};
   slider.onpointerdown=()=>{touch();audio.play('click');};
 
+  const covering=()=>view==='eye'&&optic.lesson==='search'&&sample==='ore'&&optic.stencil<.95&&!Number.isFinite(found);
+  function aim(value:number){
+    centre=sample==='ore'&&Math.abs(value-violet)<4.8?violet:clamp(value,400,650);
+  }
   const marker={x:0,y:0};
-  let down:{x:number;y:number;heading:number;pitch:number;centre:number}|undefined;
+  let down:{x:number;y:number;heading:number;pitch:number;centre:number;stencil:number}|undefined;
   function drag(e:PointerEvent){
     if(!down)return;wake();
     const dx=e.clientX-down.x, dy=e.clientY-down.y;
@@ -266,7 +338,8 @@ export async function gallium(host:HTMLElement) {
       optic.choice=-1;
     }
     else if(view==='eye'&&optic.lesson!=='search'){jaws(e.clientX/root.clientWidth);adjusted=true;}
-    else if(view==='eye') centre=eye.aim(down.centre,-dx*glass.width/root.clientWidth);
+    else if(view==='eye'&&covering())mask(down.stencil+dx/(root.clientWidth*.38));
+    else if(view==='eye')aim(eye.aim(down.centre,-dx*glass.width/root.clientWidth));
     else {
       const pos=limits(view==='palm',down.heading-dx*3/root.clientWidth,down.pitch+dy*2.2/root.clientHeight);
       heading=pos.yaw;pitch=pos.pitch;
@@ -274,9 +347,10 @@ export async function gallium(host:HTMLElement) {
   }
   for(const field of [canvas,glass]){
     field.onpointerdown=e=>{
+      if(!e.isPrimary)return;
       if(clean){clutter(false);return;}
       touch();field.setPointerCapture(e.pointerId);
-      down={x:e.clientX,y:e.clientY,heading,pitch,centre};
+      down={x:e.clientX,y:e.clientY,heading,pitch,centre,stencil:optic.stencil};
     };
     field.onpointermove=drag;
     field.onpointercancel=()=>{down=undefined;};
@@ -294,38 +368,64 @@ export async function gallium(host:HTMLElement) {
           else if(Number.isFinite(extinguished))go('eye');
 
         }else if(view==='eye'){
-          if(optic.lesson==='search')centre=eye.aim(centre,(e.clientX/root.clientWidth-.5)*glass.width);
+          if(covering())mask(clamp(e.clientX/root.clientWidth)*1.35);
+          else if(optic.lesson==='search')aim(eye.aim(centre,(e.clientX/root.clientWidth-.5)*glass.width));
           else {jaws(e.clientX/root.clientWidth);adjusted=true;}
           audio.play('click');
         }else magnify(targetZoom>.5?0:1);
       }
       down=undefined;
     };
-    field.onwheel=e=>{
-      e.preventDefault();
-      if(view==='eye'&&optic.lesson==='search')centre=eye.aim(centre,e.deltaY*.45);
-      else if(view==='eye'){jaws(slit-Math.sign(e.deltaY)*.09);adjusted=true;}
-      else magnify(targetZoom-Math.sign(e.deltaY)*.22);
-    };
   }
-  window.addEventListener('keydown',e=>{
-    if(dialog.open||e.altKey||e.ctrlKey||e.metaKey)return;
-    if(e.target instanceof HTMLInputElement && e.target.type!=='range')return;
-    if(e.code==='KeyH'){clutter(!clean);return;}
-    if(e.key==='Escape'){if(clean)clutter(false);else go('desk');return;}
-    if(e.target instanceof HTMLInputElement)return;
+  let delta=0,wheeled=-1000,fast=false;
+  root.addEventListener('wheel',e=>{
+    if(dialog.open||menu.open||view==='pen'||e.ctrlKey||e.metaKey)return;
+    e.preventDefault();
+    const dx=e.deltaX,dy=e.deltaY;
+    const step=(Math.abs(dx)>Math.abs(dy)?dx:dy)*(e.deltaMode===1?16:e.deltaMode===2?240:1)*(e.shiftKey?2:1);
+    if(!step)return;
+    if(e.timeStamp-wheeled>230)delta=0;
+    wheeled=e.timeStamp;delta+=step;
     if(view==='eye'&&optic.lesson==='match'){
-      if(e.key==='ArrowDown'||e.key==='ArrowUp')weighSignature(e.key==='ArrowDown'?1:0);
-      return;
+      if(Math.abs(delta)>22){weighSignature(delta>0?1:0);delta=0;}
+    }else if(covering())mask(optic.stencil+step/230);
+    else if(view==='eye'&&optic.lesson==='search'&&Math.abs(centre-violet)>5)
+      aim(eye.aim(centre,-step*glass.width/root.clientWidth));
+    else if(view==='eye'){jaws(slit-step/260);adjusted=true;}
+    else if(view==='palm'||view==='desk')magnify(targetZoom-step/360);
+    else if(view==='balance'&&scale.dataset.stage==='pick')guess(step*.08);
+  },{...options,passive:false});
+  function guess(dx:number){
+    const r=scale.querySelector('input')!;
+    r.value=String(Number(r.value)+dx);r.dispatchEvent(new Event('input'));
+  }
+  const directions:Record<string,[number,number]>={
+    ArrowUp:[0,-1],KeyW:[0,-1],ArrowDown:[0,1],KeyS:[0,1],
+    ArrowLeft:[-1,0],KeyA:[-1,0],ArrowRight:[1,0],KeyD:[1,0]
+  };
+  function speed(on:boolean){fast=on;alarm.speed(on);}
+  window.addEventListener('keyup',e=>{if(e.key==='Shift')speed(false);},options);
+  window.addEventListener('blur',()=>speed(false),options);
+  window.addEventListener('keydown',e=>{
+    if(dialog.open||menu.open||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key==='Escape'){e.preventDefault();stopHere();return;}
+    if(e.target instanceof HTMLInputElement&&e.target.type!=='range')return;
+    if(e.key==='Shift'){if(!e.repeat)speed(true);return;}
+    if(e.code==='KeyH'){clutter(!clean);return;}
+    if(!directions[e.code]&&e.code!=='Space')return;
+    e.preventDefault();interact();touch();
+    if(e.code==='Space'){if(!e.repeat)advance();return;}
+    const [x,y]=directions[e.code],n=e.shiftKey?3:1;
+    if(view==='eye'&&optic.lesson==='match')weighSignature(x+y>0?1:0);
+    else if(covering())mask(optic.stencil+(x+y)*.13*n);
+    else if(view==='eye'&&optic.lesson==='search'&&x){
+      centre=clamp(centre+x*n*(Math.abs(centre-violet)>6?3:.5),400,650);
     }
-    if(e.code==='Space'&&!(e.target instanceof HTMLButtonElement)){
-      e.preventDefault();if(view==='desk')lamp();else if(view==='palm')magnify(1-targetZoom);
-    }
-    if(view==='eye'){
-      if(e.key==='ArrowLeft'||e.key==='ArrowRight')centre=clamp(centre+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?5:.5),400,650);
-      if(e.key==='ArrowUp'||e.key==='ArrowDown'){
-        jaws(slit+(e.key==='ArrowUp'?.05:-.05));adjusted=true;
-      }
+    else if(view==='eye'){jaws(slit+(x-y)*n*.068);adjusted=true;}
+    else if(view==='balance'&&scale.dataset.stage==='pick')guess((x-y)*n);
+    else if(view==='desk'||view==='palm'){
+      const pos=limits(view==='palm',heading+x*.035*n,pitch-y*.028*n);
+      heading=pos.yaw;pitch=pos.pitch;
     }
   },options);
 
@@ -382,6 +482,10 @@ export async function gallium(host:HTMLElement) {
     const mask=ore&&lesson==='search'&&optic.stencil<.95&&!Number.isFinite(found);
     select('.ga-negative').hidden=!mask;
     select('.ga-scale').hidden=mask||lesson==='match';
+    root.dataset.gesture=mask?'mask':lesson==='match'&&optic.choice<0?'match':
+      (lesson==='search'&&ore&&!Number.isFinite(found)&&Math.abs(centre-violet)>6)?'aim':
+      ((lesson==='lamp'||lesson==='spark')&&(!adjusted||slit>.36))||
+      (ore&&!Number.isFinite(found)&&slit>.31)?'slit':'';
     eye.draw(clock,centre,slit,dark,sample,second,optic);
     audio.update(lesson==='lamp'?0:.225);
   }
@@ -389,34 +493,115 @@ export async function gallium(host:HTMLElement) {
     const heat=warmth(age,handTemp);
     room.draw(true,clock,age,1,0,sample,false,heat.liquid,heading,pitch,zoom);
     const reading=age<2.1?'Кожа ≈ '+handTemp+' °C':handTemp<29.8?'Галлий остался твёрдым':heat.liquid===0?'Галлий нагревается':heat.liquid<1?'Плавление при 29,8 °C':'Галлий расплавился';
-    if(temp.textContent!==reading) temp.textContent=reading;
+    const finish=age>=11.25&&(heat.liquid>=1||handTemp<29.8);
+    if(finish&&finale.hidden){
+      finale.hidden=false;
+      finale.querySelector('p')!.textContent=heat.liquid===1?
+        'По свету узнали галлий. По месту в таблице предсказали его свойства.':
+        'Ладонь холоднее точки плавления. Галлий остался твёрдым.';
+    }
+    if(temp.textContent!==reading)temp.textContent=reading;
+    select('.ga-temp').hidden=finish;
     if(age>3.3&&breath===0){audio.play('inhale');breath++;}
     if(age>5&&breath===1){audio.play('exhale');breath++;}
     if(age>10.2&&breath===2){audio.play('move');breath++;}
     audio.update(0);
   }
   labels();
-  let last=performance.now(),raf=0,timer=0,drawn=0;
-  let held=false;
+  type Sweep={start:number;set:(amount:number)=>void};
+  let sweep:Sweep|undefined;
+  function slide(from:number,to:number,set:(x:number)=>void){
+    sweep={start:clock,set:t=>set(from+t*(to-from))};
+  }
+  function advance(){
+    if(held||document.hidden)return;
+    wake();
+    if(view==='desk'){lamp();return;}
+    if(view==='article'){pages.advance();return;}
+    if(view==='balance'){weigh.advance();return;}
+    if(view==='palm'){if(!finale.hidden)go('pen');else magnify(1-targetZoom);return;}
+    if(view==='pen')return;
+    const action=message.querySelector('button');
+    if(action){action.click();return;}
+    const id=optic.lesson;
+    if(id==='match'){
+      const correct=signatures.indexOf(optic.unknown);
+      slide(optic.offset,correct?1:-1,x=>{
+        optic.offset=x;if(Math.abs(x-(correct?1:-1))<.001)weighSignature(correct);
+      });
+    }else if(covering())slide(optic.stencil,1,mask);
+    else if(id==='search'&&Math.abs(centre-violet)>6)slide(centre,violet,aim);
+    else if(id==='lamp'||id==='spark'||(id==='search'&&slit>.31)){
+      slide(slit,.13,jaws);adjusted=true;audio.play('click');
+    }
+  }
+  const alarm=readingAlarm(advance);
+  let pressing=false;
+  function plan(){
+    if(sweep||pressing||view==='pen'||view==='palm'||clean||!dropdown.hidden){alarm.reset();return;}
+    if(view==='desk'){
+      if(hint.hidden){alarm.reset();return;}
+      alarm.plan('desk',Number.isFinite(extinguished)?2.3:6);return;
+    }
+    if(view==='article'){
+      const n=Number(page.dataset.pairs);
+      if(page.dataset.stage==='post')alarm.plan('post',7.5);
+      else alarm.plan('pair'+n,[8,2.1,1.6,1.15,6][n]);
+      return;
+    }
+    if(view==='balance'){
+      const stage=scale.dataset.stage!;
+      alarm.plan(stage+(scale.dataset.chosen??''),stage==='pick'&&!scale.dataset.chosen?6:stage.endsWith('Water')||stage==='water'?5.5:3.9);
+      return;
+    }
+    const action=message.querySelector('button')?.dataset.action;
+    if(action)alarm.plan(action,action==='article'?3.8:3.2);
+    else if(root.dataset.gesture||optic.lesson==='match')alarm.plan(message.dataset.key!,4.4);
+    else alarm.reset();
+  }
+  function interact(){
+    if(frozen())return;
+    alarm.reset();sweep=undefined;wake();
+  }
+  let last=performance.now(),raf=0,drawn=0;
+  let held=false,paused:Animation[]=[];
+  let resting=false;
   const frozen=()=>held||document.hidden||events.signal.aborted;
   function stop(){
-    clearTimeout(timer);cancelAnimationFrame(raf);raf=timer=0;
+    cancelAnimationFrame(raf);raf=0;
     room.rest();
   }
   function wake(){
     if(frozen()||!initialized)return;
-    clearTimeout(timer);timer=0;
+    if(!raf&&resting){last=performance.now();resting=false;}
     room.wake();
     if(!raf)raf=requestAnimationFrame(frame);
   }
   function pause(on:boolean){
+    if(!paused.length&&(held!==on||document.hidden)){
+      if(on||document.hidden){
+        paused=root.getAnimations({subtree:true}).filter(a=>a.playState==='running');
+        paused.forEach(a=>a.pause());
+      }
+    }
     held=on;stop();
+    if(!frozen()){paused.forEach(a=>a.play());paused=[];}
+    alarm.hold(frozen());
     audio.pause(frozen());
     last=performance.now();wake();
   }
   document.addEventListener('visibilitychange',()=>pause(held),options);
-  for(const name of ['input','pointerdown','pointerup','keydown','wheel','click'] as const)
-    root.addEventListener(name,wake,{...options,capture:true});
+  root.addEventListener('pointerdown',e=>{
+    if(frozen()||!e.isPrimary||(e.target as Element).closest('.ga-about,.ga-stop'))return;
+    pressing=true;interact();
+    if(!(e.target as Element).closest('.ga-sound'))touch();
+  },{...options,capture:true});
+  for(const name of ['pointercancel','pointerup'] as const)window.addEventListener(name,e=>{
+    if(e.isPrimary&&pressing){pressing=false;interact();}
+  },options);
+  for(const name of ['input','wheel','click'] as const)root.addEventListener(name,e=>{
+    if(!(e.target as Element).closest('.ga-about,.ga-stop,dialog'))interact();
+  },{...options,capture:true});
   function frame(now:number){
     raf=0;
     if(frozen())return;
@@ -425,7 +610,11 @@ export async function gallium(host:HTMLElement) {
     if(dirty)resize();
     if(gl&&!room.begin(now)){wake();return;}
     const previous=clock,dt=Math.max(0,(now-last)/1000);
-    last=drawn=now;clock+=dt;
+    last=drawn=now;clock+=dt*(fast?2:1);
+    if(sweep){
+      const t=clamp((clock-sweep.start)/1.1);sweep.set(ease(t));
+      if(t===1)sweep=undefined;
+    }
     const age=clock-switched;
     zoom+=(targetZoom-zoom)*(1-Math.exp(-dt*4));
     cover.style.opacity=String(1-ease(age/.42));
@@ -435,19 +624,20 @@ export async function gallium(host:HTMLElement) {
       resize();observe();
       moving ||= optic.lesson==='search'||(optic.lesson==='salt'&&clock-selected<3.1);
     }
-    else if(view==='palm'){palm(age);moving=age<13||Math.abs(zoom-targetZoom)>.001;}
-    else {audio.update(0);if(view==='balance')moving=weigh(clock)||moving;}
+    else if(view==='palm'){palm(age);moving=!!finale.hidden||age<13||Math.abs(zoom-targetZoom)>.001;}
+    else {audio.update(0);if(view==='balance')moving=weigh.update(clock)||moving;}
     if(first){
       first=false;loading.remove();jaws(Number(jaw.value)/100);
       root.dataset.ready='true';
     }
-    if(moving)wake();
-    else room.rest();
+    stamp();plan();
+    if(moving||sweep)wake();
+    else{room.rest();resting=true;}
   }
   initialized=true;wake();
   window.addEventListener('hashchange',()=>{if(location.hash!=='#gallij')location.reload();},options);
   return {leave(){
-    stop();observer.disconnect();removeGuide();events.abort();void audio.close();
+    alarm.reset();stop();observer.disconnect();removeGuide();events.abort();void audio.close();
     room.dispose();root.remove();
   }};
 }

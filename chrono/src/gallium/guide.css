@@ -38,3 +38,15 @@
  .ga .ga-answer{padding:.76em}
  .ga .ga-more{font-size:12px}
 }
+
+.ga-heading h2{font:500 1.52em var(--serif);margin:0}
+.ga-guide .ga-answer section{max-height:65vh;margin-bottom:0}
+.ga-answer details>summary{cursor:pointer;color:#f7daaa;padding:.47em .1em;line-height:1.16}
+.ga-answer details>summary::marker{color:#b89468;font-size:.68em}
+.ga-answer details[open]>summary{color:white}
+.ga-answer section>details+details{border-top:1px solid #af8c5b49}
+.ga-answer details details{margin-left:.5em;font-size:.88em}
+.ga-answer section>details>p:last-of-type{color:#ffe6bd}
+.ga .ga-guide .ga-heading .ga-dismiss{font:400 1.55em/1 var(--sans);border:0;width:auto}
+.ga .ga-answer button{margin-right:0}
+@media(max-aspect-ratio:1/1){.ga-guide .ga-answer section{max-height:36vh}}
