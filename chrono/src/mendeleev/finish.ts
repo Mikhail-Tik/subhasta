@@ -2,28 +2,52 @@ import * as T from 'three';
 
 /* What the portions, the glass, the water and the small fires are made of. All of it stands in one lamp's light, with the blue of a window behind the eye. */
 export const LIT = { lamp: { value: new T.Vector3() }, glow: { value: new T.Color() }, time: { value: 0 } };
-const N3 = `float h3(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+const N3 = `vec3 unit3(vec3 v) { return v * inversesqrt(max(dot(v,v), .000001)); }
+float h3(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
 float n3(vec3 p) { vec3 i = floor(p), f = p - i; f = f * f * (3. - 2. * f); return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y), mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }
 float f3(vec3 p) { return .52 * n3(p) + .27 * n3(p * 2.1 + 3.) + .14 * n3(p * 4.3 + 7.) + .07 * n3(p * 8.9 + 1.); }`;
 
 export interface Finish extends T.MeshStandardMaterial { /** 0..1: how red-hot; what light it gives of itself */ own: { hot: { value: number }; self: { value: T.Color }; frost: { value: number }; /** how far the air has dulled the cut: 0 bright, 1 its crust */ dull: { value: number }; /** its own light shows only over this height */ over: { value: number } } }
 /** a portion: its colours are kept at its corners (tools/mendeleev/things.py); `through`: light goes into it, as into wax or spar */
-export function portion(through = 0, fine = 1): Finish {
+export function portion(through = 0, fine = 1, alkali = false): Finish {
   const m = new T.MeshStandardMaterial({ roughness: 1, metalness: 1 }) as Finish;
   m.own = { hot: { value: 0 }, self: { value: new T.Color(0, 0, 0) }, frost: { value: 0 }, dull: { value: 0 }, over: { value: -9 } };
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, LIT, m.own, { through: { value: through }, fine: { value: fine } });
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 tone; attribute vec4 gloss; varying vec4 vTone; varying vec3 vGloss; varying vec3 vL, vW;')
-      .replace('#include <project_vertex>', 'vTone = tone; vGloss = gloss.xyz; vL = position; vW = (modelMatrix * vec4(transformed, 1.)).xyz;\n#include <project_vertex>');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vTone; varying vec3 vGloss; varying vec3 vL, vW; float gDull = 0.; uniform mat3 normalMatrix; uniform vec3 lamp, glow, self; uniform float hot, dull, over, through, fine;\n${N3}`)
-      .replace('#include <color_fragment>', 'vec3 tint = pow(vTone.rgb, vec3(2.2)); float dirt = f3(vL * 38.); if (vGloss.z > .5) { gDull = smoothstep(.0, .55, dull * 1.55 - f3(vL * 20.)); tint = mix(tint, mix(vec3(.30, .28, .26), vec3(.52, .50, .46), f3(vL * 46.)), gDull * .86); } diffuseColor.rgb = tint * mix(1., .72 + .56 * dirt, smoothstep(.22, .5, vGloss.x));')
+    Object.assign(s.uniforms, LIT, m.own, { alkali: { value: alkali }, through: { value: through }, fine: { value: fine } });
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 tone; attribute vec4 gloss; varying vec4 vTone; varying vec4 vGloss; varying vec3 vL, vW;')
+      .replace('#include <project_vertex>', 'vTone = tone; vGloss = gloss; vL = position; vW = (modelMatrix * vec4(transformed, 1.)).xyz;\n#include <project_vertex>');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vTone; varying vec4 vGloss; varying vec3 vL, vW; float gDull = 0.; uniform bool alkali; uniform mat3 normalMatrix; uniform vec3 lamp, glow, self; uniform float hot, dull, over, through, fine;\n${N3}`)
+      .replace('#include <color_fragment>', 'vec3 tint = pow(max(vTone.rgb,vec3(0.)), vec3(2.2)); float dirt = f3(vL * 38.); if (vGloss.z > .5) { gDull = smoothstep(.0, .55, dull * 1.55 - f3(vL * 20.)); tint = mix(tint, mix(vec3(.30, .28, .26), vec3(.52, .50, .46), f3(vL * 46.)), gDull * .86); } diffuseColor.rgb = tint * mix(1., .72 + .56 * dirt, smoothstep(.22, .5, vGloss.x));')
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vGloss.z > .5 ? mix(.07 + .10 * n3(vec3(vL.y * 260. + vL.x * 40., vL.x * 9., 3.)), .62, gDull) : clamp(vGloss.x + (f3(vL * 60.) - .5) * .34 * fine * smoothstep(.12, .6, vGloss.x), .06, 1.);')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vGloss.y * (1. - .85 * gDull);')
-      .replace('#include <normal_fragment_maps>', `{ float seen = smoothstep(9., 2., length(vViewPosition)), e = .0022, k = (vGloss.z > .5 ? mix(.0016, .05, gDull) : fine * (.018 + .27 * vGloss.x * vGloss.x)) * seen; vec3 p = vL * 42.; vec3 q = p * 3.3 + 5.;
+      .replace('#include <normal_fragment_maps>', `{ float seen = 1. - smoothstep(2., 9., length(vViewPosition)), e = .0022, k = (vGloss.z > .5 ? mix(.0016, .05, gDull) : fine * (.018 + .27 * vGloss.x * vGloss.x)) * seen; vec3 p = vL * 42.; vec3 q = p * 3.3 + 5.;
         #define H3(o) (f3(p + (o) * 42.) + .30 * n3(q + (o) * 138.))
-        float h = H3(vec3(0.)); vec3 g = vec3(H3(vec3(e, 0., 0.)), H3(vec3(0., e, 0.)), H3(vec3(0., 0., e))) - h; g = normalMatrix * g; g -= normal * dot(g, normal); normal = normalize(normal - g * k * 3.4); if (vGloss.z > .5) { vec3 b = vec3(n3(vL * 13.) - .5, n3(vL * 13. + 7.) - .5, 0.) * .13 + vec3(0., n3(vec3(vL.y * 230. + vL.x * 36., vL.x * 7., 1.)) - .5, 0.) * .045; normal = normalize(normal + normalMatrix * b * (1. - .6 * gDull)); } }`)
+        float h = H3(vec3(0.)); vec3 g = vec3(H3(vec3(e, 0., 0.)), H3(vec3(0., e, 0.)), H3(vec3(0., 0., e))) - h; g = normalMatrix * g; g -= normal * dot(g, normal); normal = unit3(normal - g * k * 3.4); if (vGloss.z > .5) { vec3 b = vec3(n3(vL * 13.) - .5, n3(vL * 13. + 7.) - .5, 0.) * .13 + vec3(0., n3(vec3(vL.y * 230. + vL.x * 36., vL.x * 7., 1.)) - .5, 0.) * .045; normal = unit3(normal + normalMatrix * b * (1. - .6 * gDull)); } }`)
       .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= vTone.a; reflectedLight.indirectSpecular *= mix(vTone.a, 1., .25); reflectedLight.directDiffuse *= mix(vTone.a, 1., .6);')
-      .replace('#include <opaque_fragment>', `{ vec3 L = lamp - vW, V = normalize(cameraPosition - vW); float d2 = dot(L, L); L = normalize(L); vec3 nw = normalize((vec4(normal, 0.) * viewMatrix).xyz);
+      .replace('#include <opaque_fragment>', `{ vec3 L = lamp - vW, V = unit3(cameraPosition - vW); float d2 = max(dot(L, L),.0001); L = unit3(L); vec3 nw = unit3((vec4(normal, 0.) * viewMatrix).xyz);
+        /* Cool window opposite the desk lamp. The broad, broken reflection moves across
+           the oxide. The knife face catches a much narrower line until air dulls it. */
+        vec3 ray = reflect(-V, nw);
+        float daylight = .14 + .86 * clamp(glow.r / 260., 0., 1.);
+        if (alkali) {
+          float streak = n3(vec3(vL.x * 7., (vL.y + .16 * vL.x) * 490., vL.z * 8.));
+          float band = ray.y - .22 * ray.x + .14 + .035 * (streak - .5);
+          float sky = smoothstep(-.64, .44, ray.y + .15 * ray.x);
+          float windowLine = exp(-band * band * 110.);
+          float oxidized = (.034 + .077 * dirt + .063 * sky + .046 * windowLine) * (.76 + .45 * dirt);
+          float fresh = .125 + .21 * sky + .65 * windowLine + .16 * streak;
+          float flash = smoothstep(.16, .76, vGloss.z) * (1. - gDull);
+          outgoingLight += vec3(.83,.93,1.06) * daylight * mix(oxidized, fresh, flash) * mix(.60, 1., vTone.a);
+        }
+        if (vGloss.w > .5) {
+          float ridge = vL.y + .0038 * sin(17. * vL.x + .65 * vL.z) - .006 * vL.z;
+          float flute = sin(ridge * 532. + 1.2 * sin(ridge * 238.) + dirt * .85);
+          float side = 1. - smoothstep(.48, .94, abs(nw.y));
+          float edge = smoothstep(.76, .99, flute) * side;
+          float fold = .5 + .5 * sin(ridge * 122. + 17. * vL.x);
+          outgoingLight *= 1. + side * (flute * .32 - .1);
+          outgoingLight += vec3(.65,.78,.92) * daylight * (.022 + .041 * dirt + edge * (.035 + .33 * fold)) * vTone.a;
+        }
         float back = pow(max(0., dot(-V, L)) * .5 + .5, 3.) * (.35 + .65 * max(0., 1. - dot(nw, V)));
         outgoingLight += tint * glow / d2 * through * (back * .9 + .10) * mix(vTone.a, 1., .4);
         float k = hot * (.6 + .8 * n3(vL * 60. + vec3(0., time * .4, 0.))); outgoingLight += vec3(1., .055 + .42 * k * k, .012 * k) * k * k * 5.5; outgoingLight += self * smoothstep(over - .015, over + .03, vW.y) * (.65 + .7 * f3(vL * 26. + vec3(0., time * .25, 0.))); }\n#include <opaque_fragment>`)
@@ -40,8 +64,8 @@ export function clear(o: { tint: number; thin?: number; edge?: number; rough?: n
     Object.assign(s.uniforms, LIT, { tint: { value: new T.Color(o.tint) }, thin: { value: o.thin ?? .05 }, edge: { value: o.edge ?? .55 }, frost: m.frost });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vL, vW;').replace('#include <project_vertex>', 'vL = position; vW = (modelMatrix * vec4(transformed, 1.)).xyz;\n#include <project_vertex>');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vL, vW; uniform vec3 tint, lamp, glow; uniform float thin, edge, frost, time;\n${N3}`)
-      .replace('#include <opaque_fragment>', `float nv = abs(dot(normal, normalize(vViewPosition))), rim = pow(1. - nv, 2.6), a = mix(thin, edge, rim);
-        vec3 V = normalize(cameraPosition - vW), L = lamp - vW; float d2 = dot(L, L), back = pow(max(0., dot(-V, normalize(L))), 4.);
+      .replace('#include <opaque_fragment>', `float nv = abs(dot(normal, unit3(vViewPosition))), rim = pow(max(0.,1. - nv), 2.6), a = mix(thin, edge, rim);
+        vec3 V = unit3(cameraPosition - vW), L = lamp - vW; float d2 = max(dot(L, L),.0001), back = pow(max(0., dot(-V, unit3(L))), 4.);
         vec3 body = tint * a * (.05 + glow.r / d2 * (.05 + .55 * back + .22 * rim));
         float f = frost * smoothstep(.15, .75, frost * 1.3 + f3(vL * 11.) - .55); a = mix(a, .82, f); body = mix(body, vec3(.70, .74, .74) * (.05 + glow.r / d2 * (.11 + .5 * back)) * (.85 + .3 * n3(vL * 160.)), f);
         gl_FragColor = vec4(outgoingLight * (1. - f * .9) + body, a);`);
@@ -50,16 +74,16 @@ export function clear(o: { tint: number; thin?: number; edge?: number; rough?: n
 }
 
 const FACE = `varying vec2 vUv; varying vec3 vC; uniform vec2 size; uniform float lean;
-void main() { vUv = uv; vec4 c = modelMatrix * vec4(0., 0., 0., 1.); vC = c.xyz; vec3 r = normalize(vec3(viewMatrix[0][0], 0., viewMatrix[2][0])); vec3 p = c.xyz + r * (position.x * size.x + lean * uv.y * uv.y) + vec3(0., 1., 0.) * uv.y * size.y; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.); }`;
+void main() { vUv = uv; vec4 c = modelMatrix * vec4(0., 0., 0., 1.); vC = c.xyz; vec3 r = vec3(viewMatrix[0][0], 0., viewMatrix[2][0]); r /= max(.0001, length(r)); vec3 p = c.xyz + r * (position.x * size.x + lean * uv.y * uv.y) + vec3(0., 1., 0.) * uv.y * size.y; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.); }`;
 /** a small flame: a tongue with a blue root, a hollow by the wick and a warm coat; `cold` is sulphur's, all blue */
 export function flame(size: [number, number], hue: 'wood' | 'sulphur' | 'sodium' | 'magnesium', seed: number) {
   const u = { size: { value: new T.Vector2(...size) }, lean: { value: 0 }, power: { value: 1 }, seed: { value: seed }, time: LIT.time };
   const tone = { wood: 'mix(mix(vec3(1., .20, .02), vec3(1., .62, .18), core), vec3(1., .86, .48), core * core)', sulphur: 'mix(vec3(.04, .10, .95), vec3(.22, .42, 1.), core)', sodium: 'mix(vec3(1., .42, .01), vec3(1., .72, .10), core)', magnesium: 'vec3(.92, .97, 1.)' }[hue];
   const m = new T.ShaderMaterial({ vertexShader: FACE, uniforms: u, transparent: true, depthWrite: false, blending: T.AdditiveBlending, fragmentShader: `varying vec2 vUv; uniform float power, seed, time; ${N3}
     void main() { float y = vUv.y, x = (vUv.x - .5) * 2.; x += (n3(vec3(y * 2.6 - time * 3.1, seed, time * .7)) - .5) * .9 * y * y + (n3(vec3(y * 7. - time * 6., seed + 4., 0.)) - .5) * .35 * y;
-      float tall = .80 + .16 * n3(vec3(time * 2.3, seed, 2.)), t = y / tall, w = .46 * pow(max(0., 1. - t), .62) * smoothstep(-.06, .20, t) + .001;
-      float d = abs(x) / w, body = smoothstep(1., .55, d) * step(t, 1.), core = smoothstep(.95, .1, d) * smoothstep(.02, .30, t), root = smoothstep(.26, .02, t);
-      vec3 c = ${tone} * mix(.45, 1.25, core); c = mix(c, vec3(.05, .13, .6), root * ${hue === 'sulphur' || hue === 'magnesium' ? '.2' : '.75'}); float wick = 1. - .55 * smoothstep(.5, .0, d) * smoothstep(.34, .08, t);
+      float tall = .80 + .16 * n3(vec3(time * 2.3, seed, 2.)), t = y / max(tall,.001), w = .46 * pow(max(0., 1. - t), .62) * smoothstep(-.06, .20, t) + .001;
+      float d = abs(x) / max(w,.001), body = (1. - smoothstep(.55, 1., d)) * step(t, 1.), core = (1. - smoothstep(.1, .95, d)) * smoothstep(.02, .30, t), root = (1. - smoothstep(.02, .26, t));
+      vec3 c = ${tone} * mix(.45, 1.25, core); c = mix(c, vec3(.05, .13, .6), root * ${hue === 'sulphur' || hue === 'magnesium' ? '.2' : '.75'}); float wick = 1. - .55 * (1. - smoothstep(.0, .5, d)) * (1. - smoothstep(.08, .34, t));
       gl_FragColor = vec4(c * body * wick * power * ${hue === 'sulphur' ? '1.5' : hue === 'magnesium' ? '40.' : '6.0'}, 1.); }` });
   const mesh = new T.Mesh(new T.PlaneGeometry(1, 1).translate(0, .5, 0), m); mesh.frustumCulled = false; mesh.renderOrder = 8;
   return { mesh, u };
@@ -72,8 +96,8 @@ export function cloud(count: number, tint: number, o: { size: number; dense: num
   const m = new T.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor,
     vertexShader: `attribute vec4 puff; attribute vec2 more; varying vec2 vUv; varying vec3 vW; varying float vA, vS; uniform float size; void main() { vUv = uv; vA = more.x; vS = more.y; vec4 v = viewMatrix * vec4(puff.xyz, 1.); v.xy += position.xy * size * puff.w * vec2(1., ${o.shine === 0 ? '.42' : '1.'}); vW = puff.xyz; gl_Position = projectionMatrix * v; }`,
     fragmentShader: `varying vec2 vUv; varying vec3 vW; varying float vA, vS; uniform vec3 tint, lamp, glow; uniform float dense, time; ${N3}
-      void main() { vec2 p = vUv * 2. - 1.; float r = length(p), n = f3(vec3(p * 1.7 + vS * 9., time * .16 + vS)); float a = smoothstep(1., .1, r + (n - .5) * 1.3) * vA * dense; if (a < .002) discard;
-        vec3 L = lamp - vW; vec3 V = normalize(vW - cameraPosition); float d2 = dot(L, L), ph = .25 + 1.6 * pow(max(0., dot(normalize(L), V)), 5.);
+      void main() { vec2 p = vUv * 2. - 1.; float r = length(p), n = f3(vec3(p * 1.7 + vS * 9., time * .16 + vS)); float a = (1. - smoothstep(.1, 1., r + (n - .5) * 1.3)) * vA * dense; if (a < .002) discard;
+        vec3 L = lamp - vW; vec3 V = unit3(vW - cameraPosition); float d2 = max(dot(L, L),.0001), ph = .25 + 1.6 * pow(max(0., dot(unit3(L), V)), 5.);
         gl_FragColor = vec4(tint * (.030 + glow / d2 * ph * .30 * (.6 + .8 * n)) * a, a * .75); }` });
   const mesh = new T.Mesh(g, m); mesh.frustumCulled = false; mesh.renderOrder = 7;
   return { mesh, count, set(i: number, x: number, y: number, z: number, s: number, a: number, seed: number) { puff.setXYZW(i, x, y, z, s); more.setXY(i, a, seed); }, done() { puff.needsUpdate = more.needsUpdate = true; } };

@@ -17,8 +17,19 @@ const NOISE = `float hh(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(
 float hn(vec2 p) { vec2 i = floor(p), f = p - i; f = f * f * (3. - 2. * f); return mix(mix(hh(i), hh(i + vec2(1,0)), f.x), mix(hh(i + vec2(0,1)), hh(i + vec2(1,1)), f.x), f.y); }`;
 
 export async function hands(scene: T.Scene) {
-  const [r, skin, bump] = await Promise.all([fetch(bin).then((x) => { if (!x.ok) throw new Error(bin); return x.arrayBuffer(); }), new T.TextureLoader().loadAsync(skinPic), new T.TextureLoader().loadAsync(normalPic)]);
-  skin.colorSpace = T.SRGBColorSpace; skin.anisotropy = bump.anisotropy = 8;
+  const [r, skin, bump] = await Promise.all([fetch(bin).then((x) => { if (!x.ok || x.headers.get('content-type')?.includes('text/html')) throw new Error(bin); return x.arrayBuffer(); }), new T.TextureLoader().loadAsync(skinPic), new T.TextureLoader().loadAsync(normalPic)]);
+  // Packed arrays, with no file header. Reject a fallback page or a truncated mesh.
+  const fail = (): never => { skin.dispose(); bump.dispose(); throw new Error('Повреждена модель руки'); };
+  const [end, indices] = info.parts.cuff.index;
+  if (r.byteLength !== end + indices * Uint16Array.BYTES_PER_ELEMENT) fail();
+  for (const p of Object.values(info.parts)) {
+    const count = p.position[1] / 3;
+    for (const i of new Uint16Array(r, p.index[0], p.index[1])) if (i >= count) fail();
+    for (const [offset, length] of [p.position, p.normal])
+      for (const x of new Float32Array(r, offset, length)) if (!Number.isFinite(x) || Math.abs(x) > 2) fail();
+  }
+  for (const j of new Uint8Array(r, info.parts.hand.joint[0], info.parts.hand.joint[1])) if (j >= info.joints.length + 2) fail();
+  skin.colorSpace = T.SRGBColorSpace; skin.anisotropy = bump.anisotropy = 4;
   const part = (n: 'hand' | 'sleeve' | 'cuff'): T.BufferGeometry => {
     const p = info.parts[n] as Record<string, number[]>, g = new T.BufferGeometry(), f = (k: string): Float32Array => new Float32Array(r, p[k]![0], p[k]![1]);
     g.setAttribute('position', new T.BufferAttribute(f('position'), 3)); g.setAttribute('normal', new T.BufferAttribute(f('normal'), 3)); g.setIndex(new T.BufferAttribute(new Uint16Array(r, p.index![0], p.index![1]), 1));
@@ -26,20 +37,23 @@ export async function hands(scene: T.Scene) {
     return g;
   };
   const G = { hand: part('hand'), sleeve: part('sleeve'), cuff: part('cuff') };
-  const flesh = new T.MeshPhysicalMaterial({ map: skin, normalMap: bump, normalScale: new T.Vector2(.9, .9), color: 0xffe9dc, roughness: .52, sheen: .25, sheenRoughness: .5, sheenColor: new T.Color(0x8a3a20) });
+  const flesh = new T.MeshPhysicalMaterial({ map: skin, normalMap: bump, normalScale: new T.Vector2(.84, .84), color: 0xf4f1f1, roughness: .61, sheen: .12, sheenRoughness: .64, sheenColor: new T.Color(0x956a57) });
   /* the light goes a little way into it and comes out red */
-  flesh.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `{ float e = 1. - abs(dot(normal, normalize(vViewPosition))); outgoingLight += diffuseColor.rgb * vec3(.045, .012, .006) * (.4 + e); }\n#include <opaque_fragment>`); };
+  flesh.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `{ vec3 V = vViewPosition / max(.0001,length(vViewPosition));
+    float e = 1. - clamp(abs(dot(normal, V)),0.,1.);
+    float windowLight = .52 + .48 * clamp(dot(normal,vec3(-.61,.36,.70)), -1., 1.);
+    outgoingLight += diffuseColor.rgb * (vec3(.054, .020, .016) * (.28 + e) + vec3(.058,.095,.152) * windowLight); }\n#include <opaque_fragment>`); };
   const cloth = (c: number, weave: number, rough: number, sheen: number, bend: { value: T.Matrix4 }): T.MeshPhysicalMaterial => {
     const m = new T.MeshPhysicalMaterial({ color: c, roughness: rough, sheen, sheenRoughness: .55, sheenColor: new T.Color(0x6b5138), side: T.DoubleSide });
     m.onBeforeCompile = (s) => {
       s.uniforms.bend = bend;      /* past the elbow the sleeve goes with the upper arm */
-      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vQ; uniform mat4 bend;').replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nfloat past = smoothstep(.205, .315, position.y); objectNormal = normalize(mix(objectNormal, mat3(bend) * objectNormal, past));').replace('#include <begin_vertex>', '#include <begin_vertex>\nvQ = position; transformed = mix(transformed, (bend * vec4(transformed, 1.)).xyz, past);');
-      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vQ;\n${NOISE}`).replace('#include <color_fragment>', `vec2 w = vec2(atan(vQ.x, vQ.z) * .05, vQ.y) * ${weave.toFixed(1)}; float th = .5 + .5 * sin((w.x + w.y) * 6.283); float fz = hn(w * 2.1) * .5 + hn(w * .31) * .5; diffuseColor.rgb *= .62 + .30 * th + .42 * fz;`)
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vQ; uniform mat4 bend;').replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nfloat past = smoothstep(.205, .315, position.y); objectNormal = mix(objectNormal, mat3(bend) * objectNormal, past); objectNormal /= max(.00001, length(objectNormal));').replace('#include <begin_vertex>', '#include <begin_vertex>\nvQ = position; transformed = mix(transformed, (bend * vec4(transformed, 1.)).xyz, past);');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vQ;\n${NOISE}`).replace('#include <color_fragment>', `vec2 w = vec2(atan(vQ.x, abs(vQ.z)<.000001 ? .000001 : vQ.z) * .05, vQ.y) * ${weave.toFixed(1)}; float th = .5 + .5 * sin((w.x + w.y) * 6.283); float fz = hn(w * 2.1) * .5 + hn(w * .31) * .5; diffuseColor.rgb *= .62 + .30 * th + .42 * fz;`)
         .replace('#include <normal_fragment_maps>', `normal = normalize(normal + vec3(cos((w.x + w.y) * 6.283) * .10 + (hn(w * 1.3) - .5) * .30, (hn(w * 1.3 + 9.) - .5) * .30, 0.));`);
     };
     return m;
   };
-  const wools: T.Material[] = [], linen = cloth(0xe2dccd, 1500, .86, .15, { value: new T.Matrix4() });
+  const joints: T.Skeleton[] = [], wools: T.Material[] = [], linen = cloth(0xe2dccd, 1500, .86, .15, { value: new T.Matrix4() });
 
   const make = (side: 1 | -1) => {
     /* `side` 1 is the right hand. The mirror turns the picture, not the reckoning: all is told for the right and mirrored over x */
@@ -49,6 +63,7 @@ export async function hands(scene: T.Scene) {
     J.forEach((p, i) => { const b = new T.Bone(); b.rotation.order = 'YXZ'; if (i % 3) { b.position.copy(p).sub(J[i - 1]!); bones[i - 1]!.add(b); } else { b.position.copy(p); root.add(b); } bones.push(b); });
     const wrist = new T.Bone(); root.add(wrist); bones.push(root, wrist);
     const mesh = new T.SkinnedMesh(G.hand, flesh); mesh.add(root); mesh.bind(new T.Skeleton(bones, [...J.map((p) => new T.Matrix4().makeTranslation(-p.x, -p.y, -p.z)), new T.Matrix4(), new T.Matrix4()]), new T.Matrix4());
+    joints.push(mesh.skeleton);
     mesh.frustumCulled = false; mesh.castShadow = mesh.receiveShadow = true; mesh.matrixAutoUpdate = false;
     const bend = { value: new T.Matrix4() }, wool = cloth(0x5a4a3b, 520, .92, .9, bend); wools.push(wool);
     const sleeve = new T.Group(), a = new T.Mesh(G.sleeve, wool), b = new T.Mesh(G.cuff, linen); for (const x of [a, b]) { x.castShadow = x.receiveShadow = true; x.frustumCulled = false; sleeve.add(x); } sleeve.matrixAutoUpdate = false;
@@ -65,7 +80,7 @@ export async function hands(scene: T.Scene) {
           const late = [0, .04, .10, .16, .22][f]!, u = ease(late, .78 + late, k), n = f * 3 + i;
           bones[n]!.quaternion.slerpQuaternions(turns[from][n]!, turns[to][n]!, u).multiply(q0.setFromAxisAngle(Z.set(0, 0, 1), .016 * Math.sin(t * (.7 + f * .13) + f * 1.9 + i)));
         }
-        const d = v0.copy(at).sub(shoulder), L = Math.min(d.length(), FORE + UPPER - .06); d.normalize(); const x = (UPPER * UPPER - FORE * FORE + L * L) / (2 * L), h = Math.sqrt(Math.max(1e-5, UPPER * UPPER - x * x));
+        const d = v0.copy(at).sub(shoulder), L = T.MathUtils.clamp(d.length(), UPPER - FORE + .001, FORE + UPPER - .06); d.normalize(); const x = (UPPER * UPPER - FORE * FORE + L * L) / (2 * L), h = Math.sqrt(Math.max(1e-5, UPPER * UPPER - x * x));
         /* of all the ways to bend, the nearest to the side it leans to that keeps the elbow over the desk */
         v1.copy(out).addScaledVector(d, -out.dot(d)).normalize(); const low = shoulder.y + d.y * x; let go = 0; for (let i = 0; i < 40; i++) { go = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * .08; if (low + v2.copy(v1).applyAxisAngle(d, go).y * h > .62) break; }
         E.copy(v1.applyAxisAngle(d, go)).multiplyScalar(h).addScaledVector(d, x).add(shoulder);
@@ -81,7 +96,7 @@ export async function hands(scene: T.Scene) {
   const right = make(1), left = make(-1);
   return {
     right, left,
-    dispose(): void { for (const g of Object.values(G)) g.dispose(); for (const m of [flesh, linen, ...wools]) m.dispose(); skin.dispose(); bump.dispose(); right.whole.removeFromParent(); left.whole.removeFromParent(); },
+    dispose(): void { for (const skeleton of joints) skeleton.dispose(); for (const g of Object.values(G)) g.dispose(); for (const m of [flesh, linen, ...wools]) m.dispose(); skin.dispose(); bump.dispose(); right.whole.removeFromParent(); left.whole.removeFromParent(); },
   };
 }
 
