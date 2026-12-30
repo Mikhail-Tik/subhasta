@@ -38,7 +38,7 @@ export function steer(p:Pilot,want:number,dt:number){
  if(dist>0&&dist<=advance){
    p.splash=.36+.64*strike
    if(stone===248&&p.fork===1){p.splash=1;p.wet+=2}
-   else if(p.big&&strike>.12)p.wet+=strike>.43?2:1
+   else if(stone!==248&&p.big&&strike>.12)p.wet+=strike>.43?2:1
  }
  p.t+=dt;p.z+=advance
 }

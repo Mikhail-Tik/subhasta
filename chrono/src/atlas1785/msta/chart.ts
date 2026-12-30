@@ -70,7 +70,7 @@ function pitcher(c:C,s:State){
  brush(c,'#fae0a1','M0 0Q-5 -5 6 -31L12 -36M22 -33Q28 -17 44 -7M24 -36Q31 -20 48 -9',2)
  brush(c,'#6c3b1b','M16 -9L13 -14Q10 -11 5 -9M18 -24L27 -12',2)
  c.translate(78,-32);c.scale(-.54,.54);c.rotate(-.46)
- c.drawImage(sleeve,0,0,880,360,-2460,-120,2150,240);c.drawImage(sleeve,-895,-120,960,240);c.drawImage(hand,-119,-71,165,143);c.restore()
+ c.drawImage(sleeve,0,0,975,360,-2460,-120,2216,240);c.drawImage(sleeve,973,0,467,360,-246,-120,311,240);c.drawImage(hand,-119,-71,165,143);c.restore()
 }
 function pour(c:C,s:State){
  relief??=hillshade()
@@ -111,16 +111,19 @@ function teacher(c:C,s:State){
  brush(c,'#a58459','M-7 8L-5 30L18 29L9 5Z')
  face(c,true,-aim)
  brush(c,grad(c,19,83,'#585b46','#273932','#192723'),
- 'M-10 25L6 16L16 12Q28 26 32 36L45 149L-25 150Q-21 114 -28 82L-21 56Z')
- brush(c,'#c19858','M-25 143L-23 102L-27 76L-18 43L-8 22L14 13',1)
+ 'M-10 25L6 16L16 12Q28 26 32 36L53 184L-32 184Q-21 114 -28 82L-21 56Z')
+ brush(c,'#c19858','M-28 170L-23 102L-27 76L-18 43L-8 22L14 13',1)
  brush(c,grad(c,20,38,'#f1d7a1','#b28850'),'M-8 18L13 14L11 21L-9 29L-15 49L-19 37Z')
  for(let i=0;i<5;i++)oval(c,'#c99956',-17,64+i*12,1.4,1.6)
  c.restore()
- c.save();c.translate(1208,405);c.rotate(.07+aim*.17+.04*Math.sin(t*1.4))
+ c.save();c.translate(1208,405);c.rotate(.06+aim*.084+.034*Math.sin(t*1.4))
  brush(c,grad(c,-42,112,'#67715b','#314139','#1d2924'),'M-8 -47Q26 -56 32 1L43 80Q29 109 -92 59L-90 10L-13 15Z')
  patch(c,'#c1a36c',-91,8,-78,11,-85,63,-97,61)
- const end=s.route===2?-553:-203
- line(c,'#453320',5,-95,39,end,128);line(c,'#ebb76c',1.6,-95,37,end+1,126)
+ brush(c,'#14282396','M-79 36Q-56 62 -38 53L-49 23L-26 41L-29 9L-9 29L2 -1L4 20L21 14L6 51Q-21 80 -79 36')
+ brush(c,'#fbd48487','M-89 15Q-47 21 -20 16M-5 -38Q18 -48 24 -23',2)
+ line(c,'#453320',6,-73,25,-543,97)
+ line(c,'#ebb76c',1.6,-74,23,-542,95)
+ oval(c,'#eabe67',-544,97,5,5)
  c.translate(-109,27);c.scale(-.52,.52);c.rotate(.46);hand??=palm();c.drawImage(hand,-119,-71,165,143);c.restore()
 }
 export function chart(c:C,s:State){
@@ -148,7 +151,7 @@ export function chart(c:C,s:State){
      brush(c,'#fff0bc',d,14)
      brush(c,s.route===i+1?'#a04122':'#305963',d,8)
    })
-   for(const [x,y,a] of [[151,390,2.6],[462,263,2.2],[438,325,2.48],[805,301,-.32],[954,260,-.7]]){
+   for(const [x,y,a] of [[117,455,2.03],[473.5,194.5,2.63],[440,329,2.47],[813,299,-.39],[957,266,-.86]]){
      c.save();c.translate(x,y);c.rotate(a)
      patch(c,forest,12,0,-11,-10,-7,0,-11,10);c.restore()
    }

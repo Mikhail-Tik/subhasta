@@ -55,6 +55,27 @@ function journey(){
 }
 
 describe('GEO-3 · Мста',()=>{
+  it.each([30,50,60,90])('отделяет последствия выбора от прежних ошибок при %i Гц',hz=>{
+    const s=initial()
+    s.p=launch(true);s.stage=6
+    for(let i=0;i<120*hz&&!waiting(s);i++)tick(s,1/hz,0,0)
+    expect(waiting(s)).toBe(true)
+    expect(s.p.wet).toBeGreaterThan(0)
+    for(const [x,extra] of [[359,0],[921,2]]){
+      const run=structuredClone(s)
+      touch(run,x,343)
+      for(let i=0;i<40*hz&&run.stage===6;i++)tick(run,1/hz,0,0)
+      expect(run.stage).toBe(7)
+      expect(run.p.wet).toBe(s.p.wet+extra)
+    }
+  })
+  it('распознаёт саму реку и её название, включая верхнюю излучину Волги',()=>{
+    const s=initial();s.stage=3
+    for(const [x,y,k] of [[512,187,1],[189,458,1],[433,324,2],[477,376,2],[772,326,3],[855,353,3]]){
+      touch(s,x,y)
+      expect(s.route).toBe(k)
+    }
+  })
   it('весло откликается сразу, нагруженная барка поворачивает позже',()=>{
     for(const sign of [-1,1]){
       const p=launch()
@@ -189,6 +210,27 @@ describe('GEO-3 · Мста',()=>{
 })
 
 describe('Волочёк · сток воды',()=>{
+  it.each([30,50,60,90])('отделяет последствия выбора от прежних ошибок при %i Гц',hz=>{
+    const s=initial()
+    s.p=launch(true);s.stage=6
+    for(let i=0;i<120*hz&&!waiting(s);i++)tick(s,1/hz,0,0)
+    expect(waiting(s)).toBe(true)
+    expect(s.p.wet).toBeGreaterThan(0)
+    for(const [x,extra] of [[359,0],[921,2]]){
+      const run=structuredClone(s)
+      touch(run,x,343)
+      for(let i=0;i<40*hz&&run.stage===6;i++)tick(run,1/hz,0,0)
+      expect(run.stage).toBe(7)
+      expect(run.p.wet).toBe(s.p.wet+extra)
+    }
+  })
+  it('распознаёт саму реку и её название, включая верхнюю излучину Волги',()=>{
+    const s=initial();s.stage=3
+    for(const [x,y,k] of [[512,187,1],[189,458,1],[433,324,2],[477,376,2],[772,326,3],[855,353,3]]){
+      touch(s,x,y)
+      expect(s.route).toBe(k)
+    }
+  })
   function neighbours(i:number){
     const list:number[]=[]
     const x=i%cols,y=Math.floor(i/cols)
