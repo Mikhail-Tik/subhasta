@@ -1,0 +1,44 @@
+.phy{position:absolute;inset:0;isolation:isolate;overflow:hidden;color:#fff6e1;font:500 clamp(16px,1.1vw,23px)/1.4 var(--sans,Manrope,sans-serif);background:linear-gradient(#4a6177,#e99c61);user-select:none;--cream:#ffdea0;--line:#ffefcc47;--paper:var(--serif,'Cormorant Garamond',Georgia,serif)}
+.phy canvas{position:absolute;inset:0;touch-action:none;width:100%;height:100%;cursor:grab;z-index:-2}
+.phy canvas:active{cursor:grabbing}
+.phy:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#0809128a,transparent 19%,transparent 73%,#0c090d99),radial-gradient(ellipse at center,transparent 56%,#180e1238)}
+.phy [hidden]{display:none!important}
+.phy button{all:unset;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.7em;white-space:nowrap;font:600 .9em/1.25 var(--sans,sans-serif);transition:color .2s,background .2s}
+.phy button:focus-visible{outline:2px solid #ffdc8c;outline-offset:4px}
+.phy header,.phy footer{position:absolute;left:3.6%;right:3.6%;display:flex;align-items:center;pointer-events:none}
+.phy button{pointer-events:auto}
+.phy header{top:4.4%;align-items:flex-start;justify-content:space-between;text-shadow:0 2px 8px #170f10a6}
+.phy small{display:block;font:650 .68em/1.3 var(--sans,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--cream)}
+.phy strong{font:600 1.95em/1.25 var(--paper);display:block;margin-top:.13em}
+.phy nav,.phy-panel,.phy-speed{display:flex;align-items:center}
+.phy nav{gap:.38em}
+.phy nav button,.phy dialog button{height:2.65em;min-width:2.65em;padding:0 .52em;border:1px solid var(--line);border-radius:3em;background:#120f1461}
+.phy nav button:is([data-id=home],[data-id=hill]){padding:0 1.13em}
+.phy nav button:hover,.phy dialog button:hover,.phy-speed button:hover{background:#443c34;color:var(--cream)}
+.phy .phy-tip{position:absolute;transform:translate(-50%,0);border:1px solid #f8d8a872;padding:.64em 1.22em;border-radius:2em;background:#241811c9;box-shadow:0 3px 26px #361d152e;font-size:.95em}
+.phy-tip:before{content:"";position:absolute;bottom:100%;height:1.55em;width:1px;background:#ffdc9c}
+.phy-tip:after{content:"";position:absolute;bottom:calc(100% + 1.4em);border-radius:50%;width:.46em;height:.46em;background:#ffe6ac;box-shadow:0 0 0 6px #ffedb031,0 0 23px #ffcd71}
+.phy .phy-tip:hover{background:#39210c}
+.phy footer{bottom:5%;flex-direction:column;gap:1.05em;text-align:center}
+.phy-caption{font:600 clamp(1.8em,2.55vw,3em)/1.04 var(--paper);text-wrap:balance;text-shadow:0 1px 4px #120c0d,0 2px 21px #0008}
+.phy-caption:empty{display:none}
+.phy .phy-cta{background:var(--cream);color:#301e0f;font-size:1em;padding:.81em 1.55em;border-radius:3em;box-shadow:0 4px 28px #0002}
+.phy .phy-cta:hover{background:#fff1d0}
+.phy-panel{gap:1.1em;padding:.43em;border:1px solid var(--line);background:#10141bec;border-radius:3em}
+.phy-speed{gap:.2em;font-variant-numeric:tabular-nums}
+.phy-speed button{padding:.7em .85em;border-radius:2.5em;font-size:1em;min-width:2.6em}
+.phy-speed [aria-pressed=true]{background:#ffe2a82e;box-shadow:inset 0 0 0 1px #ffe7a98f;color:var(--cream)}
+.phy-speed span{font-size:.86em;color:#dcc7ae}
+.phy dialog{box-sizing:border-box;max-height:85dvh;width:min(32em,92vw);padding:2em;border-radius:1em;border:1px solid var(--line);background:#17191cf7;color:#f6eddc;user-select:text;scrollbar-width:thin}
+.phy dialog::backdrop{background:#09071366}
+.phy dialog button{float:right}
+.phy dialog h2{font:600 2.2em/1.15 var(--paper);margin:.35em 0}
+.phy dialog summary{cursor:pointer;color:var(--cream)}
+.phy dialog p{font-size:.9em;line-height:1.55}
+@media(max-width:780px){
+.phy header{top:3%}.phy small{letter-spacing:.06em;font-size:.63em}.phy strong{font-size:1.38em}
+.phy nav{gap:.25em}.phy nav button{min-width:2.35em;padding:0 .3em;font-size:.81em}.phy nav button:is([data-id=home],[data-id=hill]){padding:0 .66em}
+.phy-panel{flex-direction:column;gap:.5em;border-radius:1.5em}
+.phy-speed button{padding:.6em .5em;min-width:2em;font-size:clamp(12px,3.65vw,16px)}
+.phy footer{bottom:3%;gap:.62em}.phy .phy-cta{padding:.64em 1.28em}.phy-caption{font-size:1.6em}
+}

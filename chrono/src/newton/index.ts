@@ -1,0 +1,298 @@
+import * as T from 'three';
+import { clamp, lerp, smoothstep, smoother } from '../core/math';
+import { linked } from '../field3d/shared/linked';
+import { FrameGate } from '../field3d/shared/frameGate';
+import { diveStep, SLOW_FRAME } from '../globe/flight';
+import { grove, valley } from './grove';
+import { apple, fruit, lighting, moonRay, quarter, sunRay, V } from './light';
+import { flights, ledge, planet } from './orbit';
+import { destinations, dropTime, fall, speeds } from './physics';
+import { screen } from './screen';
+import { ear } from './ear';
+
+const swing=.64, times=[2.2,2.65,3.15,3.5,4.5,8,5];
+const speedText=(i:number)=>String(speeds[i]).replace('.',',')+' км/с';
+const home=new V(0,1.67,0);
+const set=(el:HTMLElement,msg:string)=>{if(el.textContent!==msg)el.textContent=msg;};
+
+export async function newton(host:HTMLElement){
+  document.title='Ньютон и яблоня · Физика';
+  const ui=screen(host),sound=ear(),renderer=new T.WebGLRenderer({antialias:true,alpha:false});
+  renderer.setClearColor(0x080e1b);renderer.autoClear=false;renderer.info.autoReset=false;
+  ui.root.prepend(renderer.domElement);
+  set(ui.caption,'Вулсторп · сентябрь 1666 года');
+  ui.tip.hidden=ui.panel.hidden=ui.action.hidden=true;
+  const canvas=renderer.domElement, gate=new FrameGate(renderer.getContext() as WebGL2RenderingContext);
+  const cam=new T.PerspectiveCamera(),vantage=new T.PerspectiveCamera(),glass=new T.PerspectiveCamera(38,1,.01,8);
+  const scene=new T.Scene(),front=new T.Scene(),light=lighting();
+  const loading=Promise.all([quarter(),planet(renderer)]);
+  const garden=grove(light),held=apple(light);
+  function lights(s:T.Scene){
+    const sun=new T.DirectionalLight(0xffda8b,3.5);sun.position.copy(sunRay);
+    s.add(sun,new T.HemisphereLight(0xffebd5,0x9a5b41,1.21));
+  }
+  lights(scene);lights(front);
+  const fields=valley(light);scene.add(garden.world,light.sky,fields); const rock=ledge();front.add(held,rock);
+  const [luna,earth]=await loading;
+  scene.add(luna.moon);
+  function resize(){
+    const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;
+    renderer.setPixelRatio(Math.min(1.6,devicePixelRatio,Math.sqrt(3000000/(w*h))));
+    renderer.setSize(w,h,false);
+    for(const camera of [cam,vantage,glass]){camera.aspect=w/h;camera.updateProjectionMatrix();}
+  }
+  resize();addEventListener('resize',resize);
+  await Promise.all([[scene,cam],[earth.scene,earth.camera],[front,glass]].map(([s,c])=>
+    renderer.compileAsync(s as T.Scene,c as T.Camera)));
+  await linked(renderer);
+
+  const eye=home.clone(),goal=home.clone(),keys=new Set<string>(),history=speeds.map(()=>0);
+  let yaw=0,pitch=.082,zoom=49,walk=0,fly=false,focus=0,drop=-1,lift=0,ascent=false,align=false;
+  let timeOnPeak=0,time=0,paused=false,audio=false,chosen=0,id=-1,elapsed=0,progress=0;
+  let azimuth=0,tilt=0,scale=1,span=0,manual=false;
+  const onHill=()=>lift===1 && ascent;
+  const playing=()=>id>=0 && elapsed<swing+times[id]+.9;
+  const resetAngle=()=>{azimuth=tilt=0;scale=1;manual=false;};
+  function listen(v:boolean){audio=v;sound.enable(v);ui.audio(v);}
+  function pause(v:boolean){paused=v;ui.pause(v);}
+  const pauseOrPlay=()=>pause(!paused);
+  function compare(){
+    if(lift>0 || ascent)return;
+    if(!audio && !muted)listen(true);
+    if(align && focus===1 && drop<0){drop=0;pause(false);return;}
+    if(align && focus<1)return;
+    drop=-1;align=true;goal.copy(home);fly=false;pause(false);
+  }
+  function travel(v:boolean){
+    ascent=v;pause(false);
+    if(!v){
+      if(lift===0){
+        align=false;drop=-1;goal.copy(home);eye.copy(home);pitch=.082;yaw=0;zoom=49;fly=false;
+        focus=0;
+      }
+    }
+  }
+  function choose(i:number){
+    chosen=i;
+    for(const [j,btn] of ui.choices.entries())btn.setAttribute('aria-pressed',String(i===j));
+  }
+  function shoot(){
+    if(!onHill())return;
+    if(!audio&&!muted)listen(true);
+    pause(false);
+    id=chosen;elapsed=progress=0;
+    if(!manual)resetAngle();
+  }
+  choose(0);
+  let muted=false;
+  ui.button('launch').onclick=shoot;
+  ui.choices.forEach((b,i)=>b.onclick=()=>choose(i));
+  ui.button('home').onclick=()=>travel(false);
+  ui.button('hill').onclick=()=>travel(true);
+  ui.button('pause').onclick=pauseOrPlay;
+  ui.button('sound').onclick=()=>{muted=audio;listen(!audio);};
+  ui.button('info').onclick=()=>ui.dialog.showModal();
+  ui.button('close').onclick=()=>ui.dialog.close();
+  ui.action.onclick=()=>{if(drop>=dropTime)travel(true);else compare();};
+  ui.tip.onclick=compare;
+  const keysWalk=['KeyW','KeyS','KeyA','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyE','KeyQ'];
+  addEventListener('keydown',e=>{
+    if(ui.dialog.open)return;
+    if(e.code==='Space'){e.preventDefault();if(!e.repeat)pauseOrPlay();}
+    if(e.code==='Escape')travel(false);
+    if(e.code==='Enter'&&!(e.target instanceof HTMLButtonElement))onHill()?shoot():compare();
+    if(onHill()){
+      if(e.code==='ArrowLeft'||e.code==='ArrowRight')choose(clamp(chosen+(e.code==='ArrowLeft'?-1:1),0,6));
+      return;
+    }
+    if(e.code==='KeyF'&&!e.repeat){fly=!fly;align=false;}
+    if(keysWalk.includes(e.code)){keys.add(e.code);align=false;goal.copy(eye);}
+  });
+  addEventListener('keyup',e=>keys.delete(e.code));
+  addEventListener('blur',()=>keys.clear());
+  let drag:{x:number;y:number;dist:number}|null=null;
+  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,dist:0};};
+  canvas.onpointermove=e=>{
+    if(!drag)return;
+    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+    drag.x=e.clientX;drag.y=e.clientY;drag.dist+=Math.hypot(dx,dy);
+    if(drag.dist<4)return;
+    if(onHill()){
+      manual=true;azimuth-=dx*.005;tilt=clamp(tilt+dy*.003,-1.45,1.45);
+    }else if(lift===0){
+      align=false; yaw-=dx*.003; pitch=clamp(pitch+dy*.003,-1.46,1.46);
+    }
+  };
+  canvas.onpointercancel=()=>{drag=null;};
+  canvas.onpointerup=e=>{
+    const click=drag && drag.dist<5; drag=null;
+    if(!click||lift!==0)return;
+    const p=new V(e.offsetX/canvas.clientWidth*2-1,1-2*e.offsetY/canvas.clientHeight,0);
+    const appleAt=garden.hero.position.clone().project(cam);
+    if(align||Math.hypot(p.x-appleAt.x,p.y-appleAt.y)<.105){compare();return;}
+    const dir=p.unproject(cam).sub(cam.position).normalize();
+    if(dir.y<-.025){goal.copy(eye).addScaledVector(dir,-eye.y/dir.y);goal.y=eye.y;align=false;}
+  };
+  canvas.ondblclick=()=>{if(onHill()){resetAngle();span=id<0?0:desired(id);}else if(!align){pitch=.082;yaw=0;zoom=49;}};
+  canvas.onwheel=e=>{
+    e.preventDefault();
+    if(onHill()){manual=true;scale=clamp(scale*Math.exp(.001*e.deltaY),.34,5);}
+    else if(!lift){zoom=clamp(zoom+e.deltaY*.04,18,77);align=false;}
+  };
+  function move(dt:number) {
+    const key=(...codes:string[])=>+codes.some(c=>keys.has(c));
+    const forward=key('KeyW','ArrowUp')-key('KeyS','ArrowDown'),side=key('KeyD','ArrowRight')-key('KeyA','ArrowLeft');
+    const delta=new V(side,0,-forward).applyAxisAngle(new V(0,1,0),yaw);
+    if(keys.size)goal.copy(eye).addScaledVector(delta.normalize(),dt*3.4);
+    goal.x=clamp(goal.x,-19.6,9.3);goal.z=clamp(goal.z,-13.7,10.35);
+    if(!fly && goal.z< -11 && (goal.x> -11.4||goal.x< -14.5))goal.z=-11;
+    if(!fly && Math.hypot(goal.x+2.55,goal.z+9)<.39)goal.x=-2.12;
+    goal.y=fly?clamp(eye.y+(key('KeyE')-key('KeyQ'))*dt*4,.4,26):home.y;
+    const gap=eye.distanceTo(goal),travelled=Math.min(gap,dt*(align?9:3.5));
+    eye.lerp(goal,gap?travelled/gap:0);walk+=travelled*3.6;
+    if(align){yaw*=Math.exp(-6*dt);pitch=lerp(pitch,.082,1-Math.exp(-6*dt));}
+    focus=clamp(focus+dt*(align && eye.distanceTo(home)<.05?1/1.85:-1.66));
+    if(drop>=0&&!paused){
+      if(drop<dropTime && drop+dt>=dropTime)sound.hit('thud');
+      drop+=dt;
+    }
+    if(gap || !time)garden.silhouette.update(eye,walk);
+  }
+  const desired=(n:number)=>[0,.14,.36,.47,.82,1,1][n];
+  function tick(dt:number){
+    if(!paused){
+      time+=dt;
+      lift=clamp(lift+dt*(ascent?1:-1)/6.2);
+    }
+    if(lift===0)move(dt);
+    if(!paused)timeOnPeak=onHill()?timeOnPeak+dt:0;
+    if(onHill() && !paused && id>=0){
+      const before=elapsed;elapsed+=dt;
+      if(before<swing && elapsed>=swing)sound.hit('sleeve');
+      const end=swing+times[id];
+      if(id===5 && before<end-.25 && elapsed>=end-.25)sound.hit('pass');
+      progress=clamp((elapsed-swing)/times[id]); history[id]=Math.max(history[id],progress);
+      if(!manual)span=lerp(span,desired(id),1-Math.exp(-dt*2.3));
+      if(before<end && elapsed>=end && chosen===id && id<5)choose(id+1);
+    }
+    sound.update(paused?.06:lerp(.45,id===5&&progress>.6?.075:.21,lift));
+  }
+  function captions(){
+    const wide=!ascent && lift===0, hill=onHill(),focusOn=align && drop<0;
+    const p=garden.hero.position.clone().project(cam);
+    const visible=p.z<1&&p.x>-.66&&p.x<.66&&p.y<.8&&p.y>-.46;
+    ui.tip.hidden=!wide || align || drop>=0 || !visible;
+    ui.tip.style.left=(50+p.x*50)+'%';ui.tip.style.top=`calc(${50-p.y*50}% + 2.2em)`;
+    ui.panel.hidden=!hill;
+    ui.button('hill').hidden=ascent;ui.button('home').hidden=wide && !align && drop<0 && eye.distanceTo(home)<.2 && Math.abs(yaw)<.2;
+    set(ui.where,hill?'Гора · 100 км':lift?'Над Вулсторпом':'Вулсторп');
+    let msg='',cta='';
+    if(hill){
+      if(id<0)msg='Бросьте яблоко вдоль горизонта';
+      else if(elapsed<swing)msg=speedText(id);
+      else if(progress<1)msg=id===5?'86 минут за 8 секунд':speedText(id)+' · '+Math.round(flights[id].duration*progress)+' с';
+      else if(id===5)msg=elapsed<swing+times[id]+2.8?'Вернулось с севера!':'Яблоко падает. Земля уходит из-под него.';
+      else if(id===6)msg='11,2 км/с · Уже не вернётся';
+      else msg=destinations[id]+' · '+Math.round(flights[id].range!).toLocaleString('ru-RU')+' км';
+    }else if(lift>0){if(ascent && lift>.25)msg='Эту гору Ньютон описал почти двадцать лет спустя';}
+    else if(focusOn && focus===1)cta='Отпустить яблоко';
+    else if(drop>=dropTime){msg=drop<3.3?'Яблоко упало. А Луна?':'Почему не вбок? Почему не вверх?';cta='Подняться на гору';}
+    else if(!align && drop<0 && !visible)cta='Найти яблоко';
+    else if(!align && time<3 && drop<0)msg='Сентябрьский вечер · реконструкция';
+    if(paused)msg='Время остановлено';
+    set(ui.caption,msg);set(ui.action,cta);ui.action.hidden=!cta;
+  }
+  const mountainView=()=>{
+    const reach=1050*Math.exp(3.21*span)*scale*lerp(1,2.8,smoothstep(.67,1,span)),theta=lerp(1.15,Math.PI/2,smoothstep(.58,1,span))+azimuth;
+    const target=new V(0,0,-308-1300*span).lerp(new V(0,-7250,0),smoothstep(.5,1,span));
+    const e=clamp(lerp(.25,0,span)+tilt,-1.45,1.49);
+    const p=new V(Math.sin(theta)*Math.cos(e),Math.sin(e),Math.cos(theta)*Math.cos(e)).multiplyScalar(reach).add(target);
+    const centre=new V(0,-6371,0);
+    if(p.distanceTo(centre)<6510)p.sub(centre).setLength(6510).add(centre);
+    return {p,target};
+  };
+  function draw(){
+    renderer.info.reset();renderer.clear();
+    light.time.value=time;
+    const fallTime=Math.min(dropTime,Math.max(0,drop)), after=Math.max(0,drop-dropTime);
+    garden.hero.position.copy(fruit);garden.hero.position.y-=fall(fallTime);
+    garden.hero.position.y+=.064*Math.sin(Math.PI*clamp(after/.23));
+    garden.hero.rotation.z=-fallTime*.37-clamp(after/.42)*.74;
+    const close=smoother(focus)*(1-smoothstep(.03,.81,fallTime));
+    const up=smoothstep(0,.305,lift),high=smoothstep(.34,.69,lift);
+    const altitude=.00167*Math.exp(12.74*lift), length=altitude*1000;
+    cam.position.copy(eye).lerp(new V(1.8+length*.19,length,-8+length*.48),up);
+    cam.rotation.set(lerp(pitch,Math.asin(moonRay.y),smoother(focus)),yaw*(1-close),0,'YXZ');
+    if(drop>0 && align)cam.rotation.x=lerp(Math.asin(moonRay.y),-.014,smoothstep(.12,.93,drop));
+    if(lift){
+      const out=cam.quaternion.clone();cam.lookAt(-1,0,-9);
+      cam.quaternion.slerp(out,1-up);
+    }
+    cam.fov=lerp(lerp(zoom,Math.max(1.65,2.34/cam.aspect),close),42,up);
+    cam.near=.018;cam.far=Math.max(1700,length*5);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+    luna.moon.position.copy(cam.position).addScaledVector(moonRay,350);
+    luna.moon.quaternion.copy(cam.quaternion);luna.soft.value=1-smoothstep(.55,1.5,time);
+    garden.high(high);light.dusk.value=smoothstep(.41,.81,lift);
+    const blend=smoothstep(.685,1,lift),remote=mountainView();
+    vantage.position.copy(cam.position).multiplyScalar(.001).lerp(remote.p,blend);
+    vantage.lookAt(remote.target);vantage.quaternion.slerp(cam.quaternion,1-blend);
+    const lens=lerp(39,15,smoothstep(.67,1,span));
+    vantage.fov=lerp(cam.fov,Math.min(95,Math.max(lens,lens/vantage.aspect)),blend);vantage.updateProjectionMatrix();
+    if(lift>.32){
+      const distance=earth.pose(vantage,Math.max(altitude,vantage.position.y),smoothstep(.83,.99,lift),history,id,progress);
+      earth.earth.update(earth.camera,distance);
+      renderer.render(earth.scene,earth.camera);
+      renderer.clearDepth();
+    }
+    if(lift<.83){
+      garden.world.visible=lift<.62;fields.visible=lift>.32;
+      light.sky.visible=lift<=.32;luna.moon.visible=lift<=.32;
+      renderer.render(scene,cam);
+    }
+    if(onHill()){
+      const ready=id<0||!playing(),returning=id===5 && progress>.94 && elapsed<swing+times[id]+.77;
+      const dt=elapsed-swing,near=dt-times[id];
+      held.visible=ready || dt<.22 || returning;
+      let t=ready?0:clamp(elapsed/swing);
+      const x=Math.min(.27,.134*glass.aspect);
+      held.position.set(x+.064*Math.sin(t*Math.PI),-.102-.043*Math.sin(t*Math.PI)+.003*Math.sin(time*2),-.61+.11*Math.sin(t*Math.PI));
+      held.rotation.set(.12,-.38+Math.sin(time*.7)*.21,-.38*Math.sin(t*Math.PI));
+      if(!ready&&dt>0){
+        t=smoother(dt/.22);held.position.lerp(new V(-.46,.057,-1.6),t);held.scale.setScalar(1-t);
+      }else held.scale.setScalar(1);
+      if(returning){
+        const u=clamp((near+.21)/.97);
+        held.scale.setScalar(1);
+        held.position.set(.086+u*.09-u*u*.73,-.021+u*.19,-.006-u*u*2.7);
+        held.scale.setScalar(1-smoothstep(.67,1,u));
+        held.rotation.set(u*6,u*11,.8-u*6);
+      }
+      if(ready && id>=0)held.position.y-=.23*(1-smoothstep(.9,1.34,near));
+      held.position.y-=.26*(1-smoothstep(.0,.46,timeOnPeak));
+      rock.material.uniforms.aspect.value=glass.aspect;
+      rock.material.uniforms.throwTime.value=ready?-1:dt;
+      renderer.clearDepth();renderer.render(front,glass);
+    }
+    captions();
+  }
+  garden.silhouette.update(eye,0);draw();
+  let last=performance.now(),slow=0;
+  function loop(now:number){
+    requestAnimationFrame(loop);
+    if(!gate.ready())return;
+    const real=Math.max(0,(now-last)/1000);last=now;
+    slow=real>SLOW_FRAME?slow+1:0;
+    if(!ui.dialog.open)tick(diveStep(real,real,slow));
+    draw();gate.submit(renderer.info.render.calls);
+  }
+  // Fixed clock for offline capture and frame-by-frame inspection. Same drawing and input as the live page.
+  if(new URLSearchParams(location.search).has('take')){
+    Object.assign(window,{__newton:{frame:(dt:number)=>{
+      const start=performance.now();
+      while(dt>1e-8){const step=Math.min(dt,1/30);tick(step);dt-=step;}
+      draw();
+      const {calls,triangles}=renderer.info.render;
+      return {ms:performance.now()-start,calls,triangles,lift,progress,elapsed,drop,id};
+    }}});
+  }else requestAnimationFrame(loop);
+}

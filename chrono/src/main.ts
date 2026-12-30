@@ -2367,6 +2367,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
 
 /* `#bench`: the test bench of the soldiers' engine, in place of the film */
 const host = document.getElementById('chrono');
+if (host && location.hash === '#nyuton') { void import('./newton').then(m => m.newton(host)).catch(e => { console.error(e); host.textContent = 'Не удалось открыть сад. Обновите страницу.'; }); } else
 if (host && /^#(lomonosov(-1752)?|stol-himika(\/[\w-]+)?)$/.test(location.hash)) {
   /* «Прожить опыт Ломоносова»: a place of its own, read only when it is asked for */
   import('./lomonosov').then((m) => m.laboratory(host, { hearth: location.hash === '#lomonosov-1752', free: location.hash.startsWith('#stol-himika'), sheet: location.hash.split('/')[1] })).catch((e: unknown) => { console.error(e); host.textContent = 'Лаборатория не открылась. Обновите страницу.'; });
