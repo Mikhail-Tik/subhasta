@@ -23,6 +23,7 @@ const PLACES: { name: string; hash: string; ready(w: Page): boolean; globe?(w: P
   { name: 'Лаборатория Ломоносова', hash: '#lomonosov', ready: (w) => !!w.__lab },
   { name: 'Дорога гонца', hash: '#courier', ready: (w) => !!hook(w).stage },
   { name: 'Галлий', hash: '#gallij', ready: (w) => !!w.document.querySelector('.ga-ui'), globe: (w) => !!w.document.querySelector('.cg-tl') || !!hook(w).ix },
+  { name: 'Ньютон и яблоня', hash: '#nyuton', ready: (w) => !!w.document.querySelector('.ny[data-ready="1"]'), globe: (w) => !!hook(w).ix },
 ];
 /** how long a scene may take to open, and how long it is looked at, ms */
 const OPEN = 25_000, LOOK = 7_000, SETTLE = 2_500;

@@ -1,3 +1,4 @@
+import { prepareAtlas } from './motor';
 import { clouds } from './air';
 import type { Light } from './light';
 import * as T from 'three';
@@ -69,8 +70,10 @@ function ribbon(f:Flight){
       void main(){
         vec4 a=projectionMatrix*modelViewMatrix*vec4(position,1.);
         vec4 b=projectionMatrix*modelViewMatrix*vec4(other,1.);
-        vec2 d=normalize((b.xy/b.w-a.xy/a.w)*screen);
-        a.xy+=vec2(-d.y,d.x)*uv.x*vec2(13.)/screen*a.w;
+        float wa=abs(a.w)<1.e-7?1.e-7:a.w, wb=abs(b.w)<1.e-7?1.e-7:b.w;
+        vec2 delta=(b.xy/wb-a.xy/wa)*screen;
+        vec2 d=delta/max(.000001,length(delta));
+        a.xy+=vec2(-d.y,d.x)*uv.x*vec2(13.)/max(screen,vec2(1.))*a.w;
         trail=uv; gl_Position=a;
       }`,
     fragmentShader:`
@@ -96,13 +99,15 @@ function spark(){
 }
 export const flights=speeds.map(launch);
 
-export async function planet(renderer:T.WebGLRenderer,light:Light){
+export async function planet(renderer:T.WebGLRenderer,light:Light,observed=false){
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(39,1,.001,110);
   const earth=new Earth(),air=new Air(),peak=mountain(),trails=flights.map(ribbon);
   const head=spark(),ends=trails.map(()=>head.clone()),size=new T.Vector2();
   const base=window.__CHRONO_TEX??'tex/';
+  await prepareAtlas(renderer,earth);
   await earth.build(renderer,base,null,false,()=>{});
   const weather=clouds(light,sunlight);
+  if(observed)await weather.read();
   scene.add(weather.sky,earth.mesh,air.group,peak,...trails,...ends,head);
   camera.up.copy(up);
   for(const u of [earth.uniforms,air.uniforms])u.sun.value.copy(sunlight);
@@ -165,7 +170,7 @@ export function ledge(){
       }
       float bar(vec2 a,vec2 b,vec2 p){
         vec2 t=b-a;
-        return length(p-a-t*clamp(dot(p-a,t)/dot(t,t),0.,1.));
+        return length(p-a-t*clamp(dot(p-a,t)/max(.000001,dot(t,t)),0.,1.));
       }
       void main(){
         vec2 p=vec2((q.x-1.)*aspect,q.y);

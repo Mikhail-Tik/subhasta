@@ -74,7 +74,7 @@ export async function quarter() {
       void main(){
         float r=length(st),e=max(.003,fwidth(r))+.048*soft;
         vec3 n=normalize(vec3(st,sqrt(max(0.,1.-r*r))));
-        vec2 uv=vec2(.5+atan(n.x,n.z)/6.283185,.5+asin(n.y)/3.141593);
+        vec2 uv=vec2(.5+atan(n.x,max(.00001,n.z))/6.283185,.5+asin(clamp(n.y,-1.,1.))/3.141593);
         vec2 offset=vec2(.00098,0.);
         float slope=texture2D(dem,uv-offset).r-texture2D(dem,uv+offset).r;
         float light=n.x+.124*n.y+slope*.52;
@@ -112,7 +112,7 @@ export function apple(light: Light, seed=0) {
       varying vec3 p,N,E; uniform vec3 sun; uniform sampler2D grain; uniform float seed;
       float fleck(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.54);}
       void main(){
-        vec2 uv=vec2(atan(p.x,p.z),p.y);
+        vec2 uv=vec2(atan(p.x,abs(p.z)<.00001?.00001:p.z),p.y);
         float grainy=texture2D(grain,uv*3.).r;
         float blush=texture2D(grain,uv*vec2(1.13,.38)+seed).r;
         float pore=fleck(floor(uv*198.));
@@ -126,8 +126,8 @@ export function apple(light: Light, seed=0) {
         base*=.68+.32*smoothstep(.04,.15,hole);
         if(seed>1.)base*=.24+.76*smoothstep(.035,.07,hole);
         vec3 l=normalize(sun),v=normalize(E),n=normalize(N);
-        float nd=dot(n,l), rim=1.-max(0.,dot(n,v));
-        float h=max(0.,dot(normalize(l+v),n))*(.995+.005*pore);
+        float nd=dot(n,l), rim=1.-clamp(dot(n,v),0.,1.);
+        float h=max(0.,dot((l+v)/max(.00001,length(l+v)),n))*(.995+.005*pore);
         vec3 c=base*(vec3(.20,.16,.24)+vec3(1.06,.87,.49)*smoothstep(-.13,.89,nd));
         c+=vec3(.89,.29,.045)*exp(-abs(nd-.22)*4.)*.34;
         c+=vec3(1.,.87,.57)*(.21*pow(h,12.)+.68*pow(h,122.));

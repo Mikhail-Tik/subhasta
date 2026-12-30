@@ -6,8 +6,8 @@ import { ladder } from './ladder';
 import { pocket } from './pocket';
 import * as T from 'three';
 import { clamp, lerp, smoothstep, smoother } from '../core/math';
-import { linked } from '../field3d/shared/linked';
-import { FrameGate } from '../field3d/shared/frameGate';
+import { Calm, CALM_PIXELS_4X } from '../field3d/shared/calm';
+import { gardenStep, prepare } from './motor';
 import { diveStep, SLOW_FRAME } from '../globe/flight';
 import { grove, valley } from './grove';
 import { picked, fruit, lighting, moonRay, quarter, sunRay, V } from './light';
@@ -28,7 +28,35 @@ export async function newton(host:HTMLElement){
   ui.root.prepend(renderer.domElement);
   set(ui.caption,'Вулсторп · сентябрь 1666 года');
   ui.tip.hidden=ui.panel.hidden=ui.action.hidden=true;
-  const canvas=renderer.domElement, gate=new FrameGate(renderer.getContext() as WebGL2RenderingContext);
+  const query=new URLSearchParams(location.search),place=query.get('study');
+  const back=document.createElement('button');
+  back.textContent='‹ К броску';back.dataset.id='story';
+  const nav=ui.root.querySelector('nav')!;
+  const controls=nav.querySelectorAll('button');
+  for(const b of controls)b.hidden=true;
+  nav.prepend(back);
+  back.onclick=()=>{
+    const from=document.referrer?new URL(document.referrer):null;
+    if(window.history.length>1 && from?.origin===location.origin && from.pathname===location.pathname &&
+       from.searchParams.has('all') && !from.searchParams.has('study'))window.history.back();
+    else location.assign('?all#nyuton');
+  };
+  nav.style.flexWrap='wrap';
+  nav.style.justifyContent='flex-end';
+  // The worksheet can open while textures and geometry are on their way.
+  const help=guide(ui.root,context);
+  ui.button('see').onclick=help.open;
+  const sheet=worksheet(()=>{
+    const going=sheet.desk.getAnimations({subtree:true}).filter(a=>a.playState==='running');
+    going.forEach(a=>a.pause());help.open();
+    help.panel.addEventListener('close',()=>going.forEach(a=>a.play()),{once:true});
+  });
+  ui.button('book').onclick=sheet.open;
+  if(place==='page')sheet.open();
+  const stop=new AbortController(),how={signal:stop.signal};
+  const canvas=renderer.domElement;
+  canvas.style.visibility='hidden';
+  const calm=new Calm(renderer.getContext() as WebGL2RenderingContext,{pixels:CALM_PIXELS_4X,resize,...how});
   const cam=new T.PerspectiveCamera(),vantage=new T.PerspectiveCamera(),glass=new T.PerspectiveCamera(38,1,.01,8);
   const scene=new T.Scene(),front=new T.Scene(),light=lighting();
   const loading=Promise.all([quarter(),planet(renderer,light)]);
@@ -53,25 +81,29 @@ export async function newton(host:HTMLElement){
 
   function resize(){
     const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;
-    renderer.setPixelRatio(Math.min(1.6,devicePixelRatio,Math.sqrt(3000000/(w*h))));
+    renderer.setPixelRatio(calm.ratio(w,h));
     renderer.setSize(w,h,false);
     for(const camera of [cam,vantage,glass]){camera.aspect=w/h;camera.updateProjectionMatrix();}
   }
-  resize();addEventListener('resize',resize);
+  let pendingSize=false;
+  resize();
+  addEventListener('resize',()=>{pendingSize=true;},how);
   // Include the station lights and the cabin when linking the programs.
   orbit.objects.visible=true;
-  await Promise.all([[scene,cam],[earth.scene,earth.camera],[front,glass],[orbit.overlay,glass]].map(([s,c])=>
-    renderer.compileAsync(s as T.Scene,c as T.Camera)));
-  await linked(renderer);
+  await prepare(renderer,[scene,cam],[earth.scene,earth.camera],[front,glass],[orbit.overlay,glass]);
+  orbit.objects.visible=false;
+  await prepare(renderer,[earth.scene,earth.camera]);
   // compileAsync does not upload the skinned meshes. Submit them once before
   // the clock starts, in a single pixel cleared by the first garden frame.
+  if(document.hidden)await new Promise(resolve=>document.addEventListener('visibilitychange',resolve,{once:true}));
   const viewport=renderer.getViewport(new T.Vector4());
   const warm=new T.PerspectiveCamera(65,1,.1,300);
   warm.position.z=120;
   renderer.setViewport(0,0,1,1);
   pair.group.visible=true;
   renderer.render(scene,warm);
-  renderer.render(orbit.objects,warm);
+  orbit.objects.visible=true;
+  renderer.render(earth.scene,warm);
   renderer.render(orbit.overlay,warm);
   pair.group.visible=orbit.objects.visible=false;
   renderer.setViewport(viewport);
@@ -85,8 +117,14 @@ export async function newton(host:HTMLElement){
   const passTime=()=>elapsed-swing-times[5];
   const southView=()=>id!==5||manual?0:smoother(clamp((passTime()+2.55)/2.12))*(1-smoother(clamp((passTime()-1.28)/2.24)));
   const resetAngle=()=>{azimuth=tilt=0;scale=1;manual=false;};
-  function listen(v:boolean){audio=v;sound.enable(v);ui.audio(v);}
-  function pause(v:boolean){paused=v;ui.pause(v);}
+  const idle=()=>paused||document.hidden||reading();
+  function wake(){
+    sound.enable(audio&&!idle());
+    if(idle()){keys.clear();calm.rest();calm.begin(performance.now());}
+    else calm.wake();
+  }
+  function listen(v:boolean){audio=v;ui.audio(v);wake();}
+  function pause(v:boolean){paused=v;ui.pause(v);wake();captions();}
   const pauseOrPlay=()=>pause(!paused);
   function compare(){
     if(lift>0 || ascent||pair.active)return;
@@ -176,21 +214,24 @@ export async function newton(host:HTMLElement){
     return {place:drop>=dropTime?'ground':align?'compare':'garden',pins,
       moment:drop>=0&&drop<dropTime?'falling':!fruitOnScreen&&drop<0&&!align?'away':undefined};
   }
-  const help=guide(ui.root,context);
-  ui.button('see').onclick=help.open;
-  const sheet=worksheet(()=>{
-    const going=sheet.desk.getAnimations({subtree:true}).filter(a=>a.playState==='running');
-    going.forEach(a=>a.pause());help.open();
-    help.panel.addEventListener('close',()=>going.forEach(a=>a.play()),{once:true});
-  });
-  ui.button('book').onclick=sheet.open;
   const reading=()=>ui.dialog.open||help.panel.open||sheet.desk.open;
+  // Reading is modal. Neither the wind nor the scene clock runs underneath it.
+  const pages=new MutationObserver(wake);
+  for(const d of [ui.dialog,help.panel,sheet.desk])pages.observe(d,{attributes:true,attributeFilter:['open']});
+  document.addEventListener('visibilitychange',wake,how);
+  addEventListener('pagehide',e=>{
+    sound.enable(false);
+    if(e.persisted)return;
+    renderer.setAnimationLoop(null);pages.disconnect();calm.dispose();stop.abort();
+    earth.earth.dispose();earth.air.dispose();renderer.dispose();
+  },how);
+  addEventListener('pageshow',wake,how);
   const keysWalk=['KeyW','KeyS','KeyA','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyE','KeyQ'];
   addEventListener('keydown',e=>{
     if(reading())return;
     if(e.code==='Space'&&!(e.target instanceof HTMLInputElement)){e.preventDefault();if(!e.repeat)pauseOrPlay();}
-    if(e.code==='Escape'){travel(false);return;}
-    if(e.target instanceof HTMLInputElement)return;
+    if(e.code==='Escape'&&!e.repeat){if(paused)back.click();else pause(true);return;}
+    if(e.target instanceof HTMLInputElement||paused)return;
     if(orbit.active||pair.active)return;
     if(e.code==='Enter'&&!(e.target instanceof HTMLButtonElement))onHill()?shoot():compare();
     if(onHill()){
@@ -204,13 +245,14 @@ export async function newton(host:HTMLElement){
   addEventListener('blur',()=>keys.clear());
   let drag:{x:number;y:number;dist:number;fruit:boolean}|null=null;
   canvas.onpointerdown=e=>{
+    if(paused)return;
     canvas.setPointerCapture(e.pointerId);
     const p=fruit.clone().project(cam);
     const near=align&&focus===1&&drop<0&&Math.hypot(e.clientX-(1+p.x)*innerWidth/2,e.clientY-(1-p.y)*innerHeight/2)<innerHeight*.21;
     drag={x:e.clientX,y:e.clientY,dist:0,fruit:near};
   };
   canvas.onpointermove=e=>{
-    if(!drag)return;
+    if(!drag||paused)return;
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     drag.x=e.clientX;drag.y=e.clientY;drag.dist+=Math.hypot(dx,dy);
     if(drag.dist<4)return;
@@ -229,7 +271,7 @@ export async function newton(host:HTMLElement){
   canvas.onpointercancel=()=>{drag=null;};
   canvas.onpointerup=e=>{
     const click=drag && drag.dist<4; drag=null;
-    if(!click||lift!==0)return;
+    if(paused||!click||lift!==0)return;
     const p=new V(e.offsetX/canvas.clientWidth*2-1,1-2*e.offsetY/canvas.clientHeight,0);
     if(pair.active){pair.place(cam,p.x,p.y);return;}
     const appleAt=garden.hero.position.clone().project(cam);
@@ -237,9 +279,10 @@ export async function newton(host:HTMLElement){
     const dir=p.unproject(cam).sub(cam.position).normalize();
     if(dir.y<-.025){goal.copy(eye).addScaledVector(dir,-eye.y/dir.y);goal.y=eye.y;align=false;}
   };
-  canvas.ondblclick=()=>{if(orbit.active)orbit.reset();else if(onHill()){resetAngle();span=id<0?0:desired(id);}else if(!align){pitch=.082;yaw=0;zoom=49;}};
+  canvas.ondblclick=()=>{if(paused)return;if(orbit.active)orbit.reset();else if(onHill()){resetAngle();span=id<0?0:desired(id);}else if(!align){pitch=.082;yaw=0;zoom=49;}};
   canvas.onwheel=e=>{
     e.preventDefault();
+    if(paused)return;
     if(orbit.active){orbit.zoom(e.deltaY);return;}
     if(onHill()){manual=true;scale=clamp(scale*Math.exp(.001*e.deltaY),.34,5);}
     else if(!lift){zoom=clamp(zoom+e.deltaY*.04,18,77);align=false;}
@@ -249,19 +292,16 @@ export async function newton(host:HTMLElement){
     const forward=key('KeyW','ArrowUp')-key('KeyS','ArrowDown'),side=key('KeyD','ArrowRight')-key('KeyA','ArrowLeft');
     const delta=new V(side,0,-forward).applyAxisAngle(new V(0,1,0),yaw);
     if(keys.size)goal.copy(eye).addScaledVector(delta.normalize(),dt*3.4);
-    goal.x=clamp(goal.x,-19.6,9.3);goal.z=clamp(goal.z,-13.7,10.35);
-    if(!fly && goal.z< -11 && (goal.x> -11.4||goal.x< -14.5))goal.z=-11;
-    if(!fly && Math.hypot(goal.x+2.55,goal.z+9)<.39)goal.x=-2.12;
     goal.y=fly?clamp(eye.y+(key('KeyE')-key('KeyQ'))*dt*4,.4,26):home.y;
-    const gap=eye.distanceTo(goal),travelled=Math.min(gap,dt*(align?9:3.5));
-    eye.lerp(goal,gap?travelled/gap:0);walk+=travelled*3.6;
+    const travelled=gardenStep(eye,goal,dt*(align?9:3.5),align);
+    walk+=travelled*3.6;
     if(align){yaw*=Math.exp(-6*dt);pitch=lerp(pitch,.082,1-Math.exp(-6*dt));}
     focus=clamp(focus+dt*(align && eye.distanceTo(home)<.05?1/1.85:-1.66));
     if(drop>=0&&!paused){
       if(drop<dropTime && drop+dt>=dropTime)sound.hit('thud');
       drop+=dt;
     }
-    if(gap || !time)garden.silhouette.update(eye,walk);
+    if(travelled || !time)garden.silhouette.update(eye,walk);
   }
   const desired=(n:number)=>[0,.14,.36,.47,.82,1,1][n];
   function tick(dt:number){
@@ -428,29 +468,36 @@ export async function newton(host:HTMLElement){
     }
     captions();
   }
+  for(const b of controls)b.hidden=false;
+  if(place==='hands'){ui.button('hands').click();pair.tick(1.2);}
+  if(place==='hill'||place==='orbit'){
+    ascent=true;lift=1;timeOnPeak=1;
+    if(place==='orbit'){orbit.enter();orbit.tick(1.7);}
+  }
   garden.silhouette.update(eye,0);draw();
-  let last=performance.now(),slow=0;
+  canvas.style.visibility='';
+  ui.root.dataset.ready='1';
+  let slow=0;
   function loop(now:number){
-    requestAnimationFrame(loop);
-    if(!gate.ready())return;
-    const real=Math.max(0,(now-last)/1000);last=now;
+    if(idle()){calm.rest();return;}
+    const real=calm.begin(now);
+    if(real===null)return;
+    if(pendingSize){resize();pendingSize=false;}
     slow=real>SLOW_FRAME?slow+1:0;
-    if(!reading()){
-      let dt=diveStep(real,real,slow);
-      // Preserve the short contact and fly-by even on software rendering.
-      if((drop>=0&&drop<1.12)||(pair.flight>=0&&pair.flight<.75)||(id===5&&passTime()>-.8&&passTime()<1.22))dt=Math.min(dt,.076);
-      while(dt>1e-8){const d=Math.min(dt,1/30);tick(d);dt-=d;}
-    }
-    draw();gate.submit(renderer.info.render.calls);
+    let dt=diveStep(real,real,slow);
+    // Preserve the short contact and fly-by even on software rendering.
+    if((drop>=0&&drop<1.12)||(pair.flight>=0&&pair.flight<.75)||(id===5&&passTime()>-.8&&passTime()<1.22))dt=Math.min(dt,.076);
+    while(dt>1e-8){const d=Math.min(dt,1/30);tick(d);dt-=d;}
+    draw();calm.end();
   }
   // Fixed clock for offline capture and frame-by-frame inspection. Same drawing and input as the live page.
-  if(new URLSearchParams(location.search).has('take')){
+  if(query.has('take')){
     Object.assign(window,{__newton:{frame:(dt:number)=>{
       const start=performance.now();
-      while(dt>1e-8&&!reading()){const step=Math.min(dt,1/30);tick(step);dt-=step;}
-      draw();
+      while(dt>1e-8&&!idle()){const step=Math.min(dt,1/30);tick(step);dt-=step;}
+      if(!idle()){if(pendingSize){resize();pendingSize=false;}draw();}
       const {calls,triangles}=renderer.info.render;
       return {ms:performance.now()-start,calls,triangles,lift,progress,elapsed,drop,id,orbit:orbit.step,cabin:orbit.cabin,pairs:pair.attempts,flight:pair.flight};
     }}});
-  }else requestAnimationFrame(loop);
+  }else renderer.setAnimationLoop(loop);
 }
