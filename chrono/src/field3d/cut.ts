@@ -28,6 +28,7 @@ import type { AtmosphereSpan, BattlePhase, BattleUnit, TacticalBattle } from '..
 import { dayOfYear, localSun } from './common';
 import type { Formation, UnitPose, UnitSpec } from './crowd';
 import type { Ground } from './ground';
+import { OPEN, pairStep } from './drill';
 import { sight } from './sight';
 
 export interface Vec { x: number; y: number; z: number }
@@ -170,7 +171,7 @@ function box(s: UnitSpec, form: Formation): [number, number, number, number] {
       const per = Math.ceil(s.men / 4), deep = Math.max(ranks, 2), along = Math.ceil(per / deep), h = (along * sf) / 2 + deep * sr;
       return [-h, h, -h, h];
     }
-    case 'open': { const k = sf / 0.62, w = ((Math.ceil(s.men / 2) - 1) / 2) * 9 * k + 3 * k; return [-w, w, -3 * k, 9 * k]; }
+    case 'open': { const k = sf / 0.62, w = ((Math.ceil(s.men / 2) - 1) / 2) * pairStep(s.men) * k + 3 * k; return [-w, w, -3 * k, (OPEN.deep + 3) * k]; }
     case 'crew': { const w = ((files - 1) / 2) * sf + 2; return [-w, w, -3, 10]; }
     /* a battery's teams behind their limbers; its crews walking beside the limbered guns */
     case 'team': { const w = ((files - 1) / 2) * sf + 1.5; return [-w, w, 8.5, 15]; }

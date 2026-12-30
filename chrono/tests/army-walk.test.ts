@@ -18,8 +18,8 @@ interface Inside {
   plans: Map<string, { recs: { m: number }[]; legs: { times: number[]; move0: number; go1: number }[] }>;
   track(a: ArmyUnit): { ways: { depart: number; arrive: number }[][] };
 }
-interface Seen extends Pick<UnitPose, 'x' | 'z' | 'yaw' | 'odometer' | 'form' | 'formTo'> { at: number; men: number; xz: Float64Array[] }
-interface Men { alive: number[]; manAt(row: number, n: number, out: Float64Array): boolean }
+interface Seen extends Pick<UnitPose, 'x' | 'z' | 'yaw' | 'odometer' | 'form' | 'formTo' | 'over'> { at: number; men: number; xz: Float64Array[] }
+interface Men { alive: number[]; uniforms: { uTime: { value: number } }; manAt(row: number, n: number, out: Float64Array): boolean }
 
 describe('the troops on the march', () => {
   for (const [id, b] of ix.battles) {
@@ -46,22 +46,23 @@ describe('the troops on the march', () => {
       for (let t = Math.ceil(first); t < last + 400; t += 97) { seconds.add(t); seconds.add(t + 1); }
       const eye = new THREE.Vector3(1e6, 0, 0), wrong: string[] = [];
       /* what the second before was like, by the unit's row: two sheets, turned over from second to second, so that nothing is thrown away on the way */
-      const sheet = (): Seen[] => army.units.flatMap((a) => a.parts).reduce<Seen[]>((out, p) => { out[p.row] = { at: -Infinity, men: 0, x: 0, z: 0, yaw: 0, odometer: 0, form: 'line', formTo: undefined, xz: [0, 1, 2].map(() => new Float64Array(2)) }; return out; }, []);
+      const sheet = (): Seen[] => army.units.flatMap((a) => a.parts).reduce<Seen[]>((out, p) => { out[p.row] = { at: -Infinity, men: 0, x: 0, z: 0, yaw: 0, odometer: 0, form: 'line', formTo: undefined, over: undefined, xz: [0, 1, 2].map(() => new Float64Array(2)) }; return out; }, []);
       let now = sheet(), was = sheet();
       for (const t of [...seconds].filter((q) => q >= first).sort((x, y) => x - y)) {
-        army.update(t, eye);
+        army.update(t, eye); men.uniforms.uTime.value = t;
         for (const a of army.units) for (const p of a.parts) {
           const pose = crowd.pose(p.row), count = Math.round(pose.alive * p.men);
           if (!count) continue;
           men.alive[p.row] = count;
           const seen = now[p.row]!, at = seen.xz, o = was[p.row]!;
           for (let j = 0; j < 3; j++) men.manAt(p.row, Math.floor(p.men * SHARE[j]!), at[j]!);
-          seen.at = t; seen.men = count; seen.x = pose.x; seen.z = pose.z; seen.yaw = pose.yaw; seen.odometer = pose.odometer; seen.form = pose.form; seen.formTo = pose.formTo;
+          seen.at = t; seen.men = count; seen.x = pose.x; seen.z = pose.z; seen.yaw = pose.yaw; seen.odometer = pose.odometer; seen.form = pose.form; seen.formTo = pose.formTo; seen.over = pose.over;
           if (t - o.at > 1.5 || o.men !== count) continue;
           const say = (what: string): void => { wrong.push(`${a.u.id} ${p.kind} at ${new Date(t * 1000).toISOString().slice(11, 19)}, ${o.form} → ${pose.form}: ${what}`); };
           let v = 0; for (let j = 0; j < 3; j++) v = Math.max(v, Math.hypot(at[j]![0]! - o.xz[j]![0]!, at[j]![1]! - o.xz[j]![1]!));
           if (v > FASTEST[p.kind]) say(`a man goes ${v.toFixed(1)} m in a second`);
-          if (o.formTo || pose.formTo || o.form !== pose.form) continue;
+          /* a chain of skirmishers goes over to another distance man by man, each by his own steps (L-128): they are followed above */
+          if (o.formTo || pose.formTo || o.form !== pose.form || o.over || pose.over) continue;
           /* back from the bayonet the way is counted down again, and the shader steps each man, turned about, by it (L-78) */
           /* … and who gives ground with his face to the enemy steps backwards (L-88): that way his place goes too */
           const gives = pose.gait !== 'back' && pose.odometer < o.odometer;
