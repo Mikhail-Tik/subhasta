@@ -63,8 +63,14 @@ try{
     await page.click('#begin');
     await page.keyboard.press('Space');
     await page.waitForFunction(()=>!window.__life.running);
-    await page.locator('#help').click();
-    await page.waitForFunction(()=>document.querySelector('#life aside h2').textContent==='На спуске');
+    // Moving over the canvas wakes the auto-hiding navigation even when
+    // a software frame after the initial pause took longer than 2.7 s.
+    await page.mouse.move(400,276);
+    await page.waitForFunction(()=>document.querySelector('#life').classList.contains('active'),null,{polling:50});
+    const rect=await page.locator('#help').boundingBox();
+    await page.mouse.click(rect.x+rect.width/2,rect.y+rect.height/2);
+    await page.waitForFunction(()=>document.querySelector('#life aside h2')?.textContent==='На спуске');
+    console.log('OK · mouse wakes menu, help');
     await page.keyboard.press('Escape');
     await page.keyboard.press('t');
     await page.locator('[data-at="510"]').click();
@@ -79,6 +85,7 @@ try{
     await page.waitForFunction(()=>!document.querySelector('#life select').hidden);
     await page.evaluate(()=>window.__life.seek(468));
     await page.waitForFunction(()=>document.querySelector('#life select').hidden);
+    console.log('OK · teacher, exterior and return, crossing the boundary at 468');
     await page.evaluate(()=>window.__life.seek(562));
     await page.mouse.move(470,422);await page.mouse.down();await page.mouse.move(900,208);await page.mouse.up();
     await page.keyboard.press('h');await page.keyboard.press('q');
@@ -88,7 +95,8 @@ try{
     await page.keyboard.press('i');
     await page.waitForFunction(()=>document.querySelector('#life article:not([hidden])'));
     await page.evaluate(()=>window.__life.seek(521.5));
-    await page.waitForFunction(()=>document.querySelector('#life article:not([hidden])').innerText.includes('9,1'));
+    await page.waitForFunction(()=>document.querySelector('#life article:not([hidden])')?.innerText.includes('9,1'));
+    console.log('OK · load shown in second layer');
     writeFileSync(join(dir,'instruments.jpg'),await shot());
     await page.keyboard.press('i');
     await page.evaluate(()=>window.__life.seek(586));
