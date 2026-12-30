@@ -143,7 +143,13 @@ export function start(host:HTMLElement){
      pop.classList.add('sight')
      if(s.stage===3||s.stage===4&&s.x<449)pop.classList.add('right')
      pop.innerHTML=close+'<h2>Что я вижу</h2>'+marks.map(([, ,text],i)=>'<p class="mark" data-mark="'+i+'"><b>'+(i+1)+'</b>'+text+'</p>').join('')+'<p>'+tryIt+'</p><details><summary>Почему так</summary><p>'+why+'</p><small>'+source(s)+'</small></details>'
-     pop.querySelector('details')!.ontoggle=leaders
+     const details=pop.querySelector('details')!
+     details.ontoggle=()=>{
+       if(page!=='see'||!details.isConnected)return
+       if(details.open)pop.scrollTop=Math.min(pop.scrollHeight-pop.clientHeight,details.offsetTop)
+       else pop.scrollTop=0
+       leaders()
+     }
    }else if(kind==='guide'){
      pop.innerHTML=close+library(s)
      for(const a of pop.querySelectorAll<HTMLAnchorElement>('[data-book]'))a.onclick=()=>{
