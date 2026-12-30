@@ -47,6 +47,17 @@ export async function play(host:HTMLElement){
     r.setPixelRatio(calm.ratio(w,h));r.setSize(w,h,false);
     space.resize(w/h);dirty=false;
   }
+  // A back navigation may recreate the document instead of restoring it from
+  // cache. In that case the first interactive frame must be the saved one.
+  if(saved){
+    root.inert=true;tip.hidden=true;
+    set(line,'Возвращаемся к броску…');
+    resize();await space.ready();await space.load();ready=true;
+    Object.assign(u,saved);
+    audio=!!history.state?.throwAudio;
+    history.replaceState({...history.state,throwState:undefined,throwAudio:undefined},'');
+    root.inert=false;
+  }
   function hit(k:Impact){sound.hit(k);if(take)events.push(k);}
   function listen(){
     sound.update(wind);sound.enable(audio&&!paused&&!document.hidden);
@@ -113,7 +124,7 @@ export async function play(host:HTMLElement){
         preview=true;wake();
       };
       panel.querySelectorAll<HTMLAnchorElement>('a[data-experiment]').forEach(a=>a.onclick=()=>{
-        history.replaceState({...history.state,throwState:{...u,held:false}},'');
+        history.replaceState({...history.state,throwState:{...u,held:false},throwAudio:audio},'');
       });
       if(info)showArrow();
     }else canvas.focus({preventScroll:true});
@@ -235,8 +246,11 @@ export async function play(host:HTMLElement){
     }
     if(take)return {...u,paused,wind,events:events.splice(0),stats:{...r.info.render},px:canvas.width*canvas.height,eye};
   }
-  resize();await space.ready();
-  frame(0);root.dataset.ready='1';
+  resize();
+  if(!saved)await space.ready();
+  frame(0);
+  if(saved)pause(true);
+  root.dataset.ready='1';
   if(!take)r.setAnimationLoop(now=>{
     if((paused&&!preview)||document.hidden||dormant){calm.rest();calm.begin(now);return;}
     const dt=calm.begin(now);if(dt===null)return;
@@ -253,9 +267,10 @@ export async function play(host:HTMLElement){
     if(e.persisted)return;
     r.setAnimationLoop(null);clearTimeout(wakeAt);calm.dispose();signal.abort();sound.enable(false);r.dispose();
   },how);
-  await new Promise(resolve=>setTimeout(resolve,90));
-  await space.load();ready=true;
-  if(saved){Object.assign(u,saved);history.replaceState({...history.state,throwState:undefined},'');}
+  if(!saved){
+    await new Promise(resolve=>setTimeout(resolve,90));
+    await space.load();ready=true;
+  }
   wake();
   if(take)Object.assign(window,{__newton:{frame}});
 }
