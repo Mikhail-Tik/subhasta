@@ -1,6 +1,6 @@
 import { Water, Crossings } from './crossings';
 import { footing, limits, town, ease, yardDistance } from './way';
-import { trees, supplies, railPosts } from './scenery';
+import { trees, supplies, railPosts, walls } from './scenery';
 import { Reactions } from './reactions';
 import { byReach, Passage, Queue, roadOffset } from './formation';
 import { surfaceHeight, woodland } from './land';
@@ -26,8 +26,10 @@ export const smooth = (x: number) => {
 const mix = (a: number, b: number, f: number) => a + (b - a) * f;
 const approach = (v: number, x: number, d: number) => v + Math.min(d, Math.max(-d, x - v));
 
-const trunks: Obstacle[] = woodland.map(({ x, z, w }) => [x, z, .13 + .067 * w, true]);
+export const trunks: Obstacle[] = woodland.map(({ x, z, w }) => [x, z, .13 + .067 * w, true]);
 for (const tree of trees) trunks.push([tree.x,tree.z,tree.r + .04,true]);
+trunks.push(...walls);
+export const highObjects = trunks.slice();
 trunks.push(...supplies, ...railPosts);
 const byBank = new Map<number, Obstacle[]>();
 for (const tree of trunks) {

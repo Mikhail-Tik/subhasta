@@ -68,3 +68,24 @@ for(const [x,d] of [[367.27,4.57],[780,4.46],[1005.36,4.19],[1025.88,4.24],[1034
 }
 for (const [x,d,a] of [[646,22,.37],[629,23,-.23],[663,19,.08]])
   huts.push({x,z:centre(x)+d,a,length:7.93,width:5.44,h:2.83});
+
+// End logs, doorsteps and the corners of skewed houses lie outside the
+// three original foundation circles. Use the very same local axes as wall()
+// in miles.ts. A line of overlapping posts includes the two jambs.
+export const walls: Obstacle[]=[];
+for(const h of huts) {
+  if(h.x>1052)continue;
+  const c=Math.cos(h.a),s=Math.sin(h.a);
+  const log=(u:number,v:number,r:number)=>walls.push([h.x+u*c+v*s,h.z-u*s+v*c,r,true]);
+  for(const side of [-1,1]){
+    const steps=Math.ceil(h.length/.6), ends=Math.ceil(h.width/.6);
+    for(let k=0;k<=steps;k++)log(h.length*(k/steps-.5),side*h.width*.5,.4);
+    for(let k=0;k<=ends;k++)log(side*h.length*.5,h.width*(k/ends-.5),.4);
+    log(side*h.length*.34,side*(h.width*.5+.19),.84);
+  }
+}
+walls.push([640,centre(640)+15.65,1.33,true]);
+for(let k=0;k<=4;k++)supplies.push([637.18+k*.46,centre(638)+13.01,.396]);
+// The helper already at the last cart comes a few paces down the bank.
+export const receiving=[1040.33,3.2] as const;
+for(let x:number=receiving[0];x<=1045;x+=.4) supplies.push([x,centre(x)+receiving[1],.378,true]);

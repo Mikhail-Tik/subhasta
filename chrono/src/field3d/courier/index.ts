@@ -1,3 +1,4 @@
+import { shelter } from "./boom";
 import { Calm } from '../shared/calm';
 import { Cadence, maxPixels } from './cadence';
 import { watering,handleAt } from './watering';
@@ -126,6 +127,7 @@ export async function startCourier(host: HTMLElement) {
     if (range) optics.focus(range, .119-.113*watch.iris);
     const nearWater=water(journey,grip.right,bit,s,warm);
     if(nearWater)optics.focus(nearWater,.115);
+    if(ride&&!observer&&!journey.side&&(journey.back>.33||ride.beside.side&&journey.progress<.72))shelter(camera,ride);
     optics.light(day, watch.iris);
     const x = camera.position.x;
     camera.updateMatrixWorld();

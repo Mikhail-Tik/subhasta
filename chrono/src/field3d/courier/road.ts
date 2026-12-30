@@ -522,7 +522,7 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
     if(eye<196) rearGuard.forEach(([x,z,a],i)=>at(rear,27+i,x,z,.973+.016*i,a));
     for (let i = 0; i < order.length; i++) {
       const o = order[i], move = motion?.[i];
-      const first = marcherX(i,loop(o.x + .83 * (t + (move?.lag ?? 0)), eye),t);
+      const first = marcherX(i,loop(o.x + .83 * (t + (move?.lag ?? 0)), eye),t+(move?.lag??0));
       const depth = eye < 36 ? 49 : 134;
       const repeat=depth===49?52:156;
       for (let x = first - repeat; x <= first + repeat; x += 52) {
