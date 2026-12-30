@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v394 (30 Dec 2026) ChronoGlobe, the first flight in orbit** (Codex, E-1 through E-7, code c8266e89, build c1a897a7).
+  #gagarin opens the flight from the seat. #gagarin-1961 keeps the four-minute showing. L switches the cabin lights.
+  See chrono/briefs/gagarin-zhizn/shag-7 for the controls, sources and checks. Types, pack and 53 affected tests passed.
+  Troop timeouts and the walk heap limit also failed on clean main. Software rendering missed the frame target.
+  The new descent remains outside this release.
 - **v393 (30 Dec 2026) ChronoGlobe, first steps through 1812** (Codex, PR #50 `5740c2f6`, docs `12edbc5d`). Z-9, A-38 and B-72.
   The 23 entries and transitions are in `chrono/briefs/polish-1812-d/`. Route eyes in `data/eras/index.ts`, camp and interior staging in
   `timemachine/`, soldier stature in `room/peoples.ts`, and field margins in `cover.ts`. Rechecked the aisle at Borodino after L-124.

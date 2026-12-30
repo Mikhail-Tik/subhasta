@@ -1,0 +1,31 @@
+RUN  v5.1.0 /dev/shm/zhizn6/main/chrono
+
+ ✓ tests/army-walk.test.ts > the troops on the march > borodino 40403ms
+ ✓ tests/army-walk.test.ts > the troops on the march > moscow 3346ms
+ ✓ tests/army-walk.test.ts > the troops on the march > smolensk 21033ms
+ ✓ tests/army-walk.test.ts > the troops on the march > berezina 54666ms
+ ✓ tests/army-walk.test.ts > the troops on the march > klyastitsy 3649ms
+ × tests/army-walk.test.ts > the troops on the march > krasnoe 75026ms
+   → Test timed out in 60000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ✓ tests/army-walk.test.ts > the troops on the march > maloyaroslavets 7632ms
+ ✓ tests/army-walk.test.ts > the troops on the march > ostrovno 3736ms
+ ✓ tests/army-walk.test.ts > the troops on the march > saltanovka 3309ms
+ ✓ tests/army-walk.test.ts > the troops on the march > valutina-gora 6914ms
+ ✓ tests/army-walk.test.ts > the troops on the march > austerlitz 767ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/army-walk.test.ts > the troops on the march > krasnoe
+Error: Test timed out in 60000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/army-walk.test.ts:27:5
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  19:59:12
+   Duration  228.25s (tests 97%, transform 2%, import 1%)

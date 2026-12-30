@@ -1,0 +1,478 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "peak": {
+    "triangles": 2238076,
+    "calls": 177
+  },
+  "frames": [
+    {
+      "t": 0,
+      "image": "000.jpg",
+      "triangles": 1466850,
+      "calls": 147
+    },
+    {
+      "t": 9.8,
+      "image": "9-8.jpg",
+      "triangles": 1257686,
+      "calls": 128
+    },
+    {
+      "t": 10,
+      "image": "010.jpg",
+      "triangles": 1257686,
+      "calls": 128
+    },
+    {
+      "t": 20,
+      "image": "020.jpg",
+      "triangles": 688510,
+      "calls": 106
+    },
+    {
+      "t": 30,
+      "image": "030.jpg",
+      "triangles": 1106958,
+      "calls": 132
+    },
+    {
+      "t": 33,
+      "image": "033.jpg",
+      "triangles": 1261526,
+      "calls": 130
+    },
+    {
+      "t": 37,
+      "image": "037.jpg",
+      "triangles": 1204254,
+      "calls": 122
+    },
+    {
+      "t": 39,
+      "image": "039.jpg",
+      "triangles": 1204254,
+      "calls": 122
+    },
+    {
+      "t": 40,
+      "image": "040.jpg",
+      "triangles": 1204254,
+      "calls": 122
+    },
+    {
+      "t": 42,
+      "image": "042.jpg",
+      "triangles": 1204254,
+      "calls": 122
+    },
+    {
+      "t": 45,
+      "image": "045.jpg",
+      "triangles": 1204254,
+      "calls": 122
+    },
+    {
+      "t": 48,
+      "image": "048.jpg",
+      "triangles": 1259606,
+      "calls": 129
+    },
+    {
+      "t": 50,
+      "image": "050.jpg",
+      "triangles": 792962,
+      "calls": 116
+    },
+    {
+      "t": 59.92,
+      "image": "59-92.jpg",
+      "triangles": 672818,
+      "calls": 95
+    },
+    {
+      "t": 60,
+      "image": "060.jpg",
+      "triangles": 26364,
+      "calls": 11
+    },
+    {
+      "t": 65,
+      "image": "065.jpg",
+      "triangles": 26364,
+      "calls": 11
+    },
+    {
+      "t": 70,
+      "image": "070.jpg",
+      "triangles": 26364,
+      "calls": 11
+    },
+    {
+      "t": 75,
+      "image": "075.jpg",
+      "triangles": 26364,
+      "calls": 11
+    },
+    {
+      "t": 80,
+      "image": "080.jpg",
+      "triangles": 1088062,
+      "calls": 109
+    },
+    {
+      "t": 90,
+      "image": "090.jpg",
+      "triangles": 276476,
+      "calls": 65
+    },
+    {
+      "t": 93.9,
+      "image": "93-9.jpg",
+      "triangles": 276476,
+      "calls": 65
+    },
+    {
+      "t": 94,
+      "image": "094.jpg",
+      "triangles": 143746,
+      "calls": 82
+    },
+    {
+      "t": 95,
+      "image": "095.jpg",
+      "triangles": 143746,
+      "calls": 82
+    },
+    {
+      "t": 96,
+      "image": "096.jpg",
+      "triangles": 143746,
+      "calls": 82
+    },
+    {
+      "t": 97,
+      "image": "097.jpg",
+      "triangles": 143746,
+      "calls": 82
+    },
+    {
+      "t": 98,
+      "image": "098.jpg",
+      "triangles": 143746,
+      "calls": 82
+    },
+    {
+      "t": 99,
+      "image": "099.jpg",
+      "triangles": 143746,
+      "calls": 82
+    },
+    {
+      "t": 99.92,
+      "image": "99-92.jpg",
+      "triangles": 143746,
+      "calls": 82
+    },
+    {
+      "t": 100,
+      "image": "100.jpg",
+      "triangles": 276476,
+      "calls": 65
+    },
+    {
+      "t": 100.1,
+      "image": "100-1.jpg",
+      "triangles": 276476,
+      "calls": 65
+    },
+    {
+      "t": 101,
+      "image": "101.jpg",
+      "triangles": 276476,
+      "calls": 65
+    },
+    {
+      "t": 107.7,
+      "image": "107-7.jpg",
+      "triangles": 929538,
+      "calls": 51
+    },
+    {
+      "t": 107.92,
+      "image": "107-92.jpg",
+      "triangles": 185312,
+      "calls": 19
+    },
+    {
+      "t": 108.15,
+      "image": "108-15.jpg",
+      "triangles": 185312,
+      "calls": 19
+    },
+    {
+      "t": 109,
+      "image": "109.jpg",
+      "triangles": 185312,
+      "calls": 19
+    },
+    {
+      "t": 110,
+      "image": "110.jpg",
+      "triangles": 185312,
+      "calls": 19
+    },
+    {
+      "t": 117.92,
+      "image": "117-92.jpg",
+      "triangles": 214880,
+      "calls": 23
+    },
+    {
+      "t": 118,
+      "image": "118.jpg",
+      "triangles": 215050,
+      "calls": 25
+    },
+    {
+      "t": 120,
+      "image": "120.jpg",
+      "triangles": 235970,
+      "calls": 32
+    },
+    {
+      "t": 122,
+      "image": "122.jpg",
+      "triangles": 235970,
+      "calls": 32
+    },
+    {
+      "t": 124,
+      "image": "124.jpg",
+      "triangles": 222530,
+      "calls": 30
+    },
+    {
+      "t": 125.92,
+      "image": "125-92.jpg",
+      "triangles": 215050,
+      "calls": 25
+    },
+    {
+      "t": 126,
+      "image": "126.jpg",
+      "triangles": 214880,
+      "calls": 23
+    },
+    {
+      "t": 130,
+      "image": "130.jpg",
+      "triangles": 235800,
+      "calls": 30
+    },
+    {
+      "t": 135,
+      "image": "135.jpg",
+      "triangles": 420508,
+      "calls": 90
+    },
+    {
+      "t": 135.7,
+      "image": "135-7.jpg",
+      "triangles": 420508,
+      "calls": 90
+    },
+    {
+      "t": 140,
+      "image": "140.jpg",
+      "triangles": 420508,
+      "calls": 90
+    },
+    {
+      "t": 150,
+      "image": "150.jpg",
+      "triangles": 420508,
+      "calls": 90
+    },
+    {
+      "t": 156,
+      "image": "156.jpg",
+      "triangles": 421844,
+      "calls": 92
+    },
+    {
+      "t": 160,
+      "image": "160.jpg",
+      "triangles": 118496,
+      "calls": 15
+    },
+    {
+      "t": 167,
+      "image": "167.jpg",
+      "triangles": 128056,
+      "calls": 19
+    },
+    {
+      "t": 170,
+      "image": "170.jpg",
+      "triangles": 118816,
+      "calls": 16
+    },
+    {
+      "t": 180,
+      "image": "180.jpg",
+      "triangles": 136120,
+      "calls": 20
+    },
+    {
+      "t": 184,
+      "image": "184.jpg",
+      "triangles": 119718,
+      "calls": 10
+    },
+    {
+      "t": 187,
+      "image": "187.jpg",
+      "triangles": 119718,
+      "calls": 10
+    },
+    {
+      "t": 190,
+      "image": "190.jpg",
+      "triangles": 119718,
+      "calls": 10
+    },
+    {
+      "t": 191,
+      "image": "191.jpg",
+      "triangles": 156856,
+      "calls": 22
+    },
+    {
+      "t": 199,
+      "image": "199.jpg",
+      "triangles": 172984,
+      "calls": 22
+    },
+    {
+      "t": 200,
+      "image": "200.jpg",
+      "triangles": 172984,
+      "calls": 22
+    },
+    {
+      "t": 203,
+      "image": "203.jpg",
+      "triangles": 201440,
+      "calls": 20
+    },
+    {
+      "t": 205.95,
+      "image": "205-95.jpg",
+      "triangles": 91164,
+      "calls": 11
+    },
+    {
+      "t": 206,
+      "image": "206.jpg",
+      "triangles": 941604,
+      "calls": 9
+    },
+    {
+      "t": 207,
+      "image": "207.jpg",
+      "triangles": 963364,
+      "calls": 13
+    },
+    {
+      "t": 208,
+      "image": "208.jpg",
+      "triangles": 963364,
+      "calls": 13
+    },
+    {
+      "t": 210,
+      "image": "210.jpg",
+      "triangles": 923556,
+      "calls": 8
+    },
+    {
+      "t": 211,
+      "image": "211.jpg",
+      "triangles": 923556,
+      "calls": 8
+    },
+    {
+      "t": 215,
+      "image": "215.jpg",
+      "triangles": 1024932,
+      "calls": 22
+    },
+    {
+      "t": 217,
+      "image": "217.jpg",
+      "triangles": 1508732,
+      "calls": 24
+    },
+    {
+      "t": 219.9,
+      "image": "219-9.jpg",
+      "triangles": 1552252,
+      "calls": 32
+    },
+    {
+      "t": 220,
+      "image": "220.jpg",
+      "triangles": 1820588,
+      "calls": 84
+    },
+    {
+      "t": 222,
+      "image": "222.jpg",
+      "triangles": 1834412,
+      "calls": 85
+    },
+    {
+      "t": 226,
+      "image": "226.jpg",
+      "triangles": 2237644,
+      "calls": 147
+    },
+    {
+      "t": 228,
+      "image": "228.jpg",
+      "triangles": 2238076,
+      "calls": 149
+    },
+    {
+      "t": 230,
+      "image": "230.jpg",
+      "triangles": 2230172,
+      "calls": 139
+    },
+    {
+      "t": 232,
+      "image": "232.jpg",
+      "triangles": 2230172,
+      "calls": 139
+    },
+    {
+      "t": 235,
+      "image": "235.jpg",
+      "triangles": 2230172,
+      "calls": 139
+    },
+    {
+      "t": 239,
+      "image": "239.jpg",
+      "triangles": 2230172,
+      "calls": 139
+    },
+    {
+      "t": 240,
+      "image": "240.jpg",
+      "triangles": 2230172,
+      "calls": 139
+    }
+  ]
+}
