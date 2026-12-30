@@ -18,6 +18,8 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v400 (30 Dec 2026): ChronoGlobe — L-133, steel for the cuirassiers** (codex-opus; code up to `64540f35`, docs `37eb1693`). Every French cuirassier wore the carabinier's plate with its brass cuirass; the museum's own record in the album says the brass and the red crest are what tells the
+  carabiniers apart. Cuirassiers wear their own plate now, in steel; carabiniers (Defrance's division) brass and a red crest; Murat's horse by the flèches is cuirassiers and light horse. Note and pictures: `audit/2026-12-30/l133-steel.md`. Nothing removed.
 - **v399 (30 Dec 2026): ChronoGlobe — L-132, the horse of Borodino** (codex-opus; code up to `abb3b3b9`, docs `aa0adc53`). Of Murat's reserve cavalry one corps stood on the field, all day in one place. Now the corps of Montbrun, Grouchy and Latour-Maubourg are there too (12 000 riders more),
   their hours and places from Roth von Schreckenstein's book of 1855 and its plan: attacks by Semyonovskoye in the morning, hours under the cannonade from noon to three, then the Raevsky battery. Russian battalions form square, the riders go round it and are fired at twice; squadrons
   pass their own infantry in columns and form line beyond it; nobody fires through his own. The number and order of single charges are a reconstruction, and the note says so. Note and pictures: `audit/2026-12-30/l132-horse-day.md`. Nothing removed. Open: L-134; next: L-133.
