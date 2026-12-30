@@ -81,3 +81,20 @@ describe('SCI-5 · одна и та же щель', () => {
     }
   });
 });
+
+import { density, predictedReading, trials } from '../src/gallium/evidence';
+
+describe('SCI-5 · гидростатические весы',()=>{
+  it('проверка по вытесненному объёму, мг/мм³ и г/см³ дают одно число',()=>{
+    for(const trial of trials){
+      const rho=density(trial.air,trial.submerged);
+      expect(rho).toBeCloseTo((trial.air/1000)/(trial.volume/1000),8);
+      expect(predictedReading(trial.air,rho)).toBeCloseTo(trial.submerged,8);
+      expect(trial.air).toBeGreaterThan(trial.submerged);
+      expect(density(trial.air,trial.submerged-1)).toBeLessThan(rho);
+    }
+    expect(density(64,50.38)).toBeCloseTo(4.7,1);
+    expect(density(580,482.27)).toBeCloseTo((5.90+5.97)/2,3);
+    expect(()=>density(64,64)).toThrow();
+  });
+});

@@ -10,6 +10,7 @@ import './desk.css';
 import './light.css';
 import './paper.css';
 import { article } from './article';
+import { balance } from './balance';
 
 type View = 'desk'|'eye'|'article'|'balance'|'palm'|'pen';
 const samples:Record<Sample,string>={sodium:'Натрий',zinc:'Цинк',copper:'Медь',ore:'Руда'};
@@ -141,6 +142,7 @@ export async function gallium(host:HTMLElement) {
   }
   const lab=select('.ga-lab');
   article(select('.ga-article'),{play:audio.play,next:()=>go('balance')});
+  const weigh=balance(select('.ga-balance'),{play:audio.play,next:()=>go('palm')});
   select('.ga-write').onclick=()=>go('pen');
   function labels() {
     root.dataset.view=view;
@@ -407,7 +409,7 @@ export async function gallium(host:HTMLElement) {
     if(view==='desk')desk(age,previous);
     else if(view==='eye')observe();
     else if(view==='palm')palm(age);
-    else audio.update(0);
+    else {audio.update(0);if(view==='balance')weigh(clock);}
     if(first){
       first=false;loading.remove();jaws(Number(jaw.value)/100);
       root.dataset.ready='true';
