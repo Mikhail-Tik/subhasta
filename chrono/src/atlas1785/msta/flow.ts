@@ -4,7 +4,7 @@ export const lengths=[106,206,143]
 export const grades=[[40,78],[48,100,163],[42,89]]
 export function launchHull(leg:number,seed:number,wet=0){
  return {...launch(leg>0),leg,seed,wet,yaw:0,pitch:0,bob:0,hit:0,pole:0,effort:0,speed:2.9,
-    contact:-1,off:0,rough:0,loss:0,impact:0}
+    contact:-1,push:0,ground:false,off:0,rough:0,loss:0,impact:0}
 }
 export type Hull=ReturnType<typeof launchHull>
 export const shortSide=(p:Hull)=>((p.seed+p.leg)&1)?1:-1
@@ -66,44 +66,63 @@ export function helm(p:Hull,force:number,dt:number){
  p.oar=ease(p.oar,clamp(force,-1,1),9)
  p.turn=ease(p.turn,p.oar,3.15)
  p.effort=ease(p.effort,p.turn,2.65)
- p.yaw=ease(p.yaw,p.effort*.275+p.turn*.103+sin(p.t*1.8)*.012+p.off,2.1)
+ const previous=p.z,stern=p.x,angle=p.yaw
  const f=field(p,p.z+6,p.x)
  p.chop=fade((f.slope-1.33)/5)
  p.off*=exp(-dt*2.4)
  p.hit=Math.max(0,p.hit-1.24*dt)
  p.splash=Math.max(0,p.splash-dt*1.36)
- p.pole=Math.max(0,p.pole-dt*.52)
+ p.pole=Math.max(0,p.pole-dt*.63)
  const direction=sign(p.x)
- p.speed=ease(p.speed,p.pole>.1?.43:f.speed*(1-.72*p.hit),3)
- p.v=ease(p.v,p.pole>0?-direction*2.8:f.drift+p.yaw*(4.2+p.speed)+p.oar*.62,1.62)
+ const target=p.effort*.275+p.turn*.103+sin(p.t*1.8)*.012+p.off
+ const backing=p.pole>0
+ p.yaw=ease(p.yaw,backing?p.push*.12+.15*target:target,backing?3.4:2.1)
+ p.speed=ease(p.speed,backing?.26:f.speed*(1-.72*p.hit),3)
+ p.v=ease(p.v,backing?p.push*3.4:f.drift+p.yaw*(4.2+p.speed)+p.oar*.62,backing?4.2:1.62)
  p.x+=p.v*dt
  p.z+=p.speed*dt
- if(p.leg&&!p.fork&&p.z>=split(p)-12)p.fork=sign(p.x+11*p.yaw)||1
- // Bow and stern are the ends of a moving capsule. Resolve actual contacts
- // at the hull, never recenter in a gap. The current can pin it on the bar.
- for(const [i,b] of stones(p).entries()){
-   const d=b.z-p.z
-   if(d< -4.1||d>15.1)continue
-   const a=clamp(d,0,11.0)
-   const delta=p.x+a*p.yaw-b.x
-   const rr=(2.05+b.r)**2-(d-a)**2
-   if(rr<=0||delta*delta>=rr)continue
-   const n=sign(delta)||-sign(b.x)||1
-   p.x+=n*sqrt(rr)-delta
-   if(n*p.v<0)p.v*=-.36
-   if(p.contact!==i&&p.hit<.12){
-     p.hit=p.splash=1;p.contact=i;p.off=n*.19;p.speed*=.39
-     p.loss++;p.wet=Math.min(9,p.wet+1);p.impact=n
+ // Test both ends of the deck. Poling starts when the shallows take
+ // the bow or stern, before the hull could reach the shoreline.
+ const bow=p.x+11*p.yaw
+ if(!backing&&(abs(p.x)>bank(p.z)-3.8||abs(bow)>bank(p.z+11)-3.8)){
+   const d=abs(bow)>abs(p.x)?-sign(bow):-direction
+   p.ground=true;p.push=d;p.pole=1;p.hit=.55;p.speed=.18;p.v=d*.4;p.off=d*.16;p.impact=d
+ }
+ // Closest point on a moving capsule to a real stone. Project the
+ // overlap along its normal, including the upstream component.
+ const rocks=stones(p)
+ for(let iter=0;iter<10;iter++){
+   let done=true
+   for(const b of rocks){
+     const d=b.z-p.z
+     if(d< -4.3||d>15.3)continue
+     const a=clamp((d+(b.x-p.x)*p.yaw)/(1+p.yaw*p.yaw),0,11)
+     const dx=p.x+a*p.yaw-b.x,dz=a-d
+     const r=2.05+b.r
+     if(dx*dx+dz*dz>=r*r-1e-9)continue
+     const dist=Math.max(1e-7,sqrt(dx*dx+dz*dz))
+     const nx=dx/dist,nz=dz/dist
+     const normal=nx*p.v+nz*p.speed
+     p.x+=nx*(r-dist+.0001);p.z+=nz*(r-dist+.0001)
+     if(normal<0){p.v-=1.14*normal*nx;p.speed-=1.14*normal*nz}
+     const side=b.x===0?(sign(dx)||1):-sign(b.x)
+     if(abs(p.contact-b.z)>3.1&&p.hit<.12){
+       p.hit=p.splash=1;p.contact=b.z;p.off=side*.19;p.speed*=.39
+       p.loss++;p.wet=Math.min(9,p.wet+1);p.impact=side
+     }
+     if(nz<-.35&&p.pole<.36){p.ground=false;p.push=side;p.pole=.97}
+     done=false
    }
+   if(done)break
+   // Seated between two stones: retain last feasible pose while poling off.
+   if(iter===9){p.x=stern;p.z=previous;p.yaw=angle}
  }
- if(abs(p.x)>bank(p.z)-3.8&&p.pole===0){
-   p.pole=1;p.hit=.55;p.speed=.18;p.v=-direction*.4;p.off=-direction*.16;p.impact=-direction
- }
+ if(p.leg&&!p.fork&&p.z>=split(p)-11)p.fork=sign(p.x+11*p.yaw)||1
  for(const e of grades[p.leg]){
-   if(p.z+10>=e&&p.z+10-p.speed*dt<e){
+   if(p.z+10>=e&&previous+10<e){
      const hard=p.leg&&e===split(p)&&p.fork===shortSide(p)
      p.splash=Math.max(p.splash,hard?1:.46)
-     if(hard){p.wet=Math.min(9,p.wet+2);p.rough=2}
+     if(hard&&!p.rough){p.wet=Math.min(9,p.wet+2);p.rough=2}
    }
  }
  const wave=surface(p,p.z+11,p.fork)-surface(p,p.z,p.fork)

@@ -1,0 +1,124 @@
+import {describe,it,expect} from 'vitest'
+import {initial,action,point,tick,touch,profile,hits,type Night} from '../src/atlas1785/msta/nightJourney'
+import {launchHull,helm,field,grades,coach,chezy,stones,lengths,bank,shortSide,gradeAt,split} from '../src/atlas1785/msta/flow'
+import {closest,xOf,yOf} from '../src/atlas1785/msta/water'
+
+function run(s:Night,t:number,auto=false){
+ for(let i=0;i<60*t;i++)tick(s,1/60,0,0,auto)
+}
+describe('Ночной рейс по Мсте',()=>{
+ it('руки идут раньше носа, корпус продолжает поворот после отпускания',()=>{
+   const p=launchHull(0,12)
+   helm(p,-1,1/60)
+   expect(p.oar).toBeLessThan(-.1)
+   expect(Math.abs(p.turn)).toBeLessThan(Math.abs(p.oar))
+   expect(Math.abs(p.effort)).toBeLessThan(Math.abs(p.turn))
+   for(let i=0;i<68;i++)helm(p,-1,1/60)
+   const {x}=p
+   for(let i=0;i<24;i++)helm(p,0,1/60)
+   expect(p.x).toBeLessThan(x-.3)
+ })
+ it('скорость по Шези и уклон двух скатов с одним перепадом',()=>{
+   expect(chezy(11,2.08)/chezy(5.5,2.08)).toBeCloseTo(Math.sqrt(2),9)
+   expect(chezy(6.25,2)).toBeGreaterThan(chezy(6.25,1.4))
+   const p=launchHull(1,1)
+   expect(field(p,48,0).slope).toBeCloseTo(6.25)
+   for(const side of [-1,1]){
+     const n=side===shortSide(p)?20:40
+     let drop=0
+     for(let j=0;j<n;j++)drop+=gradeAt(p,split(p)+j+.5-n/2,side)/1000
+     expect(drop).toBeCloseTo(.22,9)
+   }
+ })
+ it('в первый порог можно войти и сухим, и с ударом, и сняться с мели',()=>{
+   const p=launchHull(0,1),q=launchHull(0,1)
+   let pole=false,hit=false
+   for(let i=0;i<60*150&&p.z<lengths[0];i++){
+      helm(p,-1,1/60);pole||=p.ground;hit||=p.loss>0
+   }
+   for(let i=0;i<60*60&&q.z<lengths[0];i++)helm(q,coach(q),1/60)
+   expect([pole,hit,p.z>=lengths[0],p.wet>0,q.wet]).toEqual([true,true,true,true,0])
+ })
+ it('весь корпус с любым рулём проходит по воде и не протыкает камни',()=>{
+   let overlap=-Infinity,overbank=-Infinity,snap=0
+   for(const leg of [0,1,2])for(const seed of [1,2,3,4])for(const mode of [0,1,2,3,4,5]){
+     const p=launchHull(leg,seed),obstacles=stones(p)
+     for(let n=0;n<10800&&p.z<lengths[leg];n++){
+       const x=p.x,z=p.z
+       helm(p,[coach(p),-1,1,0,Math.sin(.83*p.t),Math.cos(.5*p.t)][mode],1/60)
+       snap=Math.max(snap,Math.hypot(p.x-x,p.z-z))
+       for(const a of [0,11])overbank=Math.max(overbank,Math.abs(p.x+p.yaw*a)+2.05-bank(p.z+a))
+       for(const b of obstacles){
+         const dx=b.x-p.x,dz=b.z-p.z
+         const a=Math.min(11,Math.max(0,(dx*p.yaw+dz)/(1+p.yaw*p.yaw)))
+         overlap=Math.max(overlap,b.r+2.05-Math.hypot(dx-p.yaw*a,dz-a))
+       }
+     }
+     expect(p.z).toBeGreaterThanOrEqual(lengths[leg])
+     if(!mode)expect(p.wet).toBe(0)
+   }
+   expect(overlap).toBeLessThan(1e-5)
+   expect(overbank).toBeLessThan(0)
+   expect(snap).toBeLessThan(.28)
+ })
+ it('ошибка на гравюре сносит груз, курс можно исправить рукой',()=>{
+   const s=initial();s.stage=2;action(s)
+   touch(s,922,484);run(s,1);expect(s.along).toBeLessThan(-80)
+   touch(s,570,501);run(s,2);touch(s,506,328);run(s,1)
+   expect(s.route).toBe(2);action(s);expect(s.stage).toBe(4)
+ })
+ it('название появляется после проведённой черты между ручьями',()=>{
+   const s=initial();s.stage=4
+   touch(s,400,220);run(s,.2);touch(s,875,410)
+   expect(s.seen).toBe(3)
+   for(const y of [200,267,390]){
+     expect(s.found).toBe(false)
+     const k=closest(705,y)
+     touch(s,xOf(k),yOf(k));run(s,.17)
+   }
+   expect(s.found).toBe(true)
+ })
+ it('малое открытие не поднимает барку, щит отстаёт, ручей идёт волной',()=>{
+   const s=initial();s.stage=5
+   touch(s,640,425);expect(s.lift).toBe(0)
+   run(s,18);expect(s.wave).toBeLessThan(.22)
+   touch(s,640,280);run(s,10);expect(s.wave).toBeGreaterThan(.88)
+   touch(s,640,460);run(s,6);expect(s.wave).toBeLessThan(.1)
+ })
+ it('метку можно перенести даже после третьей, после старта вода не встаёт на развилке',()=>{
+   const s=initial();s.stage=5;s.wave=1;action(s)
+   const h=profile(s.p)
+   expect(h.every((a,i)=>!i||a>=h[i-1])).toBe(true)
+   for(const x of [204,632,902])touch(s,x,299)
+   expect(hits(s)).toBe(2);touch(s,205,205);touch(s,398,291,false)
+   expect(hits(s)).toBe(3)
+   action(s);run(s,90)
+   expect(s.stage).toBe(7)
+   expect(s.marks.length).toBe(0)
+   point(s,1644,-340)
+   expect(s.x).toBeLessThanOrEqual(1093)
+ })
+ it('возврат перед решением и оба исхода развилки воспроизводятся из одного состояния',()=>{
+   for(const seed of [1,2]){
+     const p=launchHull(2,seed)
+     while(p.z<split(p)-38&&p.t<70)helm(p,coach(p),1/60)
+     const a=structuredClone(p),b=structuredClone(p)
+     for(const [i,h] of [a,b].entries()){
+       const goal=(i===0?-1:1)*shortSide(h)*7.2
+       while(h.z<lengths[2]&&h.t<140)helm(h,(goal-h.x-h.v*1.15-h.yaw*4.5)*.27,1/60)
+     }
+     expect(b.wet-a.wet).toBe(2)
+   }
+ })
+ it('автопоказ доходит сам, а без него выбор остаётся за человеком',()=>{
+   for(let seed=1;seed<=6;seed++){
+     const s=initial(seed)
+     const unattended=initial(seed)
+     run(unattended,38);expect(unattended.stage).toBe(2)
+     run(unattended,200,true);expect(unattended.p.wet).toBe(unattended.results[0].wet)
+     run(s,200,true)
+     expect(s.stage).toBe(8);expect(s.p.wet).toBe(0)
+     expect(s.results.map(v=>v.matched)).toEqual([0,grades[1].length,grades[2].length])
+   }
+ })
+})

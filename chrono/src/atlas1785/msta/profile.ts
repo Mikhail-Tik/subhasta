@@ -1,0 +1,56 @@
+import {type C,grad,line,patch} from './canvas'
+import {oval} from './cloth'
+import {profile,profX,type Night} from './nightJourney'
+import {grades,lengths,type Hull} from './flow'
+import {clamp} from './pilot'
+const white='#ffedbf',ink='#233f3a'
+export function pin(c:C,x:number,y:number,r:number,hot:boolean){
+ c.save();c.translate(x,y);c.scale(r,r)
+ c.shadowColor='#1d261f87';c.shadowBlur=3
+ line(c,hot?white:ink,4,0,-1,0,-49)
+ patch(c,hot?'#ffbd58':'#b13f1f',1,-50,34,-41,26,-33,34,-25,1,-31)
+ oval(c,hot?'#141e18':ink,0,0,9,9);oval(c,white,0,0,5,5)
+ c.restore()
+}
+export function plan(c:C,s:Night){
+ const {p,marks}=s,r=profile(p)
+ c.save()
+ c.fillStyle='#14211d4d';c.fillRect(0,96,1280,502)
+ c.shadowColor='#28190d';c.shadowBlur=27
+ c.fillStyle=grad(c,129,408,'#f3dea7','#f4e6c0','#d6b985')
+ c.beginPath();c.roundRect(120,129,1040,402,6);c.fill()
+ c.shadowBlur=0
+ c.strokeStyle='#977245';c.lineWidth=1.5;c.strokeRect(134,143,1012,374)
+ for(let i=0;i<13;i++)line(c,'#7942171e',1,158,176+25*i,1122,176+25*i)
+ for(let i=0;i<25;i++)line(c,'#7942171e',1,187+i*37.75,163,187+i*37.75,493)
+ c.beginPath()
+ r.forEach((y,i)=>c.lineTo(profX(p,i),y))
+ c.strokeStyle=ink;c.lineWidth=5;c.lineJoin='round';c.stroke()
+ c.lineTo(1093,491);c.lineTo(187,491);c.closePath()
+ c.fillStyle=grad(c,206,274,'#336b6261','#78946c37');c.fill()
+ for(const m of marks)pin(c,profX(p,m),r[Math.round(m)],1,false)
+ for(let j=marks.length;j<grades[p.leg].length;j++)pin(c,980+50*j,213,.83,false)
+ if(s.hover>0&&s.hover<lengths[p.leg]){
+   const x=profX(p,s.hover),y=r[Math.round(s.hover)]
+   c.strokeStyle='#944128';c.lineWidth=2;c.beginPath();c.arc(x,y,15,0,Math.PI*2);c.stroke()
+ }
+ c.restore()
+}
+// A compact strip relates the pilot's own marks to the arriving waves.
+// A crest is revealed only as the bow reaches it.
+export function logline(c:C,p:Hull,marks:number[],x:number,y:number,w:number){
+ const r=profile(p),u=(i:number)=>x+i*w/lengths[p.leg],v=(i:number)=>y+(r[Math.round(i)]-214)/4.5
+ c.save()
+ c.fillStyle='#162320bd';c.beginPath();c.roundRect(x-18,y-27,w+36,101,9);c.fill()
+ c.beginPath()
+ r.forEach((_,i)=>c.lineTo(u(i),v(i)))
+ c.strokeStyle='#fae5b4';c.lineWidth=2.1;c.stroke()
+ for(const m of marks)pin(c,u(m),v(m),.48,true)
+ const z=clamp(p.z+10,0,lengths[p.leg])
+ for(const e of grades[p.leg])if(e<=z){
+   const ok=marks.some(m=>Math.abs(e-m)<(e===grades[p.leg].at(-1)?19:10))
+   oval(c,ok?'#93e2c1':'#f69662',u(e),v(e),5,5)
+ }
+ line(c,'#fffdeb',2,u(z),y-17,u(z),y+66)
+ oval(c,'#fffdeb',u(z),v(z),5,5);c.restore()
+}

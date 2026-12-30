@@ -1,0 +1,80 @@
+import {type C,grad,patch,line} from './canvas'
+import {label} from './chart'
+import {nightChart} from './nightChart'
+import {nightGate} from './nightGate'
+import {nightPort} from './nightPort'
+import {river,guide} from './river'
+import {names,type Night,sailing} from './nightJourney'
+import {mapMessage} from './nightMap'
+import {grades,split} from './flow'
+import {bend} from './bend'
+import {plan,logline} from './profile'
+import {fade} from './pilot'
+
+export function advance(s:Night){
+ if(s.planning)return s.marks.length===grades[s.p.leg].length?'Вести барку':''
+ return s.stage===2?'Развернуть карту':s.stage===3&&s.route===2?'Взять кувшин':s.stage===4&&s.found?'К затвору':s.stage===5&&s.wave>=.88?'К порогам':s.stage===8?'Провести ещё раз':''
+}
+export function message(s:Night){
+ const {age,stage,p,seen,found,marks}=s
+ if(s.planning)return stage===6?marks.length<3?'Где понесёт? Поставь три метки на профиле.':'Проверь свой прогноз на воде.':marks.length<2?'Другой участок. Твои две метки?':'Теперь проведи барку.'
+ if(sailing(s)){
+   if(p.pole>0&&!p.splash)return p.ground?'На мели. Команда упёрлась шестами.':'От камня отталкиваемся шестами.'
+   if(p.hit>0)return 'Борт задел камень!'
+   if(stage===1)return age<5?'Ты лоцман. Потяни весло.':''
+   if(p.rough&&p.z<split(p)+9)return 'Борт зачерпнул воду.'
+   return stage===6&&age<5?'Веди барку. Следи за своими метками.':''
+ }
+ if(stage===2)return 'Почему здесь бежит, а там стоит?'
+ if(stage===3)return mapMessage(s)
+ if(stage===4)return found?'Это водораздел. Капли расходятся к разным морям.':seen===3?s.tracing.length?'Продли черту вдоль гребня.':'Проведи пальцем по гребню между ручьями.':seen?'Найди склон, с которого вода уйдёт в другое море.':'Вылей воду на любой склон.'
+ if(stage===5)return s.wave>=.88?'Всплыли! Вода пойдёт из Мстина на пороги.':s.target>.89?'Смотри на барку. Часы здесь сжаты в секунды.':s.target>.04&&age>3?'Воды мало. Подними щит выше.':'На мели. Подними щит за кольцо.'
+ return age<4?'Ты довёз хлеб до Петербурга.':age<9?'Обратно барку не повели. Её продали на разборку.':'Перед сплавом проверь порог с берега.'
+}
+export function picture(){
+ const flat=new URLSearchParams(location.search).has('paper')
+ const draw=flat?river():bend()
+ return (c:C,s:Night,spare:number,auto:boolean)=>{
+   const {stage,p,age}=s
+   if(stage<=2||stage===6||stage===7||stage===3&&age<1.3)draw(c,p,spare)
+   if(stage===3||stage===4){
+     c.save()
+     if(stage===3){const f=fade(age/1.3);c.globalAlpha=f;c.translate(0,110*(1-f))}
+     nightChart(c,s);c.restore()
+   }
+   if(stage===5)nightGate(c,s.lift,s.wave,age,s.front)
+   if(stage===8)nightPort(c,9-p.wet,age)
+   c.save()
+   if(s.planning)plan(c,s)
+   else if(stage===6||stage===7)logline(c,p,s.marks,478,619,324)
+   c.fillStyle=grad(c,0,120,'#112120e2','#101e198a','#1d281500');c.fillRect(0,0,1280,120)
+   c.fillStyle=grad(c,stage===8?466:570,stage===8?254:150,'#0c171700','#1019166a','#0c1717c0');c.fillRect(0,stage===8?466:570,1280,254)
+   c.shadowColor='#19160e';c.shadowBlur=5;c.fillStyle='#fff7e0'
+   c.font='21px Manrope,sans-serif';c.textAlign='left';c.fillText(names[stage],30,37)
+   c.font='17px Manrope,sans-serif';c.fillStyle='#f8db9f';c.fillText(stage===8?'Лето 1785':'Июнь 1785',30,64)
+   const msg=message(s)
+   if(msg){
+     c.save();c.font='600 38px "Cormorant Garamond",Georgia'
+     label(c,msg,640,51,Math.min(38,38*878/Math.max(1,c.measureText(msg).width)),'#fff8e6');c.restore()
+   }
+   if(auto&&stage!==8)label(c,'Автопоказ',1176,45,24,'#f9de9f')
+   if(stage===1&&!s.moved)guide(c,p.t)
+   if(stage===5&&!s.moved){
+     const y=383-14*Math.sin(age*3)
+     line(c,'#ffedb5',5,640,441,640,y)
+     patch(c,'#ffedb5',640,y-18,625,y+7,640,y,655,y+7)
+   }
+   if(stage===8){
+     const report=s.results.slice(1).map(o=>o.matched).reduce((a,b)=>a+b,0)
+     const result=age<5?'Метки на быстринах  '+report+' из 5':age<11?'Спуск на 22 см за 20 м и за 40 м  ·  11 и 5,5 м/км':'Одного уклона для сплава мало.'
+     label(c,'Сухих мешков  '+(9-p.wet)+' из 9     ·     '+result,640,571,31,'#fff1cd')
+   }
+   const next=advance(s)
+   if(next){
+     c.fillStyle='#172b29ed';c.strokeStyle='#e6c987';c.lineWidth=1.5
+     c.beginPath();c.roundRect(460,610,360,62,8);c.fill();c.stroke()
+     label(c,next+'    →',640,650,31,'#ffedbf')
+   }
+   c.restore()
+ }
+}

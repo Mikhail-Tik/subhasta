@@ -38,7 +38,7 @@ ${role}
 <div class="geo-loading">Разворачиваем карту…</div>`;
 
 export async function openAtlas(host: HTMLElement) {
-  if(!new URLSearchParams(location.search).has('list')&&!new URLSearchParams(location.search).has('cabinet'))return (await import('./msta/start')).start(host);
+  if(!new URLSearchParams(location.search).has('list')&&!new URLSearchParams(location.search).has('cabinet'))return (await (new URLSearchParams(location.search).has('evening')?import('./msta/start'):import('./msta/nightStart'))).start(host);
   if(new URLSearchParams(location.search).get('list')!=='1')return (await import('./wall')).openWall(host);
   host.classList.add('geo'); host.innerHTML=controls;
   const el=(s:string)=>host.querySelector<HTMLElement>(s)!;
