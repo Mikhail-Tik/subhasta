@@ -230,19 +230,35 @@ vec2 fieldBlock(vec2 p0, out float edge) {
   edge = (b2 - b1) * 0.5;
   return bid;
 }
-/* use: 0 rye stubble, 1 the winter field ploughed and sown, 2 oats; hs: the strip's own number 0..1; s/w: across the strips;
-   along: along them */
-struct Strip { float use; float hs; float s; float w; float along; float edge; vec2 bid; };
+/* L-127: no field was ruled. How far its strips bend, all together, m (a: the way along them, m; q: the field's own number, 0..1);
+   where the balk of number i runs, counted in the field's mean breadth (each off its place, so no two neighbours are of one breadth;
+   here they draw together, there they part); how much broader than 0.35 m to a side it is there, m. The breadths, the bends and
+   how often they come are ours, a reconstruction */
+float stripBend(float a, float q) { return (5.0 + 6.0 * q) * sin(a * 0.0125 + q * 41.0) + (1.2 + 1.3 * fract(q * 7.0)) * sin(a * 0.043 + q * 97.0); }
+float balkAt(float i, float a, float w, float q) { float h = h1(vec2(i, q * 61.0)); return i + 0.4 * (h - 0.5) + 0.13 * sin(a * 0.011 + h * 40.0) + 0.3 * sin(a * 0.16 + h * 70.0) / w; }
+float fieldSwells(float x, float z) { return 0.25 + 0.45 * sin(x * 0.071 + 1.7 * sin(z * 0.053)) + 0.3 * sin(z * 0.17 + 1.3 * sin(x * 0.11)); }
+float balkSwells(float i, float a, float q) { return 0.125 + 0.275 * sin(a * 0.13 + i * 2.4 + q * 23.0); }
+/* use: 0 rye stubble, 1 the winter field ploughed and sown, 2 oats; hs: the strip's own number 0..1; s: across the strips, bent with
+   them, m; w: their mean breadth, m; cut: to the nearest balk, m; along: along them */
+struct Strip { float use; float hs; float s; float w; float cut; float along; float edge; vec2 bid; };
 Strip stripAt(vec2 p) {
   Strip st;
   st.bid = fieldBlock(p, st.edge);
+  /* the broad balk between two fields, too, is now a pace and now three: of the place alone, so both fields see it alike */
+  st.edge -= fieldSwells(p.x, p.y);
   float u = h1(st.bid + 5.7);
   st.use = u < 0.34 ? 0.0 : u < 0.62 ? 1.0 : u < 0.84 ? 2.0 : 3.0;
   float th = h1(st.bid * 3.1 + 1.3) * 3.14159;
   vec2 ax = vec2(cos(th), sin(th));
-  st.s = dot(p, ax); st.along = dot(p, vec2(-ax.y, ax.x));
+  st.along = dot(p, vec2(-ax.y, ax.x));
+  float q = h1(st.bid + 8.4);
+  st.s = dot(p, ax) + stripBend(st.along, q);
   st.w = 6.5 + 7.0 * h1(st.bid + 2.2);
-  st.hs = h1(vec2(floor(st.s / st.w), st.bid.x * 7.0 + st.bid.y));
+  /* a balk is never half a breadth off its place: the nearest number's is one side of the strip, and the next that way the other */
+  float x = st.s / st.w, i = floor(x + 0.5), at = balkAt(i, st.along, st.w, q), up = x < at ? -1.0 : 1.0, other = balkAt(i + up, st.along, st.w, q);
+  bool near = abs(x - at) < abs(other - x);
+  st.cut = min(abs(x - at), abs(other - x)) * st.w - balkSwells(near ? i : i + up, st.along, q);
+  st.hs = h1(vec2(x < at ? i - 1.0 : i, st.bid.x * 7.0 + st.bid.y));
   return st;
 }
 /* the land's use under a point, from the cover texture and a noise that roughens its edges: wood, meadow, shrub, yard */
@@ -324,7 +340,7 @@ vec3 tilth(vec2 p, Strip st, float h2, float d) {
 }
 vec3 arable(vec2 p, float d) {
   Strip st = stripAt(p);
-  float hs = st.hs, fs = fract(st.s / st.w);
+  float hs = st.hs;
   vec3 c;
   float h2 = h1(vec2(hs * 91.0, st.bid.y));
   if (st.use < 0.5) {        /* rye stubble, straw grey-gold, each household's strip its own shade; some gone green with weeds */
@@ -342,7 +358,7 @@ vec3 arable(vec2 p, float d) {
   if (st.use < 0.5 || st.use > 1.5) c = mix(c, vec3(0.50, 0.46, 0.35) * (0.9 + 0.2 * h2), 0.55 * uFoliage.y);
   c *= tilth(p, st, h2, d);
   /* balks: a strip of grass between neighbours (0.4 m), a wider one between the fields (2 m) */
-  float fw = fwidth(st.s / st.w) * st.w;
+  float fw = fwidth(st.s);
   /* The same edge on both sides of the property line. At walking distance
      the last furrow turns into a ragged fringe of clods, stubble and grass. */
   float fringe = 1.0 - smoothstep(15.0, 60.0, d);
@@ -350,8 +366,7 @@ vec3 arable(vec2 p, float d) {
   if (fringe > 0.0) {
     scatter = (n2(p * 0.77) - 0.5) * 0.58 + (surfNoise(p * 4.3) - 0.5) * 0.32;
   }
-  float edge = min(fs, 1.0 - fs) * st.w;
-  float balk = 1.0 - smoothstep(0.35 - 0.26 * fringe, 0.35 + 0.39 * fringe + fw * 1.5, edge + scatter * 0.48 * fringe);
+  float balk = 1.0 - smoothstep(0.35 - 0.26 * fringe, 0.35 + 0.39 * fringe + fw * 1.5, st.cut + scatter * 0.48 * fringe);
   float field = 1.0 - smoothstep(1.6 - 0.86 * fringe, 1.6 + 0.85 * fringe + fw * 2.0, st.edge + scatter * fringe);
   float g = max(balk * (1.0 - smoothstep(0.6, 3.0, fw)), field);
   vec3 turf = mix(vec3(0.46, 0.50, 0.32), vec3(0.49, 0.46, 0.33), 0.7 * uFoliage.y);

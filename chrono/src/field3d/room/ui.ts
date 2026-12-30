@@ -16,6 +16,7 @@ import { fateOf, type Fate } from './fates';
 import { weatherLine } from './weather';
 /* the styles travel inside the scene's script: one file fewer in the preview artifact */
 import css from './room.css?inline';
+import type { Asked, Report } from '../../story/courier/station';
 
 export interface RoomUiOps {
   /** H-25: the card of a person of the scene is asked for */
@@ -297,7 +298,17 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
   const saidWho = el('b', ''), saidLine = el('span', ''), saidMark = el('em', '');
   said.append(saidWho, saidLine, saidMark);
   let saidNow = '', saidBy = '';
-  root.append(sight, head, marks, nearLayer, quest, sheet, toast, coach, sung, said, bar);
+  /* F-45: a talk in the scene itself: the words of the one spoken with stand by his head, the rider's answers under them — no panel */
+  const talkBox = el('div', 'rm-talk');
+  talkBox.hidden = true;
+  /* F-45: the rider's own report: a sheet of paper on the table, and the real report laid beside it */
+  const deskBox = el('div', 'rm-desk');
+  deskBox.hidden = true;
+  /* while one is spoken with, or the sheet is written, the scene's own bar, titles and the page's switch are put away */
+  const away = (on: boolean): void => {
+    if (on) { root.dataset.talk = ''; document.documentElement.dataset.rmTalk = ''; } else { delete root.dataset.talk; delete document.documentElement.dataset.rmTalk; }
+  };
+  root.append(sight, head, marks, nearLayer, quest, sheet, toast, coach, sung, said, talkBox, deskBox, bar);
   let shields: { l: number; t: number; r: number; b: number }[] = [], shieldAge = 0;
   /* the bar's height (one row or two) keeps the line of the first seconds just above it */
   if (typeof ResizeObserver === 'function') new ResizeObserver(() => root.style.setProperty('--bar-h', `${bar.offsetHeight}px`)).observe(bar);
@@ -614,7 +625,7 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     },
     /** A figure of the scene was touched: who it is in a line or two, and on what ground under «Источник +» (the document, the
      *  witness, the iconography its dress was checked against). The scene and its clock go on. */
-    showFigure(f: Figure, heed?: string) {
+    showFigure(f: Figure, heed?: string, ask?: Asked | null) {
       if (held) return;
       showing = 'figure';
       sheet.replaceChildren();
@@ -625,7 +636,38 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
       if (heed) src.append(el('p', 'rm-heed', heed));
       const like = likenessOf(f.id), fate = like && fateOf(like.id, scene.id);
       if (fate) src.append(...fateSource(fate));
-      sheet.append(header('Кто это', () => { delete sheet.dataset.figure; close(); }), ...(f.fiction ? [invented(`Герой ${f.fiction}. Такого человека не было.`)] : []), el('p', 'rm-cap', f.note.text), ...dayOf(f), ...(fate ? [fateLine(fate)] : []), src);
+      sheet.append(header(ask?.report ? 'Ваше донесение' : 'Кто это', () => { delete sheet.dataset.figure; close(); }), ...(f.fiction ? [invented(`Герой ${f.fiction}. Такого человека не было.`)] : []), el('p', 'rm-cap', f.note.text), ...dayOf(f), ...(fate ? [fateLine(fate)] : []), src);
+      /* F-45: one who asks the rider (story/courier/station.ts): what he made of the last answer, his open question with what the
+         rider may answer, what is said about the station since; when he has no more questions and keeps the book — the rider's
+         own report beside the real one. Whose words these are stands where the sources are. */
+      if (ask) {
+        const box = el('div', 'rm-ask');
+        if (ask.reply) box.append(el('p', 'rm-ask-reply', `«${tie(ask.reply)}»`));
+        if (ask.question) {
+          box.append(el('p', 'rm-ask-line', `«${tie(ask.question.line)}»`));
+          const row = el('div', 'rm-ask-opts');
+          for (const o of ask.question.options) row.append(button(o.fact ? 'rm-ask-opt' : 'rm-ask-opt rm-ask-hush', o.label, o.label, () => ask.pick(o.fact)));
+          box.append(row);
+        }
+        for (const r of ask.rumours) box.append(el('p', 'rm-ask-rumour', tie(r)));
+        if (ask.left) box.append(el('p', 'rm-ask-left', tie(ask.left)));
+        const rep = ask.report;
+        if (rep) {
+          box.append(el('p', 'rm-ask-head', 'Ваше донесение: что вы написали бы государю?'));
+          const row = el('div', 'rm-ask-opts');
+          for (const x of rep.facts) { const b = button('rm-ask-opt', x.label, x.label, () => rep.toggle(x.id)); b.setAttribute('aria-pressed', String(x.on)); row.append(b); }
+          box.append(row, button('rm-act', 'Положить рядом с настоящим', 'Положить своё донесение рядом с настоящим', () => rep.lay()));
+          if (rep.compared) {
+            for (const r of rep.compared.rows) box.append(el('p', 'rm-ask-row', tie(`${r.yours} — ${r.word}.`)));
+            if (rep.compared.missing.length) box.append(el('p', 'rm-ask-row rm-ask-miss', tie(`В рапорте есть, у вас нет: ${rep.compared.missing.map((r) => r.yours.replace(/\.$/, '')).join('; ')}.`)));
+            box.append(el('p', 'rm-ask-head', rep.real.by), el('p', 'rm-ask-real', `«${tie(rep.real.text)}…»`), el('p', 'rm-ask-left', tie(rep.real.after)));
+            src.append(more(rep.real.source));
+          }
+        }
+        sheet.append(box);
+        src.append(el('p', 'rm-heed', ask.basis));
+        if (ask.sources.length) src.append(more(ask.sources[0]!, ...ask.sources.slice(1)));
+      }
       if (like) sheet.append(lookOf(like));
       /* V-1: one of those who sing or play leads on to the song itself */
       if (scene.song && (scene.song.sings[f.id] || scene.song.players.some((p) => p.who === f.id))) sheet.append(button('rm-act', 'О песне', `О песне: ${scene.song.title}`, () => { delete sheet.dataset.figure; open('song'); }));
@@ -677,6 +719,67 @@ export function roomUi(host: HTMLElement, scene: RoomScene, signal: AbortSignal,
     },
     /** the touch fell on no one: a figure's card is put away (any other sheet stays) */
     hideFigure() { if (showing === 'figure') { delete sheet.dataset.figure; close(); } },
+    /** F-45: the talk with a person of the scene (null — none): what he made of the rider's last answer, his question, the rider's
+     *  possible answers as lines of speech; «Источник» opens his card with the editions and with whose words these are */
+    talk(a: Asked | null, on?: { source(): void; close(): void; report(): void }) {
+      talkBox.hidden = !a;
+      if (!a || !on) { talkBox.replaceChildren(); if (deskBox.hidden) away(false); return; }
+      away(true);
+      const says = el('div', 'rm-talk-says'), opts = el('div', 'rm-talk-opts'), foot = el('div', 'rm-talk-foot');
+      if (a.reply) says.append(el('p', 'rm-talk-reply', `«${tie(a.reply)}»`));
+      if (a.question) says.append(el('p', 'rm-talk-line', `«${tie(a.question.line)}»`));
+      for (const r of a.rumours) says.append(el('p', 'rm-talk-rumour', tie(r)));
+      if (a.question) for (const o of a.question.options) opts.append(button(o.fact ? 'rm-talk-opt' : 'rm-talk-opt rm-talk-hush', o.fact ? `— ${tie(o.label)}` : o.label, o.label, () => a.pick(o.fact)));
+      else if (a.report) opts.append(button('rm-talk-opt rm-talk-go', 'Сложить своё донесение', 'Сложить своё донесение и положить рядом с настоящим', on.report));
+      foot.append(el('span', 'rm-talk-who', a.who), button('rm-talk-src', 'Источник', 'Источник: на чём стоят ответы и чьи это слова', on.source), button('rm-talk-src', 'Отойти', 'Закончить разговор', on.close));
+      talkBox.replaceChildren(says, ...(opts.childElementCount ? [opts] : []), foot);
+    },
+    /** F-45: the rider's report on the table (null — put away): his own sheet with the lines he has written, the things he has
+     *  seen and may write, and — laid beside it — the real report with what stands in it and what does not */
+    desk(rep: Report | null, on?: { source(): void; close(): void }) {
+      deskBox.hidden = !rep;
+      if (!rep || !on) { deskBox.replaceChildren(); if (talkBox.hidden) away(false); return; }
+      away(true);
+      const own = el('article', 'rm-paper rm-paper-own'), real = el('article', 'rm-paper rm-paper-real'), say = el('div', 'rm-desk-say');
+      own.append(el('h4', '', 'Донесение'));
+      const written = rep.facts.filter((f) => f.on), free = rep.facts.filter((f) => !f.on);
+      if (!written.length) own.append(el('p', 'rm-paper-empty', 'Лист чист. Что вы написали бы государю?'));
+      for (const f of written) {
+        const row = rep.compared?.rows.find((r) => r.fact === f.id);
+        const line = button('rm-paper-line', tie(f.label), `Вычеркнуть: ${f.label}`, () => rep.toggle(f.id));
+        own.append(line);
+        if (row) own.append(el('p', `rm-paper-note rm-paper-${row.standing}`, tie(row.word)));
+      }
+      if (rep.compared) {
+        real.append(el('h4', '', 'Рапорт Кутузова'), el('p', 'rm-paper-text', `«${tie(rep.real.text)}…»`), el('p', 'rm-paper-by', tie(rep.real.by)));
+        if (rep.compared.missing.length) say.append(el('p', 'rm-desk-miss', tie(`В рапорте есть, у вас нет: ${rep.compared.missing.map((r) => r.yours.replace(/\.$/, '')).join('; ')}.`)));
+        say.append(el('p', 'rm-desk-after', tie(rep.real.after)));
+      } else {
+        for (const f of free) say.append(button('rm-talk-opt', `— ${tie(f.label)}`, `Написать: ${f.label}`, () => rep.toggle(f.id)));
+        if (written.length) say.append(button('rm-talk-opt rm-talk-go', 'Положить рядом рапорт Кутузова', 'Положить рядом настоящий рапорт', () => rep.lay()));
+      }
+      const foot = el('div', 'rm-talk-foot');
+      foot.append(el('span', 'rm-talk-who', 'На столе смотрителя'), button('rm-talk-src', 'Источник', 'Источник: издание и страницы рапорта', on.source), button('rm-talk-src', 'Оставить лист', 'Оставить лист и отойти от стола', on.close));
+      say.append(foot);
+      deskBox.replaceChildren(own, ...(rep.compared ? [real] : []), say);
+      if (rep.compared) deskBox.dataset.laid = ''; else delete deskBox.dataset.laid;
+    },
+    /** where the table's top is on the screen now */
+    deskAt(x: number, y: number, on: boolean) {
+      deskBox.style.visibility = on ? 'visible' : 'hidden';
+      const w = root.clientWidth || 1, h = root.clientHeight || 1;
+      deskBox.style.left = `${Math.round(Math.max(w * 0.3, Math.min(x, w * 0.7)))}px`; /* on the table where it is seen — and never so low that the last line and the way out leave the picture */
+      deskBox.style.top = `${Math.round(Math.max(h * 0.08, Math.min(y - 40, h - deskBox.offsetHeight - 18)))}px`;
+    },
+    /** where his head is on the screen now (pixels of the scene's host); `on` false — he is out of the picture */
+    talkAt(x: number, y: number, on: boolean) {
+      const w = root.clientWidth || 1, right = x < w * 0.56;
+      talkBox.style.visibility = on ? 'visible' : 'hidden';
+      /* beside his head, beginning a little over it, and never under the scene's bar or over its top line */
+      const top = Math.max(64, Math.min(y - 70, (root.clientHeight || 1) - talkBox.offsetHeight - 118));
+      talkBox.style.left = `${Math.round(right ? x + 54 : x - 54)}px`; talkBox.style.top = `${Math.round(top)}px`;
+      talkBox.dataset.side = right ? 'right' : 'left';
+    },
     get open() { return !sheet.hidden; },
   };
 }
