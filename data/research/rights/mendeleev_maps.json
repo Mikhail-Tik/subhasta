@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-29",
+ "asof": "2026-12-30",
  "what": "Картинки сцены «Сон о таблице» (chrono/src/mendeleev). Их считают программы проекта, как и формы веществ в things.bin и рук в hand.bin. Чужое одно: тело и кожа MakeHuman, CC0.",
  "items": [
   {
@@ -11,6 +11,16 @@
    "rights": "Made in this project (chrono/tools/mendeleev, Blender). The only outside part is the human body and its skin: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
    "used": "chrono/src/mendeleev (ChronoGlobe, Менделеев, сон о таблице)",
    "read": "2026-12-29"
+  },
+  {
+   "key": "dream-rise",
+   "file": "chrono/src/mendeleev/rise.webp",
+   "title": "Сон о таблице. Пробуждение химика за столом, 30 положений",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/mendeleev, Blender). The only outside part is the human body and its skin: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/mendeleev (ChronoGlobe, Менделеев, сон о таблице)",
+   "read": "2026-12-30"
   },
   {
    "key": "dream-hand-skin",

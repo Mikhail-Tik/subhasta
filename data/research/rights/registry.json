@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 406,
-  "open": 406,
+  "pictures": 407,
+  "open": 407,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
-  "at_least_2000px": 149,
-  "original_at_least_2000px": 227
+  "at_least_2000px": 150,
+  "original_at_least_2000px": 228
  },
  "pictures": [
   {
@@ -553,6 +553,22 @@
    "w": 494,
    "h": 768,
    "kb": 28,
+   "status": "open"
+  },
+  {
+   "key": "dream-rise",
+   "file": "chrono/src/mendeleev/rise.webp",
+   "used": [
+    "chrono/src/mendeleev (ChronoGlobe, Менделеев, сон о таблице)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/mendeleev, Blender). The only outside part is the human body and its skin: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Сон о таблице. Пробуждение химика за столом, 30 положений",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 2640,
+   "h": 1584,
+   "kb": 814,
    "status": "open"
   },
   {
