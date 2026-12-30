@@ -1,0 +1,20 @@
+smoothness (set 1) at 1920×1080; the browser draws in software here
+globe to Borodino’s plan               5 frames  gap p50 2783.2 p95 2783.3 p99 2783.3 max 2783.3 (>33: 4, >50: 4)
+                                    code p50 17.2 p95 375.5 p99 375.5 max 375.5 (>16.7: 3, >50: 2)  long tasks 5, longest 2850 ms
+                                    GL waits: upload 0.1 ms (1 calls, longest 0.1); buffer 0.4 ms (4 calls, longest 0.1); shader 28.2 ms (17 calls, longest 8.1)
+                                    worst frames: 375.5 ms at +13.8 s, 351.8 ms at +11.2 s, 17.2 ms at +2.8 s
+Borodino’s ground at 1:1: in          73 frames  gap p50 16.7 p95 300 p99 3199.9 max 3783.1 (>33: 15, >50: 13)
+                                    code p50 0.1 p95 0.9 p99 1.2 max 358.5 (>16.7: 1, >50: 1)  long tasks 15, longest 10356 ms
+                                    GL waits: upload 14.3 ms (13 calls, longest 6.8); buffer 3170.5 ms (31 calls, longest 3135.8); shader 1954.8 ms (207 calls, longest 1403.6)
+                                    worst frames: 358.5 ms at +14.1 s, 1.2 ms at +10.7 s, 0.9 ms at +2.5 s
+Borodino’s ground: walked and flown   103 frames  gap p50 66.7 p95 1816.6 p99 2066.6 max 2283.3 (>33: 62, >50: 52)
+                                    code p50 1.5 p95 14.6 p99 19.9 max 44.5 (>16.7: 4, >50: 0)  long tasks 49, longest 2284 ms
+                                    GL waits: upload 3.3 ms (10 calls, longest 2); buffer 10.8 ms (53 calls, longest 2.8); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 44.5 ms at +0.0 s, 19.9 ms at +30.1 s, 17.8 ms at +4.1 s
+
+against main-14.json (code per frame, ms: p95 then the longest)
+globe to Borodino’s plan           p95 469.6 → 375.5   longest 469.6 → 375.5   upload 4.8/1.2 → 0.1/0.1   shader 46.8/15.1 → 28.2/8.1
+Borodino’s ground at 1:1: in       p95 0.5 → 0.9   longest 453.9 → 358.5   upload 21.3/11.5 → 14.3/6.8   shader 1131.7/635.7 → 1954.8/1403.6
+Borodino’s ground: walked and flown p95 15 → 14.6   longest 18.5 → 44.5   upload 1.4/0.2 → 3.3/2   shader 0/0 → 0/0
+
+new stutter on: Borodino’s ground at 1:1: in, Borodino’s ground: walked and flown

@@ -1,0 +1,57 @@
+{
+  "what": "Relief in the flight. Two early composition studies are kept as references outside the build.",
+  "items": [
+    {
+      "key": "vostok-portrait",
+      "file": "chrono/briefs/gagarin-1961/shag-3/sketches/portrait.png",
+      "used": "chrono/briefs/gagarin-1961/shag-3/sketches/README.md",
+      "inst": "ChronoGlobe · original illustration",
+      "page": "https://openai.com/policies/terms-of-use/",
+      "rights": "As between you and OpenAI, and to the extent permitted by applicable law, you (a) retain your ownership rights in Input and (b) own the Output.",
+      "original": "chrono/briefs/gagarin-1961/shag-3/sketches/portrait.png",
+      "title": "Реконструкция. Портрет у лифта",
+      "author": "Project illustration · OpenAI ImageGen",
+      "origin": "project-output",
+      "sha256": "c59eedf3035c1c57f82f75f9b76403c73c61b10a0f7d69d86a675e36a454cce7"
+    },
+    {
+      "key": "vostok-field",
+      "file": "chrono/briefs/gagarin-1961/shag-3/sketches/field.png",
+      "used": "chrono/briefs/gagarin-1961/shag-3/sketches/README.md",
+      "inst": "ChronoGlobe · original illustration",
+      "page": "https://openai.com/policies/terms-of-use/",
+      "rights": "As between you and OpenAI, and to the extent permitted by applicable law, you (a) retain your ownership rights in Input and (b) own the Output.",
+      "original": "chrono/briefs/gagarin-1961/shag-3/sketches/field.png",
+      "title": "Реконструкция. Встреча под Смеловкой",
+      "author": "Project illustration · OpenAI ImageGen",
+      "origin": "project-output",
+      "sha256": "68b383f399d9567b54ce1f8e67921249f75532d53dc17b456de7d0b2694b9a5d"
+    },
+    {
+      "key": "vostok-yakutia",
+      "file": "chrono/src/gagarin-1961/yakutia.png",
+      "used": "chrono/src/gagarin-1961/sky.ts",
+      "inst": "NOAA NGDC / Natural Earth",
+      "page": "https://doi.org/10.7289/V5C8276M",
+      "rights": "Public domain · NOAA ETOPO1 and Natural Earth, 1:10m rivers",
+      "original": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "title": "Сетка высот, производная и русла в Якутии",
+      "author": "C. Amante, B. W. Eakins / Natural Earth",
+      "origin": "public-data",
+      "sha256": "8b4cd6a556c21427d09c13eb26a214344c2dff9debe4edcbcad7b3c59a96711c"
+    },
+    {
+      "key": "vostok-kamchatka",
+      "file": "chrono/src/gagarin-zhizn/kamchatka.bin",
+      "used": "chrono/src/gagarin-1961/sky.ts",
+      "inst": "NOAA NGDC",
+      "page": "https://doi.org/10.7289/V5C8276M",
+      "rights": "Public domain · NOAA ETOPO1 Bed",
+      "original": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO1/data/bedrock/grid_registered/netcdf/ETOPO1_Bed_g_gmt4.grd.gz",
+      "title": "Камчатка, сетка высот и уклон по направлению к Солнцу",
+      "author": "C. Amante, B. W. Eakins",
+      "origin": "public-data",
+      "sha256": "699480a857f1e1e54e90511e59e25cd71acdefa10603ba34192063eaa026f443"
+    }
+  ]
+}

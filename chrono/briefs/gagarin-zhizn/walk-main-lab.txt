@@ -1,0 +1,15 @@
+
+> chrono@0.1.0 walk
+> node tools/demo-walk.mjs --part 9/11
+
+        first screen: 1416 KB in 14 files (budget 1500 KB)
+ok    the globe from the page’s address                             9.7 s
+        GPU memory now 140 MB (textures 53, renderbuffers 0, the rest the canvases' own)
+        the globe alone: 8 textures, 5 framebuffers, 1 canvases, 14 MB of JS heap
+        GPU memory in the 1:1 scene: at most 185 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    a 1:1 scene: Lomonosov’s laboratory, walked and flown        74.1 s
+ok    back on the globe, still drawing                              6.9 s
+        40 MB now, 14 MB with the globe alone
+ok    the JS heap is back near the globe’s own                      8.9 s
+
+the walk is clean (part 9/11)

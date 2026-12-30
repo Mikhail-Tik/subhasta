@@ -1,0 +1,239 @@
+{
+  "references": "d7026c2c → 256818fd",
+  "samePCM": false,
+  "jpeg": {
+    "0": {
+      "identical": true,
+      "meanAbsRGB_0_255": 0.0,
+      "maxChannelDiff": 0,
+      "pctPixelsGt10": 0.0
+    },
+    "7": {
+      "identical": true,
+      "meanAbsRGB_0_255": 0.0,
+      "maxChannelDiff": 0,
+      "pctPixelsGt10": 0.0
+    },
+    "12": {
+      "identical": true,
+      "meanAbsRGB_0_255": 0.0,
+      "maxChannelDiff": 0,
+      "pctPixelsGt10": 0.0
+    },
+    "18": {
+      "identical": true,
+      "meanAbsRGB_0_255": 0.0,
+      "maxChannelDiff": 0,
+      "pctPixelsGt10": 0.0
+    },
+    "22": {
+      "identical": true,
+      "meanAbsRGB_0_255": 0.0,
+      "maxChannelDiff": 0,
+      "pctPixelsGt10": 0.0
+    },
+    "32": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.03095,
+      "maxChannelDiff": 32,
+      "pctPixelsGt10": 0.05
+    },
+    "51": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.0004,
+      "maxChannelDiff": 6,
+      "pctPixelsGt10": 0.0
+    },
+    "57": {
+      "identical": true,
+      "meanAbsRGB_0_255": 0.0,
+      "maxChannelDiff": 0,
+      "pctPixelsGt10": 0.0
+    },
+    "58": {
+      "identical": false,
+      "meanAbsRGB_0_255": 4e-05,
+      "maxChannelDiff": 1,
+      "pctPixelsGt10": 0.0
+    },
+    "60": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.0006,
+      "maxChannelDiff": 4,
+      "pctPixelsGt10": 0.0
+    },
+    "68": {
+      "identical": true,
+      "meanAbsRGB_0_255": 0.0,
+      "maxChannelDiff": 0,
+      "pctPixelsGt10": 0.0
+    },
+    "76": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.00067,
+      "maxChannelDiff": 5,
+      "pctPixelsGt10": 0.0
+    },
+    "85": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.00046,
+      "maxChannelDiff": 10,
+      "pctPixelsGt10": 0.0
+    },
+    "94": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.00022,
+      "maxChannelDiff": 2,
+      "pctPixelsGt10": 0.0
+    },
+    "99": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.00085,
+      "maxChannelDiff": 4,
+      "pctPixelsGt10": 0.0
+    },
+    "107": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.02716,
+      "maxChannelDiff": 28,
+      "pctPixelsGt10": 0.0436
+    },
+    "112": {
+      "identical": false,
+      "meanAbsRGB_0_255": 1e-05,
+      "maxChannelDiff": 1,
+      "pctPixelsGt10": 0.0
+    },
+    "131": {
+      "identical": false,
+      "meanAbsRGB_0_255": 5e-05,
+      "maxChannelDiff": 1,
+      "pctPixelsGt10": 0.0
+    },
+    "137": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.02697,
+      "maxChannelDiff": 34,
+      "pctPixelsGt10": 0.0384
+    },
+    "142": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.02632,
+      "maxChannelDiff": 33,
+      "pctPixelsGt10": 0.0411
+    },
+    "161": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.00052,
+      "maxChannelDiff": 3,
+      "pctPixelsGt10": 0.0
+    },
+    "174": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.0159,
+      "maxChannelDiff": 18,
+      "pctPixelsGt10": 0.012
+    },
+    "175": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.02697,
+      "maxChannelDiff": 25,
+      "pctPixelsGt10": 0.0374
+    },
+    "181": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.00032,
+      "maxChannelDiff": 3,
+      "pctPixelsGt10": 0.0
+    },
+    "182": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.00098,
+      "maxChannelDiff": 5,
+      "pctPixelsGt10": 0.0
+    },
+    "183": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.00109,
+      "maxChannelDiff": 6,
+      "pctPixelsGt10": 0.0
+    },
+    "194": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.19857,
+      "maxChannelDiff": 73,
+      "pctPixelsGt10": 0.2955
+    },
+    "205": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.05392,
+      "maxChannelDiff": 27,
+      "pctPixelsGt10": 0.0357
+    },
+    "211": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.00097,
+      "maxChannelDiff": 18,
+      "pctPixelsGt10": 0.0004
+    },
+    "219": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.00082,
+      "maxChannelDiff": 5,
+      "pctPixelsGt10": 0.0
+    },
+    "225": {
+      "identical": true,
+      "meanAbsRGB_0_255": 0.0,
+      "maxChannelDiff": 0,
+      "pctPixelsGt10": 0.0
+    },
+    "234": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.13471,
+      "maxChannelDiff": 66,
+      "pctPixelsGt10": 0.315
+    },
+    "246": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.06432,
+      "maxChannelDiff": 36,
+      "pctPixelsGt10": 0.0476
+    },
+    "254": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.04023,
+      "maxChannelDiff": 10,
+      "pctPixelsGt10": 0.0
+    },
+    "257": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.03741,
+      "maxChannelDiff": 9,
+      "pctPixelsGt10": 0.0
+    },
+    "260": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.02986,
+      "maxChannelDiff": 7,
+      "pctPixelsGt10": 0.0
+    },
+    "266": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.17476,
+      "maxChannelDiff": 57,
+      "pctPixelsGt10": 0.3212
+    },
+    "269": {
+      "identical": false,
+      "meanAbsRGB_0_255": 0.1432,
+      "maxChannelDiff": 69,
+      "pctPixelsGt10": 0.3171
+    }
+  },
+  "audio": {
+    "samples": 12960000,
+    "maxAbsDiff": 5.453824996948242e-06,
+    "rmsDiff": 1.219836143206976e-08
+  }
+}
