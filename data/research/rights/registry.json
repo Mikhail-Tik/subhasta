@@ -550,12 +550,12 @@
    ],
    "inst": "ChronoGlobe",
    "rights": "Made in this project: drawn by chrono/tools/open-art.py from the wavelengths and the prism of the gallium scene (codex/himiya-gallij, physics.ts). No outside part",
-   "title": "Первый экран, вход «Галлий»: две фиолетовые линии галлия рядом с синими линиями цинка",
+   "title": "Первый экран, вход «Галлий»: окуляр, две фиолетовые линии галлия рядом с синими линиями цинка",
    "year": "2026",
    "use": "chronoglobe",
    "w": 1920,
    "h": 800,
-   "kb": 10,
+   "kb": 22,
    "status": "open"
   },
   {
@@ -569,9 +569,9 @@
    "title": "Первый экран, вход «Гонец»: рассвет на дороге из Бородина",
    "year": "2026",
    "use": "chronoglobe",
-   "w": 1920,
-   "h": 640,
-   "kb": 107,
+   "w": 1200,
+   "h": 540,
+   "kb": 66,
    "status": "open"
   },
   {

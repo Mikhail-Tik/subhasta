@@ -37,8 +37,8 @@ const gallium = import.meta.glob<{ gallium: (host: HTMLElement) => Promise<unkno
 
 export const PLACES: readonly Place[] = [
   {
-    id: 'gonets', hash: 'courier', name: 'Гонец', when: 'Бородино, 27 августа 1812', you: 'Царь ждёт вестей о битве',
-    go: 'В дорогу', wait: 'Седлаем коня', picture: gonets, focus: '41% 0',
+    id: 'gonets', hash: 'courier', name: 'Гонец', when: 'Бородино, 27 августа 1812', you: 'Ты везёшь царю весть о битве',
+    go: 'В дорогу', wait: 'Седлаем коня', picture: gonets, focus: '52% 0',
     open: () => import('../field3d/courier').then((m) => m.startCourier),
   },
   {
@@ -47,6 +47,17 @@ export const PLACES: readonly Place[] = [
     open: gallium && (() => gallium().then((m) => m.gallium)),
   },
 ];
+
+/* Служебные страницы: на экране их нет, но по своему адресу они открываются и без `?all`. Пока папки нет в сборке, адрес ведёт на
+   первый экран. `#proverka` — минутная проверка на компьютере автора (src/proverka). */
+const proverka = import.meta.glob<{ proverka: (host: HTMLElement) => Promise<unknown> }>('../proverka/index.ts')['../proverka/index.ts'];
+export const SERVICE: Readonly<Record<string, Place['open']>> = { '#proverka': proverka && (() => proverka().then((m) => m.proverka)) };
+export const serviceAt = (hash: string, service = SERVICE): Place['open'] => (Object.hasOwn(service, hash) ? service[hash] : undefined);
+
+/** Страница открыта рамкой внутри `#proverka`: проверка меряет сцены и спрятанных мест, поэтому рамке открыта прежняя страница. */
+export function underCheck(w: Window): boolean {
+  try { return !!w.frameElement && w.parent.location.hash === '#proverka'; } catch { return false; }   // чужая рамка: её адреса не видно
+}
 
 /** `?all`: старый полный вид, для нас. */
 export const wantsAll = (search: string): boolean => new URLSearchParams(search).has('all');

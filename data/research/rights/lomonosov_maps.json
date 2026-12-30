@@ -225,7 +225,7 @@
   {
    "key": "gallij",
    "file": "chrono/src/open/gallij.webp",
-   "title": "Первый экран, вход «Галлий»: две фиолетовые линии галлия рядом с синими линиями цинка",
+   "title": "Первый экран, вход «Галлий»: окуляр, две фиолетовые линии галлия рядом с синими линиями цинка",
    "inst": "ChronoGlobe",
    "year": "2026",
    "rights": "Made in this project: drawn by chrono/tools/open-art.py from the wavelengths and the prism of the gallium scene (codex/himiya-gallij, physics.ts). No outside part",

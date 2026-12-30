@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { placeAt, PLACES, wantsAll, type Place } from '../src/open/places';
+import { placeAt, PLACES, serviceAt, underCheck, wantsAll, type Place } from '../src/open/places';
 
 const read = (p: string): string => readFileSync(join(__dirname, '..', p), 'utf8');
 const calls = { main: 0, courier: 0 };
@@ -18,13 +18,13 @@ class El {
   remove(): void { this.isConnected = false; }
   querySelector(q: string): El { if (!this.parts.has(q)) this.parts.set(q, new El()); return this.parts.get(q)!; }
 }
-async function visit(search: string, hash: string) {
+async function visit(search: string, hash: string, frame: Record<string, unknown> = {}) {
   const host = new El(), body = new El(), on: Record<string, () => void> = {};
   const location = { search, hash, pathname: '/chrono/', reload: vi.fn() };
   const history = { replaceState: vi.fn((_s: unknown, _t: string, to: string) => { location.hash = to.includes('#') ? to.slice(to.indexOf('#')) : ''; }) };
   vi.stubGlobal('document', { title: '', body, getElementById: () => host, createElement: () => new El() });
   vi.stubGlobal('location', location); vi.stubGlobal('history', history);
-  vi.stubGlobal('window', { frameElement: null, setTimeout: () => 0, addEventListener: (k: string, f: () => void) => { on[k] = f; } });
+  vi.stubGlobal('window', { frameElement: null, ...frame, setTimeout: () => 0, addEventListener: (k: string, f: () => void) => { on[k] = f; } });
   vi.resetModules();
   await import('../src/open/index');
   await vi.dynamicImportSettled();
@@ -59,6 +59,15 @@ describe('первый экран', () => {
     expect(location.hash).toBe('#ground-borodino');
   });
 
+  it('рамка внутри #proverka открывает прежнюю страницу и для спрятанного места, другая рамка нет', async () => {
+    const inside = (hash: string) => ({ frameElement: {}, parent: { location: { hash } } });
+    const checked = await visit('?mesto=lomonosov', '#lomonosov', inside('#proverka'));
+    expect(checked.host.kids).toEqual([]);   // первого экрана нет: рамкой владеет main.ts (его заглушка считается один раз на файл)
+    expect(checked.location.hash).toBe('#lomonosov');
+    const other = await visit('', '#lomonosov', inside('#ground-moscow'));
+    expect(other.host.kids[0]!.className).toBe('op');
+  });
+
   it('гонец открывается по нажатию и по прямому адресу, с дорогой назад; «Назад» браузера возвращает первый экран', async () => {
     const straight = await visit('', '#courier');
     expect(calls).toEqual({ main: 0, courier: 1 });
@@ -81,6 +90,17 @@ describe('список открытых мест', () => {
   it('место, которого ещё нет в сборке, видно, но не открывается', () => {
     const { open: _open, ...shut } = PLACES[0]!;
     expect(placeAt('#courier', [shut])).toBeUndefined();
+  });
+  it('служебная страница открывается по адресу и не стоит на экране', () => {
+    const open = async () => async () => undefined;
+    expect(serviceAt('#proverka', { '#proverka': open })).toBe(open);
+    expect(serviceAt('#proverka', { '#proverka': undefined })).toBeUndefined();
+    expect(serviceAt('#ground-borodino')).toBeUndefined();
+    expect(PLACES.some((p) => p.hash === 'proverka')).toBe(false);
+  });
+  it('чужая рамка, адреса которой не видно, проверкой не считается', () => {
+    const shut = { frameElement: null, get parent(): never { throw new Error('cross-origin'); } } as unknown as Window;
+    expect(underCheck(shut)).toBe(false);
   });
   it('?all узнаётся среди других параметров', () => {
     expect(['?all', '?all=1', '?lang=ru&all'].every(wantsAll)).toBe(true);

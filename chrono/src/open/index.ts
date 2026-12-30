@@ -7,7 +7,7 @@ import '../ui/styles/fonts.css';
 import '../ui/styles/film.css';
 import './first.css';
 import { PRODUCT_NAME } from '../brand';
-import { type Place, placeAt, PLACES, wantsAll } from './places';
+import { type Place, placeAt, PLACES, serviceAt, underCheck, wantsAll } from './places';
 
 const door = (p: Place): string => {
   const words = `<img src="${p.picture}" alt="" style="object-position:${p.focus}" decoding="async">
@@ -63,9 +63,12 @@ async function enter(host: HTMLElement, page: HTMLElement, p: Place): Promise<vo
   }
 }
 
-const host = document.getElementById('chrono');
-if (host && wantsAll(location.search)) {
+const host = document.getElementById('chrono'), service = serviceAt(location.hash);
+if (host && (wantsAll(location.search) || underCheck(window))) {
   void import('../main').catch((e: unknown) => { console.error(e); host.textContent = 'Страница не загрузилась. Проверьте соединение и обновите её.'; });
+} else if (host && service) {
+  void service().then((open) => open(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Страница не открылась. Обновите её.'; });
+  window.addEventListener('hashchange', () => location.reload());
 } else if (host) {
   const page = firstScreen(host), at = placeAt(location.hash);
   let entered = !!at;
@@ -76,7 +79,7 @@ if (host && wantsAll(location.search)) {
     const next = placeAt(location.hash);
     if (!entered && next) { entered = true; void enter(host, page, next); }
     /* «Назад» из места или другой адрес: страница открывается заново */
-    else if (entered) location.reload();
+    else if (entered || serviceAt(location.hash)) location.reload();
     else clean();
   });
 }
