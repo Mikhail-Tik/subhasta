@@ -1,0 +1,44 @@
+
+> chrono@0.1.0 walk
+> node tools/demo-walk.mjs --size 960x540
+
+        first screen: 1430 KB in 14 files (budget 1500 KB)
+ok    the globe from the page’s address                             4.3 s
+        GPU memory now 75 MB (textures 53, renderbuffers 0, the rest the canvases' own)
+        the globe alone: 8 textures, 5 framebuffers, 1 canvases, 18 MB of JS heap
+ok    every chapter by its start                                   30.0 s
+        longest task while the film played: 984 ms (software drawing: not held to 400 ms)
+ok    the film plays (space) for five seconds                      12.8 s
+ok    «В это же время» (S) opens and closes                         6.3 s
+ok    the library opens on the textbook                             4.2 s
+ok    «Связи» of Kutuzov                                            2.8 s
+ok    a question between the scenes                                 4.1 s
+        GPU memory in the scene after a painting: at most 157 MB, now 120 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    a scene after a painting                                     37.0 s
+ok    Borodino’s plan by the hour                                   4.6 s
+        GPU memory in Borodino’s ground: at most 139 MB, now 120 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    Borodino’s ground at 1:1, and its film                       24.1 s
+        GPU memory in the ground of Petersburg: at most 156 MB, now 120 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    the ground of Petersburg, by its address                     29.9 s
+        GPU memory in the ground of Smolensk: at most 153 MB, now 120 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    the ground of Smolensk, by its address                       38.8 s
+        GPU memory in the ground of Paris: at most 153 MB, now 120 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    the ground of Paris, by its address                          34.2 s
+        GPU memory in the ground of Austerlitz: at most 143 MB, now 120 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    the ground of Austerlitz, by its address                     40.4 s
+        GPU memory in the 1:1 scene: at most 1308 MB, now 120 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    a 1:1 scene: Lomonosov’s laboratory, walked and flown        86.1 s
+        GPU memory in the Paris pilot: at most 120 MB, now 120 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    the Paris pilot (Bastille, 1789)                             20.4 s
+        GPU memory in the lesson: at most 120 MB, now 120 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    a lesson: a ready route, the clicker, the teacher’s window   63.0 s
+        GPU memory in the courier: at most 120 MB, now 120 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    courier from Borodino’s chapter and back                     48.9 s
+        GPU memory in the courier: at most 120 MB, now 120 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    courier from Borodino’s plan and back                        61.8 s
+ok    back on the globe, still drawing                              3.5 s
+        60 MB now, 18 MB with the globe alone
+FAIL  the JS heap is back near the globe’s own                      5.7 s
+        Error: the JS heap grew 42 MB over the walk (budget 40 MB)
+
+1 step(s) failed

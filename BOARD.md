@@ -8866,3 +8866,5 @@
 - branch: `codex/fizika-nyuton`
 - files: `chrono/src/newton/**`, `chrono/tests/newton.test.ts`, `chrono/briefs/fizika-nyuton/**`
 - Места 1–5 и первый лист. Только рабочая ветка, без слияния в main. Две записи NASA уже внесены в PHY-1.
+- Шаг 2 на просмотре. [Отчёт, запись 63 с и три кадра](chrono/briefs/fizika-nyuton/shag-2/README.md), [восемь опытов](chrono/briefs/fizika-nyuton/idei.md). Вход по `#nyuton`. Добавлены «Что я вижу» и первый лист, МКС и проверка догадки голубой копией. Файлы «Химии», Гагарина и общий вход сохранены. В main не сливали.
+- Для полосы D по D-77 ещё один [замер walk](chrono/briefs/fizika-nyuton/shag-2/walk.txt) на `7fdf4c6d`, 960 × 540, Chromium SwiftShader. Прошли 20/21, рост памяти JS 18 → 60 МБ, +42 при лимите 40. В этот маршрут `#nyuton` не входит. Пороги оставлены. На аппаратной видеокарте не проверено.

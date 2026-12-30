@@ -1,0 +1,49 @@
+smoothness (set 1) at 960×540; the browser draws in software here
+globe, still                           7 frames  gap p50 850 p95 950 p99 950 max 950 (>33: 3, >50: 3)
+                                    code p50 2.5 p95 11.7 p99 11.7 max 11.7 (>16.7: 0, >50: 0)  long tasks 4, longest 926 ms
+                                    GL waits: upload 4.6 ms (4 calls, longest 2); buffer 0 ms (0 calls, longest 0); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 11.7 ms at +3.6 s, 10.9 ms at +0.9 s, 3.8 ms at +2.7 s
+globe, spun                          455 frames  gap p50 16.7 p95 16.8 p99 883.4 max 1933.4 (>33: 21, >50: 21)
+                                    code p50 0.1 p95 0.6 p99 6.1 max 15.5 (>16.7: 0, >50: 0)  long tasks 22, longest 1928 ms
+                                    GL waits: upload 8.3 ms (7 calls, longest 1.5); buffer 0 ms (0 calls, longest 0); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 15.5 ms at +15.9 s, 10.3 ms at +17.6 s, 10 ms at +4.6 s
+globe, zoomed in and out              71 frames  gap p50 583.3 p95 816.7 p99 1016.6 max 1033.3 (>33: 48, >50: 48)
+                                    code p50 3 p95 32 p99 39.8 max 43.6 (>16.7: 19, >50: 0)  long tasks 49, longest 1031 ms
+                                    GL waits: upload 5.3 ms (8 calls, longest 1.8); buffer 0.2 ms (1 calls, longest 0.2); shader 4.8 ms (5 calls, longest 4.2)
+                                    worst frames: 43.6 ms at +13.4 s, 39.8 ms at +28.3 s, 32.7 ms at +24.2 s
+scene to scene (six steps)            21 frames  gap p50 666.6 p95 983.3 p99 1083.3 max 1083.3 (>33: 20, >50: 20)
+                                    code p50 12.9 p95 36.3 p99 111.4 max 111.4 (>16.7: 9, >50: 1)  long tasks 22, longest 1854 ms
+                                    GL waits: upload 17.3 ms (13 calls, longest 2); buffer 0 ms (0 calls, longest 0); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 111.4 ms at +0.9 s, 36.3 ms at +6.6 s, 32.1 ms at +15.3 s
+the film plays                        18 frames  gap p50 650 p95 966.7 p99 1400 max 1400 (>33: 17, >50: 17)
+                                    code p50 18.5 p95 32.3 p99 117.6 max 117.6 (>16.7: 11, >50: 1)  long tasks 20, longest 1394 ms
+                                    GL waits: upload 7.7 ms (6 calls, longest 2.2); buffer 0 ms (0 calls, longest 0); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 117.6 ms at +1.4 s, 32.3 ms at +7.9 s, 27.2 ms at +0.7 s
+globe to Borodino’s plan               7 frames  gap p50 666.7 p95 1016.6 p99 1016.6 max 1016.6 (>33: 6, >50: 6)
+                                    code p50 61.3 p95 308 p99 308 max 308 (>16.7: 5, >50: 4)  long tasks 8, longest 1444 ms
+                                    GL waits: upload 3.9 ms (3 calls, longest 1.5); buffer 0.5 ms (5 calls, longest 0.1); shader 22.2 ms (19 calls, longest 7.3)
+                                    worst frames: 308 ms at +3.1 s, 107.6 ms at +4.1 s, 82.3 ms at +4.7 s
+Borodino’s ground at 1:1: in          77 frames  gap p50 16.7 p95 300.1 p99 2216.5 max 4199.7 (>33: 11, >50: 9)
+                                    code p50 0.1 p95 0.3 p99 1.2 max 116.7 (>16.7: 1, >50: 1)  long tasks 14, longest 6577 ms
+                                    GL waits: upload 18.7 ms (13 calls, longest 15.2); buffer 2213.6 ms (38 calls, longest 2072.1); shader 788.3 ms (186 calls, longest 425.5)
+                                    worst frames: 116.7 ms at +10.2 s, 1.2 ms at +6.6 s, 0.9 ms at +0.7 s
+Borodino’s ground: walked and flown   104 frames  gap p50 33.3 p95 1349.9 p99 1366.7 max 1383.3 (>33: 49, >50: 48)
+                                    code p50 0.5 p95 9.5 p99 14.4 max 15.4 (>16.7: 0, >50: 0)  long tasks 49, longest 1470 ms
+                                    GL waits: upload 2.5 ms (22 calls, longest 0.2); buffer 7.5 ms (66 calls, longest 0.3); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 15.4 ms at +55.9 s, 14.4 ms at +40.8 s, 10.7 ms at +21.3 s
+back to the globe                      5 frames  gap p50 633.2 p95 900 p99 900 max 900 (>33: 4, >50: 4)
+                                    code p50 25.2 p95 43.7 p99 43.7 max 43.7 (>16.7: 3, >50: 0)  long tasks 6, longest 663 ms
+                                    GL waits: upload 0 ms (0 calls, longest 0); buffer 0.2 ms (2 calls, longest 0.1); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 43.7 ms at +0.9 s, 43 ms at +0.0 s, 25.2 ms at +2.7 s
+a 1:1 scene (Lomonosov’s laboratory): in   118 frames  gap p50 16.7 p95 1249.9 p99 4883.1 max 5399.8 (>33: 36, >50: 35)
+                                    code p50 0.1 p95 18 p99 1113.8 max 2138.9 (>16.7: 7, >50: 2)  long tasks 37, longest 5405 ms
+                                    GL waits: upload 5329.4 ms (36 calls, longest 1065.4); buffer 49.5 ms (48 calls, longest 39.6); shader 3749.3 ms (447 calls, longest 1142.8)
+                                    worst frames: 2138.9 ms at +32.0 s, 1113.8 ms at +18.4 s, 27 ms at +1.7 s
+the 1:1 scene: walked and flown      109 frames  gap p50 33.4 p95 516.6 p99 533.4 max 549.9 (>33: 52, >50: 51)
+                                    code p50 0.5 p95 8.9 p99 12.7 max 13.7 (>16.7: 0, >50: 0)  long tasks 52, longest 553 ms
+                                    GL waits: upload 1.7 ms (16 calls, longest 0.2); buffer 0.4 ms (4 calls, longest 0.1); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 13.7 ms at +12.5 s, 12.7 ms at +8.9 s, 9.2 ms at +3.9 s
+back to the globe again                7 frames  gap p50 616.5 p95 1283.4 p99 1283.4 max 1283.4 (>33: 5, >50: 5)
+                                    code p50 23.9 p95 532.2 p99 532.2 max 532.2 (>16.7: 4, >50: 1)  long tasks 8, longest 1125 ms
+                                    GL waits: upload 0 ms (0 calls, longest 0); buffer 0.1 ms (1 calls, longest 0.1); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 532.2 ms at +0.4 s, 36.2 ms at +1.7 s, 34 ms at +2.3 s
