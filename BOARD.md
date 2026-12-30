@@ -8380,7 +8380,8 @@
 ## Полоса G — Гонец
 
 ### G-3 P1 Торжок · встреча на почтовом дворе, 28 августа (9 сентября) 1812 года
-- status: claimed
+- status: done
+- 30 дек 2026. Автор принял шаги 1–6. [№51](https://github.com/Mikhail-Tik/subhasta/pull/51) слит обычным слиянием `c014c9e5`, публикация `cd75bc94`. С main `d2f0f462` прошли tsc, 22 из 22 тестов станции, pack и вход с началом движения. Повторил на файлах публикации в Chromium, 2 052 084 треугольника и 152 вызова при входе. [Pages](https://github.com/Mikhail-Tik/subhasta/actions/runs/52693281556) успешно, на самом сайте подтверждён только экран пароля. Старые замечания D-77 и ходьба в Москве остаются открыты.
 - owner: Codex Торжок · 2026-12-28 UTC
 - branch: `codex/torzhok` от `origin/codex-fable/F-45-torzhok` (8f8efda0), только эта ветка по поручению автора.
 - files: `BOARD.md`, `chrono/briefs/torzhok/**`, `chrono/src/field3d/torzhok/**`, `chrono/src/field3d/room/index.ts` (подключение), `chrono/tests/torzhok.test.ts`. Модели G-1 из `chrono/src/field3d/courier/` заимствуются без правок.

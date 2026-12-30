@@ -18,6 +18,7 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v398 (30 Dec 2026) · ChronoGlobe · Torzhok, G-3**. PR [51](https://github.com/Mikhail-Tik/subhasta/pull/51) merged at `c014c9e5`, published in `cd75bc94`. The station now follows the courier from the road to the register and out on horseback or in a two-horse kibitka. See `chrono/src/field3d/torzhok/` and `chrono/briefs/torzhok/shag-6/`. TypeScript, all 22 station tests and pack passed. Chromium opened the published commit’s files and rode from `#ground-torzhok-1812`. The Pages deployment succeeded. The remote check reached the password prompt only.
 - **v397 (30 Dec 2026): ChronoGlobe — L-130, the brooks of the fields** (codex-opus; code up to `5b829c1f`, docs `187a6664`). The land folds between two points of a brook's sheet and stood through the water, a wedge of stubble across the stream (up to 0.46 m over it); now
   the sheet is raised over the fold. The brook itself was a hose of one breadth with an even dark rim: it narrows and widens now, each bank by itself, with clumps of sedge, bare clay, pools and shallows, in the same light as the field beside it. Breadth and
   banks are a reconstruction, the course is the relief's. Note and pictures: `audit/2026-12-30/l130-brook.md`. Nothing removed. Open: L-131, a few battalions stand for hours across a brook.
