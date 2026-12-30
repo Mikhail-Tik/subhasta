@@ -67,7 +67,7 @@ describe('on the field of Borodino', () => {
       army.units.forEach((a, k) => { const near = [0, 1, 2, 3].map((q) => inside.nearGrid[k]![m - q - inside.gridFrom] ?? 0), goes = inside.plans.get(a.u.id)!.legs.some((l) => l.D > 1 && m * 60 > l.go0 && m * 60 < l.go1 + 60);
         if (goes) return;
         for (const p of a.parts as unknown as { kind: string; row: number; men: number }[]) { const q = crowd.pose(p.row); if (p.kind !== 'foot' || !q || q.form !== 'line' && q.form !== 'column' || q.formTo || !(q.alive > 0.94)) continue;
-          if (near.every((d) => d < 480) && q.form === 'line') { hot++; expect(q.loose ?? 0).toBeGreaterThan(1.3); } else if (near.every((d) => d > 1050)) { calm++; expect(q.loose ?? 0).toBeLessThan(1); } } }); }
+          if (near.every((d) => d < 480) && q.form === 'line') { hot++; /* L-129: hand to hand the bend is common to both sides (tests/fray.test.ts) */ if (!q.fray) expect(q.loose ?? 0).toBeGreaterThan(1.3); } else if (near.every((d) => d > 1050)) { calm++; expect(q.loose ?? 0).toBeLessThan(1); } } }); }
     expect(hot).toBeGreaterThan(40); expect(calm).toBeGreaterThan(40);
   });
   it('and nobody is carried over the ground faster than a man runs while the line bends and dresses', () => {

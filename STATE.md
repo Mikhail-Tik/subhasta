@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v395 (30 Dec 2026): ChronoGlobe — L-129, hand to hand is no longer two ruled lines** (codex-opus; code up to `b9e34097`, docs `cdbaa7bb`). On the fields of 1812 two battalions met with the bayonet along a ruler, every man in one and the same lunge, and many stood inside
+  an enemy. Now the place where they meet bends and breaks: knots of men, up to ten metres of daylight between them, those behind stand apart, the end of the longer front laps round, some strike with the butt. One field over the ground moves both sides
+  (`shared/fray.ts`), so an enemy nearer than 0.45 m is found 2 times instead of 1548 at Borodino and 19 instead of 931 at Smolensk. An old fault is gone too: the page looked for a fighting man half a metre from where he was drawn. How far, how wide and
+  how fast is a reconstruction. Note and pictures: `audit/2026-12-30/l129-fray.md`. Nothing removed.
 - **v394 (30 Dec 2026) ChronoGlobe, the first flight in orbit** (Codex, E-1 through E-7, code c8266e89, build c1a897a7).
   #gagarin opens the flight from the seat. #gagarin-1961 keeps the four-minute showing. L switches the cabin lights.
   See chrono/briefs/gagarin-zhizn/shag-7 for the controls, sources and checks. Types, pack and 53 affected tests passed.
