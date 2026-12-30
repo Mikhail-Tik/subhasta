@@ -58,7 +58,6 @@ export async function newton(host:HTMLElement){
   const pauseOrPlay=()=>pause(!paused);
   function compare(){
     if(lift>0 || ascent)return;
-    if(!audio && !muted)listen(true);
     if(align && focus===1 && drop<0){drop=0;pause(false);return;}
     if(align && focus<1)return;
     drop=-1;align=true;goal.copy(home);fly=false;pause(false);
@@ -78,19 +77,17 @@ export async function newton(host:HTMLElement){
   }
   function shoot(){
     if(!onHill())return;
-    if(!audio&&!muted)listen(true);
     pause(false);
     id=chosen;elapsed=progress=0;
     if(!manual)resetAngle();
   }
   choose(0);
-  let muted=false;
   ui.button('launch').onclick=shoot;
   ui.choices.forEach((b,i)=>b.onclick=()=>choose(i));
   ui.button('home').onclick=()=>travel(false);
   ui.button('hill').onclick=()=>travel(true);
   ui.button('pause').onclick=pauseOrPlay;
-  ui.button('sound').onclick=()=>{muted=audio;listen(!audio);};
+  ui.button('sound').onclick=()=>listen(!audio);
   ui.button('info').onclick=()=>ui.dialog.showModal();
   ui.button('close').onclick=()=>ui.dialog.close();
   ui.action.onclick=()=>{if(drop>=dropTime)travel(true);else compare();};
