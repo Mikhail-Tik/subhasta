@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { Journey } from '../src/field3d/courier/journey';
 import { choices, urgent } from '../src/field3d/courier/crossings';
-import { centre } from '../src/field3d/courier/way';
+import { centre, roadOffset } from '../src/field3d/courier/way';
+import { byReach, wagonClearance } from '../src/field3d/courier/formation';
+import { canStand, type Obstacle } from '../src/field3d/courier/ride';
 import { CatmullRomCurve3, Vector3 } from 'three';
 import { strapCurve } from '../src/field3d/courier/rein';
 
@@ -59,5 +61,28 @@ it('shares the knot intervals without changing the centreline of the reins',()=>
       const p=curve.getPoint(i/80,new Vector3());
       expect(p.distanceTo(original.getPoint(i/80))).toBeLessThan(1e-8);
     }
+  }
+});
+
+it('retains every footprint and the exact room to swing the shafts at strip boundaries', () => {
+  const objects: Obstacle[] = [];
+  for (let i = -48; i <= 48; i++) {
+    const x = i * 1.125;
+    objects.push([x, centre(x) + 2 + 4.65 * Math.sin(i * .82), .31 + .23 * Math.cos(i), true]);
+  }
+  const room = wagonClearance(objects), nearby = byReach(objects, 1.7);
+  for (let i = -320; i <= 320; i++) {
+    const x = i / 8, z = centre(x) + 2.52 * Math.cos(i);
+    const shift = 2.74 * (1 + Math.sin(i * .071));
+    let full = shift;
+    for (const [ox, oz, r] of objects) {
+      const bank = roadOffset(ox, oz);
+      if (bank > 0 && bank <= 6) {
+        const distance = Math.max(0, ox - x - 3.72, x - ox - 1.12);
+        full = Math.min(full, Math.max(0, bank - r - 1.13) + .65 * distance);
+      }
+    }
+    expect(room(x, shift)).toBe(full);
+    expect(canStand(x, z, i * .33, nearby(x))).toBe(canStand(x, z, i * .33, objects));
   }
 });

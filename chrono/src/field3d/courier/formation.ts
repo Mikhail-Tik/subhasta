@@ -77,14 +77,60 @@ function hits(x: number, z: number, radius: number, o: Obstacle) {
   return Math.abs(dx) < r && dx * dx + (z - o[1]) ** 2 < r * r;
 }
 
+// A static obstacle belongs to every four-metre strip that the swept
+// footprint could touch. Crossing a bin boundary never shortens a shaft.
+export function byReach(items: readonly Obstacle[], clearance: number) {
+  const strips = new Map<number, Obstacle[]>();
+  for (const o of items) {
+    const reach = clearance + o[2];
+    const last = Math.floor((o[0] + reach) / 4);
+    for (let i = Math.floor((o[0] - reach) / 4); i <= last; i++) {
+      let list = strips.get(i);
+      if (!list) { list = []; strips.set(i, list) }
+      list.push(o);
+    }
+  }
+  return (x: number): readonly Obstacle[] => strips.get(Math.floor(x / 4)) ?? empty;
+}
+
+// Distances beyond the nose or tail add .65 m of available room per
+// metre. Once that alone exceeds the requested shift, the obstacle can
+// no longer constrain this wagon. The bank itself does not move.
+export function wagonClearance(items: readonly Obstacle[]) {
+  const banks = new Map<number, { x: number; room: number }[]>();
+  for (const o of items) {
+    const bank = roadOffset(o[0], o[1]);
+    if (bank <= 0 || bank > 6) continue;
+    const k = Math.floor(o[0] / 4);
+    let group = banks.get(k);
+    if (!group) { group = []; banks.set(k, group) }
+    group.push({ x: o[0], room: Math.max(0, bank - o[2] - 1.13) });
+  }
+  return (x: number, shift: number) => {
+    const span = shift / .65;
+    const last = Math.floor((x + 3.72 + span) / 4);
+    for (let k = Math.floor((x - 1.12 - span) / 4); k <= last; k++) {
+      const group = banks.get(k);
+      if (!group) continue;
+      for (let j = 0; j < group.length; j++) {
+        const o = group[j];
+        if (o.room >= shift) continue;
+        const distance = Math.max(o.x - x - 3.72, x - o.x - 1.12);
+        shift = Math.min(shift, o.room + .65 * Math.max(0, distance));
+      }
+    }
+    return shift;
+  };
+}
+
 // Each file makes room on its own side of the rider. The rear closes
 // up until a clear step is available. No part of this depends on the
 // frustum, frame rate or which direction the player is looking.
 export class Passage {
   readonly motion = Array.from({ length: file + 4 }, () => ({ ...straight }));
   private readonly positions = column();
-  private readonly roadside: Obstacle[];
-  private readonly roadsideReach: number;
+  private readonly roadside: ReturnType<typeof byReach>;
+  private readonly room: ReturnType<typeof wagonClearance>;
   // Longitudinal broad phase. Keep the full 52 m cohort for drawing
   // and dismounts. Only the neighbouring bins can intersect a footprint.
   private heads=new Int16Array(32);
@@ -94,8 +140,9 @@ export class Passage {
   private sz = 0;
   constructor(objects: readonly Obstacle[], trees: readonly Obstacle[]) {
     const near = (o: Obstacle) => Math.abs(roadOffset(o[0], o[1]) + 1.5) < 8;
-    this.roadside = objects.filter(near).concat(trees.filter(near)).sort((a, b) => a[0] - b[0]);
-    this.roadsideReach = .86 + this.roadside.reduce((max, o) => Math.max(max, o[2]), 0);
+    const verge = objects.filter(near).concat(trees.filter(near));
+    this.roadside = byReach(verge, .86);
+    this.room = wagonClearance(verge);
   }
 
   private clear(r: Ride, items: Disc[], i: number) {
@@ -110,18 +157,9 @@ export class Passage {
       for(let slot=bin-1;slot<=bin+1;slot++)
         for(let j=this.heads[slot&31];j>=0;j=this.next[j])
           if((j<a||j>=b)&&hits(x,z,radius,items[j]))return false;
-      // The verge is sorted once. Check every possible overlapping
-      // obstacle without walking from the camp to the town at each tick.
-      let lo = 0, hi = this.roadside.length;
-      while (lo < hi) {
-        const mid = (lo + hi) >>> 1;
-        if (this.roadside[mid][0] < x - this.roadsideReach) lo = mid + 1;
-        else hi = mid;
-      }
-      for (let j = lo; j < this.roadside.length; j++) {
-        const o = this.roadside[j];
-        if (o[0] > x + this.roadsideReach) break;
-        if (hits(x, z, radius, o)) return false;
+      const verge = this.roadside(x);
+      for (let j = 0; j < verge.length; j++) {
+        if (hits(x, z, radius, verge[j])) return false;
       }
     }
     return true;
@@ -181,16 +219,7 @@ export class Passage {
         : ramp((span - Math.abs(ahead)) / (span - 2));
       let target = conflict ? blend * (cart ? high + 1.03 : Math.min(0, low + 1.13)) : 0;
       if (closeRanks)target-=closeRanks*(i<28?1.61:1.82);
-      if (cart && target > 0) {
-        // Do not swing the shafts into a tree or fire before the bend.
-        // Wait until the rear axle has also cleared the narrow point.
-        for (const o of this.roadside) {
-          const bank = roadOffset(o[0], o[1]);
-          if (bank <= 0 || bank > 6) continue;
-          const distance = Math.max(o[0] - x - 3.72, x - o[0] - 1.12);
-          target = Math.min(target, Math.max(0, bank - o[2] - 1.13) + .65 * Math.max(0, distance));
-        }
-      }
+      if (cart && target > 0) target = this.room(x, target);
       const drift = clamp(target - m.side, (cart ? .45 : .97) * dt);
       const steering = cart ? .43 : .71;
       const turn = clamp(-Math.atan2(drift, step * dt), steering);

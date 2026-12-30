@@ -2,7 +2,7 @@ import { Water, Crossings } from './crossings';
 import { footing, limits, town, ease, yardDistance } from './way';
 import { trees, supplies, railPosts } from './scenery';
 import { Reactions } from './reactions';
-import { Passage, Queue, roadOffset } from './formation';
+import { byReach, Passage, Queue, roadOffset } from './formation';
 import { surfaceHeight, woodland } from './land';
 
 export const headings = { walk: 1, trot: 2, gallop: 3 } as const;
@@ -97,13 +97,15 @@ export class Ride {
   readonly beside = { x: 0, z: 0, side: 0 };
   readonly passage: Passage;
   readonly queue=new Queue();
+  private readonly localObjects: ReturnType<typeof byReach>;
   private traffic: readonly Obstacle[] = [];
   constructor(readonly obstacles: readonly Obstacle[], public columnTime = 2 + mountTime) {
+    this.localObjects = byReach(obstacles, 1.7);
     this.passage = new Passage(obstacles, trunks);
   }
   private clear(x: number, z: number, yaw: number) {
     const near = byBank.get(Math.floor(x / 8) + 1024 * Math.floor(z / 8));
-    return limits(x, z) && canStand(x, z, yaw, this.obstacles) && canStand(x, z, yaw, this.traffic)
+    return limits(x, z) && canStand(x, z, yaw, this.localObjects(x)) && canStand(x, z, yaw, this.traffic)
       && (x<580 || canStand(x,z,yaw,this.queue.discs))
       && (!near || canStand(x, z, yaw, near));
   }

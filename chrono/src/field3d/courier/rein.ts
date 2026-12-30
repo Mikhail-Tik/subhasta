@@ -93,17 +93,24 @@ export function reins() {
         direction.copy(side);
         side.multiplyScalar(cosine[k]).addScaledVector(across,-sine[k]);
         across.multiplyScalar(cosine[k]).addScaledVector(direction,sine[k]);
-        for (let b = 0; b < 4; b++) {
-          const s = (b === 0 || b === 3 ? 1 : -1) * .009, w = (b < 2 ? 1 : -1) * .002;
-          const index = (j * (count + 1) + i) * 4 + b;
-          direction.copy(side).multiplyScalar(s * .22).addScaledVector(across, w * 5).normalize();
-          const offset=index*3;
-          normals[offset]=direction.x;
-          normals[offset+1]=direction.y;
-          normals[offset+2]=direction.z;
-          xyz[offset]=v.x+s*side.x+w*across.x;
-          xyz[offset+1]=v.y+s*side.y+w*across.y;
-          xyz[offset+2]=v.z+s*side.z+w*across.z;
+        // Opposite corners share an axis, so only two normals need
+        // normalizing. Write the same four vertices in the original order.
+        for (let b = 0; b < 2; b++) {
+          const s = b ? -.009 : .009;
+          direction.copy(side).multiplyScalar(s * .22).addScaledVector(across, .010).normalize();
+          const q = 12 * k + 3 * b;
+          normals[q] = direction.x;
+          normals[q+1] = direction.y;
+          normals[q+2] = direction.z;
+          normals[q+6] = -direction.x;
+          normals[q+7] = -direction.y;
+          normals[q+8] = -direction.z;
+          xyz[q] = v.x + s * side.x + .002 * across.x;
+          xyz[q+1] = v.y + s * side.y + .002 * across.y;
+          xyz[q+2] = v.z + s * side.z + .002 * across.z;
+          xyz[q+6] = v.x - s * side.x - .002 * across.x;
+          xyz[q+7] = v.y - s * side.y - .002 * across.y;
+          xyz[q+8] = v.z - s * side.z - .002 * across.z;
         }
       }
     }

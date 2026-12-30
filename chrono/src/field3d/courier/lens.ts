@@ -90,6 +90,14 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
     },
     resize(w: number, h: number) { target.setSize(w, h); settings.pixel.value.set(1 / w, 1 / h) },
     draw(scene: T.Scene) {
+      // The root is fixed in world space. Three normally propagates
+      // transforms through hidden groups too. A rider outside the view
+      // needs no bone transforms until its group becomes visible again.
+      scene.matrixWorldAutoUpdate = false;
+      for (let i = 0; i < scene.children.length; i++) {
+        const root = scene.children[i];
+        if (root.visible) root.updateMatrixWorld();
+      }
       renderer.info.reset();
       renderer.setRenderTarget(target); renderer.render(scene, camera);
       renderer.setRenderTarget(null); renderer.render(quad, camera);
