@@ -1,0 +1,103 @@
+{
+  "water": {
+    "start": 0,
+    "frames": 8901,
+    "duration": 296.7,
+    "LUFS": -16.13,
+    "dBTP": -2.51,
+    "bytes": 56882662,
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "codec": "h264",
+    "audio": "aac",
+    "hz": 48000,
+    "channels": 2,
+    "sha256": "9f1793430543b242020bae21da876289c331d7cb72656274c8e58bcc562a0e84",
+    "capture": {
+      "peak": 2591767,
+      "peakFrame": 89,
+      "calls": 66,
+      "programs": 49,
+      "moving": 6831,
+      "terrainFrames": {
+        "grass": 226,
+        "mud": 8483,
+        "wood": 192
+      },
+      "contacts": 1635
+    },
+    "verified": {
+      "sha256": "9f1793430543b242020bae21da876289c331d7cb72656274c8e58bcc562a0e84",
+      "checkedTimes": 8901,
+      "rate": 30,
+      "videoStart": 0.0,
+      "lastFrame": 296.666667,
+      "sameLength": true,
+      "pathEndsAt": 1039.9848080027439,
+      "exhaustion": 0.3217541666666991,
+      "firstFrameWithTube": null,
+      "firstFrameOnPlanks": 3127
+    }
+  },
+  "soldier": {
+    "start": 1350,
+    "frames": 285,
+    "duration": 9.5,
+    "LUFS": -16.12,
+    "dBTP": -1.52,
+    "bytes": 6805582,
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "codec": "h264",
+    "audio": "aac",
+    "hz": 48000,
+    "channels": 2,
+    "sha256": "fc8fd61c20297a1e5cde0a8e16acae454ad7567d4eca7269bdfd1a718e468f45",
+    "verified": {
+      "checkedTimes": 285,
+      "sameLength": true
+    }
+  },
+  "bridge": {
+    "start": 2970,
+    "frames": 300,
+    "duration": 10.0,
+    "LUFS": -16.08,
+    "dBTP": -3.46,
+    "bytes": 7596970,
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "codec": "h264",
+    "audio": "aac",
+    "hz": 48000,
+    "channels": 2,
+    "sha256": "fb73a01c9960527c2b82420eb77c8d4d6784cbea5cc2a7eb7896f14aa3247c80",
+    "verified": {
+      "checkedTimes": 300,
+      "sameLength": true
+    }
+  },
+  "cart": {
+    "start": 6957,
+    "frames": 285,
+    "duration": 9.5,
+    "LUFS": -16.08,
+    "dBTP": -1.07,
+    "bytes": 7348328,
+    "width": 1280,
+    "height": 720,
+    "fps": "30/1",
+    "codec": "h264",
+    "audio": "aac",
+    "hz": 48000,
+    "channels": 2,
+    "sha256": "f73d4816c0589eabaf4af8093810a1c32b1073c40a65eb68ffab625f9f0f247f",
+    "verified": {
+      "checkedTimes": 285,
+      "sameLength": true
+    }
+  }
+}
