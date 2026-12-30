@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v401 (30 Dec 2026): ChronoGlobe — V-1, the visitor's page is two doors** (code up to `65a4094b`, docs `32dcdfb2`). By the author's word of 30 Dec the first screen offers the courier (Borodino, 27 August 1812) and gallium (France, 27 August 1875) and
+  nothing else. The page now starts in `chrono/src/open/index.ts`; the one list of open places is `chrono/src/open/places.ts`, a place comes back with one entry. The film, the globe, Physics, Geography, the laboratory and every scene are whole and open with
+  `?all`, e.g. `chrono/?all#ground-borodino`; without it an old link leads to the first screen, and nothing of the hidden places is read. The project's tools use `?all`. Gallium reads «Скоро» until `chrono/src/gallium` is in `main`, then its door opens by itself;
+  so does `#proverka` (`SERVICE` in `places.ts`). The first screen is markup and two still pictures (`chrono/tools/open-art.py`): it draws no frames. Checks: types, full tests (4 of `army-walk` ran over 60 s beside the others, pass alone), pack, a headless browser
+  before the last three touches of style (`fable/dva-vhoda-snimki`, `chrono/tools/shots-doors.mjs`). Not checked: a real Mac, `npm run walk`. Nothing removed, `tests/floor` untouched.
 - **v400 (30 Dec 2026): ChronoGlobe — L-133, steel for the cuirassiers** (codex-opus; code up to `64540f35`, docs `37eb1693`). Every French cuirassier wore the carabinier's plate with its brass cuirass; the museum's own record in the album says the brass and the red crest are what tells the
   carabiniers apart. Cuirassiers wear their own plate now, in steel; carabiniers (Defrance's division) brass and a red crest; Murat's horse by the flèches is cuirassiers and light horse. Note and pictures: `audit/2026-12-30/l133-steel.md`. Nothing removed.
 - **v399 (30 Dec 2026): ChronoGlobe — L-132, the horse of Borodino** (codex-opus; code up to `abb3b3b9`, docs `aa0adc53`). Of Murat's reserve cavalry one corps stood on the field, all day in one place. Now the corps of Montbrun, Grouchy and Latour-Maubourg are there too (12 000 riders more),

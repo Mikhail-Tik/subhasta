@@ -44,7 +44,7 @@ const server = createServer((req, res) => {
 }).listen(0, '127.0.0.1');
 await new Promise((r) => server.once('listening', r));
 const origin = `http://127.0.0.1:${server.address().port}`;
-const url = `${origin}/chrono/index.html`;
+const url = `${origin}/chrono/index.html?all`;
 
 const arg = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : d);
 const phone = process.argv.includes('--phone');
@@ -178,7 +178,7 @@ const loadFrom = Date.now();
 const gait = arg('--gait', '');
 if (gait && (set !== 'courier' || !['walk', 'trot', 'gallop', 'camp', 'road'].includes(gait))) throw Error('Use --set courier --gait walk|trot|gallop|camp|road');
 const approach = gait === 'road' || gait === 'camp';
-await page.goto(set === 'courier' ? url + (gait ? '?gait=' + gait + (approach ? '&hold' : '') : '') + '#courier' : url, { waitUntil: 'load' });
+await page.goto(set === 'courier' ? url + (gait ? '&gait=' + gait + (approach ? '&hold' : '') : '') + '#courier' : url, { waitUntil: 'load' });
 await until(() => !!window.__chrono?.firstFrame);
 const loadedIn = (Date.now() - loadFrom) / 1000, loadProblems = problems.slice();
 await settle(8000);   // the first screen's parts and the globe's relief, read after the first frame, come in
