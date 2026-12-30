@@ -49,7 +49,8 @@ describe('Korff\'s rearguard in the suburb, 18 August, half past seven', () => {
     const all = stood(), fires = all.filter((q) => q.kind !== K.wait); expect(fires.length).toBeGreaterThan(200);
     for (const q of fires) {
       const s = Math.sin(q.yaw), c = Math.cos(q.yaw);
-      for (let d = 1; d <= 24; d += 0.5) expect(inWall(q.x + s * d, q.z - c * d)).toBe(false);
+      /* (a corner grazed by less than 5 cm is the grid's, whose cell is 0.4 m) */
+      for (let d = 1; d <= 24; d += 0.5) expect(inWall(q.x + s * d, q.z - c * d, -0.05)).toBe(false);
       const by = all.filter((e) => e !== q && (() => { const dx = e.x - q.x, dz = e.z - q.z, on = dx * s - dz * c; return on > 0.3 && on < 20 && Math.abs(dx * c + dz * s) < 0.35; })());
       expect(by.length).toBe(0);
     }

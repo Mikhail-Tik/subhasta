@@ -15,12 +15,15 @@ import type { GroundManifest } from '../src/field3d/manifest';
 import { campFires } from '../src/field3d/night';
 import { readPlan } from '../src/field3d/plan1812';
 import { floatDeck } from '../src/field3d/shared/floatbridge';
+import { fordDeck } from '../src/field3d/shared/ford';
 import { within } from '../src/field3d/shared/rampart';
 import { groundOf, planOf, relief } from './relief';
 
 const ix = loadEra(era1812), RU = (all: string): string[] => all.split(' ').map((q) => `smol-ru-${q}`);
 /* L-69: the help sent over on 17 August; L-119: Raevsky's corps and Bagration's grenadiers relieved in the night to it; and the garrison that left the town in the night to 18 August */
 const RELIEVED = RU('12-mstislavl 26-bastion 26-krasninskoe 2gren cav-left'), LEFT = RU('24 24-bastion 27 27-roslavl 3 4 6jaeger 7 bridge skalon 17-jaegers'), OVER = [...RELIEVED, 'smol-ru-4', ...LEFT];
+/* L-123: and in the morning the Württembergers of Ney's corps wade below the town (shared/ford.ts) */
+const WADED = ['smol-fr-wurttemberg', 'smol-fr-wurttemberg-first'];
 interface Over { way: number; form: number; off: number; v: number; came: number; at?: number }
 interface Inside { plans: Map<string, { recs: { m: number }[]; legs: { over: unknown }[] }>; track(a: ArmyUnit): { ways: { over?: Over }[][] }; ways: Ways }
 interface Men { alive: number[]; manAt(row: number, n: number, out: Float64Array): boolean }
@@ -44,7 +47,7 @@ describe('a leg over a bridge, on the plan', () => {
   it('goes to the bridge, over it and on; every other leg goes straight', () => {
     const found: string[] = [];
     for (const [id, b] of ix.battles) for (const u of b.units) legWays(b, u).forEach((w) => { if (w.via) found.push(`${id} ${u.id}`); });
-    expect(found.filter((q) => q.startsWith('smolensk ')).sort()).toEqual(OVER.map((q) => `smolensk ${q}`).sort());
+    expect(found.filter((q) => q.startsWith('smolensk ')).sort()).toEqual([...OVER, ...WADED].map((q) => `smolensk ${q}`).sort());
   });
   it('the marker stands on the bridge in the middle of the crossing and never leaves the leg at once', () => {
     const b = ix.battles.get('smolensk')!, bridge = b.features.find((f) => f.kind === 'bridge' && f.line)!, k = 111195, c = Math.cos(b.centre.lat * Math.PI / 180);
@@ -116,7 +119,7 @@ describe('the troops over the Dnieper', () => {
   });
   it('they stand on the deck the works draw', async () => {
     const { g, plan, inside } = await smolensk;
-    const bridge = plan.masonry!.buildings.find((q) => q.kind === 'bridge' && q.to && !q.logs)!, all = [deckOf(g, bridge), ...plan.masonry!.floats!.map((q) => floatDeck(g, q))], used = new Set<number>();
+    const bridge = plan.masonry!.buildings.find((q) => q.kind === 'bridge' && q.to && !q.logs)!, all = [deckOf(g, bridge), ...plan.masonry!.floats!.map((q) => floatDeck(g, q)), ...plan.masonry!.fords!.map((q) => fordDeck(g, q))], used = new Set<number>();
     const over = inside.ways.lines.filter((_, w) => onDeckWay(inside, w));
     expect(over.length).toBeGreaterThan(100);
     for (const l of over) {
@@ -128,8 +131,8 @@ describe('the troops over the Dnieper', () => {
       expect(Math.hypot(q.x - (d.a.x + d.b.x) / 2, q.z - (d.a.z + d.b.z) / 2)).toBeLessThan(1);
       expect(Math.hypot(s.x - q.x, s.z - q.z)).toBeLessThan(1);
     }
-    /* the pile bridge and both bridges of boats */
-    expect([...used].sort()).toEqual([0, 1, 2]);
+    /* the pile bridge, both bridges of boats and the ford */
+    expect([...used].sort()).toEqual([0, 1, 2, 3]);
   });
   it('the parts go one after another, at one marching pace, and are there by the record', async () => {
     const { army, inside } = await smolensk;
@@ -179,7 +182,7 @@ describe('the night the town was left', () => {
     }
     g.roads!.decks.forEach((d, n) => {
       const all = on[n]!.sort((p, q) => p.from - q.from);
-      expect(all.length).toBeGreaterThan(20);
+      expect(all.length).toBeGreaterThan(d.ford ? 4 : 20);
       /* the head of the next comes to the ramp when the last man of the one before has left its foot behind: half a minute and more later */
       for (let i = 1; i < all.length; i++) expect(all[i]!.from - all[i - 1]!.from, `${all[i - 1]!.who} and ${all[i]!.who}`).toBeGreaterThan(30);
       if (d.until !== undefined) for (const q of all) { expect(q.from, q.who).toBeGreaterThanOrEqual(d.from! * 60); expect(q.to, q.who).toBeLessThan(d.until * 60); }

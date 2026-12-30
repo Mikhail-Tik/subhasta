@@ -14,12 +14,13 @@ import * as THREE from 'three';
 import type { Formation } from './crowd';
 import type { Building, Masonry } from './plan1812';
 import { floatDeck } from './shared/floatbridge';
+import { fordDeck } from './shared/ford';
 
 export interface XZ { x: number; z: number }
 export interface Land { heightAt(x: number, z: number): number; waterAt?(x: number, z: number): number }
 
 /* ───────── the deck of a bridge and the ramps at its ends ───────── */
-export interface Deck { a: XZ; b: XZ; /** the feet of the ramps */ fa: XZ; fb: XZ; top: number; half: number; len: number; /** along the deck, from a to b */ ux: number; uz: number; /** L-119: the minutes of the battle between which it is there (none: always) */ from?: number; until?: number }
+export interface Deck { a: XZ; b: XZ; /** the feet of the ramps */ fa: XZ; fb: XZ; top: number; half: number; len: number; /** along the deck, from a to b */ ux: number; uz: number; /** L-119: the minutes of the battle between which it is there (none: always) */ from?: number; until?: number; /** L-123: no deck at all but the river's bed, a man wades (shared/ford.ts) */ ford?: boolean }
 /** The plan's bridge over the survey's river: where an end of it falls in the water, the deck goes on to the bank. */
 export function deckOf(g: Land, b: Pick<Building, 'x' | 'z' | 'to' | 'w'>): Deck {
   const to = b.to!, L0 = Math.hypot(to.x - b.x, to.z - b.z) || 1, ux = (to.x - b.x) / L0, uz = (to.z - b.z) / L0;
@@ -214,7 +215,7 @@ export class RoadNet {
   private readonly roads: number;
   private constructor(g: Land, m: Masonry, roads: readonly Road[], bridges: readonly Building[]) {
     this.roads = roads.length;
-    this.decks = [...bridges.map((b) => deckOf(g, b)), ...(m.floats ?? []).map((b) => floatDeck(g, b))];
+    this.decks = [...bridges.map((b) => deckOf(g, b)), ...(m.floats ?? []).map((b) => floatDeck(g, b)), ...(m.fords ?? []).map((b) => fordDeck(g, b))];
     this.wet = (a, b) => { const L = Math.hypot(b.x - a.x, b.z - a.z), n = Math.ceil(L / 8); for (let i = 1; i < n; i++) if ((g.waterAt?.(a.x + ((b.x - a.x) * i) / n, a.z + ((b.z - a.z) * i) / n) ?? 0) > 0.36) return true; return false; };
     this.walls = m.walls.map((w) => w.pts);
     this.ring = this.walls.flat();

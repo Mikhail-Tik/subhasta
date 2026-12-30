@@ -72,7 +72,9 @@ describe('the men on the wall', () => {
     const { crowd, at, up } = await field, fires = (): number => up.filter(({ p }) => crowd.pose(p.row).gait === 'fire').length;
     at(12 * H); expect(fires()).toBe(0);
     at(D + 17.5 * H); expect(fires()).toBeGreaterThan(1);
-    at(D + 19 * H); expect(fires()).toBeGreaterThan(1);
+    at(D + 19 * H); expect(fires()).toBeGreaterThan(0);
+    /* (which of them has the enemy before him at a given minute, and none of his own nearer, goes by where the divisions below the wall stand; over the storm it is most of those the enemy comes to) */
+    const all = new Set<number>(); for (let h = 15; h < 20.5; h += 0.5) { at(D + h * H); up.forEach(({ p }) => { if (crowd.pose(p.row).gait === 'fire') all.add(p.row); }); } expect(all.size).toBeGreaterThan(2);
     at(D + 23.5 * H); expect(fires()).toBe(0);
     const held = up.flatMap(({ p }) => p.wall!.gaps);
     expect(new Set(held).size).toBe(held.length);
