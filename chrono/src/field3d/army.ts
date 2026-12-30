@@ -17,6 +17,7 @@ import type { EraIndex } from '../core/era';
 import { isoToJdn } from '../core/calendar';
 import type { BattleUnit, FactionId, TacticalBattle, Provenance, UniformDrawing, UniformPlate } from '../types/chronoglobe';
 import { fromPlate, MATERIAL, type Palette } from './common';
+import { frayFrom, frayTo, tornLeft } from './shared/fray';
 import { BACK_FOR, CLASH, type Crowd, type Fallen, type Formation, type Gait, hash11, seedOf, type UnitPose, type UnitSpec } from './crowd';
 import { type Deck, lengthOnWay, onWay, WayLine, Ways } from './crossing';
 import type { Masonry } from './plan1812';
@@ -258,7 +259,7 @@ export const ARMY_NOTES: readonly string[] = [
   HEIGHT_NOTE,
   LIP_NOTE,
   'Знамёна — реконструкция по уставу и статье. Знаменосец стоит в первой шеренге, пятка древка у правого бедра, стража по сторонам; при наступлении они идут в шести шагах впереди, во время огня отходят на уровень третьей шеренги и не стреляют (французский устав 1 августа 1791 г., с. 10, 150, 157–158, 245). В русском батальоне два знамени, у егерей их не было («Военная энциклопедия», СПб., 1911–1915, статья «Знамя»). У какого полка какие цвета, мы не знаем; ветра в день Бородина прочитанные источники не называют, поэтому шёлк висит и раскрывается на ходу.',
-  'Рукопашная — реконструкция: батальон первой линии бросается в штыки на линию, стоящую против него, около минуты дерётся и отходит к своему месту. Который, когда и сколько раз — наше допущение.',
+  'Рукопашная — реконструкция: батальон первой линии бросается в штыки на линию, стоящую против него, около минуты дерётся и отходит к своему месту. Ровной линии в схватке нет: люди сходятся кучками, между ними просветы, задние держатся врозь, кое-кто бьёт прикладом. Который батальон, когда и сколько раз — наше допущение.',
   'Ружьё в руках — реконструкция: в ожидании его держат по-разному — у ноги, двумя руками на стволе, на сгибе руки, на плече — и перекладывают каждый в свою минуту; к залпам берут на плечо. Приёмы заряжания идут от устройства ружья: патрон скусить, порох на полку, порох и пулю в ствол, прибить шомполом. Сколько длится каждый — наше допущение.',
   'Стрельба пехоты — реконструкция по французскому уставу 1 августа 1791 г., с. 57–59 и 89–90: огонь двух шеренг. Стреляют первая и вторая, обе стоя; третья заряжает и передаёт ружьё второй. Начинает правый ряд взвода, за ним следующий, а после первого выстрела каждый «заряжает и стреляет, не равняясь на других» (перевод редакции); конец — по барабану. Три батальона из четырёх стреляют так, четвёртый — залпами; кто именно, сколько секунд занимает приём и что русские стреляли так же — наше допущение.',
   'Бой — реконструкция: пока противник ближе 600 м, батальон первой линии по нескольку минут стреляет, а если залпами, то каждые 24 с, а между этим стоит, смыкает ряды и ждёт — вероятно, большую часть сражения люди именно ждали; батальон, у которого больше половины фронта закрыто своими, не стреляет; орудие — выстрел каждые 40 с ближе 1000 м (дальность — по карточке Музея армии, с. 2); перед стоящей в бою пехотной частью — стрелки рассыпным строем, шестая часть батальонов первой линии, в 150 м впереди, каждый стреляет и заряжает в своём ритме и перебегает с места на место.',
@@ -1140,7 +1141,7 @@ export class Army {
      runs up, the two lines stand point to point for a minute, and it goes back in a crowd to where it fired from. The line it goes for is the
      nearest one of foot facing it, with nobody between. That such strikes were made on these fields the sources say; which battalion, how
      often and how long is ours */
-  private readonly strikes = new Map<Part, { at: number; out: number; gone: number; x: number; z: number; yaw: number; foe: Part; mine: boolean }[]>();
+  private readonly strikes = new Map<Part, { n: number; at: number; out: number; gone: number; x: number; z: number; yaw: number; foe: Part; mine: boolean }[]>();
   private assaults(): void {
     interface Line { a: ArmyUnit; part: Part; from: number; to: number; x: number; z: number; yaw: number; attacks: boolean; housed: boolean }
     const lines: Line[] = [];
@@ -1179,7 +1180,7 @@ export class Army {
           /* nobody between, no battery before the line */
           if (this.standing.near(lane, at, at + whole).some((t) => touch(lane, t))) continue;
           made++;
-          const it = { at, out, gone, x, z, yaw };
+          const it = { n: made, at, out, gone, x, z, yaw };
           for (const [q, foe, mine] of [[l.part, e.part, true], [e.part, l.part, false]] as const) {
             (busy.get(q) ?? busy.set(q, []).get(q)!).push([at, at + whole]);
             (this.strikes.get(q) ?? this.strikes.set(q, []).get(q)!).push({ ...it, foe, mine });
@@ -1197,6 +1198,10 @@ export class Army {
     pose.leave = 0;
     const q = list.find((e) => sec >= e.at && sec < e.at + e.out + CLASH + BACK_FOR + 5);
     if (!q) return;
+    /* L-129: where they meet the line bends and breaks, for both sides alike (shared/fray.ts) */
+    { const at = q.at + q.out; if (sec >= at + frayFrom && sec < at + frayTo(CLASH) && pose.form === 'line' && !pose.formTo) pose.fray = { at, seed: hash11((q.mine ? part : q.foe).seed * 17.3 + q.n * 0.71), side: q.mine ? -1 : 1, foe: q.foe.front * 0.45 };
+      /* each line's own bend goes into the common one */
+      if (pose.fray && (pose.loose ?? 0) > 1) pose.loose = 1 + (pose.loose! - 1) * tornLeft(sec - at, CLASH); }
     const t = sec - q.at, met = t - q.out, away = met - CLASH, ease = (v: number): number => { const k = Math.min(1, Math.max(0, v)); return k * k * (3 - 2 * k); };
     if (!q.mine) { if (met >= -2 && away < 3) { pose.gait = 'melee'; pose.volley = q.at + q.out; pose.loose = Math.max(pose.loose ?? 0, 0.8); } return; }
     /* out at a run, evenly but for the first and the last steps; back at a walk, each for himself */
@@ -2748,7 +2753,7 @@ export class Army {
       if (own) return this.crowd.byTrunk(part.row, form, { x: ox + c * own.x - sn * own.z, z: oz + sn * own.x + c * own.z, y: -Infinity, yaw: yaw + own.turn, rank: 0 });
       const seed = seedOf(part.row, m), sl = gun ? { x: (m - (alive - 1) / 2) * spec.fileSpacing, z: 0, rank: 0 } : slotOf(form, m, seed, alive, lines);
       if (road) { const on = onWay(road, pose.s!, spec, form, m, sl); if (road.across) return { x: on.x, z: on.z, y: on.y, yaw: on.yaw, rank: sl.rank }; return this.crowd.byTrunk(part.row, form, { x: on.x, z: on.z, y: on.y, yaw: on.yaw, rank: sl.rank }); }
-      const sx0 = madeWay(form, (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x, sl.z, alive, lines, party, pose.colours?.z ?? 0), torn = this.crowd.torn(part.row, form, sx0, sl.z, seed), sx = sx0 + torn.x, sz = sl.z + torn.z;
+      const sx0 = madeWay(form, (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x, sl.z, alive, lines, party, pose.colours?.z ?? 0), torn = this.crowd.torn(part.row, form, sx0, sl.z, seed, this.lastSec), pressed = this.crowd.pressed(part.row, seed, sl.rank, this.lastSec), sx = sx0 + torn.x + (pressed?.x ?? 0), sz = sl.z + torn.z + (pressed?.z ?? 0);
       const w = aside(pose.formTo ? undefined : pose.gate, form, alive, lines, sx, sz, seed, spec.kind === 'horse');
       const ax = sx + w.x, az = sz + w.z + this.crowd.behind(part.row, late, form, sx, sz);
       const go = pose.over ? 1 - gone(seed, hash11, this.lastSec - pose.volley!, Math.hypot(pose.toX!, pose.toZ!)) : 0;   // L-128: on his way with his chain

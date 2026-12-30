@@ -1,0 +1,13 @@
+smoothness (set 1) at 1920×1080; the browser draws in software here
+globe to Borodino’s plan               5 frames  gap p50 1800 p95 1933.3 p99 1933.3 max 1933.3 (>33: 4, >50: 4)
+                                    code p50 10.9 p95 357.6 p99 357.6 max 357.6 (>16.7: 2, >50: 2)  long tasks 5, longest 3335 ms
+                                    GL waits: upload 5.3 ms (3 calls, longest 2.3); buffer 0.7 ms (6 calls, longest 0.2); shader 42.8 ms (18 calls, longest 7.2)
+                                    worst frames: 357.6 ms at +10.6 s, 274.2 ms at +8.8 s, 10.9 ms at +3.3 s
+Borodino’s ground at 1:1: in          68 frames  gap p50 16.7 p95 333.2 p99 2316.6 max 2849.9 (>33: 13, >50: 11)
+                                    code p50 0.1 p95 0.4 p99 4.8 max 258.8 (>16.7: 1, >50: 1)  long tasks 16, longest 7140 ms
+                                    GL waits: upload 52.8 ms (9 calls, longest 49.7); buffer 2317.7 ms (25 calls, longest 2260.3); shader 991.8 ms (191 calls, longest 490.1)
+                                    worst frames: 258.8 ms at +10.3 s, 4.8 ms at +7.8 s, 3.3 ms at +2.1 s
+Borodino’s ground: walked and flown   114 frames  gap p50 50 p95 1000 p99 1083.3 max 1116.7 (>33: 62, >50: 54)
+                                    code p50 0.3 p95 9 p99 17.1 max 18 (>16.7: 2, >50: 0)  long tasks 53, longest 1120 ms
+                                    GL waits: upload 1.8 ms (18 calls, longest 0.1); buffer 6.5 ms (57 calls, longest 0.4); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 18 ms at +21.7 s, 17.1 ms at +0.0 s, 13.5 ms at +32.6 s

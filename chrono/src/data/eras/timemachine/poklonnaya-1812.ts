@@ -150,7 +150,9 @@ export const poklonnaya1812: RoomScene = {
         [SALIENT[0] - 1.2, SALIENT[0] + 2.2, SALIENT[1] - 1.6, SALIENT[1] + 1.6],
         ...[3, 5, 7, 9, 11].map((t): [number, number, number, number] => { const [x, z] = onFace(FACE_S, t, 2.1); return [x - 0.35, x + 0.35, z - 0.35, z + 0.35]; }),
       ],
-      eye: [-27.5, 1.7, 2.4], aim: [-44, 0.6, -1], fov: 54,
+      /* Z-9. Допущение. По недоделанному фасу от шнура к брошенной лопате,
+         в просвете между брусьями и насыпью. */
+      eye: [-36.3, 1.7, -9.21], aim: [-39.35, -0.01, -3.06], fov: 54,
       doors: [{ to: 'hill', at: [-23.8, 2.4], label: 'На вершину, к ставке' }] },
   ],
   fabric: {

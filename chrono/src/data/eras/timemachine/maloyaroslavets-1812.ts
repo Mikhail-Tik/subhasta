@@ -13,6 +13,7 @@
    вечером, не записано. Час — 17 ч 30 мин (наш расчёт: солнце садится около 16 ч 35 мин); Луна взойдёт около 20 ч (наш расчёт). */
 
 import { HUT, HUT_CLUTTER, HUT_DOOR, HUT_FABRIC, HUT_ITEMS, HUT_NOTE, HUT_PEOPLE } from './gorodnya-1812';
+import { campaignCoats } from './soldiers-1812';
 import type { FabricPart, RoomScene, Sourced, SkylineItem } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
 
@@ -517,7 +518,7 @@ export const maloyaroslavets1812: RoomScene = {
     ...BURNT.map((l): [number, number, number] => [l.x, 1.0, l.z]),
     [-10, 1.4, -15.5], [4.6, 1.4, -16.5],
   ],
-  people: [
+  people: campaignCoats([
     { id: 'kutuzov', space: 'gate', dress: 'general-1812', pose: 'stand', at: [-4.4, -6.6], turn: facing([-4.4, -6.6], [-2, -60]), height: 1.68,
       note: once('Кутузов на Калужской дороге смотрит на город.', KNOWN + 'Генеральский мундир — по листу Висковатова (ч. 10, рис. 1307). Кутузов — без эполет и с шарфом через плечо, в белой фуражке, как его описал К. Ф. Толь (см. «Облик +»). «Ни в одном из сражений… Князь Кутузов не оставался так долго под выстрелами неприятельскими, как в Малоярославце» — Михайловский-Данилевский, ч. 3, с. 288; где он стоял вечером, не записано.', GENERAL_AT(), MD('288')) },
     ...([[-6.0, -5.4, 'talk'], [-3.0, -5.0, 'stand'], [-7.6, -7.2, 'stand']] as [number, number, 'talk' | 'stand'][]).map(([x, z, pose], i) => ({
@@ -537,14 +538,16 @@ export const maloyaroslavets1812: RoomScene = {
     ...[0, 1, 2, 3, 4, 5, 6, 7].map((k) => {
       const x = (k % 2 ? -0.5 : -2.3) + (k % 4 < 2 ? 0 : -0.4), z0 = 36 + k * 2.6;
       return { id: `column-${k + 1}`, space: 'gate', dress: 'grenadier-1812' as const, pose: 'walk' as const, at: [x, z0] as [number, number],
-        path: [[x, -70]] as [number, number][], turn: 0, height: 1.68 + (k % 3) * 0.04,
+        path: [[x, -70]] as [number, number][], turn: 0, height: [1.76, 1.59, 1.71, 1.65, 1.79, 1.67, 1.72, 1.63][k]!,
         note: once(COLUMN_WHO[k]!, SOLDIER + 'Чем занят каждый в колонне — наше допущение. ' + '8-й корпус Бороздина пошёл «с поручением сменить утомленные сражением войски и остаться на ночь в городе» — Михайловский-Данилевский, ч. 3, с. 290. Их путь наш.', SOLDIER_AT(), MD('290')) };
     }),
     /* soldiers at the bivouac fire */
+    /* Z-9. Возраст — допущение по Целорунго, табл. 54 (data/research/armies-1812, § 1). */
     ...[0, 1, 2, 3].map((k) => {
       const a = (k / 4) * Math.PI * 2 + 0.6, x = BIVOUAC.x + Math.cos(a) * 1.5, z = BIVOUAC.z + Math.sin(a) * 1.5;
       return { id: `bivouac-${k + 1}`, space: 'gate', dress: 'grenadier-1812' as const, pose: (k === 3 ? 'stand' : 'sit') as 'stand' | 'sit',
         at: [x, z] as [number, number], turn: facing([x, z], [BIVOUAC.x, BIVOUAC.z]), height: 1.66 + k * 0.03,
+        ...(k === 3 ? { years: 42 } : k === 0 ? { years: 25 } : {}),
         note: ours(BIVOUAC_WHO[k]!, SOLDIER + 'Биваки «в ружейном выстреле от Малоярославца» — Михайловский-Данилевский, ч. 3, с. 292; эти люди, их огонь и дела — наши.', SOLDIER_AT(), MD('292')) };
     }),
     /* two men carry rounds from the carts to the guns */
@@ -553,7 +556,7 @@ export const maloyaroslavets1812: RoomScene = {
       path: [[x, z1]] as [number, number][], turn: 0, height: 1.72,
       note: ours(k ? 'Второй канонир спешит с зарядом к орудиям у заставы.' : 'Канонир несёт заряд от повозки к орудиям.', GUNNER + 'Наше допущение.', GUNNER_AT()) })),
     ...HUT_PEOPLE,
-  ],
+  ]),
   weather: { cover: 0.4, wind: { k: 0.2 },
     note: once('Тёплый вечер без мороза.', 'Михайловский-Данилевский, ч. 3, с. 292: «Ночь была теплая»; облака и слабый ветер — наше допущение.', MD('292')) },
   gaps: [

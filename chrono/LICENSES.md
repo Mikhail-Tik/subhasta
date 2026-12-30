@@ -70,3 +70,13 @@ Vite 8.3.8 (MIT), TypeScript 7.0.2 (Apache-2.0), Vitest 5.1.0 (MIT), Zod 4.6.7 (
 [Wading in Shallow Water.wav](https://freesound.org/people/ryansitz/sounds/342932/) (ryansitz), [Water Splash in Lake 05.wav](https://freesound.org/people/vero.marengere/sounds/524524/) (vero.marengere), [water movement body dive in.flac](https://freesound.org/people/kyles/sounds/637947/) (kyles), [Sea waves underwater, back and forth, close to the rocks with water bubbles](https://freesound.org/people/felix.blume/sounds/705058/) (felix.blume), [Male Inhale And Sigh](https://freesound.org/people/IENBA/sounds/850702/) (IENBA), [inhale exhale.wav](https://freesound.org/people/jpjurilla/sounds/562366/) (jpjurilla), [Male Gasp 3.wav](https://freesound.org/people/jawbutch/sounds/344416/) (jawbutch), [heavy_breathing_1.wav](https://freesound.org/people/ShaneF91/sounds/386573/) (ShaneF91), [Foley - Cotton clothes rustling - Fabric movement sound.wav](https://freesound.org/people/khenshom/sounds/481075/) (khenshom), [Clothing rustles](https://freesound.org/people/trettfilms/sounds/128233/) (trettfilms), [campfire on summer night](https://freesound.org/people/roumahum/sounds/454745/) (roumahum).
 
 Все двенадцать записей опубликованы под [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Монтаж включает перевод в моно, ослабление гула на низких частотах, выравнивание уровней, огибающие на стыках и кодирование в MP3. [Таблица исходных отрезков](briefs/kyiv-988/shag-7/README.md) связывает каждый звук с источником.
+
+## «Восток» · 12 апреля 1961 года
+
+В [карточке материалов](briefs/gagarin-1961/shag-2/licences.md) перечислены модели и карты
+поверхностей CC0, происхождение облачности и две статичные иллюстрации, созданные для проекта
+с OpenAI ImageGen. Начиная с E-3 обе иллюстрации сохранены только как [эскизы](briefs/gagarin-1961/shag-3/sketches/README.md) вне сборки. Для этих двух файлов в [реестре](../data/research/rights/REGISTRY.md) отмечено
+право проекта пользоваться результатом согласно [Ownership of content](https://openai.com/policies/terms-of-use/).
+Их включение в реестр не устанавливает публичной лицензии. Снимки людей для сверки в сборку не включены.
+[Числовая карта рельефа и русел](briefs/gagarin-1961/shag-2/kabina.md) собрана из ETOPO1 и Natural Earth,
+public domain. Звуки синтезируются в браузере.

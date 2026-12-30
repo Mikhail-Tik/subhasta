@@ -15,7 +15,7 @@ For each picture: where it is used, the file, its size in pixels and kilobytes, 
 as the institution gives it, the full-resolution original, the year, and the day it was read. A picture whose rights line is not
 one of the open forms, or whose file is missing, is listed under «To check». Pictures still taken from Wikimedia Commons (the
 `file` pictures of the older stories, shown through the reader's browser) are counted apart, as the list to replace."""
-import json, pathlib, re
+import hashlib, json, pathlib, re
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -76,6 +76,28 @@ def main():
             img = ROOT / q['file']
             add(q['key'], img if img.exists() else None, q['used'], inst=q.get('inst'), page=q.get('page'), rights=q.get('rights'),
                 original=q.get('original'), title=q.get('title'), author=q.get('author'), year=q.get('year'), use='chronoglobe')
+    # 2c. Original digital illustrations have no lending institution. Track the
+    # precise outputs, not an open licence on photos of the people depicted.
+    # The raster of public elevation data uses the existing open-licence check.
+    flight = OUT / 'gagarin_1961.json'
+    originals = set()
+    if flight.exists():
+        for q in json.loads(flight.read_text(encoding='utf-8'))['items']:
+            img = ROOT / q['file']
+            if img.is_file() and hashlib.sha256(img.read_bytes()).hexdigest() != q['sha256']:
+                raise ValueError(f"Recheck rights for changed file {img}")
+            if (q['origin'] == 'project-output' and q['original'] == q['file']
+                    and img.parent == ROOT / 'chrono/briefs/gagarin-1961/shag-3/sketches'
+                    and img.name in {'portrait.png', 'field.png'}
+                    and q['key'] == 'vostok-' + img.stem
+                    and q['page'] == 'https://openai.com/policies/terms-of-use/'
+                    and q['rights'] == ('As between you and OpenAI, and to the extent permitted by applicable law, '
+                                        'you (a) retain your ownership rights in Input and (b) own the Output.')
+                    and q['author'] == 'Project illustration · OpenAI ImageGen'
+                    and q['key'] not in rows):
+                originals.add(q['key'])
+            add(q['key'], img if img.is_file() else None, q['used'], use='reference' if q['key'] in originals else 'chronoglobe',
+                **{k: q[k] for k in ('inst', 'page', 'rights', 'original', 'title', 'author', 'origin', 'sha256')})
     # 3. the 1812 reference pack
     m = R / 'refs' / '1812' / 'manifest.json'
     if m.exists():
@@ -89,7 +111,10 @@ def main():
         w, h = size(f) if f else (None, None)
         r.update({'w': w, 'h': h, 'kb': f.stat().st_size // 1024 if f else None})
         lic = str(r.get('rights') or '')
-        r['status'] = 'missing file' if not f else 'open' if OPEN.search(lic) and not BAD.search(lic) else 'to check'
+        if r['key'] in originals:
+            r['status'] = 'open' if f and w and h else 'missing file'
+        else:
+            r['status'] = 'missing file' if not f else 'open' if OPEN.search(lic) and not BAD.search(lic) else 'to check'
         out.append({k: v for k, v in r.items() if v not in (None, '', [])})
     out.sort(key=lambda r: (r['status'] != 'open', r.get('use', ''), r['key']))
     OUT.mkdir(parents=True, exist_ok=True)
@@ -101,9 +126,11 @@ def main():
                'the rights line as the institution gives it, the original, where the picture is used.', 'summary': summary,
                'pictures': out, 'commons_to_replace': commons}, open(OUT / 'registry.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     md = ['# Rights register of the pictures', '',
-          'Written by `tools/rights_registry.py` from the harvest records; do not edit by hand. Every picture is taken only where the '
+          'Written by `tools/rights_registry.py` from the harvest records; do not edit by hand. Every borrowed picture is taken only where the '
           'holding institution itself marks it free to reuse, and the line below is its own wording. "Original" is the institution\'s '
           'full-resolution file; the website shows a web copy.', '',
+          'Original project illustrations are listed separately by origin and file digest in the JSON. For these files, '
+          '“open” refers to the project’s right to use its own output. It does not grant a public licence to third parties.', '',
           f"**{summary['pictures']} pictures**: {summary['open']} open, {summary['to_check']} to check, {summary['missing_file']} without a file; "
           f"{summary['at_least_2000px']} web copies of 2000 px or more, {summary['original_at_least_2000px']} originals of 2000 px or more. "
           f"Older story pictures still read from Wikimedia Commons: {summary['commons_to_replace']} (to replace).", '',
@@ -112,7 +139,10 @@ def main():
     for r in out:
         name = f"[{esc(r.get('title') or r['key'])[:80]}]({r['page']})" if r.get('page') else esc(r.get('title') or r['key'])[:80]
         px = f"{r['w']}×{r['h']}, {r['kb']} KB" if r.get('w') else '—'
-        md.append(f"| {name}{' · ' + esc(r.get('author'))[:40] if r.get('author') else ''} | {esc(r.get('inst'))[:60]} | {esc(r.get('rights'))[:110]}"
+        rights = esc(r.get('rights'))
+        if r['key'] in originals:
+            rights = rights.replace('you (a) retain your ownership rights in Input and (b)', 'you […]')
+        md.append(f"| {name}{' · ' + esc(r.get('author'))[:40] if r.get('author') else ''} | {esc(r.get('inst'))[:60]} | {rights[:110]}"
                   f"{' **(' + r['status'] + ')**' if r['status'] != 'open' else ''} | {px} | {esc('; '.join(r['used']))[:90]} |")
     (OUT / 'REGISTRY.md').write_text('\n'.join(md) + '\n', encoding='utf-8')
     print(f"rights register: {summary}")
