@@ -8,6 +8,14 @@ import { reach } from './reach';
 // Stable contacts in the G-1 saddle frame. +Z is towards the croup.
 // Times are on the road clock, excluding the two conversations.
 export function loadSaddle(r:Ride,t:number){
+  const rest=1-ease(80.38,81.49,t);
+  // Three planted feet. The unloaded hock yields, leaving the toe down.
+  r.lift+=.053*rest;
+  r.roll-=.013*rest;
+  r.feet[3].z+=.282*rest;
+  r.feet[2].z-=.165*rest;
+  r.feet[2].lift+=.39*rest;
+  r.feet[2].y+=.019*rest;
   const weight=ease(75.69,76.38,t)-ease(77,78.22,t);
   r.roll+=.048*weight;
   r.lift-=.035*weight+.028*(ease(78.1,78.46,t)-ease(78.46,79.31,t));
@@ -27,7 +35,7 @@ export function mountPose(t:number) {
   const z=track(t,[[73.6,.165],[74.73,.102],[75.81,.067],[76.49,-.036],[77.39,-.094],[78.55,.028],[79.55,.008]]);
   const swing=track(t,[[75.75,-.818],[76.4,-.771],[77.04,-.595],[77.58,-.028],[78.06,.483],[78.53,.406],[79.16,.34]]);
   const heel=track(t,[[75.73,.085],[76.12,.19],[76.74,1.19],[77.31,1.812],[77.57,1.836],[77.83,1.77],[78.48,1.086],[79.04,.942]]);
-  const back=track(t,[[75.75,.264],[76.35,.45],[76.95,.646],[77.55,.708],[78.1,.552],[78.73,.083],[79.22,.034]]);
+  const back=track(t,[[75.75,.264],[76.35,.45],[76.95,.517],[77.55,.548],[78.1,.546],[78.73,.083],[79.22,.034]]);
   return {x,y,z,swing,heel,back};
 }
 
@@ -82,7 +90,7 @@ export function mounting(rig:ReturnType<typeof skeleton>,body:T.Object3D){
     body.position.lerp(v.set(pose.x,pose.y,pose.z).applyMatrix4(h),f);
     const spin=track(t,[[73.6,-.82],[74.87,-1.21],[75.76,-1.08],[76.68,-.41],[77.36,-.25],[78.56,.044],[79.46,0]]);
     body.quaternion.slerp(root.setFromEuler(new T.Euler(0,Math.PI+spin,0)),f);
-    const bend=track(t,[[73.6,.08],[74.81,.18],[75.74,.41],[76.46,.31],[77.42,.536],[78.58,.083],[79.13,.19],[79.81,0]]);
+    const bend=track(t,[[73.6,.08],[74.81,.18],[75.74,.41],[76.46,.31],[77.42,.324],[78.58,.083],[79.13,.19],[79.81,0]]);
     for(const key of ['chest','spine'])bones[key].rotateX(.5*bend*f);
     const lift=ease(74.05,74.98,t);
     goal.set(track(t,[[74.05,-.634],[74.55,-.535],[75.17,-.335]]),.09+.852*lift,
@@ -90,8 +98,8 @@ export function mounting(rig:ReturnType<typeof skeleton>,body:T.Object3D){
     pole.set(-.28,-.13,-1);
     near(f,Math.PI-.77+.92*lift,-.16*Math.sin(lift*Math.PI));
     goal.set(pose.swing,pose.heel,pose.back).applyMatrix4(h);
-    pole.set(track(t,[[75.68,.88],[76.52,-.48],[77.45,-.05],[78.15,.93],[79.18,.31]]),
-      -.27-.72*ease(76.26,77.19,t)+.84*ease(77.71,78.7,t),-.86);
+    pole.set(track(t,[[75.68,.88],[76.52,-.48],[77.45,-.967],[78.15,.92],[79.18,.31]]),
+      -.27-.054*ease(76.26,77.19,t)+.038*ease(77.71,78.7,t),-.75);
     far(f,Math.PI+spin-.16,-.68*(ease(75.81,76.49,t)-ease(77.03,77.82,t)));
     const pull=ease(73.44,74.18,t)-ease(78.57,79.84,t);
     reach(rig,'L',goal.set(-.148,1.557,-.395).applyMatrix4(h),pull);

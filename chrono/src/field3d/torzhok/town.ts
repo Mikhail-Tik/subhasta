@@ -61,12 +61,12 @@ export function town(root: T.Group, assets: Wardrobe, hour:{value:number}) {
     if(z>0){
       for(const side of [-1,1]){
         for(let j=0;j<8;j++)stone.box([x+side*w*.499,y+h+.102+j*.204,z],[.111,.209,5.21-j*.63],c);
-        if(x< -17&&side===1){
+        if(x< -17&&side===1||z>36&&Math.abs(x)<11&&side*x<0){
           for(let j=0;j<3;j++){
-            const a=x+.5*w;
+            const a=x+.5*w*side;
             stone.box([a,y+h-1.39,z+j*1.42-1.45],[.18,1.46,1.12],brownTrim);
-            (j===1?lights:stone).box([a+.097,y+h-1.37,z+j*1.42-1.45],[.092,1.16,.857],dark);
-            stone.box([a+.14,y+h-1.37,z+j*1.42-1.45],[.05,1.23,.049],pale);
+            (j===1?lights:stone).box([a+.097*side,y+h-1.37,z+j*1.42-1.45],[.092,1.16,.857],dark);
+            stone.box([a+.14*side,y+h-1.37,z+j*1.42-1.45],[.05,1.23,.049],pale);
           }
         }
       }
@@ -161,17 +161,20 @@ export function town(root: T.Group, assets: Wardrobe, hour:{value:number}) {
   // Continue the road behind the viewer on arrival. On departure we see
   // roofs falling away towards a bend rather than the end of the set.
   for(let i=0;i<12;i++){
-    const x=i*8.4-53;
+    const centre=i*8.4-53;
+    const x=Math.abs(centre)<10?centre+(centre<0?-31:43):centre;
     house(x,0,50+3.1*Math.cos(i),7.85,3.2+3*rnd());
-    house(x-1,2,65+6*rnd(),9,5+rnd()*3);
+    house(x-1,0,65+6*rnd(),9,5+rnd()*3);
     house(-27.4-i*.21,0,3+i*5,6.86,3.54+1.37*Math.cos(i*1.7));
   }
   church(14,0,77,.81,false);
   church(20,0,74,.72,true);
   for(let i=0;i<6;i++){
-    const x=i%2?-5.84:8.63;
+    const x=i%2?-7.477:8.63;
     house(x,0,40+5.29*Math.floor(i/2),7.9,3.16+1.8*rnd());
   }
+  for(const [x,z,w,h] of [[-9.23,55.72,7.37,3.23],[9.187,58.19,7.44,3.77],[-11,74,9,4.12],
+      [-16,86,8,3.16],[16.5,92,8.112,3.86],[3.92,123,8.236,3.121],[-7,138,6.6,3.85]])house(x,0,z,w,h);
   stone.box([0,-.157,46],[24,.29,24],0x644330);
   stone.finish(root, new T.MeshLambertMaterial({ vertexColors:true, color:0xa6a393 }), false);
   const panes=lights.finish(root,new T.MeshBasicMaterial({vertexColors:true}),false);
@@ -206,14 +209,28 @@ function trees(root: T.Group) {
     ctx.fill();
   }
   const mask = new T.CanvasTexture(canvas);
+  const twig=dice(1802);
+  // One taper in each of two crossing planes. No caps inside a twig.
+  const limbs:number[]=[];
+  const shoot=(a:Point,end:Point,r:number)=>{
+    for(const [dx,dz] of [[r,0],[0,r]])limbs.push(
+      a[0]-dx,a[1],a[2]-dz, a[0]+dx,a[1],a[2]+dz, end[0]+.27*dx,end[1],end[2]+.27*dz,
+      a[0]-dx,a[1],a[2]-dz, end[0]-.27*dx,end[1],end[2]-.27*dz, end[0]+.27*dx,end[1],end[2]+.27*dz);
+  };
   const clump = (p: Point, r: number)=> {
     const c = new T.Color([0x656134, 0x42492b, 0x303b26, 0x454b2e, 0x655629][Math.floor(rnd()*5)]);
     for (let i = 0;i<27;i++) {
       const a = 6.28*rnd(), l = r*Math.sqrt(rnd()), x = p[0]+Math.sin(a)*l, y = p[1]+Math.cos(a)*l*.81, z = p[2]+r*rnd();
       const w = r*(.255+rnd()*.31), h = w*(.62+.36*rnd());
-      const lit = (1.01+(y-p[1])*.55)*(.49+rnd()*.74);
+      const lit = Math.max(.24,1.01+(y-p[1])*.55)*(.49+rnd()*.74);
+      const angle=twig()*Math.PI;
+      if(p[2]>-28){
+        const joint:Point=[p[0]+.49*(x-p[0]),p[1]+.45*(y-p[1])-.122*r,p[2]+.45*(z-p[2])];
+        shoot(p,joint,.022);
+        shoot(joint,[x,y,z],.013);
+      }
       for (const [u, v] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) {
-        leaves.push(x+w*(u*2-1), y+h*(v*2-1)+u*.12*Math.sin(a), z+w*.6*u);
+        leaves.push(x+w*(u*2-1)*Math.cos(angle), y+h*(v*2-1)+u*.12*Math.sin(a), z+w*(u*2-1)*Math.sin(angle));
         tex.push(u, v);
         tones.push(c.r*lit, c.g*lit, c.b*lit);
       }
@@ -221,6 +238,7 @@ function trees(root: T.Group) {
   };
   for (const [x, y, z, height] of [[-13.2, 0, -7.1, 8.41], [-16.45, 0, -13, 4.32], [-4.3, 0, -9, 3.35], [5.33, 0, -8.21, 7.2], [8.32, 0, -6.1, 5.67],
     [-21.7,0,7.9,6.39],[-17.92,0,12.13,7.82],[-19.6,0,-2.91,5.87],[-4.06,0,39.4,7.18],[6.94,0,42.33,8.61],[7.5,0,29,4.91],
+    [-4.8,0,52,5.2],[7.12,0,53.88,6.71],[-7.12,0,64.33,7.82],[5.2,0,70,6.45],[-6.05,0,78.45,5.67],
     ...Array.from({length:31}, ()=>[-64+rnd()*112, 3+rnd()*6, -39-rnd()*33, 4+6*rnd()])]) {
     const view = (x+3.05)/(2.26-z);
     const h = z< -30 && view>-.84 && view<-.39 ? height*.37 : height;
@@ -229,11 +247,14 @@ function trees(root: T.Group) {
     for (let i = 0;i<13;i++) {
       const a = rnd()*6.283, k = rnd(), r = h*(.11+.26*k);
       const end: Point = [x+r*Math.cos(a), y+h*(1-.53*k), z+r*Math.sin(a)];
-      b.stick([x+.31, y+h*(.65-.44*k), z], end, .071, 0x473827, .018, 6);
+      b.stick([x+.56*(.65-.44*k), y+h*(.65-.44*k), z], end, .071, 0x473827, .018, 6);
       clump(end, h*(.097+.124*rnd()));
     }
   }
   b.finish(root, undefined, false);
+  const bark=new T.BufferGeometry();
+  bark.setAttribute('position',new T.Float32BufferAttribute(limbs,3));
+  root.add(new T.Mesh(bark,new T.MeshBasicMaterial({color:0x302419,side:T.DoubleSide})));
   const geo = new T.BufferGeometry();
   geo.setAttribute('position', new T.Float32BufferAttribute(leaves, 3));
   geo.setAttribute('color', new T.Float32BufferAttribute(tones, 3));

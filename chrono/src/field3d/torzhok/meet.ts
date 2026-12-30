@@ -51,7 +51,7 @@ function flap(master:Actor) {
   };
 }
 
-export function meeting(c:Cast) {
+export function meeting(c:Cast,drive?:(t:number,c:number)=>void) {
   const hat=takeOff(c.driver.body.man.parent!,c.driver.body);
   const lead=new T.Vector3(),target=lead.clone(),point=lead.clone(), loose=flap(c.master);
   // Lift the stirrup leather, shorten it, settle the iron and step aside.
@@ -61,6 +61,7 @@ export function meeting(c:Cast) {
   const leather=tack.finish(c.driver.body.man.parent!,undefined,false);
   const jacket=c.master.hem, skirt=jacket.geometry.attributes.position;
   const standing=skirt.array.slice();
+  let post=false;
   let lastSeat=0, driver=0, master=0;
   function animate(actor:Actor, keeper:boolean, t:number, clock:number, eye:T.Vector3, listening:number, news:Reaction) {
     const {body:r,at,rest}=actor, man=r.man;
@@ -121,6 +122,12 @@ export function meeting(c:Cast) {
         .023+.027*run*(1-Math.cos(phase*2))-crouch,
         track(t,[[64,.037],[69,.91],[71,1.88],[72.3,1.634],[73.5,1.287],[74.52,.922],[76.1,.921],[78.4,1.363],[80,1.329]]));
       man.rotation.y=track(t,[[64,1.35],[69,1.29],[71,1.85],[72,3.99],[73.74,4.29],[74.56,3.694],[76,3.77],[78.5,4.41],[80,4.578],[84,5.65]]);
+    }
+    if(fresh&&!keeper&&t<=72.35){
+      const leave=ease(70,72.35,t);
+      man.position.x=mix(.411,man.position.x,leave);
+      man.position.z=mix(3.734,man.position.z,leave);
+      man.rotation.y=mix(1.34,man.rotation.y,leave);
     }
     const yaw=Math.atan2(eye.x-man.position.x,eye.z-man.position.z)-man.rotation.y;
     const turn=clamp(Math.atan2(Math.sin(yaw),Math.cos(yaw)),-1.37,1.37)*listening;
@@ -214,6 +221,7 @@ export function meeting(c:Cast) {
       r.turn('handR',.07-.344*flick,.092+.42*flick,.092*invite);
       grip(r,'R',.13+.54*(ease(1.14,1.39,news.call)-ease(1.53,2.09,news.call)));
     }
+    if(!keeper&&post&&drive){leather.visible=false;drive(t,clock);}
     if(actor.harness){
       const take=hat(news,t);
       actor.harness.visible=!fresh;
@@ -230,7 +238,8 @@ export function meeting(c:Cast) {
     for(const [i,side] of ['L','R'].entries())
       r.bones['foot'+side].getWorldPosition(c.feet[i+(keeper?2:0)]);
   }
-  return (t:number, clock:number, eye:T.Vector3, who:string, focus:number,news:Reaction,outside:boolean)=>{
+  return (t:number, clock:number, eye:T.Vector3, who:string, focus:number,news:Reaction,outside:boolean,cart=false)=>{
+    post=cart;
     if(who||focus<.001){
       driver=Number(who==='torzhok-driver');
       master=Number(who==='torzhok-master');

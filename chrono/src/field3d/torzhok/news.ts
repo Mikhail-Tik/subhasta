@@ -58,10 +58,19 @@ export function mountedReply(who:string,reply:string) {
   return reply;
 }
 
+// The choice happens after the conversation. Do not promise either a
+// saddle or a number of horses before the traveller comes back outside.
+export function yardReply(who:string,reply:string){
+  const s=mountedReply(who,reply);
+  if(s===reply)return s;
+  return s.startsWith('Ранен')?'Ранен, тяжело… Дай ему Бог. Лошадей к крыльцу подам, ваше благородие.':
+    'Ну, не моего ума дело. Пойду лошадей готовить.';
+}
+
 export function speech(host:HTMLElement,a:Asked,show:(view:Asked)=>void,hear:(t:Told)=>void,atDesk:boolean){
   function print(page:number){
     const {pages,shown}=choices(a,page);
-    show({...a,reply:mountedReply(a.who,a.reply),who:a.who+' · реконструкция',question:a.question&&{...a.question,options:shown},
+    show({...a,reply:yardReply(a.who,a.reply),who:a.who+' · реконструкция',question:a.question&&{...a.question,options:shown},
       pick(fact){
         const before=recall().told;
         a.pick(fact);

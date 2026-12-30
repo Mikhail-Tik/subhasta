@@ -3,7 +3,8 @@ import type { Asked } from '../../story/courier/station';
 import { arrows, Stroll } from './walk';
 import { sound } from './sound';
 import * as T from 'three';
-import { end, sectionTime, duration, ease, sight, stop } from './route';
+import { byPost, choiceOf, finish as end, fork, roadTime, type Way } from './postroad';
+import { sectionTime, duration, ease, sight, stop } from './route';
 
 export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   const host=canvas.parentElement!, params=new URLSearchParams(location.search);
@@ -11,6 +12,13 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   const dialogue=!taking||params.get('dialogue')==='1';
   const news=new News();
   const stroll=new Stroll();
+  const entry={x:.099,z:-4.03},walk=new Set<string>();
+  const mark=new T.Vector3(), wagon=new T.Vector2(), white=new T.Vector2();
+  let way:Way=taking&&params.get('mount')==='horse'?'horse':'post',returnStep=false;
+  const line=document.createElement('div');
+  line.dataset.postLine='';
+  line.style.cssText='position:absolute;z-index:101;translate:-50% -50%;width:max-content;text-align:center;max-width:92%;color:#ffefd3;padding:.41em .77em;border-radius:5px;font:clamp(18px,1.68vw,32px)/1.33 Georgia,serif;background:#1c150ee0;text-shadow:0 1px 4px #130c06;pointer-events:none';
+  line.hidden=true;host.append(line);
   const track=taking?null:sound(signal);
   let release=()=>{}, speaker='', reading=false, focus=0, paper=0, voiceUntil=0;
   let select:(e:PointerEvent)=>boolean=()=>false;
@@ -57,6 +65,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   let page=0, handover=0, free=0, eyeView=0;
   const begin=()=>{
     if(played>=end)return;
+    if(played===fork)walk.clear();
     if(stroll.active&&!stroll.porch){stroll.resume();return;}
     hint.hidden=true;
     started=true;
@@ -81,6 +90,14 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
     }
     if(e.target instanceof HTMLElement && e.target.closest(step?'input,textarea,[contenteditable]':'button,input,textarea,[contenteditable]'))return;
     if(e.repeat||e.altKey||e.metaKey||e.ctrlKey||reading||host.querySelector('.rm-sheet:not([hidden])'))return;
+    if(e.code==='Backspace'&&played>fork&&played<fork+6){
+      e.preventDefault();e.stopImmediatePropagation();
+      returnStep=true;running=false;walk.clear();return;
+    }
+    if(step&&played===fork&&!taking){
+      e.preventDefault();e.stopImmediatePropagation();
+      walk.add(step);return;
+    }
     if(step&&played>=stop&&played<45.5&&!stroll.porch&&!taking){
       e.preventDefault();e.stopImmediatePropagation();
       if(speaker)release();
@@ -103,8 +120,8 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
     if(e.code==='ArrowRight'||e.code==='ArrowLeft')az+=e.code==='ArrowRight'?-.17:.17;
     if(e.code==='ArrowDown'||e.code==='ArrowUp')el+=e.code==='ArrowDown'?-.12:.12;
   }
-  window.addEventListener('keyup',e=>stroll.keys.delete(arrows[e.code]),life);
-  const reset=()=>{stroll.keys.clear();previous=-1;dragging=false;};
+  window.addEventListener('keyup',e=>{walk.delete(arrows[e.code]);stroll.keys.delete(arrows[e.code]);},life);
+  const reset=()=>{walk.clear();stroll.keys.clear();previous=-1;dragging=false;};
   window.addEventListener('blur',reset,life);
   canvas.addEventListener('pointerdown',e=>{
     x=e.clientX;y=e.clientY;dragging=true;delta=0;canvas.setPointerCapture(e.pointerId);
@@ -120,7 +137,15 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
     dragging=false;
     if(delta>6)return;
     if(!started){begin();return;}
-    if(select(e)){running=false;stroll.keys.clear();return;}
+    if(played===fork){
+      const rect=canvas.getBoundingClientRect();
+      const px=e.clientX-rect.left,py=e.clientY-rect.top;
+      const d=(v:T.Vector2)=>Math.hypot(v.x-px,v.y-py);
+      if(Math.min(d(white),d(wagon))>rect.height*.3)return;
+      way=d(white)<d(wagon)?'horse':'post';
+      begin();return;
+    }
+    if(played<fork&&select(e)){running=false;stroll.keys.clear();return;}
     if(stroll.active){stroll.resume();return;}
     const at=canvas.getBoundingClientRect();
     const u=(e.clientX-at.left)/at.width;
@@ -128,7 +153,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
     if(played<end&&!speaker)begin();
   },life);
   document.addEventListener('visibilitychange',reset,life);
-  signal.addEventListener('abort',()=>{hint.remove();style.remove();delete host.dataset.road;delete canvas.dataset.walk;},{once:true});
+  signal.addEventListener('abort',()=>{hint.remove();line.remove();style.remove();delete host.dataset.road;delete canvas.dataset.walk;},{once:true});
   return {
     key,
     select(action:typeof select,leave:()=>void){select=action;release=leave;},
@@ -163,7 +188,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
     depart(){
       if(!taking&&!running&&(played===stop||played===duration))begin();
     },
-    get time(){return sectionTime(played);},
+    get time(){return sectionTime(roadTime(played));},
     get clock(){return clock;},
     get dragged(){return delta>6;},
     tick(now:number){
@@ -176,13 +201,26 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
         played=T.MathUtils.clamp(at,0,end);
         clock=Number(canvas.dataset.clock??played);
         stroking=Number(canvas.dataset.pat??30.94);
+      }else if(returnStep){
+        played=Math.max(fork,played-elapsed*1.46);
+        if(played===fork){returnStep=false;entry.x=.099;entry.z=-4.03;way='post';}
+      }else if(played===fork&&!running&&walk.size){
+        const dir=(a:string,b:string)=>Number(walk.has(a))-Number(walk.has(b));
+        const dx=dir('left','right'),dz=dir('forward','back');
+        const scale=Math.min(.17,elapsed)*1.44/Math.max(1,Math.hypot(dx,dz));
+        entry.x=T.MathUtils.clamp(entry.x+scale*(dx*Math.cos(az)+dz*Math.sin(az)),-2.32,1.97);
+        entry.z=T.MathUtils.clamp(entry.z+scale*(dz*Math.cos(az)-dx*Math.sin(az)),-4.03,-.76);
+        way=entry.x<-.23?'horse':'post';
+        const near=choiceOf(entry.x,entry.z);
+        if(near){way=near;begin();}
       }else if(running){
         const before=played;
         played=Math.min(end,played+elapsed);
         if(autoStop&&played>=stop){autoStop=false;running=false;played=stop;}
         if(before<duration&&played>=duration){played=duration;running=false;}
+        if(before<fork&&played>=fork){played=fork;running=false;back=undefined;}
         if(played===end)running=false;
-        if(!dragging){az*=Math.exp(-2.1*elapsed);el*=Math.exp(-2.1*elapsed);}
+        if(!dragging&&played<fork){az*=Math.exp(-2.1*elapsed);el*=Math.exp(-2.1*elapsed);}
       }
       const dt=taking?Math.min(.1,Math.max(0,clock-lastClock)):elapsed;
       focus=mixView(focus,Number(!!speaker),dt);
@@ -205,7 +243,8 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
       const reaction=news.pose(clock);
       track?.update(played,running,reaction.pause,reaction.grief,reaction.call);
       const pat=stroking<0?0:ease(0,.8,clock-stroking)*(1-ease(2.4,3.37,clock-stroking));
-      const over=sight(played).over;
+      const t=roadTime(played),post=way==='post';
+      const over=post&&t>69.68?byPost(t):sight(t).over;
       if(returning){
         az*=Math.exp(-3*elapsed);
         el*=Math.exp(-3*elapsed);
@@ -216,14 +255,30 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
       const pass=ease(28.99,31,played)*(1-ease(31.54,34.72,played));
       const preset=over*(1-pass);
       shift=back===undefined&&!returning ? preset : mixView(shift,back===undefined?preset:Number(back),elapsed);
-      const third=shift*(1-ease(45,48,sectionTime(played)))*(1-free);
+      const third=shift*(1-ease(45,48,sectionTime(t)))*(1-free);
       eyeView=third;
       handover=pass*(1-free)*(back===undefined?1:1-shift);
       canvas.dataset.time=played.toFixed(4);
       canvas.dataset.paused=String(!running);
-      return {t:played,clock,reaction,third,pat,focus,offset,voice:clock<voiceUntil?speaker:''};
+      canvas.dataset.way=way;
+      return {t,clock,reaction,third,pat,focus,offset,entry,post,voice:post&&t>=81.75&&t<83.76?'torzhok-driver':clock<voiceUntil?speaker:''};
     },
     aim(camera:T.PerspectiveCamera) {
+      const t=roadTime(played);
+      if(t>65.1&&t<70){
+        const lead=ease(66.1,69.99,t);
+        camera.rotation.y+=(Math.PI-camera.rotation.y)*lead;
+        camera.rotation.x+=(-.134-camera.rotation.x)*lead;
+        camera.fov-=2*lead;camera.updateProjectionMatrix();
+      }
+      if(t>=70&&way==='horse'){
+        const back=1-ease(70,73.47,t);
+        camera.position.x+=back*(entry.x-.099);camera.position.z+=back*(entry.z+4.03);
+        camera.position.y+=back*(.108*(ease(-3.43,-3.72,entry.z)+ease(-3.73,-4.01,entry.z)+ease(-4.01,-4.32,entry.z))-.216);
+        camera.rotation.y+=(Math.PI-camera.rotation.y)*back;
+        camera.rotation.x+=(-.134-camera.rotation.x)*back;
+      }
+      if(played===fork&&!taking)camera.position.y=1.612+.108*(ease(-3.43,-3.72,entry.z)+ease(-3.73,-4.01,entry.z)+ease(-4.01,-4.32,entry.z));
       camera.rotation.y+=az;
       camera.rotation.x=T.MathUtils.clamp(camera.rotation.x+el,-1.39,1.39);
       if(handover>.0001) {
@@ -238,6 +293,14 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
         const angle=Math.atan2(stroll.x-.04,stroll.z+5.42);
         const yaw=camera.rotation.y;
         camera.rotation.y+=Math.atan2(Math.sin(angle-yaw),Math.cos(angle-yaw))*(1-joint);
+      }
+      if(t>80&&way==='post'){
+        // Lean out past the edge of the hood as the viewer turns around.
+        const side=az>=0?1:-1;
+        const lean=ease(80,82.74,t)*ease(.52,2.04,Math.acos(Math.cos(az)))*(1-eyeView);
+        camera.position.x+=lean*(side*.899+.374);
+        camera.position.z+=.39*lean;
+        camera.position.y+=.112*lean;
       }
       if(played>=duration&&focus+paper>.0001) {
         // The listener leans over the ledger. Leave the keeper's face clear
@@ -261,6 +324,26 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
         camera.position.set(-1.243,1.675,-7.56);
         camera.lookAt(-2.29,1.55,-7.48);
         camera.fov=32;camera.updateProjectionMatrix();
+      }
+      camera.updateMatrixWorld();
+      const project=(v:T.Vector2,x:number,z:number)=>{
+        mark.set(x,1.32,z).project(camera);
+        v.set((.5+.5*mark.x)*canvas.clientWidth,(.5-.5*mark.y)*canvas.clientHeight);
+      };
+      const picking=played===fork&&!taking;
+      if(picking){project(wagon,1.26,.64);project(white,-1.39,.26);}
+      const call=way==='post'&&t>81.41&&t<84.18;
+      const label=t>70.11&&t<73.51;
+      line.hidden=!call&&!picking&&!label;
+      if(!line.hidden){
+        const anchor=way==='post'?wagon:white;
+        line.style.left=picking?T.MathUtils.clamp(anchor.x,canvas.clientWidth*.29,canvas.clientWidth*.71)+'px':'50%';
+        line.style.top=picking?T.MathUtils.clamp(anchor.y+canvas.clientHeight*.24,canvas.clientHeight*.61,canvas.clientHeight*.84)+'px':'85%';
+        const msg=call?'Готовы, ваше благородие?<br><small>Ямщик · реконструкция</small>':
+          picking?'Подойдите к кибитке или к коню<br><small>Шагайте клавишами WASD или нажмите на них</small>':
+          way==='post'?'По подорожной — две лошади · реконструкция<br><small>«Почтовый дорожник», с. 440–441</small>':
+          'Верхом · реконструкция';
+        if(line.innerHTML!==msg)line.innerHTML=msg;
       }
       canvas.dataset.pose=String(++page);
     }

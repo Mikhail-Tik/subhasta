@@ -21,6 +21,7 @@ export function evening(root: T.Group, air: Air) {
         float cloud=smoothstep(.28,.65,shape)*smoothstep(.005,.15,d.y);
         vec3 c=mix(tint,vec3(.084,.111,.158)+.18*mist,cloud);
         c+=vec3(1.,.64,.27)*gap*(1.1-cloud)*.74;
+        c*=mix(vec3(1.),vec3(.344,.422,.537),smoothstep(24.,71.,cameraPosition.z));
         gl_FragColor=vec4(c,1.);
         #include <colorspace_fragment>
       }`

@@ -1,3 +1,5 @@
+import { team } from './team';
+import { boarding, reinsman } from './boarding';
 import { barrel } from './brass';
 import { ballast } from './yard';
 import { portraits } from './portraits';
@@ -66,6 +68,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
   outside.name="Torzhok • двор";
   const mare=after?waiting(outside,assets,air):null;
   const lead=live?led(outside,assets,air):null;
+  const cart=live?team(outside,assets,air):null;
   const horse = mount(air, assets), rider = officer(courier, assets), straps = reins();
   const bit = horse.pose(sceneTime, ride);
   const grip = rider.pose(sceneTime, horse.mesh, ride, 1, true);
@@ -104,7 +107,9 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
   const mist=trip?steam(outside,air,true):null;
   const office=trip&&town?chamber(root,assets,air,scene,town.master.body):null;
   const gate=trip?approach(outside,assets):null;
-  const meet=trip&&town?meeting(town):null;
+  const drive=town&&cart?reinsman(cart,town.driver.body):undefined;
+  const meet=trip&&town?meeting(town,drive):null;
+  const board=cart?boarding(cart,rider.mesh):null;
   const move=trip&&town?riding(pair,horse,rider,straps,ride,town):null;
   if(town)for(const lamp of town.lamps)root.add(lamp);
   if(trip&&town){
@@ -142,24 +147,36 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
     get exposure(){return trip ? .908+.122*ease(3,12,trip.time)+.09*ease(48,54,trip.time) : after ? 1.03 : 1.2;},
     frame(camera: T.PerspectiveCamera, now:number) {
       if(trip&&town&&gate&&meet&&move){
-        const {t,clock,third,pat,focus,offset,voice,reaction}=trip.tick(now);
+        const {t,clock,third,pat,focus,offset,voice,reaction,post,entry}=trip.tick(now);
         air.time.value=clock;
         const visitor=sight(t);
         eye.set(visitor.cx,visitor.cy,visitor.cz);
         if(offset)eye.set(eye.x+offset.x,eye.y+offset.bob,eye.z+offset.z);
         const section=sectionTime(t);
         outside.visible=pair.visible=section<threshold;
+        const waiting=post&&t>=70;
+        if(cart){
+          cart.frame.visible=outside.visible&&t>64;
+          cart.bag.visible=waiting;
+          if(cart.frame.visible){
+            cart.pose(post?t:70,clock);
+            cart.traces(post?t:70);
+          }
+        }
         if(outside.visible){
           mare?.(clock,t);
           dog?.(t,clock);
-          shadow?.(t);
+          shadow?.(waiting?70:t);
           if(lead&&workers)lead(reaction.work,bit=>workers.work(t,reaction.work,eye,bit));
         }
         workers?.home(t,clock,eye,reaction);
         if(outside.visible)gate(t,clock);
-        meet(t,clock,eye,trip.speaking,focus,reaction,outside.visible);
+        meet(t,clock,eye,trip.speaking,focus,reaction,outside.visible,post&&t>64);
         faces?.(clock,voice,outside.visible);
-        move(t,clock,pat,camera,third);
+        move(waiting?70:t,clock,pat,camera,third);
+        straps.mesh.visible=!post||t<=64;
+        if(waiting)board?.(t,clock,camera,third,entry);
+        if(cart?.frame.visible)cart.hitch(horse.mesh.material.uniforms.neck.value,horse.mesh.matrixWorld,post);
         if(mist&&outside.visible) {
           mist.position.set(0,1.44,-1.376).applyMatrix4(horse.mesh.material.uniforms.neck.value).applyMatrix4(horse.mesh.matrixWorld);
           mist.quaternion.copy(pair.quaternion);
@@ -175,8 +192,10 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
         office?.(section,clock,camera.position,town.lamps,t,reaction);
         town.front.visible=section<52.8;
         ambient.intensity=.84+.51*(1-ease(4,12,t))-.085*enter+.69*(ease(64.27,65.87,t)-ease(66.98,69,t));
+        const night=ease(96,114,t);
+        ambient.intensity*=1-.36*night;
         ambient.groundColor.set(0x967861);
-        sun.intensity=1.5-1.42*enter;
+        sun.intensity=1.5-1.42*enter-.91*night;
         return;
       }
       camera.position.copy(eye);

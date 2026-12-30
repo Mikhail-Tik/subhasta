@@ -26,9 +26,14 @@ export const threshold=48.5;
 
 // The card in the original room describes its three horses. Preserve that
 // figure, its citation and any later revision by the owner of the story.
-export function mountedFigure(who:Figure):Figure {
+export function mountedFigure(who:Figure,yard=false):Figure {
   const n=who.note;
   if(who.id!=='torzhok-driver'||n.text!=='Ямщик закладывает курьерскую тройку.')return who;
+  if(yard)return {...who,note:{...n,
+    text:'Ямщик готовит лошадей к отъезду.',
+    evidence:'reconstruction',
+    basis:'Реконструкция. Для одного седока в летней кибитке — две лошади. «Почтовый дорожник», 1829, с. 440–441, расписание от 6 июня 1808 г. Аткинсон и Уокер, 1803, т. I, лист 9. Пушкин описал другую станцию.',
+  }};
   return {...who,note:{
     ...n,text:'Ямщик подводит гонцу свежего коня и придерживает стремя.',
     evidence:'reconstruction',

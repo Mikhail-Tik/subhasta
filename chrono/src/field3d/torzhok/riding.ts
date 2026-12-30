@@ -26,6 +26,7 @@ export function steps(r:Ride, turns:number, stride:number, strength:number) {
     const f=r.feet[i], u=(turns+phase[i])%1, contact=.639;
     const lift=u<contact?0:(u-contact)/(1-contact);
     const d=u-contact*.5-ease(0,1,lift);
+    f.yaw=0;
     f.lift=Math.sin(lift*Math.PI)*strength;
     f.x=r.x+f.side+.019*f.lift*Math.sign(f.side);
     f.y=base+.134*f.lift;
@@ -69,7 +70,7 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
     const eye=shoulder(t,view,over);
     const {arc,inward}=eye;
     camera.position.set(eye.x,eye.y,eye.z);
-    const pan=fresh?track(t,[[64,2.67],[71.4,2.35],[74,1.86],[77,1.85],[79.55,1.88],[81.75,2.85]]):track(t,[[0,.19],[20,-.26],[23,-.38],[26,-.885],[30,-.67],[32,-.662],[34,-.62],[37,.155],[39,.465],[40,.394],[43,-.782],[46,-.617]]);
+    const pan=fresh?track(t,[[64,2.67],[71.4,2.35],[74,2.16],[77,2.14],[79.55,2.14],[81.75,2.85]]):track(t,[[0,.19],[20,-.26],[23,-.38],[26,-.885],[30,-.67],[32,-.662],[34,-.62],[37,.155],[39,.465],[40,.394],[43,-.782],[46,-.617]]);
     camera.rotation.set(mix(pitch,fresh?-.077:-.226,over)+bob*.18-.089*inward,mix(look,pan,over)-.12*arc+.202*inward,-.26*r.roll+.004*walking*Math.cos(6.42*t),'YXZ');
     camera.fov=74-(fresh?21:12)*over+5*inward-9*(ease(45,51,t)-ease(65,69,t))-16*settled;
     camera.near=.034;
@@ -85,6 +86,7 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
     r.lean=.056*pace+.17*ease(26,28,t)*(1-ease(29,32,t));
     if(fresh){
       loadSaddle(r,t);
+      r.lean-=.271*Math.sin(Math.PI*progress);
       r.turn=.28*Math.sin(wave*.75)*pace;
       r.hands=.046*pace*Math.sin(turns*tau-.62);
     }

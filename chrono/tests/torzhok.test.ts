@@ -275,3 +275,40 @@ describe('G-3 · смена на крыльце',()=>{
     expect(prev.y).toBeCloseTo(.668);
   });
 });
+
+import { choiceOf, finish, fork, progressOf, roadHeight, roadTime } from '../src/field3d/torzhok/postroad';
+import { yardReply } from '../src/field3d/torzhok/news';
+
+describe('G-3 · два выезда со станции',()=>{
+  it('выбирает по месту и не обещает тройку до подхода к экипажу',()=>{
+    expect(choiceOf(.1,-4.03)).toBeNull();
+    expect(choiceOf(-1.22,-1.3)).toBe('horse');
+    expect(choiceOf(1,-1.34)).toBe('post');
+    expect(yardReply('Ямщик','Ну, не моего ума дело. Тройка готова.')).toContain('лошадей');
+    expect(yardReply('Ямщик','Доброго пути!')).toBe('Доброго пути!');
+  });
+  it('даёт задержаться у косяка, держит обе оси в проёме и 20–30 секунд едет за воротами',()=>{
+    expect(roadTime(64)).toBe(64);
+    expect(roadTime(fork)).toBe(70);
+    expect(roadTime(68)).toBeLessThan(66);
+    let gate=0,prev=progressOf(64),last=64;
+    for(let frame=64*60+1;frame<=finish*60;frame++){
+      const t=roadTime(frame/60),p=progressOf(t);
+      expect(t-last).toBeGreaterThan(0);
+      expect(t-last).toBeLessThan(.021);
+      expect(p.d).toBeGreaterThanOrEqual(prev.d);
+      expect(p.d-prev.d).toBeLessThan(.047);
+      if(!gate&&p.z>14.75)gate=frame/60;
+      for(const [x,d] of [[-.94,-.82],[.94,.84],[1.49,4.29],[-.49,4.36]]){
+        const side=p.x+x*Math.cos(p.yaw)+Math.sin(p.yaw)*d;
+        const z=p.z+d*Math.cos(p.yaw)-Math.sin(p.yaw)*x;
+        if(Math.abs(z-14.75)<.45)expect(Math.abs(side)).toBeLessThan(2.24);
+        if(roadHeight(z)>.02)expect(Math.abs(side-.94)).toBeLessThan(2.49);
+      }
+      prev=p;last=t;
+    }
+    expect(finish-gate).toBeGreaterThanOrEqual(20);
+    expect(finish-gate).toBeLessThanOrEqual(30);
+    expect(prev.z).toBeGreaterThan(65);
+  });
+});

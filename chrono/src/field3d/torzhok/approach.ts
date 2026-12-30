@@ -138,6 +138,35 @@ export function approach(root:T.Group, assets:Wardrobe) {
   for(let i=0;i<5;i++)plank.box([0,0,.091+i*.182],[.049,1.12,.178],dye());
   for(const y of [-.406,.386])plank.box([.033,y,.454],[.029,.086,.88],0x745344);
   plank.line([[.03,.03,.741],[.093,.034,.73],[.092,-.098,.732],[.03,-.1,.737]],.012,0x302826);
+  // Beyond the bridge the wheel tracks diverge around a wet hollow.
+  // Keep the far bank below the lane, even when looking back from the seat.
+  earth.box([0,-.145,104],[88,.302,122],0x584536);
+  const lane=dice(305);
+  for(const s of [-1,1]){
+    for(let i=0;i<37;i++){
+      const z=39+2.44*i,x=s*(3.46+.27*lane()+.018*(z-48))-.73+1.49*Math.cos(.067*(z-37));
+      const h=1.16+.58*lane();
+      board.stick([x,0,z],[x+.112,h,z],.086,dye(),.073,7);
+      for(const y of [.36,.823,1.132]){
+        board.box([x+.04,y+.025*lane(),z+1.228],[.086,.213,2.722],dye(),[lane()*.051,.013-.054*Math.sin(z*.067),.023*lane()]);
+      }
+      for(let j=0;j<5;j++){
+        const a=x+.57*lane()*s-.634*s;
+        const spot:[number,number,number]=[a,.016,z+lane()*2.48];
+        earth.add(new T.SphereGeometry(1,5,4).scale(.446,.082+.14*lane(),.584+.46*lane()),lane()>.42?0x645630:0x3f3b2c,spot);
+      }
+      if(z<65)for(let k=0;k<5;k++){
+        const y=h*(.78+lane()*.24);
+        board.box([x,y*.51,z+.5*k],[.091,y,.485],dye(),[.047*lane(),-.026,.013]);
+      }
+    }
+    for(let i=0;i<21;i++){
+      const z=72+3.7*i,x=s*(11+lane()*14);
+      earth.add(new T.SphereGeometry(1,7,4).scale(6.16,1.034+2.35*lane(),7.53),0x495539,[x,-.712,z]);
+      board.stick([x,.28,z],[x+.21,7,z],.19,0x403421,.04);
+      for(let j=0;j<3;j++)earth.add(new T.SphereGeometry(1,6,5).scale(1.68+lane(),1.9+lane(),2.03),j%2?0x5a582f:0x454820,[x+lane(),4.9+j*.91,z+lane()]);
+    }
+  }
   const shutter=plank.finish(root,wood,false);
   shutter.position.set(-2.545,1.362,27.79);
   const dirt=new T.MeshStandardMaterial({vertexColors:true,map:assets.maps.earth,normalMap:assets.maps['earth-NR'],normalScale:new T.Vector2(.25,.25),roughness:.81});
@@ -154,6 +183,12 @@ export function approach(root:T.Group, assets:Wardrobe) {
       float ray=sin(uv.y*4.3+.2*w)*.027+sin(uv.y*7.2)*.022;
       vec3 sky=mix(vec3(.063,.057,.046),vec3(.392,.363,.289)+ray,smoothstep(.27,.75,1.-abs(uv.x-.6)*.47+w*.2));
       outgoingLight=mix(outgoingLight*1.29,sky*(.86+w*.165),wet*.822);
+      float path=uv.x+.73-1.49*cos(.067*(uv.y-37.));
+      float trackDepth=1.-smoothstep(.024,.172,abs(abs(path)+.028*sin(uv.y*1.83)+w*.24-.824));
+      vec2 ditch=vec2(path-.37,(uv.y-54.19)*.55);
+      float pool=(1.-smoothstep(.64,1.68,dot(ditch,ditch)+w*.93));
+      float farWet=smoothstep(35.,44.,uv.y)*(.138+.173*trackDepth+.53*pool);
+      outgoingLight=mix(outgoingLight*(1.-.34*trackDepth),vec3(.164,.168,.162)+ray,farWet);
       outgoingLight+=vec3(.29,.089,.009)*exp(-dot((uv-vec2(-2.56,28.13))*vec2(.981,1.61),(uv-vec2(-2.56,28.13))*vec2(.981,1.61)));
       #include <opaque_fragment>`);
   };
@@ -186,7 +221,7 @@ export function approach(root:T.Group, assets:Wardrobe) {
       const close=i===1;
       const aside=leaving?ease(90.57,93.47,t):ease(.17,1.81,t);
       const pause=leaving?ease(92.66,93.92,t):ease(.42,1.41,t)-ease(2.79,4.13,t);
-      const x=close?-1.577-.443*shut-.164*aside:leaving?1.23+1.095*aside:1.015+1.342*aside;
+      const x=close?-1.577-.443*shut-.164*aside:leaving?1.26+1.61*aside:1.015+1.342*aside;
       const z=close?(leaving?track(t,[[81,34.7],[91,29.62],[93.55,28.88],[96,28.77]]):
         track(t,[[0,27.59],[1.25,28.4],[2.55,28.739],[4,29.5],[10,35.8]])):
         leaving?track(d,[[0,36.51],[10,26.27],[13.6,25.748],[15,26.216]]):track(d,[[0,25.27],[1.68,26.694],[3,26.89],[11,34.22]]);
