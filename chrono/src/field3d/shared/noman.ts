@@ -37,5 +37,6 @@ export const overFor = (d: number): number => CHAIN.late + Math.abs(d) / paceFor
 /** How much of his way a man has gone, 0…1: each sets off in his own second (place() in crowd.ts, the same reckoning). */
 export const gone = (seed: number, hash: (n: number) => number, since: number, way: number): number => Math.min(1, Math.max(0, ((since - hash(seed * 53.3) * CHAIN.late) * paceFor(way)) / Math.max(way, 0.01)));
 export const NOMAN_GLSL = /* glsl */ `
-float goneOver(float seed, float since, float way) { return clamp((since - hash11(seed * 53.3) * ${CHAIN.late.toFixed(1)}) * min(${CHAIN.run.toFixed(2)}, max(${CHAIN.pace.toFixed(2)}, way / ${CHAIN.within.toFixed(1)})) / max(way, 0.01), 0.0, 1.0); }
+float paceOver(float way) { return min(${CHAIN.run.toFixed(2)}, max(${CHAIN.pace.toFixed(2)}, way / ${CHAIN.within.toFixed(1)})); }
+float goneOver(float seed, float since, float way) { return clamp((since - hash11(seed * 53.3) * ${CHAIN.late.toFixed(1)}) * paceOver(way) / max(way, 0.01), 0.0, 1.0); }
 `;

@@ -530,7 +530,7 @@ float gBack = 0.0;
 float gWild = 0.0;
 /* L-105: how far the gun is turned from the front of its battery (its limber is not) */
 float gAim = 0.0;
-/* L-128: 1 while a skirmisher goes over with his chain to another distance from its line: his musket is in his hand */
+/* L-128: while a skirmisher goes over with his chain to another distance from its line, how fast, m/s: bent, most of them at a run, his musket in his hand */
 float gOver = 0.0;
 bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own, out float moving) {
   int row = int(aSlot.x + 0.5);
@@ -693,7 +693,7 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
       if (way > 0.5) {
         float g = goneOver(seed, uTime - u3.w, way);
         p += u5.yz * (1.0 - g); own += g * way;
-        if (g > 0.0 && g < 1.0) { moving = 1.0; gOver = 1.0; yaw = mixA(yaw, atan(-u5.y, u5.z), min(1.0, min(g, 1.0 - g) * way)); }
+        if (g > 0.0 && g < 1.0) { moving = 1.0; gOver = paceOver(way); yaw = mixA(yaw, atan(-u5.y, u5.z), min(1.0, min(g, 1.0 - g) * way)); }
       }
     }
     /* L-118: he has fired: back behind the corner to load, or down behind the fence; and out again */
@@ -874,9 +874,9 @@ ${SERVE_GLSL(B)}${STARTLE_GLSL}${UNDERFIRE_GLSL}${WAITS_GLSL}${SIT_GLSL}${BEARER
 ${BEARER_VS.start}
   /* the gait: whether he walks (with his unit, or by himself to a new place), and how */
   bool unitWalks = gait > 0.5 && gait < 3.5;
-  bool run = gait > 2.5 && gait < 3.5;
+  bool hastes = gOver > 0.5 && (gOver > 2.4 || hash11(seed * 23.7) < 0.7), run = gait > 2.5 && gait < 3.5 || hastes;
   bool goes = unitWalks || walking > 0.5;
-  float step = (serving ? 0.55 : max(u2.z, 0.3)) * gShort, pace_ = serving ? smoothstep(0.0, 0.7, gGoes) : 1.0;
+  float step = (serving ? 0.55 : gOver > 0.5 ? (run ? 0.95 : 0.8) : max(u2.z, 0.3)) * gShort, pace_ = serving ? smoothstep(0.0, 0.7, gGoes) : 1.0;
   float dist = (unitWalks ? (gait > 2.1 && gait < 2.4 ? -u2.y : u2.y) : 0.0) + own;
   /* in close order the ranks keep step; on the road and by himself each man walks his own */
   float lag = u4.w > 0.5 || !unitWalks ? hash11(seed * 5.3) : hash11(seed * 5.3) * max(0.03, gWild);
@@ -921,6 +921,7 @@ ${BEARER_VS.start}
   float lean = gLed > 0.5 && gLed < 1.5 ? 0.24 : hurt ? (gLed < 4.5 ? 0.2 + 0.26 * hash11(seed * 7.7) : 0.1 + 0.12 * hash11(seed * 7.7)) * (goes ? 1.0 : 0.7) + (goes ? 0.05 * sin(6.2831853 * ph) : 0.0) : bears ? 0.07 : borne ? 0.0 : run ? 0.28 : melee ? 0.1 + 0.22 * thrust : goes ? 0.05 : (hash11(seed * 29.1) - 0.5) * 0.06;
   if (melee) yaw += 0.3 * (hash11(seed * 55.7) - 0.5) + 0.12 * sin(uTime * 0.9 + seed * 40.0);
   if (!goes && !serving) yaw += (hash11(seed * 41.3) - 0.5) * 0.1;
+  if (gOver > 0.5) lean += (run ? 0.0 : 0.12) + 0.16 * hash11(seed * 63.1);
   lean += bent.x + st.x * (0.14 + 0.36 * hash11(seed * 87.1));
   lean = mix(lean, 0.16 + 0.26 * hash11(seed * 47.9), sit) + 0.2 * low;
   float breath = sin(uTime * (1.25 + 0.5 * hash11(seed * 17.7)) + seed * 31.0) * (goes ? 0.4 : 1.0);
@@ -945,7 +946,7 @@ ${BEARER_VS.start}
     /* a skirmisher's round: aim and fire, load, stand ready, move on */
     float P = max(u6.x, 10.0), c = mod(uTime + hash11(seed * 4.7) * P, P);
     hd = roundAt(c, P, seed);
-    flash = smoothstep(1.2, 1.24, c) * (1.0 - smoothstep(1.24, 1.36, c)) * (1.0 - gOver); ram = c;
+    flash = smoothstep(1.2, 1.24, c) * (1.0 - smoothstep(1.24, 1.36, c)) * (gOver > 0.5 ? 0.0 : 1.0); ram = c;
   }
   /* who runs for himself does not level his musket: he has it in his hand (L-77); a wounded man trails his, who leads him has it on his shoulder */
   float one = -1.0;
@@ -984,6 +985,7 @@ ${BEARER_VS.start}
   bool off = slotKind(aSlot) > 2.5 && slotKind(aSlot) < 3.5;
   vec3 mt; vec4 mq; vec2 grip; holdOf(hd.y, seed, mt, mq, grip);
   /* L-122: a musket for a staff goes before him with every other step; under the man who is carried go two poles, one in the right hand of him who goes first, one in the left of the second */
+  if (gOver > 0.5 || run && one > 6.5 && one < 7.5) mq.x -= 0.45 + 0.4 * hash11(seed * 67.9);
   if (hurt && gLed < 4.5 && goes) { float c_ = cos(6.2831853 * ph); mt += vec3(0.05, 0.07 * max(0.0, -sin(6.2831853 * ph)), -0.2 - 0.17 * c_); mq.x += 0.1 * c_; }
   if (bears) { float x_ = gLed < 7.5 ? 0.2 : -0.2; mt = vec3(x_, 0.76 - bob, gLed < 7.5 ? -0.2 : 0.2); mq = vec4(gLed < 7.5 ? 0.5 * PI : -0.5 * PI, 0.0, 0.0, 0.0); }
   bool turns = hd.z < 1.0 && hd.x != hd.y && !off; vec2 gripA = grip;

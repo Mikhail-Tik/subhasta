@@ -36,7 +36,7 @@ describe('the ground between two lines', () => {
     expect(room[10]).toBeLessThanOrEqual(60 + CHAIN.rate); expect(room[0]).toBeGreaterThan(280);
   });
   it('is crossed man by man, in the figures\' shader as in the page', () => {
-    const js = NOMAN_GLSL.replace('float goneOver(float seed, float since, float way) {', 'const goneOver = (seed, since, way) => {'), glsl = new Function('hash11', 'clamp', 'max', 'min', `${js}; return goneOver;`)(hash11, (v: number, a: number, b: number) => Math.min(b, Math.max(a, v)), Math.max, Math.min) as (a: number, b: number, c: number) => number;
+    const js = NOMAN_GLSL.replace('float paceOver(float way) {', 'const paceOver = (way) => {').replace('float goneOver(float seed, float since, float way) {', 'const goneOver = (seed, since, way) => {'), glsl = new Function('hash11', 'clamp', 'max', 'min', `${js}; return goneOver;`)(hash11, (v: number, a: number, b: number) => Math.min(b, Math.max(a, v)), Math.max, Math.min) as (a: number, b: number, c: number) => number;
     for (const way of [14, 40, 60, 100]) {
       const at = Array.from({ length: 50 }, (_, i) => gone(i * 0.37 + 0.1, hash11, 14, way));
       expect(new Set(at.map((v) => v.toFixed(3))).size).toBeGreaterThan(20);
@@ -79,6 +79,8 @@ describe('the chains of the great fields', () => {
       for (let t = Math.floor(o.at) - 1; t < o.at + overFor(o.to - o.from) + 2; t++) {
         army.update(t, eye); men.uniforms.uTime.value = t; const pose = crowd.pose(part.row), alive = (men.alive[part.row] = Math.round(pose.alive * part.men));
         const now = [0, 0.3, 0.6].map((f): [number, number] => { men.manAt(part.row, Math.floor(part.men * f), xz); return [xz[0]!, xz[1]!]; });
+        /* (the card finds him where he is drawn) */
+        const told = army.menOf(part)!; now.forEach((q, j) => { const e = told.at(Math.floor(part.men * [0, 0.3, 0.6][j]!)); if (Math.hypot(e.x - q[0], e.z - q[1]) > 0.3) wrong.push(`${crowd.units[part.row]!.id} at ${t}: the card looks for him ${Math.hypot(e.x - q[0], e.z - q[1]).toFixed(1)} m off`); });
         if (was && alive === count) now.forEach((q, j) => { if (Math.hypot(q[0] - was![j]![0], q[1] - was![j]![1]) > 5) wrong.push(`${crowd.units[part.row]!.id} at ${t}: a man jumps`); });
         was = now; count = alive;
       }
@@ -88,5 +90,5 @@ describe('the chains of the great fields', () => {
 });
 it('a skirmisher on his way has his musket in his hand and does not fire', () => {
   const src = readFileSync('src/field3d/crowd.ts', 'utf8');
-  expect(src).toMatch(/gOver = 1\.0/); expect(src).toMatch(/\* \(1\.0 - gOver\); ram = c;/); expect(src).toMatch(/if \(gOver > 0\.5\) one = 7\.0;/);
+  expect(src).toMatch(/gOver = paceOver\(way\)/); expect(src).toMatch(/\* \(gOver > 0\.5 \? 0\.0 : 1\.0\); ram = c;/); expect(src).toMatch(/if \(gOver > 0\.5\) one = 7\.0;/);
 });

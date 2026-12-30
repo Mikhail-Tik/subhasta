@@ -2734,6 +2734,8 @@ export class Army {
       const sx0 = madeWay(form, (late ? pose.flipTo : pose.flip) ? mirror(form, m, sl.x, lines) : sl.x, sl.z, alive, lines, party, pose.colours?.z ?? 0), torn = this.crowd.torn(part.row, form, sx0, sl.z, seed), sx = sx0 + torn.x, sz = sl.z + torn.z;
       const w = aside(pose.formTo ? undefined : pose.gate, form, alive, lines, sx, sz, seed, spec.kind === 'horse');
       const ax = sx + w.x, az = sz + w.z + this.crowd.behind(part.row, late, form, sx, sz);
+      const go = pose.over ? 1 - gone(seed, hash11, this.lastSec - pose.volley!, Math.hypot(pose.toX!, pose.toZ!)) : 0;   // L-128: on his way with his chain
+      if (go > 0) return this.crowd.byTrunk(part.row, form, { x: ox + c * ax - sn * az + pose.toX! * go, z: oz + sn * ax + c * az + pose.toZ! * go, y: -Infinity, yaw: go < 1 ? Math.atan2(-pose.toX!, pose.toZ!) : yaw, rank: sl.rank });
       const x = ox + c * ax - sn * az, z = oz + sn * ax + c * az, laid = pose.aim ? this.crowd.aimed(part.row, m, x, z, this.crowd.behind(part.row, late, form, sx, sz)) : null;
       return this.crowd.byTrunk(part.row, form, { x: laid?.x ?? x, z: laid?.z ?? z, y: -Infinity, yaw: yaw + (laid?.by ?? 0) + torn.turn, rank: sl.rank });
     };
