@@ -18,6 +18,9 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v396 (30 Dec 2026): ChronoGlobe — L-127, the strips of a field are not ruled any more** (codex-opus; code `5357730b`, docs `684502f6`). On every field of 1812 the ploughland was cut into strips of one breadth with straight balks, a sheet of lined paper from
+  above. Now each strip has its own breadth, a field's strips bend together and the furrows with them, balks are now broad, now narrow, the broad ones between fields too. The paint, the grass and the furrows ask one place in one shader function; no new
+  geometry, the frame costs what it did. Breadths and bends are a reconstruction. Note and pictures: `audit/2026-12-30/l127-strips.md`. Nothing removed.
 - **v395 (30 Dec 2026): ChronoGlobe — L-129, hand to hand is no longer two ruled lines** (codex-opus; code up to `b9e34097`, docs `cdbaa7bb`). On the fields of 1812 two battalions met with the bayonet along a ruler, every man in one and the same lunge, and many stood inside
   an enemy. Now the place where they meet bends and breaks: knots of men, up to ten metres of daylight between them, those behind stand apart, the end of the longer front laps round, some strike with the butt. One field over the ground moves both sides
   (`shared/fray.ts`), so an enemy nearer than 0.45 m is found 2 times instead of 1548 at Borodino and 19 instead of 931 at Smolensk. An old fault is gone too: the page looked for a fighting man half a metre from where he was drawn. How far, how wide and
