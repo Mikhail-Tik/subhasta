@@ -7,19 +7,25 @@ function forest(seed:number){
  const bright=seed%2
  function tree(x:number,y:number,h:number,pale:boolean){
    b.save();b.translate(x,y);b.rotate((r()-.5)*.12)
-   line(b,pale?'#746646':'#342e22',h*.013,0,0,0,-h)
-   line(b,'#d9ad7159',h*.003,1,0,1,-h)
+   line(b,pale?'#746646':'#342e22',h*.013,0,0,0,-h*.7)
+   line(b,'#d9ad7159',h*.003,1,0,1,-h*.71)
    const broad=r()<.78
    if(broad){
      for(let i=0;i<42;i++){
        const px=(r()-.5)*h*.42,py=-h*(.4+.4*r())+Math.abs(px),w=h*(.08+.061*r())
        b.fillStyle=pale?i%3?"#6d7544":"#89894a":i%4?"#444e2b":"#595f2e"
-       b.beginPath();b.arc(px,py,w,0,6.29);b.fill()
-       for(let j=0;j<23;j++)b.fillRect(px+(r()-.5)*w*2,py-r()*w*1.3,1+r()*4,2)
+       b.beginPath()
+       for(let u=0;u<23;u++){
+         const a=u*.27318,q=w*(.78+r()*.37)
+         b.lineTo(px+q*Math.cos(a),py+q*Math.sin(a))
+       }
+       b.closePath();b.fill()
+       b.fillStyle=i%2?'#b6a04a63':'#c3bf785c'
+       for(let j=0;j<29;j++)b.fillRect(px+(r()-.5)*w*1.7,py-r()*w*.87,1+r()*4,2)
      }
    }
    for(let i=0;i<(broad?14:98);i++){
-     const t=r()*.88,d=(.09+.116*t)*h*(.22+r()*.78)*(broad?1.25:1)*(broad?.34+.52*Math.sin(t*3.4):Math.sqrt(t))
+     const t=(broad?.29:0)+r()*(broad?.59:.88),d=(.09+.116*t)*h*(.22+r()*.78)*(broad?1.25:1)*(broad?.34+.52*Math.sin(t*3.4):Math.sqrt(t))
      const s=r()>.5?1:-1
      const yy=h*(t-1),xx=d*s
      const col=pale?(s<0?'#5a6348':'#6b714c'):s<0?'#243328':'#313e2e'
@@ -37,7 +43,7 @@ function forest(seed:number){
   tree(x,401,205+r()*186-i*2,i<12)
  }
  patch(b,fill,0,486,69,245,184,235,271,250,428,238,527,278,620,478,620,514,0,514)
- for(let i=0;i<180;i++){
+ for(let i=0;i<(bright?45:180);i++){
    const x=r()*560,y=237+r()*238+Math.max(0,80-x, x-470)*1.7
    const w=10+r()*120
    if(y>478)continue
@@ -48,12 +54,12 @@ function forest(seed:number){
  }
  b.globalAlpha=1
  if(bright){
-   patch(b,grad(b,272,202,'#828347','#b29c55','#4a562d'),32,463,63,333,132,327,319,301,481,265,539,281,580,468)
+   patch(b,grad(b,272,202,'#828347','#b29c55','#4a562d'),14,468,53,334,139,309,314,271,482,245,539,251,606,465)
    for(let i=0;i<1690;i++){
     const x=75+445*r(),y=350+104*r()-x*.12
     line(b,i%2?'#fff1b32e':'#333d2927',2,x,y,x+3+17*r(),y-1.4)
    }
-   for(let i=0;i<3;i++){
+   if(seed===9)for(let i=0;i<3;i++){
      const x=227+92*i,y=295-13*i
      b.fillStyle='#694128';b.fillRect(x,y,66,37)
      for(let a=0;a<9;a++)line(b,'#be8150',1,x,y+a*4,x+66,y+a*4)

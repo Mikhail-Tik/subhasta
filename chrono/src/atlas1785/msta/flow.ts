@@ -4,7 +4,7 @@ export const lengths=[106,206,143]
 export const grades=[[40,78],[48,100,163],[42,89]]
 export function launchHull(leg:number,seed:number,wet=0){
  return {...launch(leg>0),leg,seed,wet,yaw:0,pitch:0,bob:0,hit:0,pole:0,effort:0,speed:2.9,
-    contact:-1,push:0,ground:false,off:0,rough:0,loss:0,impact:0}
+    contact:-1,push:0,ground:false,off:0,rough:0,loss:0,impact:0,strike:0,struckSide:0}
 }
 export type Hull=ReturnType<typeof launchHull>
 export const shortSide=(p:Hull)=>((p.seed+p.leg)&1)?1:-1
@@ -12,7 +12,7 @@ export const split=(p:Hull)=>grades[p.leg].at(-1)!
 export const center=(z:number)=>9*sin(.036*z-.9)+4*sin(.062*z+1)
 export const bearing=(z:number)=>.324*cos(.036*z-.9)+.248*cos(.062*z+1)
 export const bank=(z:number)=>17+1.5*sin(z*.056)
-export const gapX=(p:Hull,i:number)=>p.leg===0?(i===0?4.8:-2):((i+p.seed)%2?4.2:-4.2)
+export const gapX=(p:Hull,i:number)=>p.leg===0?(i===0?3.1:-1.6):((i+p.seed)%2?4.2:-4.2)
 export function stones(p:Hull){
  const r:{x:number,z:number,r:number}[]=[]
  grades[p.leg].forEach((z,i)=>{
@@ -70,6 +70,7 @@ export function helm(p:Hull,force:number,dt:number){
  const f=field(p,p.z+6,p.x)
  p.chop=fade((f.slope-1.33)/5)
  p.off*=exp(-dt*2.4)
+ p.strike=Math.max(0,p.strike-dt)
  p.hit=Math.max(0,p.hit-1.24*dt)
  p.splash=Math.max(0,p.splash-dt*1.36)
  p.pole=Math.max(0,p.pole-dt*.63)
@@ -109,6 +110,7 @@ export function helm(p:Hull,force:number,dt:number){
      if(abs(p.contact-b.z)>3.1&&p.hit<.12){
        p.hit=p.splash=1;p.contact=b.z;p.off=side*.19;p.speed*=.39
        p.loss++;p.wet=Math.min(9,p.wet+1);p.impact=side
+       p.strike=1.9;p.struckSide=abs(dx-dz*p.yaw)<.65?0:sign(dx-dz*p.yaw)
      }
      if(nz<-.35&&p.pole<.36){p.ground=false;p.push=side;p.pole=.97}
      done=false

@@ -1,17 +1,20 @@
-import {type C,grad,random,line} from './canvas'
+import {type C,grad,random,line,patch} from './canvas'
 import {valley} from './groves'
 import {bank,center,bearing,surface,split,shortSide,stones,grades,type Hull} from './flow'
 import {clamp,fade} from './pilot'
 import {stone,spray,ripples} from './current'
+import {boat} from './boat'
 import {buildHull} from './hull'
 const {sin,abs}=Math
-export function bend(){
- const {sky,trees}=valley(),hull=buildHull(),wave=ripples()
+export function bend(flat=false){
+ const {sky,trees}=valley(),hull=flat?null:buildHull(),wave=ripples()
  const rocks=[stone(45),stone(26),stone(17)],foam=[spray(12),spray(8)]
  return (c:C,p:Hull,spare:number)=>{
    const {z,t}=p
+   if(flat)spare=2
    const pan=640-(.19*p.yaw+.55*bearing(z+9))*740
-   const pos=p.x+center(z),h=164+7*sin(t*1.5)+p.bob*19+p.pitch*91
+   const approach=p.leg?fade((62-(split(p)-z))/30)*fade((split(p)-z-5)/16):0
+   const pos=p.x+center(z),h=164-63*approach+7*sin(t*1.5)+p.bob*19+p.pitch*91
    const head=4.49+surface(p,z,p.fork)
    const project=(x:number,d:number)=>{
      const k=760/Math.max(.5,d-z+4.2)
@@ -57,10 +60,10 @@ export function bend(){
       const d=j*9
       for(const s of [-1,1]){
         const [x,y,k]=project(bank(d)*s,d)
-        const w=k*(24+3*sin(j)),height=k*(s<0?6.4+3*sin(j*.51+s):12+3.8*sin(j*.51+s))
+        const w=k*(23+4*sin(j*.72)),height=k*(s<0?6.4+3*sin(j*.51+s):12+3.8*sin(j*.51+s))
         const left=x+s*w*.34-.5*w
         if(left>1280||left+w<0)continue
-        const a=trees[(j%2)*2+(s>0?1:0)]
+        const a=trees[s<0?(j%11===2?0:2):1+2*(j%2)]
         c.globalAlpha=clamp((207-d+z)/146)
         if(spare<2&&d-z<122){
           c.save();c.globalAlpha*=.38;c.translate(left,y);c.scale(1,-1);c.drawImage(a,0,-height*.55,w,height*.6);c.restore()
@@ -78,15 +81,17 @@ export function bend(){
        const alpha=fade((157-e+z)/95)
        c.globalAlpha=alpha
        if(sharp){
-         line(c,'#e2edd9',k*.105,mid-5*k,v,mid+5*k,v)
+         const g=grad(c,v-.25*k,1.1*k,'#b8cec2','#627e6f','#203630')
+         patch(c,g,mid-5.5*k,v,mid+5.5*k,v,mid+6*k,v+.92*k,mid-6*k,v+.92*k)
+         line(c,'#e2edd9',k*.105,mid-5.5*k,v,mid+5.5*k,v)
          line(c,'#ffedb7',k*.056,mid-4.8*k,v+3,mid+4.8*k,v+3)
        }
-       for(let i=0;i<14;i++){
+       for(let i=0;i<(two&&!sharp?7:14);i++){
          const f=(t*(sharp?1.32:.8)+i*.813)%1
-         const d=e+1+sin(i*2.1+s)*3+f*3
+         const d=e+(sharp?4:1)+sin(i*2.1+s)*3+f*3
          const [x,y,m]=project(s*(7.5+sin(i*33)*5.3),d)
          if(d<z-.2||x< -4*m||x>1280+4*m)continue
-         c.globalAlpha=alpha*sin(f*3.14)*(sharp?.94:two?.36:.79)
+         c.globalAlpha=alpha*sin(f*3.14)*(sharp?.94:two?.28:.79)
          c.drawImage(foam[i%2],x-4*m,y-(.94+f*.23)*m,8*m,(sharp?2:1.42)*m)
        }
        c.globalAlpha=1
@@ -98,13 +103,20 @@ export function bend(){
      if(x< -4*k||x>1280+4*k)continue
      const w=k*b.r
      c.globalAlpha=fade((166-b.z+z)/99)
-     c.drawImage(rocks[Math.floor(b.z)%3],x-w,y-w*.87,2*w,w)
+     if(!b.x&&p.leg){
+       c.drawImage(rocks[0],x-1.12*w,y-1.34*w,2.26*w,1.47*w)
+       c.drawImage(rocks[1],x-.96*w,y-.87*w,1.25*w,.99*w)
+     }else c.drawImage(rocks[Math.floor(b.z)%3],x-w,y-w*.87,2*w,w)
      c.drawImage(foam[0],x-1.71*w+w*.12*sin(t*3),y-w*.38,3.55*w,w*.73)
    }
    c.globalAlpha=1
-   hull(c,p)
+   if(hull)hull(c,p)
+   else{
+     c.save();c.translate(640,420+p.bob*13);c.rotate(p.heel);c.translate(-640,-420)
+     boat(c,p);c.restore()
+   }
    if(p.splash>0||p.chop>.32){
-    for(let i=0;i<(spare?66:182);i++){
+    for(let i=0;i<(spare?58:153);i++){
      const u=(p.t*1.41+i*.461)%1,s=i%2?-1:1
      const power=(.24+p.splash)*(.39+1.23*r())+p.chop*.23
      const x=640+s*(242+334*r()+u*(r()-.48)*300),y=546-111*r()-u*(1-u)*954*power

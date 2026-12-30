@@ -282,7 +282,10 @@ function experiments(c:C,s:Night){
  for(const {i,t} of s.pours){
    const way=trail(i),head=clamp((s.age-t)/1.28)*(way.length-1)
    c.moveTo(xOf(i),yOf(i))
-   for(let j=1;j<=head;j++)c.lineTo(xOf(way[j]),yOf(way[j]))
+   for(let j=1;j<=head;j++){
+     if(j+1<=head&&way[j+1]-way[j]===way[j]-way[j-1])continue
+     c.lineTo(xOf(way[j]),yOf(way[j]))
+   }
    if(head<way.length-1)running.push(way[Math.floor(head)])
  }
  c.strokeStyle='#133c43';c.lineWidth=6;c.stroke()
@@ -305,14 +308,14 @@ function experiments(c:C,s:Night){
    const last=s.tracing.at(-1)!
    pin(c,xOf(last),yOf(last))
  }
+ if(s.seen===3&&!s.found&&!s.pouring||s.tracing.length&&!s.found){
+   oval(c,'#f8e8c4',s.x,s.y,6,6)
+   oval(c,'#963714',s.x,s.y,4,4)
+ }else pitcher(c,s)
  south(c)
  tag(c,'К Волге',111,360,!!(s.seen&1));tag(c,'К Мсте',1152,360,!!(s.seen&2))
  if(s.seen&1)tag(c,'Каспийское море',322,558,false,24)
  if(s.seen&2)tag(c,'Балтийское море',934,558,false,24)
- if(s.tracing.length&&s.seen===3&&!s.found){
-   oval(c,'#f8e8c4',s.x,s.y,6,6)
-   oval(c,'#963714',s.x,s.y,4,4)
- }else pitcher(c,s)
 }
 export function nightChart(c:C,s:Night){
  c.save()

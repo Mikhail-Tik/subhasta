@@ -16,7 +16,7 @@ export function buildHull(){
  const grain=bagSprites(),hands=palm(),cuffs=arm(),wood=tiller()
  const colors=['#855132','#a37044','#a9774c','#ab7444','#916442']
  const r=random(502)
- const marks=Array.from({length:103},()=>[r()*5.85-2.925,r()*10,r()*3])
+ const marks=Array.from({length:87},()=>[r()*5.85-2.925,r()*10,r()*3])
  return (c:C,p:Hull)=>{
    const yaw=p.yaw*.81,sy=sin(yaw),cy=cos(yaw),sr=sin(p.heel),cr=cos(p.heel)
    const u=(x:number,z:number,h=0)=>{

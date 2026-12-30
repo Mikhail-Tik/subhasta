@@ -3,7 +3,7 @@ import {label} from './chart'
 import {nightChart} from './nightChart'
 import {nightGate} from './nightGate'
 import {nightPort} from './nightPort'
-import {river,guide} from './river'
+import {guide} from './river'
 import {names,type Night,sailing} from './nightJourney'
 import {mapMessage} from './nightMap'
 import {grades,split} from './flow'
@@ -19,10 +19,13 @@ export function message(s:Night){
  const {age,stage,p,seen,found,marks}=s
  if(s.planning)return stage===6?marks.length<3?'Где понесёт? Поставь три метки на профиле.':'Проверь свой прогноз на воде.':marks.length<2?'Другой участок. Твои две метки?':'Теперь проведи барку.'
  if(sailing(s)){
+   if(p.strike>0)return p.struckSide===0?'Носом о камень!':p.struckSide>0?'Левым бортом о камень!':'Правым бортом о камень!'
    if(p.pole>0&&!p.splash)return p.ground?'На мели. Команда упёрлась шестами.':'От камня отталкиваемся шестами.'
-   if(p.hit>0)return 'Борт задел камень!'
+   if(p.ground&&p.pole>0)return 'На мели. Команда упёрлась шестами.'
    if(stage===1)return age<5?'Ты лоцман. Потяни весло.':''
-   if(p.rough&&p.z<split(p)+9)return 'Борт зачерпнул воду.'
+   if(p.rough&&p.z<split(p)+9)return 'На коротком скате залило два мешка.'
+   if(p.z>split(p)+16&&p.z<split(p)+36)return (p.rough?'Короткий скат. ':'Длинный скат. ')+'Сухих мешков — '+(9-p.wet)+'.'
+   if(stage===6&&p.z>split(p)-50&&p.z<split(p)-26)return 'Впереди два рукава. Выбирай веслом.'
    return stage===6&&age<5?'Веди барку. Следи за своими метками.':''
  }
  if(stage===2)return 'Почему здесь бежит, а там стоит?'
@@ -33,7 +36,7 @@ export function message(s:Night){
 }
 export function picture(){
  const flat=new URLSearchParams(location.search).has('paper')
- const draw=flat?river():bend()
+ const draw=bend(flat)
  return (c:C,s:Night,spare:number,auto:boolean)=>{
    const {stage,p,age}=s
    if(stage<=2||stage===6||stage===7||stage===3&&age<1.3)draw(c,p,spare)
