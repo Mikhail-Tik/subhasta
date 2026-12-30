@@ -141,11 +141,18 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       float pool=smoothstep(.964,1.121,basin)*(1.-verge);
       c*=1.-.32*wet;
       if (road<1.05){
-        vec3 ray=reflect(v,normalize(mix(N,vec3(0.,1.,0.),.978)));
-        float grazing=pow(1.-max(0.,-v.y),2.4);
-        vec3 sky=overcast(ray)*(1.-way*(.43-.28*gritMask));
-        c+=vec3(.026,.043,.063)*(1.-mixed.b*.68)*(.4+wet)*max(0.,1.+v.y);
-        c=mix(c,sky*(.59+grazing*.34)+vec3(.012,.004,.0),pool*.91);
+        // Only water sees the clouds. Break the grazing reflection with
+        // the upstream lip of each rut and the grains that stand above it.
+        float lip=smoothstep(.16,.61,gritMask+.23*dry);
+        vec3 ripple=vec3(.017*dry,0.,.025*(a-.5))*lip;
+        vec3 ray=reflect(v,normalize(mix(N,vec3(0.,1.,0.),.966)+ripple));
+        float fresnel=.055+.84*pow(1.-abs(v.y),4.);
+        float openSky=smoothstep(.009,.179,ray.y+.078*lip);
+        vec3 clouds=overcast(ray)*(.48+.36*lip);
+        vec3 sky=mix(vec3(.139,.138,.12),clouds,openSky);
+        float sheen=pow(max(0.,dot(reflect(v,N),sun())),29.);
+        c+=wet*vec3(.19,.114,.069)*sheen+.021*wet*(1.-mixed.b);
+        c=mix(c,sky,pool*fresnel*(.43+.45*lip));
         c+=vec3(.43,.17,.033)*pow(max(0.,dot(normalize(vec3(2.8,.36,-2.)-pos),ray)),72.)*wet;
       }
       c+=vec3(.78,.32,.093)*(1.+(dry-.18)*.45)/(1.+1.76*dot(p-vec2(2.8,-2.),p-vec2(2.8,-2.)));
@@ -208,7 +215,9 @@ export function land(u: Air, maps: Wardrobe['maps']) {
         float dapple=billow(p*vec2(.72,1.64)+vec2(time*.139,0.));
         float lit=1.-shade*(.35+.58*dapple);
         c*=lit;
-        c+=vec3(.093,.058,.023)*smoothstep(.46,.69,crop)*(.33+.67*day)*lit;
+        float sunbreak=smoothstep(.32,.69,crop+.11*dapple);
+        c*=vec3(.87,.96,1.13)+vec3(.53,.273,.051)*sunbreak;
+        c+=vec3(.064,.043,.016)*sunbreak*(.44+.56*day)*lit;
         c*=1.-.19*billow(p*.039);
         float trackshade=1.-smoothstep(.19,.7,abs(crossRoad-branch));
         c*=1.-.26*trackshade*smoothstep(65.,86.,p.x)*(1.-smoothstep(182.,208.,p.x));

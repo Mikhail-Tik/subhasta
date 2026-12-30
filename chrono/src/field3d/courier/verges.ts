@@ -77,7 +77,10 @@ export function verges(scene: T.Scene, u: Air) {
           c+=vec3(.217,.13,.031)*pow(max(.0,dot(sun(),normalize(pos-cameraPosition))),6.)*tip;
         #else
           vec3 c=mix(vec3(.105,.124,.061),vec3(.352,.273,.149),seed);
-          c*=.41+shade*.71;
+          c*=.53+shade*.82;
+          float dew=pow(max(0.,dot(sun(),normalize(pos-cameraPosition))),5.);
+          c+=vec3(.267,.174,.059)*dew*smoothstep(.49,.98,shade)*seed;
+          c+=vec3(.44,.43,.34)*smoothstep(.965,.999,seed)*shade*dew;
         #endif
         paint(air(c,pos));
       }`,

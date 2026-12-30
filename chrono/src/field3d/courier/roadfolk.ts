@@ -145,8 +145,10 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
 
 export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
   const field:OutOfDoors={uniforms:u, heightAt:()=>0,pars:atmosphere,
-    main:`float k=.58+.17*n.y+.28*max(0.,dot(n,sun()));
-      vec3 velvet=mix(base*.72,pow(max(outgoingLight,vec3(.001)),vec3(.455)),.38);
+    main:`float k=.72+.105*n.y+.24*max(0.,dot(n,sun()));
+      vec3 velvet=mix(base*.88,pow(max(outgoingLight,vec3(.001)),vec3(.455)),.53);
+      float edge=pow(1.-abs(clamp(dot(n,normalize(cameraPosition-w)),-1.,1.)),3.);
+      velvet+=vec3(.43,.233,.078)*edge*smoothstep(-.2,.69,dot(n,sun()));
       paint(air(velvet*k,w));`};
   const props=roadProps(scene,u);
   const actors=people.map(p=>{

@@ -75,11 +75,11 @@ export async function startCourier(host: HTMLElement) {
   const dome = sky(u), field = land(u, assets.maps), copse = wood(u), blades = meadow(u), branches = boughs(u, assets.maps);
   const road = miles(scene, u), site = hill(scene, camera), audio = sound();
   scene.add(dome, copse, field, blades, branches);
-  const rim = new T.DirectionalLight(0xffe1be, 1.05);
+  const rim = new T.DirectionalLight(0xffc688, 1.9);
   rim.position.set(-1, 1, -4);
   const near = new T.PointLight(0xffa456, 5, 5);
   near.position.set(.57, .91, 1.87);
-  const skyLight = new T.HemisphereLight(0xb3d1ff, 0x686976, .64);
+  const skyLight = new T.HemisphereLight(0xbad5ff, 0xcea588, 1.27);
   scene.add(skyLight, rim, near);
   const fog = scene.fog;
   const cold = new T.Color(0x8797b8), pale = new T.Color(0xc9c2ae);
@@ -94,8 +94,10 @@ export async function startCourier(host: HTMLElement) {
     const day = u.day.value = daylight(s);
     const watch = journey.watch;
     u.glass.value = watch.iris;
-    rim.intensity = 1.05+.74*day;
-    skyLight.intensity = .64+.417*day;
+    const east=ease(9,99,camera.position.x);
+    rim.position.set(-.08+.94*east,.18+.26*day,-.96+.45*east);
+    rim.intensity = 1.58-.43*day;
+    skyLight.intensity = 1.19-.16*day;
     fog.color.lerpColors(cold, pale, day);
     fog.density = .026-.012*day;
     const ride = riding && (journey.inSaddle || journey.ride.beside.side) ? journey.ride : undefined;

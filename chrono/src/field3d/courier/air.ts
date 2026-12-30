@@ -39,7 +39,7 @@ export const atmosphere = /* glsl */ `
     return normalize(vec3(east.x,.079+.27*day,east.y));
   }
   float dawn(vec3 ray){ return exp(-length(ray.xz-sun().xz)*3.8); }
-  vec3 bank(vec3 ray){ return mix(vec3(.47,.57,.69),vec3(.773,.775,.731),day)+dawn(ray)*vec3(.46,.224,.095); }
+  vec3 bank(vec3 ray){ return mix(vec3(.395,.545,.723),vec3(.779,.756,.663),day)+pow(dawn(ray),.66)*vec3(.66,.266,.054); }
   vec3 overcast(vec3 ray){
         float h=max(.001,ray.y), east=dawn(ray);
         vec2 p=ray.xz/(h+.095)*1.35-vec2(time*.009,0.);
@@ -47,13 +47,13 @@ export const atmosphere = /* glsl */ `
         float deck=billow(p*2.+vec2(31.,0.));
         float slit=exp(-abs(h-.083+.038*(deck-.5))*22.);
         vec3 tint=mix(bank(ray),vec3(.17,.252,.398),1.-exp(-h*4.2));
-        tint+=vec3(.45,.26,.115)*slit*east;
+        tint+=vec3(.58,.263,.082)*slit*east;
         float heavy=smoothstep(.23,.68,cloud*.74+deck*.26+h*.35);
         vec3 lead=vec3(.093,.136,.203)+.23*deck+.073*cloud+east*slit*vec3(.47,.22,.14);
         vec3 sky=mix(tint+day*vec3(.158,.204,.24),lead+day*vec3(.335,.32,.29),heavy*smoothstep(.02,.16,h)*.92);
         float reach=smoothstep(393.,449.,cameraPosition.x)*(1.-smoothstep(468.,523.,cameraPosition.x));
         float opening=reach*east*exp(-abs(h-.129)*7.8);
-        sky+=vec3(.77,.376,.112)*opening*(.84+.16*deck);
+        sky+=vec3(.38,.212,.069)*opening*(.84+.16*deck);
         float glow=length(ray-sun());
         sky+=vec3(1.,.661,.298)*(.43*exp(-glow*11.)+1.35*(1.-smoothstep(.018,.023,glow)))*(1.-heavy*.95);
         return sky;
@@ -66,13 +66,14 @@ export const atmosphere = /* glsl */ `
     float travel=smoothstep(28.,68.,cameraPosition.x);
     low=mix(low,low*.27+.11,travel);
     float haze=(r*.010+max(0.,r-7.)*.026*low)*(1.-.36*day);
-    c*=1.+day*vec3(.42,.345,.187);
+    c*=1.+day*vec3(.286,.242,.137);
     float lift=smoothstep(65.,106.,cameraPosition.x)*(1.-smoothstep(148.,197.,cameraPosition.x));
     float left=1.-smoothstep(2.,16.,p.z+16.28+.19*p.x);
     haze+=lift*left*smoothstep(6.,49.,r)*(.06+.79*n(q*.76)+.21*n(3.*q));
     haze*=1.-.857*glass;
     haze+=max(0.,r-153.)*.016;
-    return mix(c,bank(normalize(d))*(.68+.31*smoothstep(0.,120.,r)),1.-exp(-haze));
+    float shaft=pow(dawn(normalize(d)),.89)*(.64+.36*n(q*.41));
+    return mix(c,bank(normalize(d))*(.661+.32*smoothstep(0.,120.,r))+vec3(.49,.213,.047)*shaft*(.45+low),1.-exp(-haze));
   }
   void paint(vec3 c){
     gl_FragColor=vec4(pow(max(c,vec3(.001)),vec3(2.2)),1.);

@@ -40,13 +40,16 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
         c+=.13*(raw-textureLod(plate,v,1.).rgb)*(1.-smoothstep(.0,1.,l));
         c=sqrt(max(c,vec3(.0001)));
         float grey=dot(c,vec3(.25,.6,.15));
-        c=mix(vec3(grey),c,.82);
+        // Lift the exposed midtones, roll off highlights over the horizon.
+        // Apply one gain to RGB so the shaded bay does not turn pink.
+        float y=grey*(2.48-.78*daylight)/(1.+grey*(1.55-.78*daylight));
+        c=mix(vec3(grey),c,.89)*y/max(.004,grey);
         vec2 e=2.*v-1.;
-        c=c*vec3(.95,1.,1.065)*(1.-.17*dot(e,e))+.021*vec3(.48,.67,1.);
+        c=c*vec3(.978,1.,1.045)*(1.-.085*dot(e,e))+.026*vec3(.45,.7,1.2);
         // Open the vignette into the light over the road, keeping the
         // reins and the rider in the same uninterrupted shot.
         c+=arrival*(c*.061*dot(e,e)+vec3(.046,.037,.028)*(1.+e.y)*.39);
-        c*=1.+daylight*vec3(.145,.078,-.015);
+        c*=1.+daylight*vec3(.074,.041,-.022);
         float pupil=length(e*vec2(pixel.y/pixel.x,1.));
         if(scope>0.){
           c=mix(c,max(vec3(.019),(c-vec3(.244,.273,.296))*1.21+.319),scope);
