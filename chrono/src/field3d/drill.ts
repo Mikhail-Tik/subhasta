@@ -279,7 +279,7 @@ export function extentOf(form: Formation, alive: number, g: Lines): [number, num
   if (form === 'column') return side((Math.max(g.columnFiles, 1) - 1) * 0.5 * sf + 0.1, -0.1, depthOf(form, alive, g) + 0.1);
   if (form === 'march') return side(3.5 * Math.max(sf, 0.7) + 0.15, -0.2, depthOf(form, alive, g) + 0.2);
   if (form === 'open') { const k = sf / 0.62; return side(((Math.ceil(alive / 2) - 1) * 0.5 * pairStep(g.men) + 1.95) * k, -1.5 * k, (OPEN.deep + 1.5) * k); }
-  if (form === 'square') { const h = halfSquare(alive, g) + 0.1; return side(h, -0.1, 2 * h - 0.1); }
+  if (form === 'square') { const h = halfSquare(alive, g) + 0.32; return side(h, -0.32, 2 * h - 0.32); }
   const w = (g.files - 1) * 0.5 * sf;
   if (form === 'team') return side(w + 0.7, Math.min(...TEAM) - 0.1, Math.max(...TEAM) + 0.1);
   const last = Math.floor(Math.max(0, Math.max(g.crewPerGun, 1) - 1 - (form === 'crew' ? 7 : 0)) / 2);
