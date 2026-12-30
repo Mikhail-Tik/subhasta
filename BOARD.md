@@ -198,25 +198,26 @@
 - лист для «Стекла цвета моря»: done, принят координатором. (CuOH)₂CO₃ = 2CuO + CO₂↑ + H₂O (`reactions.json` B24, лист `sea-glass`); на листе сказано, что цвет дают ионы Cu²⁺ и школьного уравнения для этого нет.
 
 ### SCI-4 P1 Галлий, металл, который предсказали · шаг 1
-- status: claimed
+- status: done · в `main` 30 дек 2026, [PR №54](https://github.com/Mikhail-Tik/subhasta/pull/54) (`472c2a66`) · по разрешению на слияние SCI-6
 - owner: Codex · 2026-12-30 UTC · branch: `codex/himiya-gallij`
 - files: `chrono/src/gallium/**`, `chrono/tests/gallium.test.ts`, `chrono/briefs/himiya-gallij/**`, `chrono/src/main.ts` (только строка входа `#gallij`)
 - accept: источники и страницы, искра у прибора, поиск фиолетовой линии и таяние на ладони, два кадра 1920×1080 и запись со звуком 40–60 с. Остановиться до слияния.
 - **полосе SCI:** строку меню и лист передаю в отчёте. Общие файлы предметов, Ломоносова и Менделеева остаются у владельцев.
 
 ### SCI-5 P1 Галлий · шаг 2. От радуги к подписи элемента, проверка прогноза
-- status: claimed
+- status: done · в `main` 30 дек 2026, [PR №54](https://github.com/Mikhail-Tik/subhasta/pull/54) (`472c2a66`) · по разрешению на слияние SCI-6
 - owner: Codex · 2026-12-30 UTC · branch: `codex/himiya-gallij`
 - files: `chrono/src/gallium/**`, `chrono/tests/gallium.test.ts`, `chrono/briefs/himiya-gallij/**`
 - accept: управляемая щель, наложение спектров, печатный прогноз, весы, ладонь, формула своей рукой и лист. Источники, вопросы с проверкой, идеи и одна рабочая проба, три кадра и запись. Сдача в ветке без слияния.
 - **полосе SCI:** подключение листа к общей тетради опишу в отчёте. Маршрут остаётся `#gallij`.
 
 ### SCI-6 P1 Эталон «Галлий» · проверка на Mac
-- status: claimed
+- status: done · в `main` 30 дек 2026, [PR №54](https://github.com/Mikhail-Tik/subhasta/pull/54) (`472c2a66`) · готово к проверке на Mac, приёмка Михаилом впереди
 - owner: Codex · 2026-12-30 UTC · branch: `codex/himiya-gallij`
 - files: `chrono/src/gallium/**`, `chrono/tests/gallium.test.ts`, `chrono/briefs/himiya-gallij/etalon/**`
 - **Для claude/dva-vhoda** · один вход `/chrono/#gallij`. Модуль `src/gallium/index.ts`, экспорт `gallium(host)`. Возврат на первый экран по Esc и «Выйти». Вход на полном сайте через ту же метку из SCI-4.
-- **Для claude/mac-proverka** · подключаю ваш `field3d/shared/calm.ts` с пределом 2 500 000 пикселей и учитываю смену окончания модели кисти в сборке. Нужен этот модуль в main.
+- **Для claude/mac-proverka** · подключён `field3d/shared/calm.ts` из D-80. Сглаживание, предел 2 100 000 пикселей, `hand.dat`. Проверка устройства видит рисование стола во время замера.
+- [Сдача](chrono/briefs/himiya-gallij/etalon/README.md) · [полный проход](chrono/briefs/himiya-gallij/etalon/gallij.mp4) · [новичок](chrono/briefs/himiya-gallij/etalon/novichok.mp4) · [цифры и ограничения](chrono/briefs/himiya-gallij/etalon/proverki.md).
 - Условия приёмки · четыре шага, остановка при паузе, проход без нажатий и с трекпадом, защита камеры, хронология по первоисточникам. Принимает Михаил после прохода на Mac в Safari.
 
 ## Полоса MEN — Менделеев, 1869: карточки, сон, пустые места
@@ -6154,6 +6155,11 @@
 `chrono/src/core/pictures.ts`. Подробности находок — `audit/2026-12-22/code.md`.
 Не трогать парольный доступ (`.github/workflows/`, `tools/lock_site.js`) и видимость репозитория без слова автора.
 
+### D-81 P1 Общая загрузка при входе на полный сайт и в «Галлий»
+- status: open · заметил Codex при SCI-6, 30 дек 2026
+- evidence: `tools/measure.mjs --part 100/100`, путь `?all`. На чистом `f0e3a17a` 3 619 КБ без рельефа и 3 885 с ним. На `3fa2f3a2` 3 621 и 3 887. При входе с обложки в «Галлий» вместе с общим модулем защиты загружаются в том числе `timemachine`, `timeheads`, `timeshapes`. [Протокол](chrono/briefs/himiya-gallij/etalon/proverki.md#выпуск-после-слияния).
+- accept: проверить группировку зависимостей в `vite.config.ts`. Вернуть полный вход под пороги 1 500 и 1 800 КБ. Загрузка «Галлия» без кода и голов других мест. Сохранить прежние экраны, общий Calm, материалы и адреса.
+
 ### D-80 P0 Замок сайта отдавал файлы `.bin` зашифрованными: лаборатория без стен, люди чёрные; проверка на своей машине `#proverka`
 - status: done · в `main` 30 дек 2026
 - owner: Claude, поток «Сцены на настоящем Mac» · 2026-12-30 UTC · branch: `claude/mac-proverka`
@@ -8921,3 +8927,8 @@
   обновлённого army-walk на 9c791cae ещё Бородино и Березина. Все четыре превышают минуту
   на чистом c7d2829c. Рост памяти в walk на 41 МБ при пороге 40, на чистом c509254a на 44 МБ.
   smooth код 0, 10 из 12 выше порога. Полёт p95 36,7 мс против 39,1 в E-6. Графика программная.
+
+### E-8 P1 Размер карты Якутии в сборке
+- status: open · заметил Codex при SCI-6, 30 дек 2026
+- evidence: `chrono/src/gagarin-1961/yakutia.png` — 4 968 156 байт в `df3c90a5` и `f0e3a17a` до вливания «Галлия». В `docs/chrono/assets/yakutia-DdSY1Y-n.png` те же байты. `tools/measure.mjs --part 100/100` показывает 4 852 КБ при пределе 1 000.
+- accept: сохранить картинку, её читаемость и права. Уложить каждую загружаемую часть карты в 1 000 КБ с тем же порогом проверки и без роста первого экрана.

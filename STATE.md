@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v403 (30 Dec 2026) · ChronoGlobe, SCI-4 to SCI-6 · Gallium**. [PR #54](https://github.com/Mikhail-Tik/subhasta/pull/54) (`472c2a66`), rebuilt site `3fa2f3a2`.
+  The Gallium door and `/chrono/#gallij` open `chrono/src/gallium`. The spectrum leads from August 1875 to the November issue, density measurements and melting on a palm. The present-day mass is on a separate slip.
+  The eyepiece and source audio are unchanged from step 2. Four optional explanations pause the clock. The lesson also runs hands-free. Shared Calm caps both canvases at 2.1 MP, the checked hand loads as `.dat`.
+  TypeScript, 3,749 tests (one skipped), focused integration tests and pack passed. Walk passed 20 of 21 (D-77, +45 MB, limit 40). Smooth exited 0, with code p95 over 16.7 ms on 7 of 12 routes. Existing preview, map and full-site entry overruns remain (G-6, E-8, D-81). [Films, sources, camera tests and software timings](chrono/briefs/himiya-gallij/etalon/README.md).
+  Awaiting Mikhail's own Safari check on the M1 and television.
+
 - **v402 (30 Dec 2026): ChronoGlobe — D-80, the locked site's files and a check on one's own machine**. On the author's Mac the laboratory had no walls and its people were black: the site's service worker (`tools/lock_site.js`) hands
   every `.bin` over still sealed, so the room's shapes and light, and the flight's clouds and relief, came as noise to every browser. The build now names them `.dat`, `tools/pack.mjs` stops on a `.bin`. Checked by running the real worker over the packed
   files under a test password: none broken. New: `#proverka` (files, card, scenes, one sheet to send; it sends nothing), one guard against heat for scenes with their own canvas (`field3d/shared/calm.ts`, the laboratory is on it), `chrono/briefs/mac-pravila.md`.
