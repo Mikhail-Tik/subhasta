@@ -7,7 +7,7 @@ export const trials = [
 ] as const;
 export const forecast = 5.9;
 export function density(air:number, submerged:number, water=1) {
-  if(submerged>=air || air<=0 || water<=0)throw new RangeError('Проверьте разность показаний весов');
+  if(submerged>=air || air<=0 || water<=0)throw new RangeError('Проверь разность показаний весов');
   return water*air/(air-submerged);
 }
 export const predictedReading=(air:number,rho:number)=>air-air/rho;
