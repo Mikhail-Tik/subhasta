@@ -139,7 +139,9 @@ export function start(host:HTMLElement){
    pop.className='pop'
    const close='<button data-close aria-label="Закрыть">×</button>'
    if(kind==='see'){
-     const [marks,tryIt,why]=notes(s)
+     const [marks,tryIt,detail]=notes(s)
+     // The full terrain model and its limits remain in the reference book.
+     const why=s.stage===4?'Вода бежит вниз от гребня. Здесь юг вверху. Рельеф современный, каналы не учтены.':detail
      pop.classList.add('sight')
      if(s.stage===3||s.stage===4&&s.x<449)pop.classList.add('right')
      pop.innerHTML=close+'<h2>Что я вижу</h2>'+marks.map(([, ,text],i)=>'<p class="mark" data-mark="'+i+'"><b>'+(i+1)+'</b>'+text+'</p>').join('')+'<p>'+tryIt+'</p><details><summary>Почему так</summary><p>'+why+'</p><small>'+source(s)+'</small></details>'
