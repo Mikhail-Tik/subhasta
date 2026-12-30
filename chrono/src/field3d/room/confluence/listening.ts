@@ -14,7 +14,7 @@ export function bankBus(ctx:BaseAudioContext){
   return bus;
 }
 
-// Original background beds under a long recording of the Eden. Only
+// CC0 voices, birds, public-domain shore recordings and the Eden. Only
 // the short actions need random access. Decode them once on user input.
 export function listening(media:BankMedia){
   const stream=new Audio(media['valley.mp3']);
@@ -94,7 +94,7 @@ export function listening(media:BankMedia){
       let n=0;
       if(time>=48 && time<63)for(const step of landingPoints()){
         const dry=step.y>-.08;
-        cue(step.at,dry?'rub'+(n%5):'step'+(n*7%12),dry?.27:.16+.012*n);
+        cue(step.at,dry?'grit'+(n%5):'step'+(n*7%12),dry?.32:.16+.012*n);
         n++;
       }
       cue(51.01,'rub3',.231);
@@ -106,20 +106,32 @@ export function listening(media:BankMedia){
       cue(63.46,'rub1',.537);cue(63.94,'rub4',.449);
       cue(64.21,'air3',.516);cue(64.54,'rub2',.494);
       cue(65.13,'rub0',.451);cue(65.77,'linen3',.451);
+      cue(66.22,'air1',.238);cue(67.01,'grit3',.22);cue(67.61,'grit1',.28);
+      cue(68.31,'air2',.182);
     }
-    cue(66.92,'fire',.627);
+    cue(enter?66.92:68.67,'fire',.627);
     cue(67.7,'rub2',.324);
     last=time;
     return sub;
   }
+  let paced=0,crackle=-99;
   return {enable, get on(){return active;},
-    update(t:number,step:number,end:Ending|undefined,near:boolean,elapsed:number,clock:number,walking:number,choice=false){
+    update(t:number,step:number,end:Ending|undefined,near:boolean,elapsed:number,clock:number,walking:number,choice=false,shore?:{x:number;z:number;distance:number}){
       const river=end==='river';
       if(!end)last=-1;
       if(choice && touch<.91 && elapsed>=.91)play('lake0',.465,.91,elapsed);
       touch=choice?elapsed:-1;
       const sub=end?sounds(elapsed,river):0;
-      const {sin,cos}=Math,quiet=end?1-smooth(58,69,elapsed):1;
+      const {sin,cos}=Math,quiet=shore?.52:end?1-smooth(58,69,elapsed):1;
+      if(shore){
+        const foot=Math.floor(shore.distance/.6+.16);
+        if(foot>paced)play('sand'+(foot*3%7),.264,clock,clock);
+        paced=foot;
+        const heat=1-smooth(1.1,3.06,Math.hypot(shore.x+2.08,shore.z-7.35));
+        if(heat>.15 && clock-crackle>12.1){
+          play('fire',.34+.23*heat,clock,clock);crackle=clock;
+        }
+      }else paced=0;
       const voices=quiet*(1-.979*sub);
       const crowd=.33+.12*sin(clock*.297)+.081*cos(clock*.884+1.27);
       const song=smooth(.04,.74,sin(.161*clock)+.36*cos(.59*clock-.73));
@@ -132,7 +144,7 @@ export function listening(media:BankMedia){
       if(step!==beat){
         beat=step;
         if(river&&walking>.18 && elapsed<63)play('step'+(step*5%12),.356,step/1.31,elapsed);
-        else if(!end && !choice && step>0)play('rub'+(step*3%5),.12,t,t);
+        else if(!shore && !end && !choice && step>0)play('sand'+(step*3%7),.13,t,t);
       }
     },
     breath(time:number){play('breath',.445,1,time);},
