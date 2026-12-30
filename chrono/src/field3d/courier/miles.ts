@@ -1,3 +1,4 @@
+import { sectors } from './sectors';
 import * as T from 'three';
 import { Kit } from '../room/props';
 import { atmosphere, dice, world, type Air } from './air';
@@ -165,7 +166,10 @@ function houses(scene: T.Scene, mat: T.ShaderMaterial) {
     };
     k.group(wall, [x, rise(x, z)-.09, z], [0, a, 0]);
   }
-  scene.add(new T.Mesh(k.done(), mat));
+  const houses=new T.Mesh(k.done(),mat);
+  scene.add(houses);
+  const select=sectors(houses.geometry,22);
+  return (view:T.Frustum)=>{houses.visible=select(view)};
 }
 
 function traces(scene: T.Scene, mat: T.ShaderMaterial) {
@@ -267,11 +271,12 @@ function lookoutSite(scene: T.Scene, u: Air, mat: T.ShaderMaterial) {
 export function miles(scene: T.Scene, u: Air) {
   const material = joinery(u);
   span(scene, u, material);
-  houses(scene, material);
+  const dwellings=houses(scene, material);
   traces(scene, material);
   const column = lookoutSite(scene, u, material), verge = verges(scene, u);
-  return (x: number, warm = false,view?:T.Frustum) => {
+  return (x: number, warm = false,view?:T.Frustum,eye?:T.Vector3) => {
+    if(view)dwellings(view);
     column.visible = warm || x<310;
-    verge(x,warm,view);
+    verge(x,warm,view,eye);
   };
 }

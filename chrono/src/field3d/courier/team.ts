@@ -33,6 +33,12 @@ export function team() {
   const triangles: number[] = [], index = g.index!;
   for (let i = 0; i < index.count; i += 3) {
     const x = index.getX(i), y = index.getX(i + 1), z = index.getX(i + 2);
+    // The two ends of a rein belong to different joints. A midpoint
+    // pinned to the forearm would stretch the narrow strap into a sail.
+    if(b[x]!==b[y]||b[y]!==b[z]){
+      triangles.push(x,y,z);
+      continue;
+    }
     const xy = midpoint(x, y), yz = midpoint(y, z), zx = midpoint(z, x);
     triangles.push(x, xy, zx, xy, y, yz, zx, yz, z, xy, yz, zx);
   }

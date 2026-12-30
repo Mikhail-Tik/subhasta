@@ -20,7 +20,7 @@ function portrait(seed: number, hat: Hat, near: boolean) {
     k.oval([s * .031, 1.635, .1444], [.00076, .00068, .00025], 0xcee8fb, METAL);
     // The follicles follow the upper lip. Dark roots and pale tips break
     // the edge of the moustache against the cheek.
-    if (seed % 3 !== 1 && seed !== 8) for (let j = 0; j < (near ? 265 : 30); j++) {
+    if ((seed % 3 !== 1 || seed === 4) && seed !== 8) for (let j = 0; j < (near ? 265 : 30); j++) {
       const t = rand(), x = .0005 + .025 * t, y = 1.584 - .014 * t * t - .007 * rand();
       const z = .159 - .013 * t * t, length = .002 + (.012 - .010 * t * t) * rand();
       k.line([[s * x, y, z - .003], [s * (x + .002), y - .002, z + .002], [s * (x + .004), y - length * .76, z + .0004 - .005 * t], [s * (x + .004 + .008 * rand()), y - length - .003 * t, z - .003 - .014 * t]],
@@ -115,7 +115,7 @@ export function person(assets: Wardrobe, id: number, hat: Hat, coat: number, tro
   const near = id <= 3 || id === 8, officer = id === 8, face = officer ? 'light' : ['aksel', 'light', 'beard'][id % 3];
   const man = assets.person(near), rig = skeleton(man), { attach } = rig;
   const colours: Record<string, Fabric> = {
-    Face: [0xffeaea, face, 1, .78], Hands: officer ? [0x945e36, 'hide', 14, .28] : [0xf1dacc, face, 1, .93],
+    Face: [id === 4 ? 0xe3b68e : 0xffeaea, face, 1, .78], Hands: officer ? [0x945e36, 'hide', 14, .28] : [0xf1dacc, face, 1, .93],
     Coat: [coat, 'wool', 3.5, .85], Facing: [officer ? 0x262822 : 0x9d2920, 'wool', 3, .6],
     Breeches: [trousers, 'wool', 3, 1.14], Boots: [0x382a22, 'hide', 2.4, .87],
   };

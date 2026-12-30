@@ -1,3 +1,4 @@
+import { sectors } from './sectors';
 import * as T from 'three';
 import { atmosphere, dice, type Air } from './air';
 import { rise } from './land';
@@ -109,6 +110,7 @@ export function boughs(u: Air, maps: Record<string, T.Texture>) {
       }`});
   // A tree behind the rider no longer submits all its leaves.
   const grove = new T.Group();
+  const sprays:ReturnType<typeof sectors>[]=[];
   for (const [x, z, k, lean] of treeSites) {
     cursor = 0;
     tree(x, z, k, lean);
@@ -118,7 +120,10 @@ export function boughs(u: Air, maps: Record<string, T.Texture>) {
     geo.setIndex(idx);
     geo.computeBoundingSphere();
     geo.boundingSphere!.radius += .02;
+    sprays.push(sectors(geo,1.2,.03));
     grove.add(new T.Mesh(geo, barkAndLeaves));
   }
-  return grove;
+  return Object.assign(grove,{select(view:T.Frustum){
+    for(let i=0;i<sprays.length;i++)grove.children[i].visible=sprays[i](view);
+  }});
 }

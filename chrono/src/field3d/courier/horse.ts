@@ -1,3 +1,4 @@
+import { saddleView } from './sectors';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { legs } from './legs';
 import { origin, type Ride } from './ride';
@@ -280,6 +281,8 @@ export function mount(u: Air, assets: Wardrobe) {
   const feet = horse.getObjectByName('Feet') as T.SkinnedMesh;
   body.geometry = mergeGeometries([body.geometry, feet.geometry]);
   feet.removeFromParent();
+  saddleView(mesh,neck);
+  saddleView(body,neck);
   const solve = legs(rig.bones);
   mesh.add(horse);
   mesh.position.set(-1.15, 0, 0); mesh.rotation.y = -1.76;

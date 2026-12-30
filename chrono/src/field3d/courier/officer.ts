@@ -1,3 +1,4 @@
+import { saddleView } from './sectors';
 import { drawArm, rest } from './watering';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { surfaceHeight } from './land';
@@ -118,6 +119,16 @@ export function officer(f: Figure, assets: Wardrobe) {
   };
   attach('pelvis', new T.Mesh(sash.finish(), coat));
   bindTrim(officer, coat);
+  // Each draw range is specific to the rider. The people in the camp
+  // still share the wardrobe's original index buffer.
+  for(const name of ['Coat','Boots','Hands']){
+    const part=mesh.getObjectByName(name) as T.SkinnedMesh;
+    const own=new T.BufferGeometry();
+    for(const [key,attribute] of Object.entries(part.geometry.attributes))own.setAttribute(key,attribute);
+    own.setIndex(part.geometry.index);
+    part.geometry=own;
+    saddleView(part);
+  }
   mesh.rotation.y = Math.PI + T.MathUtils.degToRad(f.turn!);
   mesh.scale.setScalar(f.height! / 1.745);
   mesh.position.set(f.at[0], 0, f.at[1]);

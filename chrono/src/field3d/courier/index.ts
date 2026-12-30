@@ -149,15 +149,19 @@ export async function startCourier(host: HTMLElement) {
     roadView.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
     dome.position.copy(camera.position);
     copse.visible = x<345;
-    blades.visible = branches.visible = x<133;
+    if(copse.visible)copse.select(roadView);
+    blades.visible = x<133 && blades.select(roadView);
+    branches.visible = x<133;
+    if(branches.visible)branches.select(roadView);
     for (let i = 0; i<field.children.length; i++) {
       const dx = x-38-50*(i-1);
       const mesh = field.children[i] as T.Mesh;
       mesh.visible = (i === 0 ? x<314 : dx >= -267 && dx<317)
         && roadView.intersectsBox(mesh.geometry.boundingBox!);
+      if (!i&&mesh.visible)mesh.visible=mesh.userData.select(roadView);
       if (i && mesh.visible)mesh.geometry.setIndex(dx < -63 || dx > 113 ? mesh.userData.far : mesh.userData.near);
     }
-    road(x,warm,roadView);
+    road(x,warm,roadView,camera.position);
     u.mountFrame.value.set(horse.mesh.position.x, horse.mesh.position.z,
       Math.sin(horse.mesh.rotation.y), Math.cos(horse.mesh.rotation.y));
     u.riderFrame.value.set(man.mesh.position.x, man.mesh.position.z, journey.progress, journey.ride.lean);

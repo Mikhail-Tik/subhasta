@@ -1,3 +1,4 @@
+import { sectors } from './sectors';
 import * as T from 'three';
 import { atmosphere, dice, type Air } from './air';
 import { rise } from './land';
@@ -5,31 +6,35 @@ import { rise } from './land';
 // Folded tufts. Individual stems take the wind only above the first node.
 export function meadow(u: Air) {
   // Replay the same seed to size and then fill the final typed buffers.
-  // The camera only needs the ten row bounds and offsets after planting.
-  const rows = Array.from({ length: 10 }, () => ({ box: new T.Box3(), count: 0, end: 0 }));
-  let row = rows[0], count = 0, cursor = 0;
-  const v = new T.Vector3();
+  let count=0, size=0, cursor=0, end=0;
   function vertex(x: number, y: number, z: number, tint: number, height: number) {
     position.setXYZ(cursor, x, y, z);
     stem.setXY(cursor, tint, height);
-    row.box.expandByPoint(v.fromBufferAttribute(position, cursor++));
+    cursor++;
   }
   function triangle(a: number, b: number, c: number) {
-    indices[row.end++] = a;
-    indices[row.end++] = b;
-    indices[row.end++] = c;
+    indices[end++] = a;
+    indices[end++] = b;
+    indices[end++] = c;
   }
   function plant(sizeOnly: boolean) {
     const rnd = dice(812);
     function blade(x: number, y: number, z: number, dx: number, dz: number, h: number, w: number, k: number, seed: boolean) {
+      // Outside the camp one taper is enough for an unseeded stem.
+      const fine=seed||z>-3.2&&z<2.4&&Math.abs(x)<4.2;
       if (sizeOnly) {
-        count += seed ? 26 : 5;
-        row.count += seed ? 30 : 9;
+        count += seed ? 26 : fine ? 5 : 3;
+        size += seed ? 30 : fine ? 9 : 3;
         return;
       }
       const j = cursor;
       vertex(x - w, y, z, k, 0);
       vertex(x + w, y, z, k, 0);
+      if(!fine){
+        vertex(x+dx,y+h,z+dz,k,h);
+        triangle(j,j+1,j+2);
+        return;
+      }
       vertex(x + .38 * dx - w * .64, y + .61 * h, z + dz * .4, k, .59 * h);
       vertex(x + .38 * dx + w * .64, y + .61 * h, z + dz * .4, k, .59 * h);
       vertex(x + dx, y + h, z + dz, k, h);
@@ -51,7 +56,6 @@ export function meadow(u: Air) {
       const trail = Math.abs(x - .8 - .50 * Math.sin(z * .64) + .08 * z);
       const margin = Math.min(trail - .632, Math.hypot(x - 2.8, z + 2) - 1.35, Math.hypot((x + .94) * .66, z) - .55);
       if (margin < -.38 || margin < .09 + rnd() * .54 - patch * .49 && rnd() > .08) continue;
-      row = rows[Math.max(0, Math.floor(z) + 3)];
       const k = rnd() * .69 + patch * .57, h = (.023 + .096 * patch + .07 * rnd()) * (margin < .12 ? .26 : 1) * (z < -6 ? 1.54 : 1);
       const pressure = T.MathUtils.smoothstep(margin + .14 * patch, -.13, .52);
       const lean = 1.5 * Math.sin(2.7 * z + x) + Math.sin(8 * x + z);
@@ -63,13 +67,10 @@ export function meadow(u: Air) {
     }
   }
   plant(true);
-  let size = 0;
-  for (const r of rows) { r.end = size; size += r.count }
   const position = new T.BufferAttribute(new Float32Array(count * 3), 3);
   const stem = new T.BufferAttribute(new Float32Array(count * 2), 2);
   const indices = new Uint32Array(size);
   plant(false);
-  for (const r of rows) r.box.expandByVector(new T.Vector3(.25, .01, .01)); // wind
   const geo = new T.BufferGeometry();
   geo.setAttribute('position', position);
   geo.setAttribute('stem', stem);
@@ -105,12 +106,5 @@ export function meadow(u: Air) {
     fragmentShader: atmosphere + /* glsl */ `
       varying vec3 col;
       void main(){paint(air(col,pos));}`}));
-  const frustum = new T.Frustum(), matrix = new T.Matrix4();
-  mesh.onBeforeRender = (_renderer, _scene, camera) => {
-    frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
-    let i = rows.length - 1;
-    while (i >= 0 && !frustum.intersectsBox(rows[i].box)) i--;
-    geo.setDrawRange(0, i < 0 ? 0 : rows[i].end);
-  };
-  return mesh;
+  return Object.assign(mesh,{select:sectors(geo,1.16,.4)});
 }

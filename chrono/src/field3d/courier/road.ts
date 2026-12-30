@@ -1,3 +1,4 @@
+import { sectors } from './sectors';
 import { exhale } from './vapour';
 import { baggage } from './baggage';
 import { aftermath } from './aftermath';
@@ -82,14 +83,22 @@ function things(scene: T.Scene, maps: Wardrobe['maps']) {
       float soil=texture2D(mud,vP.xz*2.+vP.y).r;
       diffuseColor.rgb*=(.54+.9*soil)*(.51+.49*smoothstep(.01,.145,vP.y));`);
   };
-  scene.add(new T.Mesh(items.done(), m));
+  const objects=new T.Mesh(items.done(),m);
+  scene.add(objects);
+  const select=sectors(objects.geometry,2);
+  return (view:T.Frustum)=>{objects.visible=select(view)};
 }
 
 function wagon() {
   const body = new Kit();
   for (let i = 0; i < 5; i++)body.box(.89, .028, .385, oak, [0, .668, (i - 2) * .39]);
   for (const s of [-1, 1]) {
-    body.box(.067, .072, 4.42, oak, [s * .34, .65, -1.29]);
+    // Axle at .65, collar at 1.19. Lash both shafts to the traces.
+    body.box(.067, .072, 4.42, oak, [s * .346, .859, -1.29], [.162,0,0]);
+    for(const z of [-2.28,-2.81]){
+      body.stick([s*.344,.65-.164*z,z],[s*.29,1.196,z],.019,.022,strap,8);
+      body.box(.079,.086,.047,strap,[s*.346,.65-.164*z,z],[.162,0,0]);
+    }
     for (let j = 0; j < 3; j++)body.box(.052, .12, 1.98, oak, [s * (.451 + j * .042), .721 + j * .147, 0]);
     for (const z of [-.78, .73]) body.box(.072, .635, .072, strap, [s * .507, .861, z], [0, 0, -s * .28]);
     body.stick([-.688, .55, .68 * s], [.688, .55, .68 * s], .062, .062, iron, 8);
@@ -109,7 +118,7 @@ function wagon() {
 // between the two paths. World positions and phases are absolute functions
 // of scene time, including after rewind.
 export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camera: T.Camera) {
-  things(scene, maps);
+  const debris=things(scene, maps);
   const heading = -Math.atan2(1, .19);
   const columnTime = { value: 0 };
   function line(source: T.BufferGeometry, count: number, mode: number, guard = false) {
@@ -465,9 +474,9 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
     if (distance > 48 && mesh !== walking && mesh !== rear) return;
     const soldier = mesh === walking;
     const projected=distance*Math.min(1,2.1/camera.projectionMatrix.elements[5]);
-    if (soldier && distance>39) mesh=projected>39 || distance>84?further:file;
-    else if(soldier && distance>14)mesh=file;
-    if (mesh === draught && distance > 14) mesh = pulling;
+    if (soldier && distance>32) mesh=projected>32 || distance>84?further:file;
+    else if(soldier && distance>11)mesh=file;
+    if (mesh === draught && distance > 11) mesh = pulling;
     const y = surfaceHeight(x, z) + lift;
     bound.center.set(x, y + (mesh === wheels ? 0 : 1), z);
     bound.radius = mesh === train ? 3.65 : mesh === wheels ? .63 : mesh === draught || mesh === pulling ? 2.22 : 1.84;
@@ -498,6 +507,7 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
     columnTime.value = t;
     camera.updateMatrixWorld();
     view.setFromProjectionMatrix(m.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+    debris(view);
     for (const mesh of groups) mesh.count = 0;
     contact.instanceCount = 0;
     // Repeat through the fog, retaining the delay, path and wheel phase
