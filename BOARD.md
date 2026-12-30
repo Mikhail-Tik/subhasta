@@ -9045,3 +9045,10 @@
 - note: [Ночной урок и отчёт](chrono/briefs/geografiya-karta/noch/README.md) · [игра одним файлом](chrono/briefs/geografiya-karta/noch/msta.html) · [полный проход](chrono/briefs/geografiya-karta/noch/prohod.mp4) · [новичок](chrono/briefs/geografiya-karta/noch/novichok.mp4) · [шесть пар](chrono/briefs/geografiya-karta/noch/do-posle.jpg) · [лист учителя](chrono/briefs/geografiya-karta/noch/uchitel.pdf).
 - note: восемь кругов. У двух последних новых игроков и учителя существенных замечаний нет. Оба игрока довели 9 из 9, совпало 5 из 5. Все роли проверки выполняли ИИ-помощники. Проверка с учеником и на Mac с телевизором предстоит. Вход в проекте `?all=1#karta-1785`. Для замера на Mac открыть `#proverka` в Safari. Ждём слова Михаила.
 - note: 55 из 55 проверок географии, типы и сборка прошли. Три старых тайм-аута в army-walk. Общий обход 19 из 21, затем лаборатория прошла отдельно за 107,2 с. Первый экран 3 624 КБ при бюджете 1 500 КБ. В smooth семь маршрутов из двенадцати выше 16,7 мс по p95 кода. Замеры самой барки и ограничения в [README](chrono/briefs/geografiya-karta/noch/README.md#что-стоит-кадр).
+
+### GEO-5 P1 Проведи барку · чистовая
+- status: claimed
+- owner: Codex · 2026-12-30 UTC
+- branch: `codex/geografiya-karta` от `63bbe94b`, содержит `418bdc6b`. По решению Михаила только в рабочей ветке.
+- files: `chrono/src/atlas1785/msta`, `chrono/tests/atlas1785*.test.ts`, `chrono/briefs/geografiya-karta/noch-2`, свой блок доски.
+- accept: опись с кадрами тех же мест, берега, порог и первый манёвр, кувшин и переходы, гравюра, чистый экран, разгрузка. Проверка соседних кадров и двух независимых ревизоров подряд.
