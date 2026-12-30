@@ -1,6 +1,6 @@
 import {type C,grad,random,line,patch} from './canvas'
-import {valley} from './groves'
-import {bank,center,bearing,surface,split,shortSide,stones,grades,type Hull} from './flow'
+import {valley} from './shore'
+import {center,bearing,surface,split,shortSide,stones,grades,type Hull} from './flow'
 import {clamp,fade} from './pilot'
 import {stone,spray,ripples} from './current'
 import {boat} from './boat'
@@ -33,7 +33,7 @@ function slack(c:C,t:number,foam:HTMLCanvasElement,strength:number){
  c.restore()
 }
 export function bend(flat=false){
- const {sky,trees}=valley(),hull=flat?null:buildHull(),wave=ripples()
+ const {sky,shore}=valley(),hull=flat?null:buildHull(),wave=ripples()
  const rocks=[stone(45),stone(26),stone(17)],foam=[spray(12),spray(8)]
  return (c:C,p:Hull,spare:number,rest=0)=>{
    const {z,t}=p
@@ -82,21 +82,7 @@ export function bend(flat=false){
      c.fillStyle='#ffe2a3';c.fillRect(x+7*sin(t+j),h+q*q*334+18,3+r()*27,1+q*2)
    }
    c.globalAlpha=1
-   for(let j=Math.floor((z+206)/9);j*9-z>1;j--){
-      const d=j*9
-      for(const s of [-1,1]){
-        const [x,y,k]=project(bank(d)*s,d)
-        const w=k*(23+4*sin(j*.72)),height=k*(s<0?6.4+3*sin(j*.51+s):12+3.8*sin(j*.51+s))
-        const left=x+s*w*.34-.5*w
-        if(left>1280||left+w<0)continue
-        const a=trees[s<0?(j%11===2?0:2):1+2*(j%2)]
-        c.globalAlpha=clamp((207-d+z)/146)
-        if(spare<2&&d-z<122){
-          c.save();c.globalAlpha*=.38;c.translate(left,y);c.scale(1,-1);c.drawImage(a,0,-height*.55,w,height*.6);c.restore()
-        }
-        c.drawImage(a,left,y-height*.945,w,height)
-      }
-   }
+   shore(c,p,pan,h)
    c.globalAlpha=1
    for(const e of grades[p.leg]){
      if(e-z< -1||e-z>150)continue
