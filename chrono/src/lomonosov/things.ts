@@ -7,6 +7,7 @@ import { Grains } from './grains';
 import { Arm, Way, type Aim } from './hands';
 import type { Files } from './load';
 import type { sound } from './sound';
+import { over, study } from './study';
 import { HASTE, SPOONFUL, Trial, WEIGHTS, type Weight } from './trial';
 import { DESK, type Walk } from './walk';
 
@@ -172,8 +173,8 @@ export class Bench {
     const x = up.multiplyScalar(-side), z = new T.Vector3().crossVectors(x, y);
     this.q.setFromRotationMatrix(this.m.makeBasis(x, y, z));
     out.turn.copy(new T.Quaternion().setFromAxisAngle(Y, w.yaw)).multiply(this.q);
-    out.at.copy(desk ? V(side < 0 ? -.285 : .275, side < 0 ? .034 : 0, side < 0 ? -.285 : -.265) : V(side * .27, 0, -.12)).applyAxisAngle(Y, w.yaw).add(V(w.body.x, desk ? TOP + .052 : w.eye.y - .74, w.body.y));
-    out.at.y += .012 * Math.sin(this.time * 1.35 + side);
+    out.at.copy(desk ? V(side < 0 ? -.285 : .275, side < 0 ? .031 : .029, side < 0 ? -.290 : -.262) : V(side * .27, 0, -.12)).applyAxisAngle(Y, w.yaw).add(V(w.body.x, desk ? TOP + .052 : w.eye.y - .74, w.body.y));
+    out.at.y += (desk ? .0012 : .012) * Math.sin(this.time * 1.35 + side);
   }
 
   // ——— going, taking, putting
@@ -388,7 +389,7 @@ export class Bench {
     see('logs', 4.9, .3, -.83, .55, 'берёзовые дрова', '');
     see('bigmortar', .98, .7, -.77, .25, 'чугунная ступа', 'Для руды и битого стекла.');
     see('coat', -.42, 1.3, -1.08, .3, 'кафтан на колышке', 'У печей работали в рубахе.');
-    see('door', 8.9, 1.1, 1.89, .55, 'дверь', 'За ней двор под снегом и Ботанический сад.');
+    study((id, at, r, what, line, when, go) => add({ id, r, far: true, at: () => at, mark: over(id, at), say: () => this.right || this.left || when && !when() ? null : [what, go?.[0] ?? 'рассмотреть'], act: go?.[1] ?? (() => this.look(line)) }), this.walk, this.files.places.books, this.words.leave);
   }
   find(id: string): Target | undefined { return this.targets.find((x) => x.id === id); }
   /** what the ray meets, the nearest to its line first */
@@ -423,6 +424,8 @@ export class Bench {
   /** back to one's place at the table, from wherever one stands */
   home(): void { this.pending = null; this.walk.lean(-1); this.walk.walkTo(DESK.x, DESK.z, 'desk'); }
   /** what the hand may do next, shown by itself until the first weight is written: the spoon, the filings, the dish */
+  /** a line is being said of a thing one looked at */
+  get telling(): boolean { return this.lookFor > 0; }
   cue(): Target | null {
     const t = this.trial;
     if (t.notes.length || this.rightBusy || this.left) return null;

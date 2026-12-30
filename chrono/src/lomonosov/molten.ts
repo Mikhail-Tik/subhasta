@@ -48,7 +48,7 @@ void main() {
   vec4 q = airAt(vP + up * .03, n);
   vec3 fire = vec3(1.9, .86, .30) * q.a * flicker * sh.z; fire = mix(vec3(dot(fire, vec3(.45, .45, .1))), fire, .74);
   float turned = dot(n, normalize(vec3(-.80, 2., -1.) - vP));
-  vec3 light = (q.rgb * sh.y * mix(.45, 1.35, smoothstep(-.6, .95, turned)) + fire) * sh.x;
+  vec3 light = (q.rgb * sh.y * mix(.45, 1.35, smoothstep(-.6, .95, turned)) + fire) * sh.x + candleAt(vP, n);
   vec3 powder = mix(vec3(.80, .78, .73), dustC, smoothstep(1. - dust - .06, 1. - dust + .06, a * .55 + c0 * .45)) * (.62 + .55 * a * (.5 + .5 * b)) * light;
   /* the light goes down to what lies under the glass and comes back: twice through it, longer at a slant */
   float nv = clamp(dot(n, v), 0., 1.), slant = 1. / max(.45, sqrt(1. - (1. - nv * nv) * .43));

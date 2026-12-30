@@ -35,6 +35,9 @@ import { Crowd, type Formation, type Gait, type UnitPose, type UnitSpec } from '
 import { ARMY_NOTES, Army } from './army';
 import { brookGeometry, BrookMap, brookMaterial, courses, crossings, townBrooks } from './brook';
 import { RoadNet } from './crossing';
+import { buildFloats } from './shared/floatbridge';
+import { crenelsOf } from './shared/rampart';
+import { buildDoorways, doorwaysOf } from './shared/towerdoors';
 import { builtFrom, CityCut, fireGlow } from './citycut';
 import { bodiesOf } from './cut';
 import { Director } from './director';
@@ -68,8 +71,9 @@ import { Vignettes } from './vignettes';
 import { sourceButton } from '../ui/source';
 import { tie } from '../ui/format';
 import { FieldThings, glassLine, glassOf, isMap, laidOn, lookAtWorn, lookDown, standBefore, standBy, type GlassMark, type Placed, type ThingState } from './things';
-import { settle, type Village } from './village';
+import { builtOn, layOut, shelterOf, type Village, villagesOf } from './village';
 import { Footing } from './footing';
+import { gunsTold, Rise } from './shared/banquette';
 import { buildRoads, buildWorks, castleCut, prepareWorks, roadMaterial, workGround, worksMaterial, type GroundStrip, type Work } from './works';
 import { keepout, type Rect as KeepRect } from '../ui/keepout';
 import './view.css';
@@ -295,7 +299,7 @@ export class FieldView {
   private worksGeo: THREE.BufferGeometry | null = null;
   /** the decks of bridges the records take up at an hour (L-74) */
   private readonly footing = new Footing();
-  private readonly decks: { mesh: THREE.Mesh; until: number }[] = [];
+  private readonly decks: { mesh: THREE.Mesh; until: number; from?: number }[] = [];
   private heroGeo: THREE.BufferGeometry | null = null;
   /** the sun's shadow map of buildings and trees (field3d/sunshadow.ts): the top tier only */
   private sunShadow: SunShadow | null = null;
@@ -478,28 +482,16 @@ export class FieldView {
     const works: Work[] = this.o.battle.features.filter((f) => f.point && (f.kind === 'fleche' || f.kind === 'battery' || f.kind === 'redoubt')).map((f) => {
       const q = g.toLocal(f.point!.lat, f.point!.lng);
       const trace = f.line && f.line.length >= 2 ? f.line.map((p) => g.toLocal(p.lat, p.lng)) : undefined;
-      return { kind: f.kind === 'fleche' ? 'fleche' : f.kind === 'battery' ? 'lunette' : 'redoubt', x: q.x, z: q.z, yaw: this.facing(q.x, q.z), trace, palisade: /палисад/i.test(f.placed) };
+      return { kind: f.kind === 'fleche' ? 'fleche' : f.kind === 'battery' ? 'lunette' : 'redoubt', x: q.x, z: q.z, yaw: this.facing(q.x, q.z), trace, palisade: /палисад/i.test(f.placed), ...gunsTold(f.placed) };
     });
     await breathe(); if (this.dead) return;   // D-8: the page moves between the stages of the build
     /* the armies of the records, and the smoke of their fire */
-    this.army = new Army(this.o.battle, g, crowd, this.o.ix, 1, works);
-    for (const t of this.army.ledgerNotes()) { const p = document.createElement('p'); p.textContent = t; this.card.querySelector('.cg-g-how')?.append(p); }
-    this.smoke = new Smoke(crowd.uniforms, 14000);
-    this.scene.add(this.smoke.mesh);
-    this.owned.push(this.smoke);
-    /* the shot in the air: roundshot, its ricochets and the earth it throws up; canister close in */
-    this.fire = new Fire(g, crowd.uniforms);
-    this.scene.add(this.fire.group);
-    this.owned.push(this.fire);
-
-    await breathe(); if (this.dead) return;   // D-8: the page moves between the stages of the build
-    /* what grew on it: the reconstruction (cover.ts), cleared at the works and round the villages */
+    /* the villages the plan draws: the church where it marks one; the houses in two rows along the road (their number a scheme). Before the army takes
+       its places: no body stands in a yard, and where there is no other place its files step round the izbas (L-114; a town's houses: below) */
+    const laid = plan ? layOut(villagesOf(plan), (x, z) => g.heightAt(x, z), plan.roads, (x, z) => !!g.river && g.waterAt(x, z) > 0.05) : [], villages = (this.villages = laid), settled = laid.map((v) => v.laid);
+    /* what grew on it: the reconstruction (cover.ts), cleared at the works and round the villages. Before the army: a wood tears its ranks, and nobody lies under their feet (L-115) */
     const local = (f: FieldFeature): { x: number; z: number } => g.toLocal(f.point!.lat, f.point!.lng);
     const placed = this.o.battle.features.filter((f) => f.point);
-    const drift = plan?.blazes.find(q => q.drift[0] || q.drift[1])?.drift;
-    if (drift) this.wind = [drift[0], drift[1]];
-    if (plan?.blazes.length) { this.blaze = new Blaze(g, plan.blazes); this.scene.add(this.blaze.mesh); this.owned.push(this.blaze); }
-    await breathe(); if (this.dead) return;   // D-8: the page moves between the stages of the build
     /* villages: where the plan puts them, else where the cartridge does */
     const villagePts = [
       ...(plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, r: 200 })),
@@ -511,6 +503,23 @@ export class FieldView {
       clear: plan?.city?.paving?.rect,
       ...(plan?.city?.style === 'paris' ? { fade: FRINGE } : {}),
     }, plan);
+    this.army = new Army(this.o.battle, g, crowd, this.o.ix, 1, works, plan?.city ? [] : settled.flatMap((q) => q.yards), cover, plan?.masonry, laid.flatMap((v) => v.laid.lots.map((q) => shelterOf(q, q.garden ?? v.houses <= 20))));
+    const izba = builtOn(settled);
+    if (!plan?.city && settled.length) crowd.among(izba);
+    for (const t of this.army.ledgerNotes()) { const p = document.createElement('p'); p.textContent = t; this.card.querySelector('.cg-g-how')?.append(p); }
+    this.smoke = new Smoke(crowd.uniforms, 14000);
+    this.scene.add(this.smoke.mesh);
+    this.owned.push(this.smoke);
+    /* the shot in the air: roundshot, its ricochets and the earth it throws up; canister close in */
+    this.fire = new Fire(g, crowd.uniforms);
+    this.scene.add(this.fire.group);
+    this.owned.push(this.fire);
+
+    await breathe(); if (this.dead) return;   // D-8: the page moves between the stages of the build
+    const drift = plan?.blazes.find(q => q.drift[0] || q.drift[1])?.drift;
+    if (drift) this.wind = [drift[0], drift[1]];
+    if (plan?.blazes.length) { this.blaze = new Blaze(g, plan.blazes); this.scene.add(this.blaze.mesh); this.owned.push(this.blaze); }
+    await breathe(); if (this.dead) return;   // D-8: the page moves between the stages of the build
     this.cover = cover; this.army.woods(cover);   // L-95: horse doesn't ride through a wood
     this.owned.push(cover);
     {
@@ -591,19 +600,6 @@ export class FieldView {
     };
     this.light = lightShared;
     const roads = (this.plan?.roads ?? []).map((r) => ({ pts: r.pts, width: r.id.startsWith('new') ? 12 : 8 }));
-    /* the villages the plan draws: the church where it marks one; the houses in two rows along the road (their number a scheme) */
-    const roadsNear = (x: number, z: number): number | undefined => {
-      let best = 300, yaw: number | undefined;
-      for (const r of this.plan?.roads ?? []) for (let k = 0; k < r.pts.length - 1; k++) {
-        const a = r.pts[k]!, b = r.pts[k + 1]!, vx = b.x - a.x, vz = b.z - a.z, L2 = vx * vx + vz * vz || 1;
-        const t = Math.max(0, Math.min(1, ((x - a.x) * vx + (z - a.z) * vz) / L2)), d = Math.hypot(a.x + vx * t - x, a.z + vz * t - z);
-        if (d < best) { best = d; yaw = Math.atan2(vx, -vz); }
-      }
-      return yaw;
-    };
-    const villages: Village[] = (this.plan?.villages ?? []).map((v) => ({ x: v.x, z: v.z, houses: v.houses ?? 14, church: v.church, stone: v.stone, town: v.town, yaw: roadsNear(v.x, v.z) }));
-    this.villages = villages;
-    const settled = villages.map((v) => settle(v, (x, z) => g.heightAt(x, z)));
     const ways = [...roads, ...settled.flatMap((q) => q.streets.map((pts) => ({ pts, width: 5 })))];
     /* no tree and no grass on a road, in a street, in a house */
     g.lanes = new BrookMap([...ways.map((r) => ({ pts: r.pts, half: r.pts.map(() => r.width / 2) })), ...settled.flatMap((q) => q.shells)]);
@@ -658,12 +654,25 @@ export class FieldView {
       const over = crossings(brooks, roads).map((c) => ({ c, until: taken.find((t) => Math.hypot((c.x + c.to.x) / 2 - t.x, (c.z + c.to.z) / 2 - t.z) < 40)?.until }));
       const wg = await prepareWorks(breathe, this.lifetime.signal, g, works, villages, this.plan?.masonry ?? null, over.map(({ c, until }) => (until === undefined ? c : { ...c, logs: 'left' as const })), this.footing);
       if (!wg || this.dead) { wg?.dispose(); return; }
+      if (this.footing.banks.length) this.crowd!.banks(new Rise(this.footing.banks, (x, z) => g.heightAt(x, z)));   // L-124: the men of the field stand on the banks too
       const wm = worksMaterial(lightShared);
       for (const { c, until } of over) {
         if (until === undefined) continue;
         const deck = new THREE.Mesh(buildWorks(g, [], [], null, [{ ...c, logs: 'taken' }], this.footing, until), wm);
         deck.layers.enable(CASTS);
         this.scene.add(deck); this.owned.push(deck.geometry); this.decks.push({ mesh: deck, until });
+      }
+      /* L-119: the plan's bridges of boats, from their hour to their hour (shared/floatbridge.ts): those of the same hours in one mesh */
+      const floats = this.plan?.masonry?.floats ?? [];
+      for (const hours of new Set(floats.map((b) => `${b.from} ${b.until}`))) {
+        const some = floats.filter((b) => `${b.from} ${b.until}` === hours), boats = new THREE.Mesh(buildFloats(g, some, this.footing), wm);
+        boats.layers.enable(CASTS);
+        this.scene.add(boats); this.owned.push(boats.geometry); this.decks.push({ mesh: boats, until: some[0]!.until, from: some[0]!.from });
+      }
+      /* L-119: the openings of the towers of a wall men stand on (shared/towerdoors.ts) */
+      for (const w of this.plan?.masonry?.walls ?? []) if (w.guard?.length) {
+        const up = (x: number, z: number): number => g.heightAt(x, z), towers = this.plan!.masonry!.towers, doors = new THREE.Mesh(buildDoorways(doorwaysOf(crenelsOf(w, towers, up), towers, w.pts, up)), wm);
+        this.scene.add(doors); this.owned.push(doors.geometry);
       }
       this.worksGeo = wg;
       const worksMesh = new THREE.Mesh(wg, wm);
@@ -699,7 +708,8 @@ export class FieldView {
         const city = new City(g, layout, this.plan.masonry, wm, lightShared, this.plan.blazes, this.compact,
           focus ? g.toLocal(focus.lat, focus.lng) : undefined);
         this.city = city;
-        this.crowd.among((x, z) => city.solidAt(x, z));   // L-75: the troops stand among the houses
+        this.army.housed((x, z) => city.solidAt(x, z) || izba(x, z));   // L-122
+        this.crowd.among((x, z) => city.solidAt(x, z) || izba(x, z));   // L-75: the troops stand among the houses; L-114: and among those of the suburbs
         this.blaze?.on(city.roofs);
         this.scene.add(city.group);
         /* the houses cast (the river does not) */
@@ -993,9 +1003,18 @@ export class FieldView {
     const lines: Line[] = [];
     for (const x of this.units) {
       const col = new THREE.Color(this.colourOf(x.u.side));
-      const path = [...x.trail, { lat: x.lat, lng: x.lng }].map((p) => g.toLocal(p.lat, p.lng));
+      const road = this.army?.roads(x.u.id, Math.floor(this.sec / 60) * 60), here = g.toLocal(x.lat, x.lng), path = [...(road?.came ?? x.trail.map((p) => g.toLocal(p.lat, p.lng))), ...(road?.goes.length ? [] : [here])];
       if (path.length > 1) lines.push({ pts: this.dense(path), width: 1.2, colour: col, lift: 0.6, dash: true });
-      if (x.next) {
+      if (x.next && road?.goes.length) {
+        /* over a bridge or through a gate: along the way its men take (L-119) */
+        const all = [road.came.at(-1) ?? here, ...road.goes], n = all.at(-1)!;
+        let tip = 160;
+        while (all.length > 2 && Math.hypot(n.x - all.at(-2)!.x, n.z - all.at(-2)!.z) < tip) all.splice(-2, 1);
+        const a = all.at(-2)!, len = Math.hypot(n.x - a.x, n.z - a.z) || 1; tip = Math.min(tip, len * 0.35);
+        const neck = { x: n.x - ((n.x - a.x) / len) * tip, z: n.z - ((n.z - a.z) / len) * tip };
+        lines.push({ pts: this.dense([...all.slice(0, -1), neck]), width: 1.6, colour: col, lift: 0.8, sign: true }, { pts: this.dense([neck, n]), width: 0, colour: col, lift: 0.8, sign: true });
+      }
+      else if (x.next) {
         const a = g.toLocal(x.lat, x.lng), n = g.toLocal(x.next.lat, x.next.lng), len = Math.hypot(n.x - a.x, n.z - a.z);
         if (len > 60) {
           const ux = (n.x - a.x) / len, uz = (n.z - a.z) / len, tip = Math.min(160, len * 0.35);
@@ -1121,7 +1140,7 @@ export class FieldView {
       this.sky.fire(this.tmpV.set(dx / dd, 0, dz / dd), f.k * (0.15 + 0.85 * night) * (0.35 + 0.65 * Math.exp(-Math.max(0, dd - f.r) / 6000)));
     }
     crowd.set(this.batRow, this.battalion());
-    for (const d of this.decks) { const up = this.sec / 60 < d.until; if (d.mesh.visible !== up) { d.mesh.visible = up; this.invalidateShadow(); } }
+    for (const d of this.decks) { const up = this.sec / 60 < d.until && this.sec / 60 >= (d.from ?? -Infinity); if (d.mesh.visible !== up) { d.mesh.visible = up; this.invalidateShadow(); } }
     // Sample the timeline once. Labels need the same poses, in rank order.
     this.units = unitsAt(this.o.battle, this.sec / 60);
     const smokeNow = this.army!.update(this.sec, this.camera.position, undefined, this.units);
@@ -2234,8 +2253,8 @@ export class FieldView {
     this.post.raysOn = tier === 'high';
     /* the figures in full (about 1300 triangles a man) and simplified (about 300): field3d/crowd.ts */
     const t = { high: { near: 1600, mid: 6000, far: 160000, trees: 1100, grass: 1 }, mid: { near: 700, mid: 2500, far: 80000, trees: 800, grass: 0.5 },
-      low: { near: 200, mid: 900, far: 30000, trees: 500, grass: 0 } }[tier];
-    if (cpu) Object.assign(t, { near: 70, mid: 320, far: 10500, trees: 240 });
+      low: { near: 200, mid: 900, far: 30000, trees: 500, grass: 0.14 } }[tier];
+    if (cpu) Object.assign(t, { near: 70, mid: 320, far: 10500, trees: 240, grass: 0.03 });
     if (this.crowd) Object.assign(this.crowd.budget, { near: t.near, mid: t.mid, far: t.far });
     this.trees?.setRadius(t.trees);
     this.wood?.setRadius(cpu ? 24 : { high: 60, mid: 44, low: 28 }[tier]);
@@ -2731,7 +2750,7 @@ export class FieldView {
     const cam = this.camera, fwd = cam.getWorldDirection(new THREE.Vector3());
     const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1);
     const from = cam.position.clone().addScaledVector(fwd, 1.3).addScaledVector(up, -0.03), yaw = Math.atan2(fwd.x, -fwd.z);
-    const ground = (x: number, z: number): number => g.heightAt(x, z);
+    const ground = (x: number, z: number): number => g.heightAt(x, z) + (this.crowd?.over(x, z) ?? 0);
     /* F-40: the men of the ranks near the muzzle, on a field where two sides stand: the piece's own side and the other. With
        comrades before the muzzle the trigger is not pulled; the ball can meet only a man of the other side. */
     const own = this.o.ix.equipment.get(arm.equipmentId)?.sides ?? [], field = new Set(this.o.battle.units.map((u) => u.side)).size > 1;
