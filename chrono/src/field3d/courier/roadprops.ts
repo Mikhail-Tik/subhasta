@@ -155,6 +155,7 @@ export function roadProps(scene:T.Scene,_u:Air) {
   const q=new T.Quaternion(), twine=new T.Object3D(),grasp=new T.Vector3();
   ends.frustumCulled=false;scene.add(ends);
   return {
+    stuck,
     tie(origin:T.Vector3,b:Bones,turn:number,scale:number){
       for(const i of [0,1]){
         const hand=5+i*3;

@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { STUFF } from '../room/cloth';
+import { STUFF, FOLD } from '../room/cloth';
 import { KIND } from '../room/skeleton';
 import { ease } from './way';
 
@@ -8,22 +8,37 @@ import { ease } from './way';
 export function expression(body:T.Mesh, id:string, scale:number) {
   const head=body.children.find(c=>c.name==='Лицо вблизи') as T.Mesh|undefined;
   const veteran=id==='old', helper=id==='helping', woman=id==='yard-at-dawn';
-  const glance={value:new T.Vector2()};
+  const pivot=new T.Vector4(0,0,0,0);
+  const glance={value:new T.Vector2(),pivot};
+  const visitor=helper||woman||id==='path'||id==='clear'||id==='nearWheel'||id==='farWheel';
   if(!head)return glance;
   const a=head.geometry.attributes,p=a.position,ink=a.color;
   const lid=(i:number)=>(a.aSkin.getX(i)>>8)===KIND.lid;
-  let eyes=0,y=0,gap=0;
+  // The irises are caps on the whites, separated by a few hundredths
+  // of a millimetre. Rotate both about the centre of each eye. Translating
+  // the cap alone used to sink half the pupil into the white.
+  const extent=new T.Box3(), point=new T.Vector3();
+  // On the recipient's face the aperture is below the centre of the
+  // globe. Seat it under the lid, particularly for the elevated view.
+  const forward=scale*(helper?.00212:visitor?.00076:0);
+  const down=helper?.00228*scale:0;
   for(let i=0;i<p.count;i++) {
     if(!lid(i))continue;
-    const value=ink.getX(i);
-    // The white of the eye stays in its socket. Mark only the pupil,
-    // iris and glint in the otherwise unused second lid coordinate.
-    if(value<.086||value>.8)a.aSkin.setY(i,1);
-    y+=p.getY(i);gap+=Math.abs(p.getX(i));eyes++;
+    point.set(Math.abs(p.getX(i)),p.getY(i),p.getZ(i));
+    extent.expandByPoint(point);
+    a.aSkin.setY(i,1);
+    if(visitor) {
+      const light=ink.getX(i);
+      const k=light>.78?1.58:light>.16?1.14:.81;
+      ink.setXYZ(i,light*k,ink.getY(i)*k,ink.getZ(i)*k);
+      p.setY(i,p.getY(i)-down);
+      p.setZ(i,p.getZ(i)-forward);
+    }
   }
-  if(!eyes)return glance;
-  const mid=y/eyes;
-  gap/=eyes;
+  if(extent.isEmpty())return glance;
+  extent.getCenter(point);
+  const gap=point.x, mid=point.y, radius=(extent.max.y-extent.min.y)*.5;
+  pivot.set(gap,mid-down,point.z-forward,1/Math.max(.009,radius));
   const colour=new T.Color(),grey=new T.Color(.32,.285,.234),ash=new T.Color(.118,.102,.086);
   const ochre=new T.Color(.178,.14,.083);
   for(let i=0;i<p.count;i++) {
@@ -33,7 +48,34 @@ export function expression(body:T.Mesh, id:string, scale:number) {
     const dx=Math.abs(x)-gap/scale;
     const socket=Math.exp(-((dx/.021)**2+(dy/.011)**2));
     if(z<0&&socket>.001&&fiber===STUFF.skin){
-      p.setY(i,p.getY(i)+socket*(.0007+dy*.53));
+      // The closed lid is tucked just inside the globe. Test its
+      // radius, not UVs, so duplicated edges move by the same amount.
+      const inner=(dx*scale)**2+(dy*scale)**2+(z-point.z)**2 < (.975*radius)**2;
+      if(visitor&&inner) {
+        p.setY(i,p.getY(i)-down);
+        p.setZ(i,z-forward);
+      } else {
+        const open=helper?.0015+dy*.24+.0011*Math.tanh(344*(dy+.003))
+          :woman?.0008+dy*.33+.00071*Math.tanh(460*dy)
+          :visitor?.00088+dy*.69+.00096*Math.tanh(460*dy):.0007+dy*.53;
+        p.setY(i,p.getY(i)+socket*open);
+      }
+    }
+    if(visitor&&fiber===STUFF.skin){
+      const temple=ease(.043,.077,Math.abs(x));
+      const under=dy+.012-.19*dx;
+      const fold=Math.exp(-((dx/.017)**2+(under/.0025)**2));
+      const brow=Math.exp(-((dx/.021)**2+((dy-.012)/.005)**2));
+      const cheek=Math.exp(-((dx/.025)**2+((dy+.029)/.017)**2));
+      const stubble=woman?0:ease(-.032,-.067,dy)*ease(-.093,-.068,dy);
+      const soot=.5+.31*Math.sin(821*x+13*Math.cos(z*385))+.19*Math.sin(782*dy+593*x);
+      const tone=.958-.22*brow-.19*fold-.19*socket-.24*stubble*soot-.11*temple;
+      ink.setXYZ(i,ink.getX(i)*tone,ink.getY(i)*(tone-.086*cheek),ink.getZ(i)*(tone-.05*cheek));
+    }
+    if(visitor&&fiber===STUFF.hair&&Math.abs(dx)<.027&&dy>.004&&dy<.027&&z<0) {
+      // Bright daylight picks out every separate eyebrow hair.
+      colour.fromBufferAttribute(ink,i).lerp(ash,.42);
+      ink.setXYZ(i,colour.r,colour.g,colour.b);
     }
     if(!veteran)continue;
     colour.fromBufferAttribute(ink,i);
@@ -78,6 +120,33 @@ export function expression(body:T.Mesh, id:string, scale:number) {
         g.position.setZ(i,scale*(z-.006*brow+.002*fold-.007*knot));
         g.color.setXYZ(i,colour.r,colour.g,colour.b);
       }
+    }
+    const arm=g.aSkin.getX(i)&15;
+    if(visitor&&!woman&&(arm===4||arm===7)&&y<.994){
+      // The cuff, braid and inner sleeve share one axis at the wrist.
+      // Leave leather, fingers and palm in the original hand socket.
+      const snug=.31*ease(.979,.831,y);
+      g.position.setX(i,scale*(x-(x-Math.sign(x)*.23)*snug));
+      g.position.setZ(i,scale*(z-(z+.005)*snug));
+    }
+    if(visitor && !woman && texture===STUFF.wool && y>.82 && y<1.47){
+      // Reduce the balloon of the sleeve cap, preserving the shoulder
+      // strap and the shirt underneath. Creases taper off below the cuff.
+      const shoulder=g.aStuff.getY(i)===FOLD.sleeve&&y>1.071;
+      const place=ease(1.06,1.32,y)*ease(1.45,1.39,y);
+      const band=shoulder?place:0;
+      const crease=Math.sin(117*y+16*x-51*z+2*Math.sin(46*z+23*x));
+      const gather=ease(.911,1.078,y)*ease(1.34,1.139,y);
+      const fold=gather*(.57*crease+.43*Math.sin(149*y-17*x+23*z));
+      if(shoulder) {
+        const fit=.13*band-.033*fold;
+        g.position.setX(i,scale*(x-(x-Math.sign(x)*.193)*fit));
+        g.position.setZ(i,scale*z*(1-fit));
+      }
+      const shade=.924+.138*rough+.09*fold-.116*band;
+      colour.fromBufferAttribute(g.color,i).multiplyScalar(shade);
+      if(arm!==2)colour.lerp(ochre,.082*rough*rough);
+      g.color.setXYZ(i,colour.r,colour.g,colour.b);
     }
     if(veteran && (texture===STUFF.wool||texture===STUFF.linen)){
       colour.fromBufferAttribute(g.color,i);

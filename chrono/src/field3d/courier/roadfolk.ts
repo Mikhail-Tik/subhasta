@@ -2,7 +2,7 @@ import * as T from 'three';
 import { buildPeople, type OutOfDoors } from '../room/people';
 import { soldierOf } from '../room/peoples';
 import { expression, blink } from './glances';
-import { KIND, BONES, SHOULDER, type Bones, hang, layOut, led, qmul, turnX, turnY, type Arm, type V3 } from '../room/skeleton';
+import { KIND, BONES, SHOULDER, type Bones, hang, layOut, led, qmul, turnX, turnY, turnZ, turned, between, type Arm, type V3 } from '../room/skeleton';
 import { TO_CAP } from '../room/greetings';
 import type { Act, Figure } from '../../types/sandbox';
 import { type Air, atmosphere } from './air';
@@ -27,11 +27,11 @@ const people:Spec[]=[
   {id:'nearest',meeting:'friends',x:280,side:3.57,turn:-79,act:'carry',hat:'forage'},
   {id:'other',meeting:'friends',x:280,side:4.55,turn:-79,act:'carry',hat:'bare'},
   {id:'sleep',meeting:'drummer',x:367.03,side:4.59,turn:57,act:'doze',lift:.61,sitting:true,hat:'bare',age:19},
-  {id:'clear',meeting:'bridge',x:455.2,side:3.64,turn:52,act:'wait',officer:true},
+  {id:'clear',meeting:'bridge',x:455.38,side:3.64,turn:52,act:'wait',officer:true},
   {id:'call',meeting:'hail',x:550,side:3.58,turn:32,act:'listen',officer:true,hat:'forage'},
   {id:well.person.id,meeting:'water',x:639.7,side:13.75,turn:48,act:'wait',age:43},
-  {id:'nearWheel',meeting:'push',x:778.48,side:4.02,turn:-79,act:'hold',hat:'bare'},
-  {id:'farWheel',meeting:'push',x:778.52,side:4.77,turn:-66,act:'hold',hat:'forage'},
+  {id:'nearWheel',meeting:'push',x:778.542,side:4.132,turn:-79,act:'hold',hat:'bare'},
+  {id:'farWheel',meeting:'push',x:778.612,side:4.77,turn:-66,act:'hold',hat:'forage'},
   {id:'sole',meeting:'shoe',x:923.85,side:3.71,turn:74,act:'mend',sitting:true,hat:'bare'},
   {id:'relief',meeting:'shoe',x:925,side:4.12,turn:56,act:'laugh',hat:'forage'},
   {id:'arrival',meeting:'town',x:1005.1,side:4.28,turn:87,act:'wait',hat:'bare',sitting:true,lift:.55},
@@ -70,7 +70,7 @@ const wave=(a:number,b:number,t:number)=>ease(a,a+.58,t)*(1-ease(b-.76,b,t));
 
 // Work on the shared skeleton after its breathing / looking poses. The
 // model, skin, IK, cloth and eye movements all come from the room kit.
-function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
+function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array,board:T.Matrix4) {
   const visit=p.meeting==='town'||p.meeting==='water'?1:j.ride.encounters.visits[p.meeting].count;
   const again=visit>1?Math.sin(visit*1.89+.31*p.x):0;
   const lead=(side:-1|1,arm:Arm,k=1)=>led(b,side,arm,k,s,p.meeting==='water'?SHOULDER.woman:SHOULDER.man);
@@ -78,9 +78,20 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
   const look=Math.atan2(p.x-h.x,centre(p.x)+p.side-h.z)-T.MathUtils.degToRad(p.turn);
   const glance=(f:number)=>{b.q[2]=qmul(turnY(f*T.MathUtils.clamp(Math.atan2(Math.sin(look),Math.cos(look)),-.94,.94)),qmul(turnX(.17*f),b.q[2]))};
   switch(p.meeting) {
-    case 'aside':
-      glance(.38*watch);
-      lead(again>0?-1:1,aim([.145,1.04+.061*Math.sin(t*2),-.18]),wave(1,4.7,t)); break;
+    case 'aside': {
+      // Turn one shoulder out of the way, lift a warning hand and take
+      // a little weight on the rear foot as the rider goes by.
+      const hand=wave(.24,4.69,t), lean=wave(1.06,4.12,t);
+      const side=again>0?-1:1;
+      b.q[1]=qmul(turnZ(-.096*lean),qmul(turnY(-.21*hand),b.q[1]));
+      b.t[2][0]+=.038*lean;
+      b.t[14][2]+=.083;b.t[13][2]+=.032;
+      lead(side===1?-1:1,hang({at:[.116,1.075+.041*lean,-.164],free:true,
+        fingers:[-.6,-.57,-.33],palm:[-.32,.29,.9],curl:.49}));
+      lead(side,hang({at:[.315+.187*lean,1.234+.074*Math.sin(t*2),-.246],free:true,
+        palm:[.12,.22,-.93],fingers:[.91,.28,.07],curl:.16}),hand);
+      break;
+    }
     case 'prayer': {
       // Step clear, acknowledge the approaching rider, then uncover.
       // When he draws level, the gaze leaves the hand and follows him.
@@ -127,7 +138,9 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
     case 'bridge': {
       const recognise=wave(.18,9.12,t);
       const order=wave(2.45,7.43,t), sweep=ease(2.53,3.82,t)-ease(4.33,5.09,t)+ease(5.16,6.45,t);
-      glance(watch*recognise);
+      b.q[2]=qmul(turnX(-.058*(1-recognise)),b.q[2]);
+      lead(-1,hang({at:[.141,1.075+.018*Math.sin(2.03*t),-.183],free:true,
+        fingers:[-.83,-.22,-.14],palm:[-.25,.5,.81],curl:.45}),recognise);
       b.q[1]=qmul(turnY((.19-.4*sweep)*order),b.q[1]);
       b.q[2]=qmul(turnY(-.38*wave(2.58,4.24,t)),b.q[2]);
       lead(1,hang({at:[.28+.376*sweep,1.49+.238*Math.sin(sweep*3.14)-.197*sweep,-.244],
@@ -189,20 +202,21 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
     }
     case 'push': {
       const near=p.id==='nearWheel';
-      const effort=wave(.69,2.89,t)+wave(3.09,4.9,t)+wave(4.93,6.78,t);
+      const beat=t-(near?0:.31);
+      const effort=wave(.69,2.89,beat)+wave(3.09,4.9,beat)+wave(4.93,6.78,beat);
       const slip=near?ease(5.74,6.17,t)*(1-ease(6.28,7.21,t)):0;
       const laugh=near?0:wave(6.03,8.72,t);
       const brace=.29+.94*effort-.28*wave(6.92,9.51,t);
-      const bow=.32*brace+.3*slip;
-      const heave=.019*effort*Math.sin(8.3*t+again);
-      const turn=near?wave(4.51,7.84,t):wave(5.32,9.34,t);
-      glance(turn*(near?.94:.83));
-      b.q[2]=qmul(turnX((near?.32:.25)*turn),b.q[2]);
-      b.q[1]=qmul(turnY(turn*(near?.49:.62)),qmul(turnX(-bow),b.q[1]));
-      b.q[2]=qmul(turnY((near?.57:.48)*turn+.31*wave(.64,2.98,t)),
-        qmul(turnX(-.39*slip+laugh*(.054+.043*Math.sin(t*12.8))),b.q[2]));
-      b.t[2][2]-=.441*bow;
-      b.t[2][1]-=.172*bow+heave+.021*laugh*Math.sin(t*12.8);
+      const turn=near?wave(3.87,5.88,t):wave(5.06,8.58,t);
+      const bow=(near?.302:.261)*brace+.237*slip-.076*turn+.084;
+      // Pitch and yaw are applied about the waist. Carry the collar
+      // and the base of the neck through exactly the same arc.
+      const previous=turned(b.q[1],[0,.43*s,0]);
+      b.q[1]=qmul(turnY(turn*(near?.52:.464)),qmul(turnX(-bow),b.q[1]));
+      const neck=turned(b.q[1],[0,.43*s,0]);
+      for(let i=0;i<3;i++)b.t[2][i]+=neck[i]-previous[i];
+      b.q[2]=qmul(turnY(near?.23:-.074),qmul(turnX(-.23-.12*slip+.056*laugh*Math.sin(t*12.8)),b.q[2]));
+      b.t[2][1]-=.009*effort*Math.sin(8.3*beat+again);
       if(near){
         for (const i of [0,1,2,9,12])b.t[i][1]-=.149*slip;
         b.t[14][2]+=.33*slip;
@@ -210,11 +224,18 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
         b.t[10][2]-=.159*slip;
       }
       rows[12*BONES+15]=laugh*(.56+.39*Math.sin(t*12.8));
+      // Follow the actual board as it rolls out of the rut. The heel
+      // of the palm rests on its rear face; the fingers curl over the edge.
+      const normal=new T.Vector3(0,0,-1).transformDirection(board);
+      const wrist=new T.Vector3();
       for (const side of [-1,1] as const) {
-        const lower=wave(6.13,9.6,t)*(side===1?.93:.64);
-        const reach=.356+(near?.01:0)+.051*effort;
-        lead(side,hang({at:[.104+.123*lower+.17*slip,1.059+.028*side-.197*lower-.091*slip,
-          -reach+.296*lower],free:true,palm:[.09,-.35,-1],fingers:[.07,.9,-.35],curl:.24+.19*lower}));
+        const lower=wave(near?6.13:6.56,9.6,t)*(side===1?.93:.64);
+        const across=(near?-.287:.261)+side*.124;
+        const level=.982+(near?.016:-.014)*side-.043*slip;
+        wrist.set(across,level,1.113+.0255+.016*s).applyMatrix4(board).multiplyScalar(1/s);
+        lead(side,hang({at:[side*wrist.x,wrist.y,wrist.z],free:true,
+          palm:[side*normal.x,normal.y,normal.z],fingers:[.012,1,.023],curl:.27}));
+        lead(side,aim([.245,.844,-.103],.34),lower);
       }
       break;
     }
@@ -277,6 +298,7 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
       velvet+=vec3(.43,.233,.078)*edge*smoothstep(-.2,.69,dot(n,sun()));
       paint(air(velvet*k,w));`};
   const props=roadProps(scene,u), palm=new T.Vector3(), hand=new T.Quaternion();
+  const board=new T.Matrix4(), actor=new T.Matrix4();
   const view=new T.Frustum(),projection=new T.Matrix4(),bound=new T.Sphere();
   const actors=people.map(p=>{
     const f=figure(p), s=f.height!/1.7;
@@ -307,18 +329,50 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
         }
       }
     }
-    const mesh=human.mesh, far=mesh.children[0], shade=mesh.children[1];
+    const mesh=human.mesh, far=mesh.children[0] as T.Mesh, shade=mesh.children[1];
     let rows:Float32Array|undefined;
-    const mat=mesh.material as T.MeshStandardMaterial;
-    const bind=mat.onBeforeCompile.bind(mat);
-    mat.onBeforeCompile=(shader,renderer)=>{
-      bind(shader,renderer);
-      rows=shader.uniforms.uBones.value.image.data;
-      shader.uniforms.glance=gaze;
-      const eye='if (kind == '+KIND.lid+') { p.y = mix(';
-      shader.vertexShader='uniform vec2 glance;\n'+shader.vertexShader.replace(eye,
-        'if (kind == '+KIND.lid+') { p.xy+=skin.y*glance; p.z-=skin.y*.00039; p.y = mix(');
-    };
+    for(const layer of [mesh,far]) {
+      const near=layer===mesh;
+      const mat=layer.material as T.MeshStandardMaterial;
+      const bind=mat.onBeforeCompile.bind(mat);
+      mat.customProgramCacheKey=()=>near?'courier-road-near':'courier-road-far';
+      mat.onBeforeCompile=(shader,renderer)=>{
+        bind(shader,renderer);
+        rows=shader.uniforms.uBones.value.image.data;
+        // The same screen-space pattern on either side of each transition.
+        // Every pixel is assigned to just one model, including on a seek.
+        shader.vertexShader=shader.vertexShader
+          .replace('vCamNear < 9.0','vCamNear < 9.4')
+          .replace('vCamNear >= 9.0','vCamNear >= 8.6');
+        shader.fragmentShader=shader.fragmentShader.replace('#include <clipping_planes_fragment>',/* glsl */`
+          #include <clipping_planes_fragment>
+          float stipple=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+          if (stipple ${near?'<':'>='} smoothstep(8.6,9.4,vCamNear)) discard;
+        `);
+        if(!near)return;
+        shader.uniforms.glance=gaze;
+        shader.uniforms.eyeCentre={value:gaze.pivot};
+        const eye='if (kind == '+KIND.lid+') { p.y = mix(';
+        shader.vertexShader='uniform vec2 glance; uniform vec4 eyeCentre; varying float headDetail;\n'+shader.vertexShader
+          .replace('aFace < .5 ||','aFace < .5 || (vCamNear > 6.2 && vCamNear < 7.3) ||')
+          .replace('#include <begin_vertex>','#include <begin_vertex>\nheadDetail=aFace;')
+          .replace(eye,/* glsl */`
+            if(kind==${KIND.lid}){
+              vec3 pivot=vec3(sign(p.x)*eyeCentre.x,eyeCentre.yz);
+              vec2 sn=clamp(glance*skin.y*eyeCentre.w,vec2(-.22),vec2(.22));
+              vec2 cs=sqrt(1.-sn*sn);
+              p-=pivot;
+              p.xz=mat2(cs.x,sn.x,-sn.x,cs.x)*p.xz;
+              p.yz=mat2(cs.y,sn.y,-sn.y,cs.y)*p.yz;
+              p+=pivot;
+              p.y=mix(`);
+        shader.fragmentShader='varying float headDetail;\n'+shader.fragmentShader
+          .replace('#include <color_fragment>',/* glsl */`
+            if(headDetail>.5 && ((headDetail>1.5)==(stipple<smoothstep(6.2,7.3,vCamNear)))) discard;
+            #include <color_fragment>
+          `);
+      };
+    }
     scene.add(mesh);
     // Frustum culling and the distance gate happen before skinning.
     // Warm both meshes and the face during the 1-pixel preparation pass.
@@ -352,10 +406,10 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
         return;
       }
       mesh.updateMatrixWorld();
-      const d=camera.position.distanceTo(mesh.position);
-      const close=warm||d<10;
+      const d=Math.hypot(x-xx,camera.position.z-z);
+      const close=warm||d<9.4;
       mesh.layers.mask=close?1:0;
-      far.visible=warm||d>8;
+      far.visible=warm||d>=8.6;
       shade.visible=warm || d<15;
       human.update(time+p.x*.72,'field',spaces);
       if (warm) for(const child of mesh.children) child.visible=true;
@@ -364,7 +418,7 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
       // The default room selector remembers the previous render camera.
       const face=mesh.children[2]?.name==='Лицо вблизи'?mesh.children[2]:undefined;
       if (face) {
-        face.visible=warm||d<6.75;
+        face.visible=warm||d<7.3;
         const scale=12*BONES+1;
         rows[scale]=Math.abs(rows[scale])*(face.visible?-1:1);
       }
@@ -373,20 +427,42 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
         for (let k=0;k<3;k++) bones.t[i][k]=rows[12*i+k+4];
       }
       bones.curl[0]=rows[12*BONES+2];bones.curl[1]=rows[12*BONES+3];
-      posture(p,s,bones,t,j,rows);
-      const nearWheel=p.id==='nearWheel';
-      const gazeAt=p.id==='old'?wave(4.52,9.92,t):nearWheel?wave(4.1,7.16,t)
-        :p.id==='farWheel'?wave(4.87,8.91,t):p.id==='helping'?wave(.01,4.04,r.delivery):0;
-      if(p.id==='old'||p.meeting==='push'||p.id==='helping'){
-        const beat=p.id==='old'?3.85:nearWheel?4.22:p.id==='helping'?2.87:3.33;
-        rows[12*BONES]=blink(t,beat);
-        gaze.value.set(.0017*Math.sin(t*.84+p.x)-.00143*gazeAt,-.0012+.00342*gazeAt);
+      if(p.meeting==='push') {
+        props.stuck.updateMatrixWorld();
+        actor.makeRotationY(T.MathUtils.degToRad(p.turn)).premultiply(mesh.matrixWorld);
+        board.copy(actor).invert().multiply(props.stuck.matrixWorld);
       }
-      if(p.meeting==='water'){
-        const since=r.elapsed-r.water.returned;
-        const lookUp=r.water.served&&r.water.returned>=0?wave(.73,4.35,since):0;
-        rows[12*BONES]=blink(t,1.37);
-        gaze.value.set(.00094*Math.sin(t*2.1)+.0025*wave(2.21,5.14,since),-.00165+.0031*lookUp);
+      posture(p,s,bones,t,j,rows,board);
+      // Catch the rider's eye, then turn back to the work. The raised
+      // chin, moving pupil and blink have independent rhythms. Let the
+      // second man at the wagon look up only after his partner slips.
+      const nearWheel=p.id==='nearWheel';
+      const since=r.elapsed-r.water.returned;
+      const reply=r.water.served&&r.water.returned>=0;
+      const attention=p.id==='path'?wave(.49,4.47,t)
+        :p.id==='clear'?wave(.23,2.93,t)+wave(4.57,7.38,t)
+        :p.meeting==='water'&&reply?wave(.67,3.66,since)
+        :nearWheel?wave(3.78,5.78,t)
+        :p.id==='farWheel'?wave(5.19,8.32,t)
+        :p.id==='helping'?coming*(1-ease(2.91,4.51,r.delivery)):0;
+      const clock=p.id==='helping'?r.delivery:t;
+      const beat=p.id==='old'?3.85:nearWheel?4.29:p.id==='helping'?1.86:p.meeting==='water'?1.37:3.33;
+      if(p.id==='path'||p.id==='clear'||p.id==='old'||p.meeting==='push'||p.meeting==='water'||p.id==='helping'){
+        const a=Math.atan2(xx-x,z-camera.position.z)-mesh.rotation.y-T.MathUtils.degToRad(p.turn);
+        const yaw=Math.atan2(Math.sin(a),Math.cos(a));
+        const pitch=Math.atan2(camera.position.y-mesh.position.y-1.568*s,Math.max(.36,d));
+        const target=attention*(1-ease(2.29,2.99,Math.abs(yaw)));
+        if(target>0){
+          const limit=p.meeting==='push'?1.56:1.112;
+          const sweep=T.MathUtils.clamp(.91*yaw,-limit,limit);
+          const chin=T.MathUtils.clamp(pitch*.91+.056,-.216,.653);
+          const roll=.033*Math.sin(1.3*clock+p.x);
+          bones.q[2]=between(bones.q[2],qmul(turnY(sweep),qmul(turnX(chin),turnZ(roll))),target);
+        }
+        const old=p.id==='old'?wave(4.52,9.92,t):0;
+        rows[12*BONES]=blink(clock,beat);
+        gaze.value.set(.0008*Math.sin(clock*1.59+p.x)-.00135*old-.0012*target*yaw,
+          -.00118+.00309*old+.00212*target);
       }
       if(p.id==='helping'){
         const f=coming*4.56;
