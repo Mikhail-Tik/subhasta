@@ -13,8 +13,9 @@ import { Meeting, PLACE } from './meeting';
 import { Voices } from './talk';
 
 export interface Stage { scene: THREE.Scene; meeting: Meeting; boy: Boy; prince: Prince; coach: Coach; sun: THREE.DirectionalLight; voices: Voices; frame: (t: number) => void; triangles: () => number; dispose: () => void }
-/** the sun about an hour up, to the east-north-east: low, warm, from the horses' side and a little toward us */
-export const SUN = new THREE.Vector3(0.74, 0.27, 0.62).normalize();
+/** the sun about an hour up: low, warm, on the coach's near side and a little from behind it, so that it models the old man's face from
+    his right; the boy, who looks up at him, stands against it and is lit by the open sky behind the coach */
+export const SUN = new THREE.Vector3(-0.35, 0.32, 0.88).normalize();
 
 export async function stage(): Promise<Stage> {
   const [{ body, motion }, plain] = await Promise.all([load1837(), loadLiving()]); await skinReady();
@@ -23,7 +24,9 @@ export async function stage(): Promise<Stage> {
   const sun = new THREE.DirectionalLight(0xffd9a8, 3.3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const c = sun.shadow.camera; c.left = c.bottom = -3.6; c.right = c.top = 3.6; c.near = 1; c.far = 30; sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.014; sun.shadow.radius = 3.5;
   sun.target.position.set(0.2, 1.3, 0.2); sun.position.copy(sun.target.position).addScaledVector(SUN, 14); scene.add(sun, sun.target);
   /* what the dusty road throws back up into a face turned from the sun */
-  const bounce = new THREE.DirectionalLight(0xe9c9a0, 0.55); bounce.position.set(-0.6, -0.35, -0.75); scene.add(bounce);
+  const bounce = new THREE.DirectionalLight(0xe6d6c0, 0.3); bounce.position.set(-0.6, -0.35, -0.75); scene.add(bounce);
+  /* the clear sky to the north-west, over the coach's roof: the light of every face turned from the sun (it casts no shadow) */
+  const open = new THREE.DirectionalLight(0xdfe9f6, 1.25); open.position.set(-0.55, 0.55, -0.65); scene.add(open);
   ground(scene); sky(scene);
   const car = coach(); car.group.position.z = PLACE.coachZ; scene.add(car.group);
   const prince = makeKutuzov(body, motion), boy = makeGrishka(plain.body, motion), voices = new Voices(), meeting = new Meeting(motion, boy, prince, voices);

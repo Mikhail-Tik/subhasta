@@ -6,11 +6,12 @@
    Dress (the card `kutuzov` of field3d/room/likeness.ts): «в сюртуке без эполет, в белой фуражке без козырька, в шарфе через плечо и
    с нагайкой в руке» — so he was seen with the army some days later; that he sat in the carriage so on the 16th is ours (reconstruction). */
 import * as THREE from 'three';
-import type { Body, Motion } from '../living/data';
+import type { Body, Motion, Part } from '../living/data';
+import { mixOf } from '../living/man';
 import { cloth } from '../living/look';
 import { makePerson, type Looks, type Person } from '../living/person';
 import { own, smooth, type V } from '../living/q';
-import { ownFace, type Cast, type Soften, type Touch } from './build';
+import { jointsOf, ownFace, type Cast, type Soften, type Touch } from './build';
 import head from './kutuzov-head.json';
 
 const bytes = (b64: string): Uint8Array => { const t = atob(b64), out = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) out[i] = t.charCodeAt(i); return out; };
@@ -48,9 +49,13 @@ export interface Prince { person: Person; cap: THREE.Mesh; /** puts the cap wher
 /** `body` must be the file with the wardrobe of 1837 laid over (data.ts `load1837`): its coat, cut much as that of 1812, is worn here */
 export function makeKutuzov(body: Body, motion: Motion): Prince {
   const b: Body = { ...body, faces: { ...body.faces, kutuzov: ownFace(body, KUTUZOV.shape, kutuzovCast(), TOUCH, SOFT, 4) } };
+  /* the coat of 1837 has a tall rolled collar that stands off the neck; that of 1812 stands lower and lies close to it */
+  const J = jointsOf(b, mixOf(b, KUTUZOV.shape)), nk: V = J[b.index.nk1!]!;
+  const collar = (P: Float32Array, part: Part): void => { if (!part.mark) return; let low = 9, high = -9; for (let v = 0; v < part.n; v++) if (part.mark[v]) { low = Math.min(low, P[3 * v + 1]!); high = Math.max(high, P[3 * v + 1]!); }
+    for (let v = 0; v < part.n; v++) { if (!part.mark[v]) continue; const o = 3 * v, h = (P[o + 1]! - low) / Math.max(1e-4, high - low), k = 1 - 0.2 * smooth(0.1, 0.9, h); P[o] = P[o]! * k; P[o + 2] = nk[2] + 0.012 + (P[o + 2]! - nk[2] - 0.012) * k; P[o + 1] = low + (P[o + 1]! - low) * 0.6; } };
   const person = makePerson(b, motion, KUTUZOV, (th) => { void th; return [
     { part: 'trousers37', material: cloth({ color: KUTUZOV.trousers, kind: 1, dust: 0.3, seed: 3 }) }, { part: 'boots', material: cloth({ color: 0x15130f, kind: 3, dust: 0.5, rough: 0.6 }) },
-    { part: 'officer', material: cloth({ color: GREEN, kind: 1, dust: 0.32, seed: KUTUZOV.seed, collar: RED, rough: 0.95 }) }, { part: 'officerButtons', material: new THREE.MeshStandardMaterial({ color: GILT, metalness: 0.85, roughness: 0.38 }) },
+    { part: 'officer', material: cloth({ color: GREEN, kind: 1, dust: 0.32, seed: KUTUZOV.seed, collar: RED, rough: 0.95 }), change: collar }, { part: 'officerButtons', material: new THREE.MeshStandardMaterial({ color: GILT, metalness: 0.85, roughness: 0.38 }) },
     { part: 'stock', material: cloth({ color: 0x0d0d0e, kind: 1, dust: 0.05 }) }]; });
   /* his smile is his own: the fit's mouth turns down at rest, and the crowd's gladness of field3d/room is too slight for it. The corners
      go up and out, the left more than the right (the hurt side is slower: «усмешка»); the cheeks rise under the eyes and close them
@@ -63,18 +68,18 @@ export function makeKutuzov(body: Body, motion: Motion): Prince {
   const cap = forage(person, KUTUZOV.cap), rig = person.man.rig, hi = rig.i.head!, off: V = [person.crown[0] - rig.J[hi]![0], person.crown[1] - rig.J[hi]![1], person.crown[2] - rig.J[hi]![2]];
   person.under.uBand.value.set(person.crown[1] + 0.02, person.crown[2], 0.17, 0);
   /* (it sits back from the brow, its front edge higher than its back) */
-  off[1] += 0.024; off[2] -= 0.006; const back = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -0.17);
+  off[1] += 0.017; off[2] -= 0.004; const back = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -0.13);
   const wear = (): void => { const W = rig.W[hi]!, X = rig.X[hi]!, q = new THREE.Quaternion(W[0], W[1], W[2], W[3]), p = new THREE.Vector3(...off).applyQuaternion(q); cap.quaternion.copy(q).multiply(back); cap.position.set(X[0] + p.x, X[1] + p.y, X[2] + p.z); };
   return { person, cap, wear };
 }
 
 /* the forage cap without a peak: a band of the head's own outline, the crown wider than the band and soft, its top flat and a little
    sunk, leaning back and to one side as a worn cap does. From the band's lower edge up: how wide (of the band), how high (m). */
-const PROFILE: [number, number][] = [[1.0, -0.012], [1.012, -0.006], [1.014, 0.014], [1.012, 0.032], [1.03, 0.037], [1.1, 0.045], [1.175, 0.055], [1.2, 0.064], [1.18, 0.072], [1.06, 0.078], [0.8, 0.079], [0.45, 0.077], [0, 0.075]];
+const PROFILE: [number, number][] = [[1.0, -0.01], [1.012, -0.005], [1.014, 0.01], [1.014, 0.024], [1.004, 0.027], [1.03, 0.031], [1.09, 0.037], [1.135, 0.044], [1.14, 0.05], [1.1, 0.055], [0.95, 0.056], [0.6, 0.052], [0, 0.049]];
 function forage(person: Person, color: number): THREE.Mesh {
   const A = 48, pos: number[] = [], hollow: number[] = [], ix: number[] = [];
-  PROFILE.forEach(([r, y], j) => { for (let i = 0; i < A; i++) { const a = (i / A) * 2 * Math.PI, R = person.brim(a) + 0.0045, hi = Math.max(0, (y - 0.034) / 0.045), sag = 0.006 * hi * Math.sin(2 * a + 1.1) + 0.004 * hi * Math.sin(5 * a + own('cap', 1) * 6);
-    pos.push(Math.sin(a) * R * r + 0.004 * hi, y + sag * 0.6 - 0.008 * hi * Math.cos(a), Math.cos(a) * R * r - 0.012 * hi + sag); hollow.push(j === 4 ? 0.06 : 0);
+  PROFILE.forEach(([r, y], j) => { for (let i = 0; i < A; i++) { const a = (i / A) * 2 * Math.PI, R = person.brim(a) + 0.0045, hi = Math.max(0, (y - 0.027) / 0.028), sag = 0.006 * hi * Math.sin(2 * a + 1.1) + 0.004 * hi * Math.sin(5 * a + own('cap', 1) * 6);
+    pos.push(Math.sin(a) * R * r + 0.004 * hi, y + sag * 0.6 - 0.008 * hi * Math.cos(a), Math.cos(a) * R * r - 0.012 * hi + sag); hollow.push(j === 4 ? 0.09 : 0);
     if (j < PROFILE.length - 1) { const c = j * A + i, d = j * A + ((i + 1) % A); ix.push(c, d, d + A, c, d + A, c + A); } } });
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('hollow', new THREE.Float32BufferAttribute(hollow, 1)); g.setIndex(ix); g.computeVertexNormals();
   const m = new THREE.Mesh(g, cloth({ color, kind: 0, dust: 0.25, seed: 5, rough: 0.96 })); m.frustumCulled = false; m.castShadow = m.receiveShadow = true; return m;

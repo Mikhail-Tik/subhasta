@@ -10,7 +10,7 @@ export const LINES: Record<Exclude<VoiceKey, 'ambience'>, Line> = {
   'grishka-1': { key: 'grishka-1', who: 'grishka', text: 'Едет! Кутузов едет!', len: 2.4, manner: 'крик на весь двор' },
   'grishka-2': { key: 'grishka-2', who: 'grishka', text: 'Здравия желаю, ваша светлость!', len: 2.6, manner: 'голос дрогнул' },
   'kutuzov-1': { key: 'kutuzov-1', who: 'kutuzov', text: 'Как звать тебя, братец?', len: 2.1, manner: 'тепло, с усмешкой' },
-  'grishka-3': { key: 'grishka-3', who: 'grishka', text: 'Гришка. Коней запрягаю.', len: 3.0, manner: 'гордо' },
+  'grishka-3': { key: 'grishka-3', who: 'grishka', text: 'Гришка. Коней запрягаю.', len: 1.9, manner: 'гордо' },
   'grishka-4': { key: 'grishka-4', who: 'grishka', text: 'А вы его прогоните? Бонапарта?', len: 3.2, manner: 'вдогонку карете' },
 };
 

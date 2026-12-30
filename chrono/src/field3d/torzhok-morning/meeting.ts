@@ -71,18 +71,19 @@ export class Meeting {
     /* ---- the hands: the left on his knee; the right forearm on the door's sill, and with the question the hand opens toward the boy:
             the upper arm first, the wrist turning last ---- */
     const sill = into([0.14, COACH.window.y[0] + 0.062, -0.03], PLACE.prince.at, PLACE.prince.turn, 1), lift = reach(T.ask + 0.1, T.ask + 0.75, t) * (1 - reach(T.asked + 0.15, T.asked + 1.3, t)), turnOut = reach(T.ask + 0.3, T.ask + 0.95, t) * (1 - reach(T.asked + 0.3, T.asked + 1.4, t));
-    const right: Led = { at: [sill[0] - 0.05 * lift, sill[1] + 0.03 * lift, sill[2] + 0.03 * lift], turn: rig.hold('R', [-0.35 - 0.25 * turnOut, -0.12 + 0.3 * turnOut, 1], [0.1 - 0.5 * turnOut, -1 + 0.9 * turnOut, 0.1]), k: 1, low: 0.6 };
+    /* (the hand stays on the sill, below his face: it only opens) */
+    const right: Led = { at: [sill[0] + 0.02 * lift, sill[1] + 0.012 * lift, sill[2] + 0.02 * lift], turn: rig.hold('R', [-0.35 - 0.2 * turnOut, -0.12 + 0.1 * turnOut, 1], [0.1 - 0.5 * turnOut, -1 + 0.55 * turnOut, 0.1]), k: 1, low: 0.6 };
     const left: Led = { at: [0.13, hipY + 0.085, 0.3], turn: rig.hold('L', [-0.25, -0.15, 1], [0, -1, 0.2]), k: 1, low: 0.8 };
     /* ---- the face: tired and kind; the smile comes into the eyes before the mouth; the right eye half shut always ---- */
-    const warm = 0.3 + 0.45 * smooth(T.ask - 0.6, T.ask + 0.5, t) + 0.2 * smooth(T.answer + 0.2, T.answer + 1.1, t) + 0.22 * smooth(T.second + 0.9, T.second + 2.0, t), asks = bump(T.ask - 0.2, T.ask + 0.5, T.asked - 0.1, T.asked + 0.9, t);
+    const warm = 0.3 + 0.35 * smooth(T.ask - 0.6, T.ask + 0.5, t) + 0.3 * bump(T.asked - 0.9, T.asked - 0.3, T.asked + 0.5, T.asked + 1.4, t) + 0.2 * smooth(T.answer + 0.2, T.answer + 1.1, t) + 0.22 * smooth(T.second + 0.9, T.second + 2.0, t), asks = bump(T.ask - 0.2, T.ask + 0.5, T.asked - 0.1, T.asked + 0.9, t);
     P.mood.uFeel.value.set(Math.min(1.2, warm) * (1 - 0.15 * jaw), 0, 0.3 * asks, 0);
     const shut = Math.max(blink(id, t, 4.3, 0.34), bump(glance - 0.05, glance + 0.1, glance + 0.16, glance + 0.36, t), bump(glance + 0.8, glance + 0.95, glance + 1.0, glance + 1.25, t));
-    const face: Face = { lids: Math.max(0.27, shut), squint: 0.12 + 0.26 * warm, brow: 0.25 * asks, jaw: 0.5 * jaw + 0.02, eyes: [clamp((ey - set - hy) * 0.9, -0.55, 0.55), clamp(ep - hp, -0.4, 0.4)] };
+    const face: Face = { lids: Math.max(0.1, shut), squint: 0.04 + 0.16 * warm, brow: 0.25 * asks, jaw: 0.5 * jaw + 0.02, eyes: [clamp((ey - set - hy) * 0.9, -0.55, 0.55), clamp(ep - hp, -0.4, 0.4)] };
     const ask: Asked = { led: { L: left, R: right }, grip: { L: LOOSE, R: grip(LOOSE, OPEN, turnOut) }, add, face, breath: breath + 0.4 * speaking * Math.sin(u * 9) };
     rig.solve(p, ask); this.hurtEye(shut); this.prince.wear();
   }
   /** the hurt right eye: its lid lies lower than the other's and its look goes a little wide of the other's (the rig sets both alike) */
-  private hurtEye(shut: number): void { const rig = this.prince.person.man.rig, i = rig.i, W = rig.W; W[i.lidR!] = mul(W[i.lidR!]!, about(X, 0.13 * (1 - shut))); W[i.eyeR!] = mul(W[i.eyeR!]!, mul(about(Y, -0.07), about(X, 0.03))); (rig as unknown as { write: () => void }).write(); }
+  private hurtEye(shut: number): void { const rig = this.prince.person.man.rig, i = rig.i, W = rig.W; W[i.lidR!] = mul(W[i.lidR!]!, about(X, 0.11 * (1 - shut))); W[i.eyeR!] = mul(W[i.eyeR!]!, mul(about(Y, -0.07), about(X, 0.03))); (rig as unknown as { write: () => void }).write(); }
 
   /** the boy's head before he is solved this frame: where the old man looks (the boy hardly leaves his place) */
   private get boyHeadGuess(): V { const s = this.boy.scale, rig = this.boy.person.man.rig; return [PLACE.boy.at[0], s * (rig.J[rig.i.eyeL!]![1] - 0.02), PLACE.boy.at[2]]; }
@@ -106,20 +107,20 @@ export class Meeting {
     const add: Record<string, Q> = { sp2: about(Y, 0.4 * chest), sp4: mul(about(Y, 0.6 * chest), about(X, -0.05 * proud)), ...necks(headTurn(chest, hy, hp, tilt)) };
     /* ---- «Коней запрягаю»: the look has gone to the horses; then the shoulder, the elbow, and the hand last, the thumb toward them. It
             comes down more slowly than it went up, by the way of the elbow ---- */
-    const s0 = T.second - 0.3, rise = reach(s0 + 0.12, s0 + 0.62, t), fall = reach(T.second + 1.0, T.second + 1.9, t), k = rise * (1 - fall), sh = J[i.armR!]!, flick = reach(s0 + 0.4, s0 + 0.78, t) * (1 - fall);
+    const s0 = T.second - 0.3, rise = reach(s0 + 0.12, s0 + 0.62, t), fall = reach(T.second + 0.95, T.second + 1.75, t), k = rise * (1 - fall), sh = J[i.armR!]!, flick = reach(s0 + 0.4, s0 + 0.78, t) * (1 - fall);
     const hx = horses[0] - sh[0], hz = horses[2] - sh[2], hl = Math.hypot(hx, hz) || 1, dir: V = [hx / hl, 0, hz / hl], wob = 0.012 * Math.sin((t - s0) * 7) * k * (1 - flick * 0.5);
     /* (a boy's gesture, not an orator's: the elbow stays by his side, the forearm swings out, the fist with its thumb jerks twice toward the horses) */
     const jerk = 0.035 * (bump(s0 + 0.5, s0 + 0.62, s0 + 0.7, s0 + 0.9, t) + 0.7 * bump(s0 + 0.95, s0 + 1.05, s0 + 1.12, s0 + 1.3, t));
-    const right: Led = { at: [sh[0] + dir[0] * (0.07 + 0.05 * flick + jerk) - 0.02, sh[1] - 0.25 + 0.05 * flick + wob, sh[2] + dir[2] * (0.07 + 0.05 * flick + jerk) + 0.2], turn: rig.hold('R', [dir[0], 0.35, dir[2] + 0.3], [-0.2, 0.3, 1]), k, low: 1 };
+    const right: Led = { at: [sh[0] + dir[0] * (0.015 + 0.03 * flick + 1.6 * jerk) + 0.02, sh[1] - 0.2 + 0.03 * flick + wob, sh[2] + dir[2] * (0.015 + 0.03 * flick + 1.6 * jerk) + 0.2], turn: rig.hold('R', [dir[0], 0.35, dir[2] + 0.3], [-0.2, 0.3, 1]), k, low: 1 };
     const point: Grip = { f: [0.55, 0.8, 0.9, 0.95], thumb: [0.0, 0.0], apart: 0.4 };
     /* ---- the face ---- */
     const awe = 0.55 * (1 - smooth(T.answer - 0.2, T.answer + 0.6, t)) + 0.5 * bump(T.asked - 0.05, T.asked + 0.3, T.asked + 0.6, T.answer + 0.2, t), glad = 0.12 + 0.3 * smooth(T.asked + 0.3, T.answer, t) + 0.3 * smooth(T.second, T.answered, t) + 0.25 * smooth(g4, g4 + 0.6, t);
     P.mood.uFeel.value.set(glad * (1 - 0.3 * jaw), 0.12 * (1 - smooth(T.asked, T.answer, t)), clamp(awe), 0);
     const shut = Math.max(blink(id, t, 2.3, 0.2), bump(g1 - 0.03, g1 + 0.05, g1 + 0.09, g1 + 0.2, t), bump(g3, g3 + 0.08, g3 + 0.12, g3 + 0.26, t), bump(T.asked + 0.02, T.asked + 0.09, T.asked + 0.13, T.asked + 0.25, t));
-    const face: Face = { lids: Math.max(shut, 0.04 - 0.1 * awe), squint: 0.35 * glad, brow: 0.5 * awe + 0.2 * proud, jaw: 0.62 * jaw, eyes: [clamp(ey - chest - hy, -0.6, 0.6), clamp(ep - hp, -0.45, 0.45)] };
+    const face: Face = { lids: Math.max(shut, 0.02 - 0.05 * awe), squint: 0.14 * glad, brow: 0.5 * awe + 0.2 * proud, jaw: 0.42 * jaw, eyes: [clamp(ey - chest - hy, -0.6, 0.6), clamp(ep - hp, -0.45, 0.45)] };
     /* (the left hand is never quiet: the fingers close on nothing and open again) */
     const fid = 0.5 + 0.5 * wander(id, 8, t, 0.55);
     const ask: Asked = { led: k > 0 ? { R: right } : {}, grip: { L: grip(OPEN, { f: [0.6, 0.7, 0.75, 0.8], thumb: [0.5, 0.4], apart: 0.3 }, fid), R: grip(LOOSE, point, flick) }, add, face, breath: breath + 0.5 * speaking * Math.sin(u * 11) };
-    rig.solve(p, ask); thighsOf(P, 0.74);
+    rig.solve(p, ask); thighsOf(P, 0.64);
   }
 }
