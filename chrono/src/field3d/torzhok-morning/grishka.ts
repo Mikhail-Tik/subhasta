@@ -20,7 +20,7 @@ export const GRISHKA_HEIGHT = 1.38;
 const BOY: Limb = (b) => (/^(head|jaw|eye|lid|bag)/.test(b) ? [1, 1] : /^nk/.test(b) ? [0.84, 0.8] : /^(hips|sp)/.test(b) ? [0.87, 0.76] : /^(clav|shou)/.test(b) ? [0.8, 0.76] : /^(arm|fore)/.test(b) ? [0.86, 0.72] : /^(hand|f\d)/.test(b) ? [0.86, 0.84] : /^(thigh|shin)/.test(b) ? [0.87, 0.73] : /^(foot|toe)/.test(b) ? [0.8, 0.8] : b === 'legs' ? [0.87, 1] : [1, 1]);
 export const boyBody = (body: Body): Body => withBuild(body, 'boy', BOY);
 
-export const GRISHKA: Looks = { id: 'grishka', seed: 71.3, own: 'grishka', shape: { boy: 1, thin: 0.25 } as Shape, old: 0, skin: 0xd6a88a, hair: 0xa8834c, tips: 0xe2c88a, iris: 0x5f7482, beard: 0, cut: 0.8,
+export const GRISHKA: Looks = { id: 'grishka', seed: 71.3, own: 'grishka', shape: { boy: 1, thin: 0.25 } as Shape, old: 0, skin: 0xd6a88a, hair: 0x6b4a2c, tips: 0xb48a50, iris: 0x6a4526, beard: 0, cut: 0.9,
   face: { jaw: 0.86, nose: 0.86, brow: 0.82, long: 0.92, wide: 1.03, full: 0.55, cheek: 0.15, chin: -0.25, noseLen: 0.84, hook: -0.45, noseW: 0.98, bulb: 0.6, lips: 1.12, mouth: 0.94, eyeGap: 1.03, eyeSize: 1.14, lid: 0.1, browH: 0.25, browThick: 0.6, forehead: 0.75, ears: 1.08, rough: 0.55 },
   shirt: 0xc9bfa6, trousers: 0x77766f, stripe: 0x55607a, belt: 0x6e5a3c };
 
