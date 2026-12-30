@@ -18,7 +18,7 @@
 
 
 .mp .mp-token,.mp .mp-slot,.mp .mp-hint{position:absolute;left:0;top:0;white-space:nowrap}
-.mp .mp-rack{position:absolute;inset:0;background:linear-gradient(180deg,#09080066,transparent 36%,transparent 58%,#16140766 81%,#120e078c)}
+.mp .mp-rack{position:absolute;inset:0}
 .mp .mp-slot,.mp .mp-token{text-shadow:0 1px 3px #120e06,0 0 7px #150f08,0 0 18px #0a0909;color:#f6ecd5;line-height:1.12}
 .mp-slot span,.mp-token span{font:600 clamp(19px,min(3vw,5.7vh),72px)/1 'Cormorant Garamond',Georgia,serif}
 .mp-slot small,.mp-token small{display:block;margin-top:.23em;font:600 clamp(13px,min(1.5vw,2.65vh),34px)/1.14 Manrope,system-ui,sans-serif;color:#f9e9c3}

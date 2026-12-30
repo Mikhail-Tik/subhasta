@@ -185,9 +185,9 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
       }else if(!keys&&!down){
         if(s.phase==='try'){t.reach*=1-u;t.cross*=1-u}
         if(choices(s.phase)){
-          const reject=s.error>=0&&s.sinceError<.7;
-          t.row+=u*((reject?s.error:3)-t.row);
-          t.reach+=u*((reject?.34:0)-t.reach);
+          const reject=s.error>=0?1-ease(.37,1.06,s.sinceError):0;
+          t.row+=u*(3+(s.error-3)*reject-t.row);
+          t.reach+=u*(.34*reject-t.reach);
         }
       }
       return {px,py};

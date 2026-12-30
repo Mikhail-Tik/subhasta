@@ -95,7 +95,7 @@ export function playView(s:Beat,aspect:number,shake:number,px=0,py=0):Look{
   }
   // The eye can turn. It never travels off the camera path, even with
   // a pointer dragged far beyond the canvas while pointer capture is on.
-  const strength=(1-top)*(p==='catch'||p==='try'?.009:.032);
+  const strength=(1-top)*.009;
   v.yaw-=strength*Math.min(1,Math.max(-1,px));
   v.pitch-=strength*.63*Math.min(1,Math.max(-1,py));
   return v;

@@ -104,12 +104,8 @@ export function trials({world}:Stage){
     trialEnds(g,things[g].at,start,end);
     const raw=world.raw;
     const z=across(s);
-    if(raw && z>.065){
-      const w=raw.cloth.uniforms.wrote.value;
-      for(let k=0;k<14;k++)w[k]=-1;
-    }
-
     if(raw){
+      raw.cloth.uniforms.lettering.value=1-ease(.12,.86,z);
       if(testing(s)){
         raw.cloth.uniforms.wrote.value[i]=-1;
         raw.cloth.uniforms.wrote.value[14+i-7]=-1;
@@ -188,11 +184,7 @@ export function trials({world}:Stage){
         const impulse=Math.max(0,1-s.sinceError/.8);
         const deflect=.088*Math.sin(s.sinceError*21)*impulse;
         sample.position.z+=deflect;
-        if(!raw)return;
-        const {guest}=raw;
-        guest.position.copy(sample.position).y+=.67;
-        guest.color.setRGB(1,.74,.36);
-        guest.intensity=s.sinceError<1.65?.09:1.25;
+        // The outline is enough for selection. Only a real flame casts light.
       }
     }
 

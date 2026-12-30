@@ -16,7 +16,7 @@ float streak(float a) { return exp(-a * a); }
 vec3 unit3(vec3 v) { return v * inversesqrt(max(dot(v,v), .000001)); }
 `;
 const CLOTH = `
-uniform sampler2D chalk; uniform float wrote[22]; uniform vec4 shock; uniform float grow, dusk; uniform vec4 dents[20]; uniform float breath; uniform vec4 pond;
+uniform sampler2D chalk; uniform float wrote[22]; uniform vec4 shock; uniform float grow, dusk, lettering; uniform vec4 dents[20]; uniform float breath; uniform vec4 pond;
 ${NOISE}
 /* where chalk lies; the second number of the map says when the hand came there, the third whose sign it is */
 float chalkAt(vec2 p, out vec3 powder) {
@@ -27,7 +27,7 @@ float chalkAt(vec2 p, out vec3 powder) {
   // First three connections use chalk the colour of the chlorine marks.
   // Last four use the hydrogen blue, with the written weights kept neutral.
   if(id >= 14) powder = id < 17 ? vec3(1., .46, .083) : vec3(.11, .82, 1.45);
-  return c.a * smoothstep(c.g - .02, c.g, wrote[id]);
+  return c.a * (id<14?lettering:1.) * smoothstep(c.g - .02, c.g, wrote[id]);
 }
 /* how far it is pressed, and away from where */
 vec3 pressed(vec2 p) { vec3 o = vec3(0.); for (int i = 0; i < 20; i++) { vec4 d = dents[i]; if (d.w <= 0. || d.z <= .00001) continue; vec2 v = p - d.xy; float r2 = dot(v,v); if (r2 > 1.83*d.z*d.z) continue; float r = sqrt(max(0.,r2)), k = d.w * (1. - smoothstep(d.z * .72, d.z * 1.35, r)); if (k > o.z) o = vec3(v / max(r, .001), k); } return o; }
@@ -46,7 +46,7 @@ export function nap(plain: boolean) {
   const c = document.createElement('canvas'); c.width = 1700; c.height = 3400;
   const map = new T.CanvasTexture(c); map.minFilter = T.LinearFilter; map.generateMipmaps = false; map.colorSpace = T.NoColorSpace; map.premultiplyAlpha = false;
   const felt = feltTexture();
-  const uniforms = { felt: { value: felt }, chalk: { value: map }, wrote: { value: new Array<number>(22).fill(0) }, shock: { value: new T.Vector4(0, 0, 9, 0) }, grow: { value: 1 }, dusk: { value: 1 }, dents: { value: Array.from({ length: 20 }, () => new T.Vector4()) }, breath: { value: 0 }, pond: { value: new T.Vector4(0, 0, .3, 0) }, eye: { value: new T.Vector3() }, /** which way it looks along the cloth: fibres are kept there and not behind the back */ ahead: { value: new T.Vector2(0, -1) }, lamp: { value: new T.Vector3() }, glow: { value: new T.Color() } };
+  const uniforms = { felt: { value: felt }, chalk: { value: map }, lettering: {value:1}, wrote: { value: new Array<number>(22).fill(0) }, shock: { value: new T.Vector4(0, 0, 9, 0) }, grow: { value: 1 }, dusk: { value: 1 }, dents: { value: Array.from({ length: 20 }, () => new T.Vector4()) }, breath: { value: 0 }, pond: { value: new T.Vector4(0, 0, .3, 0) }, eye: { value: new T.Vector3() }, /** which way it looks along the cloth: fibres are kept there and not behind the back */ ahead: { value: new T.Vector2(0, -1) }, lamp: { value: new T.Vector3() }, glow: { value: new T.Color() } };
 
   const floor = new T.MeshLambertMaterial();
   floor.onBeforeCompile = (s) => {

@@ -14,7 +14,7 @@ const place=(el:HTMLElement,[x,y]:Point)=>{
   el.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;
 };
 function write(el:HTMLElement,t:string){if(el.textContent!==t)el.textContent=t}
-function hide(el:Element,hidden:boolean){
+function setHidden(el:Element,hidden:boolean){
   if(hidden!==el.hasAttribute('hidden'))el.toggleAttribute('hidden',hidden);
 }
 
@@ -42,6 +42,28 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
   const gaps=[...layer.querySelectorAll<HTMLElement>('.mp-gap')];
   const old=el('old'),fresh=el('new'),icon=el('icon'),run=el('run'),tip=el('tip'),circle=el('goal');
   const proof=el('evidence'),value=el('mass');
+  // Run fades on the same clock as the hand. Stopping the lesson freezes
+  // the label at exactly the same point, including during a drag or replay.
+  const fades=new Map([rack,track,hint,legend,proof,value,line].map(node=>[node,{level:0,show:false}]));
+  const hide=(el:Element,hidden:boolean)=>{
+    const fade=fades.get(el as HTMLElement);
+    if(fade)fade.show=!hidden;
+    else setHidden(el,hidden);
+  };
+  let previous=-1;
+  function captions(s:Beat,next:string){
+    const dt=previous<0?1:Math.max(0,s.clock-previous);
+    previous=s.clock;
+    for(const [node,f] of fades){
+      if(node===line){
+        if(f.level===0)write(line,next);
+        f.show=!!next&&line.textContent===next;
+      }
+      f.level=Math.max(0,Math.min(1,f.level+dt*(f.show?5.5:-7)));
+      setHidden(node,f.level===0);
+      node.style.opacity=String(ease(0,1,f.level));
+    }
+  }
   let targets:Point[]=[],lower:Point[]=[];
   function columns(y:number):Point[]{
     return targets.slice(1).map(([x,t],i)=>{
@@ -136,7 +158,7 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     const react=s.sinceError<.85?Math.sin(21*s.sinceError)*(1-s.sinceError/.85):0;
     const sign=e.hydride?1:-1;
     const off=i>=8?.088:.153;
-    proof.style.opacity=String(p==='predict'?1:ease(start,start+.34,a));
+
     proof.classList.toggle('mp-gold',!e.hydride);
     for(let k=0;k<proof.children.length;k++)hide(proof.children[k],k>=e.atomicity);
     place(proof,[x+sign*(off+.009*react)*w,(i>=8?.776:.627)*h]);
@@ -171,7 +193,7 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
       }
       evidence(s);
       hide(legend,!first);
-      write(line,speech(s));
+      captions(s,speech(s));
     }
   };
 }

@@ -27,10 +27,10 @@ export function last(s:Beat){return s.index===s.order.at(-1)}
 export function across(s:Beat){
   const {phase:p,index:i,age:a}=s;
   if(choices(p))return 1;
-  if(i>=7&&p==='show')return ease(i===7?5.62:showing[i]-1.22,showing[i],a);
-  if(i===7&&p==='pair')return 1-ease(.06,2.02,a);
+  if(i>=7&&p==='show')return ease(showing[i]-.96,showing[i],a);
+  if(i===7&&p==='pair')return 1-ease(.09,1.05,a);
   if(i>=8&&p==='pair')return 1;
-  if(i>7&&p==='leave')return 1-ease(0,journey(i),a);
+  if(i>7&&p==='leave')return 1-ease(.04,1,a);
   return 0;
 }
 
