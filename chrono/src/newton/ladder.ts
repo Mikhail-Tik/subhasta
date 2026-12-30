@@ -17,7 +17,7 @@ export function ladder(root:HTMLElement,light:Light,globe:Globe,luna:Moon,resume
     <div class="phy-read"><b></b><span></span></div>
     <div class="phy-control">
       <p></p>
-      <label class="phy-guess">Тяжесть на МКС <input type="range" min="0" max="100" value="0" aria-label="Предположите тяжесть в процентах от земной"><output>0 %</output></label>
+      <label class="phy-guess">Тяжесть на МКС <input type="range" min="0" max="100" value="0" aria-label="Предположи тяжесть в процентах от земной"><output>0 %</output></label>
       <button class="phy-cta" data-id="port">Внутрь МКС</button>
       <button class="phy-cta" data-id="release">Отпустить</button>
       <button data-id="outside">Снаружи</button>
@@ -244,7 +244,7 @@ export function ladder(root:HTMLElement,light:Light,globe:Globe,luna:Moon,resume
     button('backmoon').hidden=!moon;
     $('.phy-rungs').hidden=port;
     if(station&&wasInside&&proof<0&&!port){
-      const guessG=+guess.value,shown=guessG===0?'Без тяжести путь был бы прямым.':'Ваша отметка '+guessG+' %.';
+      const guessG=+guess.value,shown=guessG===0?'Без тяжести путь был бы прямым.':'Твоя отметка '+guessG+' %.';
       button('tangent').title=shown;
     }
   }

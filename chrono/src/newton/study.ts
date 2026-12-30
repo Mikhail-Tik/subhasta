@@ -351,7 +351,7 @@ export async function newton(host:HTMLElement){
     set(ui.where,hill?southView()>.79?'На вершине · к югу':'Гора · 100 км':lift?'Над Вулсторпом':'Вулсторп');
     let msg='',cta='';
     if(hill){
-      if(id<0)msg='Бросьте яблоко вдоль горизонта';
+      if(id<0)msg='Брось яблоко вдоль горизонта';
       else if(elapsed<swing)msg=speedText(id);
       else if(id===5 && southView()>.54 && passTime()<.51)msg='';
       else if(progress<1)msg=id===5?'86 минут за 8 секунд':speedText(id)+' · '+Math.round(flights[id].duration*progress)+' с';

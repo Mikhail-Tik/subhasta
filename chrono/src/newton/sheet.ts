@@ -85,7 +85,7 @@ export function notebook(showHelp:()=>void){
           <div><button data-target="0" aria-label="В числитель">вверху</button><button data-target="1" aria-label="В знаменатель">внизу</button></div>
         </div>
         <div class="phy-tiles">${names.map((n,i)=>'<button draggable="true" data-piece="'+i+'">'+n+'</button>').join('')}</div>
-        <p class="sj-says" aria-live="polite">Перенесите величины к дроби или нажмите сначала на величину, затем на её место.</p>
+        <p class="sj-says" aria-live="polite">Перенеси величины к дроби или нажми сначала на величину, затем на её место.</p>
       </div>
       <div class="phy-law sj-line" hidden></div>
       <div class="sj-aside">m₁ и m₂ — массы. Яблоко тоже тянет Землю. Расстояние r измеряют между центрами. G — гравитационная постоянная.</div>
@@ -156,11 +156,11 @@ export function notebook(showHelp:()=>void){
     state[row]=which;
     slots.forEach((slot,i)=>slot.textContent=state[i]<0?(i?'внизу':'вверху'):names[state[i]]);
     select(-1);
-    if(state.includes(-1)){feedback.textContent='Теперь заполните вторую часть дроби.';return;}
+    if(state.includes(-1)){feedback.textContent='Теперь заполни вторую часть дроби.';return;}
     if(state[0]===0&&state[1]===2){write();return;}
     const power=[0,1,2][state[0]]-[0,1,2][state[1]];
     const change=2**power;
-    feedback.textContent='Если удвоить r, по этой догадке сила '+(change>=1?'вырастет в '+change:'уменьшится в '+1/change)+' раза. В опыте остаётся четверть. Попробуйте ещё раз.';
+    feedback.textContent='Если удвоить r, по этой догадке сила '+(change>=1?'вырастет в '+change:'уменьшится в '+1/change)+' раза. В опыте остаётся четверть. Попробуй ещё раз.';
   }
   tiles.forEach((tile,i)=>{
     tile.onclick=()=>select(i);
@@ -187,11 +187,11 @@ export function notebook(showHelp:()=>void){
     e.preventDefault();
     const v=box.value.trim().replace(/\s/g,'').replace(',','.');
     const h=Number(v),R=6400;
-    if(!v||!Number.isFinite(h)||h<0){answer.textContent='Укажите высоту в километрах.';return;}
+    if(!v||!Number.isFinite(h)||h<0){answer.textContent='Укажи высоту в километрах.';return;}
     const ratio=1/forceRatio(1+h/R);
     slide.value=String(clamp(1+h/R,1,4));measure();fallMsg.textContent='';
     if(h===weaker(9,R))answer.textContent='Сошлось. Три радиуса от центра. Над поверхностью 3R − R = 2R = 12 800 км.';
-    else if(h===3*R)answer.textContent='3R — расстояние от центра. При высоте 3R до центра уже 4R, сила в 16 раз меньше. Вычтите один радиус.';
+    else if(h===3*R)answer.textContent='3R — расстояние от центра. При высоте 3R до центра уже 4R, сила в 16 раз меньше. Вычти один радиус.';
     else answer.textContent='От центра получится '+km(h+R)+' км. Остаётся '+km(100/ratio)+' % исходной силы. Для одной девятой нужно 3R от центра.'+(h>3*R?' На рисунке шкала до 4R.':'');
   };
   note('help').onclick=showHelp;note('close').onclick=()=>desk.close();

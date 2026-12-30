@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { random } from './light';
 import modelUrl from './surface.dat?url&no-inline';
 
 // Cover classes and tone, derived from Reto Stöckli's Blue Marble Next
@@ -58,3 +59,25 @@ export async function surface(renderer:T.WebGLRenderer){
   }
 }
 export type Surface=Awaited<ReturnType<typeof surface>>;
+
+// If the numerical grids cannot be decoded, the glint and cloud layers
+// still need an isotropic field. Smooth periodic white noise with repeated
+// binomial filters, once at load. No extra file or program.
+export function spareField(){
+  const rand=random(19294),n=256;
+  let input=Float32Array.from({length:n*n},()=>rand()-.5),output=new Float32Array(n*n);
+  for(let i=0;i<6;i++){
+    const stride=i%2?n:1;
+    for(let k=0;k<input.length;k++){
+      const y=k>>8,x=k&255;
+      const before=stride===n?((y-1)&255)*n+x:y*n+((x-1)&255);
+      const after=stride===n?((y+1)&255)*n+x:y*n+((x+1)&255);
+      output[k]=.5*input[k]+.25*(input[before]+input[after]);
+    }
+    [input,output]=[output,input];
+  }
+  const data=Uint8ClampedArray.from(input,x=>128+610*x);
+  const noise=filtered(new T.DataTexture(new Uint8Array(data.buffer),n,n,T.RedFormat),true);
+  noise.wrapT=T.RepeatWrapping;
+  return noise;
+}

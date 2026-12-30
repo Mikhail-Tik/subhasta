@@ -1,5 +1,5 @@
 import { prepareAtlas } from './motor';
-import { surface } from './surface';
+import { spareField, surface } from './surface';
 import { clouds, ocean } from './air';
 import type { Light } from './light';
 import * as T from 'three';
@@ -114,9 +114,10 @@ export async function planet(renderer:T.WebGLRenderer,light:Light,observed=false
     await prepareAtlas(renderer,earth);
     await earth.build(renderer,base,null,false,()=>{});
   }
-  if(observed)ocean(earth.mesh.material as T.ShaderMaterial,light,atlas);
+  const grain=observed?atlas?.field??spareField():light.grain.value;
+  if(observed)ocean(earth.mesh.material as T.ShaderMaterial,grain,atlas);
   const source=observed?new V(.77,.51,-.33).normalize().applyMatrix4(frame):sunlight;
-  const weather=clouds(light,source,atlas);
+  const weather=clouds(grain,source);
   if(observed)await weather.read();
   scene.add(weather.sky,earth.mesh,air.group,peak,...trails,...ends,head);
   camera.up.copy(up);

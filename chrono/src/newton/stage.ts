@@ -130,9 +130,16 @@ export function stage(r:T.WebGLRenderer){
     const local=night>0||(!high&&(stage==='aim'||cast&&id<0||rising));
     let height=1.67;
     l.time.value=t;l.nightGlow.value=night;
-    key.intensity=2.74-1.48*night;bounce.intensity=1.28-.43*night;
+    key.intensity=night?3.12:2.74;bounce.intensity=night?.77:1.28;
+    if(night){
+      const ray=nightRay.clone().applyAxisAngle(new V(1,0,0),-.18);
+      key.position.copy(ray);hand.sun.copy(ray);
+    }else{
+      key.position.copy(sun.position);hand.sun.set(.89,.42,.51);
+    }
     key.color.setHex(night?0xaccbff:0xffdfae);
     bounce.color.setHex(night?0xa7cbff:0xfff0d2);
+    bounce.groundColor.setHex(night?0x657491:0x995738);
     g.hero.visible=!night;
     cam.position.copy(home);cam.rotation.set(pitch,0,0,'XYZ');cam.fov=49;cam.near=.017;cam.far=1300;
     if(fruit.parent!==front)front.add(fruit);

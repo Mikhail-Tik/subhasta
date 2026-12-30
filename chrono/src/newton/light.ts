@@ -53,6 +53,8 @@ export function lighting() {
         float veil=texture2D(grain,d.xy*vec2(4.,29.)+time*.001).r;
         c+=vec3(.29,.16,.072)*(veil-.37)*(1.-smoothstep(.14,.32,y));
         c=mix(c,vec3(.024,.043,.079)+vec3(.05,.064,.092)*n*n,dusk);
+        float separation=length(d-normalize(vec3(.153,.397,-.906)));
+        c+=nightGlow*vec3(.078,.088,.117)*exp(-separation*13.);
         vec2 skyGrid=d.xy*163.;
         float star=fract(sin(dot(floor(skyGrid),vec2(15.7,78.41)))*8541.3);
         float radius=clamp(length(fwidth(skyGrid))*.86,.044,.36);
@@ -88,9 +90,9 @@ export async function quarter() {
         vec3 c=vec3(1.,.928,.745)*(.12+rock*1.13+.085*sqrt(max(0.,light)));
         float edge=smoothstep(-e,e,light)*(1.-smoothstep(1.-e,1.+e,r));
         if(daylight<.5){
-          vec3 earthshine=vec3(.136,.195,.282)*(.5+.78*rock);
+          vec3 earthshine=vec3(.073,.127,.207)*(.90+.17*rock);
           c=mix(earthshine,c,smoothstep(-e,e,light));
-          edge=1.-smoothstep(1.-e,1.+e,r);
+          edge=(1.-smoothstep(1.-e,1.+e,r))*(.34+.66*smoothstep(-e,e,light));
         }
         gl_FragColor=vec4(mix(c,vec3(.456,.558,.636)+c*.446,daylight),edge*.98);
       }`
@@ -144,7 +146,10 @@ export function apple(light: Light, seed=0) {
         c+=vec3(1.,.87,.57)*(.21*pow(h,12.)+.68*pow(h,122.));
         c+=vec3(.32,.32,.42)*max(0.,n.y)*.32+vec3(.31,.18,.12)*pow(rim,3.);
         c*=1.-.65*smoothstep(.54,.74,p.y)*(1.-smoothstep(.04,.4,length(p.xz)));
-        c=mix(c,c*vec3(.56,.61,.78)+vec3(.26,.37,.5)*pow(rim,3.),nightGlow);
+        float crescent=smoothstep(-.38,.21,nd)*pow(rim,1.48);
+        vec3 reflected=base*vec3(.34,.31,.47)+vec3(.032,.053,.106);
+        vec3 moonlight=vec3(.85,.92,1.)*(.13*max(n.y,0.)+.82*crescent);
+        c=mix(c,reflected+moonlight,nightGlow);
         gl_FragColor=vec4(c,1.);
       }`
   }));

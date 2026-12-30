@@ -9,7 +9,7 @@ import { palm } from './palm';
 export function hands(root:HTMLElement,world:T.Group,light:Light,hit:()=>void,resume:()=>void){
   const dock=document.createElement('section');
   dock.className='phy-hands';dock.hidden=true;
-  dock.innerHTML=`<p>Поставьте флажок, куда долетит правое яблоко</p>
+  dock.innerHTML=`<p>Поставь флажок, куда долетит правое яблоко</p>
   <div><label>Бросок <input type="range" min="1" max="8" value="5" step=".5" aria-label="Скорость броска"><output>5 м/с</output></label>
   <label>Флажок <input type="range" min=".1" max="5" value="2" step=".1" aria-label="Где упадёт второе яблоко"><output>2 м</output></label>
   <button class="phy-cta" data-id="both">Отпустить и бросить</button></div>`;
@@ -69,7 +69,7 @@ export function hands(root:HTMLElement,world:T.Group,light:Light,hit:()=>void,re
   function ready(){
     pickup=time>=0?0:1;time=-1;flying=false;offset=((attempts*5)%7-3)*.027;
     button.textContent='Отпустить и бросить';
-    message.textContent='Поставьте флажок, куда долетит правое яблоко';
+    message.textContent='Поставь флажок, куда долетит правое яблоко';
     prediction();
   }
   prediction();

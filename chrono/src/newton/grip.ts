@@ -134,5 +134,5 @@ export function grip(light:Light) {
     }
     if(drift)fruit.rotation.z=-.13+after*(.052+(pushed?.19:0))*(1-recover);
   }
-  return {pivot,fruit,aim,move,receive,atStation};
+  return {pivot,fruit,aim,move,receive,atStation,sun:body.material.uniforms.sun.value as T.Vector3};
 }

@@ -2,11 +2,10 @@ import coverUrl from './cover.dat?url&no-inline';
 import * as T from 'three';
 import { EARTH_KM as R } from '../core/math';
 import type { Surface } from './surface';
-import type { Light } from './light';
 
 /** Triplanar, continuous across the Pacific. Coarse bands steer the fine
  * filaments. The lower (dark) lookup is displaced away from the sun. */
-export function clouds(light:Light,sun:T.Vector3,atlas?:Surface){
+export function clouds(grain:T.Texture,sun:T.Vector3){
   const visibility={value:0};
   // Global NCEP/NCAR Reanalysis 1. TCDC at time 405 on 12 April 1961,
   // rounded percentage on the Gaussian grid, north first, 0° east first.
@@ -23,7 +22,7 @@ export function clouds(light:Light,sun:T.Vector3,atlas?:Surface){
     }catch(e){console.warn('Облачность восстановлена по модели',e);}
   }
   const sky=new T.Mesh(new T.SphereGeometry(1+9/R,256,128),new T.ShaderMaterial({
-    uniforms:{cover,grain:{value:atlas?.field??light.grain.value},sun:{value:sun},visibility},transparent:true,depthWrite:false,
+    uniforms:{cover,grain:{value:grain},sun:{value:sun},visibility},transparent:true,depthWrite:false,
     vertexShader:`varying vec3 P;
     void main(){
       P=(modelMatrix*vec4(position,1.)).xyz;
@@ -96,8 +95,8 @@ export function clouds(light:Light,sun:T.Vector3,atlas?:Surface){
 // One pass for surface, sky reflection and glint. Never change a map at
 // a camera distance threshold. The regional grids meet the world in a
 // fixed spatial overlap, interpolated after filtering at every level.
-export function ocean(material:T.ShaderMaterial,light:Light,atlas:Surface){
-  material.uniforms.grain={value:atlas?.field??light.grain.value};
+export function ocean(material:T.ShaderMaterial,grain:T.Texture,atlas:Surface){
+  material.uniforms.grain={value:grain};
   if(atlas){
     material.uniforms.baked.value=atlas.globe;
     material.uniforms.district={value:atlas.district};

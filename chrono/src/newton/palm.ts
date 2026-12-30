@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
 import { clamp, lerp, smoothstep } from '../core/math';
-import { V } from './light';
+import { random, V } from './light';
 
 // Little finger to thumb. The final two joints follow the knuckle.
 export type Articulation=(finger:number,delay:number)=>number;
@@ -9,12 +9,30 @@ type Digit={base:T.Bone;mid:T.Bone;tip:T.Bone;length:number;width:number};
 const unit=.147,N=84;
 const point=(i:number)=>(2*i/N-1)*unit;
 
+// The weave stays in the garment's own coordinates. Mipmaps average the
+// individual threads before they get smaller than a pixel, also on the cuff.
+function surface(wool:boolean){
+  const size=128,pixels=new Uint8Array(size*size*4),rand=random(wool?319:701);
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    const i=4*(x+size*y);
+    const twill=((x+2*Math.floor(y/2))%8)<4;
+    const grain=wool?(twill?11:-11)+(y%2?12:-12)+52*(rand()-.5):34*(rand()-.5);
+    pixels[i]=pixels[i+1]=pixels[i+2]=204+grain;pixels[i+3]=255;
+  }
+  const map=new T.DataTexture(pixels,size,size);
+  map.wrapS=map.wrapT=T.RepeatWrapping;
+  map.generateMipmaps=true;map.magFilter=T.LinearFilter;map.minFilter=T.LinearMipmapLinearFilter;
+  map.needsUpdate=true;
+  return map;
+}
+
 /** Rest pose in metres, palm upwards. Blend the soft pads into one surface
  * once. The changing grip only moves bones, never remeshes on a frame. */
 export function palm(sleeveLength=.54,close=false){
   const wrist=new T.Bone(),bones=[wrist],digits:Digit[]=[];
-  const cloth=new T.MeshStandardMaterial({color:close?0x343946:0x354a68,roughness:.9});
-  const skin=new T.MeshStandardMaterial({vertexColors:true,roughness:.78});
+  const weave=close?surface(true):null;
+  const cloth=new T.MeshStandardMaterial({color:close?0x4c5464:0x354a68,roughness:.97,map:weave,vertexColors:close});
+  const skin=new T.MeshStandardMaterial({vertexColors:true,roughness:close?.88:.78,map:close?surface(false):null});
   const mc=new MarchingCubes(N,skin,false,false,50000);
   mc.isolation=0;
   mc.field.fill(-.1);
@@ -55,16 +73,20 @@ export function palm(sleeveLength=.54,close=false){
     geom.setAttribute(name,new T.Float32BufferAttribute(a.map(v=>v*f),3));
   }
   geom.normalizeNormals();mc.geometry.dispose();
-  const vertices=geom.attributes.position,weights=[],indices=[],hue=[];
+  const vertices=geom.attributes.position,weights=[],indices=[],hue=[],uv=[];
   for(let j=0;j<vertices.count;j++){
     const p=new V().fromBufferAttribute(vertices,j);
-    let best=1,k=0,along=0;
+    let best=1,k=0,along=0,thumbDist=1,otherDist=1;
     digits.forEach(({base,length},i)=>{
       const q=p.clone().sub(base.position).applyQuaternion(base.quaternion.clone().invert());
       const d=(q.x-clamp(q.x,0,length))**2+q.y*q.y+q.z*q.z;
+      if(i===4)thumbDist=d;else otherDist=Math.min(otherDist,d);
       if(d<best){k=i;best=d;along=q.x/length;}
     });
-    const w=smoothstep(-.18,.24,along)*(1-smoothstep(.016,.036,Math.sqrt(best)));
+    // At the web the closest digit switches abruptly. Fade its influence
+    // to the wrist where distances tie. No change to the joints.
+    const webMix=close?smoothstep(0,.02,Math.abs(Math.sqrt(thumbDist)-Math.sqrt(otherDist))):1;
+    const w=webMix*smoothstep(-.18,.24,along)*(1-smoothstep(.016,.036,Math.sqrt(best)));
     const tip=smoothstep(.673,.862,along),mid=smoothstep(.32,.55,along)-tip;
     const joint=k*3+1;
     indices.push(0,joint,joint+1,joint+2);weights.push(1-w,w*(1-tip-mid),w*mid,w*tip);
@@ -78,40 +100,98 @@ export function palm(sleeveLength=.54,close=false){
       light*=.986+.019*Math.sin(p.z*3902+p.x*3755)*Math.cos(p.y*3489);
     }
     const nail=along>.916&&p.y<digits[k].base.position.y-.004&&w>.8;
-    hue.push((close?.61:.69)*light,(nail?.36:close?.246:.281)*light,(nail?.24:close?.132:.158)*light);
+    if(close){
+      // Pads and knuckles flush a little. Place the creases in the bind
+      // pose so they follow the palm instead of swimming across it.
+      const pad=w*(.56*tip+.37*mid+.33*crease);
+      const soft=smoothstep(-.004,.009,p.y)*(1-w);
+      const fold=(x:number)=>Math.exp(-(((p.x-x)/.0022)**2));
+      const line=fold(.004-.23*p.z-8*p.z*p.z)+.8*fold(-.009+.27*p.z);
+      const thenar=fold(-.019+.68*p.z-15*p.z*p.z)*smoothstep(-.012,.018,p.z);
+      light*=1-soft*(.26*line+.3*thenar);
+      const blush=.06*Math.sin(126*p.x+57*p.z)+.04*Math.cos(266*p.z-95*p.y);
+      light*=1.25;
+      hue.push(.61*light*(1+.09*pad+blush),(nail?.36:.255)*light*(1-.12*pad),(nail?.24:.154)*light*(1-.09*pad-blush));
+      uv.push((p.x+.38*p.y)*22,(p.z-.63*p.y)*22);
+    }else hue.push(.69*light,(nail?.36:.281)*light,(nail?.24:.158)*light);
   }
+  if(close)geom.setAttribute('uv',new T.Float32BufferAttribute(uv,2));
   geom.setAttribute('skinIndex',new T.Uint16BufferAttribute(indices,4));
   geom.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4));
   geom.setAttribute('color',new T.Float32BufferAttribute(hue,3));
   const hand=new T.SkinnedMesh(geom,skin);hand.add(wrist);
   hand.bind(new T.Skeleton(bones));hand.frustumCulled=false;
-  const sleeve=new T.Mesh(new T.CylinderGeometry(close?.034:.041,close?.047:.056,sleeveLength,36,48),cloth);
-  const pos=sleeve.geometry.attributes.position;
+  const sides=close?28:36,rows=close?60:48;
+  const sleeve=new T.Mesh(new T.CylinderGeometry(close?.034:.041,close?.047:.056,sleeveLength,sides,rows),cloth);
+  const {position:pos,uv:st}=sleeve.geometry.attributes,shade=[];
   for(let i=0;i<pos.count;i++){
     const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
+    if(close){
+      // Opposed folds, not successive rings. Pin the cloth under the
+      // wristband and take up its slack on the inside of the forearm.
+      const a=Math.atan2(x,z),d=sleeveLength*.5-y,loose=smoothstep(.037,.075,d);
+      const pleat=(at:number,skew:number,width:number,side:number)=>{
+        const t=(d-at-skew*Math.sin(a+side))/width;
+        return (.62+.38*Math.cos(a-side))*(Math.exp(-t*t)-.85*Math.exp(-((t-1.48)**2)));
+      };
+      const fold=.17*pleat(.071,.016,.013,.3)+.21*pleat(.128,-.03,.016,-.3)
+        +.16*pleat(.193,.019,.017,1.4)+.12*pleat(.256,-.048,.018,-1.1)
+        +.23*pleat(.337,.036,.023,.4)+.18*pleat(.403,-.04,.022,-1.4)+.14*pleat(.495,.015,.025,.8);
+      const k=1+loose*(fold+.04*Math.sin(a*4+d*17)+.026*Math.cos(a*7-d*5));
+      pos.setXYZ(i,x*k,y,z*k*.88);
+      const value=(.73+.43*loose)*(1+1.82*fold);
+      shade.push(value,value,value);
+      st.setXY(i,st.getX(i)*4,d*16);
+      continue;
+    }
     const k=y>sleeveLength*.5-.035?.95+.021*Math.cos(1280*y):1+.049*Math.sin(y*121+x*47)+.037*Math.cos(y*193-z*22);
     pos.setXYZ(i,x*k,y,z*k*(close?.85:1));
   }
+  if(close)sleeve.geometry.setAttribute('color',new T.Float32BufferAttribute(shade,3));
   sleeve.geometry.computeVertexNormals();
+  if(close){
+    // Share smooth normals across the wrap in texture coordinates.
+    const n=sleeve.geometry.attributes.normal;
+    for(let j=0;j<=rows;j++){
+      const left=j*(sides+1),right=left+sides;
+      const a=new V().fromBufferAttribute(n,left).add(new V().fromBufferAttribute(n,right)).normalize();
+      for(const i of [left,right])n.setXYZ(i,a.x,a.y,a.z);
+    }
+  }
   sleeve.position.set((close?-.112:-.1)-sleeveLength*.497,-.006-sleeveLength*.058,0);sleeve.rotation.z=-1.46;hand.add(sleeve);
   if(close){
     // Narrow linen shirt, folded selvedge and a pair of sewn seams.
     function band(start:number,length:number,radius:number,colour:number){
-      const b=new T.Mesh(new T.CylinderGeometry(radius*.95,radius,length,52,5),
-        new T.MeshStandardMaterial({color:colour,roughness:.83}));
+      // Rolled edges stand clear of both caps. No coplanar thread faces.
+      const thread=length<.002;
+      const linen=start>.004,top=linen?.036:.004,span=linen?.038:.043;
+      const edge=(y:number)=>radius*(.95+.05*(top-y)/span)+.00022;
+      const g=new T.CylinderGeometry(thread?edge(start):radius*.95,thread?edge(start-length):radius,length,52,thread?1:5,thread);
+      const tex=g.attributes.uv,tone=[];
+      for(let i=0;i<tex.count;i++){
+        const p=g.attributes.position;
+        const r=Math.hypot(p.getX(i),p.getZ(i));
+        const rim=Math.abs(g.attributes.normal.getY(i))>.5;
+        const shade=rim?(r<.001?.09:.81):1;
+        tone.push(shade,shade,shade);
+        tex.setXY(i,tex.getX(i)*4,tex.getY(i)*length*16);
+      }
+      g.setAttribute('color',new T.Float32BufferAttribute(tone,3));
+      const b=new T.Mesh(g,new T.MeshStandardMaterial({color:colour,roughness:.91,map:weave,vertexColors:true}));
+      b.material.color.multiplyScalar(1.25);
       b.scale.z=.99;b.position.y=sleeveLength/2+start-length/2;
       sleeve.add(b);return b;
     }
     band(.036,.038,.037,0xc5b398);
     for(const y of [.036,.033,.008])band(y,.0015,.037,0xeee0bf);
-    band(.004,.043,.0394,0x393b48);
+    band(.004,.043,.0394,0x404653);
     for(const y of [.004,.002,-.034,-.037])band(y,.0014,.0394,0x826042);
     const button=new T.Mesh(new T.SphereGeometry(.0057,22,12),new T.MeshStandardMaterial({color:0xb79053,metalness:.38}));
-    button.position.set(-.009,sleeveLength/2-.016,.032);button.scale.z=.35;sleeve.add(button);
+    button.position.set(-.009,sleeveLength/2-.016,.0364);button.scale.z=.35;sleeve.add(button);
     for(const [i,{tip,width,length}] of digits.entries()){
-      const nail=new T.Mesh(new T.SphereGeometry(1,24,14),new T.MeshStandardMaterial({color:0xd19982,roughness:.63}));
-      nail.scale.set(length*.076,width*.17,width*.557);
-      nail.position.set(length*.198,-width*.813,0);
+      const nail=new T.Mesh(new T.SphereGeometry(1,24,14),new T.MeshStandardMaterial({color:0xcf937d,roughness:.67}));
+      nail.scale.set(length*.073,width*.219,width*.51);
+      nail.position.set(length*.181,-width*.75,0);
       if(i===4)nail.rotation.x=-.22;
       tip.add(nail);
     }
