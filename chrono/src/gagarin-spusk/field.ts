@@ -12,6 +12,41 @@ import type {ReturnState} from './course';
 
 const V=T.Vector3;
 const gait=[102.23,103.37,104.49,105.61];
+// Bind the upper section of the extended glove to a shoulder. The
+// lower sleeve and knuckle matrices stay in the moving wrist frame.
+// Coordinates follow the three long cuff stations in gloves.ts (mm).
+function elbow(hand:T.Object3D,side:number){
+  const pivot=new V(side*6,-257,34);
+  const axis=new V(side*12,-336,97),length=axis.length();axis.normalize();
+  const anchor=new V(side*204,-185,106);
+  const direction=new V(),rotation=new T.Quaternion(),matrix=new T.Matrix4();
+  const bend=new T.Matrix3(),stretch={value:0};
+  const wrist=hand.children[0];
+  for(const mesh of wrist.children){
+    if(!(mesh instanceof T.Mesh))continue;
+    mesh.geometry.computeBoundingBox();
+    if(mesh.geometry.boundingBox.min.y>-500)continue;
+    const fabric=mesh.material=mesh.material.clone();
+    fabric.onBeforeCompile=(shader:T.WebGLProgramParametersWithUniforms)=>{
+      Object.assign(shader.uniforms,{joint:{value:pivot},axis:{value:axis},bend:{value:bend},stretch});
+      shader.vertexShader='uniform mat3 bend;uniform vec3 joint,axis;uniform float stretch;\\n'+shader.vertexShader
+        .replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
+          float fold=smoothstep(186.,343.,-position.y);
+          objectNormal=normalize(mix(objectNormal,bend*objectNormal,fold));`)
+        .replace('#include <begin_vertex>',`#include <begin_vertex>
+          vec3 upper=transformed-joint;
+          transformed=mix(transformed,joint+bend*(upper+axis*dot(axis,upper)*stretch),fold);`);
+    };
+    mesh.frustumCulled=false;
+  }
+  return ()=>{
+    direction.copy(anchor).sub(hand.position).applyQuaternion(rotation.copy(hand.quaternion).invert()).sub(pivot);
+    stretch.value=direction.length()/length-1;
+    rotation.setFromUnitVectors(axis,direction.normalize());
+    bend.setFromMatrix4(matrix.makeRotationFromQuaternion(rotation));
+  };
+}
+
 function harness(scene:T.Scene){
   const seat=group(scene),frame=group(seat),seatBack=steel(0x4b503f),edge=steel(0x4c585d),black=steel(0x20252b);
   box(frame,seatBack,0,-.32,.19,.51,1.28,.14,.045);
@@ -55,6 +90,7 @@ function harness(scene:T.Scene){
   let shell!:T.Group,liner!:T.Group;
   const pose=gloves(palms,finishes(),true,true,(a,b)=>{shell=a;liner=b;});
   const [right,left]=palms.children;
+  const arms=[elbow(right,1),elbow(left,-1)];
 
   const mirror=group(left,4,-80,73);
   disc(mirror,edge,0,0,0,36,7).scale.x=.86;
@@ -115,12 +151,13 @@ function harness(scene:T.Scene){
       hand.position.x+=turn*(i?6:18)*Math.sin((s-70)*2.5)+side*grab*4*Math.sin(s*1.3+i);
       hand.position.z+=turn*(i?6:20)*Math.sin(s*1.97+i);
       hand.position.y+=11*Math.sin(1.92*s+i)+9*Math.cos(s*.68+i)*turn;
-      hand.rotation.set(-.52+.37*grasp+.51*turn,.31*side-(i?.09:.52)*turn,side*(.48-.46*grasp+.22*turn+.34*peel));
+      hand.rotation.set(-.52+.16*grasp+.51*turn,.31*side-(i?.09:.52)*turn,side*(.48-.46*grasp+.22*turn+.34*peel));
       const drop=ease(s,100.36,102.18);
       hand.position.x+=off*(i?-93:115);
       hand.position.y-=off*(i?72:6)+drop*(i?161:100);
       hand.rotation.y+=off*(i?.27:-.38);
       hand.rotation.z-=off*(i?.08:.18);
+      arms[i]();
     }
     liner.visible=off>0;
     // Match the grip on the fingertips, then carry the loose glove away

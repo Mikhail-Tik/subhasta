@@ -121,14 +121,17 @@ try{
     console.log(new Date().toISOString(),s,info);
   }
   if(flag('film')){
-    const file=join(dir,'spusk.mp4');
+    // Second scene begins with a hard cut on the ejection impulse. Its
+    // clock and the sound seek use the same offset even in a retake.
+    const first=flag('canopy')?55:0;
+    const file=join(dir,first?'spusk-55.mp4':'spusk.mp4');
     const enc=spawn('ffmpeg',['-y','-hide_banner','-loglevel','error','-f','image2pipe','-framerate','30','-vcodec','mjpeg','-i','-',
-      '-ss','12','-i',join(docs,'audio/foley/spusk/spusk.mp3'),'-t','106','-map','0:v','-map','1:a',
+      '-ss',String(12+first),'-i',join(docs,'audio/foley/spusk/spusk.mp3'),'-t',String(106-first),'-map','0:v','-map','1:a',
       '-pix_fmt','yuv420p','-c:v','libx264','-threads','2','-preset','medium','-crf','17','-maxrate','2770k','-bufsize','4M',
       '-af','volume=0.3dB,aresample=192000,alimiter=limit=0.72:attack=3:release=55:level=0:latency=1,aresample=48000',
       '-c:a','aac','-b:a','256k','-movflags','+faststart',file],{stdio:['pipe','ignore','inherit']});
     const completion=once(enc,'close');
-    for(let i=0;i<106*30;i++){
+    for(let i=first*30;i<106*30;i++){
       const s=i/30,r=await draw(s);samples.push(r.ms);
       const jpeg=await shot();
       if(!enc.stdin.write(jpeg))await once(enc.stdin,'drain');
