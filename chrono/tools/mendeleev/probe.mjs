@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const html = readFileSync(new URL('../../briefs/mendeleev/etalon/urok.html', import.meta.url));
+const html = readFileSync(new URL('../../briefs/mendeleev/noch/urok.html', import.meta.url));
 const server = createServer((req, res) => {
   if (req.url === '/favicon.ico') return res.writeHead(204).end();
   if (req.url.split('?')[0] !== '/urok.html') return res.writeHead(404).end();
@@ -36,7 +36,21 @@ try {
   await page.mouse.move(1120, 240);
   assert.equal((await tick(.2)).auto, false);
   assert.equal((await tick(1)).phase, 'catch');
+  const frames = () => page.evaluate(() => __menPlay.stats().frames);
+  const visibility = hidden => page.evaluate(value => {
+    if(value) Object.defineProperty(document,'hidden',{configurable:true,value:true});
+    else delete document.hidden;
+    document.dispatchEvent(new Event('visibilitychange'));
+  },hidden);
+  await visibility(true);
+  const sleeping = await frames();
+  await tick(2);
+  assert.equal(await frames(), sleeping);
+  await visibility(false);
+  await tick(.05);
+  assert.ok(await frames() > sleeping);
   const peak = {};
+  const last = (await tick(0)).order.at(-1);
   async function measure(index, phase, age) {
     const { width, height, sketch, calls, triangles, points } = await seek(index, phase, age);
     assert.equal(sketch, false, 'The GPU path did not start');
@@ -50,18 +64,23 @@ try {
   for (let i = 0; i < 14; i++) {
     if (i >= 7) await measure(i, i === 7 ? 'place' : 'predict', 1);
     await measure(i, 'show', .54);
-    await measure(i, 'show', 3.4);
+    await measure(i, 'show', 1.7);
     await page.locator('[data-go="info"]').click();
     assert.equal(await page.locator('.ml-lines p').count(), 3);
-    assert.equal((await tick(2)).age, 3.4);
+    const held = await frames();
+    assert.equal((await tick(2)).age, 1.7);
+    assert.equal(await frames(), held);
     await page.keyboard.press('Escape');
-    assert.equal((await tick(0)).age, 3.4);
-    if (i >= 7) await measure(i, 'pair', 3.4);
+    assert.equal((await tick(0)).age, 1.7);
+    if (i >= 7) for (const a of [.4, .8, 1.4]) await measure(i, 'pair', a);
   }
-  // All samples and their shadows come into view together in the last 4.3 s.
-  for (let k = 0; k < 129; k++) await measure(13, 'leave', k / 30);
+  // Sample the last transfer and the retreat of the writing hand at film speed.
+  for (let k = 0; k < 53; k++) await measure(last, 'pair', k / 30);
+  for (let k = 0; k < 36; k++) await measure(last, 'leave', k / 30);
   console.log(JSON.stringify(peak));
   assert.ok(peak.calls.calls <= 115);
+  assert.ok(peak.triangles.triangles <= 543600);
+  assert.ok(peak.points.points <= 2600);
   await page.setViewportSize({ width: 3200, height: 1800 });
   await page.waitForFunction(() => window.__menPlay.stats().width > 1280);
   const { width, height } = await seek(7, 'pair', 4);
@@ -69,20 +88,45 @@ try {
   console.log(`3200 × 1800 → ${width} × ${height}`);
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.waitForFunction(() => window.__menPlay.stats().width === 1280);
-  await seek(13, 'desk', 0);
+  await seek(last, 'desk', 0);
+  let deskCalls=0;
+  for(let i=0;i<20;i++){
+    await tick(.4);
+    const stats=await page.evaluate(()=>__menPlay.stats());
+    assert.equal(stats.sketch,false);
+    assert.ok(stats.triangles<=543600);
+    deskCalls=Math.max(deskCalls,stats.calls);
+  }
+  console.log('Desk calls',deskCalls);
+  assert.ok(deskCalls<=115);
   const card = i => page.locator(`[data-slot="${i}"]`).click();
   await card(3);
-  assert.match(await page.locator('.mf-speech').innerText(), /SiH₄/);
+  assert.match(await page.locator('.mf-title').innerText(), /кремния/);
   await card(4);
   await card(3);
   await page.keyboard.press('Backspace');
   assert.equal(await page.locator('.mf-slot.mf-card').count(), 0);
   await card(2);
   await card(3);
+  const note = page.locator('.mf-write');
+  const scene = () => page.locator('.ml-final').getAttribute('data-now');
+  assert.equal(await note.inputValue(),'');
+  await note.fill('82');
+  await page.locator('.mf-check').click();
+  assert.equal(await scene(),'quiet');
+  await note.fill('68,47');
+  await page.locator('.mf-check').click();
+  assert.equal(await scene(),'estimate');
   await page.locator('.mf-next').click();
+  const door = new URL(await page.locator('.ml-final .ml-keep').evaluate(a=>a.href));
+  assert.equal(door.searchParams.get('prognoz'),'68.47');
+  assert.equal(door.hash,'#gallij');
   assert.equal(await page.locator('.ml-final').getAttribute('data-now'), 'light');
   await page.keyboard.press('Backspace');
-  assert.equal(await page.locator('.ml-final').getAttribute('data-now'), 'quiet');
+  assert.equal(await scene(),'estimate');
+  await page.keyboard.press('Backspace');
+  assert.equal(await scene(),'quiet');
+  assert.equal(await note.inputValue(),'68,47');
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();

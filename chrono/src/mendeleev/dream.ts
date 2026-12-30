@@ -1,6 +1,7 @@
-import { graphite } from './playGraphite';
+import { graphite as finishSample } from './playGraphite';
 import { playWater } from './playWater';
 import * as T from 'three';
+import risingUrl from './rise.webp?url&no-inline';
 import sleeperPic from './sleeper.webp?url&no-inline';
 import { FIRST, LATER } from './elements';
 import { LIT, clear, cloud, flame, portion, type Finish } from './finish';
@@ -90,7 +91,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
           const scale=Math.cbrt(12/14.8760293);
           p.geometry.scale(scale,scale,scale);
         }
-        if (p.item === 'C') graphite(p);
+        finishSample(p);
         const m = portion(p.kind === 'wax' ? (e.sign === 'P' ? .22 : .7) : p.kind === 'crystal' ? 1.35 : 0, p.kind === 'crystal' ? .15 : e.sign === 'Li' || e.sign === 'Na' ? .55 : 1, e.sign === 'Li' || e.sign === 'Na'), x = new T.Mesh(p.geometry, m);
         x.castShadow = true; x.receiveShadow = e.sign !== 'Li' && e.sign !== 'Na'; skin.push(m);      // soft lumps of few corners would lie in their own shade
         p.geometry.computeBoundingBox(); const b = p.geometry.boundingBox!;
@@ -205,6 +206,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
     wick = new T.Mesh(new T.SphereGeometry(.17, 20, 16).scale(.8, 1.7, .8), new T.MeshBasicMaterial({ color: new T.Color(26, 14, 5) })); wick.position.y = 2.55; g.add(wick);
     g.scale.setScalar(.80); g.position.set(LAMP.x + .25, 0, LAMP.z - .85); scene.add(g);
   }
+  const writingKit=new T.Group();scene.add(writingKit);
   /* what lies about his desk: ink, a steel pen, letters, books — ours, they are far and soft */
   {
     /* the backs of letters with columns of differences of weights (that he reckoned so on a letter of that day: Scerri; whose numbers stand where is ours) */
@@ -215,8 +217,8 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
     const paper = (x: number, z: number, w: number, d: number, turn: number, y: number, n: number): void => { const q = new T.PlaneGeometry(w, d, 40, 40).rotateX(-Math.PI / 2), a = q.attributes.position as T.BufferAttribute; for (let i = 0; i < a.count; i++) a.setY(i, .035 * Math.pow(Math.abs(a.getX(i) / w * 2), 3) * (.65 + .35 * a.getZ(i) / d * 2) + .010 * Math.sin(a.getX(i) * 3 + n) + .008 * Math.sin(a.getZ(i) * 4 + n * 2)); q.computeVertexNormals(); const m = new T.Mesh(q, new T.MeshStandardMaterial({ map: sums(n), color: 0x827863, roughness: .9, side: T.DoubleSide })); m.position.set(x, y + .05, z); m.rotation.y = turn; m.castShadow = m.receiveShadow = true; scene.add(m); };
     paper(-3.5, -4.9, 1.7, 2.4, .4, .01, 1); paper(-2.95, -5.9, 1.7, 2.4, -.25, .03, 2); paper(3.7, -4.6, .75, 1.1, .5, .012, 3); paper(3.35, -3.5, .75, 1.1, -.2, .012, 4); paper(4.0, -2.6, .75, 1.1, .15, .012, 5);
-    const ink = new T.Mesh(lathe(eased([[0, 0], [.46, 0], [.50, .08], [.50, .46], [.36, .58], [.20, .62], [.20, .78], [.26, .80], [.15, .81], [.14, .5], [0, .5]])), new T.MeshStandardMaterial({ color: 0x10151c, roughness: .12 })); ink.position.set(-2.75, -.03, -3.4); ink.castShadow = true; scene.add(ink);
-    const pen = new T.Mesh(new T.CylinderGeometry(.045, .032, 1.9, 20).rotateZ(Math.PI / 2), new T.MeshStandardMaterial({ color: 0x5a2f1b, roughness: .4 })); pen.position.set(-2.35, .05, -2.0); pen.rotation.y = .5; pen.castShadow = true; scene.add(pen);
+    const ink = new T.Mesh(lathe(eased([[0, 0], [.46, 0], [.50, .08], [.50, .46], [.36, .58], [.20, .62], [.20, .78], [.26, .80], [.15, .81], [.14, .5], [0, .5]])), new T.MeshStandardMaterial({ color: 0x10151c, roughness: .12 })); ink.position.set(-2.75, -.03, -3.4); ink.castShadow = true; writingKit.add(ink);
+    const pen = new T.Mesh(new T.CylinderGeometry(.045, .032, 1.9, 20).rotateZ(Math.PI / 2), new T.MeshStandardMaterial({ color: 0x5a2f1b, roughness: .4 })); pen.position.set(-2.35, .05, -2.0); pen.rotation.y = .5; pen.castShadow = true; writingKit.add(pen);
     /* three books, worn: boards, a round back, the leaves between them */
     let y = 0; for (const [i, [w, h, c, t]] of ([[4.6, .62, 0x3a1c12, .10], [4.3, .46, 0x17231f, -.13], [3.9, .66, 0x40301c, .07]] as const).entries()) {
       const b = new T.Group(), board = new T.MeshStandardMaterial({ color: c, roughness: .62 }), leaves = new T.MeshStandardMaterial({ color: 0x8f7f5f, roughness: .95 });
@@ -227,6 +229,11 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   cloth.dent(15, { x: -2.75, z: -3.4, r: .52, deep: 1 }); cloth.dent(16, { x: LAMP.x + .25, z: LAMP.z - .85, r: .72, deep: 1 });
   /* he sleeps: himself, seen by himself; his breath is the wind here */
   const pic = await new T.TextureLoader().loadAsync(sleeperPic); pic.colorSpace = T.SRGBColorSpace;
+  // The return to the lamp uses 30 new poses of the same skeleton and cloth.
+  // Delay the atlas until a first draw. It is optional even in the offline copy.
+  const poses=new T.TextureLoader().load(risingUrl,()=>{ posesReady=true });
+  let posesReady=false;
+  poses.colorSpace=T.SRGBColorSpace;poses.repeat.set(.2,1/6);
   const breathing = { value: 0 }, he = new T.Mesh(new T.PlaneGeometry(12.4, 6.2, 40, 24).translate(0, 3.1, 0), new T.MeshBasicMaterial({ map: pic, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
   he.material.onBeforeCompile = (s) => { s.uniforms.breathing = breathing; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float breathing;').replace('#include <begin_vertex>', 'vec3 transformed = position; { vec2 b = (position.xy - vec2(.35, 3.75)) / vec2(2.5, 1.35); float k = exp(-dot(b, b)); transformed.y += .085 * breathing * k; transformed.x += .030 * breathing * k * b.x; transformed.y += .018 * breathing * exp(-dot((position.xy - vec2(-.1, 2.6)) / 1.2, (position.xy - vec2(-.1, 2.6)) / 1.2)); }'); };
   he.material.color.setRGB(.74, .74, .78); he.position.set(-2.6, -.62, -12.9); he.renderOrder = -1; scene.add(he);
@@ -239,7 +246,16 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
     const d = Math.max(0, (t - (COMES.Na! - .34)) / .34); if (d > 0) out.set(home.x, 1.2 * (1 - d * d), home.z); return out;
   };
   return {
-    scene, cloth, things, tall, desk, chip, ball, pond, fires, splints, own, guest, ember, rag, ribbon, raw:{still,deep,level,fill,rag,earths,amber,crumb,splinters,green,thread},
+    scene, cloth, things, tall, desk, writingKit, chip, ball, pond, fires, splints, own, guest, ember, rag, ribbon, raw:{still,deep,level,fill,rag,earths,amber,crumb,splinters,green,thread},
+    rise(f:number){
+      he.visible=true;
+      const k=Math.max(0,Math.min(29,Math.floor(f*30)));
+      if(posesReady && f>0){
+        poses.offset.set(k%5/5,(5-Math.floor(k/5))/6);
+        he.material.map=poses;
+      }
+      he.material.color.setRGB(.74+.5*f,.74+.42*f,.78+.3*f);
+    },
     complete(batch:Portion[]){
       addPortions(batch);
       const coal=batch.find(p=>p.item==='ember');
@@ -247,12 +263,14 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
     },
     /** the night at a moment, `t` seconds from its first look; answers how the ground shakes the one who stands on it */
     step(t: number, shot?:ActionView): number {
+      writingKit.position.set(0,0,0);
       const rank = (i:number) => shot?.order?.indexOf(i) ?? i;
       const age = (i: number): number => shot ? i === shot.index ? shot.age : rank(i) < rank(shot.index) ? 15 + (rank(shot.index) - rank(i)) * 6 : -30 : t - COMES[FIRST[i]!.sign]!;
       const A = (g: string): number => age(FIRST.findIndex(e => e.sign === g));
       LIT.time.value = shot?.clock ?? t; const asleep = t > NIGHT.shut + .28; desk.step(t); lamp.shadow.normalBias = asleep ? .010 : .045; lamp.shadow.bias = asleep ? -.00008 : -.0004;
       const br = Math.sin(LIT.time.value * 1.35); breathing.value = 0; cloth.uniforms.breath.value = asleep ? .35 + .5 * Math.max(0, br) : 0;
       cloth.uniforms.grow.value = asleep ? .22 + .78 * ease(NIGHT.opens - .2, NIGHT.stands - .4, t) : .10;
+      he.material.map=pic; he.material.color.setRGB(.74,.74,.78);
       he.visible = snow.visible = pond.visible = asleep && !shot?.bare;
       // Once the last crumb is gone the cloth takes up the water. Leave the
       // Li–Na stroke fully visible as the viewer brings the two together.
@@ -284,7 +302,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
         const say = SAY[e.sign]!; w[i] = a < say ? -1 : 1.05 * smooth(0, 1, (a - say) / .75);
         if (spot(e.sign).column) w[14 + spot(e.sign).row] = a < say + .55 ? -1 : 1.05 * smooth(0, 1, (a - say - .55) / (e.sign === 'Na' ? .7 : .4));
         if (shot && i === shot.index) {
-          w[i] = i>=7 && shot.phase!=='pair' && shot.phase!=='leave' ? -1 : shot.chalk;
+          w[i] = i>7 && shot.phase!=='pair' && shot.phase!=='leave' ? -1 : shot.chalk;
           if (spot(e.sign).column) w[14 + spot(e.sign).row] = shot.link;
         }
         if (g.slab) { const k = Math.min(1, Math.max(0, (a - .34) / .44)); g.slab.m.rotation.x = 1.43 * k * k * (1 - .10 * Math.sin(k * Math.PI)) + (k >= 1 ? -.07 * Math.abs(Math.sin((a - .78) * 13)) * Math.exp(-(a - .78) * 6) : 0); g.slab.m.position.set(0, g.slab.low + .030 * k, g.slab.far + .02 * k); for (const s of g.skin) s.own.dull.value = (e.sign === 'Li' ? .66 : .62) * smooth(1.2, e.sign === 'Li' ? 8.5 : 6, a); }
@@ -381,6 +399,6 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       }
       return jolt;
     },
-    dispose(): void { splinters.dispose(); desk.dispose(); cloth.dispose(); environment?.dispose(); lamp.shadow.dispose(); pic.dispose(); scene.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose();m.customDepthMaterial?.dispose(); for (const x of [m.material ?? []].flat()) (x as T.Material).dispose(); }); },
+    dispose(): void { splinters.dispose(); desk.dispose(); cloth.dispose(); environment?.dispose(); lamp.shadow.dispose(); pic.dispose(); poses.dispose(); scene.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose();m.customDepthMaterial?.dispose(); for (const x of [m.material ?? []].flat()) (x as T.Material).dispose(); }); },
   };
 }

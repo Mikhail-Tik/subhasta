@@ -9,6 +9,14 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Quaternion, Vector, noise
 from mathutils.bvhtree import BVHTree
+if '--' in sys.argv:
+    sys.argv = ['sleeper'] + sys.argv[sys.argv.index('--')+1:]
+# Optional pose along the return to the desk. The original still stays intact.
+pose = int(sys.argv[5]) if len(sys.argv)>5 else -1
+def stage(a,b):
+    f=max(0.,min(1.,(pose-a)/(b-a)))
+    return f*f*(3-2*f)
+blink, lift, shoulder, elbow, wrist = [stage(a,b) for a,b in [(0,13),(1,22),(8,27),(12,29),(16,30)]]
 GLB, W, WIDE, SPP = sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 900, int(sys.argv[4]) if len(sys.argv) > 4 else 32
 R = random.Random(7)
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -40,6 +48,9 @@ axis = lambda v, a: Quaternion(Vector(v), math.radians(a))
 upd()
 rig.location = (.015, D + .69, -1.03); upd()                # he sits, leaning on the edge
 turn('pelvis', axis((1, 0, 0), 20)); turn('spine', axis((1, 0, 0), 26)); turn('chest', axis((1, 0, 0), 26)); turn('chest', axis((0, 1, 0), 5))
+if pose>=0:
+    turn('chest',axis((1,0,0),-16*shoulder))
+    turn('spine',axis((1,0,0),-8*shoulder))
 print('shoulders', [tuple(round(c, 3) for c in at('upper' + s)) for s in 'LR'], 'neck', tuple(round(c, 3) for c in at('neck')))
 
 
@@ -56,18 +67,18 @@ def arm(s, wrist, out, fingers, palm=(0, 0, -1), roll=0):
 
 
 # his right arm (the dreamer's left) is bent under the head; his left lies forward, open, under the lamp
-arm('R', (.13, D + .10, .040), (-1, -.2, 0), (1, -.30, -.10))
-arm('L', (.285, D - .045, .044), (1, .1, 0), (-.86, -.55, -.13), (.12, 0, -1))
+arm('R', (.13, D + .10+.054*elbow, .040+.015*wrist), (-1, -.2, 0), (1, -.30, -.10))
+arm('L', (.285-.045*wrist, D - .045+.050*elbow, .044+.009*wrist), (1, .1, 0), (-.86, -.55, -.13), (.12, 0, -1))
 for s, k in (('R', .5), ('L', .62)):                              # fingers at ease: more bent the farther from the thumb
     for i in range(1, 6):
         for j in range(1, 4):
             n = f'd{i}{j}{s}'; f = (at('d31' + s) - at('hand' + s)).normalized(); across = f.cross(Vector((0, 0, -1))).normalized()
             a = (6, 10, 8)[j - 1] if i == 1 else (4 + i * 3.2, 13 + i * 2, 9 + i)[j - 1]
-            turn(n, Quaternion(across, math.radians(a * k)))
+            turn(n, Quaternion(across, math.radians(a * k * (1+.32*stage(21,30)))))
 # the head: forward and down on the forearm, laid on its cheek, the face to the dark side
-aim('neck', 'skull', at('neck') + Vector((-.04, -.97, -.24)))
+aim('neck', 'skull', at('neck') + Vector((-.04, -.97+.42*lift, -.24+.58*lift)))
 upd(); now = (rig.matrix_world @ P['skull'].matrix @ rig.data.bones['skull'].matrix_local.inverted()).to_3x3().normalized()
-up = Vector((-.10, -.95, -.10)).normalized(); fa = Vector((-1, .10, -.42)); fa = (fa - up * fa.dot(up)).normalized(); si = (-fa).cross(up)      # crown to the dreamer, face to the dark, a little into the sleeve
+up = Vector((-.10, -.95+.30*lift-.028*stage(25,30), -.10+.91*lift)).normalized(); fa = Vector((-1+.61*blink+.14*stage(20,29), .10-1.13*blink, -.42-.24*blink)); fa = (fa - up * fa.dot(up)).normalized(); si = (-fa).cross(up)      # crown to the dreamer, face to the dark, a little into the sleeve
 turn('skull', (Matrix((si, -fa, up)).transposed() @ now.inverted()).to_quaternion())
 H = at('skull')
 def lowest():
@@ -153,12 +164,13 @@ for up, lie, n in verts:
     if not (hair or beard) or any((lie - q).length < (.0066 if hair else .008) for q in seen): continue
     seen.append(lie.copy()); made += 1; dark.append(lie.copy())
     back = turnH @ Vector((.25 * (1 if x > .01 else -1), .85, -.35)) if hair else turnH @ Vector((x * 3, -.35, -1))
-    lock(lie, n, back.normalized(), (.062 + .045 * R.random() + .03 * (y < -.03)) if hair else (.05 + .045 * R.random()), .0044, 46 if hair else 30, .20, .013 if hair else .008)
+    lock(lie, n, back.normalized(), (.062 + .045 * R.random() + .03 * (y < -.03)) if hair else (.05 + .045 * R.random()), .0044, (46 if hair else 30) if pose<0 else (10 if hair else 9), .20, .013 if hair else .008)
 ca = face.color_attributes.new('scalp', 'FLOAT_COLOR', 'POINT')          # under the hair the skin is in its shade
+hair_roots=np.array([q[:] for q in dark])
 for v in face.vertices:
-    k = min((v.co - q).length for q in dark); a = max(0, min(1, (k - .008) / .012)); ca.data[v.index].color = tuple(x * y for x, y in zip(srgb(0x231a15), (1 - a,) * 4)) if a <= 0 else tuple(x * (1 - a) + y * a for x, y in zip(srgb(0x231a15), srgb(0xb98a6e)))
+    k = (min((v.co - q).length for q in dark) if pose<0 else math.sqrt(np.min(np.sum((hair_roots-v.co[:])**2,axis=1)))); a = max(0, min(1, (k - .008) / .012)); ca.data[v.index].color = tuple(x * y for x, y in zip(srgb(0x231a15), (1 - a,) * 4)) if a <= 0 else tuple(x * (1 - a) + y * a for x, y in zip(srgb(0x231a15), srgb(0xb98a6e)))
 t = face.materials[0].node_tree; g = t.nodes.new('ShaderNodeVertexColor'); g.layer_name = 'scalp'; t.links.new(g.outputs[0], t.nodes['Principled BSDF'].inputs['Base Color'])
-cu = bpy.data.curves.new('hair', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .00006; cu.bevel_resolution = 0
+cu = bpy.data.curves.new('hair', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .00006 if pose<0 else .00018; cu.bevel_resolution = 0
 for s in strands:
     sp = cu.splines.new('POLY'); sp.points.add(len(s) - 1); sp.points.foreach_set('co', [c for p in s for c in (p.x, p.y, p.z, 1)]); sp.points.foreach_set('radius', [1.1 - .7 * i / len(s) for i in range(len(s))])
 ho = bpy.data.objects.new('hair', cu); sc.collection.objects.link(ho); cu.materials.append(hm); print('locks', made, 'strands', len(strands))
@@ -172,13 +184,13 @@ def light(kind, at_, power, colour, size=.1, aim_=(0, D + .15, .1)):
     if kind == 'AREA': l.size = size
     else: l.shadow_soft_size = size
     o = bpy.data.objects.new(kind, l); o.location = at_; o.rotation_euler = (Vector(aim_) - Vector(at_)).to_track_quat('-Z', 'Y').to_euler(); sc.collection.objects.link(o)
-light('POINT', (.50, .70, .27), 9.0, (1., .62, .34), .035)
+light('POINT', (.50, .70, .27+.22*lift), 9.0-2.2*lift, (1., .62, .34), .035)
 light('AREA', (-.2, -1.0, 1.1), 7.0, (.36, .52, 1.), 1.2)
 light('AREA', (.3, 1.9, .9), 6.0, (1., .60, .32), .8)
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.012, .010, .012, 1)
 c = bpy.data.cameras.new('c'); cam = bpy.data.objects.new('c', c); sc.collection.objects.link(cam); sc.camera = cam
-cam.location = (0, 0, .15); cam.rotation_euler = (Vector((0, D + .2, .165)) - cam.location).to_track_quat('-Z', 'Y').to_euler(); c.angle = math.radians(56)
-sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.render.film_transparent = True
+cam.location = (0, -.20*lift, .15+.04*shoulder); cam.rotation_euler = (Vector((0, D + .2, .165+.098*lift+.016*shoulder)) - cam.location).to_track_quat('-Z', 'Y').to_euler(); c.angle = math.radians(56)
+sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = False if pose>=0 else True; sc.render.film_transparent = True
 sc.render.resolution_x, sc.render.resolution_y = WIDE, WIDE // 2; sc.view_settings.view_transform = 'Standard'
-sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'; sc.render.filepath = f'{W}/sleeper.png'
+sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'; sc.render.filepath = f'{W}/sleeper.png' if pose<0 else f'{W}/rise{pose:02}.png'
 bpy.ops.render.render(write_still=True)

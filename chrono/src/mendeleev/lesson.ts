@@ -1,5 +1,5 @@
 import { FIRST } from './elements';
-import { cards, type Position } from './cards';
+import { cards, type Position, type TableMove } from './cards';
 import { hear } from './hear';
 import { read, tableTurn, problem } from './guide';
 import { sequence, first, trial } from './playScore';
@@ -7,6 +7,7 @@ import './lesson.css';
 
 export interface Moment {order?:readonly number[];index:number;sign:string;phase:string;age:number;clock:number;film:number;acted:boolean;sample?:number;error?:number;auto?:boolean}
 export interface Controls {
+  paintDesk(move:TableMove):void; skip():void;
   hold(yes:boolean):void; restart():void; signal:AbortSignal;
   preview?:(n:number,phase:string,age:number)=>void;
   access?:()=>void; prelude?:()=>void; targets?:()=>Position[]; fast?:()=>boolean;
@@ -32,7 +33,7 @@ const close=`<button class="ml-close" data-go="resume" aria-label="Закрыт�
 export function lesson(root:HTMLElement,c:Controls){
   const {signal}=c;
   const ears=hear(root,signal);
-  const desk=cards(root,signal,ears.play,()=>{desk.close();ears.clear();c.restart();resume()});
+  const desk=cards(root,signal,ears.play,()=>{desk.close();ears.clear();c.restart();resume()},c.paintDesk,c.skip);
   let s:Moment={index:0,phase:'catch',sign:'Li',age:0,clock:0,film:0,acted:false};
   let muted=false;
   const bar=document.createElement('nav');
@@ -102,23 +103,23 @@ export function lesson(root:HTMLElement,c:Controls){
         <small>Что я вижу</small><h2 id="ml-title">${info.name}</h2>
         <div class="ml-lines">${info.intro.map(x=>`<p>${x}</p>`).join('')}</div>
         <details><summary>Почему так</summary><p>${info.more}</p>
-        <p>Все твёрдые образцы занимают 12 см³. Удар выдаёт плотность. Мел показывает относительную атомную массу по листку 1869 года.</p>
+        ${isFinal()?'<p>Атомные массы в старой раскладке взяты из таблицы 1869 года. На карточках открытых позже элементов приведены современные значения.</p>':'<p>У твёрдых образцов одинаковый объём, 12 см³. Удар подсказывает плотность. Мел показывает относительную атомную массу по таблице 1869 года.</p>'}
         <p>Опыты здесь виртуальные. В классе за них отвечает учитель. Ядовитые вещества остаются на экране.</p></details>
         <details><summary>Формулы и свойства</summary><p>${info.details}</p></details>
         <details><summary>От листка к таблице</summary>${tableTurn()}</details>
         <details><summary>Задача в духе ОГЭ</summary>${problem()}</details>
         <details><summary>Что повторяется в атоме</summary><p>${info.electrons}</p></details>
-        <details><summary>Источник</summary><p><a target="_blank" rel="noopener noreferrer" href="${info.url}">${info.source} ↗</a></p></details>
+        <details><summary>Источник</summary><p><a target="_blank" rel="noopener noreferrer" href="${info.url}">${info.source} ↗</a></p>${isFinal()?'<p><a target="_blank" rel="noopener noreferrer" href="https://ciaaw.org/atomic-weights.htm">CIAAW · современные атомные массы ↗</a></p>':''}</details>
         <button class="ml-link" data-go="pause">К любому опыту</button>
         </section>`;
     }else{
       const n=s.index, end=isFinal(), pre=s.phase==='prelude';
-      const route=moments(n,pre,s.order);
+      const route=end?{total:4.8,spans:[{phase:'desk',start:0,length:4.8}]}:moments(n,pre,s.order);
       const part=route.spans.find(v=>v.phase===s.phase);
       const at=part?part.start+Math.min(part.length-.01,s.age):0;
       dialog.innerHTML=`<section class="ml-paper">${close}
         <small>Петербург · 1869</small><h2 id="ml-title">${end?'За столом':pre?'Перед сном':FIRST[n].name}</h2>
-        ${end?'':`<label class="ml-time">Выбери момент<input type="range" aria-label="Момент опыта" step=".02" min="0" max="${route.total-.02}" value="${at}"></label>`}
+        <label class="ml-time">${end?'Пробуждение':'Выбери момент'}<input type="range" aria-label="Момент опыта" step=".02" min="0" max="${route.total-.02}" value="${at}"></label>
         <div class="ml-picks">${FIRST.map((q,i)=>`<button data-index="${i}" title="${q.name}" aria-label="${q.name}" aria-pressed="${!pre&&!end&&n===i}">${q.sign}</button>`).join('')}</div>
         <div class="ml-sides"><button data-go="before">Как начался сон</button><button data-go="end">К карточкам</button></div>
         <p class="ml-keys">Движение · мышь, трекпад, стрелки или WASD<br>Пробел · действие &nbsp; Shift · быстрее &nbsp; Esc · пауза</p>
@@ -185,6 +186,8 @@ export function lesson(root:HTMLElement,c:Controls){
   return {
     step(next:Moment){s=next;ears.step(s)},
     end(){desk.start()},
+    rustle(){ears.play('slip',.43,.82)},
+    closeDesk(){desk.close()},
     dispose(){desk.close();ears.dispose();dialog.remove();bar.remove()}
   };
 }
