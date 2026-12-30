@@ -380,7 +380,13 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
             vec2 uv=vec2(canvas.x+canvas.z*.63,canvas.y-.75*canvas.z);
             vec2 weave=sin(uv*1170.)*(1.-smoothstep(vec2(.001),vec2(.006),fwidth(uv)));
             float thread=.10*(weave.x+weave.y)+.48*(n(uv*144.)-.5);
-            cloth*=.65*(.78+.44*n(uv*26.)+thread*smoothstep(.92,1.19,canvas.y));
+            // Hemp takes diffuse skylight. Keep the load in the shade
+            // of its own folds, with a dull edge to the seams.
+            float high=smoothstep(1.,1.17,canvas.y);
+            float valley=smoothstep(.89,1.43,canvas.y);
+            float light=.54+.33*normal.y+.19*edge+.23*bright;
+            cloth=mix(cloth,dye*light*vec3(1.,.95,.87),high);
+            cloth*=mix(.65,.79,high)*(.78+.44*n(uv*26.)+thread*high)*(.89+.11*valley);
           #elif KIND == 3
             cloth=vec3(.104,.079,.052)+vec3(.13,.103,.081)*edge;
           #endif

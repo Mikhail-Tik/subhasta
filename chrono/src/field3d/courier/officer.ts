@@ -179,6 +179,9 @@ export function officer(f: Figure, assets: Wardrobe) {
     const lean = (.164+.186*(1-(water?.lift??0)))*dip + (ride?.lean ?? 0) + .32 * Math.sin(Math.PI * w);
     const hands = ride?.hands ?? 0;
     const resting = 1 - w;
+    // Roll the wrists slightly towards the crest. Leave both free
+    // for the bucket, telescope and packet.
+    const roll=split*(1-dip)*(1-take)*(1-offer);
     const reach = (ride?.pitch ?? 0) * lean * 3.8;
     turn('spine', .053 + .57 * lean, .008 * resting, -.046 * resting - (ride?.roll ?? 0) * .54);
     turn('chest', .045 + .009 * breath + .43 * lean, -.066 * resting + .49 * reach, .027 * resting - .23 * reach + dip*.121);
@@ -189,16 +192,16 @@ export function officer(f: Figure, assets: Wardrobe) {
       // On the other flank the left hand keeps both reins until seated.
       turn('upperL', -.68 + w * .055 - lean + hands, -.01, .065);
       turn('armL', -1.13 - .272 * w + .76 * hands, -.11 - .26 * w);
-      turn('handL', .11 - .137 * w, -.067 - .103 * w, .014 + .087 * w);
+      turn('handL', .11 - .137 * w, -.067 - .103 * w - roll*.588, .014 + .087 * w);
       turn('upperR', .14 + split * (-.762 - lean + hands), -.25 * (1 - split), -.13 + split * .065);
       turn('armR', -.49 + split * (-.912 + .62 * hands), -.13 + split * .502);
-      turn('handR', -.11 + .09 * split, .173 * split, -.106 * split);
+      turn('handR', -.11 + .09 * split, .173 * split + roll*.696, -.106 * split);
       palm.hold(palm.right(split),0);
       return { right: palm.right(split), left: poseLeft(1), split, reverse: true };
     }
     turn('upperR', -.684 - .021 * bias + w * .062 - lean + hands + 1.31*dip - reach - take*.376, .01+take*(-.31), -.056 - .009 * w + .068*dip);
     turn('armR', -1.13 - .041 * breath - .272 * w + .62 * hands + 1.24 * reach - .237*take + .037*dip, .11 + .262 * w + take*(-.27+spin*.47)+.18*dip);
-    turn('handR', .11 - .13 * w + .47*nod*take, .067 + .106 * w + dip*.63*(water?.spin??0), -.014 - .092 * w+.42*spin*take);
+    turn('handR', .11 - .13 * w + .47*nod*take, .067 + .106 * w + roll*.696 + dip*.63*(water?.spin??0), -.014 - .092 * w+.42*spin*take);
     const close=1-.37*take+.038*dip-.8*offer;
     if (offer && packet) {
       const withdrawing=pass>4.1, weight=withdrawing?1:offer;
@@ -218,7 +221,7 @@ export function officer(f: Figure, assets: Wardrobe) {
     if (dip && handle) placeArm(handle,()=>palm.right(close),dip);
     turn('upperL', .14 + split * (-.766 - lean + hands - .65 * reach), .25 * (1 - split), .13 - split * .063);
     turn('armL', -.49 + split * (-.912 - .034 * breath + .76 * hands + .78 * reach), .13 - split * .5);
-    turn('handL', -.11 + .083 * split, -.17 * split, .101 * split);
+    turn('handL', -.11 + .083 * split, -.17 * split - roll*.588, .101 * split);
     const right=palm.right(close);
     palm.hold(right,take);
     return { right, left: poseLeft(Math.max(dip,take,split)), split: split*(1-take)*(1-offer), reverse: take>0 || dip>0 || offer>0 };
