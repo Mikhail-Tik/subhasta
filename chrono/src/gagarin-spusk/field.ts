@@ -39,7 +39,7 @@ function harness(scene:T.Scene){
     rod(leg,suit,[0,-.53,.08],[0,-.74,-.53],.128,32,.113);
     for(let j=0;j<12;j++){
       const z=-.225-j*.024;
-      ring(leg,j===3||j===6?leather:suit,0,-.636-j*.008,z,.122+.006*Math.sin(j*1.46),j===3?.012:.008)
+      ring(leg,j===3?enamel(0xac431a):suit,0,-.636-j*.008,z,.122+.006*Math.sin(j*1.46),j===3?.012:.008)
         .rotation.set(-.32+.05*Math.cos(j),Math.sin(j)*.047,0);
     }
     cable(leg,leather,.003,[[.065*side,-.46,.02],[.073*side,-.548,-.21],[.075*side,-.58,-.31],[.063*side,-.64,-.46]]);

@@ -1,7 +1,7 @@
 #life .descent-bar{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);opacity:0;pointer-events:none;background:#101a20d4;color:#eae2d4;display:flex;gap:5px;justify-content:center;border-radius:5px;transition:opacity .3s;max-width:94vw;width:max-content;flex-wrap:wrap}
 #life.active .descent-bar,#life .descent-bar:focus-within{opacity:1;pointer-events:auto}
 #life.class .descent-bar{bottom:88px}
-#life .descent-caption{position:absolute;bottom:13%;left:50%;transform:translateX(-50%);color:#fff5db;text-shadow:0 2px 4px #000,0 0 17px #000,0 0 32px #100c06;pointer-events:none;font:clamp(18px,1.8vw,32px)/1.26 Georgia,serif;width:max-content;max-width:84vw;text-align:center;text-wrap:balance}
+#life .descent-caption{position:absolute;bottom:13%;left:50%;transform:translateX(-50%);color:#fff5db;text-shadow:0 1px 2px #000,0 2px 4px #000,0 0 12px #000,0 0 25px #100c06;background:radial-gradient(ellipse at center,#0c0c1059 28%,transparent 72%);padding:10px 26px;pointer-events:none;font:clamp(18px,1.8vw,32px)/1.26 Georgia,serif;width:max-content;max-width:84vw;text-align:center;text-wrap:balance}
 #life .red-heat{opacity:0;position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 14% 76%,#ff411ca6,#ad071230 51%,transparent 80%),radial-gradient(ellipse at 88% 26%,#ff750052,#c720100a 49%);mix-blend-mode:screen}
 #life .landing-note{font:16px/1.38 Georgia,serif;color:#e8d8b7}
 #life .teacher{max-width:calc(100% - 40px);flex-wrap:wrap}

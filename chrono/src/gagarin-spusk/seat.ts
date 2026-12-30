@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {batch,box,disc,enamel,group,painted,ring,tau} from '../gagarin-1961/workshop';
+import {batch,box,disc,enamel,group,painted,part,ring,tau} from '../gagarin-1961/workshop';
 import type {ChairState} from '../gagarin-1961/seat';
 import {ease,wave} from '../gagarin-zhizn/route';
 import {ms,radius} from '../gagarin-zhizn/flight';
@@ -31,7 +31,7 @@ export function stopwatch(live:T.Scene,hands:T.Group){
     }
     c.strokeStyle='#836a4d';c.beginPath();c.arc(0,0,139,0,tau);c.stroke();
   });
-  disc(base,enamel(0xffffff,0,.63,dial),0,0,2.2,28.9,1,96);
+  part(base,enamel(0xffffff,0,.63,dial),new T.CircleGeometry(28.9,96),0,0,2.7);
   const needle=group(base,0,0,4);
   box(needle,enamel(0x9e2716),0,9,0,.66,36,.6);
   disc(base,dark,0,0,4,2.1,2,20);
@@ -44,7 +44,7 @@ export function stopwatch(live:T.Scene,hands:T.Group){
     if(!q)return;
     const s=q.s,rise=wave(s,-7.9,-3.8,12.6,16.9);
     const rest=1-ease(s,51,55);
-    knee.position.lerp(target.set(-298,-368+5*Math.sin(.77*s),-504),rest*.96);
+    knee.position.lerp(target.set(-358,-419+5*Math.sin(.77*s),-504),rest*.96);
     hand.position.lerp(target.set(151,-307,-535),rest*.75);
     hand.position.lerp(target.set(66,-174,-477),rise);
     hand.position.y+=7*Math.sin(s*1.67)+q.jolt*21;

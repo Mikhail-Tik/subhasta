@@ -85,7 +85,7 @@ export function parachute(scene:T.Scene,reserve:boolean){
           const ay=y+.86-release*2.44;
           for(let seg=0;seg<=segments;seg++){
             const u=seg/segments;
-            const px=ax+(a-ax)*u+lay*.19*Math.sin(u*13.+i)*Math.sin(u*Math.PI);
+            const px=ax+(a-ax)*u+lay*.063*Math.sin(u*9.+i)*Math.sin(u*Math.PI);
             const pz=az+(b-az)*u;
             const under=release?level(px,pz)+.042:0;
             const py=ay+(fall-ay)*u;
@@ -96,6 +96,7 @@ export function parachute(scene:T.Scene,reserve:boolean){
         }
       }
     }
+    cords.material.opacity=.78-.47*lay;
     vertex.needsUpdate=points.needsUpdate=true;
   };
 }

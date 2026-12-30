@@ -97,9 +97,12 @@ export function descent(root:HTMLElement,renderer:T.WebGLRenderer,sky:Awaited<Re
     manualAim=n<0?undefined:aims[n]??aims[0];wake();
   }
   const fireTime=()=>current>=28&&current<54;
+  const saved={...look};
   function toggle(){
     if(!fireTime())return;
-    external=!external;clear();wake();
+    if(!external){Object.assign(saved,look);clear();}
+    else Object.assign(look,saved);
+    external=!external;wake();
   }
   const turn=(dx:number,dy:number)=>{
     if(automatic&&!external){
@@ -129,7 +132,7 @@ export function descent(root:HTMLElement,renderer:T.WebGLRenderer,sky:Awaited<Re
       active=true;shown=!inst.hidden;inst.hidden=true;
       choices.hidden=true;get('.radio').hidden=get('.info').hidden=get('.once').hidden=true;
     }
-    if(!fireTime())external=false;
+    if(!fireTime()&&external){external=false;Object.assign(look,saved);}
     const out=external||(demo&&s>=35&&s<40.25);
     const impact=wave(s,39.8,41.1,41.9,43.15);
     const intense=before&&!out;
@@ -164,8 +167,8 @@ export function descent(root:HTMLElement,renderer:T.WebGLRenderer,sky:Awaited<Re
     const hint=s< -7?'В кресле · мышью можно повернуть голову':
       s>=12.6&&s<16?'Разделения нет':s>=28&&s<30.7?'Отсеки разошлись':
       s>=31&&s<34.6&&!out&&!demo?'Взглянуть снаружи · X':
-      out&&s<38?'Воздух разворачивает шар тяжёлой стороной вперёд':
-      out&&s<42?'Двигатель убрал около 130 м/с. Остальное делает воздух':
+      out&&s>=35&&s<37.65?'Поток разворачивает шар тяжёлой стороной вперёд':
+      out&&s>=37.65&&s<42?'Двигатель погасил около 130 м/с. Дальше тормозит воздух':
       s>=65&&s<68?'Под куполом можно смотреть кругом':
       s>=70&&s<74?'Тросик клапана зажат под ремнём':
       s>=83&&s<86?'Волга · Саратовская область':s>=102?'12 апреля 1961 · у Смеловки':'';
@@ -173,7 +176,7 @@ export function descent(root:HTMLElement,renderer:T.WebGLRenderer,sky:Awaited<Re
     line.hidden=!hint||!subtitles||manual&&!demo||demo&&hint.includes('можно');
     const gate=get('.gate');gate.hidden=s<end||manual;
     if(!gate.hidden)gate.innerHTML='<small>Смеловка · первые шаги</small>С начала';
-    data(q,shown&&!manual);
+    data(q,shown);
     return q;
   }
   const visible=()=>shown;
