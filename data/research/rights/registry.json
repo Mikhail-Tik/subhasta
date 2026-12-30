@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 393,
-  "open": 393,
+  "pictures": 395,
+  "open": 395,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
-  "at_least_2000px": 148,
-  "original_at_least_2000px": 226
+  "at_least_2000px": 149,
+  "original_at_least_2000px": 227
  },
  "pictures": [
   {
@@ -800,6 +800,42 @@
    "w": 960,
    "h": 540,
    "kb": 2,
+   "status": "open"
+  },
+  {
+   "key": "ldem",
+   "file": "chrono/src/newton/ldem.jpg",
+   "used": [
+    "chrono/src/newton/light.ts (PHY-1, the Moon above Woolsthorpe)"
+   ],
+   "inst": "NASA/Goddard Space Flight Center, SVS 4720",
+   "page": "https://svs.gsfc.nasa.gov/4720/",
+   "rights": "Public domain (USA), NASA Images and Media, “generally are not subject to copyright in the United States”",
+   "original": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/ldem_3_8bit.jpg",
+   "title": "CGI Moon Kit, LOLA elevation",
+   "author": "Ernie Wright, LRO Science Team",
+   "use": "chronoglobe",
+   "w": 1024,
+   "h": 512,
+   "kb": 108,
+   "status": "open"
+  },
+  {
+   "key": "lroc",
+   "file": "chrono/src/newton/lroc.jpg",
+   "used": [
+    "chrono/src/newton/light.ts (PHY-1, the Moon above Woolsthorpe)"
+   ],
+   "inst": "NASA/Goddard Space Flight Center, SVS 4720",
+   "page": "https://svs.gsfc.nasa.gov/4720/",
+   "rights": "Public domain (USA), NASA Images and Media, “generally are not subject to copyright in the United States”",
+   "original": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/lroc_color_2k.jpg",
+   "title": "CGI Moon Kit, LROC WAC colour",
+   "author": "Ernie Wright, LRO Science Team",
+   "use": "chronoglobe",
+   "w": 2048,
+   "h": 1024,
+   "kb": 447,
    "status": "open"
   },
   {
