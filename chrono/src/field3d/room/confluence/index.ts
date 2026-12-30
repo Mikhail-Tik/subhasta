@@ -43,7 +43,7 @@ export function confluence(data: RoomScene) {
   const trees = woodlands(data,group,clock);
   const crowd = new THREE.Group();
   group.add(crowd);
-  const byReader=new Set(['father','listener','aunt','waiting','young','friends','boy','woman-1','knees','neighbour','kin','small']);
+  const byReader=new Set(['father','listener','aunt','waiting','watcher','young','friends','boy','woman-1','knees','neighbour','kin','small']);
   const families=bathers(separate.filter(f=>!byReader.has(f.id)),crowd,clock);
   const kin=bathers(separate.filter(f=>byReader.has(f.id)),crowd,clock,true);
   kin.name='Семьи рядом с чтецом';
@@ -55,13 +55,13 @@ export function confluence(data: RoomScene) {
   economy(families,.024,p=>descending||p.x< -10||p.y>9);
   const silhouettes=distant(separate,crowd);
   const shade=contacts(), penumbra=longShadows(group);
-  witnesses(crowd,(x,z,r)=>{ shade.mark(x,z,r); penumbra.mark(x,z,r*2.77); });
+  witnesses(crowd,(x,z,r)=>{ shade.mark(x,z,r); penumbra.mark(x,z,r*2.77); },clock);
   for(const f of data.people!) {
     if(!f.path && !f.depth && f.at[0] < 1.5) { shade.mark(...f.at,.64); penumbra.mark(...f.at,f.height??1.69); }
   }
   const landing=new THREE.Group();
   group.add(landing);
-  bank(data,landing,shade.mark);
+  bank(data,landing,shade.mark,clock);
   shade.finish(group); penumbra.finish();
   const water = river(data,group,clock);
   let walkCamera:THREE.Camera|undefined, mist:THREE.Fog|undefined;

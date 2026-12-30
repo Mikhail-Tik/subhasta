@@ -26,3 +26,54 @@ describe('Крещение Руси · встреча на берегу',()=>{
     g.dispose();
   });
 });
+
+import {PerspectiveCamera} from 'three';
+import {atWater,Strand} from '../src/field3d/room/confluence/strand';
+import {kyiv988} from '../src/data/eras/timemachine/kyiv-988';
+import {bankCue,faceRiver} from '../src/field3d/room/confluence/shoal';
+
+describe('Крещение Руси · свободный берег',()=>{
+  it('до и после встречи можно стоять, идти, повернуть обратно и увидеть предмет',()=>{
+    const camera=new PerspectiveCamera(64,16/9,.034,310);
+    for(const after of [false,true]){
+      const p=new Strand(after);
+      p.move(5,1,0,0);expect(p.distance).toBe(0);
+      const home=p.x;
+      for(let i=0;i<14;i++)p.move(1/30,Math.PI/2,1,0);
+      expect(p.x).toBeLessThan(home-.6);
+      for(let i=0;i<14;i++)p.move(1/30,Math.PI/2,-1,0);
+      expect(p.x).toBeCloseTo(home,5);
+      for(const stop of atWater){
+        p.x=stop.id==='boat'?-.43:stop.x;
+        p.z=stop.z+(stop.id==='fire'?-1.56:1.21);
+        camera.position.set(p.x,p.height+1.53,p.z);
+        camera.lookAt(stop.x,stop.y,stop.z);
+        expect(p.hint(camera)?.stop).toBe(stop);
+        p.read();expect(p.hint(camera)?.open).toBe(true);
+        p.move(6,0,0,0);expect(p.hint(camera)).toBeUndefined();
+        expect(stop.source).toMatch(/(стб\.|с\.) [0-9]+/);
+        camera.rotateY(Math.PI);expect(p.hint(camera)).toBeUndefined();
+      }
+    }
+  });
+  it('не выдаёт старика на берегу за человека в воде, не переставляет свидетелей',()=>{
+    const person=kyiv988.people!.find(p=>p.id==='watcher')!;
+    const point=atWater.find(s=>s.id==='watcher')!;
+    expect([point.x,point.z]).toEqual(person.at);
+    expect(person.depth).toBe(0);
+    expect(person.note?.evidence).toBe('reconstruction');
+    expect(atWater).toHaveLength(4);
+  });
+  it('между объятием и огнём взгляд на воду занимает несколько секунд',()=>{
+    let previous=0;
+    for(let i=1;i<90*30;i++){
+      const t=bankCue(i/30);
+      if(t<=previous || t-previous>1/30+1e-7)throw Error('Скачок времени');
+      previous=t;
+    }
+    expect(bankCue(65)).toBe(65);
+    expect(faceRiver(bankCue(67))).toBe(0);
+    expect(faceRiver(bankCue(74))).toBeGreaterThan(2.7);
+    expect(bankCue(78)).toBeCloseTo(69.6,5);
+  });
+});

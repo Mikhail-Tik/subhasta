@@ -1,3 +1,4 @@
+import { Strand } from './strand';
 import type { BankMedia } from './media';
 import { moment, finishAt } from './rite';
 import { shelter } from './surfaceLight';
@@ -15,7 +16,7 @@ const style=`
 body:has(.rm-host.river-active) .cg-switch,.rm-host:has(.rm-sheet:not([hidden])) .river-view .enter{display:none!important}
 .rm-host.river-active > :not(canvas,.river-view){display:none!important}
 .rm-host.river-active canvas{pointer-events:none}
-.river-view{position:absolute;inset:0;z-index:25;pointer-events:none;color:#fff5df;line-height:1.35;font:16px/1.4 Manrope,sans-serif}
+.river-view{margin:0;padding:0;border:0;outline:0;width:100%;height:100%;max-height:none;max-width:none;background:transparent;position:absolute;inset:0;z-index:25;pointer-events:none;color:#fff5df;line-height:1.35;font:16px/1.4 Manrope,sans-serif}
 .river-view button{pointer-events:auto;cursor:pointer;background:#191919c4;color:#fff4db;border:1px solid #f6d9927a;padding:.65em 1.03em;font:500 15px/1.25 Manrope,sans-serif;border-radius:2em;touch-action:manipulation}
 .river-view button:focus-visible,.river-view button:hover{border-color:#ffe5a9;background:#4c3926;outline:2px solid #fff1bf;outline-offset:2px}
 .river-view .primary{color:#302215;background:#efcf92;border-color:#ffe5aa;font-weight:700}
@@ -26,6 +27,13 @@ body:has(.rm-host.river-active) .cg-switch,.rm-host:has(.rm-sheet:not([hidden]))
 .river-view[data-mode=ending]{background:linear-gradient(#14120f38,transparent 14%,transparent 75%,#130e0944)}
 .river-view[data-mode=ending] .bar{transition:opacity .45s}
 .river-view[data-mode=ending]:not(:hover):not(:focus-within) .bar{opacity:.18}
+.river-view .nearby{position:absolute;translate:-50% -50%;width:max-content;max-width:min(30em,90%);text-align:center}
+.river-view .nearby article{padding:.72em 1em;background:#221e19ed;border-radius:.75em;font:500 clamp(17px,1.52vw,24px)/1.25 Georgia,serif;text-wrap:balance}
+.river-view .nearby small{display:block;margin-top:.36em;color:#ebd1a6;font:500 clamp(13px,1vw,17px)/1.34 Manrope,sans-serif}
+.river-view .nearby button{font-size:clamp(16px,1.25vw,20px);box-shadow:0 1px 10px #140d0855}
+.river-view[data-roam=yes] .bar{opacity:1!important}
+.river-view[data-roam=yes] .story{margin-bottom:2.5vh}
+.river-view .bar{flex-wrap:wrap;justify-content:end}
 .river-view .story:empty{visibility:hidden}
 .river-view .bar{width:95%;display:flex;gap:.55em;align-items:center;margin-top:2.8vh}
 .river-view .bar span{margin-right:auto;font:500 20px Georgia,serif;text-shadow:0 1px 6px #17130d}
@@ -81,13 +89,20 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
     wave:THREE.Vector4, host:HTMLElement,signal:AbortSignal,camera:THREE.PerspectiveCamera,
     fog:THREE.Fog,sun:THREE.DirectionalLight,son:THREE.IUniform<number>,
     rite:THREE.IUniform<number>,pulses:(time:number,entered:boolean)=>void,media:BankMedia,child:THREE.Vector4){
-  const overlay=document.createElement('section');
+  // Room navigation yields its walking keys to a focused dialog.
+  // Keep this one local to the scene. It never traps focus or covers
+  // the host with a modal backdrop.
+  const overlay=document.createElement('dialog');
+  overlay.open=true;
   overlay.className='river-view';
   overlay.setAttribute('aria-label','Прожить');
   const css=document.createElement('style');css.textContent=style;
   const view=document.createElement('div');
   view.className='story'; view.setAttribute('aria-live','polite');
   const bar=document.createElement('div');bar.className='bar';
+  const nearby=document.createElement('div');
+  nearby.className='nearby';nearby.setAttribute('aria-live','polite');
+  let free:Strand|undefined,caption='';
   const gate=document.createElement('div');
   gate.innerHTML=button('begin','Прожить · 4 мин',true);
   gate.firstElementChild!.classList.add('enter');
@@ -105,27 +120,36 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
   const resetLook=()=>{yaw=pitch=0;};
   const updateText=()=>{
     if(!w)return;
-    const title=w.time<57?'На спуске':w.time<137?'Подол':w.ending==='river'&&w.elapsed<64?'В Днепре':'У воды';
-    const header='<span>'+title+'</span>'+button('camera',back?'Из глаз':'Со спины')+
+    const canRoam=w.mode==='shore'||w.mode==='choice'||(w.ending==='bank' && w.elapsed>=67.68);
+    const title=free?(free.after?'Сын на берегу':'Жду сына у воды'):w.time<57?'На спуске':w.time<137?'Подол':w.ending==='river'&&w.elapsed<64?'В Днепре':'У воды';
+    const header='<span>'+title+'</span>'+
+      (free?button('son','К сыну',true):canRoam?button('wander','Пройти по берегу'):'')+
+      (free?'':button('camera',back?'Из глаз':'Со спины'))+
       button('audio',audio?.on?'Выключить звук':'Включить звук')+button('exit','Выйти');
     if(header!==barCache)bar.innerHTML=barCache=header;
-    const content=panel(w);
+    const content=free?
+      ((free.time<4.6 && !caption?'<p>Потяните, чтобы оглядеться. Для шага нажмите «Идти» или W.</p>':'')+
+        '<div>'+button('stride',free.auto?'Остановиться':'Идти')+'</div>'):panel(w);
+    overlay.dataset.roam=free?'yes':'no';
+    nearby.hidden=!free;
     if(content!==cache)view.innerHTML=cache=content;
     if(overlay.dataset.mode!==w.mode)overlay.dataset.mode=w.mode;
     if(overlay.dataset.meeting!==(w.person?.id??''))overlay.dataset.meeting=w.person?.id??'';
     overlay.dataset.end=w.ending??'';
     overlay.dataset.view=back?'back':'eyes';
     overlay.dataset.lane=w.lane;
+    if(document.activeElement===document.body)overlay.focus({preventScroll:true});
     overlay.classList.toggle('chill',w.ending==='river' && w.elapsed>1.5 && w.elapsed<6.7);
   };
   function leave(){
     if(!w)return;
     world.root.visible=false;
-    w=undefined;keys.clear();audio?.enable(false);
+    w=undefined;free=undefined;keys.clear();audio?.enable(false);
     fog.color.copy(initialFog);fog.near=plainNear;fog.far=baseFog;camera.fov=baseFov;camera.near=baseNear;camera.updateProjectionMatrix();
     host.classList.remove('river-active');
     overlay.classList.remove('chill');
     overlay.replaceChildren(css,gate);overlay.dataset.mode='';
+    overlay.blur();
     wave.w=0;son.value=0;child.set(0,0,0,0);rite.value=-1;pulses(-1,false);
   }
   function action(a:string){
@@ -134,10 +158,29 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
       audio??=listening(media);audio.enable(a==='begin'||audio.on);
       world.root.visible=true;
       w=new Walk(); resetLook(); previous=-1;back=false;phase=0;breath=-1;shoeTime=-5;
-      overlay.replaceChildren(css,bar,view);host.classList.add('river-active');
+      free=undefined;overlay.replaceChildren(css,bar,nearby,view);host.classList.add('river-active');
     }
     if(!w)return;
     if(a==='exit'||a==='return'){leave();return;}
+    if(a==='wander' && !free && (w.mode==='shore'||w.mode==='choice'||w.ending==='bank' && w.elapsed>=67.68)){
+      free=new Strand(w.ending==='bank');
+      back=false;keys.clear();drag=null;
+      yaw=free.after?-1.414:-1.64;pitch=free.after?-.2:-.18;
+      caption=nearby.innerHTML='';updateText();return;
+    }
+    if(free){
+      if(a==='son'){
+        if(free.after){
+          // Return to the shared view. Do not replay the baptism, the
+          // footsteps or the embrace, even after the end title.
+          w.seconds=74.04;w.elapsed=68.027;
+        }
+        free=undefined;drag=null;keys.clear();resetLook();
+      }else if(a==='notice')free.read();
+      else if(a==='stride')free.auto=!free.auto;
+      else if(a==='audio' && audio)audio.enable(!audio.on);
+      updateText();return;
+    }
     if(a==='pace')w.moving=!w.moving;
     if(a==='camera'){back=!back;resetLook();}
     if(a==='audio' && audio)audio.enable(!audio.on);
@@ -157,6 +200,7 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
   },{signal});
   overlay.addEventListener('pointerdown',e=>{
     if(!w||(e.target as HTMLElement).closest('button'))return;
+    e.preventDefault();overlay.focus({preventScroll:true});
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,held:false};overlay.setPointerCapture(e.pointerId);
   },{signal});
   overlay.addEventListener('pointermove',e=>{
@@ -168,7 +212,8 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
   },{signal});
   overlay.addEventListener('pointerup',()=>{
     if(drag && !drag.held && w) {
-      if(w.mode==='meet')action('talk');
+      if(free)action('stride');
+      else if(w.mode==='meet')action('talk');
       else if(w.mode==='walk')action('pace');
     }
     drag=null;
@@ -177,6 +222,16 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
   window.addEventListener('keydown',e=>{
     if(!w||e.altKey||e.metaKey||e.ctrlKey||e.code==='Tab')return;
     if(e.code==='Enter' && (e.target as Element)?.closest?.('button'))return;
+    if(free){
+      if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyW','KeyA','KeyS','KeyD','Space','KeyE','Escape'].includes(e.code))return;
+      e.preventDefault();e.stopImmediatePropagation();keys.add(e.code);
+      if(e.repeat)return;
+      if(e.code==='Escape')action('son');
+      else if(e.code==='KeyE')action('notice');
+      else if(e.code==='Space')action('stride');
+      else free.auto=false;
+      return;
+    }
     if(!['KeyA','KeyD','KeyW','KeyS','KeyV','KeyE','Space','Escape'].includes(e.code))return;
     e.stopImmediatePropagation();e.preventDefault();keys.add(e.code);
     if(e.repeat)return;
@@ -197,7 +252,11 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
     const dt=previous<0?0:Math.max(0,(now-previous)/1000);
     previous=now;phase+=dt;
     const before=w.mode;
-    w.advance(dt,Number(keys.has('KeyD'))-Number(keys.has('KeyA')),keys.has('KeyS'));
+    if(free){
+      yaw+=(Number(keys.has('ArrowLeft'))-Number(keys.has('ArrowRight')))*dt*1.56;
+      free.move(dt,yaw,Number(free.auto||keys.has('KeyW')||keys.has('ArrowUp'))-
+        Number(keys.has('KeyS')||keys.has('ArrowDown')),Number(keys.has('KeyD'))-Number(keys.has('KeyA')));
+    }else w.advance(dt,Number(keys.has('KeyD'))-Number(keys.has('KeyA')),keys.has('KeyS'));
     if(before!==w.mode)resetLook();
     updateText();
     const ending=w.ending==='river';
@@ -215,7 +274,7 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
       const spot=world.sites[w.stopping]!.spot;
       forward.lerp(spot.clone().sub(pos).setY(0).normalize(),w.mode==='meet'?smooth(0,.65,w.elapsed):1).normalize();
     }
-    const wet=w.mode==='choice'?smooth(0,1.1,w.elapsed)*smooth(3.5,2.16,w.elapsed):0;
+    const wet=!free && w.mode==='choice'?smooth(0,1.1,w.elapsed)*smooth(3.5,2.16,w.elapsed):0;
     const shoes=smooth(0,.74,phase-shoeTime)*smooth(2.74,1.38,phase-shoeTime);
     if(s>=shore){
       forward.set(1,0,.075).normalize();
@@ -235,21 +294,25 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
       right.set(-forward.z,0,forward.x);
       pos.set(shot.x,shot.y-1.568,shot.z).addScaledVector(forward,-.116);
     }
+    if(free){
+      forward.set(-sin(yaw),0,-cos(yaw));right.set(-forward.z,0,forward.x);
+      pos.set(free.x,free.height-.02,free.z).addScaledVector(forward,-.155);
+    }
     const waveTime=ending?w.elapsed:wet>0?w.elapsed:0;
     wave.set(pos.x,pos.z,waveTime,shot?shot.wet*shot.walking:0);
     if(shot && !ending && shot.child.walk>0)wave.set(shot.child.x,shot.child.z,w.elapsed,shot.child.walk);
     if(wet>0)wave.set(1.986,5.471,w.elapsed,-smooth(.91,1.22,w.elapsed)*smooth(3.4,2.15,w.elapsed));
     const footstep=ending?Math.floor(waveTime*1.31):Math.floor(s*1.65);
-    audio?.update(s,footstep,w.ending,looking,w.elapsed,phase,shot?.walking??0,w.mode==='choice');
+    audio?.update(s,footstep,w.ending,looking,w.elapsed,phase,shot?.walking??0,w.mode==='choice',free);
     const inhale=Math.floor((w.elapsed-1)/3.1);
     if(ending && w.elapsed<4 && inhale>breath){audio?.breath(w.elapsed);breath=inhale;}
-    const bounce=(w.movingNow?.038*sin(s*10.2):0)+.012*sin(phase*1.94);
+    const bounce=(free?.walking?.026*sin(free.distance*10):w.movingNow?.038*sin(s*10.2):0)+.012*sin(phase*1.94);
     const turn=Math.atan2(-forward.x,-forward.z);
     const strap=w.person?.id==='guard'?w.gesture:0;
     const bends=wet*.895+(shoes+strap)*.47;
     const base=pos.clone();base.y-=bends;
     const sunDir=sun.position.clone().sub(sun.target.position).normalize();
-    world.drawBody(w,base,turn,back,sunDir,phase,shoes+strap,wet,shot);
+    world.drawBody(w,base,turn,back,sunDir,phase,shoes+strap,wet,shot,free);
     const brush=w.lane==='birches'?smooth(63.91,64.41,s)*smooth(65.12,64.52,s):0;
     world.track.userData.shoot.rotation.set(.079*brush,-.182*brush,0);
     world.track.visible=s<154.4 || Math.abs(yaw)>1.23 || back;
@@ -285,6 +348,21 @@ export function journey(parent:THREE.Group,data:RoomScene,clock:THREE.IUniform<n
     const tilt=aimPitch+pitch-.615*wet-(shoes+strap)*1.072-(back?.16:0);
     camera.rotation.set(THREE.MathUtils.clamp(tilt,-1.47,1.32),turn+yaw+(back?.134:0),.003*cos(4.8*s),'YXZ');
     camera.fov=back?57:near && !strap?48:shot?shot.fov:64-57.42*sight;
+    if(free){
+      const stand=free.after && shot && w.elapsed<68.32?1-smooth(0,.85,free.time):0;
+      camera.position.set(free.x,free.height+1.53+bounce-.185*stand,free.z);
+      camera.rotation.set(pitch,yaw,0,'YXZ');camera.fov=64+3*stand;camera.updateProjectionMatrix();
+      const hint=free.hint(camera);
+      const text=hint?(hint.open?
+        '<article>'+hint.stop.line+'<small>'+hint.stop.source+'<br>'+hint.stop.guess+' — реконструкция</small></article>':
+        button('notice',hint.stop.label)):'';
+      if(text!==caption)nearby.innerHTML=caption=text;
+      overlay.dataset.focus=hint?.stop.id??'';
+      if(hint){
+        const margin=hint.open?Math.min(50,2+nearby.offsetWidth*50/Math.max(1,host.clientWidth)):0;
+        nearby.style.left=Math.max(margin,Math.min(100-margin,hint.left))+'%';nearby.style.top=hint.top+'%';
+      }
+    }
     const sub=ending&&!back?smooth(-.045,-.162,camera.position.y):0;
     fog.near=plainNear*(1-sub)+.13*sub;
     if(sub>0){

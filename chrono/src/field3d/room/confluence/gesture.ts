@@ -46,8 +46,8 @@ function target(id:string,k:number,t:number,clock:number,bank:boolean,phase:numb
     const gather=bank?beat(t,61.64,62.55,63.06,63.67):0;
     to(gather,k*.251,1.063,-.379,-k*.42,.23,-.8,.23);
     const draw=c.gather;
-    to(dry,k*((k>0?.166:.153)+.004*c.breath-.031*draw),1.279+.016*k+.099*draw,-.223+.017*draw,
-      -.62*k,.74,.23,.23+.54*smooth(63.28,64.32,t-.092*k));
+    to(dry,k*((k>0?.166:.153)+.004*c.breath-.031*draw),1.271+.011*k+.11*draw,-.227+.002*draw,
+      -.665*k,.729,-.14,.23+.54*smooth(63.28,64.32,t-.092*k));
     pole.set(k*(.39+.71*balance+.15*fold-.28*dry),-1.12,.64-.76*fold-1.29*dry-.37*wipe);
   }else if(id==='grandfather'){
     const eye=k<0?beat(t,51.38,52.39,53.54,55.14):0;
@@ -131,7 +131,9 @@ export class Sleeves {
       q.setFromRotationMatrix(basis.makeBasis(across,now.hand.negate(),back));
       const turn=id==='little-son'&&bank?smooth(61.86,63.51,t):0;
       if(turn){
-        const edge=side.set(.751,0,.66*k);
+        // The back of the hand faces the parent. Fold the fingers
+        // away from the eye over the inner edge of the cloth.
+        const edge=side.set(.781,0,-.624*k);
         edge.addScaledVector(now.hand,-edge.dot(now.hand)).normalize();
         const width=normal.copy(edge).cross(now.hand);
         q.slerp(roll.setFromRotationMatrix(basis.makeBasis(edge,now.hand,width)),turn);

@@ -374,7 +374,7 @@ export function traveller(world:THREE.Group) {
     edge.fromBufferAttribute(flat,i);
     if(i>=clothSize){
       const k=Math.sign(edge.x);
-      covered.setXYZ(i,.06*k+.74*(edge.x-.18*k),-.041+.57*edge.y,.168+.56*(edge.z+.033));
+      covered.setXYZ(i,.046*k+.84*(edge.x-.18*k),-.012+.69*edge.y,.114+.68*(edge.z+.033));
       continue;
     }
     const v=weft[i]!,u=warp[i]!,a=(u*2-1)*(2.762+.168*smooth(0,.35,v));
@@ -401,9 +401,9 @@ export function traveller(world:THREE.Group) {
   const loose=solid(body,drift.geometry(),'Край мокрого полотна');
   const floating=loose.geometry.getAttribute('position'),rest=floating.clone();
   loose.visible=false;
-  return (w:Walk,p:THREE.Vector3,yaw:number,back:boolean,sun:THREE.Vector3,clock:number,bend:number,wet:number,shot?:ReturnType<typeof moment>)=>{
-    const cold=shot?.wet??0, step=w.time*5.1;
-    const gait=w.movingNow?sin(step):(shot?.walking??0)*.57*sin(3.93*w.elapsed);
+  return (w:Walk,p:THREE.Vector3,yaw:number,back:boolean,sun:THREE.Vector3,clock:number,bend:number,wet:number,shot?:ReturnType<typeof moment>,stroll?:{distance:number;walking:boolean})=>{
+    const cold=shot?.wet??0, step=stroll?stroll.distance*5.24:w.time*5.1;
+    const gait=stroll?(stroll.walking?sin(step):0):w.movingNow?sin(step):(shot?.walking??0)*.57*sin(3.93*w.elapsed);
     const lifted=w.mode==='choice'?smooth(1.82,2.47,w.elapsed)*smooth(3.62,2.63,w.elapsed):0;
     const grip=shot?.cloth??0,dive=shot?.d??0;
     loose.visible=dive>.01;
@@ -462,19 +462,21 @@ export function traveller(world:THREE.Group) {
           const fingers=smooth(.071,.042,Math.abs(x))*front;
           const pinch=pull*fingers;
           const hold=across*fingers*smooth(-.22,-.066,y);
-          const hemX=side*(.059+.34*(Math.abs(x)-.048)+.003*sin(133*y));
-          const hemY=.006*side+.004*child.breath;
+          // The double fold sits between the thumb and the bent middle
+          // finger. Move it with the rising wrist, behind the knuckles.
+          const hemX=side*(.049+.53*(Math.abs(x)-.048)+.002*sin(133*y));
+          const hemY=-.01*side+.004*child.breath-.015*(1-child.gather);
           const fan=pull*Math.sin(134*x+.83*sin(32*y));
           const wet=across*(.82-.26*smooth(-.29,.02,y)+.09*sin(27*x+7*y)+.068*cos(36*y+12*x));
           colourMap.setXYZ(i,dryTone.getX(i)*(1-.44*wet),dryTone.getY(i)*(1-.43*wet),dryTone.getZ(i)*(1-.41*wet));
           const rise=(edge.y+(y-edge.y)*across)*(1-.869*raised)+.008*press+
             .031*pull-.006*across*(1-front);
-          const gathered=rise+hold*(hemY-.02-.6*y)+.011*pinch;
+          const gathered=rise+hold*(hemY-.016-.31*y)+.011*pinch;
           const corner=x+(hemX-x)*hold;
           weave.setXYZ(i,edge.x+(corner-edge.x)*across-(.004*pull+.004*press-.003*fan)*side+.074*opening*front*side,
             gathered-.027*hold*smooth(.024,.103,gathered),
             edge.z+(covered.getZ(i)-edge.z)*across+.005*press+.012*pull+.006*fan+
-            .039*opening*front-.027*opening*(1-front)+hold*(.163-covered.getZ(i)));
+            .039*opening*front-.027*opening*(1-front)+hold*(.105+.008*child.gather-covered.getZ(i)));
         }
         colourMap.needsUpdate=true;weave.needsUpdate=true;cloth.geometry.computeVertexNormals();
       }

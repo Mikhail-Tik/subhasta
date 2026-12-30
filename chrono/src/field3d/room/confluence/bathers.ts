@@ -212,6 +212,7 @@ function sleeve(b:Batch, side:number, pose:string, paint:THREE.Color, skin:THREE
       +.006*splash*(.65+sin(fan)*.35)*cos(a*4-v*5+seed);
     const buoyancy=.017*Math.exp(-(((c.y-b.sway[2]+.08)/.089)**2))*(.7+.3*cos(3*a+seed));
     const son=id==='little-son';
+    if(son)c.addScaledVector(dir,-.032*smooth(.83,1,v));
     const crease=son?.006*cos(4*a+v*7+.61*bend)*(.43+.57*sin(Math.PI*v)):0;
     const w=(.073-.032*v+.01*sin(Math.PI*v)-.007*splash-.006*wrist+fold+buoyancy)*(son?.796+.073*v:1)+crease;
     return c.addScaledVector(right,w*cos(a)).addScaledVector(front,w*sin(a)).toArray();
@@ -221,7 +222,7 @@ function sleeve(b:Batch, side:number, pose:string, paint:THREE.Color, skin:THREE
   const dir = verts[2]!.clone().sub(verts[1]!).normalize();
   const q = new THREE.Quaternion().setFromUnitVectors(down,dir);
   const cuff=b.count;
-  b.add(new THREE.CylinderGeometry(.043,.042,.027,12).scale(id==='little-son'?.836:1,1,id==='little-son'?.836:1).applyQuaternion(q).translate(...wrist),paint.clone().multiplyScalar(.6));
+  b.add(new THREE.CylinderGeometry(.043,.042,.027,12).scale(id==='little-son'?.828:1,1,id==='little-son'?.828:1).translate(0,id==='little-son'?.034:0,0).applyQuaternion(q).translate(...wrist),paint.clone().multiplyScalar(.6));
   if(pose==='rail' && side===1)dir.set(.38,-.64,-.22).normalize();
   else if(pose==='whisper' && side===1) dir.set(-.48,.69,.33).normalize();
   else if(reach) dir.set(-side,.54,.12).normalize();
@@ -240,9 +241,12 @@ function sleeve(b:Batch, side:number, pose:string, paint:THREE.Color, skin:THREE
   }
   if(id==='little-son' && index!==undefined){
     const knuckle=b.count;
-    const grip=new THREE.SphereGeometry(1,10,7).scale(.017,.027,.021).translate(-.001*side,-.003,0);
+    const grip=new THREE.SphereGeometry(1,12,7).scale(.022,.04,.026).translate(-.001*side,-.007,0);
+    const arm=new THREE.SphereGeometry(1,10,6).scale(.024,.045,.027).translate(0,.017,0);
+    b.add(arm.applyQuaternion(q).translate(...wrist),skin);
+    b.sleeve(knuckle,index,1,0);
     b.add(grip.applyQuaternion(q).translate(...wrist),skin);
-    b.sleeve(knuckle,index,1,1);
+    b.sleeve(b.count-grip.getAttribute('position').count,index,1,1);
   }
   const clasp=id==='little-son'?hand([0,0,0],side,.79):undefined;
   hand([0,0,0],side,id==='little-son'?.34:reach?.28:.14).forEach((g,i)=>{
@@ -253,12 +257,21 @@ function sleeve(b:Batch, side:number, pose:string, paint:THREE.Color, skin:THREE
       for(const piece of [g,clasp[i]!]){
         const p=piece.getAttribute('position');
         for(let j=0;j<p.count;j++){
-          const v=j/p.count,d=i<5?i-2.43:-1.22;
-          p.setZ(j,p.getZ(j)+d*.0028*(.38+v));
-          if(i===5 && piece===clasp[i]){
-            p.setX(j,p.getX(j)+side*.019*v*v);
-            p.setY(j,p.getY(j)-.029*v*v);
-          }
+          const rows=p.count/6, v=Math.floor(j/6)/(rows-1),d=i<5?i-2.43:-1.22;
+          if(piece===clasp[i]){
+            // A long middle phalanx goes over the hem and the pad of
+            // the last one presses back against it. Each finger wraps
+            // around the same roll with a slightly different radius.
+            const a=j%6*tau/6,bend=(3.47+.107*i)*v;
+            const r=(i===5?.0112:.0096-.00036*Math.abs(d))*(1-.16*v)*(v===1?.27:1);
+            const flex=.02+(i===2?.003:i===4?-.003:0);
+            const radius=flex+r*cos(a);
+            if(i<5)p.setXYZ(j,-side*(.005+flex-radius*cos(bend)),
+              -.077-radius*sin(bend)+(i===4?.005:0),
+              -.029+.018*(i-1)+.0016*sin(3*v+i)+r*sin(a));
+            else p.setXYZ(j,-side*(.008+.037*sin(1.82*v)+r*cos(a)),
+              -.019-.066*v,-.018-.016*sin(3.9*v)+r*sin(a));
+          }else p.setZ(j,p.getZ(j)+d*.0018*(.38+v));
           // Round the last ring and shade the flexion creases independently.
           const tint=piece.getAttribute('tint');
           const valley=.31*Math.exp(-(((v-.42)/.077)**2))+.18*Math.exp(-(((v-.685)/.046)**2));
@@ -333,7 +346,7 @@ function person(b:Batch, f:Figure, fine:boolean,rig:Sleeves) {
   if(rider)b.frame.setPosition(0,1.031,.068);
   b.sway=[r()*tau,depth?.018:.011,depth];
   const son=f.id==='little-son';
-  const pose=rider?'seat':walking?role!:f.holds?'carry':['grandfather','memory','neighbour'].includes(f.id)?'heart':
+  const pose=rider?'seat':walking?role!:f.holds?'carry':['grandfather','memory','neighbour','watcher'].includes(f.id)?'heart':
     f.id==='waiting'?'whisper':['cold','aunt'].includes(f.id)?'cold':f.id==='listener'?'heart':
     f.id==='guest'?'stand':f.pose;
   b.fold=FOLD.body;
@@ -450,7 +463,7 @@ function person(b:Batch, f:Figure, fine:boolean,rig:Sleeves) {
   b.stride=0;
   for(const k of [-1,1]){
     const free=walking && role!=='ride' && !(k===1 && (role==='rail'||role==='whisper')) && !(role==='answer' && k===-1);
-    if(free||son||f.id==='waiting'||f.holds)b.stride=k===1?-3:-4;
+    if(free||son||f.id==='waiting'||f.id==='watcher'||f.holds)b.stride=k===1?-3:-4;
     const moving=rig.moves(f.id);
     sleeve(b,k,moving?'stand':pose,cloth,skin,seed,moving?rig:undefined,f.id);
     b.stride=0;
@@ -604,6 +617,10 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
         float glance=.13*sin(.39*phase)+.056*sin(phase*1.58);
         // Rotate relative to the moving neck, without turning body sway into a nod.
         float nod=.064*cos(phase*.78),headYaw=0.;
+        if(ritePose.w==-5.){
+          float pause=.5+.5*sin(.71*clock+.32*sin(1.2*clock));
+          glance+=.38*pause;nod-=.235*(1.-pause);
+        }
         if(rite>=0.){
           float look=step(.01,ritePose.w)*smoothstep(10.2,12.3,dt)*(1.-smoothstep(13.1,16.9,dt));
           glance+=.43*look*sin(sway.x*3.8)+.17*inhale;
@@ -732,7 +749,11 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
           if(boy)blink=max(blink,meeting.w*max(meeting.x*.96,smoothstep(50.89,51.26,rite)*(1.-smoothstep(51.65,52.05,rite))));
           if(boy)blink=max(blink,smoothstep(64.99,65.09,rite)*(1.-smoothstep(65.13,65.31,rite)));
           transformed.y-=blink*(q.y-joint.w+.0038);
-          if(boy)transformed.xz-=facing*.003*blink;
+          if(boy){
+            // Keep the globe under the upper lid even at full pitch.
+            float a=headYaw-.8;
+            transformed.xz-=mat2(cos(a),-sin(a),sin(a),cos(a))*facing*(.012*blink);
+          }
         }
       }
       if(stepPose.y>0.){
@@ -808,11 +829,19 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
       if(ritePose.w==-4. && atlas.z==-3.){
         float wipe=(1.-smoothstep(1.28,1.42,rest.y))*.016;
         float hand=smoothstep(1.24,1.52,rest.y);
-        transformed.xz+=vec2(.027,-.034)*hand*mourn;
+        float holdHand=.5+.5*sin(clock*1.47+.21*cos(clock));
+        transformed.xz+=vec2(.027,-.034)*hand*mourn+vec2(.04,-.02)*hand*holdHand;
+        transformed.y-=.071*holdHand*hand;
         transformed.y+=hand*(.024*mourn+.008*sin(rite*2.4))+wipe;
       }
       if(ritePose.w==-5.){
-        float a=smoothstep(41.6,47.,rite)*1.87*smoothstep(.1,1.14,rest.y);
+        float hesitate=.5+.5*cos(clock*1.16+.37*sin(clock*.87));
+        float a=(smoothstep(41.6,47.,rite)*.72+.13*hesitate)*smoothstep(.1,1.14,rest.y);
+        if(atlas.z==-3.){
+          float touch=smoothstep(.106,.176,-rest.z)*smoothstep(1.06,1.23,rest.y);
+          transformed.y+=touch*(.079*hesitate+.011*cos(clock*2.19));
+          transformed.xz+=sideways*touch*.066*(1.-hesitate);
+        }
         transformed.xz=ritePose.xy+mat2(cos(a),-sin(a),sin(a),cos(a))*(transformed.xz-ritePose.xy);
       }
       if(activeDip>.5){
@@ -1017,7 +1046,7 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
 
 /** Small groups behind the first ranks. Narrow enough for the open footpath between
  *  the two guards and the door. No borrowed hats or uniforms from a later era. */
-export function witnesses(group:THREE.Group, contact?:Contact) {
+export function witnesses(group:THREE.Group, contact?:Contact, clock?:THREE.IUniform<number>) {
   const b=new Batch(true), r=rng(1067);
   const knots=[
     [-3.9, .76, 5], [-6, 5.48, 4], [-10, 10.9, 7], [-5.7, 12.1, 5], [-8, -4, 4],
@@ -1059,13 +1088,20 @@ export function witnesses(group:THREE.Group, contact?:Contact) {
       // Fold the hem at the belt and round both shoulders into the neck.
       const nearRoad=px>-19 && Math.abs(pz-(5.51-.543*px))<3.1;
       const nearby=nearRoad || (px>-9 && Math.abs(pz-5.5)<9);
+      // Walkers can approach the group behind the watcher. Reinvest
+      // small distant joints in their faces, shoulders and sleeve seams.
+      const close=x===-3.9 || x===-6,far=!nearby;
+      const detail=(at:Point,size:Point,paint:THREE.Color|number,sides:number)=>{
+        if(!far)b.oval(at,size,paint,0,0,sides);
+        else b.add(new THREE.OctahedronGeometry(1).scale(...size).translate(...at),paint);
+      };
       const profile=[[floor,w+.06],[.87,w+.016],[.963,w*.86],[1.02,w*.87],[1.17,w*.92],
         [1.32,w],[1.37,w*.95],[1.409,.123],[1.443,.073],[1.447,.035]] as const;
-      b.add(surface(10,9,(u,v)=>{
+      b.add(surface(close?19:10,9,(u,v)=>{
         const [y,width]=profile[Math.round(v*9)]!, a=u*tau;
         const fold=.009*sin(a*4+v*5+seed)+.006*cos(a*3-v*2+seed);
         return [cos(a)*(width+fold),y+.017*fold*50*(1-v),sin(a)*(width*.67+fold)];
-      },(u,v)=>.78+.15*cos(u*tau*4+seed+v*5)+.12*v,{least:nearby?9:6,around:nearby?10:6}),cloth);
+      },(u,v)=>.78+.15*cos(u*tau*4+seed+v*5)+.12*v,{least:nearby?9:5,around:close?19:nearby?10:6}),cloth);
       b.add(new THREE.CylinderGeometry(w*.97,w*.98,.038,nearby?10:6,1,true).scale(1,1,.74).translate(0,.967,0),0x513623);
       b.rod([0,1.374,0],[0,1.557,0],.079,.047,skin,px< -27?4:6);
       const folded=!leaving && r()<.44;
@@ -1077,7 +1113,7 @@ export function witnesses(group:THREE.Group, contact?:Contact) {
           b.rod(knee,hip,.07,.097,cloth,6);
           b.rod(knee,foot,.066,.04,0x624834,5);
         } else b.rod(foot,hip,.051,.08,0x524234,4);
-        b.oval(foot,[.051,.052,.123],0x473023,0,0,4);
+        detail(foot,[.051,.052,.123],0x473023,close?8:4);
         const elbow:Point=[k*(w+.032+.082*r()),1.037+.071*r(),-(arguing?.176:.111*r())];
         let wrist:Point=folded?[k*.045,1.19+.11*r(),-.21]:[k*(w+.045),.83,-.16*r()];
         if(arguing && k===(i?1:-1)) wrist=[k*.164,1.08+r()*.32,-.255-.088*r()];
@@ -1088,16 +1124,21 @@ export function witnesses(group:THREE.Group, contact?:Contact) {
           wrist=[k*(i?.334:.216)/size,.816/size,(i?-.115:.011)/size];
           elbow[0]=k*.265; elbow[2]=-.096;
         }
-        b.rod([k*w*.545,1.386,0],[k*w*.933,1.319,0],.056,.071,cloth,5);
-        b.rod([k*w*.93,1.336,0],elbow,.074,.058,cloth,4);
-        b.rod(elbow,wrist,.064,.039,cloth,4);
-        b.oval(wrist,[.038,.063,.043],skin,0,0,px< -27?4:5);
+        if(close){
+          b.oval([k*w*.9,1.337,0],[.084,.083,.08],cloth,0,0,8);
+          b.oval(elbow,[.063,.067,.063],cloth,0,0,8);
+        }
+        b.rod([k*w*.545,1.386,0],[k*w*.933,1.319,0],.056,.071,cloth,close?9:5);
+        b.rod([k*w*.93,1.336,0],elbow,.074,.058,cloth,close?9:4);
+        b.rod(elbow,wrist,.064,.039,cloth,close?9:4);
+        detail(wrist,[.038,.063,.043],skin,close?8:px< -27?4:5);
       }
       const root=b.frame.clone();
       b.frame.multiply(new THREE.Matrix4().makeTranslation(0,1.548,-.024))
         .multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(child?(i?.35:-.48):r()*.45-.28,child?(i?.49:-.62):arguing?.08:r()*1.54-.72,r()*.22-.11)));
-      if(n===2 || px>=-18 && px<-3.2 && Math.abs(pz-(5.51-.543*px))<2.79){
-        if(n===2){
+      const alongPath=px>=-18 && px<-3.2 && Math.abs(pz-(5.51-.543*px))<2.79;
+      if(n===2 || alongPath || close){
+        if(n===2 || (close && !alongPath)){
           // Preserve the sequence used to dress the following groups.
           r();r();if(covered)r();else if(!young && age>24)r();
         }
@@ -1105,15 +1146,25 @@ export function witnesses(group:THREE.Group, contact?:Contact) {
         b.eye=0;b.fold=0;b.fabric=STUFF.linen;
         continue;
       }
-      atDetail(px< -27?.175:.24,()=>{
+      atDetail(far?.156:.24,()=>{
         b.add(head(face,skin,hair),0xffffff);
         b.add(veilOf(face,.012,.05+r()*.024,-.05,-.082-r()*.071,seed),covered?(r()>.7?0x853d2a:0xc1ad8e):hair);
-        for(const k of [-1,1]) b.oval([.032*k,.005,-.081],[.012,.005,.011],0x342318,0,0,4);
-        if(!covered && !young && age>24) b.oval([0,-.072,-.067],[.062,.048+.057*r(),.038],hair,0,0,px< -27?5:7);
+        for(const k of [-1,1]) detail([.032*k,.005,-.081],[.012,.005,.011],0x342318,4);
+        if(!covered && !young && age>24) detail([0,-.072,-.067],[.062,.048+.057*r(),.038],hair,px< -27?5:7);
       });
     }
   });
-  solid(group,b.geometry(),'Группы идущих к берегу',true);
+  const mesh=solid(group,b.geometry(),'Группы идущих к берегу',true);
+  if(clock)mesh.material.onBeforeCompile=shader=>{
+    shader.uniforms.dawn=clock;
+    shader.vertexShader='uniform float dawn;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+      #include <begin_vertex>
+      float chest=smoothstep(.78,1.4,position.y);
+      float breath=1.74*dawn+position.x*.91+position.z*1.72;
+      transformed.y+=chest*.0064*sin(breath);
+      transformed.xz+=chest*vec2(.014*sin(.71*breath),.009*cos(1.12*breath));
+    `);
+  };
 }
 
 /** Distant representation at the same survey points. From the upper road an

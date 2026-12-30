@@ -52,7 +52,7 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
         // With the lowered child's hair line the dome of the scalp touched
         // the inner whorl when viewed from above. Allow for the full nod.
         const crown=smooth(.071,.107,y);
-        p.setXYZ(i,x*(1+.175*mid-.05*crown),y+.016*low+.43*dy*socket-.006*crown,
+        p.setXYZ(i,x*(1+.175*mid-.05*crown),y+.016*low+(.43+(f.id==='little-son'?.22*smooth(-.003,.003,dy):0))*dy*socket-.006*crown,
           z*(1-.048*crown)-.0073*mid+.0075*nose);
       }
       return g;

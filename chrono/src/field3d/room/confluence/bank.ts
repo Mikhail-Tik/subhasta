@@ -57,7 +57,7 @@ function dugout(b: Batch, length: number, width: number, near: boolean) {
   b.oval([-.29,.505,-1.59],[.093,.029,.38],0x926641);
 }
 
-export function bank(data:RoomScene, group:THREE.Group, contact?:Contact) {
+export function bank(data:RoomScene, group:THREE.Group, contact?:Contact,clock:THREE.IUniform<number>={value:0}) {
   const b = new Batch(true), r = rng(6496);
   for(const c of data.clutter!) if(c.kind==='cross') for(const [x,z,a] of c.at) {
     timber(b,x,z,(a??0)*Math.PI/180);
@@ -65,9 +65,12 @@ export function bank(data:RoomScene, group:THREE.Group, contact?:Contact) {
   }
   const boats = data.clutter!.find(c=>c.kind==='boat')!;
   const [eyeX,,eyeZ] = data.spaces[0]!.eye;
+  let prow=0,stern=0;
   for (const [x,z,a=0,y=0] of boats.at) {
+    if(z===-1.82)prow=b.count;
     b.place(x,y+(x<0?.21:0),z,a*Math.PI/180);
     dugout(b,2.23+r()*.57,.51+r()*.16,Math.hypot(x-eyeX,z-eyeZ)<16);
+    if(z===-1.82)stern=b.count;
   }
   b.place(0,0,0);
   // A low shelf visible under the first metres of clear water. Dark silt, lighter dry sand.
@@ -110,12 +113,23 @@ export function bank(data:RoomScene, group:THREE.Group, contact?:Contact) {
   shelf.computeVertexNormals();
   b.add(shelf,0xffffff);
   const gravel=rng(2774);
+  // At a pole of a six-sided stone the entire ring is one point.
+  // Fan triangles share the same surface normals as the original strips.
+  // Reuse one index for every stone on both sides of the waterline.
+  const fan:number[]=[];
+  for(let row=0;row<3;row++)for(let i=0;i<6;i++){
+    const a=6*row+i,b=6*row+(i+1)%6;
+    if(row>0)fan.push(a,a+6,b);
+    if(row<2)fan.push(b,a+6,b+6);
+  }
+  const sweep=new THREE.Uint16BufferAttribute(fan,1);
   const pebble=(x:number,y:number,z:number,size:number,light:number)=>{
     const wide=.62+.67*gravel(),rise=.21+.24*gravel(),a=gravel()*tau;
     const stone=surface(6,3,(u,v)=>{
       const t=tau*u, radius=(.91+.087*cos(3*t+a))*(Math.sin(v*Math.PI)**.78);
       return [radius*cos(t)*wide,Math.cos(v*Math.PI)*rise,radius*sin(t)];
     },(_u,v)=>1.12-.48*v);
+    stone.setIndex(sweep);
     b.add(stone.scale(size,size,size).rotateY(a).translate(x,y+.02*size,z),
       colour([0x826950,0xa18e6c,0x75685d,0x5f5244][Math.floor(gravel()*4)]!,light));
   };
@@ -182,15 +196,15 @@ export function bank(data:RoomScene, group:THREE.Group, contact?:Contact) {
       b.rod([x,0,z],[x+.096*k,.32,z],.057,.046,0x5c422a);
     }
     // Strips of undyed linen, tension at the ridge, slack below the eaves.
-    b.add(surface(62,14,(u,v)=>{
+    b.add(surface(38,9,(u,v)=>{
       const fold=sin(47*u+sin(8*v+7*u))*.026+.012*cos(86*u);
       return [3.593+fold+.11*(1-v)**2,.01+2.39*v,k*(.83+2.196*u+.18*(1-u)*(1-v))];
     },(u,v)=>(.81+.14*sin(u*47+sin(8*v+7*u)))*(.6+.4*v)*(v>.84?.44:1),{open:true}),0x9d8768);
-    b.add(surface(34,14,(u,v)=>{
+    b.add(surface(20,9,(u,v)=>{
       const hem=(.09+.18*sin(Math.PI*v))*sin(16*u+2*v);
       return [3.69+.56*u+.13*hem,2.37*v,k*(.896-.32*u+.15*sin(v*3.14)+.15*hem)];
     },(u,v)=>.64+.22*sin(u*16+v*2),{open:true}),0x9a7c5c);
-    b.add(surface(26,14,(u,v)=>[3.69+.046*sin(37*u+5*v),2.39+(1.-u)*1.71*v,k*3.16*u],
+    b.add(surface(20,9,(u,v)=>[3.69+.046*sin(37*u+5*v),2.39+(1.-u)*1.71*v,k*3.16*u],
       (u,v)=>.89+.074*sin(37*u+5*v),{open:true}),0x9f8867);
     b.rod([3.72,4.14,0],[3.72,2.39,k*3.19],.028,.038,0x65472e);
     b.rod([3.72,2.39,k*3.19],[3.72,2.39,0],.031,.032,0x65472e);
@@ -198,7 +212,17 @@ export function bank(data:RoomScene, group:THREE.Group, contact?:Contact) {
   }
   const shore=solid(group,b.geometry(),'Урез, следы, поклажа, лодки и снасти',true);
   shore.material.onBeforeCompile=s=>{
-    s.vertexShader='varying vec3 floorP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nfloorP=position;');
+    s.uniforms.mooring=clock;
+    s.vertexShader='varying vec3 floorP;uniform float mooring;\n'+s.vertexShader.replace('#include <begin_vertex>',`
+      #include <begin_vertex>
+      floorP=position;
+      if(gl_VertexID>=${prow} && gl_VertexID<${stern}){
+        float drift=sin(1.81*mooring+.45*sin(.64*mooring));
+        float roll=.025*cos(2.18*mooring)+.013*drift;
+        vec2 keel=position.xz-vec2(1.3,-1.82);
+        transformed.y+=.032*drift+roll*dot(keel,vec2(.8,.6))+.009*keel.y*sin(1.4*mooring);
+        transformed.z+=.035*drift-.029*cos(mooring);
+      }`);
     s.fragmentShader='varying vec3 floorP;\n'+s.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
       if(floorP.y<.078 && floorP.y>-.39 && floorP.x<3.6){

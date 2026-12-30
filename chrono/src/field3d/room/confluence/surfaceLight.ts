@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {surface} from '../figure';
 import {Batch, solid, colour,tau} from './batch';
 import {smooth} from '../wind';
 import {ownBreath} from './rite';
@@ -23,6 +24,18 @@ export function shelter(parent:THREE.Group,clock:THREE.IUniform<number>){
   for(let i=0;i<42;i++){
     const r=.029*Math.sqrt(i);
     b.oval([r*sin(i*6.74),.057,r*cos(i*6.74)],[.024,.018,.024],i%3?0x822415:0xe27b2e,0,0,4);
+  }
+  // A linen shirt over a low rail in the lee of the fire. Keep clear
+  // of the path from the hearth and the two people behind it.
+  b.place(x+.93,y,z+.42,-.28);
+  for(const k of [-1,1])b.rod([k*.37,-.06,.04],[k*.34,.8,0],.026,.018,0x5a3827);
+  b.rod([-.41,.747,0],[.4,.76,0],.025,.017,0x946039);
+  for(const k of [-1,1]){
+    b.add(surface(24,17,(u,v)=>{
+      const t=u*2-1;
+      return [.282*t+.025*v*sin(4*u),.796-.573*v-.14*v*t*t+.02*sin(9*u+4*v)*v,
+        k*(.033+.08*v+.035*sin(31*u+v*2)*v+.009*cos(u*13))];
+    },(u,v)=>.77+.15*cos(31*u+v*2),{open:true}),0xc5aa7d);
   }
   solid(parent,b.geometry(),'Угли, камни и обгорелые ветки');
   const pos:number[]=[],uv:number[]=[],ix:number[]=[];
