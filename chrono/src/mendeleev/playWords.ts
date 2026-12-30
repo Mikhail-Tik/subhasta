@@ -76,7 +76,9 @@ export function reply(s:Beat){
     const k=occupied(s.order,s.index).find(k=>(k-s.error)*(FIRST[k+7].weight-a.weight)<0)!;
     return 'Масса растёт вправо. '+mass(a)+(s.error>k?' меньше ':' больше ')+mass(FIRST[k+7])+'.';
   }
-  if(why==='partner')return (a.atomicity===b.atomicity?'Черт поровну. ':'')+(a.hydride?'Ищи голубые черты справа от знака.':'Ищи золотые черты слева от знака.');
+  if(why==='partner'&&a.atomicity===b.atomicity)
+    return a.hydride?'Черт поровну. Золотые означают хлор, а здесь нужен водород.':'Черт поровну. Голубые означают водород, а здесь нужен хлор.';
+  if(why==='partner')return (a.hydride?'Ищи голубые черты справа от знака.':'Ищи золотые черты слева от знака.');
   return 'Сосчитай ещё раз. Одна черта — один атом '+(a.hydride?'водорода.':'хлора.');
 }
 export function speech(s:Beat){

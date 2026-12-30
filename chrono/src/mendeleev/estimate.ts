@@ -25,4 +25,3 @@ export const toLab=(url:string,text:string)=>{
   link.hash='gallij';
   return link.href;
 };
-

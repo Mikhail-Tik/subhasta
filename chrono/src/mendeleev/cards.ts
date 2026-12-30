@@ -87,7 +87,7 @@ export function cards(root:HTMLElement,signal:AbortSignal,play:(key:Touch,gain?:
     if(state.phase==='quiet'){field.focus({preventScroll:true});field.select()}
   }
   field.addEventListener('input',()=>{
-    state={...state,ink:field.value,note:''};play('pen',.26,.83+.17*Math.random());update();
+    state={...state,ink:field.value,note:''};el('.mf-title').textContent='Какую массу ты запишешь на первой чистой карточке?';play('pen',.26,.83+.17*Math.random());update();
   },{signal});
   function move(row:number,moveAs=false){
     if(row<=0)return;
@@ -216,7 +216,7 @@ export function cards(root:HTMLElement,signal:AbortSignal,play:(key:Touch,gain?:
     start(){area.hidden=false;point=undefined;state=initial();history=[];auto=false;scroll=0;draw();schedule();play('breath',.26,.85)},
     close(){cancel();clearTimeout(timer);area.hidden=true;held=false},
     name(){return area.hidden?'':area.dataset.waking?'wake':state.tried&&state.phase==='quiet'?'retry':state.phase},
-    hold(on:boolean){held=on;if(on)cancel();else auto=false;schedule()},
+    hold(on:boolean){held=on;if(on)cancel();else{auto=false;if(!area.hidden&&state.phase==='quiet')field.focus({preventScroll:true})}schedule()},
     targets():Position[]{
       if(area.dataset.waking)return [[root.clientWidth*.4,root.clientHeight*.42]];
       return !['move','blank'].includes(state.phase)?empty.map(n=>centre(slot(n))):[centre(as),centre(state.phase==='blank'?pack:el('.mf-static:nth-child(9)'))]}

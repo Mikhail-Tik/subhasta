@@ -230,7 +230,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   /* he sleeps: himself, seen by himself; his breath is the wind here */
   const pic = await new T.TextureLoader().loadAsync(sleeperPic); pic.colorSpace = T.SRGBColorSpace;
   // The return to the lamp uses 30 new poses of the same skeleton and cloth.
-  // Delay the atlas until a first draw. It is optional even in the offline copy.
+  // Decode it in parallel. The room can draw without waiting for this texture.
   const poses=new T.TextureLoader().load(risingUrl,()=>{ posesReady=true });
   let posesReady=false;
   poses.colorSpace=T.SRGBColorSpace;poses.repeat.set(.2,1/6);
