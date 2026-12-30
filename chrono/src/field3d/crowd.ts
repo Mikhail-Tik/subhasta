@@ -33,6 +33,7 @@ import { Around, AROUND_GLSL, type Rest, stepOf } from './shared/around';
 import type { Block } from './shared/elbowroom';
 import { Rise, RISE_GLSL } from './shared/banquette';
 import { BEND, HIDE, hidden, POST_FROM, POST_KIND, postAt, type Posted, PostRows, POSTS_GLSL } from './shared/posts';
+import { gone, NOMAN_GLSL } from './shared/noman';
 import { EACH_GLSL, type Wounded } from './shared/wounded';
 import { packShade, type Shade, TORN, TORN_BACK, TORN_GLSL, TORN_MOST, tornOf } from './shared/torn';
 import { type TreeList, Woods, WOODS_GLSL } from './shared/woods';
@@ -160,6 +161,8 @@ export interface UnitPose {
   last?: boolean;
   /** a skirmisher's own round of firing, loading and moving on, s */
   cycle?: number;
+  /** L-128: the chain goes over to this place from another one, `toX`, `toZ` m off, from the second `volley` on (shared/noman.ts) */
+  over?: boolean;
   /** L-69: in a column on its way over a bridge (crossing.ts): which way (a row of Crowd.ways), how far along it the column's head
    *  is, m, and which of the two formations goes on it (`form`, `formTo`); that one's place is the way's, not x, z and yaw */
   way?: number;
@@ -520,13 +523,15 @@ vec3 onWay(vec4 u7, float form, float n, vec4 a, vec4 g, vec4 h, bool rigid, out
    own: metres he has walked by himself (to a new place in the ranks, a skirmisher to a new spot), moving: 1 while he does */
 /* H-38: where people of the field's small scenes stand, the men of the ranks leave them room (x, z, how wide; 0: nowhere) */
 uniform vec3 uAway;
-${AROUND_GLSL}${POSTS_GLSL}${EACH_GLSL}${WOODS_GLSL}${TORN_GLSL}${STATURE_GLSL}${WHISKERS_GLSL}
+${AROUND_GLSL}${POSTS_GLSL}${NOMAN_GLSL}${EACH_GLSL}${WOODS_GLSL}${TORN_GLSL}${STATURE_GLSL}${WHISKERS_GLSL}
 /* L-75: how much farther back this man stands than his place in the ranks, for a house across his file */
 float gBack = 0.0;
 /* L-115: how much wood there is about his body: nobody keeps step there */
 float gWild = 0.0;
 /* L-105: how far the gun is turned from the front of its battery (its limber is not) */
 float gAim = 0.0;
+/* L-128: 1 while a skirmisher goes over with his chain to another distance from its line: his musket is in his hand */
+float gOver = 0.0;
 bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own, out float moving) {
   int row = int(aSlot.x + 0.5);
   vec4 u0 = U(0, row), u1 = U(1, row), u2 = U(2, row), u3 = U(3, row), u4 = U(4, row), u5 = U(5, row), u6 = U(6, row);
@@ -681,6 +686,15 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
     if (out_ && amp > 0.5) {
       own += e * L + k * 4.6;
       if (w > 0.0 && w < 1.0) { moving = 1.0; float yd = atan(sd.x, -sd.y); yaw = mixA(yaw, yd, min(1.0, min(w, 1.0 - w) * 8.0)); }
+    }
+    /* L-128: the chain gives ground, or follows: each goes over in his own second (shared/noman.ts) */
+    if (out_ && openA && u3.y <= 0.0 && u5.w > -0.5) {
+      float way = length(u5.yz);
+      if (way > 0.5) {
+        float g = goneOver(seed, uTime - u3.w, way);
+        p += u5.yz * (1.0 - g); own += g * way;
+        if (g > 0.0 && g < 1.0) { moving = 1.0; gOver = 1.0; yaw = mixA(yaw, atan(-u5.y, u5.z), min(1.0, min(g, 1.0 - g) * way)); }
+      }
     }
     /* L-118: he has fired: back behind the corner to load, or down behind the fence; and out again */
     if (out_ && gNook > 1.5 && gNook < 4.5) {
@@ -931,12 +945,13 @@ ${BEARER_VS.start}
     /* a skirmisher's round: aim and fire, load, stand ready, move on */
     float P = max(u6.x, 10.0), c = mod(uTime + hash11(seed * 4.7) * P, P);
     hd = roundAt(c, P, seed);
-    flash = smoothstep(1.2, 1.24, c) * (1.0 - smoothstep(1.24, 1.36, c)); ram = c;
+    flash = smoothstep(1.2, 1.24, c) * (1.0 - smoothstep(1.24, 1.36, c)) * (1.0 - gOver); ram = c;
   }
   /* who runs for himself does not level his musket: he has it in his hand (L-77); a wounded man trails his, who leads him has it on his shoulder */
   float one = -1.0;
   if (gAlone > 0.35 && unitWalks && run) one = 7.0;
   if (gait > 2.1 && gait < 2.4) one = carry < 0.7 ? 7.0 : 6.0;
+  if (gOver > 0.5) one = 7.0;
   if (gLed > 0.5) one = gLed < 1.5 ? 7.0 : gLed < 2.5 ? 0.0 : gLed < 3.5 ? 7.0 : gLed < 4.5 ? 4.0 : gLed < 5.5 ? (hash11(seed * 77.1) < 0.45 ? 5.0 : 7.0) : borne ? 5.0 : 4.0;
   /* a sergeant in the rank of file closers carries his musket in the right arm and does not fire (1791, p. 9) */
   if (slotKind(aSlot) > 3.5 && !run) one = 6.0;
@@ -2225,6 +2240,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       } else along = turnTo(along, wb ? wb.yaw : yb, pr);
       x += (bx - x) * pr; z += (bz - z) * pr; swayX += (cb * ob.x - sb * ob.z - swayX) * pr; swayZ += (sb * ob.x + cb * ob.z - swayZ) * pr;
     }
+    if (p.over && p.gait === 'skirmish' && !p.formTo) { const g = 1 - gone(seed, hash11, time - p.volley!, Math.hypot(p.toX!, p.toZ!)); x += p.toX! * g; z += p.toZ! * g; }
     if (leave > 0 && n >= 0 && blend <= 0 && p.form === 'line') {
       const w = led(n, s.ranks, n % s.ranks, r, time, leave, last, s.rankSpacing);
       if (w) { x += ca * w.x - sa * w.z; z += sa * w.x + ca * w.z; }
@@ -2368,6 +2384,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       if (this.around) this.aroundRow[r * 2] = p.post ? 0 : this.roundHouses(s, p.on ? undefined : p.rest, p.form, alive, a, Math.hypot(eye.x - p.x, eye.z - p.z));
       /* a squadron in its fight covers the ground of the mêlée before its front and that of its open ranks behind it */
       if (p.bout && !p.formTo && !p.gate) { a[0] -= 4; a[1] += 4; if (p.bout.clash > 0) a[2] -= MIX.gap + MIX.rows * MIX.deep * 0.5 + 6; a[3] += MIX.rows * MIX.open; }
+      if (p.over) { const w = Math.hypot(p.toX!, p.toZ!); a[0] -= w; a[1] += w; a[2] -= w; a[3] += w; }
       if (p.wood) { const w = Math.max(p.wood[0], p.wood[1]) * TORN_MOST; const deep = a[3]; a[0] -= w; a[1] += w; a[2] -= w; a[3] += w + (TORN_BACK - TORN_MOST) + TORN.tail * Math.max(0, deep); }
       let near = outside(eye.x - p.x, eye.z - p.z, p.yaw, a);
       if (p.formTo) {
