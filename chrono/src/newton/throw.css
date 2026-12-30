@@ -14,7 +14,7 @@
 .ny nav svg{width:53%;height:53%}
 .ny .ny-tip{position:absolute;pointer-events:none;left:calc(50% + min(33vw, 35vh));top:58%;color:#fff3cd;text-shadow:0 2px 5px #0c0708,0 2px 18px #0c0708;display:flex;align-items:center;flex-direction:row-reverse;transform:translateX(-100%);font-weight:700}
 .ny-tip svg{height:14vh;filter:drop-shadow(0 2px 2px #261500);stroke-width:2}
-.ny-tip span{margin-right:8vh;margin-top:5vh;text-align:right;white-space:nowrap}
+.ny-tip span{margin-right:16vh;margin-top:5vh;text-align:right;white-space:nowrap}
 .ny footer{position:absolute;bottom:4.8%;left:4%;right:4%;text-align:center;pointer-events:none;font:700 clamp(24px,2.55vw,48px)/1.15 var(--head);text-shadow:0 2px 5px #0a0909,0 2px 18px #0d090a}
 .ny aside{position:absolute;top:0;left:0;bottom:0;width:min(36vw,29em);overflow:auto;box-sizing:border-box;background:linear-gradient(120deg,#1c2934fa,#101821f5);padding:min(2em,2.5vw);touch-action:pan-y}
 .ny aside h2{font:700 2.2em/1 var(--head)}
@@ -35,7 +35,7 @@
 .ny-catch{width:4.6vh;height:4.6vh;background:radial-gradient(circle,#fffeeb 0 8%,#ffd58a 13%,#ff8e3188 23%,transparent 67%)}
 .ny-memory{border:clamp(2px,.32vh,4px) dashed #bdeaff;aspect-ratio:1;filter:drop-shadow(0 1px 2px #081523)}
 .ny-memory span{position:absolute;right:100%;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:.5em;white-space:nowrap;font-size:clamp(16px,1.4vw,28px);color:#d3f0ff;text-shadow:0 1px 4px #041022,0 0 9px #041022}
-.ny-memory span:after{content:"";width:4vh;border-top:1.5px solid #bdeaff}
+.ny-memory span:after{content:"";width:var(--reach,4vh);border-top:1.5px solid #bdeaff}
 @media(max-aspect-ratio:1/1){.ny-memory span{right:35%;top:-14%}.ny-memory span:after{display:none}}
 .ny .ny-turn,.ny .ny-orbit{position:absolute;filter:drop-shadow(0 1px 4px #08112180)}
 .ny .ny-turn{bottom:16%;left:50%;transform:translateX(-50%);width:6.8em;padding:.45em 1.2em;color:#ffe1a1}
@@ -50,9 +50,14 @@
 .ny .ny-plot{position:absolute;height:100%;width:100vh;left:50%;top:0;transform:translateX(-50%);overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 2px #172236aa)}
 .ny .ny-course{position:absolute;top:68%;left:50%;transform:translateX(-50%);display:flex;gap:min(11vw,10vh);white-space:nowrap}
 .ny-course span{position:absolute;top:-46vh;left:50%;transform:translateX(-50%);color:#fff1ca;text-shadow:0 2px 6px #120d15}
-.ny .ny-course button{border:0;background:none;padding:.55em;filter:drop-shadow(0 1px 4px #061329);color:#fff3db}
+.ny .ny-course button{border:0;background:none;padding:.55em;filter:drop-shadow(0 0 1px #061329) drop-shadow(0 1px 2px #061329);color:#fff3db}
 .ny .ny-course svg{width:clamp(25px,4.7vh,48px);height:auto}
 .ny .ny-course button:is([aria-pressed=true],:hover){color:#ffcb67;transform:scale(1.26);outline:0}
 .ny .ny-burn,.ny-paused .ny-course{display:none}
 .ny footer.ny-short{text-align:left;right:auto}
 .ny footer.ny-float{bottom:auto;top:18%}
+.ny footer.ny-evening{top:29%;bottom:auto}
+.ny aside{scrollbar-gutter:stable;scrollbar-color:#9d998f #151f2a}
+.ny aside .ny-close{position:sticky;top:0;z-index:1;background:#182633}
+.ny aside:has(.ny-notes) details:first-of-type summary{clear:both}
+@media(max-width:700px){.ny .ny-tip span{position:absolute;right:100%;margin-right:5vw;white-space:nowrap}.ny footer.ny-short{max-width:63vw}}

@@ -85,16 +85,18 @@ export async function quarter() {
         vec2 uv=vec2(.5+atan(n.x,max(.00001,n.z))/6.283185,.5+asin(clamp(n.y,-1.,1.))/3.141593);
         vec2 offset=vec2(.00098,0.);
         float slope=texture2D(dem,uv-offset).r-texture2D(dem,uv+offset).r;
-        float light=n.x+.124*n.y+slope*.52;
+        float light=n.x+.124*n.y+clamp(slope*.27,-.022,.022);
+        // Even a steep crater wall should cover at least one fragment.
+        float penumbra=max(e,.68*fwidth(light));
         float rock=texture2D(colour,uv,soft*3.).r;
         vec3 c=vec3(1.,.928,.745)*(.12+rock*1.13+.085*sqrt(max(0.,light)));
-        float edge=smoothstep(-e,e,light)*(1.-smoothstep(1.-e,1.+e,r));
+        float edge=smoothstep(-penumbra,penumbra,light)*(1.-smoothstep(1.-e,1.+e,r));
         if(daylight<.5){
-          vec3 earthshine=vec3(.073,.127,.207)*(.90+.17*rock);
-          c=mix(earthshine,c,smoothstep(-e,e,light));
-          edge=(1.-smoothstep(1.-e,1.+e,r))*(.34+.66*smoothstep(-e,e,light));
+          vec3 earthshine=vec3(.092,.145,.216)*(.968+.056*rock);
+          c=mix(earthshine,c,smoothstep(-penumbra,penumbra,light));
+          edge=1.-smoothstep(1.-e,1.+e,r);
         }
-        gl_FragColor=vec4(mix(c,vec3(.456,.558,.636)+c*.446,daylight),edge*.98);
+        gl_FragColor=vec4(mix(c,vec3(.456,.558,.636)+c*.446,daylight),edge*(1.-daylight*.02));
       }`
   }));
   moon.renderOrder=-1;

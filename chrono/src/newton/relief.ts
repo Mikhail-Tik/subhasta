@@ -45,7 +45,7 @@ export function relief(light:Light,orchard?:T.Group) {
     vertexShader:/* glsl */ `
       attribute float tint; uniform sampler2D grain; varying vec3 p; varying float slope,bend;
       void main(){
-        p=position;slope=tint;bend=texture2D(grain,p.xz*(.00078*.24)).r;
+        p=position;slope=mix(tint,1.,.88*smoothstep(1350.,5050.,length(p.xz)));bend=texture2D(grain,p.xz*(.00078*.24)).r;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
       }`,
     fragmentShader:cover+/* glsl */ `
@@ -75,7 +75,7 @@ export function relief(light:Light,orchard?:T.Group) {
         float leaf=texture2D(grain,q*55.+vec2(rough,bush)*.92).r;
         rough=mix(rough,.49,smoothstep(2.,15.,pixel));
         leaf=mix(leaf,.49,smoothstep(.8,5.,pixel));
-        float broad=texture2D(grain,q*.24).r;
+        float broad=texture2D(grain,q*.24+vec2(bush,rough)*.043).r;
         // Interpolate the broad bend between vertices at low altitude:
         // a single 8-bit step in the grain shifts a field edge by 80 cm.
         vec2 uv=mat2(.957,.29,-.29,.957)*q+vec2(bush*.036,rough*.004+mix(bend,broad,smoothstep(150.,320.,length(m)))*.16);
@@ -123,8 +123,9 @@ export function relief(light:Light,orchard?:T.Group) {
       }`
   }));
   hill.renderOrder=-60;
+  const roofFade={value:0};
   const hamlet=new T.Mesh(village.geo,new T.ShaderMaterial({
-    transparent:true,side:T.DoubleSide,forceSinglePass:true,vertexColors:true,uniforms,
+    transparent:true,side:T.DoubleSide,forceSinglePass:true,vertexColors:true,uniforms:{...uniforms,weight:roofFade},
     vertexShader:/* glsl */ `
       varying vec3 stone, p;
       void main(){stone=color;p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}
@@ -211,13 +212,17 @@ export function relief(light:Light,orchard?:T.Group) {
   });
   world.add(hill,hamlet,bushes,...clouds);
   function update(height:number,time:number){
-    world.visible=height>3.65&&height<62000;
+    // Reveal distant roofs in the gap between hedge tops as soon as the
+    // eye rises. Bring the ground into focus separately, underneath.
+    world.visible=height>2.36&&height<62000;
+    roofFade.value=smoothstep(2.36,4.34,height);
+    hill.visible=height>3.65;
     // During the fade the hill must not cut holes in the orchard floor.
     hill.material.depthWrite=height>=7.6;
     uniforms.weight.value=smoothstep(3.65,7.6,height)*(1-smoothstep(15800,62000,height));
     uniforms.wind.value=time;
     hamlet.visible=height<4600;
-    bushes.visible=!!village.canopy&&hamlet.visible;
+    bushes.visible=height>3.65&&!!village.canopy&&hamlet.visible;
     clouds.forEach((cloud,i)=>{cloud.visible=height>1520+i*740;});
   }
   return {world,update,maps:[uniforms.farms.value,uniforms.marks.value]};

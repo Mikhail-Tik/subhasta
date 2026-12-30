@@ -139,6 +139,10 @@ export async function play(host:HTMLElement){
       <p>Вернуться сюда можно кнопкой «К броску».</p></details>
       <a href="./">Выйти</a>`;
       panel.scrollTop=0;
+      const why=panel.querySelector('details');
+      if(info&&why)why.ontoggle=()=>{
+        if(why.open&&why.offsetTop+why.offsetHeight>panel.clientHeight)panel.scrollTop=why.offsetTop-9;
+      };
       panel.querySelector('button')!.onclick=()=>pause(false);
       panel.querySelectorAll<HTMLButtonElement>('button[data-step]').forEach(btn=>btn.onclick=()=>{
         revisit(u,+btn.dataset.step!);pause(false);
@@ -320,12 +324,14 @@ export async function play(host:HTMLElement){
         const k=50/Math.tan(49*Math.PI/360)/d;
         memory.style.left=(50+pos*k/ratio)+'%';memory.style.top=(50+(.033+.026*u.previousPull)*k)+'%';
         memory.style.width=(k*.080)+'vh';
+        memory.style.setProperty('--reach',Math.max(5,8*ratio+k*(pos-.04))+'vh');
       }
       pin.style.left=(1+eye.x)*50+'%';pin.style.top=(1-eye.y)*50+'%';
       const [date,at]=place(u);
       set(where,at);set(when,date);set(line,words(u));
-      line.classList.toggle('ny-short',u.stage==='catch'||u.stage==='caught');
-      line.classList.toggle('ny-float',u.stage==='drift');
+      line.classList.toggle('ny-short',u.stage==='catch'||u.stage==='caught'||u.stage==='aim'||u.stage==='miss'||u.stage==='cast'&&u.age<4.39);
+      line.classList.toggle('ny-float',u.stage==='drift'||u.stage==='cabin'||u.stage==='station'&&u.age<4);
+      line.classList.toggle('ny-evening',u.stage==='night'&&u.age<6.6);
       if(paused&&panel.querySelector('.ny-notes')){
         const page=lesson(u);
         $('.ny-notes').replaceChildren(...page.lines.map(text=>{

@@ -37,14 +37,14 @@ class Batch {
       if(j>start)this.quad(j-2,j-1,j+1,j);
     }
   }
-  mesh(light:Light,silhouette:ReturnType<typeof shadow>,kind:'hedge'|'stone'|'blade'|'leaf'|'bark'|'ground') {
+  mesh(light:Light,silhouette:ReturnType<typeof shadow>,kind:'hedge'|'stone'|'blade'|'leaf'|'bark'|'ground',underTrees?:T.Texture) {
     const geo=new T.BufferGeometry();
     for(const [name,data] of [['position',this.points],['color',this.colours],['detail',this.detail]] as const)
       geo.setAttribute(name,new T.Float32BufferAttribute(data,3));
     geo.setIndex(this.index);
     const mat=new T.ShaderMaterial({
       uniforms:{story:{value:0},night:{value:0},local:{value:0},time:light.time,grain:light.grain,high:{value:0},canopy:{value:kind==='hedge'?sprays():null},
-        walker:{value:silhouette.map},foot:{value:silhouette.mesh.position}}, side:T.DoubleSide,transparent:kind==='ground',forceSinglePass:true,vertexColors:true,
+        treeShade:{value:underTrees},walker:{value:silhouette.map},foot:{value:silhouette.mesh.position}}, side:T.DoubleSide,transparent:kind==='ground',forceSinglePass:true,vertexColors:true,
       vertexShader:`
         uniform float time,local,story; attribute vec3 detail; varying vec3 col,P; varying vec2 uv0;
         ${kind==='blade'?'uniform vec3 brush;':''}
@@ -72,7 +72,7 @@ class Batch {
           P=p; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
         }`,
       fragmentShader:`
-        uniform sampler2D grain,canopy,walker; uniform vec3 foot; uniform float high,night,local,story;
+        uniform sampler2D grain,canopy,walker,treeShade; uniform vec3 foot; uniform float high,night,local,story;
         varying vec3 col,P; varying vec2 uv0;
         void main(){
           vec3 c=col;
@@ -141,10 +141,11 @@ class Batch {
           c=mix(c,fog,mist);
           float fade=1.;
           ${kind==='ground'?`vec2 uv=P.xz*.003;
-          float cloud=texture2D(grain,uv).r;
-          float crop=texture2D(grain,uv*vec2(.94,2.)+cloud*.065).r;
-          c*=1.+smoothstep(16.,58.,length(P.xz))*(smoothstep(.36,.52,crop)*.44-.22);
-          fade=1.-smoothstep(165.,605.,length(P.xz));
+          float crop=texture2D(grain,uv*vec2(.94,2.)+tuft*.065).r;
+          float grove=texture2D(treeShade,P.xz/640.+.5).r;
+          c*=1.+smoothstep(16.,58.,length(P.xz))*(smoothstep(.36,.52,crop)*.4-.2);
+          c*=1.-grove*(1.-local)*(.61-.46*mist);
+          fade=1.-smoothstep(305.,605.,length(P.xz));
           fade*=1.-smoothstep(196.,1250.,cameraPosition.y);
           fade*=1.-local*smoothstep(17.,31.,length(P.xz));
           c=mix(c,vec3(.46,.47,.29),high*.54);`:''}
@@ -339,6 +340,17 @@ function gardenFloor(rand:()=>number, ground:Batch,grass:Batch,stone:Batch) {
 }
 function countryside(g:Batch,hedge:Batch,bark:Batch,grass:Batch,rand:()=>number) {
   const woods:number[]=[];
+  // Put contact and cast shadows in a single static channel. The same
+  // trunks already mark the aerial survey in relief.ts farther above.
+  const n=512,shade=new Uint8Array(n*n);
+  const occlusion=(x:number,z:number,rx:number,rz:number,strength:number)=>{
+    const scale=n/640,cx=n/2+x*scale-.5,cz=n/2+z*scale-.5;
+    rx*=scale;rz*=scale;
+    for(let j=Math.ceil(cz-rz);j<cz+rz;j++)for(let i=Math.ceil(cx-rx);i<cx+rx;i++){
+      const t=1-((i-cx)/rx)**2-((j-cz)/rz)**2;
+      if(t>0)shade[j*n+i]=Math.max(shade[j*n+i],strength*t*(2-t));
+    }
+  };
   const height=(x:number,z:number)=>{
     const d=Math.hypot(x,z);
     return d<29?-.09:Math.min(1,(d-29)/110)*(5*Math.sin(.024*x-.013*z)+3*Math.cos(z*.047)+d*.055)-.12;
@@ -371,11 +383,16 @@ function countryside(g:Batch,hedge:Batch,bark:Batch,grass:Batch,rand:()=>number)
   for(let i=0;i<1220;i++){
     const a=rand()*Math.PI*2,r=62+rand()*230,x=r*Math.cos(a),z=r*Math.sin(a);
     const size=rand()**2*3.66+1.43;
-    const y=height(x,z);
+    // On the visible slope use the actual triangle under the foot, not
+    // the continuous hill whose vertices were sampled to make the mesh.
+    const y=z< -29?meadowHeight(x,z):height(x,z);
     if(z<55)woods.push(x,z,size);
+    occlusion(x-1.95*size,z+.17*size,size*2.64,size*1.11,148);
+    occlusion(x,z,size*.87+.66,size*.82+.58,227);
     const hex=rand()<.7?0x484a1f:0x826329;
-    const base=new V(x,y-.56,z),crown=add(base,0,size*1.02,0);
-    bark.twig(base,crown,.18,.073,0x635036,4);
+    const lean=Math.sin(x*.93-z*.61);
+    const base=new V(x,y-.51,z),crown=new V(x+lean*size*.148,y+size*(1.17+lean*.089),z);
+    bark.twig(base,crown,.16+size*.017,.094,0x392717,4);
     for(let k=0;k<5;k++){
       const node=add(crown,size*Math.cos(k*2.4)*.43,size*(.06+rand()*.63),size*Math.sin(k*2.4)*.42);
       shrub(node.x,node.y,node.z,size*(.58+rand()*.53),hex,crown,size);
@@ -406,7 +423,10 @@ function countryside(g:Batch,hedge:Batch,bark:Batch,grass:Batch,rand:()=>number)
       shrub(node.x,node.y,node.z,.26+rand()*.31,node.y<h*.65?0x44451c:rand()>.36?0x828c37:0xa8923b);
     }
   }
-  return woods;
+  const shadow=new T.DataTexture(shade,n,n,T.RedFormat);
+  shadow.magFilter=T.LinearFilter;shadow.minFilter=T.LinearMipmapLinearFilter;
+  shadow.generateMipmaps=shadow.needsUpdate=true;
+  return {woods,shadow};
 }
 
 function tree(rand:()=>number, bark:Batch,leaves:Batch,world:T.Group,light:Light) {
@@ -549,7 +569,8 @@ function shadow() {
 export function grove(light:Light,story=false) {
   const rand=random(6442),world=new T.Group(),ground=new Batch(),stone=new Batch(),grass=new Batch(),hedge=new Batch(),leaves=new Batch(),bark=new Batch();
   gardenFloor(rand,ground,grass,stone);manor(stone,rand);
-  world.userData.woods=countryside(ground,hedge,bark,grass,rand);
+  const forest=countryside(ground,hedge,bark,grass,rand);
+  world.userData.woods=forest.woods;
   const web=tree(random(1851),bark,leaves,world,light);
   if(story) {
     const draw=random(6649);
@@ -566,7 +587,7 @@ export function grove(light:Light,story=false) {
     }
   }
   const silhouette=shadow();
-  const batches=[ground.mesh(light,silhouette,'ground'),hedge.mesh(light,silhouette,'hedge'),stone.mesh(light,silhouette,'stone'),bark.mesh(light,silhouette,'bark'),leaves.mesh(light,silhouette,'leaf'),grass.mesh(light,silhouette,'blade')];
+  const batches=[ground.mesh(light,silhouette,'ground',forest.shadow),hedge.mesh(light,silhouette,'hedge'),stone.mesh(light,silhouette,'stone'),bark.mesh(light,silhouette,'bark'),leaves.mesh(light,silhouette,'leaf'),grass.mesh(light,silhouette,'blade')];
   if(story)for(const b of batches)b.material.uniforms.story.value=1;
   const brush=new V(0,20,0);
   batches[5].material.uniforms.brush={value:brush};

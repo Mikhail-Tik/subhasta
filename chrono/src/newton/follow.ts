@@ -91,14 +91,14 @@ export function courses(scene:T.Scene,head:T.Sprite){
     return Math.max(1,cam.position.distanceTo(zero)-R);
   }
   function paint(u:State,camera:T.PerspectiveCamera){
-    const k=wide(u),alpha=mix(.69,.98,k);
-    if(!alpha){path(0,0,0);ghost(0,0,0);return;}
+    const k=wide(u),alpha=mix(.916,.988,k);
+    if(k<=.72){path(0,0,0);ghost(0,0,0);return;}
     const track=course(u.speed),frac=clamp(flightTime(u)/track.length);
     const range=Math.max(3.76,camera.position.length());
     path(u.speed,frac,alpha,range);ghost(u.previousSpeed,1,alpha*.81,range);
     const point=track.at(frac);
     head.position.copy(polar(point.x,point.y)).setLength(magnify(point)*range/(R*Math.sqrt(range*range-1)));
-    head.visible=true;head.material.opacity=mix(.77,.96,k);
+    head.visible=true;head.material.opacity=mix(.916,.959,k);
     head.scale.setScalar(head.position.distanceTo(camera.position)*Math.tan(camera.fov*Math.PI/360)*.17);
     head.renderOrder=6;
   }

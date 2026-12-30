@@ -65,7 +65,7 @@ export async function skyway(r:T.WebGLRenderer,l:Light,garden:T.Scene,cam:T.Pers
     const stationShot=stage==='station'||stage==='cabin'||stage==='drift'||stage==='cargo'||stage==='burn'||stage==='night'&&night===0;
     const remaining=stage==='burn'?returnTimeLeft(u):Infinity;
     const arrival=stage==='night'&&night===0||stage==='burn'&&u.direction==='back'&&remaining<-.81;
-    ship.visible=stage==='cargo'||stage==='burn'&&chart<.98&&!arrival;
+    ship.visible=stage==='cargo'||stage==='burn'&&chart<.98&&!(u.direction==='back'&&remaining<0);
     entry.visible=arrival;
     const around=stage==='turn'||stage==='catch'||stage==='lost'||stage==='caught';
     const orbital=launch&&dt>=0;

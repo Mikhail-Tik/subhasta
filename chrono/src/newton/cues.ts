@@ -12,7 +12,7 @@ export function words(u:State){
     const last=u.trail[turn-1];
     if(last&&(turn===1||turn===2)){
       const a=toss(turn-1,...last);
-      if(a.range>(turn===1?14:30))return turn===1?'За оградой! Сможешь ещё раз?':'За полем! Повтори такой бросок.';
+      if(a.range>(turn===1?14:30))return turn===1?'За оградой! Теперь за поле?':'За полем! Брось вдаль ещё раз.';
     }
     return ['','А за ограду?','А за поле?','Теперь у тебя сказочная сила.','Поймаешь сзади?'][turn];
   }

@@ -38,11 +38,13 @@ export function stage(r:T.WebGLRenderer){
     shadow.scale.set(.105,.065,1);shadow.position.set(a-.031,.007,b);g.world.add(shadow);
   }
   const lines=Array.from({length:3},()=>{
-    const line=new T.Line(new T.BufferGeometry(),new T.LineBasicMaterial({color:0xffdc93,transparent:true,opacity:.75,depthWrite:false}));
+    const line=new T.Line(new T.BufferGeometry(),new T.LineBasicMaterial({color:0xffdc93,vertexColors:true,transparent:true,opacity:.75,depthWrite:false}));
     line.geometry.setAttribute('position',new T.BufferAttribute(new Float32Array(121*3),3));
+    line.geometry.setAttribute('color',new T.BufferAttribute(new Float32Array(121*4).fill(1),4));
     line.frustumCulled=false;s.add(line);return line;
   });
   let sky:Skyway|undefined,fields:ReturnType<typeof relief>|undefined;
+  const sample=new V();
   function trace(u:State,dt:number,back:number){
     for(let j=0;j<3;j++){
       const arc=lines[j],entry=u.trail[j],current=j===u.turn&&dt>=0&&u.stage==='cast'&&u.velocity<0;
@@ -54,14 +56,34 @@ export function stage(r:T.WebGLRenderer){
         for(let i=0;i<=120;i++){
           const p=a.at(a.time*i/120);pos.setXYZ(i,p.x,p.y,p.z);
         }
-        pos.needsUpdate=true;arc.userData.entry=entry;
+        pos.needsUpdate=true;arc.userData.entry=entry;arc.userData.tip=0;
       }
-      const f=dt/a.slow/a.time;
-      arc.geometry.setDrawRange(0,current?Math.min(121,Math.floor(f*120)):121);
+      // Suppress foreshortened pieces almost touching the lens.
+      const {position,color}=arc.geometry.attributes;
+      // Only the very last segment depends on the time of this frame.
+      // Restore it first, including on replay or a jump in the notebook.
+      const f=clamp(dt/a.slow/a.time),tip=Math.ceil(f*120);
+      const last=arc.userData.tip;
+      if(last){
+        const p=a.at(a.time*last/120);
+        position.setXYZ(last,p.x,p.y,p.z);
+      }
+      if(current&&tip){
+        const p=a.at(a.time*f);
+        position.setXYZ(tip,p.x,p.y,p.z);
+      }
+      if(current||last)position.needsUpdate=true;
+      arc.userData.tip=current?tip:0;
+      for(let i=0;i<position.count;i++){
+        const depth=sample.fromBufferAttribute(position,i).distanceTo(cam.position);
+        color.setW(i,mix(2,5,depth));
+      }
+      color.needsUpdate=true;
+      arc.geometry.setDrawRange(0,current?tip+1:121);
       // From the hand the long arcs are nearly vertical. Keep them
       // low on the field, fade before they line up over the house.
       const reveal=dt<0?0:mix(.1,1,dt)*(1-mix(.22,.96,back));
-      arc.material.opacity=current?.52*(1-mix(.62,.97,f))+.41*back*(1-back):.47*reveal;
+      arc.material.opacity=current?.73*(1-mix(.91,1,f))+.41*back*(1-back):.27*reveal;
       arc.visible=arc.material.opacity>.001;
     }
   }
@@ -188,7 +210,7 @@ export function stage(r:T.WebGLRenderer){
     if(sky&&cast&&id>=0&&fruit.visible&&wide(u)>.68){
       const k=wide(u),dot=sky.marker(u),z=-fruit.position.z;
       const ref=z*Math.tan(lens.fov*Math.PI/360);
-      const a=mix(.69,.91,k);
+      const a=mix(.72,.91,k);
       if(dot)fruit.position.lerp(new V(dot.x*ref*lens.aspect,dot.y*ref,-z),a);
       fruit.scale.setScalar(1-mix(.80,.96,k));
     }
