@@ -58,9 +58,23 @@ export async function newton(host:HTMLElement){
     for(const camera of [cam,vantage,glass]){camera.aspect=w/h;camera.updateProjectionMatrix();}
   }
   resize();addEventListener('resize',resize);
-  await Promise.all([[scene,cam],[earth.scene,earth.camera],[front,glass]].map(([s,c])=>
+  // Include the station lights and the cabin when linking the programs.
+  orbit.objects.visible=true;
+  await Promise.all([[scene,cam],[earth.scene,earth.camera],[front,glass],[orbit.overlay,glass]].map(([s,c])=>
     renderer.compileAsync(s as T.Scene,c as T.Camera)));
   await linked(renderer);
+  // compileAsync does not upload the skinned meshes. Submit them once before
+  // the clock starts, in a single pixel cleared by the first garden frame.
+  const viewport=renderer.getViewport(new T.Vector4());
+  const warm=new T.PerspectiveCamera(65,1,.1,300);
+  warm.position.z=120;
+  renderer.setViewport(0,0,1,1);
+  pair.group.visible=true;
+  renderer.render(scene,warm);
+  renderer.render(orbit.objects,warm);
+  renderer.render(orbit.overlay,warm);
+  pair.group.visible=orbit.objects.visible=false;
+  renderer.setViewport(viewport);
 
   const eye=home.clone(),goal=home.clone(),keys=new Set<string>(),history=speeds.map(()=>0);
   let yaw=0,pitch=.082,zoom=49,walk=0,fly=false,focus=0,drop=-1,lift=0,ascent=false,align=false;

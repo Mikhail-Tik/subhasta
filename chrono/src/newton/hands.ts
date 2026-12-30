@@ -46,12 +46,23 @@ export function hands(root:HTMLElement,world:T.Group,light:Light,hit:()=>void,re
   const line=-3.43;
   const distance=()=>+mark.value;
   const format=(n:number)=>n.toLocaleString('ru-RU',{maximumFractionDigits:2});
+  // The same preview is moved for every slider input. Keep both attributes
+  // alive so the first release and repeated drags need no new GPU buffers.
+  const samples=49;
+  const path=new T.BufferAttribute(new Float32Array(samples*3),3).setUsage(T.DynamicDrawUsage);
+  const distances=new T.BufferAttribute(new Float32Array(samples),1).setUsage(T.DynamicDrawUsage);
+  arc.geometry.setAttribute('position',path).setAttribute('lineDistance',distances);
   function prediction(){
-    const path=Array.from({length:49},(_,i)=>{
-      const u=i/48;
-      return new V(.24+offset,.041+twoHeight*(1-u*u),line-distance()*u);
-    });
-    arc.geometry.dispose();arc.geometry=new T.BufferGeometry().setFromPoints(path);arc.computeLineDistances();
+    const reach=distance();
+    let length=0;
+    for(let i=0;i<samples;i++){
+      const u=i/(samples-1);
+      path.setXYZ(i,.24+offset,.041+twoHeight*(1-u*u),line-reach*u);
+      if(i)length+=Math.hypot(path.getY(i)-path.getY(i-1),path.getZ(i)-path.getZ(i-1));
+      distances.setX(i,length);
+    }
+    path.needsUpdate=distances.needsUpdate=true;
+    arc.geometry.computeBoundingSphere();
     flag.position.set(.24+offset+.082,0,line-distance());
     out[0].textContent=format(+speed.value)+' м/с';out[1].textContent=format(distance())+' м';
   }
@@ -61,7 +72,8 @@ export function hands(root:HTMLElement,world:T.Group,light:Light,hit:()=>void,re
     message.textContent='Поставьте флажок, куда долетит правое яблоко';
     prediction();
   }
-  speed.oninput=mark.oninput=()=>{if(!flying&&time>=0)ready();prediction();};
+  prediction();
+  speed.oninput=mark.oninput=()=>{if(!flying&&time>=0)ready();else prediction();};
   button.onclick=()=>{
     if(flying)return;
     if(time>=0){ready();resume();return;}
