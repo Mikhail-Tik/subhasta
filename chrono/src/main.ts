@@ -27,6 +27,8 @@ import { onComparisonDay, comparisonMinute } from './core/comparison';
 import { isBattle } from './ui/battles';
 import type { europe as Europe } from './ui/europe';
 import { groundSwitcher } from './ui/groundSwitcher';
+import { openSubjects, subjectOf } from './subjects/list';
+import type { Subjects } from './subjects';
 import type { PinSpec } from './globe/pins';
 import type { GroundRoute } from './data/eras';
 import type { RoomScene } from './types/sandbox';
@@ -1901,10 +1903,43 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
     }
   }
   const picker = groundSwitcher(host, routes, ERAS.bundles?.[era] ?? [], route => {
+    school?.close();
     if (!route) { showGlobe(); return; }
     void switchTo(route, undefined, comparing && route.year === 1812 ? 'day' : undefined);
-  });
+  }, { list: openSubjects(), open: (id) => void readySchool().then((s) => { quietFor(id); s.open(id); }, (e: unknown) => console.error(e)) });
   const rail = picker.rail;
+  /* ───────── a school subject over the globe (src/subjects, board SCI-2): its page asks the globe to turn, comes down to a scene
+     through the page's own dive and haze, and the scene stands over the page as the laboratory of a ladder does (`lab`) ───────── */
+  let school: Subjects | null = null, schoolAsk: Promise<Subjects> | null = null;
+  const quietFor = (id: string): void => { if (id) { if (descent) stopSpusk(); stage.descent = true; wantPlay = false; clock.pause(); dock.close(); closeSpot(); closeScene(); } };
+  const readySchool = (): Promise<Subjects> => (schoolAsk ??= import('./subjects').then(({ subjects }) => (school = subjects({
+    host: rail.parentElement!,
+    fly: (p) => { stage.release(); stage.flyFree(...p); dirty = true; },
+    point: (lat, lng) => {
+      const u = llToVec(lat, lng), v = stage.camera.position.clone().set(u[0], u[1], u[2]), front = v.dot(stage.camera.position.clone().sub(v)) > 0;
+      v.project(stage.camera);
+      return front && v.z < 1 ? [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight] : null;
+    },
+    into: (at, title, note) => descend(at, { title, note }),
+    mist: () => (still() ? Promise.resolve() : cloudOn(340).then(() => {})),
+    clear: (ms = 760) => cloudOff(ms),
+    depth: () => stage.diveProgress,
+    took: (layer, place) => { labKeep = (window as { __chrono?: unknown }).__chrono; labHost = layer; lab = place; },
+    gave: labLeave,
+    rise: (at, p) => { if (!still()) stage.riseFrom(at[0], at[1]); stage.flyFree(...p); dirty = true; },
+    address: relink,
+    mark: (id) => { picker.subject(id); if (!id) { stage.descent = false; stage.leaveFree(); relink('#' + ix.chapters[clock.frame.chapterIndex]!.id); dirty = true; } },
+  })), (e: unknown) => { schoolAsk = null; throw e; }));
+  /** a subject's own address: `#chemistry`, or `#chemistry-copper` straight to its table; true when it was one */
+  const schoolAt = (hash: string): boolean => {
+    const want = subjectOf(hash);
+    if (!want) return false;
+    void ensureGlobe().then(() => {
+      const go = (): void => { if (!firstFrame) { setTimeout(go, 300); return; } void readySchool().then((s) => { quietFor(want.subject.id); if (want.trial) s.enter(want.subject.id, want.trial.id); else if (s.current !== want.subject.id) s.open(want.subject.id); }); };
+      go();
+    });
+    return true;
+  };
   function walk(view?: NonNullable<GroundRoute['views']>[number]) {
     dock.close();
     ground?.setFilm(false);
@@ -2216,7 +2251,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   }
   window.addEventListener('hashchange', event => {
     if (rider?.restored(event)) return;
-    { const m = /^#spusk(?:-([\w-]+?))?(?:~.*)?$/.exec(location.hash); if (m) { void ensureGlobe().then(() => startSpusk(m[1])); return; } }
+    { const m = /^#spusk(?:-([\w-]+?))?(?:~.*)?$/.exec(location.hash); if (m) { school?.close(); void ensureGlobe().then(() => startSpusk(m[1])); return; } }
+    if (schoolAt(location.hash)) return;
+    school?.close();
     if (routeAt(location.hash) || /^#(ground|scene|plan|film|read|day)-/.test(location.hash)) {
       cancelSwitch();
       openAddress();
@@ -2224,7 +2261,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
   });
   const spuskAt = /^#spusk(?:-([\w-]+?))?(?:~.*)?$/.exec(location.hash);
   if (spuskAt) void ensureGlobe().then(() => { const go = (): void => { if (firstFrame) startSpusk(spuskAt[1]); else setTimeout(go, 300); }; go(); });
-  else openAddress();
+  else if (!schoolAt(location.hash)) openAddress();
 
   /* ───────── the lesson mode (lesson/host.ts): what a route asks of the page, each the page's own act ───────── */
   const hhmmOf = (m: number): string => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}${String(Math.floor(m) % 60).padStart(2, '0')}`;
@@ -2349,9 +2386,9 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
 
 /* `#bench`: the test bench of the soldiers' engine, in place of the film */
 const host = document.getElementById('chrono');
-if (host && /^#lomonosov(-1752)?$/.test(location.hash)) {
+if (host && /^#(lomonosov(-1752)?|stol-himika(\/[\w-]+)?)$/.test(location.hash)) {
   /* «Прожить опыт Ломоносова»: a place of its own, read only when it is asked for */
-  import('./lomonosov').then((m) => m.laboratory(host, { hearth: location.hash === '#lomonosov-1752' })).catch((e: unknown) => { console.error(e); host.textContent = 'Лаборатория не открылась. Обновите страницу.'; });
+  import('./lomonosov').then((m) => m.laboratory(host, { hearth: location.hash === '#lomonosov-1752', free: location.hash.startsWith('#stol-himika'), sheet: location.hash.split('/')[1] })).catch((e: unknown) => { console.error(e); host.textContent = 'Лаборатория не открылась. Обновите страницу.'; });
 } else if (host) {
   /* the cartridge: its core first — the film is drawn from it — and its shelves when something asks for them, files beside the page */
   const era = window.__CHRONO_ERA && ERAS.eras[window.__CHRONO_ERA] ? window.__CHRONO_ERA : ERAS.default;

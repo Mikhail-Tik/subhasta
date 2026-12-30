@@ -26,7 +26,7 @@ if len(sys.argv) > 3:                                      # `forge`: the things
     for n in ('forge.bin', 'forge.json'):
         open(f'{OUT}/{n}', 'wb').write(open(f'{W}/{n}', 'rb').read())
     sys.exit()
-for s in 'ab':
+for s in 'abc':
     save(load(f'colour-{s}'), f'colour-{s}', 82)          # already sRGB: Blender writes a colour image so
     save(np.repeat(load(f'rough-{s}')[:, :, :1], 3, 2), f'rough-{s}', 66)
     for n in ('day', 'fire'):
@@ -36,7 +36,7 @@ r, ao = load('rough-own')[:, :, :1], load('ao-own')[:, :, :1]
 save(np.concatenate([r, ao, r], 2), 'rough-own', 76)
 save(load('normal-own'), 'normal-own', 90)
 save(light(load('probe'), RANGE['probe']), 'probe', 90)
-# lab-yard.webp is not made here: it is a picture of our own winter yard (scene lomonosov-1752) seen from this window, 1.6 m up, looking over the garden
+# lab-yard.webp is made by yard.py: python yard.py <out.png> 3072 32, then WebP at 82
 for n in ('bench.bin', 'bench.json', 'live.bin', 'live.json'):
     open(f'{OUT}/{n}', 'wb').write(open(f'{W}/{n}', 'rb').read())
 grids = json.load(open(f'{W}/air.json'))

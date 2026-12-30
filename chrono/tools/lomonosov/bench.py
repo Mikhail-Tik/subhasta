@@ -194,7 +194,49 @@ def pierced(name, face, along, holes, ends):
 DAYS = []
 pierced('rear', YR, 0, [(1.21, 2.31), (6.01, 7.11)], (XW - .1, XE + .1))
 pierced('side', XE, 1, [(-.46, .64), (6.04, 7.14)], (YR - .1, YB + .1))
-box('far', (LX + .2, .4, H), (MX, YB + .2, H / 2), plaster, bevel=0, cuts=8, wear=.012)
+def book(w, d, h, loc, turn, m, bands=4, name='book', up=False):
+    """boards a little proud of the leaves, a rounded back with raised cords, a trimmed block between"""
+    T = Matrix.Translation(loc) @ Matrix.Rotation(math.radians(turn), 4, 'Z')
+    if up:                                   # it stands on its foot, its back towards -x before the turn
+        T = T @ Matrix.Rotation(math.radians(90), 4, 'X') @ Matrix.Translation((0, 0, -h / 2))
+    out = []
+    for z in (.0012, h - .0012):
+        out.append(box(name, (w, d, .0026), (0, 0, z), m, bevel=.0008, wear=.0005, cuts=3))
+    n = 14
+    v, f = [], []
+    for j in range(25):                      # the back, over the cords
+        y = (j / 24 - .5) * (d - .001)
+        k = max(math.exp(-((y - (b + 1) / (bands + 1) * d + d / 2) / .0032) ** 2) for b in range(bands))
+        for i in range(n + 1):
+            a = math.pi * (i / n - .5)
+            v.append((-w / 2 + .003 - math.cos(a) * (.0065 + .0016 * k), y, h / 2 + math.sin(a) * (h / 2 + .0006 * k)))
+    for j in range(24):
+        for i in range(n):
+            q = j * (n + 1) + i
+            f.append((q, q + n + 1, q + n + 2, q + 1))
+    out.append(mesh(name, v, f, m))
+    v, f = [], []
+    leaves = 60                              # the edges of the leaves: many thin steps
+    for j in range(leaves + 1):
+        z = .0025 + (h - .005) * j / leaves
+        e = .0035 + .0007 * R.random()
+        v += [(-w / 2 + .003, -d / 2 + e, z), (w / 2 - e, -d / 2 + e, z), (w / 2 - e, d / 2 - e, z), (-w / 2 + .003, d / 2 - e, z)]
+        if j:
+            b = 4 * j
+            f += [(b - 4, b - 3, b + 1, b), (b - 3, b - 2, b + 2, b + 1), (b - 2, b - 1, b + 3, b + 2)]
+    out.append(mesh(name, v, f, leafedge, smooth=False))
+    for o in out:
+        o.data.transform(T @ o.matrix_world)
+        o.matrix_world = Matrix()
+
+
+was_ = R.getstate()
+# the wall of the two small rooms: the study by the window wall stands open, the store is shut
+SX, SW, SH = 3.4, .92, 2.06                  # the study's doorway: its middle, how wide, how high
+box('far', (SX - SW / 2 - (XW - .1), .4, H), ((SX - SW / 2 + XW - .1) / 2, YB + .2, H / 2), plaster, bevel=0, cuts=7, wear=.010)
+box('far', (XE + .1 - SX - SW / 2, .4, H), ((XE + .1 + SX + SW / 2) / 2, YB + .2, H / 2), plaster, bevel=0, cuts=7, wear=.010)
+box('far', (SW, .4, H - SH), (SX, YB + .2, (H + SH) / 2), plaster, bevel=0, cuts=3, wear=.004)
+R.setstate(was_); R.random()                 # what is new does not reshuffle the rest of the room
 # the vault: the building had vaults until 1811 (Lomonosov, a short encyclopaedic dictionary, 1999, p. 216); their shape is ours: four
 # sides that rise from the walls and meet over the hood
 v, f, n = [], [], 40
@@ -283,9 +325,10 @@ for z in (1.25, 1.75, 2.25):
     box('shelf', (2.7, .3, .035), (.95, YB - .16, z), plankX, bevel=.006, cuts=4, wear=.006)
 for x in (-.35, .95, 2.25):
     box('post', (.05, .3, 1.7), (x, YB - .16, 1.7), plankZ, bevel=.006)
-for x in (3.4, 6.6):
-    box('doorframe', (1.15, .12, 2.2), (x, YB - .02, 1.1), oak, bevel=.02)
-    box('door', (.95, .1, 2.05), (x, YB - .07, 1.03), plankZ, bevel=.01, cuts=4, wear=.004)
+x = 6.6
+box('doorframe', (1.15, .12, 2.2), (x, YB - .02, 1.1), oak, bevel=.02)
+box('door', (.95, .1, 2.05), (x, YB - .07, 1.03), plankZ, bevel=.01, cuts=4, wear=.004)
+R.random()
 
 
 def retort(loc, turn, r, kind='glass', m=greenish, tilt=0):
@@ -707,40 +750,6 @@ lathe('candlestick', rounded([(0, 0), (.052, 0), (.054, .006), (.046, .012), (.0
 lathe('candle', [(0, .16), (.004, .163), (.0098, .157), (.0105, .13), (.0112, .095), (0, .095)], wax, (-.5, 1.26, TOP), seg=28, wear=.0011)
 tube('drip', [(-.489, 1.258, TOP + .155), (-.487, 1.257, TOP + .12), (-.4865, 1.256, TOP + .101)], .0026, wax, 'still', 8, taper=lambda t: .7 + .6 * t)
 tube('wick', [(-.5, 1.26, TOP + .16), (-.499, 1.261, TOP + .167), (-.496, 1.262, TOP + .171)], .0009, char)
-def book(w, d, h, loc, turn, m, bands=4, name='book'):
-    """boards a little proud of the leaves, a rounded back with raised cords, a trimmed block between"""
-    T = Matrix.Translation(loc) @ Matrix.Rotation(math.radians(turn), 4, 'Z')
-    out = []
-    for z in (.0012, h - .0012):
-        out.append(box(name, (w, d, .0026), (0, 0, z), m, bevel=.0008, wear=.0005, cuts=3))
-    n = 14
-    v, f = [], []
-    for j in range(25):                      # the back, over the cords
-        y = (j / 24 - .5) * (d - .001)
-        k = max(math.exp(-((y - (b + 1) / (bands + 1) * d + d / 2) / .0032) ** 2) for b in range(bands))
-        for i in range(n + 1):
-            a = math.pi * (i / n - .5)
-            v.append((-w / 2 + .003 - math.cos(a) * (.0065 + .0016 * k), y, h / 2 + math.sin(a) * (h / 2 + .0006 * k)))
-    for j in range(24):
-        for i in range(n):
-            q = j * (n + 1) + i
-            f.append((q, q + n + 1, q + n + 2, q + 1))
-    out.append(mesh(name, v, f, m))
-    v, f = [], []
-    leaves = 60                              # the edges of the leaves: many thin steps
-    for j in range(leaves + 1):
-        z = .0025 + (h - .005) * j / leaves
-        e = .0035 + .0007 * R.random()
-        v += [(-w / 2 + .003, -d / 2 + e, z), (w / 2 - e, -d / 2 + e, z), (w / 2 - e, d / 2 - e, z), (-w / 2 + .003, d / 2 - e, z)]
-        if j:
-            b = 4 * j
-            f += [(b - 4, b - 3, b + 1, b), (b - 3, b - 2, b + 2, b + 1), (b - 2, b - 1, b + 3, b + 2)]
-    out.append(mesh(name, v, f, leafedge, smooth=False))
-    for o in out:
-        o.data.transform(T @ o.matrix_world)
-        o.matrix_world = Matrix()
-
-
 SILLZ = Z0 + .035
 book(.17, .235, .040, (-.86, 1.36, SILLZ), 98, calf, 5)
 book(.155, .215, .030, (-.852, 1.365, SILLZ + .040), 86, vellum, 4)
@@ -817,6 +826,8 @@ item('pen', P0, *[o for o in bpy.data.objects if o not in have])
 P0 = FAR + Vector((0, 3, 0))
 item('tweezers', P0, *[tube('tweezers', [ax(0, .150), ax(s * .0042, .112), ax(s * .0052, .066), ax(s * .0030, .022), ax(s * .0019, 0)], .0017, steel, 'metal', 8, taper=lambda t: 1.35 - .8 * t, flat=.55) for s in (-1, 1)])
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'study.py')).read())      # the study, and what of wood stands in the hall
+
 # ———————————————————————————————————————————————— light
 def area(name, loc, rot, size, power, colour):
     l = bpy.data.lights.new(name, 'AREA')
@@ -831,11 +842,11 @@ def area(name, loc, rot, size, power, colour):
 
 
 for i, (a, b) in enumerate(wins):
-    area('day%d' % i, (XW - .55, (a + b) / 2, (Z0 + Z1) / 2 + .1), (0, -78, 0), (1.9, 1.2), (230, 90, 60)[i], (.80, .90, 1.))
+    area('day%d' % i, (XW - .55, (a + b) / 2, (Z0 + Z1) / 2 + .1), (0, -78, 0), (1.9, 1.2), (230, 170, 170)[i], (.80, .90, 1.))
 
 
 for i, (loc, rot, along) in enumerate(DAYS):
-    area('day-%d' % i, loc, rot, (1.2, 1.9) if along == 0 else (1.9, 1.2), (30, 40, 55, 55)[i], (.80, .90, 1.))
+    area('day-%d' % i, loc, rot, (1.2, 1.9) if along == 0 else (1.9, 1.2), 620 if loc[1] > YB + 1 else 170, (.80, .90, 1.))      # the study looks south, over the snow of the garden
 
 
 def lamp(name, loc, power, radius, colour=(1., .47, .16)):
@@ -886,7 +897,7 @@ if os.environ.get('FAST'):                  # only the hands and what they hold
             bpy.data.objects.remove(o)
     scene.world.node_tree.nodes['Background'].inputs[0].default_value = (.35, .35, .35, 1)
 
-scene['items'] = json.dumps({'items': ITEMS, 'beds': {k: [round(c, 5) for c in q] for k, q in BEDS.items()}, 'cup': list(CUP), 'slab': list(SLAB), 'piv': list(PIV), 'arm': ARM, 'panz': PANZ, 'coals': [GX, GY, GZ], 'flask': list(FLASK), 'lead': list(LEAD), 'klementyev': list(KLEM), 'journal': [JX, JY, TOP, JA]})
+scene['items'] = json.dumps({'items': ITEMS, 'beds': {k: [round(c, 5) for c in q] for k, q in BEDS.items()}, 'cup': list(CUP), 'books': BOOKS, 'slab': list(SLAB), 'piv': list(PIV), 'arm': ARM, 'panz': PANZ, 'coals': [GX, GY, GZ], 'flask': list(FLASK), 'lead': list(LEAD), 'klementyev': list(KLEM), 'journal': [JX, JY, TOP, JA]})
 if sys.argv[2] == 'look':
     w = int(sys.argv[3]) if len(sys.argv) > 3 else 960
     scene.render.resolution_x, scene.render.resolution_y = w, w * 9 // 16

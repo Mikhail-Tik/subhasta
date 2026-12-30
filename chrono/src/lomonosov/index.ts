@@ -7,15 +7,18 @@ import { card, page } from './card';
 import { FILLS, finishes } from './finish';
 import { hall } from './hall';
 import { Smelt } from './forge';
+import { Free } from './free';
+import { SHEETS } from './pairs';
 import { aheadOf, forgeFiles, laboratoryFiles } from './load';
 import { optics } from './optics';
 import { sound } from './sound';
 import { Bench } from './things';
 import { DESK, HEARTH, Walk } from './walk';
+import { TUB, WIDE, Water } from './water';
 
 /* «Прожить опыт Ломоносова»: the laboratory from his own eyes, `#lomonosov` in place of the film. The viewer walks where he likes,
    takes the weights, the spoon and the tongs in his own hands, and the copper answers (trial.ts). */
-declare global { interface Window { __lab?: { bench: Bench | Smelt; walk: Walk; scene: T.Scene; camera: T.Camera; glass: T.Scene; lens: ReturnType<typeof optics>; renderer: T.WebGLRenderer; frame(dt: number): void; run(seconds: number, seen?: boolean): void; cost(): number; at(x: number, y: number): void; on(id: string): void } } }
+declare global { interface Window { __lab?: { bench: Bench | Smelt | Free; walk: Walk; scene: T.Scene; camera: T.Camera; glass: T.Scene; lens: ReturnType<typeof optics>; renderer: T.WebGLRenderer; frame(dt: number, seen?: number): void; run(seconds: number, seen?: boolean): void; cost(): number; at(x: number, y: number): void; on(id: string): void } } }
 
 /** `from`: where the eyes are when the room opens (page axes: x from the window wall, y up, −z down the hall); they come to the table by
  *  themselves. `leave` stops everything and gives the page back. */
@@ -27,6 +30,10 @@ export interface Arrival {
   up?: () => void;
   /** the hearth of 1752 and its glass, in place of the table of 1756 */
   hearth?: boolean;
+  /** the viewer's own table on the same hearth: any two of five substances (free.ts) */
+  free?: boolean;
+  /** the trial he came to that table for, by the name of its sheet (pairs.ts SHEETS); `chrono:trial` tells when it is written down */
+  sheet?: string;
   /** goes over to the room's other work, once this one is done */
   on?: () => void;
 }
@@ -44,7 +51,7 @@ export const hearth = {
   open: (layer: HTMLElement, o: { when: Promise<void>; up: () => void; since: number; on?: () => void }) => laboratory(layer, { ...o, hearth: true }),
 };
 export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Promise<{ leave(): void; hide(): void; show(): void }> {
-  const off = new AbortController(), signal = off.signal, over = !!arrival.when, hearth = !!arrival.hearth;
+  const off = new AbortController(), signal = off.signal, over = !!arrival.when, hearth = !!arrival.hearth || !!arrival.free;
   if (over) host.style.visibility = 'hidden';
   /* over a room the keys are heard where the focus is: in the layer, not in the window, whose keys are the room's */
   const keys: Pick<Window, 'addEventListener'> = over ? host as unknown as Window : window;
@@ -53,7 +60,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
   renderer.toneMapping = T.NoToneMapping;
   const canvas = renderer.domElement;
   Object.assign(canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', background: '#17110c', cursor: 'grab', touchAction: 'none', outline: 'none' });
-  canvas.setAttribute('aria-label', hearth ? 'Реконструкция. Лаборатория, зима 1752 года, глазами Ломоносова: очаг, угли, тигли, мраморная плита, мозаика.' : 'Реконструкция. Лаборатория, 1756 год, глазами Ломоносова: весы, медь, угли, окно слева.');
+  canvas.setAttribute('aria-label', arrival.free ? 'Свободный стол в лаборатории Ломоносова: пять веществ, стакан, весы, угли. Набор и порядок придумали мы.' : hearth ? 'Реконструкция. Лаборатория, зима 1752 года, глазами Ломоносова: очаг, угли, тигли, мраморная плита, мозаика.' : 'Реконструкция. Лаборатория, 1756 год, глазами Ломоносова: весы, медь, угли, окно слева.');
   canvas.tabIndex = 0;
   const camera = new T.PerspectiveCamera(58, 16 / 9, .045, 26), scene = new T.Scene(), weak = softwareRenderer(renderer.getContext()), lens = optics(renderer, camera, weak);
   const [files, wares] = await Promise.all([laboratoryFiles(renderer), hearth ? forgeFiles(renderer) : null]);
@@ -70,12 +77,14 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     /* depth first: what a board hides is then never lit */
     if (p.kind !== 'glass' && p.kind !== 'sheet' && p.kind !== 'write') { const d = new T.Mesh(p.geometry, two[1]); d.renderOrder = -9; scene.add(d); }
     if ((p.kind === 'glass' && !FILLS.has(p.mat)) || p.kind === 'sheet') glass.add(m); else scene.add(m);
-    m.renderOrder = p.kind === 'sheet' ? 5 : p.kind === 'write' ? 2 : p.set === 'b' ? 1 : 0;
+    m.renderOrder = p.kind === 'sheet' ? 5 : p.kind === 'write' ? 2 : p.set === 'b' || p.set === 'c' ? 1 : 0;
   }
   air(scene, f.time, f.flicker, coals, coals.clone().add(new T.Vector3(0, .05, 0)));
+  const tub = new Water(TUB, WIDE, f.air, f.time);
+  scene.add(tub.mesh);
 
-  const walk = new Walk(hearth ? HEARTH : DESK), words = card(host, signal, { up: arrival.from && !arrival.up ? undefined : stand, home: () => { bench.home(); canvas.focus({ preventScroll: true }); }, since: arrival.since, keys, hearth }, () => bench.sums()), noise = sound();
-  const bench: Bench | Smelt = wares ? new Smelt(files, wares, f, scene, glass, walk, words, noise, arrival.on ?? ((): void => { location.hash = '#lomonosov'; location.reload(); })) : new Bench(files, f, scene, glass, walk, words, sheet, noise), fire = bench instanceof Smelt ? bench.coals : coals;
+  const walk = new Walk(hearth ? HEARTH : DESK), words = card(host, signal, { up: arrival.from && !arrival.up ? undefined : stand, home: () => { bench.home(); canvas.focus({ preventScroll: true }); }, since: arrival.since, keys, hearth, free: !!arrival.free, want: SHEETS[arrival.sheet ?? '']?.says }, () => bench.sums()), noise = sound();
+  const bench: Bench | Smelt | Free = wares && arrival.free ? new Free(files, wares, f, scene, glass, walk, words, noise, lens.room, arrival.sheet) : wares ? new Smelt(files, wares, f, scene, glass, walk, words, noise, arrival.on ?? ((): void => { location.hash = '#lomonosov'; location.reload(); }), lens.room) : new Bench(files, f, scene, glass, walk, words, sheet, noise), fire = 'coals' in bench && !(bench instanceof Bench) ? bench.coals : coals;
   host.prepend(canvas);
   let ratio = Math.min(devicePixelRatio, 2);
   const resize = (): void => {
@@ -156,6 +165,8 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
   function tick(dt: number): void {
     time += dt; since += dt;
     lens.time.value = time;
+    /* the study has one window: turned from it the eyes open wider, and narrow again in the hall */
+    { const b = walk.body, x = 1.3 - b.x, z = -10.75 - b.y, l = Math.hypot(x, z) || 1, to = b.y < -8.2 ? 1.5 - .42 * Math.max(0, (-Math.sin(walk.yaw) * x - Math.cos(walk.yaw) * z) / l) : 1; lens.open.value += (to - lens.open.value) * (1 - Math.exp(-dt * 1.5)); }
     /* coals breathe slowly, the forge behind quicker */
     f.flicker.value = 1 + .055 * Math.sin(time * 2.1) + .04 * Math.sin(time * 5.3 + 1) + .03 * Math.sin(time * 11.7 + 2) + bench.flash * 1.3;
     walk.step(dt, time, still);
@@ -180,12 +191,14 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     const s = o?.say();
     /* the first thing to take shows itself: its name stands over it, and a ring of light, until the first weight is written down */
     const cue = !(o && s) && !bench.pressed && since > 2.2 && walk.seated() ? bench.cue() : null, c = cue?.say();
-    words.name(o && s && !bench.pressed ? onPage((o.mark ?? o.at)()) : cue && c ? onPage((cue.mark ?? cue.at)()) : null, (cue && c ? c : s)?.[0], (cue && c ? c : s)?.[1]);
+    /* one sign at a time: beside the way back to the table no far thing says its name */
+    const home = walk.seated() || walk.homing ? null : onPage(HOME), ahead = v.z < 1, name = o && s && !bench.pressed ? onPage((o.mark ?? o.at)()) : null;
+    const crowded = !!(home && ahead && name && o?.far && Math.abs(name[0] - home[0]) < innerWidth * .2 && Math.abs(name[1] - home[1]) < innerHeight * .1);
+    words.name(crowded ? null : name ?? (cue && c ? onPage((cue.mark ?? cue.at)()) : null), (cue && c ? c : s)?.[0], (cue && c ? c : s)?.[1]);
     words.ring(cue && c ? onPage((cue.ring ?? cue.at)()) : null);
     bench.tags(onPage);
     /* away from the table, or turned from it: where it is, and one touch to be back */
-    if (walk.seated() || walk.homing) words.back(null);
-    else { const [x, y] = onPage(HOME), front = v.z < 1; words.back([x, y], front); }
+    words.back(home, ahead); words.afar(!!home && !walk.atTable(), bench.telling);
   }
   function draw(dt: number): void {
     const near = o3(bench);
@@ -195,9 +208,10 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     v.copy(fire).project(camera);
     const far = camera.position.distanceTo(fire), size = 1.05 / far;
     lens.heat.value.set((v.x + 1) / 2, (v.y + 1) / 2, .085 * size * 16 / 9 / camera.aspect, v.z < 1 ? .20 * size : .0001);
+    tub.draw(renderer, scene, camera);
     lens.draw(scene, glass);
   }
-  const o3 = (b: Bench | Smelt): number => Math.max(.3, b.over && !b.over.far ? b.over.at().distanceTo(camera.position) : walk.atTable() ? 1.0 - walk.leaning * .45 : 2.4);
+  const o3 = (b: Bench | Smelt | Free): number => Math.max(.3, b.over && !b.over.far ? b.over.at().distanceTo(camera.position) : walk.atTable() ? 1.0 - walk.leaning * .45 : 2.4);
 
   for (let i = 0; i < 40; i++) tick(1 / 60);
   coming = whole; since = 0;
@@ -223,7 +237,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     /** for the checks: the same steps as by the clock, one picture at the end */
     /** milliseconds of one picture, waited for to its last point */
     cost() { const gl = renderer.getContext(), t = performance.now(); draw(0); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); return performance.now() - t; },
-    frame(dt) { still = true; tick(dt); draw(dt); },
+    frame(dt, seen = dt) { still = true; tick(dt); draw(seen); },
     run(seconds, seen = true) { still = true; for (let i = 0; i < Math.round(seconds * 60); i++) tick(1 / 60); if (seen) draw(0); },
     at(x, y) { at.set(x, y); },
     on(id) { const x = bench.find(id); if (x) { const p = onPage(x.at()); at.set(p[0] / innerWidth * 2 - 1, 1 - p[1] / innerHeight * 2); } },
@@ -242,7 +256,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     tick(dt); draw(dt);
     gate.submit(0);
   });
-  const maps = (): T.Texture[] => [files.a, files.b, files.own, ...(wares ? [wares.own] : [])].flatMap((m) => Object.values(m) as T.Texture[]).concat(files.probe, files.yard, ink, files.air.map((g) => g.map));
+  const maps = (): T.Texture[] => [files.a, files.b, files.c, files.own, ...(wares ? [wares.own] : [])].flatMap((m) => Object.values(m) as T.Texture[]).concat(files.probe, files.yard, ink, files.air.map((g) => g.map));
   return {
     /** the viewer has stood up: the table waits as it was left */
     hide() {
@@ -259,7 +273,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
       off.abort('left'); gate.dispose(); renderer.setAnimationLoop(null); noise.stop();
       for (const s of [scene, glass]) { s.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose(); for (const x of [m.material ?? []].flat()) x.dispose(); }); s.clear(); }
       for (const t of maps()) t.dispose();
-      files.still.length = files.moving.length = 0; lens.dispose();
+      files.still.length = files.moving.length = 0; tub.dispose(); lens.dispose();
       renderer.dispose(); renderer.forceContextLoss(); canvas.remove(); words.remove(); if (window.__lab === mine) delete window.__lab;
       if (alone) delete window.__chrono;
     },

@@ -39,6 +39,16 @@ export const GLASS_LINES = [
   'F. E. Wagner et al. Before striking gold in gold-ruby glass. Nature 407, 2000, p. 691–692.',
 ];
 
+/** the room itself, whichever table one came to: each thing with where it is known from, or said to be ours */
+export const ROOM_LINES = [
+  'Кабинет вынесли вперёд, к фасаду, и дали ему окно в сад на солнечную сторону; кладовая ушла к задней стене, дверь в неё из зала. Так в энциклопедии «Ломоносов», 1999, статья «Химическая лаборатория».',
+  'Двор за окном: лаборатория стояла на участке, отрезанном от Ботанического сада, во дворе Бонова дома. Дом перестраивали и кончили к августу 1752 года (ПСС, т. 9, с. 668), поэтому он в лесах. Деревья, забор, штабеля и сам вид дома: реконструкция.',
+  'Микроскоп и термометры, около дюжины, названы в рапорте за май 1752 года (ПСС, т. 9, с. 663, 670). Как они выглядели, мы не нашли: их вид здесь реконструкция.',
+  'Книги на полке он купил в Марбурге или ссылается на них сам. Список книг, стоявших именно в лаборатории, нам не встретился. Переплёты, надписи на корешках и место каждой книги: реконструкция.',
+  'Чёрной доски, стремянки и ушата в описи и рапортах, которые мы читали, нет: они взяты из музейного макета 1940-х годов, и здесь это реконструкция. Двери с коваными петлями, полки кабинета, ящички, банки и бумаги: реконструкция.',
+  'Зеркала в описаниях лаборатории, которые мы прочли, нет. Поэтому нет его и здесь: отражает только вода в ушате. Источники прочитаны в электронном виде, со сканами не сверены.',
+];
+
 /** the viewer's own number taken apart, for whoever asks: nothing is said of it unasked */
 export function parts(notes: readonly Entry[]): string[] {
   const e = [...notes].reverse().find((n) => n.sum && !n.vessel), s = e?.sum;
@@ -73,20 +83,22 @@ export function solved(notes: readonly Entry[]): string[] {
   ];
 }
 
-export interface CardActs { up?: () => void; home(): void; since?: number; keys: Pick<Window, 'addEventListener'>; /** the hearth of 1752 in place of the table of 1756 */ hearth?: boolean }
+export interface CardActs { up?: () => void; home(): void; since?: number; keys: Pick<Window, 'addEventListener'>; /** the hearth of 1752 in place of the table of 1756 */ hearth?: boolean; /** the viewer's own table */ free?: boolean; /** what he came for */ want?: string }
 export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums: () => string[] = () => []) {
   const year = act.hearth ? 1752 : 1756;
-  document.title = `Лаборатория Ломоносова · ${year}`;
+  document.title = act.free ? 'Свободный стол химика' : `Лаборатория Ломоносова · ${year}`;
   const style = document.createElement('style');
   style.textContent = `
     .lm { position:absolute; inset:0; pointer-events:none; color:#fff6e2; font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; text-shadow:0 1px 3px #0b0806,0 0 14px #0b0806cc; user-select:none; -webkit-user-select:none }
-    .lm::before { content:''; position:absolute; inset:auto 0 0; height:25vh; background:linear-gradient(#0b080600,#0b080699 55%,#0b0806d9) }
+    .lm::before { content:''; position:absolute; inset:auto 0 0; height:25vh; background:linear-gradient(#0b080600,#0b080699 55%,#0b0806d9); transition:opacity 1s }
+    .lm-bare::before { opacity:0 }
     .lm button { font:inherit; color:inherit; background:none; border:0; padding:.4em .6em; cursor:pointer; pointer-events:auto; text-shadow:inherit }
     .lm button:focus-visible { outline:1px solid #e8c98a; outline-offset:2px }
     .lm-foot { position:absolute; left:0; right:0; bottom:max(1.5vh,env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:center; gap:.9vh }
     .lm-ask { display:flex; flex-wrap:wrap; justify-content:center; gap:.35em 1.1em; max-width:94vw; font-size:clamp(23px,2.1vw,54px) } .lm-ask:empty { display:none }
     .lm .lm-ask button { color:#ffd98f; min-height:44px; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.22em } .lm .lm-ask button:hover { color:#fff6e2 }
     .lm-line { position:relative; width:max-content; max-width:min(92vw,40em); font-size:clamp(23px,2.25vw,56px); letter-spacing:.012em; line-height:1.25; text-align:center; transition:opacity .45s }
+    .lm .lm-afar .lm-keys, .lm .lm-mute .lm-line { opacity:0 !important }
     .lm-keys { position:relative; width:max-content; max-width:94vw; text-align:center; font-size:clamp(16px,1.35vw,34px); opacity:1; transition:opacity 1.2s }
     .lm .lm-i { position:absolute; right:1.2vw; top:1.6vh; font-size:clamp(19px,1.6vw,40px); min-width:44px; min-height:44px }
     .lm-tag,.lm-name { position:absolute; left:0; top:0; white-space:nowrap; text-align:center; font-size:clamp(23px,2.1vw,54px); font-weight:700; text-shadow:0 0 2px #0b0806,0 1px 4px #0b0806,0 0 12px #0b0806,0 0 26px #0b0806cc; font-variant-numeric:lining-nums tabular-nums; line-height:1.12; will-change:transform; transition:opacity .3s }
@@ -97,6 +109,9 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
     .lm .lm-out { position:absolute; left:1.2vw; top:1.6vh; font-size:clamp(19px,1.6vw,40px); min-height:44px }
     .lm .lm-back { position:absolute; left:0; top:0; white-space:nowrap; font-size:clamp(24px,2.2vw,56px); font-weight:700; color:#ffe1a4; opacity:0; transition:opacity .35s }
     .lm .lm-back::before { content:''; position:absolute; z-index:-1; inset:-.5em -1.2em; background:radial-gradient(closest-side,#0b0806c8,#0b080684 55%,#0b080600) }
+    .lm .lm-back::after { position:absolute; content:''; pointer-events:none }
+    .lm .lm-back[data-way=here]::after { left:50%; top:calc(50% + .72em); width:2px; height:1.7em; margin-left:-1px; background:linear-gradient(#ffe1a400,#ffe1a4e6); box-shadow:0 0 .4em #ffb84d99; border-radius:2px }
+    .lm .lm-back[data-way=left]::after { content:'‹'; right:100%; top:50%; transform:translateY(-56%) } .lm .lm-back[data-way=right]::after { content:'›'; left:100%; top:50%; transform:translateY(-56%) }
     .lm-ring { position:absolute; left:0; top:0; width:3.4vw; height:3.4vw; margin:-1.7vw 0 0 -1.7vw; opacity:0; transition:opacity .6s }
     .lm-ring::before { content:''; position:absolute; inset:0; border-radius:50%; background:radial-gradient(closest-side,#ffe2a000 52%,#ffe2a0d0 74%,#ffe2a000); animation:lm-ring 1.9s ease-in-out infinite }
     @keyframes lm-ring { 0%,100% { transform:scale(.8); opacity:.35 } 50% { transform:scale(1.12); opacity:1 } }
@@ -104,6 +119,11 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
     .lm-open::before { content:''; position:absolute; z-index:-1; inset:-1.4em -5em; background:radial-gradient(closest-side,#0b0806d0,#0b080690 60%,#0b080600) }
     .lm-open b { display:block; font-weight:600; font-size:clamp(64px,8.4vw,210px); line-height:.95; letter-spacing:.02em; font-variant-numeric:lining-nums }
     .lm-open span { display:block; margin-top:.35em; font-size:clamp(23px,2.3vw,58px); line-height:1.2 }
+    /* what is of today is written in another ink than what is of 1752 */
+    .lm-eq { position:relative; text-align:center; color:#bfe0ff; font-size:clamp(28px,3vw,76px); letter-spacing:.02em; font-variant-numeric:lining-nums }
+    .lm-eq::before { content:''; position:absolute; z-index:-1; inset:-.5em -2em; background:radial-gradient(closest-side,#0b0806d0,#0b080690 60%,#0b080600) }
+    .lm .lm-eq button { padding:.1em .12em; min-height:44px; border-radius:.2em } .lm .lm-eq button:hover:not(:disabled) { background:#bfe0ff26 } .lm .lm-eq button:disabled { cursor:default }
+    .lm-eq b { color:#ffd98f; font-weight:700; margin-right:.08em } .lm-done b { color:inherit } .lm-put b { display:inline-block; color:#ffd98f; animation:lm-put .9s cubic-bezier(.2,.9,.3,1) } @keyframes lm-put { 0% { transform:translateY(-.5em) scale(1.7); opacity:0 } 45% { transform:none; opacity:1 } } .lm-count { font-size:.5em; min-height:1.3em; color:#fff6e2 }
     @media (prefers-reduced-motion: reduce) { .lm-ring::before { animation:none } }`;
   const box = document.createElement('div');
   box.className = 'lm';
@@ -111,13 +131,14 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
     const e = document.createElement(tag); e.className = name; e.textContent = text; box.append(e); return e;
   };
   const left = add('div', 'lm-tag'), right = add('div', 'lm-tag'), pot = add('div', 'lm-tag'), name = add('div', 'lm-name');
-  const line = add('div', 'lm-line'), keys = add('div', 'lm-keys'), about = add('button', 'lm-i', 'Что здесь известно'), out = add('button', 'lm-out', act.hearth ? 'Отойти от огня' : 'Встать из-за стола'), back = add('button', 'lm-back', act.hearth ? 'к огню' : 'к столу'), ring = add('div', 'lm-ring'), open = add('div', 'lm-open');
+  const line = add('div', 'lm-line'), keys = add('div', 'lm-keys'), about = add('button', 'lm-i', 'Что здесь известно'), out = add('button', 'lm-out', act.hearth ? 'Отойти от огня' : 'Встать из-за стола'), back = add('button', 'lm-back', 'к столу'), ring = add('div', 'lm-ring'), open = add('div', 'lm-open');
   line.setAttribute('aria-live', 'polite');
   about.type = out.type = back.type = 'button';
   if (act.up) out.addEventListener('click', act.up); else out.remove();
   back.addEventListener('click', act.home);
   /* where one is, and who: said once on sitting down */
   open.innerHTML = `<b>${year}</b><span>${act.since && act.since !== year ? 'Та же лаборатория, четыре года спустя.' : 'Петербург, химическая лаборатория.'}<br>Вы Михаил Ломоносов.</span>`;
+  if (act.free) open.innerHTML = '<b>Ваш стол</b><span>Лаборатория Ломоносова. Пять веществ и один стакан.<br>' + (act.want ?? 'Смешайте любые два.') + '</span>';
   keys.textContent = matchMedia('(pointer: coarse)').matches ? 'Ведите пальцем, чтобы смотреть. Коснитесь вещи, чтобы взять. Коснитесь пола, чтобы подойти.'
     : 'Нажмите на вещь, чтобы взять. Тяните мышью, чтобы осмотреться. W A S D, чтобы ходить. Колесо, чтобы наклониться.';
   let story = '', fact = -1, timer = 0;
@@ -127,7 +148,7 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
     clearTimeout(timer);
     timer = window.setTimeout(() => { line.textContent = s; line.style.opacity = '1'; }, line.textContent ? 380 : 0);
   };
-  const next = (): void => { const all = [...sums(), ...(act.hearth ? GLASS_LINES : LINES)]; fact = fact + 1 < all.length ? fact + 1 : -1; show(fact < 0 ? story : all[fact]!); about.textContent = fact < 0 ? 'Что здесь известно' : 'Дальше'; };
+  const next = (): void => { const all = [...sums(), ...(act.free ? [] : act.hearth ? GLASS_LINES : LINES), ...ROOM_LINES]; fact = fact + 1 < all.length ? fact + 1 : -1; show(fact < 0 ? story : all[fact]!); about.textContent = fact < 0 ? 'Что здесь известно' : 'Дальше'; };
   about.addEventListener('click', next);
   act.keys.addEventListener('keydown', (e) => { if (e.code === 'KeyI' && !e.repeat) next(); }, { signal });
   const foot = add('div', 'lm-foot'); foot.append(line, keys);
@@ -141,14 +162,18 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
     const w = e.offsetWidth / 2 + 12, y = Math.max(about.offsetTop + about.offsetHeight + (dy[0] === '-' ? e.offsetHeight * 1.6 : 0), Math.min(at[1], innerHeight * .885 - e.offsetHeight * 1.4)), x = Math.max(w, Math.min(innerWidth - w, at[0]));
     e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${dy})`;
   };
-  const ask = add('div', 'lm-ask'); foot.prepend(ask);
+  const ask = add('div', 'lm-ask'); foot.prepend(ask); let laid: HTMLElement | null = null;
   return {
     /** a question answered with one touch; an empty list takes it away */
     choose(all: readonly (readonly [string, () => void])[]): void {
       ask.replaceChildren(...all.map(([text, take]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', take); return b; }));
     },
+    /** something of its own over the line: the equation; nothing takes it away */
+    lay(e: HTMLElement | null): void { if (e === laid) return; laid?.remove(); laid = e; if (e) foot.prepend(e); },
     /** the line that leads; facts called up by the viewer stand over it until they are turned through */
     say(s: string): void { if (s === story) return; story = s; if (fact < 0) show(s); },
+    /** what the table says is said at the table: across the room only what one looks at there speaks (`told`) */
+    afar(away: boolean, told: boolean): void { foot.classList.toggle('lm-afar', away); foot.classList.toggle('lm-mute', away && !told && fact < 0); box.classList.toggle('lm-bare', away && !told && fact < 0); },
     left: (at: [number, number] | null, small = '', big = '') => set(left, at, at ? `<small>${small}</small>${big}` : ''),
     right: (at: [number, number] | null, small = '', big = '') => set(right, at, at ? `<small>${small}</small>${big}` : ''),
     pot: (at: [number, number] | null, small = '', big = '') => { if (performance.now() < opening) at = null; set(pot, at, at ? `<small>${small}</small>${big}` : ''); },
@@ -160,11 +185,14 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
       back.style.opacity = at ? '1' : '0'; back.style.pointerEvents = at ? 'auto' : 'none'; back.tabIndex = at ? 0 : -1;
       if (!at) return;
       const w = back.offsetWidth / 2 + 16, x = front ? at[0] : innerWidth - at[0] > innerWidth / 2 ? 0 : innerWidth, y = front ? at[1] : innerHeight / 2;
+      back.dataset.way = front && x > w && x < innerWidth - w ? 'here' : x > innerWidth / 2 ? 'right' : 'left';
       back.style.transform = `translate(${Math.max(w, Math.min(innerWidth - w, x)).toFixed(1)}px,${Math.max(innerHeight * .12, Math.min(innerHeight * .78, y)).toFixed(1)}px) translate(-50%,-50%)`;
     },
     /** the opening words: the year, the place, who one is; then they go */
     open(): void { opening = performance.now() + 4200; open.animate([{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: 4600, easing: 'ease-in-out' }); },
     quiet(): void { keys.style.opacity = '0'; },
+    /** out of the scene, where there is a way out */
+    leave: act.up,
     remove(): void { clearTimeout(timer); box.remove(); style.remove(); },
   };
 }

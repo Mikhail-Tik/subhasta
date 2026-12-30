@@ -9,6 +9,10 @@ import liveBin from './live.bin?url&no-inline';
 import live from './live.json';
 import colourA from './lab-colour-a.webp?url&no-inline';
 import colourB from './lab-colour-b.webp?url&no-inline';
+import colourC from './lab-colour-c.webp?url&no-inline';
+import dayC from './lab-day-c.webp?url&no-inline';
+import fireC from './lab-fire-c.webp?url&no-inline';
+import roughC from './lab-rough-c.webp?url&no-inline';
 import colourOwn from './lab-colour-own.webp?url&no-inline';
 import dayA from './lab-day-a.webp?url&no-inline';
 import dayB from './lab-day-b.webp?url&no-inline';
@@ -73,7 +77,7 @@ function pieces(p: Part, wide: number): Part[] {
    windows' and the fires' apart; what moves takes its light from a lattice of the air (`air`). */
 /** the files read into the browser's own store while the viewer still looks about the hall: sitting down then waits for nothing */
 let ahead: Promise<void> | null = null;
-export const aheadOf = (): Promise<void> => (ahead ??= Promise.all([bin, liveBin, airBin, colourA, roughA, dayA, fireA, colourB, roughB, dayB, fireB, colourOwn, roughOwn, normalOwn, probe, yard, forgeBin, colourForge, roughForge, normalForge]
+export const aheadOf = (): Promise<void> => (ahead ??= Promise.all([bin, liveBin, airBin, colourA, roughA, dayA, fireA, colourB, roughB, dayB, fireB, colourC, roughC, dayC, fireC, colourOwn, roughOwn, normalOwn, probe, yard, forgeBin, colourForge, roughForge, normalForge]
   .map((url) => fetch(url, { priority: 'low' } as RequestInit).then((r) => r.arrayBuffer()))).then(() => undefined, () => { ahead = null; }));
 
 const reader = (renderer: T.WebGLRenderer) => ({
@@ -94,6 +98,7 @@ export async function laboratoryFiles(renderer: T.WebGLRenderer) {
     image(colourA, true), image(roughA), image(dayA), image(fireA),
     image(colourB, true), image(roughB), image(dayB), image(fireB),
     image(colourOwn, true), image(roughOwn), image(normalOwn), image(probe, false, false), image(yard, true, false),
+    image(colourC, true), image(roughC), image(dayC), image(fireC),
   ]);
   const set = (i: number): Maps => ({ colour: m[i]!, rough: m[i + 1]!, day: m[i + 2]!, fire: m[i + 3]! });
   m[11]!.wrapS = T.RepeatWrapping;
@@ -107,15 +112,30 @@ export async function laboratoryFiles(renderer: T.WebGLRenderer) {
     return { map: t, lo: vec(g.lo), step: g.step, n: new T.Vector3(x, y, z) };
   });
   return {
-    still: (bench.parts as Raw[]).map((p) => shape(p, still)).flatMap((p) => p.kind === 'solid' || p.kind === 'metal' ? pieces(p, p.set === 'a' ? .5 : 1.25) : [p]), moving: (live.parts as Raw[]).map((p) => shape(p, moving)),
-    a: set(0), b: set(4), own: { colour: m[8]!, rough: m[9]!, normal: m[10]! }, probe: m[11]!, yard: m[12]!, air,
+    still: (bench.parts as Raw[]).map((p) => shape(p, still)).flatMap((p) => p.kind === 'solid' || p.kind === 'metal' ? pieces(p, p.set === 'a' ? .5 : 1.25) : [p]), moving: (live.parts as Raw[]).map((p) => rounder(shape(p, moving))),
+    a: set(0), b: set(4), /* the study and what of wood stands in the hall */ c: set(13), own: { colour: m[8]!, rough: m[9]!, normal: m[10]! }, probe: m[11]!, yard: m[12]!, air,
     places: bench.places, items: live.items as Record<string, { origin: number[]; gran?: number; r?: number }>, rig: live.rig as Rig,
   };
+}
+/** the crucibles of the Hessian kind are three-cornered at the lip, so that they pour; modelled too sharp they looked cut out of paper: here less than half of it is left */
+function rounder(p: Part): Part {
+  if (p.item !== 'pot' && p.item !== 'pen') return p;
+  const at = p.geometry.getAttribute('position') as T.InterleavedBufferAttribute, lo = p.geometry.userData.lo as T.Vector3, span = p.geometry.userData.span as T.Vector3, v: T.Vector3[] = [], box = new T.Box3();
+  for (let i = 0; i < at.count; i++) {
+    const q = new T.Vector3(at.getX(i), at.getY(i), at.getZ(i)).multiply(span).add(lo);
+    /* a goose quill is cut slanting to a narrow nib */
+    if (p.item === 'pen') { const k = Math.min(1, .16 + .84 * Math.max(0, -q.z / .017) ** .75); q.x *= k; q.y *= k; v.push(q); box.expandByPoint(q); continue; }
+    const up = Math.max(0, q.y - .030) / .055, c = up * up * Math.cos(3 * Math.atan2(q.z, q.x)), k = (1 + .048 * c) / (1 + .115 * c);
+    q.x *= k; q.z *= k; v.push(q); box.expandByPoint(q);
+  }
+  lo.copy(box.min); box.getSize(span);
+  for (let i = 0; i < at.count; i++) { const q = v[i]!.sub(lo).divide(span); at.setXYZ(i, q.x, q.y, q.z); }
+  return p;
 }
 /** the things of the glass experiment of 1752, each about its own middle, with maps of their own (tools/lomonosov/forge.py) */
 export async function forgeFiles(renderer: T.WebGLRenderer) {
   const { image, bytes } = reader(renderer), [b, colour, rough, normal] = await Promise.all([bytes(forgeBin), image(colourForge, true), image(roughForge), image(normalForge)]);
-  return { parts: (forge.parts as Raw[]).map((p) => shape(p, b)), own: { colour, rough, normal }, items: forge.items as unknown as Record<string, { origin: number[]; open?: number; want?: [number, number, number][] }> };
+  return { parts: (forge.parts as Raw[]).map((p) => rounder(shape(p, b))), own: { colour, rough, normal }, items: forge.items as unknown as Record<string, { origin: number[]; open?: number; want?: [number, number, number][] }> };
 }
 export type ForgeFiles = Awaited<ReturnType<typeof forgeFiles>>;
 

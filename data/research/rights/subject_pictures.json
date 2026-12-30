@@ -1,0 +1,86 @@
+{
+ "asof": "2026-12-29",
+ "what": "Картинки школьных предметов (chrono/src/subjects): кадры собственных сцен проекта и посчитанная программой доска парты.",
+ "items": [
+  {
+   "key": "subject-copper",
+   "file": "chrono/src/subjects/pictures/subject-copper.webp",
+   "title": "Стол Ломоносова: медь на весах",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project: a frame of its own scene (chrono/src/lomonosov). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/subjects (ChronoGlobe, школьные предметы)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "subject-vessel",
+   "file": "chrono/src/subjects/pictures/subject-vessel.webp",
+   "title": "Стол Ломоносова: запаянный сосуд",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project: a frame of its own scene (chrono/src/lomonosov). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/subjects (ChronoGlobe, школьные предметы)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "subject-glass",
+   "file": "chrono/src/subjects/pictures/subject-glass.webp",
+   "title": "Стол Ломоносова: стекло и мозаика",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project: a frame of its own scene (chrono/src/lomonosov). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/subjects (ChronoGlobe, школьные предметы)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "subject-blue",
+   "file": "chrono/src/subjects/pictures/subject-blue.webp",
+   "title": "Свободный стол: голубой осадок",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project: a frame of its own scene (chrono/src/lomonosov). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/subjects (ChronoGlobe, школьные предметы)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "subject-nail",
+   "file": "chrono/src/subjects/pictures/subject-nail.webp",
+   "title": "Свободный стол: гвоздь в растворе купороса",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project: a frame of its own scene (chrono/src/lomonosov). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/subjects (ChronoGlobe, школьные предметы)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "subject-crimson",
+   "file": "chrono/src/subjects/pictures/subject-crimson.webp",
+   "title": "Свободный стол: фенолфталеин в щёлочи",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project: a frame of its own scene (chrono/src/lomonosov). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/subjects (ChronoGlobe, школьные предметы)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "subject-sky",
+   "file": "chrono/src/subjects/pictures/subject-sky.webp",
+   "title": "Небо Аустерлица",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project: a frame of its own scene (chrono/src/austerlitz, branch claude/AU-1-austerlitz-sky); no picture of others in it",
+   "used": "chrono/src/subjects (ChronoGlobe, школьные предметы)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "subject-desk",
+   "file": "chrono/src/subjects/pictures/subject-desk.webp",
+   "title": "Парта: дерево, нарисованное программой",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project: grain reckoned by a program, no picture of others",
+   "used": "chrono/src/subjects (ChronoGlobe, школьные предметы)",
+   "read": "2026-12-29"
+  }
+ ]
+}
