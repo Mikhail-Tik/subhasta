@@ -1,5 +1,7 @@
-import { PerspectiveCamera, Vector3 } from 'three';
+import { InstancedMesh, PerspectiveCamera, Vector3 } from 'three';
 import { expect, it } from 'vitest';
+import { buildClutter } from '../src/field3d/room/streets';
+import { buildGroves, placeGrove, seasonOf, seedOf } from '../src/field3d/room/nature';
 import { tarutino1812 as scene } from '../src/data/eras/timemachine/tarutino-1812';
 import { inScene } from '../src/field3d/room/people';
 import { placeAt, shownAt } from '../src/field3d/room/gait';
@@ -49,4 +51,53 @@ it('keeps the clearing and every shelter, fire and figure clear of the new growt
     }
     for (const f of scene.people!) expect(Math.hypot(x - f.at[0], z - f.at[1]), f.id).toBeGreaterThan(1);
   }
+});
+
+it('bounds campfires in patches without changing any of their poses, colours, detail or shadows', () => {
+  const fires = scene.clutter!.filter(c => c.kind === 'campfire');
+  const single = buildClutter(fires)!, cells = buildClutter(fires, undefined, 80)!;
+  const entries = (set: typeof single) => set.group.children.flatMap(child => {
+    const m = child as InstancedMesh;
+    expect(m.castShadow && m.receiveShadow && m.frustumCulled).toBe(true);
+    const positions = m.instanceMatrix.array, colours = m.instanceColor!.array;
+    return Array.from({ length: m.count }, (_, i) => {
+      const matrix = Array.from(positions.slice(16 * i, 16 * (i + 1)));
+      expect(m.boundingSphere!.containsPoint(new Vector3().fromArray(matrix, 12))).toBe(true);
+      return matrix.concat(Array.from(colours.slice(3 * i, 3 * (i + 1)))).join(',');
+    });
+  }).sort();
+  try {
+    expect(cells.draws).toBeGreaterThan(1);
+    expect(cells.draws).toBeLessThan(50);
+    expect(cells.triangles).toEqual(single.triangles);
+    expect(entries(cells)).toEqual(entries(single));
+    const meshes = cells.group.children as InstancedMesh[];
+    expect(new Set(meshes.map(m => m.geometry)).size).toBe(1);
+    expect(new Set(meshes.map(m => m.material)).size).toBe(1);
+    expect(Math.max(...meshes.map(m => m.boundingSphere!.radius))).toBeLessThan(100);
+  } finally { cells.dispose(); single.dispose(); }
+});
+
+it('keeps every tree at its seeded position with its own autumn colour, apart from the far forest', () => {
+  const built = buildGroves(scene.groves!, scene.id, scene)!;
+  const autumn = seasonOf(scene.date, scene.lat);
+  expect(autumn.season).toBe('autumn');
+  const key = (x: number, z: number, k: number) => [x, z, k].map(Math.fround).join(',');
+  const expected = scene.groves!.flatMap((g, i) =>
+    placeGrove(g, (seedOf(scene.id) + Math.imul(i + 1, 0x9e3779b1)) >>> 0).map(p =>
+      key(p.x, p.z, Math.min(1, autumn.k * (0.7 + 0.6 * (0.5 + 0.5 * p.hue))))));
+  try {
+    const meshes = built.group.children as InstancedMesh[];
+    expect(meshes.length).toBeLessThan(36);
+    const found = meshes.flatMap(m => {
+      expect(m.boundingSphere!.radius).toBeLessThan(200);
+      const a = m.instanceMatrix.array, fall = m.geometry.getAttribute('aFall');
+      expect(fall.count).toBe(m.count);
+      return Array.from({ length: m.count }, (_, i) => key(a[i * 16 + 12]!, a[i * 16 + 14]!, fall.getX(i)));
+    });
+    expect(found.sort()).toEqual(expected.sort());
+    const pines = meshes.filter(m => m.name === 'Деревья: pine');
+    expect(new Set(pines.map(m => m.geometry.getAttribute('position'))).size).toBe(1);
+    expect(pines.some(m => m.count === 2 && m.boundingSphere!.radius < 20)).toBe(true);
+  } finally { built.dispose(); }
 });

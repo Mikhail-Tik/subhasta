@@ -593,7 +593,22 @@ export interface BuiltClutter {
 /** One instanced draw a kind: each entry of `at` an instance ([x, z, turn°, y]), at its scale, its wood a shade lighter or darker. */
 /** how near (m) a stall shows its goods one by one */
 const STALL_NEAR = 24;
-export function buildClutter(scatter: Scatter[], hall?: RoomSpace): BuiltClutter | null {
+/* Z-10: a single sphere around 251 fires sends even the far side of the camp into
+   the small shadow map by the eye. Keep the same logs and embers, but bound each
+   patch separately so both cameras can cull it. No per-frame sorting. */
+export function patchesOf<T>(items: T[], metres: number, at: (item: T) => readonly [number, number, ...unknown[]]): T[][] {
+  const cells = new Map<string, T[]>();
+  for (const item of items) {
+    const [x, z] = at(item);
+    const key = Math.floor(x / metres + 0.5) + ',' + Math.floor(z / metres + 0.5);
+    const patch = cells.get(key);
+    if (patch) patch.push(item);
+    else cells.set(key, [item]);
+  }
+  return [...cells.values()];
+}
+
+export function buildClutter(scatter: Scatter[], hall?: RoomSpace, fireCell = 0): BuiltClutter | null {
   const byKind = new Map<string, { at: [number, number, number?, number?]; scale: number }[]>();
   for (const s of scatter) {
     if (s.kind === 'sitter' || s.kind === 'stander') continue;
@@ -623,8 +638,8 @@ export function buildClutter(scatter: Scatter[], hall?: RoomSpace): BuiltClutter
   if (batch) { for (const mesh of batch.meshes) { group.add(mesh); meshes.push(mesh); } triangles += batch.triangles; }
   /* 2.21: the stalls near the eye with their goods, those over a street's width off in lumps (one draw a roof): a great market has a hundred */
   const stalls: { mesh: THREE.InstancedMesh; far: string; at: THREE.Matrix4[]; tint: THREE.Color[]; x: number[]; z: number[] }[] = [], lumps = new Map<string, THREE.InstancedMesh>();
-  for (const [key, list] of byKind) {
-    if (!list.length) continue;
+  for (const [key, all] of byKind) {
+    if (!all.length) continue;
     const [first, goods, roof] = key.split('/'), kind = first as Thing;
     /* R-19: each kind's corners shared (furniture.ts `shared`): the same picture with a third to a sixth of the corners to light */
     const geometry = F.shared(!goods ? CLUTTER[kind]() : kind === 'tent' ? tentGeometry(goods as TentCut) : stallGeometry(goods as Goods, roof as StallRoof));
@@ -657,29 +672,33 @@ export function buildClutter(scatter: Scatter[], hall?: RoomSpace): BuiltClutter
       };
       material.customProgramCacheKey = () => 'room-clutter-glow';
     }
-    if (glows) geometry.setAttribute('inHall', new THREE.InstancedBufferAttribute(new Float32Array(list.map(({ at }) => (hall && inHall(hall, at[0], at[3] ?? 0, at[1]) ? 1 : 0))), 1));
-    const mesh = new THREE.InstancedMesh(geometry, material, list.length);
-    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
-    list.forEach(({ at, scale }, i) => {
-      q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), ((at[2] ?? 0) * Math.PI) / 180);
-      m.compose(new THREE.Vector3(at[0], at[3] ?? 0, at[1]), q, new THREE.Vector3(scale, scale, scale));
-      mesh.setMatrixAt(i, m);
-      const v = 0.9 + 0.2 * hash(at[0] * 3.7 + at[1] * 1.3);
-      /* a horse's coat: bay, dark bay, chestnut, black, grey, dun — by its place */
-      if (horse) mesh.setColorAt(i, c.setHex(COATS[Math.floor(hash(at[0] * 1.9 + at[1] * 5.3) * COATS.length) % COATS.length]!).multiplyScalar(v));
-      else mesh.setColorAt(i, c.setScalar(v));
-    });
-    mesh.instanceMatrix.needsUpdate = true;
-    mesh.computeBoundingSphere();
-    mesh.castShadow = mesh.receiveShadow = true;
-    mesh.name = 'Улица: ' + kind;
-    group.add(mesh);
-    meshes.push(mesh);
-    if (kind === 'stall' && roof) {
-      stalls.push({ mesh, far: roof, x: list.map((l) => l.at[0]), z: list.map((l) => l.at[1]), at: list.map((_, i) => { const a = new THREE.Matrix4(); mesh.getMatrixAt(i, a); return a; }), tint: list.map((_, i) => { const a = new THREE.Color(); mesh.getColorAt(i, a); return a; }) });
-      lumps.set(roof, undefined as unknown as THREE.InstancedMesh);
+    if (glows) geometry.setAttribute('inHall', new THREE.InstancedBufferAttribute(new Float32Array(all.map(({ at }) => (hall && inHall(hall, at[0], at[3] ?? 0, at[1]) ? 1 : 0))), 1));
+    /* Outside a hall inHall is uniformly zero. All patches share the same geometry and material. */
+    const patches = kind === 'campfire' && !hall && fireCell > 0 ? patchesOf(all, fireCell, f => f.at) : [all];
+    for (const list of patches) {
+      const mesh = new THREE.InstancedMesh(geometry, material, list.length);
+      const m = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
+      list.forEach(({ at, scale }, i) => {
+        q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), ((at[2] ?? 0) * Math.PI) / 180);
+        m.compose(new THREE.Vector3(at[0], at[3] ?? 0, at[1]), q, new THREE.Vector3(scale, scale, scale));
+        mesh.setMatrixAt(i, m);
+        const v = 0.9 + 0.2 * hash(at[0] * 3.7 + at[1] * 1.3);
+        /* a horse's coat: bay, dark bay, chestnut, black, grey, dun — by its place */
+        if (horse) mesh.setColorAt(i, c.setHex(COATS[Math.floor(hash(at[0] * 1.9 + at[1] * 5.3) * COATS.length) % COATS.length]!).multiplyScalar(v));
+        else mesh.setColorAt(i, c.setScalar(v));
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+      mesh.computeBoundingSphere();
+      mesh.castShadow = mesh.receiveShadow = true;
+      mesh.name = 'Улица: ' + kind;
+      group.add(mesh);
+      meshes.push(mesh);
+      if (kind === 'stall' && roof) {
+        stalls.push({ mesh, far: roof, x: list.map((l) => l.at[0]), z: list.map((l) => l.at[1]), at: list.map((_, i) => { const a = new THREE.Matrix4(); mesh.getMatrixAt(i, a); return a; }), tint: list.map((_, i) => { const a = new THREE.Color(); mesh.getColorAt(i, a); return a; }) });
+        lumps.set(roof, undefined as unknown as THREE.InstancedMesh);
+      }
+      triangles += ((geometry.index ?? geometry.getAttribute('position')).count / 3) * list.length;
     }
-    triangles += ((geometry.index ?? geometry.getAttribute('position')).count / 3) * list.length;
   }
   for (const roof of lumps.keys()) {
     const own = stalls.filter((s) => s.far === roof), mesh = new THREE.InstancedMesh(F.shared(farStall(roof as StallRoof)), own[0]!.mesh.material as THREE.Material, own.reduce((n, s) => n + s.at.length, 0));
@@ -708,7 +727,9 @@ export function buildClutter(scatter: Scatter[], hall?: RoomSpace): BuiltClutter
     halt(on) { halted = on; uHalt.value = on ? 1 : 0; },
     dispose() {
       group.removeFromParent();
-      for (const mesh of meshes) { mesh.geometry.dispose(); (mesh.material as THREE.Material).dispose(); mesh.dispose(); }
+      for (const geometry of new Set(meshes.map(m => m.geometry))) geometry.dispose();
+      for (const material of new Set(meshes.map(m => m.material as THREE.Material))) material.dispose();
+      for (const mesh of meshes) mesh.dispose();
     },
   };
 }
