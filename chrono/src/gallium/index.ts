@@ -75,6 +75,9 @@ export async function gallium(host:HTMLElement) {
       <input aria-label="Щель лампы" type="range" value="78"></label>
     <p>Дома не повторяйте. Искра и соли — только в лаборатории.</p></div>`;
   host.append(root);
+  // Request both digit and Cyrillic ranges before the first reading. An
+  // arriving fallback replacement must not move the scale during a pause.
+  void document.fonts.load('400 17px "JetBrains Mono"','0123456789, нм').catch(()=>{});
   const loading=root.firstElementChild as HTMLElement, jaw=loading.querySelector('input')!;
   jaw.oninput=()=>loading.style.setProperty('--slit',1+Number(jaw.value)*.29+'px');
   await new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())));
