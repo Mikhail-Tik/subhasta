@@ -247,7 +247,8 @@ function gardenFloor(rand:()=>number, ground:Batch,grass:Batch,stone:Batch) {
     const trail=Math.min(track(x,z),Math.abs(x+13));
     // The sunlit clear patch beneath the experimental throws.
     const bare=Math.min(trail,Math.max(Math.abs(z+4.35)*.64,Math.abs(x-.36)*.29));
-    const sparse=Math.min(1,Math.max(.045,(bare-.24)*1.81+rand()*.22));
+    const lane=Math.max(Math.abs(x)-.39,Math.abs(z+5.6)-2.81);
+    const sparse=Math.min(1,Math.max(.024,Math.min(lane*2.6,(bare-.24)*1.81)+rand()*.14));
     if(z< -11.96 || rand()>sparse+.1)continue;
     const sun=shade(x,z),patch=Math.sin(x*.84+z*1.71)*Math.cos(z*1.14-x*.21);
     const dry=rand()<.24+.246*patch;

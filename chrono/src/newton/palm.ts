@@ -9,7 +9,7 @@ const point=(i:number)=>(2*i/N-1)*unit;
 
 /** Rest pose in metres, palm upwards. Blend the soft pads into one surface
  * once. The changing grip only moves bones, never remeshes on a frame. */
-export function palm(){
+export function palm(sleeveLength=.54){
   const wrist=new T.Bone(),bones=[wrist],digits:Digit[]=[];
   const cloth=new T.MeshStandardMaterial({color:0x354a68,roughness:.9});
   const skin=new T.MeshStandardMaterial({vertexColors:true,roughness:.78});
@@ -76,15 +76,15 @@ export function palm(){
   geom.setAttribute('color',new T.Float32BufferAttribute(hue,3));
   const hand=new T.SkinnedMesh(geom,skin);hand.add(wrist);
   hand.bind(new T.Skeleton(bones));hand.frustumCulled=false;
-  const sleeve=new T.Mesh(new T.CylinderGeometry(.041,.056,.54,36,48),cloth);
+  const sleeve=new T.Mesh(new T.CylinderGeometry(.041,.056,sleeveLength,36,48),cloth);
   const pos=sleeve.geometry.attributes.position;
   for(let i=0;i<pos.count;i++){
     const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
-    const k=y>.235?.95+.021*Math.cos(1280*y):1+.049*Math.sin(y*121+x*47)+.037*Math.cos(y*193-z*22);
+    const k=y>sleeveLength*.5-.035?.95+.021*Math.cos(1280*y):1+.049*Math.sin(y*121+x*47)+.037*Math.cos(y*193-z*22);
     pos.setXYZ(i,x*k,y,z*k);
   }
   sleeve.geometry.computeVertexNormals();
-  sleeve.position.set(-.37,-.036,0);sleeve.rotation.z=-1.46;hand.add(sleeve);
+  sleeve.position.set(-.1-sleeveLength*.497,-.006-sleeveLength*.058,0);sleeve.rotation.z=-1.46;hand.add(sleeve);
   function pose(t:number,u:number){
     const a=smoothstep(.02,.91,u);
     hand.position.set(-.041-.069*a,-.057-.047*u+.0017*Math.sin(2*t),-.502+.026*a);

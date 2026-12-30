@@ -1,3 +1,4 @@
+import { hands } from './hands';
 import { ladder } from './ladder';
 import { pocket } from './pocket';
 import * as T from 'three';
@@ -39,6 +40,10 @@ export async function newton(host:HTMLElement){
   const [luna,earth]=await loading;
   scene.add(luna.moon);
   const orbit=ladder(ui.root,light,earth,luna,()=>pause(false));
+  const pair=hands(ui.root,garden.world,light,()=>sound.hit('thud'),()=>pause(false));
+  ui.button('hands').onclick=()=>{
+    align=returningHome=false;drop=-1;focus=0;goal.copy(home);eye.copy(home);pitch=.082;yaw=0;zoom=49;fly=false;pair.enter();
+  };
   const era=ui.root.querySelector<HTMLElement>('.phy-where small')!;
   let returningHome=false;
   ui.button('book').hidden=true;
@@ -66,12 +71,14 @@ export async function newton(host:HTMLElement){
   function pause(v:boolean){paused=v;ui.pause(v);}
   const pauseOrPlay=()=>pause(!paused);
   function compare(){
-    if(lift>0 || ascent)return;returningHome=false;
+    if(lift>0 || ascent||pair.active)return;
+    returningHome=false;
     if(align && focus===1 && drop<0){drop=0;pause(false);return;}
     if(align && focus<1)return;
     drop=-1;align=true;goal.copy(home);fly=false;pause(false);
   }
   function travel(v:boolean){
+    if(pair.active){pair.leave();yaw=0;pitch=.082;zoom=49;}
     if(orbit.active||orbit.visible){
       orbit.leave();returningHome=!v;resetAngle();
       align=false;focus=0;drop=-1;fly=false;pitch=.082;yaw=0;zoom=49;goal.copy(home);eye.copy(home);
@@ -106,14 +113,14 @@ export async function newton(host:HTMLElement){
   ui.button('sound').onclick=()=>listen(!audio);
   ui.button('info').onclick=()=>ui.dialog.showModal();
   ui.button('close').onclick=()=>ui.dialog.close();
-  ui.action.onclick=()=>{if(drop>=dropTime)travel(true);else compare();};
+  ui.action.onclick=()=>{if(drop>=dropTime)ui.button('hands').click();else compare();};
   ui.tip.onclick=compare;
   const keysWalk=['KeyW','KeyS','KeyA','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyE','KeyQ'];
   addEventListener('keydown',e=>{
     if(ui.dialog.open)return;
     if(e.code==='Space'){e.preventDefault();if(!e.repeat)pauseOrPlay();}
     if(e.code==='Escape')travel(false);
-    if(orbit.active)return;
+    if(orbit.active||pair.active)return;
     if(e.code==='Enter'&&!(e.target instanceof HTMLButtonElement))onHill()?shoot():compare();
     if(onHill()){
       if(e.code==='ArrowLeft'||e.code==='ArrowRight')choose(clamp(chosen+(e.code==='ArrowLeft'?-1:1),0,6));
@@ -143,6 +150,7 @@ export async function newton(host:HTMLElement){
     const click=drag && drag.dist<5; drag=null;
     if(!click||lift!==0)return;
     const p=new V(e.offsetX/canvas.clientWidth*2-1,1-2*e.offsetY/canvas.clientHeight,0);
+    if(pair.active){pair.place(cam,p.x,p.y);return;}
     const appleAt=garden.hero.position.clone().project(cam);
     if(align||Math.hypot(p.x-appleAt.x,p.y-appleAt.y)<.105){compare();return;}
     const dir=p.unproject(cam).sub(cam.position).normalize();
@@ -178,7 +186,7 @@ export async function newton(host:HTMLElement){
   function tick(dt:number){
     if(!paused){
       time+=dt;
-      orbit.tick(dt);
+      orbit.tick(dt);pair.tick(dt);
       if(returningHome&&!orbit.visible)ascent=false;
       lift=clamp(lift+dt*(ascent?1:-1)/6.2);
     }
@@ -202,6 +210,12 @@ export async function newton(host:HTMLElement){
     set(era,orbit.active?'Орбиты · 2026':'Исаак Ньютон · 1666');
     ui.button('ladder').hidden=!hill||orbit.visible||southView()>.35;
     set(ui.button('hill'),'На гору');
+    ui.button('hands').hidden=!wide || pair.active||align;
+    if(pair.active){
+      ui.panel.hidden=ui.tip.hidden=ui.action.hidden=true;
+      ui.button('hill').hidden=ui.button('home').hidden=false;
+      set(ui.where,'Две руки');set(ui.caption,'');return;
+    }
     if(orbit.visible){
       ui.panel.hidden=ui.tip.hidden=ui.action.hidden=true;
       ui.button('hill').hidden=ui.button('home').hidden=false;
@@ -226,7 +240,7 @@ export async function newton(host:HTMLElement){
     }else if(lift>0){if(ascent && lift>.25)msg='Эту гору Ньютон описал почти двадцать лет спустя';}
     else if(returningHome&&!align){msg='Она тоже падает?';}
     else if(focusOn && focus===1)cta='Отпустить яблоко';
-    else if(drop>=dropTime){msg=drop<3.3?'Яблоко упало. А Луна?':'Почему не вбок? Почему не вверх?';cta='Подняться на гору';}
+    else if(drop>=dropTime){msg=drop<3.3?'Яблоко упало. А Луна?':'Почему не вбок? Почему не вверх?';cta='Две руки';}
     else if(!align && drop<0 && !visible)cta='Найти яблоко';
     else if(!align && time<3 && drop<0)msg='Сентябрьский вечер · реконструкция';
     if(paused)msg='Время остановлено';
@@ -259,6 +273,7 @@ export async function newton(host:HTMLElement){
       cam.quaternion.slerp(out,1-up);
     }
     cam.fov=lerp(lerp(zoom,Math.max(1.65,2.34/cam.aspect),close),42,up);
+    pair.show(cam,time);
     cam.near=Math.max(.018,length*.005);cam.far=Math.max(1700,length*5);cam.updateProjectionMatrix();cam.updateMatrixWorld();
     luna.moon.position.copy(cam.position).addScaledVector(moonRay,350);
     luna.moon.quaternion.copy(cam.quaternion);luna.soft.value=1-smoothstep(.55,1.5,time);luna.daylight.value=1;
@@ -295,7 +310,7 @@ export async function newton(host:HTMLElement){
       renderer.render(scene,cam);
     }
     const elbow=1-smoothstep(0,.23,lift)-smoothstep(0,.32,focus);
-    notebook.visible=elbow>0 && lift<.23 && !fly;
+    notebook.visible=elbow>0 && lift<.23 && !fly&&!pair.visible;
     rock.visible=onHill()&&!orbit.visible;
     if(notebook.visible){
       held.visible=false;
@@ -348,7 +363,7 @@ export async function newton(host:HTMLElement){
       while(dt>1e-8){const step=Math.min(dt,1/30);tick(step);dt-=step;}
       draw();
       const {calls,triangles}=renderer.info.render;
-      return {ms:performance.now()-start,calls,triangles,lift,progress,elapsed,drop,id,orbit:orbit.step,cabin:orbit.cabin};
+      return {ms:performance.now()-start,calls,triangles,lift,progress,elapsed,drop,id,orbit:orbit.step,cabin:orbit.cabin,pairs:pair.attempts,flight:pair.flight};
     }}});
   }else requestAnimationFrame(loop);
 }
