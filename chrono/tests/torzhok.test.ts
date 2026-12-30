@@ -312,3 +312,37 @@ describe('G-3 · два выезда со станции',()=>{
     expect(prev.z).toBeGreaterThan(65);
   });
 });
+
+import { PerspectiveCamera, Group } from 'three';
+import { projectNotes } from '../src/field3d/torzhok/look';
+import { stationNotes } from '../src/field3d/torzhok/guide';
+
+describe('G-7 · Что я вижу',()=>{
+  const camera=new PerspectiveCamera(60,16/9,.02,180);
+  it('не ставит стрелок к предметам за спиной и за краем картины',()=>{
+    const notes=[[0,0,-3],[0,0,1],[-4,0,-1],[0,0,-480]].map(([x,y,z],i)=>({
+      what:String(i),why:'',at:new Vector3(x,y,z)
+    }));
+    const view=projectNotes(notes,camera);
+    expect(view.map(r=>r.point)).toEqual([{x:.5,y:.5},undefined,undefined]);
+    expect(notes[0].at.toArray()).toEqual([0,0,-3]);
+  });
+  it('следит за листом в руке и не приписывает пару верховому',()=>{
+    const scene=new Scene(),frame=new Group(),mount=new Group(),paper=new Group();
+    scene.add(frame,mount);frame.add(paper);frame.position.set(2,1,3);paper.name='podorozhnaya';
+    const find=(t:number,post:boolean,id:string)=>stationNotes(scene,frame,mount,t,post).notes.find(n=>n.what===id);
+    paper.position.set(1,.5,0);
+    expect(find(60,true,'Подорожная')?.at?.toArray()).toEqual([3,1.5,3]);
+    paper.position.y=1;
+    expect(find(60,true,'Подорожная')?.at?.y).toBe(2);
+    expect(find(104,false,'Пара')).toBeUndefined();
+    expect(find(104,true,'Пара')).toBeDefined();
+    frame.visible=false;
+    expect(find(104,true,'Пара')).toBeUndefined();
+    for(let t=0;t<=114;t++){
+      const view=projectNotes(stationNotes(scene,frame,mount,t,true).notes,camera);
+      expect(view.length).toBeGreaterThanOrEqual(3);
+      expect(view.length).toBeLessThanOrEqual(5);
+    }
+  });
+});

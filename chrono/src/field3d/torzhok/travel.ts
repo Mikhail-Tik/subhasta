@@ -1,3 +1,4 @@
+import { fieldNotes } from './look';
 import { News, speech } from './news';
 import type { Asked } from '../../story/courier/station';
 import { arrows, Stroll } from './walk';
@@ -23,13 +24,15 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   let release=()=>{}, speaker='', reading=false, focus=0, paper=0, voiceUntil=0;
   let select:(e:PointerEvent)=>boolean=()=>false;
   const hint=document.createElement('button');
-  hint.textContent='Реконструкция · Путь / пауза — пробел  ·  По двору — WASD  ·  Взгляд — мышь  ·  Вид — V  ·  Погладить коня — E';
+  hint.textContent='Реконструкция · Путь / пауза — пробел  ·  По двору — WASD  ·  Взгляд — мышь  ·  Вид — V  ·  Погладить коня — E  ·  Что я вижу — I';
   hint.style.cssText='position:absolute;z-index:105;left:50%;bottom:6%;transform:translateX(-50%);width:max-content;max-width:93%;font:17px/1.5 var(--sans);color:#fff0cd;text-shadow:0 1px 4px black;border:1px solid #efdcb366;background:#1c140ed9;border-radius:5px;padding:9px 20px;cursor:pointer';
+  hint.className='way-start';
   if(!taking)host.append(hint);
   const style=document.createElement('style');
   // The regular room toolbar and item markers remain available in F-45.
   style.textContent='.rm-host[data-road] .rm{z-index:102!important;pointer-events:none}.rm-host[data-road] .rm>:not(.rm-talk,.rm-desk,.rm-sheet){visibility:hidden!important}.rm-host[data-road] .rm :is(.rm-talk,.rm-desk,.rm-sheet){pointer-events:auto}';
   style.textContent+=`
+    .rm-host[data-road][data-explain] :is(.rm,.way-prompt,[data-post-line],.way-start){display:none!important;pointer-events:none!important}
     .rm-host[data-road] .rm-sheet{z-index:14;top:7%;bottom:7%;width:min(39rem,44vw);max-height:86%;background:#190f0af5}
     .rm-host[data-road] .rm:has(.rm-sheet:not([hidden])) :is(.rm-talk,.rm-desk){display:none}
     .rm-host[data-road] .rm-sheet details{font-size:clamp(15px,1.07vw,22px);line-height:1.44}
@@ -63,6 +66,12 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   let running=false, started=false, played=0, clock=0, previous=-1, stroking=-1, autoStop=true;
   let back:boolean|undefined, returning=false, shift=0, az=0, el=0, dragging=false, x=0, y=0, delta=0;
   let page=0, handover=0, free=0, eyeView=0;
+  const notes=fieldNotes(canvas,signal,on=>{
+    reset();
+    track?.freeze(on);
+    canvas.dataset.inspect=String(on);
+    canvas.dataset.paused=String(on||!running);
+  });
   const begin=()=>{
     if(played>=end){returnStep=true;return;}
     if(played===fork)walk.clear();
@@ -82,6 +91,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   };
   hint.addEventListener('click',begin,life);
   function key(e:KeyboardEvent){
+    if(notes.key(e))return;
     const step=arrows[e.code];
     if(e.key==='Escape'&&host.querySelector('.rm-sheet[data-figure]:not([hidden])')){
       e.preventDefault();e.stopImmediatePropagation();
@@ -125,6 +135,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   const reset=()=>{walk.clear();stroll.keys.clear();previous=-1;dragging=false;};
   window.addEventListener('blur',reset,life);
   canvas.addEventListener('pointerdown',e=>{
+    if(notes.open)return;
     x=e.clientX;y=e.clientY;dragging=true;delta=0;canvas.setPointerCapture(e.pointerId);
   },life);
   canvas.addEventListener('pointermove',e=>{
@@ -136,7 +147,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   canvas.addEventListener('pointercancel',()=>{dragging=false;},life);
   canvas.addEventListener('pointerup',e=>{
     dragging=false;
-    if(delta>6)return;
+    if(notes.open||delta>6)return;
     if(!started){begin();return;}
     if(played===fork){
       const rect=canvas.getBoundingClientRect();
@@ -156,7 +167,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   document.addEventListener('visibilitychange',reset,life);
   signal.addEventListener('abort',()=>{hint.remove();line.remove();style.remove();delete host.dataset.road;delete canvas.dataset.walk;},{once:true});
   return {
-    key,
+    key,notes,
     select(action:typeof select,leave:()=>void){select=action;release=leave;},
     sources(){
       // F-45 nests the editions under the biography. Open both levels
@@ -167,7 +178,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
       box.scrollTop=0;
     },
     get greet(){
-      if(!dialogue||speaker||reading||running||stroll.active)return '';
+      if(notes.open||!dialogue||speaker||reading||running||stroll.active)return '';
       return played===stop?'torzhok-driver':played===duration?'torzhok-master':'';
     },
     get speaking(){return speaker;},
@@ -189,6 +200,8 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
     depart(){
       if(!taking&&!running&&(played===stop||played===duration))begin();
     },
+    get road(){return roadTime(played);},
+    get post(){return way==='post';},
     get time(){return sectionTime(roadTime(played));},
     get clock(){return clock;},
     get dragged(){return delta>6;},
@@ -265,6 +278,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
       return {t,clock,reaction,third,pat,focus,offset,entry,post,voice:post&&t>=81.75&&t<83.76?'torzhok-driver':clock<voiceUntil?speaker:''};
     },
     aim(camera:T.PerspectiveCamera) {
+      notes.camera(camera);
       const t=roadTime(played);
       if(t>65.1&&t<70){
         const lead=ease(66.1,69.99,t);

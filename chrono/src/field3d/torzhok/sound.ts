@@ -11,9 +11,10 @@ export function sound(signal:AbortSignal) {
   gesture.preload='auto';
   audio.preload='auto';
   let region=-1,active=false,local='',second='',onRoad=false,wind=false;
+  let frozen=false,resumeGesture=false;
   const play=()=>{
     const track=onRoad?out:audio;
-    if(!signal.aborted&&!document.hidden&&track.src&&active)void track.play().catch(()=>{});
+    if(!frozen&&!signal.aborted&&!document.hidden&&track.src&&active)void track.play().catch(()=>{});
   };
   // A static site may not answer HTTP Range requests. Give the player a
   // seekable file in that case too, including the two ambience loops.
@@ -86,6 +87,18 @@ export function sound(signal:AbortSignal) {
     if(second)URL.revokeObjectURL(second);
     gesture.pause();gesture.removeAttribute('src');gesture.load();audio.pause();audio.removeAttribute('src');audio.load();if(local)URL.revokeObjectURL(local);},{once:true});
   return {
+    freeze(on:boolean){
+      if(frozen===on)return;
+      frozen=on;
+      if(on){
+        resumeGesture=!gesture.paused;
+        audio.pause();out.pause();gesture.pause();
+      }else{
+        play();
+        if(resumeGesture&&active&&!document.hidden)void gesture.play().catch(()=>{});
+        resumeGesture=false;
+      }
+    },
     start(t:number,walking:boolean,horse:boolean){active=true;sync(t,walking,horse);},
     update(t:number,walking:boolean,quiet:number,wound:number,call:number,horse:boolean){if(active){sync(t,walking,horse,quiet);action(wound,call);}},
   };

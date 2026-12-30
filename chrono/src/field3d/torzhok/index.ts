@@ -1,3 +1,4 @@
+import { stationNotes } from './guide';
 import { shed } from './shed';
 import { nape } from './folds';
 import { distance } from './distance';
@@ -132,6 +133,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
   }
   const faces=trip?portraits(root):null;
   scene.add(root);
+  if(trip)trip.notes.bind(()=>stationNotes(scene,cart?.frame??null,horse.mesh,trip.road,trip.post));
   const detail=trip?distance(root):null;
   const cold=new T.Color(0x8cbaff);
   const finish = after ? dusk(!!trip) : null;
@@ -153,6 +155,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
     },
     get exposure(){return trip ? .908+.122*ease(3,12,trip.time)+.09*ease(48,54,trip.time) : after ? 1.03 : 1.2;},
     frame(camera: T.PerspectiveCamera, now:number) {
+      if(trip?.notes.open)return;
       if(trip&&town&&gate&&meet&&move){
         const {t,clock,third,pat,focus,offset,voice,reaction,post,entry}=trip.tick(now);
         air.time.value=clock;
