@@ -62,3 +62,12 @@
  .ga-pencil{right:-4%;top:33%;height:50%;width:3%;transform:rotate(3deg)}
  .ga-instruction{bottom:12%;font-size:min(5vw,2.65vh)}
 }
+
+.ga .ga-notes .ga-today{transform:rotate(-2deg);padding:0 1.2em;background:linear-gradient(110deg,#e4f1f4,#fcfffd 45%,#c8dfe5);box-shadow:0 .13em .22em #28140052;font-family:var(--sans);color:#153d59}
+.ga-today span{font-size:.84em;color:#153d59}
+.ga-post{position:absolute;inset:0;text-align:center;font-size:clamp(17px,min(2.2vw,3.5vh),45px);background:radial-gradient(at 20% 32%,#ffebb650,transparent 77%)}
+.ga-dawn{position:absolute;top:15%;left:8%;right:8%;color:#fff1d8}
+.ga-post article{position:absolute;top:26%;left:50%;width:min(85%,29em);padding:1.8em 2.2em;transform:translateX(-50%) rotate(-2deg)}
+.ga-post p{margin:1em 0;font-style:italic;font-size:.87em}
+.ga-post h2{font-size:1.5em}
+@media(max-aspect-ratio:1/1){.ga-post article{padding:2em 1.2em;top:30%}.ga-post h2{font-size:1.54em}.ga-post .ga-imprint{font-size:.76em}}

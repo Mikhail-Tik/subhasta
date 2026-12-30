@@ -117,6 +117,10 @@ describe('SCI-5 · контрольные вычисления на листе �
     }
     expect(exercises.map(k=>questions[k].answer())).toEqual([sheet.answer,4,13,3]);
     expect(correct(questions.mass,'74,5 %')).toBe(true);
+    const exact=100*(1-3*15.999/(2*69.723+3*15.999));
+    expect(exact.toFixed(1)).toBe('74.4');
+    for(const value of ['74,4 %',exact.toFixed(1)])expect(correct(questions.mass,value)).toBe(true);
+    for(const value of ['74,3','74,6','74,4abc'])expect(correct(questions.mass,value)).toBe(false);
     expect(chemical('Ga2O3')&&chemical('Ga₂O₃')).toBe(true);
     for(const wrong of ['Ga3O2','GA2O3','GaO','Га2О3'])expect(chemical(wrong)).toBe(false);
   });

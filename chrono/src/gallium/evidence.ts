@@ -14,8 +14,8 @@ export const predictedReading=(air:number,rho:number)=>air-air/rho;
 export const format=(x:number,digits=1)=>x.toFixed(digits).replace('.',',');
 export const oxide = 'Ga₂O₃';
 export const evidence=[
-  {name:'Атомная масса', theory:'68', value:'69,723', note:'Современное значение', compare:'Близко, но не точно.'},
-  {name:'Формула оксида', theory:'Э₂O₃', value:oxide, note:'Оксид галлия(III)', compare:'На два атома металла — три атома кислорода.'},
+  {name:'Атомная масса', theory:'68', value:'69,723', note:'Сегодня · RSC', compare:'Близко, но не точно.'},
+  {name:'Формула оксида', theory:'Э₂O₃', value:oxide, note:'Лекок предположил', compare:'На два атома металла — три атома кислорода.'},
   {name:'Плавление', theory:'Легкоплавкий', value:'Около 30 °C', note:'Тает между пальцами', compare:'Для плавления хватает тепла руки.'},
   {name:'Плотность, г/см³', theory:format(forecast), value:format(density(trials[0].air,trials[0].submerged)), note:'Первая проба', compare:'Разница видна. Что показали весы?'},
 ];

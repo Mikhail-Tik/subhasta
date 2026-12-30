@@ -6,7 +6,18 @@ export function article(root:HTMLElement,act:Actions) {
   const fixed=new Set<number>();
   let selected=-1;
   const order=[2,0,3,1];
-  root.innerHTML=`<div class="ga-papers">
+  root.innerHTML=`<div class="ga-post">
+    <div class="ga-dawn">Ночь позади. В сентябре Академия печатает сообщение о галлии.</div>
+    <article class="ga-leaf">
+      <div class="ga-imprint">COMPTES RENDUS<i>971</i></div>
+      <p>Выпуск от 22 ноября 1875</p>
+      <h2>Галлий — это экаалюминий?</h2>
+      <p>Д. Менделеев · по смыслу статьи</p>
+      <div class="ga-citation">Почта Лекока · реконструкция</div>
+    </article>
+    <div class="ga-instruction"><button class="ga-next">Сверить с измерениями 1876 года →</button></div>
+  </div>
+  <div class="ga-papers" hidden>
     <article class="ga-leaf ga-print">
       <div class="ga-imprint">COMPTES RENDUS<i>969</i></div>
       <div class="ga-volume">Académie des sciences &ensp;·&ensp; Tome LXXXI</div>
@@ -21,12 +32,18 @@ export function article(root:HTMLElement,act:Actions) {
       <h2>Галлий</h2>
       <p>Поль Эмиль Лекок де Буабодран</p>
       <div class="ga-notes">${order.map((n,i)=>`<button data-right="${i}" data-id="${n}"><strong>${evidence[n].value}</strong><span>${evidence[n].note}</span></button>`).join('')}</div>
-      <div class="ga-citation">Первое измерение &ensp;·&ensp; 1 мая 1876<br>Т. 82, с. 1036–1037 &ensp;·&ensp; Масса по справочнику RSC</div>
+      <div class="ga-citation">6 декабря 1875 · Т. 81, с. 1104 &ensp;·&ensp; 1 мая 1876 · Т. 82, с. 1036–1037<br>По сообщениям Лекока · реконструкция</div>
     </article>
     <div class="ga-pencil" aria-hidden="true"></div>
   </div>
-  <div class="ga-instruction" aria-live="polite"></div>`;
-  const message=root.querySelector<HTMLElement>('.ga-instruction')!;
+  <div class="ga-instruction ga-pair" hidden aria-live="polite"></div>`;
+  const message=root.querySelector<HTMLElement>('.ga-pair')!;
+  const post=root.querySelector<HTMLElement>('.ga-post')!;
+  const papers=root.querySelector<HTMLElement>('.ga-papers')!;
+  post.querySelector('button')!.onclick=()=>{
+    post.hidden=true;papers.hidden=message.hidden=false;root.dataset.stage='compare';
+    act.play('page');reset();
+  };
   const notes=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-right]'));
   const print=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-left]'));
   const cell=root.querySelector<HTMLElement>('.ga-cell b')!;
@@ -40,7 +57,7 @@ export function article(root:HTMLElement,act:Actions) {
   function render(){
     notes.forEach((el,i)=>{
       const n=order[i],row=evidence[n];
-      el.dataset.id=String(n);
+      el.dataset.id=String(n);el.classList.toggle('ga-today',n===0);
       el.querySelector('strong')!.textContent=row.value;
       el.querySelector('span')!.textContent=row.note;
       el.classList.toggle('ga-held',selected===i);
@@ -93,5 +110,6 @@ export function article(root:HTMLElement,act:Actions) {
     el.onclick=e=>{if(!e.detail&&!fixed.has(i)){selected=i;render();message.textContent='Выберите строку статьи';}};
     print[i].onclick=()=>{if(fixed.size===4)return;if(selected>=0)place(selected,i);else message.textContent='Сначала возьмите запись о галлии';};
   });
+  root.dataset.stage='post';
   reset();
 }

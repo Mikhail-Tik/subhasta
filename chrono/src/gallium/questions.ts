@@ -15,7 +15,11 @@ export interface Question {
 const round=(x:number)=>Math.round(x*10)/10;
 const shells=[2,8,18,3];
 const outer=()=>shells[shells.length-1];
-const mass=()=>round(100*2*70/(2*70+3*16));
+const fraction=(ga:number,o:number)=>round(100*2*ga/(2*ga+3*o));
+const mass=()=>fraction(70,16);
+export const preciseMass=fraction(69.723,15.999);
+export const withTables='По таблице RSC с массами 69,723 и 15,999 получается 74,4 %.';
+
 const table='RSC · Gallium, Fact box';
 const trial=trials[0];
 
@@ -49,6 +53,7 @@ export const questions:Record<string, Question>={
 export const exercises=['mass','period','group','outer'];
 export function correct(question:Question,raw:string){
   const value=raw.trim().replace(',','.').replace(question.unit==='%'?/\s*%$/:/^$/,'');
-  return /^[+-]?\d+(\.\d+)?$/.test(value) && Math.abs(Number(value)-question.answer())<1e-7;
+  return /^[+-]?\d+(\.\d+)?$/.test(value) && (Math.abs(Number(value)-question.answer())<1e-7 ||
+    (question===questions.mass && Number(value)===preciseMass));
 }
 export const chemical=(raw:string)=>raw.trim().replaceAll('₂','2').replaceAll('₃','3')==='Ga2O3';

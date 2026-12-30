@@ -54,7 +54,7 @@ const controls=`
     <p>Вы у искрового спектроскопа во Франции. Поверните стол мышью или пальцем. Посмотрите в окуляр, смените пробу. Коснитесь деления или ведите шкалу под нитью. Стрелки ← → поворачивают трубку, ↑ ↓ меняют щель. Клавиша H скрывает подписи.</p>
     <p><strong>27 августа 1875.</strong> В растворе из цинковой обманки рудника Пьерфит Лекок заметил слабую линию. Повторил опыт с большей пробой. К ночи на 28 августа был уверен, что нашёл новый элемент.</p>
     <p><strong>22 ноября.</strong> Дмитрий Менделеев предположил, что галлий и есть предсказанный им в России экаалюминий. Для него в таблице оставалось пустое место. Расчётная плотность — 5,9. Первое измерение дало 4,7, повторные на большей пробе — в среднем 5,935.</p>
-    <p><strong>Источники.</strong> Лекок, «Световые спектры» (1874), с. 3, 9–10, 15–16. «О новом металле, галлии» (1877), с. 103–105, 114. Парижская академия наук, т. 81, с. 493–495, 969–972, т. 82, с. 168, 1036–1037, т. 83, с. 612–613.</p>
+    <p><strong>Источники.</strong> Лекок, «Световые спектры» (1874), с. 3, 9–10, 15–16. «О новом металле, галлии» (1877), с. 103–105, 114. Парижская академия наук, т. 81, с. 493–495, 969–972, 1104–1105, т. 82, с. 168, 1036–1037, т. 83, с. 612–613.</p>
     <p><strong>Реконструкция.</strong> Обстановка, рука, записи и звук. Шкала в нанометрах и часть линий по справочнику NIST. Яркость условна. Температура кожи принята за 33 °C, время нагрева сокращено. Температура плавления по справочнику Королевского химического общества.</p>
     <p><strong>Упрощения.</strong> Ход лучей, тень и положение зеркал условны. Сплошной свет лампы идеализирован. Прибор и шкала современные по расчёту. Показываем часть линий, их ширина и яркость усилены. Подвижный трафарет и сравнение проб придуманы для опыта.</p>
     <p>Статья изложена по печатному тексту. Масса 69,723 дана по современным данным. Вид весов, полости, слияние и показания в мг — реконструкция, размеры увеличены. Плотность воды принята за 1 г/см³, подвес обнулён, влиянием воздуха пренебрегаем.</p>
@@ -163,7 +163,7 @@ export async function gallium(host:HTMLElement) {
   const weigh=balance(select('.ga-balance'),{play:audio.play,next:()=>go('palm')});
   const removeGuide=guide(root,dialog,()=>({
     view,optic,sample,centre,dark:clock>extinguished+1.13,found:Number.isFinite(found),second:Number.isFinite(repeat),
-    stage:select('.ga-'+(view==='balance'?'balance':'pen')).dataset.stage??'',
+    stage:lab.querySelector<HTMLElement>('.ga-'+view)?.dataset.stage??'',
     heat:warmth(clock-switched,handTemp).liquid,skin:handTemp,
     project:(key):XY=>{
       const obj=key==='wick'?wick:key==='arc'?bench.electrode:key==='tube'?bench.eyepiece:arm.contact;
@@ -187,7 +187,7 @@ export async function gallium(host:HTMLElement) {
     select('.ga-negative').hidden=!scope||optic.lesson!=='search'||sample!=='ore'||optic.stencil>=1;
     select('.ga-actions').hidden=select('.ga-temp').hidden=!palm;
     select('.ga-note').hidden=view!=='desk';
-    select('time').textContent=view==='pen'?'Тетрадь':view==='article'?'Франция  ·  1875–1876':view==='balance'||palm?'Франция  ·  1876 год':'Франция  ·  27 августа 1875';
+    select('time').textContent=view==='pen'?'Тетрадь':view==='article'?'Франция  ·  Выпуск от 22 ноября 1875':view==='balance'||palm?'Франция  ·  1876 год':'Франция  ·  27 августа 1875';
     root.querySelectorAll<HTMLElement>('button[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
     root.querySelectorAll<HTMLElement>('[data-sample]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sample===(['lamp','match'].includes(optic.lesson)?optic.lesson:sample))));
     hint.hidden=intro.hidden=true;prompt('');
@@ -400,8 +400,7 @@ export async function gallium(host:HTMLElement) {
       if(clock-found<2.8)prompt('У цинка здесь пусто');
       else prompt('Проверить на второй пробе','second');
     }else if(clock-repeat<3.35)prompt('Две фиолетовые линии. Галлий.');
-    else if(clock-repeat<4.95)prompt('Не его ли предсказал Менделеев?');
-    else prompt('Сверить с прогнозом Менделеева →','article');
+    else prompt('К утру сомнений нет. Открыть ноябрьскую почту →','article');
     if(Number.isFinite(found))optic.stencil=0;
     const mask=ore&&lesson==='search'&&optic.stencil<.95&&!Number.isFinite(found);
     select('.ga-negative').hidden=!mask;
