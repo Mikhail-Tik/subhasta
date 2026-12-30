@@ -43,4 +43,4 @@ window.frame = (t) => {
   if (!q.has('ts')) pose(t);
   views.forEach((a, n) => { if (q.has('ts')) pose(Number(q.get('ts')!.split(',')[n])); const w = W / views.length, h = near ? 1.32 : 0.93, d = near ? 3.1 : 6.1; cam.position.set(Math.sin(a) * d, h + 0.12, Math.cos(a) * d); cam.lookAt(0, h, 0); sun.position.set(Math.sin(a - 0.75) * 5, 5.2, Math.cos(a - 0.75) * 5); rimL.position.set(Math.sin(a + 2.4) * 5, 3, Math.cos(a + 2.4) * 5); r.setViewport(n * w, 0, w, H); r.setScissor(n * w, 0, w, H); r.render(s, cam); });
 };
-(window as unknown as { __rig: typeof rig }).__rig = rig; window.frame(Number(q.get('t') ?? 0.3)); document.body.dataset.ready = '1';
+Object.assign(window, { __rig: rig, __skirt: skirt }); window.frame(Number(q.get('t') ?? 0.3)); document.body.dataset.ready = '1';

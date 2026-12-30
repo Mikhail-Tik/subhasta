@@ -32,6 +32,22 @@ const NAMES = ['hips', 'sp1', 'sp2', 'sp4', 'nk1', 'nk2', 'head', ...['L', 'R'].
 const PARENT = { hips: null, sp1: 'hips', sp2: 'sp1', sp4: 'sp2', nk1: 'sp4', nk2: 'nk1', head: 'nk2' };
 for (const s of ['L', 'R']) Object.assign(PARENT, { ['clav' + s]: 'sp4', ['arm' + s]: 'clav' + s, ['fore' + s]: 'arm' + s, ['hand' + s]: 'fore' + s, ['thigh' + s]: 'hips', ['shin' + s]: 'thigh' + s, ['foot' + s]: 'shin' + s, ['toe' + s]: 'foot' + s });
 
+/* The cameras saw each mark to a millimetre or so, a hundred and twenty times a second, and now and then lost one for three pictures: the
+   recorded man trembles, as no living one does (standing, a joint of his jumped by a centimetre and back). What a body can do itself ends at
+   some six swings a second for the trunk and ten for the foot that meets the ground; the lost marks are passed over, and all that is faster
+   than that is taken away, evenly forwards and backwards, so that nothing comes late. */
+const SHAKY = process.env.SHAKY === '1', SWINGS = (name) => (/Foot|Toe/.test(name) ? 10 : /Leg/.test(name) ? 8 : /Arm|Hand|Finger|Thumb|Index/.test(name) ? 7 : 5.5);
+function calm(x, hz, dt) { /* one row of numbers */
+  const n = x.length, m = Float64Array.from(x, (_, i) => { const w = []; for (let k = -3; k <= 3; k++) w.push(x[Math.max(0, Math.min(n - 1, i + k))]); return w.sort((a, b) => a - b)[3]; });
+  const c = 1 / Math.tan((Math.PI * hz * dt) / 0.802), a0 = 1 + Math.SQRT2 * c + c * c, b0 = 1 / a0, a1 = (2 * (1 - c * c)) / a0, a2 = (1 - Math.SQRT2 * c + c * c) / a0;
+  const pass = (y) => { const o = new Float64Array(n); let x1 = y[0], x2 = y[0], y1 = y[0], y2 = y[0]; for (let i = 0; i < n; i++) { const v = b0 * (y[i] + 2 * x1 + x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = y[i]; y2 = y1; y1 = v; o[i] = v; } return o; };
+  return pass(pass(m).reverse()).reverse();
+}
+function still(at, J, n, dt) { /* (the first picture is the T-pose by which the skeleton was laid: it stands as it is) */
+  const all = Array.from({ length: n - 1 }, (_, f) => at(f + 1)), W = {}, root = J[0].name, way = [0, 1, 2].map((k) => calm(all.map((S) => S.P[root][k]), 6, dt));
+  for (const j of J) { const q = all.map((S) => S.Q[j.name].slice()); for (let f = 1; f < q.length; f++) if (q[f].reduce((t, v, k) => t + v * q[f - 1][k], 0) < 0) q[f] = q[f].map((v) => -v); const c = [0, 1, 2, 3].map((k) => calm(q.map((v) => v[k]), SWINGS(j.name), dt)); W[j.name] = q.map((_, f) => { const v = c.map((r) => r[f]), l = Math.hypot(...v); return v.map((u) => u / l); }); }
+  return (f) => { if (f <= 0) return at(0); const g = Math.min(n - 2, f - 1), Q = {}, P = {}; for (const j of J) { Q[j.name] = W[j.name][g]; if (j.p < 0) P[j.name] = way.map((r) => r[g]); else { const pn = J[j.p].name, o = M.qrot(Q[pn], j.off); P[j.name] = P[pn].map((x, a) => x + o[a] * U); } } return { Q, P }; };
+}
 function read(path) {
   const L = readFileSync(path, 'latin1').split('\n'), J = [], st = []; let i = 0, end = false, n = 0, dt = 1 / 120;
   for (; i < L.length; i++) {
@@ -44,7 +60,7 @@ function read(path) {
   }
   const F = L.slice(i, i + n).filter((l) => l.trim()).map((l) => l.trim().split(/\s+/).map(Number)), AX = { X: [1, 0, 0], Y: [0, 1, 0], Z: [0, 0, 1] };
   const at = (f) => { let k = 0; const Q = {}, P = {}, row = F[Math.max(0, Math.min(F.length - 1, f))]; for (const j of J) { let q = [0, 0, 0, 1], t = j.off.slice(); for (const c of j.ch) { const v = row[k++]; if (c.endsWith('position')) { if (j.p < 0) t['XYZ'.indexOf(c[0])] = v; } else q = M.qmul(q, M.qaxis(AX[c[0]], (v * Math.PI) / 180)); } const pn = j.p < 0 ? null : J[j.p].name; if (pn) { Q[j.name] = M.qmul(Q[pn], q); const o = M.qrot(Q[pn], t); P[j.name] = P[pn].map((x, a) => x + o[a] * U); } else { Q[j.name] = q; P[j.name] = t.map((x) => x * U); } } return { Q, P }; };
-  return { at, n: F.length, dt };
+  return SHAKY ? { at, n: F.length, dt } : { at: still(at, J, F.length, dt), n: F.length, dt };
 }
 const inv = (q) => [-q[0], -q[1], -q[2], q[3]];
 /* our man's bones at rest */
@@ -128,6 +144,10 @@ for (const [name, [file, a, z, what, quiet, own]] of Object.entries(CLIPS)) {
   const lift = plant(n, p, Wf, feet, own ? legs : null) + 0.016; /* (the fitted skeleton stands with its knees bent by a quarter of a right angle, a man standing quietly does not: he is that much taller, and where a stride is too long for it the hips come down, as they do in walking) */
   /* the hips as high as the straighter of the standing legs holds them, the knees bent as the living man's were */
   const high = []; for (let f = 0; f < n; f++) { let y = 0; for (const s of ['L', 'R']) { const W = Wf[f], go = (w, c, d) => M.qrot(W[w], M.sub(R[d], R[c]))[1]; y = Math.max(y, R['foot' + s][1] - floor - go('hips', 'hips', 'thigh' + s) - go('thigh' + s, 'thigh' + s, 'shin' + s) - go('shin' + s, 'shin' + s, 'foot' + s)); } high.push(y); }
+  if (own) { /* where a stride is longer than his legs the hips come down for it, and they do so in one even wave, beginning before the foot is down
+    and ending after it: found picture by picture, they sprang up by a centimetre in a thirtieth of a second at every step, and shook the whole man */
+    const need = Array.from({ length: n }, (_, f) => { let d = 0; for (const [side, s] of [[0, 'L'], [1, 'R']]) { const th = M.qrot(Wf[f].hips, M.sub(R['thigh' + s], R.hips)), full = 0.99 * leg, dx = Math.hypot(p[3 * f] + th[0] - feet[8 * f + 4 * side], p[3 * f + 2] + th[2] - feet[8 * f + 4 * side + 2]); d = Math.max(d, p[3 * f + 1] + lift + th[1] - (R['foot' + s][1] - floor) - feet[8 * f + 4 * side + 1] - Math.sqrt(Math.max(0.01, full * full - dx * dx))); } return d; });
+    const g = (x, w) => x.map((_, f) => { let t = 0, c = 0; for (let k = -12; k <= 12; k++) { const e = Math.exp((-k * k) / (2 * w * w)); t += e * x[Math.max(0, Math.min(n - 1, f + k))]; c += e; } return t / c; }), wave = g(need.map((_, f) => Math.max(...need.slice(Math.max(0, f - 3), f + 4))), 2.6); for (let f = 0; f < n; f++) p[3 * f + 1] -= wave[f]; console.log('  the hips come down for a stride by', (Math.max(...wave) * 100).toFixed(1), 'cm at most'); }
   if (own) { for (let f = 0; f < n; f++) p[3 * f + 1] += lift; console.log('  the pelvis as recorded,', (lift * 100).toFixed(1), 'cm over'); }
   else for (let f = 0; f < n; f++) { let t = 0, w = 0; for (let k = -9; k <= 9; k++) { const g = Math.exp(-k * k / 24), q = Math.max(0, Math.min(n - 1, f + k)); t += g * high[q]; w += g; } p[3 * f + 1] = t / w; }
   head.clips[name] = { from: `${file} ${a}–${z} s`, what, n, q: at, p: at + q.byteLength, feet: at + q.byteLength + p.byteLength }; chunks.push(Buffer.from(q.buffer), Buffer.from(p.buffer), Buffer.from(feet.buffer)); at += q.byteLength + p.byteLength + feet.byteLength;
