@@ -1,5 +1,6 @@
 import type { GroundBundle, GroundRoute } from '../data/eras';
 import { epochsOf } from '../data/eras/timemachine';
+import { tarutinoVisit } from './bivouac';
 import './styles/groundSwitcher.css';
 
 const yearOf = (y: number) => (y < 0 ? `${-y} до н. э.` : String(y));
@@ -100,7 +101,10 @@ export function groundSwitcher(host: HTMLElement, routes: GroundRoute[], bundles
   host.append(rail);
   document.addEventListener('pointerdown', e => { if (!rail.contains(e.target as Node)) fold(false); });
   rail.addEventListener('keydown', e => { if (e.key === 'Escape') { fold(false); toggle.focus(); } });
+  let leaveTarutino: (() => void) | undefined;
   function active(id: string) {
+    if (id === 'tarutino-1812') leaveTarutino ??= tarutinoVisit(host, rail, fold, () => globe.click());
+    else { leaveTarutino?.(); leaveTarutino = undefined; }
     rail.dataset.mode = routes.find(r => r.id === id)?.engine ?? (id ? 'field' : 'globe');
     for (const b of entries) b.setAttribute('aria-pressed', String(b.dataset.ground === id));
     const here = entries.find(b => b.dataset.ground === id);

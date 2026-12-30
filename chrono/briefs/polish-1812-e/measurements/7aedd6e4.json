@@ -1,0 +1,191 @@
+{
+  "commit": "7aedd6e4c0eea83ce321aa28d6bdbfff059860c5",
+  "smooth": {
+    "size": [
+      1920,
+      1080
+    ],
+    "phone": false,
+    "results": {
+      "1:1 tarutino-1812: in": {
+        "seconds": 47.1,
+        "frames": 45,
+        "gap": {
+          "p50": 33.3,
+          "p95": 3199.9,
+          "p99": 16399.4,
+          "max": 16399.4,
+          "over33": 19,
+          "over50": 15
+        },
+        "code": {
+          "p50": 0.2,
+          "p95": 32.2,
+          "p99": 1367.5,
+          "max": 1367.5,
+          "over16": 7,
+          "over50": 1
+        },
+        "long": {
+          "n": 16,
+          "max": 16411
+        },
+        "gl": {
+          "upload": {
+            "n": 18,
+            "ms": 9.1,
+            "max": 5.6
+          },
+          "shader": {
+            "n": 247,
+            "ms": 1055.4,
+            "max": 307
+          },
+          "buffer": {
+            "n": 69,
+            "ms": 821.9,
+            "max": 607.6
+          }
+        },
+        "worst": [
+          "1367.5 ms at +16.6 s",
+          "47.1 ms at +40.3 s",
+          "32.2 ms at +34.9 s"
+        ],
+        "error": "",
+        "problems": [],
+        "drawn": {
+          "triangles": 2024777,
+          "calls": 145,
+          "programs": 49,
+          "textures": 42,
+          "geometries": 79
+        }
+      },
+      "1:1 tarutino-1812: walked and flown": {
+        "seconds": 113.4,
+        "frames": 101,
+        "gap": {
+          "p50": 33.4,
+          "p95": 2533.2,
+          "p99": 2866.6,
+          "max": 2883.2,
+          "over33": 49,
+          "over50": 48
+        },
+        "code": {
+          "p50": 0.4,
+          "p95": 9.4,
+          "p99": 15.1,
+          "max": 28.4,
+          "over16": 1,
+          "over50": 0
+        },
+        "long": {
+          "n": 52,
+          "max": 2866
+        },
+        "gl": {
+          "upload": {
+            "n": 22,
+            "ms": 2.4,
+            "max": 0.2
+          },
+          "buffer": {
+            "n": 10,
+            "ms": 1,
+            "max": 0.1
+          }
+        },
+        "worst": [
+          "28.4 ms at +46.9 s",
+          "15.1 ms at +32.0 s",
+          "10.4 ms at +107.0 s"
+        ],
+        "error": "",
+        "problems": [],
+        "drawn": {
+          "triangles": 2082157,
+          "calls": 145,
+          "programs": 49,
+          "textures": 42,
+          "geometries": 85
+        }
+      },
+      "back to the globe (tarutino-1812)": {
+        "seconds": 6.2,
+        "frames": 6,
+        "gap": {
+          "p50": 1500,
+          "p95": 1766.6,
+          "p99": 1766.6,
+          "max": 1766.6,
+          "over33": 3,
+          "over50": 3
+        },
+        "code": {
+          "p50": 9.6,
+          "p95": 19.6,
+          "p99": 19.6,
+          "max": 19.6,
+          "over16": 1,
+          "over50": 0
+        },
+        "long": {
+          "n": 4,
+          "max": 1758
+        },
+        "gl": {
+          "upload": {
+            "n": 3,
+            "ms": 0.3,
+            "max": 0.1
+          }
+        },
+        "worst": [
+          "19.6 ms at +3.3 s",
+          "10.8 ms at +4.8 s",
+          "9.6 ms at +0.0 s"
+        ],
+        "error": "",
+        "problems": [],
+        "drawn": {
+          "triangles": 470318,
+          "calls": 6,
+          "programs": 9,
+          "textures": 7,
+          "geometries": 7
+        }
+      }
+    }
+  },
+  "camp": {
+    "start": {
+      "mode": "room",
+      "space": "bivouac",
+      "x": -31,
+      "y": 1.7,
+      "z": 29.5,
+      "bearing": 298.8,
+      "tilt": -8.3,
+      "lens": 58
+    },
+    "draws": 48,
+    "raf": 103,
+    "calls": 55,
+    "triangles": 1782174,
+    "p95codeMs": 9.4,
+    "p95gapMs": 1249.9,
+    "end": {
+      "mode": "room",
+      "space": "bivouac",
+      "x": -31.98,
+      "y": 1.7,
+      "z": 28.96,
+      "bearing": 331.3,
+      "tilt": -14.4,
+      "lens": 58
+    },
+    "errors": []
+  }
+}

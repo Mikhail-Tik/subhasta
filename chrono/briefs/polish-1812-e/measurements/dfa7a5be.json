@@ -1,0 +1,191 @@
+{
+  "commit": "dfa7a5bef85d0bb8df45624de2dbce75e5085698",
+  "smooth": {
+    "size": [
+      1920,
+      1080
+    ],
+    "phone": false,
+    "results": {
+      "1:1 tarutino-1812: in": {
+        "seconds": 60.1,
+        "frames": 47,
+        "gap": {
+          "p50": 33.4,
+          "p95": 4699.8,
+          "p99": 19199.3,
+          "max": 19199.3,
+          "over33": 24,
+          "over50": 17
+        },
+        "code": {
+          "p50": 0.2,
+          "p95": 41.8,
+          "p99": 2443.5,
+          "max": 2443.5,
+          "over16": 6,
+          "over50": 2
+        },
+        "long": {
+          "n": 21,
+          "max": 19207
+        },
+        "gl": {
+          "upload": {
+            "n": 20,
+            "ms": 7.8,
+            "max": 2.4
+          },
+          "shader": {
+            "n": 256,
+            "ms": 1734,
+            "max": 631.5
+          },
+          "buffer": {
+            "n": 61,
+            "ms": 1463.3,
+            "max": 1347.6
+          }
+        },
+        "worst": [
+          "2443.5 ms at +22.1 s",
+          "66.3 ms at +41.3 s",
+          "41.8 ms at +51.8 s"
+        ],
+        "error": "",
+        "problems": [],
+        "drawn": {
+          "triangles": 2024777,
+          "calls": 145,
+          "programs": 49,
+          "textures": 42,
+          "geometries": 79
+        }
+      },
+      "1:1 tarutino-1812: walked and flown": {
+        "seconds": 113.1,
+        "frames": 103,
+        "gap": {
+          "p50": 33.4,
+          "p95": 2450,
+          "p99": 2999.9,
+          "max": 3233.2,
+          "over33": 50,
+          "over50": 48
+        },
+        "code": {
+          "p50": 0.3,
+          "p95": 12.6,
+          "p99": 33.2,
+          "max": 100,
+          "over16": 3,
+          "over50": 1
+        },
+        "long": {
+          "n": 51,
+          "max": 3192
+        },
+        "gl": {
+          "upload": {
+            "n": 23,
+            "ms": 5.6,
+            "max": 3.3
+          },
+          "buffer": {
+            "n": 5,
+            "ms": 0.5,
+            "max": 0.1
+          }
+        },
+        "worst": [
+          "100 ms at +6.5 s",
+          "33.2 ms at +47.8 s",
+          "18.5 ms at +43.2 s"
+        ],
+        "error": "",
+        "problems": [],
+        "drawn": {
+          "triangles": 2082157,
+          "calls": 145,
+          "programs": 49,
+          "textures": 42,
+          "geometries": 85
+        }
+      },
+      "back to the globe (tarutino-1812)": {
+        "seconds": 6.4,
+        "frames": 6,
+        "gap": {
+          "p50": 1383.3,
+          "p95": 1700,
+          "p99": 1700,
+          "max": 1700,
+          "over33": 3,
+          "over50": 3
+        },
+        "code": {
+          "p50": 5.6,
+          "p95": 17.9,
+          "p99": 17.9,
+          "max": 17.9,
+          "over16": 1,
+          "over50": 0
+        },
+        "long": {
+          "n": 5,
+          "max": 1712
+        },
+        "gl": {
+          "upload": {
+            "n": 1,
+            "ms": 0.1,
+            "max": 0.1
+          }
+        },
+        "worst": [
+          "17.9 ms at +4.8 s",
+          "11.3 ms at +3.1 s",
+          "5.6 ms at +1.4 s"
+        ],
+        "error": "",
+        "problems": [],
+        "drawn": {
+          "triangles": 470318,
+          "calls": 6,
+          "programs": 9,
+          "textures": 7,
+          "geometries": 7
+        }
+      }
+    }
+  },
+  "camp": {
+    "start": {
+      "mode": "room",
+      "space": "bivouac",
+      "x": -31,
+      "y": 1.7,
+      "z": 29.5,
+      "bearing": 298.8,
+      "tilt": -8.3,
+      "lens": 58
+    },
+    "draws": 48,
+    "raf": 103,
+    "calls": 54,
+    "triangles": 1782174,
+    "p95codeMs": 9.1,
+    "p95gapMs": 1216.7,
+    "end": {
+      "mode": "room",
+      "space": "bivouac",
+      "x": -31.98,
+      "y": 1.7,
+      "z": 28.96,
+      "bearing": 331.3,
+      "tilt": -14.4,
+      "lens": 58
+    },
+    "errors": []
+  }
+}

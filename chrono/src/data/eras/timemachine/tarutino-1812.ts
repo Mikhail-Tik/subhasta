@@ -412,6 +412,17 @@ export const tarutino1812: RoomScene = {
         at('glinka-1990', 'с. 84')),
       action: { verb: 'Разрезать арбуз', done: 'Арбуз с тарутинского рынка', states: 2 },
     },
+    /* Z-10. The regulation and the working model are the same as at Fili (B-47).
+       The place is a reconstruction, off the line walked towards the fire. */
+    {
+      id: 'ranets', name: 'Солдатский ранец', shape: 'fili-ranets', space: 'bivouac',
+      at: [-33.73, 0, 28.24], turn: 48, seen: [62, 50], lenses: ['society', 'history'], feel: 'cloth',
+      caption: yes('Две рубахи, портянки, двенадцать кремней и сухари на три дня. Что ещё брал солдат в поход?',
+        at('viskovatov-10', 'с. 211')),
+      detail: ours('В ранце полагалось нести и фуражную шапку, щётки и ваксу. Ранец у этого костра — реконструкция.',
+        'Укладка по положению 1808 года. Кто и где оставил ранец, неизвестно.', at('viskovatov-10', 'с. 210–211')),
+      action: { verb: 'Развязать ранец', done: 'Ранец развязан', states: 2 },
+    },
     {
       id: 'chair', name: 'Вольтерово кресло', shape: 'tar-chair', space: 'bivouac', at: [CHAIR.x, 0, CHAIR.z], turn: -76, lenses: ['society', 'art'], feel: 'wood',
       caption: once('«На биваках у казаков сгорают диваны, вольтеровы кресла, шифоньерки…» — запишет Ф. Н. Глинка под Тарутином.',
@@ -640,6 +651,18 @@ export const tarutino1812: RoomScene = {
     { tree: 'spruce', area: { bounds: [-520, 520, -480, -230], count: 160, seed: 47 }, height: 22,
       note: ours('Лес за Нарой.', 'Наше допущение; в лесах — неприятельские пути, которые велено было подслушивать ночью (Михайловский-Данилевский, ч. 3, с. 129).', MD('129')) },
     { tree: 'birch', at: [[-18, -12], [18, 20], [-19, 30], [20, -30], [-6, -48]], height: 15, note: ours('Берёзы у изб.', VILLAGE) },
+    /* The irregular edge of the clearing beyond the two shelters. Append to
+       the groves so none of the existing seeded stands is shuffled. */
+    { tree: 'pine', at: [[-61.8, 26.4, 7.5], [-63.4, 27.3, 4.6]],
+      note: ours('Сосны за шалашом.', 'Реконструкция. Где на лугу стояли отдельные деревья, неизвестно.') },
+    { tree: 'spruce', at: [[-55.1, 0.6, 5.4], [-58.7, 1.7, 8.1]],
+      note: ours('Две ели у поляны.', 'Реконструкция растительности бивака.') },
+    { tree: 'birch', at: [[-59.3, 4.8, 3.7]],
+      note: ours('Молодая берёза на опушке.', 'Реконструкция растительности бивака.') },
+    { tree: 'shrub', at: [[-44.5, 28.7, 0.28], [-45.1, 28, 0.54], [-45.7, 27.2, 0.34], [-46.9, 26.8, 0.23],
+      [-49.6, 24, 0.36], [-50.6, 23.6, 0.67], [-51.2, 24.1, 0.41], [-48, 13.8, 0.37], [-49.2, 12.9, 0.59],
+      [-49.3, 12.2, 0.31], [-45, 9.7, 0.81], [-44.2, 9.5, 0.38], [-43.5, 8.5, 0.52]],
+      note: ours('Кусты по краю поляны.', 'Реконструкция растительности бивака.') },
   ],
   clutter: [
     { kind: 'campfire', at: [...NEAR, ...MEADOW, ...LINES_W].map(([x, z], i) => [x, z, (i * 41) % 360]),

@@ -17,7 +17,7 @@ import { LEAF_CUT_GLSL, leafSheet } from './leaves';
 import { seasonOf, SWAY, treeGeometry, TREE_HEIGHT } from './treekit';
 import type { FabricPart, Grove, RoomScene, Tree, Water } from '../../types/sandbox';
 import { buildOpenFires, buildSmoke } from './smoke';
-import { buildClutter, buildRoads } from './streets';
+import { buildClutter, buildRoads, patchesOf } from './streets';
 import { buildThrong, type Ahead } from './throng';
 import { moundAt, treadsOf } from './land';
 import { bendsOf } from './shore';
@@ -123,10 +123,9 @@ export function buildGroves(groves: Grove[], seedScene: string, at: { date?: str
   shadow.customProgramCacheKey = () => 'room-tree-shadow';
   const meshes: THREE.InstancedMesh[] = [];
   let triangles = 0;
-  for (const [tree, placed] of byKind) {
-    if (!placed.length) continue;
-    const geometry = treeGeometry(tree, season, month), H = TREE_HEIGHT[tree];
-    const fallK = new Float32Array(placed.length);
+  for (const [tree, trees] of byKind) {
+    if (!trees.length) continue;
+    const shape = treeGeometry(tree, season, month), H = TREE_HEIGHT[tree];
     const [sway, flutter] = SWAY[tree];
     const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, metalness: 0, side: THREE.DoubleSide, envMapIntensity: 0.25 });
     const own = { uSway: { value: sway }, uFlutter: { value: flutter } };
@@ -181,37 +180,47 @@ export function buildGroves(groves: Grove[], seedScene: string, at: { date?: str
         .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nif (vLeaf > .5) normal = normalize(vNormal);');
     };
     material.customProgramCacheKey = () => 'room-tree';
-    const mesh = new THREE.InstancedMesh(geometry, material, placed.length);
-    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
-    placed.forEach((p, i) => {
-      const s = p.height / H;
-      q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), p.turn);
-      m.compose(new THREE.Vector3(p.x, p.y, p.z), q, new THREE.Vector3(s * p.spread, s, s * p.spread));
-      mesh.setMatrixAt(i, m);
-      c.setRGB(1 + 0.07 * p.hue, 1 + 0.03 * Math.sin(p.hue * 5), 1 - 0.06 * p.hue);
-      mesh.setColorAt(i, c);
-      /* autumn comes tree by tree: some still green in September, all turned by November */
-      fallK[i] = season === 'autumn' ? Math.max(0, Math.min(1, autumn * (0.7 + 0.6 * (0.5 + 0.5 * p.hue)))) : 0;
-    });
-    geometry.setAttribute('aFall', new THREE.InstancedBufferAttribute(fallK, 1));
-    mesh.instanceMatrix.needsUpdate = true;
-    mesh.computeBoundingSphere();
-    if (mesh.boundingSphere) mesh.boundingSphere.radius += 2;
-    mesh.castShadow = tree !== 'reed';
-    mesh.customDepthMaterial = shadow;
-    mesh.receiveShadow = true;
-    mesh.name = 'Деревья: ' + tree;
-    mesh.userData.soft = true;          // leaves neither shade the nooks of a scene nor take their shade (nooks.ts)
-    group.add(mesh);
-    meshes.push(mesh);
-    triangles += (geometry.getAttribute('position').count / 3) * placed.length;
+    /* Two pines at the camp used to bring the whole western forest into the
+       frame. Split after placing the trees, so all the seeds stay the same.
+       Only the instance data (including autumn colour) differs by patch. */
+    const patches = seedScene === 'tarutino-1812' ? patchesOf(trees, 240, p => [p.x, p.z]) : [trees];
+    for (const placed of patches) {
+      const geometry = patches.length === 1 ? shape : new THREE.BufferGeometry().setIndex(shape.index);
+      if (geometry !== shape) Object.assign(geometry.attributes, shape.attributes);
+      const fallK = new Float32Array(placed.length);
+      const mesh = new THREE.InstancedMesh(geometry, material, placed.length);
+      const m = new THREE.Matrix4(), q = new THREE.Quaternion(), c = new THREE.Color();
+      placed.forEach((p, i) => {
+        const s = p.height / H;
+        q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), p.turn);
+        m.compose(new THREE.Vector3(p.x, p.y, p.z), q, new THREE.Vector3(s * p.spread, s, s * p.spread));
+        mesh.setMatrixAt(i, m);
+        c.setRGB(1 + 0.07 * p.hue, 1 + 0.03 * Math.sin(p.hue * 5), 1 - 0.06 * p.hue);
+        mesh.setColorAt(i, c);
+        /* autumn comes tree by tree: some still green in September, all turned by November */
+        fallK[i] = season === 'autumn' ? Math.max(0, Math.min(1, autumn * (0.7 + 0.6 * (0.5 + 0.5 * p.hue)))) : 0;
+      });
+      geometry.setAttribute('aFall', new THREE.InstancedBufferAttribute(fallK, 1));
+      mesh.instanceMatrix.needsUpdate = true;
+      mesh.computeBoundingSphere();
+      if (mesh.boundingSphere) mesh.boundingSphere.radius += 2;
+      mesh.castShadow = tree !== 'reed';
+      mesh.customDepthMaterial = shadow;
+      mesh.receiveShadow = true;
+      mesh.name = 'Деревья: ' + tree;
+      mesh.userData.soft = true;          // leaves neither shade the nooks of a scene nor take their shade (nooks.ts)
+      group.add(mesh);
+      meshes.push(mesh);
+      triangles += (geometry.getAttribute('position').count / 3) * placed.length;
+    }
   }
   return {
     group, draws: meshes.length, triangles,
     update(t) { uT.value = t; },
     dispose() {
       group.removeFromParent();
-      for (const m of meshes) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); m.dispose(); }
+      for (const material of new Set(meshes.map(m => m.material as THREE.Material))) material.dispose();
+      for (const m of meshes) { m.geometry.dispose(); m.dispose(); }
       shadow.dispose(); sheet.drop();
     },
   };
@@ -260,7 +269,8 @@ export function buildOutdoors(data: RoomScene, weather: DayWeather = weatherOf(d
   const { wind } = weather;
   const bends = bendsOf(data), water = buildWater(surfaced(data.water ?? [], data.fabric), wind, bends);
   const groves = buildGroves(data.groves ?? [], data.id, { date: data.date, lat: data.lat, wind }, ((bank, hill) => (p: Placed) => hill(bank(p)))(banked(data.water ?? [], bends), uphill(data.fabric?.parts ?? [])));
-  const clutter = buildClutter(data.clutter ?? [], data.halt && data.spaces.find((s) => s.id === data.halt!.space)), throng = buildThrong(data);
+  const hall = data.halt && data.spaces.find((s) => s.id === data.halt!.space);
+  const clutter = buildClutter(data.clutter ?? [], hall, data.id === 'tarutino-1812' ? 80 : 0), throng = buildThrong(data);
   const roads = buildRoads(data.roads ?? [], weather.wet, data.fabric ? treadsOf(data.fabric) : [], !!data.fabric?.parts.some((p) => p.material === 'grass'));
   const fires = buildOpenFires(data.clutter ?? [], clutter?.group ?? null);
   const smoke = buildSmoke(data.smoke ?? [], wind);
