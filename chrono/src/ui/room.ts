@@ -294,7 +294,7 @@ export class Room {
   private setHash(r: Route | null): void {
     const chapter = this.ix.chapters[this.chapter];
     const h = r ? `#${hashOf(r)}` : chapter ? `#${chapter.id}` : '';
-    try { history.replaceState(null, '', h || location.pathname); } catch { /* a page that may not touch its address still works */ }
+    try { history.replaceState(null, '', h || location.pathname + location.search); } catch { /* a page that may not touch its address still works */ }
   }
 
   private sendPins(): void {
