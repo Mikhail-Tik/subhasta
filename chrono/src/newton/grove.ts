@@ -47,6 +47,7 @@ class Batch {
         walker:{value:silhouette.map},foot:{value:silhouette.mesh.position}}, side:T.DoubleSide,transparent:kind==='ground',forceSinglePass:true,vertexColors:true,
       vertexShader:`
         uniform float time,local,story; attribute vec3 detail; varying vec3 col,P; varying vec2 uv0;
+        ${kind==='blade'?'uniform vec3 brush;':''}
         void main(){
           vec3 p=position; uv0=detail.xy; col=color;
           float sway=${kind==='hedge'?'(1.+detail.y)*.009':'detail.z'};
@@ -55,6 +56,19 @@ class Batch {
           p.x+=sway*(.5+wind+.35*sin(time*3.2+p.z*3.+p.y*4.));
           p.y-=abs(sway)*wind*.23;
           if(sway>0.)col*=1.+.108*wind;
+          ${kind==='blade'?`
+          // Part only the stems between the low camera and the rolling
+          // apple. The stubble in the field follows its own ground height.
+          if(brush.y<.66&&sway>0.){
+            vec2 line=cameraPosition.xz-brush.xz,offset=p.xz-brush.xz;
+            float along=clamp(dot(offset,line)/max(.001,dot(line,line)),0.,1.);
+            vec2 across=offset-along*line;
+            float stem=max(0.,p.y-(p.z< -14.?detail.x:.003));
+            float bend=(1.-smoothstep(.18,.62,length(across)-.21*stem))*(1.-smoothstep(.14,.66,brush.y));
+            p.x+=.26*stem*bend*(2.*smoothstep(-.17,.17,across.x)-1.);
+            p.z-=.19*stem*bend;
+            p.y-=(.978-.14*along)*stem*bend;
+          }`:''}
           P=p; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
         }`,
       fragmentShader:`
@@ -538,13 +552,15 @@ export function grove(light:Light,story=false) {
       const w=.003+draw()*.011;
       const root=new V(x,y-.007,z),end=new V(x+.01+draw()*.03,y+h,z-.02);
       const a=grass.point(root,tint(0x524327,.72)),b=grass.point(add(root,w,0,w),tint(0x594227,.82));
-      const tip=grass.point(end,tint(straw?0xeac97d:0x8d8631,.66+draw()*.43),0,0,.002);
+      const tip=grass.point(end,tint(straw?0xeac97d:0x8d8631,.66+draw()*.43),y,0,.002);
       grass.index.push(a,b,tip);
     }
   }
   const silhouette=shadow();
   const batches=[ground.mesh(light,silhouette,'ground'),hedge.mesh(light,silhouette,'hedge'),stone.mesh(light,silhouette,'stone'),bark.mesh(light,silhouette,'bark'),leaves.mesh(light,silhouette,'leaf'),grass.mesh(light,silhouette,'blade')];
   if(story)for(const b of batches)b.material.uniforms.story.value=1;
+  const brush=new V(0,20,0);
+  batches[5].material.uniforms.brush={value:brush};
   const hero=apple(light); hero.position.copy(fruit);
   const specks=new T.BufferGeometry(),dust=[];
   for(let i=0;i<188;i++)dust.push(rand()*19-9,rand()*1.5,rand()*17-12);
@@ -557,7 +573,7 @@ export function grove(light:Light,story=false) {
     fragmentShader:`void main(){gl_FragColor=vec4(1.,.89,.57,.84*(1.-smoothstep(.1,.5,length(gl_PointCoord-.5))));}`
   }));
   world.add(...batches,hero,bugs);
-  return {world,hero,silhouette, stage:(height:number,night:number)=>{
+  return {world,hero,silhouette,brush, stage:(height:number,night:number)=>{
     if(story)web.visible=night<=0;
     // Draw the lawn over the hill but before the fading cottages and trees.
     batches[0].renderOrder=height>3.65?-58:0;

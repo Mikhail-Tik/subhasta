@@ -53,9 +53,11 @@ export function lighting() {
         float veil=texture2D(grain,d.xy*vec2(4.,29.)+time*.001).r;
         c+=vec3(.29,.16,.072)*(veil-.37)*(1.-smoothstep(.14,.32,y));
         c=mix(c,vec3(.024,.043,.079)+vec3(.05,.064,.092)*n*n,dusk);
-        vec3 stars=floor(d*470.);
-        float star=fract(sin(dot(stars,vec3(15.7,78.41,42.7)))*8541.3);
-        c+=nightGlow*(vec3(.044,.081,.121)*(.47+.72*n)+.48*smoothstep(.9981,1.,star));
+        vec2 skyGrid=d.xy*163.;
+        float star=fract(sin(dot(floor(skyGrid),vec2(15.7,78.41)))*8541.3);
+        float radius=clamp(length(fwidth(skyGrid))*.86,.044,.36);
+        float core=1.-smoothstep(0.,radius,length(fract(skyGrid)-.5));
+        c+=nightGlow*(vec3(.044,.081,.121)*(.47+.72*n)+.89*smoothstep(.985,1.,star)*core);
         float dust=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));
         gl_FragColor=vec4(c+(dust-.5)*.012,1.);
       }`

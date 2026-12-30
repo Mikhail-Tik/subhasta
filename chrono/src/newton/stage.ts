@@ -77,6 +77,7 @@ export function stage(r:T.WebGLRenderer){
       fruit.rotation.set(.27+shot.angle(sec),-.29+Math.min(sec,shot.time)*1.3,.13);
       contact.visible=p.y-ground(p.x,p.z)<1.5;
       const y=ground(p.x,p.z),h=p.y-y;
+      g.brush.set(p.x,h,p.z);
       contact.position.set(p.x-h*.34,y+.008,p.z);
       contact.scale.set(.13+.07*h,.061+.025*h,1);
       contact.material.opacity=.75*(1-mix(.035,1.55,h));
@@ -96,7 +97,7 @@ export function stage(r:T.WebGLRenderer){
     const escape=u.velocity===6?mix(8.3,11,sec):0;
     fruit.position.set(x-finish*.52,y-.59*loss+.36*escape,-distance-.42*finish-4.8*escape);
     fruit.rotation.set(.27-1.85*dt,-.29+dt*1.15,.13+Math.sin(dt)*.39);
-    fruit.visible=k<.18;
+    fruit.visible=k<.18&&(u.velocity===5||sec<course(u.speed).length);
   }
   function near(u:State){
     const {stage,age,t}=u;
@@ -130,7 +131,7 @@ export function stage(r:T.WebGLRenderer){
     g.hero.visible=!night;
     cam.position.copy(home);cam.rotation.set(pitch,0,0,'XYZ');cam.fov=49;cam.near=.017;cam.far=1300;
     if(fruit.parent!==front)front.add(fruit);
-    contact.visible=false;
+    contact.visible=false;g.brush.y=20;
     for(const line of lines)line.visible=false;
     if(sky)sky.port.room.visible=false;
     pivot.visible=fruit.visible=true;

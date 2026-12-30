@@ -26,14 +26,18 @@ export type State=ReturnType<typeof initial>;
 export const waiting=(u:State)=>u.stage==='aim'||u.stage==='turn'||u.stage==='cabin'||u.stage==='lost'||u.stage==='miss'||u.stage==='cargo';
 export const gardenToss=(u:State)=>toss(u.turn,u.power,u.side);
 export const riseDuration=(u:State)=>u.high?0:liftTime;
-export const castDuration=(u:State)=>swing+(u.velocity<0?gardenToss(u).length:riseDuration(u)+course(u.speed).length);
+// Keep the impact or last measured escape point in view, then bring
+// the observer back to the launch position while the camera closes.
+export const outcomeTime=(u:State)=>u.velocity===4||u.velocity===6?1.6:0;
+export const castDuration=(u:State)=>swing+(u.velocity<0?gardenToss(u).length:riseDuration(u)+course(u.speed).length+outcomeTime(u));
 export const flightTime=(u:State)=>u.age-swing-riseDuration(u);
 export const flying=(u:State)=>u.stage==='cast'&&u.velocity>=0&&flightTime(u)>=0;
 // The small whole-orbit view lasts 5.5 s including transitions. A gesture
 // takes precedence over it; a second press closes it even halfway through.
 export function wide(u:State) {
   if(!flying(u))return 0;
-  const t=flightTime(u),len=course(u.speed).length,start=.51*len-2.75;
+  const t=flightTime(u),len=course(u.speed).length+outcomeTime(u);
+  const start=outcomeTime(u)?len-5.5:.51*len-2.75;
   const automatic=smoothstep(0,1.2,t-start)*(1-smoothstep(4.3,5.5,t-start));
   const end=smoothstep(0,1.15,len-t);
   if(u.mapStart<0||t<u.mapStart)return automatic*end;

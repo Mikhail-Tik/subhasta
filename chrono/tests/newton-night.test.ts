@@ -89,3 +89,13 @@ it('не просит уже выполненный бросок, хранит �
   expect(u.age).toBe(0);expect(u.attempts).toHaveLength(2);
   expect(u.auto).toBe(false);
 });
+
+it('держит конец недолёта на схеме, не объявляет касание раньше времени',()=>{
+  for(const power of [0,.37,.91,.953]){
+    const u=initial();revisit(u,4);hold(u);u.power=power;letGo(u);
+    const end=duration(u)-1.6;
+    seek(u,end-.02);expect(words(u)).not.toContain('Коснулось');
+    seek(u,end+.01);expect(words(u)).toContain('Коснулось');
+    expect(wide(u)).toBe(1);
+  }
+});

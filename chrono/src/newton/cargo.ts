@@ -28,5 +28,5 @@ export const routes={ahead:plan('ahead'),back:plan('back'),down:plan('down')};
 export const pullOut=1.18,holdResult=3.55;
 export const scaleHeight=4;
 export function chartRadius(aspect:number){
-  return .29*Math.min(1,aspect*1.04);
+  return .258*Math.min(1,aspect*1.04);
 }
