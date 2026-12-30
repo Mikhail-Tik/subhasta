@@ -124,7 +124,7 @@ export function palm(sleeveLength=.54,close=false){
       base.rotation.z=(i===4?.88:.49)*flex(0)+drift;
       mid.rotation.z=(i===4?.36:.58)*flex(.042)+.055;
       tip.rotation.z=.41*flex(.086)+.039;
-      if(i===4)base.rotation.y=-.43-.57*u;
+      base.rotation.y=i===4?-.43-.57*u:(1.58-i)*.087;
       if(close){
         const spread=[-.068,-.022,.012,.071,.028][i];
         base.rotation.z+=(i===4?.17:.045)*flex(.04);

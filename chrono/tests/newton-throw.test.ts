@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Vector3 as V } from 'three';
+import { palm } from '../src/newton/palm';
 import { awake, castDuration, dropLimit, roomTime, hold, idleDelay, initial, letGo, revisit, tick, type State } from '../src/newton/journey';
 import { home, launchPoint, ground, strength, toss, returnTime, stationTime } from '../src/newton/path';
 import { gardenStep } from '../src/newton/motor';
@@ -118,4 +119,17 @@ describe('Камера и предметы · метр по обе сторон�
       }
     }
   });
+});
+
+it('кисть не меняет форму от количества кадров между двумя замахами',()=>{
+  const {hand,pose}=palm(.54,true);
+  function bones(){
+    return hand.skeleton.bones.flatMap(bone=>bone.quaternion.toArray());
+  }
+  pose(12,.85);
+  const expected=bones();
+  for(let i=0;i<1800;i++)pose(i/60,(1+Math.cos(i/8))*.5);
+  pose(12,.85);
+  expect(bones()).toEqual(expected);
+  hand.skeleton.dispose();hand.geometry.dispose();hand.material.dispose();
 });
