@@ -256,7 +256,17 @@ export async function startCourier(host: HTMLElement) {
   if (guided) {
     story=message(host,()=>guide,hold,restart);
     story('',50,52);
-    controls(renderer.domElement,()=>guide,restart,life.signal);
+    controls(renderer.domElement,()=>guide,restart,life.signal,(x,y)=>{
+      if(!guide.offering&&!guide.showingHint)return;
+      const dx=x-innerWidth*.5,dy=y-innerHeight*.5;
+      if(guide.showingHint) {
+        // Project the saddle onto the same physical scale as the photograph.
+        if(Math.hypot(dx/innerHeight+.451,dy/innerHeight+.085)<.16)guide.act();
+      } else {
+        cue.copy(letter.at).project(camera);
+        if(cue.z>=-1&&cue.z<=1&&Math.hypot(dx-cue.x*innerWidth*.5,dy+cue.y*innerHeight*.5)<.128*innerHeight)guide.act();
+      }
+    });
   } else {
     // Keep the free field and the original named observation points.
     journey.bind(renderer.domElement, () => {

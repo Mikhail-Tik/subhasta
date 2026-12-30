@@ -2,7 +2,7 @@ import * as T from 'three';
 import { buildPeople, type OutOfDoors } from '../room/people';
 import { soldierOf } from '../room/peoples';
 import { expression, blink } from './glances';
-import { KIND, BONES, type Bones, hang, layOut, led, qmul, turnX, turnY, type Arm, type V3 } from '../room/skeleton';
+import { KIND, BONES, SHOULDER, type Bones, hang, layOut, led, qmul, turnX, turnY, type Arm, type V3 } from '../room/skeleton';
 import { TO_CAP } from '../room/greetings';
 import type { Act, Figure } from '../../types/sandbox';
 import { type Air, atmosphere } from './air';
@@ -73,7 +73,7 @@ const wave=(a:number,b:number,t:number)=>ease(a,a+.58,t)*(1-ease(b-.76,b,t));
 function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
   const visit=p.meeting==='town'||p.meeting==='water'?1:j.ride.encounters.visits[p.meeting].count;
   const again=visit>1?Math.sin(visit*1.89+.31*p.x):0;
-  const lead=(side:-1|1,arm:Arm,k=1)=>led(b,side,arm,k,s,.185);
+  const lead=(side:-1|1,arm:Arm,k=1)=>led(b,side,arm,k,s,p.meeting==='water'?SHOULDER.woman:SHOULDER.man);
   const h=j.ride, watch=ease(28,6,Math.abs(h.x-p.x));
   const look=Math.atan2(p.x-h.x,centre(p.x)+p.side-h.z)-T.MathUtils.degToRad(p.turn);
   const glance=(f:number)=>{b.q[2]=qmul(turnY(f*T.MathUtils.clamp(Math.atan2(Math.sin(look),Math.cos(look)),-.94,.94)),qmul(turnX(.17*f),b.q[2]))};
@@ -173,9 +173,16 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
       b.t[2][0]+=.016*Math.sin(2.13*t)-.044*away;
       b.t[2][1]+=.007*Math.cos(3.14*t);
       for (const hand of [-1,1] as const) {
-        const twist=Math.sin(3.6*tie+.93*hand)*wave(2.5,5.62,tie);
-        const at:V3=[.054+.115*pull+.027*twist,1.036+.069*pull-.031*hand+.034*twist,-.335+.063*pull];
-        lead(hand,hang({at,free:true,curl:.64+.23*pull,palm:[-1,.03,.16],fingers:[-.17,-.51,-.86]}));
+        // The left hand anchors the knot. The other takes up the slack
+        // before pulling. A brief release lets her catch the next turn.
+        const left=hand<0;
+        const draw=wave(left?.67:.94,left?2.87:2.54,tie)*(1-.67*reply);
+        const catchEnd=wave(left?3.54:2.76,left?5.54:4.65,tie);
+        const twist=Math.sin(3.6*tie+.93*hand)*catchEnd;
+        const at:V3=[.097+(left?.051:.118)*draw-.018*catchEnd,
+          1.056+.061*draw-.034*hand+.029*twist,-.342+.047*draw-.032*twist];
+        const curl=.79+.14*draw-.15*catchEnd;
+        lead(hand,hang({at,free:true,curl,palm:[-1,.06+.21*twist,.16],fingers:[-.32,-.58,-.75]}));
       }
       rows[12*BONES+15]=reply*(.44+.35*Math.sin(t*17.2));
       break;
@@ -229,10 +236,10 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
       }
       if(p.id==='helping'){
         const arrive=ease(1022,1027,h.x);
-        const take=wave(1.98,5.48,h.delivery), keep=ease(4.17,5.41,h.delivery);
+        const take=ease(1.98,2.71,h.delivery), keep=ease(4.17,5.41,h.delivery);
         const bend=(.193+.121*Math.sin(t*1.41))*(1-arrive)+.034*arrive;
-        b.q[2]=qmul(turnX(arrive*(.57-.57*keep)+.104*take),b.q[2]);
-        b.q[1]=qmul(turnY(.18*take),b.q[1]);
+        b.q[2]=qmul(turnX((.57*arrive+.104*take)*(1-keep)),b.q[2]);
+        b.q[1]=qmul(turnY(.18*take*(1-keep)),b.q[1]);
         b.q[1]=qmul(turnX(-bend),b.q[1]);b.q[2]=qmul(turnX(-.39),b.q[2]);
         b.t[2][2]-=.418*bend;
         lead(-1,aim([.111,1.173+.17*bend,-.529],.61));
@@ -240,9 +247,15 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
         lead(1,aim([.24,.884+.072*Math.sin(3*t),-.13]),arrive);
         const grip=ease(3.21,3.83,h.delivery);
         lead(-1,hang({at:[.156,1.08+.04*Math.sin(t*2),-.197],free:true,curl:.31}),arrive);
-        lead(-1,hang({at:[.116,1.593,-.476],palm:[.2,1,0],fingers:[.04,.32,-1],free:true,curl:.07+.57*grip}),take);
-        lead(-1,hang({at:[.091,1.16+.02*Math.sin(2*t),-.23],palm:[.04,1,0],fingers:[.2,.07,-1],free:true,curl:.5}),keep);
-        lead(1,aim([.076,1.245,-.29],.41),keep);
+        // The first palm goes under the fold. The thumb can close over
+        // it while the four fingers remain under the paper. Both hands
+        // breathe together once the second has taken the opposite edge.
+        const settle=.012*Math.sin(2.2*h.delivery);
+        lead(-1,hang({at:[.112,1.585,-.492],palm:[-.37+.16*grip,1,0],fingers:[.04,-.067,-1],free:true,curl:.01*grip}),take);
+        lead(-1,hang({at:[.091,1.161+settle,-.23],palm:[-.414,.96,-.232],fingers:[-.21,-.692,-1],free:true,curl:.01}),keep);
+        const under=ease(3.91,5.54,h.delivery);
+        lead(1,hang({at:[.054,1.138+settle-.068*Math.sin(Math.PI*under),-.224],
+          palm:[-.02,.96,-.232],fingers:[-.13,-.646,-1],free:true,curl:.013*ease(5.31,5.88,h.delivery)}),under);
       }
       if(p.id==='turning')glance(.71*watch);
       if(p.id==='arrival'){
@@ -276,6 +289,13 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
       const colour=new T.Color();
       for(let i=0;i<rest.count;i++){
         const y=rest.getY(i), x=Math.abs(rest.getX(i)), z=rest.getZ(i);
+        // Gather the last fold of the linen sleeve to the wrist.
+        const arm=g.attributes.aSkin.getX(i)&15;
+        if ((arm===4||arm===7||arm===3||arm===6)&&y<.937*s){
+          const snug=ease(.937,.835,y/s),w=SHOULDER.woman+.045;
+          rest.setX(i,rest.getX(i)-Math.sign(rest.getX(i))*(x-s*w)*.47*snug);
+          rest.setZ(i,z-(z+.005*s)*.34*snug);
+        }
         if(y>1.46 || dye.getX(i)<.05 || dye.getY(i)>.57*dye.getX(i)) continue;
         const apron=y<.942&&y>.192&&z<0&&x<.12+.115*(.94-y);
         if(apron || (x>.165&&y>.78)) {
@@ -377,12 +397,12 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
           bones.t[i+1][2]-=.117*Math.sin(a)*k;
         }
         hand.fromArray(bones.q[5]);
-        palm.set(0,-.105*s,0).applyQuaternion(hand);
+        palm.set(.03*s,-.08*s,0).applyQuaternion(hand);
         const v=bones.t[5];
         palm.x+=v[0];palm.y+=v[1];palm.z+=v[2];
         palm.applyAxisAngle(up,T.MathUtils.degToRad(p.turn)).applyMatrix4(mesh.matrixWorld);
       }
-      if (p.meeting==='water')props.tie(mesh.position,bones,p.turn);
+      if (p.meeting==='water')props.tie(mesh.position,bones,p.turn,s);
       if(p.meeting==='push'){
         for(const i of [9,12]){
           const shift=dx/.42+(i===9?0:.5),f=shift-Math.floor(shift);

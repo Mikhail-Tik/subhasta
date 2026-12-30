@@ -31,16 +31,19 @@ export function dispatch(scene:T.Scene){
     return mark.set(r.x+.42-.327*k,surfaceHeight(r.x,r.z)+1.41+.232*k,r.z+.182+.196*k);
   }
   return {
-    reach,
+    reach, at:paper.position,
     show(t:number,grip:Grip,receiver:T.Vector3,warm:boolean) {
       paper.visible=warm||t>.64;
       if(!paper.visible)return;
-      const k=ease(3.39,3.91,t), depart=ease(4.02,6.31,t);
+      const k=ease(3.39,3.91,t), depart=ease(4.17,5.41,t);
       paper.rotation.set(.338-.54*depart,-.25*depart,-.05-.13*depart);
-      edgeAt.set(.064*(1-depart),0,.066).applyQuaternion(paper.quaternion);
-      paper.position.copy(grip.palm).add(edgeAt)
-        .lerp(other.copy(receiver).sub(edgeAt),k);
-      paper.position.y+=.009;
+      // Bring the other corner over the supporting hand as the soldier
+      // draws the fold in. The edge remains under his thumb throughout.
+      edgeAt.set(.064,0,.066).applyQuaternion(paper.quaternion);
+      paper.position.copy(grip.palm).add(edgeAt);
+      edgeAt.set(.064-.113*depart,0,.05-.008*depart).applyQuaternion(paper.quaternion);
+      paper.position.lerp(other.copy(receiver).sub(edgeAt),k);
+      paper.position.y+=.009-.006*k;
       paper.scale.setScalar(ease(.64,1.06,t));
     }
   };

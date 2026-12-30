@@ -20,20 +20,23 @@ export function textAt(g:Guide,detail:string) {
   let sign='', words='';
   if(g.elapsed<10){
     if(g.showingHint)sign='В седло';
-    words=g.elapsed<5.1?'Вы гонец. У вас пакет Кутузова.':'Донесение ждёт государь. Ваш путь лежит к Можайску.';
+    words=g.elapsed<5.1?'Вы гонец. У вас пакет Кутузова.':'Государь ждёт донесения. Конь сам идёт к Можайску.';
   } else if(t) {
-    words=t<3.8?'Можайск. Здесь пакет примут у вас.':t<8?'Пакет передан.':
-      t<13?'Теперь государь узнает о решении Кутузова.':'Армия отходит за Можайск.';
+    if(g.offering)sign='Передать пакет';
+    words=t<4.92?'Отсюда пакет повезут дальше, к государю.':t<8?'Пакет передан. Войска уже отходят.':
+      t<13?'Кутузов сообщает о намерении отступить за Можайск.':'О победе в донесении нет ни слова.';
   } else if(j.noRoom) words='Здесь тесно. Чуть дальше будет место.';
+  else if(j.standing&&!g.atWater)sign='В седло';
+  else if(detail==='«'+well.person.first+'»')words='«Спасибо. Теперь я зачерпну.»';
   else if(detail.startsWith('«')) words=detail;
   else if(detail===choices) sign=reply;
   else if(g.atWater && r.speed<.04){
     if (w.state==='full')sign='Напоить';
     else if(w.state==='offer'&&w.age>=6)sign='Вернуть';
     else if(!w.holding && !w.served)sign=j.standing?'Зачерпнуть':j.inSaddle?'Спешиться':'';
-    else if(detail==='В седло' && j.standing)sign=detail;
-  } else if(g.ahead && acts.has(detail)) sign=detail;
-  else if(j.standing) sign='В седло';
+    else if(detail==='В седло' && j.standing && r.elapsed-w.returned>5.76)sign=detail;
+  } else if(j.watch.observing)sign='Вернуть';
+  else if(g.ahead && !g.leavingHill && acts.has(detail)) sign=detail;
   else if(g.stopped)sign='В дорогу';
   else if(g.change)words=gaits[g.pace];
   return {where,words,sign};
@@ -69,7 +72,7 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
   const words=element('.cg-words'), sign=element<HTMLButtonElement>('.cg-sign'), label=element('.cg-sign span');
   const sheet=element('.cg-sheet'), note=element('article > p'), info=element('article section'), title=element('h2');
   const more=element('details:last-child'),[resume,again,leave]=layer.querySelectorAll<HTMLButtonElement>('footer button');
-  for(const line of lines.slice(3)){
+  for(const line of ['У Можайска дороги сходились в одну. Ермолов, «Записки», с. 196–197.',...lines.slice(3)]){
     const p=document.createElement('p');
     p.textContent=line;more.append(p);
   }
@@ -81,8 +84,10 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
     info.hidden=!read;
     const g=get(),j=g.journey;
     title.textContent=read?'27 августа (8 сентября) 1812 года':g.ended?'Можайск':'Пауза';
-    note.textContent=read ? j.ride.water.here ? well.find.source : j.ride.encounters.nearQuestion ? witness
-      : g.ahead ? lookout.find.source : j.ride.x>1015?'У Можайска дороги сходились в одну. Ермолов, «Записки», с. 196–197.':'На рассвете Кутузов продиктовал донесение государю.'
+    note.textContent=read ? j.ride.x>1015 ?
+      '«Я взял намерение отступить» — из рапорта Кутузова от 27 августа. Богданович, т. 2, 1859, с. 230. Кому вручили пакет, мы не знаем. Передача в Можайске — реконструкция.'
+      : j.ride.water.here ? well.find.source : j.ride.encounters.nearQuestion ? witness
+      : g.ahead ? lookout.find.source : 'На рассвете Кутузов продиктовал донесение государю.'
       :g.ended?'Пакет передан.':value.textContent;
     resume.hidden=g.ended;
     hold(on);
@@ -127,8 +132,9 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
     if(txt.sign){
       set(label,txt.sign);
       const action=g.atWater||g.ahead;
-      sign.style.left=(g.showingHint?23:action?x:50)+'%';
-      sign.style.top=(g.showingHint?55:action?Math.min(81,y):81)+'%';
+      const mount=g.atWater&&txt.sign==='В седло';
+      sign.style.left=(g.offering?65:mount?42:g.showingHint?23:action?x:50)+'%';
+      sign.style.top=(g.offering?76:mount?52:g.showingHint?55:action?Math.min(81,y):81)+'%';
     }
   };
 }

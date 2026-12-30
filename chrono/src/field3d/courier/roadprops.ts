@@ -124,18 +124,31 @@ export function roadProps(scene:T.Scene,_u:Air) {
   const knot=new T.Vector3(.152,.763,.444).applyQuaternion(parcel.quaternion).add(parcel.position);
   const ends=new T.InstancedMesh(new T.CylinderGeometry(.008,.011,1,7),new T.MeshStandardMaterial({color:0xa68857}),16);
   const point=new T.Vector3(),wrist=new T.Vector3(),joint=new T.Vector3(),axis=new T.Vector3(0,1,0);
-  const q=new T.Quaternion(), twine=new T.Object3D();
+  const q=new T.Quaternion(), twine=new T.Object3D(),grasp=new T.Vector3();
   ends.frustumCulled=false;scene.add(ends);
   return {
-    tie(origin:T.Vector3,b:Bones,turn:number){
+    tie(origin:T.Vector3,b:Bones,turn:number,scale:number){
       for(const i of [0,1]){
         const hand=5+i*3;
-        wrist.set(0,-.061,0).applyQuaternion(q.fromArray(b.q[hand]))
-          .add(point.fromArray(b.t[hand])).applyAxisAngle(axis,turn*Math.PI/180).add(origin);
+        const inward=i===0?1:-1;
+        wrist.fromArray(b.t[hand]).applyAxisAngle(axis,turn*Math.PI/180).add(origin);
+        const local=(out:T.Vector3,across:number)=>{
+          out.set(.023*inward,-.073,across).multiplyScalar(scale)
+            .applyQuaternion(q.fromArray(b.q[hand])).applyAxisAngle(axis,turn*Math.PI/180).add(wrist);
+        };
+        // Enter the fist from the little finger and come out beside the
+        // thumb. The short loose end droops independently of her pull.
+        local(grasp,.031);
         joint.copy(knot);
+        const slack=.003+.026*ease(.315,.159,knot.distanceTo(grasp));
         for(let j=1;j<=8;j++) {
-          point.lerpVectors(knot,wrist,j/8);
-          point.y-=.029*Math.sin(Math.PI*j/8);
+          if(j<=5){
+            point.lerpVectors(knot,grasp,j/5);
+            point.y-=slack*Math.sin(Math.PI*j/5);
+          }else{
+            local(point,j===6?-.032:j===7?-.054:-.066);
+            point.y-=(j-6)**2*(i?.014:.019);
+          }
           twine.position.lerpVectors(joint,point,.5);
           twine.scale.y=joint.distanceTo(point)+.002;
           twine.quaternion.setFromUnitVectors(axis,joint.subVectors(point,joint).normalize());

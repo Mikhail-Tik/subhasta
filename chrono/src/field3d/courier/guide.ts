@@ -19,6 +19,8 @@ export class Guide {
   private waiting=0;
   private recover=0;
   private here=0;
+  private accepted=false;
+  private reachRate=1;
   private movingOff=false;
   private stop=false;
   private desired=3;
@@ -41,10 +43,12 @@ export class Guide {
   get elapsed(){return this.time}
   get started(){return this.live}
   get ending(){return this.here}
+  get offering(){return !this.accepted&&this.here>=2.16}
   get ended(){return this.here>=18}
   get pace(){return this.stop?0:this.desired}
   get showingHint(){return !this.seenHint&&this.time<4.15}
   get ahead(){return this.hill && this.journey.ride.x<146}
+  get leavingHill(){return this.summit>=21}
   get atWater(){return !!this.waiting&&!this.movingOff}
   get stopped(){return this.stop}
   get change(){return this.adjusting>0}
@@ -75,11 +79,21 @@ export class Guide {
   act(){
     if(!this.started){this.begin();return}
     const j=this.journey,r=j.ride,w=r.water;
-    if(this.here)return;
+    if(this.here){
+      if(this.offering)this.accepted=true;
+      return;
+    }
+    // The last strides of a voluntary dismount can cross the edge of
+    // the yard or hill. A nearby prop must not swallow the remount action.
+    if(j.standing&&!this.atWater){
+      this.off=this.stop=false;
+      j.changeSeat();
+      return;
+    }
     if(r.encounters.asking){r.encounters.answer();return}
     if(!j.standing&&!j.inSaddle)return;
-    if(w.here){
-      if(!this.waiting || this.movingOff || r.speed>.01)return;
+    if(this.atWater){
+      if(r.speed>.01)return;
       if(j.inSaddle && !w.holding){j.changeSeat();this.off=true}
       else if(j.standing){
         if(w.served&&!w.holding){this.movingOff=true;this.off=false}
@@ -88,15 +102,22 @@ export class Guide {
       return;
     }
     if(j.watch.source && r.x<180) {
-      if(r.speed) {this.stop=true;return}
-      if(j.watch.observing) j.watch.eye();
-      else if(j.watch.holding && j.watch.line(r)==='Вернуть') {j.watch.take(r);this.stop=false;this.summit=21}
-      else j.act();
+      // «Придержать» starts the same timed halt as the automatic
+      // approach. No second, permanent brake behind the telescope.
+      this.stop=false;
+      if(this.leavingHill)return;
+      if(j.watch.observing || j.watch.holding && j.watch.line(r)==='Вернуть'){
+        j.watch.take(r);
+        this.summit=21;
+      }else{
+        this.summit=tick;
+        if(!r.speed&&!r.turn)j.act();
+      }
       return;
     }
     if(this.stop && !this.off){this.stop=false;return}
-    if(j.time<9.7)return;
-    this.off=!j.standing;
+    if(w.here||j.time<9.7)return;
+    this.off=true;
     j.changeSeat();
   }
   down(code:string) {
@@ -106,6 +127,7 @@ export class Guide {
     if (code==='KeyV')this.journey.third=!this.journey.third;
     if (code==='KeyC'){this.look(0,0,true);this.custom=0}
     if (code==='Space'){
+      if(this.here){this.act();return}
       if(this.waiting&&!this.movingOff||this.journey.watch.holding||this.journey.standing||!this.started)this.act();
       else this.stop=!this.stop;
     }
@@ -172,12 +194,13 @@ export class Guide {
   }
   private water() {
     const j=this.journey,w=j.ride.water;
+    this.stop=false;
     this.waiting+=tick;
     if(j.inSaddle && !this.off && this.waiting>1.5){this.off=true;j.changeSeat()}
     if(j.standing){
       if (!w.holding && !w.served && this.waiting>4.88)j.act();
       else if (w.state==='full'&&w.age>2.15 || w.offered&&w.age>7.21)j.act();
-      else if(w.served&&!w.holding&&j.ride.elapsed-w.returned>6.33){this.movingOff=true;this.off=false;j.changeSeat()}
+      else if(w.served&&!w.holding&&j.ride.elapsed-w.returned>7.46){this.movingOff=true;this.off=false;j.changeSeat()}
     }
     return 0;
   }
@@ -185,6 +208,8 @@ export class Guide {
     const j=this.journey,r=j.ride,x=r.x;
     const drive=(pace:number,steer=0)=>{j.target=pace;j.advance(tick,steer)};
     const i=this.ticks++;
+    // The rider may already be looking around on the way out of camp.
+    if(i<1163 && j.inSaddle && (this.custom||j.look||j.tilt))this.gaze(x,0);
     if(i<260)return drive(0);
     if(i<390)return drive(0,1);
     if(i<946)return drive(2);
@@ -193,11 +218,23 @@ export class Guide {
     const face=faces.find(m=>x>m-26&&x<m+11)??0;
     const extra=gaps.find(m=>x>m-23&&x<m+12)??0;
     this.gaze(x,face || (extra===550?550:0));
-    if(x>=finish||this.here){this.here+=tick;r.delivery=this.here;return drive(0)}
+    if(x>=finish||this.here){
+      // Only the gesture slows down. The horse breathes, traffic passes
+      // and both men look up. A tap releases the seal into the open hand.
+      if(this.here>=2.99)this.accepted=true;
+      const rate=this.accepted?1:1-.84*ease(1.92,2.68,this.here);
+      this.reachRate+=clamp(rate-this.reachRate,tick*4.8);
+      this.here+=tick*this.reachRate;
+      r.delivery=this.here;
+      return drive(0);
+    }
     if(!this.movingOff && (this.waiting||x+r.speed**2/15.6>=637.66))return drive(this.water());
     if(this.summit && this.summit<21){
       this.summit+=tick;
-      if(this.summit>18&&j.watch.holding)j.watch.take(r);
+      if(this.summit>18&&j.watch.holding){
+        j.watch.take(r);
+        this.summit=21;
+      }
       if(!j.watch.taken&&this.summit>7)this.summit=21;
       return drive(0);
     }

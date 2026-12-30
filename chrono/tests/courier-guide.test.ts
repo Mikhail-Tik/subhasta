@@ -48,10 +48,38 @@ describe('G-13 · the reins',()=>{
       }
       if(delay&&!--delay){g.down('KeyE');g.up('KeyE')}
     }
-    expect(seen).toEqual(['В седло','От Бородина.','Спешиться','Зачерпнуть','Напоить','Вернуть','В седло']);
+    expect(seen).toEqual(['В седло','От Бородина.','Спешиться','Зачерпнуть','Напоить','Вернуть','В седло','Передать пакет']);
     expect(r.water.served).toBe(true);
     expect(r.delivery).toBeGreaterThanOrEqual(18);
   });
+  it('releases once on E, ignores a second press and confirms after contact',()=>{
+    const run=(presses:number)=>{
+      const g=guide(),j=g.journey;
+      g.advance(243);
+      const prompt=()=>textAt(g,j.watch.line(j.ride));
+      expect(prompt().sign).toBe('Передать пакет');
+      const at=g.ending;
+      for(let i=0;i<presses;i++){
+        g.down('KeyE');g.up('KeyE');
+        expect(g.ending).toBe(at);
+        expect(prompt().sign).toBe('');
+      }
+      let waited=0;
+      while(g.ending<4.92&&waited<240){
+        expect(prompt().words).not.toContain('Пакет передан');
+        waited++;g.advance(1/30);
+      }
+      expect(prompt().words).toContain('Пакет передан');
+      expect(g.ending).toBeGreaterThanOrEqual(4.92);
+      g.advance(20);
+      expect(g.ended).toBe(true);
+      expect(prompt().words).toContain('О победе в донесении нет ни слова');
+      return waited;
+    };
+    const one=run(1);
+    expect(run(2)).toBe(one);
+    expect(run(0)).toBeGreaterThan(one+30);
+  },20000);
   it('treats arrows and WASD alike, lets go of the gaze and honours Shift',()=>{
     const race=(a:string,b:string,hurry=false)=>{
       const g=guide();

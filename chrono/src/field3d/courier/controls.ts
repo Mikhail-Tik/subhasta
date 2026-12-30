@@ -2,7 +2,7 @@ import type { Guide } from './guide';
 
 // No gesture is required to advance. Trackpad deltas are in CSS pixels
 // except on devices that report lines or pages.
-export function controls(canvas: HTMLCanvasElement, get:()=>Guide, reset:()=>void, signal:AbortSignal) {
+export function controls(canvas: HTMLCanvasElement, get:()=>Guide, reset:()=>void, signal:AbortSignal, tap:(x:number,y:number)=>void) {
   addEventListener('keydown',e=>{
     if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
     if(e.target instanceof HTMLButtonElement&&(e.code==='Space'||e.code==='Enter'))return;
@@ -12,16 +12,20 @@ export function controls(canvas: HTMLCanvasElement, get:()=>Guide, reset:()=>voi
   addEventListener('keyup',e=>get().up(e.code),{signal});
   addEventListener('blur',()=>get().release(),{signal});
   canvas.addEventListener('contextmenu',e=>e.preventDefault());
-  let x=0,y=0;
+  let x=0,y=0,moved=0;
   canvas.addEventListener('pointerdown',e=>{
     canvas.setPointerCapture(e.pointerId);
-    x=e.clientX;y=e.clientY;
+    x=e.clientX;y=e.clientY;moved=0;
     if(e.button===2)get().journey.inspect=true;
+  });
+  canvas.addEventListener('pointerup',e=>{
+    if(e.button===0&&moved<6&&canvas.hasPointerCapture(e.pointerId))tap(e.clientX,e.clientY);
   });
   canvas.addEventListener('lostpointercapture',()=>get().journey.inspect=false);
   canvas.addEventListener('pointermove',e=>{
     if(!canvas.hasPointerCapture(e.pointerId))return;
-    get().look(e.clientX-x,e.clientY-y);
+    moved+=Math.hypot(e.clientX-x,e.clientY-y);
+    if(moved>=6)get().look(e.clientX-x,e.clientY-y);
     x=e.clientX;y=e.clientY;
   });
   canvas.addEventListener('wheel',e=>{

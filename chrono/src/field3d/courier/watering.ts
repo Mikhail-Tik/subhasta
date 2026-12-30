@@ -214,7 +214,7 @@ export function watering(scene:T.Scene,camera:T.PerspectiveCamera,u:Air) {
     // On giving the bucket back the woman, her bundle and the open
     // road behind her belong in the same view. Pass above the rim.
     const since=r.elapsed-w.returned;
-    const reply=w.served && w.returned>=0?ease(0,1.32,since)*(1-ease(5.3,7,since)):0;
+    const reply=w.served && w.returned>=0?ease(0,1.32,since)*(1-ease(4.04,5.84,since)):0;
     if(reply>0){
       const x=639.7, z=centre(x)+13.75, y=surfaceHeight(x,z);
       eye.lerp(point.set(x-1.35,y+1.56,z-1.53),reply);
