@@ -1,3 +1,4 @@
+import { pocket } from './pocket';
 import * as T from 'three';
 import { clamp, lerp, smoothstep, smoother } from '../core/math';
 import { linked } from '../field3d/shared/linked';
@@ -25,13 +26,14 @@ export async function newton(host:HTMLElement){
   const canvas=renderer.domElement, gate=new FrameGate(renderer.getContext() as WebGL2RenderingContext);
   const cam=new T.PerspectiveCamera(),vantage=new T.PerspectiveCamera(),glass=new T.PerspectiveCamera(38,1,.01,8);
   const scene=new T.Scene(),front=new T.Scene(),light=lighting();
-  const loading=Promise.all([quarter(),planet(renderer)]);
+  const loading=Promise.all([quarter(),planet(renderer,light)]);
   const garden=grove(light),held=apple(light);
   function lights(s:T.Scene){
     const sun=new T.DirectionalLight(0xffda8b,3.5);sun.position.copy(sunRay);
     s.add(sun,new T.HemisphereLight(0xffebd5,0x9a5b41,1.21));
   }
   lights(scene);lights(front);
+  const notebook=pocket(light);front.add(notebook);
   const fields=valley(light);scene.add(garden.world,light.sky,fields); const rock=ledge();front.add(held,rock);
   const [luna,earth]=await loading;
   scene.add(luna.moon);
@@ -226,9 +228,9 @@ export async function newton(host:HTMLElement){
       cam.quaternion.slerp(out,1-up);
     }
     cam.fov=lerp(lerp(zoom,Math.max(1.65,2.34/cam.aspect),close),42,up);
-    cam.near=.018;cam.far=Math.max(1700,length*5);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+    cam.near=Math.max(.018,length*.005);cam.far=Math.max(1700,length*5);cam.updateProjectionMatrix();cam.updateMatrixWorld();
     luna.moon.position.copy(cam.position).addScaledVector(moonRay,350);
-    luna.moon.quaternion.copy(cam.quaternion);luna.soft.value=1-smoothstep(.55,1.5,time);
+    luna.moon.quaternion.copy(cam.quaternion);luna.soft.value=1-smoothstep(.55,1.5,time);luna.daylight.value=1;
     garden.high(high);light.dusk.value=smoothstep(.41,.81,lift);
     const blend=smoothstep(.685,1,lift),remote=mountainView();
     vantage.position.copy(cam.position).multiplyScalar(.001).lerp(remote.p,blend);
@@ -245,6 +247,15 @@ export async function newton(host:HTMLElement){
       garden.world.visible=lift<.62;fields.visible=lift>.32;
       light.sky.visible=lift<=.32;luna.moon.visible=lift<=.32;
       renderer.render(scene,cam);
+    }
+    const elbow=1-smoothstep(0,.23,lift)-smoothstep(0,.32,focus);
+    notebook.visible=elbow>0 && lift<.23 && !fly;
+    rock.visible=onHill();
+    if(notebook.visible){
+      held.visible=false;
+      notebook.position.set(-.157*glass.aspect-.004,-.187-.155*(1-elbow)+.004*Math.sin(walk*2)+.0018*Math.sin(time*1.6),-.489);
+      notebook.rotation.z=.03*Math.cos(walk)+.015*Math.sin(time*1.4);
+      renderer.clearDepth();renderer.render(front,glass);
     }
     if(onHill()){
       const ready=id<0||!playing(),returning=id===5 && progress>.94 && elapsed<swing+times[id]+.77;

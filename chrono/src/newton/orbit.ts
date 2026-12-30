@@ -1,3 +1,5 @@
+import { clouds } from './air';
+import type { Light } from './light';
 import * as T from 'three';
 import { clamp, EARTH_KM as R, llToVec, smoothstep } from '../core/math';
 import { Earth } from '../globe/earth';
@@ -94,18 +96,19 @@ function spark(){
 }
 export const flights=speeds.map(launch);
 
-export async function planet(renderer:T.WebGLRenderer){
+export async function planet(renderer:T.WebGLRenderer,light:Light){
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(39,1,.001,110);
   const earth=new Earth(),air=new Air(),peak=mountain(),trails=flights.map(ribbon);
   const head=spark(),ends=trails.map(()=>head.clone()),size=new T.Vector2();
   const base=window.__CHRONO_TEX??'tex/';
   await earth.build(renderer,base,null,false,()=>{});
-  scene.add(earth.mesh,air.group,peak,...trails,...ends,head);
+  const weather=clouds(light,sunlight);
+  scene.add(weather.sky,earth.mesh,air.group,peak,...trails,...ends,head);
   camera.up.copy(up);
   for(const u of [earth.uniforms,air.uniforms])u.sun.value.copy(sunlight);
   earth.uniforms.haze.value.set(.36,.56,.81);
   earth.uniforms.tint.value.set(.83,.69,.4);
-  earth.uniforms.saturation.value=1.46;
+  earth.uniforms.saturation.value=1.16;
   air.uniforms.rim.value.set(.24,.53,1);
   const origin=polar(R,0);
   // In the local tangent frame y is altitude, x west and -z south, in km.
@@ -117,8 +120,10 @@ export async function planet(renderer:T.WebGLRenderer){
     camera.updateProjectionMatrix();camera.updateMatrixWorld();
     const distance=(camera.position.length()-1)*R;
     for(const u of [earth.uniforms,air.uniforms])u.camP.value.copy(camera.position);
-    earth.uniforms.exposure.value=1.14+.48*smoothstep(5000,250,distance);
+    earth.uniforms.exposure.value=1.13+.29*smoothstep(5000,250,distance);
     air.group.visible=altitude>24;
+    weather.visibility.value=smoothstep(16,81,distance);
+    weather.sky.visible=distance>16;
     peak.visible=build>0; peak.position.copy(up).multiplyScalar((build-1)*100/R);
     renderer.getDrawingBufferSize(size);
     const scale=(p:T.Vector3)=>camera.position.distanceTo(p)*Math.tan(camera.fov*Math.PI/360)/size.y;
@@ -140,7 +145,7 @@ export async function planet(renderer:T.WebGLRenderer){
     }
     return distance;
   }
-  return {scene,camera,pose,earth,peak};
+  return {scene,camera,pose,earth,peak,air,weather};
 }
 
 /** The last sliver of the lookout, in the foreground plane with the held apple.

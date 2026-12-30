@@ -11,7 +11,7 @@ export function random(seed: number) {
 }
 
 // Filtered octave noise in a single repeating lookup. No external sky, grain or bark images.
-function clouds() {
+export function clouds() {
   const n = 512, data = new Uint8Array(n*n), rand = random(13);
   const field = new Float32Array(n*n);
   for (let m = 4; m <= n; m *= 2) {
@@ -41,21 +41,17 @@ export function lighting() {
       void main(){
         vec3 d=normalize(ray); float y=max(0.,d.y), a=distance(d,sun);
         float w=smoothstep(-.6,1.,d.x);
-        vec3 horizon=mix(vec3(.96,.65,.47),vec3(1.,.86,.54),w);
-        vec3 low=mix(vec3(.54,.37,.51),vec3(.99,.55,.28),w);
-        vec3 c=mix(horizon,low,smoothstep(.0,.21,y));
-        c=mix(c,vec3(.19,.30,.45),smoothstep(.11,.61,y));
-        c=mix(c,vec3(.045,.12,.24),smoothstep(.43,1.,y));
-        vec2 uv=d.xz/(y+.055)*vec2(.18,.49)+vec2(time*.0014,0.);
-        float n=texture2D(grain,uv*.38).r*.65+texture2D(grain,uv*1.38).r*.35;
-        float cloud=smoothstep(.395,.77,n)*smoothstep(.02,.14,y);
-        c=mix(c,mix(vec3(1.,.77,.53),vec3(.54,.4,.48),smoothstep(.58,.78,n)),cloud*.74);
-        c+=vec3(1.,.72,.31)*(.38*exp(-a*3.)+.46*exp(-a*11.)+1.35*exp(-a*55.)+.6*(1.-smoothstep(.017,.019,a)));
-        c+=vec3(.27,.12,.03)*exp(-abs(d.y-.11)*28.)*w;
+        vec3 horizon=mix(vec3(.93,.8,.65),vec3(1.,.87,.64),w);
+        vec3 c=mix(horizon,mix(vec3(.49,.64,.75),vec3(.71,.73,.74),w),smoothstep(-.026,.32,y));
+        c=mix(c,vec3(.21,.405,.615),smoothstep(.19,.84,y));
+        vec2 uv=d.xz/(y+.07)*vec2(.19,.42)+vec2(time*.0012,0.);
+        float n=texture2D(grain,uv*.38).r*.62+texture2D(grain,uv*1.38).r*.38;
+        float cloud=smoothstep(.426,.732,n)*smoothstep(.02,.14,y);
+        c=mix(c,mix(vec3(1.,.865,.717),vec3(.58,.59,.637),smoothstep(.58,.78,n)),cloud*.74);
+        c+=vec3(1.,.66,.28)*(.29*exp(-a*2.5)+.44*exp(-a*9.)+1.25*exp(-a*53.)+1.-smoothstep(.004,.005,a));
         float veil=texture2D(grain,d.xy*vec2(4.,29.)+time*.001).r;
-        c+=vec3(.24,.13,.068)*(veil-.40)*(1.-smoothstep(.254,.34,abs(y)));
-        c+=vec3(.47,.22,.09)*(1.-smoothstep(.238,.274,y))*.52;
-        c+=vec3(.92,.48,.2)*exp(-abs(d.y-.23)*51.)*.115; c=mix(c,vec3(.024,.043,.079)+vec3(.05,.064,.092)*n*n,dusk);
+        c+=vec3(.29,.16,.072)*(veil-.37)*(1.-smoothstep(.14,.32,y));
+        c=mix(c,vec3(.024,.043,.079)+vec3(.05,.064,.092)*n*n,dusk);
         float dust=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));
         gl_FragColor=vec4(c+(dust-.5)*.012,1.);
       }`
@@ -69,12 +65,12 @@ export type Light = ReturnType<typeof lighting>;
 export async function quarter() {
   const loader = new T.TextureLoader();
   const [colour, dem] = await Promise.all([albedo,heights].map(url=>loader.loadAsync(url)));
-  const soft = {value:1};
+  const soft = {value:1}, daylight = {value:1};
   const moon = new T.Mesh(new T.PlaneGeometry(1,1),new T.ShaderMaterial({
-    uniforms:{colour:{value:colour},dem:{value:dem},soft},transparent:true,depthWrite:false,
+    uniforms:{colour:{value:colour},dem:{value:dem},soft,daylight},transparent:true,depthWrite:false,
     vertexShader:`varying vec2 st; void main(){st=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader:`
-      varying vec2 st; uniform sampler2D colour,dem; uniform float soft;
+      varying vec2 st; uniform sampler2D colour,dem; uniform float soft,daylight;
       void main(){
         float r=length(st),e=max(.003,fwidth(r))+.048*soft;
         vec3 n=normalize(vec3(st,sqrt(max(0.,1.-r*r))));
@@ -85,12 +81,12 @@ export async function quarter() {
         float rock=texture2D(colour,uv,soft*3.).r;
         vec3 c=vec3(1.,.928,.745)*(.12+rock*1.13+.085*sqrt(max(0.,light)));
         float edge=smoothstep(-e,e,light)*(1.-smoothstep(1.-e,1.+e,r));
-        gl_FragColor=vec4(c,edge*.99);
+        gl_FragColor=vec4(mix(c,vec3(.456,.558,.636)+c*.446,daylight),edge*.98);
       }`
   }));
   moon.renderOrder=-1;
   moon.scale.setScalar(.008889*350);
-  return {moon,soft};
+  return {moon,soft,daylight};
 }
 
 // 5 ribs, a hollow round the stem, a smaller calyx and a local bruise. All dimensions in metres.
