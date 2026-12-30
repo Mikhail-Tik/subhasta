@@ -1,0 +1,118 @@
+import {type C,grad,random,line} from './canvas'
+import {valley} from './groves'
+import {bank,center,bearing,surface,split,shortSide,stones,grades,type Hull} from './flow'
+import {clamp,fade} from './pilot'
+import {stone,spray,ripples} from './current'
+import {buildHull} from './hull'
+const {sin,abs}=Math
+export function bend(){
+ const {sky,trees}=valley(),hull=buildHull(),wave=ripples()
+ const rocks=[stone(45),stone(26),stone(17)],foam=[spray(12),spray(8)]
+ return (c:C,p:Hull,spare:number)=>{
+   const {z,t}=p
+   const pan=640-(.19*p.yaw+.55*bearing(z+9))*740
+   const pos=p.x+center(z),h=164+7*sin(t*1.5)+p.bob*19+p.pitch*91
+   const head=4.49+surface(p,z,p.fork)
+   const project=(x:number,d:number)=>{
+     const k=760/Math.max(.5,d-z+4.2)
+     return [pan+(center(d)+x-pos)*k,h+(head-surface(p,d,Math.sign(x)))*k,k] as const
+   }
+   c.drawImage(sky,clamp(pan-640,-362,360)-390,h-243)
+   c.fillStyle=grad(c,h,560,'#bcae88','#656d5c','#374b40','#273e39','#454c3c','#21352f')
+   c.fillRect(0,h+22,1280,760-h)
+   // A pair of perspective meshes, split at the island. Render from far
+   // to near, so a standing crest can hide the trough beyond it.
+   const fork=split(p)
+   for(const s of [-1,1]){
+     let prev=h+22
+     const step=spare===2?7:4
+     for(let j=23;j<688;j+=step){
+       const d=z+3413/j-4.2,k=j/4.49
+       const y=h+(head-surface(p,d,s))*k
+       const x=pan+(center(d)-pos)*k
+       const w=Math.max(0,Math.min(1280,x))
+       const left=s<0?0:w,width=s<0?w:1280-w
+       if(width>0&&y>prev){
+         const v=(((d-p.t*.62)*13.4)%432+432)%432
+         const size=Math.min(750,115000/(j+24)),u=768+((pos*23-pan*.36+9*sin(d+t))%657)
+         const delta=y-prev
+         c.globalAlpha=.87
+         c.drawImage(wave,u+size*left/1280,v,size*width/1280,Math.min(28,step*21500/(j*j)+1.5),left,prev,width,delta+.8)
+         if(p.leg&&s===shortSide(p)&&abs(d-fork)<6){
+            c.globalAlpha=fade((6-abs(d-fork))/3)*.77;c.fillStyle=d<fork?'#173733':'#d2d7bf';c.fillRect(left,prev,width,delta+.6)
+         }
+       }
+       prev=y
+     }
+   }
+   c.globalAlpha=1
+   const r=random(12)
+   for(let j=0;j<(spare?48:146);j++){
+     const q=r(),x=pan+191+(r()+r()-1)*(74+q*245)
+     c.globalAlpha=(.51+.48*sin(j*10+t*4))*(1-q*.8)
+     c.fillStyle='#ffe2a3';c.fillRect(x+7*sin(t+j),h+q*q*334+18,3+r()*27,1+q*2)
+   }
+   c.globalAlpha=1
+   for(let j=Math.floor((z+206)/9);j*9-z>1;j--){
+      const d=j*9
+      for(const s of [-1,1]){
+        const [x,y,k]=project(bank(d)*s,d)
+        const w=k*(24+3*sin(j)),height=k*(s<0?6.4+3*sin(j*.51+s):12+3.8*sin(j*.51+s))
+        const left=x+s*w*.34-.5*w
+        if(left>1280||left+w<0)continue
+        const a=trees[(j%2)*2+(s>0?1:0)]
+        c.globalAlpha=clamp((207-d+z)/146)
+        if(spare<2&&d-z<122){
+          c.save();c.globalAlpha*=.38;c.translate(left,y);c.scale(1,-1);c.drawImage(a,0,-height*.55,w,height*.6);c.restore()
+        }
+        c.drawImage(a,left,y-height*.945,w,height)
+      }
+   }
+   c.globalAlpha=1
+   for(const e of grades[p.leg]){
+     if(e-z< -1||e-z>150)continue
+     const two=p.leg&&e===fork
+     for(const s of [-1,1]){
+       const sharp=two&&s===shortSide(p)
+       const [mid,v,k]=project(s*7.4,e-1)
+       const alpha=fade((157-e+z)/95)
+       c.globalAlpha=alpha
+       if(sharp){
+         line(c,'#e2edd9',k*.105,mid-5*k,v,mid+5*k,v)
+         line(c,'#ffedb7',k*.056,mid-4.8*k,v+3,mid+4.8*k,v+3)
+       }
+       for(let i=0;i<14;i++){
+         const f=(t*(sharp?1.32:.8)+i*.813)%1
+         const d=e+1+sin(i*2.1+s)*3+f*3
+         const [x,y,m]=project(s*(7.5+sin(i*33)*5.3),d)
+         if(d<z-.2||x< -4*m||x>1280+4*m)continue
+         c.globalAlpha=alpha*sin(f*3.14)*(sharp?.94:two?.36:.79)
+         c.drawImage(foam[i%2],x-4*m,y-(.94+f*.23)*m,8*m,(sharp?2:1.42)*m)
+       }
+       c.globalAlpha=1
+     }
+   }
+   for(const b of stones(p).reverse()){
+     if(b.z-z< -2||b.z-z>166)continue
+     const [x,y,k]=project(b.x,b.z)
+     if(x< -4*k||x>1280+4*k)continue
+     const w=k*b.r
+     c.globalAlpha=fade((166-b.z+z)/99)
+     c.drawImage(rocks[Math.floor(b.z)%3],x-w,y-w*.87,2*w,w)
+     c.drawImage(foam[0],x-1.71*w+w*.12*sin(t*3),y-w*.38,3.55*w,w*.73)
+   }
+   c.globalAlpha=1
+   hull(c,p)
+   if(p.splash>0||p.chop>.32){
+    for(let i=0;i<(spare?66:182);i++){
+     const u=(p.t*1.41+i*.461)%1,s=i%2?-1:1
+     const power=(.24+p.splash)*(.39+1.23*r())+p.chop*.23
+     const x=640+s*(242+334*r()+u*(r()-.48)*300),y=546-111*r()-u*(1-u)*954*power
+     c.globalAlpha=Math.min(1,p.chop+p.splash)*sin(u*3.14)
+     line(c,'#ffffeed9',.7+r()*2,x,y,x+s*(r()-.5)*5,y+(u-.5)*19)
+    }
+    c.globalAlpha=1
+   }
+   c.fillStyle=grad(c,560,160,'#1f120500','#130d0780');c.fillRect(0,560,1280,160)
+ }
+}

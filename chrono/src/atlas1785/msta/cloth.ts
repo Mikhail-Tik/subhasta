@@ -85,7 +85,7 @@ export function deck(){
  return c.canvas
 }
 
-function sack(c:C,r:()=>number,i:number,wet:boolean){
+export function sack(c:C,r:()=>number,i:number,wet:boolean){
  const shape='M-13 -41Q-42 -44 -54 -26C-64 -19 -63 5 -58 20Q-67 30 -56 30C-21 39 27 41 46 27L58 29L54 17Q61 -1 55 -16C48 -35 37 -37 14 -42L5 -50L-5 -48Z'
  const light=i%3?['#59432d','#a68252','#d4b17a','#f5dfab']:['#513f2b','#87623c','#b88f5e','#e3c589']
  c.save()

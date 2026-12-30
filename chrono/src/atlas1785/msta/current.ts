@@ -2,7 +2,7 @@ import {grad,line,paper,patch,random,type C} from './canvas'
 import {clamp,fade,gap,ledges,type Pilot} from './pilot'
 const sin=Math.sin,cos=Math.cos
 // Two independent wave trains. Project horizontal strips onto the water plane.
-function ripples(){
+export function ripples(){
  const w=768,h=432,c=paper(w,h),r=random(39)
  const field=c.createImageData(w,h),a=field.data
  const noise=Float32Array.from({length:65536},r)
@@ -23,7 +23,7 @@ function ripples(){
  for(let m=0;m<3;m++)for(let j=0;j<2;j++)pair.drawImage(c.canvas,m*w,j*h)
  return pair.canvas
 }
-function stone(seed:number){
+export function stone(seed:number){
  const c=paper(360,160),r=random(seed)
  const a=[5,142,38,69+r()*41,91,39+r()*44,177,9+r()*54,257,31+r()*50,320,81+r()*25,355,144]
  c.beginPath();c.moveTo(5,142);for(let k=2;k<a.length;k+=2)c.lineTo(a[k],a[k+1]);c.closePath();c.clip()
@@ -38,7 +38,7 @@ function stone(seed:number){
  c.strokeStyle='#f1d19888';c.lineWidth=7;c.stroke()
  return c.canvas
 }
-function spray(seed:number){
+export function spray(seed:number){
  const c=paper(680,148),r=random(seed)
  for(let i=0;i<3200;i++){
    const x=r()*680,y=85+sin(x*.017+seed)*9+(r()-.5)*r()*94,h=r()**3*12+.46

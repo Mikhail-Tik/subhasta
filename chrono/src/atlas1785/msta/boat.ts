@@ -59,7 +59,7 @@ export function arm(){
  }
  return c.canvas
 }
-function tiller(){
+export function tiller(){
  const c=paper(200,660),r=random()
  c.scale(2,2);c.translate(50,11)
  c.save()
