@@ -211,6 +211,26 @@
    "rights": "Made in this project (chrono/tools/lomonosov, Blender). No outside part",
    "used": "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)",
    "read": "2026-12-29"
+  },
+  {
+   "key": "gonets",
+   "file": "chrono/src/open/gonets.webp",
+   "title": "Первый экран, вход «Гонец»: рассвет на дороге из Бородина",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project: a frame of the courier's scene (codex/astra-g2, chrono/briefs/astra-g2/shag-7/sun-after.jpg) drawn by ChronoGlobe",
+   "used": "chrono/src/open (ChronoGlobe, первый экран)",
+   "read": "2026-12-30"
+  },
+  {
+   "key": "gallij",
+   "file": "chrono/src/open/gallij.webp",
+   "title": "Первый экран, вход «Галлий»: капля металла на ладони",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project: a frame of the gallium scene (codex/himiya-gallij, chrono/briefs/himiya-gallij/shag-1/ladon.jpg) drawn by ChronoGlobe; the hand is MakeHuman, CC0",
+   "used": "chrono/src/open (ChronoGlobe, первый экран)",
+   "read": "2026-12-30"
   }
  ]
 }

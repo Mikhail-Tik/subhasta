@@ -1,0 +1,45 @@
+/* Первый экран: две картинки во весь экран, на каждой четыре строки. Тёплый, крупный, неподвижный. */
+.op{--pad:clamp(22px,4.4vw,110px);position:fixed;inset:0;z-index:20;display:flex;overflow:hidden;background:#1a110b;color:#fff3dd;font-family:var(--sans);transition:opacity .8s ease}
+.op h1{position:absolute;z-index:2;top:clamp(16px,3.4vh,44px);left:var(--pad);margin:0;font:500 clamp(18px,1.55vw,34px)/1 var(--serif);letter-spacing:.03em;text-shadow:0 1px 10px #0009;pointer-events:none;transition:opacity .4s}
+.op-door{position:relative;flex:1 1 0;min-width:0;min-height:0;overflow:hidden;color:inherit;text-decoration:none;background:#4a3020;transition:flex-grow .7s cubic-bezier(.6,0,.2,1)}
+.op-door[data-place=gonets]{background:linear-gradient(#c9a99b,#6b5749 45%,#33271f)}
+.op-door[data-place=gallij]{background:radial-gradient(#b06a45,#3b1e12)}
+.op-door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .4s}
+.op-door::after{content:'';position:absolute;inset:0;background:linear-gradient(#1a0f0759,transparent 22%,transparent 38%,#1a0f07a6 72%,#1a0f07e6);transition:opacity .5s}
+.op-words{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:clamp(26px,8vh,110px);display:flex;flex-direction:column;align-items:flex-start;transition:opacity .3s}
+.op-words small{font:500 clamp(14px,1.2vw,28px)/1.3 var(--sans);color:#ffe0b0}
+.op-words b{margin:.1em 0 .12em -.04em;font:500 clamp(54px,7.4vw,170px)/.95 var(--serif)}
+.op-words span{font:500 clamp(18px,1.75vw,40px)/1.3 var(--sans)}
+.op-words i{margin-top:1.35em;padding:.72em 1.7em .78em;border-radius:99px;background:#f3c988;color:#25160a;font:600 clamp(17px,1.4vw,32px)/1.2 var(--sans);transition:background .2s}
+.op-shut i{background:#fff3dd2b;color:#ffe9cc}
+a.op-door:hover img{filter:brightness(1.07)}
+a.op-door:is(:hover,:focus-visible) i{background:#ffe0ae}
+.op-door:focus{outline:none}
+a.op-door:focus-visible i{outline:3px solid #fff;outline-offset:4px}
+.op-door em{position:absolute;z-index:1;left:0;right:0;bottom:clamp(26px,8vh,110px);padding:0 var(--pad);text-align:center;font:500 clamp(20px,2vw,46px)/1.3 var(--serif);opacity:0;transition:opacity .5s .3s;pointer-events:none}
+
+/* место открывается: его картинка занимает весь экран */
+.op[data-entering]{pointer-events:none}
+.op[data-entering] h1,.op[data-entering] .op-words{opacity:0}
+.op[data-entering] .op-door:not([data-chosen]){flex-grow:.0001}
+.op [data-chosen] em{opacity:1}
+.op[data-gone]{opacity:0}
+
+.op-home{position:fixed;z-index:19;top:clamp(8px,1.6vh,24px);right:clamp(10px,1.8vw,40px);padding:.7em .8em;color:#f6e9ce;font:500 clamp(15px,1.16vw,30px)/1.2 Georgia,serif;text-decoration:none;text-shadow:0 1px 4px #0a0b12,0 2px 12px #020208;opacity:.8}
+.op-home:is(:hover,:focus-visible){opacity:1}
+
+/* телефон и любой высокий экран: один вход над другим */
+@media (max-aspect-ratio:1/1){
+  .op{flex-direction:column}
+  .op-words,.op-door em{bottom:clamp(18px,3.4vh,60px)}
+  .op-words b{font-size:clamp(46px,12.5vw,150px)}
+  .op-words span{font-size:clamp(17px,4.4vw,40px)}
+  .op-words small{font-size:clamp(14px,3.5vw,30px)}
+  .op-words i{margin-top:.8em;font-size:clamp(17px,4.2vw,34px)}
+}
+/* низкий экран: телефон на боку */
+@media (max-height:480px){
+  .op-words b{font-size:15vh}
+  .op-words i{margin-top:.7em;padding-block:.5em}
+}
+@media (prefers-reduced-motion:reduce){.op,.op *{transition-duration:.01s!important;transition-delay:0s!important}}

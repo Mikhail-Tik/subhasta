@@ -56,7 +56,7 @@ try {
   const report=(name,data)=>writeFileSync(join(dir,name+'.json'),JSON.stringify(data,null,2)+'\n');
   const flag=key=>process.argv.includes('--'+key);
   const goto=async (query='')=>{
-    await page.goto(origin+'/chrono/index.html'+query+'#gagarin-1961');
+    await page.goto(origin+'/chrono/index.html?all'+query.replace('?','&')+'#gagarin-1961');
     await page.waitForFunction(()=>window.__flight);
   };
   const ready=()=>page.waitForFunction(()=>window.__flight.settled);

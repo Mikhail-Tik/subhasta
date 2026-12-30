@@ -1,8 +1,8 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 401,
-  "open": 401,
+  "pictures": 403,
+  "open": 403,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
@@ -540,6 +540,38 @@
    "w": 760,
    "h": 966,
    "kb": 211,
+   "status": "open"
+  },
+  {
+   "key": "gallij",
+   "file": "chrono/src/open/gallij.webp",
+   "used": [
+    "chrono/src/open (ChronoGlobe, первый экран)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: a frame of the gallium scene (codex/himiya-gallij, chrono/briefs/himiya-gallij/shag-1/ladon.jpg) drawn by ChronoGlobe; the hand is MakeHuman, CC0",
+   "title": "Первый экран, вход «Галлий»: капля металла на ладони",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 1920,
+   "h": 1080,
+   "kb": 91,
+   "status": "open"
+  },
+  {
+   "key": "gonets",
+   "file": "chrono/src/open/gonets.webp",
+   "used": [
+    "chrono/src/open (ChronoGlobe, первый экран)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: a frame of the courier's scene (codex/astra-g2, chrono/briefs/astra-g2/shag-7/sun-after.jpg) drawn by ChronoGlobe",
+   "title": "Первый экран, вход «Гонец»: рассвет на дороге из Бородина",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 1920,
+   "h": 1080,
+   "kb": 207,
    "status": "open"
   },
   {

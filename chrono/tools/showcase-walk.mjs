@@ -24,7 +24,7 @@ const server = createServer((req, res) => {
   createReadStream(file).pipe(res);
 }).listen(0, '127.0.0.1');
 await new Promise((r) => server.once('listening', r));
-const url = `http://127.0.0.1:${server.address().port}/chrono/index.html`;
+const url = `http://127.0.0.1:${server.address().port}/chrono/index.html?all`;
 const arg = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : d);
 const size = arg('--size', '1920x1080').split('x').map(Number);
 const shots = arg('--shots', '');
