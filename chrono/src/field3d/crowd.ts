@@ -43,7 +43,8 @@ import { type Lip, packLip, WHISKERS_GLSL } from './shared/whiskers';
 import { HAIR_GLSL, ROAD, WORN_GLSL, wornMain } from './shared/worn';
 import { DRESS_GLSL } from './shared/dressing';
 import { FILES_GLSL } from './shared/filefire';
-import { HOLD_GLSL } from './shared/hold';
+import { HOLD_GLSL, VOLLEY_AT } from './shared/hold';
+import { ROUND, SQUARE_GLSL } from './shared/square';
 import { type Banner, madeWay, packColours, partyOf, PARTY_GLSL } from './shared/colours';
 import { bearer, BEARER_VS, blankSheet, CLOTH_FS, clothSheet } from './shared/banner';
 import { ROOM } from './shared/lying';
@@ -152,6 +153,9 @@ export interface UnitPose {
   each?: { of: Wounded; row: number };
   /** L-115: how much wood there is about it, at the left end of its front and at the right, 0…1 (shared/torn.ts) */
   wood?: Shade;
+  /** L-132: in square, or on its way into it or out of it: how many stood in the ranks when it was formed; while it stands — from when to when its first rank has the bayonets down, and the
+   *  second its third rank fires (the second rank fires at `volley`) */
+  square?: { count: number; from: number; till: number; second: number };
   /** L-129: it is hand to hand, or on its way to it or from it: how the fight moves its men (shared/fray.ts) */
   fray?: Fray;
   /** each man in his own step (the route step), not in the cadence of the ranks */
@@ -327,7 +331,7 @@ float ground(vec2 xz) {
 #if !defined(NAP_HORSE) && !defined(NAP_GUN) && !defined(COLOURS)
 #define ON_FOOT
 #endif
-${GUNNERS_GLSL}/* a man's place in his unit: x to the right of the unit's centre, z behind its front; z = his own turn; w = his rank.
+${GUNNERS_GLSL}${SQUARE_GLSL}/* a man's place in his unit: x to the right of the unit's centre, z behind its front; z = his own turn; w = his rank.
    n: his number in the unit (the last numbers are the first places to empty), alive: how many stand */
 float pairStep(float men) { return min(${OPEN.pair.toFixed(1)}, ${OPEN.front.toFixed(1)} / max(1.0, ceil(men / 2.0) - 1.0)); }
 vec4 slot(float form, float n, float seed, float alive, vec4 g, vec4 h) {
@@ -346,16 +350,8 @@ vec4 slot(float form, float n, float seed, float alive, vec4 g, vec4 h) {
     float d = floor(n / (cf * R) + 0.0001), m = n - d * cf * R, F = min(cf, max(1.0, ceil((alive - d * cf * R) / R))), f = floor(m / R + 0.0001), r = m - f * R;
     return vec4((f - (F - 1.0) * 0.5) * sf + j1 * 0.15, (d * R + r) * sr + d * 1.95 + j2 * 0.14, 0.0, r);
   }
-  if (form < 2.5) {
-    float per = ceil(h.z / 4.0);
-    float face = floor(n / per), k = n - face * per;
-    float deep = max(R, 2.0), along = ceil(per / deep);
-    float a = mod(k, along), r = floor(k / along);
-    float half_ = along * sf * 0.5;
-    vec3 p = vec3(a * sf - half_ + sf * 0.5 + j1 * 0.05, 0.0, -half_ - sf * 0.5 + r * sr + j2 * 0.05);
-    p = ry(p, face * 1.5707963);
-    return vec4(p.x, p.z, face * 1.5707963, r);
-  }
+  /* L-132: the square (shared/square.ts): alive is here how many stood in the ranks when it was formed */
+  if (form < 2.5) return squareAt(n, alive, g, j1, j2);
   if (form < 3.5) {
     /* open order: pairs, on the front of their own battalion, scattered in depth (drill.ts OPEN) */
     float k = sf / 0.62, pr = floor(n / 2.0), m = mod(n, 2.0), Pn = ceil(alive / 2.0);
@@ -413,6 +409,7 @@ vec4 oslot(float form, float k, float K, float alive, vec4 g, vec4 h, float lead
     float z0 = dv * (R * sr + 1.95), xr = W * 0.5 - halfc * W * 0.5;
     return role < 0.5 ? vec4(xr + (halfc < 0.5 ? 0.75 : -0.5 * sf), halfc < 0.5 ? z0 : z0 - 0.62, 0.0, 0.0) : vec4(xr - along * W * 0.5 - inward * sf, z0 + (R - 1.0) * sr + 0.65, 0.0, R);
   }
+  if (form < 2.5) return squareOfficer((c + along) / C, inward, role, alive, g);
   if (form > 3.5 && form < 4.5) {
     float rows = ceil(alive / 8.0), dz = max(sr * 2.0, 1.3), len = rows * dz / C;
     return vec4((role < 0.5 || role > 2.5 && role < 3.5 ? 1.0 : -1.0) * (3.5 * max(sf, 0.7) + 1.1), c * len + (role < 0.5 ? 0.4 : (role / 6.0) * len), 0.0, 0.0);
@@ -430,6 +427,8 @@ vec4 stray(float form, float n, float alive, float seed, float row, vec2 a, floa
     q.y = loose * (0.42 * sin(a.x * 0.09 + row * 1.7 + uTime * 0.011) + 0.2 * sin(a.x * 0.27 + row * 0.9)) + (h2 - 0.5) * 0.42 * loose;
     q.x = loose * (h1 * 0.24 + 0.05 * sin(uTime * (0.15 + 0.2 * h3) + seed * 9.0));
     q.z = loose * h1 * 0.22;
+  } else if (form < 2.5) {
+    q.y = loose * (h2 - 0.5) * 0.3; q.x = loose * h1 * 0.16; q.z = loose * h1 * 0.18;
   } else if (form > 3.5 && form < 4.5) {
     float last = max(0.0, (n + 1.0) / max(alive, 1.0) - 0.88) / 0.12;
     q.y = loose * (last * last * (6.0 + 34.0 * h2) + (h2 - 0.5) * 0.5); q.x = loose * h1 * 0.5;
@@ -449,7 +448,7 @@ float gAlone = 0.0, gLed = 0.0;
    from his place, to his right and back, how far he has turned, and how far he has ridden for himself. gPace — his horse's own gait in the mêlée; gFight — how far he
    is in it; gHome — −1 while he rides with his back to the enemy */
 float gPace = 0.0, gFight = 0.0, gHome = 1.0;
-vec4 bouted(vec4 p, float row, float n, bool flip, float seed, vec2 at, float t) {
+vec4 bouted(vec4 p, float row, float n, bool flip, float seed, vec2 at, float t, float around) {
   float f = floor(n / 2.0) - floor(ceil(p.x / 2.0) / 2.0), i = 2.0 * (flip ? -f : f) + mod(n, 2.0), col = floor((i + 0.5) / ${MIX.rows}.0), q = i - col * ${MIX.rows}.0, rw = q - ${((MIX.rows - 1) / 2).toFixed(1)};
   float u = 2.0 * col + 1.0, s = u < 0.0 ? -1.0 : 1.0, key = abs(u) * 11.0 + rw * s + 5.0, ka = hash11(key * 3.7), kb = hash11(key * 5.3), odd = mod(col, 2.0);
   vec2 c0 = vec2((col + 0.5) * ${MIX.wide} + s * (ka - 0.5) * 0.9, rw * ${MIX.deep} + (odd > 0.5 ? -0.8 : 0.8) + s * (kb - 0.5) * 0.5);
@@ -459,7 +458,7 @@ vec4 bouted(vec4 p, float row, float n, bool flip, float seed, vec2 at, float t)
   float leaves = p.y + (flees ? (${MIX.rows - 1}.0 - q) * 0.3 : 3.0 + q * 0.3), from = flees ? leaves : p.z + late, w = ${MIX.wheel}, R = ${MIX.radius}, out_ = flees ? ${MIX.out.toFixed(1)} : ${MIX.after.toFixed(1)};
   float A = PI * smoothstep(from, from + w, t), B = PI * smoothstep(p.w + late, p.w + late + w, t);
   vec2 d = vec2(side * R * (cos(B) - cos(A)), R * (sin(B) - sin(A)));
-  float turn = side * (flees ? B : A + B), o1 = smoothstep(-13.0, -3.0, t), o2 = smoothstep(p.w + 6.0, p.w + 16.0, t), open_ = o1 * (1.0 - o2), gone = met ? smoothstep(leaves, leaves + out_, t) : 1.0;
+  float turn = side * (flees ? B : A + B), o1 = p.y < -500.0 ? t > 0.0 ? 1.0 : 1.0 - smoothstep(${(ROUND.opens / 2).toFixed(1)}, ${ROUND.opens.toFixed(1)}, -1000.0 - p.y) : smoothstep(-13.0, -3.0, t), o2 = smoothstep(p.w + 6.0, p.w + 16.0, t), open_ = o1 * (1.0 - o2), gone = met ? smoothstep(leaves, leaves + out_, t) : 1.0;
   float zo = q * (${MIX.open} + 0.8 * hash11(u * 5.9 + row * 3.3 + 300.0)) + 6.0 * (hash11(u * 3.1 + row * 7.7 + 300.0) - 0.5) + 0.3 * (h - 0.5) + 3.4 * sin(at.x * 0.13 + row * 2.3) + 1.9 * sin(at.x * 0.31 + row * 4.1);
   vec2 o = open_ * vec2(3.0 * (hash11(seed * 71.3) - 0.5) * (1.0 - 0.6 * smoothstep(-6.0, 0.0, t) * (1.0 - gone)), zo - at.y);
   d += o;
@@ -477,6 +476,8 @@ vec4 bouted(vec4 p, float row, float n, bool flip, float seed, vec2 at, float t)
     gFight = smoothstep(1.0, 5.0, t) * (1.0 - smoothstep(leaves - 1.0, leaves + 1.0, t));
     gPace = t < ${(MIX.into - 2).toFixed(1)} ? 3.0 : 1.0;
   }
+  /* L-132: past a square to the right and to the left, out and home (shared/square.ts) */
+  if (p.y < -500.0) { vec2 q = rounded(at.x + d.x, p.y + 1000.0 - at.y - d.y, around, at.x >= 0.0 ? 1.0 : -1.0); d.x += q.x; turn += q.y; }
   return vec4(d, turn, own);
 }
 
@@ -560,7 +561,10 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   /* L-118: among the houses he has a post of his own (shared/posts.ts) */
   vec4 u8 = U(8, row); bool postA = posted(floor(u8.x)), postB = u3.y > 0.0 && posted(floor(u8.y)); vec4 pA_ = postA ? postOf(floor(u8.x), n) : vec4(0.0), pB_ = postB ? postOf(floor(u8.y), n) : vec4(0.0);
   if (pA_.y > 5e4 || pB_.y > 5e4) return false;
-  vec4 a = postA ? vec4(pA_.xyz, 0.0) : off ? oslot(u0.w, -n - 1.0, u6.y, u3.z, u1, u4, u9.z) : slot(u0.w, n, seed, u3.z, u1, u4);
+  /* L-132: a square keeps the places it was formed with: who falls leaves a gap. It stands and closes up where the line stood: the change has no way of its own */
+  bool inSquare = u0.w > 1.5 && u0.w < 2.5, toSquare = u3.y > 0.0 && u3.x > 1.5 && u3.x < 2.5; float held = u3.y > 0.0 ? u5.y : u5.x, countA = inSquare ? held : u3.z;
+  if (inSquare || toSquare) u5.y = 0.0;
+  vec4 a = postA ? vec4(pA_.xyz, 0.0) : off ? oslot(u0.w, -n - 1.0, u6.y, countA, u1, u4, u9.z) : slot(u0.w, n, seed, countA, u1, u4);
   if (a.w < -0.5) return false;
   float both = U(7, row).w;
   vec4 st = both != 0.0 && !postA ? stray(u0.w, off ? 0.0 : n, u3.z, seed, float(row), a.xy, both) : vec4(0.0);
@@ -591,7 +595,7 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
   a.y += ra.x; gBack = ra.x;
   if (u6.w < -0.5) {
     float t = uTime - u3.w;
-    vec4 b = bouted(u5, aSlot.x, n, flipA, seed, a.xy, t);
+    vec4 b = bouted(u5, aSlot.x, n, flipA, seed, a.xy, t, -1.0 - u6.w);
     a.xyz += b.xyz; own = b.w; moving = u2.x > 0.5 || t < u5.w + 5.0 || t > u5.w + 6.0 && t < u5.w + 16.0 ? 1.0 : 0.0;
   }
   vec2 pa = onA ? wa.xy - u0.xy : r2(a.xy, u0.z);
@@ -609,7 +613,8 @@ bool place(vec4 aSlot, out vec3 at, out float yaw, out float rank, out float own
     }
   }
   if (u3.y > 0.0) {
-    vec4 b = postB ? vec4(pB_.xyz, 0.0) : off ? oslot(u3.x, -n - 1.0, u6.y, u3.z, u1, u4, u9.z) : slot(u3.x, n, seed, u3.z, u1, u4);
+    float countB = toSquare ? held : u3.z;
+    vec4 b = postB ? vec4(pB_.xyz, 0.0) : off ? oslot(u3.x, -n - 1.0, u6.y, countB, u1, u4, u9.z) : slot(u3.x, n, seed, countB, u1, u4);
     if (b.w < -0.5) return false;
     vec4 sb = both != 0.0 && !postB ? stray(u3.x, off ? 0.0 : n, u3.z, seed, float(row), b.xy, both) : vec4(0.0);
     gAlone = mix(gAlone, sb.w, u3.y);
@@ -957,7 +962,12 @@ ${BEARER_VS.start}
   else if (u4.w > 0.5 && unitWalks && !run) hd = restAt(uTime, seed, true);
   else if (gait > 3.5 && gait < 4.5) {
     float tau = uTime - u3.w - hash11(seed * 3.1) * 0.35 - rank * 0.08, over = 0.0;
-    if (u4.y > 0.5 && nth > -0.5) {
+    if (U(0, row).w > 1.5 && U(0, row).w < 2.5) {
+      /* L-132: a square under horse. Its first rank has the bayonets down as long as the riders are near, the second fires at them as they come, the third at their backs */
+      vec4 u5 = U(5, row); float h = hash11(seed * 3.7), down = smoothstep(u5.y + 1.4 * h, u5.y + 1.4 * h + 1.1, uTime) * (1.0 - smoothstep(u5.z + 2.0 * h, u5.z + 2.0 * h + 1.4, uTime));
+      tau = rank < 0.5 ? -1.0 : uTime - (rank < 1.5 ? u3.w : u5.w) - hash11(seed * 3.1) * 0.9;
+      hd = rank < 0.5 ? vec3(0.0, 1.0, down) : tau < 0.0 ? vec3(0.0, 0.0, 1.0) : volleyAt(min(tau, ${VOLLEY_AT.over.toFixed(1)}), seed); calm = 1.0 - down;
+    } else if (u4.y > 0.5 && nth > -0.5) {
       /* L-111: the fire of two ranks, each file by itself (shared/filefire.ts): his file from the right of its platoon, his rank, a number of the file's own */
       vec4 u1 = U(1, row); float file = floor(nth / max(u1.y, 1.0)), right = mod(u6.z, 2.0) > 0.5 ? file : u1.x - 1.0 - file, since = uTime - u3.w;
       vec4 q = fileAt(since, u4.y, mod(right, max(4.0, floor(u4.x * 0.5))), nth - file * u1.y, seed, hash11(file * 0.317 + float(row) * 0.0719 + 0.13));
@@ -1889,7 +1899,7 @@ void main() {
   float sf = form > 3.5 && form < 4.5 ? 0.7 : u1.z, sr = form > 3.5 && form < 4.5 ? 1.3 : u1.w;
   float w = files * sf, dd = max(rows * sr, 1.0), h = u1.z > 0.9 ? 2.5 : 1.85;
   if (form > 2.5 && form < 3.5) { w = ceil(alive / 2.0) * min(${OPEN.pair.toFixed(1)}, ${OPEN.front.toFixed(1)} / max(1.0, ceil(u4.z / 2.0) - 1.0)) * u1.z / 0.62; dd = ${OPEN.deep.toFixed(1)}; }
-  if (form > 1.5 && form < 2.5) { w = ceil(ceil(u4.z / 4.0) / max(u1.y, 2.0)) * u1.z + u1.z; dd = w; }
+  if (form > 1.5 && form < 2.5) { w = 2.0 * halfSquare(alive, u1); dd = w; }
   /* a battery on its way over a bridge: one gun after another */
   if (U(7, row).x > 0.5 && !(form > 3.5 && form < 4.5)) { w = 2.4; dd = u1.x * ${GUN_STEP.toFixed(1)}; }
   /* a box of the formation's front and depth, as tall as a man (a horseman) */
@@ -2225,7 +2235,7 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
     if (p.each) { const y = p.each.of.man(p.each.row, n, out); if (y === null) return false; if (y > NONE_UP) this.deckAt = y; return true; }
     const g = this.lines[r]!;
     const seed = Math.fround(n < 0 ? seedOf(r, 7001 + (-1 - n)) : slotSeed(s, r, n)), lead = p.colours?.z ?? 0, party = -1 - n >= (s.officers ?? 0) ? 0 : partyOf(s.colours);
-    const at = (form: Formation): { x: number; z: number } | null => (n < 0 ? oslotOf(form, -1 - n, extrasOf(s), alive, g, lead) : slotOf(form, n, seed, alive, g));
+    const at = (form: Formation): { x: number; z: number } | null => { const of = form === 'square' ? p.square?.count ?? alive : alive; return n < 0 ? oslotOf(form, -1 - n, extrasOf(s), of, g, lead) : slotOf(form, n, seed, of, g); };
     const a = p.post ? this.atPost(r, false, n, seed) : at(p.form);
     if (!a || a.z > 5e4) return false;
     const w31 = Math.fround(packStray(p.loose ?? 0, p.scatter ?? 0, p.leave, p.last)), { loose, scatter, leave, last } = unpackStray(w31), time = this.uniforms.uTime!.value as number;
@@ -2414,7 +2424,8 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
       d[o + 28] = goes ? p.way! + 1 : 0; d[o + 29] = p.s ?? 0; d[o + 30] = goes ? (p.on ? 1 : 0) + (p.onTo ? 2 : 0) + (goes.across ? 4 + 0.4 * (p.turned ?? 0) : 0) : 0; d[o + 31] = packStray(p.loose ?? 0, p.scatter ?? 0, p.leave, p.last);
       if (p.fray && !goes) { d[o + 28] = p.fray.at; d[o + 29] = packFray(p.fray); d[o + 30] = 8; }
       if (p.sits && !p.formTo && !p.gate && !p.bout) { d[o + 21] = p.sits.since; d[o + 22] = p.sits.till; d[o + 23] = -1; }
-      if (p.bout && !p.formTo && !p.gate) { const q = p.bout; d[o + 20] = q.count; d[o + 21] = q.clash; d[o + 22] = q.turn; d[o + 23] = q.face; d[o + 27] = -1; }
+      if (p.bout && !p.formTo && !p.gate) { const q = p.bout; d[o + 20] = q.count; d[o + 21] = q.round ? -1000 - q.round.ahead : q.clash; d[o + 22] = q.turn; d[o + 23] = q.face; d[o + 27] = -1 - (q.round?.r ?? 0); }
+      if (p.square) { const q = p.square; if (p.formTo) { d[o + 21] = q.count; d[o + 22] = 0; } else { d[o + 20] = q.count; d[o + 21] = q.from; d[o + 22] = q.till; d[o + 23] = q.second; } }
       if (p.gate && !p.formTo) { const q = p.gate; d[o + 20] = q.off; d[o + 21] = q.half; d[o + 22] = q.lean; d[o + 23] = q.closing ? -Math.max(q.t, 1e-3) : q.t; d[o + 27] = packGate(q); }
       if (s.colours) { d[o + 34] = packColours(s.colours); d[o + 35] = p.colours?.air ?? 0; d[o + 38] = p.colours?.z ?? 0; d[o + 39] = p.colours?.v ?? 0; }
       if (s.kind === 'gun' || s.crewPerGun) { d[o + 38] = p.aim?.turn ?? 0; d[o + 39] = p.aim?.meet ?? 0; }
@@ -2424,16 +2435,16 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
          open order half a kilometre wide, is as near as the eye at its centre (the ground a formation covers is its own, so it depends
          on the second and on nothing else); the height over the ground under the unit, not over the sea. While a unit changes its
          formation its men are between the two: the nearest of the grounds on the way */
-      const a = p.post ? [...p.post.box] as [number, number, number, number] : extentOf(p.form, alive, this.lines[r]!), postA = p.post ? POST_FROM + this.posts.rowOf(p.post) : 0; let postB = 0, up = eye.y - this.groundAt(p.x, p.z);
+      const a = p.post ? [...p.post.box] as [number, number, number, number] : extentOf(p.form, p.form === 'square' ? p.square?.count ?? alive : alive, this.lines[r]!), postA = p.post ? POST_FROM + this.posts.rowOf(p.post) : 0; let postB = 0, up = eye.y - this.groundAt(p.x, p.z);
       if (this.around) this.aroundRow[r * 2] = p.post ? 0 : this.roundHouses(s, p.on ? undefined : p.rest, p.form, alive, a, Math.hypot(eye.x - p.x, eye.z - p.z));
       /* a squadron in its fight covers the ground of the mêlée before its front and that of its open ranks behind it */
-      if (p.bout && !p.formTo && !p.gate) { a[0] -= 4; a[1] += 4; if (p.bout.clash > 0) a[2] -= MIX.gap + MIX.rows * MIX.deep * 0.5 + 6; a[3] += MIX.rows * MIX.open; }
+      if (p.bout && !p.formTo && !p.gate) { a[0] -= 4; a[1] += 4; if (p.bout.clash > 0) a[2] -= MIX.gap + MIX.rows * MIX.deep * 0.5 + 6; a[3] += MIX.rows * MIX.open; if (p.bout.round) { a[0] -= p.bout.round.r; a[1] += p.bout.round.r; } }
       if (p.over) { const w = Math.hypot(p.toX!, p.toZ!); a[0] -= w; a[1] += w; a[2] -= w; a[3] += w; }
       if (p.wood) { const w = Math.max(p.wood[0], p.wood[1]) * TORN_MOST; const deep = a[3]; a[0] -= w; a[1] += w; a[2] -= w; a[3] += w + (TORN_BACK - TORN_MOST) + TORN.tail * Math.max(0, deep); }
       if (p.fray) { a[0] -= FRAY_WIDE; a[1] += FRAY_WIDE; a[2] -= FRAY_MOST; a[3] += FRAY_MOST; }
       let near = outside(eye.x - p.x, eye.z - p.z, p.yaw, a);
       if (p.formTo) {
-        const b = p.postTo ? p.postTo.box : extentOf(p.formTo, alive, this.lines[r]!); if (p.postTo) postB = POST_FROM + this.posts.rowOf(p.postTo);
+        const b = p.postTo ? p.postTo.box : extentOf(p.formTo, p.formTo === 'square' ? p.square?.count ?? alive : alive, this.lines[r]!); if (p.postTo) postB = POST_FROM + this.posts.rowOf(p.postTo);
         if (this.around) this.aroundRow[r * 2 + 1] = p.postTo ? 0 : this.roundHouses(s, p.onTo ? undefined : p.restTo, p.formTo, alive, b, Math.hypot(eye.x - p.x, eye.z - p.z));
         const turn = (p.yawTo ?? p.yaw) - p.yaw, dy = turn - 2 * Math.PI * Math.floor((turn + Math.PI) / (2 * Math.PI));
         for (let i = 1; i <= 4; i++) { const e = i / 4; near = Math.min(near, outside(eye.x - p.x - (p.toX ?? 0) * e, eye.z - p.z - (p.toZ ?? 0) * e, p.yaw + dy * e, a.map((v, k) => v + (b[k]! - v) * e))); }

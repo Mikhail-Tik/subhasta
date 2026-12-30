@@ -15,6 +15,7 @@ import { bentLine, DRESS, woundColumn } from './shared/dressing';
 import type { Formation } from './crowd';
 import { LIMBER, TEAM } from './geometry';
 import { easeOf, gunnerAt, POSTS, READY } from './shared/gunners';
+import { halfSquare, ROUND, rounded, squareAt, squareOfficer } from './shared/square';
 
 const frac = (x: number): number => x - Math.floor(x);
 /** The shaders' hash (COMMON's hash11), on the CPU. */
@@ -74,8 +75,8 @@ export function slotOf(form: Formation, n: number, seed: number, alive: number, 
     if (m < POSTS) { const o = gunnerAt(m, READY), e = easeOf(seed); return { x: gx + o.x + e.x, z: o.z + e.z, turn: o.face + e.turn, rank: 0 }; }
     return { x: gx + (m % 2 === 0 ? -1.45 : 1.45) + j1 * 0.2, z: LIMBER - 0.6 + Math.floor((m - 7) / 2) * 0.9 + j2 * 0.2, turn: 0, rank: 0 };
   }
-  /* the square is not used by the armies on the field */
-  return { x: 0, z: 0, turn: 0, rank: 0 };
+  /* L-132: the square (shared/square.ts); `alive` is here how many stood in the ranks when it was formed: who falls leaves a gap */
+  return squareAt(n, alive, g, j1, j2);
 }
 
 /* ───────── living ranks (BOARD L-77) ─────────
@@ -93,6 +94,9 @@ export function stray(form: Formation, n: number, alive: number, seed: number, r
     dz = loose * (0.42 * Math.sin(x * 0.09 + row * 1.7 + t * 0.011) + 0.2 * Math.sin(x * 0.27 + row * 0.9)) + (h2 - 0.5) * 0.42 * loose;
     dx = loose * (h1 * 0.24 + 0.05 * Math.sin(t * (0.15 + 0.2 * h3) + seed * 9));
     turn = loose * h1 * 0.22;
+  } else if (form === 'square') {
+    /* L-132: shoulder to shoulder, yet no ruled line */
+    dx = loose * h1 * 0.16; dz = loose * (h2 - 0.5) * 0.3; turn = loose * h1 * 0.18;
   } else if (form === 'march') {
     /* the last tenth of a column falls behind, the last man the farthest */
     const last = Math.max(0, (n + 1) / Math.max(alive, 1) - 0.88) / 0.12;
@@ -150,7 +154,8 @@ export function waveOf(far: number, seed: number, back: number): WaveStep[] {
 export const MIX = { wide: 4.5, deep: 3.6, rows: 9, gap: 16, ring: 0.74, before: 4, into: 9, out: 10, after: 16, wheel: 3.4, radius: 1.3, open: 2.7 } as const;
 /** A squadron's fight, in seconds from its halt: `count` — how many rode out, `clash` — when it breaks off (0: it met nobody, it wheels off before foot), `turn` — when its
  *  riders turn about, `face` — when they face the enemy again */
-export interface Bout { count: number; clash: number; turn: number; face: number }
+export interface Bout { count: number; clash: number; turn: number; face: number; /** L-132: the square they ride round: how far ahead of the squadron's place its middle is now, m (below zero: they are past it), and how
+ *  far out the way round it lies */ round?: { ahead: number; r: number } }
 const sstep = (a: number, b: number, v: number): number => { const k = Math.min(1, Math.max(0, (v - a) / (b - a))); return k * k * (3 - 2 * k); };
 /** Where the pair is that the n-th rider fights in, m from the middle of his front: to its right and behind it; `a`, `b` — the pair's own two numbers; `q` — how many of the nine
  *  rows his comrades have before him: 0…3 ride farther than half-way in */
@@ -169,7 +174,7 @@ export function bouted(p: Bout, row: number, n: number, flip: boolean, seed: num
   const A = Math.PI * sstep(from, from + MIX.wheel, t), B = Math.PI * sstep(p.face + late, p.face + late + MIX.wheel, t);
   let dx = side * MIX.radius * (Math.cos(B) - Math.cos(A)), dz = MIX.radius * (Math.sin(B) - Math.sin(A)), turn = side * (flees ? B : A + B), fight = 0;
   /* the ranks open on the way, nine deep, so that a horse has room to turn; no rider keeps to the file of the one before him, some files hang back, and the front is no straight line */
-  const open = sstep(-13, -3, t) * (1 - sstep(p.face + 6, p.face + 16, t)), k1 = hash11(c.u * 3.1 + row * 7.7 + 300), k2 = hash11(c.u * 5.9 + row * 3.3 + 300);
+  const o1 = p.round ? (t > 0 ? 1 : 1 - sstep(ROUND.opens / 2, ROUND.opens, p.round.ahead)) : sstep(-13, -3, t), open = o1 * (1 - sstep(p.face + 6, p.face + 16, t)), k1 = hash11(c.u * 3.1 + row * 7.7 + 300), k2 = hash11(c.u * 5.9 + row * 3.3 + 300);
   const zo = c.q * (MIX.open + 0.8 * k2) + 6 * (k1 - 0.5) + 0.3 * (h - 0.5) + 3.4 * Math.sin(x * 0.13 + row * 2.3) + 1.9 * Math.sin(x * 0.31 + row * 4.1), gone = met ? sstep(off, off + (flees ? MIX.out : MIX.after), t) : 1;
   const xo = 3 * (hash11(seed * 71.3) - 0.5) * (1 - 0.6 * sstep(-6, 0, t) * (1 - gone));
   dx += open * xo; dz += open * (zo - z);
@@ -184,6 +189,8 @@ export function bouted(p: Bout, row: number, n: number, flip: boolean, seed: num
     turn += flees ? way - (way > 0.5 * Math.PI ? way - Math.PI : way + Math.PI) * (A / Math.PI) : way * (1 - sstep(off, off + 3, t));
     fight = sstep(1, 5, t) * (1 - sstep(off - 1, off + 1, t));
   }
+  /* L-132: past a square to the right and to the left, out and home */
+  if (p.round) { const q = rounded(x + dx, -(z + dz) - p.round.ahead, p.round.r, x >= 0); dx += q.x; turn += q.turn; }
   return { x: dx, z: dz, turn, fight };
 }
 /** A ride of `gone` m from a stand to a stand: at the trot until the last `near` m, then faster, `top` m/s at the most; `at` — how far they are at a second of it, and at what speed */
@@ -272,7 +279,7 @@ export function extentOf(form: Formation, alive: number, g: Lines): [number, num
   if (form === 'column') return side((Math.max(g.columnFiles, 1) - 1) * 0.5 * sf + 0.1, -0.1, depthOf(form, alive, g) + 0.1);
   if (form === 'march') return side(3.5 * Math.max(sf, 0.7) + 0.15, -0.2, depthOf(form, alive, g) + 0.2);
   if (form === 'open') { const k = sf / 0.62; return side(((Math.ceil(alive / 2) - 1) * 0.5 * pairStep(g.men) + 1.95) * k, -1.5 * k, (OPEN.deep + 1.5) * k); }
-  if (form === 'square') { const along = Math.ceil(Math.ceil(g.men / 4) / Math.max(R, 2)), h = along * sf * 0.5 + Math.max(R, 2) * sr; return side(h, -h, h); }
+  if (form === 'square') { const h = halfSquare(alive, g) + 0.1; return side(h, -0.1, 2 * h - 0.1); }
   const w = (g.files - 1) * 0.5 * sf;
   if (form === 'team') return side(w + 0.7, Math.min(...TEAM) - 0.1, Math.max(...TEAM) + 0.1);
   const last = Math.floor(Math.max(0, Math.max(g.crewPerGun, 1) - 1 - (form === 'crew' ? 7 : 0)) / 2);
@@ -303,6 +310,7 @@ export function oslotOf(form: Formation, k: number, K: number, alive: number, g:
     const dv = Math.min(Math.floor(c / 2), divs - 1), halfc = c % 2, z0 = dv * (R * sr + DIVISION_GAP), xr = W * 0.5 - halfc * W * 0.5;
     return role === 0 ? { x: xr + (halfc === 0 ? 0.75 : -0.5 * sf), z: halfc === 0 ? z0 : z0 - 0.62, turn: 0, rank: 0 } : { x: xr - along * W * 0.5 - inward * sf, z: z0 + (R - 1) * sr + 0.65, turn: 0, rank: R };
   }
+  if (form === 'square') return squareOfficer((c + along) / C, inward, role, alive, g);
   if (form === 'march') {
     const rows = Math.ceil(alive / 8), dz = Math.max(sr * 2, 1.3), len = (rows * dz) / C;
     return { x: (role === 0 || role === 3 ? 1 : -1) * (3.5 * Math.max(sf, 0.7) + 1.1), z: c * len + (role === 0 ? 0.4 : (role / 6) * len), turn: 0, rank: 0 };
@@ -316,5 +324,6 @@ export function depthOf(form: Formation, alive: number, g: Lines): number {
   if (form === 'column') { const rows = columnRanks(alive, g); return rows * g.rankSpacing + Math.floor(rows / Math.max(g.ranks, 1)) * DIVISION_GAP; }
   if (form === 'march') return Math.ceil(alive / 8) * Math.max(g.rankSpacing * 2, 1.3);
   if (form === 'team') return TEAM[1] + 1.5;
+  if (form === 'square') return 2 * halfSquare(alive, g);
   return 8;
 }

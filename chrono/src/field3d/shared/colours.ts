@@ -13,6 +13,7 @@
    Ours, a reconstruction: which regiment has which cloth and which dye, how a battalion of the scheme is counted into regiments, the Russians' places (after
    the French regulation), the size of the French cloth and poles, how the silk hangs. The allies of France, whose colours no source read here describes, have none.
    No three.js here: data and functions of the second. */
+import { SQUARE } from './square';
 import type { Formation } from '../crowd';
 
 /** what is on the cloth: the pattern of 1797, that of Alexander I, the French eagle's three stripes, a battalion's plain ensign */
@@ -105,7 +106,7 @@ export function madeWay(form: Formation, x: number, z: number, alive: number, g:
 export function partyPlace(form: Formation, j: number, party: number, companies: number, alive: number, g: { ranks: number; fileSpacing: number; rankSpacing: number; columnFiles: number }, lead: number): { x: number; z: number } | null {
   const nb = party - 2, sf = g.fileSpacing, across = (j < nb ? (nb - 1) / 2 - j : j === nb ? (nb + 1) / 2 : -(nb + 1) / 2) * sf;
   if (form === 'line' || form === 'column') return { x: partyMid(form, alive, g) + across, z: form === 'line' ? lead : POST.rank };
-  if (form === 'square') return { x: across * 1.3, z: 0 };
+  if (form === 'square') return { x: across * 1.3, z: SQUARE.colours };
   if (form === 'march') {
     const len = (Math.ceil(alive / 8) * Math.max(g.rankSpacing * 2, 1.3)) / companies, o = j < nb ? j + 1 : j === nb ? 0 : nb + 1;
     return { x: 3.5 * Math.max(sf, 0.7) + 1.1, z: (Math.floor(companies / 2) + 0.25) * len + o * POST.side };
@@ -125,7 +126,7 @@ float madeWay(float form, vec2 a, float alive, vec4 g, vec4 h, float party, floa
 vec4 partyPlace(float form, float j, float party, float C, float alive, vec4 g, vec4 h, float lead) {
   float nb = party - 2.0, across = (j < nb - 0.5 ? (nb - 1.0) * 0.5 - j : j < nb + 0.5 ? (nb + 1.0) * 0.5 : -(nb + 1.0) * 0.5) * g.z, R = max(g.y, 1.0);
   if (form < 1.5) return vec4(partyMid(form, alive, g, h) + across, form < 0.5 ? lead : ${f(POST.rank)}, 0.0, R);
-  if (form < 2.5) return vec4(across * 1.3, 0.0, 0.0, R);
+  if (form < 2.5) return vec4(across * 1.3, ${f(SQUARE.colours)}, 0.0, R);
   if (form > 3.5 && form < 4.5) {
     float len = ceil(alive / 8.0) * max(g.w * 2.0, 1.3) / C, o = j < nb - 0.5 ? j + 1.0 : j < nb + 0.5 ? 0.0 : nb + 1.0;
     return vec4(3.5 * max(g.z, 0.7) + 1.1, (floor(C * 0.5 + 0.01) + 0.25) * len + o * ${f(POST.side)}, 0.0, R);
