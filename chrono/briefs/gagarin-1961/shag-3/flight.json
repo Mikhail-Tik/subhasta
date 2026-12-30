@@ -1,0 +1,36 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "preparationMs": 9187,
+  "frames": 170,
+  "code": {
+    "p50": 3,
+    "p95": 11.2,
+    "max": 34.9
+  },
+  "gaps": {
+    "p50": 1066.6,
+    "p95": 4833.2,
+    "max": 9499.6
+  },
+  "peak": {
+    "triangles": 2237644,
+    "calls": 177
+  },
+  "rendered": 170,
+  "activeCode": {
+    "p50": 3,
+    "p95": 11.2,
+    "max": 34.9
+  },
+  "slow": [
+    {
+      "second": 6.35,
+      "ms": 34.9
+    },
+    {
+      "second": 20.18,
+      "ms": 32
+    }
+  ]
+}
