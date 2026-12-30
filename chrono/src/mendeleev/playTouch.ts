@@ -50,7 +50,7 @@ export function trials({world}:Stage){
     target(g);
     const raw=world.raw;
     const z=across(s);
-    if(raw && z>.44){
+    if(raw && z>.065){
       const w=raw.cloth.uniforms.wrote.value;
       for(let k=0;k<14;k++)w[k]=-1;
     }
@@ -83,7 +83,7 @@ export function trials({world}:Stage){
         const {guest}=raw;
         guest.position.copy(sample.position).y+=.67;
         guest.color.setRGB(1,.74,.36);
-        guest.intensity=1.25;
+        guest.intensity=s.sinceError<1.65?.09:1.25;
       }
     }
 

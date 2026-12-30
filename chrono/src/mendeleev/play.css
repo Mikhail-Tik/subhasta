@@ -24,7 +24,7 @@
 .mp-slot small,.mp-token small{display:block;margin-top:.23em;font:600 clamp(13px,min(1.5vw,2.65vh),34px)/1.14 Manrope,system-ui,sans-serif;color:#f9e9c3}
 .mp .mp-picked{color:#ffe5a8}
 .mp .mp-picked span{font-size:clamp(24px,min(4.15vw,7.1vh),84px);text-shadow:0 2px 7px #180f00,0 0 14px #ffba61}
-.mp .mp-tried span{color:#f9c793}
+.mp .mp-tried span{color:#ede0c5;text-shadow:0 2px 7px #180f00}
 .mp .mp-token{font-weight:600;color:#ffe3a6}
 .mp-token span{font-size:clamp(23px,min(3.55vw,6.3vh),84px)}
 .mp .mp-match{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#ffde9d;stroke-width:clamp(2px,.23vw,4.5px);stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 2px 6px #120e06)}

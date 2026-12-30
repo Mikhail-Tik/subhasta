@@ -52,7 +52,7 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     tip.setAttribute('d',`M${X+(dx*12-dy*6)*z} ${Y+(dy*12+dx*6)*z} L${X} ${Y} L${X+(dx*12+dy*6)*z} ${Y+(dy*12-dx*6)*z}`);
     circle.setAttribute('cx',String(a));circle.setAttribute('cy',String(b));
     circle.setAttribute('r',String(r*(1+.07*Math.sin(time*4))));
-    const u=.185+.18*(1-Math.cos(3.7*time));
+    const u=label.includes('крошку')?.12+.058*(1-Math.cos(3.7*time)):.185+.18*(1-Math.cos(3.7*time));
     icon.setAttribute('transform',`translate(${x+(X-x)*u} ${y+(Y-y)*u}) scale(${z})`);
     write(hint,label);
     const bottle=label.includes('лучинку');
@@ -91,7 +91,7 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
         for(let j=0;j<n;j++){
           const dx=(j-(n-1)*.5)*Math.max(scale*9,4);
           const X=top?a:x,Y=top?b+h*.04:y-h*.091;
-          path+=`M${X+dx} ${Y} Q${X+dx} ${mid} ${(a+x)/2+dx} ${mid+(top?-1:1)*h*.009}`;
+          path+=`M${X+dx} ${Y} Q${X+dx} ${mid} ${(a+x)/2+dx} ${mid+(top?-1:1)*h*(s.sinceError<1.65?.057:.009)}`;
         }
         return path;
       };
@@ -101,7 +101,7 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     }
     hide(track,true);hide(hint,started||s.sinceError<3||pick>=0);
     if(!started&&s.sinceError>=3){
-      write(hint,na?'Перетащи натрий к паре':'Покажи место до падения');
+      write(hint,na?'Перетащи натрий к паре':'Выбери пару по составу');
       place(hint,[w*.5,h*(na?.806:.492)]);
     }
   }

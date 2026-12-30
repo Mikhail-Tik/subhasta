@@ -62,11 +62,12 @@ export function lesson(root:HTMLElement,c:Controls){
     if(!svg||!paper)return;
     const {width:w,height:h}=root.getBoundingClientRect();
     const points=targets().filter(([x,y])=>x>0&&x<w&&y>0&&y<h);
-    const left=points.reduce((sum,z)=>sum+z[0],0)>points.length*w*.5;
+    const family=points.length===8&&['place','predict'].includes(s.phase);
+    const left=family?points[0][0]>w*.5:points.reduce((sum,z)=>sum+z[0],0)>points.length*w*.5;
     dialog.classList.toggle('ml-west',left);
     const b=paper.getBoundingClientRect();
     const k=Math.min(1.5,Math.max(.68,h/730));
-    const overlay=points.slice(0,2).map(([x,y],i)=>{
+    const overlay=points.slice(0,family?1:2).map(([x,y],i)=>{
       const startY=b.top+b.height*(.36+i*.23);
       let a=left?b.right:b.left,t=startY;
       if(x>=b.left&&x<=b.right){
@@ -80,6 +81,13 @@ export function lesson(root:HTMLElement,c:Controls){
       <path d="M${X-p*C+p*S*.58} ${Y-p*S-p*C*.58} L${X} ${Y} L${X-p*C-p*S*.58} ${Y-p*S+p*C*.58}"/>
       <circle cx="${x}" cy="${y}" r="${18*k}"/>`;
     });
+    if(family){
+      // Frame the whole set. Picking out one candidate would look like the answer.
+      const row=points.slice(1),xs=row.map(q=>q[0]),ys=row.map(q=>q[1]);
+      const from=Math.min(...xs)-w*.047,to=Math.max(...xs)+w*.047;
+      const top=Math.min(...ys)-h*.071, bottom=Math.max(...ys)+h*.077;
+      overlay.push(`<rect x="${from}" y="${top}" width="${to-from}" height="${bottom-top}" rx="20" stroke-dasharray="5 7"/>`);
+    }
     svg.innerHTML=overlay.join('');
   }
   function open(mode:'info'|'pause'){
@@ -175,7 +183,7 @@ export function lesson(root:HTMLElement,c:Controls){
   addEventListener('resize',arrows,{signal});
   return {
     step(next:Moment){s=next;ears.step(s)},
-    end(){desk.start()},
+    end(){desk.start(s.auto)},
     dispose(){desk.close();ears.dispose();dialog.remove();bar.remove()}
   };
 }

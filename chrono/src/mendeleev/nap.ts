@@ -39,7 +39,7 @@ export function nap(plain: boolean) {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <project_vertex>', '#include <project_vertex>\nvW = (modelMatrix * vec4(transformed, 1.)).xyz;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vW; uniform vec3 lamp, glow;\n${CLOTH}`)
       .replace('#include <color_fragment>', `vec4 grain = texture2D(felt, vW.xz * 1.25); vec4 wool = texture2D(felt, vW.xz * vec2(.72,.53)); { vec3 p = pressed(vW.xz); float far = smoothstep(1.5, 6., distance(cameraPosition, vW)); float k = chalkAt(vW.xz);
-        vec3 dyed = dye(vW.xz); diffuseColor.rgb = dyed * mix(.74, 1.05, far) * (.31 + .71 * grain.g + .68 * wool.g) * mix(1., .34, p.z); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.74, .72, .66), min(1., k * 1.5) * .92);
+        vec3 dyed = dye(vW.xz); diffuseColor.rgb = dyed * mix(.74, 1.05, far) * (.31 + .71 * grain.g + .68 * wool.g) * mix(1., .34, p.z); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.89, .85, .78), min(1., k * 2.05) * .97);
         float R = max(.0001,pond.z); float wet = 1. - smoothstep(R * .98, R * 1.10, distance(vW.xz, pond.xy)); diffuseColor.rgb = mix(diffuseColor.rgb, dyed * vec3(.60, 1.15, 1.68) * (.62 + .5 * grain.g), wet); }`)
       /* the lens gathers the lamp into a bright bow on the side away from it */
       .replace('#include <opaque_fragment>', `{ vec2 v = (vW.xz - pond.xy) / max(.0001,pond.z), l = pond.xy - lamp.xz; l /= max(.0001,length(l)); float r = length(v), c = dot(v / max(r, .01), l); vec3 L = lamp - vW;
@@ -81,7 +81,7 @@ export function nap(plain: boolean) {
           float lay = f2(root * 1.1 + 3.) * 5. + 1.2 * f2(root * 6.); vec2 way = vec2(cos(lay), sin(lay)); float th = a * 6.283; way = normalize(way * 1.1 + vec2(cos(th), sin(th)) * .9);
           vec3 pr = pressed(root); float k = chalkAt(root); float gust = breath * (.5 + .5 * sin(root.x * 1.7 - root.y * 2.3 + f2(root * 2.) * 3.));
           float H = size.x * grow * (.45 + .85 * b) * (.7 + .6 * f2(root * 3.1)) * (1. - .86 * pr.z) * (1. - smoothstep(size.w * .45, size.w, d + .38 * (f2(root * 5.) - .5))) * smoothstep(size.z * .8, max(.0001,size.z), d + .0001);
-          float wet = 1. - smoothstep(pond.z * 1.12, max(.0001,pond.z * 1.24), distance(root, pond.xy)); H *= 1. - .94 * wet; H *= 1. - .80 * min(1., k * 1.6);
+          float wet = 1. - smoothstep(pond.z * 1.12, max(.0001,pond.z * 1.24), distance(root, pond.xy)); H *= 1. - .94 * wet; H *= 1. - .96 * min(1., k * 2.3);
           float lean = .35 + .9 * a * b + 1.2 * k + .35 * gust; vec2 bend = way * lean + pr.xy * pr.z * 1.6; { vec2 q = root - shock.xy; float r = length(q), w = (r - .15 - shock.z * 3.4) * 3.2; bend += q / max(r, .01) * shock.w * exp(-w * w) * exp(-shock.z * 1.9) * 2.6; }
           vec3 transformed = vec3(root.x, 0., root.y); transformed.xz += bend * H * t * t; transformed.y += H * (t - .22 * lean * t * t);
           vec3 view = unit3(vec3(eye.x - root.x, 0., eye.z - root.y)); vec3 side = vec3(view.z, 0., -view.x);

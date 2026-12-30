@@ -1,4 +1,4 @@
-import { FIRST, LATER } from './elements';
+import { FIRST } from './elements';
 import { lay } from './order';
 import type { Moment } from './lesson';
 
@@ -74,4 +74,3 @@ export function problem(){
     <details><summary>Первый шаг</summary><p>Сравни NaCl, AlCl₃, CH₄ и BCl₃. В двух хлоридах совпадает число атомов хлора.</p>
     <details><summary>Второй шаг</summary><p>В атомах B и Al по три внешних электрона. Это 13-я группа. У оксидов одинаковое соотношение атомов — B₂O₃ и Al₂O₃.</p></details></details>`;
 }
-export const hole=lay([...FIRST,...LATER.slice(0,2)]);
