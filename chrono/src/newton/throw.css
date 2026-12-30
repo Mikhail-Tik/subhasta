@@ -33,14 +33,17 @@
 .ny input{display:block;width:100%;accent-color:#ffe19b}
 .ny-catch,.ny-memory{position:absolute;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%}
 .ny-catch{width:4.6vh;height:4.6vh;background:radial-gradient(circle,#fffeeb 0 8%,#ffd58a 13%,#ff8e3188 23%,transparent 67%)}
-.ny-memory{border:1.5px dashed #ffe2a3ac;aspect-ratio:1;box-shadow:0 0 16px #ffce6e24}
+.ny-memory{border:clamp(2px,.32vh,4px) dashed #bdeaff;aspect-ratio:1;filter:drop-shadow(0 1px 2px #081523)}
+.ny-memory span{position:absolute;right:100%;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:.5em;white-space:nowrap;font-size:clamp(16px,1.4vw,28px);color:#d3f0ff;text-shadow:0 1px 4px #041022,0 0 9px #041022}
+.ny-memory span:after{content:"";width:4vh;border-top:1.5px solid #bdeaff}
+@media(max-aspect-ratio:1/1){.ny-memory span{right:35%;top:-14%}.ny-memory span:after{display:none}}
 .ny .ny-turn,.ny .ny-orbit{position:absolute;filter:drop-shadow(0 1px 4px #08112180)}
 .ny .ny-turn{bottom:16%;left:50%;transform:translateX(-50%);width:6.8em;padding:.45em 1.2em;color:#ffe1a1}
 .ny-turn svg{stroke-width:2.4;width:100%}
 .ny .ny-loupe{position:absolute;bottom:5%;right:3.8%;width:1.3em;height:1.3em;padding:.62em}
 .ny .ny-orbit{bottom:12%;right:3.8%;width:1.68em;height:1.68em;padding:.65em}
 .ny .ny-orbit.wide{background:#f7dfab;color:#1b2533}
-.ny-paused :is(.ny-orbit,.ny-turn,.ny-memory,.ny-tip,.ny-loupe){display:none}
+.ny-paused :is(footer,.ny-orbit,.ny-turn,.ny-memory,.ny-tip,.ny-loupe){display:none}
 .ny footer{font-size:clamp(21px,2.55vw,48px)}
 @media(max-width:700px){.ny aside{top:61%;width:100%}.ny aside.ny-above{top:0;bottom:61%}}
 .ny .ny-plot{position:absolute;height:100%;width:100vh;left:50%;top:0;transform:translateX(-50%);overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 2px #172236aa)}

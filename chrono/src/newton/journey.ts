@@ -83,7 +83,7 @@ export function seek(u:State,time:number){
   u.t+=delta;
   if(inStation(u))u.stationClock=Math.max(0,u.stationClock+delta);
   u.age=age;
-  if(u.stage==='catch'&&age<windowStart)u.armed=false;
+  if(u.stage==='catch'&&(age<windowStart||age>returnTime))u.armed=false;
   awake(u);
 }
 export const caught=(u:State)=>u.stage==='catch'&&u.age>=windowStart&&u.age<=returnTime;
@@ -142,7 +142,7 @@ export function hold(u:State){
   if(u.stage==='lost')enter(u,'catch');
   if(u.stage==='drift')enter(u,'cabin');
   if(u.stage==='aim'||u.stage==='cabin'){u.held=true;u.holding=0;u.power=u.side=0;}
-  if(u.stage==='catch')u.armed=true;
+  if(u.stage==='catch')u.armed=u.age<=returnTime;
 }
 export function letGo(u:State){
   if(u.stage==='catch'&&!caught(u))u.armed=false;
@@ -207,7 +207,7 @@ export function tick(u:State,dt:number,hit:(event:Impact)=>void){
     }
   }else if(u.stage==='catch'){
     if(was<returnTime&&u.age>=returnTime&&!u.auto&&!u.armed)hit('pass');
-    if(u.age>=returnTime&&(u.auto||u.armed)){hit('thud');enter(u,'caught');}
+    if(was<=returnTime&&u.age>=returnTime&&(u.auto||u.armed)){hit('thud');enter(u,'caught');}
     else if(u.age>=returnTime+missedBy)enter(u,'lost');
   }else if(u.stage==='caught'&&u.age>settle)enter(u,'station');
   else if(u.stage==='station'&&u.age>=stationTime)enter(u,'cabin');

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CylinderGeometry, Mesh, PerspectiveCamera, Vector3 as V } from 'three';
-import { pushShip } from '../src/newton/journey';
+import { enter, pushShip } from '../src/newton/journey';
 import { grip } from '../src/newton/grip';
 import { lighting } from '../src/newton/light';
 import { palm } from '../src/newton/palm';
@@ -56,6 +56,24 @@ describe('Бросай · решение за человеком',()=>{
     hold(u);letGo(u);travel(u,returnTime+1.4);expect(u.stage).toBe('lost');
     hold(u);travel(u,returnTime-.45);letGo(u);travel(u,.5);
     expect(u.stage).toBe('caught');
+  });
+  it('поздний хват не возвращает пролетевшее яблоко, но можно отмотать и поймать',()=>{
+    const u=initial(),events:string[]=[];
+    enter(u,'catch');
+    travel(u,returnTime+46/60,events);
+    hold(u);travel(u,.15,events);letGo(u);
+    expect(u.stage).toBe('lost');
+    expect(events).toEqual(['pass']);
+    hold(u);letGo(u);
+    seek(u,returnTime-.15);hold(u);letGo(u);
+    expect(u.armed).toBe(true);
+    seek(u,returnTime+.3);
+    expect(u.armed).toBe(false);
+    travel(u,.2,events);expect(u.stage).toBe('catch');
+    expect(events).toEqual(['pass']);
+    seek(u,returnTime-.1);hold(u);letGo(u);travel(u,.2,events);
+    expect(u.stage).toBe('caught');
+    expect(events).toEqual(['pass','thud']);
   });
   it('не даёт ответа на МКС до отпускания, позволяет ошибиться и исправить',()=>{
     const u=initial();revisit(u,6);travel(u,stationTime+.1);

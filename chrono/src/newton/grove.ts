@@ -565,16 +565,23 @@ export function grove(light:Light,story=false) {
   const specks=new T.BufferGeometry(),dust=[];
   for(let i=0;i<188;i++)dust.push(rand()*19-9,rand()*1.5,rand()*17-12);
   specks.setAttribute('position',new T.Float32BufferAttribute(dust,3));
-  const bugs=new T.Points(specks,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{time:light.time},
+  const nearGround={value:1};
+  const bugs=new T.Points(specks,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{time:light.time,nearGround},
     vertexShader:`
       uniform float time;
       void main(){vec3 p=position; p+=.16*sin(p.yzx*2.+time*vec3(1.7,1.1,1.));vec4 q=modelViewMatrix*vec4(p,1.);
       gl_Position=projectionMatrix*q;gl_PointSize=clamp(12./max(.01,-q.z),1.,7.);}`,
-    fragmentShader:`void main(){gl_FragColor=vec4(1.,.89,.57,.84*(1.-smoothstep(.1,.5,length(gl_PointCoord-.5))));}`
+    fragmentShader:`uniform float nearGround;
+      void main(){gl_FragColor=vec4(1.,.89,.57,.84*nearGround*(1.-smoothstep(.1,.5,length(gl_PointCoord-.5))));}`
   }));
   world.add(...batches,hero,bugs);
   return {world,hero,silhouette,brush, stage:(height:number,night:number)=>{
-    if(story)web.visible=night<=0;
+    if(story){
+      // Retire the fine threads and the motes before the fields come in.
+      nearGround.value=1-T.MathUtils.smoothstep(height,2.1,3.65);
+      web.material.opacity=.27*nearGround.value;
+      web.visible=night<=0&&nearGround.value>0;
+    }
     // Draw the lawn over the hill but before the fading cottages and trees.
     batches[0].renderOrder=height>3.65?-58:0;
     for(const b of batches){
@@ -583,7 +590,7 @@ export function grove(light:Light,story=false) {
     }
   }, high:(u:number)=>{
     for(const b of batches)b.material.uniforms.high.value=u;
-    bugs.visible=u<.4;
+    bugs.visible=u<.4&&nearGround.value>0;
   }};
 }
 

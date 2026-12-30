@@ -26,7 +26,7 @@ export async function play(host:HTMLElement){
     <button class="ny-orbit" aria-label="Весь путь" hidden>${svg('M13 5A7 7 0 1 0 19 11 M6 11Q-4 21 10 15T22 6Q21 4 17 5 M18 5a1 1 0 1 0 2 0a1 1 0 1 0-2 0')}</button>
     <button class="ny-turn" aria-label="Обернуться" hidden><svg viewBox="0 0 116 39"><path d="M15 7C-20 36 134 36 101 7 M87 10L101 6L105 20"/></svg></button>
     <button class="ny-loupe" hidden aria-label="Приблизить Луну">${svg('M14 14L21 21 M16 9A7 7 0 1 0 2 9A7 7 0 1 0 16 9 M6 9H12 M9 6V12')}</button>
-    <div class="ny-memory" hidden></div>
+    <div class="ny-memory" hidden><span>Прошлый замах</span></div>
     <div class="ny-course" hidden>
       <span aria-label="Направление движения">Полёт ⟶</span>
       <button data-d="back">← Назад</button><button data-d="down">↓ Вниз</button><button data-d="ahead">Вперёд →</button>
@@ -128,7 +128,7 @@ export async function play(host:HTMLElement){
       ${u.attempts.length?`<details><summary>Мои броски · ${u.attempts.length}</summary>${u.attempts.map((a,n)=>
         '<button data-shot="'+n+'">'+(n+1)+' · '+(a.velocity<0?'сад':a.speed.toLocaleString('ru-RU',{maximumFractionDigits:4})+' км/с')+'</button>').reverse().join('')}</details>`:''}
       <details><summary>Как играть</summary>
-      <p>Потяни и отпусти. Или держи пробел и отпусти. Во время полёта веди мышью, чтобы оглядеться. Стрелки и WASD делают то же. В полёте нажми пробел, чтобы увидеть путь. Держи пробел или значок орбиты, если хочешь смотреть дольше. На обратном пути нажми пробел, чтобы обернуться, и ещё раз, чтобы поймать.</p>
+      <p>Потяни и отпусти. Или держи пробел и отпусти. Голубой пунктир показывает, где ты отпустил яблоко в прошлый раз. Во время полёта веди мышью, чтобы оглядеться. Стрелки и WASD делают то же. В полёте нажми пробел, чтобы увидеть путь. Держи пробел или значок орбиты, если хочешь смотреть дольше. На обратном пути нажми пробел, чтобы обернуться, и ещё раз, чтобы поймать.</p>
       <p>За окном грузовик летит вправо. Толкни его мышью, нажми стрелку или держи пробел и отпусти на нужном направлении.</p>
       <p>Колесо или два пальца на трекпаде меняют момент полёта. Shift ускоряет вдвое. Esc ставит на паузу. Ещё раз — продолжить.</p></details>
       <details><summary>Опыты и тетрадь</summary>
@@ -209,7 +209,8 @@ export async function play(host:HTMLElement){
   };
   canvas.onpointermove=e=>{
     if(paused)return;
-    if(e.movementX||e.movementY)input();
+    // The first pointer event on entering the window can have zero delta.
+    if(u.auto||e.movementX||e.movementY)input();
     if(e.pointerId!==active)return;
     const dx=(e.clientX-x0)/(.25*canvas.clientWidth),dy=(e.clientY-y0)/(.287*canvas.clientHeight);
     if(steeringNow){
