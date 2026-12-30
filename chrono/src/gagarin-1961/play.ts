@@ -68,7 +68,7 @@ export async function flight(host:HTMLElement,view:string|null){
       <h1>${clip?'Земля в окне':'«Восток»'}</h1>
       <p>${clip?'От глобуса '+PRODUCT_NAME+' до правого иллюминатора.':'Четыре минуты от стартовой площадки до Смеловки. Поверните взгляд мышью или пальцем. Коснитесь того, что хочется рассмотреть.'}</p>
       <button id="begin" disabled>Подготовка…</button>
-      ${clip?'':'<p><a style="color:inherit" href="?view=zhizn#gagarin">Весь путь из кресла</a></p>'}</article>
+      ${clip?'':'<p><a style="color:inherit" href="?all#gagarin">Весь путь из кресла</a></p>'}</article>
     <aside hidden></aside>`;
   host.appendChild(stage);
   const find=<E extends HTMLElement=HTMLButtonElement>(selector:string)=>stage.querySelector<E>(selector)!;

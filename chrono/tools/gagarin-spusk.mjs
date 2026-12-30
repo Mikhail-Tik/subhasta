@@ -50,7 +50,20 @@ try{
     });
   });
   console.log(new Date().toISOString(),'loading');
-  await page.goto(origin+'/chrono/index.html?view=spusk#gagarin');
+  const full=origin+'/chrono/index.html?all',spusk=full+'&view=spusk#gagarin';
+  if(flag('doors')){
+    // The project now reserves its bare address for the public first screen.
+    await page.goto(full+'#gagarin');
+    const down=page.getByRole('link',{name:'Начать со спуска'});
+    assert.equal(await down.evaluate(a=>a.href),spusk);
+    await page.getByRole('link',{name:'Показ за четыре минуты'}).click();
+    const back=page.getByRole('link',{name:'Весь путь из кресла'});
+    assert.equal(await back.evaluate(a=>a.href),full+'#gagarin');
+    await back.click();
+    await down.click();
+    await page.waitForURL(spusk);
+    console.log('OK · long → short → long → descent');
+  }else await page.goto(spusk);
   await page.waitForFunction(()=>window.__life);
   assert.equal(await page.evaluate(()=>window.__life.hasTape),true);
   const shot=async()=>await page.screenshot({type:'jpeg',quality:94});

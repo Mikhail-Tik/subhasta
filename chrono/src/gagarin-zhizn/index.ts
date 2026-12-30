@@ -53,7 +53,7 @@ export async function life(host:HTMLElement){
     <div class="card"><small>12 апреля 1961 · ${skip?'перед торможением':'Тюра-Там'}</small><h1>${skip?'Спуск':'Из кресла'}<br>«Востока»</h1>
       <p>${lastLeg?(skip?'Из кресла до первых шагов · реконструкция · 1 мин 58 с':'До первых шагов · 9 мин 46 с'):'Три главы · 8 минут'}</p><p>Ведите взгляд мышью или пальцем. ${skip?'Нажмите I для показаний или X при входе в атмосферу.':'Прикоснитесь к приборам. Когда услышите гул и увидите «Подъем!», ответьте клавишей связи.'}</p>
       <button id="begin" disabled>Готовим кабину…</button>
-      <p><a style="color:inherit" href="?view=short#gagarin-1961">Показ за четыре минуты</a></p></div>`;
+      <p><a style="color:inherit" href="?all&amp;view=short#gagarin-1961">Показ за четыре минуты</a></p></div>`;
   host.append(root);
   const get=<E extends HTMLElement=HTMLButtonElement>(q:string)=>root.querySelector<E>(q)!;
   const renderer=new T.WebGLRenderer({antialias:true});
@@ -81,7 +81,7 @@ export async function life(host:HTMLElement){
     }
     if(!skip){
       const short=intro.querySelector('a')!,link=short.cloneNode() as HTMLAnchorElement;
-      link.href='?view=spusk#gagarin';link.textContent='Начать со спуска';short.before(link,' · ');
+      link.href='?all&view=spusk#gagarin';link.textContent='Начать со спуска';short.before(link,' · ');
     }
   }
   let inDescent=false,demo=false;
