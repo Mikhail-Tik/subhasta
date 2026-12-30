@@ -127,6 +127,9 @@ interface Wave { at: number; to: number; steps: WaveStep[] }
 interface Ride { at: number; halt: number; to: number; yaw: number; behind: number; bout: Bout; legs: { t: number; for: number; from: number; way: number; at(sec: number): { s: number; v: number } }[] }
 /* L-128: a body of troops where it stands, from when to when */
 interface Body extends Front { side: FactionId; part: Part; from: number; to: number; b: Block }
+interface Occupied { from: number; to: number; d0: number; d1: number }
+/** (ours) how far aside a chain may go out, m */
+const ASIDE = [0, 12, -12, 24, -24, 36, -36, 48, -48, 60, -60];
 const BODIES: ReadonlySet<Part['kind']> = new Set(['foot', 'horse', 'gun']), IN = { k: 0, back: false }, OVER_SMOKE = 24;
 interface Over { way: number; form: number; off: number; v: number; came: number; /** L-119: how far along it its head (on the wall: its middle) is as it sets off, m */ at?: number }
 interface Track { start: { x: number; z: number; at: Stand; lay: number }[]; lay: number[]; ways: Way[][] }
@@ -520,7 +523,8 @@ export class Army {
         a.parts.forEach((part, k) => {
           const bat = part.kind === 'skirm' ? part.bat : part.kind === 'foot' && part.first && !part.wall ? part : undefined;
           if (!bat) return;
-          const q = laid[i]![a.parts.indexOf(bat)]!, d = bat === part ? 0 : this.outpost.get(part)?.find((q) => q.recs.includes(i))?.least ?? this.ahead.get(a)![i]![k]!, L = { ...part.spec, crewPerGun: 8 }, form = bat === part ? 'line' : 'open';
+          const q = laid[i]![a.parts.indexOf(bat)]!, d = bat === part ? 0 : this.outpost.get(part)?.find((q) => q.recs.includes(i))?.least ?? this.ahead.get(a)![i]![k]!; if (Number.isNaN(d)) return;   // (L-128: its own fill the place)
+          const L = { ...part.spec, crewPerGun: 8 }, form = bat === part ? 'line' : 'open';
           seekers.push({ x: q.x + Math.sin(q.yaw) * d, z: q.z - Math.cos(q.yaw) * d, yaw: q.yaw, men: part.men, extras: bat === part ? (part.spec.officers ?? 0) + partyOf(part.spec.colours) : 0, party: partyOf(part.spec.colours), seed: part.seed, reach: bat === part ? Infinity : SHELTER,
             slot: (n) => slotOf(form, n, Math.fround(seedOf(part.row, n)), part.men, L) });
           of.push(part);
@@ -872,8 +876,8 @@ export class Army {
       const j = s.own[0]!, caps = out.map(({ i, from, to }) => Math.max(CHAIN.least, Math.min(best, this.halfTo(s.a.u.side, this.laid.get(s.a)![i]![j]!, box, from, to, bodies))));
       caps.forEach((d, n) => { const { b, from, to } = at(d)[n]!; chains.add(b, from, to, s.a); });
       /* (and where it has houses for its posts, one place for all that time: nearer than the nearest of those, and nobody of its own there) */
-      const all = Math.min(...caps); let post = all; while (at(post).some((q) => taking.near(q.b, q.from, q.to).some((t) => touch(q.b, t, 1)))) if ((post -= 4) < CHAIN.least) { post = all; break; }
-      this.outpost.set(part, [...(this.outpost.get(part) ?? []), { recs: s.at.map((q) => q.i), least: post }]);
+      const all = Math.min(...caps); let post = all; while (at(post).some((q) => taking.near(q.b, q.from, q.to).some((t) => touch(q.b, t, 1)))) if ((post -= 4) < CHAIN.least) { post = NaN; break; }
+      this.outpost.set(part, [...(this.outpost.get(part) ?? []), { recs: s.at.map((q) => q.i), least: post, caps: new Map(out.map((q, n) => [q.i, caps[n]!])) }]);
     }
     this.bodies = bodies;
   }
@@ -881,7 +885,7 @@ export class Army {
   /* ───────── L-128: a chain has its own half of the ground between the lines (shared/noman.ts) ───────── */
   /** who stands, or goes, where; by the minutes, whether a company is out before its battalion, and when it goes over to another distance */
   private bodies: Body[] = [];
-  private readonly outpost = new Map<Part, { recs: number[]; least: number }[]>();
+  private readonly outpost = new Map<Part, { recs: number[]; least: number; caps: Map<number, number> }[]>();
   private readonly outs = new Map<Part, { grid: Uint8Array; overs: Shift[] }>();
   private halfTo(side: FactionId, q: { x: number; z: number; yaw: number }, box: readonly number[], from: number, to: number, of: readonly Body[]): number {
     const own = { x: q.x, z: q.z, s: Math.sin(q.yaw), c: Math.cos(q.yaw) }; let d = Infinity;
@@ -889,10 +893,23 @@ export class Army {
     return d;
   }
   /* how far out a company is at a second, and the way it is on */
-  private outAt(part: Part, sec: number): { d: number; over: Shift | null } | null {
+  private outAt(part: Part, sec: number): { d: number; side: number; over: Shift | null } | null {
     const list = this.outs.get(part)?.overs; if (!list?.length) return null;
     let over = list[0]!; for (const q of list) { if (q.at > sec) break; over = q; }
-    return { d: over.to, over: over.from !== over.to && sec >= over.at && sec < over.at + overFor(over.to - over.from) + OVER_SMOKE ? over : null };
+    return { d: over.to, side: over.side, over: over.from !== over.to && sec >= over.at && sec < over.at + overFor(over.to - over.from) + OVER_SMOKE ? over : null };
+  }
+  /* the distances, from `d0` to `d1` m before the line and `aside` m to its right, where a body of its own side stands: the chain does not stand there */
+  private taken(part: Part, side: FactionId, q: { x: number; z: number; yaw: number }, box: readonly [number, number, number, number], aside: number, from: number, to: number): Occupied[] {
+    const out: Occupied[] = [], s = Math.sin(q.yaw), c = Math.cos(q.yaw), most = AHEAD * 3;
+    for (const f of this.bodies) {
+      if (f.side !== side || f.part === part.bat || f.from >= to || f.to <= from || Math.abs(f.x - q.x) > 500 || Math.abs(f.z - q.z) > 500) continue;
+      let d0 = -1;
+      for (let d = CHAIN.least; d <= most; d += 4) {
+        const hit = d < most - 4 && touch(blockOf({ x: q.x + s * d + c * aside, z: q.z - c * d + s * aside, yaw: q.yaw }, box), f.b, 2);
+        if (hit && d0 < 0) d0 = d; else if (!hit && d0 >= 0) { out.push({ from: Math.max(from, f.from), to: Math.min(to, f.to), d0: d0 - 4, d1: d }); d0 = -1; }
+      }
+    }
+    return out;
   }
   private outposts(): void {
     const n = this.gridTo - this.gridFrom + 1, T = (m: number): number => (m + this.gridFrom) * 60;
@@ -906,24 +923,28 @@ export class Army {
       const engaged = this.engagedGrid[this.index.get(a)!]!, p = this.plans.get(a.u.id)!, laid = this.laid.get(a)!, side = a.u.side;
       a.parts.forEach((part, k) => {
         if (part.kind !== 'skirm' || !part.bat) return;
-        const kb = a.parts.indexOf(part.bat), box = extentOf('open', part.men, { ...part.spec, crewPerGun: 8 }), hi = new Float32Array(n).fill(AHEAD * 3), lo = new Float32Array(n).fill(CHAIN.least), held = new Uint8Array(n), shut: { from: number; to: number; d0: number; d1: number }[] = [];
+        const kb = a.parts.indexOf(part.bat), r1 = p.recs.at(-1)!.m, box = extentOf('open', part.men, { ...part.spec, crewPerGun: 8 }), hi = new Float32Array(n).fill(AHEAD * 3), lo = new Float32Array(n).fill(CHAIN.least), held = new Uint8Array(n), shut: Occupied[] = [], sides = new Float32Array(n);
         const cut = (from: number, to: number, d: (sec: number) => number): void => { for (let m = Math.max(0, Math.floor(from / 60) - this.gridFrom); m < n && T(m) < to; m++) if (engaged[m] || engaged[m - 1] || engaged[m - 2]) hi[m] = Math.min(hi[m]!, d(T(m)), d(T(m) + 30)); };
         for (const post of this.outpost.get(part) ?? []) {
           const nook = post.recs.some((i) => this.nooks.has(`${part.row}:${i}`));
-          for (const i of post.recs) {
-            const r = p.recs[i]!, q = laid[i]![kb]!, from = i && p.legs[i - 1]!.D > 1 ? p.legs[i - 1]!.go1 : r.m * 60, to = i < p.legs.length ? (p.legs[i]!.D > 1 ? p.legs[i]!.go0 : p.recs[i + 1]!.m * 60) : T(n);
-            cut(from, to, () => this.ahead.get(a)![i]![k]!);
-            if (nook) for (let m = Math.max(0, Math.floor(from / 60) - this.gridFrom); m < n && T(m) < to; m++) held[m] = 1;
-            /* where a body of its own side stands the chain does not */
-            for (const f of this.bodies) {
-              if (f.side !== side || f.part === part.bat || f.from >= to || f.to <= from || Math.abs(f.x - q.x) > 500 || Math.abs(f.z - q.z) > 500) continue;
-              let d0 = -1;
-              for (let d = CHAIN.least; d <= AHEAD * 3; d += 4) {
-                const hit = d < AHEAD * 3 - 4 && touch(blockOf({ x: q.x + Math.sin(q.yaw) * d, z: q.z - Math.cos(q.yaw) * d, yaw: q.yaw }, box), f.b, 2);
-                if (hit && d0 < 0) d0 = d; else if (!hit && d0 >= 0) { shut.push({ from: Math.floor(Math.max(from, f.from) / 60) - this.gridFrom, to: Math.ceil(Math.min(to, f.to) / 60) - this.gridFrom, d0: d0 - 4, d1: d }); d0 = -1; }
-              }
+          const span = (i: number): [number, number] => [i && p.legs[i - 1]!.D > 1 ? p.legs[i - 1]!.go1 : p.recs[i]!.m * 60, i < p.legs.length ? (p.legs[i]!.D > 1 ? p.legs[i]!.go0 : p.recs[i + 1]!.m * 60) : T(n)];
+          /* where its own stand before the battalion the chain goes out beside them: as little aside as there is need to */
+          let aside = 0, worst = Infinity;
+          if (!nook) for (const w of ASIDE) {
+            let shutFor = 0;
+            for (const [i, cap] of post.caps) {
+              const q = laid[i]![kb]!, [from, to] = span(i), all = this.taken(part, side, q, box, w, from, to), s = Math.sin(q.yaw), c = Math.cos(q.yaw), x = q.x + s * cap + c * w, z = q.z - c * cap + s * w;
+              let d = cap; for (let j = 0, hit = true; hit && j < 60; j++) { hit = false; for (const e of all) if (d > e.d0 && d < e.d1) { d = e.d0; hit = true; } }
+              if (d < CHAIN.least || (w && (this.g.waterAt?.(x, z) > EDGE || (this.walls.length && this.brick(blockOf({ x, z, yaw: q.yaw }, box)))))) shutFor += Math.min(to, (r1 + STALE_MINUTES) * 60) - from;
             }
-            const own = { x: q.x, z: q.z, s: Math.sin(q.yaw), c: Math.cos(q.yaw) }, far = 700, near = (x: number, z: number): boolean => Math.abs(x - q.x) < far && Math.abs(z - q.z) < far;
+            if (shutFor < worst) { worst = shutFor; aside = w; } if (!worst) break;
+          }
+          for (const i of post.recs) {
+            const q = laid[i]![kb]!, [from, to] = span(i);
+            cut(from, to, () => this.ahead.get(a)![i]![k]!);
+            for (let m = Math.max(0, Math.floor(from / 60) - this.gridFrom); m < n && T(m) < to; m++) { sides[m] = aside; if (nook) held[m] = 1; }
+            for (const e of this.taken(part, side, q, box, aside, from, to)) shut.push({ ...e, from: Math.floor(e.from / 60) - this.gridFrom, to: Math.ceil(e.to / 60) - this.gridFrom });
+            const own = { x: q.x + Math.cos(q.yaw) * aside, z: q.z + Math.sin(q.yaw) * aside, s: Math.sin(q.yaw), c: Math.cos(q.yaw) }, far = 700, near = (x: number, z: number): boolean => Math.abs(x - q.x) < far && Math.abs(z - q.z) < far;
             for (const f of this.bodies) {
               if (f.side === side || f.from >= to || f.to <= from || !near(f.x, f.z)) continue;
               const d = halfWay(own, box[1], f) + box[2]; cut(Math.max(from, f.from), Math.min(to, f.to), () => d);
@@ -957,7 +978,7 @@ export class Army {
           const post = held[m] ? this.outpost.get(part)!.find((q) => q.recs.some((i) => T(m) >= p.recs[i]!.m * 60 && (i + 1 >= p.recs.length || T(m) < p.recs[i + 1]!.m * 60))) : undefined;
           const place = (j: number, w: number): number => { for (let k = w; k > 0; k--) { const e = Math.min(j + k, end), q = fit(least(j, e), j, e); if (q >= CHAIN.least) return q; } return CHAIN.least; };
           let d = post?.least ?? place(m, 4);
-          overs.push({ at: T(m), from: d, to: d });
+          overs.push({ at: T(m), from: d, to: d, side: sides[m]! });
           if (!post) for (let j = m + 2; j < end; j++) {
             if (held[j]) break;
             const must = least(j, j + 2) < d - 0.5 || fit(d, j, Math.min(j + 2, end)) !== d, soon = place(j, 4), long = place(j, 7);
@@ -965,7 +986,8 @@ export class Army {
             let to = d;
             if (must) { to = soon; const half = fit(d - CHAIN.most, j, j + 2, true); if (d - soon > CHAIN.most && half < d - 12) to = half; }
             else if (long > d + 14) { to = long; const half = fit(d + CHAIN.most, j, j + 7); if (long - d > CHAIN.most && half > d + 12) to = half; }
-            if (Math.abs(to - d) > 0.5) { overs.push({ at: T(j) + 5 * hash11(part.seed * 3.7), from: d, to }); d = to; }
+            const more = Math.ceil((overFor(to - d) + 5) / 60) - 1; if (j + more >= end) break;   // (it would not be there before it is called in)
+            if (Math.abs(to - d) > 0.5) { overs.push({ at: T(j) + 5 * hash11(part.seed * 3.7), from: d, to, side: sides[m]! }); d = to; j += more; }
           }
         }
         this.outs.set(part, { grid, overs });
@@ -1943,7 +1965,8 @@ export class Army {
       if (part.kind === 'horse' && pose.form === 'line' && !pose.formTo && !under && !now) this.ridden(part, pose, sec);
       /* L-81: called in before the battalion forms for the road, and not in yet when it does: the company goes straight to where the column will stand */
       if (part.kind === 'skirm' && now?.over && skirm.back && skirm.k > 0 && sec < now.over.form && this.skirmishOut(a, now.over.form, part).k > 0) pose = this.onBridge(part, now, at, now.over.form + 1e-3, base);
-      if (part.kind === 'skirm' && part.bat) pose = this.skirmisher(part, pose, skirm, this.before.size ? this.laid.get(a)![under || now ? i : k0 + 1]![k]!.yaw : lay, this.outAt(part, sec)?.d ?? this.ahead.get(a)![under || now ? i : k0 + 1]![k]!, skirm.k <= 0 && !!pose.formTo && this.skirmishOut(a, sec - pose.blend! * pose.span!, part).k > 0, nook, this.outAt(part, sec)?.over ?? null);
+      const shift = part.kind === 'skirm' ? this.outAt(part, sec) : null;
+      if (part.kind === 'skirm' && part.bat) pose = this.skirmisher(part, pose, skirm, this.before.size ? this.laid.get(a)![under || now ? i : k0 + 1]![k]!.yaw : lay, shift?.d ?? this.ahead.get(a)![under || now ? i : k0 + 1]![k]!, skirm.k <= 0 && !!pose.formTo && this.skirmishOut(a, sec - pose.blend! * pose.span!, part).k > 0, nook, shift);
       /* L-81: just in, a company stands close; it loses its dressing over the next minute, not at the step it sets off with */
       if (part.kind === 'skirm' && skirm.k <= 0 && pose.loose) { const m = Math.floor(min) * 60, since = this.skirmishOut(a, m - 1, part).k > 0 ? sec - m : 60; if (since < 60) pose.loose *= since / 60; }
       if (this.gates.has(part.row) && this.opened(part, pose, sec)) engaged = false;
@@ -2152,7 +2175,7 @@ export class Army {
 
   /* a company of skirmishers: with its battalion, at the left of the line or behind its column, until the unit stands engaged;
      then out in open order 150 m ahead, each man on his own round, and back at a walk to where the battalion takes them in */
-  private skirmisher(part: Part, bat0: UnitPose, out: { k: number; back: boolean }, lay: number, ahead: number, late: boolean, nook: { nook: Posted; k: number; back: boolean } | null = null, over: Shift | null = null): UnitPose {
+  private skirmisher(part: Part, bat0: UnitPose, out: { k: number; back: boolean }, lay: number, ahead: number, late: boolean, nook: { nook: Posted; k: number; back: boolean } | null = null, shift: { side: number; over: Shift | null } | null = null): UnitPose {
     let bat = bat0;
     const B = part.bat!, lines = { ...B.spec, crewPerGun: 8 };
     const home = (form: Formation, yaw: number, x: number, z: number): { x: number; z: number } => {
@@ -2173,7 +2196,7 @@ export class Army {
     /* called in while its battalion was forming up, it falls in where the battalion will stand */
     if (late) return { odometer: bat.odometer, alive: bat.alive, stride: bat.stride, loose: bat.loose, x: to.x, z: to.z, yaw: bat.yawTo ?? bat.yaw, form: bat.formTo!, gait: bat.gait, rest: restT, ...road, ...(bat.onTo ? { on: true } : {}) };
     if (out.k <= 0) return { ...bat, ...road, rest: restH, restTo: restT, x: H.x, z: H.z, ...(changing ? { toX: to.x - H.x, toZ: to.z - H.z } : {}) };
-    const ax = bat.x + Math.sin(lay) * ahead, az = bat.z - Math.cos(lay) * ahead, cycle = 35 + 15 * part.seed;
+    const over = shift?.over, aside = nook ? 0 : shift?.side ?? 0, ax = bat.x + Math.sin(lay) * ahead + Math.cos(lay) * aside, az = bat.z - Math.cos(lay) * ahead + Math.sin(lay) * aside, cycle = 35 + 15 * part.seed;
     const still = { odometer: bat.odometer, alive: bat.alive, cycle }, out_ = { x: ax, z: az, yaw: lay };
     /* L-118: among houses each of the company has his post (shared/posts.ts) */
     const there = nook ? { form: 'posts' as Formation, post: nook.nook } : { form: 'open' as Formation, rest: out_ }, comes = nook ? { formTo: 'posts' as Formation, postTo: nook.nook } : { formTo: 'open' as Formation, restTo: out_ };

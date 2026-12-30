@@ -3,9 +3,9 @@
    the two lines are too near for a chain between them it comes in. How far out, when and how fast is ours (a reconstruction); that the chain goes before the line and falls back upon it is the
    way of the time. */
 
-/** (ours) how far short of the middle of the ground between the lines a chain keeps, m; the nearest to its line it stays out at; how fast its men go, m/s; within how many seconds the last of them
+/** (ours) how far short of the middle of the ground between the lines a chain keeps, m; the nearest to its line it stays out at; how fast its men go, and run, m/s; within how many seconds the last of them
  *  sets off; how long a man goes at the most, s; the longest way at one time, m; how fast the whole may give ground, m a minute; for how many minutes it goes out at all */
-export const CHAIN = { short: 8, least: 40, pace: 1.9, late: 22, within: 32, most: 60, rate: 28, stays: 6, sees: 9 } as const;
+export const CHAIN = { short: 8, least: 40, pace: 1.9, run: 3.2, late: 22, within: 32, most: 60, rate: 28, stays: 6, sees: 9 } as const;
 
 export interface Front { x: number; z: number; yaw: number; half: number }
 /** How far before the line of `own` its chain, `wide` m to either flank, may stand for this body of the enemy: up to the middle of the ground between them; Infinity — he isn't before it. */
@@ -28,14 +28,14 @@ export function inTime(room: ArrayLike<number>): Float32Array {
   return out;
 }
 
-/** A chain that goes over from `from` to `to` m before its line, from the second `at` on. */
-export interface Shift { at: number; from: number; to: number }
+/** A chain that goes over from `from` to `to` m before its line, `side` m to the right of its battalion's middle, from the second `at` on. */
+export interface Shift { at: number; from: number; to: number; side: number }
 /** over a long way they run, so that a minute is enough for it, m/s */
-const paceFor = (way: number): number => Math.max(CHAIN.pace, way / CHAIN.within);
+const paceFor = (way: number): number => Math.min(CHAIN.run, Math.max(CHAIN.pace, way / CHAIN.within));
 /** the longest it takes them all, s */
 export const overFor = (d: number): number => CHAIN.late + Math.abs(d) / paceFor(Math.abs(d));
 /** How much of his way a man has gone, 0…1: each sets off in his own second (place() in crowd.ts, the same reckoning). */
 export const gone = (seed: number, hash: (n: number) => number, since: number, way: number): number => Math.min(1, Math.max(0, ((since - hash(seed * 53.3) * CHAIN.late) * paceFor(way)) / Math.max(way, 0.01)));
 export const NOMAN_GLSL = /* glsl */ `
-float goneOver(float seed, float since, float way) { return clamp((since - hash11(seed * 53.3) * ${CHAIN.late.toFixed(1)}) * max(${CHAIN.pace.toFixed(2)}, way / ${CHAIN.within.toFixed(1)}) / max(way, 0.01), 0.0, 1.0); }
+float goneOver(float seed, float since, float way) { return clamp((since - hash11(seed * 53.3) * ${CHAIN.late.toFixed(1)}) * min(${CHAIN.run.toFixed(2)}, max(${CHAIN.pace.toFixed(2)}, way / ${CHAIN.within.toFixed(1)})) / max(way, 0.01), 0.0, 1.0); }
 `;

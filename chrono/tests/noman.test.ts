@@ -36,8 +36,8 @@ describe('the ground between two lines', () => {
     expect(room[10]).toBeLessThanOrEqual(60 + CHAIN.rate); expect(room[0]).toBeGreaterThan(280);
   });
   it('is crossed man by man, in the figures\' shader as in the page', () => {
-    const js = NOMAN_GLSL.replace('float goneOver(float seed, float since, float way) {', 'const goneOver = (seed, since, way) => {'), glsl = new Function('hash11', 'clamp', 'max', `${js}; return goneOver;`)(hash11, (v: number, a: number, b: number) => Math.min(b, Math.max(a, v)), Math.max) as (a: number, b: number, c: number) => number;
-    for (const way of [14, 40, 60, 110]) {
+    const js = NOMAN_GLSL.replace('float goneOver(float seed, float since, float way) {', 'const goneOver = (seed, since, way) => {'), glsl = new Function('hash11', 'clamp', 'max', 'min', `${js}; return goneOver;`)(hash11, (v: number, a: number, b: number) => Math.min(b, Math.max(a, v)), Math.max, Math.min) as (a: number, b: number, c: number) => number;
+    for (const way of [14, 40, 60, 100]) {
       const at = Array.from({ length: 50 }, (_, i) => gone(i * 0.37 + 0.1, hash11, 14, way));
       expect(new Set(at.map((v) => v.toFixed(3))).size).toBeGreaterThan(20);
       for (let i = 0; i < 50; i++) { expect(glsl(i * 0.37 + 0.1, 14, way)).toBeCloseTo(at[i]!, 6); expect(gone(i * 0.37 + 0.1, hash11, overFor(way), way)).toBe(1); }
