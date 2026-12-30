@@ -130,7 +130,9 @@ export class Passage {
     const low = Math.min(companion, centre - 1.245 * across, centre + .685 * across) - .38;
     const high = Math.max(companion, centre - 1.245 * across, centre + .685 * across) + .38;
     const items = this.positions(r.columnTime, r.x, this.motion);
-    if (!this.active && (low > 1 || high < -3.91)) return items;
+    const call=r.encounters.visits.bridge.time;
+    const rail=ramp((call-3.14)/1.41)*ramp((10.18-call)/2.24);
+    if (!rail && !this.active && (low > 1 || high < -3.91)) return items;
     this.active = false;
     for (let i = 0; i < this.motion.length; i++) {
       const m = this.motion[i], cart = i >= file;
@@ -151,13 +153,17 @@ export class Passage {
       const conflict = r.speed < 4.12 && (cart ? low < .78 && high > -.98 : low < -1.14 && high > -3.75);
       // People outside the bend usually just take one ordinary step.
       // Still test the proposed footprint against the rider and traffic.
-      if ((!near || !conflict) && !m.lag && !m.side && !m.angle && !m.signal && m.pace === 1) {
+      // The call travels along the two files. Use the normal traffic
+      // solver so turning a shoulder never puts a foot through the rail.
+      const closeRanks=rail&&!cart?rail*ramp((x-444)/9)*ramp((477-x)/8):0;
+      if (!closeRanks && (!near || !conflict) && !m.lag && !m.side && !m.angle && !m.signal && m.pace === 1) {
         place(items, i, x + step * dt, 0, 0);
         if (this.clear(r, items, i)) continue;
       }
       const blend = cart ? ramp((span - ahead) / 5.4) * ramp((6.9 + ahead) / 4.7)
         : ramp((span - Math.abs(ahead)) / (span - 2));
       let target = conflict ? blend * (cart ? high + 1.03 : Math.min(0, low + 1.13)) : 0;
+      if (closeRanks)target-=closeRanks*(i<28?1.61:1.82);
       if (cart && target > 0) {
         // Do not swing the shafts into a tree or fire before the bend.
         // Wait until the rear axle has also cleared the narrow point.

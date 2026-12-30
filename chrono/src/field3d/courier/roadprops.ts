@@ -1,3 +1,6 @@
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { baggage } from './baggage';
+import { wheelTravel } from './crossings';
 import * as T from 'three';
 import type { Bones } from '../room/skeleton';
 import { Kit } from '../room/props';
@@ -36,7 +39,7 @@ function cart(sleep:boolean, town:boolean) {
     b.stick([-.77,.54,.72*s],[.77,.54,.72*s],.071,.064,iron,8);
     b.stick([s*.389,.651,1.13],[s*.38,.48,-3.09],.061,.036,oak,8);
     for(const k of [-1,1]) {
-      b.painted(wheel(false).rotateY(Math.PI/2).translate(s*.69,.54,k*.72));
+      if (sleep || town) b.painted(wheel(false).rotateY(Math.PI/2).translate(s*.69,.54,k*.72));
       b.rod([s*.472,.5,k*.83],[s*.557,1.18,k*.83],.057,elm);
     }
     for(let i=0;i<3;i++){
@@ -54,10 +57,11 @@ function cart(sleep:boolean, town:boolean) {
   } else {
     for(let i=0;i<6;i++){
       const x=i%2?.237:-.212,z=-.62+Math.floor(i/2)*.55;
-      b.put(new T.SphereGeometry(.32,13,9).scale(.89,1.09,1.2),i%2?0x8f7c5e:0x78634d,[x,1.01,z],[.17*i,.1*i,.21*i]);
-      b.cyl(.034,.088,.089,0x816b52,[x,1.35,z],[.17,0,.36]);
+      b.put(new T.SphereGeometry(.32,13,9).scale(.8,.726,1.14),i%2?0x8f7c5e:0x78634d,[x,.936,z],[.17*i,.1*i,.21*i]);
+      b.cyl(.034,.088,.089,0x816b52,[x,1.19,z],[.17,0,.36]);
     }
-    for (const z of [-.63,.55])b.arc(.576,.016,0xc9ab71,[0,.952,z],undefined,Math.PI);
+    baggage(b,new RoundedBoxGeometry(.854,.71,.907,6,.12),0x443326);
+    for (const z of [-.63,.55])b.arc(.556,.012,0xab8c61,[0,.832,z],undefined,Math.PI);
   }
   if(sleep) {
     b.group(drum,[-.35,1.236,.728],[.6,.31,.19]);
@@ -73,6 +77,13 @@ export function roadProps(scene:T.Scene,_u:Air) {
   };
   const sleeper=add(cart(true,false),367.27,4.57);
   const stuck=add(cart(false,false),780,4.46);
+  const hubs:T.Mesh[]=[];
+  const spoke=wheel(false).rotateY(Math.PI/2);
+  for (const side of [-1,1]) for(const axle of [-1,1]){
+    const hub=new T.Mesh(spoke,mat);
+    hub.position.set(side*.69,.56,axle*.72);
+    stuck.add(hub);hubs.push(hub);
+  }
   const town=cart(false,true);
   for (const [x,d] of [[1005.36,4.19],[1025.88,4.24],[1034,4.09],[1046,1.31],[1052,-1.3],
     [1057,3.72],[1060,.45],[1071,2.68],[1078,-1.3]]) {
@@ -141,8 +152,12 @@ export function roadProps(scene:T.Scene,_u:Air) {
     update(j:Journey,t:number,warm:boolean){
       ends.visible=warm||Math.abs(j.ride.x-640)<40;
       const age=j.ride.encounters.visits.push.time;
-      stuck.rotation.z=-.084+.033*Math.sin(age*2.46);
-      stuck.position.x=780+.124*ease(.1,8,age);
+      const travel=wheelTravel(age);
+      stuck.rotation.z=(-.084+.026*Math.sin(age*2.46))*(1-ease(5.23,6.52,age));
+      stuck.position.x=780+travel;
+      stuck.position.z=centre(stuck.position.x)+4.46;
+      stuck.position.y=surfaceHeight(stuck.position.x,stuck.position.z);
+      for(const hub of hubs)hub.rotation.x=-travel*1.018/.558;
       sleeper.rotation.z=.052;
       carry.visible=warm || Math.abs(j.ride.x-281)<48;
       carry.rotation.z=.18*Math.sin(3*t);

@@ -74,7 +74,7 @@ export class Crossings {
     if (this.replyAt>=0 && this.last-this.replyAt<3.4) return '«'+(this.urgent?urgent:reply)+'»';
     if (this.asking) return h.time<3.18?(h.count>1?'«Эй, ты откуда?»':'«'+question+'»'):choices;
     if (h.count>1 && this.answered && h.time>2 && h.time<5) return '«С дороги, братцы!»';
-    if (v.bridge.time>1.7 && v.bridge.time<4.8) return v.bridge.count>1 ? '«Прижмись к краю!»':'«Дорогу гонцу!»';
+    if (v.bridge.time>3.04 && v.bridge.time<5.96) return v.bridge.count>1 ? '«Прижмись к краю!»':'«Дорогу гонцу!»';
     return '';
   }
 }
@@ -153,3 +153,12 @@ export class Water {
 }
 
 export const atSide=(x:number,d:number):[number,number]=>[x,centre(x)+d];
+
+
+// The same displacement drives both helpers, the cart and the four hubs.
+// A second attempt rocks the frame back before the wheel clears the rut.
+export function wheelTravel(t:number) {
+  return .069*ease(.94,2.13,t)-.057*ease(2.19,3.02,t)
+    +.094*ease(3.21,4.39,t)-.066*ease(4.43,4.98,t)
+    +.628*ease(5.15,6.98,t)+.143*ease(6.98,8.12,t);
+}

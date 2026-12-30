@@ -7,7 +7,7 @@ import type { Act, Figure } from '../../types/sandbox';
 import { type Air, atmosphere } from './air';
 import { surfaceHeight } from './land';
 import { centre, ease, well } from './way';
-import type { Meeting } from './crossings';
+import { wheelTravel, type Meeting } from './crossings';
 import type { Journey } from './journey';
 import { roadProps } from './roadprops';
 
@@ -24,11 +24,11 @@ const people:Spec[]=[
   {id:'nearest',meeting:'friends',x:280,side:3.57,turn:-79,act:'carry',hat:'forage'},
   {id:'other',meeting:'friends',x:280,side:4.55,turn:-79,act:'carry',hat:'bare'},
   {id:'sleep',meeting:'drummer',x:367.03,side:4.59,turn:57,act:'doze',lift:.61,sitting:true,hat:'bare',age:19},
-  {id:'clear',meeting:'bridge',x:455.2,side:3.64,turn:62,act:'shout',officer:true},
+  {id:'clear',meeting:'bridge',x:455.2,side:3.64,turn:52,act:'wait',officer:true},
   {id:'call',meeting:'hail',x:550,side:3.58,turn:32,act:'listen',officer:true,hat:'forage'},
   {id:well.person.id,meeting:'water',x:639.7,side:13.75,turn:48,act:'wait',age:43},
   {id:'nearWheel',meeting:'push',x:778.48,side:4.02,turn:-79,act:'hold',hat:'bare'},
-  {id:'farWheel',meeting:'push',x:778.52,side:4.77,turn:-79,act:'hold',hat:'forage'},
+  {id:'farWheel',meeting:'push',x:778.52,side:4.77,turn:-66,act:'hold',hat:'forage'},
   {id:'sole',meeting:'shoe',x:923.85,side:3.71,turn:74,act:'mend',sitting:true,hat:'bare'},
   {id:'relief',meeting:'shoe',x:925,side:4.12,turn:56,act:'laugh',hat:'forage'},
   {id:'arrival',meeting:'town',x:1005.1,side:4.28,turn:87,act:'wait',hat:'bare',sitting:true,lift:.55},
@@ -107,9 +107,17 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
     }
     case 'drummer':
       b.q[2]=qmul(turnX(-.34+.055*Math.sin(t*1.29+again)),b.q[2]);break;
-    case 'bridge':
-      glance(watch);
-      lead(1,hang({at:[.43+.18*Math.sin(t*3+again),1.55+.21*Math.cos(t*3+again),-.315],fingers:[.6,.18,-.8],palm:[-.31,0,-.9],curl:.1}),wave(.22,7.18,t));break;
+    case 'bridge': {
+      const recognise=wave(.18,9.12,t);
+      const order=wave(2.45,7.43,t), sweep=ease(2.53,3.82,t)-ease(4.33,5.09,t)+ease(5.16,6.45,t);
+      glance(watch*recognise);
+      b.q[1]=qmul(turnY((.19-.4*sweep)*order),b.q[1]);
+      b.q[2]=qmul(turnY(-.38*wave(2.58,4.24,t)),b.q[2]);
+      lead(1,hang({at:[.28+.376*sweep,1.49+.238*Math.sin(sweep*3.14)-.197*sweep,-.244],
+        free:true,fingers:[.84,.42-.61*sweep,-.41],palm:[.06,.18,-.95],curl:.12+.17*(1-sweep)}),order);
+      rows[12*BONES+15]=wave(3.02,5.35,t)*(.7+.27*Math.sin(14.2*t));
+      break;
+    }
     case 'hail': {
       glance(watch);
       const since=h.elapsed-h.encounters.replyAt;
@@ -151,11 +159,32 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
       break;
     }
     case 'push': {
-      const shove=.5+.5*Math.sin(t*2.46+again+(p.id==='nearWheel'?0:.64));
-      b.q[2]=qmul(turnX(-.38+.12*shove),b.q[2]);
-      b.q[1]=qmul(turnX(-.19-.05*shove),b.q[1]);
-      for(const m of [2,3,6])b.t[m][2]-=.12+.034*shove;
-      for (const side of [-1,1] as const) lead(side,hang({at:[.086,1.038+.04*shove,-.416],free:true,palm:[.09,-.35,-1],fingers:[.07,.9,-.35],curl:.22}));
+      const near=p.id==='nearWheel';
+      const effort=wave(.69,2.89,t)+wave(3.09,4.9,t)+wave(4.93,6.78,t);
+      const slip=near?ease(5.74,6.17,t)*(1-ease(6.28,7.21,t)):0;
+      const laugh=near?0:wave(6.03,8.72,t);
+      const brace=.29+.94*effort-.28*wave(6.92,9.51,t);
+      const bow=.32*brace+.3*slip;
+      const heave=.019*effort*Math.sin(8.3*t+again);
+      const turn=wave(5.96,8.76,t);
+      b.q[1]=qmul(turnY(turn*(near?.118:.63)),qmul(turnX(-bow),b.q[1]));
+      b.q[2]=qmul(turnY((near?.88:1.08)*turn+.31*wave(.64,2.98,t)),
+        qmul(turnX(-.39*slip+laugh*(.19+.13*Math.sin(t*12.8))),b.q[2]));
+      b.t[2][2]-=.441*bow;
+      b.t[2][1]-=.172*bow+heave+.021*laugh*Math.sin(t*12.8);
+      if(near){
+        for (const i of [0,1,2,9,12])b.t[i][1]-=.149*slip;
+        b.t[14][2]+=.33*slip;
+        b.t[13][2]-=.071*slip;
+        b.t[10][2]-=.159*slip;
+      }
+      rows[12*BONES+15]=laugh*(.56+.39*Math.sin(t*12.8));
+      for (const side of [-1,1] as const) {
+        const lower=wave(6.13,9.6,t)*(side===1?.93:.64);
+        const reach=.356+(near?.01:0)+.051*effort;
+        lead(side,hang({at:[.104+.123*lower+.17*slip,1.059+.028*side-.197*lower-.091*slip,
+          -reach+.296*lower],free:true,palm:[.09,-.35,-1],fingers:[.07,.9,-.35],curl:.24+.19*lower}));
+      }
       break;
     }
     case 'shoe':
@@ -226,7 +255,7 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
       const t=at?at.time:p.meeting==='water'?r.elapsed-r.water.arrived:time;
       const edge=p.meeting==='prayer';
       const offset=p.meeting==='aside'?1.59*ease(.88,2.87,t):edge?-1.08*(1-ease(.81,2.41,t)):0;
-      const dx=p.meeting==='friends'?5.4*ease(.2,10.2,t):p.meeting==='push'?.124*ease(.1,8,t):0;
+      const dx=p.meeting==='friends'?5.4*ease(.2,10.2,t):p.meeting==='push'?wheelTravel(t)*(p.id==='nearWheel'?.79:.93):0;
       const xx=p.x+dx, z=centre(xx)+p.side+offset;
       mesh.position.set(xx,surfaceHeight(xx,z)+(p.lift??0),z);
       mesh.updateMatrixWorld();
@@ -253,6 +282,13 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
       bones.curl[0]=rows[12*BONES+2];bones.curl[1]=rows[12*BONES+3];
       posture(p,s,bones,t,j,rows);
       if (p.meeting==='water')props.tie(mesh.position,bones,p.turn);
+      if(p.meeting==='push'){
+        for(const i of [9,12]){
+          const shift=dx/.42+(i===9?0:.5),f=shift-Math.floor(shift);
+          bones.t[i+2][1]+=.07*Math.max(0,Math.sin(f*6.28));
+          bones.t[i+2][2]-=.135*Math.sin(f*6.28);
+        }
+      }
       if (offset || dx && p.meeting==='friends') {
         const a=offset ? offset*6.14 : dx*5.69;
         const k=edge?wave(.65,2.57,t):offset?wave(.78,2.93,t):wave(.2,10.35,t);

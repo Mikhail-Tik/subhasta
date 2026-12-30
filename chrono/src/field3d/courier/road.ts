@@ -186,12 +186,28 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
               if(fabric==${P.skin})dye*=mix(.88,1.14,fract(.713*phase));
               if(fabric==${P.hide})dye*=.66+senior*.69+fract(phase*.78)*.72;
               float a=.18*sin(phase*.81+time*.36)+march.z*.54;
+              #if KIND == 0
+                float talk=step(.74,fract(phase*.473))*sin(time*1.79+phase);
+                float tired=step(.79,fract(phase*.387));
+                float turn=pow(.5+.5*sin(.64*time+phase*.83),7.);
+                a+=.87*turn*(.68+.32*sign(talk))+.33*talk;
+                float droop=tired*(.22+.15*sin(1.54*time+phase));
+                p.yz=mat2(cos(droop),-sin(droop),sin(droop),cos(droop))*(p.yz-vec2(1.48,0.))+vec2(1.48,0.);
+              #endif
               p.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*p.xz;
             }
           #endif
           #if KIND == 0
             if (fabric==${P.flash}) p=vec3(0.,1.47,-.036);
-            float sway=(.009+.022*age)*sin(t)*pace;
+            float limp=step(.867,fract(phase*1.836));
+            float drag=limp*max(0.,cos(t));
+            float sway=(.009+.022*age)*sin(t)*pace+.032*drag;
+            p.y-=.041*drag*smoothstep(.21,1.,p.y);
+            if(fabric==${P.pack}){
+              p.z+=.039*sin(phase*5.61)*smoothstep(.1,.16,p.z);
+              p.y+=.063*p.x*sin(phase*.92);
+              dye*=.66+.64*fract(.72*phase);
+            }
             float width=.974+.089*sin(phase*7.1);
             float stoop=.067+.069*sin(phase*2.41)+.08*senior;
             float shoulder=.047*cos(phase*.93);
@@ -214,7 +230,7 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
             if((b>=3&&b<=6)||b==26||b==27){
               float d=(b==3||b==4||b==26)?0.:3.14159;
               float swing=pace*(1.-smoothstep(.12,.98,p.y));
-              p.z+=(.287+.054*sin(phase*.6))*sin(t+d)*swing;
+              p.z+=(.287+.054*sin(phase*.6)-.117*limp*step(.1,d))*sin(t+d)*swing;
               p.y+=.107*max(0.,cos(t+d))*swing;
             }
             if(b==7||b==8){
@@ -230,6 +246,19 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
           #elif KIND == 1
             detail=1.-smoothstep(4.8,13.,distance(cameraPosition,anchor.xyz));
             p+=detail*bend;
+            // In the bridge guard a glance precedes a turn of the poll.
+            if(abs(anchor.x-466.)<.01 && abs(anchor.w-44.)<.01){
+              float notice=1.-smoothstep(2.5,9.,distance(cameraPosition,anchor.xyz));
+              float ear=smoothstep(1.86,2.,p.y);
+              float swivel=.217*notice+.069*sin(1.92*time);
+              float weight=smoothstep(.7,1.07,-p.z)*smoothstep(1.16,1.39,p.y);
+              p.x+=weight*swivel*(-p.z-.83);
+              p.z+=weight*ear*.069*notice;
+              if(b==${B.hhead} && fabric==${P.boots} && abs(p.y-1.758)<.028){
+                p.z+=.009*notice;
+                dye+=vec3(.67,.61,.52)*smoothstep(-1.177,-1.15,p.z)*notice;
+              }
+            }
             local=p;
             slopeNormal=normal;
             slopeNormal.xz=mat2(bearing.x,-bearing.y,bearing.y,bearing.x)*normal.xz;
@@ -317,7 +346,9 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
             normal=normalize(mix(normal,faceforward(rolled,pos-cameraPosition,rolled),.85));
           #endif
           float edge=max(.0,dot(normal,normalize(vec3(-.3,.68,-.7))));
-          vec3 cloth=dye*(.51+.74*edge);
+          float bright=max(.0,dot(normal,sun()));
+          vec3 cloth=dye*(vec3(.55,.64,.78)+.64*edge+vec3(.71,.41,.132)*bright);
+          cloth+=vec3(.139,.083,.034)*bright*pow(1.-min(1.,abs(dot(normal,normalize(pos-cameraPosition)))),2.);
           #if KIND == 0
             if(portrait.w>.9){
               vec2 q=portrait.xy-vec2(0.,1.543);
@@ -366,7 +397,7 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
   const file = line(middle(false, 'near'), order.length*4, 0);
   const further = line(middle(false, 'far'), order.length * 4, 0);
   const pulling = line(middle(true, 'near'), 14, 1);
-  const rear = line(horseAndRider('near','kiver'),rearGuard.length+1,1,true);
+  const rear = line(horseAndRider('hero','kiver'),rearGuard.length+1,1,true);
   const groups = [walking, train, draught, wheels, file, further, pulling, rear];
   // One instanced draw for contact shadows, in the same sloping frames as
   // the figures. They fade into the hollow together with the feet.

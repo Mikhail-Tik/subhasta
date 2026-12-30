@@ -286,7 +286,7 @@ export function mount(u: Air, assets: Wardrobe) {
     listen.value.set(0,0);
     if (ride) {
       const v=ride.encounters.visits;
-      const wheel=startle(v.push.age-4.43), call=startle(v.bridge.age-1.7);
+      const wheel=startle(v.push.time-5.15), call=startle(v.bridge.time-3.04);
       const water=ride.water.state==='dip'?startle(ride.water.age-1.25):0;
       listen.value.set(Math.max(wheel*.47,call*.6,water*.36),Math.max(call,water,wheel));
       const { x, z, yaw, lift, pitch, roll } = ride;
