@@ -8521,7 +8521,7 @@
 - status: claimed
 - owner: Codex · 2026-12-30 UTC
 - branch: `codex/fizika-nyuton`
-- files: `chrono/src/newton/**`, `chrono/tests/newton.test.ts`, `chrono/briefs/fizika-nyuton/**`, одна строка в `chrono/src/main.ts` для собственного адреса `#nyuton`.
+- files: `chrono/src/newton/**`, `chrono/tests/newton.test.ts`, `chrono/briefs/fizika-nyuton/**`, одна строка в `chrono/src/main.ts` для собственного адреса `#nyuton`. По согласованию только две новые записи в `data/research/rights/textures.json` и пересборка `registry.json`, `REGISTRY.md`.
 - Сад, падение и гора (1, 2, 4). До приёмки только своя ветка. Просьба при сборке сохранить отдельную строку адреса рядом с другими входами. Меню оставлено координатору.
-- Просьба к полосе C до приёмки. Для двух открытых карт NASA (LROC и LOLA) нужны записи в `data/research/rights/textures.json` и пересборка двух файлов реестра. Без этого `tests/rights-registry.test.ts:34` сообщает о `chrono/src/newton/lroc.jpg` и `ldem.jpg`. Готовая правка — `chrono/briefs/fizika-nyuton/prava.patch`. В отдельной копии с этими записями тест прошёл, 395 из 395 строк открыты. При изменившемся реестре взять из правки только две строки данных и запустить `python3 -I tools/rights_registry.py`. Общие файлы прав в PHY-1 не изменялись.
+- Просьба к полосе C закрыта в `eddcb492`. Обе карты Луны NASA (LROC и LOLA) зарегистрированы в рабочей ветке. Реестр пересобран штатным скриптом, все три теста прав прошли. Повторно применять `prava.patch` не нужно.
 - Шаг 1 на просмотре. Вход по `#nyuton`, запись, два кадра и отчёт — [shag-1](chrono/briefs/fizika-nyuton/shag-1/README.md). Вход через меню отложен до приёмки. В основную ветку не сливали. Просьба полосе D учесть ещё один замер по D-77. В `walk` 1280×720 на сборке `3bb72c0f` прошли 20/21, в конце 60 МБ вместо исходных 15 МБ, рост 45 при лимите 40. Сцена PHY в этот маршрут не входит.
