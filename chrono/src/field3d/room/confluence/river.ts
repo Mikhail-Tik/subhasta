@@ -148,6 +148,13 @@ const surface = /* glsl */ `
     vec3 R=reflect(-V,N);
     float ndv=max(dot(N,V),0.);
     float f=.065+.79*pow(1.-ndv,3.7);
+    // Far ripples subtend much less than one pixel. The broad component
+    // is sampled in world space, and the shorter ridges follow the current.
+    vec4 reach=texture2D(ripples,(p-.24*uT*flow)*vec2(.0049,.0031)+.014*a.gr);
+    float fleece=dot(reach.rgb,vec3(.54,.29,.17));
+    float breeze=smoothstep(.18,.86,fleece+.24*(chop.b-.5));
+    float filament=smoothstep(.21,.8,reach.a+.25*b.g-.1);
+    float low=(1.-smoothstep(2.,5.,cameraPosition.y));
     vec3 sky=mix(uHorizon,uTop,smoothstep(0.,.8,abs(R.y)));
     sky=mix(sky,vec3(.95,.64,.34),morning*.29*(1.-abs(R.y)));
     vec3 refl=sky;
@@ -158,17 +165,28 @@ const surface = /* glsl */ `
       // Beyond the near reflection the footprint of a texel spans
       // many wavelets. Blend out the sharp line of the mirrored horizon.
       float ridge=smoothstep(2.,11.,cameraPosition.y);
-      float farWater=smoothstep(7.+12.*ridge,24.+102.*ridge,d*(.93+.14*chop.g));
+      float farWater=smoothstep(3.+12.*ridge,51.+91.*ridge,d*(.64+.32*reach.g+.35*a.r));
       float spread=farWater*(.96+.01*ridge);
-      vec3 farSky=mix(sky*.41,sky*.66,ridge);
+      vec3 smoked=mix(vec3(.103,.124,.109),vec3(.229,.195,.138),.38+.52*breeze);
+      vec3 farSky=mix(mix(smoked*uDay,sky*.36,.27+.23*filament),sky*.66,ridge);
       refl=mix(mix(sky,farSky,spread),mix(seen*.29,farSky,spread),uMirrorK);
     }
     refl=mix(refl,refl*vec3(1.06,.96,.71)+vec3(.024,.023,.008),morning);
-    float shallow=1.-smoothstep(.78,3.86,p.x+(a.r-.5)*.62);
+    float shallow=1.-smoothstep(.68,6.33,p.x+(a.r-.5)*1.23+.54*(b.b-.5));
     float shadow=smoothstep(.51,1.,energy);
     vec3 bed=mix(vec3(.054,.068,.039),vec3(.042,.068,.052),a.r)*(.052+.948*uDay)*(.76+.44*a.g);
     bed=mix(bed,vec3(.149,.12,.065)*(.075+.925*uDay),shallow);
-    vec3 c=mix(bed,refl,f)*(1.-.12*shadow);
+    // Scatter by the length of the path through the water. Even the
+    // grazing ray contains some silt. Do not switch materials at the
+    // last row of people or at the end of the reflection target.
+    float column=1.-exp(-.079*max(0.,p.x+1.8*(fleece-.5)));
+    vec3 silt=mix(vec3(.117,.102,.061),vec3(.061,.087,.072),column)*(.052+.948*uDay);
+    bed=mix(bed,silt*(.85+.31*fleece),.54*low);
+    float mirror=f*(1.-.32*low*column);
+    vec3 c=mix(bed,refl,mirror)*(1.-.12*shadow);
+    float glade=breeze*(.4+.6*filament)*(.33+.67*broken);
+    c+=vec3(.071,.048,.023)*glade*low*morning*(.44+.56*column);
+    c+=vec3(.039,.031,.022)*smoothstep(.38,.81,reach.r+.21*b.r)*low*uDay*(.47+.53*chop.g);
     float flash=pow(max(0.,dot(R,uSun)),510.)*(.35+.65*broken)*(1.-.94*smoothstep(5.,32.,cameraPosition.y));
     // Wide glints are visible through the morning veil from the ridge.
     float overlook=smoothstep(3.,27.,cameraPosition.y);
@@ -242,7 +260,7 @@ const surface = /* glsl */ `
     float windows=smoothstep(.043,.37,ndv);
     float transmission=(.051+.127*windows+.142*shallow+.071*meniscus+.034*shadow+.14*body);
     if(foot.w<0.)transmission+=.285*exp(-9.*length(p-foot.xy));
-    transmission*=1.-smoothstep(13.,23.,p.x);
+    transmission*=exp(-.048*max(0.,p.x-2.))*(1.-smoothstep(21.,51.,p.x));
     transmission*=1.-.7*smoothstep(.05,.54,flash);
     gl_FragColor=vec4(c,clamp(1.-transmission,.26,.992));
     if(cameraPosition.y<-.08){

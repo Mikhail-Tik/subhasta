@@ -347,7 +347,7 @@ export const kyiv988: RoomScene = {
       note: ours('Дружинник у сундука с серебром.', 'Облик и место — допущение.') },
     { id: 'priest-1', space: 'shore', dress: 'byzantine-clergy', wears: { hat: 'bare' }, pose: 'pray', at: [0.6, 1.83], turn: -121, years: 64, height: 1.63, palette: [0xccb591, 0x6c4942, 0x7b3226],
       note: said('Священник читает молитву у воды.', 'Летопись: князь вышел со священниками царицы и корсунскими, священники стояли и читали молитвы; облачение — реконструкция по более поздней аналогии.', at('pvl', Y6496), at('vest1896', 'С. 178, 183–184, 186', 'S')) },
-    { id: 'priest-2', space: 'shore', dress: 'byzantine-clergy', wears: { hat: 'bare' }, pose: 'pray', at: [1.4, 6.32], turn: -81, years: 31, height: 1.82, palette: [0xd7d3c4, 0xb4a488, 0x3b434c],
+    { id: 'priest-2', space: 'shore', dress: 'byzantine-clergy', wears: { hat: 'bare' }, pose: 'pray', at: [0.31, 8.68], turn: -37, years: 31, height: 1.82, palette: [0xd7d3c4, 0xb4a488, 0x3b434c],
       note: said('Священник, приехавший с царевной Анной.', 'Летопись называет священников царицы; облачение, непокрытая голова и книга в руках — реконструкция.', at('pvl', Y6496)) },
     { id: 'priest-3', space: 'shore', dress: 'byzantine-clergy', wears: { hat: 'bare' }, pose: 'stand', at: [0.4, -3], turn: -110, years: 63, palette: [0xddd3bd, 0xb5934a, 0x2e2b28],
       note: said('Корсунский священник.', 'Летопись называет корсунских священников; облачение — допущение.', at('pvl', Y6496)) },
