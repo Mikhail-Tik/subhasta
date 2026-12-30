@@ -16,7 +16,14 @@ varying vec3 P,N,B;
 varying vec2 U;
 void main(){
   mat4 m=bones[int(joint.x)]*weight.x+bones[int(joint.y)]*weight.y+bones[int(joint.z)]*weight.z+bones[int(joint.w)]*weight.w;
-  vec4 p=m*vec4(position,1.);
+  // Recess the three interdigital folds locally, before skinning.
+  vec3 rest=position;
+  for(int i=0;i<3;i++){
+    float k=float(i);
+    vec2 d=(rest.zy*1000.-vec2(12.6-k*21.6,-111.+k*6.7))/vec2(5.6,13.);
+    rest.y+=.0062*exp(-dot(d,d));
+  }
+  vec4 p=m*vec4(rest,1.);
   P=(modelMatrix*vec4(p.xyz/p.w,1.)).xyz;
   N=mat3(modelMatrix)*mat3(m)*normal;
   B=position;
@@ -51,28 +58,34 @@ void main() {
   float folds=crease(u+vec2(12.,0.),-78.,-.28,.010,28.)+crease(u,-59.,-.47,-.009,34.)
     +.46*crease(u,-63.,-.3,.008,27.)+.35*crease(u+vec2(12.,0.),-84.,.29,.008,30.)
     +.5*crease(u.yx+vec2(50.,0.),-5.,-.08,.014,32.);
-  float f=0.;
+  float f=0., pad=0., shade=0.;
   for(int i=0;i<4;i++) {
     float x=float(i);
-    vec2 finger=vec2((u.x-27.+x*23.)*.8,u.y-x*x*2.);
+    vec2 finger=vec2((u.x-26.+x*22.)*.8,u.y-x*x*2.);
+    vec2 bulb=vec2(finger.x*.13,(finger.y+113.)*.106);
+    pad+=exp(-dot(bulb,bulb))*(.68+.3*sin(4.5*x));
+    vec2 web=vec2((finger.x+8.6)*.152,(finger.y+108.)*.105);
+    shade+=exp(-dot(web,web));
+    f+=crease(finger,-106.,.11,.032,10.)+.65*crease(finger,-103.9,.1,.016,9.);
     f+=crease(finger,-131.,.06,.032,9.)+.65*crease(finger,-134.,.06,.03,10.)+crease(finger,-152.,-.06,.02,9.);
   }
-  float wrinkle=(folds*.27+f*.33)*palm;
+  float wrinkle=(folds*.54+f*.45)*palm;
   float nl=dot(n,l), edge=pow(1.-abs(dot(n,v)),3.);
   float wrapped=clamp((nl+.47)*.68,0.,1.);
   float scatter=smoothstep(.42,.99,dot(-v,l));
-  vec3 warm=vec3(1.04,.795,.58)*(.32+.77*wrapped)+vec3(.39,.081,.022)*(.12+.15*scatter+edge*.46);
+  vec3 warm=vec3(1.04,.795,.58)*(.32+.77*wrapped)+vec3(.39,.081,.022)*(.08+.075*scatter+edge*.12);
   vec3 sky=vec3(.40,.49,.65)*(.19+.73*max(0.,dot(n,normalize(vec3(-1.,.42,-.2)))));
   float glint=pow(max(dot(normalize(l+v),n),0.),32.);
   col=(col*vec3(.94,.92,.88)+.064*tooth.r)*(warm*lightOn+sky+vec3(.13,.056,.039));
-  col+=vec3(.28,.17,.09)*(glint+edge)*lightOn;
+  col+=vec3(.19,.12,.085)*(glint+.48*edge)*lightOn;
   float valley=.5+.5*cos(.54*u.y+.172*u.x+.002*u.x*u.x);
-  col*=1.-.59*wrinkle;
+  col*=1.-.69*wrinkle;
+  col*=vec3(1.)+vec3(.072,-.067,-.049)*pad-vec3(.38,.33,.22)*min(1.,shade);
   col*=.965+.058*valley;
   col*=1.-.28*smoothstep(.016,.046,B.x*.2+abs(B.z))-.19*smoothstep(.083,.163,-B.y);
   col+=tooth.r*.036;
   col*=1.-.34*smoothstep(.024,.087,length(B.yz-centre.yz))*holding;
-  col*=vec3(1.,.95,.91);
+  col*=vec3(.97,.965,.98);
   col+=vec3(.12,.119,.14)*max(0.,dot(n,normalize(vec3(-1.,.12,.11))))*holding;
   vec2 local=(B.yz-centre.yz)/radius;
   float shadow=length(local+vec2(.13,-.12));
@@ -109,8 +122,9 @@ export async function hand(scene:T.Scene, bench:ReturnType<typeof laboratory>) {
     const mesh=new T.Mesh(new T.CylinderGeometry(top,r,h,60),m);
     mesh.position.set(-.005,y,0);mesh.scale.z=1.22;wrist.add(mesh);
   };
-  cuff(.039,.031,.065,bench.ivory,.034);
-  cuff(.01,.0318,.003,bench.ivory);cuff(.016,.0319,.0006,bench.iron);
+  const linen=new T.MeshStandardMaterial({color:0xf7efe4,roughness:.84,emissive:0x342e29});
+  cuff(.039,.031,.065,linen,.034);
+  cuff(.01,.0318,.003,linen);cuff(.016,.0319,.0006,bench.iron);
   cuff(.198,.041,.28,bench.iron,.065);
   const stud=new T.Mesh(new T.SphereGeometry(.0048,24,12),bench.brass);
   stud.position.set(-.036,.029,.012);wrist.add(stud);
@@ -124,7 +138,7 @@ export async function hand(scene:T.Scene, bench:ReturnType<typeof laboratory>) {
     if(!wrist.visible) return;
     uniforms.lightOn.value=.32+.68*light;
     uniforms.holding.value=+palm; uniforms.radius.value=radius;
-    const breath=Math.sin(time*1.57);
+    const breath=.85*Math.sin(time*1.57)+.15*Math.sin(time*.67+.86);
     const lift=ease(since/1.7);
     for(let finger=0;finger<5;finger++) {
       step.identity();
@@ -153,7 +167,7 @@ export async function hand(scene:T.Scene, bench:ReturnType<typeof laboratory>) {
       wrist.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V(0,.91,.415).normalize(),V(.52,-.355,.777).normalize(),V(.854,.216,-.473).normalize()));
       wrist.rotateY(-.32*ease((since-.86)/.36));
       const tip=V();
-      if(tube)wrist.rotateY(-.38);
+      if(tube){wrist.rotateY(-.38);wrist.rotateX(.24);}
       tip.set(-.043,-.174,.035).applyMatrix4(bones[6]!).applyQuaternion(wrist.quaternion);
       wrist.position.copy(tube?bench.eyepiece:wheel).sub(tip);
       wrist.position.x+=.16*(1-reach);

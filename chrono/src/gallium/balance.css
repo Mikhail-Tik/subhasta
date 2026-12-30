@@ -31,5 +31,5 @@
  .ga-balance .ga-instruction{bottom:11%}
 }
 @media(min-aspect-ratio:1001/1000){
- .ga-balance .ga-instruction{left:73%;width:50%;bottom:14%}
+ .ga-balance .ga-instruction{left:49%;width:49%;bottom:14%}
 }

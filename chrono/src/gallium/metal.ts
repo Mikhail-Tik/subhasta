@@ -17,7 +17,7 @@ float facet(vec3 p) {
 // from the contact patch upwards. Small capillary waves damp away at rest.
 vec3 point(vec3 d) {
   float w=smoothstep(.0,1.,phase*1.62-.31*(d.y+1.));
-  float solid=1./facet(d)+.006*sin(d.x*22.+d.y*5.)*sin(d.z*16.);
+  float solid=1./facet(d)+.00082*sin(d.x*22.+d.y*5.)*sin(d.z*16.);
   vec3 a=d*solid*vec3(1.23,1.,.94)+vec3(0.,.63,0.);
   float ripple=.023*sin(5.*d.x+seconds*3.)*cos(6.*d.z+seconds*2.4)*sin(phase*3.14159);
   float edge=1.+.136*(1.-d.y*d.y)-.12*d.y+ripple;
@@ -39,22 +39,37 @@ const fragmentShader = /* glsl */ `
 uniform samplerCube room;
 uniform sampler2D noiseMap;
 uniform vec3 lamp;
+uniform float seconds;
 varying vec3 P,N,A;
 varying float wet;
 void main(){
   vec3 v=normalize(cameraPosition-P), n=normalize(N);
   vec3 grit=texture2D(noiseMap,A.xz*.38+A.y*.12).rgb-.5;
   float grain=.5+.5*sin(134.*A.x+41.*A.y+grit.x*2.);
-  n=normalize(n+(.128*grit+vec3(grain*.05,0.,0.))*(1.-wet));
+  // Skin oil dulls only a patch on the upper facets.
+  vec2 thumb=A.xz-vec2(.18,-.21);
+  thumb.x+=.31*thumb.y+.106*sin(thumb.y*7.);
+  float radial=length(thumb*vec2(.91,1.39));
+  float whorl=(.5+.5*sin(140.*radial+grit.g*1.3))*(1.-smoothstep(.19,.49,radial))*smoothstep(.63,1.14,A.y);
+  // A film caught at the contact rim. Its fine folds reflect moving light.
+  float phi=atan(A.z,A.x);
+  float band=smoothstep(.90,1.1,length(A.xz))*(1.-smoothstep(.35,.83,A.y));
+  float fold=sin(87.*phi+seconds*1.38+sin(33.*phi)*1.3+17.*A.y)*.041
+            +sin(60.*A.y+phi*3.+sin(19.*phi)+seconds*.87)*.022;
+  n=normalize(n+(.013*grit+vec3(grain*.003,0.,0.))*(1.-wet)
+              +vec3(-A.z,.56,A.x)*wet*band*fold);
   vec3 r=reflect(-v,n);
-  vec3 reflected=textureCube(room,r,(1.-wet)*3.4).rgb;
+  vec3 reflected=textureCube(room,r,(1.-wet)*(.33+2.85*whorl)).rgb;
   float rim=pow(1.-abs(dot(n,v)),3.);
   float u=max(dot(r,normalize(lamp-P)),0.);
   vec3 silver=vec3(.53,.56,.60)*(.66+.32*n.y+.28*grit.y);
   vec3 lit=reflected*vec3(1.51,1.64,1.78)+vec3(.049,.062,.073);
   lit+=vec3(.13,.145,.16)*smoothstep(.05,.99,r.y)*(reflected.r+.13);
   lit+=vec3(.98,.76,.38)*(3.*pow(u,770.)+.58*pow(u,62.));
-  vec3 c=mix(.7*silver+.56*lit,lit,wet);
+  vec3 ice=vec3(.48,.68,.88)*(.22+.78*pow(max(0.,dot(r,normalize(vec3(-.61,.76,.09)))),12.));
+  vec3 polished=.18*silver+.87*lit+ice*.42;
+  polished=mix(polished,vec3(.56,.61,.68),whorl*.36);
+  vec3 c=mix(polished,lit,wet);
   c+=rim*vec3(.57,.66,.74);
   c*=.34+.66*smoothstep(-.035,.26,A.y);
   gl_FragColor=vec4(c,1.);
