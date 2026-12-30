@@ -1,0 +1,15 @@
+> chrono@0.1.0 walk
+> node tools/demo-walk.mjs --size 960x540 --part 2/12
+        first screen: 3622 KB in 26 files (budget 1500 KB)
+FAIL  the globe from the page’s address                            18.2 s
+        Error: the first screen weighs 3622 KB, over its 1500 KB: timemachine-CZvr_eSL.js 1065, timeheads-BMEIC1i3.js 635, three-D7M2QiQq.js 626, main-Dwu-fUxx.js 276
+        GPU memory now 81 MB (textures 60, renderbuffers 0, the rest the canvases' own)
+        the globe alone: 7 textures, 4 framebuffers, 1 canvases, 18 MB of JS heap
+ok    «В это же время» (S) opens and closes                        14.4 s
+ok    the library opens on the textbook                            16.6 s
+ok    «Связи» of Kutuzov                                            9.5 s
+ok    a question between the scenes                                14.4 s
+ok    back on the globe, still drawing                             10.7 s
+        24 MB now, 18 MB with the globe alone
+ok    the JS heap is back near the globe’s own                      8.1 s
+1 step(s) failed in part 2/12

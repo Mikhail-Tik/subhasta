@@ -1,0 +1,9 @@
+FAIL  each part beside the page, heaviest        4852 KB (yakutia-DdSY1Y-n.png) ≤ 1000 KB
+ok    battlefield files, read on opening         6076 KB                for the record
+FAIL  files of the preview artifact              276                    ≤ 185
+FAIL  first screen: page, code, data, fonts      3621 KB (26 files)     ≤ 1500 KB
+FAIL  first screen with the relief pictures      3887 KB (relief 265)   ≤ 1800 KB
+first screen: index.css 34, index.js 5, index.html?all 5, parts.css 27, main.css 70, jetbrains-mono-latin-wght-normal.woff2 39, rivers.json 73, core.json 273, cormorant-garamond-cyrillic-500-normal.woff2 13, jetbrains-mono-cyrillic-wght-normal.woff2 12, cormorant-garamond-latin-500-normal.woff2 23, main.js 276, rolldown-runtime.js 0, epoch.js 1, stories.js 1, parts.js 134, three.js 626, timemachine.js 1065, timetrees.js 22, timeskin.js 5, timeshapes.js 208, timeheads.js 635, manrope-cyrillic-wght-normal.woff2 14, cormorant-garamond-cyrillic-500-italic.woff2 12, manrope-latin-wght-normal.woff2 24, cormorant-garamond-latin-500-italic.woff2 23
+ok    requests outside the page                  0                      0
+ok    page errors                                0                      0
+4 row(s) over budget in part 100/100
