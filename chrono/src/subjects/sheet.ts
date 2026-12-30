@@ -5,7 +5,7 @@ import record from '../../../data/research/chemistry/sheets.json';
 import { hand, seedOf } from './hand';
 import type { Stop, Trial } from './list';
 
-export interface Sheet { id: string; grade: number; title: string; seen: string; equation: string; /** what falls out ↓ or flies off ↑, by its formula on the right side */ marks?: Record<string, string>; exam: string[]; task: string; ask: string; answer: number; unit: string }
+export interface Sheet { id: string; grade: number; title: string; seen: string; equation: string; /** what falls out ↓ or flies off ↑, by its formula on the right side */ marks?: Record<string, string>; /** what the equation does not say, where the trial shows more than it */ note?: string; exam: string[]; task: string; ask: string; answer: number; unit: string }
 export const sheetOf = (id: string | undefined): Sheet | undefined => (record.sheets as Sheet[]).find((s) => s.id === id);
 /** the line as a pupil writes it, with the arrows of a sediment and of a gas: the same as on Lomonosov's leaf */
 export const written = (s: Pick<Sheet, 'equation' | 'marks'>): string => { const [left, right] = s.equation.split(' = '); return `${left} = ${right!.split(' + ').map((t) => t + (s.marks?.[t.replace(/^\d+/, '')] ?? '')).join(' + ')}`; };
@@ -41,7 +41,7 @@ function paper(s: Sheet, desk: string, back: (() => void) | null, slow = 0): HTM
   task.append(el('p', '', tied(s.task)), row, says);
   if (slow > 0) task.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: slow * 1000 + 250, fill: 'backwards', easing: 'ease-out' });
   const foot = el('footer'); foot.append(el('span', '', `По образцу: ${s.exam.join(', ')}`)); if (back) foot.append(press('Вернуться в опыт', 'sj-plain', back));
-  p.append(head, line, el('p', 'sj-seen', s.seen), task, foot);
+  p.append(head, line, el('p', 'sj-seen', s.seen), ...(s.note ? [el('p', 'sj-aside', s.note)] : []), task, foot);
   return p;
 }
 

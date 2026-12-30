@@ -38,7 +38,7 @@ export const SUBJECTS: Subject[] = [
       call: 'Встать к столу', desk: 'стол Ломоносова', trials: [
         { id: 'copper', title: 'Медь тяжелеет в огне', grade: 8, picture: 'subject-copper', way: 'lab-table', sheet: 'mass-copper' },
         { id: 'vessel', title: 'Запаянный сосуд', grade: 8, picture: 'subject-vessel', way: 'lab-table', sheet: 'sealed-vessel' },
-        { id: 'glass', title: 'Стекло цвета моря', grade: 9, picture: 'subject-glass', way: 'lab-hearth' },
+        { id: 'glass', title: 'Стекло цвета моря', grade: 9, picture: 'subject-glass', way: 'lab-hearth', sheet: 'sea-glass' },
         { id: 'blue-precipitate', title: 'Голубые хлопья', grade: 8, picture: 'subject-blue', way: 'lab-free', sheet: 'blue-precipitate' },
         { id: 'copper-nail', title: 'Медный гвоздь', grade: 8, picture: 'subject-nail', way: 'lab-free', sheet: 'copper-nail' },
         { id: 'neutral', title: 'Невидимая встреча', grade: 8, picture: 'subject-crimson', way: 'lab-free', sheet: 'neutral' },

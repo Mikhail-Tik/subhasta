@@ -2166,9 +2166,58 @@
      "place": "с. 9"
     }
    ]
+  },
+  {
+   "id": "B24",
+   "a": "(CuOH)2CO3",
+   "b": "нагрев",
+   "mol": [
+    "(CuOH)2CO3 = 2CuO + CO2 + H2O"
+   ],
+   "see": "Зелёный порошок чернеет, уходят углекислый газ и вода.",
+   "note": "Ближайшее школьное уравнение к цветному стеклу Ломоносова 1751 года. Оно говорит, что осадок теряет в огне. Цвет стеклу дают ионы Cu^2+, растворённые в расплаве (cormier, с. 55-57; cmog): состав стекла непостоянный, школьного уравнения для этого нет. Что осадок был основным карбонатом, предполагаем мы: щёлочь тех лет была с примесью карбоната.",
+   "sources": [
+    {
+     "id": "nmtCu",
+     "place": "уравнение разложения Cu2CO3(OH)2"
+    },
+    {
+     "id": "dunP",
+     "place": "с. 12, работа 2, уравнение (1.5): Cu_a(OH)_b(CO3)_d = aCuO + b/2 H2O + dCO2; для малахита a = 2, b = 2, d = 1"
+    },
+    {
+     "id": "rscMC",
+     "place": "карбонат меди берут как CuCO3·Cu(OH)2; разлагается легко, остаётся оксид, уходит CO2"
+    }
+   ]
   }
  ],
  "sources": {
+  "nmtCu": {
+   "title": "Removal of Copper from Copper Carbonate, Lite Geology 35",
+   "author": "J. Bruelhart, New Mexico Bureau of Geology and Mineral Resources",
+   "url": "https://geoinfo.nmt.edu/education/exercises/coppercarbonate/Removal_Cu_from_carbonate.pdf"
+  },
+  "dunP": {
+   "title": "Практическое пособие по общей и неорганической химии для студентов нехимических специальностей (МГУ)",
+   "author": "химический факультет МГУ",
+   "url": "https://www.chem.msu.ru/rus/teaching/dunaev/1/test.pdf"
+  },
+  "rscMC": {
+   "title": "Thermal decomposition of metal carbonates",
+   "author": "Royal Society of Chemistry",
+   "url": "https://edu.rsc.org/experiments/thermal-decomposition-of-metal-carbonates/450.article"
+  },
+  "cormier": {
+   "title": "Understanding the Influence of Copper on the Color of Glasses and Glazes, Glass Europe 2 (2024) 55-81",
+   "author": "Cormier L., Noirot C.",
+   "url": "https://d-nb.info/1343126401/34"
+  },
+  "cmog": {
+   "title": "Which metals make which colors?",
+   "author": "Corning Museum of Glass",
+   "url": "https://info.cmog.org/node/591"
+  },
   "fipi_oge": {
    "title": "Методические материалы для предметных комиссий ОГЭ-2026, химия",
    "author": "ФИПИ",

@@ -202,7 +202,7 @@ export function subjects(ops: SubjectOps): Subjects {
     const fresh = keep(s.id);
     if (t.way === 'lab-free') { laid(t, s.id); return; }
     if (!fresh) return;
-    const b = press('', 'sj-earned', () => { b.remove(); const all = leaves(); desk(all, s.id, { fresh: true, enter: (l) => { if (l.trial.way !== here.trial.way) void enter(l.trial, l.stop); }, close: () => {} }); });
+    const b = press('', 'sj-earned', () => { b.remove(); const all = leaves(); desk(all, s.id, { fresh: true, enter: (l) => { if (l.trial.way !== here.trial.way) void enter(l.trial, l.stop); }, close: () => {}, home: { text: 'К опытам', go: (sheet) => void back(sheet) } }); });
     const p = el('span', 'sj-paper sj-slip sj-blank'); b.append(p, el('span', '', 'Записать формулой'));
     here.bar.append(b);
     if (!calm) b.animate([{ transform: 'translateX(calc(100% + 3rem)) rotate(5deg)' }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(.2,.8,.2,1)' });

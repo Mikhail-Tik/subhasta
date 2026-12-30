@@ -96,6 +96,7 @@
 .sj-sheet>header{display:flex;justify-content:space-between;gap:1rem;font:italic 500 max(1.6rem,17px)/1 var(--serif);color:#6b5a3e}
 .sj-line{margin:2.6rem 0 1rem}.sj-line .sj-hand{width:auto;height:min(6.4rem,14vh);max-width:100%}
 .sj-seen{font:italic 500 max(1.7rem,18px)/1.2 var(--serif);color:#6b5a3e}
+.sj-aside{max-width:64ch;text-wrap:balance;margin-top:.7rem;font:500 max(1.02rem,14px)/1.45 var(--sans);color:#6b5a3e}
 .sj-task{margin-top:2.1rem;padding-top:1.9rem;border-top:1px solid rgba(107,90,62,.36);font:500 max(2.05rem,20px)/1.32 var(--serif)}
 .sj-answer{display:flex;align-items:baseline;gap:.9rem;margin-top:1.7rem}.sj-desk .sj-answer input:focus-visible{outline:none;background:rgba(255,255,255,.4)}.sj-answer sub{font-size:.66em;line-height:0}
 .sj-answer input{all:unset;width:9rem;border-bottom:2px solid #2b3a63;color:#2b3a63;font:500 max(2.05rem,20px)/1.2 var(--serif);font-variant-numeric:lining-nums;text-align:center;cursor:text}
