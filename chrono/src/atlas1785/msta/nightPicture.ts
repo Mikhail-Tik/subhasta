@@ -19,18 +19,21 @@ export function message(s:Night){
  const {age,stage,p,seen,found,marks}=s
  if(s.planning)return stage===6?marks.length<3?'Где понесёт? Поставь три метки на профиле.':'Проверь свой прогноз на воде.':marks.length<2?'Другой участок. Твои две метки?':'Теперь проведи барку.'
  if(sailing(s)){
-   if(p.strike>0)return p.struckSide===0?'Носом о камень!':p.struckSide>0?'Левым бортом о камень!':'Правым бортом о камень!'
-   if(p.pole>0&&!p.splash)return p.ground?'На мели. Команда упёрлась шестами.':'От камня отталкиваемся шестами.'
+   if(p.strike>0){
+     const where=p.struckSide===0?'Носом':p.struckSide>0?'Левым бортом':'Правым бортом'
+     return where+' о камень!'+(p.wet<9?' Мешок намок.':'')
+   }
    if(p.ground&&p.pole>0)return 'На мели. Команда упёрлась шестами.'
+   if(p.pole>0&&!p.splash)return 'От камня отталкиваемся шестами.'
    if(stage===1)return age<5?'Ты лоцман. Потяни весло.':''
-   if(p.rough&&p.z<split(p)+9)return 'На коротком скате залило два мешка.'
+   if(p.rough&&p.z<split(p)+9)return p.wet<9?'На коротком скате залило два мешка.':'На коротком скате захлестнуло борт.'
    if(p.z>split(p)+16&&p.z<split(p)+36)return (p.rough?'Короткий скат. ':'Длинный скат. ')+'Сухих мешков — '+(9-p.wet)+'.'
    if(stage===6&&p.z>split(p)-50&&p.z<split(p)-26)return 'Впереди два рукава. Выбирай веслом.'
    return stage===6&&age<5?'Веди барку. Следи за своими метками.':''
  }
  if(stage===2)return 'Почему здесь бежит, а там стоит?'
  if(stage===3)return mapMessage(s)
- if(stage===4)return found?'Это водораздел. Капли расходятся к разным морям.':seen===3?s.tracing.length?'Продли черту вдоль гребня.':'Проведи пальцем по гребню между ручьями.':seen?'Найди склон, с которого вода уйдёт в другое море.':'Вылей воду на любой склон.'
+ if(stage===4)return found?'Это водораздел. Капли расходятся к разным морям.':seen===3?s.tracing.length?'Продли черту вдоль гребня вверх или вниз.':'Проведи пальцем по гребню между ручьями.':seen?'Найди склон, с которого вода уйдёт в другое море.':'Вылей воду на любой склон.'
  if(stage===5)return s.wave>=.88?'Всплыли! Вода пойдёт из Мстина на пороги.':s.target>.89?'Смотри на барку. Часы здесь сжаты в секунды.':s.target>.04&&age>3?'Воды мало. Подними щит выше.':'На мели. Подними щит за кольцо.'
  return age<4?'Ты довёз хлеб до Петербурга.':age<9?'Обратно барку не повели. Её продали на разборку.':'Перед сплавом проверь порог с берега.'
 }
@@ -39,7 +42,7 @@ export function picture(){
  const draw=bend(flat)
  return (c:C,s:Night,spare:number,auto:boolean)=>{
    const {stage,p,age}=s
-   if(stage<=2||stage===6||stage===7||stage===3&&age<1.3)draw(c,p,spare)
+   if(stage<=2||stage===6||stage===7||stage===3&&age<1.3)draw(c,p,spare,stage===2?fade(age/.78):stage===3?1:0)
    if(stage===3||stage===4){
      c.save()
      if(stage===3){const f=fade(age/1.3);c.globalAlpha=f;c.translate(0,110*(1-f))}

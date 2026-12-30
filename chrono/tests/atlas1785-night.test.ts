@@ -1,7 +1,7 @@
 import {describe,it,expect} from 'vitest'
 import {initial,action,point,tick,touch,profile,hits,type Night} from '../src/atlas1785/msta/nightJourney'
 import {launchHull,helm,field,grades,coach,chezy,stones,lengths,bank,shortSide,gradeAt,split} from '../src/atlas1785/msta/flow'
-import {closest,xOf,yOf} from '../src/atlas1785/msta/water'
+import {closest,xOf,yOf,side} from '../src/atlas1785/msta/water'
 
 function run(s:Night,t:number,auto=false){
  for(let i=0;i<60*t;i++)tick(s,1/60,0,0,auto)
@@ -38,6 +38,29 @@ describe('Ночной рейс по Мсте',()=>{
    }
    for(let i=0;i<60*60&&q.z<lengths[0];i++)helm(q,coach(q),1/60)
    expect([pole,hit,p.z>=lengths[0],p.wet>0,q.wet]).toEqual([true,true,true,true,0])
+ })
+ it('показывает сторону касания и различает удар носом и бортом',()=>{
+   for(const side of [-1,0,1]){
+     const p=launchHull(2,7)
+     p.z=split(p)-(side?6:14.95)
+     p.x=side*4.19
+     helm(p,0,1/60)
+     expect(p.struckSide).toBe(side)
+     expect(p.strike).toBeGreaterThan(1.5)
+     expect(p.wet).toBe(1)
+     helm(p,0,1/60)
+     expect(p.wet).toBe(1)
+   }
+ })
+ it('при захлёсте последнего мешка число мокрых не выходит за размер груза',()=>{
+   for(const wet of [7,8,9]){
+     const p=launchHull(1,1,wet)
+     p.z=split(p)-10.01;p.x=7.4*shortSide(p)
+     helm(p,0,1/60)
+     expect(p.rough).toBe(2)
+     expect(p.wet).toBe(9)
+     expect(p.strike).toBe(0)
+   }
  })
  it('весь корпус с любым рулём проходит по воде и не протыкает камни',()=>{
    let overlap=-Infinity,overbank=-Infinity,snap=0
@@ -77,6 +100,26 @@ describe('Ночной рейс по Мсте',()=>{
      touch(s,xOf(k),yOf(k));run(s,.17)
    }
    expect(s.found).toBe(true)
+ })
+ it('долгая струя не стирает первый склон, один жест не превращается из полива в черчение',()=>{
+   const s=initial();s.stage=4;s.pouring=true
+   touch(s,400,220)
+   for(let j=0;j<56;j++){
+     run(s,.15)
+     touch(s,861+j,418,false)
+   }
+   expect(s.seen).toBe(3)
+   expect(new Set(s.pours.map(v=>side[v.i])).size).toBe(2)
+   touch(s,700,219,false)
+   expect(s.tracing).toHaveLength(0)
+   s.pouring=false;run(s,.21);s.pouring=true
+   const pours=s.pours.slice()
+   for(const y of [180,260,365,429,488]){
+     const k=closest(705,y)
+     touch(s,xOf(k),yOf(k),y===180);run(s,.18)
+   }
+   expect(s.found).toBe(true)
+   expect(s.pours).toEqual(pours)
  })
  it('малое открытие не поднимает барку, щит отстаёт, ручей идёт волной',()=>{
    const s=initial();s.stage=5

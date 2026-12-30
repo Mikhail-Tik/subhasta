@@ -12,18 +12,22 @@ export function bagSprites(){
    return c.canvas
  })
 }
+export function deckProjection(p:Hull){
+   const yaw=p.yaw*.81,sy=sin(yaw),cy=cos(yaw),sr=sin(p.heel),cr=cos(p.heel)
+   return (x:number,z:number,h=0)=>{
+     const side=x*cr+h*sr,depth=4.2+z*cy-side*sy-p.pitch*h
+     const k=760/Math.max(2,depth)
+     return [640+(side*cy+(z-1.45)*sy)*k,168+(3.87+p.bob*.47+x*sr-p.pitch*(z-1.7)-h*cr)*k,k] as const
+   }
+}
+
 export function buildHull(){
  const grain=bagSprites(),hands=palm(),cuffs=arm(),wood=tiller()
  const colors=['#855132','#a37044','#a9774c','#ab7444','#916442']
  const r=random(502)
  const marks=Array.from({length:87},()=>[r()*5.85-2.925,r()*10,r()*3])
  return (c:C,p:Hull)=>{
-   const yaw=p.yaw*.81,sy=sin(yaw),cy=cos(yaw),sr=sin(p.heel),cr=cos(p.heel)
-   const u=(x:number,z:number,h=0)=>{
-     const side=x*cr+h*sr,depth=4.2+z*cy-side*sy-p.pitch*h
-     const k=760/Math.max(2,depth)
-     return [640+(side*cy+(z-1.45)*sy)*k,168+(3.87+p.bob*.47+x*sr-p.pitch*(z-1.7)-h*cr)*k,k] as const
-   }
+   const u=deckProjection(p)
    const face=(fill:string,a:ReturnType<typeof u>,b:ReturnType<typeof u>,d:ReturnType<typeof u>,e:ReturnType<typeof u>)=>
      patch(c,fill,a[0],a[1],b[0],b[1],d[0],d[1],e[0],e[1])
    const edge=(color:string,w:number,a:ReturnType<typeof u>,b:ReturnType<typeof u>)=>line(c,color,w,a[0],a[1],b[0],b[1])

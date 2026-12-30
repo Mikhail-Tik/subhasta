@@ -6,10 +6,36 @@ import {stone,spray,ripples} from './current'
 import {boat} from './boat'
 import {buildHull} from './hull'
 const {sin,abs}=Math
+// The view from the same boat at rest. The tongue in midstream carries
+// white flecks downstream. A few leaves turn slowly in the bank eddy.
+function slack(c:C,t:number,foam:HTMLCanvasElement,strength:number){
+ const r=random(236)
+ c.save()
+ for(let j=0;j<47;j++){
+   const phase=(t*.56+j*.145)%1,u=phase*phase
+   const x=433-491*u+(r()-.5)*(117+352*u)
+   const y=258+206*u+12*r()
+   c.globalAlpha=strength*(.37+r()*.51)*sin(phase*Math.PI)
+   const w=(25+82*u)*(1+r())
+   if(j%3===0)c.drawImage(foam,x-w/2,y-w*.117,w,w*.18)
+   else line(c,'#fff2bc',1+2*u,x,y,x+w*.49,y-3*u)
+ }
+ for(let i=0;i<3;i++){
+   const x=989+i*74+9*sin(i+t*.68),y=362+i*36+2*sin(t+i)
+   const q=(t*.35+i*.42)%1
+   c.globalAlpha=strength*(1-q)*.68
+   c.beginPath();c.ellipse(x,y,16+q*41,4+q*8,0,0,Math.PI*2)
+   c.lineWidth=1.6;c.strokeStyle='#efe8b9';c.stroke()
+   c.globalAlpha=strength
+   patch(c,'#cc9645',x-14,y+2,x-3,y-4,x+14,y-3,x+4,y+3)
+   line(c,'#f8e39c',1.6,x-15,y+3,x+12,y-3)
+ }
+ c.restore()
+}
 export function bend(flat=false){
  const {sky,trees}=valley(),hull=flat?null:buildHull(),wave=ripples()
  const rocks=[stone(45),stone(26),stone(17)],foam=[spray(12),spray(8)]
- return (c:C,p:Hull,spare:number)=>{
+ return (c:C,p:Hull,spare:number,rest=0)=>{
    const {z,t}=p
    if(flat)spare=2
    const pan=640-(.19*p.yaw+.55*bearing(z+9))*740
@@ -110,6 +136,7 @@ export function bend(flat=false){
      c.drawImage(foam[0],x-1.71*w+w*.12*sin(t*3),y-w*.38,3.55*w,w*.73)
    }
    c.globalAlpha=1
+   if(rest>0)slack(c,t,foam[1],rest)
    if(hull)hull(c,p)
    else{
      c.save();c.translate(640,420+p.bob*13);c.rotate(p.heel);c.translate(-640,-420)

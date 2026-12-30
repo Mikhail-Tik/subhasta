@@ -6,7 +6,7 @@ import {closest,xOf,yOf,cell,side,top,sy,rows} from './water'
 
 export const names=['','Мста','У берега','Лист 1776 года','Волочёк','У щита','Пороги Мсты','Новый порог','Нева']
 export const initial=(seed=1)=>({
- ...old(),...mapInitial(),p:launchHull(0,seed),tracing:[] as number[],pouring:false,target:0,front:0,
+ ...old(),...mapInitial(),p:launchHull(0,seed),tracing:[] as number[],drawing:false,pouring:false,target:0,front:0,
  planning:false,marks:[] as number[],hover:0,edit:-1,results:[] as {wet:number,matched:number,steep:boolean}[]
 })
 export type Night=ReturnType<typeof initial>
@@ -21,7 +21,7 @@ export function profile(p:Hull){
 }
 export const hits=(s:Night)=>grades[s.p.leg].filter(z=>s.marks.some(m=>Math.abs(z-m)<(z===split(s.p)?19:10))).length
 function go(s:Night,stage:number){
- s.stage=stage;s.age=s.answered=0;s.moved=s.pouring=false;s.edit=-1
+ s.stage=stage;s.age=s.answered=0;s.moved=s.drawing=s.pouring=false;s.edit=-1
  if(stage===3){s.x=s.mapX;s.y=s.mapY}
  if(stage===4){s.x=524;s.y=348}
  if(stage===6||stage===7){
@@ -33,20 +33,27 @@ export function point(s:Night,x:number,y:number){
  if(s.planning){s.x=clamp(x,187,1093);s.y=y;s.hover=profZ(s.p,s.x)}
  else aim(s,x,y)
 }
+export const pointing=(s:Night)=>s.drawing||s.seen===3&&!s.pouring
 export function pour(s:Night){
  const i=cell(s.x,s.y),last=s.pours.at(-1)
- if(s.seen===3&&!s.found){
+ if(s.drawing||s.seen===3&&!s.found&&!s.pouring){
    const k=closest(s.x,s.y)
    if(Math.hypot(xOf(k)-s.x,yOf(k)-s.y)<56){
+     s.drawing=s.pouring
      if(!s.tracing.includes(k))s.tracing.push(k)
      const ys=s.tracing.map(yOf)
      if(ys.length>=3&&Math.max(...ys)-Math.min(...ys)>128)s.found=true
      return
    }
+   if(s.drawing)return
  }
  if(last&&(s.age-last.t<.072||last.i===i&&s.age-last.t<.33))return
  s.pours.push({i,t:s.age})
- if(s.pours.length>32)s.pours.shift()
+ // Retain at least one witness from each basin even after a long pour.
+ if(s.pours.length>32){
+   const first=side[s.pours[0].i]
+   s.pours.splice(s.pours.some((v,j)=>j&&side[v.i]===first)?0:1,1)
+ }
  s.seen|=side[i]
 }
 export function touch(s:Night,x:number,y:number,down=true){
@@ -61,7 +68,12 @@ export function touch(s:Night,x:number,y:number,down=true){
  }else if(s.stage===3){point(s,x,y);mapTouch(s,x,y)}
  else if(s.stage===4){
    if(x<142||x>1120||y<119||y>590)return
-   point(s,x,y);pour(s)
+   point(s,x,y)
+   if(down&&s.pouring){
+     const k=closest(s.x,s.y)
+     s.drawing=s.seen===3&&Math.hypot(xOf(k)-s.x,yOf(k)-s.y)<56
+   }
+   pour(s)
  }else if(s.stage===5){s.target=clamp((460-y)/180);s.moved=true}
 }
 export function action(s:Night){

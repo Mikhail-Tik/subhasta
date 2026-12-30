@@ -3,7 +3,7 @@ import {brush,oval,tone} from './cloth'
 import {arm,palm} from './boat'
 import {label} from './chart'
 import {engraving,warmScan} from './nightEngrave'
-import type {Night} from './nightJourney'
+import {pointing,type Night} from './nightJourney'
 import {clamp,fade} from './pilot'
 import {cols,rows,left,top,sx,sy,divide,cell,xOf,yOf,height,trail} from './water'
 import {tvertsa,volgaOut,volgaIn,msta,mill,position} from './nightMap'
@@ -272,10 +272,6 @@ function experiments(c:C,s:Night){
  c.fillRect(left-18,top-20,w+36,h+40);c.shadowBlur=0
  c.strokeStyle='#59422a';c.strokeRect(left-11,top-12,w+22,h+24)
  c.drawImage(relief,left,top)
- for(const [x,y] of [[278,202],[546,441],[722,219],[965,480],[853,316]]){
-   const z=Math.round(height[cell(x,y)]/10)
-   c.save();c.shadowColor='#ffeabe';c.shadowBlur=4;label(c,z+' м',x,y,23);c.restore()
- }
  c.lineJoin=c.lineCap='round'
  const running:number[]=[]
  c.beginPath()
@@ -308,7 +304,16 @@ function experiments(c:C,s:Night){
    const last=s.tracing.at(-1)!
    pin(c,xOf(last),yOf(last))
  }
- if(s.seen===3&&!s.found&&!s.pouring||s.tracing.length&&!s.found){
+ // A thin paper halo keeps heights legible where a stream crosses ink.
+ c.save()
+ c.font='600 23px "Cormorant Garamond",Georgia,serif';c.textAlign='center'
+ c.strokeStyle='#ffebbc';c.lineWidth=3;c.fillStyle='#352615'
+ for(const [x,y] of [[278,202],[546,441],[785,208],[965,480],[853,316]]){
+   const text=Math.round(height[cell(x,y)]/10)+' м'
+   c.strokeText(text,x,y);c.fillText(text,x,y)
+ }
+ c.restore()
+ if(pointing(s)){
    oval(c,'#f8e8c4',s.x,s.y,6,6)
    oval(c,'#963714',s.x,s.y,4,4)
  }else pitcher(c,s)

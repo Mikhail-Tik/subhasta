@@ -35,7 +35,7 @@ export function start(host:HTMLElement){
  let muted=false,timer=0,from:HTMLElement|null=null
  const scale=()=>Math.min(innerWidth/1280,innerHeight/720)
  const screen=(x:number,y:number)=>[innerWidth/2+(x-640)*scale(),innerHeight/2+(y-360)*scale()]
- function release(){s.pouring=false;s.edit=-1;keys.clear();steering=decay=0;holding=drag=false}
+ function release(){s.drawing=s.pouring=false;s.edit=-1;keys.clear();steering=decay=0;holding=drag=false}
  function manual(){
    auto=false;idle=s.answered=0;clearTimeout(timer)
    if(!page)wake()
@@ -141,7 +141,7 @@ export function start(host:HTMLElement){
    if(kind==='see'){
      const [marks,tryIt,why]=notes(s)
      pop.classList.add('sight')
-     if(s.stage===2||s.stage===3||s.stage===4&&s.x<449)pop.classList.add('right')
+     if(s.stage===3||s.stage===4&&s.x<449)pop.classList.add('right')
      pop.innerHTML=close+'<h2>Что я вижу</h2>'+marks.map(([, ,text],i)=>'<p class="mark" data-mark="'+i+'"><b>'+(i+1)+'</b>'+text+'</p>').join('')+'<p>'+tryIt+'</p><details><summary>Почему так</summary><p>'+why+'</p><small>'+source(s)+'</small></details>'
      pop.querySelector('details')!.ontoggle=leaders
    }else if(kind==='guide'){
@@ -210,7 +210,7 @@ export function start(host:HTMLElement){
    }
  }
  canvas.onpointerup=canvas.onpointercancel=()=>{
-   holding=drag=s.pouring=false;s.edit=-1
+   holding=drag=s.drawing=s.pouring=false;s.edit=-1
    decay=.15
  }
  canvas.onwheel=e=>{
