@@ -1,0 +1,1 @@
+{"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","frames":61,"codeP50":1.3,"codeP95":3.6,"codeMax":8,"gapP50":700,"gapP95":1483.3,"frame":{"triangles":78112,"calls":17},"peak":{"triangles":1290178,"calls":110}}

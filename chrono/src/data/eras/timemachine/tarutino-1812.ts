@@ -10,6 +10,7 @@
    не установлены: деревня — допущение; где горели огни и сколько их было, не записано: их расстановка наша. Сумерки — 18 ч 20 мин
    (наш расчёт: солнце 5 октября на 55° с. ш. садится около половины шестого); ночь безлунная — новолуние (наш расчёт). */
 
+import { campaignCoats } from './soldiers-1812';
 import type { FabricPart, RoomScene, Sourced, SkylineItem } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
 import { KIN_FIRE, MEN_FIRE, atWork } from './tarutino-people-1812';
@@ -288,7 +289,9 @@ export const tarutino1812: RoomScene = {
         ...WEST.filter((z) => z > -45 && z < 50).map((z): [number, number, number, number] => [-15.5, -7.5, z - 4.5, z + 4.5]),
         ...EAST.filter((z) => z > -45 && z < 50).map((z): [number, number, number, number] => [7.5, 15.5, z - 4.5, z + 4.5]),
       ],
-      eye: [0.9, 1.7, 0.5], aim: [2.4, 1.25, 30], fov: 56, doors: [{ to: 'bivouac', at: [-28.6, 27], label: 'К биваку за деревней' }, { to: 'izba', at: [SQ.x - SQ.w / 2 - 2.2, DOOR_Z], label: 'В избу Кутузова' }] },
+      /* Z-9. Допущение. Со стороны дороги видны часы у освещённого окна.
+         Шаг проходит между бочонком у крыльца и солдатом, который несёт дрова. */
+      eye: [3.18, 1.7, 5.55], aim: [5.05, 1.05, 10.55], fov: 56, doors: [{ to: 'bivouac', at: [-28.6, 27], label: 'К биваку за деревней' }, { to: 'izba', at: [SQ.x - SQ.w / 2 - 2.2, DOOR_Z], label: 'В избу Кутузова' }] },
     /* B-51: the bivouac fire west of the village, with its shelters (the fire and the shelters as in `clutter`: the places ours) */
     { id: 'bivouac', name: 'Бивак за деревней', kind: 'yard', bounds: [-50, -28, 12, 42], ceiling: 30,
       blocks: [[-36.9, -35.1, 25.1, 26.9], [-42.6, -39.3, 30.1, 33.3], [-38.5, -35.3, 20.3, 23.5], [CHAIR.x - 0.4, CHAIR.x + 0.4, CHAIR.z - 0.4, CHAIR.z + 0.4]],
@@ -304,7 +307,7 @@ export const tarutino1812: RoomScene = {
       /* B-59: from the door the eye looks along the room, not into the red corner alone: the table and the icons on the left, the
          bed ahead on the right, the orderly at the stove at the right edge */
       /* U-19 (25 Dec): the entry a step towards the middle of the room, so that a turn of the head does not stop at a wall an arm away (the repeat walk, shots/investor-walk/after/) */
-      eye: [IN.x0 + LT + 2.2, FLOOR + 1.7, DOOR_Z - 2.0], aim: [IN.x1 - 0.5, FLOOR + 1.05, DOOR_Z - 0.2], fov: 62,
+      eye: [IN.x0 + LT + 2.2, FLOOR + 1.7, DOOR_Z - 2.0], aim: [IN.x1 - 0.5, FLOOR + 0.81, DOOR_Z - 1.58], fov: 62,
       doors: [{ to: 'street', at: [IN.x0 + LT + 1.0, DOOR_Z - 0.55], label: 'На крыльцо, на улицу' }] },
   ],
   fabric: {
@@ -681,7 +684,7 @@ export const tarutino1812: RoomScene = {
   /* B-27: no smoke over the cold kettle — the first step of the quest is to lay its fire (the smoke by the item's state is lane L's) */
   smoke: [...[...NEAR.slice(0, 14), ...MEADOW].map(([x, z]): [number, number, number] => [x, 0.9, z]), [-11.5, 4.6, 16], [11.5, 4.6, -20]],
   /* H-4: what each is busy with, and those the sources add (mothers, a clerk, singers, the poet): tarutino-people-1812.ts */
-  people: atWork([
+  people: campaignCoats(atWork([
     /* B-55: an orderly makes the izba ready for the envoy (ours) */
     /* B-57: not in the middle of the room but at the stove by the door, his back to the wall, feeding it for the night */
     { id: 'orderly', space: 'izba', dress: 'grenadier-1812', pose: 'work', at: [OVEN.x1 + 0.7, OVEN.z0 + 0.25], turn: facing([OVEN.x1 + 0.7, OVEN.z0 + 0.25], [OVEN.x1, (OVEN.z0 + OVEN.z1) / 2]), height: 1.71,
@@ -694,8 +697,9 @@ export const tarutino1812: RoomScene = {
       id: `officer-${i + 1}`, space: 'street', dress: 'general-1812' as const, pose: (i === 1 ? 'talk' : 'stand') as 'talk' | 'stand', at: [x, z] as [number, number],
       turn: facing([x, z], [5.3, 11.6]), height: 1.72 + i * 0.04,
       note: ours(OFFICER_WHO[i]!, GENERAL + 'Кто был среди «окружавших его», источник не называет; чем занят каждый — наше допущение. Слова Кутузова — Михайловский-Данилевский, ч. 3, с. 77.', GENERAL_AT(), MD('77')) })),
+    /* Z-9. Возраст — допущение по Целорунго, табл. 54 (data/research/armies-1812, § 1). */
     ...([[6.4, 3.2], [6.4, 13.4]] as [number, number][]).map(([x, z], i) => ({
-      id: `sentry-${i + 1}`, space: 'street', dress: 'grenadier-1812' as const, pose: 'stand' as const, at: [x, z] as [number, number], turn: i ? 128 : 86, height: 1.76,
+      id: `sentry-${i + 1}`, space: 'street', dress: 'grenadier-1812' as const, pose: 'stand' as const, at: [x, z] as [number, number], turn: i ? 128 : 86, height: i ? 1.76 : 1.61, years: i ? 24 : 37,
       note: ours(i ? 'Часовой у избы главнокомандующего смотрит вдоль улицы на лагерь.' : 'Часовой у дверей избы главнокомандующего: к Кутузову ждут французского посла.', SOLDIER + 'Часовые у дверей фельдмаршала — у Михайловского-Данилевского (ч. 3, с. 127); их места наши.', SOLDIER_AT(), MD('127')) })),
     /* the militia at the fire with the kettle */
     { id: 'cook', space: 'street', dress: 'militia-1812', pose: 'work', at: [FIRE.x + 1.0, FIRE.z - 0.5], turn: facing([FIRE.x + 1.0, FIRE.z - 0.5], [FIRE.x, FIRE.z]), height: 1.7, palette: KAFTAN,
@@ -706,9 +710,9 @@ export const tarutino1812: RoomScene = {
       note: ours('Ополченец у огня.', MILITIA, MILITIA_AT()) },
     { id: 'militia-3', space: 'street', dress: 'militia-1812', pose: 'sit', at: [FIRE.x - 2.08, FIRE.z + 0.4], turn: -84, height: 1.7, palette: TULUP,
       note: ours('Ополченец в тулупе у огня.', MILITIA, MILITIA_AT()) },
-    { id: 'militia-4', space: 'street', dress: 'militia-1812', pose: 'talk', at: [FIRE.x - 1.6, FIRE.z - 1.6], turn: facing([FIRE.x - 1.6, FIRE.z - 1.6], [FIRE.x, FIRE.z]), height: 1.66, palette: KAFTAN,
+    { id: 'militia-4', space: 'street', dress: 'militia-1812', pose: 'talk', at: [FIRE.x - 1.6, FIRE.z - 1.6], turn: facing([FIRE.x - 1.6, FIRE.z - 1.6], [FIRE.x, FIRE.z]), height: 1.59, palette: KAFTAN,
       note: ours('Ополченец рассказывает у огня.', MILITIA, MILITIA_AT()) },
-    { id: 'militia-5', space: 'street', dress: 'militia-1812', pose: 'stand', at: [FIRE.x + 1.8, FIRE.z + 1.2], turn: facing([FIRE.x + 1.8, FIRE.z + 1.2], [FIRE.x, FIRE.z]), height: 1.78, palette: ARMYAK,
+    { id: 'militia-5', space: 'street', dress: 'militia-1812', pose: 'stand', at: [FIRE.x + 1.8, FIRE.z + 1.2], turn: facing([FIRE.x + 1.8, FIRE.z + 1.2], [FIRE.x, FIRE.z]), height: 1.69, palette: ARMYAK,
       note: ours('Ополченец греется у огня.', MILITIA, MILITIA_AT()) },
     /* soldiers about the street: firewood and water for the kettles */
     { id: 'wood', space: 'street', dress: 'grenadier-1812', pose: 'carry', holds: 'firewood', at: [2.2, -30], path: [[2.2, -30], [2.0, 34]], height: 1.72,
@@ -721,17 +725,17 @@ export const tarutino1812: RoomScene = {
     /* peasants come to ask after their kin */
     { id: 'peasant-1', space: 'street', dress: 'peasant-19c', pose: 'talk', at: [1.2, 24.5], turn: facing([1.2, 24.5], [2.6, 23.4]), height: 1.7, palette: [0x8a7a62, 0x5a5048, 0xa03a2a],
       note: once('Крестьянин из соседней губернии спрашивает об участи своих.', FIGURE + '«Из соседних губерний приезжали крестьяне в лагерь, узнавать об участи своих родственников» — Михайловский-Данилевский, ч. 3, с. 126. Этот вечер и место — наши.', MD('126')) },
-    { id: 'militia-6', space: 'street', dress: 'militia-1812', pose: 'talk', at: [2.6, 23.4], turn: facing([2.6, 23.4], [1.2, 24.5]), height: 1.74, palette: KAFTAN,
+    { id: 'militia-6', space: 'street', dress: 'militia-1812', pose: 'talk', at: [2.6, 23.4], turn: facing([2.6, 23.4], [1.2, 24.5]), height: 1.58, palette: KAFTAN,
       note: ours('Ополченец отвечает крестьянину.', MILITIA, MILITIA_AT()) },
     /* the far fires: militia and soldiers about them */
     ...([[-24, 40], [26, 46]] as [number, number][]).flatMap(([cx, cz], g) => [0, 1, 2, 3].map((k) => {
       const a = (k / 4) * Math.PI * 2 + g, x = cx + Math.cos(a) * 1.5, z = cz + Math.sin(a) * 1.5;
       return { id: `camp-${g + 1}-${k + 1}`, space: 'street', dress: (g ? 'grenadier-1812' : 'militia-1812') as 'grenadier-1812' | 'militia-1812',
-        pose: (k % 2 ? 'sit' : 'stand') as 'sit' | 'stand', at: [x, z] as [number, number], turn: facing([x, z], [cx, cz]), height: 1.66 + k * 0.03,
+        pose: (k % 2 ? 'sit' : 'stand') as 'sit' | 'stand', at: [x, z] as [number, number], turn: facing([x, z], [cx, cz]), height: (g ? [1.59, 1.69, 1.72, 1.75] : [1.63, 1.69, 1.58, 1.75])[k]!,
         ...(g === 0 ? { palette: k === 2 ? TULUP : KAFTAN } : {}),
         note: ours(g ? SOLDIER_WHO[k]! : MILITIA_WHO[k]!, (g ? SOLDIER : MILITIA) + ' Чем занят каждый у огня — наше допущение; «Армии велено было разложить множество огней… варить кашу с мясом» — Михайловский-Данилевский, ч. 3, с. 76—77; «Людей снабдили сапогами, валенками, полушубками» — там же, с. 125.', (g ? SOLDIER_AT() : MILITIA_AT()), MD('76'), MD('125')) };
     })),
-  ]),
+  ])),
   weather: { cover: 0.35, wind: { k: 0.22 },
     note: ours('Тихий осенний вечер, лёгкие облака.', 'Погоды вечера 23 сентября (5 октября) прочитанные источники не записали; Кутузов велел офицерам говорить с французами только о ней.') },
   gaps: [

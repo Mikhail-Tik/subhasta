@@ -1,0 +1,599 @@
+{
+ "size": [
+  1920,
+  1080
+ ],
+ "phone": false,
+ "results": {
+  "globe, still": {
+   "seconds": 9.8,
+   "frames": 1,
+   "gap": {
+    "p50": 0,
+    "p95": 0,
+    "p99": 0,
+    "max": 0,
+    "over33": 0,
+    "over50": 0
+   },
+   "code": {
+    "p50": 49.7,
+    "p95": 49.7,
+    "p99": 49.7,
+    "max": 49.7,
+    "over16": 1,
+    "over50": 0
+   },
+   "long": {
+    "n": 1,
+    "max": 87
+   },
+   "gl": {},
+   "worst": [
+    "49.7 ms at +0.1 s"
+   ],
+   "error": "",
+   "problems": [],
+   "drawn": {
+    "triangles": 470318,
+    "calls": 6,
+    "programs": 6,
+    "textures": 3,
+    "geometries": 7
+   }
+  },
+  "globe, spun": {
+   "seconds": 396,
+   "frames": 469,
+   "gap": {
+    "p50": 16.7,
+    "p95": 8083.1,
+    "p99": 13299.5,
+    "max": 22182.5,
+    "over33": 48,
+    "over50": 46
+   },
+   "code": {
+    "p50": 0.1,
+    "p95": 12.4,
+    "p99": 48.3,
+    "max": 297.7,
+    "over16": 17,
+    "over50": 5
+   },
+   "long": {
+    "n": 45,
+    "max": 22187
+   },
+   "gl": {
+    "upload": {
+     "n": 26,
+     "ms": 128.5,
+     "max": 21.8
+    }
+   },
+   "worst": [
+    "297.7 ms at +214.9 s",
+    "136.8 ms at +337.1 s",
+    "65.8 ms at +0.0 s"
+   ],
+   "error": "",
+   "problems": [],
+   "drawn": {
+    "triangles": 470318,
+    "calls": 6,
+    "programs": 6,
+    "textures": 7,
+    "geometries": 7
+   }
+  },
+  "globe, zoomed in and out": {
+   "seconds": 326.1,
+   "frames": 63,
+   "gap": {
+    "p50": 5483.2,
+    "p95": 10149.7,
+    "p99": 11682.9,
+    "max": 12049.6,
+    "over33": 54,
+    "over50": 53
+   },
+   "code": {
+    "p50": 13.5,
+    "p95": 86,
+    "p99": 127.6,
+    "max": 1098.4,
+    "over16": 29,
+    "over50": 9
+   },
+   "long": {
+    "n": 51,
+    "max": 11975
+   },
+   "gl": {
+    "upload": {
+     "n": 3,
+     "ms": 11.4,
+     "max": 11.2
+    },
+    "shader": {
+     "n": 4,
+     "ms": 3.9,
+     "max": 3.4
+    },
+    "buffer": {
+     "n": 3,
+     "ms": 0.3,
+     "max": 0.1
+    }
+   },
+   "worst": [
+    "1098.4 ms at +159.8 s",
+    "127.6 ms at +33.7 s",
+    "92.7 ms at +119.1 s"
+   ],
+   "error": "",
+   "problems": [],
+   "drawn": {
+    "triangles": 470318,
+    "calls": 6,
+    "programs": 7,
+    "textures": 7,
+    "geometries": 7
+   }
+  },
+  "scene to scene (six steps)": {
+   "seconds": 53.7,
+   "frames": 7,
+   "gap": {
+    "p50": 6449.7,
+    "p95": 7349.7,
+    "p99": 7349.7,
+    "max": 7349.7,
+    "over33": 6,
+    "over50": 6
+   },
+   "code": {
+    "p50": 22.4,
+    "p95": 78.6,
+    "p99": 78.6,
+    "max": 78.6,
+    "over16": 6,
+    "over50": 1
+   },
+   "long": {
+    "n": 7,
+    "max": 7337
+   },
+   "gl": {
+    "upload": {
+     "n": 3,
+     "ms": 14.5,
+     "max": 9.8
+    }
+   },
+   "worst": [
+    "78.6 ms at +4.5 s",
+    "34.6 ms at +39.6 s",
+    "23.6 ms at +18.3 s"
+   ],
+   "error": "",
+   "problems": [],
+   "drawn": {
+    "triangles": 470318,
+    "calls": 6,
+    "programs": 7,
+    "textures": 7,
+    "geometries": 7
+   }
+  },
+  "the film plays": {
+   "seconds": 47.2,
+   "frames": 6,
+   "gap": {
+    "p50": 6033.1,
+    "p95": 6166.4,
+    "p99": 6166.4,
+    "max": 6166.4,
+    "over33": 5,
+    "over50": 5
+   },
+   "code": {
+    "p50": 58.6,
+    "p95": 75.3,
+    "p99": 75.3,
+    "max": 75.3,
+    "over16": 4,
+    "over50": 3
+   },
+   "long": {
+    "n": 6,
+    "max": 6884
+   },
+   "gl": {
+    "upload": {
+     "n": 2,
+     "ms": 15.7,
+     "max": 8.5
+    },
+    "buffer": {
+     "n": 1,
+     "ms": 0.3,
+     "max": 0.3
+    }
+   },
+   "worst": [
+    "75.3 ms at +12.9 s",
+    "68.5 ms at +6.9 s",
+    "58.6 ms at +19.0 s"
+   ],
+   "error": "",
+   "problems": [],
+   "drawn": {
+    "triangles": 470030,
+    "calls": 5,
+    "programs": 7,
+    "textures": 7,
+    "geometries": 6
+   }
+  },
+  "globe to Borodino’s plan": {
+   "seconds": 34.2,
+   "frames": 4,
+   "gap": {
+    "p50": 5083.1,
+    "p95": 8482.9,
+    "p99": 8482.9,
+    "max": 8482.9,
+    "over33": 3,
+    "over50": 3
+   },
+   "code": {
+    "p50": 16.5,
+    "p95": 173.2,
+    "p99": 173.2,
+    "max": 173.2,
+    "over16": 1,
+    "over50": 1
+   },
+   "long": {
+    "n": 4,
+    "max": 8455
+   },
+   "gl": {
+    "upload": {
+     "n": 2,
+     "ms": 6.9,
+     "max": 3.6
+    },
+    "buffer": {
+     "n": 2,
+     "ms": 0.2,
+     "max": 0.1
+    },
+    "shader": {
+     "n": 17,
+     "ms": 58.5,
+     "max": 24.4
+    }
+   },
+   "worst": [
+    "173.2 ms at +23.2 s",
+    "16.5 ms at +13.3 s",
+    "14 ms at +18.1 s"
+   ],
+   "error": "",
+   "problems": [],
+   "drawn": {
+    "triangles": 473058,
+    "calls": 47,
+    "programs": 11,
+    "textures": 7,
+    "geometries": 40
+   }
+  },
+  "Borodino’s ground at 1:1: in": {
+   "seconds": 53.6,
+   "frames": 83,
+   "gap": {
+    "p50": 16.7,
+    "p95": 616.6,
+    "p99": 5616.5,
+    "max": 7299.6,
+    "over33": 24,
+    "over50": 20
+   },
+   "code": {
+    "p50": 0.2,
+    "p95": 2,
+    "p99": 9.6,
+    "max": 417.1,
+    "over16": 1,
+    "over50": 1
+   },
+   "long": {
+    "n": 23,
+    "max": 18547
+   },
+   "gl": {
+    "buffer": {
+     "n": 37,
+     "ms": 5605,
+     "max": 5532.1
+    },
+    "upload": {
+     "n": 10,
+     "ms": 85.4,
+     "max": 79.8
+    },
+    "shader": {
+     "n": 185,
+     "ms": 3793.3,
+     "max": 2537.1
+    }
+   },
+   "worst": [
+    "417.1 ms at +25.7 s",
+    "9.6 ms at +15.5 s",
+    "6.5 ms at +14.2 s"
+   ],
+   "error": "",
+   "problems": [],
+   "drawn": {
+    "triangles": 542819,
+    "calls": 22,
+    "programs": 50,
+    "textures": 24,
+    "geometries": 66
+   }
+  },
+  "Borodino’s ground: walked and flown": {
+   "seconds": 210.2,
+   "frames": 87,
+   "gap": {
+    "p50": 133.3,
+    "p95": 6999.7,
+    "p99": 7999.7,
+    "max": 8299.7,
+    "over33": 73,
+    "over50": 67
+   },
+   "code": {
+    "p50": 0.9,
+    "p95": 25.3,
+    "p99": 41.7,
+    "max": 47.9,
+    "over16": 14,
+    "over50": 0
+   },
+   "long": {
+    "n": 40,
+    "max": 8299
+   },
+   "gl": {
+    "buffer": {
+     "n": 66,
+     "ms": 11.7,
+     "max": 1.9
+    },
+    "upload": {
+     "n": 17,
+     "ms": 2.4,
+     "max": 0.6
+    }
+   },
+   "worst": [
+    "47.9 ms at +0.0 s",
+    "41.7 ms at +57.3 s",
+    "32.2 ms at +23.5 s"
+   ],
+   "error": "",
+   "problems": [],
+   "drawn": {
+    "triangles": 524670,
+    "calls": 21,
+    "programs": 50,
+    "textures": 24,
+    "geometries": 66
+   }
+  },
+  "back to the globe": {
+   "seconds": 17,
+   "frames": 1,
+   "gap": {
+    "p50": 0,
+    "p95": 0,
+    "p99": 0,
+    "max": 0,
+    "over33": 0,
+    "over50": 0
+   },
+   "code": {
+    "p50": 498.4,
+    "p95": 498.4,
+    "p99": 498.4,
+    "max": 498.4,
+    "over16": 1,
+    "over50": 1
+   },
+   "long": {
+    "n": 2,
+    "max": 9835
+   },
+   "gl": {
+    "upload": {
+     "n": 1,
+     "ms": 0.1,
+     "max": 0.1
+    }
+   },
+   "worst": [
+    "498.4 ms at +0.1 s"
+   ],
+   "error": "",
+   "problems": [],
+   "drawn": {
+    "triangles": 473058,
+    "calls": 47,
+    "programs": 11,
+    "textures": 8,
+    "geometries": 40
+   }
+  },
+  "a 1:1 scene (Lomonosov’s laboratory): in": {
+   "seconds": 119.3,
+   "frames": 31,
+   "gap": {
+    "p50": 383.3,
+    "p95": 16999.3,
+    "p99": 21865.8,
+    "max": 21865.8,
+    "over33": 26,
+    "over50": 26
+   },
+   "code": {
+    "p50": 1.6,
+    "p95": 57,
+    "p99": 811.1,
+    "max": 811.1,
+    "over16": 8,
+    "over50": 3
+   },
+   "long": {
+    "n": 26,
+    "max": 21854
+   },
+   "gl": {
+    "buffer": {
+     "n": 39,
+     "ms": 205.8,
+     "max": 177.4
+    },
+    "upload": {
+     "n": 17,
+     "ms": 18.1,
+     "max": 7.3
+    },
+    "shader": {
+     "n": 181,
+     "ms": 1924.8,
+     "max": 392.7
+    }
+   },
+   "worst": [
+    "811.1 ms at +60.2 s",
+    "57 ms at +4.3 s",
+    "52.8 ms at +30.5 s"
+   ],
+   "error": "",
+   "problems": [],
+   "drawn": {
+    "triangles": 726540,
+    "calls": 52,
+    "programs": 40,
+    "textures": 41,
+    "geometries": 73
+   }
+  },
+  "the 1:1 scene: walked and flown": {
+   "seconds": 326.8,
+   "frames": 96,
+   "gap": {
+    "p50": 83.3,
+    "p95": 10149.6,
+    "p99": 14099.4,
+    "max": 16499.3,
+    "over33": 58,
+    "over50": 53
+   },
+   "code": {
+    "p50": 1.5,
+    "p95": 27,
+    "p99": 37.7,
+    "max": 42,
+    "over16": 13,
+    "over50": 0
+   },
+   "long": {
+    "n": 52,
+    "max": 16496
+   },
+   "gl": {
+    "upload": {
+     "n": 16,
+     "ms": 1.7,
+     "max": 0.2
+    },
+    "buffer": {
+     "n": 3,
+     "ms": 0.3,
+     "max": 0.1
+    }
+   },
+   "worst": [
+    "42 ms at +86.0 s",
+    "37.7 ms at +153.6 s",
+    "33.1 ms at +50.1 s"
+   ],
+   "error": "",
+   "problems": [],
+   "drawn": {
+    "triangles": 573320,
+    "calls": 52,
+    "programs": 40,
+    "textures": 41,
+    "geometries": 76
+   }
+  },
+  "back to the globe again": {
+   "seconds": 25.8,
+   "frames": 3,
+   "gap": {
+    "p50": 12699.6,
+    "p95": 12699.6,
+    "p99": 12699.6,
+    "max": 12699.6,
+    "over33": 2,
+    "over50": 2
+   },
+   "code": {
+    "p50": 36.9,
+    "p95": 87.6,
+    "p99": 87.6,
+    "max": 87.6,
+    "over16": 2,
+    "over50": 1
+   },
+   "long": {
+    "n": 3,
+    "max": 12060
+   },
+   "gl": {
+    "upload": {
+     "n": 1,
+     "ms": 15.7,
+     "max": 15.7
+    },
+    "buffer": {
+     "n": 2,
+     "ms": 0.4,
+     "max": 0.3
+    }
+   },
+   "worst": [
+    "87.6 ms at +5.8 s",
+    "36.9 ms at +18.5 s",
+    "5.6 ms at +0.0 s"
+   ],
+   "error": "",
+   "problems": [],
+   "drawn": {
+    "triangles": 473058,
+    "calls": 47,
+    "programs": 12,
+    "textures": 9,
+    "geometries": 40
+   }
+  }
+ }
+}
