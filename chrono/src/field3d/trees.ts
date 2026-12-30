@@ -417,7 +417,7 @@ export class Trees {
 export const grassVertexShader = (laneOffset = ''): string => /* glsl */ `
 ${GROUND_GLSL}
 uniform vec2 uFoliage;   /* the leaves of the day (core/season.ts): y 1 when they are down, and the corn is in long since */
-uniform vec3 uEye; uniform float uTime; uniform vec2 uOrigin; uniform float uSpacing; uniform float uN; uniform vec4 uGrid;
+uniform vec3 uEye; uniform float uTime; uniform float uSpacing; uniform float uN; uniform float uFineN; uniform vec4 uWide; uniform vec4 uFine; uniform vec4 uGrid;
 /* a town's plan, as the ground's paint reads it (field3d/ground.ts), the rivers' marks, and a road to its gate: x, from z, to z, half its breadth */
 uniform sampler2D uCity; uniform vec4 uCityRect; uniform float uCityOn; uniform sampler2D uCover; uniform vec4 uLane;
 /* the brooks round the eye (field3d/brook.ts BrookWindow): metres from the water's edge, −4…+4 as 0…1 */
@@ -430,11 +430,23 @@ ${STRIP_GLSL}
 ${NOISE}
 ${OPEN_TONE_GLSL}
 void main() {
-  float id = float(gl_InstanceID);
-  vec2 cellIx = vec2(mod(id, uN), floor(id / uN));
-  vec2 cellW = floor(uOrigin / uSpacing) + cellIx - floor(uN * 0.5);
-  vec2 xz = (cellW + 0.15 + 0.7 * vec2(h1(cellW), h1(cellW + 3.7))) * uSpacing;
+  /* two lattices, both fixed to the land: a fine one at the feet and a wide one round it (L-121) */
+  float id = float(gl_InstanceID), few = uFine.z * uFine.w;
+  bool fine = id < few;
+  float nn = fine ? uFineN : uN, sp = fine ? uSpacing * 0.5 : uSpacing;
+  if (!fine) id -= few;
+  /* only the cells the picture can hold (cellsSeen below): the first of them, how many across */
+  vec4 box = fine ? uFine : uWide;
+  vec2 cellW = box.xy + vec2(mod(id, box.z), floor(id / box.z)) + (fine ? 0.5 : 0.0);
+  vec2 xz = (cellW + 0.15 + 0.7 * vec2(h1(cellW), h1(cellW + 3.7))) * sp;
   float dist = length(xz - uEye.xz);
+  /* farther off three stalks of a cell do for five, by and by and each cell in its turn */
+  float thins = fine ? 1e4 : nn * sp * mix(0.14, 0.24, h1(cellW + 5.1)), thin = smoothstep(thins * 0.75, thins, dist);
+  if ((thin >= 1.0 && aBlade > 2.5) || dist > nn * sp * 0.48) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+  /* what is out of the picture is not reckoned: no stalk is taller than 1.9 m */
+  vec4 foot = projectionMatrix * viewMatrix * vec4(xz.x, ground(xz), xz.y, 1.0);
+  vec2 edge = vec2(foot.w) + 1.9 * vec2(projectionMatrix[0][0], projectionMatrix[1][1]);
+  if ( foot.w < -1.9 || abs(foot.x) > edge.x || abs(foot.y) > edge.y) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   vec2 size = vec2(textureSize(uLand, 0));
   vec4 lu = landUse(xz, ((xz - uGrid.xy) / uGrid.zw + 0.5) / size);
   Strip st = stripAt(xz);
@@ -442,11 +454,12 @@ void main() {
   bool balk = min(fs, 1.0 - fs) * st.w < 0.45 || st.edge < 1.7;
   /* what grows here: height (m), stiffness, colour */
   float h; vec3 c; float stiff;
-  if (balk) { h = 0.38; c = vec3(0.42, 0.47, 0.27); stiff = 0.3; }
+  if (balk) { h = 0.38; c = vec3(0.45, 0.50, 0.30); stiff = 0.3; }
   else if (st.use < 0.5) { h = 0.19; c = vec3(0.80, 0.71, 0.47); stiff = 1.0; }
-  else if (st.use < 1.5) { h = st.hs > 0.55 ? 0.07 : 0.0; c = vec3(0.38, 0.45, 0.24); stiff = 0.5; }
+  else if (st.use < 1.5) { h = st.hs > 0.55 ? 0.07 : 0.0; c = vec3(0.45, 0.58, 0.27); stiff = 0.5; }   /* the young rye: a fresh light green on the dark earth */
+  else if (st.use > 2.5) { h = 0.13; c = mix(vec3(0.50, 0.53, 0.33), vec3(0.58, 0.57, 0.38), st.hs); stiff = 0.35; }   /* left to grass and grazed: short, in the colour of the ground's paint */
   else { bool stands = st.hs < 0.55 && uFoliage.y < 0.5; h = stands ? 0.85 : 0.18; c = vec3(0.78, 0.69, 0.42); stiff = stands ? 0.15 : 1.0; }
-  h = mix(h, 0.3, lu.y); c = mix(c, vec3(0.40, 0.48, 0.26), lu.y); stiff = mix(stiff, 0.3, lu.y);
+  h = mix(h, 0.3, lu.y); c = mix(c, mix(vec3(0.47, 0.52, 0.31), vec3(0.38, 0.48, 0.29), n2(xz * 0.03)), lu.y); stiff = mix(stiff, 0.3, lu.y);
   h = mix(h, 0.32, lu.x); c = mix(c, vec3(0.33, 0.42, 0.21), lu.x);
   h = mix(h, 0.08, lu.w); c = mix(c, vec3(0.42, 0.45, 0.28), lu.w);
   /* after the leaves: the grass lies faded, the stubble grey from the rains */
@@ -460,7 +473,7 @@ void main() {
       vec3 m = cuv.x > 0.0 && cuv.y > 0.0 && cuv.x < 1.0 && cuv.y < 1.0 ? textureLod(uCity, cuv, 0.0).rgb : vec3(0.0);
       float clump = mn2(xz * .083 - 2.), mid = mn2(xz * .31 + 9.);
       h = (1.0 - smoothstep(.12, .4, max(m.r, max(m.g, m.b)))) * mix(.07, .4, smoothstep(.3, .72, clump * .6 + mid * .4)) * (1.0 - .95 * min(openPath(xz), 1.0));
-      c = mix(openTone(xz, clump, mid), vec3(.38, .49, .23), .4) * 1.08; stiff = .3;
+      c = mix(openTone(xz, clump, mid), vec3(.38, .49, .23), .12); stiff = .3;
       if (abs(xz.x - uLane.x${laneOffset ? ` + ${laneOffset}` : ''}) < uLane.w && xz.y > uLane.y && xz.y < uLane.z) h = 0.0;
     }
     h *= 1.0 - smoothstep(.004, .02, textureLod(uCover, ((xz - uGrid.xy) / uGrid.zw + 0.5) / vec2(textureSize(uCover, 0)), 0.0).g);
@@ -472,22 +485,28 @@ void main() {
     float shore = by.x, sedge = (1.0 - smoothstep(.7, 2.7, shore)) * smoothstep(.3, .6, n2(xz * .7) * .65 + h1(cellW * 1.9) * .35);
     h = shore < -0.1 ? 0.0 : mix(h * smoothstep(-.1, .5, shore), .95, sedge); c = mix(c, vec3(.33, .43, .19), sedge); stiff = mix(stiff, .45, sedge);
   }
-  h *= (0.7 + 0.6 * h1(cellW * 1.3)) * (1.0 - smoothstep(uN * uSpacing * 0.28, uN * uSpacing * 0.48, dist));
-  /* the cell's stalks: each at its own place in the cell, upright, a little bent; the wind bends them with the battle's time */
+  h *= (0.7 + 0.6 * h1(cellW * 1.3)) * (1.0 - smoothstep(nn * sp * 0.28, nn * sp * 0.48, dist));
+  /* the cell's stalks: each at its own place in the cell, a little bent; the wind bends them with the battle's time */
   float b = aBlade;
-  /* cut by the sickle a handful at a time: what is left stands in tufts */
-  bool cut = stiff > 0.8;
-  vec2 at = xz + (vec2(h1(cellW + b * 1.7), h1(cellW * 1.3 + b)) - 0.5) * uSpacing * (cut ? 0.34 : 1.0);
+  /* cut by the sickle a handful at a time: what is left stands in tufts; grass grows in tufts too, its blades leaning out of the middle, thick here and thin there */
+  bool cut = stiff > 0.8, soft = stiff < 0.45 && h < 0.6;   /* standing corn and the sedge of a brook are no turf */
+  if (soft) h *= mix(0.6, 1.35, smoothstep(0.25, 0.75, n2(xz * 0.8 + 3.0) * 0.6 + n2(xz * 2.3) * 0.4)) * (fine ? 0.7 : 1.0);
+  vec2 o = vec2(h1(cellW + b * 1.7), h1(cellW * 1.3 + b)) - 0.5;
+  vec2 at = xz + o * sp * (cut ? 0.34 : 0.85);
   float ang = h1(cellW * 2.1 + b) * 6.2831;
   vec2 dir = vec2(cos(ang), sin(ang));
+  if (soft) dir = normalize(dir * 0.45 + o * 2.4 + vec2(1e-3));
   vec3 p = position;                                   /* x across the blade, y up 0..1 */
-  float hb = h * (.48 + 1.03 * h1(at));
-  float wide = (cut ? 0.0055 : 0.009) * (1.0 - p.y * 0.85) * (1.0 + 0.004 * dist);
+  float hb = h * (.48 + 1.03 * h1(at)) * (b > 2.5 ? 1.0 - thin : 1.0);
+  float wide = (cut ? 0.0034 : soft ? 0.0058 : 0.0042) * (1.0 + 0.06 * dist) * (1.0 + 0.45 * thin);
   float sway = (sin(uTime * 1.6 + dot(at, vec2(0.21, 0.13))) * 0.6 + n2(at * 0.15 + uTime * 0.3) * 0.8 - 0.4) * (1.0 - stiff * 0.85);
-  vec3 off = vec3(dir.x, 0.0, dir.y) * p.y * p.y * hb * mix(.11, .58, h1(at + 2.3));
+  vec3 off = vec3(dir.x, 0.0, dir.y) * p.y * p.y * hb * (soft ? mix(0.25, 0.95, h1(at + 2.3)) : mix(.11, .58, h1(at + 2.3)));
   off.x += sway * p.y * p.y * hb * 0.3;
   vec3 w = vec3(at.x, ground(at), at.y) + vec3(-dir.y * p.x * wide, p.y * hb, dir.x * p.x * wide) + off;
-  vW = w; vC = c * (0.72 + 0.5 * h1(cellW + b)); vT = p.y;
+  /* one blade in five of the late summer's grass is dry already: straw beside its neighbours, as far as they are faded themselves */
+  float tall = smoothstep(0.05, 0.22, h);   /* a short turf is one cloth: its blades differ less, or they lie on it like chaff */
+  if (soft && h1(cellW * 3.3 + b) > 0.8) c *= mix(vec3(1.05, 1.01, 1.0), vec3(1.26, 1.06, 1.04), tall);
+  vW = w; vC = c * (1.0 + (h1(cellW + b) - 0.5) * mix(0.1, 0.32, tall)); vT = p.y;
   gl_Position = h < 0.02 ? vec4(2.0, 2.0, 2.0, 1.0) : projectionMatrix * viewMatrix * vec4(w, 1.0);
 }`;
 const GRASS_FS = /* glsl */ `
@@ -499,7 +518,8 @@ void main() {
   /* no two tufts one paint: a little of each blade's own hue and value */
   float hb = fract(sin(dot(floor(vW.xz * 2.7), vec2(41.3, 289.1))) * 43758.5453);
   vec3 c = vC * mix(vec3(0.92, 0.97, 0.88), vec3(1.07, 1.02, 0.9), hb) * (0.9 + 0.2 * fract(hb * 7.1));
-  vec3 col = c * (mix(uGround, uSky, 0.6) * (0.55 + 0.45 * vT) + uSunColour * (0.35 + 0.45 * vT) * lit);
+  /* the light the ground under them has (ground.ts), a little less at the root and more at the tip: a blade is no dark spike on a light field (L-121) */
+  vec3 col = c * (mix(uGround, uSky, 0.86) * (0.70 + 0.25 * vT) + uSunColour * (0.42 + 0.34 * vT) * lit);
   /* against a low sun the blades' tips glow: light through the leaf */
   float back = pow(max(dot(normalize(vW - uEye), uSun), 0.0), 4.0) * vT * vT;
   col += c * uSunColour * back * 0.9 * lit;
@@ -507,6 +527,26 @@ void main() {
   gl_FragColor = vec4(col, 1.0);
 }`;
 
+const RAY = new THREE.Vector3(), LEAN = 1.5;
+/** The box of a lattice's cells that a picture can hold: those within `reach` m of the eye and between the picture's sides, and as far beyond them as a stalk leans.
+ *  `out`: the first cell across and along, how many across and along. Exact for any lens and any tilt: a cone's shadow on the ground lies between those of its edges. */
+export function cellsSeen(camera: THREE.Camera, reach: number, spacing: number, out: THREE.Vector4): void {
+  const e = camera.matrixWorld.elements, x = e[12]!, z = e[14]!, fx = -e[8]!, fz = -e[10]!, look = Math.atan2(fz, fx);
+  let from = 0, to = 0, all = Math.hypot(fx, fz) < 0.05;
+  for (const up of [-1, 1]) { RAY.set(x, e[13]! + up * 20, z).project(camera); if (RAY.z > -1 && RAY.z < 1 && Math.abs(RAY.x) <= 1 && Math.abs(RAY.y) <= 1) all = true; }
+  if (!all) for (let k = 0; k < 4; k++) {
+    RAY.set(k & 1 ? 1 : -1, k & 2 ? 1 : -1, 0.5).unproject(camera); let a = Math.atan2(RAY.z - z, RAY.x - x) - look; a -= Math.round(a / (2 * Math.PI)) * 2 * Math.PI;
+    from = Math.min(from, a); to = Math.max(to, a);
+  }
+  let x0 = 0, x1 = 0, z0 = 0, z1 = 0; const take = (a: number): void => { const u = Math.cos(a) * reach, v = Math.sin(a) * reach; x0 = Math.min(x0, u); x1 = Math.max(x1, u); z0 = Math.min(z0, v); z1 = Math.max(z1, v); };
+  if (all) { x0 = z0 = -reach; x1 = z1 = reach; } else { take(look + from); take(look + to); for (let k = Math.ceil((look + from) / (Math.PI / 2)); k * (Math.PI / 2) <= look + to; k++) take(k * (Math.PI / 2)); }
+  /* nothing grows beyond the reach, so the lean never carries the box out of it */
+  const low = (v: number): number => Math.max(v - LEAN, -reach), high = (v: number): number => Math.min(v + LEAN, reach);
+  const i0 = Math.floor((x + low(x0)) / spacing) - 1, j0 = Math.floor((z + low(z0)) / spacing) - 1;
+  out.set(i0, j0, Math.ceil((x + high(x1)) / spacing) - i0 + 1, Math.ceil((z + high(z1)) / spacing) - j0 + 1);
+}
+/** how many blades grow in a cell */
+const BLADES = 5;
 export class Grass {
   readonly mesh: THREE.Mesh;
   private readonly geometry = new THREE.InstancedBufferGeometry();
@@ -515,16 +555,19 @@ export class Grass {
   /** `town`: the ground's own uniforms of a town's plan and of its rivers (the same objects, so the plan arrives here as it loads there) */
   constructor(shared: Record<string, THREE.IUniform>, land: THREE.Texture, grid: THREE.Vector4, town: Record<'uCity' | 'uCityRect' | 'uCityOn' | 'uCover', THREE.IUniform>, readonly n = 190, readonly spacing = 0.36, brooks: Near | null = null, lanes: Near | null = null) {
     this.brook = new BrookWindow(brooks ?? { near: () => 4 }, lanes);
-    const pos: number[] = [], blade: number[] = [];
-    for (let b = 0; b < 6; b++) { pos.push(-1, 0, 0, 1, 0, 0, 0, 1, 0); blade.push(b, b, b); }
+    /* a blade: its foot, a bend a little over half its height, its tip */
+    const pos: number[] = [], blade: number[] = [], ix: number[] = [];
+    for (let b = 0; b < BLADES; b++) { pos.push(-1, 0, 0, 1, 0, 0, -0.72, 0.55, 0, 0.72, 0.55, 0, 0, 1, 0); blade.push(b, b, b, b, b); const q = b * 5; ix.push(q, q + 1, q + 3, q, q + 3, q + 2, q + 2, q + 3, q + 4); }
+    this.geometry.setIndex(ix);
     this.geometry.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     this.geometry.setAttribute('aBlade', new THREE.Float32BufferAttribute(blade, 1));
-    this.geometry.instanceCount = n * n;
-    this.uniforms = { ...shared, uLand: { value: land }, uGrid: { value: grid }, uOrigin: { value: new THREE.Vector2() }, uSpacing: { value: spacing }, uN: { value: n },
+    this.uniforms = { ...shared, uLand: { value: land }, uGrid: { value: grid }, uSpacing: { value: spacing }, uN: { value: n }, uFineN: { value: 0 }, uWide: { value: new THREE.Vector4() }, uFine: { value: new THREE.Vector4() },
       uCity: town.uCity, uCityRect: town.uCityRect, uCityOn: town.uCityOn, uCover: town.uCover, uLane: { value: new THREE.Vector4() },
       uBrook: { value: this.brook.tex }, uBrookRect: { value: this.brook.rect } };
     this.mesh = new THREE.Mesh(this.geometry, new THREE.ShaderMaterial({ vertexShader: grassVertexShader(), fragmentShader: GRASS_FS, uniforms: this.uniforms, side: THREE.DoubleSide }));
     this.mesh.frustumCulled = false;
+    this.mesh.onBeforeRender = (_r, _s, camera) => this.sees(camera);
+    this.setShare(1);
   }
 
   private readonly brook: BrookWindow;
@@ -532,13 +575,19 @@ export class Grass {
   share = 1;
   setShare(k: number): void {
     this.share = k;
-    const n = Math.max(2, Math.round(this.n * Math.sqrt(Math.max(0, k))));
-    this.uniforms.uN!.value = n; this.geometry.instanceCount = n * n;
+    const s = Math.sqrt(Math.max(0, k)), u = this.uniforms;
+    u.uN!.value = Math.max(2, Math.round(this.n * s)); u.uFineN!.value = Math.round((this.n / 2) * Math.min(1, s * 1.2));
+  }
+  /** what of the two lattices this camera sees */
+  sees(camera: THREE.Camera): void {
+    const u = this.uniforms, wide = u.uWide!.value as THREE.Vector4, fine = u.uFine!.value as THREE.Vector4;
+    cellsSeen(camera, u.uN!.value * this.spacing * 0.48, this.spacing, wide); cellsSeen(camera, u.uFineN!.value * this.spacing * 0.24, this.spacing / 2, fine);
+    this.geometry.instanceCount = wide.z * wide.w + fine.z * fine.w;
+    (this.mesh.material as THREE.ShaderMaterial).uniformsNeedUpdate = true;
   }
 
   /** Follows the eye; drawn only near the ground (above ~60 m the tufts are smaller than a pixel). */
   update(eye: THREE.Vector3, above: number): void {
-    (this.uniforms.uOrigin!.value as THREE.Vector2).set(eye.x, eye.z);
     this.mesh.visible = above < 60 && this.share > 0;
     if (this.mesh.visible) this.brook.follow(eye.x, eye.z);
   }

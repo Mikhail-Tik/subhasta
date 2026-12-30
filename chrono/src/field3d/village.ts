@@ -5,6 +5,8 @@
    church looked is reconstruction after the common types of central Russia, and the page says so. Everything here is triangles for the
    works' one mesh (field3d/works.ts), in its kinds: 1 logs and planks, 2 thatch, 3 lime-washed walls, 4 metal and glaze. */
 import * as THREE from 'three';
+import { type Block, block } from './shared/elbowroom';
+import type { House } from './shared/posts';
 
 type RGB = [number, number, number];
 /** where the triangles go (field3d/works.ts Mesh) */
@@ -68,6 +70,17 @@ class Frame {
       was = now;
     }
   }
+  /** a hayrick: broad at the shoulder, no side of it like another, leaning a little to where the wind has pressed it (`lot`: its own number, 0..1); kind 2.25 — loose hay */
+  rick(lot: number, rgb: RGB): void {
+    const n = 14, k0 = 0.88 + 0.24 * lot, lean = 0.22 * Math.sin(lot * 40), w = (i: number, h: number): number => 1 + 0.07 * Math.sin(2 * i * TAU / n + lot * 31 + h) + 0.05 * Math.sin(3 * i * TAU / n + lot * 57 - h * 1.7);
+    const ring = (r: number, h: number): THREE.Vector3[] => Array.from({ length: n + 1 }, (_, i) => { const t = (i / n) * TAU, q = r * k0 * w(i % n, h); return this.at(Math.cos(t) * q + lean * h * h * 0.09, Math.sin(t) * q, h * (0.94 + 0.12 * lot)); });
+    let was = ring(1.2, -0.3);
+    for (const [r, h] of [[1.5, 0.45], [1.62, 1.15], [1.42, 1.95], [0.95, 2.75], [0.42, 3.35], [0, 3.62]] as const) {
+      const now = ring(r, h);
+      for (let i = 0; i < n; i++) { const col = tone(rgb, 0.93 + 0.12 * Math.abs(Math.sin(i * 7.3 + h * 3 + lot * 9))); if (r < 0.01) this.m.tri(was[i + 1]!, was[i]!, now[0]!, col, 2.25); else this.m.quad(was[i + 1]!, was[i]!, now[i]!, now[i + 1]!, col, 2.25); }
+      was = now;
+    }
+  }
   /** a pole or a log from p to q (each `a`, `b`, `h`), `t` its half-breadth, with four or more sides */
   beam(p: readonly [number, number, number], q: readonly [number, number, number], t: number, rgb: RGB, k: number, sides = 4, end = rgb): void {
     const A = this.at(...p), B = this.at(...q), ax = new THREE.Vector3().subVectors(B, A).normalize(), u = new THREE.Vector3(0, 1, 0).cross(ax); if (u.lengthSq() < 1e-4) u.set(1, 0, 0); u.normalize();
@@ -88,49 +101,181 @@ class Frame {
   }
 }
 
-export interface Village { x: number; z: number; houses: number; church: boolean; /** the share of stone houses (0..1) and a town's plank roofs instead of thatch */ stone?: number; town?: boolean; /** the street's direction (radians from north), when a road gives it */ yaw?: number }
+export interface Village { x: number; z: number; houses: number; church: boolean; /** the share of stone houses (0..1) and a town's plank roofs instead of thatch */ stone?: number; town?: boolean; /** the street's direction (radians from north), when a road gives it */ yaw?: number;
+  /** L-113: the road of the plan that runs through it: it is the village's street */ road?: readonly P[];
+  /** where its houses stand, when it is laid out already (layOut()) */ laid?: Settled }
 type P = { x: number; z: number };
 /** a run of street; `open`: it ends among the grass, not at another road, and is not cut off there by a ruler (works.ts `buildRoads`) */
 export type Street = P[] & { open?: true };
 export interface Settled {
-  lots: { x: number; z: number; yaw: number; seed: number; stone?: { l: number; w: number; h: number } }[];
+  lots: { x: number; z: number; yaw: number; seed: number; stone?: { l: number; w: number; h: number }; /** L-118: a suburb's yard with a garden behind it (`garden`) and a stack of firewood by its side */ garden?: boolean; stack?: boolean; /** L-122: the street it stands on */ street?: readonly P[] }[];
   wells: { x: number; z: number; yaw: number }[];
   /** the street's runs, up to the churchyard and on from it */
   streets: Street[];
   /** the axes of what is built, with half its breadth: no tree and no grass there */
   shells: { pts: P[]; half: number[] }[];
+  /** L-114: the ground of each yard and of the churchyard: no body of troops takes its place there */
+  yards: Block[];
 }
+/* a road nearer than this to a village's mark on the plan is its street, m; one farther gives the street its direction, up to `BY` */
+const THROUGH = 30, BY = 300;
+/** The villages of a plan of the time, each with the road it stands on or by. */
+export function villagesOf(plan: { roads: readonly { pts: readonly P[] }[]; villages: readonly { x: number; z: number; church: boolean; houses?: number; stone?: number; town?: boolean }[] }): Village[] {
+  return plan.villages.map((v) => {
+    let best = BY, yaw: number | undefined, road: readonly P[] | undefined;
+    for (const r of plan.roads) for (let k = 0; k < r.pts.length - 1; k++) {
+      const a = r.pts[k]!, b = r.pts[k + 1]!, vx = b.x - a.x, vz = b.z - a.z, t = Math.max(0, Math.min(1, ((v.x - a.x) * vx + (v.z - a.z) * vz) / (vx * vx + vz * vz || 1))), d = Math.hypot(a.x + vx * t - v.x, a.z + vz * t - v.z);
+      if (d < best) { best = d; yaw = Math.atan2(vx, -vz); road = r.pts; }
+    }
+    return { x: v.x, z: v.z, houses: v.houses ?? 14, church: v.church, stone: v.stone, town: v.town, yaw, ...(best < THROUGH && !v.church && !v.town && !v.stone ? { road } : {}) };
+  });
+}
+/** A line of points walked by the metre from the place nearest to `c`; past its ends it goes straight on. */
+function walked(pts: readonly P[], c: P): (along: number) => P {
+  const s = [0]; let from = 0, best = Infinity;
+  for (let k = 1; k < pts.length; k++) {
+    const a = pts[k - 1]!, b = pts[k]!, vx = b.x - a.x, vz = b.z - a.z, l = Math.hypot(vx, vz), t = Math.max(0, Math.min(1, ((c.x - a.x) * vx + (c.z - a.z) * vz) / (l * l || 1))), d = Math.hypot(a.x + vx * t - c.x, a.z + vz * t - c.z);
+    if (d < best) { best = d; from = s[k - 1]! + l * t; }
+    s.push(s[k - 1]! + l);
+  }
+  return (along) => {
+    const w = from + along; let k = 1; while (k < pts.length - 1 && s[k]! < w) k++;
+    const a = pts[k - 1]!, b = pts[k]!, u = (w - s[k - 1]!) / (s[k]! - s[k - 1]! || 1);
+    return { x: a.x + (b.x - a.x) * u, z: a.z + (b.z - a.z) * u };
+  };
+}
+/** Where a house or the church of these villages stands. */
+export function builtOn(all: readonly Settled[]): (x: number, z: number) => boolean {
+  /* a village's houses by themselves, and a circle about them all: far from it nothing is reckoned */
+  const near = all.map((s) => {
+    const boxes = s.shells.map(({ pts: [a, b], half: [w] }) => { const dx = b!.x - a!.x, dz = b!.z - a!.z, l = Math.hypot(dx, dz) || 1; return { x: a!.x, z: a!.z, c: dx / l, s: dz / l, l, w: w! - 0.9 }; });
+    const n = boxes.length || 1, x = boxes.reduce((q, b) => q + b.x, 0) / n, z = boxes.reduce((q, b) => q + b.z, 0) / n;
+    return { boxes, x, z, r: boxes.reduce((q, b) => Math.max(q, Math.hypot(b.x - x, b.z - z) + b.l + b.w + 1), 0) };
+  }).filter((q) => q.boxes.length);
+  return (x, z) => near.some((v) => Math.hypot(x - v.x, z - v.z) < v.r && v.boxes.some((q) => { const dx = x - q.x, dz = z - q.z, a = dx * q.c + dz * q.s; return a > -0.6 && a < q.l + 0.6 && Math.abs(dz * q.c - dx * q.s) < q.w; }));
+}
+/** what a lot takes up, m: from its front away from the street, and to the left and the right of the izba's middle; a town's has no garden */
+const LOT = { front: -1.5, deep: 43, yard: 21, left: -4.6, right: 12.4 } as const;
+/** Two quadrangles (corners in turn) that touch or cross. */
+const meet = (p: readonly P[], q: readonly P[]): boolean => ![p, q].some((o) => o.some((a, i) => {
+  const c = o[(i + 1) % 4]!, nx = c.z - a.z, nz = a.x - c.x, on = (w: readonly P[]): [number, number] => { const d = w.map((k) => k.x * nx + k.z * nz); return [Math.min(...d), Math.max(...d)]; };
+  const [p0, p1] = on(p), [q0, q1] = on(q); return p1 <= q0 || q1 <= p0;
+}));
+const spin = (x: number, z: number, yaw: number, a: number, b: number): P => ({ x: x + Math.cos(yaw) * a - Math.sin(yaw) * b, z: z + Math.sin(yaw) * a + Math.cos(yaw) * b });
 /** Where a village's houses stand: two rows along its street — the road through it when there is one, else the slope's contour. The
- *  number of the houses and their places are a scheme. */
+ *  number of the houses and their places are a scheme. L-112: a village grew house by house: its street bends, neighbours stand wall to wall or with a waste plot between
+ *  them, one nearer to the ruts and another farther, each turned a little his own way, and no house looks straight into the one across. A town's streets are as they were. */
 export function settle(v: Village, height: Height): Settled {
   const e = 12, gx = height(v.x + e, v.z) - height(v.x - e, v.z), gz = height(v.x, v.z + e) - height(v.x, v.z - e);
   const yaw = v.yaw ?? (Math.hypot(gx, gz) > 1e-3 ? Math.atan2(gx, -gz) : 0.3) + Math.PI / 2, sx = Math.sin(yaw), sz = -Math.cos(yaw);
-  const per = Math.ceil(v.houses / 2), out: Settled = { lots: [], wells: [], streets: [], shells: [] };
-  const on = (along: number, across: number): P => ({ x: v.x + sx * along - sz * across, z: v.z + sz * along + sx * across });
+  const per = Math.ceil(v.houses / 2), out: Settled = { lots: [], wells: [], streets: [], shells: [], yards: [] }, town = !!v.town || !!v.stone, half = ((per - 1) / 2) * 24, gap = v.church ? 45 : 0;
+  const own = (n: number): number => rnd(v.x * 0.37 + v.z * 0.11 + 3.1, n + 0.5);
+  /* how far the street goes aside at `along`, and its turn there: less where a road of the plan gives it, none by the church */
+  const far = half + gap + 22, sway = town ? 0 : (v.yaw === undefined ? 5 : 2.6) + own(1) * (v.yaw === undefined ? 4 : 1.4), beat = (Math.PI * (0.9 + own(2) * 0.8)) / Math.max(60, far), phase = own(3) * TAU;
+  const aside = (along: number): number => { const k = v.church ? Math.min(1, Math.max(0, (Math.abs(along) - 30) / 40)) : 1; return sway * k * k * (3 - 2 * k) * (Math.sin(along * beat + phase) - (v.church ? 0 : Math.sin(phase))); };
+  const way = v.road ? walked(v.road, v) : null, head = (along: number): P => { if (!way) return { x: sx, z: sz }; const a = way(along - 8), b = way(along + 8), l = Math.hypot(b.x - a.x, b.z - a.z) || 1; return { x: (b.x - a.x) / l, z: (b.z - a.z) / l }; };
+  const on = (along: number, across: number): P => {
+    if (way) { const p = way(along), h = head(along); return { x: p.x - h.z * across, z: p.z + h.x * across }; }
+    const w = across + aside(along); return { x: v.x + sx * along - sz * w, z: v.z + sz * along + sx * w };
+  };
+  /* the places along the street: as many metres as an even row would take, dealt out unevenly, a side apart from the other */
+  const places = [-1, 1].map((side) => {
+    const n = side < 0 ? per : v.houses - per, tight = 17.6, spare = Array.from({ length: Math.max(0, n - 1) }, (_, i) => { const r = own(20 + side * 7 + i * 1.9); return 0.12 + r * r * r * 2.4 + (own(60 + side * 5 + i * 2.3) < 0.15 ? 1.6 : 0); });
+    const all = spare.reduce((q, w) => q + w, 0) || 1, free = (n - 1) * (24 - tight), at: number[] = []; let along = -((n - 1) / 2) * 24 + (own(9 + side) - 0.5) * 9;
+    for (let i = 0; i < n; i++) { at.push(along); along += tight + ((spare[i] ?? 0) / all) * free; }
+    return at;
+  });
+  const boxes: P[][] = [];
   for (let k = 0; k < v.houses; k++) {
     const side = k < per ? -1 : 1, i = k < per ? k : k - per;
     const h1 = Math.sin(k * 12.9898 + v.x) * 43758.5453, r = h1 - Math.floor(h1), h2 = Math.sin(k * 78.233 + v.z) * 43758.5453, r2 = h2 - Math.floor(h2);
-    /* the houses start beyond the church's ground, when the village has one */
-    const along = (i - (per - 1) / 2) * 24 + (r - 0.5) * 6 + (v.church ? Math.sign(i - (per - 1) / 2 || 1) * 45 : 0);
-    if (r2 < (v.stone ?? 0)) { const p = on(along, side * (13 + r * 3)); out.lots.push({ ...p, yaw: yaw + Math.PI / 2 + (r - 0.5) * 0.06, seed: k, stone: { l: 13 + r * 7, w: 9 + r2 * 20, h: r > 0.45 ? 8.5 : 5.2 } }); out.shells.push({ pts: [p, { x: p.x + 0.1, z: p.z }], half: [9, 9] }); continue; }
-    const p = on(along, side * (9 + r * 1.5)), turn = Math.atan2(sx * side, -sz * side) + (r - 0.5) * 0.08, q = { x: p.x + Math.cos(turn) * 19, z: p.z + Math.sin(turn) * 19 };
-    out.lots.push({ ...p, yaw: turn, seed: k * 7.3 + v.x * 0.013 + v.z * 0.007 });
-    out.shells.push({ pts: [p, q], half: [4.4, 4.4] });
+    if (town) {
+      /* the houses start beyond the church's ground, when the village has one */
+      const along = (i - (per - 1) / 2) * 24 + (r - 0.5) * 6 + (v.church ? Math.sign(i - (per - 1) / 2 || 1) * 45 : 0);
+      if (r2 < (v.stone ?? 0)) { const p = on(along, side * (13 + r * 3)); out.lots.push({ ...p, yaw: yaw + Math.PI / 2 + (r - 0.5) * 0.06, seed: k, stone: { l: 13 + r * 7, w: 9 + r2 * 20, h: r > 0.45 ? 8.5 : 5.2 } }); out.shells.push({ pts: [p, { x: p.x + 0.1, z: p.z }], half: [9, 9] }); continue; }
+      const p = on(along, side * (9 + r * 1.5)), turn = Math.atan2(sx * side, -sz * side) + (r - 0.5) * 0.08;
+      out.lots.push({ ...p, yaw: turn, seed: k * 7.3 + v.x * 0.013 + v.z * 0.007 });
+      out.shells.push({ pts: [p, spin(p.x, p.z, turn, 19, 0)], half: [4.4, 4.4] });
+      continue;
+    }
+    const want = places[k < per ? 0 : 1]![i]!, deep = v.houses <= 20 ? LOT.deep : LOT.yard, back = (way ? 10.8 : 8.8) + (v.yaw === undefined ? r * r * 4.6 + (r2 < 0.14 ? 4 : 0) : r * r * 3);
+    /* its own way about the line of the street; where it would lean on a yard that is there already, it stands straighter, then farther on */
+    for (let t = 0; ; t++) {
+      const along = want + (v.church ? Math.sign(want || 1) * 45 : 0) + Math.max(0, t - 3) * 0.7, h = head(along), bend = way ? 0 : Math.atan2(aside(along + 2) - aside(along - 2), 4), turn = Math.atan2(h.x * side, -h.z * side) + bend * 0.5 + (r - 0.5) * 0.3 * Math.max(0, 1 - t / 3), p = on(along, side * back);
+      const box = [[LOT.front, LOT.left], [deep, LOT.left], [deep, LOT.right], [LOT.front, LOT.right]].map(([a, b]) => spin(p.x, p.z, turn, a!, b!));
+      if (t < 60 && boxes.some((q) => meet(q, box))) continue;
+      const mid = spin(p.x, p.z, turn, (deep + LOT.front) / 2, (LOT.left + LOT.right) / 2);
+      boxes.push(box); out.yards.push(block(mid.x, mid.z, turn, (deep - LOT.front) / 2, (LOT.right - LOT.left) / 2)); out.lots.push({ ...p, yaw: turn, seed: k * 7.3 + v.x * 0.013 + v.z * 0.007 }); out.shells.push({ pts: [p, spin(p.x, p.z, turn, 19, 0)], half: [4.4, 4.4] });
+      break;
+    }
   }
   /* a well in the street for every seven houses or so */
   const wells = Math.floor(v.houses / 7);
-  for (let k = 0; k < wells; k++) out.wells.push({ ...on(((k + 0.5) / wells - 0.5) * per * 24 + (v.church ? (k ? 45 : -45) : 0) + 12, 5.5), yaw: yaw - Math.PI / 2 });
-  const end = ((per - 1) / 2) * 24 + (v.church ? 45 : 0) + 22;
-  if (v.houses) for (const [a, b] of v.church ? [[-end, -32], [32, end]] : [[-end, end]]) { const n = Math.ceil((b! - a!) / 12); const run: Street = Array.from({ length: n + 1 }, (_, i) => on(a! + ((b! - a!) * i) / n, Math.sin(i * 1.7 + v.x) * 0.7)); run.open = true; out.streets.push(run); }
+  for (let k = 0; k < wells; k++) out.wells.push({ ...on(((k + 0.5) / wells - 0.5) * per * 24 + (v.church ? (k ? 45 : -45) : 0) + 12, way ? 7.4 : 5.5), yaw: yaw - Math.PI / 2 });
+  const end = half + gap + 22;
+  /* the road through it is its street: no other is drawn */
+  if (v.houses && !way) for (const [a, b] of v.church ? [[-end, -32], [32, end]] : [[-end, end]]) { const n = Math.ceil((b! - a!) / 12); const run: Street = Array.from({ length: n + 1 }, (_, i) => on(a! + ((b! - a!) * i) / n, Math.sin(i * 1.7 + v.x) * 0.7)); run.open = true; out.streets.push(run); }
+  for (const q of out.lots) { const near = (l: readonly P[]): number => l.reduce((m, p) => Math.min(m, Math.hypot(p.x - q.x, p.z - q.z)), Infinity), own_ = [...out.streets].sort((a, b) => near(a) - near(b))[0] ?? v.road; if (own_) q.street = own_; }
   if (v.church) out.shells.push({ pts: [{ x: v.x - 21, z: v.z }, { x: v.x + 11, z: v.z }], half: [8, 8] });
+  if (v.church) out.yards.push(block(v.x - 5.5, v.z, 0, 25, 17.5));
   return out;
 }
 
+/** L-118: the villages of a field laid out, each with its houses. In the suburbs of Smolensk the houses stood in gardens («in Häusern und Gärten», «an der Hecke
+ *  des Gartens», «hinter Holzbeugen»: Martens, Vor fünfzig Jahren, I, 1862, S. 98–99); the long suburbs had bare yards. Behind each yard where there is room — no other
+ *  yard, no road, nothing else that is `taken` — a fenced garden, and in the yard a stack of firewood. Which yard has one is ours. */
+export function layOut(vs: readonly Village[], height: Height, roads: readonly { pts: readonly P[]; width?: number }[] = [], taken: (x: number, z: number) => boolean = () => false): (Village & { laid: Settled })[] {
+  const all = vs.map((v) => ({ ...v, laid: settle(v, height) })), boxes: { b: P[]; x: number; z: number }[] = [];
+  const put = (b: P[]): void => { boxes.push({ b, x: (b[0]!.x + b[2]!.x) / 2, z: (b[0]!.z + b[2]!.z) / 2 }); };
+  const quad = (q: { x: number; z: number; yaw: number }, a0: number, a1: number, b0: number, b1: number): P[] => [[a0, b0], [a1, b0], [a1, b1], [a0, b1]].map(([a, b]) => spin(q.x, q.z, q.yaw, a!, b!));
+  for (const v of all) { for (const q of v.laid.lots) put(q.stone ? quad(q, -q.stone.l / 2 - 2, q.stone.l / 2 + 2, -q.stone.w / 2 - 2, q.stone.w / 2 + 2) : quad(q, LOT.front, v.houses <= 20 ? LOT.deep : LOT.yard, LOT.left, LOT.right)); if (v.church) put(quad({ x: v.x - 5.5, z: v.z, yaw: 0 }, -26, 26, -18.5, 18.5)); }
+  const ways = [...roads.map((r) => ({ pts: r.pts, half: (r.width ?? 6) / 2 + 1.5 })), ...all.flatMap((v) => v.laid.streets.map((pts) => ({ pts: pts as readonly P[], half: 4.5 })))];
+  const onWay = (p: P): boolean => ways.some(({ pts, half }) => pts.some((b, k) => { if (!k) return false; const a = pts[k - 1]!, vx = b.x - a.x, vz = b.z - a.z, t = Math.max(0, Math.min(1, ((p.x - a.x) * vx + (p.z - a.z) * vz) / (vx * vx + vz * vz || 1))); return Math.hypot(a.x + vx * t - p.x, a.z + vz * t - p.z) < half; }));
+  for (const v of all) {
+    if (v.town || v.houses <= 20) continue;
+    for (const q of v.laid.lots) {
+      if (q.stone) continue;
+      q.stack = rnd(q.seed, 119.5) < 0.72;
+      const { deep, yw, far, back } = lotPlan(q.seed), g = quad(q, LOT.yard + 0.2, back + 0.8, -yw - 1, far + 0.8), x = (g[0]!.x + g[2]!.x) / 2, z = (g[0]!.z + g[2]!.z) / 2;
+      if (boxes.some((o) => Math.hypot(o.x - x, o.z - z) < 60 && meet(o.b, g))) continue;
+      let shut = false; for (let a = deep; a <= back + 1 && !shut; a += 2.5) for (let b = -yw - 1; b <= far + 1 && !shut; b += 2.5) { const p = spin(q.x, q.z, q.yaw, a, b); shut = taken(p.x, p.z) || onWay(p); }
+      if (shut) continue;
+      q.garden = true; put(g);
+    }
+  }
+  return all;
+}
+/** the stack of split wood in a suburb's yard, in the lot's frame: from `a`, `b` along the yard, its lengths of a metre */
+const stackOf = (seed: number): { a: number; b: number; n: number } => { const p = lotPlan(seed); return { a: p.L + 1.6 + rnd(seed, 120.5) * 4.5, b: p.far - 1 - rnd(seed, 121.5) * 1.1, n: 3 + Math.floor(rnd(seed, 122.5) * 3) }; };
+
+/** L-122: whose yard gate stands open, its leaf swung in (ours) */
+const OPEN = 0.42, opened = (seed: number): boolean => rnd(seed, 123.5) < OPEN;
+/** The measures of a lot by its own number, m: the izba's length and half-breadth, where the yard ends and its half-breadth, the gate, the far fence, the garden's end. */
+export function lotPlan(seed: number): { L: number; w: number; e: number; deep: number; yw: number; gate: number; far: number; back: number } {
+  const r = (n: number): number => rnd(seed, n + 0.5), L = 6.4 + r(1) * 1.6, w = 2.7 + r(2) * 0.4, deep = L + 3 + 8.5 + r(6) * 2;
+  return { L, w, e: L + 3, deep, yw: w + 0.9 + r(12) * 0.6, gate: w + 1.1, far: 11.2, back: deep + 14 + r(13) * 6 };
+}
+/** L-118: what of a lot stands in a man's way or gives him cover, in the lot's own frame (a: away from the street, b: to its right), as lot() builds it:
+ *  walls a ball does not pass and nobody sees over, and what a man fires over (fences, stacks of firewood, a cart). */
+export function shelterOf(q: { x: number; z: number; yaw: number; seed: number; stone?: { l: number; w: number }; garden?: boolean; stack?: boolean; street?: readonly P[] }, garden = q.garden === true): House {
+  if (q.stone) return { x: q.x, z: q.z, yaw: q.yaw, walls: [[-q.stone.l / 2, q.stone.l / 2, -q.stone.w / 2, q.stone.w / 2]], rails: [] };
+  const r = (n: number): number => rnd(q.seed, n + 0.5), { L, w, e, deep, yw, gate, far, back } = lotPlan(q.seed);
+  const walls: House['walls'] = [[-0.46, e, -w - 0.42, w], [L + 0.4, L + 2.4, w, w + 1.95], [e, deep, -yw, yw], opened(q.seed) ? [0.2, 2.9, gate - 0.2, gate + 0.3] : [0.2, 0.6, gate - 0.2, gate + 2.9]], rails: House['rails'] = [[0.4, gate + 2.9, 0.4, far]];
+  if (r(44) < 0.8) { const a0 = e + 0.5 + r(45) * 1.5; rails.push([a0, -yw - 0.3, a0 + 3 + Math.floor(r(46) * 3), -yw - 0.3]); }
+  if (r(64) >= 0.38 && r(64) < 0.68) { const a = -2.1 - r(105) * 0.5, b = gate + 4.6 + r(106), t = Math.PI / 2 + (r(107) - 0.5) * 0.5; rails.push([a - Math.cos(t) * 1.3, b - Math.sin(t) * 1.3, a + Math.cos(t) * 1.2, b + Math.sin(t) * 1.2]); }
+  if (q.stack) { const k = stackOf(q.seed); rails.push([k.a, k.b, k.a + k.n * 1.02, k.b]); }
+  if (garden) {
+    rails.push([0.4, far, back, far], [deep - 0.5, -yw - 0.4, back, -yw - 0.4], [back, -yw - 0.4, back, far]); walls.push([back - 6.9, back - 2.2, far - 6, far - 2]);
+    if (r(15) > 0.4) { const a = deep + 3 + r(16) * 3; walls.push([a - 1.5, a + 1.5, far - 3.9, far - 0.9]); }
+  }
+  return { x: q.x, z: q.z, yaw: q.yaw, walls, rails, ...(opened(q.seed) ? { home: [[-2.6, gate + 1.5], [0.4, gate + 1.5], [3.2, gate + 1.3], [L + 1.4, w + 2.3], [L + 1.4, w + 0.1]] as const } : {}), ...(q.street ? { street: q.street } : {}) };
+}
+
 /** One peasant's lot. (x, z): the middle of the izba's front; `yaw`: away from the street; `seed`: the lot's own number. */
-export function lot(m: Faces, height: Height, x: number, z: number, yaw: number, seed: number, o: { planks?: boolean; garden?: boolean } = {}): void {
+export function lot(m: Faces, height: Height, x: number, z: number, yaw: number, seed: number, o: { planks?: boolean; garden?: boolean; /** L-118: a suburb's: no cabbages one by one, a stack of firewood in the yard */ plain?: boolean; stack?: boolean } = {}): void {
   const r = (n: number): number => rnd(seed, n + 0.5), c = Math.cos(yaw), s = Math.sin(yaw);
-  const L = 6.4 + r(1) * 1.6, w = 2.7 + r(2) * 0.4, H = 2.9 + r(3) * 0.4, rise = w * (0.8 + r(4) * 0.15), aged = 0.86 + r(5) * 0.26;
-  const deep = L + 3 + 8.5 + r(6) * 2, ys = [0, deep].flatMap((a) => [-w, w].map((b) => height(x + c * a - s * b, z + s * a + c * b)));
+  const { L, w, deep, yw, gate, far, back } = lotPlan(seed), H = 2.9 + r(3) * 0.4, rise = w * (0.8 + r(4) * 0.15), aged = 0.86 + r(5) * 0.26;
+  const ys = [0, deep].flatMap((a) => [-w, w].map((b) => height(x + c * a - s * b, z + s * a + c * b)));
   const f = new Frame(m, x, z, yaw, Math.min(...ys) + (Math.max(...ys) - Math.min(...ys)) * 0.35);
   const log = tone(r(7) < 0.5 ? LOG : OLD, aged), top = o.planks ? tone(PLANK, 0.8 + r(8) * 0.3) : tone(THATCH, 0.8 + r(8) * 0.35), tk = o.planks ? 1 : 2, thick = o.planks ? 0.08 : 0.3, eave = o.planks ? tone(PLANK, 0.7) : EAVE;
   const foot = -1.4;
@@ -161,7 +306,7 @@ export function lot(m: Faces, height: Height, x: number, z: number, yaw: number,
   for (const a of [L + 0.58, L + 2.22]) f.box(a - 0.07, a + 0.07, w + 1.34, w + 1.48, 0.5, 2.35, TRIM, 1);
   { const p = (a: number, b: number, h: number): THREE.Vector3 => f.at(a, b, h); m.quad(p(L + 0.3, w + 1.75, 2.35), p(L + 2.5, w + 1.75, 2.35), p(L + 2.5, w, 2.85), p(L + 0.3, w, 2.85), top, tk); }
   /* the covered yard: lower, broader, under one more roof; its gate of planks */
-  const yw = w + 0.9 + r(12) * 0.6, yh = 2.35;
+  const yh = 2.35;
   f.box(e, deep, -yw, yw, foot, yh, tone(OLD, aged * 0.95), 1, false);
   f.gable(e, -yw, yw, yh, yw * 0.72, -1, tone(OLD, aged * 0.9), 1); f.gable(deep, -yw, yw, yh, yw * 0.72, 1, tone(OLD, aged * 0.9), 1);
   f.roof(L - 0.1, e, -w, w, H - 0.35, rise * 0.94, 0.45, 0.02, thick * 0.9, tone(top, 0.95), tk, eave);
@@ -180,7 +325,6 @@ export function lot(m: Faces, height: Height, x: number, z: number, yaw: number,
       }
     }
   };
-  const gate = w + 1.1, far = 11.2;
   /* L-108: a fence of rods woven round stakes: the stakes lean and stand at their own heights, the rods have settled between them; here and
      there a length of it has given way */
   const wattle = (pts: [number, number][], tall: number, from: number): void => {
@@ -231,15 +375,22 @@ export function lot(m: Faces, height: Height, x: number, z: number, yaw: number,
     }
   };
   for (const b of [gate, gate + 2.7]) { const p = on(0.4, b); new Frame(m, p[0], p[2], yaw, p[1]).box(-0.14, 0.14, -0.14, 0.14, -0.3, 2.7, tone(PLANK, 0.8), 1); }
-  { const p = on(0.4, gate + 1.35), g = new Frame(m, p[0], p[2], yaw, p[1]); g.box(-0.05, 0.05, -1.2, 1.2, 0.15, 2.05, tone(PLANK, 0.9), 1); g.box(-0.16, 0.16, -1.65, 1.65, 2.45, 2.62, TRIM, 1); g.box(-0.42, 0.42, -1.75, 1.75, 2.62, 2.72, tone(PLANK, 0.7), 1); }
+  /* the leaf is shut, or it has been swung into the yard (L-122) */
+  if (opened(seed)) { const p = on(0.4, gate + 0.17); new Frame(m, p[0], p[2], yaw + 0.02 + 0.12 * r(124), p[1]).box(0.04, 2.44, -0.05, 0.05, 0.15, 2.05, tone(PLANK, 0.9), 1); }
+  { const p = on(0.4, gate + 1.35), g = new Frame(m, p[0], p[2], yaw, p[1]); if (!opened(seed)) g.box(-0.05, 0.05, -1.2, 1.2, 0.15, 2.05, tone(PLANK, 0.9), 1); g.box(-0.16, 0.16, -1.65, 1.65, 2.45, 2.62, TRIM, 1); g.box(-0.42, 0.42, -1.75, 1.75, 2.62, 2.72, tone(PLANK, 0.7), 1); }
   run([[0.4, gate + 2.7], [0.4, far]], 1.35, tone(PLANK, 0.85), 2.2);
   things();
+  /* L-118: a stack of split wood by the side of the yard, breast-high, a stake at either end */
+  if (o.stack) {
+    const k = stackOf(seed);
+    for (let i = 0; i < k.n; i++) { const p = on(k.a + (i + 0.5) * 1.02, k.b); new Frame(m, p[0], p[2], yaw, p[1]).box(-0.5, 0.5, -0.26 - 0.05 * r(123 + i), 0.26 + 0.05 * r(129 + i), -0.3, 1.12 + 0.26 * r(135 + i), tone(CUT, 0.72 + 0.3 * r(141 + i)), 1); }
+    for (const a of [-0.07, k.n * 1.02 + 0.07]) { const p = on(k.a + a, k.b); new Frame(m, p[0], p[2], yaw, p[1]).box(-0.05, 0.05, -0.05, 0.05, -0.3, 1.55, tone(OLD, 0.9), 1); }
+  }
   if (o.garden === false) return;
   /* the kitchen garden behind: a wattle fence, a barn or a bath-house at its far end, a hayrick */
-  const back = deep + 14 + r(13) * 6;
 for (const [k, side] of ([[[0.4, far], [back, far]], [[deep - 0.5, -yw - 0.4], [back, -yw - 0.4], [back, far]]] as [number, number][][]).entries()) wattle(side, 0.95, 50 + k * 170);
   { const p = on(back - 4.5, far - 4), g = new Frame(m, p[0], p[2], yaw + (r(14) - 0.5) * 0.2, p[1]); g.box(-2, 2, -1.7, 1.7, -1, 2, tone(OLD, 0.95), 1, false); g.gable(-2, -1.7, 1.7, 2, 1.3, -1, OLD, 1); g.gable(2, -1.7, 1.7, 2, 1.3, 1, OLD, 1); g.roof(-2, 2, -1.7, 1.7, 2, 1.3, 0.4, 0.4, 0.26, THATCH, 2, EAVE); g.box(-2.06, -2, -0.45, 0.45, 0, 1.55, DARK, 1); }
-  if (r(15) > 0.4) { const p = on(deep + 3 + r(16) * 3, far - 2.4); new Frame(m, p[0], p[2], 0, p[1]).turn(0, 0, [[1.25, -0.3], [1.6, 0.9], [1.45, 1.9], [0.7, 3.1], [0, 3.7]], 9, HAY, 2); }
+  if (r(15) > 0.4) { const p = on(deep + 3 + r(16) * 3, far - 2.4); new Frame(m, p[0], p[2], 0, p[1]).rick(r(17), HAY); }
   /* L-108: the beds, raised with a spade, their length away from the house; cabbages on some, the tops of roots on others, one dug over */
   const rick = r(15) > 0.4, a0 = deep + 1.3, a1 = back - 7.4;
   for (let i = 0, b = -yw + 0.5; b < far - 1.3; i++, b += 1.55 + 0.25 * r(200 + i)) {
@@ -251,7 +402,7 @@ for (const [k, side] of ([[[0.4, far], [back, far]], [[deep - 0.5, -yw - 0.4], [
       const u = k / n, v = (k + 1) / n;
       for (const [d0, h0, d1, h1, col] of [[-0.56, -0.05, -0.36, 0.16, soil], [-0.36, 0.16, 0.36, 0.16, green ? tone(TOPS, (0.8 + 0.4 * r(250 + i)) * (0.86 + 0.28 * r(800 + i * 17 + k))) : tone(soil, 1.04)], [0.36, 0.16, 0.56, -0.05, soil]] as const) m.quad(V(u, d0, h0), V(v, d0, h0), V(v, d1, h1), V(u, d1, h1), col, green && col !== soil ? 2 : 3);
     }
-    if (what <= 0.42) for (let k = 0, c4 = Math.floor((to - from) / 0.62); k < c4; k++) {
+    if (what <= 0.42 && !o.plain) for (let k = 0, c4 = Math.floor((to - from) / 0.62); k < c4; k++) {
       if (r(260 + i * 31 + k) < 0.12) continue;   // cut already, or eaten
       const p = V((k + 0.5 + 0.3 * (r(300 + i * 31 + k) - 0.5)) / c4, (k % 2 ? 0.17 : -0.17), 0.1), R = 0.13 + 0.07 * r(500 + i * 31 + k), col = tone(CABBAGE, 0.8 + 0.35 * r(700 + i * 31 + k));
       new Frame(m, p.x, p.z, r(900 + k) * 6, p.y).turn(0, 0, [[R * 1.45, 0.03], [R * 0.92, R * 1.05], [0, R * 1.65]], 5, col, 4);

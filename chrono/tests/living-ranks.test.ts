@@ -8,6 +8,7 @@ import { loadEra } from '../src/core/load';
 import { Army } from '../src/field3d/army';
 import { Crowd } from '../src/field3d/crowd';
 import type { Ground } from '../src/field3d/ground';
+import { DRESS } from '../src/field3d/shared/dressing';
 import { LED, led, packStray, stray, unpackStray } from '../src/field3d/drill';
 
 const ix = loadEra(era1812);
@@ -24,15 +25,15 @@ const far = new THREE.Vector3(1e6, 0, 0);
 describe('the ranks', () => {
   it('bend under fire, and no man steps into his neighbour', () => {
     for (const t of [0, 1000, 40800]) {
-      const at = (f: number, r: number): { x: number; z: number } => { const x = (f - 100) * 0.62, s = stray('line', f * 3 + r, 600, ((f * 37 + r * 11) % 97) / 97, 5, x, 1, 0, t); return { x: x + s.x, z: r * 0.66 + s.z }; };
+      const at = (f: number, r: number): { x: number; z: number } => { const x = (f - 100) * 0.62, s = stray('line', f * 3 + r, 600, ((f * 37 + r * 11) % 97) / 97, 5, x, r * 0.66, 1, 0, t); return { x: x + s.x, z: r * 0.66 + s.z }; };
       const z = Array.from({ length: 200 }, (_, f) => at(f, 0).z);
       expect(Math.max(...z) - Math.min(...z)).toBeGreaterThan(0.6);
       for (let f = 1; f < 200; f++) { const a = at(f - 1, 1), b = at(f, 1); expect(Math.hypot(a.x - b.x, a.z - b.z)).toBeGreaterThan(0.3); expect(at(f, 2).z - at(f, 1).z).toBeGreaterThan(0); }
     }
   });
   it('trail behind on the road only at the tail of the column', () => {
-    expect(Math.abs(stray('march', 100, 600, 0.5, 5, 0, 1, 0, 0).z)).toBeLessThan(0.5);
-    expect(stray('march', 599, 600, 0.5, 5, 0, 1, 0, 0).z).toBeGreaterThan(5);
+    expect(Math.abs(stray('march', 100, 600, 0.5, 5, 0, 0, 1, 0, 0).z)).toBeLessThan(0.5);
+    expect(stray('march', 599, 600, 0.5, 5, 0, 0, 1, 0, 0).z).toBeGreaterThan(5);
   });
   it('are written in one number for the shader and read back', () => {
     for (const [l, s, w, e] of [[0.4, 0, 0, false], [0.77, 0.85, 0, false], [0.7, 0, 1, false], [0.7, 0, 0.3, true]] as const) {
@@ -75,7 +76,7 @@ describe('on the fields', () => {
       for (const a of army.units) for (const p of a.parts) {
         if (p.kind !== 'foot') continue;
         const pose = { ...crowd.pose(p.row) };
-        expect(pose.loose ?? 0).toBeLessThanOrEqual(1);
+        expect(pose.loose ?? 0).toBeLessThanOrEqual(1 + DRESS.most);
         if ((pose.scatter ?? 0) < 0.3) continue;
         apart++;
         const n = men.alive[p.row]!, A: ([number, number] | null)[] = [], turn = pose.formTo;

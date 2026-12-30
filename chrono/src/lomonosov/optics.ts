@@ -1,5 +1,6 @@
 import * as T from 'three';
 
+const GAP = new T.Color(.075, .064, .052);
 const QUAD = /* glsl */ `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`;
 
 /* The room is drawn without glass; a copy of it is what the glass will show, and the glass goes over the same picture. A little glow round the fire, the far wall and the
@@ -104,7 +105,9 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera, w
     },
     /** `more` draws over the room's own picture before the glass goes on, by the same depth; `to`: the picture developed into a texture, not on the page */
     draw(scene: T.Scene, glass: T.Scene, more?: () => void, to: T.WebGLRenderTarget | null = null) {
-      renderer.setRenderTarget(whole); renderer.render(scene, camera);
+      /* where two walls meet a point may fall between them: what shows there is a wall's shade, not black */
+      const was = renderer.getClearColor(new T.Color()), alpha = renderer.getClearAlpha();
+      renderer.setClearColor(GAP, 1); renderer.setRenderTarget(whole); renderer.render(scene, camera); renderer.setClearColor(was, alpha);
       if (more) { renderer.autoClear = false; more(); renderer.autoClear = true; }
       run(copy, room);
       renderer.autoClear = false;
