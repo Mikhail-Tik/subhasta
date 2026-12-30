@@ -1,3 +1,4 @@
+import road from './roadside.mp3?url';
 import url from './murmur.mp3?inline';
 import { ear, RoadSound, sampleRate } from './hoof';
 import type { Ride } from './ride';
@@ -5,21 +6,23 @@ import type { Ride } from './ride';
 export function sound() {
   let ctx: AudioContext | undefined, mix: RoadSound | undefined, start = 0;
   let heard = new Float32Array(0);
-  const bytes = fetch(url).then(r => r.arrayBuffer());
+  let tape=new Float32Array(0);
   async function unlock() {
     if (!ctx) {
       ctx = new AudioContext({sampleRate});
       const resume = ctx.resume();
-      const decoded = await ctx.decodeAudioData(await bytes);
+      const decode=(link:string)=>fetch(link).then(r=>r.arrayBuffer()).then(b=>ctx!.decodeAudioData(b));
+      const [decoded,fx]=await Promise.all([decode(url),decode(road)]);
+      tape=new Float32Array(fx.getChannelData(0));
       heard = new Float32Array(decoded.getChannelData(0));
-      mix = new RoadSound(heard);
+      mix = new RoadSound(heard,tape);
       await resume;
     } else if (ctx.state==='suspended') await ctx.resume();
   }
   addEventListener('pointerdown', unlock);
   addEventListener('keydown', unlock);
   return {
-    reset() { if (mix) mix = new RoadSound(heard) },
+    reset() { if (mix) mix = new RoadSound(heard,tape) },
     dispose() {
       removeEventListener('pointerdown',unlock);
       removeEventListener('keydown',unlock);

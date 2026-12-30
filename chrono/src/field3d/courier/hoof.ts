@@ -1,3 +1,5 @@
+import footfalls from './footfalls.wav?inline';
+import { takes } from './takes';
 import { dice } from './air';
 import { loop, order, present } from './formation';
 import type { Ride } from './ride';
@@ -24,111 +26,133 @@ export function ear(r: Ride, glass: boolean) {
   const splash=w.state==='dip'?ease(.74,1.12,w.age)*(1-ease(1.28,2.23,w.age)):0;
   cart=Math.min(cart,Math.hypot(r.x-367,d-4.46),Math.hypot(r.x-780,d-4.46));
   return {
-    splash, yard:ease(29,5,yardDistance(r.x,r.z)), sip:w.contact,
+    splash, dawn:1-ease(30,116,r.elapsed), breath:r.breath, time:r.elapsed,
+    push:r.encounters.visits.push.age, bucket:w.state==='return'?w.age:-1,
+    yard:ease(29,5,yardDistance(r.x,r.z)), sip:w.contact,
     steps: r.impacts, speed: r.speed, wood: r.surface === 'wood', grass: r.surface === 'grass',
     air: r.exertion+.35*r.thirst, cart: town*.38+1/(1+.086*cart*cart), voices: .67*town+1/(1+.013*file*file),
-    pan: Math.cos(r.yaw)+.1*Math.sin(r.yaw), glass,
+    pan: .77*Math.sin(r.yaw)+.19*Math.cos(r.yaw), glass,
   };
 }
 
 type Ear = ReturnType<typeof ear>;
-type Strike = {
-  age: number; pitch: number; heel: number; wood: boolean; grass: boolean;
-  scale: number; pan: number; leather: number;
-};
 
-// The rim meets the ground before the frog bears the weight. A board
-// rings, sod rustles and a wet print makes a short suction sound on lift.
-// Friction in the leather comes and goes with the tension in the reins.
+type Key=keyof typeof takes;
+type Playing={src:Float32Array; cursor:number; stop:number; rate:number; left:number; right:number};
+
+// The first dirt and plank contacts travel with the code. Even before
+// the longer recording is decoded the horse can put its foot down.
+function contacts(){
+  const bytes=atob(footfalls.slice(footfalls.indexOf(',')+1));
+  const samples=new Float32Array((bytes.length-44)/2);
+  for(let i=0;i<samples.length;i++){
+    const a=bytes.charCodeAt(44+2*i), b=bytes.charCodeAt(45+2*i);
+    samples[i]=((a|b<<8)<<16>>16)/32768;
+  }
+  return samples;
+}
+const first=contacts();
+
 export class RoadSound {
-  private noise = dice(87213);
-  private now = 0;
-  private air = 0;
-  private rustle = 0;
-  private slow = 0;
-  private drift = 0;
-  private prev = 0;
-  private handling = 0;
-  private glass = false;
-  private hoof: Strike[] = [];
-  private speed = 0;
-  private wagon = 0;
-  private crowd = 0;
-  private harness = 0;
-  private last = 0;
-  constructor(private murmur: Float32Array) {}
-
-  fill(s: Ear, left: Float32Array, right: Float32Array) {
-    const impacts = Math.min(4, Math.max(0, s.steps - this.prev));
-    this.prev = s.steps;
-    for (let i = 0; i < impacts; i++) {
-      this.hoof.push({
-        age: -i * .018, pitch: .78 + this.noise() * .39, wood: s.wood, grass: s.grass,
-        scale: (.59 + .067 * s.speed) * (.56 + .56 * this.noise()),
-        pan: (this.noise() - .5) * .67, heel: .011 + this.noise() * .025,
-        leather: Math.max(0, this.noise() * 2.3 - 1.54),
-      });
+  private random=dice(87213);
+  private steps=0;
+  private nextAir=.576;
+  private nextBird=1.42;
+  private nextLeather=.52;
+  private nextDrop=0;
+  private lastWater=0;
+  private lastPush=-1;
+  private lastBucket=-1;
+  private clock=0;
+  private tracks:Playing[]=[];
+  private field=0;
+  private file=0;
+  private carriage=0;
+  private crowd=0;
+  private wet=0;
+  private lowLeft=0;
+  private lowRight=0;
+  constructor(private voices:Float32Array,private tape:Float32Array=new Float32Array(0)) {}
+  private play(key:Key,volume:number,pan:number,rate=1) {
+    const choices=takes[key];
+    let [cursor,count]:[number,number]=[...choices[Math.floor(this.random()*choices.length)]];
+    let src=this.tape;
+    if(cursor+count>src.length){
+      if(key!=='hoof'&&key!=='hoof-boards')return;
+      src=first;
+      cursor=key==='hoof'?0:takes.hoof[0][1];
+      count=choices[0][1];
     }
-    if (s.glass !== this.glass) { this.handling = 1; this.glass = s.glass }
-    for (let i = 0; i < left.length; i++) {
-      const t = this.now++ / sampleRate, n = this.noise() * 2 - 1;
-      this.air += .031 * (n - this.air);
-      this.rustle += .174 * (n - this.rustle);
-      this.slow += .009 * (this.air - this.slow);
-      this.drift += .003 * (this.slow - this.drift);
-      this.speed += .00031 * (s.speed - this.speed);
-      this.wagon += .00027 * (s.cart - this.wagon);
-      this.crowd += .00012 * (s.voices - this.crowd);
-      this.handling *= .9995;
-      const flow = this.slow - this.drift, breeze = this.air - .82 * this.slow;
-      const wind = (.122 + this.speed * .018 + .051 * Math.sin(t * 1.37) + .057 * Math.cos(t * .62)) * breeze;
-      const breath = s.air * (.244 * flow + .076 * this.air) * Math.max(0, Math.sin(t * 3.53 + .41 * Math.sin(t)));
-      const click = this.handling * (.218 * this.rustle + .053 * Math.sin(8560 * t));
-      const v = t * .83 / .55;
-      const bump = Math.pow(.5 + .5 * Math.cos(v * 14 + Math.sin(v)), 6);
-      const axle = this.wagon * (
-        (.067 * this.rustle + .42 * flow) * (.34 + 1.31 * bump)
-        + .019 * Math.sin(1265 * t + 29 * Math.sin(v * 3)) * Math.pow(.5 + .5 * Math.sin(v), 7)
-      );
-      // The only human sounds are recorded. The pauses are longer than
-      // the fragment and do not track footsteps, wheels or the reins.
-      const crowd = Math.floor(((t + 1.33) % 12.59) * sampleRate);
-      const voices = this.crowd * 1.46 * (this.murmur[crowd] ?? 0);
-      // A hollow bucket entering the trough, then small groups of laps.
-      // Only air and water, no attempt to synthesize human speech.
-      const lap=s.sip*Math.pow(.5+.5*Math.sin(t*11.2+.47*Math.cos(t*6.6)),4);
-      const foam=.26*this.rustle+.29*flow+.32*breeze;
-      const droplets=.014*Math.sin(5174*t+2.1*Math.cos(523*t))*(.5+.5*Math.sin(182*t));
-      const water=(lap*.8+s.splash)*(foam+droplets)+.58*s.sip*flow+
-        s.yard*(.059*this.rustle+.035*Math.sin(490*t+6*Math.sin(2.14*t))*Math.pow(.5+.5*Math.sin(2.74*t),12));
-      const backdrop = axle + voices+water;
-      let l = wind + breath + click + backdrop * (1 - .59 * s.pan);
-      let r = wind + breath + click + backdrop * (1 + .59 * s.pan);
-      const scratch = .8 * this.harness - .67 * this.last + this.rustle;
-      this.last = this.harness;
-      this.harness = scratch;
-      for (const hit of this.hoof) {
-        const a = hit.age;
-        hit.age += 1 / sampleRate;
-        if (a < 0 || a > .33) continue;
-        const u = a * hit.pitch, weight = hit.grass ? .61 : 1;
-        const landing = u - hit.heel;
-        const initial = Math.exp(-u * 141);
-        const sole = Math.exp(-Math.abs(landing) * (landing < 0 ? 411 : 43));
-        const thud = sole * (.138 * Math.sin(405 * landing) + .066 * Math.sin(720 * landing) + .48 * this.air);
-        const wall = Math.sin(2165 * u) + .62 * Math.sin(3158 * u) + .48 * Math.sin(4278 * u);
-        const strike = initial * (.163 * wall + .156 * this.rustle + .042 * n);
-        const board = hit.wood ? (.114 * wall + .168 * Math.sin(1163 * u)) * Math.exp(-33 * u) : 0;
-        const turf = hit.grass ? .096 * this.rustle : .058 * this.rustle + .008 * n;
-        const lift = (hit.wood ? .05 * this.air : turf) * Math.exp(-31 * Math.abs(u - hit.heel - .077));
-        const strap = hit.leather * (.154 * scratch + .17 * this.air) * Math.exp(-33 * Math.abs(a - .115));
-        const stroke = (weight * (strike + thud) + board + lift + strap) * hit.scale;
-        l += stroke * (1 - hit.pan);
-        r += stroke * (1 + hit.pan);
+    this.tracks.push({src,cursor,stop:cursor+count-1,rate,left:volume*(1-pan*.62),right:volume*(1+pan*.62)});
+  }
+  fill(e:Ear,left:Float32Array,right:Float32Array){
+    left.fill(0);right.fill(0);
+    const dt=left.length/sampleRate;
+    if(e.steps<this.steps)this.steps=e.steps;
+    for(;this.steps<e.steps;this.steps++){
+      const d=this.steps%2?1:-1;
+      this.play(e.wood?'hoof-boards':'hoof',e.wood?.68:e.grass?.38:.76,.19*d,
+        (e.grass?.76:.926)+.129*this.random());
+      if(this.clock>this.nextLeather){
+        this.play('bridle',.126+.094*this.random(),.13*d,.92+.14*this.random());
+        this.nextLeather=this.clock+.62+1.06*this.random();
       }
-      left[i] = Math.tanh(1.29 * l);
-      right[i] = Math.tanh(1.29 * r);
     }
-    while (this.hoof.length && this.hoof[0].age > .33) this.hoof.shift();
+    if(e.breath>=this.nextAir){
+      this.play(this.random()<.16?'snort':'breath',(.226+.11*e.air)*(1-.77*e.sip),.062,.966+.096*this.random());
+      this.nextAir=e.breath+3.52;
+    }
+    if(this.clock>=this.nextBird&&e.dawn>.01){
+      this.play('bird',.112*e.dawn,.58-this.random()*1.24,.95+.11*this.random());
+      this.nextBird=this.clock+16+this.random()*18;
+    }
+    if(e.push>=5.15&&this.lastPush<5.15)this.play('windlass',.175,.78);
+    if(e.splash>.01&&this.lastWater<=.01){
+      this.play('splashing',.181,.16);
+      this.play('bucket',.12,.28,.93);
+    }
+    if(e.bucket>=2.86&&this.lastBucket<2.86)this.play('bucket',.255,.22);
+    if(e.sip>.04&&this.clock>=this.nextDrop){
+      this.play('drip',.144,.19,.83+.29*this.random());
+      this.nextDrop=this.clock+.26+.31*this.random();
+    }
+    this.lastBucket=e.bucket;this.lastWater=e.splash;this.lastPush=e.push;
+    this.clock+=dt;
+    for(let i=this.tracks.length-1;i>=0;i--){
+      const a=this.tracks[i];
+      for(let j=0;j<left.length&&a.cursor<a.stop;j++){
+        const k=Math.floor(a.cursor);
+        const v=a.src[k]+(a.src[k+1]-a.src[k])*(a.cursor-k);
+        left[j]+=v*a.left;right[j]+=v*a.right;
+        a.cursor+=a.rate;
+      }
+      if(a.cursor>=a.stop)this.tracks.splice(i,1);
+    }
+    const distance=1-.54*Number(e.glass);
+    const [air]=takes.wheat,[march]=takes['march-road'],[coach]=takes.carriage,[water]=takes['bucket-pour'];
+    for(let i=0;i<left.length;i++){
+      if(this.tape.length){
+        const wind=this.tape[air[0]+this.field]*(.09+.042*e.speed/5);
+        const traffic=this.tape[march[0]+this.file]*.153*e.voices+
+          this.tape[coach[0]+this.carriage]*.317*e.cart;
+        const stream=this.tape[water[0]+this.wet]*(.12*e.splash+.186*e.sip);
+        left[i]+=wind+traffic*(1-e.pan*.69)+stream;
+        right[i]+=wind+traffic*(1+e.pan*.69)+stream;
+        if(++this.field>=air[1])this.field=0;
+        if(++this.file>=march[1])this.file=0;
+        if(++this.carriage>=coach[1])this.carriage=0;
+        if(++this.wet>=water[1])this.wet=0;
+      }
+      if(this.voices.length){
+        const bed=this.voices[this.crowd++]*(.57*e.voices+.19*e.yard);
+        if(this.crowd>=this.voices.length)this.crowd=0;
+        left[i]+=bed*1.12;right[i]+=bed*.84;
+      }
+      // A softer impact through sod. Every source above is a recording.
+      const cut=e.grass?.327:1;
+      this.lowLeft+=(left[i]-this.lowLeft)*cut;this.lowRight+=(right[i]-this.lowRight)*cut;
+      left[i]=.794*Math.tanh(this.lowLeft*2.71*distance);
+      right[i]=.794*Math.tanh(this.lowRight*2.71*distance);
+    }
   }
 }
