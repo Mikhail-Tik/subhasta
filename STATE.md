@@ -18,6 +18,9 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v389 (30 Dec 2026): ChronoGlobe — SCI-3, a sheet for the glass of 1752** (lane SCI, Claude; accepted by the coordinator; code `3fb877de`, docs `d9fa656e`). «Стекло цвета моря» had no formula. No school equation makes coloured glass: its colour is of copper ions in a melt of no fixed make.
+  The sheet takes the nearest one, (CuOH)₂CO₃ = 2CuO + CO₂↑ + H₂O, what the green sediment gives up in the fire (`reactions.json` B24, two sources and a third for the oxide and the gas), and says on its face what the equation does not explain and what we only suppose.
+  The full suite: 3570 passed, 1 skipped; the walk of the globe was not run again. Every trial of Lomonosov's has a sheet now. Open: Mendeleev.
 - **v388 (30 Dec 2026): ChronoGlobe — SCI-3, the viewer's own table in the section Chemistry** (lane SCI, Claude; accepted by the coordinator from the film; code `7cfa5046`, docs `56fedf0b`). Three trials more under Lomonosov: `#chemistry-blue-precipitate`,
   `#chemistry-copper-nail`, `#chemistry-neutral`; one chooses, comes down through the roof and window, and stands at the table. The written leaf goes into the notebook, the exam's task under its line, and one touch leads back to the very card, with the
   formula on it; no white screen on the way. The line at the foot names what to take and leaves any other free. The nail is seen through the solution, bent by it, and reddens with copper grain by grain (`blown.ts`). Arrows of a sediment and of a gas stand
