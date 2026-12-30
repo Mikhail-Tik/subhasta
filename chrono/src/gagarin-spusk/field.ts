@@ -58,10 +58,28 @@ function harness(scene:T.Scene){
 
   const mirror=group(left,4,-80,73);
   disc(mirror,edge,0,0,0,36,7).scale.x=.86;
-  disc(mirror,steel(0x96b3bc),0,0,5,32,3).scale.x=.86;
+  const reveal={value:0};
+  const reflection=new T.ShaderMaterial({
+    uniforms:{reveal},
+    vertexShader:`varying vec2 p;
+    void main(){p=position.xy/32.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`varying vec2 p;uniform float reveal;
+    void main(){
+      float strap=abs(.74*p.x+.54*p.y-.32);
+      vec3 light=mix(vec3(.04,.079,.12),vec3(.71,.84,.94),.44+.4*p.y+.12*p.x);
+      vec3 suit=mix(vec3(.31,.058,.013),vec3(1.,.21,.029),.68+.18*cos(21.*p.y+p.x*3.));
+      vec3 c=mix(light,suit,smoothstep(.21,.97,.45-p.y+p.x*.47));
+      c=mix(c,vec3(.13,.112,.072)*(1.+.13*cos(128.*p.x)),(1.-smoothstep(.22,.26,strap))*reveal);
+      c+=vec3(.47,.7,.91)*pow(max(0.,1.-abs(p.x+p.y*.5-.38)),14.);
+      gl_FragColor=vec4(c*(1.-.51*dot(p,p)),1.);
+      #include <colorspace_fragment>
+    }`,
+  });
+  disc(mirror,reflection,0,0,5,32,3).scale.x=.86;
   ring(mirror,metal,0,0,7,32,2).scale.x=.86;
-  cable(mirror,black,2,[[-17,-17,8],[-4,-4,8],[8,16,8]]);
-  disc(mirror,enamel(0xba421b),8,14,9,6,3);
+  const valve=group(mirror);
+  cable(valve,black,1.8,[[-12,-15,8],[-7,0,8],[8,12,8]]);
+  ring(valve,enamel(0xb93413),10,12,9,5,2.3);
   const target=new V();
   return (s:number,origin:T.Vector3,yaw:number)=>{
     const free=ease(s,61.8,63.1),reach=wave(s,69,72.7,74.93,77.9),landing=ease(s,91,94);
@@ -69,7 +87,9 @@ function harness(scene:T.Scene){
     seat.visible=free<1;
     seat.position.copy(origin);seat.position.y-=free*21;seat.position.z-=free*4;seat.rotation.x=-free*1.68;
     straps.position.copy(origin);straps.visible=s<96.3;
-    straps.rotation.z=.047*Math.sin(s*1.77)+ease(s,94.4,96.32)*1.33;
+    straps.rotation.z=.047*Math.sin(s*1.77);
+    straps.position.z-=.175+ease(s,94.42,96)*.83;
+    straps.rotation.x=-.82*ease(s,94.46,96.19);
     straps.position.y-=ease(s,94.4,96.28)*1.9;
     shoes.position.copy(origin);shoes.visible=s<94.2;
     shoes.rotation.set(.28*free-.23*landing,yaw,.05*Math.sin(s*2.1));
@@ -77,18 +97,25 @@ function harness(scene:T.Scene){
       foot.rotation.x=-.23*free+.068*Math.sin(s*1.6+i*2.75);
       foot.rotation.z=.063*Math.sin(s*2.11+i*3.05);
     }
-    palms.position.copy(origin);palms.rotation.y=yaw;
-    pose(s,0,peel*(1-off)*1.4);
     const grab=wave(s,58.21,61.3,67.93,70.49)+wave(s,77.46,79.81,91,94.42);
     const leftRise=wave(s,68.72,71.92,74.95,77.6);
+    const pull=ease(s,73.52,74.95);
+    palms.position.copy(origin);palms.rotation.y=yaw*(1-grab);
+    pose(s,.31+grab*3.5+peel*2.92+reach*pull,peel*(1-off)*.28);
+    reveal.value=leftRise;
+    valve.visible=leftRise>.24;
+    valve.position.set(-5*pull,-13*pull,0);
+    mirror.rotation.y=.44*leftRise;
     for(const [i,hand] of [right,left].entries()){
       const side=1-2*i,turn=i?leftRise:reach,grasp=grab*(1-.09*i);
-      hand.position.set(side*231,-418+28*Math.sin(s*1.43+i)-stand*96,-536);
-      hand.position.lerp(target.set(side*264,-68,-264),grasp);
-      hand.position.lerp(target.set(i?-54:112,i?9:-141,i?-361:-283),turn);
+      hand.position.set(side*231,-418+28*Math.sin(s*1.43+i)-stand*96-51*wave(s,93.9,94.46,95.25,96.63),-536);
+      hand.position.lerp(target.set(side*274,-68,-233),grasp);
+      hand.position.lerp(target.set(i?-14:110,i?12:-108-58*pull,i?-334:-318),turn);
       hand.position.lerp(target.set(i?-43:23,-167+(i?12:0),i?-302:-403),peel);
+      hand.position.x+=turn*(i?6:18)*Math.sin((s-70)*2.5)+side*grab*4*Math.sin(s*1.3+i);
+      hand.position.z+=turn*(i?6:20)*Math.sin(s*1.97+i);
       hand.position.y+=11*Math.sin(1.92*s+i)+9*Math.cos(s*.68+i)*turn;
-      hand.rotation.set(-.52+.37*grasp+.51*turn,.31*side-.41*turn,side*(.48-.46*grasp+.22*turn+.34*peel));
+      hand.rotation.set(-.52+.37*grasp+.51*turn,.31*side-(i?.09:.52)*turn,side*(.48-.46*grasp+.22*turn+.34*peel));
       const drop=ease(s,100.36,102.18);
       hand.position.x+=off*(i?-93:115);
       hand.position.y-=off*(i?72:6)+drop*(i?161:100);
@@ -121,7 +148,7 @@ export function field(assets:Wardrobe){
   return (renderer:T.WebGLRenderer,q:ReturnState,look:Look,auto:boolean,quiet:boolean)=>{
     const s=q.s,settle=ease(s,94,96.16),stand=ease(s,95,97.45);
     const walk=gait.reduce((v,t)=>v+ease(s,t-.77,t+.09),0),swing=Math.sin(walk*Math.PI);
-    const land=level(3.8,-9),x=3.8-.54*walk+.048*swing,z=-9-.345*walk;
+    const land=level(3.8,-9),x=3.8+.048*walk+.063*swing,z=-9-.61*walk;
     // Descend last metres against the exact same plough mesh as the steps.
     const drift=.19*q.h;
     const y=level(x,z)+1.61+q.h-.34*wave(s,55,55.32,61.3,62.8)

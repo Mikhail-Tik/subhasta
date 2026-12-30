@@ -29,6 +29,7 @@ export function parachute(scene:T.Scene,reserve:boolean){
       vec3 col=mix(vec3(.44,.034,.008),vec3(1.69,.38,.041),bounce*bounce)*dye;
       col+=sun*vec3(1.27,.81,.31);
       col*=.57+.43*seam;
+      col*=mix(.63+.22*ridge,1.,smoothstep(-1.,1.3,p.y));
       col*=1.-.31*edge-.14*stitch;
       gl_FragColor=vec4(col,1.);
       #include <colorspace_fragment>
@@ -81,7 +82,7 @@ export function parachute(scene:T.Scene,reserve:boolean){
         if(j===rows&&i<cols&&i%6===0){
           const k=i/3*segments;
           const release=ease(s,94.07,95.78);
-          const ax=x+(ca>0?.31:-.31)+release*sign*.43,az=z-.09+sa*.04-.42*release;
+          const ax=x+(ca>0?.31:-.31)+release*sign*.43,az=z-.285+sa*.04-.42*release;
           const ay=y+.86-release*2.44;
           for(let seg=0;seg<=segments;seg++){
             const u=seg/segments;

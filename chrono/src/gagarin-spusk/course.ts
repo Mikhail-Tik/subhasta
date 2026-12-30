@@ -87,7 +87,7 @@ export function course(s:number){
   // Do not multiply visual rotation by the time lapse.
   const phase=Math.max(0,s-12)*Math.PI/6;
   const turn=Math.min(phase,16*Math.PI/6);
-  const rocking=turn*(1-ease(s,28,34))+(Math.PI/12)*Math.sin(s*2.1)*wave(s,28,31,43,52);
+  const rocking=(turn-(s>=28?Math.PI*2:0))*(1-ease(s,28,34))+(Math.PI/12)*Math.sin(s*2.1)*wave(s,28,31,43,52);
   const jolt=kick(.7)*.23+kick(12)*.67+kick(28)*.96+kick(54)*.51+kick(55)+kick(62)*.56+kick(94)*.24;
   const vibration=p.motor*.4+heat*.37+p.g*.067;
   return {...p,time,s,clock:time+brake,heat,jolt,rocking,vibration,phase,
