@@ -39,11 +39,14 @@ try{
   page.on('response',r=>{if(r.status()>=400)err(r.url());});
   await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
   await page.addInitScript(()=>{
-    const request=window.requestAnimationFrame.bind(window),costs=new Map();
+    const request=window.requestAnimationFrame.bind(window),costs=new Map(),at=new Map();window.sampleTime=at;
     window.costs=costs;
     window.requestAnimationFrame=cb=>request(t=>{
       const start=performance.now();
-      try{cb(t);}finally{if(window.watch)costs.set(t,(costs.get(t)??0)+performance.now()-start);}
+      try{cb(t);}finally{if(window.watch){
+        costs.set(t,(costs.get(t)??0)+performance.now()-start);
+        at.set(t,window.__life?.time-480);
+      }}
     });
   });
   console.log(new Date().toISOString(),'loading');
@@ -139,9 +142,10 @@ try{
   const results={width,height,peak,errors};
   if(samples.length)results.submission=stats(samples);
   if(flag('motion')){
-    const pairs=await page.evaluate(()=>[...window.costs]);
+    const pairs=await page.evaluate(()=>[...window.costs].map(([t,c])=>[t,c,window.sampleTime.get(t)]));
     results.code=stats(pairs.map(p=>p[1]));
     results.gap=stats(pairs.slice(1).map(([t],i)=>t-pairs[i][0]));
+    results.slow=pairs.filter(p=>p[1]>16.7).map(([,c,s])=>({s:+s.toFixed(2),ms:+c.toFixed(2)}));
   }
   console.log(results);
   if(PROFILE)writeFileSync(join(dir,PROFILE+'.json'),JSON.stringify(results,null,2)+'\n');

@@ -8,7 +8,7 @@ import {ease} from '../gagarin-zhizn/route';
 export function parachute(scene:T.Scene,reserve:boolean){
   const root=group(scene),rows=25,count=reserve?26:28,cols=count*6;
   const geo=new T.PlaneGeometry(1,1,cols,rows);
-  const points=geo.attributes.position;
+  const points=(geo.attributes.position as T.BufferAttribute).setUsage(T.StreamDrawUsage);
   const sail=part(root,new T.ShaderMaterial({
     side:T.DoubleSide,uniforms:{panels:{value:count},dye:{value:reserve?.78:1}},
     vertexShader:`varying vec3 p;varying vec2 fabric;
@@ -39,11 +39,18 @@ export function parachute(scene:T.Scene,reserve:boolean){
   const lineGeo=new T.BufferGeometry();
   const segments=9;
   const vertex=new T.BufferAttribute(new Float32Array(count*segments*6),3);
-  lineGeo.setAttribute('position',vertex);
+  lineGeo.setAttribute('position',vertex.setUsage(T.StreamDrawUsage));
   const cords=new T.LineSegments(lineGeo,new T.LineBasicMaterial({color:0xede2c2,transparent:true,opacity:.72}));
   cords.frustumCulled=false;root.add(cords);
   const radius=reserve?3.42:4.41,rope=reserve?6:9,sign=reserve?1:-1;
-  const ct=Array.from({length:cols+1},(_,i)=>[Math.cos(tau*i/cols),Math.sin(tau*i/cols),Math.sin(Math.PI*(i%6)/6)]);
+  // Both gusts have a fixed angular component. Separate that phase from
+  // the clock so the inner loop only multiplies precomputed coefficients.
+  const ct=Array.from({length:cols+1},(_,i)=>{
+    const ca=Math.cos(tau*i/cols),sa=Math.sin(tau*i/cols),bill=Math.sin(Math.PI*(i%6)/6);
+    const a=ca*9.1+sa*24.2,b=ca*8.1+sa*6.4;
+    return {ca,sa,bill,lobe:1-.053*(1-bill),aCos:.49*Math.cos(a),aSin:.49*Math.sin(a),b};
+  });
+  const slow=new Float32Array(cols+1);
   const sweep=Array.from({length:rows+1},(_,j)=>{
     const v=j/rows,phi=.12+v*1.38;
     return {r:Math.sin(phi),y:Math.cos(phi),v};
@@ -64,29 +71,33 @@ export function parachute(scene:T.Scene,reserve:boolean){
     const midX=x+sign*.26+dx*base,midZ=z+tilt*base;
     const dist=reserve?5.5:7.5;
     const stream=reserve?(1-open)*pull:0;
+    for(let i=0;i<=cols;i++)slow[i]=.51*Math.sin(ct[i].b-s*2.09);
+    const release=ease(s,94.07,95.78);
     for(let j=0;j<=rows;j++){
       const {r,y:top,v}=sweep[j];
+      const phase=s*2.71+j*.26,sin=Math.sin(phase),cos=Math.cos(phase);
       for(let i=0;i<=cols;i++){
-        const [ca,sa,bill]=ct[i],lobe=1-.053*(1-bill);
-        const gust=.49*Math.sin(ca*9.1+sa*24.2+s*2.71+j*.26)+.51*Math.sin(ca*8.1+sa*6.4-s*2.09);
+        const {ca,sa,bill,lobe,aCos,aSin}=ct[i];
+        const gust=aSin*cos+aCos*sin+slow[i];
         const X=ca*r*span*lobe,Z=sa*r*span*lobe;
         const Y=top*radius*(.73+.035*bill)+(.06+.13*v)*gust;
         const airX=midX+X*up+Y*dx+stream*(1.8+.28*gust-.28*v);
         const airY=y+up*base+Y*up-X*dx-stream*(base-1+3.9*v);
         const airZ=midZ+Z-stream*(2.7-v);
-        const landX=x+sign*4.27+X+.27*gust,landZ=z-dist+.61*Z+.48*Math.sin(X+s*1.6);
-        const landY=lay?level(landX,landZ)+.073+.13*bill+.16*gust+.73*top*(.58+.42*Math.cos(X*2.2+s*1.45)):0;
-        const a=airX+lay*(landX-airX),b=airZ+lay*(landZ-airZ);
-        const fall=airY+lay*(landY-airY);
+        let a=airX,b=airZ,fall=airY;
+        if(lay){
+          const landX=x+sign*4.27+X+.27*gust,landZ=z-dist+.61*Z+.48*Math.sin(X+s*1.6);
+          const landY=level(landX,landZ)+.073+.13*bill+.16*gust+.73*top*(.58+.42*Math.cos(X*2.2+s*1.45));
+          a+=lay*(landX-airX);b+=lay*(landZ-airZ);fall+=lay*(landY-airY);
+        }
         points.setXYZ(j*(cols+1)+i,a,fall,b);
         if(j===rows&&i<cols&&i%6===0){
           const k=i/3*segments;
-          const release=ease(s,94.07,95.78);
           const ax=x+(ca>0?.31:-.31)+release*sign*.43,az=z-.285+sa*.04-.42*release;
           const ay=y+.86-release*2.44;
           for(let seg=0;seg<=segments;seg++){
             const u=seg/segments;
-            const px=ax+(a-ax)*u+lay*.063*Math.sin(u*9.+i)*Math.sin(u*Math.PI);
+            const px=ax+(a-ax)*u+(lay?lay*.063*Math.sin(u*9.+i)*Math.sin(u*Math.PI):0);
             const pz=az+(b-az)*u;
             const under=release?level(px,pz)+.042:0;
             const py=ay+(fall-ay)*u;

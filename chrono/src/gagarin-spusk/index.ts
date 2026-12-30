@@ -117,6 +117,7 @@ export function descent(root:HTMLElement,renderer:T.WebGLRenderer,sky:Awaited<Re
   get('#follow').onclick=()=>choose(-1);get('#body').onclick=()=>choose(0);
   outside.onclick=toggle;
   const canvas=renderer.domElement;
+  const coast=frame(480);
   const canReach=()=>current<ejection&&!external;
   function leave(){
     if(!active)return;
@@ -143,7 +144,7 @@ export function descent(root:HTMLElement,renderer:T.WebGLRenderer,sky:Awaited<Re
       outer??=ablating(sky);
       outer(renderer,q,look,quiet);
     }else if(before){
-      const p=frame(Math.min(480,480+s));
+      const p=s<0?frame(480+s):coast;
       const f=deck.rig.state=deck.read(p,-1,wall,quiet);
       deck.rig.eye=undefined;
       prepare(q,f,manualAim??cabinAim(s),quiet);

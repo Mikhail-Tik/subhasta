@@ -81,7 +81,9 @@ export function course(s:number){
     p.speed=time>=landingTime?0:drop/(to-from);
     p.g=1; // steady descent approximation, not an opening shock measurement
   }
-  const kick=(at:number)=>s<at?0:Math.exp(-4.6*(s-at))*Math.cos((s-at)*12);
+  // After 2 s the impulse is below 0.00011 of its initial amplitude.
+  // Let the fixed cabin plate be reused when the viewer holds a direction.
+  const kick=(at:number)=>s<at||s-at>=2?0:Math.exp(-4.6*(s-at))*Math.cos((s-at)*12);
   const heat=wave(s,29.4,40.4,42,49.6);
   // The optical field turns ~30 degrees/s in the two real-time shots.
   // Do not multiply visual rotation by the time lapse.
