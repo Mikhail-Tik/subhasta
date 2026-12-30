@@ -86,7 +86,7 @@ export async function startCourier(host: HTMLElement) {
 
   const journey = new Journey(course());
   const folk = roadfolk(scene, camera, u);
-  const water=watering(scene,camera),handle=new T.Vector3();
+  const water=watering(scene,camera,u),handle=new T.Vector3();
   const roadView=new T.Frustum(),projection=new T.Matrix4();
   let riding = false, observer: Mark | undefined;
   function pose(s: number,warm=false) {
@@ -132,7 +132,7 @@ export async function startCourier(host: HTMLElement) {
       u.prints.value[i].set(f.x, f.z, f.lift);
     }
     leather.update(bit, grip.right, s, grip.left, grip.split, grip.reverse);
-    mist.update(bit, s+(ride ? ride.breath-ride.elapsed : 0));
+    mist.update(bit, s+(ride ? ride.breath-ride.elapsed : 0),ride?.water.drink);
     folk.update(journey,s);
     atFire(s, ride?.columnTime, false, ride?.reactions, ride?.passage.motion,ride?.queue);
   }

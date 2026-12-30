@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { atmosphere, world, type Air } from './air';
 import { Kit } from '../room/props';
 import { centre, ease, wellZ } from './way';
 import { surfaceHeight } from './land';
@@ -15,10 +16,16 @@ export function handleAt(j:Journey,bit:T.Matrix4,out:T.Vector3) {
   const w=j.ride.water;
   const dip=w.state==='dip'?Math.sin(Math.PI*ease(.71,1.86,w.age)):0;
   const lip=out.set(0,1.373,-1.432).applyMatrix4(bit);
-  lip.y+=.197+.194*(1-w.filled);
-  lip.z+=.073;
+  // Carry below the elbow. Until the horse lowers its muzzle the
+  // bail is independent of the bit, with the load beside the thigh.
+  const chest=j.ride, carryX=chest.x+1.246, carryZ=chest.z+.483;
+  lip.y+=.202+.172*(1-w.filled);
+  lip.z+=.111;
+  out.set(T.MathUtils.lerp(carryX,lip.x,w.drink),
+    T.MathUtils.lerp(surfaceHeight(chest.x,chest.z)+1.024,lip.y,w.drink),
+    T.MathUtils.lerp(carryZ,lip.z,w.drink));
   out.lerpVectors(rest,lip,w.lift);
-  out.y+=.32*w.lift*(1-w.drink)-.176*dip;
+  out.y+=.128*Math.sin(Math.PI*w.lift)-.202*dip+.008*w.lift*Math.sin(chest.elapsed*2);
   return out;
 }
 
@@ -65,11 +72,11 @@ function pail() {
   const k=new Kit(), tau=Math.PI*2;
   for(let i=0;i<22;i++) {
     const a=i*tau/22;
-    k.box(.047,.315,.017,[0x987052,0x64442c,0x896347,0x745238][i%4],[.156*Math.sin(a),-.327,.156*Math.cos(a)],[.094,a,0]);
+    k.box(.05,.315,.017,[0x987052,0x64442c,0x896347,0x745238][i%4],[.156*Math.sin(a),-.327,.156*Math.cos(a)],[.094,a,0]);
   }
   k.cyl(.147,.147,.021,oak,[0,-.474,0],undefined,32);
   for(const h of [-.447,-.232]) {
-    const r=.17+(h+.232)*.091;
+    const r=.174+(h+.232)*.091;
     k.put(new T.CylinderGeometry(r+.002,r,.032,32,1,true),iron,[0,h,0]);
     k.ring(r,.004,0x82694b,[0,h+.016,0],[Math.PI/2,0,0]);
     for(let i=0;i<8;i++)k.ball(.005,0xb49c70,[r*Math.cos(i*tau/8),h,r*Math.sin(i*tau/8)]);
@@ -83,32 +90,102 @@ function pail() {
   return k.done();
 }
 
-export function watering(scene:T.Scene,camera:T.PerspectiveCamera) {
+// Thin, moving dielectric over the actual staves. Fresnel reflection
+// uses the same cloud field as the sky. The depth buffer sees the bottom.
+function surface(u:Air) {
+  const centre={value:new T.Vector3()}, level={value:0};
+  const material=new T.ShaderMaterial({
+    uniforms:{...u,pail:centre,splash:level},transparent:true,depthWrite:false,side:T.DoubleSide,
+    vertexShader:world,fragmentShader:atmosphere+/* glsl */ `
+      uniform vec3 pail;
+      uniform float splash;
+      void main(){
+        vec3 ray=normalize(pos-cameraPosition);
+        vec2 uv=pos.xz-pail.xz;
+        float r=length(uv);
+        float wave=splash*sin(r*188.-time*16.)*exp(-8.*r);
+        vec2 drift=pos.xz*24.+vec2(.74,-.35)*time;
+        vec2 ripple=vec2(n(drift),n(drift.yx*1.57))-.5;
+        vec3 N=normalize(vec3(.066*ripple.x,1.,.054*ripple.y)+
+          .19*wave*vec3(uv.x,0.,uv.y)/max(.002,r));
+        vec3 mirror=reflect(ray,N);
+        float f=.16+.793*pow(1.-abs(dot(N,ray)),3.);
+        float glint=pow(max(0.,dot(sun(),mirror)),53.);
+        vec3 sky=overcast(mirror);
+        vec3 c=mix(vec3(.111,.142,.109),sky,f)+vec3(.7,.54,.36)*glint+.09*wave;
+        gl_FragColor=vec4(pow(max(vec3(.001),c),vec3(2.2)),clamp(.49+.46*f+.21*wave,.4,.94));
+        #include <colorspace_fragment>
+      }`});
+  return {material,centre,level};
+}
+
+export function watering(scene:T.Scene,camera:T.PerspectiveCamera,u:Air) {
   const wood=new T.MeshStandardMaterial({vertexColors:true,roughness:.86,side:T.DoubleSide});
-  const water=new T.MeshStandardMaterial({color:0x445f67,roughness:.23,metalness:.22,emissive:0x121d22});
-  const wet=new T.Mesh(new T.BoxGeometry(1.822,.021,.577),water);
+  wood.onBeforeCompile=shader=>{
+    shader.uniforms.grain=u.grain;
+    shader.vertexShader='varying vec3 board;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\n board=position;');
+    shader.fragmentShader='uniform sampler2D grain; varying vec3 board;\n'+shader.fragmentShader
+      .replace('#include <color_fragment>',`
+        #include <color_fragment>
+        float rings=texture2D(grain,vec2((board.x+.46*board.z)*2.17,board.y*.047)).r;
+        float grit=texture2D(grain,board.xy*1.9).r;
+        float wet=board.y<0.?smoothstep(-.37,-.16,board.y):1.;
+        diffuseColor.rgb*=vec3(.81,.85,.88)*(.32+.46*rings+.46*grit)*(.58+.42*wet);
+      `);
+  };
+  const {material:water,centre:pool,level}=surface(u);
+  const wet=new T.Mesh(new T.PlaneGeometry(1.822,.577).rotateX(-Math.PI/2),water);
   wet.position.copy(trough);wet.position.y+=.543;
   const well=new T.Mesh(drawWell(),wood), bucket=new T.Mesh(pail(),wood);
-  const filling=new T.Mesh(new T.CylinderGeometry(.151,.135,.014,36),water);
+  const filling=new T.Mesh(new T.CircleGeometry(.159,48).rotateX(-Math.PI/2),water);
   const ripples=new T.Mesh(new T.RingGeometry(.75,1,46),new T.MeshBasicMaterial({
     color:0xc6d5db,transparent:true,opacity:.25,side:T.DoubleSide,depthWrite:false}));
   ripples.rotation.x=-Math.PI/2;
   bucket.add(filling,ripples);scene.add(well,bucket,wet);
 
+  const drops=new T.InstancedMesh(new T.SphereGeometry(1,7,5),
+    new T.MeshStandardMaterial({color:0xaec3bd,roughness:.14,transparent:true,opacity:.69}),28);
+  const drop=new T.Object3D(), axis=new T.Vector3();
+  drops.frustumCulled=false;
+  scene.add(drops);
   const point=new T.Vector3(), eye=new T.Vector3(), look=new T.Vector3();
   const rotation=new T.Quaternion(), start=new T.Quaternion();
   return (j:Journey, hand:Grip, bit:T.Matrix4, time:number, warm=false) => {
     const r=j.ride,w=r.water;
-    bucket.visible=wet.visible=well.visible=warm || Math.abs(r.x-638)<78;
+    drops.visible=bucket.visible=wet.visible=well.visible=warm || Math.abs(r.x-638)<78;
     if (!bucket.visible) return 0;
     const dip=w.state==='dip'?Math.sin(Math.PI*ease(.71,1.86,w.age)):0;
     const work=w.lift, drink=w.drink, slosh=.007*Math.sin(11*time);
     handleAt(j,bit,bucket.position).lerp(hand.palm,w.reaching);
-    bucket.rotation.set(w.nod*work*(1-drink)+.44*dip,r.yaw+1.38+w.spin*work*(1-drink),-.05*work+.28*dip,'YXZ');
+    // Align the wooden grip with the gap through the curled fingers.
+    // The body swings under the grip, the free surface stays almost level.
+    axis.subVectors(hand.top,hand.exit).normalize();
+    const yaw=Math.atan2(-axis.z,axis.x);
+    const swing=Math.sin(Math.PI*work)*.131+.021*work*Math.sin(time*3.6);
+    const roll=Math.asin(T.MathUtils.clamp(axis.y,-.24,.24));
+    bucket.rotation.set(w.nod*work*(1-drink)*.6+.31*dip+swing,
+      w.reaching*yaw,(roll+.057*dip)*w.reaching,'YXZ');
     filling.visible=w.filled>0;
-    filling.scale.setScalar(.898+.102*w.filled);
-    filling.position.y=-.446+.23*w.filled+slosh*w.contact;
-    filling.rotation.z=-bucket.rotation.z;
+    filling.scale.setScalar(.852+.148*w.filled);
+    filling.position.y=-.441+.213*w.filled+slosh*w.contact;
+    filling.rotation.set(-bucket.rotation.x+slosh*work*2.7,0,-bucket.rotation.z+.015*Math.sin(time*5.3)*work,'ZXY');
+    pool.value.copy(filling.position).applyQuaternion(bucket.quaternion).add(bucket.position);
+    level.value=w.contact+dip;
+    drops.visible=warm||w.contact+dip>.01||w.state==='dip'&&work>0;
+    if(drops.visible) {
+      for(let i=0;i<drops.count;i++){
+        const f=(time*(1.3+.022*i)+.618*i)%1, a=i*13.92;
+        const splash=w.contact>.01;
+        const distance=splash?.037+.066*f:.163+.034*f;
+        drop.position.set(Math.sin(a)*distance,splash?.085*f*(1-f)*4:.071-.42*f*f,
+          distance*Math.cos(a)).add(pool.value);
+        const size=(.0016+.0026*(i%3))*(1-f);
+        drop.scale.set(size,size*(1.1+1.88*f),size);drop.updateMatrix();
+        drops.setMatrixAt(i,drop.matrix);
+      }
+      drops.instanceMatrix.needsUpdate=true;
+    }
     const age=(1.84*time)%1;
     ripples.position.y=filling.position.y+.009;
     ripples.material.opacity=.49*(1-age)*w.contact;
@@ -118,12 +195,14 @@ export function watering(scene:T.Scene,camera:T.PerspectiveCamera) {
     if (!w.here || !r.beside.side) return 0;
     const k=ease(.04,.97,1-j.progress);
     const a=r.yaw+1.38*r.beside.side;
-    const dist=3.13-2.32*work+.11*drink;
-    eye.set(r.x+dist*Math.sin(a),surfaceHeight(r.x,r.z)+1.61+.22*work-.15*drink,r.z+dist*Math.cos(a));
-    eye.addScaledVector(point.set(-Math.sin(r.yaw),0,-Math.cos(r.yaw)),1.02+work*1.19+drink*.33);
+    const dist=3.13-1.83*work+.12*drink;
+    eye.set(r.x+dist*Math.sin(a),surfaceHeight(r.x,r.z)+1.61+.089*work-.093*drink,r.z+dist*Math.cos(a));
+    eye.addScaledVector(point.set(-Math.sin(r.yaw),0,-Math.cos(r.yaw)),1.02+work*1.44+drink*.12);
     look.set(r.x,surfaceHeight(r.x,r.z)+1.17,r.z).lerp(trough,.25);
     look.y+=.11;
-    look.lerp(point.copy(bucket.position).add(new T.Vector3(0,-.162,0)),work*.94);
+    point.copy(bucket.position);
+    point.y+=.167;
+    look.lerp(point,work*.91);
     // On giving the bucket back the woman, her bundle and the open
     // road behind her belong in the same view. Pass above the rim.
     const since=r.elapsed-w.returned;
@@ -136,7 +215,7 @@ export function watering(scene:T.Scene,camera:T.PerspectiveCamera) {
     }
     camera.position.lerp(eye,k);start.copy(camera.quaternion);camera.lookAt(look);
     camera.quaternion.slerpQuaternions(start,rotation.copy(camera.quaternion),k);
-    camera.fov=T.MathUtils.lerp(camera.fov,51-6*work+5*drink-7*reply,k);
+    camera.fov=T.MathUtils.lerp(camera.fov,51+5*work+2*drink-7*reply,k);
     camera.updateProjectionMatrix();
     return camera.position.distanceTo(look);
   };
@@ -147,15 +226,25 @@ export function watering(scene:T.Scene,camera:T.PerspectiveCamera) {
 export function drawArm(bones:Record<string,T.Bone>) {
   const from=new T.Vector3(), to=new T.Vector3(), origin=new T.Vector3();
   const q=new T.Quaternion(), parent=new T.Quaternion();
+  const goal=new T.Vector3(),axis=new T.Vector3(), level=new T.Vector3();
+  const joints=[bones.armR,bones.upperR];
   return (handle:T.Vector3,grasp:()=>Grip,weight:number) => {
-    const goal=handle.clone().lerpVectors(grasp().palm,handle,weight);
-    for(let i=0;i<6;i++) for (const joint of [bones.armR,bones.upperR]) {
+    goal.lerpVectors(grasp().palm,handle,weight);
+    for(let i=0;i<8;i++) {
+      const grip=grasp(), hand=bones.handR;
+      axis.subVectors(grip.top,grip.exit).normalize();
+      level.copy(axis);level.y*=1-weight;level.normalize();
+      hand.parent!.getWorldQuaternion(parent);
+      q.setFromUnitVectors(axis,level).multiply(parent).premultiply(parent.invert());
+      hand.quaternion.premultiply(q);
+      for (const joint of joints) {
       const palm=grasp().palm;
       origin.setFromMatrixPosition(joint.matrixWorld);
       from.subVectors(palm,origin).normalize();to.subVectors(goal,origin).normalize();
       joint.parent!.getWorldQuaternion(parent);
       q.setFromUnitVectors(from,to).multiply(parent).premultiply(parent.invert());
       joint.quaternion.premultiply(q);
+      }
     }
   };
 }
