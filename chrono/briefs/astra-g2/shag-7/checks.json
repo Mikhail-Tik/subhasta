@@ -1,0 +1,1388 @@
+{
+  "source": {
+    "build": "index-Bv2aQChg",
+    "commit": "09cbe2f39630",
+    "dirty": false,
+    "source": {
+      "chrono/src": "8fc5915148c8a9faf93c6fc2ef34bd3e1319efa9",
+      "chrono/index.html": "c25a4ea406f5effb9250d34a61a173730c2cc7a5",
+      "chrono/vite.config.ts": "6b9b5058eb3cb47b92c6bce0fecdfa55833037ec",
+      "chrono/tools/pack.mjs": "136b133cc62d0fd40aab3ae4c8d0277c68285bee",
+      "chrono/package.json": "e44e199018fb73216d919859c7e58f2c7dc8c4aa",
+      "chrono/package-lock.json": "4ac0efe7c34453ec90a3ea491614c48d0cdd967f"
+    }
+  },
+  "viewport": [
+    1920,
+    1080
+  ],
+  "exits": {
+    "final-tsc": 0,
+    "final-vitest": 0,
+    "final-pack": 0,
+    "final-walk": 1,
+    "control-pack": 0,
+    "control-walk": 1,
+    "here-seam-tsc": 0,
+    "here-seam-suite": 0,
+    "here-seam-build": 0,
+    "proof-assemble": 0,
+    "fixed-input": 0
+  },
+  "smooth": {
+    "88f6193c": {
+      "rest": {
+        "seconds": 198.1,
+        "frames": 22,
+        "gap": {
+          "p50": 8249.7,
+          "p95": 8483,
+          "p99": 8583,
+          "max": 8583,
+          "over33": 21,
+          "over50": 21
+        },
+        "code": {
+          "p50": 5,
+          "p95": 15.6,
+          "p99": 43.9,
+          "max": 43.9,
+          "over16": 1,
+          "over50": 0
+        },
+        "long": {
+          "n": 23,
+          "max": 8664
+        },
+        "gl": {
+          "buffer": {
+            "n": 13,
+            "ms": 1.3,
+            "max": 0.1
+          },
+          "upload": {
+            "n": 11,
+            "ms": 1.4,
+            "max": 0.2
+          }
+        },
+        "worst": [
+          "43.9 ms at +132.8 s",
+          "15.6 ms at +124.6 s",
+          "13.3 ms at +41.8 s"
+        ],
+        "error": "",
+        "problems": [],
+        "drawn": {
+          "triangles": 2231017,
+          "calls": 43,
+          "programs": 49,
+          "textures": 60,
+          "geometries": 172
+        },
+        "exit": 0
+      },
+      "walk": {
+        "seconds": 194.4,
+        "frames": 22,
+        "gap": {
+          "p50": 8033,
+          "p95": 8466.3,
+          "p99": 8882.9,
+          "max": 8882.9,
+          "over33": 21,
+          "over50": 21
+        },
+        "code": {
+          "p50": 6.6,
+          "p95": 9.8,
+          "p99": 19.4,
+          "max": 19.4,
+          "over16": 1,
+          "over50": 0
+        },
+        "long": {
+          "n": 22,
+          "max": 8873
+        },
+        "gl": {
+          "buffer": {
+            "n": 20,
+            "ms": 3.6,
+            "max": 1.2
+          },
+          "upload": {
+            "n": 15,
+            "ms": 1.8,
+            "max": 0.4
+          }
+        },
+        "worst": [
+          "19.4 ms at +56.5 s",
+          "9.8 ms at +48.5 s",
+          "9.2 ms at +40.3 s"
+        ],
+        "error": "",
+        "problems": [],
+        "drawn": {
+          "triangles": 2260654,
+          "calls": 49,
+          "programs": 49,
+          "textures": 60,
+          "geometries": 180
+        },
+        "exit": 0
+      },
+      "trot": {
+        "seconds": 193.9,
+        "frames": 22,
+        "gap": {
+          "p50": 7999.7,
+          "p95": 8366.4,
+          "p99": 8516.2,
+          "max": 8516.2,
+          "over33": 21,
+          "over50": 21
+        },
+        "code": {
+          "p50": 6.2,
+          "p95": 17.8,
+          "p99": 23.8,
+          "max": 23.8,
+          "over16": 2,
+          "over50": 0
+        },
+        "long": {
+          "n": 23,
+          "max": 8742
+        },
+        "gl": {
+          "upload": {
+            "n": 13,
+            "ms": 1.8,
+            "max": 0.4
+          },
+          "buffer": {
+            "n": 17,
+            "ms": 2.1,
+            "max": 0.3
+          }
+        },
+        "worst": [
+          "23.8 ms at +153.9 s",
+          "17.8 ms at +88.8 s",
+          "12.2 ms at +137.0 s"
+        ],
+        "error": "",
+        "problems": [],
+        "drawn": {
+          "triangles": 2115337,
+          "calls": 47,
+          "programs": 49,
+          "textures": 60,
+          "geometries": 180
+        },
+        "exit": 1
+      },
+      "gallop": {
+        "seconds": 187.8,
+        "frames": 22,
+        "gap": {
+          "p50": 7749.6,
+          "p95": 8199.8,
+          "p99": 8232.9,
+          "max": 8232.9,
+          "over33": 21,
+          "over50": 21
+        },
+        "code": {
+          "p50": 5.8,
+          "p95": 16.9,
+          "p99": 38.8,
+          "max": 38.8,
+          "over16": 2,
+          "over50": 0
+        },
+        "long": {
+          "n": 22,
+          "max": 8222
+        },
+        "gl": {
+          "buffer": {
+            "n": 19,
+            "ms": 2.7,
+            "max": 0.7
+          },
+          "upload": {
+            "n": 17,
+            "ms": 1.9,
+            "max": 0.2
+          }
+        },
+        "worst": [
+          "38.8 ms at +24.3 s",
+          "16.9 ms at +116.9 s",
+          "14.3 ms at +155.8 s"
+        ],
+        "error": "",
+        "problems": [],
+        "drawn": {
+          "triangles": 1735543,
+          "calls": 38,
+          "programs": 49,
+          "textures": 60,
+          "geometries": 180
+        },
+        "exit": 1
+      },
+      "camp": {
+        "seconds": 181.7,
+        "frames": 23,
+        "gap": {
+          "p50": 7933.1,
+          "p95": 8383,
+          "p99": 8416.3,
+          "max": 8416.3,
+          "over33": 21,
+          "over50": 21
+        },
+        "code": {
+          "p50": 7.5,
+          "p95": 13.5,
+          "p99": 76,
+          "max": 76,
+          "over16": 1,
+          "over50": 1
+        },
+        "long": {
+          "n": 21,
+          "max": 8421
+        },
+        "gl": {
+          "buffer": {
+            "n": 27,
+            "ms": 4,
+            "max": 0.4
+          },
+          "upload": {
+            "n": 10,
+            "ms": 1.2,
+            "max": 0.3
+          }
+        },
+        "worst": [
+          "76 ms at +7.8 s",
+          "13.5 ms at +46.2 s",
+          "11.8 ms at +157.6 s"
+        ],
+        "error": "",
+        "problems": [],
+        "drawn": {
+          "triangles": 2622065,
+          "calls": 67,
+          "programs": 49,
+          "textures": 60,
+          "geometries": 185
+        },
+        "exit": 0
+      },
+      "road": {
+        "seconds": 172.7,
+        "frames": 22,
+        "gap": {
+          "p50": 7466.4,
+          "p95": 7716.3,
+          "p99": 7766.4,
+          "max": 7766.4,
+          "over33": 21,
+          "over50": 21
+        },
+        "code": {
+          "p50": 5.6,
+          "p95": 14.1,
+          "p99": 93.9,
+          "max": 93.9,
+          "over16": 1,
+          "over50": 1
+        },
+        "long": {
+          "n": 22,
+          "max": 7940
+        },
+        "gl": {
+          "upload": {
+            "n": 10,
+            "ms": 1.1,
+            "max": 0.2
+          },
+          "buffer": {
+            "n": 15,
+            "ms": 1.9,
+            "max": 0.3
+          }
+        },
+        "worst": [
+          "93.9 ms at +7.4 s",
+          "14.1 ms at +15.2 s",
+          "13.4 ms at +22.6 s"
+        ],
+        "error": "",
+        "problems": [],
+        "drawn": {
+          "triangles": 1897067,
+          "calls": 54,
+          "programs": 49,
+          "textures": 60,
+          "geometries": 186
+        },
+        "exit": 0
+      }
+    },
+    "7a38c509": {
+      "trot": {
+        "seconds": 140.3,
+        "frames": 22,
+        "gap": {
+          "p50": 5633.1,
+          "p95": 7083.1,
+          "p99": 8882.9,
+          "max": 8882.9,
+          "over33": 21,
+          "over50": 21
+        },
+        "code": {
+          "p50": 3.8,
+          "p95": 6.5,
+          "p99": 7.5,
+          "max": 7.5,
+          "over16": 0,
+          "over50": 0
+        },
+        "long": {
+          "n": 22,
+          "max": 8871
+        },
+        "gl": {
+          "buffer": {
+            "n": 13,
+            "ms": 1.3,
+            "max": 0.1
+          },
+          "upload": {
+            "n": 13,
+            "ms": 1.3,
+            "max": 0.1
+          }
+        },
+        "worst": [
+          "7.5 ms at +5.7 s",
+          "6.5 ms at +11.5 s",
+          "6.2 ms at +22.4 s"
+        ],
+        "error": "",
+        "problems": [],
+        "drawn": {
+          "triangles": 1645472,
+          "calls": 29,
+          "programs": 28,
+          "textures": 34,
+          "geometries": 65
+        },
+        "exit": 0
+      },
+      "gallop": {
+        "seconds": 133.5,
+        "frames": 22,
+        "gap": {
+          "p50": 5583.1,
+          "p95": 5766.4,
+          "p99": 5783.2,
+          "max": 5783.2,
+          "over33": 21,
+          "over50": 21
+        },
+        "code": {
+          "p50": 5.7,
+          "p95": 11.3,
+          "p99": 12.3,
+          "max": 12.3,
+          "over16": 0,
+          "over50": 0
+        },
+        "long": {
+          "n": 22,
+          "max": 5778
+        },
+        "gl": {
+          "buffer": {
+            "n": 19,
+            "ms": 2,
+            "max": 0.2
+          },
+          "upload": {
+            "n": 12,
+            "ms": 1.8,
+            "max": 0.7
+          }
+        },
+        "worst": [
+          "12.3 ms at +88.6 s",
+          "11.3 ms at +55.2 s",
+          "9.2 ms at +49.6 s"
+        ],
+        "error": "",
+        "problems": [],
+        "drawn": {
+          "triangles": 1181631,
+          "calls": 23,
+          "programs": 28,
+          "textures": 34,
+          "geometries": 65
+        },
+        "exit": 0
+      }
+    },
+    "09cbe2f3": {
+      "trot": {
+        "seconds": 192.4,
+        "frames": 22,
+        "gap": {
+          "p50": 7999.7,
+          "p95": 8416.4,
+          "p99": 9382.9,
+          "max": 9382.9,
+          "over33": 21,
+          "over50": 21
+        },
+        "code": {
+          "p50": 5.3,
+          "p95": 11.1,
+          "p99": 12.4,
+          "max": 12.4,
+          "over16": 0,
+          "over50": 0
+        },
+        "long": {
+          "n": 22,
+          "max": 9386
+        },
+        "gl": {
+          "buffer": {
+            "n": 18,
+            "ms": 2.3,
+            "max": 0.3
+          },
+          "upload": {
+            "n": 7,
+            "ms": 1.3,
+            "max": 0.5
+          }
+        },
+        "worst": [
+          "12.4 ms at +144.4 s",
+          "11.1 ms at +7.8 s",
+          "10.2 ms at +30.6 s"
+        ],
+        "error": "",
+        "problems": [],
+        "drawn": {
+          "triangles": 2115337,
+          "calls": 47,
+          "programs": 49,
+          "textures": 60,
+          "geometries": 180
+        },
+        "exit": 0
+      },
+      "gallop": {
+        "seconds": 191.5,
+        "frames": 22,
+        "gap": {
+          "p50": 7916.4,
+          "p95": 8199.7,
+          "p99": 8283,
+          "max": 8283,
+          "over33": 21,
+          "over50": 21
+        },
+        "code": {
+          "p50": 5.7,
+          "p95": 10,
+          "p99": 10.2,
+          "max": 10.2,
+          "over16": 0,
+          "over50": 0
+        },
+        "long": {
+          "n": 22,
+          "max": 8282
+        },
+        "gl": {
+          "buffer": {
+            "n": 22,
+            "ms": 2.2,
+            "max": 0.1
+          },
+          "upload": {
+            "n": 16,
+            "ms": 2.2,
+            "max": 0.4
+          }
+        },
+        "worst": [
+          "10.2 ms at +40.2 s",
+          "10 ms at +23.8 s",
+          "9.8 ms at +15.8 s"
+        ],
+        "error": "",
+        "problems": [],
+        "drawn": {
+          "triangles": 1735543,
+          "calls": 38,
+          "programs": 49,
+          "textures": 60,
+          "geometries": 180
+        },
+        "exit": 0
+      }
+    }
+  },
+  "gallopTraceMs": {
+    "88f6193c": [
+      {
+        "move": 1.9,
+        "pose": 4.2,
+        "drawn": 5.0,
+        "full": 11.1,
+        "frame": 1
+      },
+      {
+        "move": 0.6,
+        "pose": 2.5,
+        "drawn": 3.6,
+        "full": 6.7,
+        "frame": 2
+      },
+      {
+        "move": 0.5,
+        "pose": 3.2,
+        "drawn": 4.2,
+        "full": 7.9,
+        "frame": 3
+      },
+      {
+        "move": 0.8,
+        "pose": 1.4,
+        "drawn": 3.4,
+        "full": 5.6,
+        "frame": 4
+      },
+      {
+        "move": 0.3,
+        "pose": 1.3,
+        "drawn": 2.9,
+        "full": 4.5,
+        "frame": 5
+      },
+      {
+        "move": 0.2,
+        "pose": 1.6,
+        "drawn": 2.9,
+        "full": 4.7,
+        "frame": 6
+      },
+      {
+        "move": 0.3,
+        "pose": 2,
+        "drawn": 3.1,
+        "full": 5.4,
+        "frame": 7
+      },
+      {
+        "move": 0.4,
+        "pose": 1.4,
+        "drawn": 2.5,
+        "full": 4.3,
+        "frame": 8
+      },
+      {
+        "move": 0.3,
+        "pose": 1.6,
+        "drawn": 2.1,
+        "full": 4,
+        "frame": 9
+      },
+      {
+        "move": 0.9,
+        "pose": 1.2,
+        "drawn": 1.9,
+        "full": 4,
+        "frame": 10
+      },
+      {
+        "move": 0.4,
+        "pose": 0.8,
+        "drawn": 1.7,
+        "full": 2.9,
+        "frame": 11
+      },
+      {
+        "move": 0.4,
+        "pose": 1.4,
+        "drawn": 1.5,
+        "full": 3.3,
+        "frame": 12
+      },
+      {
+        "move": 0.2,
+        "pose": 1.3,
+        "drawn": 2.3,
+        "full": 3.8,
+        "frame": 13
+      },
+      {
+        "move": 0.5,
+        "pose": 2,
+        "drawn": 2.6,
+        "full": 5.1,
+        "frame": 14
+      },
+      {
+        "move": 0.7,
+        "pose": 5.1,
+        "drawn": 4.2,
+        "full": 10,
+        "frame": 15
+      },
+      {
+        "move": 0.4,
+        "pose": 2.1,
+        "drawn": 3,
+        "full": 5.5,
+        "frame": 16
+      },
+      {
+        "move": 0.6,
+        "pose": 2.3,
+        "drawn": 3.2,
+        "full": 6.1,
+        "frame": 17
+      },
+      {
+        "move": 0.2,
+        "pose": 1.6,
+        "drawn": 2.1,
+        "full": 3.9,
+        "frame": 18
+      },
+      {
+        "move": 1.5,
+        "pose": 3.3,
+        "drawn": 4.9,
+        "full": 9.7,
+        "frame": 19
+      },
+      {
+        "move": 1.3,
+        "pose": 1.2,
+        "drawn": 1.5,
+        "full": 4,
+        "frame": 20,
+        "traceEventsMicroseconds": [
+          [
+            "V8.DeoptimizeCode",
+            239,
+            238
+          ]
+        ]
+      },
+      {
+        "move": 7.1,
+        "pose": 1.4,
+        "drawn": 1.8,
+        "full": 10.3,
+        "frame": 21
+      },
+      {
+        "move": 3.2,
+        "pose": 1.7,
+        "drawn": 2.6,
+        "full": 7.5,
+        "frame": 22
+      },
+      {
+        "move": 1.5,
+        "pose": 1.3,
+        "drawn": 1.9,
+        "full": 4.7,
+        "frame": 23
+      },
+      {
+        "move": 1.3,
+        "pose": 1.2,
+        "drawn": 2.3,
+        "full": 4.8,
+        "frame": 24
+      },
+      {
+        "move": 1,
+        "pose": 2.3,
+        "drawn": 2.6,
+        "full": 5.9,
+        "frame": 25
+      },
+      {
+        "move": 1,
+        "pose": 2.6,
+        "drawn": 3.9,
+        "full": 7.5,
+        "frame": 26
+      },
+      {
+        "move": 5.3,
+        "pose": 3.4,
+        "drawn": 4.6,
+        "full": 13.3,
+        "frame": 27
+      },
+      {
+        "move": 16,
+        "pose": 3.7,
+        "drawn": 5.2,
+        "full": 24.9,
+        "frame": 28
+      },
+      {
+        "move": 3.1,
+        "pose": 2.1,
+        "drawn": 3.1,
+        "full": 8.3,
+        "frame": 29
+      },
+      {
+        "move": 1.7,
+        "pose": 2.1,
+        "drawn": 2.9,
+        "full": 6.7,
+        "frame": 30
+      },
+      {
+        "move": 1.5,
+        "pose": 1.5,
+        "drawn": 2.3,
+        "full": 5.3,
+        "frame": 31
+      },
+      {
+        "move": 2.4,
+        "pose": 2.6,
+        "drawn": 3.2,
+        "full": 8.2,
+        "frame": 32
+      }
+    ],
+    "09cbe2f3": [
+      {
+        "move": 1.9,
+        "pose": 6.6,
+        "drawn": 7.7,
+        "full": 16.2,
+        "frame": 1
+      },
+      {
+        "move": 0.6,
+        "pose": 3.7,
+        "drawn": 5.4,
+        "full": 9.7,
+        "frame": 2
+      },
+      {
+        "move": 1.1,
+        "pose": 7.7,
+        "drawn": 6.4,
+        "full": 15.2,
+        "frame": 3
+      },
+      {
+        "move": 1.5,
+        "pose": 8.5,
+        "drawn": 6.9,
+        "full": 16.9,
+        "frame": 4
+      },
+      {
+        "move": 0.8,
+        "pose": 2.7,
+        "drawn": 4.0,
+        "full": 7.5,
+        "frame": 5
+      },
+      {
+        "move": 0.5,
+        "pose": 3.6,
+        "drawn": 3.1,
+        "full": 7.2,
+        "frame": 6
+      },
+      {
+        "move": 0.6,
+        "pose": 2.8,
+        "drawn": 3.2,
+        "full": 6.6,
+        "frame": 7
+      },
+      {
+        "move": 1,
+        "pose": 2.6,
+        "drawn": 4,
+        "full": 7.6,
+        "frame": 8
+      },
+      {
+        "move": 0.4,
+        "pose": 2.4,
+        "drawn": 2.7,
+        "full": 5.5,
+        "frame": 9
+      },
+      {
+        "move": 0.7,
+        "pose": 9.3,
+        "drawn": 2.9,
+        "full": 12.9,
+        "frame": 10,
+        "traceEventsMicroseconds": [
+          [
+            "V8.GCIncrementalMarking",
+            2948,
+            2774
+          ],
+          [
+            "V8.GC_MC_INCREMENTAL",
+            2941,
+            2769
+          ],
+          [
+            "V8.GCIncrementalMarking",
+            1527,
+            1315
+          ],
+          [
+            "V8.GC_MC_INCREMENTAL",
+            1523,
+            1312
+          ],
+          [
+            "V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING",
+            1141,
+            1143
+          ]
+        ]
+      },
+      {
+        "move": 56.2,
+        "pose": 1.7,
+        "drawn": 2.4,
+        "full": 60.3,
+        "frame": 11,
+        "traceEventsMicroseconds": [
+          [
+            "V8.GCHandleGCRequest",
+            55778,
+            53167
+          ],
+          [
+            "MajorGC",
+            55688,
+            53082
+          ],
+          [
+            "V8.GCFinalizeMCReduceMemory",
+            54905,
+            52304
+          ],
+          [
+            "V8.GC_MARK_COMPACTOR",
+            54883,
+            52284
+          ],
+          [
+            "V8.GC_MC_EVACUATE",
+            39429,
+            37848
+          ]
+        ]
+      },
+      {
+        "move": 0.5,
+        "pose": 2.5,
+        "drawn": 2.9,
+        "full": 5.9,
+        "frame": 12
+      },
+      {
+        "move": 0.7,
+        "pose": 1.8,
+        "drawn": 2.8,
+        "full": 5.3,
+        "frame": 13
+      },
+      {
+        "move": 0.3,
+        "pose": 2.9,
+        "drawn": 1.8,
+        "full": 5,
+        "frame": 14
+      },
+      {
+        "move": 0.2,
+        "pose": 1.4,
+        "drawn": 1.4,
+        "full": 3,
+        "frame": 15
+      },
+      {
+        "move": 0.2,
+        "pose": 1.7,
+        "drawn": 4.2,
+        "full": 6.1,
+        "frame": 16,
+        "traceEventsMicroseconds": [
+          [
+            "MinorGC",
+            1938,
+            1623
+          ],
+          [
+            "V8.GCScavenger",
+            1733,
+            1426
+          ],
+          [
+            "V8.GC_SCAVENGER",
+            1388,
+            1085
+          ],
+          [
+            "V8.GC_SCAVENGER_SCAVENGE",
+            1360,
+            1061
+          ],
+          [
+            "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE",
+            1116,
+            825
+          ]
+        ]
+      },
+      {
+        "move": 0.5,
+        "pose": 2.1,
+        "drawn": 2.2,
+        "full": 4.8,
+        "frame": 17
+      },
+      {
+        "move": 0.5,
+        "pose": 1.5,
+        "drawn": 1.7,
+        "full": 3.7,
+        "frame": 18
+      },
+      {
+        "move": 0.7,
+        "pose": 1.1,
+        "drawn": 1.3,
+        "full": 3.1,
+        "frame": 19
+      },
+      {
+        "move": 0.5,
+        "pose": 2.2,
+        "drawn": 1.6,
+        "full": 4.3,
+        "frame": 20
+      },
+      {
+        "move": 4.6,
+        "pose": 1,
+        "drawn": 2,
+        "full": 7.6,
+        "frame": 21,
+        "traceEventsMicroseconds": [
+          [
+            "MinorGC",
+            1305,
+            1035
+          ],
+          [
+            "V8.GCScavenger",
+            1076,
+            814
+          ],
+          [
+            "V8.GC_SCAVENGER",
+            942,
+            753
+          ],
+          [
+            "V8.GC_SCAVENGER_SCAVENGE",
+            908,
+            724
+          ],
+          [
+            "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE",
+            741,
+            571
+          ]
+        ]
+      },
+      {
+        "move": 1.1,
+        "pose": 1.4,
+        "drawn": 1.5,
+        "full": 4,
+        "frame": 22
+      },
+      {
+        "move": 1,
+        "pose": 1.6,
+        "drawn": 1.5,
+        "full": 4.1,
+        "frame": 23
+      },
+      {
+        "move": 1.9,
+        "pose": 1.3,
+        "drawn": 1.6,
+        "full": 4.8,
+        "frame": 24,
+        "traceEventsMicroseconds": [
+          [
+            "MinorGC",
+            832,
+            786
+          ],
+          [
+            "V8.GCScavenger",
+            624,
+            582
+          ],
+          [
+            "V8.GC_SCAVENGER",
+            595,
+            556
+          ],
+          [
+            "V8.GC_SCAVENGER_SCAVENGE",
+            558,
+            523
+          ],
+          [
+            "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE",
+            337,
+            315
+          ]
+        ]
+      },
+      {
+        "move": 0.5,
+        "pose": 0.8,
+        "drawn": 1.2,
+        "full": 2.5,
+        "frame": 25
+      },
+      {
+        "move": 0.4,
+        "pose": 1.3,
+        "drawn": 1.3,
+        "full": 3,
+        "frame": 26
+      },
+      {
+        "move": 1.5,
+        "pose": 2.2,
+        "drawn": 2.2,
+        "full": 5.9,
+        "frame": 27,
+        "traceEventsMicroseconds": [
+          [
+            "MinorGC",
+            1073,
+            872
+          ],
+          [
+            "V8.GCScavenger",
+            736,
+            541
+          ],
+          [
+            "V8.GC_SCAVENGER",
+            601,
+            493
+          ],
+          [
+            "V8.GC_SCAVENGER_SCAVENGE",
+            569,
+            465
+          ],
+          [
+            "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE",
+            335,
+            244
+          ]
+        ]
+      },
+      {
+        "move": 2.1,
+        "pose": 1.1,
+        "drawn": 1.5,
+        "full": 4.7,
+        "frame": 28
+      },
+      {
+        "move": 2.1,
+        "pose": 1.2,
+        "drawn": 3.4,
+        "full": 6.7,
+        "frame": 29,
+        "traceEventsMicroseconds": [
+          [
+            "MinorGC",
+            1067,
+            926
+          ],
+          [
+            "V8.GCScavenger",
+            809,
+            673
+          ],
+          [
+            "V8.GC_SCAVENGER",
+            631,
+            610
+          ],
+          [
+            "V8.GC_SCAVENGER_SCAVENGE",
+            527,
+            509
+          ],
+          [
+            "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE",
+            285,
+            281
+          ]
+        ]
+      },
+      {
+        "move": 0.6,
+        "pose": 0.8,
+        "drawn": 2.1,
+        "full": 3.5,
+        "frame": 30
+      },
+      {
+        "move": 0.3,
+        "pose": 0.7,
+        "drawn": 1.2,
+        "full": 2.2,
+        "frame": 31
+      },
+      {
+        "move": 0.4,
+        "pose": 1.5,
+        "drawn": 2.3,
+        "full": 4.2,
+        "frame": 32
+      }
+    ]
+  },
+  "walk": {
+    "88f6193c": [
+      "> chrono@0.1.0 walk",
+      "> node tools/demo-walk.mjs --size 1920x1080",
+      "",
+      "        first screen: 1430 KB in 14 files (budget 1500 KB)",
+      "ok    the globe from the page’s address                             6.7 s",
+      "        GPU memory now 140 MB (textures 53, renderbuffers 0, the rest the canvases' own)",
+      "        the globe alone: 8 textures, 5 framebuffers, 1 canvases, 18 MB of JS heap",
+      "ok    every chapter by its start                                   73.1 s",
+      "        longest task while the film played: 1522 ms (software drawing: not held to 400 ms)",
+      "ok    the film plays (space) for five seconds                      18.5 s",
+      "ok    «В это же время» (S) opens and closes                         8.0 s",
+      "ok    the library opens on the textbook                             7.3 s",
+      "ok    «Связи» of Kutuzov                                            5.8 s",
+      "ok    a question between the scenes                                 6.5 s",
+      "        GPU memory in the scene after a painting: at most 218 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    a scene after a painting                                     41.8 s",
+      "ok    Borodino’s plan by the hour                                   8.3 s",
+      "        GPU memory in Borodino’s ground: at most 210 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    Borodino’s ground at 1:1, and its film                       25.6 s",
+      "        GPU memory in the ground of Petersburg: at most 221 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    the ground of Petersburg, by its address                     46.5 s",
+      "        GPU memory in the ground of Smolensk: at most 218 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    the ground of Smolensk, by its address                       57.9 s",
+      "        GPU memory in the ground of Paris: at most 223 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    the ground of Paris, by its address                          45.1 s",
+      "        GPU memory in the ground of Austerlitz: at most 209 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    the ground of Austerlitz, by its address                     55.4 s",
+      "        GPU memory in the 1:1 scene: at most 1359 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    a 1:1 scene: Lomonosov’s laboratory, walked and flown       135.3 s",
+      "        GPU memory in the Paris pilot: at most 185 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    the Paris pilot (Bastille, 1789)                             34.4 s",
+      "        GPU memory in the lesson: at most 185 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    a lesson: a ready route, the clicker, the teacher’s window  126.0 s",
+      "        GPU memory in the courier: at most 185 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    courier from Borodino’s chapter and back                    140.2 s",
+      "        GPU memory in the courier: at most 185 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    courier from Borodino’s plan and back                       225.9 s",
+      "ok    back on the globe, still drawing                              6.8 s",
+      "        60 MB now, 18 MB with the globe alone",
+      "FAIL  the JS heap is back near the globe’s own                     11.0 s",
+      "        Error: the JS heap grew 42 MB over the walk (budget 40 MB)",
+      "",
+      "1 step(s) failed"
+    ],
+    "7a38c509": [
+      "> chrono@0.1.0 walk",
+      "> node tools/demo-walk.mjs --size 1920x1080",
+      "",
+      "        first screen: 1430 KB in 14 files (budget 1500 KB)",
+      "ok    the globe from the page’s address                             7.0 s",
+      "        GPU memory now 140 MB (textures 53, renderbuffers 0, the rest the canvases' own)",
+      "        the globe alone: 8 textures, 5 framebuffers, 1 canvases, 16 MB of JS heap",
+      "ok    every chapter by its start                                   72.4 s",
+      "        longest task while the film played: 2099 ms (software drawing: not held to 400 ms)",
+      "ok    the film plays (space) for five seconds                      19.8 s",
+      "ok    «В это же время» (S) opens and closes                        12.6 s",
+      "ok    the library opens on the textbook                             5.6 s",
+      "ok    «Связи» of Kutuzov                                            7.5 s",
+      "ok    a question between the scenes                                 8.9 s",
+      "        GPU memory in the scene after a painting: at most 222 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    a scene after a painting                                     42.6 s",
+      "ok    Borodino’s plan by the hour                                   8.6 s",
+      "        GPU memory in Borodino’s ground: at most 210 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    Borodino’s ground at 1:1, and its film                       26.6 s",
+      "        GPU memory in the ground of Petersburg: at most 217 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    the ground of Petersburg, by its address                     50.0 s",
+      "        GPU memory in the ground of Smolensk: at most 218 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    the ground of Smolensk, by its address                       59.4 s",
+      "        GPU memory in the ground of Paris: at most 223 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    the ground of Paris, by its address                          48.1 s",
+      "        GPU memory in the ground of Austerlitz: at most 209 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    the ground of Austerlitz, by its address                     56.6 s",
+      "        GPU memory in the 1:1 scene: at most 1359 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    a 1:1 scene: Lomonosov’s laboratory, walked and flown       129.2 s",
+      "        GPU memory in the Paris pilot: at most 185 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    the Paris pilot (Bastille, 1789)                             33.3 s",
+      "        GPU memory in the lesson: at most 185 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    a lesson: a ready route, the clicker, the teacher’s window  115.9 s",
+      "        GPU memory in the courier: at most 185 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    courier from Borodino’s chapter and back                    117.1 s",
+      "        GPU memory in the courier: at most 185 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+      "ok    courier from Borodino’s plan and back                       156.3 s",
+      "ok    back on the globe, still drawing                              7.1 s",
+      "        60 MB now, 16 MB with the globe alone",
+      "FAIL  the JS heap is back near the globe’s own                     10.9 s",
+      "        Error: the JS heap grew 44 MB over the walk (budget 40 MB)",
+      "",
+      "1 step(s) failed"
+    ]
+  },
+  "verification": {
+    "frameStateSHA256": [
+      "86f22f6cb7639e9b4e17516f0557a18f4c236c58120357c4930dfd063ed33185",
+      "86f22f6cb7639e9b4e17516f0557a18f4c236c58120357c4930dfd063ed33185"
+    ],
+    "imageSHA256": {
+      "deck.jpg": "143ed548891f2365fbf328e3ab97e45e6dc46901ef2db02e347a5ebd01b6e803",
+      "pail.jpg": "803618d5699f01eb5fc883eec8f0c6a79381cbba56d8627ac6b126f0bd31d4aa",
+      "prayer.jpg": "c263e15203a4128d618008fa289ac28d2280bf8e73b3c26097c809c215ff5c6c",
+      "say.jpg": "7e7c70047bae2406d4c48e4edf353d24a091d40087442af3f699ec1c143bf2c7",
+      "sip.jpg": "4b5758cab9741041fad012704d538840274a2b003c948b5cc488c99a958156f4",
+      "start.jpg": "191086da6d2cfd2c3f5622d5ac07e6e3df2a3ee3a3f5205c42de96d570b21e75",
+      "sun.jpg": "3d0f46e95b94dbf09abc23c850e5ac0fe34be0d5b0fcfd929199615478f78917",
+      "a00.jpg": "11d4345ae0ef7cf8a49ec8f84a83a9ab1db86bb5cd41952913f8dd9e3f400252",
+      "a01.jpg": "669c98d29057d9544558ff204c8a5d1ad9c44e4567bc12f87ff7d2c9fb78c098",
+      "a02.jpg": "95e791a8d3437836358c389b4cb21c1873f93de198a90544177bbaef5fc08342",
+      "a03.jpg": "bc6fe831f926dbfe3ad4e104c4ce6730349e48e42c76a89ed4099ae0257b53e2",
+      "a04.jpg": "3970c56d9aaee9860f38fb06e199673781d017466104cfda59a42979a237dede",
+      "a05.jpg": "faec6a27c3f2443538446edccf2473e96f9918d8157fe04b94a49a0772fddb4f",
+      "a06.jpg": "27669c1ba9865f67ce44b191bddc9fd9af0f22529968fb05c3d3d33a3c200e5d",
+      "a07.jpg": "26a6db53d789b9b35d4367fa48717d668c5381183a2df45837c36c533ff5bc58",
+      "a08.jpg": "7f26f7989739ab88da7ecd220486e3c42ae2d5c9f91a423af898f721afbbb8a2",
+      "a09.jpg": "7acf63528d5588eb330a0347b09712d75ab33f6c7d9064f3750771b3b5559110",
+      "a10.jpg": "335dc7e067be9201ace391022080852310c7d9be8322dbc6cd428a38b2b82894",
+      "a11.jpg": "2508b3a1738234fd91f97623e99d94f6e77feb2c5620cc1cebe2a8db2cc0a9ea",
+      "a12.jpg": "055c10ed0251ceb40672cf4e3a82c970917c37a7b5b4e28a2117226b8cd22dae",
+      "a13.jpg": "c8f36bbd2e1f65790f118d5dc3030b1e4155f3eeeb901e32d0ecd9472b3c6908",
+      "a14.jpg": "ac0381d32cefb31982388bd40cb15ddb6d80629c7d1f3a051d1dc9b81f79a08d",
+      "a15.jpg": "51b617610c7a6caa42009521dc55e1482480166ad65a0a0abd77c28f6a1b2bea",
+      "b00.jpg": "20afdc1e04ace19d60a430397577c6c3387a0c060846ec2843153e933da546a0",
+      "b01.jpg": "e62934101d93a9d272526008e5bba04d6207ccd746d8aafac1630d02d13593af",
+      "b02.jpg": "5480dea4790a2032fc09cdedb573773f00aea364cb17df79794ef6f9be050804",
+      "b03.jpg": "69a329b2333c86defd7334339a255ae522ca66d9c017909312482f0c713e6d85",
+      "b04.jpg": "4e0a455921921511018593a429e59e3db94d7d430d361f748600e89cd9b7b260",
+      "b05.jpg": "5406cb58a3e250406b29d242bac0a31f1811fb0ba0079b87313d90b5f415fc22",
+      "b06.jpg": "d58fe3a41dd71c45c2b855f952221e846cf5235bd9475cf0b7a273be5c24ee60",
+      "b07.jpg": "18bdfdb342a65a622a2068d83bf4cadf31b5c3550074d5ee21549c055fc32acd",
+      "b08.jpg": "a5ebfdf04d56aa0358d978426d8d3a7b18ffee03a3b4992c93e5a3afd9fe2050",
+      "b09.jpg": "088581d0e47d1a7b8274e4dff139e129abb27226c21261914ee27bea7e5d9c3b",
+      "b10.jpg": "b8f05a3fc0e56674175a86cb2a14dae4728fb1e5dcb77e0bc047a915514ac781",
+      "b11.jpg": "0e9dbd9e74a3422d82cd4ed06fa9896be7c6594c874c9826b4d5ddb5b4b1f3f1",
+      "b12.jpg": "db71f13b9fb0f3d94cbf72951182fc280319dd195d50420ad3da87dd4667d4ca",
+      "b13.jpg": "ef4e7c0941f03d7c763c879f273fe4659a3ac16ff7c0d69e77558e742bd22999",
+      "b14.jpg": "278da661df8a509e6831a7bdca51ad90b49541651a0b0e51ae5f3af044417782",
+      "b15.jpg": "d54a2250ee6223e9b3f289ba44d36de70e963e5d3d3910d14d2be5deb10bb7f0",
+      "c00.jpg": "b0f172823f527d326bbd827c9e5bc9db0643fcb2275ef41ac5db2b3efd968448",
+      "c01.jpg": "c32dab7a1dce50769c12efc8a64a442f632e5865fde3d43471569100c0e9d5e0",
+      "c02.jpg": "982f6b8fb6b25a00dcaf15c2370166aab21cb8bf29ddc41fea03c46f8d40e391",
+      "c03.jpg": "859429a00d8b864dfa6f597a8d6be5d919b9cc8fa0204604619dee558b169da2",
+      "c04.jpg": "62a34cb60fdb9638f32b459e5ec7a4d59723e4c68f96b474c418346938e5c335",
+      "c05.jpg": "a3b050e754936511ba8311faaa1a4138c44e8eca61f1afd9d6393f1d07f1ebd9",
+      "c06.jpg": "b8d24e6b2c5cb36a8149e2eb26217a8b282a47f49b957e087ce7c04922a0badb",
+      "c07.jpg": "c26b38362fc9665465520c96e902c96169027cbab01c4840f7b56ad21d0543c0",
+      "c08.jpg": "b9b79631ef1bb9cc2961d77c8a7e7cb2b271f6af53bc96fb9225cc7d8200c110",
+      "c09.jpg": "42274fd2e010e0ff7cfda8d8f2f21708228dbbec319b3cceb9d8ce1cb2d24cfe",
+      "c10.jpg": "13b4e75df6a620b6979ce03cb201948feed735ee04cdfc345ce75409c82388fa",
+      "c11.jpg": "27d6578e8f25b17d6f7186e91696579756c8ec28e87381947787bd18581f9872",
+      "c12.jpg": "9c0f02bf99cc06d8d1d51e3d19776554b6e1c4f5b8810644257cf1f81b80c8ea",
+      "c13.jpg": "ad344dbd3877afac1e8faf51da6da1cc9bcac3b14809287e6c3e22b450bcb70a",
+      "c14.jpg": "525832a8e0cda05176cb86d8c1f7029af2ae642cf6e6b4119614830d939d0906",
+      "c15.jpg": "4c2116ca3442a03ab7baeee317d187f66d5d3ee355fb3810dcedc0796dfcb999",
+      "d00.jpg": "abf8f6f98c75fe98437c9fe1633569a456870c9e82535338f64119134246d65d",
+      "d01.jpg": "a1b712aae7e02e27008285d3cae637919876f7906f32ff3964c9b3a9f5291f34",
+      "d02.jpg": "a268334854e3bbb17ea2327dd6e644bc67b405acca14c37029d380718d43c640",
+      "d03.jpg": "7ca93d6b7eda4d6917b421ebe4bcf52237e754a2748255770fd8a93ce9773c4c",
+      "d04.jpg": "0b9c830ce3f1e109f19b09bba918ba4de8bdb8a7138d07d13a8b3233143a398c",
+      "d05.jpg": "a53169d9476520ff50f25dc18de7abffe6ecd802fc578b85bf160f4ad39cfbbd",
+      "d06.jpg": "2fca238884418baa1464239bc6b820c5b3b26f4dd6154ae89f729db74d05663e",
+      "d07.jpg": "b23d92ad16089db57c4bf1773bbb9b3e6badfc5e74b7b52eb94e1b7b77680428",
+      "d08.jpg": "54f4ea68c592906aab57f2c14d9e3407b646ba28adf797aab4fbdcc1dd3e05ce",
+      "d09.jpg": "caabab1e040fe54c8569c4ffc63a317e2b53094aed7dea9a83609045f9d1259f",
+      "d10.jpg": "6526963c8c40b32361ca9bf136e584cdf8b27d0526afde8f8b4738ce7f1d37c9",
+      "d11.jpg": "76407003bc941dfeb7e91b31237acfe1bce7beaa356fafd2a98c7f29a5c31b33",
+      "d12.jpg": "7844967791167fe3d5b24bab3e6dabc2d39a7b5f72c3b85717029959d4959819",
+      "d13.jpg": "035925627ddc71da8c9d11d9440fe5115de1b2368b474ae0540b547fe9d31a63",
+      "d14.jpg": "036f32813cc84072b02c3416db6f4a2e1a396868fb59a4b99457241514b264eb",
+      "d15.jpg": "d2706eced90cf0765488dec690d303ec671e49ca0994b8712dcf4af2462cba08",
+      "e00.jpg": "b694381c3f7ba37f81857186aa7502ef3fb8123b6039b42ac39277daad952496",
+      "e01.jpg": "0327e46c5110c76e1c9e7d7b96d1f7222ad295a6d467b95bbc97b88c5e6ce5ea",
+      "e02.jpg": "7c7cd296bdfb91b4f8ae935f631b7703612a4bae751786b8e9d7ec0e452f3470",
+      "e03.jpg": "7b0c7c7d35089abdbe84ab0f88af1dbfd4a5d7cfbd1113586eb13b902162b801",
+      "e04.jpg": "101989a5c62b53709028f8dd5d6aefc44644a42a697f9fb22c54cf6da8f1e969",
+      "e05.jpg": "fa9d421b73e68f4b1f79022849cfa592a33d279d334027f4cd1e3badef0089e0",
+      "e06.jpg": "d307cf2629f27d24cd2ebe01651eb4466aa64f75009733a5a691210afdec6d7b",
+      "e07.jpg": "9522d6f4b06b9bebdc82b4190b17b8e212f22b0aa7038cca46fe3770b50395e1",
+      "e08.jpg": "85e6f0c3d7774aee60bf762947d4848640ea17d41009cbfb6ac51159a8f8694c",
+      "e09.jpg": "e3d10adf20d7b4d212445c7b4c97b34eebeb8b8f53a05137188e7098f09d8adb",
+      "e10.jpg": "656dbafbdc4a1291aceb572fe420aebff30ec17fc94d3278f8b0b0701bdec6da",
+      "e11.jpg": "42e01c40aaa33aa9d344f7d653c33e439eec734f9fbdb7104bf1041e26dd75cc",
+      "e12.jpg": "8a4dded2178ef75fe6c034c3eb939ea64964d7ef066d9096b85ea02e10e65fe4",
+      "e13.jpg": "1ccb9abdcbd9c337b721fc4edfacd89d5ca37b9317c4d930b112c34ed49927be",
+      "e14.jpg": "b20a8b2b7ddda675f063185c24fa0b1710e61b40bc7941ace20e59141f755d32",
+      "e15.jpg": "a9d1a2bf64daa10b7d9a4aa6809785bf44f87326cc33b758ed1052abcd2b0b1a",
+      "gate.jpg": "de7eae08cb209e1a64494fbe4b2f572837bfd36a00ce4dea8214fcc5291e0d52"
+    }
+  }
+}
