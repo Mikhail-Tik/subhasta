@@ -52,7 +52,7 @@ export function article(root:HTMLElement,act:Actions) {
     root.querySelector('.ga-print')!.classList.remove('ga-complete');
     order.splice(0,4,2,0,3,1);
     render();
-    message.textContent='Перенесите записку «Сегодня» к атомной массе';
+    message.textContent='Перенеси записку «Сегодня» к атомной массе';
   };
   function render(){
     notes.forEach((el,i)=>{
@@ -69,7 +69,7 @@ export function article(root:HTMLElement,act:Actions) {
   }
   function place(from:number,to:number){
     if(from<0||to<0||fixed.has(from))return;
-    if(!fixed.size&&order[from]!==0){message.textContent='Сначала сравните атомные массы';return;}
+    if(!fixed.size&&order[from]!==0){message.textContent='Сначала сравни атомные массы';return;}
     const n=order[from];
     if(n!==to){
       message.textContent=evidence[to].theory+' и '+evidence[n].value+' — о разных свойствах';
@@ -94,7 +94,7 @@ export function article(root:HTMLElement,act:Actions) {
       if(fixed.size||!e.isPrimary)return;
       el.setPointerCapture(e.pointerId);
       start={x:e.clientX,y:e.clientY};selected=i;render();act.play('move');
-      message.textContent=order[i]===0?'К какой строке относится масса?':'Возьмите голубую записку с массой';
+      message.textContent=order[i]===0?'К какой строке относится масса?':'Возьми голубую записку с массой';
     };
     el.onpointermove=e=>{
       if(!start)return;
@@ -112,8 +112,8 @@ export function article(root:HTMLElement,act:Actions) {
       clear();
       if(near||target)place(i,near?0:Number(target!.dataset.left));
     };
-    el.onclick=e=>{if(!e.detail&&!fixed.has(i)){selected=i;render();message.textContent='Выберите строку статьи';}};
-    print[i].onclick=()=>{if(fixed.size===4)return;if(selected>=0)place(selected,i);else message.textContent='Сначала возьмите запись о галлии';};
+    el.onclick=e=>{if(!e.detail&&!fixed.has(i)){selected=i;render();message.textContent='Выбери строку статьи';}};
+    print[i].onclick=()=>{if(fixed.size===4)return;if(selected>=0)place(selected,i);else message.textContent='Сначала возьми запись о галлии';};
   });
   function mail(){
     root.dataset.stage='post';post.hidden=false;papers.hidden=message.hidden=true;

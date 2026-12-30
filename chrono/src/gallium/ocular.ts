@@ -118,7 +118,7 @@ export function ocular(canvas:HTMLCanvasElement) {
       if(mode.stencil<1){c.fillStyle='#efc580';c.fillRect((2*mode.stencil-1)*R,-H,2*scale,H*2);}
     }
     // Scale and the vertical measuring thread with its two sight marks
-    const y=-H*1.13, size=Math.max(14,20*scale);
+    const y=-H*1.13, size=Math.max(16,24*scale);
     c.fillStyle='#eadaba';c.textAlign='center';c.font=size+'px "JetBrains Mono", monospace';
     let last=-Infinity;
     for(let nm=385;nm<=700;nm++){
@@ -136,7 +136,7 @@ export function ocular(canvas:HTMLCanvasElement) {
       c.fillRect(0,sign*H*.77,Math.max(1,scale*.8),-sign*H*.53);
     }
     c.globalAlpha=.94;
-    c.font=Math.max(17,23*scale)+'px "JetBrains Mono", monospace';
+    c.font=Math.max(19,27*scale)+'px "JetBrains Mono", monospace';
     c.fillText(centre.toFixed(1).replace('.',',')+' нм',0,H*1.21+10*scale);
     c.restore();
   }
