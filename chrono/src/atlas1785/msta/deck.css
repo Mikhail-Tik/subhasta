@@ -28,3 +28,9 @@
 @media (max-width:880px){.voyage .pop.sight{width:39vw;font-size:15px}.voyage .quick button{font-size:14px}.voyage .quick{inset:auto 1.5% 2%}.voyage .quick button{margin:0 1px;padding:.42em .54em}}
 @media (max-aspect-ratio:6/5){.voyage .pop.sight,.voyage .pop.sight.right{top:auto;bottom:2%;left:3%;width:94%;max-height:39dvh;transform:none}.voyage .mobile{display:block;position:absolute;pointer-events:none;top:4%;left:4%;width:92%;text-align:center;font-size:18px}.voyage .quick{bottom:4%}.voyage .quick button{font-size:14px}.voyage .quick span{display:none}.voyage .primary{opacity:1;top:77%!important;width:auto!important;height:auto!important;white-space:nowrap;min-height:44px}}
 @media (max-height:450px) and (orientation:landscape){.voyage .pop{max-height:96dvh}.voyage .quick button{font-size:13px}}
+.voyage .section-line{position:relative;margin:1.6em 0 2em;width:100%;height:5em;border-left:1px dashed #ead3a2;border-bottom:1px dashed #ead3a2;font-size:.88em;background:linear-gradient(to top left,transparent 49%,#97d3e0 49%,#97d3e0 51%,transparent 51%);transform:scaleX(-1)}
+.voyage .section-line>*{position:absolute;transform:scaleX(-1);color:#ffe3a1;font-weight:400;font-style:normal}
+.voyage .section-line span{right:0;top:-1.4em}
+.voyage .section-line i{right:2%;bottom:.6em}
+.voyage .section-line b{left:0;bottom:1.2em}
+.voyage .section-line small{width:100%;text-align:center;top:100%}

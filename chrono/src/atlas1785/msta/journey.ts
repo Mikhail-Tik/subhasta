@@ -15,12 +15,26 @@ export const waiting=(s:State)=>s.stage===6&&!s.p.fork&&s.p.z>=206&&s.p.z<211&&!
 export function point(s:State,x:number,y:number){
  s.x=clamp(x,left,left+sx*(cols-1));s.y=clamp(y,top,top+sy*(rows-1))
 }
+// Hit both captions and the meanders. The upper Volga doubles back over the Tvertsa.
+const targets=[
+ [[47,522],[125,437],[189,458],[158,550],[231,398],[291,390],[333,343],[374,269],[405,238],[479,189],[557,158]],
+ [[367,353],[422,328],[473,292],[536,278],[599,321],[477,376]],
+ [[661,325],[722,340],[779,312],[855,353],[870,298],[931,276],[981,234],[926,187]]
+]
+export function riverAt(x:number,y:number){
+ let d=144**2,hit=0
+ targets.forEach((arm,j)=>{for(const [u,v] of arm){
+   const ds=(x-u)**2+(y-v)**2
+   if(ds<d){hit=j+1;d=ds}
+ }})
+ return hit
+}
 export function touch(s:State,x:number,y:number){
  const {stage}=s
  if(stage===3||stage===4){
    point(s,x,y)
    if(stage===3){
-     s.route=x>319&&x<626?2:x<=319?1:3
+     s.route=riverAt(x,y)
      return
    }
    if(x<left-44||x>left+sx*(cols-1)+44||y<top-40||y>top+sy*(rows-1)+45)return

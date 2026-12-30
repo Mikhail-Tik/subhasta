@@ -1,7 +1,8 @@
+import {engrave} from './engraving'
 import sheet from '../truscott.webp?url'
 import {type C,paper,line,grad,patch,random} from './canvas'
 import {brush,oval,tone} from './cloth'
-import {type State} from './journey'
+import {riverAt,type State} from './journey'
 import {clamp,fade} from './pilot'
 import {cols,rows,left,top,sx,sy,divide,cell,xOf,yOf,height,trail,side} from './water'
 import {arm,palm} from './boat'
@@ -69,7 +70,7 @@ function pitcher(c:C,s:State){
  brush(c,'#fae0a1','M0 0Q-5 -5 6 -31L12 -36M22 -33Q28 -17 44 -7M24 -36Q31 -20 48 -9',2)
  brush(c,'#6c3b1b','M16 -9L13 -14Q10 -11 5 -9M18 -24L27 -12',2)
  c.translate(78,-32);c.scale(-.54,.54);c.rotate(-.46)
- c.drawImage(sleeve,-895,-120,960,240);c.drawImage(hand,-119,-71,165,143);c.restore()
+ c.drawImage(sleeve,0,0,880,360,-2460,-120,2150,240);c.drawImage(sleeve,-895,-120,960,240);c.drawImage(hand,-119,-71,165,143);c.restore()
 }
 function pour(c:C,s:State){
  relief??=hillshade()
@@ -118,7 +119,8 @@ function teacher(c:C,s:State){
  c.save();c.translate(1208,405);c.rotate(.07+aim*.17+.04*Math.sin(t*1.4))
  brush(c,grad(c,-42,112,'#67715b','#314139','#1d2924'),'M-8 -47Q26 -56 32 1L43 80Q29 109 -92 59L-90 10L-13 15Z')
  patch(c,'#c1a36c',-91,8,-78,11,-85,63,-97,61)
- line(c,'#453320',5,-95,55,-301,-48);line(c,'#ebb76c',1.6,-95,52,-298,-48)
+ const end=s.route===2?-553:-203
+ line(c,'#453320',5,-95,39,end,128);line(c,'#ebb76c',1.6,-95,37,end+1,126)
  c.translate(-109,27);c.scale(-.52,.52);c.rotate(.46);hand??=palm();c.drawImage(hand,-119,-71,165,143);c.restore()
 }
 export function chart(c:C,s:State){
@@ -128,8 +130,9 @@ export function chart(c:C,s:State){
  if(print.naturalWidth){
    c.save();c.translate(629,339);c.rotate(h*Math.PI/2)
    const scale=(.12+h*.97)*17340/print.naturalWidth
-   c.scale(scale,scale)
+   c.save();c.scale(scale,scale)
    c.drawImage(print,-3670*print.naturalWidth/17340,-2575*print.naturalWidth/17340)
+   c.restore();c.scale(.12+h*.97,.12+h*.97);engrave(c,.12+h*.97)
    c.restore()
  }
  c.fillStyle=s.stage===4?'#402e1ca1':'#f9e5b5a1';c.fillRect(0,0,1280,720)
@@ -145,14 +148,18 @@ export function chart(c:C,s:State){
      brush(c,'#fff0bc',d,14)
      brush(c,s.route===i+1?'#a04122':'#305963',d,8)
    })
+   for(const [x,y,a] of [[151,390,2.6],[462,263,2.2],[438,325,2.48],[805,301,-.32],[954,260,-.7]]){
+     c.save();c.translate(x,y);c.rotate(a)
+     patch(c,forest,12,0,-11,-10,-7,0,-11,10);c.restore()
+   }
    c.setLineDash([4,6]);line(c,'#9b4224',8,614,331,645,334);c.setLineDash([])
    for(const [x,y] of [[335,343],[628,333],[984,231]]){oval(c,ink,x,y,9,9);oval(c,gold,x,y,5,5)}
    label(c,'Вышний Волочёк',632,236,29);line(c,ink,1.6,628,245,628,320)
    plate(c,'Волга',189,458,s.route===1);plate(c,'Тверца',477,376,s.route===2);plate(c,'Мста',855,353,s.route===3)
    plate(c,'К Каспию',158,550);plate(c,'К Петербургу',926,187)
    if(!s.route||s.moved){
-     const x=s.x<=319?189:s.x<626?477:855
-     oval(c,'#893919',x,x===189?410:x===477?425:402,7,7)
+     const x=[0,189,477,855][riverAt(s.x,s.y)]
+     if(x)oval(c,'#893919',x,x===189?410:x===477?425:402,7,7)
    }
    label(c,'Схема пути по листу 1776 года',630,560,25)
    c.globalAlpha=1;teacher(c,s)

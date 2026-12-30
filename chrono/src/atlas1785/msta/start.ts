@@ -1,3 +1,4 @@
+import {prepareDetail} from './engraving'
 import {prepareGate} from './gate'
 import {prepareWharf} from './wharf'
 import {display} from './display'
@@ -51,7 +52,7 @@ export function start(host:HTMLElement){
    if(index>=0){past.length=index+1;index=-1}
    page='';pop.hidden=true;arrows.replaceChildren();nav.hidden=false
    next.hidden=!advance(s);audio.quiet(false);manual()
-   if(from?.isConnected)from.focus({preventScroll:true});else canvas.focus({preventScroll:true})
+   if(from?.isConnected&&from.matches(':focus-visible'))from.focus({preventScroll:true});else canvas.focus({preventScroll:true})
    from=null
  }
  function rewind(){
@@ -81,10 +82,10 @@ export function start(host:HTMLElement){
    const oar=s.stage===1||s.stage===6
    const dx=oar?horizontal||-vertical||steering:horizontal
    const span=dt*speed,count=Math.max(1,Math.ceil(span*60-.0001))
-   const before=s.stage
+   const before=s.stage,armed=waiting(s)
    for(let i=0;i<count;i++){
      tick(s,span/count,dx,vertical,auto)
-     if(before!==s.stage){release();break}
+     if(before!==s.stage||(!armed&&waiting(s))){release();break}
    }
    if(!holding&&decay>0){decay-=dt;if(decay<=0)steering=0}
    record()
@@ -94,7 +95,7 @@ export function start(host:HTMLElement){
  const {canvas,wake}=display(host,(c,dt,spare)=>{
    if(!page)frame(dt)
    draw(c,s,spare,auto)
-   if(s.stage>=2&&!preparing){preparing=1;prepareGate()}
+   if(s.stage>=2&&!preparing){preparing=1;prepareGate();prepareDetail()}
    if(s.stage>=3&&preparing===1){preparing=2;prepareWharf()}
    const msg=message(s),button=advance(s)
    if(mobile.textContent!==msg){mobile.textContent=msg;canvas.setAttribute('aria-label',names[s.stage]+'. '+msg)}
@@ -105,7 +106,7 @@ export function start(host:HTMLElement){
    canvas.dataset.z=s.p.z.toFixed(3);canvas.dataset.x=s.p.x.toFixed(3)
    canvas.dataset.auto=String(auto);canvas.dataset.wet=String(s.p.wet)
    if(page)return false
-   if(s.stage===7&&s.age>=9)return false
+   if(s.stage===7&&s.age>=16)return false
    if(s.stage===4&&!auto&&!holding&&!keys.size&&s.age-(s.pours.at(-1)?.t??0)>1.55){
      clearTimeout(timer)
      timer=window.setTimeout(()=>{idle=45;wake()},(45-idle)*1000)
@@ -140,7 +141,7 @@ export function start(host:HTMLElement){
    if(kind==='see'){
      const [marks,tryIt,why]=notes(s)
      pop.classList.add('sight')
-     if(s.stage===4&&s.x<449)pop.classList.add('right')
+     if(s.stage===2||s.stage===3||s.stage===4&&s.x<449)pop.classList.add('right')
      pop.innerHTML=close+'<h2>Что я вижу</h2>'+marks.map(([, ,text],i)=>'<p class="mark" data-mark="'+i+'"><b>'+(i+1)+'</b>'+text+'</p>').join('')+'<p>'+tryIt+'</p><details><summary>Почему так</summary><p>'+why+'</p><small>'+source(s)+'</small></details>'
      pop.querySelector('details')!.ontoggle=leaders
    }else if(kind==='guide'){
@@ -151,6 +152,8 @@ export function start(host:HTMLElement){
    }else{
      let links=''
      for(let i=0;i<past.length;i++)if(i===0||past[i-1].stage!==past[i].stage)links+='<button data-stop="'+i+'">'+past[i].stage+' · '+names[past[i].stage]+'</button>'
+     const fork=past.findIndex(waiting)
+     if(fork>=0)links+='<button data-stop="'+fork+'">Снова выбрать рукав</button>'
      pop.innerHTML=close+'<h2>Пауза</h2><button data-go>Продолжить</button><button data-hush></button><a href="?all">Выйти</a><h3>Вернуться к моменту · <output></output></h3><input type="range" min="0" max="'+(past.length-1)+'" aria-label="Момент пути"><div>'+links+'</div><small>Перетащите ползунок и продолжите с выбранного места. Shift ускоряет ход.</small>'+(s.stage===7?'<p>'+life+'</p>':'')
      const range=el<HTMLInputElement>('input[type=range]')
      range.value=String(index<0?past.length-1:index)
@@ -195,7 +198,7 @@ export function start(host:HTMLElement){
    }
  }
  canvas.onpointermove=e=>{
-   if(page)return
+   if(page||s.stage===7)return
    manual()
    const [x,y]=coords(e)
    if(s.stage===1||s.stage===6){
@@ -219,6 +222,7 @@ export function start(host:HTMLElement){
    else if(s.stage===5){s.lift=clamp(s.lift-d/355);s.moved=true}
    else{steering=clamp(steering*.79+d*.039,-1,1);decay=.28}
  }
+ window.addEventListener('pointermove',()=>{if(!page&&s.stage!==7&&(idle>0||auto))manual()})
  window.addEventListener('keydown',e=>{
    if(e.metaKey||e.ctrlKey||e.altKey)return
    if(e.code==='Escape'){e.preventDefault();if(!e.repeat)show(page?'':'pause');return}
@@ -236,6 +240,7 @@ export function start(host:HTMLElement){
    if(!/^(Arrow(Up|Down|Left|Right)|Key[WASD]|Shift(Left|Right)|Space|Enter)$/.test(e.code))return
    if(e.code==='Enter'&&document.activeElement?.matches('button'))return
    e.preventDefault();audio.wake()
+   if(e.repeat&&waiting(s))return
    if(['Space','Enter'].includes(e.code)){if(!e.repeat)primary()}
    else keys.add(e.code)
  })

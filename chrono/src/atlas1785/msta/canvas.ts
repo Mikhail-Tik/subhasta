@@ -1,6 +1,6 @@
 export type C=CanvasRenderingContext2D
 export function paper(w:number,h:number){
- const c=document.createElement('canvas');c.width=w;c.height=h;return c.getContext('2d')!
+ const c=document.createElement('canvas');c.width=w;c.height=h;return c.getContext('2d',{willReadFrequently:true})!
 }
 export function random(seed=33){return ()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)}
 export function patch(c:C,color:string|CanvasGradient,x:number,y:number,...a:number[]){
