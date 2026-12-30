@@ -1,10 +1,9 @@
 import { angle, clamp, contrast, lines, type Sample, wavelength } from './physics';
 import { paint, random } from './bench';
 
-const tau = 2*Math.PI;
-const color = (nm:number) => nm<410?'#7241ff':nm<440?'#9750ff':nm<471?'#1754ff':nm<480?'#2387ff':
-  nm<490?'#1bbdff':nm<513?'#00ff99':nm<520?'#39ff71':nm<540?'#9aff54':nm<580?'#e0ff23':nm<600?'#ffbf13':'#ff3614';
+import { aperture, ink as color, lessonField, shadeAt, type OpticalState } from './light';
 
+const tau = 2*Math.PI;
 /** The field in the eyepiece. For a fixed angle of the tube all marks and lines
  * use the same tangent projection. A tap on the glass inverts that projection. */
 export function ocular(canvas:HTMLCanvasElement) {
@@ -54,12 +53,15 @@ export function ocular(canvas:HTMLCanvasElement) {
   function aim(centre:number,offset:number) {
     return clamp(wavelength(angle(centre)+Math.atan(offset/f)),400,650);
   }
-  function draw(t:number,centre:number,slit:number,dark:number,sample:Sample,second:number) {
+  function draw(t:number,centre:number,slit:number,dark:number,sample:Sample,second:number,mode:OpticalState) {
     c.drawImage(rim,0,0);c.save();c.translate(w*.5,cy);
     const R=Math.min(w*.476,h*.88);
     const H=Math.min(h*.241,w*.205);
     const rad=angle(centre), x=(nm:number)=>f*Math.tan(angle(nm)-rad);
     c.beginPath();c.arc(0,0,R*.981,0,tau);c.clip();
+    if(mode.lesson!=='search'){
+      lessonField(c,w,h,slit,mode);c.restore();return;
+    }
     const pulse=.965+.024*Math.sin(t*28)+.011*Math.sin(t*21);
     c.globalCompositeOperation='lighter';
     function band(pos:number,radius:number,ink:string,opacity:number,blur=1) {
@@ -71,9 +73,11 @@ export function ocular(canvas:HTMLCanvasElement) {
     const drawLine=(nm:number,intensity:number) => {
       const pos=x(nm);
       if(Math.abs(pos)>R*1.1)return;
+      if(sample==='ore' && mode.stencil>0 && pos<(2*mode.stencil-1)*R &&
+          shadeAt(nm,centre,f,(aperture(slit)*2+13)*scale))return;
       const ink=color(nm);
       const power=intensity*pulse;
-      const width=(1.55+slit**2*18)*scale;
+      const width=aperture(slit)*scale;
       band(pos,73*scale+2*width,ink,.115*power,1.22);
       band(pos,22*scale+width,ink,.26*power,1.06);
       band(pos,6*scale+width,ink,.76*power,1.025);
@@ -101,8 +105,20 @@ export function ocular(canvas:HTMLCanvasElement) {
     const mask=c.createLinearGradient(0,-1.42*H,0,1.42*H);
     for(const [p,col] of [[0,'#05060900'],[.069,'#050609'],[.113,'#050609fc'],[.175,'#05060911'],[.4,'#05060900'],[.68,'#05060900'],[.825,'#0506090e'],[.89,'#050609fc'],[.94,'#050609'],[1,'#05060900']] as const)mask.addColorStop(p,col);
     c.fillStyle=mask;c.fillRect(-R,-1.42*H,2*R,2.84*H);
+    if(mode.stencil>0&&sample==='ore'){
+      // Sweep a mask over the observed lines. The template is the reference
+      // spectrum through the same prism, so it also moves with the tube.
+      c.save();c.beginPath();c.rect(-R,-H*1.06,2*R*mode.stencil,H*2.12);c.clip();
+      for(const [nm] of lines.zinc){
+        const at=x(nm),half=scale*(aperture(slit)*2+5);
+        c.fillStyle='#0d0e15';c.fillRect(at-half,-H*1.04,2*half,H*2.08);
+        c.fillStyle='#bfa779';c.fillRect(at-scale,-H,scale*2,H*.09);
+      }
+      c.restore();
+      if(mode.stencil<1){c.fillStyle='#efc580';c.fillRect((2*mode.stencil-1)*R,-H,2*scale,H*2);}
+    }
     // Scale and the vertical measuring thread with its two sight marks
-    const y=-H*1.13, size=Math.max(12,15*scale);
+    const y=-H*1.13, size=Math.max(14,20*scale);
     c.fillStyle='#eadaba';c.textAlign='center';c.font=size+'px "JetBrains Mono", monospace';
     let last=-Infinity;
     for(let nm=385;nm<=700;nm++){
@@ -120,7 +136,7 @@ export function ocular(canvas:HTMLCanvasElement) {
       c.fillRect(0,sign*H*.77,Math.max(1,scale*.8),-sign*H*.53);
     }
     c.globalAlpha=.94;
-    c.font=Math.max(15,18*scale)+'px "JetBrains Mono", monospace';
+    c.font=Math.max(17,23*scale)+'px "JetBrains Mono", monospace';
     c.fillText(centre.toFixed(1).replace('.',',')+' нм',0,H*1.21+10*scale);
     c.restore();
   }

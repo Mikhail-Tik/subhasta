@@ -1,11 +1,13 @@
 import * as T from 'three';
 import { sound } from './audio';
-import { laboratory, V, wheel, wick } from './bench';
+import { laboratory, V, wick } from './bench';
 import { hand } from './hand';
 import { galliumDrop } from './metal';
 import { ocular } from './ocular';
 import { clamp, contrast, ease, type Sample, violet, warmth } from './physics';
+import { identify, opticalState, type Lesson, signatures } from './light';
 import './desk.css';
+import './light.css';
 
 type View = 'desk'|'eye'|'palm';
 const samples:Record<Sample,string>={sodium:'Натрий',zinc:'Цинк',copper:'Медь',ore:'Руда'};
@@ -16,23 +18,28 @@ const controls=`
       <div><a href="#chemistry">Химия</a><time></time></div>
       <div class="ga-tools">
         <button class="ga-sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="ga-waves"/></svg>Звук</button>
-        <button class="ga-about">Об опыте</button>
+        <button class="ga-about">Почему?</button>
+        <button class="ga-hide" aria-label="Скрыть подписи" title="Вернуть касанием или клавишей H">⛶</button>
       </div>
     </header>
     <div class="ga-intro"><small>Вам 37 лет</small>Вы — Поль Эмиль Лекок де Буабодран</div>
-    <button class="ga-tip">Погасить лампу</button>
+    <button class="ga-tip">Взглянуть в окуляр</button>
     <div class="ga-message" aria-live="polite"></div>
-    <label class="ga-scale">Щель <span>уже</span><input type="range" min="0" max="100" value="65" aria-label="Ширина щели"><span>шире</span></label>
+    <div class="ga-choices">
+      <button class="ga-select" aria-expanded="false">Пробы</button>
+      <div hidden class="ga-probes" role="group" aria-label="Пробы"><button data-sample="lamp">Лампа</button>${Object.entries(samples).map(([id,name])=>'<button data-sample="'+id+'">'+name+'</button>').join('')}<button data-sample="match">Угадай</button></div>
+    </div>
+    <label class="ga-scale"><b aria-hidden="true"></b><span>Щель</span><input type="range" min="0" max="100" value="65" aria-label="Ширина щели"></label>
+    <label class="ga-negative">Закройте цинк<input type="range" value="0" min="0" max="100" aria-label="Трафарет цинка"></label>
     <div class="ga-temp"><small>Галлий на ладони</small><output></output></div>
     <footer>
       <nav aria-label="Место опыта">
         <button data-view="desk">Стол</button><button data-view="eye">Окуляр</button><button data-view="palm">Ладонь</button>
       </nav>
       <span class="ga-note">Дома не повторяйте. Искра и соли — только в лаборатории.</span>
-      <div class="ga-probes" role="group" aria-label="Пробы">${Object.entries(samples).map(([id,name])=>'<button data-sample="'+id+'">'+name+'</button>').join('')}</div>
       <div class="ga-actions"><button class="ga-close">Ближе</button><button class="ga-again">Ещё раз</button></div>
     </footer>
-    <button class="ga-hide" title="Вернуть касанием или клавишей H">Скрыть подписи</button>
+
   </div>
   <div class="ga-cover"></div>
   <dialog aria-label="Об опыте">
@@ -50,6 +57,17 @@ const controls=`
 export async function gallium(host:HTMLElement) {
   const root=document.createElement('section');
   root.className='ga';root.setAttribute('aria-label','Галлий. Опыт Лекока де Буабодрана');
+  // A usable aperture is painted before WebGL, texture decoding or the first shader compilation.
+  root.innerHTML=`<div class="ga-loading"><small>Франция · 27 августа 1875</small>
+    <h1>Вы — Поль Эмиль Лекок де Буабодран</h1>
+    <div class="ga-beam"><i></i></div>
+    <label>Пока глаза привыкают, измените ширину щели
+      <input aria-label="Щель лампы" type="range" value="78"></label>
+    <p>Дома не повторяйте. Искра и соли — только в лаборатории.</p></div>`;
+  host.append(root);
+  const loading=root.firstElementChild as HTMLElement, jaw=loading.querySelector('input')!;
+  jaw.oninput=()=>loading.style.setProperty('--slit',1+Number(jaw.value)*.29+'px');
+  await new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())));
   const renderer=new T.WebGLRenderer({antialias:true,alpha:false});
   const scene=new T.Scene(), camera=new T.PerspectiveCamera(31,1,.004,5);
   const canvas=renderer.domElement, glass=document.createElement('canvas');
@@ -59,12 +77,20 @@ export async function gallium(host:HTMLElement) {
   const arm=await hand(scene,bench), drop=galliumDrop(scene,renderer,bench.noiseMap,wick);
   root.append(canvas,glass);
   root.insertAdjacentHTML('beforeend',controls);
-  host.append(root);
   const select=<E extends Element=HTMLElement>(s:string)=>root.querySelector<E>(s)!;
   const hint=select('.ga-tip'), intro=select('.ga-intro'), message=select('.ga-message'), ui=select('.ga-ui');
-  const slider=select<HTMLInputElement>('input'), dialog=select<HTMLDialogElement>('dialog');
+  const slider=select<HTMLInputElement>('.ga-scale input'), dialog=select<HTMLDialogElement>('dialog');
   const cover=select('.ga-cover'), temp=select('output'), closer=select('.ga-close'), speaker=select('.ga-sound');
-  let view:View='desk', sample:Sample='zinc', centre=480, slit=.65;
+  const optic=opticalState(), choices=select('.ga-choices'), dropdown=select('.ga-probes');
+  const picker=select('.ga-select'), negative=select<HTMLInputElement>('.ga-negative input');
+  let view:View='desk', sample:Sample='zinc', centre=480, slit=Number(jaw.value)/100;
+  let first=true, revisit=false, matchCount=0, adjusted=false;
+  function jaws(value:number){
+    slit=clamp(value);
+    slider.value=String(Math.round(slit*100));
+    root.style.setProperty('--jaw',(.08+slit**2*1.14)+'em');
+  }
+  jaws(slit);
   let clock=0, switched=0, extinguished=Infinity, selected=0, adapted=0, found=Infinity, repeat=Infinity;
   let heading=0, pitch=0, zoom=0, targetZoom=0;
   let started=false, muted=false, clean=false, breath=0;
@@ -110,17 +136,39 @@ export async function gallium(host:HTMLElement) {
     root.dataset.view=view;
     const palm=view==='palm', scope=view==='eye';
     glass.hidden=!scope;canvas.hidden=scope;
-    select('.ga-probes').hidden=select('.ga-scale').hidden=!scope;
+    root.dataset.lesson=optic.lesson;
+    choices.hidden=!scope;
+    dropdown.hidden=true;picker.setAttribute('aria-expanded','false');
+    picker.textContent=(optic.lesson==='lamp'?'Лампа':optic.lesson==='match'?'Пробы':samples[sample])+'  ▾';
+    select('.ga-scale').hidden=!scope||optic.lesson==='match';
+    select('.ga-negative').hidden=!scope||optic.lesson!=='search'||sample!=='ore'||optic.stencil>=1;
     select('.ga-actions').hidden=select('.ga-temp').hidden=!palm;
     select('.ga-note').hidden=view!=='desk';
     select('time').textContent=palm?'Франция  ·  1876 год':'Франция  ·  27 августа 1875';
     root.querySelectorAll<HTMLElement>('button[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
-    root.querySelectorAll<HTMLElement>('[data-sample]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sample===sample)));
+    root.querySelectorAll<HTMLElement>('[data-sample]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sample===(['lamp','match'].includes(optic.lesson)?optic.lesson:sample))));
     hint.hidden=intro.hidden=true;prompt('');
+  }
+  function teach(id:Lesson){
+    optic.lesson=id;adjusted=false;
+    if(id==='salt') sample='sodium';
+    if(id==='spark')sample='zinc';
+    if(id==='match'){
+      optic.offset=0;optic.choice=-1;
+      optic.unknown=signatures[matchCount++%2];
+    }
+    if(id==='lamp'||id==='spark')jaws(.82);
+    selected=clock;labels();
+  }
+  function weighSignature(index:number){
+    optic.choice=index;optic.offset=index?1:-1;
+    audio.play('glass');
   }
   function choose(id:Sample){
     touch();audio.play('glass');
+    optic.lesson='search';optic.stencil=0;negative.value='0';
     sample=id; selected=clock; adapted=clock;
+    if(id==='ore'&&!Number.isFinite(found))jaws(.65);
     // Replicate the mount turning to the comparison lines. The ore keeps the
     // zinc setting so a new mark can be found relative to the known pattern.
     if(id==='sodium')centre=589;
@@ -133,18 +181,28 @@ export async function gallium(host:HTMLElement) {
     touch();audio.play(id==='palm'?'sleeve':'move');
     view=id; switched=clock; heading=pitch=zoom=targetZoom=0;
     closer.textContent='Ближе';breath=0;
-    if(id==='eye') { extinguished=clock-4;adapted=clock;selected=clock; }
-    if(id==='desk')extinguished=Infinity;
+    if(id==='eye') {
+      if(!Number.isFinite(extinguished)&&optic.lesson==='lamp')adjusted=false;
+      if(Number.isFinite(extinguished)&&optic.lesson==='lamp')teach('spark');
+      adapted=clock;selected=clock;
+    }
+    if(id==='desk'){extinguished=Infinity;optic.lesson='lamp';revisit=true;adjusted=false;}
     labels();
   }
   function lamp(){
     touch();
     if(Number.isFinite(extinguished)){if(clock-extinguished>1.75)go('eye');return;}
-    extinguished=clock;audio.play('sleeve');
+    go('eye');
   }
   hint.onclick=lamp;
+  picker.onclick=()=>{dropdown.hidden=!dropdown.hidden;picker.setAttribute('aria-expanded',String(!dropdown.hidden));};
+  negative.oninput=()=>{optic.stencil=Number(negative.value)/100;};
+  negative.onpointerdown=()=>{touch();audio.play('move');};
   root.querySelectorAll<HTMLElement>('button[data-view]').forEach(b=>b.onclick=()=>go(b.dataset.view as View));
-  root.querySelectorAll<HTMLElement>('[data-sample]').forEach(b=>b.onclick=()=>choose(b.dataset.sample as Sample));
+  root.querySelectorAll<HTMLElement>('[data-sample]').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.sample!;
+    if(id==='match'||id==='lamp'){touch();audio.play('glass');teach(id);}else choose(id as Sample);
+  });
   select('.ga-again').onclick=()=>go('palm');
   function magnify(x:number){
     targetZoom=clamp(x);closer.textContent=targetZoom>.5?'Дальше':'Ближе';
@@ -152,11 +210,15 @@ export async function gallium(host:HTMLElement) {
   closer.onclick=()=>magnify(targetZoom>.5?0:1);
   message.onclick=event=>{
     const action=(event.target as HTMLElement).dataset.action;
+    if(action==='flash'){
+      go('desk');extinguished=clock;audio.play('sleeve');return;
+    }
+    if(action==='salt'||action==='match'){audio.play('glass');teach(action);}
     if(action==='ore')choose('ore');
     if(action==='second'){repeat=clock;audio.play('glass');}
     if(action==='palm')go('palm');
   };
-  slider.oninput=()=>{touch();slit=Number(slider.value)/100;};
+  slider.oninput=()=>{touch();jaws(Number(slider.value)/100);adjusted=true;};
   slider.onpointerdown=()=>{touch();audio.play('click');};
 
   const marker=V();
@@ -164,7 +226,12 @@ export async function gallium(host:HTMLElement) {
   function drag(e:PointerEvent){
     if(!down)return;
     const dx=e.clientX-down.x, dy=e.clientY-down.y;
-    if(view==='eye') centre=eye.aim(down.centre,-dx*canvas.width/root.clientWidth);
+    if(view==='eye'&&optic.lesson==='match'){
+      optic.offset=clamp((e.clientY-root.clientHeight*(ratio()<1?.439:.505))/Math.min(root.clientHeight*.15,root.clientWidth*.158),-1,1);
+      optic.choice=-1;
+    }
+    else if(view==='eye'&&optic.lesson!=='search'){jaws(e.clientX/root.clientWidth);adjusted=true;}
+    else if(view==='eye') centre=eye.aim(down.centre,-dx*canvas.width/root.clientWidth);
     else {
       heading=down.heading-dx*3/root.clientWidth;
       pitch=clamp(down.pitch+dy*2.2/root.clientHeight,-.32,.88);
@@ -181,20 +248,29 @@ export async function gallium(host:HTMLElement) {
     field.onpointercancel=()=>{down=undefined;};
     field.onpointerup=e=>{
       if(!down)return;
+      if(view==='eye'&&optic.lesson==='match'){
+        const d=e.clientY-root.clientHeight*(ratio()<1?.439:.505);
+        if(Math.abs(d)>root.clientHeight*.04)weighSignature(d>0?1:0);
+        else{optic.choice=-1;optic.offset=0;}
+        down=undefined;return;
+      }
       if(Math.hypot(e.clientX-down.x,e.clientY-down.y)<6) {
         if(view==='desk'){
           if(Math.hypot(e.clientX-marker.x,e.clientY-marker.y)<.13*root.clientHeight)lamp();
           else if(Number.isFinite(extinguished))go('eye');
           else if(Math.abs(e.clientX-root.clientWidth/2)<root.clientWidth*.16)dialog.showModal();
         }else if(view==='eye'){
-          centre=eye.aim(centre,(e.clientX/root.clientWidth-.5)*canvas.width);audio.play('click');
+          if(optic.lesson==='search')centre=eye.aim(centre,(e.clientX/root.clientWidth-.5)*canvas.width);
+          else {jaws(e.clientX/root.clientWidth);adjusted=true;}
+          audio.play('click');
         }else magnify(targetZoom>.5?0:1);
       }
       down=undefined;
     };
     field.onwheel=e=>{
       e.preventDefault();
-      if(view==='eye')centre=eye.aim(centre,e.deltaY*.45);
+      if(view==='eye'&&optic.lesson==='search')centre=eye.aim(centre,e.deltaY*.45);
+      else if(view==='eye'){jaws(slit-Math.sign(e.deltaY)*.09);adjusted=true;}
       else magnify(targetZoom-Math.sign(e.deltaY)*.22);
     };
   }
@@ -202,14 +278,18 @@ export async function gallium(host:HTMLElement) {
     if(dialog.open||e.altKey||e.ctrlKey||e.metaKey)return;
     if(e.code==='KeyH'){clutter(!clean);return;}
     if(e.key==='Escape'){if(clean)clutter(false);else go('desk');return;}
-    if(e.target===slider)return;
+    if(e.target instanceof HTMLInputElement)return;
+    if(view==='eye'&&optic.lesson==='match'){
+      if(e.key==='ArrowDown'||e.key==='ArrowUp')weighSignature(e.key==='ArrowDown'?1:0);
+      return;
+    }
     if(e.code==='Space'&&!(e.target instanceof HTMLButtonElement)){
       e.preventDefault();if(view==='desk')lamp();else if(view==='palm')magnify(1-targetZoom);
     }
     if(view==='eye'){
       if(e.key==='ArrowLeft'||e.key==='ArrowRight')centre=clamp(centre+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?5:.5),400,650);
       if(e.key==='ArrowUp'||e.key==='ArrowDown'){
-        slit=clamp(slit+(e.key==='ArrowUp'?.05:-.05));slider.value=String(slit*100);
+        jaws(slit+(e.key==='ArrowUp'?.05:-.05));adjusted=true;
       }
     }
   },options);
@@ -225,20 +305,21 @@ export async function gallium(host:HTMLElement) {
     const power=ease((since-1.25)/.12);
     const lit=1-ease((since-.91)/.27);
     bench.update(clock,lit,power,sample);
-    arm.update(clock,false,since,lit,.011);
+    const tube=since<0||since>2.12;
+    arm.update(clock,false,tube?(since<0?age:since-2.12):since,lit,.011,tube);
     drop(false,clock,0,arm.contact,arm.wrist.quaternion);
     const fov=31-zoom*8, narrow=Math.min(1,ratio()/1.57);
-    look(V(0,.135+.003*Math.sin(clock*1.25),0),.78/narrow,.36+.004*Math.sin(clock*.84),fov);
+    look(V(.036,.135+.003*Math.sin(clock*1.25),0),.866/narrow,.36+.004*Math.sin(clock*.84),fov);
     camera.updateMatrixWorld();
-    marker.copy(Number.isFinite(extinguished)?bench.eyepiece:wheel).project(camera);
+    marker.copy(bench.eyepiece).project(camera);
     marker.x=(marker.x+1)*root.clientWidth*.5;marker.y=(1-marker.y)*root.clientHeight*.5;
-    intro.hidden=age>7||since>0;
-    hint.hidden=since>=0&&since<2.18;
-    const call=since>=0?'Взглянуть в окуляр':'Погасить лампу';
+    intro.hidden=age>7||since>0||revisit;
+    hint.hidden=since>=0&&since<3.22;
+    const call=since>=0?'Посмотреть на искру':'Свет лампы в окуляре';
     if(hint.textContent!==call)hint.textContent=call;
     const bound=Math.min(root.clientWidth*.85,Math.max(213,root.clientWidth*.22));
     hint.style.left=clamp(marker.x,bound,root.clientWidth-20)+'px';
-    hint.style.top=clamp(marker.y,root.clientHeight*.28,root.clientHeight*.75)+'px';
+    hint.style.top=clamp(marker.y,root.clientHeight*.28,root.clientHeight*.72)+'px';
     audio.update(power);
     renderer.render(scene,camera);
   }
@@ -246,10 +327,25 @@ export async function gallium(host:HTMLElement) {
     const dark=clock-adapted;
     const second=ease((clock-repeat)/1.2);
     const ore=sample==='ore';
-    if(!ore){
+    const lesson=optic.lesson;
+    if(lesson==='lamp'){
+      if(!adjusted||slit>.36)prompt('Сузьте щель. Как меняется радуга?');
+      else prompt('Видны все цвета. Погасить лампу →','flash');
+    }else if(lesson==='spark'){
+      if(!adjusted||slit>.35)prompt('Куда делись цвета? Сузьте ту же щель');
+      else prompt('Полоска — свет щели одного цвета. К натрию →','salt');
+    }else if(lesson==='salt'){
+      if(clock-selected<3.1)prompt('Натрий в поваренной соли так же окрашивает пламя');
+      else prompt('У каждого элемента свои цвета. Угадать пробу →','match');
+    }else if(lesson==='match'){
+      if(optic.choice<0)prompt('Наложите пробу на знакомые полоски');
+      else if(identify(optic.unknown,signatures[optic.choice]))prompt('Все линии совпали. Теперь руда из Пьерфита →','ore');
+      else prompt('Полоски разошлись. Сдвиньте пробу');
+    }else if(!ore){
       if(clock-selected<3.6)prompt('У каждого элемента свой рисунок линий');
       else prompt('Сравнить с рудой из Пьерфита','ore');
-    }else if(!Number.isFinite(found)){
+    }else if(optic.stencil<.95&&!Number.isFinite(found))prompt('Заслоните знакомые линии цинка');
+    else if(!Number.isFinite(found)){
       if(Math.abs(centre-violet)>6)prompt(centre>violet?'Подведите нить к слабой линии слева':'Слабая линия правее нити');
       else if(slit>.31)prompt('Сузьте щель');
       else if(contrast(centre,slit,dark)<.73)prompt('Дайте глазам привыкнуть к темноте');
@@ -260,8 +356,12 @@ export async function gallium(host:HTMLElement) {
     }else if(clock-repeat<3.35)prompt('Две фиолетовые линии. Галлий.');
     else if(clock-repeat<6.8)prompt('Не его ли предсказал Менделеев?');
     else prompt('Взять галлий на ладонь','palm');
-    eye.draw(clock,centre,slit,dark,sample,second);
-    audio.update(.225);
+    if(Number.isFinite(found))optic.stencil=0;
+    const mask=ore&&lesson==='search'&&optic.stencil<.95&&!Number.isFinite(found);
+    select('.ga-negative').hidden=!mask;
+    select('.ga-scale').hidden=mask||lesson==='match';
+    eye.draw(clock,centre,slit,dark,sample,second,optic);
+    audio.update(lesson==='lamp'?0:.225);
   }
   function palm(age:number) {
     const heat=warmth(age);
@@ -289,10 +389,14 @@ export async function gallium(host:HTMLElement) {
     if(!dialog.open&&!document.hidden)clock+=dt;
     const age=clock-switched;
     zoom+=(targetZoom-zoom)*(1-Math.exp(-dt*4));
-    cover.style.opacity=String(1-ease(age/.58));
+    cover.style.opacity=String(1-ease(age/.42));
     if(view==='desk')desk(age,previous);
     else if(view==='eye')observe();
     else palm(age);
+    if(first){
+      first=false;loading.remove();jaws(Number(jaw.value)/100);
+      root.dataset.ready='true';
+    }
     raf=requestAnimationFrame(frame);
   }
   raf=requestAnimationFrame(frame);

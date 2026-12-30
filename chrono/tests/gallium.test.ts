@@ -61,3 +61,23 @@ describe('SCI-4 · лист для передачи в раздел «Химия
     expect(sheet.table).toEqual({ period: shells.length, group: 10 + outer, outer });
   });
 });
+
+import { aperture, identify, position, shadeAt } from '../src/gallium/light';
+
+describe('SCI-5 · одна и та же щель', () => {
+  it('у всех изображений общая ширина, а деления проходят в порядке длин волн', () => {
+    expect(aperture(.8)).toBeGreaterThan(aperture(.1));
+    const all = Object.values(lines).flat().map(([nm]) => nm).sort((a,b) => a-b);
+    for(let i=1;i<all.length;i++) expect(position(all[i])).toBeGreaterThan(position(all[i-1]));
+    expect(identify('zinc','sodium')).toBe(false);
+    expect(identify('zinc','zinc')).toBe(true);
+    expect(identify('sodium','sodium')).toBe(true);
+  });
+  it('трафарет закрывает цинк, пропускает обе линии галлия при разных наводках', () => {
+    for(const target of [480,417.2,404])for(const slit of [.1,.65,1]){
+      const mask=(nm:number)=>shadeAt(nm,target,1280*.845/.142,aperture(slit)*2+13);
+      for(const [nm] of lines.zinc)expect(mask(nm)).toBe(true);
+      for(const [nm] of lines.gallium)expect(mask(nm)).toBe(false);
+    }
+  });
+});

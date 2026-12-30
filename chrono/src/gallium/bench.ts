@@ -94,6 +94,7 @@ const fragmentShader = /* glsl */ `
 varying vec3 P, N;
 varying vec2 U;
 uniform vec3 tint, wick, electrode;
+uniform float breath;
 uniform float metal, lamp, arc, kind;
 uniform sampler2D noiseMap, ink;
 void main() {
@@ -146,6 +147,15 @@ void main() {
     c+=vec3(.54,.36,.16)*metal*rim*(.18+lamp*.65);
   }
   c*=1.+fine; c*=1.-.72*smoothstep(.14,.61,-P.z);
+  // Penumbra from the small window behind the observer, cast over the shelves.
+  if(P.z<-.38){
+    vec2 q=P.xy-vec2(-.101+.009*breath,.358+.004*breath);
+    float head=length((q+vec2(q.y*.17,0.))/vec2(.092,.143));
+    float shoulders=length((q+vec2(.027,.251))/vec2(.256,.166));
+    float neck=length((q+vec2(.008,.143))/vec2(.059,.13));
+    float shade=smoothstep(.90,1.13,min(head,min(neck,shoulders)));
+    c=(c+lamp*vec3(.125,.082,.036)*exp(-dot(q,q)*8.))*(.23+.77*shade);
+  }
   if(kind==4.) {
     float g=1.-abs(dot(n,v));
     c=base*.22+sheen*.73+(.07+pow(g,3.)*.75)*vec3(.64,.8,.91);
@@ -164,13 +174,14 @@ export function halo() {
 }
 
 export function laboratory(scene: T.Scene) {
+  const breath={value:0};
   const noiseMap = grain();
   noiseMap.wrapS = noiseMap.wrapT = T.RepeatWrapping;
   const lamp = {value: 1}, arc = {value: 0};
   const surface = (hex: number, metal = 0, kind = 0, ink = noiseMap) => new T.ShaderMaterial({
     vertexShader, fragmentShader, transparent: kind === 4, depthWrite: kind !== 4,
     side: kind === 4 ? T.DoubleSide : T.FrontSide,
-    uniforms: { tint: {value: new T.Color(hex).convertLinearToSRGB()}, lamp, arc, wick: {value: wick},
+    uniforms: { breath, tint: {value: new T.Color(hex).convertLinearToSRGB()}, lamp, arc, wick: {value: wick},
       electrode: {value: electrode}, noiseMap: {value: noiseMap}, ink: {value: ink}, metal: {value: metal}, kind: {value: kind} },
   });
   const brass = surface(0xd7a761,.95), old = surface(0x906039,.87), copper = surface(0xad5832,.78);
@@ -256,7 +267,7 @@ export function laboratory(scene: T.Scene) {
   scene.add(edge);
   // Collimator, viewing telescope and illuminated scale
   const outgoing=V(Math.cos(refract(530).deviation),0,Math.sin(refract(530).deviation));
-  const eyepiece=outgoing.clone().multiplyScalar(.302);
+  const eyepiece=outgoing.clone().multiplyScalar(.302).setY(height);
   for(const [i,axis] of [V(-1),outgoing,V(.43,0,-.903).normalize()].entries()) {
     const p=V(0,height,i===0?electrode.z:0);
     const a=(t:number)=>p.clone().addScaledVector(axis,t);
@@ -310,6 +321,15 @@ export function laboratory(scene: T.Scene) {
   round(knurl,wheel,.013,.006,V(0,0,1));
   turned(glass,foot,[[145,33],[159,39],[174,42],[189,41],[216,26],[233,22],[327,20],[329,21]]);
   round(iron,V(wick.x,.152,wick.z),.008,.009);
+  // Two steering mirrors for the lamp. Their normals bisect the incoming
+  // and the reversed outgoing direction. The spark uses the same slit.
+  const path=[wick,V(-.355,.23,-.213),V(-.355,height,electrode.z),electrode];
+  for(const i of [1,2]){
+    const point=path[i], normal=path[i-1].clone().sub(point).normalize().add(path[i+1].clone().sub(point).normalize()).normalize();
+    between(old,V(point.x,0,point.z),point,.0028);
+    round(brass,point,.017,.003,normal);
+    round(ivory,point.clone().addScaledVector(normal,.002),.015,.001,normal);
+  }
   for(const [material,list] of batch) scene.add(new T.Mesh(mergeGeometries(list),material));
   const glow=halo();
   function light(p:T.Vector3,hex:number,width:number,h=width) {
@@ -343,11 +363,24 @@ export function laboratory(scene: T.Scene) {
       }
     }
   }
+  const filament=new T.Line(new T.BufferGeometry().setFromPoints([...path,V(0,height,electrode.z)]),
+    new T.LineBasicMaterial({color:0xffdd9b,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));
+  scene.add(filament);
+  const fan=new T.Group();scene.add(fan);
+  for(const [nm,color] of [[407,0x954dff],[475,0x1190ff],[527,0x45f875],[580,0xffdb38],[651,0xff5938]]){
+    const {inside,deviation}=refract(nm);
+    const x=-radius+Math.abs(electrode.z)/Math.tan(PI/6);
+    const exit=V(radius*.5,height,electrode.z+(radius*.5-x)*Math.tan(incidence-inside));
+    const end=exit.clone().addScaledVector(V(Math.cos(deviation),0,Math.sin(deviation)),.068);
+    fan.add(new T.Line(new T.BufferGeometry().setFromPoints([V(x,height,electrode.z),exit,end]),
+      new T.LineBasicMaterial({color,transparent:true,opacity:.87,blending:T.AdditiveBlending,depthWrite:false})));
+  }
   const particles=new T.BufferGeometry();
   particles.setAttribute('position',new T.Float32BufferAttribute(Array.from({length:550},()=>[rnd()-.5,.39*rnd(),.48*rnd()-.18]).flat(),3));
   const dust=new T.Points(particles,new T.PointsMaterial({size:.003,map:glow,color:0xffd598,blending:T.AdditiveBlending,transparent:true,depthWrite:false}));
   scene.add(dust);
   function update(t:number, lit:number, power:number, sample:Sample) {
+    breath.value=Math.sin(t*1.37);filament.material.opacity=lit*.72;fan.visible=lit>.1;
     const flicker=.96+.03*Math.sin(t*9)+.018*Math.sin(t*23);
     lamp.value=lit*flicker;
     arc.value=power*(.86+.11*Math.sin(t*35)+.03*Math.sin(t*107));

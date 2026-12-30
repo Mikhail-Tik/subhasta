@@ -118,8 +118,8 @@ export async function hand(scene:T.Scene, bench:ReturnType<typeof laboratory>) {
   const base=new T.Quaternion().setFromRotationMatrix(rest);
   const step=new T.Matrix4(), bend=new T.Matrix4(), euler=new T.Euler();
   const contact=V();
-  function update(time:number, palm:boolean, since:number, light:number, radius:number) {
-    const reach=ease(since/.89)-ease((since-1.2)/.94);
+  function update(time:number, palm:boolean, since:number, light:number, radius:number, tube=false) {
+    const reach=ease(since/.89)-ease((since-(tube?1.5:1.2))/.94);
     wrist.visible=palm||reach>.006;
     if(!wrist.visible) return;
     uniforms.lightOn.value=.32+.68*light;
@@ -152,8 +152,10 @@ export async function hand(scene:T.Scene, bench:ReturnType<typeof laboratory>) {
       // Reach the wick wheel in an arc. Anchor the fingertip, the wrist follows the turn.
       wrist.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V(0,.91,.415).normalize(),V(.52,-.355,.777).normalize(),V(.854,.216,-.473).normalize()));
       wrist.rotateY(-.32*ease((since-.86)/.36));
-      const tip=V(-.043,-.174,.035).applyMatrix4(bones[6]!).applyQuaternion(wrist.quaternion);
-      wrist.position.copy(wheel).sub(tip);
+      const tip=V();
+      if(tube)wrist.rotateY(-.38);
+      tip.set(-.043,-.174,.035).applyMatrix4(bones[6]!).applyQuaternion(wrist.quaternion);
+      wrist.position.copy(tube?bench.eyepiece:wheel).sub(tip);
       wrist.position.x+=.16*(1-reach);
       wrist.position.z+=.38*(1-reach)+.011;
       wrist.position.y+=.09*Math.sin(Math.PI*reach)-.135*(1-reach);
