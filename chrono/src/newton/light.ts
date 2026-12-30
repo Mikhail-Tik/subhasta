@@ -100,7 +100,7 @@ export function apple(light: Light, seed=0) {
   }
   skin.computeVertexNormals();
   const body=new T.Mesh(skin,new T.ShaderMaterial({
-    uniforms:{grain:light.grain, seed:{value:seed}},
+    uniforms:{grain:light.grain, seed:{value:seed},sun:{value:new V(1,.18,.04)}},
     vertexShader:`
       varying vec3 p,N,E;
       void main(){
@@ -109,7 +109,7 @@ export function apple(light: Light, seed=0) {
         gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
       }`,
     fragmentShader:`
-      varying vec3 p,N,E; uniform sampler2D grain; uniform float seed;
+      varying vec3 p,N,E; uniform vec3 sun; uniform sampler2D grain; uniform float seed;
       float fleck(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.54);}
       void main(){
         vec2 uv=vec2(atan(p.x,p.z),p.y);
@@ -125,7 +125,7 @@ export function apple(light: Light, seed=0) {
         float hole=length(p-vec3(.54,-.23,.76));
         base*=.68+.32*smoothstep(.04,.15,hole);
         if(seed>1.)base*=.24+.76*smoothstep(.035,.07,hole);
-        vec3 l=normalize(vec3(1.,.18,.04)),v=normalize(E),n=normalize(N);
+        vec3 l=normalize(sun),v=normalize(E),n=normalize(N);
         float nd=dot(n,l), rim=1.-max(0.,dot(n,v));
         float h=max(0.,dot(normalize(l+v),n))*(.995+.005*pore);
         vec3 c=base*(vec3(.20,.16,.24)+vec3(1.06,.87,.49)*smoothstep(-.13,.89,nd));

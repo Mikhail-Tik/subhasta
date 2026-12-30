@@ -1,3 +1,4 @@
+import { ladder } from './ladder';
 import { pocket } from './pocket';
 import * as T from 'three';
 import { clamp, lerp, smoothstep, smoother } from '../core/math';
@@ -37,6 +38,10 @@ export async function newton(host:HTMLElement){
   const fields=valley(light);scene.add(garden.world,light.sky,fields); const rock=ledge();front.add(held,rock);
   const [luna,earth]=await loading;
   scene.add(luna.moon);
+  const orbit=ladder(ui.root,light,earth,luna,()=>pause(false));
+  const era=ui.root.querySelector<HTMLElement>('.phy-where small')!;
+  let returningHome=false;
+  ui.button('book').hidden=true;
   function resize(){
     const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;
     renderer.setPixelRatio(Math.min(1.6,devicePixelRatio,Math.sqrt(3000000/(w*h))));
@@ -61,13 +66,18 @@ export async function newton(host:HTMLElement){
   function pause(v:boolean){paused=v;ui.pause(v);}
   const pauseOrPlay=()=>pause(!paused);
   function compare(){
-    if(lift>0 || ascent)return;
+    if(lift>0 || ascent)return;returningHome=false;
     if(align && focus===1 && drop<0){drop=0;pause(false);return;}
     if(align && focus<1)return;
     drop=-1;align=true;goal.copy(home);fly=false;pause(false);
   }
   function travel(v:boolean){
-    ascent=v;pause(false);
+    if(orbit.active||orbit.visible){
+      orbit.leave();returningHome=!v;resetAngle();
+      align=false;focus=0;drop=-1;fly=false;pitch=.082;yaw=0;zoom=49;goal.copy(home);eye.copy(home);
+      return;
+    }
+    returningHome=false;ascent=v;pause(false);
     if(!v){
       if(lift===0){
         align=false;drop=-1;goal.copy(home);eye.copy(home);pitch=.082;yaw=0;zoom=49;fly=false;
@@ -80,7 +90,7 @@ export async function newton(host:HTMLElement){
     for(const [j,btn] of ui.choices.entries())btn.setAttribute('aria-pressed',String(i===j));
   }
   function shoot(){
-    if(!onHill())return;
+    if(!onHill()||orbit.visible)return;
     pause(false);
     id=chosen;elapsed=progress=0;
     if(!manual)resetAngle();
@@ -90,6 +100,8 @@ export async function newton(host:HTMLElement){
   ui.choices.forEach((b,i)=>b.onclick=()=>choose(i));
   ui.button('home').onclick=()=>travel(false);
   ui.button('hill').onclick=()=>travel(true);
+  ui.button('ladder').onclick=()=>{if(!onHill())return;orbit.enter();returningHome=false;};
+  orbit.button('backmoon').onclick=()=>travel(false);
   ui.button('pause').onclick=pauseOrPlay;
   ui.button('sound').onclick=()=>listen(!audio);
   ui.button('info').onclick=()=>ui.dialog.showModal();
@@ -101,6 +113,7 @@ export async function newton(host:HTMLElement){
     if(ui.dialog.open)return;
     if(e.code==='Space'){e.preventDefault();if(!e.repeat)pauseOrPlay();}
     if(e.code==='Escape')travel(false);
+    if(orbit.active)return;
     if(e.code==='Enter'&&!(e.target instanceof HTMLButtonElement))onHill()?shoot():compare();
     if(onHill()){
       if(e.code==='ArrowLeft'||e.code==='ArrowRight')choose(clamp(chosen+(e.code==='ArrowLeft'?-1:1),0,6));
@@ -118,6 +131,7 @@ export async function newton(host:HTMLElement){
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     drag.x=e.clientX;drag.y=e.clientY;drag.dist+=Math.hypot(dx,dy);
     if(drag.dist<4)return;
+    if(orbit.active){orbit.drag(dx,dy);return;}
     if(onHill()){
       manual=true;azimuth-=dx*.005;tilt=clamp(tilt+dy*.003,-1.45,1.45);
     }else if(lift===0){
@@ -134,9 +148,10 @@ export async function newton(host:HTMLElement){
     const dir=p.unproject(cam).sub(cam.position).normalize();
     if(dir.y<-.025){goal.copy(eye).addScaledVector(dir,-eye.y/dir.y);goal.y=eye.y;align=false;}
   };
-  canvas.ondblclick=()=>{if(onHill()){resetAngle();span=id<0?0:desired(id);}else if(!align){pitch=.082;yaw=0;zoom=49;}};
+  canvas.ondblclick=()=>{if(orbit.active)orbit.reset();else if(onHill()){resetAngle();span=id<0?0:desired(id);}else if(!align){pitch=.082;yaw=0;zoom=49;}};
   canvas.onwheel=e=>{
     e.preventDefault();
+    if(orbit.active){orbit.zoom(e.deltaY);return;}
     if(onHill()){manual=true;scale=clamp(scale*Math.exp(.001*e.deltaY),.34,5);}
     else if(!lift){zoom=clamp(zoom+e.deltaY*.04,18,77);align=false;}
   };
@@ -163,11 +178,13 @@ export async function newton(host:HTMLElement){
   function tick(dt:number){
     if(!paused){
       time+=dt;
+      orbit.tick(dt);
+      if(returningHome&&!orbit.visible)ascent=false;
       lift=clamp(lift+dt*(ascent?1:-1)/6.2);
     }
     if(lift===0)move(dt);
     if(!paused)timeOnPeak=onHill()?timeOnPeak+dt:0;
-    if(onHill() && !paused && id>=0){
+    if(onHill() && !orbit.visible && !paused && id>=0){
       const before=elapsed;elapsed+=dt;
       if(before<swing && elapsed>=swing)sound.hit('sleeve');
       const end=swing+times[id];
@@ -176,11 +193,21 @@ export async function newton(host:HTMLElement){
       if(!manual)span=lerp(span,desired(id),1-Math.exp(-dt*2.3));
       if(before<end && elapsed>=end && chosen===id && id<5)choose(id+1);
     }
-    sound.update(paused?.06:lerp(.45,id===5&&progress>.6?.075:.21,lift));
+    sound.update(orbit.visible?0:paused?.06:lerp(.45,id===5&&progress>.6?.075:.21,lift));
   }
   function captions(){
     const wide=!ascent && lift===0, hill=onHill(),focusOn=align && drop<0;
     const p=garden.hero.position.clone().project(cam);
+    orbit.labels();
+    set(era,orbit.active?'Орбиты · 2026':'Исаак Ньютон · 1666');
+    ui.button('ladder').hidden=!hill||orbit.visible||southView()>.35;
+    set(ui.button('hill'),'На гору');
+    if(orbit.visible){
+      ui.panel.hidden=ui.tip.hidden=ui.action.hidden=true;
+      ui.button('hill').hidden=ui.button('home').hidden=false;
+      set(ui.where,orbit.cabin?'Внутри МКС':orbit.step===1?'Рядом с МКС':orbit.step===2?'Одна точка':orbit.step===3?'У Луны':'Над Землёй');
+      set(ui.caption,'');return;
+    }
     const visible=p.z<1&&p.x>-.66&&p.x<.66&&p.y<.8&&p.y>-.46;
     ui.tip.hidden=!wide || align || drop>=0 || !visible;
     ui.tip.style.left=(50+p.x*50)+'%';ui.tip.style.top=`calc(${50-p.y*50}% + 2.2em)`;
@@ -197,6 +224,7 @@ export async function newton(host:HTMLElement){
       else if(id===6)msg='11,2 км/с · Уже не вернётся';
       else msg=destinations[id]+' · '+Math.round(flights[id].range!).toLocaleString('ru-RU')+' км';
     }else if(lift>0){if(ascent && lift>.25)msg='Эту гору Ньютон описал почти двадцать лет спустя';}
+    else if(returningHome&&!align){msg='Она тоже падает?';}
     else if(focusOn && focus===1)cta='Отпустить яблоко';
     else if(drop>=dropTime){msg=drop<3.3?'Яблоко упало. А Луна?':'Почему не вбок? Почему не вверх?';cta='Подняться на гору';}
     else if(!align && drop<0 && !visible)cta='Найти яблоко';
@@ -255,7 +283,9 @@ export async function newton(host:HTMLElement){
     vantage.fov=lerp(cam.fov,Math.min(95,Math.max(lens,lens/vantage.aspect)),blend);vantage.updateProjectionMatrix();
     if(lift>.32){
       const distance=earth.pose(vantage,lerp(Math.max(altitude,vantage.position.y),.47,seat),smoothstep(.83,.99,lift),history,id,progress,seat);
-      earth.earth.update(earth.camera,distance);
+      orbit.draw(glass,time);
+      if(orbit.visible)for(const line of earth.trails)line.visible=false;
+      if(!orbit.visible||earth.camera.position.length()<2.2)earth.earth.update(earth.camera,orbit.visible?(earth.camera.position.length()-1)*6371:distance);
       renderer.render(earth.scene,earth.camera);
       renderer.clearDepth();
     }
@@ -266,14 +296,15 @@ export async function newton(host:HTMLElement){
     }
     const elbow=1-smoothstep(0,.23,lift)-smoothstep(0,.32,focus);
     notebook.visible=elbow>0 && lift<.23 && !fly;
-    rock.visible=onHill();
+    rock.visible=onHill()&&!orbit.visible;
     if(notebook.visible){
       held.visible=false;
       notebook.position.set(-.157*glass.aspect-.004,-.187-.155*(1-elbow)+.004*Math.sin(walk*2)+.0018*Math.sin(time*1.6),-.489);
       notebook.rotation.z=.03*Math.cos(walk)+.015*Math.sin(time*1.4);
       renderer.clearDepth();renderer.render(front,glass);
     }
-    if(onHill()){
+    if(orbit.visible)orbit.after(renderer,glass);
+    if(onHill()&&!orbit.visible){
       const ready=id<0||!playing(),returning=id===5 && progress>.94 && passTime()<1.34;
       const dt=elapsed-swing,near=dt-times[id];
       held.visible=ready || dt<.22 || returning;
@@ -317,7 +348,7 @@ export async function newton(host:HTMLElement){
       while(dt>1e-8){const step=Math.min(dt,1/30);tick(step);dt-=step;}
       draw();
       const {calls,triangles}=renderer.info.render;
-      return {ms:performance.now()-start,calls,triangles,lift,progress,elapsed,drop,id};
+      return {ms:performance.now()-start,calls,triangles,lift,progress,elapsed,drop,id,orbit:orbit.step,cabin:orbit.cabin};
     }}});
   }else requestAnimationFrame(loop);
 }

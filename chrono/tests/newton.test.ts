@@ -43,3 +43,47 @@ describe('PHY-1 · вдоль горизонта, 100 км, без воздух�
     expect(dropTime).toBeLessThan(1);
   });
 });
+
+import { circle, day, geo, height, lunarDays, lunarRadius, pair, sag, trial, twoTime, weaker } from '../src/newton/motion';
+
+describe('PHY-2 · один закон, несколько высот',()=>{
+  it.each([[0,100,7.848,86.34],[1,400,7.673,92.414],[2,35793.17,3.075,1436.068]])(
+    'ступень %s · независимая сверка через угловую скорость', (i,h,v,t)=>{
+      const x=circle(height(i)),omega=Math.sqrt(GM/(R+h)**3);
+      expect(height(i)).toBeCloseTo(h,2);
+      expect(x.speed).toBeCloseTo(v,3);
+      expect(x.period/60).toBeCloseTo(t,2);
+      expect(x.gravity).toBeCloseTo(omega**2*(R+h)*1000,5);
+      expect(x.speed*x.period).toBeCloseTo(2*Math.PI*x.radius,7);
+      expect(x.escape*x.escape/2-GM/x.radius).toBeCloseTo(0,9);
+    });
+  it('высота над экватором и расстояние до Луны различаются началом отсчёта',()=>{
+    expect(circle(geo).period).toBeCloseTo(day,7);
+    expect(circle(height(3)).radius).toBe(lunarRadius);
+    expect(lunarDays).toBeCloseTo(27.3,1);
+    expect(circle(height(3)).period/86400).toBeCloseTo(27.452,3);
+    for(let i=0;i<300;i++){
+      const first=circle(height(i/100)),next=circle(height((i+1)/100));
+      expect(next.period).toBeGreaterThan(first.period);expect(next.speed).toBeLessThan(first.speed);
+    }
+  });
+  it('при нуле копия идёт по касательной, при измеренной тяжести остаётся на круге',()=>{
+    const orbit=circle(400),t=240,a=2*Math.PI*t/orbit.period;
+    expect(orbit.gravity).toBeCloseTo(8.7,1);
+    expect(orbit.percent).toBeCloseTo(89,0);
+    const on=trial(orbit.percent,t),off=trial(0,t);
+    expect(off.x).toBe(orbit.radius);expect(off.y).toBeCloseTo(t*orbit.speed,7);
+    expect(on.x).toBeCloseTo(orbit.radius*Math.cos(a),3);
+    expect(on.y).toBeCloseTo(orbit.radius*Math.sin(a),3);
+    expect(off.x-on.x).toBeCloseTo(sag(400,t),3);
+  });
+  it('при разных бросках первая встреча с землёй на одном кадре',()=>{
+    for(const v of [0,1,3,5,8]){
+      const frame=Math.ceil(twoTime*30);
+      expect(pair((frame-1)/30,v).down).toBeGreaterThan(0);
+      expect(pair(frame/30,v).down).toBe(0);
+      expect(pair(frame/30,v).forward).toBeCloseTo(v*twoTime,9);
+    }
+    expect(weaker(9,6400)).toBe(12800);
+  });
+});

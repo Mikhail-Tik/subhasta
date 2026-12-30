@@ -113,7 +113,9 @@ export async function planet(renderer:T.WebGLRenderer,light:Light){
   const origin=polar(R,0);
   // In the local tangent frame y is altitude, x west and -z south, in km.
   function pose(local:T.PerspectiveCamera,altitude:number,build:number,history:number[],id:number,fraction:number,seat=0){
-    camera.fov=local.fov;camera.aspect=local.aspect;
+    camera.fov=local.fov;camera.aspect=local.aspect;camera.far=110;
+    air.uniforms.sun.value.copy(sunlight);earth.uniforms.sun.value.copy(sunlight);
+    weather.sky.material.uniforms.sun.value=air.uniforms.sun.value;
     camera.near=clamp(altitude/R*.025,.00000025,.06);
     camera.position.copy(local.position).applyMatrix4(frame).divideScalar(R).add(origin);
     camera.quaternion.setFromRotationMatrix(frame).multiply(local.quaternion);
@@ -145,7 +147,7 @@ export async function planet(renderer:T.WebGLRenderer,light:Light){
     }
     return distance;
   }
-  return {scene,camera,pose,earth,peak,air,weather};
+  return {scene,camera,pose,earth,peak,air,weather,trails:[...trails,...ends,head]};
 }
 
 /** The last sliver of the lookout, in the foreground plane with the held apple.
