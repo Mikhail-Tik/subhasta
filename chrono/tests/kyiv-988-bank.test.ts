@@ -33,6 +33,15 @@ import {kyiv988} from '../src/data/eras/timemachine/kyiv-988';
 import {bankCue,faceRiver} from '../src/field3d/room/confluence/shoal';
 
 describe('Крещение Руси · свободный берег',()=>{
+  it('оставляет название места в датировке и сохраняет подлинные названия источников',()=>{
+    const visible=JSON.stringify([kyiv988,atWater],(key,value)=>
+      key==='place'||key==='sources'?undefined:value);
+    expect(visible).not.toMatch(/киев/iu);
+    expect(kyiv988.place).toBe('Киев');
+    expect(kyiv988.title).toBe('Крещение Руси');
+    expect(JSON.stringify(kyiv988.sources)).toContain('Древний Киев');
+  });
+
   it('до и после встречи можно стоять, идти, повернуть обратно и увидеть предмет',()=>{
     const camera=new PerspectiveCamera(64,16/9,.034,310);
     for(const after of [false,true]){
