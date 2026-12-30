@@ -450,8 +450,7 @@ void main() {
   vec2 size = vec2(textureSize(uLand, 0));
   vec4 lu = landUse(xz, ((xz - uGrid.xy) / uGrid.zw + 0.5) / size);
   Strip st = stripAt(xz);
-  float fs = fract(st.s / st.w);
-  bool balk = min(fs, 1.0 - fs) * st.w < 0.45 || st.edge < 1.7;
+  bool balk = st.cut < 0.45 || st.edge < 1.7;
   /* what grows here: height (m), stiffness, colour */
   float h; vec3 c; float stiff;
   if (balk) { h = 0.38; c = vec3(0.45, 0.50, 0.30); stiff = 0.3; }
