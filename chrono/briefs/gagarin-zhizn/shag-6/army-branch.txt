@@ -1,0 +1,18 @@
+RUN  v5.1.0 /workspace/subhasta/chrono
+
+ ✓ tests/army-walk.test.ts > the troops on the march > borodino 58941ms
+ ✓ tests/army-walk.test.ts > the troops on the march > moscow 5370ms
+ ✓ tests/army-walk.test.ts > the troops on the march > smolensk 27731ms
+ ✓ tests/army-walk.test.ts > the troops on the march > berezina 58083ms
+ ✓ tests/army-walk.test.ts > the troops on the march > klyastitsy 2100ms
+ ✓ tests/army-walk.test.ts > the troops on the march > krasnoe 57810ms
+ ✓ tests/army-walk.test.ts > the troops on the march > maloyaroslavets 10040ms
+ ✓ tests/army-walk.test.ts > the troops on the march > ostrovno 3775ms
+ ✓ tests/army-walk.test.ts > the troops on the march > saltanovka 2386ms
+ ✓ tests/army-walk.test.ts > the troops on the march > valutina-gora 3705ms
+ ✓ tests/army-walk.test.ts > the troops on the march > austerlitz 705ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  20:03:07
+   Duration  239.35s (tests 97%, import 2%, transform 1%)

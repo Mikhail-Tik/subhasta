@@ -310,7 +310,14 @@ const GUNS: [number, number, number][] = Array.from({ length: 12 }, (_, i) => {
   const x = BAT.x - 27.5 + i * 5, z = BAT.z - 8 + Math.abs(i - 5.5) * 0.6;
   return [x, z, Math.round(facing([x, z], [0, SOUTH]))] as [number, number, number];
 });
-const BOX = { x: BAT.x + 3.2, z: BAT.z + 2.6, h: 0.62 };
+/* Z-9. Переносимые вещи заданы в мировых координатах. У ящика
+   (streets.ts, crate) крышка на 60 см выше площадки батареи.
+   Допущение. Пальник и труба лежат вдоль сторон плана. */
+const BOX = { x: BAT.x + 3.2, z: BAT.z + 2.6, top: BAT.y + 0.6, turn: 4 };
+const onLid = (side: number, rest: number): [number, number, number] => {
+  const angle = BOX.turn * Math.PI / 180;
+  return [BOX.x + side * Math.cos(angle), BOX.top + rest, BOX.z - side * Math.sin(angle)];
+};
 /* what a morning of firing leaves about the guns: trodden snow round each, the ruts of the limbers back to the teams (ours) */
 const fwd = (t: number): [number, number] => [-Math.sin(t * D2R), -Math.cos(t * D2R)];
 const BATTERY_GROUND: FabricPart[] = GUNS.flatMap(([x, z, t]) => {
@@ -363,11 +370,14 @@ export const berezina1812: RoomScene = {
   spaces: [
     { id: 'bank', name: 'У моста для обозов', kind: 'yard', bounds: [-70, 90, -70, 70], ceiling: 40,
       blocks: [[-70, 1.2, -70, SOUTH - 2.2], [-70, 1.2, SOUTH + 2.2, 70], [BOX_BANK.x - 0.5, BOX_BANK.x + 0.5, BOX_BANK.z - 0.4, BOX_BANK.z + 0.4]],
-      eye: [EYE.x, 1.7, EYE.z], aim: [AIM.x, 0.6, AIM.z], fov: 54, doors: [{ to: 'battery', at: [60, 44], label: 'К русской батарее Властова' }] },
+      /* Z-9. Допущение. С кромки у понтонёров виден ящик со скобами, дальше
+         идём вдоль берега. EYE и AIM выше оставлены для расстановки толпы. */
+      eye: [1.8, 1.7, -6.25], aim: [1.3, 0.42, SOUTH], fov: 54, doors: [{ to: 'battery', at: [60, 44], label: 'К русской батарее Властова' }] },
     /* the Russian side: Vlastov's battery on the heights beyond the stream, its guns laid on the bridge */
     { id: 'battery', name: 'Батарея Властова', kind: 'yard', bounds: [BAT.x - 34, BAT.x + 34, BAT.z - 22, BAT.z + 22], ceiling: 40, floor: BAT.y,
       blocks: [[BOX.x - 0.55, BOX.x + 0.55, BOX.z - 0.4, BOX.z + 0.4]],
-      eye: [BAT.x + 9, BAT.y + 1.7, BAT.z + 6], aim: [BAT.x - 61, BAT.y - 4, BAT.z - 150], fov: 50, doors: [{ to: 'bank', at: [BAT.x + 30, BAT.z + 18], label: 'К мосту под Студянкой' }] },
+      /* Z-9. Допущение. Проход к орудиям между планом слева и Властовым справа. */
+      eye: [BAT.x + 6.9, BAT.y + 1.7, BAT.z + 4.8], aim: [BAT.x + 1, BAT.y + 0.44, BAT.z - 1], fov: 50, doors: [{ to: 'bank', at: [BAT.x + 30, BAT.z + 18], label: 'К мосту под Студянкой' }] },
   ],
   fabric: {
     parts: fabric,
@@ -440,7 +450,7 @@ export const berezina1812: RoomScene = {
       action: { verb: 'Перевернуть лист', done: 'Подпись под рисунком', states: 2 },
     },
     {
-      id: 'spyglass', name: 'Подзорная труба', shape: 'pokl-spyglass', space: 'battery', at: [BOX.x + 0.3, BOX.h + 0.004, BOX.z - 0.1], turn: 70,
+      id: 'spyglass', name: 'Подзорная труба', shape: 'pokl-spyglass', space: 'battery', at: onLid(0.28, 0.003), turn: BOX.turn + 90,
       lenses: ['history', 'science'], feel: 'metal',
       caption: yes('Отсюда видны мост и толпа у него: Властов подвёз 12 орудий против правого фланга Виктора и открыл огонь по мосту.',
         MD('174')),
@@ -450,7 +460,7 @@ export const berezina1812: RoomScene = {
       sight: { at: [-30, 0.6, SOUTH], fov: 2.4, label: 'Мост для обозов у Студянки · около 1,3 км', from: [BOX.x + 0.6, BOX.z - 0.8] },
     },
     {
-      id: 'linstock', name: 'Пальник', shape: 'mal-linstock', space: 'battery', at: [BOX.x - 0.2, BOX.h + 0.004, BOX.z + 0.15], turn: -10,
+      id: 'linstock', name: 'Пальник', shape: 'mal-linstock', space: 'battery', at: onLid(-0.28, 0.0051), turn: BOX.turn + 90,
       lenses: ['science', 'history'], feel: 'wood',
       caption: ours('Пальник — древко с железной головкой, в ней тлеет фитиль. Им поджигали порох в запале орудия.',
         'Пальник и фитиль — по типу полевой артиллерии эпохи; в прочитанных источниках сцены не описаны.'),
@@ -459,7 +469,7 @@ export const berezina1812: RoomScene = {
       action: { verb: 'Зажечь фитиль', done: 'Фитиль тлеет', states: 2 },
     },
     {
-      id: 'plan', name: 'План переправы', shape: 'ber-plan', space: 'battery', at: [BOX.x - 0.05, BOX.h + 0.004, BOX.z + 0.02], turn: 0,
+      id: 'plan', name: 'План переправы', shape: 'ber-plan', space: 'battery', at: onLid(0, 0.0005), turn: BOX.turn,
       lenses: ['history', 'science'], feel: 'paper',
       caption: ours('Лист — наша схема по плану № 93: Березина, Студянка и два моста, дорога на Зембин, Виктор, Витгенштейн, Чичагов у Стахова.',
         'План № 93 из атласа к ч. 4 Михайловского-Данилевского (лист 192 скана), упрощённо, не копия; места по пикселям скана, 10,1 м в пикселе.', PLAN()),
@@ -587,7 +597,7 @@ export const berezina1812: RoomScene = {
       note: ours('Брошенные колёса.', 'Наше допущение: шины с брошенных колёс Эбле пустил на скобы (Сегюр, t. II, p. 321).', SEG('321')) },
     { kind: 'crate', at: [[5.2, SOUTH - 4.8, 70], [9.0, 10.6, 24], [36, 6, 30], [48, -16, 80]],
       note: ours('Ящики с инструментом понтонёров и брошенная поклажа.', 'Ящики с гвоздями и инструментом — Сегюр, t. II, p. 321; их места наши.', SEG('321')) },
-    { kind: 'crate', at: [[BOX_BANK.x, BOX_BANK.z, 8], [BOX.x, BOX.z, 4, BAT.y], [BOX.x - 6, BOX.z + 2, 30, BAT.y], [BOX.x + 9, BOX.z + 1.5, -20, BAT.y]],
+    { kind: 'crate', at: [[BOX_BANK.x, BOX_BANK.z, 8], [BOX.x, BOX.z, BOX.turn, BAT.y], [BOX.x - 6, BOX.z + 2, 30, BAT.y], [BOX.x + 9, BOX.z + 1.5, -20, BAT.y]],
       note: ours('Ящики: инструмент понтонёров у моста, заряды за русскими орудиями.', 'Наше допущение; ящики с инструментом и гвоздями — Сегюр, t. II, p. 321.', SEG('321')) },
     { kind: 'cannon', at: GUNS.map(([x, z, t]): [number, number, number, number] => [x, z, t, BAT.y]),
       note: yes('Двенадцать орудий Властова.', MD('174')) },

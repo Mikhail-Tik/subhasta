@@ -1,0 +1,109 @@
+{
+  "video": {
+    "width": 960,
+    "height": 540,
+    "nb_frames": "3240",
+    "codec_name": "h264",
+    "r_frame_rate": "12/1",
+    "duration": "270.000000"
+  },
+  "audio": {
+    "nb_frames": "12658",
+    "codec_name": "aac",
+    "r_frame_rate": "0/0",
+    "duration": "270.000000",
+    "sample_rate": "48000",
+    "channels": 1,
+    "max_abs": 0.5879,
+    "rms_db": {
+      "1": -29.44,
+      "14": -29.57,
+      "35": -29.15,
+      "65": -32.29,
+      "83": -35.28,
+      "98": -34.25,
+      "119": -39.31,
+      "138": -18.98,
+      "160": -18.59,
+      "174": -17.66,
+      "178": -23.57,
+      "182": -22.57,
+      "211": -30.34,
+      "244": -31.24,
+      "256": -32.2,
+      "258": -120.0,
+      "264": -120.0,
+      "266": -34.44,
+      "269": -120.0
+    }
+  },
+  "luminance": {
+    "min_mean": 26.9,
+    "max_mean": 164.81,
+    "min_std": 11.55,
+    "max_identical_frames_in_a_row": 29
+  },
+  "empty": [],
+  "cuts": {
+    "10": {
+      "frame": 120,
+      "min_luma_std_over_half_second": 36.92
+    },
+    "22": {
+      "frame": 264,
+      "min_luma_std_over_half_second": 58.02
+    },
+    "58": {
+      "frame": 696,
+      "min_luma_std_over_half_second": 31.78
+    },
+    "68": {
+      "frame": 816,
+      "min_luma_std_over_half_second": 59.02
+    },
+    "73": {
+      "frame": 876,
+      "min_luma_std_over_half_second": 18.73
+    },
+    "98": {
+      "frame": 1176,
+      "min_luma_std_over_half_second": 25.91
+    },
+    "112": {
+      "frame": 1344,
+      "min_luma_std_over_half_second": 32.92
+    },
+    "120": {
+      "frame": 1440,
+      "min_luma_std_over_half_second": 27.89
+    },
+    "137": {
+      "frame": 1644,
+      "min_luma_std_over_half_second": 27.61
+    },
+    "158": {
+      "frame": 1896,
+      "min_luma_std_over_half_second": 24.2
+    },
+    "175": {
+      "frame": 2100,
+      "min_luma_std_over_half_second": 27.06
+    },
+    "182": {
+      "frame": 2184,
+      "min_luma_std_over_half_second": 15.19
+    },
+    "211": {
+      "frame": 2532,
+      "min_luma_std_over_half_second": 40.03
+    },
+    "257": {
+      "frame": 3084,
+      "min_luma_std_over_half_second": 30.63
+    },
+    "266": {
+      "frame": 3192,
+      "min_luma_std_over_half_second": 44.89
+    }
+  }
+}

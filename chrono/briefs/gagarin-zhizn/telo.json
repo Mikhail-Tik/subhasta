@@ -1,0 +1,98 @@
+{
+  "heightM": 1.7,
+  "builder": "buildPeople · neutral-sk1",
+  "positions": "Float32 XYZ in attribute order grouped by aBone, SHA-256 first 16 hex digits",
+  "groups": [
+    {
+      "bone": 0,
+      "count": 1708,
+      "countMain": 1708,
+      "256818fd": "79fa851dd0db4bcf",
+      "08d76538": "79fa851dd0db4bcf"
+    },
+    {
+      "bone": 1,
+      "count": 2729,
+      "countMain": 2729,
+      "256818fd": "a752dbd195b18671",
+      "08d76538": "8142f7120f721917"
+    },
+    {
+      "bone": 2,
+      "count": 126,
+      "countMain": 126,
+      "256818fd": "8fb96ee91b8d5fe9",
+      "08d76538": "8fb96ee91b8d5fe9"
+    },
+    {
+      "bone": 3,
+      "count": 436,
+      "countMain": 436,
+      "256818fd": "42125af7e88781b1",
+      "08d76538": "42125af7e88781b1"
+    },
+    {
+      "bone": 4,
+      "count": 126,
+      "countMain": 126,
+      "256818fd": "d0adfce97df56816",
+      "08d76538": "d0adfce97df56816"
+    },
+    {
+      "bone": 5,
+      "count": 436,
+      "countMain": 436,
+      "256818fd": "71669693914fb9f3",
+      "08d76538": "71669693914fb9f3"
+    },
+    {
+      "bone": 6,
+      "count": 150,
+      "countMain": 150,
+      "256818fd": "981938e750b646b6",
+      "08d76538": "981938e750b646b6"
+    },
+    {
+      "bone": 7,
+      "count": 172,
+      "countMain": 172,
+      "256818fd": "c3a0e90764866482",
+      "08d76538": "c3a0e90764866482"
+    },
+    {
+      "bone": 8,
+      "count": 150,
+      "countMain": 150,
+      "256818fd": "966acda5c2d1a5c3",
+      "08d76538": "966acda5c2d1a5c3"
+    },
+    {
+      "bone": 9,
+      "count": 172,
+      "countMain": 172,
+      "256818fd": "6781a2492e42729f",
+      "08d76538": "6781a2492e42729f"
+    },
+    {
+      "bone": 10,
+      "count": 662,
+      "countMain": 662,
+      "256818fd": "c721343e1e58dea7",
+      "08d76538": "c721343e1e58dea7"
+    },
+    {
+      "bone": 11,
+      "count": 238,
+      "countMain": 238,
+      "256818fd": "1da31733ee4fd25d",
+      "08d76538": "1da31733ee4fd25d"
+    },
+    {
+      "bone": 12,
+      "count": 238,
+      "countMain": 238,
+      "256818fd": "112e3732888c6cd7",
+      "08d76538": "112e3732888c6cd7"
+    }
+  ]
+}
