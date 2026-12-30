@@ -3,8 +3,8 @@ import { clamp } from '../core/math';
 import { Calm, CALM_PIXELS_4X } from '../field3d/shared/calm';
 import { ear } from './ear';
 import { stage } from './stage';
-import { idleDelay, initial, awake, hold, letGo, tick, revisit, waiting, castDuration, holdTime, type Impact } from './journey';
-import { stepName, stationTime, returnTime, nightTime } from './path';
+import { idleDelay, initial, awake, hold, letGo, tick, revisit, waiting, duration, seek, holdTime, type Impact } from './journey';
+import { stepName, returnTime } from './path';
 import { lesson, place, words } from './cues';
 import './throw.css';
 
@@ -38,7 +38,7 @@ export async function play(host:HTMLElement){
   root.insertBefore(arrow,panel);
   const pin=document.createElement('div');
   pin.className='ny-catch';pin.hidden=true;root.append(pin);
-  let wind=.44,paused=false,audio=false,fast=false,ready=false,dirty=false,dormant=false,wakeAt=0;
+  let wind=.44,paused=false,audio=false,fast=false,ready=false,dirty=false,preview=false,dormant=false,wakeAt=0;
   let active=-1,x0=0,y0=0,keyboard=false,looking=false,x=0,y=0;
   let eye={x:0,y:0,wind,height:0};
   const space=stage(r);
@@ -74,18 +74,18 @@ export async function play(host:HTMLElement){
     arrow.innerHTML='<defs><marker id="ny-point" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L10 6L1 11"/></marker></defs><path d="'+path+'" marker-end="url(#ny-point)"/>';
   }
   function pause(v:boolean,info=false){
-    paused=v;cancel();wake();
+    paused=v;preview=false;cancel();wake();
     pauseButton.innerHTML=v?playMark:pauseMark;pauseButton.setAttribute('aria-label',v?'Продолжить':'Пауза');
     panel.hidden=!v;arrow.replaceChildren();panel.classList.remove('ny-right');
     if(v){
       const page=lesson(u);
-      const duration=u.stage==='cast'?castDuration(u):u.stage==='station'?stationTime:u.stage==='catch'?returnTime:u.stage==='night'?nightTime:0;
+      const max=duration(u);
       panel.innerHTML=`<button class="ny-close">Продолжить</button><h2>${info?'Что я вижу':'Пауза'}</h2>
       ${info?`<div class="ny-notes">${page.lines.map(s=>'<p>'+s+'</p>').join('')}</div>
       <details><summary>Почему так</summary><p>${page.why}</p>
       <p>Облака из космоса — по данным NOAA за 12 апреля 1961 года. Мелкие детали, свет, сад и рука — реконструкция.</p>
       <a href="${page.href}" target="_blank" rel="noopener">${page.source} ↗</a></details>`:''}
-      ${duration?`<label>Вернуться к моменту<input aria-label="Вернуться к моменту" type="range" min="0" max="${duration}" step=".01" value="${u.age}"></label>`:''}
+      ${max?`<label>Вернуться к моменту<input aria-label="Вернуться к моменту" type="range" min="0" max="${max}" step=".01" value="${u.age}"></label>`:''}
       <details open><summary>Повторить</summary>${stepName.slice(0,u.completed+1).map((n,i)=>'<button data-step="'+i+'">'+n+'</button>').join('')}</details>
       <details><summary>Как играть</summary>
       <p>Потяни и отпусти. Или держи пробел и отпусти. Во время полёта веди мышью, чтобы оглядеться. Стрелки и WASD делают то же.</p>
@@ -101,9 +101,8 @@ export async function play(host:HTMLElement){
       });
       const dial=panel.querySelector('input');
       if(dial)dial.oninput=()=>{
-        const delta=+dial.value-u.age;
-        if(u.stage==='station')u.stationClock=Math.max(0,u.stationClock+delta);
-        u.t+=delta;u.age=+dial.value;awake(u);
+        seek(u,dial.valueAsNumber);
+        preview=true;wake();
       };
       panel.querySelectorAll<HTMLAnchorElement>('a[data-experiment]').forEach(a=>a.onclick=()=>{
         history.replaceState({...history.state,throwState:{...u,held:false}},'');
@@ -166,8 +165,7 @@ export async function play(host:HTMLElement){
   canvas.onwheel=e=>{
     if(paused)return;
     e.preventDefault();input();
-    const max=u.stage==='cast'?castDuration(u):u.stage==='station'?stationTime:u.stage==='catch'?returnTime:u.stage==='drift'?3.7:0;
-    if(max)u.age=clamp(u.age+e.deltaY*.008,0,max);
+    if(duration(u))seek(u,u.age+e.deltaY*.008);
     else if(u.stage==='aim'&&e.deltaY<0)revisit(u,Math.max(0,u.turn-1));
   };
   const actions=['Space','KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
@@ -184,7 +182,7 @@ export async function play(host:HTMLElement){
     keys.delete(e.code);if(keyboard&&!keys.size)release();
   },how);
   addEventListener('blur',cancel,how);
-  addEventListener('resize',()=>{dirty=true;wake();},how);
+  addEventListener('resize',()=>{dirty=true;preview=paused;wake();},how);
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden)cancel();
     wake();listen();
@@ -205,7 +203,8 @@ export async function play(host:HTMLElement){
     tick(u,dt,hit);
   }
   function frame(dt:number){
-    if(!paused){
+    if(!paused||preview){
+      preview=false;
       if(dirty)resize();
       while(dt>0){const h=Math.min(dt,1/60);advance(h);dt-=h;}
       eye=space.draw(u);wind=eye.wind;sound.update(wind);
@@ -214,6 +213,16 @@ export async function play(host:HTMLElement){
       pin.style.left=(1+eye.x)*50+'%';pin.style.top=(1-eye.y)*50+'%';
       const [date,at]=place(u);
       set(where,at);set(when,date);set(line,words(u));
+      if(paused&&panel.querySelector('.ny-notes')){
+        const page=lesson(u);
+        $('.ny-notes').replaceChildren(...page.lines.map(text=>{
+          const p=document.createElement('p');p.textContent=text;return p;
+        }));
+        const source=panel.querySelector('a')!;
+        set($('details p'),page.why);
+        source.href=page.href;set(source,page.source+' ↗');
+        showArrow();
+      }
       shade.style.opacity=u.stage==='night'?String(clamp(1-Math.abs(u.age-1.59)/1.47)):'0';
     }
     if(take)return {...u,paused,wind,events:events.splice(0),stats:{...r.info.render},px:canvas.width*canvas.height,eye};
@@ -221,9 +230,10 @@ export async function play(host:HTMLElement){
   resize();await space.ready();
   frame(0);root.dataset.ready='1';
   if(!take)r.setAnimationLoop(now=>{
-    if(paused||document.hidden||dormant){calm.rest();calm.begin(now);return;}
+    if((paused&&!preview)||document.hidden||dormant){calm.rest();calm.begin(now);return;}
     const dt=calm.begin(now);if(dt===null)return;
     frame(dt*(fast?2:1));calm.end();
+    if(paused)return;
     if(u.stage==='end'&&u.zoom===+u.closer||(waiting(u)&&!u.held&&!u.auto&&u.age>13)){
       dormant=true;calm.rest();
       if(u.stage!=='end')wakeAt=window.setTimeout(()=>{

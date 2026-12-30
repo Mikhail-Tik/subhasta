@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Vector3 as V } from 'three';
 import { palm } from '../src/newton/palm';
-import { awake, castDuration, dropLimit, roomTime, hold, idleDelay, initial, letGo, revisit, tick, type State } from '../src/newton/journey';
+import { awake, castDuration, duration, seek, dropLimit, roomTime, hold, idleDelay, initial, letGo, revisit, tick, type State } from '../src/newton/journey';
 import { home, launchPoint, ground, strength, toss, returnTime, stationTime } from '../src/newton/path';
 import { gardenStep } from '../src/newton/motor';
 import { place, words, lesson } from '../src/newton/cues';
@@ -59,6 +59,30 @@ describe('Бросай · решение за человеком',()=>{
     expect(u.stage).toBe('cabin');expect(u.retry).toBe(true);
     start(u,0);travel(u,2.5);expect(words(u)).toContain('вместе');
     travel(u,roomTime);expect(u.stage).toBe('night');
+  });
+  it('перематывает руку, яблоко и Землю за окном одним движением и отдаёт ход человеку',()=>{
+    const u=initial();revisit(u,6);travel(u,stationTime+.1);
+    for(const push of [.5,0]){
+      start(u,push);travel(u,3.2);
+      const {stationClock,t,age}=u;
+      u.auto=true;
+      seek(u,-1);
+      expect(u.age).toBe(0);expect(u.auto).toBe(false);
+      expect(u.stationClock).toBeCloseTo(stationClock-age);
+      expect(u.t).toBeCloseTo(t-age);
+      seek(u,age);
+      expect(u.stationClock).toBeCloseTo(stationClock);
+      expect(u.t).toBeCloseTo(t);
+      seek(u,50);expect(u.age).toBe(push?3.8:roomTime);
+      expect(u.stage).toBe('drift');
+      travel(u,.1);
+    }
+    expect(u.stage).toBe('night');
+    seek(u,9);expect(place(u)[1]).toBe('Вулсторп');
+    seek(u,0);expect(place(u)[1]).toBe('Внутри МКС');
+    revisit(u,5);seek(u,returnTime+.4);seek(u,returnTime-1);
+    hold(u);letGo(u);travel(u,1.2);expect(u.stage).toBe('caught');
+    expect(duration(u)).toBeGreaterThan(3);
   });
   it('можно вернуться на каждый пройденный шаг и увидеть только его подсказку',()=>{
     const u=initial();travel(u,210);
