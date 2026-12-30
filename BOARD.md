@@ -8502,7 +8502,7 @@
 - branch: `codex/polish-1812-e` · поручение автора. Только бивак, сдача в PR, ждать приёмки.
 - files (общие, свободны на 83125515): `chrono/src/ui/groundSwitcher.ts` (подключение при выборе Тарутина), `chrono/src/data/eras/timemachine/tarutino-1812.ts` (только бивак).
 - files: новые `chrono/src/ui/bivouac.ts`, `chrono/src/ui/styles/bivouac.css`, `chrono/tests/bivouac*.test.ts`, `chrono/briefs/polish-1812-e/`, `chrono/briefs/polish-journal.md`.
-- files (30 дек, свободны на 106879e6): `chrono/src/field3d/room/nature.ts` и `chrono/src/field3d/room/streets.ts`. Только группировка костров Тарутина по участкам. На чистом main при переходе к биваку 3 222 738 треугольников, все 251 костёр попадают в проход теней.
+- files (30 дек, свободны на 106879e6): `chrono/src/field3d/room/nature.ts` и `chrono/src/field3d/room/streets.ts`. Только группировка костров и деревьев Тарутина по участкам. Две сосны бивака добавляли в кадр и 140 сосен на дальнем краю поля. На чистом main при переходе к биваку 3 222 738 треугольников, все 251 костёр попадают в проход теней.
 - accept: одно приглашение у вещи, вход «Ещё», через три секунды чистый вид, закрепление, возврат. Сохранить все действия. Пары 1920/1366/390, запись 30 с, проверки. Файлы комнаты F-45, лица и гонца не меняю.
 
 
