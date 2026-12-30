@@ -1,9 +1,10 @@
+import { choices, urgent } from './crossings';
 // The same page numbers as the cartridge's mikhailovsky-danilevsky-1840-2
 // and c10-bogdanovich-t2-1859-doc editions. No quotation or invented name.
 const lines = [
   'Бородино  ·  27 августа (8 сентября) 1812 года',
   'E · сесть или спешиться     W / S · ход     A / D · поворот     Пробел · стой     V · вид',
-  'Мышь · оглянуться     C · прямо     R · к началу     I · дальше',
+  'Мышь · оглянуться     C · прямо     Shift · вглядеться     R · к началу     I · дальше',
   'На рассвете Кутузов продиктовал донесение государю. Пакет у вас.',
   'О победе в донесении нет ни слова. Армия отходит к Можайску.',
   'Имя гонца неизвестно. Молодой офицер, его одежда и конь — допущение.',
@@ -22,13 +23,17 @@ const lines = [
   'А. В. Висковатов. Ч. 16, рис. 2190 — профиль офицера. Ч. 10, рис. 1308 — сума гренадера.',
 ];
 
-export function card(host: HTMLElement, readSource: () => boolean, act: () => void) {
+export function card(host: HTMLElement, readSource: () => boolean, act: () => void, pass: () => void) {
   document.title = 'Рассвет гонца · Бородино';
   const bar = document.createElement('div'), line = document.createElement('button');
   const back = document.createElement('button');
   const frame = window.frameElement;
   const home = frame?.getAttribute('data-home');
-  bar.append(line);
+  const other=document.createElement('button');
+  other.type='button';
+  other.textContent='Z  '+urgent;
+  other.onclick=()=>{pass();other.blur()};
+  bar.append(line,other);
   if (home) {
     back.textContent = 'Esc · ' + home;
     back.onclick = () => frame?.dispatchEvent(new Event('return'));
@@ -43,7 +48,7 @@ export function card(host: HTMLElement, readSource: () => boolean, act: () => vo
     letter-spacing:.024em; text-shadow:0 1px 4px #0a0b12,0 2px 12px #020208;
     background:none; border:0; padding: .38em; white-space:nowrap; cursor:pointer;
   `;
-  line.style.cssText = back.style.cssText = 'padding:0;color:inherit;background:none;border:0;font:inherit;letter-spacing:inherit;cursor:pointer;text-shadow:inherit';
+  other.style.cssText = line.style.cssText = back.style.cssText = 'padding:0;color:inherit;background:none;border:0;font:inherit;letter-spacing:inherit;cursor:pointer;text-shadow:inherit';
   back.style.opacity = '.78';
   const actions = new Set(['Смотреть','Напоить','Вода','Вернуть','Зачерпнуть','Придержать','Спешиться','Взять','В седло']);
   let active=false;
@@ -52,8 +57,14 @@ export function card(host: HTMLElement, readSource: () => boolean, act: () => vo
     index = i % lines.length;
     bar.style.opacity = index || hint ? '1' : String(1 - fading);
     line.textContent = index === 0 && hint ? hint : lines[index];
-    active=!index && (actions.has(hint) || hint.endsWith('Ответить'));
-    bar.style.fontSize = active ? 'clamp(23px,1.96vw,46px)' : 'clamp(17px,1.38vw,34px)';
+    const answering=!index&&hint===choices;
+    const speech=!index&&hint.startsWith('«')&&hint.endsWith('»');
+    other.style.display=answering?'':'none';
+    active=!index && (actions.has(hint) || answering);
+    line.style.background=other.style.background=answering?'linear-gradient(transparent,rgba(20,15,10,.74) 26% 77%,transparent)':'';
+    line.style.padding=other.style.padding=answering?'.53em .55em':'0';
+    line.style.fontStyle=speech?'italic':'normal';
+    bar.style.fontSize = answering||speech?'clamp(25px,2.34vw,51px)':active ? 'clamp(23px,1.96vw,46px)' : 'clamp(17px,1.38vw,34px)';
     line.title=active ? (hint==='Смотреть'?'Пробел':hint==='Придержать'?'Пробел':'X')+' · '+hint+'    I · источник' : 'I · о донесении и источниках';
     back.style.display=active?'none':'';
     bar.style.pointerEvents=bar.style.opacity==='0'?'none':'auto';
@@ -85,7 +96,7 @@ export function card(host: HTMLElement, readSource: () => boolean, act: () => vo
     }
     const next = detail || (quiet?'': (blocked ? 'Тесно. Для спуска нужно место сбоку.' : standing ? 'В седло' : inSaddle ? '' : 'Вы — гонец. Пакет для государя у вас.   E · в седло   I · о донесении'));
     if (next !== hint) { hint = next; show(index) }
-    const nearby=active && !hint.endsWith('Ответить');
+    const nearby=active && hint!==choices;
     bar.style.top = nearby ? y+'%' : '';
     bar.style.bottom = nearby ? '' : '5.3vh';
     bar.style.left = (nearby ? x : 50)+'%';

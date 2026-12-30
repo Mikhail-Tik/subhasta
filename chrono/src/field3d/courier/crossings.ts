@@ -15,7 +15,9 @@ export const meetings = [
 ] as const;
 export type Meeting = typeof meetings[number]['id'];
 export const question = 'Ты откуда?';
-export const reply = 'От Бородина. С пакетом.';
+export const reply = 'От Бородина.';
+export const urgent = 'С пакетом. Пусти!';
+export const choices = 'X  '+reply;
 export const witness = '«Ты откуда?» · И. Т. Радожицкий, ч. 1, 1835, с. 121 · перенос из рассказа о Лубине — реконструкция';
 
 class Visit {
@@ -41,6 +43,7 @@ class Visit {
 export class Crossings {
   readonly visits = Object.fromEntries(meetings.map(m=>[m.id,new Visit()])) as Record<Meeting,Visit>;
   answered = false;
+  urgent = false;
   replyAt = -1;
   silent = false;
   private questionCount = 0;
@@ -52,23 +55,24 @@ export class Crossings {
     if (this.questionCount!==h.count) {
       this.questionCount=h.count;
       this.replyAt=-1;
+      this.silent=false;
     }
-    if (h.age>7.6 && !this.answered) this.silent=true;
+    if (h.time>7.6 && !this.answered) this.silent=true;
   }
   get asking() {
     const h=this.visits.hail;
     return !this.answered && h.age>=0 && h.time>=1.35 && h.time<7.6;
   }
-  answer() {
+  answer(urgent=false) {
     if (!this.asking) return false;
-    this.replyAt=this.last; this.answered=true;
+    this.replyAt=this.last; this.urgent=urgent; this.answered=true;
     return true;
   }
   get nearQuestion() {return this.visits.hail.age>=0 && this.visits.hail.time<12}
   line() {
     const v=this.visits, h=v.hail;
-    if (this.replyAt>=0 && this.last-this.replyAt<3.4) return '«'+reply+'»';
-    if (this.asking) return (h.count>1?'«Эй, ты откуда?»':'«'+question+'»')+'   Ответить';
+    if (this.replyAt>=0 && this.last-this.replyAt<3.4) return '«'+(this.urgent?urgent:reply)+'»';
+    if (this.asking) return h.time<3.18?(h.count>1?'«Эй, ты откуда?»':'«'+question+'»'):choices;
     if (h.count>1 && this.answered && h.time>2 && h.time<5) return '«С дороги, братцы!»';
     if (v.bridge.time>1.7 && v.bridge.time<4.8) return v.bridge.count>1 ? '«Прижмись к краю!»':'«Дорогу гонцу!»';
     return '';
@@ -135,10 +139,16 @@ export class Water {
     if (this.state==='full') return this.age<1.35 ? well.find.name : 'Напоить';
     if (this.offered) return this.age>=6 ? 'Вернуть' : '';
     if (this.state==='return') return '';
-    if (this.served) return r.elapsed-this.returned>4 ? (standing?'В седло':'') : t>well.memory.after ? '«'+well.person.late+'»':'«'+well.person.returning+'»';
+    if (this.served) {
+      const since=r.elapsed-this.returned;
+      if(since<1.14)return '';
+      if(since>4.72)return standing?'В седло':'';
+      const phrase=this.visits>1?well.person.returning:t>well.memory.after?well.person.late:well.person.first;
+      return '«'+phrase+'»';
+    }
     if (standing) return 'Зачерпнуть';
     if (r.speed>.1) return 'Вода';
-    return t<3 ? '«'+well.person.first+'»' : 'Спешиться';
+    return 'Спешиться';
   }
 }
 

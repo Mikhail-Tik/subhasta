@@ -189,7 +189,7 @@ export function officer(f: Figure, assets: Wardrobe) {
     }
     turn('upperR', -.684 - .021 * bias + w * .062 - lean + hands + 1.31*dip - reach - take*.376, .01+take*(-.31), -.056 - .009 * w + .068*dip);
     turn('armR', -1.13 - .041 * breath - .272 * w + .62 * hands + 1.24 * reach - .237*take + .037*dip, .11 + .262 * w + take*(-.27+spin*.47)+.18*dip);
-    turn('handR', .11 - .13 * w + .47*nod*take, .067 + .106 * w, -.014 - .092 * w+.42*spin*take);
+    turn('handR', .11 - .13 * w + .47*nod*take, .067 + .106 * w + dip*.63*(water?.spin??0), -.014 - .092 * w+.42*spin*take);
     const close=1-.37*take+.038*dip;
     if (dip && handle) placeArm(handle,()=>palm.right(close),dip);
     turn('upperL', .14 + split * (-.766 - lean + hands - .65 * reach), .25 * (1 - split), .13 - split * .063);

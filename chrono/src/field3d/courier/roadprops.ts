@@ -1,4 +1,5 @@
 import * as T from 'three';
+import type { Bones } from '../room/skeleton';
 import { Kit } from '../room/props';
 import { dice, type Air } from './air';
 import { surfaceHeight } from './land';
@@ -107,13 +108,38 @@ export function roadProps(scene:T.Scene,_u:Air) {
   for(let i=0;i<3;i++)
     bundles.stick([.149,.766,.446],[.144+.085*Math.sin(2*i),.883,.463+.066*Math.cos(2*i)],.035,.065,0x7b5d48,6);
   bundles.cyl(.159,.156,.43,oak,[.1,.155,.29]);
-  add(bundles.done(),639.6,13.21,.65);
+  const parcel=add(bundles.done(),639.093,13.088,.65);
+  const knot=new T.Vector3(.152,.763,.444).applyQuaternion(parcel.quaternion).add(parcel.position);
+  const ends=new T.InstancedMesh(new T.CylinderGeometry(.008,.011,1,7),new T.MeshStandardMaterial({color:0xa68857}),16);
+  const point=new T.Vector3(),wrist=new T.Vector3(),joint=new T.Vector3(),axis=new T.Vector3(0,1,0);
+  const q=new T.Quaternion(), twine=new T.Object3D();
+  ends.frustumCulled=false;scene.add(ends);
   return {
+    tie(origin:T.Vector3,b:Bones,turn:number){
+      for(const i of [0,1]){
+        const hand=5+i*3;
+        wrist.set(0,-.061,0).applyQuaternion(q.fromArray(b.q[hand]))
+          .add(point.fromArray(b.t[hand])).applyAxisAngle(axis,turn*Math.PI/180).add(origin);
+        joint.copy(knot);
+        for(let j=1;j<=8;j++) {
+          point.lerpVectors(knot,wrist,j/8);
+          point.y-=.029*Math.sin(Math.PI*j/8);
+          twine.position.lerpVectors(joint,point,.5);
+          twine.scale.y=joint.distanceTo(point)+.002;
+          twine.quaternion.setFromUnitVectors(axis,joint.subVectors(point,joint).normalize());
+          twine.updateMatrix();
+          ends.setMatrixAt(i*8+j-1,twine.matrix);
+          joint.copy(point);
+        }
+      }
+      ends.instanceMatrix.needsUpdate=true;
+    },
     carry(p:T.Vector3) {
       carry.position.copy(p);carry.position.y+=.642;carry.position.z+=.5;
       carry.position.x-=.243;
     },
     update(j:Journey,t:number,warm:boolean){
+      ends.visible=warm||Math.abs(j.ride.x-640)<40;
       const age=j.ride.encounters.visits.push.time;
       stuck.rotation.z=-.084+.033*Math.sin(age*2.46);
       stuck.position.x=780+.124*ease(.1,8,age);

@@ -20,6 +20,8 @@ export class Journey {
   side = false;
   look = 0;
   tilt = 0;
+  inspect = false;
+  attention = 0;
   private directionOfMount = 1;
   private stopping = false;
   noRoom = false;
@@ -37,6 +39,7 @@ export class Journey {
   reset() {
     this.watch = new Watch();
     this.target = this.progress = this.accumulator = this.elapsed = 0;
+    this.inspect=false;this.attention=0;
     this.back = this.look = this.tilt = 0;
     this.third = this.side = this.stopping = this.noRoom = false;
     this.directionOfMount = 1;
@@ -83,6 +86,7 @@ export class Journey {
       const k = e.code;
       if (k === 'KeyR') { this.reset(); reset(); return }
       const w = this.watch;
+      if (k==='KeyZ'&&!e.repeat&&this.ride.encounters.answer(true))return;
       if (k === 'KeyX' && (this.standing || this.inSaddle) && !e.repeat) { if (this.ride.water.here || this.ride.encounters.asking) this.act();
         else w.take(this.ride);
         return }
@@ -167,6 +171,8 @@ export class Journey {
           }
         }
       }
+      const peer=this.inSaddle&&!this.third&&(this.inspect||this.buttons.has('ShiftLeft')||this.buttons.has('ShiftRight'));
+      this.attention=T.MathUtils.clamp(this.attention+(peer?1:-1)*tick/.67,0,1);
       this.watch.step(r,tick);
       if (this.inSaddle || this.standing) {
         if (this.buttons.has('KeyQ')) this.look = Math.min(2.84, this.look + tick * 3.5);
@@ -239,7 +245,7 @@ export class Journey {
       target.lerp(gaze.set(-.92, 1.52, 0), 1 - smooth((t - .19) / .81));
       target.lerp(gaze.set(.12, 1.04, 0), 1 - smooth(t / .31));
     }
-    camera.fov = 34 + smooth(t) * (36 - 15 * turn) + (r.beside.side ? 9 * (1 - smooth(t)) : 0);
+    camera.fov = 34 - 37*smooth(this.attention) + smooth(t) * (36 - 15 * turn) + (r.beside.side ? 9 * (1 - smooth(t)) : 0);
     camera.position.copy(point);
     camera.lookAt(target);
     camera.updateProjectionMatrix();
@@ -257,6 +263,6 @@ export class Journey {
       e[9] = (top - bottom) / (top + bottom);
       camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
     }
-    return 5.08 - smooth(t) * (3.81 - 3.46 * turn);
+    return 5.08 + .95*smooth(this.attention) - smooth(t) * (3.81 - 3.46 * turn);
   }
 }

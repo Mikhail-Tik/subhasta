@@ -218,7 +218,7 @@ export async function startCourier(host: HTMLElement) {
     if(journey.standing&&!journey.ride.water.here&&!journey.watch.source) journey.changeSeat();
     else if(journey.watch.source && journey.ride.speed && !journey.ride.encounters.asking)journey.target=0;
     else journey.act();
-  });
+  },()=>journey.ride.encounters.answer(true));
   caption(riding);
   addEventListener('resize', () => { resize(); draw(seconds) });
   addEventListener('keydown', e => {

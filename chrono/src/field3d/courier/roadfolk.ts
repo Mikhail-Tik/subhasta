@@ -19,14 +19,14 @@ type Spec = {
   age?:number; hat?:'bare'|'forage'; lift?:number; sitting?:boolean; officer?:boolean;
 };
 const people:Spec[]=[
-  {id:'path',meeting:'aside',x:63,side:3.05,turn:53,act:'listen'},
-  {id:'old',meeting:'prayer',x:211,side:3.84,turn:47,act:'cross-self',age:46},
+  {id:'path',meeting:'aside',x:63,side:3.05,turn:53,act:'wait'},
+  {id:'old',meeting:'prayer',x:211,side:3.84,turn:47,act:'wait',age:46},
   {id:'nearest',meeting:'friends',x:280,side:3.57,turn:-79,act:'carry',hat:'forage'},
   {id:'other',meeting:'friends',x:280,side:4.55,turn:-79,act:'carry',hat:'bare'},
   {id:'sleep',meeting:'drummer',x:367.03,side:4.59,turn:57,act:'doze',lift:.61,sitting:true,hat:'bare',age:19},
   {id:'clear',meeting:'bridge',x:455.2,side:3.64,turn:62,act:'shout',officer:true},
   {id:'call',meeting:'hail',x:550,side:3.58,turn:32,act:'listen',officer:true,hat:'forage'},
-  {id:well.person.id,meeting:'water',x:639.7,side:13.75,turn:48,act:'mend',age:43},
+  {id:well.person.id,meeting:'water',x:639.7,side:13.75,turn:48,act:'wait',age:43},
   {id:'nearWheel',meeting:'push',x:778.48,side:4.02,turn:-79,act:'hold',hat:'bare'},
   {id:'farWheel',meeting:'push',x:778.52,side:4.77,turn:-79,act:'hold',hat:'forage'},
   {id:'sole',meeting:'shoe',x:923.85,side:3.71,turn:74,act:'mend',sitting:true,hat:'bare'},
@@ -46,7 +46,7 @@ function figure(p:Spec):Figure {
     const id='road-'+p.id+n, b=soldierOf({id,dress})!;
     if (Math.abs(b.years-p.age)<Math.abs(a.years-p.age)) {a=b;Object.assign(base,{id})}
   }
-  const civilian:Figure['palette']=[0xbeaf94,0x72342a,0xded0b1];
+  const civilian:Figure['palette']=[0x744033,0xa38b67,0xa97748];
   return {...base,space:'field',pose:p.sitting?'sit':'stand',at:[0,0],
     wears:{kit:'off',hat:p.hat},turn:p.turn,years:a?.years??p.age??34,height:a?.height??(woman?1.59:1.742),
     palette:woman?civilian:p.officer?undefined:[0x26382e,0xa7987c,0xaf864a],
@@ -66,31 +66,39 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
   const glance=(f:number)=>{b.q[2]=qmul(turnY(f*T.MathUtils.clamp(Math.atan2(Math.sin(look),Math.cos(look)),-.94,.94)),qmul(turnX(.17*f),b.q[2]))};
   switch(p.meeting) {
     case 'aside':
-      glance(watch); lead(again>0?-1:1,aim([.16,1.22,-.18]),wave(.8,6.3,t)); break;
+      glance(.38*watch);
+      lead(again>0?-1:1,aim([.145,1.04+.061*Math.sin(t*2),-.18]),wave(1,4.7,t)); break;
     case 'prayer': {
-      const reach=wave(.25,8.55,t),off=wave(1,7.85,t);
-      // Take the brim in the LEFT hand. The right stays free for the
-      // forehead, chest and shoulders. The shako follows that same wrist.
+      // Step clear, acknowledge the approaching rider, then uncover.
+      // When he draws level, the gaze leaves the hand and follows him.
+      const reach=wave(2.69,10.56,t),off=wave(3.36,9.84,t);
+      lead(1,aim([.245,.91+.027*Math.cos(2.7*t),-.074],.37),reach);
+      const lift=4*off*(1-off), follow=wave(5.65,9.32,t);
+      glance(.69*wave(.36,3.68,t)+follow);
+      b.q[1]=qmul(turnY(-.32*follow+.18*wave(1.04,3.8,t)),b.q[1]);
+      b.q[2]=qmul(turnX(-.231*wave(4.31,6.15,t)-.12*wave(7.57,8.91,t)),b.q[2]);
       lead(-1,TO_CAP.right!,reach);
-      lead(-1,aim([.34,.94,-.236],.82),off);
-      if (off>0) {
+      lead(-1,aim([.321+.024*Math.sin(t*2),.929+.024*Math.sin(t*1.51),-.189],.82),off);
+      if(off>0) {
+        lead(-1,aim([.354,1.861,-.19],.77),lift*.72);
         const q=new T.Quaternion().fromArray(b.q[2]);
         const hat=new T.Vector3(0,.277*s,0).applyQuaternion(q).add(new T.Vector3(...b.t[2]));
-        const wrist=new T.Vector3(...b.t[5]).add(new T.Vector3(-.065,-.08,-.111));
-        hat.lerp(wrist,off);
-        q.slerp(new T.Quaternion().setFromEuler(new T.Euler(.14,0,-.58)),off);
+        const wrist=new T.Vector3(...b.t[5]).add(new T.Vector3(-.052,-.088,-.098));
+        hat.lerp(wrist,ease(0,.42,off));
+        hat.y+=lift*.049;
+        q.slerp(new T.Quaternion().setFromEuler(new T.Euler(.09*Math.sin(t*1.5),0,-.53)),off);
         hat.sub(new T.Vector3(0,1.727*s,0).applyQuaternion(q));
         rows[12*BONES+7]=1;
         q.toArray(rows,12*BONES+8);hat.toArray(rows,12*BONES+12);
       }
-      const a=wave(3.61,7.85,t);
-      t-=1.8;
-      const place=new T.Vector3(.045,1.536,-.188)
-        .lerp(new T.Vector3(.04,1.128,-.233),ease(2.96,3.59,t))
-        .lerp(new T.Vector3(.193,1.333,-.208),ease(3.84,4.33,t))
-        .lerp(new T.Vector3(-.107,1.345,-.204),ease(4.58,5.05,t));
-      lead(1,hang({at:place.toArray(),free:true,fingers:[-.19,.87,.42],palm:[-.14,0,1],curl:.48}),a);
-      b.q[2]=qmul(turnX(-.35*wave(5,7,t)),b.q[2]);
+      const a=wave(4.07,7.38,t);
+      if (a>0) {
+        const place=new T.Vector3(.035,1.538,-.182)
+          .lerp(new T.Vector3(.04,1.126,-.233),ease(4.83,5.36,t))
+          .lerp(new T.Vector3(.19,1.342,-.208),ease(5.45,5.92,t))
+          .lerp(new T.Vector3(-.114,1.333,-.203),ease(6.02,6.56,t));
+        lead(1,hang({at:place.toArray(),free:true,fingers:[-.19,.87,.42],palm:[-.14,0,1],curl:.38+.25*a}),a);
+      }
       break;
     }
     case 'friends': {
@@ -104,18 +112,42 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
       lead(1,hang({at:[.43+.18*Math.sin(t*3+again),1.55+.21*Math.cos(t*3+again),-.315],fingers:[.6,.18,-.8],palm:[-.31,0,-.9],curl:.1}),wave(.22,7.18,t));break;
     case 'hail': {
       glance(watch);
-      const held=wave(.77,6.2,t);
+      const since=h.elapsed-h.encounters.replyAt;
+      const answered=h.encounters.replyAt>=0;
+      const reply=answered?wave(.16,2.6,since):0;
+      const silence=h.encounters.silent?wave(7.57,10.24,t):0;
+      const held=wave(.77,4.1,t);
+      if(answered) {
+        const space=h.encounters.urgent;
+        lead(-1,aim([space?.56:.284,space?1.34:1.096,-.26],.25),reply);
+        b.q[1]=qmul(turnY(-reply*(space?.46:.17)),b.q[1]);
+        b.q[2]=qmul(turnX(-.29*reply*Math.sin(Math.min(3.14,since*3))),b.q[2]);
+      } else {
+        b.q[2]=qmul(turnY(-.61*silence),b.q[2]);
+        lead(-1,hang({at:[.39,1.11,-.321],free:true,palm:[0,1,0],fingers:[.41,0,-.88],curl:.13}),silence);
+      }
       lead(1,hang({at:[.153,1.438,-.18],palm:[-1,0,.08],fingers:[-.35,.69,-.71],curl:.18}),held);
-      rows[12*BONES+15]=held*(.53+.36*Math.sin(18*t));
+      rows[12*BONES+15]=wave(1.34,3.11,t)*(.45+.41*Math.sin(18*t));
       b.q[2]=qmul(turnX((h.encounters.answered?-.31:.079)*wave(4,5.55,t)),b.q[2]);
       break;
     }
     case 'water':{
-      const reply=h.water.served && h.water.returned>=0?wave(0,6,h.elapsed-h.water.returned):0;
-      glance(Math.max(reply,.85*watch*wave(1,13,t%17)));
-      lead(1,aim([.172,1.111,-.193],.61),reply);
-      b.q[2]=qmul(turnX(.13*reply*Math.sin(2.6*t)),b.q[2]);
-      rows[12*BONES+15]=reply*(.42+.31*Math.sin(t*17.2));
+      const since=h.elapsed-h.water.returned;
+      const reply=h.water.served&&h.water.returned>=0?wave(1.09,4.78,since):0;
+      const listen=wave(1.7,4.54,t%17), tie=t%5.7;
+      const pull=wave(.73,2.68,tie)*(1-reply*.74);
+      const bend=.19+.076*pull-.127*reply;
+      b.q[2]=qmul(turnX(-.45+.49*reply+.33*listen),b.q[2]);
+      b.q[1]=qmul(turnX(-bend),b.q[1]);
+      b.t[2][2]-=.42*bend;
+      b.t[2][1]-=.064*bend;
+      b.q[2]=qmul(turnY(.48*listen-.31*reply),b.q[2]);
+      for (const hand of [-1,1] as const) {
+        const twist=Math.sin(3.6*tie+.93*hand)*wave(2.5,5.62,tie);
+        const at:V3=[.054+.115*pull+.027*twist,1.036+.069*pull-.031*hand+.034*twist,-.335+.063*pull];
+        lead(hand,hang({at,free:true,curl:.64+.23*pull,palm:[-1,.03,.16],fingers:[-.17,-.51,-.86]}));
+      }
+      rows[12*BONES+15]=reply*(.44+.35*Math.sin(t*17.2));
       break;
     }
     case 'push': {
@@ -155,6 +187,23 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
     const f=figure(p), s=f.height!/1.7;
     const human=buildPeople([f],{year:1812,field})!;
     human.fineNow();
+    if (p.meeting==='water') {
+      // On the local dress only. Keep the shared face, kerchief and
+      // moving sleeves. Pale linen shows at the sleeves and apron.
+      const g=human.mesh.geometry, rest=g.attributes.position, dye=g.attributes.color;
+      const colour=new T.Color();
+      for(let i=0;i<rest.count;i++){
+        const y=rest.getY(i), x=Math.abs(rest.getX(i)), z=rest.getZ(i);
+        if(y>1.46 || dye.getX(i)<.05 || dye.getY(i)>.57*dye.getX(i)) continue;
+        const apron=y<.942&&y>.192&&z<0&&x<.12+.115*(.94-y);
+        if(apron || (x>.165&&y>.78)) {
+          colour.setHex(apron?0x967758:0xb49e7d);
+          const hem=y<.24&&Math.sin(y*305)>0;
+          colour.multiplyScalar((hem?.46:1)*(.83+.16*Math.sin(x*94+z*11)));
+          dye.setXYZ(i,colour.r,colour.g,colour.b);
+        }
+      }
+    }
     const mesh=human.mesh, far=mesh.children[0], shade=mesh.children[1];
     let rows:Float32Array|undefined;
     const mat=mesh.material as T.MeshStandardMaterial;
@@ -175,7 +224,8 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
       if (!mesh.visible) return;
       const at=p.meeting==='water'||p.meeting==='town'?null:r.encounters.visits[p.meeting];
       const t=at?at.time:p.meeting==='water'?r.elapsed-r.water.arrived:time;
-      const offset=p.meeting==='aside'?1.59*ease(.88,2.87,t):0;
+      const edge=p.meeting==='prayer';
+      const offset=p.meeting==='aside'?1.59*ease(.88,2.87,t):edge?-1.08*(1-ease(.81,2.41,t)):0;
       const dx=p.meeting==='friends'?5.4*ease(.2,10.2,t):p.meeting==='push'?.124*ease(.1,8,t):0;
       const xx=p.x+dx, z=centre(xx)+p.side+offset;
       mesh.position.set(xx,surfaceHeight(xx,z)+(p.lift??0),z);
@@ -185,24 +235,33 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
       mesh.layers.mask=close?1:0;
       far.visible=warm||d>8;
       shade.visible=warm || d<15;
-      human.update(p.meeting==='prayer' ? 1.6 : time+p.x*.72,'field',spaces);
+      human.update(time+p.x*.72,'field',spaces);
       if (warm) for(const child of mesh.children) child.visible=true;
       if (!rows) return;
+      // Use the current eye for the prepared head, including on a seek.
+      // The default room selector remembers the previous render camera.
+      const face=mesh.children[2];
+      if (face) {
+        face.visible=warm||d<6.75;
+        const scale=12*BONES+1;
+        rows[scale]=Math.abs(rows[scale])*(face.visible?-1:1);
+      }
       for (let i=0;i<BONES;i++) {
         for (let k=0;k<4;k++) bones.q[i][k]=rows[12*i+k];
         for (let k=0;k<3;k++) bones.t[i][k]=rows[12*i+k+4];
       }
       bones.curl[0]=rows[12*BONES+2];bones.curl[1]=rows[12*BONES+3];
       posture(p,s,bones,t,j,rows);
+      if (p.meeting==='water')props.tie(mesh.position,bones,p.turn);
       if (offset || dx && p.meeting==='friends') {
         const a=offset ? offset*6.14 : dx*5.69;
-        const k=offset?wave(.78,2.93,t):wave(.2,10.35,t);
+        const k=edge?wave(.65,2.57,t):offset?wave(.78,2.93,t):wave(.2,10.35,t);
         for (const i of [9,12]) {
           const step=k*Math.sin(a+(i===9?0:Math.PI));
           for (const m of [i+1,i+2]) {
-            bones.t[m][2]-=step*(m===i+1?.117:.22);
+            bones.t[m][2]-=step*(m===i+1?.117:.22)*(edge?-.73:1);
             bones.t[m][1]+=.063*Math.max(0,step);
-            if(offset) bones.t[m][0]+=step*.134;
+            if(offset) bones.t[m][0]-=step*.134;
           }
         }
       }
