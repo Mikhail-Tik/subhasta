@@ -1,4 +1,5 @@
 import recording from './tract.mp3?url&no-inline';
+import encounter from './vstrecha.mp3?url&no-inline';
 import post from './post.mp3?url&no-inline';
 import { fork } from './postroad';
 import { end,sectionTime } from './route';
@@ -7,12 +8,25 @@ import { end,sectionTime } from './route';
 // 96 and 108. The second includes enough time to turn a leaf and write.
 export function sound(signal:AbortSignal) {
   const audio=new Audio(),gesture=new Audio(),out=new Audio();
+  const street=new Audio();
+  let third='',offset=-1;
+  street.preload='auto';
   out.preload='auto';
   gesture.preload='auto';
   audio.preload='auto';
   let region=-1,active=false,local='',second='',onRoad=false,wind=false;
   let frozen=false,resumeGesture=false;
+  const pass=()=>{
+    if(offset<0||frozen||document.hidden||signal.aborted||!active){
+      if(!street.paused)street.pause();
+      return;
+    }
+    if(!street.src)return;
+    if(!street.seeking&&Math.abs(street.currentTime-offset)>.083)street.currentTime=offset;
+    if(street.paused&&!street.ended)void street.play().catch(()=>{});
+  };
   const play=()=>{
+    pass();
     const track=onRoad?out:audio;
     if(!frozen&&!signal.aborted&&!document.hidden&&track.src&&active)void track.play().catch(()=>{});
   };
@@ -35,9 +49,20 @@ export function sound(signal:AbortSignal) {
     out.src=second=URL.createObjectURL(blob);
     if(onRoad)play();
   }).catch(()=>{if(!signal.aborted){out.src=post;if(onRoad)play();}});
+  void fetch(encounter,{signal}).then(res=>{
+    if(!res.ok)throw Error(String(res.status));
+    return res.blob();
+  }).then(blob=>{
+    if(signal.aborted)return;
+    street.src=third=URL.createObjectURL(blob);
+    pass();
+  }).catch(()=>{if(!signal.aborted){street.src=encounter;pass();}});
   // 0..53 by post, 53..106 mounted, 106..113 wind while looking back.
   // The first nine seconds on both tracks are identical (hall and porch).
   function sync(t:number,walking:boolean,horse:boolean,quiet=0){
+    // Same by both routes. Hold the tracks while looking around.
+    offset=walking&&t>=103&&t<117?t-103:-1;
+    pass();
     const road=walking?t>=64:t>=89;
     if(onRoad!==road){
       (onRoad?out:audio).pause();
@@ -81,8 +106,10 @@ export function sound(signal:AbortSignal) {
     if(region>0&&audio.currentTime>=(region===end?end+11.985:end+35.985))audio.currentTime=region;
   },{signal});
   audio.addEventListener('ended',()=>{if(region>0){audio.currentTime=region;play();}},{signal});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){audio.pause();out.pause();gesture.pause();}else play();},{signal});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){audio.pause();out.pause();gesture.pause();street.pause();}else play();},{signal});
   signal.addEventListener('abort',()=>{
+    street.pause();street.removeAttribute('src');street.load();
+    if(third)URL.revokeObjectURL(third);
     out.pause();out.removeAttribute('src');out.load();
     if(second)URL.revokeObjectURL(second);
     gesture.pause();gesture.removeAttribute('src');gesture.load();audio.pause();audio.removeAttribute('src');audio.load();if(local)URL.revokeObjectURL(local);},{once:true});
@@ -92,7 +119,7 @@ export function sound(signal:AbortSignal) {
       frozen=on;
       if(on){
         resumeGesture=!gesture.paused;
-        audio.pause();out.pause();gesture.pause();
+        audio.pause();out.pause();gesture.pause();street.pause();
       }else{
         play();
         if(resumeGesture&&active&&!document.hidden)void gesture.play().catch(()=>{});
