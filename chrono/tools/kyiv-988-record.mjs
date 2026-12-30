@@ -13,6 +13,9 @@ export async function record(page,root) {
   const fps=Number(process.env.FPS||(rite?30:10)), end=process.env.ENDING||'river';
   if(rite && (fps!==30 || (page.viewportSize()?.width??0)<1280))throw Error('The baptism needs 30 fps and 1280 pixels or more');
   const cdp=await page.context().newCDPSession(page);
+  const tour=process.argv.includes('--bank-walk');
+  if(tour && (!rite || end!=='bank'))throw Error('A shore walk needs --rite and ENDING=bank');
+  const visit=tour?(await import('./kyiv-988-walkbank.mjs')).bankVisitor(page):null;
   const marks=new Map();
   let length=0;
   function action(name,sec){marks.set(length,name);length+=Math.round(sec*fps);}
@@ -20,10 +23,13 @@ export async function record(page,root) {
   action('next',36.5);action('talk',5);action('act',4);
   action('birches',48.5);action('talk',6);action('act',4.5);
   action('next',52.5);action('talk',6);action('act',4.5);
-  action('next',14);action('shoes',3);action('touch',rite?6:4);action(end,rite?79:19);
+  action('next',14);action('shoes',3);const touch=length;action('touch',rite?6:4);
+  action(end,tour?74.1:rite?(end==='bank'?87.4:79):19);
+  const roam=length;
+  if(tour){action('wander',24);action('son',13.3);}
   // Traverse the unchanged path before the cut. Keep both sides of each
   // button press so a meeting is reached before its controls are used.
-  const offset=rite?length-85*fps:process.argv.includes('--last-minute')?length-60*fps:0;
+  const offset=rite?touch:process.argv.includes('--last-minute')?length-60*fps:0;
   if(offset<0)throw Error('Path is shorter than one minute');
   const start=await page.evaluate(()=>{
     // Keep the four audio layers and the Web Audio Foley in step with slow
@@ -57,6 +63,7 @@ export async function record(page,root) {
   let maxCalls=0,maxTris=0,previousTime,previousImage,maxClockError=0;
   for(let i=0;i<length;i++) {
     if(i<offset && !marks.has(i) && !marks.has(i+1))continue;
+    if(visit && i>roam && i<roam+24*fps)await visit((i-roam)/fps);
     const row=await page.evaluate(async({i,now,cmd})=>{
       window.tick=i;
       if(cmd){
@@ -155,7 +162,7 @@ export async function record(page,root) {
     writeFileSync(join(dir,'track.pcm'),wav);
     const out=spawnSync('ffmpeg',['-loglevel','error','-y','-framerate',String(fps),'-i',join(dir,'%05d.jpg'),
       '-f','s16le','-ar','24000','-ac','1','-i',join(dir,'track.pcm'),'-threads','3','-c:v','libx264','-preset','medium',
-      '-crf',offset?'16':'19','-maxrate',offset?'2470k':'2950k','-bufsize',offset?'3800k':'5900k','-pix_fmt','yuv420p','-movflags','+faststart','-c:a','aac','-b:a','128k',join(root,rite?end+'.mp4':'put.mp4')],{stdio:'inherit'});
+      '-crf',offset?'16':'19','-maxrate',tour?'1780k':offset?'2470k':'2950k','-bufsize',tour?'3100k':offset?'3800k':'5900k','-pix_fmt','yuv420p','-movflags','+faststart',...(tour?['-af','loudnorm=I=-16:TP=-1.8:LRA=11','-ar','48000']:[]),'-c:a','aac','-b:a','128k',join(root,rite?end+'.mp4':'put.mp4')],{stdio:'inherit'});
     if(out.status!==0)throw Error('ffmpeg failed');
     // Preserve the start of every action and the peaks across its entire
     // interval. The raw per-frame table stays in FRAMES for close inspection.
