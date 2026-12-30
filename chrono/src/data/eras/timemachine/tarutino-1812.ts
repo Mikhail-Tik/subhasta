@@ -416,7 +416,7 @@ export const tarutino1812: RoomScene = {
        The place is a reconstruction, off the line walked towards the fire. */
     {
       id: 'ranets', name: 'Солдатский ранец', shape: 'fili-ranets', space: 'bivouac',
-      at: [-33.62, 0, 28.42], turn: -112, lenses: ['society', 'history'], feel: 'cloth',
+      at: [-33.73, 0, 28.24], turn: 48, lenses: ['society', 'history'], feel: 'cloth',
       caption: yes('Две рубахи, портянки, двенадцать кремней и сухари на три дня. Что ещё брал солдат в поход?',
         at('viskovatov-10', 'с. 211')),
       detail: ours('В ранце полагалось нести и фуражную шапку, щётки и ваксу. Ранец у этого костра — реконструкция.',
