@@ -1,0 +1,44 @@
+✓ tests/gagarin-zhizn-freedom.test.ts > E-6 · глаз и кресло > не отдаёт зрительский взгляд монтажу и не кувыркается 4ms
+ ✓ tests/gagarin-zhizn-freedom.test.ts > E-6 · глаз и кресло > проверяет путь между каждой парой остановок, включая закрытый проход через шлем 51ms
+ ✓ tests/gagarin-zhizn-freedom.test.ts > E-6 · глаз и кресло > не пробивает спинку, тело и оболочку при запаздывании кадра 49ms
+ ✓ tests/gagarin-zhizn-freedom.test.ts > проверяет каждый шаг камеры в минутном обходе всех трёх окон 18ms
+ ✓ tests/gagarin-zhizn.test.ts > E-4 · показания одного полёта > не смешивает программу с отчётом 3ms
+ ✓ tests/gagarin-zhizn.test.ts > E-4 · показания одного полёта > масса и число двигателей меняют опорную силу на границе команды 1ms
+ ✓ tests/gagarin-zhizn.test.ts > E-4 · показания одного полёта > выходит на эллипс без скачка положения и скорости 1ms
+ ✓ tests/gagarin-zhizn.test.ts > E-4 · показания одного полёта > не пропускает секунды и не даёт невозможных значений 18ms
+ ✓ tests/gagarin-zhizn.test.ts > не меняет местами команду, ответ, свет, отсечку и отделение 86ms
+ ✓ tests/gagarin-zhizn-orbit.test.ts > E-5 · единое время до наддува ТДУ > сохраняет документальные отметки и не начинает спуск 5ms
+ ✓ tests/gagarin-zhizn-orbit.test.ts > E-5 · единое время до наддува ТДУ > в свободном полёте сохраняет удельную энергию и не путает две скорости 57ms
+ ✓ tests/gagarin-zhizn-orbit.test.ts > E-5 · единое время до наддува ТДУ > показывает величину расхождения края тени с наблюдением 1ms
+ ✓ tests/gagarin-zhizn-orbit.test.ts > E-5 · единое время до наддува ТДУ > удар, движение нити, свет и тишина следуют за командами 1ms
+ ✓ tests/gagarin-zhizn-outer.test.ts > E-6 · за стеклом > раздельные тела появляются в момент из отчёта 2ms
+ ✓ tests/gagarin-zhizn-outer.test.ts > E-6 · за стеклом > нулевой импульс даёт только начальный зазор и малую разницу длины дуги 12ms
+ ✓ tests/gagarin-zhizn-outer.test.ts > E-6 · за стеклом > проходит только через проём, не через стенку 25ms
+ ✓ tests/gagarin-zhizn-outer.test.ts > E-6 · за стеклом > до старта проходит только через проём, возвращается от конуса до сопел 3ms
+ ✓ tests/gagarin-zhizn-outer.test.ts > E-6 · за стеклом > после пяти длинных кадров возвращает непрозрачную оболочку 1ms
+ ✓ tests/gagarin-zhizn-outer.test.ts > E-6 · за стеклом > по команде отходит от стекла, сохраняя верх 3ms
+ ✓ tests/gagarin-spusk.test.ts > E-8 · спуск > continues the same clock and position at pressurisation 10ms
+ ✓ tests/gagarin-spusk.test.ts > E-8 · спуск > keeps physical and presentation time separate even across the two canopies 15ms
+ ✓ tests/gagarin-spusk.test.ts > E-8 · спуск > has no backward skip, invalid sample or subterranean frame 51ms
+ ✓ tests/gagarin-1961.test.ts > Восток • 09:21 МСК > starts at the preset position and arrives at the northern turn after separation 4ms
+ ✓ tests/gagarin-1961.test.ts > Восток • 09:21 МСК > keeps the navigation ball under the reticle at the same latitude and longitude as Earth 2ms
+ ✓ tests/gagarin-1961.test.ts > Восток • 09:21 МСК > lights the day side from the April subsolar meridian at 06:21 UTC 0ms
+ ✓ tests/gagarin-1961.test.ts > Восток • 09:21 МСК > keeps NOAA rows in north to south order and tenths of a percent 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/army-walk.test.ts > the troops on the march > krasnoe
+Error: Test timed out in 60000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/army-walk.test.ts:27:5
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 307 passed | 1 skipped (309)
+      Tests  1 failed | 3727 passed | 1 skipped (3729)
+   Start at  06:25:49
+   Duration  2734.90s (tests 81%, import 18%, transform 1%)
+
+    Isolate  309 workers spawned · ~322ms startup each (spawn + environment, per file)
+             at least ~99.28s faster with isolate: false — reuses workers across files instead of one per file

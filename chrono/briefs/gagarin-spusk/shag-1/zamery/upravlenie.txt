@@ -1,0 +1,12 @@
+2026-12-30T07:34:53.807Z loading
+2026-12-30T07:36:35.278Z ready
+OK · mouse wakes menu, help
+OK · teacher, exterior and return, crossing the boundary at 468
+OK · load shown in second layer
+OK · pause, help, teacher, X both ways, orbit seam, field turn, H, Q, I at peak, first steps, replay
+{
+  width: 1920,
+  height: 1080,
+  peak: { triangles: 1626462, calls: 155 },
+  errors: []
+}
