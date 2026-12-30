@@ -8504,3 +8504,12 @@
   Сведение прежних записей E-1…6 о правах с main при конфликте в data/research/rights/registry.json,
   data/research/rights/REGISTRY.md и tools/rights_registry.py. Общие головы вне задачи.
 
+
+## PHY · Физика
+
+### PHY-1 P1 Ньютон и яблоня · шаг 1
+- status: claimed
+- owner: Codex · 2026-12-30 UTC
+- branch: `codex/fizika-nyuton`
+- files: `chrono/src/newton/**`, `chrono/tests/newton.test.ts`, `chrono/briefs/fizika-nyuton/**`, одна строка в `chrono/src/main.ts` для собственного адреса `#nyuton`.
+- Сад, падение и гора (1, 2, 4). До приёмки только своя ветка. Просьба при сборке сохранить отдельную строку адреса рядом с другими входами. Меню оставлено координатору.
