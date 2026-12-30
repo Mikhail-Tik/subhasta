@@ -8,7 +8,7 @@ export const names=['','Мста','У берега','Лист 1776 года','В
 export const initial=(seed=1)=>({
  ...old(),...mapInitial(),p:launchHull(0,seed),tracing:[] as number[],drawing:false,pouring:false,target:0,front:0,
  cupX:524,cupY:348,leadX:524,leadY:348,tilt:0,tip:0,away:0,ridgeAt:0,changedAt:0,
- planning:false,marks:[] as number[],hover:0,edit:-1,results:[] as {wet:number,matched:number,steep:boolean,atFork:boolean}[]
+ planning:false,markedAt:[] as number[],marks:[] as number[],hover:0,edit:-1,results:[] as {wet:number,matched:number,steep:boolean,atFork:boolean}[]
 })
 export type Night=ReturnType<typeof initial>
 export const sailing=(s:Night)=>s.stage===1||((s.stage===6||s.stage===7)&&!s.planning)
@@ -43,7 +43,7 @@ function go(s:Night,stage:number){
  if(stage===4){s.x=524;s.y=348}
  if(stage===6||stage===7){
    s.p=launchHull(stage-5,s.p.seed,s.p.wet)
-   s.planning=true;s.marks=[];s.hover=0;s.x=187;s.y=214
+   s.planning=true;s.marks=[];s.markedAt=[];s.hover=0;s.x=187;s.y=214
  }
 }
 export function point(s:Night,x:number,y:number){
@@ -83,7 +83,10 @@ export function touch(s:Night,x:number,y:number,down=true){
      const k=s.marks.reduce((j,m,i)=>Math.abs(m-s.hover)<Math.abs((s.marks[j]??Infinity)-s.hover)?i:j,-1)
      s.edit=k<0||s.marks.length<grades[s.p.leg].length&&Math.abs(s.marks[k]-s.hover)>4?s.marks.length:k
    }
-   if(s.edit>=0)s.marks[s.edit]=s.hover
+   if(s.edit>=0){
+     if(s.edit===s.marks.length)s.markedAt.push(s.age)
+     s.marks[s.edit]=s.hover
+   }
  }else if(s.stage===3){point(s,x,y);mapTouch(s,x,y)}
  else if(s.stage===4){
    if(x<142||x>1120||y<119||y>590)return
@@ -122,7 +125,7 @@ export function tick(s:Night,dt:number,dx:number,dy:number,auto=false){
     if(dx||dy)point(s,s.x+(dx-dy)*dt*238,305)
     if(auto&&s.answered>=1.65){
        if(s.marks.length>=grades[p.leg].length)action(s)
-       else{s.marks.push(grades[p.leg][s.marks.length]);s.answered=0}
+       else{s.markedAt.push(s.age);s.marks.push(grades[p.leg][s.marks.length]);s.answered=0}
     }
  }else if(s.stage===2){
    p.t+=dt;p.z+=dt*Math.exp(-s.age*.6)*1.8

@@ -3,7 +3,11 @@ import {type C,grad,line,patch} from './canvas'
 import {oval} from './cloth'
 import {profile,profX,comparing,type Night} from './nightJourney'
 import {grades,lengths,type Hull} from './flow'
-import {clamp} from './pilot'
+import {clamp,fade} from './pilot'
+function at(r:number[],m:number){
+ const i=Math.floor(m)
+ return r[i]+((r[i+1]??r[i])-r[i])*(m-i)
+}
 const white='#ffedbf',ink='#233f3a'
 export function pin(c:C,x:number,y:number,r:number,hot:boolean){
  c.save();c.translate(x,y);c.scale(r,r)
@@ -31,10 +35,13 @@ export function plan(c:C,s:Night){
  c.strokeStyle=ink;c.lineWidth=5;c.lineJoin='round';c.stroke()
  c.lineTo(1093,491);c.lineTo(187,491);c.closePath()
  c.fillStyle=grad(c,206,274,'#336b6261','#78946c37');c.fill()
- for(const m of marks)pin(c,profX(p,m),r[Math.round(m)],1,false)
+ marks.forEach((m,j)=>{
+   const t=fade((s.age-(s.markedAt[j]??-1))/.38),home=980+50*j
+   pin(c,home+(profX(p,m)-home)*t,213+(at(r,m)-213)*t-49*Math.sin(t*Math.PI),.83+.17*t,false)
+ })
  for(let j=marks.length;j<grades[p.leg].length;j++)pin(c,980+50*j,213,.83,false)
  if(s.hover>0&&s.hover<lengths[p.leg]){
-   const x=profX(p,s.hover),y=r[Math.round(s.hover)]
+   const x=profX(p,s.hover),y=at(r,s.hover)
    c.strokeStyle='#944128';c.lineWidth=2;c.beginPath();c.arc(x,y,15,0,Math.PI*2);c.stroke()
  }
  c.restore()
@@ -43,9 +50,10 @@ export function plan(c:C,s:Night){
 // A crest is revealed only as the bow reaches it.
 export function logline(c:C,p:Hull,marks:number[],x:number,y:number,w:number){
  if(comparing(p)){
+   const appear=fade((p.z-grades[p.leg].at(-1)!-24)/1.7)
    // One scale, two lengths, the same vertical change. The chosen course
    // has a solid end mark. These are retrospective marks, never buttons.
-   c.save();c.translate(x,y)
+   c.save();c.globalAlpha*=appear;c.translate(x,y)
    c.fillStyle='#112522ee';c.beginPath();c.roundRect(-33,-33,w+66,116,9);c.fill()
    const a=65,b=w-5,mid=(a+b)/2
    line(c,'#c6d8c39c',1.6,a,-18,a,31)
@@ -63,9 +71,10 @@ export function logline(c:C,p:Hull,marks:number[],x:number,y:number,w:number){
    c.restore()
    return
  }
- const r=profile(p),u=(i:number)=>x+i*w/lengths[p.leg],v=(i:number)=>y+(r[Math.round(i)]-214)/4.5
+ const r=profile(p),u=(i:number)=>x+i*w/lengths[p.leg],v=(i:number)=>y+(at(r,i)-214)/4.5
  c.save()
- c.fillStyle='#162320bd';c.beginPath();c.roundRect(x-18,y-27,w+36,101,9);c.fill()
+ c.globalAlpha*=fade((grades[p.leg].at(-1)!+24-p.z)/1.4)
+ c.fillStyle='#162320da';c.beginPath();c.roundRect(x-18,y-27,w+36,101,9);c.fill()
  c.beginPath()
  r.forEach((_,i)=>c.lineTo(u(i),v(i)))
  c.strokeStyle='#fae5b4';c.lineWidth=2.1;c.stroke()

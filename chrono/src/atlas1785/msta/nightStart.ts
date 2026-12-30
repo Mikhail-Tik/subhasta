@@ -7,8 +7,8 @@ import {riverSound} from './sound'
 import {picture,advance,message} from './nightPicture'
 import {print} from './chart'
 import {library,notes,source,life} from './nightNotes'
-import {initial,point,action,touch,tick,approaching,lastIncident,names,sailing} from './nightJourney'
-import {clamp} from './pilot'
+import {initial,point,action,touch,tick,comparing,approaching,lastIncident,names,sailing} from './nightJourney'
+import {clamp,fade} from './pilot'
 import './deck.css'
 
 const session='msta-1785-finish'
@@ -32,6 +32,21 @@ export function start(host:HTMLElement){
     const data=JSON.parse(sessionStorage.getItem(session)??'null')
     if(data?.s&&data.past?.length){s=data.s;past=data.past}
  }catch{/* Private storage can be unavailable. */}
+ let still=0,opacity=1
+ function reveal(){
+   still=0
+   nav.style.visibility=''
+   if(!page)wake()
+ }
+ function controls(dt:number){
+   still+=dt
+   if(nav.querySelector(':focus-visible'))still=0
+   const to=still<3?1:0
+   opacity=clamp(opacity+dt*(to?6.4:-2.7))
+   const alpha=String(fade(opacity))
+   if(nav.style.opacity!==alpha)nav.style.opacity=alpha
+   nav.style.visibility=opacity===0?'hidden':''
+ }
  let preparing=0;let page:Page='',auto=false,idle=0,steering=0,holding=false,drag=false,origin=0,held=0,decay=0
  let muted=false,timer=0,from:HTMLElement|null=null
  const scale=()=>Math.min(innerWidth/1280,innerHeight/720)
@@ -52,7 +67,7 @@ export function start(host:HTMLElement){
  }
  function resume(){
    if(index>=0){past.length=index+1;index=-1}
-   page='';pop.hidden=true;arrows.replaceChildren();nav.hidden=false
+   page='';reveal();pop.hidden=true;arrows.replaceChildren();nav.hidden=false
    next.hidden=!advance(s);audio.quiet(false);manual()
    if(from?.isConnected&&from.matches(':focus-visible'))from.focus({preventScroll:true});else canvas.focus({preventScroll:true})
    from=null
@@ -108,16 +123,17 @@ export function start(host:HTMLElement){
    canvas.dataset.auto=String(auto);canvas.dataset.wet=String(s.p.wet)
    if(page)return false
    if(s.stage===8&&s.age>=16)return false
-   if((s.stage===4||s.planning)&&!auto&&!holding&&!keys.size&&s.age-s.changedAt>1.55){
+   if((s.stage===4||s.planning)&&!auto&&!holding&&!keys.size&&s.age-s.changedAt>1.55&&opacity===0){
      clearTimeout(timer)
      timer=window.setTimeout(()=>{idle=45;wake()},(45-idle)*1000)
      return false
    }
    return true
  },(c,dt)=>{
-   if(!page)frame(dt)
+   if(!page){controls(dt);frame(dt)}
    fold.before(c,s)
  })
+ for(const name of ['pointermove','pointerdown','keydown','wheel','focusin'])window.addEventListener(name,reveal,{capture:true,passive:true})
  canvas.tabIndex=-1;resize()
  print.onload=()=>wake()
  function leaders(){
@@ -147,7 +163,7 @@ export function start(host:HTMLElement){
      // The full terrain model and its limits remain in the reference book.
      const why=s.stage===4?'Вода бежит вниз от гребня. Здесь юг вверху. Рельеф современный, каналы не учтены.':detail
      pop.classList.add('sight')
-     if(s.stage===3||s.stage===4&&s.x<449)pop.classList.add('right')
+     if(s.stage===3||s.stage===4&&s.x<449||(s.stage===6||s.stage===7)&&!s.planning&&comparing(s.p))pop.classList.add('right')
      pop.innerHTML=close+'<h2>Что я вижу</h2>'+marks.map(([, ,text],i)=>'<p class="mark" data-mark="'+i+'"><b>'+(i+1)+'</b>'+text+'</p>').join('')+'<p>'+tryIt+'</p><details><summary>Почему так</summary><p>'+why+'</p><small>'+source(s)+'</small></details>'
      const details=pop.querySelector('details')!
      details.ontoggle=()=>{
