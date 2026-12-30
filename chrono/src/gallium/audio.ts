@@ -1,0 +1,41 @@
+import url from './desk.mp3?url&no-inline';
+
+// Times in the local recording reel. Credits in briefs/himiya-gallij/shag-1.
+const cuts = {
+  click: [0,.15,.42], glass: [.25,.35,.42], move: [.75,.31,.33], sleeve: [1.25,1.605,.34],
+  inhale: [3,1.08,.096], exhale: [4.25,1,.12], fire: [5.5,8,.072], arc: [13.7,5.3,.38],
+} as const;
+type Cut = keyof typeof cuts;
+export function sound() {
+  let context: AudioContext | undefined, loaded: Promise<AudioBuffer> | undefined, enabled=false;
+  let arc: GainNode | undefined;
+  function play(which:Cut) {
+    if(!context || !enabled || !loaded)return;
+    const ctx=context;
+    void loaded.then(buffer=>{
+      if(!enabled)return;
+      const [from,len,level]=cuts[which], src=ctx.createBufferSource(), gain=ctx.createGain();
+      gain.gain.value=level;
+      src.buffer=buffer;src.connect(gain).connect(ctx.destination);
+      if(which==='arc'||which==='fire'){
+        if(which==='arc'){arc=gain;gain.gain.value=0;}
+        src.loop=true;src.loopStart=from;src.loopEnd=from+len;
+        src.start(0,from);
+      } else src.start(0,from,len);
+    }).catch(()=>{ enabled=false; });
+  }
+  function start(on:boolean) {
+    enabled=on;
+    if(!on){void context?.suspend();return;}
+    if(!context) {
+      context=new AudioContext();
+      const ctx=context;
+      loaded=fetch(url).then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b));
+      play('arc');play('fire');
+    }
+    void context.resume();
+  }
+  return { start, play, update(level:number) {
+    if(arc && context && enabled) arc.gain.setTargetAtTime(cuts.arc[2]*level,context.currentTime,.052);
+  }, close:()=>context?.close() };
+}
