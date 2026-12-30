@@ -900,20 +900,21 @@ export class Army {
     let over = list[0]!; for (const q of list) { if (q.at > sec) break; over = q; }
     return { d: over.to, side: over.side, over: over.from !== over.to && sec >= over.at && sec < over.at + overFor(over.to - over.from) + OVER_SMOKE ? over : null };
   }
-  /* the distances, from `d0` to `d1` m before the line and `aside` m to its right, where a body of its own side stands: the chain does not stand there */
+  /* the distances, from `d0` to `d1` m before the line and `aside` m to its right, where a body of its own side stands, or a yard is: the chain does not stand there */
   private taken(part: Part, side: FactionId, q: { x: number; z: number; yaw: number }, box: readonly [number, number, number, number], aside: number, from: number, to: number): Occupied[] {
     const out: Occupied[] = [], s = Math.sin(q.yaw), c = Math.cos(q.yaw), most = AHEAD * 3, at0 = blockOf({ x: q.x + c * aside, z: q.z + s * aside, yaw: q.yaw }, box), b = { ...at0 };
-    for (const f of this.bodies) {
-      if (f.side !== side || f.part === part.bat || f.from >= to || f.to <= from || Math.abs(f.x - q.x) > 500 || Math.abs(f.z - q.z) > 500) continue;
+    const look = (f: { b: Block; from: number; to: number }): void => {
       /* (looked at only where the two are within reach of one another at all) */
-      const reach = at0.r + f.b.r + 3, dx = f.b.x - at0.x, dz = f.b.z - at0.z, ahead = s * dx - c * dz; if (Math.abs(c * dx + s * dz) > reach || ahead < CHAIN.least - reach || ahead > most + reach) continue;
+      const reach = at0.r + f.b.r + 3, dx = f.b.x - at0.x, dz = f.b.z - at0.z, ahead = s * dx - c * dz; if (Math.abs(c * dx + s * dz) > reach || ahead < CHAIN.least - reach || ahead > most + reach) return;
       let d0 = -1;
       for (let d = CHAIN.least + 4 * Math.max(0, Math.floor((ahead - reach - CHAIN.least) / 4)); d <= most && (d0 >= 0 || d <= ahead + reach); d += 4) {
         b.x = at0.x + s * d; b.z = at0.z - c * d;
         const hit = d < most - 4 && touch(b, f.b, 2);
         if (hit && d0 < 0) d0 = d; else if (!hit && d0 >= 0) { out.push({ from: Math.max(from, f.from), to: Math.min(to, f.to), d0: d0 - 4, d1: d }); d0 = -1; }
       }
-    }
+    };
+    for (const f of this.bodies) if (f.side === side && f.part !== part.bat && f.from < to && f.to > from && Math.abs(f.x - q.x) <= 500 && Math.abs(f.z - q.z) <= 500) look(f);
+    for (const y of this.yards) look({ b: y, from: -Infinity, to: Infinity });
     return out;
   }
   private outposts(): void {
