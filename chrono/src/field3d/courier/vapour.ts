@@ -9,11 +9,11 @@ export function exhale(u: Air) {
   geometry.setIndex(quad.index);
   geometry.setAttribute('position', quad.attributes.position);
   geometry.instanceCount = 32;
-  const respiration = { value: 0 };
+  const respiration = { value: 0 }, quiet = { value: 0 };
   const material = new T.ShaderMaterial({
-    uniforms: { ...u, respiration }, transparent: true, depthWrite: false,
+    uniforms: { ...u, respiration, quiet }, transparent: true, depthWrite: false,
     vertexShader: /* glsl */ `
-      uniform float respiration;
+      uniform float respiration, quiet;
       varying vec3 pos;
       varying vec2 v;
       varying float age, density, seed;
@@ -23,7 +23,7 @@ export function exhale(u: Air) {
         seed=float(gl_InstanceID)*.524;
         age=mod(respiration-.51-emission,3.52);
         float pulse=smoothstep(-.14,.21,emission)*(1.-smoothstep(.74,1.37,emission));
-        density=pulse*(1.-smoothstep(.14,1.44,age));
+        density=(1.-.91*quiet)*pulse*(1.-smoothstep(.14,1.44,age));
         float jet=1.-exp(-3.1*age);
         vec3 centre=vec3(side*(.053+.205*jet)+.198*age*age,
           1.441-.152*jet+.37*age*age,-1.463-.43*jet-.085*age);
@@ -50,5 +50,5 @@ export function exhale(u: Air) {
   });
   const mesh = new T.Mesh(geometry, material);
   mesh.frustumCulled = mesh.matrixAutoUpdate = false;
-  return { mesh, update(bit: T.Matrix4, clock = u.time.value) { respiration.value = clock; mesh.matrix.copy(bit); mesh.matrixWorldNeedsUpdate = true } };
+  return { mesh, update(bit: T.Matrix4, clock = u.time.value, drink=0) { quiet.value=drink; respiration.value = clock; mesh.matrix.copy(bit); mesh.matrixWorldNeedsUpdate = true } };
 }
