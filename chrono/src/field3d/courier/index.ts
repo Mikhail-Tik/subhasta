@@ -1,5 +1,5 @@
 import { shelter } from "./boom";
-import { Calm } from '../shared/calm';
+import { Calm, calmRatio } from '../shared/calm';
 import { Cadence, maxPixels } from './cadence';
 import { watering,handleAt } from './watering';
 import { roadfolk } from './roadfolk';
@@ -53,19 +53,33 @@ const marks = {
 type Mark = keyof typeof marks;
 
 export async function startCourier(host: HTMLElement) {
-  const renderer = new T.WebGLRenderer({ antialias: false });
+  // Only the full-screen lens draws into the canvas. Geometry has its
+  // own depth attachment on the colour target.
+  const renderer = new T.WebGLRenderer({ antialias: false, depth: false });
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(36, 1, .025, 550);
   const optics = lens(renderer, camera);
   const cadence = new Cadence(), life = new AbortController();
   const calm = new Calm(renderer.getContext() as WebGL2RenderingContext, { resize, pixels:maxPixels, signal:life.signal });
-  renderer.domElement.style.cssText='display:block;width:100vw;height:100vh;touch-action:none';
+  const canvas=renderer.domElement;
+  canvas.style.cssText='display:block;position:fixed;left:0;bottom:0;width:100vw;height:100vh;transform-origin:left bottom;touch-action:none';
   const breathe = () => new Promise<void>(ok=>setTimeout(ok,0));
   function resize() {
     const ratio = calm.ratio(), width = Math.max(1,Math.floor(innerWidth*ratio));
     const height = Math.max(1,Math.floor(innerHeight*ratio));
     camera.aspect = innerWidth / Math.max(1,innerHeight);
     camera.updateProjectionMatrix();
-    renderer.setSize(width, height, false);
+    // Changing canvas.width and canvas.height separately can allocate
+    // two swap chains and wait for the old frame. Only a physical resize
+    // needs that. When Calm steps down, clip both passes to its new size.
+    // Anchor at the GL origin so CSS magnifies precisely the drawn area.
+    const cap=calmRatio(innerWidth,innerHeight,devicePixelRatio,maxPixels);
+    const w=Math.max(1,Math.floor(innerWidth*cap)),h=Math.max(1,Math.floor(innerHeight*cap));
+    if(canvas.width!==w||canvas.height!==h)renderer.setSize(w,h,false);
+    const cropped=width!==w||height!==h;
+    renderer.setViewport(0,0,width,height);
+    renderer.setScissor(0,0,width,height);
+    renderer.setScissorTest(cropped);
+    canvas.style.transform=cropped?'scale('+w/width+','+h/height+')':'none';
     optics.resize(width, height);
   }
   function frame(view: Mark) {

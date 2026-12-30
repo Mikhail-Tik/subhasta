@@ -105,12 +105,15 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
         const root = scene.children[i];
         if (root.visible) root.updateMatrixWorld();
       }
-      // Allocate the full texture even on a resize at the lowest tier.
-      // Suppress only the per-frame mip update when no level is sampled.
       renderer.info.reset();
-      target.texture.generateMipmaps = true;
+      // A fresh target needs a complete chain. Generate it after the
+      // first render, not also on the blank texture during allocation.
+      // At the lowest tier there is no post-render update, so initialise
+      // it on allocation instead (the scope may reopen later).
+      const levels = settings.spare.value < 1.999 || settings.scope.value > 0;
+      target.texture.generateMipmaps = !levels;
       renderer.setRenderTarget(target);
-      target.texture.generateMipmaps = settings.spare.value < 1.999 || settings.scope.value > 0;
+      target.texture.generateMipmaps = levels;
       renderer.render(scene, camera);
       renderer.setRenderTarget(null); renderer.render(quad, camera);
     }
