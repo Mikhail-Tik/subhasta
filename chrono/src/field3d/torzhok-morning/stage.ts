@@ -10,7 +10,8 @@ import { coach, type Coach } from './carriage';
 import { makeGrishka, type Boy } from './grishka';
 import { makeKutuzov, type Prince } from './kutuzov';
 import { Meeting, PLACE } from './meeting';
-import { Voices } from './talk';
+import { withRecordings } from './recordings';
+import type { Voices } from './talk';
 
 export interface Stage { scene: THREE.Scene; meeting: Meeting; boy: Boy; prince: Prince; coach: Coach; sun: THREE.DirectionalLight; voices: Voices; frame: (t: number) => void; triangles: () => number; dispose: () => void }
 /** the sun about an hour up: low, warm, on the coach's near side and a little from behind it, so that it models the old man's face from
@@ -18,7 +19,7 @@ export interface Stage { scene: THREE.Scene; meeting: Meeting; boy: Boy; prince:
 export const SUN = new THREE.Vector3(-0.35, 0.32, 0.88).normalize();
 
 export async function stage(): Promise<Stage> {
-  const [{ body, motion }, plain] = await Promise.all([load1837(), loadLiving()]); await skinReady();
+  const [{ body, motion }, plain, { voices }] = await Promise.all([load1837(), loadLiving(), withRecordings()]); await skinReady();
   const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(0xc9c3b4, 0.012);
   scene.add(new THREE.HemisphereLight(0xb9cbe0, 0x8a7352, 0.95));
   const sun = new THREE.DirectionalLight(0xffd9a8, 3.3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const c = sun.shadow.camera; c.left = c.bottom = -3.6; c.right = c.top = 3.6; c.near = 1; c.far = 30; sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.014; sun.shadow.radius = 3.5;
@@ -29,7 +30,7 @@ export async function stage(): Promise<Stage> {
   const open = new THREE.DirectionalLight(0xdfe9f6, 1.25); open.position.set(-0.55, 0.55, -0.65); scene.add(open);
   ground(scene); sky(scene);
   const car = coach(); car.group.position.z = PLACE.coachZ; scene.add(car.group);
-  const prince = makeKutuzov(body, motion), boy = makeGrishka(plain.body, motion), voices = new Voices(), meeting = new Meeting(motion, boy, prince, voices);
+  const prince = makeKutuzov(body, motion), boy = makeGrishka(plain.body, motion), meeting = new Meeting(motion, boy, prince, voices);
   const pg = new THREE.Group(); pg.add(prince.person.man.group, prince.cap); pg.position.set(...PLACE.prince.at); pg.rotation.y = PLACE.prince.turn; scene.add(pg);
   const bg = new THREE.Group(); bg.add(boy.person.man.group); bg.position.set(...PLACE.boy.at); bg.rotation.y = PLACE.boy.turn; bg.scale.setScalar(boy.scale); scene.add(bg);
   for (const g of [pg, bg]) g.traverse((o) => { o.castShadow = o.receiveShadow = true; });

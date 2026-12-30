@@ -1,0 +1,2 @@
+/* tools/torzhok-morning/cues.mjs — the seconds of meeting.ts `times`, for the sound that is laid outside the page (zvuk.mjs). The test holds the two together. */
+export const cues = (q, a) => { const ask = 1.3, asked = ask + q.len, answer = asked + 0.95, second = answer + (a.starts[1] ?? a.len * 0.42), answered = answer + a.len; return { ask, asked, answer, second, answered, end: answered + 2.7 }; };
