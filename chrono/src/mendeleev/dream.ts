@@ -1,3 +1,4 @@
+import { playWater } from './playWater';
 import * as T from 'three';
 import sleeperPic from './sleeper.webp?url&no-inline';
 import { FIRST, LATER } from './elements';
@@ -90,17 +91,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   const rag = (() => { const g = new T.PlaneGeometry(.13, .30, 14, 30), a = g.attributes.position as T.BufferAttribute; for (let i = 0; i < a.count; i++) { const x = a.getX(i), y = a.getY(i); a.setXYZ(i, x * (1 - .25 * Math.sin((y + .15) * 9)) + .012 * Math.sin(y * 22), y, .026 * Math.sin(x * 46 + y * 9) + .03 * Math.sin(y * 13)); } g.computeVertexNormals(); const m = new T.Mesh(g, new T.MeshStandardMaterial({ color: 0xb01820, emissive: 0x4a0507, roughness: .55, side: T.DoubleSide })); m.position.set(things.Cl!.at.x + .01, .205, things.Cl!.at.z); m.rotation.y = .5; m.scale.setScalar(.92); m.castShadow = true; scene.add(m); return m; })();
   /* a watch glass by the spar: what comes off it dims the glass, and that is all that was ever seen of fluorine then */
   const paneGlass = clear({ tint: 0xc4d6cc, thin: .05, edge: .72, frost: true }), pane = new T.Mesh(lathe([[0, .0], [.05, .003], [.10, .014], [.15, .034], [.153, .039], [.146, .037], [.10, .019], [.05, .008], [0, .005]], 56), paneGlass); pane.position.set(.27, .125, .13); pane.rotation.set(1.02, 0, -.30, 'YXZ'); pane.renderOrder = 6; things.F!.body.rotation.y = 0; { const g = new T.Group(); g.position.copy(things.F!.at); g.add(pane); scene.add(g); things.F!.with = g; }
-  /* melted snow: on wool it does not soak in but stands, a lens with a swollen edge */
-  const water = (() => { const g = new T.CircleGeometry(1, 180, 0).toNonIndexed(); g.dispose(); const R = 40, S = 160, v: number[] = [], ix: number[] = [];
-    for (let j = 0; j <= R; j++) for (let i = 0; i < S; i++) { const a = i / S * Math.PI * 2, q = Math.pow(j / R, .6), w = WET * (1 + .10 * Math.sin(a * 2 + 1) + .06 * Math.sin(a * 3 + 2.4) + .025 * Math.sin(a * 7)); v.push(Math.cos(a) * w * q, .058 * Math.pow(1 - Math.pow(q, 7), .5), Math.sin(a) * w * q); if (j) { const n = (i + 1) % S, a0 = (j - 1) * S; ix.push(a0 + i, a0 + n, j * S + i, a0 + n, j * S + n, j * S + i); } }
-    const m = new T.BufferGeometry(); m.setAttribute('position', new T.BufferAttribute(new Float32Array(v), 3)); m.setIndex(ix); m.computeVertexNormals(); return m; })();
-  const drops = { value: Array.from({ length: 4 }, () => new T.Vector4(0, 0, 0, 0)) };
-  const wet = clear({ tint: 0x9fc4b8, thin: .035, edge: .30, rough: .015 }); wet.envMapIntensity = 2.6;
-  { const was = wet.onBeforeCompile; wet.onBeforeCompile = (s, r) => { was.call(wet, s, r); s.uniforms.drops = drops; s.fragmentShader = s.fragmentShader.replace('varying vec3 vL, vW;', 'varying vec3 vL, vW; uniform vec4 drops[4];')
-    /* rings that run from what moves on it */
-    .replace('#include <normal_fragment_maps>', `{ vec3 nw = normalize((vec4(normal, 0.) * viewMatrix).xyz); vec2 g = vec2(0.); for (int i = 0; i < 4; i++) { vec4 d = drops[i]; vec2 v = vW.xz - d.xy; float q = length(v); g += v / max(q, .004) * cos(q * 150. - time * d.w) * d.z * exp(-q * 9.); } g += (vec2(n3(vec3(vW.xz * 13., time * .5)), n3(vec3(vW.zx * 13. + 7., time * .5))) - .5) * .05; nw = normalize(nw + vec3(g.x, 0., g.y)); normal = normalize((viewMatrix * vec4(nw, 0.)).xyz); }`); }; }
-  const pond = new T.Mesh(water, wet); pond.position.copy(POND); pond.renderOrder = 3; scene.add(pond);
-
+  const { pond, drops, bubbles } = playWater(scene,POND,WET);
   /* crumbs that go to work: of lithium and of sodium on the water, charcoal, a pinch of beryllium, the ribbon, sulphur */
   const metal = (rough: number, c: number): T.MeshStandardMaterial => new T.MeshStandardMaterial({ color: c, metalness: 1, roughness: rough });
   const chip = new T.Mesh(new T.IcosahedronGeometry(.044, 1).scale(1.4, .8, 1), metal(.55, 0x9b958b)), ball = new T.Mesh(new T.SphereGeometry(.032, 32, 20), metal(.08, 0xf2eee6)); chip.castShadow = ball.castShadow = true; scene.add(chip, ball);
@@ -221,6 +212,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       for (let i = 0; i < mist.count; i++) { const own_ = i % 5 < 2, u = (t * (.55 + .3 * rnd(i)) + rnd(i + 3)) % 1; if (own_) v.copy(chip.position); else run(t - u * .55, v);
         mist.set(i, v.x + (rnd(i + 7) - .5) * .05 * (1 + u * 3), .075 + u * (.16 + .12 * rnd(i + 5)), v.z + (rnd(i + 8) - .5) * .05 * (1 + u * 3), .22 + u * .9, (1 - u) * smooth(0, .12, u) * (own_ ? .7 * wetA : wetB), rnd(i + 11)); }
       mist.done();
+      bubbles(shot?.clock ?? t,chip.position,wetA,ball.position,wetB);
       fires.Na.mesh.visible = false;
 
       /* two white lights, four seconds of thought apart, and after both the same white earth */

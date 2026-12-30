@@ -29,7 +29,7 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     const z=Math.min(1.9,Math.max(.9,h/680));
     const theta=Math.atan2(y-b,x-a),dx=Math.cos(theta),dy=Math.sin(theta);
     const X=a+(r+8)*dx,Y=b+(r+8)*dy;
-    track.hidden=hint.hidden=false;
+    track.removeAttribute('hidden');hint.hidden=false;
     el('run').setAttribute('d',`M${x} ${y} L${X} ${Y}`);
     el('tip').setAttribute('d',`M${X+(dx*12-dy*6)*z} ${Y+(dy*12+dx*6)*z} L${X} ${Y} L${X+(dx*12+dy*6)*z} ${Y+(dy*12-dx*6)*z}`);
     el('goal').setAttribute('cx',String(a));el('goal').setAttribute('cy',String(b));
@@ -50,7 +50,7 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
       targets=first?[project(hand.centre),from]:water?[from,to]:[from];
       const ask=(first||water)&&!started;
       if(ask)guide(from,to,first?'Подставь ладонь':'В воду — только крошку',a);
-      else{hint.hidden=true;track.hidden=true}
+      else{hint.hidden=true;track.setAttribute('hidden','')}
       legend.hidden=!first;
       const e=FIRST[i];
       let message='';
