@@ -257,14 +257,23 @@ export async function startCourier(host: HTMLElement) {
     story=message(host,()=>guide,hold,restart);
     story('',50,52);
     controls(renderer.domElement,()=>guide,restart,life.signal,(x,y)=>{
-      if(!guide.offering&&!guide.showingHint)return;
+      if(!guide.offering&&!guide.showingHint&&!guide.atWater)return;
       const dx=x-innerWidth*.5,dy=y-innerHeight*.5;
       if(guide.showingHint) {
         // Project the saddle onto the same physical scale as the photograph.
         if(Math.hypot(dx/innerHeight+.451,dy/innerHeight+.085)<.16)guide.act();
       } else {
-        cue.copy(letter.at).project(camera);
-        if(cue.z>=-1&&cue.z<=1&&Math.hypot(dx-cue.x*innerWidth*.5,dy+cue.y*innerHeight*.5)<.128*innerHeight)guide.act();
+        // A tap on the actual bucket, saddle or seal is also an action.
+        const r=journey.ride,w=r.water;
+        if(guide.offering)cue.copy(letter.at);
+        else if(journey.standing&&w.served&&!w.holding){
+          cue.set(0,1.48,0).applyMatrix4(horse.mesh.matrixWorld);
+        }else if(journey.standing||journey.inSaddle){
+          cue.copy(handle);
+          cue.y-=.136;
+        }else return;
+        cue.project(camera);
+        if(cue.z>=-1&&cue.z<=1&&Math.hypot(dx-cue.x*innerWidth*.5,dy+cue.y*innerHeight*.5)<.134*innerHeight)guide.act();
       }
     });
   } else {

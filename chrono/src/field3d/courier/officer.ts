@@ -52,6 +52,11 @@ export function officer(f: Figure, assets: Wardrobe) {
   const seated = { value: 0 };
   const head = mesh.getObjectByName('Face')!;
   const placeArm=drawArm(officer.bones);
+  // HM08 bind hand turned to put the pad of the thumb above the fold
+  // and the index finger below it. The elbow still follows the arm IK.
+  const wrist=officer.bones.handR, local=new T.Quaternion(), startWrist=new T.Quaternion();
+  const pinch=new T.Quaternion(.09997,.84852,.20488,.47754).normalize()
+    .multiply(wrist.getWorldQuaternion(new T.Quaternion()));
   const returning=[officer.bones.upperR,officer.bones.armR,officer.bones.handR]
     .map(bone=>({bone,rest:new T.Quaternion()}));
   const cap = officer.bones.skull;
@@ -194,17 +199,21 @@ export function officer(f: Figure, assets: Wardrobe) {
     turn('upperR', -.684 - .021 * bias + w * .062 - lean + hands + 1.31*dip - reach - take*.376, .01+take*(-.31), -.056 - .009 * w + .068*dip);
     turn('armR', -1.13 - .041 * breath - .272 * w + .62 * hands + 1.24 * reach - .237*take + .037*dip, .11 + .262 * w + take*(-.27+spin*.47)+.18*dip);
     turn('handR', .11 - .13 * w + .47*nod*take, .067 + .106 * w + dip*.63*(water?.spin??0), -.014 - .092 * w+.42*spin*take);
-    const close=1-.37*take+.038*dip-.22*offer;
+    const close=1-.37*take+.038*dip-.8*offer;
     if (offer && packet) {
-      if(pass<=4.1)placeArm(packet,()=>palm.right(close),offer);
-      else {
-        // Once the other man has the paper, let the joints swing back.
-        // Solving along a straight line to the reins flips the elbow over
-        // the wrist when the moving target passes close to the shoulder.
-        for(const a of returning)a.rest.copy(a.bone.quaternion);
-        placeArm(packet,()=>palm.right(close),1);
-        for(const a of returning)a.bone.quaternion.slerp(a.rest,1-offer);
-      }
+      const withdrawing=pass>4.1, weight=withdrawing?1:offer;
+      startWrist.copy(wrist.quaternion);
+      if(withdrawing)for(const a of returning)a.rest.copy(a.bone.quaternion);
+      const holdEdge=()=>{
+        wrist.parent!.getWorldQuaternion(local);
+        wrist.quaternion.slerpQuaternions(startWrist,local.invert().multiply(pinch),weight);
+        return palm.right(close);
+      };
+      placeArm(packet,holdEdge,weight);
+      holdEdge();
+      // Solving straight back to the reins would flip the elbow as the
+      // moving target passes close to the shoulder. Let the joints return.
+      if(withdrawing)for(const a of returning)a.bone.quaternion.slerp(a.rest,1-offer);
     }
     if (dip && handle) placeArm(handle,()=>palm.right(close),dip);
     turn('upperL', .14 + split * (-.766 - lean + hands - .65 * reach), .25 * (1 - split), .13 - split * .063);

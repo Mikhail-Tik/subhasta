@@ -43,7 +43,7 @@ export class Guide {
   get elapsed(){return this.time}
   get started(){return this.live}
   get ending(){return this.here}
-  get offering(){return !this.accepted&&this.here>=2.16}
+  get offering(){return !this.accepted&&this.here>=2.46}
   get ended(){return this.here>=18}
   get pace(){return this.stop?0:this.desired}
   get showingHint(){return !this.seenHint&&this.time<4.15}
@@ -175,8 +175,8 @@ export class Guide {
     }
     if(this.here){
       const reach=windowAt(this.here,.22,7.95,2.05);
-      yaw-=2.18*reach;
-      pitch+=.585*reach+.126*windowAt(this.here,1,5.2,1.47);
+      yaw-=2.18*reach+.19*windowAt(this.here,.74,6.96,1.71);
+      pitch+=.569*reach+.313*windowAt(this.here,.52,5.65,1.83);
     }
     if(this.custom>0){
       this.custom=Math.max(0,this.custom-tick);
@@ -199,7 +199,7 @@ export class Guide {
     if(j.inSaddle && !this.off && this.waiting>1.5){this.off=true;j.changeSeat()}
     if(j.standing){
       if (!w.holding && !w.served && this.waiting>4.88)j.act();
-      else if (w.state==='full'&&w.age>2.15 || w.offered&&w.age>7.21)j.act();
+      else if (w.state==='full'&&w.age>3.85 || w.offered&&w.age>7.21)j.act();
       else if(w.served&&!w.holding&&j.ride.elapsed-w.returned>7.46){this.movingOff=true;this.off=false;j.changeSeat()}
     }
     return 0;

@@ -55,7 +55,7 @@ describe('G-13 · the reins',()=>{
   it('releases once on E, ignores a second press and confirms after contact',()=>{
     const run=(presses:number)=>{
       const g=guide(),j=g.journey;
-      g.advance(243);
+      while(!g.offering&&!g.ended&&g.elapsed<260)g.advance(.1);
       const prompt=()=>textAt(g,j.watch.line(j.ride));
       expect(prompt().sign).toBe('Передать пакет');
       const at=g.ending;

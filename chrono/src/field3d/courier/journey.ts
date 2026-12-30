@@ -206,7 +206,9 @@ export class Journey {
     const grade = (horse.rotation.x - r.pitch) * (1 - turn) * smooth(t);
     const pitch = .437 - .174 * turn - ease(8, 50, r.x) * (.154 - .048 * turn) + this.tilt + .15 * r.pitch - grade * Math.cos(this.look);
     const gaze = this.direction.set(-Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
-    const peek = Math.sin(this.look) * .22;
+    // Lean out over the right stirrup to keep both hands below the seal.
+    const present=ease(.52,2.22,r.delivery)*(1-ease(4.63,6.47,r.delivery))*(1-turn);
+    const peek = Math.sin(this.look) * .22 - .196*present;
     point.set(-peek, 2.297 + r.seat - r.lean * .096,
       -.115 - .68 * r.lean - .21 * Math.sin(this.look) ** 2);
     point.applyAxisAngle(this.right, grade).applyAxisAngle(this.up, r.yaw).add(horse.position);

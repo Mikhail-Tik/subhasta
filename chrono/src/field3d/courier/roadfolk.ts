@@ -251,7 +251,8 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
         // it while the four fingers remain under the paper. Both hands
         // breathe together once the second has taken the opposite edge.
         const settle=.012*Math.sin(2.2*h.delivery);
-        lead(-1,hang({at:[.112,1.585,-.492],palm:[-.37+.16*grip,1,0],fingers:[.04,-.067,-1],free:true,curl:.01*grip}),take);
+        const lift=ease(2.85,3.42,h.delivery);
+        lead(-1,hang({at:[.112,1.453+.132*lift,-.492],palm:[-.37+.16*grip,1,0],fingers:[.04,-.067,-1],free:true,curl:.01*grip}),take);
         lead(-1,hang({at:[.091,1.161+settle,-.23],palm:[-.414,.96,-.232],fingers:[-.21,-.692,-1],free:true,curl:.01}),keep);
         const under=ease(3.91,5.54,h.delivery);
         lead(1,hang({at:[.054,1.138+settle-.068*Math.sin(Math.PI*under),-.224],
