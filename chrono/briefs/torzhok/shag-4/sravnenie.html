@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Торжок · шаг 4 · сравнение</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;background:#141313;color:#eee3d1;font:17px/1.5 system-ui,sans-serif}
+body{margin:0 auto;padding:1.1rem 3.3vw 2rem;max-width:150rem}
+header,nav,footer,.compare,.top{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap}
+header,.top,footer{justify-content:space-between}
+h1,h2{font:normal clamp(1.3rem,2.6vw,2.05rem)/1.25 Georgia,serif;margin:0}
+header small{font:normal 1rem system-ui,sans-serif;color:#bea786}
+a{color:#efc18b;text-underline-offset:.25em}
+nav a{padding:.3rem .45rem}
+.top{margin:.9rem 0}
+button,select{font:inherit;color:#f3e4cf;background:#2c2520;border:1px solid #665440;border-radius:.3rem;padding:.43em .83em}
+button{cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#684829}
+select{max-width:100%}
+select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #ffdc9d}
+figure{--cut:50%;position:relative;margin:0 auto;width:min(100%,max(64vw,116vh));aspect-ratio:16/9;overflow:hidden;background:#221e1a}
+img{display:block;width:100%;height:auto}
+figure img{position:absolute;inset:0;user-select:none;pointer-events:none}
+#before{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#divider{position:absolute;top:0;bottom:0;width:2px;background:#ffe2bc;box-shadow:0 0 6px #000;left:var(--cut)}
+#slider{appearance:none;position:absolute;touch-action:pan-y;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+figure:focus-within{outline:2px solid #ffdc9d}
+.label{position:absolute;top:.63em;background:#120e09df;padding:.23em .6em;border-radius:.15em;pointer-events:none;font-size:.91rem}
+#old{left:1%}
+#new{right:1%}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+#pair[hidden],figure[hidden]{display:none}
+#pair span{position:relative;min-width:0}
+#pair span::before{position:absolute;top:.63em;left:1.5%;background:#120e09df;padding:.23em .6em;border-radius:.15em;font-size:.91rem;content:attr(data-label)}
+footer{margin:.92rem auto .32rem;gap:.85em}
+#note{margin:.5rem 0;color:#dbcab4;max-width:90ch}
+#count{color:#bba991;font-variant-numeric:tabular-nums}
+@media(max-width:860px){html{font-size:15px}#pair{grid-template-columns:100%}footer,.top{justify-content:flex-start}}
+</style>
+<header>
+  <h1>Торжок <small>28 августа 1812 · реконструкция</small></h1>
+  <nav><a href="prohod.mp4">Весь путь</a><a href="ranen.mp4">«Тяжело ранен»</a><a href="molchanie.mp4">Молчание</a><a href="../istochniki.md">Источники</a></nav>
+</header>
+<main>
+  <div class="top">
+    <select id="menu" aria-label="Что сравнить"></select>
+    <div class="compare">
+      <button id="prev" aria-label="Предыдущая пара">Назад</button>
+      <span id="count"></span>
+      <button id="next">Дальше</button>
+      <button id="both" aria-pressed="false">Рядом</button>
+    </div>
+  </div>
+  <figure id="frame">
+    <img id="after" draggable="false" alt="После правок">
+    <img id="before" draggable="false" alt="До правок">
+    <div id="divider"></div>
+    <input type="range" min="0" max="100" value="50" step="0.1" id="slider" aria-label="Слева до правок, справа после">
+    <span class="label" id="old">До</span><span class="label" id="new">После</span>
+  </figure>
+  <div id="pair" hidden>
+    <span data-label="До"><img id="pairOld" alt="До правок"></span>
+    <span data-label="После"><img id="pairNew" alt="После правок"></span>
+  </div>
+  <footer>
+    <a id="left">Открыть до</a>
+    <a id="right">Открыть после</a>
+  </footer>
+  <p id="note" aria-live="polite"></p>
+</main>
+<script>
+const rows=[
+ ['driver','00:33 · ямщик, рука и повод','Узкая шапка без козырька, синий кафтан, свет от окна и от неба. Ямщик переводит взгляд с коня на гонца. Повод огибает согнутые пальцы.'],
+ ['driver','00:33 · ответы гонца','На тёмной плашке справа не больше трёх вариантов. Внизу кнопка «Источник» раскрывает основания реплик F‑45.'],
+ ['porch','00:57 · чурбак и колесо','Справа от крыльца кузнец опирается на чурбак, держит обод и заносит молоток.'],
+ ['porch','00:57 · хозяйка','У двери хозяйка перехватывает полотенце. В доме у неё заварник, а в левой руке сложенное письмо.'],
+ ['steam','00:24 · выдох коня','Тонкие тёплые струйки сносит в сторону. Момент выдоха лучше всего сравнивать в движении.'],
+ ['desk','01:33 · ворот и горло смотрителя','Воспроизведена прежняя камера за столом. Ворот сидит на груди. Смотритель наклонился за пером. В самом фильме к этой секунде он уже встал.','desk-seated'],
+ ['desk','01:33 · свет свечей','Камера из шага 3. У каждого фитиля одно пламя с мягким свечением. Хорошо видно на тёмном дереве под часами.','desk-seated'],
+ ['room','01:14 · стол до разговора','У стола хозяйка, заварник и подорожная. Смотритель только что перевернул лист.'],
+ ['street','00:00 · встречные','Слева прохожий, справа собака, под ногами свет с неба. Полоски тепла проходят через забор.'],
+ ['bridge','00:05 · улица с моста','Как выглядит проход к станции между дворами.'],
+ ['saddle','00:22 · окно и колеи','Дом и линия города остаются на месте. Видны разные участки мокрой и подсохшей земли.'],
+ ['shoulder','00:25 · плечи и рукава','Плечи и рукава сужены. Цвета одежды и аналогии приведены в журнале.'],
+ ['yard','00:51 · земля двора','Колея, стоячая вода, солома, навоз, следы и доски на подходе к лестнице.'],
+ ['face-driver','Ямщик · лицо и шапка','Крупный план по той же оси головы, что в шаге 3. При разговоре взгляд и наклон меняются.'],
+ ['face-master','Смотритель · посадка ворота','Окантовка лежит ниже шеи. Сверьте край платка под подбородком.'],
+ ['face-smith','Кузнец · шея и фартук','Пятна от застёжек проверены на наклоне к колесу.'],
+ ['face-grisha','Гришка · шея и плечи','У ворота видна граница рубахи. Крупный план на ходу.'],
+ ['face-wife','Хозяйка · платок и одежда','Светлый платок и синяя отделка. Силуэт рукавов виднее в паре у крыльца.']
+];
+const el=id=>document.getElementById(id);
+const menu=el('menu'),frame=el('frame'),pair=el('pair'),slider=el('slider');
+rows.forEach((r,i)=>menu.add(new Option(r[1],i)));
+function split(){
+  const x=+slider.value;
+  frame.style.setProperty('--cut',x+'%');
+  el('old').hidden=x<13;
+  el('new').hidden=x>87;
+}
+function change(i){
+  i=(i+rows.length)%rows.length;
+  menu.selectedIndex=i;
+  const [name,title,note,to=name]=rows[i];
+  el('count').textContent=(i+1)+' / '+rows.length;
+  el('left').href=el('before').src=el('pairOld').src='before-'+name+'.jpg';
+  el('right').href=el('after').src=el('pairNew').src='after-'+to+'.jpg';
+  el('note').textContent=note;
+  document.title=title+' · Торжок';
+  slider.value=50;
+  split();
+}
+menu.onchange=()=>change(menu.selectedIndex);
+el('prev').onclick=()=>change(menu.selectedIndex-1);
+el('next').onclick=()=>change(menu.selectedIndex+1);
+el('both').onclick=()=>{
+  frame.hidden=!frame.hidden;
+  pair.hidden=!frame.hidden;
+  el('both').setAttribute('aria-pressed',String(frame.hidden));
+  el('both').textContent=frame.hidden?'Ползунок':'Рядом';
+};
+slider.oninput=split;
+change(0);
+</script>
+</html>
