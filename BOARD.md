@@ -30,7 +30,7 @@
 ## Полоса V — Вход (первый экран)
 
 ### V-1 P0 Два входа на первом экране, остальное спрятано одним списком
-- status: claimed · на ветке, ждёт просмотра координатора и автора; в `main` не сливать без их слова
+- status: claimed · снимки в браузере приняты координатором 30 дек (`fable/dva-vhoda-snimki`), «Да, проверь и выложи» автора; вливается
 - owner: Claude, поток «Два входа» · 2026-12-30 UTC · branch: `claude/dva-vhoda`
 - files: `chrono/src/open/**`, `chrono/tests/open-places.test.ts`, `chrono/tools/{shots-doors.mjs,open-art.py}`, `chrono/index.html`, `chrono/tools/pack.mjs` (что просится заранее),
   адрес `?all` в `chrono/tools/{demo-walk,smooth,measure,showcase-walk,shots-people,shots-timemachine,gagarin-1961,zhizn-check,vostok-flight}.mjs`,

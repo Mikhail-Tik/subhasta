@@ -53,7 +53,7 @@ if __name__=='__main__':
     # python3 tools/open-art.py <кадр сцены гонца 1920x1080> <папка>; кадр: codex/astra-g2, chrono/briefs/astra-g2/shag-7/sun-after.jpg
     O=sys.argv[2]+'/'; frame=load(sys.argv[1])
     save(dawn(frame[20:560,330:1530],.88,(575,130)),'gonets')
-    save(ocular(1920,800,.185,.045,.835,rim=.158),'gallij')
+    save(ocular(1920,800,.162,.055,.845,rim=.138),'gallij')
     # другой вариант: дальше от колонны и линии без окуляра
     save(dawn(frame[0:640],.88,(905,150)),'gonets-svobodno')
     save(ocular(1920,800,.235,.05,.86),'gallij-svobodno')
