@@ -23,7 +23,7 @@ export async function play(host:HTMLElement){
     <nav><button aria-label="Пауза">${pauseMark}</button><button aria-label="Звук" aria-pressed="false">${speaker(false)}</button>
     <button aria-label="Что я вижу">${svg('M12 11V17M12 7V7.3M12 2A10 10 0 1 0 12.01 2')}</button></nav></header>
     <div class="ny-tip"><svg viewBox="0 0 87 100"><circle cx="74" cy="14" r="7"/><path d="M74 29Q80 68 46 82M52 68L43 83L61 89"/></svg><span>Потяни к себе<br>и отпусти</span></div>
-    <button class="ny-orbit" aria-label="Весь путь" title="Держи при нажатии, чтобы смотреть дольше" hidden>${svg('M13 5A7 7 0 1 0 19 11 M6 11Q-4 21 10 15T22 6Q21 4 17 5 M18 5a1 1 0 1 0 2 0a1 1 0 1 0-2 0')}</button>
+    <button class="ny-orbit" aria-label="Весь путь" title="Удерживай при открытии, чтобы смотреть дольше" hidden>${svg('M13 5A7 7 0 1 0 19 11 M6 11Q-4 21 10 15T22 6Q21 4 17 5 M18 5a1 1 0 1 0 2 0a1 1 0 1 0-2 0')}</button>
     <button class="ny-turn" aria-label="Обернуться" hidden><svg viewBox="0 0 116 39"><path d="M15 7C-20 36 134 36 101 7 M87 10L101 6L105 20"/></svg></button>
     <button class="ny-loupe" hidden aria-label="Приблизить Луну">${svg('M14 14L21 21 M16 9A7 7 0 1 0 2 9A7 7 0 1 0 16 9 M6 9H12 M9 6V12')}</button>
     <div class="ny-memory" hidden><span>Прошлый замах</span></div>
