@@ -8523,3 +8523,4 @@
 - branch: `codex/fizika-nyuton`
 - files: `chrono/src/newton/**`, `chrono/tests/newton.test.ts`, `chrono/briefs/fizika-nyuton/**`, одна строка в `chrono/src/main.ts` для собственного адреса `#nyuton`.
 - Сад, падение и гора (1, 2, 4). До приёмки только своя ветка. Просьба при сборке сохранить отдельную строку адреса рядом с другими входами. Меню оставлено координатору.
+- Просьба к полосе C до приёмки. Для двух открытых карт NASA (LROC и LOLA) нужны записи в `data/research/rights/textures.json` и пересборка двух файлов реестра. Без этого `tests/rights-registry.test.ts:34` сообщает о `chrono/src/newton/lroc.jpg` и `ldem.jpg`. Готовая правка — `chrono/briefs/fizika-nyuton/prava.patch`. В отдельной копии с этими записями тест прошёл, 395 из 395 строк открыты. При изменившемся реестре взять из правки только две строки данных и запустить `python3 -I tools/rights_registry.py`. Общие файлы прав в PHY-1 не изменялись.
