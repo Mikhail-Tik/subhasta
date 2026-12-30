@@ -8,7 +8,7 @@
      · the column of route: the ranks opened to about three pieds — 1791, p. 129; eight abreast is ours;
      · eight toises (15.6 m) between battalions deployed in line — 1791, p. 330;
      · the width of a file (0.62 m, elbow to elbow: the regulation asks for «le tact des coudes» and gives no figure) is ours, and so are open
-       order (pairs 9 m apart, every other pair 6 m back) and the crews' places round a gun. */
+       order (pairs on the front of their own battalion, scattered in depth) and the crews' places round a gun. */
 import { DRILL } from '../core/battle';
 import { partyPlace } from './shared/colours';
 import { bentLine, DRESS, woundColumn } from './shared/dressing';
@@ -26,6 +26,11 @@ export const BATTALION_INTERVAL = 8 * 1.949;
 export const DIVISION_GAP = 3 * 0.65;
 
 export interface Lines { files: number; ranks: number; fileSpacing: number; rankSpacing: number; columnFiles: number; crewPerGun: number; men: number }
+
+/** L-128 (ours): a company in open order goes in pairs, nine metres from pair to pair, or nearer, so that it covers no more than its own battalion's ground; how deep the pairs lie
+ *  scattered, m */
+export const OPEN = { pair: 9, front: 130, deep: 12 } as const;
+export const pairStep = (men: number): number => Math.min(OPEN.pair, OPEN.front / Math.max(1, Math.ceil(men / 2) - 1));
 
 /** L-101: a battalion on foot has divisions, each a rank of the column wide; a company of skirmishers and a squadron fill theirs rank by rank */
 export const divided = (g: { columnFiles: number; ranks: number }): boolean => g.ranks > 2 && g.columnFiles >= 12;
@@ -52,7 +57,7 @@ export function slotOf(form: Formation, n: number, seed: number, alive: number, 
   }
   if (form === 'open') {
     const k = sf / 0.62, pr = Math.floor(n / 2), m = n % 2, Pn = Math.ceil(alive / 2);
-    return { x: (pr - (Pn - 1) * 0.5) * 9 * k + (m - 0.5) * 1.3 * k + j1 * 2.5 * k, z: (pr % 2) * 6 * k + j2 * 3 * k, turn: j1 * 0.4, rank: m };
+    return { x: (pr - (Pn - 1) * 0.5) * pairStep(g.men) * k + (m - 0.5) * 1.3 * k + j1 * 2.5 * k, z: ((pr * 0.618034) % 1) * OPEN.deep * k + j2 * 3 * k, turn: j1 * 0.4, rank: m };
   }
   if (form === 'march') {
     const f = n % 8, r = Math.floor(n / 8);
@@ -266,7 +271,7 @@ export function extentOf(form: Formation, alive: number, g: Lines): [number, num
   if (form === 'line' || form === 'posts') return side((Math.ceil(alive / R) - 1) * 0.5 * sf + 0.1, -0.1, (R - 1) * sr + 0.1);
   if (form === 'column') return side((Math.max(g.columnFiles, 1) - 1) * 0.5 * sf + 0.1, -0.1, depthOf(form, alive, g) + 0.1);
   if (form === 'march') return side(3.5 * Math.max(sf, 0.7) + 0.15, -0.2, depthOf(form, alive, g) + 0.2);
-  if (form === 'open') { const k = sf / 0.62; return side(((Math.ceil(alive / 2) - 1) * 4.5 + 1.95) * k, -1.5 * k, 7.5 * k); }
+  if (form === 'open') { const k = sf / 0.62; return side(((Math.ceil(alive / 2) - 1) * 0.5 * pairStep(g.men) + 1.95) * k, -1.5 * k, (OPEN.deep + 1.5) * k); }
   if (form === 'square') { const along = Math.ceil(Math.ceil(g.men / 4) / Math.max(R, 2)), h = along * sf * 0.5 + Math.max(R, 2) * sr; return side(h, -h, h); }
   const w = (g.files - 1) * 0.5 * sf;
   if (form === 'team') return side(w + 0.7, Math.min(...TEAM) - 0.1, Math.max(...TEAM) + 0.1);

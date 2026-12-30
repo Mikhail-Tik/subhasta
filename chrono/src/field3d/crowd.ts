@@ -53,7 +53,7 @@ import { aboutGun } from './shared/laying';
 import { SIT_GLSL } from './shared/sitting';
 import { UNDERFIRE_GLSL, WAITS_GLSL } from './shared/underfire';
 import { easeOf, gunnerAt, GUNNERS_GLSL, crewSheet, gunSeed, packRounds, POSTS, readyAt, roundAt, type Rounds, SERVE_GLSL, withTrail } from './shared/gunners';
-import { type Bout, bouted, extentOf, GATE, gateOf, hash11, mirror, packGate, type Gate, LED, led, MIX, oslotOf, packStray, press, slotOf, stray, unpackStray, type Lines } from './drill';
+import { type Bout, bouted, extentOf, GATE, gateOf, hash11, mirror, packGate, type Gate, LED, led, MIX, OPEN, oslotOf, packStray, press, slotOf, stray, unpackStray, type Lines } from './drill';
 import { GUN_STEP, gunOnWay, lengthOnWay, onWay, WAY_GLSL, FILING_GLSL, Ways } from './crossing';
 import { LIMB_GLSL } from './shared/walk';
 /** The shader's hash, on the CPU (field3d/drill.ts): so the smoke of a gun leaves its muzzle at the instant the shader fires it. */
@@ -326,6 +326,7 @@ float ground(vec2 xz) {
 #endif
 ${GUNNERS_GLSL}/* a man's place in his unit: x to the right of the unit's centre, z behind its front; z = his own turn; w = his rank.
    n: his number in the unit (the last numbers are the first places to empty), alive: how many stand */
+float pairStep(float men) { return min(${OPEN.pair.toFixed(1)}, ${OPEN.front.toFixed(1)} / max(1.0, ceil(men / 2.0) - 1.0)); }
 vec4 slot(float form, float n, float seed, float alive, vec4 g, vec4 h) {
   float R = max(g.y, 1.0), sf = g.z, sr = g.w;
   float j1 = hash11(seed * 91.7) - 0.5, j2 = hash11(seed * 37.3) - 0.5;
@@ -353,9 +354,9 @@ vec4 slot(float form, float n, float seed, float alive, vec4 g, vec4 h) {
     return vec4(p.x, p.z, face * 1.5707963, r);
   }
   if (form < 3.5) {
-    /* open order: pairs a step and a half apart, fourteen files' width between pairs, every other pair a few metres back */
+    /* open order: pairs, on the front of their own battalion, scattered in depth (drill.ts OPEN) */
     float k = sf / 0.62, pr = floor(n / 2.0), m = mod(n, 2.0), Pn = ceil(alive / 2.0);
-    return vec4((pr - (Pn - 1.0) * 0.5) * 9.0 * k + (m - 0.5) * 1.3 * k + j1 * 2.5 * k, mod(pr, 2.0) * 6.0 * k + j2 * 3.0 * k, j1 * 0.4, m);
+    return vec4((pr - (Pn - 1.0) * 0.5) * pairStep(h.z) * k + (m - 0.5) * 1.3 * k + j1 * 2.5 * k, fract(pr * 0.618034) * ${OPEN.deep.toFixed(1)} * k + j2 * 3.0 * k, j1 * 0.4, m);
   }
   if (form < 4.5) {
     /* the column of route: eight abreast, the ranks opened to three pieds (Règlement 1791, p. 129) */
@@ -1858,7 +1859,7 @@ void main() {
   float rows = form > 0.5 && form < 1.5 ? ceil(alive / files) : form > 3.5 && form < 4.5 ? ceil(alive / 8.0) : max(u1.y, 1.0);
   float sf = form > 3.5 && form < 4.5 ? 0.7 : u1.z, sr = form > 3.5 && form < 4.5 ? 1.3 : u1.w;
   float w = files * sf, dd = max(rows * sr, 1.0), h = u1.z > 0.9 ? 2.5 : 1.85;
-  if (form > 2.5 && form < 3.5) { w = ceil(alive / 2.0) * 9.0 * u1.z / 0.62; dd = 6.0; }
+  if (form > 2.5 && form < 3.5) { w = ceil(alive / 2.0) * min(${OPEN.pair.toFixed(1)}, ${OPEN.front.toFixed(1)} / max(1.0, ceil(u4.z / 2.0) - 1.0)) * u1.z / 0.62; dd = ${OPEN.deep.toFixed(1)}; }
   if (form > 1.5 && form < 2.5) { w = ceil(ceil(u4.z / 4.0) / max(u1.y, 2.0)) * u1.z + u1.z; dd = w; }
   /* a battery on its way over a bridge: one gun after another */
   if (U(7, row).x > 0.5 && !(form > 3.5 && form < 4.5)) { w = 2.4; dd = u1.x * ${GUN_STEP.toFixed(1)}; }

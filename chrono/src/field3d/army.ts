@@ -935,7 +935,7 @@ export class Army {
         for (const post of this.outpost.get(part) ?? []) {
           const nook = post.recs.some((i) => this.nooks.has(`${part.row}:${i}`));
           const span = (i: number): [number, number] => [i && p.legs[i - 1]!.D > 1 ? p.legs[i - 1]!.go1 : p.recs[i]!.m * 60, i < p.legs.length ? (p.legs[i]!.D > 1 ? p.legs[i]!.go0 : p.recs[i + 1]!.m * 60) : T(n)];
-          /* where its own stand before the battalion the chain goes out beside them: as little aside as there is need to */
+          /* where its own stand before the battalion the chain goes out beside them, and away from an enemy who stands at its flank: as little aside as there is need to */
           let aside = 0, worst = Infinity;
           if (!nook) for (const w of ASIDE) {
             let shutFor = 0;
@@ -943,6 +943,7 @@ export class Army {
               const q = laid[i]![kb]!, [from, to] = span(i), all = this.taken(part, side, q, box, w, from, to), s = Math.sin(q.yaw), c = Math.cos(q.yaw), x = q.x + s * cap + c * w, z = q.z - c * cap + s * w;
               let d = cap; for (let j = 0, hit = true; hit && j < 60; j++) { hit = false; for (const e of all) if (d > e.d0 && d < e.d1) { d = e.d0; hit = true; } }
               if (d < CHAIN.least || (w && (this.g.waterAt?.(x, z) > EDGE || (this.walls.length && this.brick(blockOf({ x, z, yaw: q.yaw }, box)))))) shutFor += Math.min(to, (r1 + STALE_MINUTES) * 60) - from;
+              else { let no = 0; const own = { x: q.x + c * w, z: q.z + s * w, s, c }; for (const f of this.bodies) if (f.side !== side && f.from < to && f.to > from && Math.abs(f.x - q.x) < 300 && Math.abs(f.z - q.z) < 300 && halfWay(own, box[1], f) + box[2] < CHAIN.least) no = Math.max(no, Math.min(to, f.to) - Math.max(from, f.from)); shutFor += no; }
             }
             if (shutFor < worst) { worst = shutFor; aside = w; } if (!worst) break;
           }
