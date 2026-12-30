@@ -1,14 +1,20 @@
 import recording from './tract.mp3?url&no-inline';
+import post from './post.mp3?url&no-inline';
+import { fork } from './postroad';
 import { end,sectionTime } from './route';
 
 // The film and the live route share one clock. The two tails start at
 // 96 and 108. The second includes enough time to turn a leaf and write.
 export function sound(signal:AbortSignal) {
-  const audio=new Audio(),gesture=new Audio();
+  const audio=new Audio(),gesture=new Audio(),out=new Audio();
+  out.preload='auto';
   gesture.preload='auto';
   audio.preload='auto';
-  let region=-1,active=false,local='';
-  const play=()=>{if(!signal.aborted&&!document.hidden&&audio.src&&active)void audio.play().catch(()=>{});};
+  let region=-1,active=false,local='',second='',onRoad=false,wind=false;
+  const play=()=>{
+    const track=onRoad?out:audio;
+    if(!signal.aborted&&!document.hidden&&track.src&&active)void track.play().catch(()=>{});
+  };
   // A static site may not answer HTTP Range requests. Give the player a
   // seekable file in that case too, including the two ambience loops.
   void fetch(recording,{signal}).then(res=>{
@@ -20,10 +26,35 @@ export function sound(signal:AbortSignal) {
     gesture.src=audio.src=local;
     play();
   }).catch(()=>{if(!signal.aborted){gesture.src=audio.src=recording;play();}});
-  function sync(t:number,walking:boolean,quiet=0){
+  void fetch(post,{signal}).then(res=>{
+    if(!res.ok)throw Error(String(res.status));
+    return res.blob();
+  }).then(blob=>{
+    if(signal.aborted)return;
+    out.src=second=URL.createObjectURL(blob);
+    if(onRoad)play();
+  }).catch(()=>{if(!signal.aborted){out.src=post;if(onRoad)play();}});
+  // 0..53 by post, 53..106 mounted, 106..113 wind while looking back.
+  // The first nine seconds on both tracks are identical (hall and porch).
+  function sync(t:number,walking:boolean,horse:boolean,quiet=0){
+    const road=walking?t>=64:t>=89;
+    if(onRoad!==road){
+      (onRoad?out:audio).pause();
+      region=-1;
+      onRoad=road;
+    }
+    if(onRoad){
+      if(!out.src)return;
+      const seek=walking?t-64+(horse&&t>fork?53:0):106;
+      if(!out.seeking&&(walking?Math.abs(out.currentTime-seek)>.083:!wind||out.ended))out.currentTime=seek;
+      wind=!walking;
+      if(out.paused)play();
+      return;
+    }
+    wind=false;
     if(!audio.src)return;
     audio.volume=1-.799*quiet;
-    const next=walking&&t<end?0:sectionTime(t)<51.5?end:end+12;
+    const next=walking&&t<end?0:(sectionTime(t)<51.5||t>=71)?end:end+12;
     if(region!==next){
       region=next;
       audio.currentTime=region||t;
@@ -49,10 +80,13 @@ export function sound(signal:AbortSignal) {
     if(region>0&&audio.currentTime>=(region===end?end+11.985:end+35.985))audio.currentTime=region;
   },{signal});
   audio.addEventListener('ended',()=>{if(region>0){audio.currentTime=region;play();}},{signal});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){audio.pause();gesture.pause();}else play();},{signal});
-  signal.addEventListener('abort',()=>{gesture.pause();gesture.removeAttribute('src');gesture.load();audio.pause();audio.removeAttribute('src');audio.load();if(local)URL.revokeObjectURL(local);},{once:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){audio.pause();out.pause();gesture.pause();}else play();},{signal});
+  signal.addEventListener('abort',()=>{
+    out.pause();out.removeAttribute('src');out.load();
+    if(second)URL.revokeObjectURL(second);
+    gesture.pause();gesture.removeAttribute('src');gesture.load();audio.pause();audio.removeAttribute('src');audio.load();if(local)URL.revokeObjectURL(local);},{once:true});
   return {
-    start(t:number,walking:boolean){active=true;sync(t,walking);},
-    update(t:number,walking:boolean,quiet:number,wound:number,call:number){if(active){sync(t,walking,quiet);action(wound,call);}},
+    start(t:number,walking:boolean,horse:boolean){active=true;sync(t,walking,horse);},
+    update(t:number,walking:boolean,quiet:number,wound:number,call:number,horse:boolean){if(active){sync(t,walking,horse,quiet);action(wound,call);}},
   };
 }

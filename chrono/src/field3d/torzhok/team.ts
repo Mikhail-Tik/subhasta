@@ -34,7 +34,7 @@ function draught(assets:Wardrobe,air:Air,shaft:boolean){
     pose(t:number,clock:number,d:number,roadY:number,z:number){
       const go=ease(shaft?84.64:84.18,shaft?85.64:85.19,t);
       const advance=shaft?.075*go:-.188+.35*go+.053*go*Math.sin(d*.86);
-      const turns=8+(d+advance)/step+(shaft?.46:.174);
+      const turns=8+(d+advance)/step+(shaft?.42:.22);
       steps(r,turns,step,go);
       const time=clock+(shaft?0:1.86);
       r.turn=(.97*Math.cos(time*.38)-.38)*(1-go)+.296*Math.sin(time*1.17);

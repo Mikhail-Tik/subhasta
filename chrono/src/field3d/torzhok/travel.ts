@@ -71,7 +71,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
     hint.hidden=true;
     started=true;
     running=!running;
-    track?.start(played,running);
+    track?.start(played,running,way==='horse');
     previous=-1;
     canvas.focus({preventScroll:true});
   };
@@ -242,7 +242,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
       else if(canvas.dataset.walk)delete canvas.dataset.walk;
       free=mixView(free,Number(stroll.active),elapsed);
       const reaction=news.pose(clock);
-      track?.update(played,running,reaction.pause,reaction.grief,reaction.call);
+      track?.update(played,running,reaction.pause,reaction.grief,reaction.call,way==='horse');
       const pat=stroking<0?0:ease(0,.8,clock-stroking)*(1-ease(2.4,3.37,clock-stroking));
       const t=roadTime(played),post=way==='post';
       const over=post&&t>69.68?byPost(t):sight(t).over;
