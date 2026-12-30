@@ -185,6 +185,28 @@
   Осталось: на телефоне соляной спирт у края, из раздела голова повёрнута к склянкам (`walk.look(-.17, -.13)`), по адресу `#stol-himika` ещё нет.
 - лист для «Стекла цвета моря»: done, принят координатором. (CuOH)₂CO₃ = 2CuO + CO₂↑ + H₂O (`reactions.json` B24, лист `sea-glass`); на листе сказано, что цвет дают ионы Cu²⁺ и школьного уравнения для этого нет.
 
+### SCI-4 P1 Галлий, металл, который предсказали · шаг 1
+- status: claimed
+- owner: Codex · 2026-12-30 UTC · branch: `codex/himiya-gallij`
+- files: `chrono/src/gallium/**`, `chrono/tests/gallium.test.ts`, `chrono/briefs/himiya-gallij/**`, `chrono/src/main.ts` (только строка входа `#gallij`)
+- accept: источники и страницы, искра у прибора, поиск фиолетовой линии и таяние на ладони, два кадра 1920×1080 и запись со звуком 40–60 с. Остановиться до слияния.
+- **полосе SCI:** строку меню и лист передаю в отчёте. Общие файлы предметов, Ломоносова и Менделеева остаются у владельцев.
+
+### SCI-5 P1 Галлий · шаг 2. От радуги к подписи элемента, проверка прогноза
+- status: claimed
+- owner: Codex · 2026-12-30 UTC · branch: `codex/himiya-gallij`
+- files: `chrono/src/gallium/**`, `chrono/tests/gallium.test.ts`, `chrono/briefs/himiya-gallij/**`
+- accept: управляемая щель, наложение спектров, печатный прогноз, весы, ладонь, формула своей рукой и лист. Источники, вопросы с проверкой, идеи и одна рабочая проба, три кадра и запись. Сдача в ветке без слияния.
+- **полосе SCI:** подключение листа к общей тетради опишу в отчёте. Маршрут остаётся `#gallij`.
+
+### SCI-6 P1 Эталон «Галлий» · проверка на Mac
+- status: claimed
+- owner: Codex · 2026-12-30 UTC · branch: `codex/himiya-gallij`
+- files: `chrono/src/gallium/**`, `chrono/tests/gallium.test.ts`, `chrono/briefs/himiya-gallij/etalon/**`
+- **Для claude/dva-vhoda** · один вход `/chrono/#gallij`. Модуль `src/gallium/index.ts`, экспорт `gallium(host)`. Возврат на первый экран по Esc и «Выйти». Вход на полном сайте через ту же метку из SCI-4.
+- **Для claude/mac-proverka** · подключаю ваш `field3d/shared/calm.ts` с пределом 2 500 000 пикселей и учитываю смену окончания модели кисти в сборке. Нужен этот модуль в main.
+- Условия приёмки · четыре шага, остановка при паузе, проход без нажатий и с трекпадом, защита камеры, хронология по первоисточникам. Принимает Михаил после прохода на Mac в Safari.
+
 ## Полоса MEN — Менделеев, 1869: карточки, сон, пустые места
 Владелец: поток Claude «Менделеев». Файлы: `chrono/src/mendeleev/**`, `chrono/tools/mendeleev/**`, `chrono/tests/mendeleev*.test.ts`, `data/research/mendeleev/**`,
 `chrono/src/data/eras/timemachine/mendeleev-1869.ts`. Замысел: `/mnt/project-files/briefs/mendeleev-son.md`, `mendeleev.md`.
