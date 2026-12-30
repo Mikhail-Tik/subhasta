@@ -1,5 +1,6 @@
 // P-17 supplies the skin, features, expression, hair and headwear. The neck
 // joint belongs to G-1 so the same hands can still reach a bucket or reins.
+import { chin, linen, whiskers } from './folds';
 import * as T from 'three';
 import { Batch, type Point } from './work';
 import { buildFigure, mouthAt, type DressSpec } from '../room/people';
@@ -22,7 +23,7 @@ interface Part {
 export const roles: Part[] = [
   {id:'torzhok-master',dress:'frockcoat-19c',years:50,hat:'none',moustache:true,width:1.035},
   {id:'torzhok-driver',dress:'peasant-19c',years:35,hat:'none',beard:true,width:1.042},
-  {id:'keeper-wife',dress:'rus-woman',years:43,hat:'kerchief',width:1.03,scale:.964},
+  {id:'keeper-wife',dress:'rus-woman',years:43,hat:'none',width:1.03,scale:.964},
   {id:'torzhok-groom',dress:'peasant-19c',years:17,hat:'none',width:.91,scale:.893},
   {id:'wheelwright',dress:'worker-19c',years:58,hat:'none',beard:true,width:1.17},
   {id:'torzhok-traveller',dress:'frockcoat-19c',years:40,hat:'none',width:.97},
@@ -296,6 +297,7 @@ export function portraits(root:T.Group) {
     skin.geometry=hands;
     for(const part of bone.children)if(part instanceof T.Mesh)part.visible=false;
     const {g,fig}=headGeometry(role,i);
+    if(i===1){whiskers(g);chin(bone,bind);}
     const expression=new T.Vector2();
     const eyes=gazeOf(g);
     const chestFromHead=new T.Matrix4();
@@ -314,7 +316,17 @@ export function portraits(root:T.Group) {
     const shirt=skin.skeleton.boneInverses[skin.skeleton.bones.indexOf(chest)];
     const base=shirt.clone().multiply(bind.clone().invert()).multiply(mesh.matrix);
     stock(chest,shirt,i);
-    if(i===2){
+    if(i===2&&role.hat!=='kerchief'){
+      // Pin only the top locks underneath the linen. Leave her brow free.
+      const {position:p,aStuff}=g.attributes;
+      for(let j=0;j<p.count;j++){
+        if(aStuff.getX(j)!==1||p.getY(j)<1.622)continue;
+        const tuck=T.MathUtils.smoothstep(p.getY(j),1.623,1.649);
+        p.setXYZ(j,p.getX(j)*(1-.09*tuck),p.getY(j)-.008*tuck,p.getZ(j)*(1-.14*tuck));
+      }
+      linen(bone,bind);
+    }
+    if(i===2&&role.hat==='kerchief'){
       // Under-chin tie and rolled selvedges, following the head. The
       // tucked ends of the common scarf would otherwise hide in the bib.
       const knot=new Batch();

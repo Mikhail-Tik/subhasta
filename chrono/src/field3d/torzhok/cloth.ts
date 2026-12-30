@@ -86,6 +86,11 @@ export function bay(material:T.ShaderMaterial) {
   // Keep the model's fur direction and ear geometry. Replace the cold
   // campfire fill with the light by the porch and allow each ear to swivel.
   material.vertexShader=material.vertexShader.replace('if(surface==1){',`
+    if(surface==6&&p.z>.29&&p.y>1.37){
+      float edge=abs(abs(p.x)-.21);
+      float fold=sin(56.*p.x+21.*p.z)+.62*sin(88.*p.x-33.*p.y);
+      p+=objectNormal*(.0026*fold*smoothstep(.012,.046,edge)-.004*(1.-smoothstep(.01,.046,edge)));
+    }
     if(surface==5){
       float side=sign(p.x), h=smoothstep(1.842,1.978,p.y);
       float listen=.5+.5*sin(3.4*time+side*2.);
@@ -110,6 +115,19 @@ export function bay(material:T.ShaderMaterial) {
         float sheen=pow(max(0.,dot(normalize(eye+sky),n)),12.)*(.48+.52*ripple);
         rgb=bay*coatLight*(.88+.21*ripple)+vec3(.029,.025,.019)*sheen
              +vec3(.019,.014,.009)*rim;
+      }
+      if(surface==6 && rest.z>.29 && rest.y>1.37){
+        float edge=abs(abs(rest.x)-.21);
+        float roll=rest.y-1.575+.934*rest.x*rest.x;
+        float fold=sin(56.*rest.x+21.*rest.z)+.62*sin(88.*rest.x-33.*rest.y);
+        float flap=smoothstep(-.007,.002,roll+.02+.007*sin(18.*rest.x));
+        float rim=1.-smoothstep(.0,.009,abs(roll+.022+.007*sin(18.*rest.x)));
+        float nap=noise2(vec2(rest.x,rest.z+roll)*vec2(230.,484.));
+        float soil=noise2(q*11.);
+        vec3 wool=mix(vec3(.086,.083,.074),vec3(.173,.129,.083),soil);
+        rgb=wool*(.6+.49*nap+.13*fold+.22*flap-.39*rim)
+          *(.38+.62*smoothstep(.014,.041,edge))*(.57+.48*n.y+.19*max(dot(n,sky),0.))
+          *(.27+.73*smoothstep(.041,.15,c.r));
       }
       if(surface==1)rgb*=vec3(.93,.86,.71);
       if(surface==7)rgb=c;`);

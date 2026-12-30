@@ -116,11 +116,11 @@ export function team(root:T.Group,assets:Wardrobe,air:Air){
       for(let i=0;i<2;i++){
         const s=2*i-1;
         v.set(.211+s*.28,1.16,1.032).lerp(w.copy(hands[i]).applyMatrix4(uMatrix),take);
-        const sag=mix(.046,.113,take)-.07*start;
+        const sag=mix(.046,.042,take)-.021*start;
         // Thread the lines past the cheeks of the collar.
         for(const [j,h] of [a,b].entries()){
           w.copy(h.breast);w.x+=s*.366;w.y+=.246;
-          line(2*j+i,v,w,sag,s*.079);
+          line(2*j+i,v,w,sag,s*.035);
           line(4+2*j+i,w,h.bits[i],.043,s*.041);
         }
       }

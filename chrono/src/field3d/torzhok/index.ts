@@ -1,3 +1,5 @@
+import { shed } from './shed';
+import { nape } from './folds';
 import { distance } from './distance';
 import { team } from './team';
 import { boarding, reinsman, sling } from './boarding';
@@ -83,7 +85,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
     sky.visible = false;
     scene.fog = new T.FogExp2(0x999a9d, .0135);
     bay(horse.mesh.material);
-    if(live){croup(horse.mesh);gloves(rider.mesh);}
+    if(live){croup(horse.mesh);gloves(rider.mesh);nape(rider.mesh);}
     straps.mesh.material.color.setRGB(1.41, 1.16, .97);
     straps.mesh.material.roughness = .89;
     scene.environmentIntensity = .1;
@@ -107,6 +109,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
   const shadow=trip?contact(outside):null;
   const mist=trip?steam(outside,air,true):null;
   const office=trip&&town?chamber(root,assets,air,scene,town.master.body):null;
+  if(trip)shed(outside);
   const gate=trip?approach(outside,assets):null;
   const drive=town&&cart?reinsman(cart,town.driver.body):undefined;
   const meet=trip&&town?meeting(town,drive):null;

@@ -12,7 +12,39 @@ const tau=Math.PI*2;
 export function kibitka(frame:T.Group,assets:Wardrobe) {
   const rnd=dice(409), oak=new Batch(true), ties=new Batch(), hood=new Batch(true);
   const wood=new T.MeshStandardMaterial({map:assets.maps.bark,normalMap:assets.maps['bark-NR'],
-    normalScale:new T.Vector2(.29,.29),color:new T.Color(1.92,1.76,1.52),roughness:.87,vertexColors:true});
+    normalScale:new T.Vector2(.29,.29),color:new T.Color(1.56,1.82,2.05),roughness:.98,vertexColors:true});
+  // The wheel shader works in axle space. Silt on a spoke must rotate
+  // with that spoke. The step and rubbed edge stay in carriage space.
+  const tyre=wood.clone();
+  for(const m of [wood,tyre]){
+    m.customProgramCacheKey=()=>m===tyre?'torzhok-tyre':'torzhok-ash';
+    m.onBeforeCompile=shader=>{
+      shader.uniforms.silt={value:assets.maps.earth};
+      shader.vertexShader='varying vec3 board;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+        '#include <begin_vertex>\nboard=position;');
+      shader.fragmentShader='varying vec3 board;uniform sampler2D silt;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+        #include <map_fragment>
+        vec2 along=vec2(board.x+board.z,.81*board.y-.071*board.x);
+        float wear=texture2D(silt,along*.69).r;
+        float speck=texture2D(silt,along*3.3).r;
+        float fibre=texture2D(silt,along*vec2(.86,32.)).r;
+        float grey=dot(diffuseColor.rgb,vec3(.26,.57,.17));
+        vec3 ash=mix(diffuseColor.rgb,grey*vec3(1.02,1.,.98),.79);
+        ash*=.64+1.13*fibre+.68*wear;
+        ${m===tyre?`
+          float mud=smoothstep(.234,.51,length(board.yz)+.37*wear+.38*speck);
+          mud+=.27*(1.-smoothstep(.05,.159,length(board.yz)));
+        `:`
+          float lip=abs(board.y-.914+.018*board.z);
+          float boot=(1.-smoothstep(.013,.054,lip+wear*.048))*step(board.x,-.446)*
+            (1.-smoothstep(.46,.57,abs(board.z-.223)));
+          ash=mix(ash,vec3(.53,.394,.247)*(.48+fibre),boot);
+          float mud=(1.-smoothstep(.58,.96,board.y-.53*wear-.41*speck));
+        `}
+        diffuseColor.rgb=mix(ash,vec3(.091,.063,.042)*(.38+2.3*speck+wear),.84*clamp(mud,0.,1.));
+      `);
+    };
+  }
   const wheels:{wheel:T.Mesh;r:number}[]=[];
   for(const front of [false,true]){
     const r=front?.372:.456,z=front?.834:-.81;
@@ -34,7 +66,12 @@ export function kibitka(frame:T.Group,assets:Wardrobe) {
       for(const d of [-1,1])ring(.084,.01,iron,d*.123);
       b.stick([s*.151,0,0],[s*.177,0,0],.05,iron);
       b.stick([s*.165,-.018,.073],[s*.165,.018,-.073],.01,0x846a49);
-      const wheel=b.finish(frame,wood,false);
+      for(let i=0;i<71;i++){
+        const a=i*2.4+.08*rnd(),h=r-.091*rnd();
+        b.add(new T.SphereGeometry(1,5,3).scale(.011+rnd()*.013,.007+rnd()*.018,.009+.022*rnd()),
+          i%3?0x58412e:0x372c21,[.024*s,h*Math.sin(a),h*Math.cos(a)],[rnd(),rnd(),a]);
+      }
+      const wheel=b.finish(frame,tyre,false);
       wheel.position.set(s*.782,r,z);
       wheels.push({wheel,r});
     }
@@ -71,6 +108,19 @@ export function kibitka(frame:T.Group,assets:Wardrobe) {
     }
     ties.line([[s*.452,1.09,3.68],[s*.523,.717,1.811],[s*.628,.487,.855]],.014,0x93724d);
     ties.line([[s*.398,.953,2.478],[s*.443,.893,2.485],[s*.438,.968,2.543],[s*.397,.983,2.491]],.009,brass,10,true);
+  }
+  for(let j=0;j<6;j++){
+    oak.box([0,.726+.072*j,-1.231],[1.058,.065,.025],j%2?0xa4835b:0x826749,[0,0,.004*rnd()]);
+  }
+  for(let i=0;i<90;i++){
+    const z=.18+.69*(rnd()-.5);
+    const x=-.542+.129*rnd();
+    ties.stick([x,.456,z],[x+.035,.456,z+.033*rnd()],.0028,i%3?0x937a57:0x614c37,.001,3);
+    for(const s of [-1,1]){
+      const k=rnd()**2;
+      oak.add(new T.SphereGeometry(1,5,3).scale(.008,.009*rnd()+.002,.022*rnd()+.004),
+        0x705942,[s*(.49+.084*Math.sqrt(k)),.726+.175*k,z*2.9-.43]);
+    }
   }
   oak.box([0,1.104,.875],[1.19,.079,.342],0xca914f);
   oak.box([0,.653,1.354],[1.22,.065,.22],0x93603a);

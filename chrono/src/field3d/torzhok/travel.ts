@@ -17,14 +17,14 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   let way:Way=taking&&params.get('mount')==='horse'?'horse':'post',returnStep=false;
   const line=document.createElement('div');
   line.dataset.postLine='';
-  line.style.cssText='position:absolute;z-index:101;translate:-50% -50%;width:max-content;text-align:center;max-width:92%;color:#ffefd3;padding:.41em .77em;border-radius:5px;font:clamp(18px,1.68vw,32px)/1.33 Georgia,serif;background:#1c150ee0;text-shadow:0 1px 4px #130c06;pointer-events:none';
+  line.style.cssText='position:absolute;z-index:101;translate:-50% -50%;width:max-content;text-align:center;max-width:92%;color:#ffefd3;padding:.41em .77em;border-radius:5px;font:clamp(18px,1.68vw,32px)/1.33 var(--sans);background:#1c150ee0;text-shadow:0 1px 4px #130c06;pointer-events:none';
   line.hidden=true;host.append(line);
   const track=taking?null:sound(signal);
   let release=()=>{}, speaker='', reading=false, focus=0, paper=0, voiceUntil=0;
   let select:(e:PointerEvent)=>boolean=()=>false;
   const hint=document.createElement('button');
   hint.textContent='Реконструкция · Путь / пауза — пробел  ·  По двору — WASD  ·  Взгляд — мышь  ·  Вид — V  ·  Погладить коня — E';
-  hint.style.cssText='position:absolute;z-index:105;left:50%;bottom:6%;transform:translateX(-50%);width:max-content;max-width:93%;font:17px/1.5 Georgia,serif;color:#fff0cd;text-shadow:0 1px 4px black;border:1px solid #efdcb366;background:#1c140ed9;border-radius:5px;padding:9px 20px;cursor:pointer';
+  hint.style.cssText='position:absolute;z-index:105;left:50%;bottom:6%;transform:translateX(-50%);width:max-content;max-width:93%;font:17px/1.5 var(--sans);color:#fff0cd;text-shadow:0 1px 4px black;border:1px solid #efdcb366;background:#1c140ed9;border-radius:5px;padding:9px 20px;cursor:pointer';
   if(!taking)host.append(hint);
   const style=document.createElement('style');
   // The regular room toolbar and item markers remain available in F-45.
@@ -36,11 +36,11 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
     .rm-host[data-road] .rm-talk-foot{flex-wrap:wrap;gap:6px 14px;white-space:normal;color:#ffdc9e}
     .rm-host[data-road] .rm-talk{width:34%;left:auto!important;right:2.35%;top:49%!important;translate:0 -50%!important;transform:none!important;max-height:88%;overflow:auto;padding:2.4% 1.65%;box-sizing:border-box;border-radius:6px;background:linear-gradient(110deg,#1d150fec,#18120edb);box-shadow:0 9px 46px #100a0694;text-shadow:0 1px 2px #000}
     .rm-host[data-road] .rm-talk .rm-talk-foot{letter-spacing:.02em;text-transform:none}
-    .rm-host[data-road] .rm-talk :is(.rm-talk-reply,.rm-talk-line){font:clamp(19px,1.56vw,35px)/1.27 Georgia,serif;color:#ffefd2;margin:0 0 .6em}
-    .rm-host[data-road] .rm-talk .rm-talk-opt{font:clamp(18px,1.31vw,31px)/1.34 Georgia,serif;padding:.34em 0;text-align:left;color:#ffe4b7}
+    .rm-host[data-road] .rm-talk :is(.rm-talk-reply,.rm-talk-line){font:600 clamp(23px,1.89vw,38px)/1.16 var(--serif);color:#ffefd2;margin:0 0 .6em}
+    .rm-host[data-road] .rm-talk .rm-talk-opt{font:500 clamp(17px,1.31vw,31px)/1.34 var(--sans);padding:.34em 0;text-align:left;color:#ffe4b7}
     .rm-host[data-road] .rm-talk .rm-talk-opt:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px;color:white}
     .rm-host[data-road] .rm-talk .rm-talk-hush{font-style:italic}
-    .rm-host[data-road] .rm-talk .rm-talk-foot{font:clamp(18px,1.375vw,31px)/1.35 Georgia,serif;border-top:1px solid #e6bc754f;padding-top:.7em}
+    .rm-host[data-road] .rm-talk .rm-talk-foot{font:500 clamp(15px,1.2vw,28px)/1.35 var(--sans);border-top:1px solid #e6bc754f;padding-top:.7em}
     .rm-host[data-road] .rm-talk .rm-talk-who{width:100%;font:inherit}
     .rm-host[data-road] .rm-talk .rm-talk-foot button{font:inherit;color:#ffe3ad}
     .rm-host[data-road] .rm-talk .rm-talk-src{font:inherit;letter-spacing:normal;text-transform:none;text-decoration:underline;text-underline-offset:3px}

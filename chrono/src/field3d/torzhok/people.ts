@@ -18,7 +18,7 @@ function skirt(rig: Walker, coat: boolean) {
     for (let i = 0; i <= count; i++) {
       const a = tau * i / count + (coat ? .19 * t * (1 - 2*i/count) : 0);
       const fold = .011*Math.cos(16*a+t)+.006*Math.sin(22*a-3*t);
-      const r = .184 + (coat ? .109 : .045)*t + fold*(.4+t) + .022*Math.sin(3.4*t);
+      const r = (coat?.184:.177) + (coat ? .109 : .045)*t + fold*(.4+t)*(coat?1:T.MathUtils.smoothstep(t,.25,.47)) + (coat?.022:.014)*Math.sin(3.4*t);
       const x = Math.sin(a), z = Math.cos(a);
       const rise = t*t*Math.max(0, z)*(coat ? .183 : .098)*Math.max(0, .5+x);
       p.setXYZ(j*(count+1)+i, r*x, 1.058 - t*(coat ? .565 : .293) + .013*Math.sin(5*a+3*t)+rise,
@@ -27,13 +27,24 @@ function skirt(rig: Walker, coat: boolean) {
   }
   g.computeVertexNormals();
   cloth.add(g, coat ? 0x253831 : 0x2f4962);
+  // The linen sash is one continuous wrap against the hem, with a
+  // fine selvedge. Narrowing the skirt above keeps its folds inside.
+  if(!coat){
+    const wrap=new T.PlaneGeometry(1,1,88,12),v=wrap.attributes.position;
+    for(let j=0;j<=12;j++)for(let i=0;i<=88;i++){
+      const a=i*tau/88,h=j/12,k=.011*h+.0017*Math.sin(17*h+a);
+      v.setXYZ(j*89+i,(.193+k)*Math.sin(a),1.062-.056*h+.007*Math.sin(a-.8),(.168+k)*Math.cos(a));
+    }
+    wrap.computeVertexNormals();cloth.add(wrap,0x8d3220);
+  }
   for (let i = 0;i<6;i++) {
     const path: Point[] = [];
     for (let j = 0;j<36;j++) {
       const a = j*tau/36;
-      path.push([.199*Math.sin(a), 1.052-.009*i+.019*Math.cos(a-2), .161*Math.cos(a)]);
+      path.push(coat?[.199*Math.sin(a), 1.052-.009*i+.019*Math.cos(a-2), .161*Math.cos(a)]:
+        [(.194+.002*i)*Math.sin(a),1.057-.0093*i+.007*Math.sin(a-.8),(.169+.002*i)*Math.cos(a)]);
     }
-    cloth.line(path, .006, coat ? 0x38241a : i===2 ? 0xcb7442 : 0x9b3324, 48, true);
+    cloth.line(path, coat?.006:.0024, coat ? 0x38241a : i===2 ? 0xcb7442 : 0x9b3324, 48, true);
   }
   if (!coat) for (const x of [.075, .09]) {
     cloth.line([[x, 1, .15], [x+.04, .91, .215], [x+.018, .835, .253], [x+.058, .762, .24]], .012, 0x9b3222);

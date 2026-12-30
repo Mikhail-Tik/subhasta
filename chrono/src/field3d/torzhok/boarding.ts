@@ -61,13 +61,13 @@ export function reinsman(cart:Cart,r:Walker){
       const jolt=ease(83.68,84.44,t)-ease(84.44,84.88,t);
       r.turn('upper'+key,-.26+s*.39*sway-.42*take,0,s*.22);
       r.turn('arm'+key,-.68-.526*check-.316*take,-s*.23);
-      r.turn('hand'+key,-.19,s*(.289+.44*take),-.243*s);
+      r.turn('hand'+key,-.117,s*(.289+.19*take),-.159*s);
       grip(r,key,.47);
       if(test)hold[i](at(-.431,1.036+.153*i-.14*tighten,2.534+.074*s),test,.31+.54*test);
       if(tuck)hold[i](at(-.544+.088*i+.314*climb,1.267-.148*i,1.019-.034*i),tuck,.81*tuck);
-      if(catchLine)hold[i](at(.211+.185*lift+s*(.28-.156*lift)-.106*shoulder,
-        1.16+.493*lift+.028*s+.019*breath+.096*jolt+rattle,
-        1.055+.266*lift-.129*jolt+.044*pull*Math.sin(t*6+s)+.043*s*shoulder),catchLine,.29+.665*ease(79.37+.27*i,79.86+.2*i,t));
+      if(catchLine)hold[i](at(.211+.185*lift+s*(.28-.143*lift)-.14*shoulder,
+        1.16+.296*lift+.032*s+.019*breath+.096*jolt+rattle,
+        1.055+.336*lift-.086*jolt+.026*pull*Math.sin(t*6+s)-.012*s*shoulder),catchLine,.29+.665*ease(79.37+.27*i,79.86+.2*i,t));
       palm[i](hands[i],s*.206,.718,.012);
     }
     cart.reins(t,hands);
