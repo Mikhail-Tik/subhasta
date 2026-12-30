@@ -34,6 +34,7 @@ const FILES: Readonly<Record<string, () => Promise<RoomScene>>> = {
   'dostoevsky-1866': () => import('./dostoevsky-1866').then((m) => m.dostoevsky1866),
   'novgorod-1270': () => import('./novgorod').then((m) => m.novgorod),
   'kyiv-988': () => import('./kyiv-988').then((m) => m.kyiv988),
+  'torzhok-1812': () => import('./torzhok-1812').then((m) => m.torzhok1812),
   'pushkin-mikhailovskoe-1825': () => import('./pushkin-1825').then((m) => m.pushkin1825),
   'yasnaya-polyana-1873': () => import('./yasnaya-polyana').then((m) => m.yasnayaPolyana),
   'kronstadt-1803': () => import('./kronstadt-1803').then((m) => m.kronstadt1803),

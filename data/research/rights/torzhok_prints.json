@@ -1,0 +1,58 @@
+{
+ "asof": "2026-12-28",
+ "what": "Листы в комнате смотрителя в Торжке. Из серии «Блудный сын». Выбор серии — реконструкция.",
+ "items": [
+  {
+   "key": "beham1",
+   "file": "chrono/src/field3d/torzhok/beham1.jpg",
+   "title": "The Prodigal Son: Departure of the Prodigal Son",
+   "author": "Hans Sebald Beham (German, 1500–1550)",
+   "inst": "The Cleveland Museum of Art, 1969.278.1",
+   "page": "https://clevelandart.org/art/1969.278.1",
+   "original": "https://openaccess-cdn.clevelandart.org/1969.278.1/1969.278.1_full.tif",
+   "year": "c. 1540",
+   "rights": "Cleveland Museum of Art, Open Access API 144651, share_license_status: CC0",
+   "used": "chrono/src/field3d/torzhok/chamber.ts (Торжок, комната смотрителя)",
+   "read": "2026-12-28"
+  },
+  {
+   "key": "beham2",
+   "file": "chrono/src/field3d/torzhok/beham2.jpg",
+   "title": "The Prodigal Son: Wasting His Fortune",
+   "author": "Hans Sebald Beham (German, 1500–1550)",
+   "inst": "The Cleveland Museum of Art, 1969.278.2",
+   "page": "https://clevelandart.org/art/1969.278.2",
+   "original": "https://openaccess-cdn.clevelandart.org/1969.278.2/1969.278.2_full.tif",
+   "year": "c. 1540",
+   "rights": "Cleveland Museum of Art, Open Access API 144652, share_license_status: CC0",
+   "used": "chrono/src/field3d/torzhok/chamber.ts (Торжок, комната смотрителя)",
+   "read": "2026-12-28"
+  },
+  {
+   "key": "beham3",
+   "file": "chrono/src/field3d/torzhok/beham3.jpg",
+   "title": "The Prodigal Son: Tending Swine",
+   "author": "Hans Sebald Beham (German, 1500–1550)",
+   "inst": "The Cleveland Museum of Art, 1969.278.3",
+   "page": "https://clevelandart.org/art/1969.278.3",
+   "original": "https://openaccess-cdn.clevelandart.org/1969.278.3/1969.278.3_full.tif",
+   "year": "c. 1540",
+   "rights": "Cleveland Museum of Art, Open Access API 144653, share_license_status: CC0",
+   "used": "chrono/src/field3d/torzhok/chamber.ts (Торжок, комната смотрителя)",
+   "read": "2026-12-28"
+  },
+  {
+   "key": "beham4",
+   "file": "chrono/src/field3d/torzhok/beham4.jpg",
+   "title": "The Prodigal Son: Return of the Prodigal Son",
+   "author": "Hans Sebald Beham (German, 1500–1550)",
+   "inst": "The Cleveland Museum of Art, 1969.278.4",
+   "page": "https://clevelandart.org/art/1969.278.4",
+   "original": "https://openaccess-cdn.clevelandart.org/1969.278.4/1969.278.4_full.tif",
+   "year": "c. 1540",
+   "rights": "Cleveland Museum of Art, Open Access API 144654, share_license_status: CC0",
+   "used": "chrono/src/field3d/torzhok/chamber.ts (Торжок, комната смотрителя)",
+   "read": "2026-12-28"
+  }
+ ]
+}
