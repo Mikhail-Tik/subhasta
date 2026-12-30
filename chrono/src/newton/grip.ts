@@ -117,6 +117,21 @@ export function grip(light:Light) {
     });
     pivot.visible=fruit.visible=gate>.01;
     fruit.position.copy(p);
+    // The free apple stays beside the observer. Before looking through
+    // the port the fingers close around it and bring it below the sill.
+    if(drift&&!pushed){
+      const take=smoothstep(roomTime-2.25,roomTime-1.32,after);
+      const lower=smoothstep(roomTime-1.17,roomTime-.04,after);
+      if(take){
+        const settle=new V().copy(pivot.position).lerp(p,take);
+        settle.y-=.385*lower;
+        move(t,settle,open*(1-take),roll*(1-take),(i,delay)=>{
+          const loose=relax*([.49,.41,.32,.18,.27][i]+.094*Math.sin(after*(2+i*.14)+i));
+          return (1-loose)*(1-smoothstep(roomTime-1.6+delay,roomTime-1.16+delay,after));
+        });
+        fruit.position.copy(p);fruit.position.y-=.385*lower;
+      }
+    }
     if(drift)fruit.rotation.z=-.13+after*(.052+(pushed?.19:0))*(1-recover);
   }
   return {pivot,fruit,aim,move,receive,atStation};

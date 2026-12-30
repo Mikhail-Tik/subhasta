@@ -25,7 +25,12 @@ function plan(d:Direction){
   return {point,height,radial,along,seconds,length:seconds/rate};
 }
 export const routes={ahead:plan('ahead'),back:plan('back'),down:plan('down')};
-export const pullOut=1.18,holdResult=3.55;
+// Keep the verified ephemerides in the original 400× clock. Only the
+// chart playback rate changes. All three show the full measured arc.
+export const speedup={ahead:600,down:800,back:400};
+export const arcTime=(d:Direction)=>routes[d].seconds/speedup[d];
+export const turnTime=1.02, overview=1.6, pullOut=2.15+overview, holdResult=2.36;
+
 export const scaleHeight=4;
 export function chartRadius(aspect:number){
   return .258*Math.min(1,aspect*1.04);

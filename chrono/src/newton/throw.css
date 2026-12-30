@@ -48,11 +48,9 @@
 .ny footer{font-size:clamp(21px,2.55vw,48px)}
 @media(max-width:700px){.ny aside{top:61%;width:100%}.ny aside.ny-above{top:0;bottom:61%}}
 .ny .ny-plot{position:absolute;height:100%;width:100vh;left:50%;top:0;transform:translateX(-50%);overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 2px #172236aa)}
-.ny .ny-course{position:absolute;top:67%;left:50%;transform:translateX(-50%);display:flex;gap:.65em;white-space:nowrap}
-.ny-course span{position:absolute;bottom:43vh;left:50%;transform:translateX(-50%);color:#fff1ca;text-shadow:0 2px 6px #120d15}
-.ny-course button{min-width:4.8em;background:#111b2dbb}
-.ny-course button[aria-pressed=true]{background:#ffe2a6;color:#10203a}
-.ny .ny-burn{left:4%;top:43%;transform:none;flex-direction:column}
-.ny-burn span,.ny-paused .ny-course{display:none}
-@media(max-aspect-ratio:6/5){.ny .ny-burn{flex-direction:row;top:16%;left:50%;transform:translateX(-50%)}}
-@media(max-width:680px){.ny .ny-course{gap:.4em}.ny-course button{font-size:.88em;min-width:4.5em;padding:.8em .67em}}
+.ny .ny-course{position:absolute;top:68%;left:50%;transform:translateX(-50%);display:flex;gap:min(11vw,10vh);white-space:nowrap}
+.ny-course span{position:absolute;top:-46vh;left:50%;transform:translateX(-50%);color:#fff1ca;text-shadow:0 2px 6px #120d15}
+.ny .ny-course button{border:0;background:none;padding:.55em;filter:drop-shadow(0 1px 4px #061329);color:#fff3db}
+.ny .ny-course svg{width:clamp(25px,4.7vh,48px);height:auto}
+.ny .ny-course button:is([aria-pressed=true],:hover){color:#ffcb67;transform:scale(1.26);outline:0}
+.ny .ny-burn,.ny-paused .ny-course{display:none}

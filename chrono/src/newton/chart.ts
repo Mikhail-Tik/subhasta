@@ -1,6 +1,6 @@
 import { clamp, EARTH_KM as R } from '../core/math';
 import { chartRadius, directions, routes, scaleHeight, stationHeight, type Direction } from './cargo';
-import { shipTime, type State } from './journey';
+import { returnTimeLeft, shipTime, type State } from './journey';
 
 // 1000 chart units per screen height. Only the altitude above the
 // projected limb is stretched. True anomaly and elapsed time are intact.
@@ -29,18 +29,18 @@ export function plot(){
   const [old,path]=svg.querySelectorAll('path');
   let key='';
   function draw(u:State,aspect:number){
-    const d=u.direction||'back',end=u.stage==='night';
-    const show=end&&u.age<1.59||u.stage==='burn'&&u.age>u.delay-.12;
+    const d=u.direction||'back';
+    const show=u.stage==='burn'&&u.age>u.delay-.11&&returnTimeLeft(u)>-.45;
     svg.style.display=show?'block':'none';
     if(!show)return;
-    svg.style.opacity=String(end?clamp(1-u.age/1.55):clamp((u.age-u.delay+.12)/.15));
+    svg.style.opacity=String(clamp((.45+returnTimeLeft(u))/.2)*clamp((u.age-u.delay+.11)/.12));
     const scale=chartRadius(aspect)*1000;
     group.setAttribute('transform','scale('+scale+')');
     if(key!==d+u.lastBurn){
       key=d+u.lastBurn;
       old.setAttribute('d',u.lastBurn&&u.lastBurn!==d?paths.get(u.lastBurn)!.join(''):'');
     }
-    const t=end?routes[d].length:shipTime(u);
+    const t=shipTime(u);
     const {x,y}=spot(d,t);
     dot.setAttribute('transform','translate('+x+' '+y+')');
     // The velocity is not constant, even on these near-circular paths.

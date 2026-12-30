@@ -205,5 +205,7 @@ export function freighter(){
     m.pipe(new V(.65*s,.62,1),new V(.82*s,1.39,.82),.022,white);
     m.box(.82*s,1.39,.82,.15,.09,.21,charcoal);
   }
+  // Recessed nozzle. Local +z is the nose, exhaust goes towards -z.
+  barrel(-1.86,-1.59,.39,.21,charcoal);ring(-1.86,.36,.045,silver);
   return m.mesh();
 }

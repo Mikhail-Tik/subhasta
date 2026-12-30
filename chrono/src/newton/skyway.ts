@@ -3,12 +3,13 @@ import { clamp, lerp, smoothstep, smoother, EARTH_KM as R } from '../core/math';
 import { type Light, V, quarter, moonRay } from './light';
 import { planet } from './orbit';
 import { prepare } from './motor';
-import { chartRadius, pullOut } from './cargo';
+import { chartRadius, pullOut, turnTime } from './cargo';
 import { station, cabin, freighter } from './station';
 import { circle } from './motion';
+import { plume, positionCraft } from './vessel';
 import { courses } from './follow';
 import { liftTime, pitch, stationTime, swing } from './path';
-import { riseDuration, type State } from './journey';
+import { riseDuration, chartView, returnTimeLeft, type State } from './journey';
 
 
 const TAU=Math.PI*2;
@@ -42,7 +43,8 @@ export async function skyway(r:T.WebGLRenderer,l:Light,garden:T.Scene,cam:T.Pers
   const outside=new T.PerspectiveCamera(45,1,.5,3000);
   sun.position.set(4,6,3);
   stationView.add(iss,sun,new T.HemisphereLight(0xdbeaff,0x658db2,1.73));
-  const ship=freighter();
+  const ship=freighter(),jet=plume(false),entry=plume(true);
+  ship.add(jet);front.add(entry);entry.visible=false;
   port.room.visible=false;front.add(port.room,ship);
   const local=new T.PerspectiveCamera();
   await prepare(r,[scene,camera],[stationView,outside],[front,lens],[garden,cam]);
@@ -59,9 +61,12 @@ export async function skyway(r:T.WebGLRenderer,l:Light,garden:T.Scene,cam:T.Pers
     const dt=stage==='cast'?age-swing-riseDuration(u):0;
     const launch=stage==='cast'&&velocity>=0;
     const early=launch&&dt<0&&!u.high;
-    const chart=stage==='burn'?blend(age+pullOut-u.delay,pullOut):+(stage==='night'&&night===0);
-    const stationShot=stage==='station'||stage==='cabin'||stage==='drift'||stage==='cargo'||stage==='burn'||chart>0;
-    ship.visible=stage==='cargo'||stage==='burn'&&chart<.95;
+    const chart=chartView(u);
+    const stationShot=stage==='station'||stage==='cabin'||stage==='drift'||stage==='cargo'||stage==='burn'||stage==='night'&&night===0;
+    const remaining=stage==='burn'?returnTimeLeft(u):Infinity;
+    const arrival=stage==='night'&&night===0||stage==='burn'&&u.direction==='back'&&remaining<-.81;
+    ship.visible=stage==='cargo'||stage==='burn'&&chart<.98&&!arrival;
+    entry.visible=arrival;
     const around=stage==='turn'||stage==='catch'||stage==='lost'||stage==='caught';
     const orbital=launch&&dt>=0;
     const above=!early&&(stage==='miss'||orbital||around||stationShot||(u.high&&(stage==='aim'||launch)));
@@ -90,10 +95,19 @@ export async function skyway(r:T.WebGLRenderer,l:Light,garden:T.Scene,cam:T.Pers
       if(chart){
         const distance=R*Math.hypot(1,.5/(Math.tan(53*Math.PI/360)*chartRadius(cam.aspect)));
         const center=new V(0,-R,0);
-        const dir=q.lerp(x,chart).normalize();
-        local.position.copy(center).addScaledVector(dir,lerp(turning.radius,distance,chart));
-        const flat=new T.Quaternion().setFromAxisAngle(new V(0,1,0),Math.PI/2);
-        local.quaternion.slerp(flat,chart);height=local.position.distanceTo(center)-R;
+        // Match the radial frame of the station at both ends. Aim at the
+        // limb throughout the zoom rather than passing through empty sky.
+        const beta=chart*chart*Math.PI/2;
+        const dir=q.multiplyScalar(Math.cos(beta)).addScaledVector(x,Math.sin(beta));
+        height=400*Math.pow((distance-R)/400,chart);
+        local.position.copy(center).addScaledVector(dir,R+height);
+        const low=Math.atan2(Math.tan(.25)+.11,Math.hypot(1,.16));
+        const tilt=Math.max(low,Math.acos(R/(R+height)));
+        local.quaternion.setFromAxisAngle(x,-a);
+        local.rotateZ(-beta);
+        local.rotateY(Math.PI+Math.atan(.16)*(1-chart));
+        local.rotateX(-lerp(tilt,Math.PI/2,chart));
+        local.rotateZ(lerp(.15,a-Math.PI/2,chart));
       }
     }else if(orbital){
       height=tracks.follow(local,u);
@@ -123,14 +137,23 @@ export async function skyway(r:T.WebGLRenderer,l:Light,garden:T.Scene,cam:T.Pers
       port.room.position.z=(1-gate)*.66+.94*chart;
       if(ship.visible){
         const fit=Math.min(1,cam.aspect*1.32);
-        ship.scale.setScalar(.152*fit*(1-chart*.95));
-        const approach=stage==='cargo'?1-blend(age,1.24):0;
-        ship.position.set((-.1+.06*Math.sin(u.t*.67)-1.9*approach)*fit,.105+.018*Math.sin(u.t),-2.7);
-        ship.rotation.set(.2,-.44+.09*Math.sin(u.t*.54),.145);
+        const elapsed=stage==='cargo'?-1:age-u.delay+pullOut;
+        positionCraft(ship,jet,u,elapsed,fit,chart,remaining,turnTime);
+      }
+      if(arrival){
+        // The light at the horizon marks entry, not a simulated landing.
+        const dt=stage==='night'?1.55+age:-remaining-.81;
+        const a=blend(dt-.46,2.66);
+        const fit=Math.min(1,cam.aspect*1.3);
+        entry.position.set((-.41+.78*a)*fit,.196-.169*a,-2.3);
+        entry.rotation.set(0,0,-.19);
+        entry.scale.set(.56*fit,.087,1);
+        entry.material.opacity=blend(dt-.57,.48)*(1-blend(dt-1.98,.83));
       }
     }
   }
   function marker(u:State){
+    if(entry.visible)return entry.position.clone().project(lens);
     if(ship.visible)return ship.position.clone().project(lens);
     if(u.stage==='station')return iss.position.clone().project(outside);
     if(head.visible)return head.position.clone().project(camera);

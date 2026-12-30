@@ -5,7 +5,7 @@ import { ear } from './ear';
 import { stage } from './stage';
 import { plot } from './chart';
 import { directions, type Direction } from './cargo';
-import { releaseView, replay, steering, pushShip, flying, wide, switchView, turnAround, idleDelay, initial, awake, hold, letGo, tick, revisit, waiting, duration, seek, holdTime, type Impact } from './journey';
+import { chartView, releaseView, replay, steering, pushShip, flying, wide, switchView, turnAround, idleDelay, initial, awake, hold, letGo, tick, revisit, waiting, duration, seek, holdTime, type Impact } from './journey';
 import { stepName } from './path';
 import { lesson, place, words } from './cues';
 import './throw.css';
@@ -29,7 +29,9 @@ export async function play(host:HTMLElement){
     <div class="ny-memory" hidden><span>Прошлый замах</span></div>
     <div class="ny-course" hidden>
       <span aria-label="Направление движения">Полёт ⟶</span>
-      <button data-d="back">← Назад</button><button data-d="down">↓ Вниз</button><button data-d="ahead">Вперёд →</button>
+      <button data-d="back" aria-label="Назад" title="Назад">${svg('M22 12H2L9 5M2 12L9 19')}</button>
+      <button data-d="down" aria-label="Вниз" title="Вниз">${svg('M12 2V22L5 15M12 22L19 15')}</button>
+      <button data-d="ahead" aria-label="Вперёд" title="Вперёд">${svg('M2 12H22L15 5M22 12L15 19')}</button>
     </div>
     <footer aria-live="polite"></footer><aside hidden></aside>`;
   host.replaceChildren(root);
@@ -80,6 +82,7 @@ export async function play(host:HTMLElement){
     audioButton.innerHTML=speaker(audio);audioButton.setAttribute('aria-pressed',String(audio));
   }
   function cancel(){
+    if(steeringNow)u.dragX=u.dragY=0;
     releaseView(u);keys.clear();active=-1;steeringNow=false;choice=null;spinning=keyboard=fast=looking=false;
     if(u.held)u.held=false;
     // A catch requested on approach survives a pause, tab switch or guide.
@@ -171,12 +174,12 @@ export async function play(host:HTMLElement){
   loupe.onclick=()=>{if(!paused){input();hold(u);loupe.blur();}};
   turn.onclick=()=>{if(!paused){input();turnAround(u);turn.blur();}};
   for(const btn of choices)btn.onclick=()=>{
-    if(!paused){input();pushShip(u,btn.dataset.d as Direction);btn.blur();}
+    if(!paused){input();u.dragX=u.dragY=0;pushShip(u,btn.dataset.d as Direction);btn.blur();}
   };
   function down(key:boolean){
     input();
     if(steering(u)){
-      steeringNow=true;choice=key?'down':null;elapsed=0;
+      u.dragX=u.dragY=0;steeringNow=true;choice=key?'down':null;elapsed=0;
     }else if(u.stage==='turn'&&!key){
       spinning=true;u.rotate=0;fromHeading=u.heading;
     }else if(u.stage==='cast'||u.stage==='station'||u.stage==='caught'){
@@ -187,6 +190,7 @@ export async function play(host:HTMLElement){
   function release(){
     if(paused)return;
     if(steeringNow&&choice)pushShip(u,choice);
+    else if(steeringNow)u.dragX=u.dragY=0;
     steeringNow=false;choice=null;
     if(spinning&&u.stage==='turn')turnAround(u,Math.sign(u.heading)||1);
     spinning=keyboard=looking=false;active=-1;
@@ -219,7 +223,8 @@ export async function play(host:HTMLElement){
     const dx=(e.clientX-x0)/(.25*canvas.clientWidth),dy=(e.clientY-y0)/(.287*canvas.clientHeight);
     if(steeringNow){
       const a=e.clientX-x0,b=e.clientY-y0;
-      choice=Math.hypot(a,b)<16?null:b>Math.abs(a)?'down':a<0?'back':'ahead';
+      u.dragX=clamp(a/canvas.clientHeight,-.154,.154);u.dragY=clamp(b/canvas.clientHeight,-.034,.13);
+      choice=Math.hypot(a,b)<16||-b>Math.abs(a)?null:b>Math.abs(a)?'down':a<0?'back':'ahead';
     }else if(spinning&&u.stage==='turn'){
       u.heading=clamp(fromHeading+dx,-1,1);
       if(Math.abs(u.heading)>.99)turnAround(u,Math.sign(u.heading));
@@ -251,7 +256,7 @@ export async function play(host:HTMLElement){
     e.preventDefault();if(e.repeat)return;
     if(steering(u)&&e.code!=='Space'){
       input();
-      pushShip(u,['KeyA','ArrowLeft'].includes(e.code)?'back':['KeyS','ArrowDown'].includes(e.code)?'down':'ahead');
+      u.dragX=u.dragY=0;pushShip(u,['KeyA','ArrowLeft'].includes(e.code)?'back':['KeyS','ArrowDown'].includes(e.code)?'down':'ahead');
       return;
     }
     if(e.code==='Space'&&flying(u)){input();switchView(u,true);return;}
@@ -293,10 +298,10 @@ export async function play(host:HTMLElement){
       eye=space.draw(u);wind=eye.wind;sound.update(wind);
       const marker=plotter.draw(u,canvas.clientWidth/canvas.clientHeight);
       if(marker)Object.assign(eye,marker);
-      controls.hidden=!steering(u);
+      controls.hidden=!steering(u)||chartView(u)>.05||u.stage==='cargo'&&u.age<.63;
       if(!controls.hidden){
-        controls.classList.toggle('ny-burn',u.stage==='burn');
-        for(const btn of choices)btn.setAttribute('aria-pressed',String((choice||u.direction)===btn.dataset.d));
+        controls.classList.toggle('ny-burn',u.stage==='burn'&&!steeringNow&&(u.direction==='back'||u.age<duration(u)-.61));
+        for(const btn of choices)btn.setAttribute('aria-pressed',String(choice===btn.dataset.d));
       }
       tip.hidden=u.held||u.auto||!((u.stage==='aim'&&u.turn===0)||(u.stage==='miss'&&u.age>2.8));
       pin.hidden=u.stage!=='catch'||u.age>2.4;

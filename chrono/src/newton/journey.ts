@@ -1,5 +1,5 @@
 import { clamp, smoothstep } from '../core/math';
-import { routes, pullOut, holdResult, type Direction } from './cargo';
+import { routes, pullOut, overview, arcTime, rate, speedup, holdResult, type Direction } from './cargo';
 import { course, speedFor } from './course';
 import { liftTime, nextTurn, nightTime, returnTime, stationTime, strength, swing, toss } from './path';
 
@@ -17,7 +17,7 @@ type Attempt={turn:number;high:boolean;power:number;side:number;velocity:number;
 export const initial=()=>({
   stage:'aim' as Stage,turn:0,t:0,age:0,power:0,side:0,lookX:0,lookY:0,
   speed:0,previousSpeed:0,previousPull:0,previousSide:0,heading:0,rotate:0,
-  direction:null as Direction|null,lastBurn:null as Direction|null,delay:0,
+  direction:null as Direction|null,lastBurn:null as Direction|null,delay:0,dragX:0,dragY:0,fromMap:0,
   mapStart:-1,mapFrom:0,mapOpen:false,mapHeld:false,
   attempts:[] as Attempt[],high:false,velocity:-1,held:false,idle:0,auto:false,armed:false,retry:false,holding:0,
   zoom:0,closer:false,stationClock:0,drift:0,completed:0,trail:[] as [number,number][],first:true
@@ -70,7 +70,7 @@ export function duration(u:State){
     case 'caught':return settle;
     case 'station':return stationTime;
     case 'drift':return u.drift>dropLimit?recover:roomTime;
-    case 'burn':return u.delay+routes[u.direction!].length+holdResult;
+    case 'burn':return u.delay+arcTime(u.direction!)+holdResult;
     case 'night':return nightTime;
     default:return 0;
   }
@@ -96,7 +96,7 @@ export function enter(u:State,stage:Stage){
   if(stage==='station'){u.completed=Math.max(6,u.completed);u.stationClock=0;u.retry=false;}
   if(stage==='cabin')u.completed=Math.max(7,u.completed);
   if(stage==='cargo'){
-    u.completed=Math.max(8,u.completed);u.direction=u.lastBurn=null;u.delay=0;
+    u.completed=Math.max(8,u.completed);u.direction=u.lastBurn=null;u.delay=u.dragX=u.dragY=u.fromMap=0;
   }
   if(stage==='night')u.completed=9;
 }
@@ -121,12 +121,19 @@ export function revisit(u:State,step:number){
   enter(u,step<=4?'aim':step===5?'turn':step===6?'station':step===7?'cabin':step===8?'cargo':'night');
 }
 export const steering=(u:State)=>u.stage==='cargo'||u.stage==='burn';
-export const shipTime=(u:State)=>Math.max(0,u.age-u.delay);
+export const shipTime=(u:State)=>Math.max(0,u.age-u.delay)*speedup[u.direction!]/rate;
+export const returnTimeLeft=(u:State)=>u.delay+arcTime(u.direction!)-u.age;
+export function chartView(u:State){
+  if(u.stage!=='burn')return 0;
+  return u.fromMap*(1-smoothstep(0,u.delay-pullOut+.001,u.age))+
+    smoothstep(u.delay-overview,u.delay,u.age)*(1-smoothstep(.25,1.77,-returnTimeLeft(u)));
+}
 export function pushShip(u:State,d:Direction,automatic=false){
   if(!steering(u))return;
   if(!automatic)awake(u);
   if(u.direction&&shipTime(u)>=routes[u.direction].length)u.lastBurn=u.direction;
-  u.delay=u.stage==='cargo'?pullOut:Math.max(0,u.delay-u.age);
+  u.fromMap=chartView(u);
+  u.delay=pullOut+overview*u.fromMap;
   u.direction=d;
   enter(u,'burn');
 }
@@ -165,6 +172,7 @@ export function tick(u:State,dt:number,hit:(event:Impact)=>void){
   u.zoom=clamp(u.zoom+dt*(u.closer?.83:-.83));
   u.age+=dt;u.t+=dt;
   if(inStation(u))u.stationClock+=dt;
+  if(u.stage==='burn'&&u.age>u.delay){u.dragX=u.dragY=0;}
   if(u.held)u.holding+=dt;
   else if(waiting(u)){
     u.idle+=dt;

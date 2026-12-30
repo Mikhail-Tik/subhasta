@@ -175,3 +175,23 @@ it('сохраняет горизонт между подъёмом, полёт�
     }
   }
 });
+
+it('показывает все три дуги до расчётного конца и возвращается к окну',async()=>{
+  const {arcTime,speedup,holdResult}=await import('../src/newton/cargo');
+  const {shipTime,chartView}=await import('../src/newton/journey');
+  for(const d of directions){
+    const u=initial();revisit(u,8);pushShip(u,d);
+    expect(chartView(u)).toBe(0);
+    seek(u,pullOut);
+    expect(chartView(u)).toBe(1);
+    expect(arcTime(d)).toBeGreaterThan(4.8);
+    expect(arcTime(d)).toBeLessThan(5.2);
+    expect(arcTime(d)*speedup[d]).toBeCloseTo(routes[d].seconds,9);
+    seek(u,duration(u)-holdResult);
+    expect(shipTime(u)).toBeCloseTo(routes[d].length,9);
+    expect(chartView(u)).toBe(1);
+    seek(u,duration(u));
+    expect(chartView(u)).toBe(0);
+    expect(lesson(u).lines.join(' ')).toContain(d==='back'?'входа':'Корабль');
+  }
+});
