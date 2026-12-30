@@ -18,7 +18,7 @@ export const initial=()=>({
   stage:'aim' as Stage,turn:0,t:0,age:0,power:0,side:0,lookX:0,lookY:0,
   speed:0,previousSpeed:0,previousPull:0,previousSide:0,heading:0,rotate:0,
   direction:null as Direction|null,lastBurn:null as Direction|null,delay:0,
-  mapStart:-1,mapFrom:0,mapOpen:false,
+  mapStart:-1,mapFrom:0,mapOpen:false,mapHeld:false,
   attempts:[] as Attempt[],high:false,velocity:-1,held:false,idle:0,auto:false,armed:false,retry:false,holding:0,
   zoom:0,closer:false,stationClock:0,drift:0,completed:0,trail:[] as [number,number][],first:true
 });
@@ -42,13 +42,19 @@ export function wide(u:State) {
   const end=smoothstep(0,1.15,len-t);
   if(u.mapStart<0||t<u.mapStart)return automatic*end;
   const since=t-u.mapStart;
-  const next=u.mapOpen?1-smoothstep(4.3,5.5,since):0;
+  const next=u.mapOpen?(u.mapHeld?1:1-smoothstep(4.3,5.5,since)):0;
   return (u.mapFrom+(next-u.mapFrom)*smoothstep(0,.86,since))*end;
 }
-export function switchView(u:State) {
+export function releaseView(u:State){
+  if(!u.mapHeld)return;
+  u.mapHeld=false;
+  if(flying(u))u.mapStart=Math.max(u.mapStart,flightTime(u)-4.3);
+}
+export function switchView(u:State,held=false) {
   if(!flying(u))return;
   awake(u);
   u.mapFrom=wide(u);u.mapOpen=u.mapFrom<.5;u.mapStart=flightTime(u);
+  u.mapHeld=held&&u.mapOpen;
 }
 export function turnAround(u:State,sign=1){
   if(u.stage==='turn'){awake(u);u.rotate=sign;}
@@ -68,6 +74,7 @@ export function duration(u:State){
   }
 }
 export function seek(u:State,time:number){
+  releaseView(u);
   const limit=duration(u);
   if(!limit)return;
   const age=clamp(time,0,limit),delta=age-u.age;
@@ -80,7 +87,7 @@ export function seek(u:State,time:number){
 export const caught=(u:State)=>u.stage==='catch'&&u.age>=windowStart&&u.age<=returnTime;
 export function enter(u:State,stage:Stage){
   u.stage=stage;u.age=0;u.held=false;u.holding=0;u.armed=false;
-  u.lookX=u.lookY=0;u.rotate=0;
+  u.lookX=u.lookY=0;u.rotate=0;u.mapHeld=false;
   if(stage==='aim'||stage==='cabin'){u.power=u.side=0;}
   if(stage==='turn'){u.heading=0;u.rotate=0;}
   if(stage==='cast'){u.mapStart=-1;u.mapOpen=false;u.mapFrom=0;}

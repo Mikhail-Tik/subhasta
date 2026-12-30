@@ -5,7 +5,7 @@ import { ear } from './ear';
 import { stage } from './stage';
 import { plot } from './chart';
 import { directions, type Direction } from './cargo';
-import { replay, steering, pushShip, flying, wide, switchView, turnAround, idleDelay, initial, awake, hold, letGo, tick, revisit, waiting, duration, seek, holdTime, type Impact } from './journey';
+import { releaseView, replay, steering, pushShip, flying, wide, switchView, turnAround, idleDelay, initial, awake, hold, letGo, tick, revisit, waiting, duration, seek, holdTime, type Impact } from './journey';
 import { stepName } from './path';
 import { lesson, place, words } from './cues';
 import './throw.css';
@@ -80,7 +80,7 @@ export async function play(host:HTMLElement){
     audioButton.innerHTML=speaker(audio);audioButton.setAttribute('aria-pressed',String(audio));
   }
   function cancel(){
-    keys.clear();active=-1;steeringNow=false;choice=null;spinning=keyboard=fast=looking=false;
+    releaseView(u);keys.clear();active=-1;steeringNow=false;choice=null;spinning=keyboard=fast=looking=false;
     if(u.held)u.held=false;
     // A catch requested on approach survives a pause, tab switch or guide.
   }
@@ -128,7 +128,7 @@ export async function play(host:HTMLElement){
       ${u.attempts.length?`<details><summary>Мои броски · ${u.attempts.length}</summary>${u.attempts.map((a,n)=>
         '<button data-shot="'+n+'">'+(n+1)+' · '+(a.velocity<0?'сад':a.speed.toLocaleString('ru-RU',{maximumFractionDigits:4})+' км/с')+'</button>').reverse().join('')}</details>`:''}
       <details><summary>Как играть</summary>
-      <p>Потяни и отпусти. Или держи пробел и отпусти. Во время полёта веди мышью, чтобы оглядеться. Стрелки и WASD делают то же. В полёте пробел покажет весь путь. На обратном пути нажми пробел, чтобы обернуться, и ещё раз, чтобы поймать.</p>
+      <p>Потяни и отпусти. Или держи пробел и отпусти. Во время полёта веди мышью, чтобы оглядеться. Стрелки и WASD делают то же. В полёте нажми пробел, чтобы увидеть путь. Держи пробел или значок орбиты, если хочешь смотреть дольше. На обратном пути нажми пробел, чтобы обернуться, и ещё раз, чтобы поймать.</p>
       <p>За окном грузовик летит вправо. Толкни его мышью, нажми стрелку или держи пробел и отпусти на нужном направлении.</p>
       <p>Колесо или два пальца на трекпаде меняют момент полёта. Shift ускоряет вдвое. Esc ставит на паузу. Ещё раз — продолжить.</p></details>
       <details><summary>Опыты и тетрадь</summary>
@@ -160,7 +160,14 @@ export async function play(host:HTMLElement){
   pauseButton.onclick=()=>{input();pause(!paused);};
   infoButton.onclick=()=>{input();pause(true,true);};
   audioButton.onclick=()=>{input();audio=!audio;listen();audioButton.blur();};
-  map.onclick=()=>{if(!paused){input();switchView(u);map.blur();}};
+  map.onpointerdown=e=>{
+    if(!paused&&e.isPrimary&&e.button===0){
+      e.preventDefault();map.setPointerCapture(e.pointerId);
+      input();switchView(u,true);
+    }
+  };
+  map.onpointerup=map.onpointercancel=()=>releaseView(u);
+  map.onclick=e=>{if(!paused&&!e.detail){input();switchView(u);map.blur();}};
   loupe.onclick=()=>{if(!paused){input();hold(u);loupe.blur();}};
   turn.onclick=()=>{if(!paused){input();turnAround(u);turn.blur();}};
   for(const btn of choices)btn.onclick=()=>{
@@ -242,11 +249,12 @@ export async function play(host:HTMLElement){
       pushShip(u,['KeyA','ArrowLeft'].includes(e.code)?'back':['KeyS','ArrowDown'].includes(e.code)?'down':'ahead');
       return;
     }
-    if(e.code==='Space'&&flying(u)){input();switchView(u);return;}
+    if(e.code==='Space'&&flying(u)){input();switchView(u,true);return;}
     keys.add(e.code);if(!keyboard)down(true);
   },how);
   addEventListener('keyup',e=>{
     if(e.key==='Shift')fast=false;
+    if(e.code==='Space')releaseView(u);
     keys.delete(e.code);if(keyboard&&!keys.size)release();
   },how);
   addEventListener('blur',cancel,how);

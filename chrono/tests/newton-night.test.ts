@@ -129,3 +129,14 @@ it('высокий эллипс оставляет Землю в кадре, п�
     }
   }
 });
+
+it('можно самому задержать вид на дуге, пока держишь клавишу',async()=>{
+  const {releaseView}=await import('../src/newton/journey');
+  const u=initial();revisit(u,4);hold(u);u.power=1;letGo(u);
+  seek(u,1);switchView(u,true);
+  for(let i=0;i<540;i++)tick(u,1/60,()=>{});
+  expect(wide(u)).toBe(1);
+  releaseView(u);expect(wide(u)).toBe(1);
+  for(let i=0;i<75;i++)tick(u,1/60,()=>{});
+  expect(wide(u)).toBe(0);
+});
