@@ -1,3 +1,4 @@
+import takeUrl from './touch.mp3?url&no-inline';
 import { cuts, type Touch } from './cuts';
 import { writing } from './playScore';
 import { GRAMS } from './hours';
@@ -13,7 +14,7 @@ export function hear(root:HTMLElement, signal:AbortSignal) {
   let silent=false, paused=false, previous:Moment|undefined, at=0;
   const active = new Set<AudioBufferSourceNode>();
   let data:ArrayBuffer|undefined;
-  const samples=fetch(new URL('./touch.mp3',import.meta.url), {signal}).then(async r=>{
+  const samples=fetch(takeUrl, {signal}).then(async r=>{
     if(r.ok)data=await r.arrayBuffer();
   }).catch(()=>{ /* Without sound the experiment remains usable. */ });
   if(record)window.__menSounds=[];

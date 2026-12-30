@@ -261,13 +261,13 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       const onWater=(a:number)=>shot?a<6&&(a>.91||a===.91&&shot.testing===true):a>1.05;
       chip.visible=onWater(li);
       v.set(POND.x-.17+.012*Math.sin(t*2.1),.066,POND.z+.06+.010*Math.cos(t*1.7));
-      leap(li,over.set(things.Li.at.x+.131,.044,things.Li.at.z+.214),v,chip.position,1);
+      leap(li,over.set(things.Li.at.x+.221,.047,things.Li.at.z+.255),v,chip.position,1);
       chip.rotation.set(.28,t*.28,-.16);
       chip.scale.setScalar(1-.92*smooth(2,6.1,li));
       const run = (s: number, out: T.Vector3): T.Vector3 => { const a = s * 2.6 + .9 * Math.sin(s * 1.9), q = .20 + .035 * Math.sin(s * 3.3); return out.set(POND.x + .055 + Math.cos(a) * q * .82, .078, POND.z + Math.sin(a) * q * .8); };
       ball.visible=onWater(na);
       run(t,v);
-      leap(na,over.set(things.Na.at.x-.131,.044,things.Na.at.z+.214),v,ball.position,-1);
+      leap(na,over.set(things.Na.at.x-.221,.047,things.Na.at.z+.255),v,ball.position,-1);
       ball.scale.setScalar(1.06-.99*smooth(1.5,5.55,na));
       // The sodium too is an angular chip until the reaction melts it.
       if(shot&&ball.visible&&na<1.5){

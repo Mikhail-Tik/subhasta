@@ -138,7 +138,7 @@ export function cards(root:HTMLElement,signal:AbortSignal,play:(key:Touch,gain?:
     if(active&&row)move(row,card===as);
     else if(active){
       note.textContent='Отпусти карточку над столбцом.';play('slip',.3);
-    }else if(card===as&&state.phase==='move')select(state.as);
+    }else if(card===as&&state.phase==='move')move(state.as,true);
     else if(card===pack)select(empty.find(v=>!state.blanks.includes(v))!);
   },{signal});
   area.addEventListener('pointercancel',()=>{cancel();human()},{signal});
@@ -180,7 +180,7 @@ export function cards(root:HTMLElement,signal:AbortSignal,play:(key:Touch,gain?:
   },{signal});
   document.addEventListener('visibilitychange',()=>{cancel();schedule()},{signal});
   return {
-    start(demo=false){area.hidden=false;state=initial();history=[];auto=demo;scroll=0;draw();schedule();play('card',.45,.85)},
+    start(){area.hidden=false;state=initial();history=[];auto=false;scroll=0;draw();schedule();play('card',.45,.85)},
     close(){cancel();clearTimeout(timer);area.hidden=true;held=false},
     name(){return area.hidden?'':state.phase},
     hold(on:boolean){held=on;if(on)cancel();else auto=false;schedule()},

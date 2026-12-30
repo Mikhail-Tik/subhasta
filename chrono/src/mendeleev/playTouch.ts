@@ -35,7 +35,7 @@ export function trials({world}:Stage){
     const p=things[g].at;
     if(g==='Li'||g==='Na'){
       const side=g==='Li'?1:-1;
-      start.set(p.x+.131*side,.044,p.z+.214);
+      start.set(p.x+.221*side,.047,p.z+.255);
       end.set(.02,.06,.10);
     }else if(g==='C'){
       end.set(p.x+.22,.056,p.z+.1);

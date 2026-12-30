@@ -184,7 +184,7 @@ export function lesson(root:HTMLElement,c:Controls){
   addEventListener('resize',arrows,{signal});
   return {
     step(next:Moment){s=next;ears.step(s)},
-    end(){desk.start(s.auto)},
+    end(){desk.start()},
     dispose(){desk.close();ears.dispose();dialog.remove();bar.remove()}
   };
 }

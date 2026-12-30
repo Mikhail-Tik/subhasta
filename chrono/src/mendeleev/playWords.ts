@@ -3,7 +3,7 @@ import type { Beat } from './playScore';
 
 /** Short observations. The evidence changes with the specimen under the hand.
  * Sources and qualifications are in the teacher's note and the openable layer. */
-const before=[
+export const before=[
   '', 'Серебристые зёрна с металлическим блеском.', 'Вместо слитка — горка бурого порошка.',
   'Серый графит и крошка угля.', 'В склянку входит бесцветный газ.',
   'Вторая склянка. Газ опять бесцветный.', 'Это плавиковый шпат. В нём есть фтор.',

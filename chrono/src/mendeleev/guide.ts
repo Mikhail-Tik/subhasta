@@ -1,4 +1,6 @@
 import { FIRST } from './elements';
+import { before as arrival } from './playWords';
+import { writing } from './playScore';
 import { lay } from './order';
 import type { Moment } from './lesson';
 
@@ -39,9 +41,13 @@ export const read=(s:Moment,end:string)=>{
     'На сукне семь знакомых образцов.',
     p==='place'?'Новый металл уже побывал в воде.':'Внизу знак следующего элемента.',
     'Выбери ему пару и проверь догадку.'
+  ]:p==='come'?[
+    arrival[i],e.volume===null?'Газ входит в склянку.':'Кусочки во сне одного объёма.',
+    e.volume===null?'Погляди в горлышко склянки.':'Присмотрись, как колыхнётся сукно.'
   ]:[
-    see,
-    p==='pair'?`${join(i-7)} и ${join(i)}. На один атом элемента — ${e.atomicity} ${e.hydride?'H':'Cl'}.`:p==='try'?'Пока ты не двигаешь рукой, опыт ждёт.':'Мелом дана масса атома по листку 1869 года.',
+    p==='try'||p==='show'&&s.age<.65?arrival[i]||'Рядом со слитком маленькая крошка.':see,
+    p==='pair'?`${join(i-7)} и ${join(i)}. На один атом элемента — ${e.atomicity} ${e.hydride?'H':'Cl'}.`:p==='try'?'После паузы действуй рукой.':
+      p==='show'&&s.age<writing(i)+.77?'Сначала посмотри, что изменится.':'Мелом дана масса атома по листку 1869 года.',
     p==='pair'?'Сверь черты и числа в формулах.':p==='try'?tryIt:'Вернись к опыту через паузу и сравни.'
   ];
   const fin=end!==''||p==='desk', start=p==='prelude';
