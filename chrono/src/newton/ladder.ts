@@ -57,12 +57,13 @@ export function ladder(root:HTMLElement,light:Light,globe:Globe,luna:Moon,resume
   const ghost=new T.Mesh(new T.SphereGeometry(1,22,16),new T.MeshBasicMaterial({color:0x8fe7ff,transparent:true,opacity:.86,wireframe:true}));
   objects.add(iss,sat,symbol,moon,ring,reference,ghost);scene.add(objects);objects.visible=false;
   let active=false,step=0,destination=0,mix=0,phase=0,spin=0,inside=false,section=0,release=-1;
-  let near=0,wide=false,test=false,proof=-1,wasInside=false,look=0,tilt=0,distanceScale=1;
-  let h=100,rate=1,guessPercent=0;
+  let near=0,wide=false,proof=-1,wasInside=false,look=0,tilt=0,distanceScale=1;
+  let h=100,rate=1,guessPercent=0,moonArc=0;
   const atStation=()=>step===1,atMoon=()=>step===3;
   const setStep=(v:number)=>{
+    if(destination!==v)moonArc=0;
     destination=v;dial.value=String(v*100);
-    inside=wide=test=false;release=proof=-1;look=tilt=0;distanceScale=1;
+    inside=wide=false;release=proof=-1;look=tilt=0;distanceScale=1;
     stations.forEach((b,i)=>b.setAttribute('aria-pressed',String(v===i)));
     resume();
   };
@@ -74,8 +75,8 @@ export function ladder(root:HTMLElement,light:Light,globe:Globe,luna:Moon,resume
   button('outside').onclick=()=>{inside=false;release=-1;resume();};
   button('wide').onclick=()=>{wide=!wide;proof=release=-1;resume();};
   button('tangent').onclick=()=>{
-    if(proof>3&&release<0){proof=-1;test=false;}
-    else {proof=0;release=-1;wide=false;guessPercent=0;test=true;}
+    if(proof>3&&release<0){proof=-1;}
+    else {proof=0;release=-1;wide=false;guessPercent=0;}
     resume();
   };
 
@@ -94,8 +95,8 @@ export function ladder(root:HTMLElement,light:Light,globe:Globe,luna:Moon,resume
     if(release>=0){
       release+=dt;
       if(release>=2.76)inside=false;
-      if(release>=4.28&&proof<0){proof=0;test=true;}
-      if(release>=8.63){wide=true;proof=release=-1;test=false;}
+      if(release>=4.28&&proof<0){proof=0;}
+      if(release>=8.63){wide=true;proof=release=-1;}
     }
     if(proof>=0)proof+=dt;
     section=clamp(section+dt*(inside?1:-1)/1.33);
@@ -106,7 +107,10 @@ export function ladder(root:HTMLElement,light:Light,globe:Globe,luna:Moon,resume
     rate=lerp(rate,35,smoother(near));rate=lerp(rate,1,smoother(section));
     if(proof>=0)rate=clamp((3+dt-proof)/dt)*80;
     const delta=dt*rate*TAU;
+    if(atMoon())moonArc+=delta*(1/(lunarDays*86400)-1/orbit.period);
     phase+=delta/orbit.period;spin+=delta/day;
+    // Never accumulate camera turns while viewing a whole orbit.
+    if(near===0)phase=Math.atan2(Math.sin(phase),Math.cos(phase));
   }
 
   function draw(glass:T.PerspectiveCamera,t:number){
@@ -129,7 +133,7 @@ export function ladder(root:HTMLElement,light:Light,globe:Globe,luna:Moon,resume
     const reach=r*4.38/Math.min(1,aspect);
     const far=observer.clone().multiplyScalar(reach).addScaledVector(radial,.073*r);
     const close=observer.clone().multiplyScalar(.13).addScaledVector(radial,.066).addScaledVector(velocity,.029);
-    const dist=Math.exp(lerp(Math.log(far.length()),Math.log(close.length()),z));
+    const dist=Math.exp(lerp(Math.log(far.length()),Math.log(close.length()/Math.min(1,aspect/1.22)),z));
     const goal=far.normalize().lerp(close.normalize(),z).normalize().multiplyScalar(dist*distanceScale);
     const view=target.clone().add(goal);
     if(view.length()<1.053)view.setLength(1.053);
@@ -172,13 +176,13 @@ export function ladder(root:HTMLElement,light:Light,globe:Globe,luna:Moon,resume
     symbol.visible=section===0;
     const stationOffset=atStation()?.093:0;
     const off=isGeo?.164:isMoon?.186:.043;
-    const appleAnchor=at.clone().addScaledVector(velocity,-lerp(isGeo||isMoon?off*r:stationOffset,.067,z));
+    const appleAnchor=at.clone().applyAxisAngle(normal,-lerp(isGeo||isMoon?off:stationOffset/r,.067/r,z));
     symbol.position.copy(appleAnchor);
     symbol.quaternion.copy(camera.quaternion);symbol.rotateY(.27*Math.sin(t*.8));symbol.rotateZ(.16);
     symbol.traverse(ob=>{if(ob instanceof T.Mesh&&ob.material.uniforms?.sun)ob.material.uniforms.sun.value.copy(key.position).normalize();});
     symbol.scale.setScalar(lerp(1.08*r,.213,z)*u);
     tether(at,appleAnchor,atStation()&&z>.09&&cut<.9);
-    moon.visible=isMoon;moon.position.copy(at);moon.quaternion.copy(camera.quaternion);
+    moon.visible=isMoon;moon.position.copy(at).applyAxisAngle(normal,moonArc);moon.quaternion.copy(camera.quaternion);
     moon.scale.setScalar(r*.213);
     // A blue copy is let go along the tangent at the start of the experiment.
     // It advances 240 s without attraction while the white station keeps turning.
@@ -241,7 +245,7 @@ export function ladder(root:HTMLElement,light:Light,globe:Globe,luna:Moon,resume
   }
   return {enter,leave,draw,after,tick,labels,button,overlay,objects,iss,symbol,moon,fruit,ghost,sat,reference,
     get active(){return active;},get visible(){return mix>0;},get cabin(){return inside||section>.05;},
-    get step(){return step;},get released(){return wasInside;},get rate(){return rate;},get proof(){return test;},
+    get step(){return step;},get released(){return wasInside;},get rate(){return rate;},get proof(){return proof>=0;},
     drag:(dx:number,dy:number)=>{look-=dx*.005;tilt=clamp(tilt+dy*.004,-.36,1.18);},
     zoom:(delta:number)=>{distanceScale=clamp(distanceScale*Math.exp(.001*delta),.71,1.75);},
     reset:()=>{look=tilt=0;distanceScale=1;}};

@@ -1,3 +1,4 @@
+import { forecast } from './forecast';
 import { notebook as worksheet } from './sheet';
 import { guide, pin, type Pin } from './guide';
 import type { Place } from './questions';
@@ -43,6 +44,7 @@ export async function newton(host:HTMLElement){
   const [luna,earth]=await loading;
   scene.add(luna.moon);
   const orbit=ladder(ui.root,light,earth,luna,()=>pause(false));
+  const guess=forecast(scene);
   const pair=hands(ui.root,garden.world,light,()=>sound.hit('thud'),()=>pause(false));
   ui.button('hands').onclick=()=>{
     align=returningHome=false;drop=-1;focus=0;goal.copy(home);eye.copy(home);pitch=.082;yaw=0;zoom=49;fly=false;pair.enter();
@@ -78,9 +80,10 @@ export async function newton(host:HTMLElement){
     returningHome=false;
     if(align && focus===1 && drop<0){drop=0;pause(false);return;}
     if(align && focus<1)return;
-    drop=-1;align=true;goal.copy(home);fly=false;pause(false);
+    guess.clear();drop=-1;align=true;goal.copy(home);fly=false;pause(false);
   }
   function travel(v:boolean){
+    guess.clear();
     if(pair.active){pair.leave();yaw=0;pitch=.082;zoom=49;}
     if(orbit.active||orbit.visible){
       orbit.leave();returningHome=!v;resetAngle();
@@ -154,6 +157,7 @@ export async function newton(host:HTMLElement){
     if(lift>0)return {place:'rise',pins:[lift<.39?at('Дом',new V(-13,5,-18)):{label:lift<.76?'Поля':'Земля',x:innerWidth*.52,y:innerHeight*.54},pin('Пауза',ui.button('pause'))]};
     const pins=[at('Яблоко',garden.hero.position),at('Луна',luna.moon.position)];
     if(focus<.34)pins.push(at('Яблоня',new V(-2.57,1.2,-9)));
+    if(!pins.some(q=>q.x>0&&q.y>0&&q.x<innerWidth&&q.y<innerHeight))pins.push(pin('В сад',ui.button('home')));
     return {place:drop>=dropTime?'ground':align?'compare':'garden',pins};
   }
   const help=guide(ui.root,context);
@@ -168,8 +172,9 @@ export async function newton(host:HTMLElement){
   const keysWalk=['KeyW','KeyS','KeyA','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyE','KeyQ'];
   addEventListener('keydown',e=>{
     if(reading())return;
-    if(e.code==='Space'){e.preventDefault();if(!e.repeat)pauseOrPlay();}
-    if(e.code==='Escape')travel(false);
+    if(e.code==='Space'&&!(e.target instanceof HTMLInputElement)){e.preventDefault();if(!e.repeat)pauseOrPlay();}
+    if(e.code==='Escape'){travel(false);return;}
+    if(e.target instanceof HTMLInputElement)return;
     if(orbit.active||pair.active)return;
     if(e.code==='Enter'&&!(e.target instanceof HTMLButtonElement))onHill()?shoot():compare();
     if(onHill()){
@@ -181,13 +186,23 @@ export async function newton(host:HTMLElement){
   });
   addEventListener('keyup',e=>keys.delete(e.code));
   addEventListener('blur',()=>keys.clear());
-  let drag:{x:number;y:number;dist:number}|null=null;
-  canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,dist:0};};
+  let drag:{x:number;y:number;dist:number;fruit:boolean}|null=null;
+  canvas.onpointerdown=e=>{
+    canvas.setPointerCapture(e.pointerId);
+    const p=fruit.clone().project(cam);
+    const near=align&&focus===1&&drop<0&&Math.hypot(e.clientX-(1+p.x)*innerWidth/2,e.clientY-(1-p.y)*innerHeight/2)<innerHeight*.21;
+    drag={x:e.clientX,y:e.clientY,dist:0,fruit:near};
+  };
   canvas.onpointermove=e=>{
     if(!drag)return;
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
     drag.x=e.clientX;drag.y=e.clientY;drag.dist+=Math.hypot(dx,dy);
     if(drag.dist<4)return;
+    if(drag.fruit){
+      const p=fruit.clone().project(cam);
+      guess.predict(e.clientX*2/innerWidth-1-p.x,1-e.clientY*2/innerHeight-p.y);
+      return;
+    }
     if(orbit.active){orbit.drag(dx,dy);return;}
     if(onHill()){
       manual=true;azimuth-=dx*.005;tilt=clamp(tilt+dy*.003,-1.45,1.45);
@@ -197,7 +212,7 @@ export async function newton(host:HTMLElement){
   };
   canvas.onpointercancel=()=>{drag=null;};
   canvas.onpointerup=e=>{
-    const click=drag && drag.dist<5; drag=null;
+    const click=drag && drag.dist<4; drag=null;
     if(!click||lift!==0)return;
     const p=new V(e.offsetX/canvas.clientWidth*2-1,1-2*e.offsetY/canvas.clientHeight,0);
     if(pair.active){pair.place(cam,p.x,p.y);return;}
@@ -289,7 +304,7 @@ export async function newton(host:HTMLElement){
       else msg=destinations[id]+' · '+Math.round(flights[id].range!).toLocaleString('ru-RU')+' км';
     }else if(lift>0){if(ascent && lift>.25)msg='Эту гору Ньютон описал почти двадцать лет спустя';}
     else if(returningHome&&!align){msg='Она тоже падает?';}
-    else if(focusOn && focus===1)cta='Отпустить яблоко';
+    else if(focusOn && focus===1){cta='Отпустить яблоко';if(guess.set)msg='Голубой путь — если бы был толчок';}
     else if(drop>=dropTime){msg=drop<3.3?'Яблоко упало. А Луна?':'Почему не вбок? Почему не вверх?';cta='Две руки';}
     else if(!align && drop<0 && !visible)cta='Найти яблоко';
     else if(!align && time<3 && drop<0)msg='Сентябрьский вечер · реконструкция';
@@ -309,6 +324,7 @@ export async function newton(host:HTMLElement){
     renderer.info.reset();renderer.clear();
     light.time.value=time;
     const fallTime=Math.min(dropTime,Math.max(0,drop)), after=Math.max(0,drop-dropTime);
+    guess.draw(drop,align&&lift===0);
     garden.hero.position.copy(fruit);garden.hero.position.y-=fall(fallTime);
     garden.hero.position.y+=.064*Math.sin(Math.PI*clamp(after/.23));
     garden.hero.rotation.z=-fallTime*.37-clamp(after/.42)*.74;
@@ -374,7 +390,7 @@ export async function newton(host:HTMLElement){
       const dt=elapsed-swing,near=dt-times[id];
       held.visible=ready || dt<.22 || returning;
       let t=ready?0:clamp(elapsed/swing);
-      const x=Math.min(.27,.134*glass.aspect);
+      const x=Math.min(.27,.134*glass.aspect,Math.max(.005,.21*glass.aspect-.059));
       held.position.set(x+.064*Math.sin(t*Math.PI),-.102-.043*Math.sin(t*Math.PI)+.003*Math.sin(time*2),-.61+.11*Math.sin(t*Math.PI));
       held.rotation.set(.12,-.38+Math.sin(time*.7)*.21,-.38*Math.sin(t*Math.PI));
       if(!ready&&dt>0){
@@ -403,7 +419,12 @@ export async function newton(host:HTMLElement){
     if(!gate.ready())return;
     const real=Math.max(0,(now-last)/1000);last=now;
     slow=real>SLOW_FRAME?slow+1:0;
-    if(!reading())tick(diveStep(real,real,slow));
+    if(!reading()){
+      let dt=diveStep(real,real,slow);
+      // Preserve the short contact and fly-by even on software rendering.
+      if((drop>=0&&drop<1.12)||(pair.flight>=0&&pair.flight<.75)||(id===5&&passTime()>-.8&&passTime()<1.22))dt=Math.min(dt,.076);
+      while(dt>1e-8){const d=Math.min(dt,1/30);tick(d);dt-=d;}
+    }
     draw();gate.submit(renderer.info.render.calls);
   }
   // Fixed clock for offline capture and frame-by-frame inspection. Same drawing and input as the live page.
