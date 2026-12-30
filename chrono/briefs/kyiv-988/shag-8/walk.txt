@@ -1,0 +1,67 @@
+> chrono@0.1.0 walk
+> node tools/demo-walk.mjs --heap
+
+        first screen: 1430 KB in 14 files (budget 1500 KB)
+ok    the globe from the page’s address                            14.2 s
+        GPU memory now 140 MB (textures 53, renderbuffers 0, the rest the canvases' own)
+        the globe alone: 7 textures, 4 framebuffers, 1 canvases, 14 MB of JS heap
+ok    every chapter by its start                                  156.4 s
+        longest task while the film played: 4990 ms (software drawing: not held to 400 ms)
+ok    the film plays (space) for five seconds                      39.6 s
+ok    «В это же время» (S) opens and closes                        21.9 s
+ok    the library opens on the textbook                            13.3 s
+ok    «Связи» of Kutuzov                                           10.1 s
+ok    a question between the scenes                                11.7 s
+        GPU memory in the scene after a painting: at most 222 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    a scene after a painting                                     92.2 s
+ok    Borodino’s plan by the hour                                  22.9 s
+        GPU memory in Borodino’s ground: at most 210 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    Borodino’s ground at 1:1, and its film                       62.0 s
+        GPU memory in the ground of Petersburg: at most 221 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    the ground of Petersburg, by its address                    103.8 s
+        GPU memory in the ground of Smolensk: at most 218 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    the ground of Smolensk, by its address                      153.2 s
+        GPU memory in the ground of Paris: at most 223 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    the ground of Paris, by its address                         101.5 s
+        GPU memory in the ground of Austerlitz: at most 209 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    the ground of Austerlitz, by its address                    143.7 s
+FAIL  a 1:1 scene: Lomonosov’s laboratory, walked and flown       251.3 s
+        TimeoutError: page.waitForFunction: Timeout 240000ms exceeded.
+        GPU memory in the Paris pilot: at most 185 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    the Paris pilot (Bastille, 1789)                             69.3 s
+        GPU memory in the lesson: at most 185 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    a lesson: a ready route, the clicker, the teacher’s window  297.4 s
+        GPU memory in the courier: at most 185 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    courier from Borodino’s chapter and back                    317.4 s
+        GPU memory in the courier: at most 185 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    courier from Borodino’s plan and back                       518.1 s
+ok    back on the globe, still drawing                             20.5 s
+        45 MB now, 14 MB with the globe alone
+          17.1 MB   132357  (code)
+           8.7 MB     1987  system / ExternalStringData
+           8.3 MB   162559  (string)
+           3.7 MB      342  system / JSArrayBufferData
+           2.6 MB    48987  (array)
+           1.7 MB    66916  Object
+           1.2 MB    23485  (object shape)
+           0.9 MB    57109  Array
+           0.6 MB    81841  (number)
+           0.5 MB     1414  blink::GeometryMapperTransformCache
+           0.4 MB     2976  system / WeakArrayList
+           0.4 MB    13857  (closure)
+           0.4 MB     6123  system / FunctionTemplateInfo
+           0.3 MB     1416  blink::TransformPaintPropertyNode
+           0.2 MB     1418  blink::ImmutableCSSPropertyValueSet
+           0.2 MB     2125  blink::UniqueElementData
+           0.2 MB     2747  blink::ComputedStyle
+           0.2 MB     2563  blink::StyleRule
+           0.2 MB      603  blink::ComputedStyleBase::StyleSurroundData
+           0.2 MB     9248  (concatenated string)
+           0.2 MB     1105  blink::LayoutBlockFlow
+           0.1 MB      234  blink::ElementAnimations
+           0.1 MB      287  system / ArrayList
+           0.1 MB     5118  system / PropertyArray
+           0.1 MB     1447  blink::PhysicalBoxFragment
+ok    the JS heap is back near the globe’s own                     81.8 s
+
+1 step(s) failed

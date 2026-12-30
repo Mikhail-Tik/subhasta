@@ -1,0 +1,30 @@
+RUN  v5.1.0 chrono
+
+ ❯ tests/army-walk.test.ts (11 tests | 4 failed) 385054ms
+   ❯ the troops on the march (11)
+     × borodino 69848ms
+     × smolensk 88132ms
+     × berezina 83854ms
+     × krasnoe 93205ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/army-walk.test.ts > the troops on the march > borodino
+ FAIL  tests/army-walk.test.ts > the troops on the march > smolensk
+ FAIL  tests/army-walk.test.ts > the troops on the march > berezina
+ FAIL  tests/army-walk.test.ts > the troops on the march > krasnoe
+Error: Test timed out in 60000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/army-walk.test.ts:27:5
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed | 309 passed (310)
+      Tests  4 failed | 3715 passed (3719)
+   Start at  06:00:04
+   Duration  1748.56s (tests 83%, import 16%, transform 1%)
+
+    Isolate  310 workers spawned · ~349ms startup each (spawn + environment, per file)
+             at least ~53.72s faster with isolate: false — reuses workers across files instead of one per file

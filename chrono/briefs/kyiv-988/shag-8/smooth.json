@@ -1,0 +1,109 @@
+{
+ "size": [
+  1920,
+  1080
+ ],
+ "phone": false,
+ "results": {
+  "1:1 kyiv-988: in": {
+   "seconds": 381.5,
+   "frames": 131,
+   "gap": {
+    "p50": 50,
+    "p95": 14416.1,
+    "p99": 47148.1,
+    "max": 71930.5,
+    "over33": 77,
+    "over50": 64
+   },
+   "code": {
+    "p50": 0.2,
+    "p95": 40.6,
+    "p99": 170.8,
+    "max": 9688.6,
+    "over16": 13,
+    "over50": 5
+   },
+   "long": {
+    "n": 75,
+    "max": 71938
+   },
+   "gl": {
+    "buffer": {
+     "n": 91,
+     "ms": 351.3,
+     "max": 55.6
+    },
+    "upload": {
+     "n": 46,
+     "ms": 8800.2,
+     "max": 7081.4
+    },
+    "shader": {
+     "n": 623,
+     "ms": 8812.1,
+     "max": 1220.7
+    }
+   },
+   "worst": [
+    "9688.6 ms at +104.6 s",
+    "170.8 ms at +176.6 s",
+    "141.5 ms at +45.5 s"
+   ],
+   "error": "",
+   "problems": [],
+   "drawn": {
+    "triangles": 2165241,
+    "calls": 129,
+    "programs": 110,
+    "textures": 53,
+    "geometries": 61
+   }
+  },
+  "1:1 kyiv-988: frame": {
+   "seconds": 1028.5,
+   "frames": 33,
+   "gap": {
+    "p50": 47948.1,
+    "p95": 65330.7,
+    "p99": 77746.8,
+    "max": 77746.8,
+    "over33": 23,
+    "over50": 22
+   },
+   "code": {
+    "p50": 7,
+    "p95": 63.5,
+    "p99": 71.6,
+    "max": 71.6,
+    "over16": 13,
+    "over50": 4
+   },
+   "long": {
+    "n": 27,
+    "max": 77735
+   },
+   "gl": {
+    "upload": {
+     "n": 4,
+     "ms": 7.6,
+     "max": 7.3
+    }
+   },
+   "worst": [
+    "71.6 ms at +686.0 s",
+    "69.7 ms at +753.5 s",
+    "63.5 ms at +150.7 s"
+   ],
+   "error": "TimeoutError: page.waitForFunction: Timeout 900000ms exceeded.",
+   "problems": [],
+   "drawn": {
+    "triangles": 2165241,
+    "calls": 129,
+    "programs": 110,
+    "textures": 53,
+    "geometries": 61
+   }
+  }
+ }
+}

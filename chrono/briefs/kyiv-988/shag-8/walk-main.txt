@@ -1,0 +1,39 @@
+> chrono@0.1.0 walk
+> node tools/demo-walk.mjs --part 9/12 --heap
+
+        first screen: 1430 KB in 14 files (budget 1500 KB)
+ok    the globe from the page’s address                            20.8 s
+        GPU memory now 140 MB (textures 53, renderbuffers 0, the rest the canvases' own)
+        the globe alone: 7 textures, 4 framebuffers, 1 canvases, 14 MB of JS heap
+        GPU memory in the 1:1 scene: at most 1327 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)
+ok    a 1:1 scene: Lomonosov’s laboratory, walked and flown       391.7 s
+ok    back on the globe, still drawing                             17.4 s
+        34 MB now, 14 MB with the globe alone
+           9.4 MB    91808  (code)
+           9.3 MB      559  system / JSArrayBufferData
+           7.5 MB     1073  system / ExternalStringData
+           5.0 MB   112856  (string)
+           1.7 MB    30737  (array)
+           1.0 MB    19909  (object shape)
+           0.9 MB    31878  Object
+           0.5 MB    33066  Array
+           0.4 MB    58041  (number)
+           0.3 MB    10785  (closure)
+           0.3 MB      923  blink::GeometryMapperTransformCache
+           0.2 MB     4065  system / FunctionTemplateInfo
+           0.2 MB     4110  Int32Array
+           0.2 MB      927  blink::TransformPaintPropertyNode
+           0.1 MB     2015  blink::StyleRule
+           0.1 MB     2074  blink::ComputedStyle
+           0.1 MB     1069  system / WeakArrayList
+           0.1 MB     1229  blink::UniqueElementData
+           0.1 MB      914  blink::ImmutableCSSPropertyValueSet
+           0.1 MB      804  blink::LayoutBlockFlow
+           0.1 MB      362  blink::ComputedStyleBase::StyleSurroundData
+           0.1 MB      180  system / ArrayList
+           0.1 MB     1010  blink::PhysicalBoxFragment
+           0.1 MB       28  blink::FontResource
+           0.1 MB     1008  blink::LayoutResult
+ok    the JS heap is back near the globe’s own                     40.9 s
+
+the walk is clean (part 9/12)

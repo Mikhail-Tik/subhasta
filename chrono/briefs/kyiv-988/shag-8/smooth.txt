@@ -1,0 +1,16 @@
+smoothness (set frame) at 1920×1080; the browser draws in software here
+1:1 kyiv-988: in                     131 frames  gap p50 50 p95 14416.1 p99 47148.1 max 71930.5 (>33: 77, >50: 64)
+                                    code p50 0.2 p95 40.6 p99 170.8 max 9688.6 (>16.7: 13, >50: 5)  long tasks 75, longest 71938 ms
+                                    GL waits: upload 8800.2 ms (46 calls, longest 7081.4); buffer 351.3 ms (91 calls, longest 55.6); shader 8812.1 ms (623 calls, longest 1220.7)
+                                    worst frames: 9688.6 ms at +104.6 s, 170.8 ms at +176.6 s, 141.5 ms at +45.5 s
+1:1 kyiv-988: frame                   33 frames  gap p50 47948.1 p95 65330.7 p99 77746.8 max 77746.8 (>33: 23, >50: 22)
+                                    code p50 7 p95 63.5 p99 71.6 max 71.6 (>16.7: 13, >50: 4)  long tasks 27, longest 77735 ms  ERROR TimeoutError: page.waitForFunction: Timeout 900000ms exceeded.
+                                    GL waits: upload 7.6 ms (4 calls, longest 7.3); buffer 0 ms (0 calls, longest 0); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 71.6 ms at +686.0 s, 69.7 ms at +753.5 s, 63.5 ms at +150.7 s
+frame {
+  triangles: 2165241,
+  calls: 129,
+  programs: 110,
+  textures: 53,
+  geometries: 61
+} []
