@@ -1,11 +1,14 @@
 import './passage.css';
-import { dawn, sources } from './card';
+import { dawn, retreat, sources } from './card';
 import { choices, reply, witness } from './crossings';
 import { well, lookout } from './way';
 import type { Guide } from './guide';
 
 const gaits=['Стой','Шаг','Рысь','Галоп'];
 const entry='Бородино  ·  рассвет 27 августа 1812 года';
+const question='Пока пакет у вас, присмотритесь к колонне. Куда идут солдаты?';
+const quote='«Я взял намерение отступить» — из рапорта Кутузова государю. Богданович, т. 2, 1859, с. 230.';
+const verdict='О победе в донесении нет ни слова. Михайловский-Данилевский, ч. 2, с. 253–254.';
 const source='Михайловский-Данилевский, ч. 2, 1840, с. 253–254. Богданович, т. 2, 1859, с. 230.';
 const reconstruction='Имя гонца неизвестно. Его путь, погода, встречи, слова и передача пакета в Можайске — реконструкция. Доля пути относится к сцене.';
 const acts=new Set(['Спешиться','В седло','Напоить','Зачерпнуть','Вернуть','Взять','Смотреть','Придержать']);
@@ -56,8 +59,7 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
       <path d="M3 13V10Q3 4 9 3V13Z" fill="currentColor"/></svg><span></span><kbd>E</kbd></button>
     <div class="cg-sheet" hidden><article role="dialog" aria-modal="true" aria-label="Дорога гонца">
       <h2></h2><p></p><section>
-      <p>В донесении Кутузов пишет о намерении отступить за Можайск. О победе в нём ни слова.</p>
-      <p>${source}</p><p>${reconstruction}</p>
+      <p class="cg-report"></p><p class="cg-source"></p><p>${reconstruction}</p>
       <details><summary>Езда и взгляд</summary>
         <p>Конь идёт сам. Нажмите на рисунок или E, чтобы сделать то, что показано. E в пути — спешиться. Пробел — стой или ехать дальше.</p>
         <p>Ведите мышь с нажатой кнопкой или проведите двумя пальцами по трекпаду. C — прямо. V — вид сзади. Правая кнопка — всмотреться.</p>
@@ -71,10 +73,12 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
   const date=element<HTMLButtonElement>('.cg-date'), value=element('span'), back=element<HTMLButtonElement>('.cg-back');
   const words=element('.cg-words'), sign=element<HTMLButtonElement>('.cg-sign'), label=element('.cg-sign span');
   const sheet=element('.cg-sheet'), note=element('article > p'), info=element('article section'), title=element('h2');
+  const fact=element('.cg-report'),page=element('.cg-source');
   const more=element<HTMLDetailsElement>('details:last-child'),[resume,again,leave]=layer.querySelectorAll<HTMLButtonElement>('footer button');
-  for(const line of sources){
+  for(const line of [quote,...sources]){
     const p=document.createElement('p');
     p.textContent=line;more.append(p);
+    if(line===retreat||line===quote)p.className='cg-excerpt';
   }
   back.hidden=!home;back.textContent=home?'Esc · '+home:'';
   let reading=false;
@@ -82,10 +86,12 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
     reading=read;
     sheet.hidden=!on;
     info.hidden=!read;
-    const g=get(),j=g.journey;
+    const g=get(),j=g.journey,town=j.ride.x>1015;
+    fact.textContent=town?retreat:question;
+    page.textContent=town?verdict:source;
+    more.querySelectorAll<HTMLElement>('.cg-excerpt').forEach(line=>{line.hidden=town});
     title.textContent=read?'27 августа (8 сентября) 1812 года':g.ended?'Можайск':'Пауза';
-    note.textContent=read ? j.ride.x>1015 ?
-      '«Я взял намерение отступить» — из рапорта Кутузова от 27 августа. Богданович, т. 2, 1859, с. 230. Кому вручили пакет, мы не знаем. Передача в Можайске — реконструкция.'
+    note.textContent=read ? town ? quote
       : j.ride.water.here ? well.find.source : j.ride.encounters.nearQuestion ? witness
       : g.ahead ? lookout.find.source : dawn
       :g.ended?'Пакет передан.':value.textContent;

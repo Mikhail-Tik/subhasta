@@ -30,7 +30,7 @@
 .cg-road .cg-sign kbd{font:normal .74em/1.2 system-ui;border:1px solid #f8ebd0b0;border-radius:.22em;padding:.13em .3em}
 .cg-road .cg-sheet{display:grid;place-content:center;position:absolute;inset:0;pointer-events:auto;
  background:#100f11a8;color:#f1e8d6;font-size:clamp(18px,1.5vw,44px);text-shadow:none}
-.cg-road article{max-width:32em;padding:1.5em 2em;line-height:1.4;
+.cg-road article{max-width:32em;padding:1.5em 2em 0;line-height:1.4;scroll-padding-bottom:4.5em;
  background:#191a1af5;border:1px solid #e9c68f61;box-shadow:0 10px 56px #1511136b;
  max-height:86vh;overflow:auto;box-sizing:border-box}
 .cg-road h2{font:normal 1.42em/1.2 Georgia,serif;margin:0 0 .42em;color:#ffdfaa}
@@ -38,11 +38,12 @@
 .cg-road article button,.cg-road article a{padding:.39em .65em;color:#ffdfaa;border-bottom:1px solid #ffdfaa66}
 .cg-road summary{cursor:pointer}
 .cg-road details{font-size:.88em;margin-top:.7em}
-.cg-road article footer{display:flex;gap:1em;flex-wrap:wrap;margin-top:1em}
+.cg-road article footer{display:flex;gap:1em;flex-wrap:wrap;position:sticky;bottom:0;
+ background:#191a1a;padding:.7em 0 1.1em;margin-top:.3em;box-shadow:0 -.42em .52em -.17em #191a1a}
 body:has(.cg-road .cg-sheet:not([hidden])) .op-home{visibility:hidden}
 @media (max-width:830px) {
   .cg-road{--label:clamp(13px,2.05vw,17px);--caption:clamp(16px,3vw,23px)}
   .cg-road .cg-date{max-width:74vw}
-  .cg-road article{padding:1em}
+  .cg-road article{padding:1em 1em 0}
   .cg-road .cg-words{white-space:normal;width:93vw;padding:.6em 1em}
 }

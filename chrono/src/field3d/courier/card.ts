@@ -22,9 +22,9 @@ const credits=[
   'Гул людей · mamuts@gma... · radio aporee 22040_25598 · Лиссабон · фрагмент, CC BY 3.0',
   'А. В. Висковатов. Ч. 16, рис. 2190 — профиль офицера. Ч. 10, рис. 1308 — сума гренадера.',
 ];
+export const retreat='«Русские войска всё утро отходили назад». Михайловский-Данилевский, ч. 2, 1840, с. 269.';
 export const sources=[
-  '«Русские войска всё утро отходили назад». Михайловский-Данилевский, ч. 2, 1840, с. 269.',
-  dawn,...fieldNotes,wellNote,...credits,
+  retreat,dawn,...fieldNotes,wellNote,...credits,
 ];
 
 export const lines = [
