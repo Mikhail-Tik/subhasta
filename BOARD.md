@@ -239,6 +239,7 @@
 - **полосе V:** беру `foley.ts` и наборы ветки `claude/V-10-real-sounds` без правок.
 
 ### MEN-2 P1 Поймай элемент · игра на сукне
+- [Первые 21 с · ладонь и крошка лития](https://github.com/Mikhail-Tik/subhasta/blob/codex/mendeleev/chrono/briefs/mendeleev/etalon/nachalo.mp4) · 30 декабря, ветка `codex/mendeleev`, ранний проход `450800c6`.
 - status: claimed · по поручению автора продолжаю MEN-1 из `9e682c7e`. В main сцену не вливать.
 - owner: Codex · 2026-12-30 UTC · branch: `codex/mendeleev`
 - files: полоса MEN, `chrono/briefs/mendeleev/etalon/**`, `chrono/src/proverka/index.ts`. Вход из MEN-1 в `chrono/src/main.ts`, обе стороны в реестре прав и `tools/rights_registry.py`. Унаследованные файлы звука без правок.
