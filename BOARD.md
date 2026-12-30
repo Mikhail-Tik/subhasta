@@ -220,6 +220,12 @@
 - [Сдача](chrono/briefs/himiya-gallij/etalon/README.md) · [полный проход](chrono/briefs/himiya-gallij/etalon/gallij.mp4) · [новичок](chrono/briefs/himiya-gallij/etalon/novichok.mp4) · [цифры и ограничения](chrono/briefs/himiya-gallij/etalon/proverki.md).
 - Условия приёмки · четыре шага, остановка при паузе, проход без нажатий и с трекпадом, защита камеры, хронология по первоисточникам. Принимает Михаил после прохода на Mac в Safari.
 
+### SCI-7 P1 Галлий · кромка, чтение с двух метров, обращение и дверь
+- status: claimed
+- owner: Codex · 2026-12-30 UTC · branch: `codex/gallij-polish`
+- files: `chrono/src/gallium/**`, `chrono/tests/gallium.test.ts`, сборка `docs/chrono/**` при выпуске
+- accept: отдельный PR по поручению автора. Обращение на «ты», подписи крупнее, ровные грани твёрдого металла, переход к `#mendeleev-son` при наличии сцены. Цветные линии и звук сохранить.
+
 ## Полоса MEN — Менделеев, 1869: карточки, сон, пустые места
 Владелец: поток Claude «Менделеев». Файлы: `chrono/src/mendeleev/**`, `chrono/tools/mendeleev/**`, `chrono/tests/mendeleev*.test.ts`, `data/research/mendeleev/**`,
 `chrono/src/data/eras/timemachine/mendeleev-1869.ts`. Замысел: `/mnt/project-files/briefs/mendeleev-son.md`, `mendeleev.md`.
@@ -231,6 +237,14 @@
 - что: последняя карточка (мышьяк) наяву, засыпание, рождение первых двух рядов; каждое вещество узнаётся по проверенному поведению; раскладку считает программа по массам и сходству 1869 года.
 - **полосе LAB:** беру `hands.ts` ветки `claude/lab-corner` как есть; когда он будет в main, моя копия станет ссылкой на него.
 - **полосе V:** беру `foley.ts` и наборы ветки `claude/V-10-real-sounds` без правок.
+
+### MEN-2 P1 Поймай элемент · игра на сукне
+- [Первые 21 с · ладонь и крошка лития](https://github.com/Mikhail-Tik/subhasta/blob/codex/mendeleev/chrono/briefs/mendeleev/etalon/nachalo.mp4) · 30 декабря, ветка `codex/mendeleev`, ранний проход `450800c6`.
+- status: claimed · по поручению автора продолжаю MEN-1 из `9e682c7e`. В main сцену не вливать.
+- owner: Codex · 2026-12-30 UTC · branch: `codex/mendeleev`
+- files: полоса MEN, `chrono/briefs/mendeleev/etalon/**`, `chrono/src/proverka/index.ts`. Вход из MEN-1 в `chrono/src/main.ts`, обе стороны в реестре прав и `tools/rights_registry.py`. Унаследованные файлы звука без правок.
+- Для полосы V · нужен прямой адрес `/chrono/#mendeleev-son` без третьей двери на обложке. В ветке до решения автора воспользуюсь входом MEN-1 и `?all`.
+- accept: ранняя запись, два прохода, источники и сверка, один лист учителя. Приёмка на Mac за Михаилом.
 
 ## Полоса DP — Дуэль Пушкина, 27 января (8 февраля) 1837 года, глазами Данзаса
 Владелец: поток Claude «Дуэль». Файлы: `chrono/src/duel/**`, `chrono/tools/duel/**`, `chrono/tests/duel.test.ts`, `chrono/briefs/duel/**`.
