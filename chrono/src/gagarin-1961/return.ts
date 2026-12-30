@@ -8,7 +8,7 @@ import { bystanders } from './witness';
 import { shield, orbitLight } from './coating';
 import { elapsed, track } from './time';
 
-function descentBall(g:T.Group,burnt=false){
+export function descentBall(g:T.Group,burnt=false){
   const black=steel(0x13191e,.26),rim=steel(burnt?0x554b3e:0xb6bdc2,.69);
   const gasket=steel(burnt?0x201c18:0x48525a,.46);
   rim.roughness=.26;

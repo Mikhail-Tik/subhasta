@@ -62,7 +62,7 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string, eastern?:
   const skyGrid=catalogue?.neighbourhood(),dates=new T.Matrix3();
   const material = new T.ShaderMaterial({
     uniforms: {
-      catalogue:{value:skyGrid??grid},epoch:{value:dates},modern:{value:catalogue?1:0},
+      tumble:{value:0},catalogue:{value:skyGrid??grid},epoch:{value:dates},modern:{value:catalogue?1:0},
       windowFrame:{value:new T.Matrix3().setFromMatrix4(new T.Matrix4().makeRotationFromQuaternion(portFrame.clone().invert()))},lean:{value:0}, glare:{value:0},atlas:earth.uniforms.baked,scope:{value:0},globalCover:{value:grid}, orbitMode:{value:0}, atlantic:{value:0}, visor:{value:0}, sunEdge:{value:0},
       eastern:{value:heights??relief}, relief: { value: relief }, earthMap: { value: target.texture }, sun: { value: sun }, eye: { value: eye },
       cam: { value: camera.position }, noiseMap: { value: turbulence() },
@@ -175,7 +175,7 @@ export async function makeSky(renderer: T.WebGLRenderer, base: string, eastern?:
 
 const atmosphere = /* glsl */ `
 varying vec2 st;varying vec2 parallax;varying vec4 through;
-uniform float modern,glare;
+uniform float modern,glare,tumble;
 uniform sampler2D catalogue;
 uniform mat3 epoch;
 uniform sampler2D atlas,globalCover,earthMap, relief, eastern, weather, noiseMap;
@@ -254,6 +254,10 @@ void main(){
     // О 488. Seven degrees across the central field.
     float d=radius<.63?1.570796-radius*radians(3.5)/.63:dip+(.812-radius)*.78;
     ray=scope>1.5 ? eye*normalize(vec3(uv*halfSide+parallax,1.)) : normalize(az*cos(d)-up*sin(d));
+  }
+  if(tumble!=0.){
+    vec3 axis=normalize(cross(sun,cam));
+    ray=normalize(ray*cos(tumble)+cross(axis,ray)*sin(tumble)+axis*dot(axis,ray)*(1.-cos(tumble)));
   }
   float b = dot(cam,ray);
   float h = (length(cam - b*ray) - 1.)*6371.;

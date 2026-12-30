@@ -1,7 +1,7 @@
 import { below } from './revolution';
 import { B, brake, clock, core, cutoff, fairing, ms, release, type Sample } from './flight';
 
-const references:Record<number,number>={108:438,109:439,113:443,127:457,128:458,163:493,227:589,308:608};
+const references:Record<number,number>={108:438,109:439,113:443,114:444,172:578,127:457,128:458,163:493,227:589,308:608};
 export function source(n:number,p:string|number) {
   return `<a target="_blank" rel="noopener" href="https://docs.historyrussia.org/ru/nodes/481${references[n]}">№ ${n}, с. ${p}</a>`;
 }

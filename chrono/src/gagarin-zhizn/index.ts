@@ -11,7 +11,7 @@ import {Freedom,keys,ports,reflection,docks,type Eye} from './freedom';
 import { ride } from './gaze';
 import { indicators, decimal, source } from './indicators';
 import { attribution } from './revolution';
-import { contact, ease, frame, length, seatAt } from './route';
+import { contact, ease, frame, length as orbitLength, seatAt } from './route';
 import { flight, g0, mu, radius, visViva } from './flight';
 import { foley, soundtrack } from './foley';
 import east from './kamchatka.bin?url&no-inline';
@@ -22,6 +22,10 @@ const rest=():Look=>({yaw:0,pitch:0,zoom:1,side:false,walk:0,strafe:0});
 export async function life(host:HTMLElement){
   document.title='«Восток» · Из кресла · 12 апреля 1961 года';
   const legacy=new URLSearchParams(location.search).has('e5');
+  const lastLeg=!legacy&&location.hash==='#gagarin'?await import('../gagarin-spusk'):undefined;
+  const length=orbitLength+(lastLeg?.end??0);
+  const entry=orbitLength+(lastLeg?.start??0);
+  const skip=!!lastLeg&&new URLSearchParams(location.search).get('view')==='spusk';
   const observe=new Freedom();
   let directed:Eye|undefined,showHull:OrbitView|undefined;
   const around=new OrbitControls();
@@ -47,7 +51,7 @@ export async function life(host:HTMLElement){
     <button class="gate" hidden></button><button class="info" hidden></button>
     <article hidden aria-label="Приборы"></article><aside hidden role="dialog"></aside>
     <div class="card"><small>12 апреля 1961 · Тюра-Там</small><h1>Из кресла<br>«Востока»</h1>
-      <p>Три главы · 8 минут</p><p>Ведите взгляд мышью или пальцем. Прикоснитесь к приборам. Когда услышите гул и увидите «Подъем!», ответьте клавишей связи.</p>
+      <p>${lastLeg?(skip?'От торможения до первых шагов · 1 мин 58 с':'До первых шагов · 9 мин 46 с'):'Три главы · 8 минут'}</p><p>Ведите взгляд мышью или пальцем. ${skip?'Нажмите I для показаний или X при входе в атмосферу.':'Прикоснитесь к приборам. Когда услышите гул и увидите «Подъем!», ответьте клавишей связи.'}</p>
       <button id="begin" disabled>Готовим кабину…</button>
       <p><a style="color:inherit" href="?view=short#gagarin-1961">Показ за четыре минуты</a></p></div>`;
   host.append(root);
@@ -63,8 +67,24 @@ export async function life(host:HTMLElement){
   const seal=get('.seal'),focus=get('.focus');
   const resize=()=>renderer.setSize(innerWidth,innerHeight,false);
   resize();
-  const [sky,people,bank]=await Promise.all([makeSky(renderer,window.__CHRONO_TEX??'tex/',east),wardrobe(),legacy?undefined:recordings()]);
-  const outside=pad(people,ride),deck=controls(legacy),chair=fromChair(renderer,sky,deck.rig);
+  const [sky,people,bank,track]=await Promise.all([makeSky(renderer,window.__CHRONO_TEX??'tex/',east),wardrobe(),legacy?undefined:recordings(),
+    lastLeg?.tape().catch(error=>{console.warn('Запись спуска не загрузилась',error);return undefined;})]);
+  const outside=pad(people,ride),deck=controls(legacy);
+  if(lastLeg)deck.rig.stopwatch=lastLeg.stopwatch;
+  const chair=fromChair(renderer,sky,deck.rig);
+  const down=lastLeg?.descent(root,renderer,sky,people,chair,deck,explain,wake);
+  if(lastLeg){
+    for(const [at,name] of lastLeg.chapters){
+      const button=document.createElement('button');
+      button.dataset.at=String(orbitLength+at);button.textContent=name;
+      teacher.insertBefore(button,range);
+    }
+    if(!skip){
+      const short=intro.querySelector('a')!,link=short.cloneNode() as HTMLAnchorElement;
+      link.href='?view=spusk#gagarin';link.textContent='Начать со спуска';short.before(link,' · ');
+    }
+  }
+  let inDescent=false,demo=false;
   let running=false,started=false,muted=false,waiting=false,returnToRun=false,dirty=true,requested=false;
   let armed=false,s=0,previous=0,wall=0,look=rest(),sight=-1,manual=false,held=false,inspect=-1;
   let sound:ReturnType<typeof foley>|undefined,ctx:AudioContext|undefined;
@@ -80,7 +100,7 @@ export async function life(host:HTMLElement){
   const full=()=>{if(!ctx){ctx=new AudioContext();if(bank||legacy)sound=foley(ctx,false,bank);}void ctx.resume();};
   function explain(title:string,body:string,links:string) {
     if(modal.hidden)returnToRun=running;
-    running=false;sound?.silent();
+    running=false;sound?.silent();track?.stop();
     modal.innerHTML=`<button aria-label="Закрыть">×</button><small>Бортовой журнал</small><h2>${title}</h2><p>${body}</p><div>${links}</div><button class="go">К полёту</button>`;
     modal.hidden=false;
     for(const close of modal.querySelectorAll('button'))close.onclick=hide;
@@ -89,6 +109,7 @@ export async function life(host:HTMLElement){
   function hide(){modal.hidden=true;running=returnToRun;previous=performance.now();wake();}
   const show=indicators(inst,explain);
   function lesson(){
+    if(inDescent){down!.why();return;}
     if(s>=270){
       const {h,speed}=frame(s),r=radius+h;
       const g=1000*mu/(r*r), circular=Math.sqrt(mu/r);
@@ -123,6 +144,22 @@ export async function life(host:HTMLElement){
   function draw(){
     const stamp=measure?performance.now():0;
     gpu=0;
+    if(down&&s>=entry){
+      if(!inDescent){
+        sound?.silent();observe.reset();around.reset();panel.hidden=true;modeKey='';
+        get('#suit').hidden=true;lastText='';
+      }
+      inDescent=true;
+      down.view(s-orbitLength,wall,calm,manual,demo,subtitles);
+      const {calls,triangles}=renderer.info.render;
+      peak.calls=Math.max(peak.calls,calls);peak.triangles=Math.max(peak.triangles,triangles);
+      if(!teacher.hidden){range.value=String(s);get('time').textContent=label(s);}
+      const title=running?'Пауза':'Продолжить';
+      if(pause.textContent!==title)pause.textContent=title;
+      if(!manual)track?.play(ctx,s-orbitLength,running&&!muted);
+      dirty=false;return;
+    }
+    if(inDescent){inDescent=false;down?.leave();track?.stop();}
     const p=frame(s),f=deck.rig.state=deck.read(p,sight,wall,calm);
     const travel=around.view,out=showHull??travel?.out;
     const eye=deck.rig.eye=directed??travel?.eye??observe.eye;
@@ -206,6 +243,7 @@ export async function life(host:HTMLElement){
   const waveOfLight=(x:number)=>Math.sin(x*Math.PI);
   function resetLook(n=-1){look=rest();get('#suit').textContent='СК-1 · V';sight=n;select.selectedIndex=n+1;}
   function seek(t:number,preview=false){
+    demo=false;down?.reset();track?.stop();sound?.silent();
     observe.reset();around.reset();showHull=directed=undefined;notice.hidden=true;started=true;intro.hidden=true;nav.hidden=false;
     armed=false;s=T.MathUtils.clamp(t,0,length);running=false;manual=preview;waiting=!preview&&s===contact;
     resetLook();deck.reset();info.hidden=true;modal.hidden=true;
@@ -295,7 +333,7 @@ export async function life(host:HTMLElement){
     if(waiting){activate(16);return;}
     if(look.side)study();
     manual=false;full();
-    if(s===length)seek(0);
+    if(s===length)seek(skip?entry:0);
     if(!started){started=true;nav.hidden=false;intro.hidden=true;reveal();}
     running=!running;
     if(running)info.hidden=true;
@@ -304,10 +342,11 @@ export async function life(host:HTMLElement){
   }
   function teaching(){
     teacher.hidden=!teacher.hidden;root.classList.toggle('class',!teacher.hidden);
-    if(!teacher.hidden){running=false;inst.hidden=false;}
+    if(!teacher.hidden){running=false;if(inDescent)down!.readings(true);else inst.hidden=false;}
     reveal();wake();
   }
   function view(n:number){
+    if(inDescent){down!.choose(n);return;}
     around.reset();
     if(s>=seatAt){observe.reset();resetLook(n);notice.hidden=true;info.hidden=true;}
     wake();
@@ -375,7 +414,7 @@ export async function life(host:HTMLElement){
   course.onclick=()=>view(-1);
   wrist.onclick=toggleMirror;explore.onclick=roam;
   for(const b of panel.querySelectorAll<HTMLButtonElement>('[data-port]'))b.onclick=()=>go(Number(b.dataset.port));
-  function readings(){inst.hidden=!inst.hidden;wake();}
+  function readings(){if(inDescent)down!.readings();else inst.hidden=!inst.hidden;wake();}
   // Compile the hand at the rail, both hands at the rim, and the droplet
   // before the viewer can reach them. These views are behind the intro.
   // Scissor only the hidden screen, leaving the offscreen maps intact.
@@ -389,7 +428,11 @@ export async function life(host:HTMLElement){
     s=t;look.side=t===10;draw();
     await new Promise(requestAnimationFrame);
   }
-  s=0;canvas.style.visibility='visible';
+  s=0;
+  if(skip){
+    s=entry;manual=true;draw();manual=false;
+  }
+  canvas.style.visibility='visible';
   begin.disabled=false;begin.textContent='Начать со звуком';
   begin.onclick=pause.onclick=gate.onclick=play;
   get('#inst').onclick=readings;
@@ -422,6 +465,23 @@ export async function life(host:HTMLElement){
     if(!modal.hidden){if(e.code==='Escape'||e.code==='Space'){e.preventDefault();hide();}return;}
     if(e.code==='Space'){e.preventDefault();play();return;}
     if(!started)return;
+    if(inDescent){
+      const d=down!;
+      if(e.code==='KeyX')d.toggle();
+      else if(e.code==='KeyH')d.choose(0);
+      else if(e.code==='Escape')d.choose(-1);
+      else if(e.code==='KeyI')readings();
+      else if(e.code==='KeyT')teaching();
+      else if(e.code==='KeyQ')d.why();
+      else if(e.code==='KeyZ')get('#calm').click();
+      else if(e.code==='KeyM')get('#text').click();
+      else if(/^Digit[0-5]$/.test(e.code))d.choose(Number(e.code.slice(-1))-1);
+      else if(keys.includes(e.code)){
+        e.preventDefault();const i=keys.indexOf(e.code);
+        d.turn([0,0,-.17,.17,0,0,0,0,-.17,.17][i]??0,[.15,-.15,0,0,.15,-.15,.15,-.15,0,0][i]??0);wake();
+      }
+      reveal();return;
+    }
     if(!legacy&&e.code==='KeyL'){get('#lamp').click();return;}
     if(!legacy&&e.code==='KeyX'){exit.click();return;}
     if(!legacy&&around.active){
@@ -468,14 +528,17 @@ export async function life(host:HTMLElement){
     if(manual&&!held)return;
     reveal();
     if(!held){
-      canvas.style.cursor=!around.active&&s>=seatAt&&deck.pick(e.clientX/innerWidth,e.clientY/innerHeight)>=0?'pointer':'grab';return;
+      canvas.style.cursor=!inDescent&&!around.active&&s>=seatAt&&deck.pick(e.clientX/innerWidth,e.clientY/innerHeight)>=0?'pointer':'grab';return;
     }
     const before=touch.size===2?pair():null;
     touch.get(e.pointerId)?.set(e.clientX,e.clientY);
     const dx=x-e.clientX,dy=e.clientY-y;
     distance+=Math.hypot(dx,dy);
     if(distance>4){
-      if(around.active){
+      if(inDescent){
+        if(before)down!.zoom((before.r-pair().r)*4);
+        else down!.turn(dx*2.3/innerHeight,dy*2.3/innerHeight);
+      }else if(around.active){
         if(before){
           const after=pair();
           around.drag(3.7*(before.x-after.x)/innerHeight,2.15*(after.y-before.y)/innerHeight,
@@ -500,6 +563,13 @@ export async function life(host:HTMLElement){
     touch.delete(e.pointerId);
     if(touch.size){const v=[...touch.values()][0];x=v.x;y=v.y;distance=100;return;}
     held=false;if(distance>4)return;
+    if(inDescent){
+      if(s<535){
+        const id=deck.pick(e.clientX/innerWidth,e.clientY/innerHeight);
+        if(id>=0)activate(id);
+      }
+      reveal();return;
+    }
     if(around.active){
       if(!around.view?.out||around.view.out.turn<1)return;
       if(around.place.pad)cut.click();
@@ -534,6 +604,7 @@ export async function life(host:HTMLElement){
     const n=chair.pick(u,v);view(n===sight?-1:n);
   };
   canvas.onwheel=e=>{
+    if(inDescent){down!.zoom(e.deltaY);wake();return;}
     if(around.active){around.drag(0,0,e.deltaY*.0013);wake();reveal();return;}
     if(!legacy&&!around.active&&s>=seatAt){
       take();
@@ -545,12 +616,17 @@ export async function life(host:HTMLElement){
   root.onpointermove=()=>{if(!manual)reveal();};
   nav.onpointerup=panel.onpointerup=()=>{if(document.activeElement instanceof HTMLButtonElement)document.activeElement.blur();};
   addEventListener('resize',()=>{resize();wake();});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){running=false;sound?.silent();wake();}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){running=false;sound?.silent();track?.stop();wake();}});
   const direct=(t:number,eye?:Eye,out?:OrbitView)=>{
     started=true;intro.hidden=nav.hidden=teacher.hidden=info.hidden=modal.hidden=notice.hidden=true;
     manual=true;running=waiting=false;observe.reset();resetLook();s=wall=t;directed=eye;around.reset();showHull=out;draw();
   };
-  Object.assign(window,{__life:{direct,observe,around,profile,preparationMs:performance.now()-preparation,seek,peak,screen:deck.screen,pick:deck.pick,view,soundtrack:()=>soundtrack(bank),recorded:!!bank,
+  const sample=(t:number,tour:boolean,show=false)=>{
+    demo=tour;
+    if(down&&show!==down.visible())down.readings(show);
+    direct(t+orbitLength);
+  };
+  Object.assign(window,{__life:{direct,sample,hasTape:!!track,observe,around,profile,preparationMs:performance.now()-preparation,seek,peak,screen:deck.screen,pick:deck.pick,view,soundtrack:()=>soundtrack(bank),recorded:!!bank,
     get time(){return s;},get waiting(){return waiting;},get running(){return running;},
     get frame(){const {calls,triangles}=renderer.info.render;return {calls,triangles};},
     get settled(){return !dirty&&!deck.busy&&!around.busy;}}});

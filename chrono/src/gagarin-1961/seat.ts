@@ -122,12 +122,14 @@ function notebook(root:T.Group,live:T.Scene,f:ReturnType<typeof finishes>,rig?:C
 // Optional second route supplies its own mission clock and physical controls.
 // All six sights and the original short showing keep their own timing.
 export type ChairState={
+  descent?:import('../gagarin-spusk/course').ReturnState,
   time:number, seconds:number, lat:number, lng:number, temp:number|null, km:number, dip:number,
   dim?:number,natural?:boolean,shake:number, load:number, light:number, free:number, gap:number, released:boolean,
   recoil:number, chatter:number, flex:number, beam:number, pass:number, objects:number[], dark:number, calm:boolean,
   right:number, scope:number, filter:boolean, roll:number, head:number[],
 };
 export type ChairRig={
+  stopwatch?:typeof import('../gagarin-spusk/seat').stopwatch,
   eye?:import('../gagarin-zhizn/freedom').Eye,
   rooms?:(live:T.Scene,renderer:T.WebGLRenderer)=>((camera:T.Camera)=>void),
   panel:PanelHook,
@@ -190,6 +192,7 @@ function instrumentsAndPorts(still:T.Scene,live:T.Scene,sky:Sky,rig?:ChairRig){
   const panel=instruments(rigid,live,f,sky.earth.uniforms.baked.value,rig?.panel,!!rig?.rooms);
   const hands=group(live),move=gloves(hands,f,!!rig,!!rig?.rooms);
   rig?.mount(live,hands,right,vz,f);
+  const elapsedWatch=rig?.stopwatch?.(live,hands);
   const write=notebook(rigid,live,f,rig);
   const shade=(p:T.Group,r:number)=>{
     const q=group(live);q.position.copy(p.position);q.quaternion.copy(p.quaternion);
@@ -214,13 +217,15 @@ function instrumentsAndPorts(still:T.Scene,live:T.Scene,sky:Sky,rig?:ChairRig){
       sky.material.uniforms.glare.value=1-.67*r.dark-1.64*(r.dim??0);
       hands.visible=!rig.eye?.free;
       hatch.position.set(744*r.gap,0,-45*r.gap);
-      panel(r.seconds,r.released?117:90+r.time*.08,r.chatter,r);
+      const q=r.descent;
+      panel(r.seconds,q?(q.s<12?180+Math.max(0,q.time)/11:q.s<28?185+(q.s-12)*.55:194+(q.s-28)*.38):r.released?117:90+r.time*.08,r.chatter,r);
       move(r.time,r.load,0,0,r);
       flex?.(r);
       const position=write(r.time,false,camera);
       rig.pose(camera,r);
-      curtainR(r.time,r.right*r.light,0);
-      curtainV(r.time,r.scope*r.light,0);
+      elapsedWatch?.(r);
+      curtainR(r.time,r.right*r.light,q?.heat??0,q?.s!=null&&q.s>-9?.036:0);
+      curtainV(r.time,r.scope*r.light,q?.heat??0);
       return position;
     }
     const seconds=elapsed(t), pressure=load(t), heat=ease(t,193.5,197)-ease(t,202,205);
@@ -312,7 +317,10 @@ export function fromChair(renderer:T.WebGLRenderer,sky:Sky,rig?:ChairRig){
     if(rig){
       const r=rig.state;
       transition.visible=black.visible=false;
+      sky.material.uniforms.tumble.value=r.descent?.rocking??0;
       if(r.light>0)sky.draw(r.seconds,0,r.roll,r,2);
+      if(r.descent)key.color.setHex(0x91d8ff).lerp(new T.Color(0xff3611),r.descent.heat);
+      else key.color.setHex(0x91d8ff);
       key.intensity=(1.53+1.76*r.light+.49*r.gap)*(1-.68*r.dark)*(1-.88*(r.dim??0));
       room?.(camera);
       glass.draw(r.time-257,r.free>0||Math.abs(r.recoil)>.01,r);
