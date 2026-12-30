@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
+import { PerspectiveCamera,Vector3 } from 'three';
 import { describe,expect,it } from 'vitest';
-import { bend, desk, eastMinutes, eye, flight, H, onSheet, read, ridge, riverDistance, selo, source, unit, volga, W, water } from '../src/atlas1785/route';
+import { bend, desk, eastMinutes, eye, flight, framing, H, homeView, onSheet, read, ridge, riverDistance, selo, source, unit, volga, W, water } from '../src/atlas1785/route';
 
 describe('GEO-1 · лист',()=>{
   it('сохраняет пропорции скана с полями и знак у Сарского села',()=>{
@@ -8,6 +9,25 @@ describe('GEO-1 · лист',()=>{
     expect(selo[0]/unit+W/2).toBeCloseTo(3797);
     expect(selo[1]/unit+H/2).toBeCloseTo(2036);
     expect(onSheet(W,0)[0]).toBeCloseTo(.73);
+  });
+  it.each([16/9,4/3,390/844])('на экране с отношением %f видны четыре угла листа',aspect=>{
+    const v=homeView(aspect), e=eye(v,framing(v,aspect).fit);
+    const camera=new PerspectiveCamera(34,aspect,.001,12);
+    camera.position.fromArray(e);
+    camera.lookAt(v.x,0,v.z);camera.updateMatrixWorld();
+    for(const x of [0,W])for(const z of [0,H]){
+      const [u,w]=onSheet(x,z), q=new Vector3(u,0,w).project(camera);
+      expect(Math.max(Math.abs(q.x),Math.abs(q.y),Math.abs(q.z))).toBeLessThan(1);
+    }
+  });
+  it('на полном обороте взгляд остаётся перед окном даже с края стола',()=>{
+    for(const aspect of [16/9,390/844]) for(let i=0;i<120;i++) {
+      const v={...desk, yaw:i*Math.PI/60, pitch:.42, distance:2.25,x:.73,z:-.355};
+      const [x,h,z]=eye(v,framing(v,aspect).fit);
+      expect(z).toBeGreaterThan(-.53);
+      expect(Math.abs(x)).toBeLessThan(2.105);
+      expect(h).toBeGreaterThan(0);
+    }
   });
   it.each([0,1,2])('полоса %i цела, шесть оттисков с припуском под фильтрацию',row=>{
     const buf=readFileSync('src/atlas1785/plate-'+row+'.bin');

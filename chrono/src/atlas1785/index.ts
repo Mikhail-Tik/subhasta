@@ -4,7 +4,7 @@ import { hands } from './hands';
 import { cabinet } from './room';
 import { plate, level } from './plate';
 import { sound } from './sound';
-import { bend, clamp, desk, ease, eye, flight, flightMs, H, mix, peaks, read, ridge, riverDistance, selo, source, unit, W, type View } from './route';
+import { bend, clamp, desk, ease, eye, flight, flightMs, framing, H, homeView, mix, peaks, read, ridge, riverDistance, selo, source, unit, W, type View } from './route';
 import './atlas.css';
 
 const title='Царское Село · август 1785 года';
@@ -43,7 +43,7 @@ export async function openAtlas(host: HTMLElement) {
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
   const scene=new T.Scene(), camera=new T.PerspectiveCamera(34,1,.00006,12);
   const [paper,pose]=await Promise.all([plate(scene),hands(scene)]);
-  cabinet(scene,paper.light);
+  const court=cabinet(scene,paper.light);
   const audio=sound(), ray=new T.Raycaster(), plane=new T.Plane(new T.Vector3(0,1,0),0);
   const tools=el(".geo-tools");
   const guide=el('.geo-sheet'), home=el('[data-go="home"]'), caption=el('.geo-caption'), hint=el('.geo-hint');
@@ -52,12 +52,15 @@ export async function openAtlas(host: HTMLElement) {
   tip.value.copy(contact);
   const deskParts=scene.children.slice();
   const showValley=valley(scene,clock);
-  let fit=1, aspect=1, down=0, towards=false, glance=0, zoomed=false, last=0, time=0;
+  let fit=1, aspect=1, cropped=false, down=0, towards=false, glance=0, zoomed=false, last=0, time=0;
   let glide: { from:View; start:number; travel:number }|null=null;
   let entered=false, following=false, near=false, hold=0, first=0, hideAt=0;
   let text='', touchAt=0;
   function size(){
+    const atHome=!down && !towards && !glide && Math.abs(to.yaw-homeView(aspect).yaw)<.001 &&
+      Math.abs(to.distance-homeView(aspect).distance)<.001;
     aspect=host.clientWidth/host.clientHeight;
+    if(atHome) { Object.assign(to,homeView(aspect)); Object.assign(view,to); }
     camera.aspect=aspect; camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));
     renderer.setSize(host.clientWidth,host.clientHeight,false);
@@ -98,7 +101,7 @@ export async function openAtlas(host: HTMLElement) {
     }
     menu(false);
     if(id==='home' && (down>0||towards)) {towards=false;return;}
-    if(id==='home')go(desk);
+    if(id==='home')go(homeView(aspect));
     if(id==='selo')go(read,selo);
     if(id==='river')go(source,bend);
     if(id==='ridge')go(ridge,peaks);
@@ -183,7 +186,7 @@ export async function openAtlas(host: HTMLElement) {
     }
   });
   function say(message:string,life:number) {
-    if(message!==text){text=message;hint.textContent=message;hideAt=time+life;}
+    if(message!==text){text=message;if(message)hint.textContent=message;hideAt=time+life;}
     const visible=guide.hidden && time<hideAt && !!text && down===0;
     hint.style.opacity=visible?'1':'0';
     if(visible) {
@@ -207,10 +210,7 @@ export async function openAtlas(host: HTMLElement) {
         view.x=mix(a.x,b.x,k);view.z=mix(a.z,b.z,k);
         if(k===1)glide=null;
       }else for(const key of Object.keys(to) as (keyof View)[])view[key]=mix(view[key],to[key],alpha);
-      const a=Math.abs(Math.cos(view.yaw));
-      const along=Math.abs(Math.sin(view.yaw));
-      const span=Math.max(1,(a*1.72+along*.86)/aspect,(a*.74+along*1.46)*.95);
-      fit=mix(1,span,ease(view.distance));
+      ({fit,cropped}=framing(view,aspect));
     }
     down=clamp(down+(towards?1:-1)*Math.min(1500,dt*1000)/flightMs);
     const f=flight(view,fit,down,glance);
@@ -228,14 +228,15 @@ export async function openAtlas(host: HTMLElement) {
     awake.value=mix(awake.value,power,1-Math.exp(-dt*8));
     tip.value.lerp(contact,1-Math.exp(-dt*15));
     tip.value.y=level(tip.value.x,tip.value.z,awake.value,time)+speed*.052+(following?0:.003+.00085*Math.cos(time*1.4))+ease(down*4)*.4;
-    const arm=pose(tip.value,time,view.yaw,speed,ease(down*4));
+    const aside=court(view.yaw,time);
+    const arm=pose(tip.value,time,view.yaw,speed,ease(down*4),aside);
     grip.value.copy(arm.hold);cuff.value.copy(arm.cuff);
     const waiting=paper.detail(view.x,view.z,view.distance*fit,dt);
     const river=riverDistance(tip.value.x,tip.value.z);
     near=river<Math.min(.018,.066*view.distance);
-    zoomed=view.distance<1.18;
+    zoomed=cropped||view.distance<1.18;
     audio.update(following && speed<.02 && down===0,speed,Math.max((1-ease(river/.022))*awake.value*.52,f.landscape));
-    home.hidden=!(zoomed||down||towards||Math.abs(view.yaw-desk.yaw)>.12);
+    home.hidden=!(zoomed||down||towards||Math.abs(view.yaw-homeView(aspect).yaw)>.12);
     tools.classList.toggle('sleep',home.hidden&&time-Math.max(touchAt,4)>3&&guide.hidden===true);
     home.textContent=down||towards?'К столу':'Весь лист';
     caption.style.opacity=time<6&&!entered?'1':'0';

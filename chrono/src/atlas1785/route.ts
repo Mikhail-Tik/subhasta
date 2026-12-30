@@ -38,9 +38,24 @@ export const desk: View = { x: 0, z: -.036, distance: 1.76, yaw: -.055, pitch: .
 export const read: View = { x: selo[0] - .002, z: selo[1] + .006, distance: .071, yaw: -1.17, pitch: 1.45 };
 export const source: View = { x: bend[0] - .013, z: bend[1] - .01, distance: .161, yaw: .06, pitch: 1.15 };
 export const ridge: View = { x: peaks[0], z: peaks[1], distance: .213, yaw: -.29, pitch: .56 };
+// A narrow screen looks lengthwise along the paper. A turn on a phone can
+// crop the sides, so we let the reader pan instead of leaving the cabinet.
+export const homeView = (aspect:number): View => aspect<.92
+  ? {...desk, yaw:Math.PI/2, pitch:1.09, z:0, distance:1.79} : {...desk};
+export function framing(v:View,aspect:number) {
+  const a=Math.abs(Math.cos(v.yaw)), b=Math.abs(Math.sin(v.yaw));
+  const span=Math.max(1,(a*1.72+b*.825)/aspect,(a*.74+b*1.46)*.95);
+  const fit=mix(1,span,ease(v.distance));
+  const max=3.23/v.distance;
+  return {fit:Math.min(fit,max), cropped:fit>max};
+}
 export function eye(v: View, fit: number): P3 {
-  const d = v.distance * fit, r = d * Math.cos(v.pitch);
-  return [v.x + r*Math.sin(v.yaw), d*Math.sin(v.pitch), v.z + r*Math.cos(v.yaw)];
+  // Lean farther over the table on the window side. Keep the same
+  // azimuth, distance to paper and point under the eye, including on return.
+  const d = v.distance * fit;
+  const windowLimit=(.52+v.z)/Math.max(.001,-Math.cos(v.yaw));
+  const r = Math.min(1.36,windowLimit,d * Math.cos(v.pitch));
+  return [v.x + r*Math.sin(v.yaw), Math.sqrt(Math.max(0,d*d-r*r)), v.z + r*Math.cos(v.yaw)];
 }
 
 // The first part is a lean over the original point. The last few centimetres have

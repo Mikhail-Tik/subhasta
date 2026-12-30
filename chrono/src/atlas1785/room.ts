@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { gold, turned } from './hands';
+import { desk, ease, eye } from './route';
 import { morning, random, surface } from './plate';
 
 const wood = `
@@ -109,17 +110,23 @@ export function cabinet(scene:T.Scene,light:Record<string,T.IUniform>) {
   const wall=material(0x385452);
   for(let i=0;i<4;i++) {
     const side=new T.Group();side.rotation.y=i*Math.PI/2;scene.add(side);
-    const z=i===0?-.84:-2.2;
+    const z=i===0 ? -1.075 : -2.2;
     box(side,0,.63,z,5.5,3.1,.08,wall);
     box(side,0,-.3,z+.061,5.5,1,.04,ebony);
     for(const y of [.23,.19,-.71]) box(side,0,y,z+.087,5.5,.016,.019,copper);
     for(let j=-4;j<=4;j++) box(side,j*.51,.99,z+.05,.015,1.5,.02,copper);
   }
+  // Leave walking space on the window side. Keep the opening at its
+  // original angle and apparent size from the first position at the desk.
+  const windowBay=new T.Group();scene.add(windowBay);
+  const scale=1.12;
+  windowBay.position.fromArray(eye(desk,1)).multiplyScalar(1-scale);
+  windowBay.scale.setScalar(scale);
   const pane=new T.Mesh(new T.PlaneGeometry(1.52,1.56),new T.MeshBasicMaterial({map:garden()}));
-  pane.position.set(-.465,.52,-.731);scene.add(pane);
-  for(let i=0;i<=4;i++)box(scene,-1.225+i*.38,.52,-.708,i===2?.054:.03,1.66,.04,cream);
-  for(let i=0;i<=3;i++)box(scene,-.465,-.26+i*.43,-.699,1.56,.04,.05,cream);
-  box(scene,-.465,-.264,-.668,1.64,.058,.21,cream);
+  pane.position.set(-.465,.52,-.731);windowBay.add(pane);
+  for(let i=0;i<=4;i++)box(windowBay,-1.225+i*.38,.52,-.708,i===2?.054:.03,1.66,.04,cream);
+  for(let i=0;i<=3;i++)box(windowBay,-.465,-.26+i*.43,-.699,1.56,.04,.05,cream);
+  box(windowBay,-.465,-.264,-.668,1.64,.058,.21,cream);
   for(const x of [-1.28,.55]){
     const curtain=new T.PlaneGeometry(.35,2.6,60,14), p=curtain.getAttribute('position');
     for(let i=0;i<p.count;i++){
@@ -127,17 +134,22 @@ export function cabinet(scene:T.Scene,light:Record<string,T.IUniform>) {
       p.setXYZ(i,a*(1-.52*Math.cos(3.1*b))+.04*Math.sin(4*b),b,.046*Math.sin(126*a+b*2));
     }
     curtain.computeVertexNormals();
-    const t=new T.Mesh(curtain,material(0x72352a));t.position.set(x,.48,-.59);scene.add(t);
+    const t=new T.Mesh(curtain,material(0x72352a));t.position.set(x,.48,-.59);windowBay.add(t);
   }
 
+  box(windowBay,-.465,1.29,-.697,1.56,.046,.055,cream);
+  box(windowBay,-.37,1.62,-.582,2.33,.13,.16,ebony);
+  box(windowBay,-.37,1.55,-.505,2.36,.014,.024,copper);
+  // A silhouette against the glass, seen only from the ends of the table.
+  const court=new T.Group();scene.add(court);
   // The far sleeve disappears into the shaded bodice in front of the window.
   const gown=material(0x47192c);
-  const dress=turned(scene,[[.29,-.72],[.34,-.12],[.285,-.04],[.225,.14],[.214,.29],[.219,.48],[.08,.61]],gown,88);
+  const dress=turned(court,[[.29,-.72],[.34,-.12],[.285,-.04],[.225,.14],[.214,.29],[.219,.48],[.08,.61]],gown,88);
   dress.scale.z=.66; dress.position.set(.143,0,-.644);
-  const sash=turned(scene,[[.25,.076],[.252,.085],[.231,.147],[.228,.15]],material(0x19374c),88);
+  const sash=turned(court,[[.25,.076],[.252,.085],[.231,.147],[.228,.15]],material(0x19374c),88);
   sash.scale.z=.68; sash.position.copy(dress.position);
   for (const [h,r] of [[.078,.252],[.144,.236]]) {
-    const cord=turned(scene,[[r,h-.002],[r+.002,h],[r,h+.002]],copper,84);
+    const cord=turned(court,[[r,h-.002],[r+.002,h],[r,h+.002]],copper,84);
     cord.scale.z=.68;cord.position.copy(dress.position);
   }
   const flower=new T.InstancedMesh(new T.SphereGeometry(1,12,9),copper,12);
@@ -147,7 +159,25 @@ export function cabinet(scene:T.Scene,light:Record<string,T.IUniform>) {
       new T.Vector3(.14+.021*Math.cos(a),.112+.02*Math.sin(a),-.476),
       new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a),new T.Vector3(.015,.004,.005)));
   }
-  scene.add(flower);
+  court.add(flower);
+  const shadow=new T.MeshBasicMaterial({color:0x2d1b20});
+  const coiffure=new T.MeshBasicMaterial({color:0x281a1e});
+  const silhouette=new T.Group();court.add(silhouette);
+  silhouette.position.set(.143,.6,-.637);
+  function oval(parent:T.Object3D,mat:T.Material,x:number,y:number,z:number,w:number,h:number,d:number) {
+    const o=new T.Mesh(new T.SphereGeometry(1,24,18),mat);
+    o.scale.set(w,h,d);o.position.set(x,y,z);parent.add(o);return o;
+  }
+  turned(silhouette,[[.09,-.016],[.052,.023],[.056,.097],[.085,.131]],shadow);
+  oval(silhouette,shadow,0,.148,.02,.089,.12,.097);
+  oval(silhouette,coiffure,0,.216,-.012,.113,.104,.117);
+  oval(silhouette,coiffure,0,.201,-.106,.095,.078,.071);
+  for(const side of [-1,1]){
+    oval(silhouette,coiffure,side*.085,.176,-.004,.038,.068,.075);
+    const arm=oval(court,gown,.143+side*.18,.326,-.638,.09,.254,.098);
+    arm.rotation.z=side*.028;
+  }
+  oval(court,gown,.342,.066,-.628,.083,.198,.098);
   const book=new T.Group();scene.add(book);book.position.set(.702,.001,-.317);book.rotation.y=-.17;
   box(book,0,.029,0,.182,.048,.24,material(0xd5b177));
   for(let i=0;i<7;i++)box(book,0,.012+i*.0058,0,.183,.0008,.242,material(0x815329));
@@ -202,4 +232,10 @@ export function cabinet(scene:T.Scene,light:Record<string,T.IUniform>) {
     });
     scene.add(group);
   }
+  return (yaw:number,time:number)=>{
+    // Make space at the far edge as the viewer walks round to it.
+    court.position.x=1.22*ease((.80-Math.cos(yaw))/.80);
+    silhouette.rotation.set(.24+.032*Math.sin(.79*time),-.38+.14*Math.sin(.71*time),-.064);
+    return court.position.x;
+  };
 }

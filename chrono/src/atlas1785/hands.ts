@@ -68,9 +68,9 @@ function sleeve(scene: T.Scene, colour:number, court=false) {
   const band=silk(0xffebc4);
   for(const [start,length,r0,r1,material,lobes] of [
     [.004,.062,.038,.052,band,28],[.047,.103,.06,.075,cloth,13],
-    [.14,.68,.067,.112,cloth,14],
+    [.14,court?.16:1.84,.067,court?.078:.189,cloth,14],
   ] as const) {
-    const g=new T.CylinderGeometry(r1,r0,length,80,22,false);
+    const g=new T.CylinderGeometry(r1,r0,length,80,start>.13 && !court?60:22,false);
     const pos=g.getAttribute('position');
     for(let i=0;i<pos.count;i++){
       const x=pos.getX(i), z=pos.getZ(i), h=pos.getY(i), y=h+length/2;
@@ -119,7 +119,7 @@ export async function hands(scene:T.Scene) {
   const rest=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z));
   const along=new V(-.54,.74,-.40).normalize().applyQuaternion(rest);
   const armDir=new V(), hold=new V(), cuff=new V(), across=new V();
-  function other(t:number, yaw:number) {
+  function other(t:number, yaw:number, aside:number) {
     for (const [a,s,isGuest] of [[left,sleeveL,false],[guest,court,true]] as const) {
       const pulse=Math.sin(t*(isGuest?1.04:1.4)+(isGuest?2:0));
       const reach=isGuest?Math.pow(.5+.5*Math.sin(t*.91-1.6),3):0;
@@ -128,18 +128,21 @@ export async function hands(scene:T.Scene) {
       a.m.rotation.set(isGuest?1.51:1.507,yaw0-.13*reach,isGuest?-1.57:1.57,'YZX');
       a.m.scale.setScalar(isGuest?.92:1);
       a.flex(t+(isGuest?3:0),reach*.43);
+      if(isGuest) { a.m.position.x+=aside; a.m.position.z-=.12*ease(aside); a.m.position.y+=.082*ease(aside); }
       s.position.copy(a.m.position);
       s.quaternion.setFromUnitVectors(axis,armDir.set(isGuest?.54+.14*reach:-.21,(isGuest?.48:.21)+pulse*.025,isGuest?-1:1).normalize());
       // Our supporting hand lifts clear as we go around the table.
       if(!isGuest) {
-        a.m.position.z+=.53*ease((1-Math.cos(yaw))/.25);
-        s.position.z=a.m.position.z;
+        const retreat=ease((1-Math.cos(yaw))/.21);
+        a.m.position.y+=.11*Math.sin(retreat*Math.PI);
+        a.m.position.z+=1.9*retreat; s.position.copy(a.m.position);
+        s.visible=a.m.visible=a.m.visible && retreat<1;
       }
     }
   }
-  return (tip:T.Vector3, clock:number, yaw:number, speed:number, down:number)=>{
+  return (tip:T.Vector3, clock:number, yaw:number, speed:number, down:number, aside:number)=>{
     const t=clock, swing=Math.sin(t*1.34);
-    other(t,yaw);
+    other(t,yaw,aside);
     const bearing=yaw+clamp(.70-(tip.x*Math.cos(yaw)-tip.z*Math.sin(yaw))*.82,.16,1.08)+.016*swing;
     const lift=.215+speed*.11+.012*Math.cos(t*1.68)+down*.73;
     armDir.set(Math.sin(bearing)*Math.cos(lift),Math.sin(lift),Math.cos(bearing)*Math.cos(lift));
