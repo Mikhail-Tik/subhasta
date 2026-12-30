@@ -159,7 +159,7 @@ export async function openWall(host:HTMLElement){
      <details><summary>Все вещи на столе</summary><nav>${tools.map((s,i)=>btn('pick'+i,s)).join('')}</nav></details>
      <details><summary>Клавиши</summary><p>1 — Царское Село, 2 — Волга, 3 — горы, 4 — лупа, 5 — циркуль, 6 — глобус, 7 — водораздел, 8 — шлюз, 9 — край. Пробел — действие, Home — домой. H — справка. Стрелки — сдвиг. Плюс и минус — масштаб.</p></details>
      <details><summary>Образцы и звук</summary><p>Science Museum Group. ${examples.join('. ')}.</p><p>Гравюра в общественном достоянии. Кисти — MakeHuman HM08 и MargaretToigo, CC0. Ветер и вода — Frank Schulte и Peter Cusack, Public Domain Mark. Ткань, перо, бумага — USC Red Library, Craig Smith, CC0.</p></details>
-     <nav>${btn('mute',muted?'Включить звук':'Без звука')}<a class="geo-return" href="?list=1#karta-1785">Прежний стол</a></nav>`;
+     <nav>${btn('mute',muted?'Включить звук':'Без звука')}<a class="geo-return" href="?all&list=1#karta-1785">Прежний стол</a><a class="geo-return" href="?all&resume=1#karta-1785">К барке</a></nav>`;
    guide.querySelector('button')!.focus({preventScroll:true});
  }
  let muted=false;

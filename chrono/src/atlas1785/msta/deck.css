@@ -1,0 +1,30 @@
+.voyage{position:fixed;inset:0;background:#172321;color:#fff3d8;font:18px/1.42 Manrope,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+.voyage [hidden]{display:none!important}
+.voyage button,.voyage a,.voyage summary{color:#ffe6ab;font:inherit;cursor:pointer;text-decoration:none}
+.voyage button,.voyage a{border:1px solid #f5d59861;border-radius:8px;background:#172b29de;padding:.47em .78em}
+.voyage button:focus-visible,.voyage a:focus-visible,.voyage button:hover,.voyage a:hover{background:#385047;outline:1px solid #eed29a}
+.voyage .quick{display:flex;pointer-events:none;align-items:center;justify-content:space-between;position:absolute;inset:auto 2.35% max(3.8%,env(safe-area-inset-bottom));z-index:3;font-size:clamp(15px,1.6vw,25px)}
+.voyage .quick button{pointer-events:auto;margin:0 3px;padding:.4em .68em}
+.voyage .quick b{font:italic bold 1.1em Georgia,serif;padding:0 .2em}
+.voyage .quick button:first-child{margin-left:0}
+.voyage .pop{z-index:5;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);max-height:90dvh;width:min(630px,94vw);box-sizing:border-box;overflow:auto;overscroll-behavior:contain;box-shadow:0 10px 100px #0c120f95;border:1px solid #caa873;border-radius:10px;background:#182c29f7;padding:1.5em;font-size:clamp(16px,1.55vw,24px);user-select:text;-webkit-user-select:text}
+.voyage .pop h2{font:600 1.7em/1.06 'Cormorant Garamond',Georgia;margin:0 1.8em .6em 0}
+.voyage .pop h3{font-size:1em;font-weight:500;margin-bottom:.4em;color:#f3d49c}
+.voyage .pop button,.voyage .pop a{display:inline-block;margin:.24em .3em .22em 0}
+.voyage .pop [data-close]{position:absolute;right:.45em;top:.5em;line-height:1;padding:.45em .65em}
+.voyage .pop [data-go],.voyage .pop [aria-current]{color:#182c29;background:#f4d89b}
+.voyage .pop details{border-top:1px solid #f5d59852;margin:.45em 0;padding-top:.45em}
+.voyage .pop small{display:block;font-size:.84em;color:#eedbb6;margin:.5em 0}
+.voyage .pop input{width:100%;accent-color:#edce8c;min-height:32px;margin:0}
+.voyage .pop p{margin:.68em 0}
+.voyage .pop.sight{left:2vw;transform:translateY(-50%);width:min(31vw,510px);padding:1em 1.1em}
+.voyage .pop.sight.right{left:auto;right:2vw}
+.voyage .sight .mark{display:flex;align-items:center;gap:.6em}
+.voyage .sight .mark b{border:1px solid #ebcd8f;border-radius:50%;flex:none;width:1.5em;height:1.5em;text-align:center;line-height:1.5em;color:#ebcd8f}
+.voyage svg{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1px 3px #1e231c)}
+.voyage .primary{position:absolute;z-index:2;opacity:0;transform:translate(-50%,-50%);touch-action:manipulation}
+.voyage .primary:focus-visible{opacity:1}
+.voyage .mobile{display:none}
+@media (max-width:880px){.voyage .pop.sight{width:39vw;font-size:15px}.voyage .quick button{font-size:14px}.voyage .quick{inset:auto 1.5% 2%}.voyage .quick button{margin:0 1px;padding:.42em .54em}}
+@media (max-aspect-ratio:6/5){.voyage .pop.sight,.voyage .pop.sight.right{top:auto;bottom:2%;left:3%;width:94%;max-height:39dvh;transform:none}.voyage .mobile{display:block;position:absolute;pointer-events:none;top:4%;left:4%;width:92%;text-align:center;font-size:18px}.voyage .quick{bottom:4%}.voyage .quick button{font-size:14px}.voyage .quick span{display:none}.voyage .primary{opacity:1;top:77%!important;width:auto!important;height:auto!important;white-space:nowrap;min-height:44px}}
+@media (max-height:450px) and (orientation:landscape){.voyage .pop{max-height:96dvh}.voyage .quick button{font-size:13px}}

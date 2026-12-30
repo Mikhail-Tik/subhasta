@@ -90,7 +90,7 @@ export async function openAtlas(host: HTMLElement) {
       tryIt:'Задержите указку над водой или горами.',why:'Штрихи показывают форму земли. По их высоте здесь нельзя измерить гору.',
       source:'Трускот и Шмидт, 1776, G7000 1776 .T7. След и встреча — реконструкция. В письме № 143, с. 358, есть только побелка.'};
   });
-  const back=document.createElement('a');back.className='geo-return';back.textContent='К настенной карте';back.href=location.pathname+'#karta-1785';guide.append(back);
+  const back=document.createElement('a');back.className='geo-return';back.textContent='К настенной карте';back.href=location.pathname+'?all&cabinet=1#karta-1785';guide.append(back);
   function size(){
     const atHome=!see.shown() && !down && !towards && !glide && Math.abs(to.yaw-homeView(aspect).yaw)<.001 &&
       Math.abs(to.distance-homeView(aspect).distance)<.001;
