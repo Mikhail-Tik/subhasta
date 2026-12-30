@@ -182,7 +182,7 @@ export function subjects(ops: SubjectOps): Subjects {
     if (!was || !subject) { sheet?.remove(); return; }
     const mine = ++asked, sky = was.trial.way === 'sky';
     let veil: HTMLElement | null = null;
-    if (sheet && !calm) { veil = sheet; veil.inert = true; }
+    if (sheet && !calm) { veil = sheet; veil.inert = true; /* the paper slips off the desk first: two texts never lie over each other */ for (const e of veil.querySelectorAll('.sj-place,.sj-book,.sj-plain')) e.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(9vh)' }], { duration: 380, easing: 'ease-in', fill: 'forwards' }); }
     else if (sky) await ops.mist();
     else if (!calm) { veil = el('div', 'sj-veil'); document.body.append(veil); await veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-in' }).finished.catch(() => {}); }
     if (calm) sheet?.remove();
