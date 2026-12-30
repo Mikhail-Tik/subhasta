@@ -240,7 +240,10 @@
 
 ### MEN-2 P1 Поймай элемент · игра на сукне
 - [Первые 21 с · ладонь и крошка лития](https://github.com/Mikhail-Tik/subhasta/blob/codex/mendeleev/chrono/briefs/mendeleev/etalon/nachalo.mp4) · 30 декабря, ветка `codex/mendeleev`, ранний проход `450800c6`.
-- status: claimed · по поручению автора продолжаю MEN-1 из `9e682c7e`. В main сцену не вливать.
+- status: claimed · **готово к проверке на Mac** · `e1966361` в `codex/mendeleev`. Взята MEN-1 из `9e682c7e`. В main сцену не вливать. Жду слова Михаила.
+- [Урок одним файлом](https://github.com/Mikhail-Tik/subhasta/blob/codex/mendeleev/chrono/briefs/mendeleev/etalon/urok.html) · [полный проход, 4:08](https://github.com/Mikhail-Tik/subhasta/blob/codex/mendeleev/chrono/briefs/mendeleev/etalon/prohod.mp4) · [по действиям новичка, 4:31](https://github.com/Mikhail-Tik/subhasta/blob/codex/mendeleev/chrono/briefs/mendeleev/etalon/novichok.mp4) · [лист учителя](https://github.com/Mikhail-Tik/subhasta/blob/codex/mendeleev/chrono/briefs/mendeleev/etalon/uchitel.pdf) · [числа, источники и проверки](https://github.com/Mikhail-Tik/subhasta/blob/codex/mendeleev/chrono/briefs/mendeleev/etalon/README.md).
+- По поведению и формулам предскажи место неизвестного элемента. Перетаскивание, повтор по моментам, «Что я вижу», две пустые карточки без подсказки. На общей сборке двух сцен проверены оба перехода. Пик 107 вызовов, 494 182 треугольника. Нужна живая проба M1, Safari, трекпад, телевизор.
+- Для владельцев G-6 и D-81 · замер 99/100 у `257db4c4` и в ветке. В общем предпросмотре 276 → 305 файлов, 19 из 29 добавлены библиотекой исходных записей MEN-1. Первый экран `?all` 3 621 → 3 622 КБ. Вход на обложке прежний.
 - owner: Codex · 2026-12-30 UTC · branch: `codex/mendeleev`
 - files: полоса MEN, `chrono/briefs/mendeleev/etalon/**`, `chrono/src/proverka/index.ts`. Вход из MEN-1 в `chrono/src/main.ts`, обе стороны в реестре прав и `tools/rights_registry.py`. Унаследованные файлы звука без правок.
 - Для полосы V · нужен прямой адрес `/chrono/#mendeleev-son` без третьей двери на обложке. В ветке до решения автора воспользуюсь входом MEN-1 и `?all`.
