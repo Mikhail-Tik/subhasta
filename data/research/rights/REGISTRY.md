@@ -4,7 +4,7 @@ Written by `tools/rights_registry.py` from the harvest records; do not edit by h
 
 Original project illustrations are listed separately by origin and file digest in the JSON. For these files, “open” refers to the project’s right to use its own output. It does not grant a public licence to third parties.
 
-**402 pictures**: 402 open, 0 to check, 0 without a file; 150 web copies of 2000 px or more, 228 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
+**404 pictures**: 404 open, 0 to check, 0 without a file; 150 web copies of 2000 px or more, 228 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
 
 | Picture | Institution | Rights, as the institution gives them | Web copy | Used in |
 |---|---|---|---|---|
@@ -36,6 +36,8 @@ Original project illustrations are listed separately by origin and file digest i
 | [Epreuves de Psyché](https://archive.org/details/art-et-decoration-23-and-24) · Maurice Denis | Art et Décoration, т. 24, 1908, с. 161 (Internet Archive) | archive.org: a plate printed in Paris in 1908 after a painting by Maurice Denis (1870–1943) — public domain by | 820×1188, 114 KB | chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова) |
 | [L’Amour transporte Psyché dans une île enchantée](https://archive.org/details/art-et-decoration-23-and-24) · Maurice Denis | Art et Décoration, т. 24, 1908, с. 160 (Internet Archive) | archive.org: a plate printed in Paris in 1908 after a painting by Maurice Denis (1870–1943) — public domain by | 820×1188, 79 KB | chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова) |
 | [Der Raucher. Sammlung Morosoff, Moskau](https://archive.org/details/cezanneundseinkr00meie) · Paul Cézanne | J. Meier-Graefe, Cézanne und sein Kreis, München, 1918, с. 1 | archive.org: a plate printed in Munich in 1918 after a painting by Paul Cézanne (1839–1906) — public domain by | 760×966, 211 KB | chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова) |
+| Первый экран, вход «Галлий»: окуляр, две фиолетовые линии галлия рядом с синими  | ChronoGlobe | Made in this project: drawn by chrono/tools/open-art.py from the wavelengths and the prism of the gallium scen | 1920×800, 14 KB | chrono/src/open (ChronoGlobe, первый экран) |
+| Первый экран, вход «Гонец»: рассвет на дороге из Бородина | ChronoGlobe | Made in this project: a frame of the courier's scene (codex/astra-g2, chrono/briefs/astra-g2/shag-7/sun-after. | 1200×540, 60 KB | chrono/src/open (ChronoGlobe, первый экран) |
 | Лаборатория Ломоносова: цвет вещей у стола | ChronoGlobe | Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (M | 4096×4096, 808 KB | chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова) |
 | Лаборатория Ломоносова: цвет зала | ChronoGlobe | Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (M | 4096×4096, 1284 KB | chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова) |
 | Лаборатория Ломоносова: цвет кабинета | ChronoGlobe | Made in this project (chrono/tools/lomonosov, Blender). No outside part | 3072×3072, 934 KB | chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова) |

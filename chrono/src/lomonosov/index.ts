@@ -1,7 +1,8 @@
 import '@fontsource/cormorant-garamond/600.css';
 import '@fontsource/cormorant-garamond/600-italic.css';
 import * as T from 'three';
-import { FrameGate, softwareRenderer } from '../field3d/shared/frameGate';
+import { Calm, CALM_PIXELS_4X } from '../field3d/shared/calm';
+import { softwareRenderer } from '../field3d/shared/frameGate';
 import { air } from './air';
 import { card, page } from './card';
 import { FILLS, finishes } from './finish';
@@ -86,8 +87,10 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
   const walk = new Walk(hearth ? HEARTH : DESK), words = card(host, signal, { up: arrival.from && !arrival.up ? undefined : stand, home: () => { bench.home(); canvas.focus({ preventScroll: true }); }, since: arrival.since, keys, hearth, free: !!arrival.free, want: SHEETS[arrival.sheet ?? '']?.says }, () => bench.sums()), noise = sound();
   const bench: Bench | Smelt | Free = wares && arrival.free ? new Free(files, wares, f, scene, glass, walk, words, noise, lens.room, arrival.sheet) : wares ? new Smelt(files, wares, f, scene, glass, walk, words, noise, arrival.on ?? ((): void => { location.hash = '#lomonosov'; location.reload(); }), lens.room) : new Bench(files, f, scene, glass, walk, words, sheet, noise), fire = 'coals' in bench && !(bench instanceof Bench) ? bench.coals : coals;
   host.prepend(canvas);
-  let ratio = Math.min(devicePixelRatio, 2);
+  /* four samples a point and half-float light: a Retina panel's own size would only heat the machine (field3d/shared/calm.ts) */
+  const calm = new Calm(renderer.getContext() as WebGL2RenderingContext, { resize: () => resize(), pixels: CALM_PIXELS_4X, floor: weak ? .36 : .6, signal });
   const resize = (): void => {
+    const ratio = calm.ratio();
     renderer.setPixelRatio(ratio);
     renderer.setSize(innerWidth, innerHeight, false);
     camera.aspect = innerWidth / innerHeight;
@@ -204,11 +207,11 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     const near = o3(bench);
     focus += (near - focus) * (dt > 0 ? 1 - Math.exp(-dt * 5) : 1);
     lens.focus.value = focus;
-    lens.soft.value = walk.atTable() ? 1 : .25;
+    lens.soft.value = calm.spare ? 0 : walk.atTable() ? 1 : .25;
     v.copy(fire).project(camera);
     const far = camera.position.distanceTo(fire), size = 1.05 / far;
     lens.heat.value.set((v.x + 1) / 2, (v.y + 1) / 2, .085 * size * 16 / 9 / camera.aspect, v.z < 1 ? .20 * size : .0001);
-    tub.draw(renderer, scene, camera);
+    if (calm.spare < 2) tub.draw(renderer, scene, camera);
     lens.draw(scene, glass);
   }
   const o3 = (b: Bench | Smelt | Free): number => Math.max(.3, b.over && !b.over.far ? b.over.at().distanceTo(camera.position) : walk.atTable() ? 1.0 - walk.leaning * .45 : 2.4);
@@ -242,19 +245,13 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     at(x, y) { at.set(x, y); },
     on(id) { const x = bench.find(id); if (x) { const p = onPage(x.at()); at.set(p[0] / innerWidth * 2 - 1, 1 - p[1] / innerHeight * 2); } },
   };
-  let last = 0, slow = 0, count = 0;
-  const gate = new FrameGate(renderer.getContext() as WebGL2RenderingContext);
   renderer.setAnimationLoop((now) => {
     if (still || away) return;
-    /* the next picture is asked for when the last one is on the screen: on a weak card they never pile up behind the viewer's hand */
-    if (!gate.ready()) return;
-    const took = last ? (now - last) / 1000 : 0, dt = Math.min(.1, took);
-    last = now;
-    /* a weak machine draws fewer points, not fewer pictures; the size changes before the drawing: a canvas sized after it stays empty for a frame */
-    if (dt > 0) { slow += took; count++; }
-    if (count === 45 || slow > 1.2 && count > 3) { const ms = slow / count * 1000; count = slow = 0; if (ms > 24 && ratio > (weak ? .36 : .62)) { ratio *= ms > 120 ? .7 : .84; resize(); } }
+    /* fewer points on a weak machine, one picture on its way at a time, none while the tab is hidden: all of it is the guard's */
+    const dt = calm.begin(now);
+    if (dt === null) return;
     tick(dt); draw(dt);
-    gate.submit(0);
+    calm.end();
   });
   const maps = (): T.Texture[] => [files.a, files.b, files.c, files.own, ...(wares ? [wares.own] : [])].flatMap((m) => Object.values(m) as T.Texture[]).concat(files.probe, files.yard, ink, files.air.map((g) => g.map));
   return {
@@ -266,11 +263,11 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
       for (const s of [scene, glass]) s.traverse((o) => (o as T.Mesh).geometry?.dispose());
       lens.resize(1, 1);
     },
-    show() { window.__lab = mine; resize(); away = false; last = 0; noise.hush(false); since = 0; canvas.focus({ preventScroll: true }); words.open(); },
+    show() { window.__lab = mine; resize(); away = false; noise.hush(false); since = 0; canvas.focus({ preventScroll: true }); words.open(); },
     /** everything given back: the maps, the shapes and the canvas's own context */
     leave() {
       /* a plain reason: the browser's own error keeps the call's stack, and with it the whole hall this table stood in */
-      off.abort('left'); gate.dispose(); renderer.setAnimationLoop(null); noise.stop();
+      off.abort('left'); calm.dispose(); renderer.setAnimationLoop(null); noise.stop();
       for (const s of [scene, glass]) { s.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose(); for (const x of [m.material ?? []].flat()) x.dispose(); }); s.clear(); }
       for (const t of maps()) t.dispose();
       files.still.length = files.moving.length = 0; tub.dispose(); lens.dispose();

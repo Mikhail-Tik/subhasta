@@ -22,7 +22,7 @@ const server = await new Promise((resolve) => {
   });
   s.listen(0, '127.0.0.1', () => resolve(s));
 });
-const url = `http://127.0.0.1:${server.address().port}/chrono/index.html`;
+const url = `http://127.0.0.1:${server.address().port}/chrono/index.html?all`;
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
 const errors = [];

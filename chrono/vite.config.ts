@@ -146,6 +146,10 @@ export default defineConfig({
     chunkSizeWarningLimit: 4000,
     rolldownOptions: {
       output: {
+        /* no file of the site may be called .bin: the lock of the published site (tools/lock_site.js) keeps that ending for its own sealed
+           pages, and its service worker hands every other .bin over still sealed. The laboratory's shapes and light, the clouds and the relief
+           of the flight came so to every reader as noise: walls not drawn, people black (30 Dec). A build that has one stops (tools/pack.mjs). */
+        assetFileNames: (a) => `assets/[name]-[hash]${a.names[0]?.endsWith('.bin') ? '.dat' : '[extname]'}`,
         /* everything the first screen runs in one script; a part read later (the ground, «Связи», the questions…) imports from it
            and brings its own styles (cssCodeSplit) */
         codeSplitting: { groups: [{ name: 'index', tags: ['$initial'] },

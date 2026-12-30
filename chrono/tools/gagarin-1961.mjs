@@ -49,7 +49,7 @@ try {
     if (new URL(route.request().url()).origin!==origin) return route.abort();
     return route.continue();
   });
-  await page.goto(origin+'/chrono/index.html?view=cabin#gagarin-1961');
+  await page.goto(origin+'/chrono/index.html?all&view=cabin#gagarin-1961');
   await page.waitForFunction(()=>window.__vostok?.frame.triangles>0);
   const capture = async seconds => {
     await page.evaluate(t=>window.__vostok.seek(t),seconds);
