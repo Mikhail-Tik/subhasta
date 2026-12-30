@@ -29,7 +29,7 @@ import { Ribbons } from './ribbons';
 import { Spots, spotsOf, type Spot } from './spots';
 import { OPEN_ALL, Threads } from './threads';
 import { EARTH_RADIUS_KM, PALETTE } from './tokens';
-import { Pace, SizeLater } from '../field3d/shared/quality';
+import { DESKTOP_SHARP, Pace, SizeLater } from '../field3d/shared/quality';
 import { diveAt, diveStep, lowOver, SLOW_FRAME, springStep } from './flight';
 
 export interface StageOptions {
@@ -448,7 +448,8 @@ export class Stage {
   resize(): void {
     const w = Math.max(1, this.canvas.clientWidth), h = Math.max(1, this.canvas.clientHeight);
     this.width = w; this.height = h;
-    const pr = Math.min(window.devicePixelRatio, 1.5) * Math.min(1, this.renderScale);
+    /* a 4K television or a large Retina window: no more points than the places at 1:1 may ask for */
+    const pr = Math.min(window.devicePixelRatio, 1.5, Math.sqrt(DESKTOP_SHARP.pixels / (w * h))) * Math.min(1, this.renderScale);
     if (this.renderer.getPixelRatio() !== pr) this.renderer.setPixelRatio(pr);
     this.renderer.setSize(w, h, false);
   }

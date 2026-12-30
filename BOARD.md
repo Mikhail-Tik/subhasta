@@ -6154,6 +6154,17 @@
 `chrono/src/core/pictures.ts`. Подробности находок — `audit/2026-12-22/code.md`.
 Не трогать парольный доступ (`.github/workflows/`, `tools/lock_site.js`) и видимость репозитория без слова автора.
 
+### D-80 P0 Замок сайта отдавал файлы `.bin` зашифрованными: лаборатория без стен, люди чёрные; проверка на своей машине `#proverka`
+- status: done · в `main` 30 дек 2026
+- owner: Claude, поток «Сцены на настоящем Mac» · 2026-12-30 UTC · branch: `claude/mac-proverka`
+- files: `chrono/vite.config.ts`, `chrono/tools/pack.mjs`, `chrono/src/lomonosov/{index,load}.ts`, `chrono/src/globe/stage.ts` (предел точек), `chrono/src/main.ts` (одна
+  ветка адреса), новые `chrono/src/proverka/**`, `chrono/src/field3d/shared/calm.ts`, `chrono/tools/proverka/shaders.py`, `chrono/tests/{calm,proverka}.test.ts`, `chrono/briefs/mac-pravila.md`
+- evidence: работник сайта (`tools/lock_site.js`, sw.js) пропускает всё, что кончается на `.bin`: формы и свет лаборатории, облака и рельеф полёта приходили
+  шумом в любом браузере. Сборка теперь даёт им `.dat`; под замком проверены все файлы упаковки, битых нет. Замок не тронут.
+- **Всем:** не называть файлы сайта `.bin`; у сцены со своим холстом есть общий сторож нагрева `calm.ts`; правила — `chrono/briefs/mac-pravila.md`.
+- `#proverka` открывается без `?all`, сцены внутри её рамки открывает прежняя страница: это сделала V-1 (`open/places.ts`, `SERVICE`).
+- осталось: автор открывает `#proverka` на Mac в Safari; сама страница до этого ни в каком браузере не открывалась. Гонцу и галлию подключить `calm.ts` — в их полосах.
+
 ### D-79 P2 Глобус, сравнение перехода к моменту с воспроизведением под нагрузкой
 - status: open · записал Codex, 29 дек 2026 UTC
 - evidence: `CHROME_PATH=/usr/bin/chromium node tools/measure.mjs --part 1/100` на чистой сборке `4b72aa16` два раза дал `the globe, its tiles in: jumped to = played to 2 of 5 frames alike`. На `dafb901b` и в двух сборках пятого прохода совпали 5 из 5. В обоих повторах на чистой базе рендер программный, шли и другие части measure. Ошибок страницы нет. Из строки не видно, различались ли кадры или за 90 с не успел закончиться один из переходов. На видеокарте не измерено.

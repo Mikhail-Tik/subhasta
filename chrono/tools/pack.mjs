@@ -20,6 +20,8 @@ const root = join(here, '..');
 const dist = join(root, 'dist');
 const html = readFileSync(join(dist, 'index.html'), 'utf8');
 const assets = readdirSync(join(dist, 'assets'));
+/* the site's lock hands a .bin over sealed (vite.config.ts, assetFileNames): such a file would reach the reader as noise */
+if (assets.some((f) => f.endsWith('.bin'))) throw new Error(`the locked site cannot open .bin files: ${assets.filter((f) => f.endsWith('.bin')).join(', ')}`);
 /* the first screen's script and styles are the ones the page names; the other parts are named by them, relative to their own
    place (a part read later brings its own styles) */
 const entry = (html.match(/<script[^>]*type="module"[^>]*src="\.\/assets\/([^"]+\.js)"/) ?? [])[1];
