@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v405 (30 Dec 2026) · ChronoGlobe, SCI-7 · Gallium**. [PR #57](https://github.com/Mikhail-Tik/subhasta/pull/57) (`257db4c4`), rebuilt site `4015382b`.
+  In `chrono/src/gallium` the solid has smoother edges and reflections. Larger instrument and paper text, consistent informal address. The coloured spectrum, recordings and melting experiment are intact. The final link appears when the Mendeleev scene is packaged with it. That scene stays on `codex/mendeleev`.
+  TypeScript, Gallium tests and pack passed. Vitest passed 3,788 on the first run, six skipped. The four failures passed on separate runs with the original limits. The full walk exceeded the first-load budget (D-81) and timed out in the lab, lesson and courier. All three interactions passed separately. Smooth exited 0, with code p95 over 16.7 ms on 10 of 12 routes in software.
+  Awaiting Mikhail's Safari review on the M1 and television.
+
 - **v404 (30 Dec 2026) · ChronoGlobe, G-10 · The courier to Mozhaisk**. [PR #56](https://github.com/Mikhail-Tik/subhasta/pull/56) (`2701c0b1`) brings steps 5–7 to `chrono/src/field3d/courier`. [Footage and sources](chrono/briefs/astra-g2/shag-7/README.md). TypeScript, full Vitest and six smooth runs passed before integration. Walk failed its final heap check on both trees (G-12). Repacked the merged tree locally and checked the new front page and both Borodino entrances and returns. Real Mac acceptance is pending under G-13.
 - **v403 (30 Dec 2026) · ChronoGlobe, SCI-4 to SCI-6 · Gallium**. [PR #54](https://github.com/Mikhail-Tik/subhasta/pull/54) (`472c2a66`), rebuilt site `3fa2f3a2`.
   The Gallium door and `/chrono/#gallij` open `chrono/src/gallium`. The spectrum leads from August 1875 to the November issue, density measurements and melting on a palm. The present-day mass is on a separate slip.
