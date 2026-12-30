@@ -79,3 +79,7 @@
   .ga .ga-intro{font-size:1.5em}
   .ga .ga-message{font-size:1.4em}
 }
+.ga-stage{position:absolute;inset:0;touch-action:none}
+.ga-stage canvas{pointer-events:none}
+.ga-stage{cursor:grab}
+.ga-stage:active{cursor:grabbing}

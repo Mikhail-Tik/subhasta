@@ -114,5 +114,6 @@ export function balance(root:HTMLElement,act:Actions){
       specks.style.display=state==='join'&&join<.98?'':'none';
       specks.setAttribute('transform',`scale(${1-join*.9})`);
     }
+    return state!=='pick'&&state!=='cooled'&&t<(state==='join'?1.88:state==='lens'?.45:2.1);
   };
 }

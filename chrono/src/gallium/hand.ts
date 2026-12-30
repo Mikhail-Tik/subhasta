@@ -1,6 +1,7 @@
 import * as T from 'three';
 import rig from '../lomonosov/live.json';
-import file from '../lomonosov/live.bin?url&no-inline';
+// Contiguous handL block only. The published site reserves .bin for sealed files.
+import file from './hand.dat?url&no-inline';
 import colour from '../lomonosov/lab-colour-own.webp?url&no-inline';
 import bump from '../lomonosov/lab-normal-own.webp?url&no-inline';
 import { type laboratory, V, wheel, wick } from './bench';
@@ -24,7 +25,7 @@ void main(){
     rest.y+=.0062*exp(-dot(d,d));
   }
   vec4 p=m*vec4(rest,1.);
-  P=(modelMatrix*vec4(p.xyz/p.w,1.)).xyz;
+  P=(modelMatrix*vec4(p.xyz/max(p.w,.00001),1.)).xyz;
   N=mat3(modelMatrix)*mat3(m)*normal;
   B=position;
   U=uv;
@@ -32,6 +33,7 @@ void main(){
 }`;
 
 const fragmentShader = /* glsl */ `
+vec3 safeUnit(vec3 a){return a*inversesqrt(max(dot(a,a),1e-22));}
 uniform sampler2D colour, bump, noiseMap;
 uniform vec3 centre, wick;
 uniform float lightOn, holding, radius;
@@ -43,7 +45,7 @@ float crease(vec2 uv, float y,float a,float b,float span) {
   return (exp(-abs(d)*2.8)-.45*exp(-abs(d-.58)*3.))*(1.-smoothstep(span*.48,span,abs(x)));
 }
 void main() {
-  vec3 v=normalize(cameraPosition-P), g=normalize(N), l=normalize(wick-P);
+  vec3 v=safeUnit(cameraPosition-P), g=safeUnit(N), l=safeUnit(wick-P);
   vec3 dx=dFdx(P),dy=dFdy(P);
   vec2 a=dFdx(U),b=dFdy(U);
   vec3 t=cross(dy,g)*a.x+cross(g,dx)*b.x;
@@ -52,7 +54,7 @@ void main() {
   vec3 col=texture2D(colour,U).rgb;
   vec2 uv=vec2(B.z,B.y)*1000.;
   vec3 tooth=texture2D(noiseMap,(uv+vec2(B.x*540.,0.))*.0041).rgb-.5;
-  vec3 n=normalize(g+(h.x*t+h.y*q)*.95*inversesqrt(max(dot(t,t),dot(q,q))+1e-22)+tooth*.096);
+  vec3 n=safeUnit(g+(h.x*t+h.y*q)*.95*inversesqrt(max(1e-22,max(dot(t,t),dot(q,q))))+tooth*.096);
   float palm=1.-smoothstep(-.016,-.008,B.x);
   vec2 u=uv+.27*tooth.r+.25*sin(uv.yx*.48)+.13*sin(uv.yx);
   float folds=crease(u+vec2(12.,0.),-78.,-.28,.010,28.)+crease(u,-59.,-.47,-.009,34.)
@@ -70,12 +72,12 @@ void main() {
     f+=crease(finger,-131.,.06,.032,9.)+.65*crease(finger,-134.,.06,.03,10.)+crease(finger,-152.,-.06,.02,9.);
   }
   float wrinkle=(folds*.54+f*.45)*palm;
-  float nl=dot(n,l), edge=pow(1.-abs(dot(n,v)),3.);
+  float nl=dot(n,l), edge=pow(max(0.,1.-abs(dot(n,v))),3.);
   float wrapped=clamp((nl+.47)*.68,0.,1.);
   float scatter=smoothstep(.42,.99,dot(-v,l));
   vec3 warm=vec3(1.04,.795,.58)*(.32+.77*wrapped)+vec3(.39,.081,.022)*(.08+.075*scatter+edge*.12);
-  vec3 sky=vec3(.40,.49,.65)*(.19+.73*max(0.,dot(n,normalize(vec3(-1.,.42,-.2)))));
-  float glint=pow(max(dot(normalize(l+v),n),0.),32.);
+  vec3 sky=vec3(.40,.49,.65)*(.19+.73*max(0.,dot(n,safeUnit(vec3(-1.,.42,-.2)))));
+  float glint=pow(max(dot(safeUnit(l+v),n),0.),32.);
   col=(col*vec3(.94,.92,.88)+.064*tooth.r)*(warm*lightOn+sky+vec3(.13,.056,.039));
   col+=vec3(.19,.12,.085)*(glint+.48*edge)*lightOn;
   float valley=.5+.5*cos(.54*u.y+.172*u.x+.002*u.x*u.x);
@@ -86,8 +88,8 @@ void main() {
   col+=tooth.r*.036;
   col*=1.-.34*smoothstep(.024,.087,length(B.yz-centre.yz))*holding;
   col*=vec3(.97,.965,.98);
-  col+=vec3(.12,.119,.14)*max(0.,dot(n,normalize(vec3(-1.,.12,.11))))*holding;
-  vec2 local=(B.yz-centre.yz)/radius;
+  col+=vec3(.12,.119,.14)*max(0.,dot(n,safeUnit(vec3(-1.,.12,.11))))*holding;
+  vec2 local=(B.yz-centre.yz)/max(radius,.00001);
   float shadow=length(local+vec2(.13,-.12));
   float pool=length(local+vec2(.67,-.36));
   float contact=exp(-pow(shadow*.99,3.2))*.66+.47*exp(-pow(pool*.72,2.));
@@ -99,19 +101,29 @@ void main() {
 
 export async function hand(scene:T.Scene, bench:ReturnType<typeof laboratory>) {
   const loader=new T.TextureLoader();
-  const [data,map,normal]=await Promise.all([fetch(file).then(res=>res.arrayBuffer()),loader.loadAsync(colour),loader.loadAsync(bump)]);
+  const [data,map,normal]=await Promise.all([fetch(file,{signal:AbortSignal.timeout(12000)}).then(res=>{
+    if(!res.ok)throw Error('hand '+res.status);
+    return res.arrayBuffer();
+  }),loader.loadAsync(colour),loader.loadAsync(bump)]);
   const p=rig.parts.find(a=>a.item==='handL')!, g=new T.BufferGeometry();
-  const points=new Uint16Array(data,p.position,p.vertices*4), normals=new Int8Array(data,p.normal,p.vertices*4);
+  if(p.joints===undefined||p.weights===undefined)throw Error('hand data');
+  const offset=(address:number)=>address-p.position;
+  if(data.byteLength!==offset(p.weights)+p.vertices*4)throw Error('hand size');
+  const points=new Uint16Array(data,0,p.vertices*4), normals=new Int8Array(data,offset(p.normal),p.vertices*4);
+  const links=new Uint8Array(data,offset(p.joints),p.vertices*4);
+  const weights=new Uint8Array(data,offset(p.weights),p.vertices*4);
+  const indices=new Uint32Array(data,offset(p.index),p.indices);
+  if(links.some(i=>i>=17)||indices.some(i=>i>=p.vertices))throw Error('hand index');
   const a:number[]=[], b:number[]=[];
   for(let i=0;i<p.vertices;i++) for(let j=0;j<3;j++) {
     a.push(p.min[j]!+p.size[j]!*points[4*i+j]!/65535); b.push(normals[4*i+j]!/127);
   }
   g.setAttribute('position',new T.Float32BufferAttribute(a,3));
   g.setAttribute('normal',new T.Float32BufferAttribute(b,3));
-  g.setAttribute('uv',new T.BufferAttribute(new Uint16Array(data,p.uv,p.vertices*2),2,true));
-  g.setAttribute('joint',new T.BufferAttribute(new Uint8Array(data,p.joints,p.vertices*4),4));
-  g.setAttribute('weight',new T.BufferAttribute(new Uint8Array(data,p.weights,p.vertices*4),4,true));
-  g.setIndex(new T.BufferAttribute(new Uint32Array(data,p.index,p.indices),1));
+  g.setAttribute('uv',new T.BufferAttribute(new Uint16Array(data,offset(p.uv),p.vertices*2),2,true));
+  g.setAttribute('joint',new T.BufferAttribute(links,4));
+  g.setAttribute('weight',new T.BufferAttribute(weights,4,true));
+  g.setIndex(new T.BufferAttribute(indices,1));
   const joints=rig.rig.joints.L.map(j=>V().fromArray(j));
   const bones=Array.from({length:17},()=>new T.Matrix4());
   const uniforms={bones:{value:bones},colour:{value:map},bump:{value:normal},noiseMap:{value:bench.noiseMap},

@@ -164,3 +164,26 @@ it('SCI-5 · стрелки идут к видимым полоскам при �
     expect(second).toBeLessThan(first);
   }
 });
+
+import { sight } from '../src/gallium/sight';
+it('SCI-6 · напор во все стороны при каждом положении руки и объектива',()=>{
+  // Only two movable cameras. The ocular and four paper/instrument
+  // views do not move the viewer, even when turning the telescope.
+  let clearance=Infinity;
+  for(const palm of [false,true])for(const aspect of [.3,.462,1,16/9,3.9])
+    for(const zoom of [0,.4,1,200])for(let i=0;i<120;i++)for(const speed of [.15,1,1000]){
+      const angle=i*Math.PI/60;
+      for(const t of [0,1.5,3,5,8.4,10,11.5,22]){
+        const p=sight(palm,speed*Math.cos(angle),speed*Math.sin(angle),aspect,zoom,t);
+        // Include the entire measured wobble/lift of the camera target.
+        const x=(palm?.004:.055)+p.distance*Math.cos(p.elevation)*Math.abs(Math.sin(p.yaw));
+        const y=(palm?.078:.087)+p.distance*Math.sin(p.elevation);
+        const z=(palm?.317:.034)+p.distance*Math.cos(p.elevation)*Math.cos(p.yaw);
+        // Room window x=-.93, wall x=1, back pane z=1.07. Desk z<=.52.
+        // Above the raised hand and in front of the telescope and lamp.
+        clearance=Math.min(clearance,.918-x,1.065-z-(palm?.026:0),y-(palm?.202:.265),z-(palm?.36:.7),1.34-y);
+        if(!Number.isFinite(p.fov)||p.fov<=0||p.fov>=150)throw Error('lens');
+      }
+    }
+  expect(clearance).toBeGreaterThan(.025);
+});

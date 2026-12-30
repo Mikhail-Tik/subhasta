@@ -1,9 +1,8 @@
-import * as T from 'three';
 import { sound } from './audio';
-import { laboratory, V, wick } from './bench';
-import { hand } from './hand';
-import { galliumDrop } from './metal';
 import { ocular } from './ocular';
+import { stage } from './stage';
+import { limits } from './sight';
+import { CALM_PIXELS_4X, calmRatio } from './calm';
 import { clamp, contrast, ease, type Sample, violet, warmth } from './physics';
 import { identify, opticalState, type Lesson, signatures } from './light';
 import './desk.css';
@@ -11,7 +10,7 @@ import './light.css';
 import './paper.css';
 import { article } from './article';
 import { balance } from './balance';
-import { guide, type XY } from './guide';
+import { guide } from './guide';
 import { writing } from './writing';
 import type { View } from './questions';
 
@@ -81,21 +80,13 @@ export async function gallium(host:HTMLElement) {
   const loading=root.firstElementChild as HTMLElement, jaw=loading.querySelector('input')!;
   jaw.oninput=()=>loading.style.setProperty('--slit',1+Number(jaw.value)*.29+'px');
   await new Promise<void>(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done())));
-  const renderer=new T.WebGLRenderer({antialias:true,alpha:false});
-  const scene=new T.Scene(), camera=new T.PerspectiveCamera(31,1,.004,5);
-  const canvas=renderer.domElement, glass=document.createElement('canvas');
+  const events=new AbortController(), options={signal:events.signal};
+  let initialized=false;
+  const room=await stage(root,events.signal,()=>{if(initialized)wake();});
+  const canvas=room.screen,glass=document.createElement('canvas');
   glass.className='ga-eye';glass.hidden=true;glass.tabIndex=0;
   glass.setAttribute('aria-label','Зрительная трубка. Ведите шкалу или нажимайте стрелки.');
-  const eye=ocular(glass), bench=laboratory(scene), audio=sound();
-  const arm=await hand(scene,bench), drop=galliumDrop(scene,renderer,bench.noiseMap,wick);
-  // Upload the skinned hand and prepare the light and spark together on a
-  // small, detached surface. The aperture stays usable during compilation.
-  renderer.setSize(192,108,false);
-  camera.aspect=16/9;camera.position.set(.055,.417,.902);
-  camera.lookAt(.055,.09,.034);camera.updateProjectionMatrix();
-  bench.update(0,1,1,'zinc');arm.update(0,false,1,1,.011,true);
-  await renderer.compileAsync(scene,camera);
-  renderer.render(scene,camera);
+  const eye=ocular(glass),audio=sound();
   root.append(canvas,glass);
   root.insertAdjacentHTML('beforeend',controls);
   const select=<E extends Element=HTMLElement>(s:string)=>root.querySelector<E>(s)!;
@@ -116,16 +107,19 @@ export async function gallium(host:HTMLElement) {
   let clock=0, switched=0, extinguished=Infinity, selected=0, adapted=0, found=Infinity, repeat=Infinity;
   let heading=0, pitch=0, zoom=0, targetZoom=0;
   let started=false, muted=false, clean=false, breath=0;
-  const events=new AbortController(), options={signal:events.signal};
-  const ratio=()=>camera.aspect;
+  const ratio=()=>root.clientWidth/root.clientHeight;
+  let width=0,height=0,dirty=true;
   function resize(){
-    const w=root.clientWidth,h=root.clientHeight;
-    const scale=Math.min(devicePixelRatio,1.75,Math.sqrt(3_686_400/(w*h)));
-    renderer.setPixelRatio(scale);renderer.setSize(w,h,false);
-    eye.resize(canvas.width,canvas.height);
-    camera.aspect=w/h;
+    const w=Math.max(1,root.clientWidth),h=Math.max(1,root.clientHeight);
+    if(dirty)room.resize();
+    if(view==='eye'){
+      const scale=calmRatio(w,h,devicePixelRatio,CALM_PIXELS_4X);
+      const x=Math.floor(w*scale),y=Math.floor(h*scale);
+      if(x!==width||y!==height)eye.resize(width=x,height=y);
+    }
+    dirty=false;
   }
-  resize();const observer=new ResizeObserver(resize);observer.observe(root);
+  const observer=new ResizeObserver(()=>{dirty=true;wake();});observer.observe(root);
 
   function listen(on:boolean){
     started=true;muted=!on;
@@ -165,13 +159,9 @@ export async function gallium(host:HTMLElement) {
     view,optic,sample,centre,dark:clock>extinguished+1.13,found:Number.isFinite(found),second:Number.isFinite(repeat),
     stage:lab.querySelector<HTMLElement>('.ga-'+view)?.dataset.stage??'',
     heat:warmth(clock-switched,handTemp).liquid,skin:handTemp,
-    project:(key):XY=>{
-      const obj=key==='wick'?wick:key==='arc'?bench.electrode:key==='tube'?bench.eyepiece:arm.contact;
-      const pt=obj.clone().project(camera);
-      return [(pt.x+1)*root.clientWidth*.5,(1-pt.y)*root.clientHeight*.5];
-    },
+    project:room.point,
     tryPalm:value=>{handTemp=value;go('palm');}
-  }),audio.pause);
+  }),pause);
   select('.ga-write').onclick=()=>go('pen');
   function labels() {
     root.dataset.view=view;
@@ -266,21 +256,20 @@ export async function gallium(host:HTMLElement) {
   slider.oninput=()=>{touch();jaws(Number(slider.value)/100);adjusted=true;};
   slider.onpointerdown=()=>{touch();audio.play('click');};
 
-  const marker=V();
+  const marker={x:0,y:0};
   let down:{x:number;y:number;heading:number;pitch:number;centre:number}|undefined;
   function drag(e:PointerEvent){
-    if(!down)return;
+    if(!down)return;wake();
     const dx=e.clientX-down.x, dy=e.clientY-down.y;
     if(view==='eye'&&optic.lesson==='match'){
       optic.offset=clamp((e.clientY-root.clientHeight*(ratio()<1?.439:.505))/Math.min(root.clientHeight*.15,root.clientWidth*.158),-1,1);
       optic.choice=-1;
     }
     else if(view==='eye'&&optic.lesson!=='search'){jaws(e.clientX/root.clientWidth);adjusted=true;}
-    else if(view==='eye') centre=eye.aim(down.centre,-dx*canvas.width/root.clientWidth);
+    else if(view==='eye') centre=eye.aim(down.centre,-dx*glass.width/root.clientWidth);
     else {
-      heading=down.heading-dx*3/root.clientWidth;
-      pitch=clamp(down.pitch+dy*2.2/root.clientHeight,-.32,.88);
-      if(view==='palm')heading=clamp(heading,-1.15,1.15);
+      const pos=limits(view==='palm',down.heading-dx*3/root.clientWidth,down.pitch+dy*2.2/root.clientHeight);
+      heading=pos.yaw;pitch=pos.pitch;
     }
   }
   for(const field of [canvas,glass]){
@@ -305,7 +294,7 @@ export async function gallium(host:HTMLElement) {
           else if(Number.isFinite(extinguished))go('eye');
 
         }else if(view==='eye'){
-          if(optic.lesson==='search')centre=eye.aim(centre,(e.clientX/root.clientWidth-.5)*canvas.width);
+          if(optic.lesson==='search')centre=eye.aim(centre,(e.clientX/root.clientWidth-.5)*glass.width);
           else {jaws(e.clientX/root.clientWidth);adjusted=true;}
           audio.play('click');
         }else magnify(targetZoom>.5?0:1);
@@ -340,25 +329,14 @@ export async function gallium(host:HTMLElement) {
     }
   },options);
 
-  function look(at:T.Vector3, distance:number, tilt:number, fov:number) {
-    camera.position.setFromSphericalCoords(distance,Math.PI/2-tilt-pitch,heading);
-    camera.position.add(at);camera.lookAt(at);
-    camera.fov=fov;camera.updateProjectionMatrix();
-  }
   function desk(age:number, previous:number){
     const since=clock-extinguished;
     if(previous<extinguished+.95&&since>=.95)audio.play('click');
     const power=ease((since-1.25)/.12);
     const lit=1-ease((since-.91)/.27);
-    bench.update(clock,lit,power,sample);
     const tube=since<0||since>2.12;
-    arm.update(clock,false,tube?(since<0?age:since-2.12):since,lit,.011,tube);
-    drop(false,clock,0,arm.contact,arm.wrist.quaternion);
-    const fov=31-zoom*8, narrow=Math.min(1,ratio()/1.57);
-    look(V(.055,.09+.003*Math.sin(clock*1.25),.034),.928/narrow,.36+.004*Math.sin(clock*.84),fov);
-    camera.updateMatrixWorld();
-    marker.copy(bench.eyepiece).project(camera);
-    marker.x=(marker.x+1)*root.clientWidth*.5;marker.y=(1-marker.y)*root.clientHeight*.5;
+    room.draw(false,clock,tube?(since<0?age:since-2.12):since,lit,power,sample,tube,0,heading,pitch,zoom);
+    [marker.x,marker.y]=room.point('tube');
     intro.hidden=age>7||since>0||revisit;
     hint.hidden=since>=0&&since<3.22;
     const call=since>=0?'Посмотреть на искру':'Свет лампы в окуляре';
@@ -367,7 +345,6 @@ export async function gallium(host:HTMLElement) {
     hint.style.left=clamp(marker.x,bound,root.clientWidth-20)+'px';
     hint.style.top=clamp(marker.y,root.clientHeight*.28,root.clientHeight*.72)+'px';
     audio.update(power);
-    renderer.render(scene,camera);
   }
   function observe(){
     const dark=clock-adapted;
@@ -410,15 +387,7 @@ export async function gallium(host:HTMLElement) {
   }
   function palm(age:number) {
     const heat=warmth(age,handTemp);
-    bench.update(clock,1,0,sample);
-    arm.update(clock,true,age,1,.0103+.0013*heat.liquid);
-    if(!drop(true,clock,heat.liquid,arm.contact,arm.wrist.quaternion)){
-      cover.style.opacity='1';
-      return;
-    }
-    const target=arm.contact.clone().lerp(V(0,.1,.32),.28);
-    look(target,.274/Math.min(1,ratio()/1.43),.788+.012*Math.sin(clock*.97),26-zoom*11);
-    renderer.render(scene,camera);
+    room.draw(true,clock,age,1,0,sample,false,heat.liquid,heading,pitch,zoom);
     const reading=age<2.1?'Кожа ≈ '+handTemp+' °C':handTemp<29.8?'Галлий остался твёрдым':heat.liquid===0?'Галлий нагревается':heat.liquid<1?'Плавление при 29,8 °C':'Галлий расплавился';
     if(temp.textContent!==reading) temp.textContent=reading;
     if(age>3.3&&breath===0){audio.play('inhale');breath++;}
@@ -427,34 +396,58 @@ export async function gallium(host:HTMLElement) {
     audio.update(0);
   }
   labels();
-  let last=performance.now(), raf=0;
+  let last=performance.now(),raf=0,timer=0,drawn=0;
+  let held=false;
+  const frozen=()=>held||document.hidden||events.signal.aborted;
+  function stop(){
+    clearTimeout(timer);cancelAnimationFrame(raf);raf=timer=0;
+    room.rest();
+  }
+  function wake(){
+    if(frozen()||!initialized)return;
+    clearTimeout(timer);timer=0;
+    room.wake();
+    if(!raf)raf=requestAnimationFrame(frame);
+  }
+  function pause(on:boolean){
+    held=on;stop();
+    audio.pause(frozen());
+    last=performance.now();wake();
+  }
+  document.addEventListener('visibilitychange',()=>pause(held),options);
+  for(const name of ['input','pointerdown','pointerup','keydown','wheel','click'] as const)
+    root.addEventListener(name,wake,{...options,capture:true});
   function frame(now:number){
-    const previous=clock,dt=Math.max(0,Math.min((now-last)/1000,.35));
-    last=now;
-    if(dialog.open){raf=requestAnimationFrame(frame);return;}
-    if(!document.hidden)clock+=dt;
+    raf=0;
+    if(frozen())return;
+    if(now-drawn<16.5){wake();return;}
+    const gl=view==='desk'||view==='palm';
+    if(dirty)resize();
+    if(gl&&!room.begin(now)){wake();return;}
+    const previous=clock,dt=Math.max(0,(now-last)/1000);
+    last=drawn=now;clock+=dt;
     const age=clock-switched;
     zoom+=(targetZoom-zoom)*(1-Math.exp(-dt*4));
     cover.style.opacity=String(1-ease(age/.42));
-    if(view==='desk')desk(age,previous);
-    else if(view==='eye')observe();
-    else if(view==='palm')palm(age);
-    else {audio.update(0);if(view==='balance')weigh(clock);}
+    let moving=age<.43;
+    if(view==='desk'){desk(age,previous);moving=true;}
+    else if(view==='eye'){
+      resize();observe();
+      moving ||= optic.lesson==='search'||(optic.lesson==='salt'&&clock-selected<3.1);
+    }
+    else if(view==='palm'){palm(age);moving=age<13||Math.abs(zoom-targetZoom)>.001;}
+    else {audio.update(0);if(view==='balance')moving=weigh(clock)||moving;}
     if(first){
       first=false;loading.remove();jaws(Number(jaw.value)/100);
       root.dataset.ready='true';
     }
-    raf=requestAnimationFrame(frame);
+    if(moving)wake();
+    else room.rest();
   }
-  raf=requestAnimationFrame(frame);
+  initialized=true;wake();
   window.addEventListener('hashchange',()=>{if(location.hash!=='#gallij')location.reload();},options);
   return {leave(){
-    cancelAnimationFrame(raf);observer.disconnect();removeGuide();events.abort();void audio.close();
-    scene.traverse(o=>{
-      if(o instanceof T.Mesh||o instanceof T.Sprite||o instanceof T.Points||o instanceof T.Line){
-        o.geometry.dispose();o.material.dispose();
-      }
-    });
-    renderer.dispose();root.remove();
+    stop();observer.disconnect();removeGuide();events.abort();void audio.close();
+    room.dispose();root.remove();
   }};
 }

@@ -91,6 +91,8 @@ void main() {
 // The two light sources are also visible in the brass. Use a striped reflection for
 // the tall window and a much narrower one for the flame, stretched on turned parts.
 const fragmentShader = /* glsl */ `
+vec3 safeUnit(vec3 a){return a*inversesqrt(max(dot(a,a),1e-22));}
+vec2 safeUnit(vec2 a){return a*inversesqrt(max(dot(a,a),1e-22));}
 varying vec3 P, N;
 varying vec2 U;
 uniform vec3 tint, wick, electrode;
@@ -98,10 +100,10 @@ uniform float breath;
 uniform float metal, lamp, arc, kind;
 uniform sampler2D noiseMap, ink;
 void main() {
-  vec3 n=normalize(N), v=normalize(cameraPosition-P);
+  vec3 n=safeUnit(N), v=safeUnit(cameraPosition-P);
   vec3 l=wick-P, s=electrode-P;
   float d=length(l), ds=length(s);
-  l/=d; s/=ds;
+  l/=max(d,.00001); s/=max(ds,.00001);
   vec3 r=reflect(-v,n);
   vec2 uv = vec2(P.x + P.z*.66, P.y + P.z*.48);
   vec3 grain=texture2D(noiseMap,uv*4.).rgb;
@@ -119,12 +121,12 @@ void main() {
   if(kind==3.) {
     float groove=sin(U.x*389.557);
     base*=.69+.29*groove;
-    n=normalize(n+vec3(n.z,0.,-n.x)*groove*.22);
+    n=safeUnit(n+vec3(n.z,0.,-n.x)*groove*.22);
   }
-  float rim=pow(1.-abs(dot(n,v)),3.);
+  float rim=pow(max(0.,1.-abs(dot(n,v))),3.);
   vec3 warm=vec3(1.,.658,.326)*lamp/(.63+7.3*d*d);
   vec3 blue=vec3(.46,.61,1.)*arc/(.29+16.*ds*ds);
-  vec3 cold=normalize(vec3(-.75,.82,-.74));
+  vec3 cold=safeUnit(vec3(-.75,.82,-.74));
   vec3 sky=vec3(.20,.26,.38);
   float D=max(0.,dot(n,l)), B=max(0.,dot(n,s));
   float fres=.35+rim*.9;
@@ -133,10 +135,10 @@ void main() {
   float windowLight=pow(max(0.,dot(r,cold)),8.);
   vec3 sheen=warm*(pow(u,24.)*.72+pow(u,350.)*2.5)+blue*(pow(e,22.)*.47+pow(e,390.)*1.9)
       +sky*(windowLight*1.2+rim*.62);
-  float strip=smoothstep(.82,.93,dot(normalize(r.xz),normalize(cold.xz)));
+  float strip=smoothstep(.82,.93,dot(safeUnit(r.xz),safeUnit(cold.xz)));
   float bars=.25+.75*smoothstep(.04,.1,abs(fract((r.x-r.z)*6.)-.5));
   sheen+=sky*strip*bars*smoothstep(-.45,.0,r.y)*1.25;
-  sheen+=warm*pow(max(0.,dot(normalize(r.xz),normalize(l.xz))),95.)*max(0.,1.-abs(l.y-r.y)*2.);
+  sheen+=warm*pow(max(0.,dot(safeUnit(r.xz),safeUnit(l.xz))),95.)*max(0.,1.-abs(l.y-r.y)*2.);
   c+=sheen*mix(vec3(.065),(.3+base)*fres,metal);
   if(metal>.55) {
     // A partial whorl on the telescope and a mottled patina in its turned ridges.
@@ -157,12 +159,12 @@ void main() {
     c=(c+lamp*vec3(.125,.082,.036)*exp(-dot(q,q)*8.))*(.23+.77*shade);
   }
   if(kind==4.) {
-    float g=1.-abs(dot(n,v));
+    float g=max(0.,1.-abs(dot(n,v)));
     c=base*.22+sheen*.73+(.07+pow(g,3.)*.75)*vec3(.64,.8,.91);
     c+=vec3(.48,.63,1.)*arc*pow(max(0.,1.-9.*abs(P.y-.158)),10.)*.43;
     gl_FragColor=vec4(c,clamp(.105+g*.44+length(sheen)*.34,0.,1.));return;
   }
-  gl_FragColor=vec4(c/(1.+c*.32),1.);
+  gl_FragColor=vec4(c/max(1.+c*.32,vec3(.00001)),1.);
 }`;
 
 export function halo() {
