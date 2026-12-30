@@ -324,6 +324,8 @@ export async function play(host:HTMLElement){
       pin.style.left=(1+eye.x)*50+'%';pin.style.top=(1-eye.y)*50+'%';
       const [date,at]=place(u);
       set(where,at);set(when,date);set(line,words(u));
+      line.classList.toggle('ny-short',u.stage==='catch'||u.stage==='caught');
+      line.classList.toggle('ny-float',u.stage==='drift');
       if(paused&&panel.querySelector('.ny-notes')){
         const page=lesson(u);
         $('.ny-notes').replaceChildren(...page.lines.map(text=>{

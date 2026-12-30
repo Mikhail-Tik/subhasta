@@ -163,6 +163,38 @@ export function cabin(withHand=true){
       body.box(s*.71,-.157+j*.063,-.697,.069,.012,.02,j===0?0x65a7b5:silver);
     }
   }
+  if(!withHand){
+    // Observation port inspired by NASA Reference Guide to the ISS,
+    // NP-2015-05-022-JSC, Cupola, p. 35. Reconstructed layout.
+    // A blue handrail on two bent brackets bolted to the frame.
+    const blue=0x3563a4;
+    const grip=new V(-.488,0,-.732);
+    for(const sign of [-1,1]){
+      const bend=grip.clone().addScaledVector(Y,sign*.161);
+      const base=bend.clone().add(new V(-.018,sign*.038,-.036));
+      body.pipe(bend,base,.014,blue,18);
+      body.pipe(base,new V(base.x,base.y,-.87),.014,silver,18);
+      body.pipe(base.clone().addScaledVector(Z,-.023),new V(base.x,base.y,-.854),.028,charcoal,18);
+      body.place(new T.SphereGeometry(.014,16,12),bend,blue);
+    }
+    body.pipe(grip.clone().addScaledVector(Y,-.161),grip.clone().addScaledVector(Y,.161),.014,blue,18);
+    // A marker on the dark rim. Follow the ring so nothing floats.
+    const tab=new T.BoxGeometry(.071,.024,.004).rotateZ(.77);
+    body.place(tab,new V(-.305,.314,-.827),0xf4863d);
+    // Robot workstation. The blue-green reticle is illustrative.
+    body.box(.515,.046,-.752,.104,.064,.173,charcoal);
+    body.box(.463,.045,-.675,.16,.134,.031,0x253041);
+    body.box(.463,.049,-.658,.145,.103,.005,0x0c1722);
+    body.box(.463,.049,-.654,.136,.093,.003,0x185765);
+    for(let i=-3;i<=3;i++){
+      const k=i*.014;
+      body.box(.463+k,.049,-.652,.001,i?.009:.077,.001,0x95dcd8);
+      if(Math.abs(i)<3)body.box(.463,.049+k,-.651,.009,.001,.001,0x95dcd8);
+    }
+    body.box(.463,.049,-.650,.117,.001,.001,0x95dcd8);
+    body.place(new T.TorusGeometry(.023,.00086,5,40),new V(.463,.049,-.649),0xb0fff0);
+    for(let i=0;i<6;i++)body.box(.403+i*.014,-.012,-.658,.009,.005,.005,i===0?0x9be8bb:silver);
+  }
   room.add(body.mesh());
   const {hand,pose}=withHand?palm():{hand:new T.Group(),pose:(_t:number,_u:number)=>{}};room.add(hand);
   return {room,pose,slide:(u:number)=>{hand.position.y-=u*.57;hand.position.z-=u*.93;}};

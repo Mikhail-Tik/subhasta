@@ -54,3 +54,5 @@
 .ny .ny-course svg{width:clamp(25px,4.7vh,48px);height:auto}
 .ny .ny-course button:is([aria-pressed=true],:hover){color:#ffcb67;transform:scale(1.26);outline:0}
 .ny .ny-burn,.ny-paused .ny-course{display:none}
+.ny footer.ny-short{text-align:left;right:auto}
+.ny footer.ny-float{bottom:auto;top:18%}

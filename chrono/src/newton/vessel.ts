@@ -20,7 +20,7 @@ export function plume(streak:boolean){
   ctx.putImageData(pixels,0,0);
   const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;
   const geo=new T.PlaneGeometry(1,1).translate(streak?-.405:-.5,0,0);
-  const mat=new T.MeshBasicMaterial({map,depthWrite:false,transparent:true,blending:T.AdditiveBlending,side:T.DoubleSide});
+  const mat=new T.MeshBasicMaterial({map,depthWrite:false,transparent:true,blending:streak?T.AdditiveBlending:T.NormalBlending,side:T.DoubleSide});
   mat.forceSinglePass=true;
   return new T.Mesh(geo,mat);
 }
@@ -37,7 +37,7 @@ export function positionCraft(ship:T.Mesh,jet:ReturnType<typeof plume>,u:State,t
   const drag=2.38*stay;
   const x=(-.045+.046*Math.sin(u.t*.67)-2.44*approach+(down?0:sign*1.1*depart))*fit;
   ship.position.set(x+drag*u.dragX,.062+.017*Math.sin(u.t)-drag*u.dragY-(down?.82*depart:0),-2.6);
-  ship.scale.setScalar(.203*fit*(1-.57*depart)*(1-smoothstep(.03,.83,chart)));
+  ship.scale.setScalar(.203*fit*(1-.57*depart)*(1-smoothstep(.04,.98,chart)));
   const rest=new T.Quaternion().setFromEuler(new T.Euler(.17,-.54+.081*Math.sin(.54*u.t),.135));
   const attitude=new T.Quaternion().setFromEuler(down?new T.Euler(1.39,0,.12):new T.Euler(0,sign*1.36,.68));
   ship.quaternion.copy(rest).slerp(attitude,heading);
@@ -48,7 +48,7 @@ export function positionCraft(ship:T.Mesh,jet:ReturnType<typeof plume>,u:State,t
     // Keep the plane of the plume broadside to the observer, even
     // during a radial impulse.
     jet.quaternion.premultiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),down?Math.PI/2:-.68));
-    jet.scale.set(2.87*fire,1.36+.17*Math.sin(time*33),1);
+    jet.scale.set(2.96*fire,1.66+.17*Math.sin(time*33),1);
     jet.material.opacity=fire;
   }
 }
