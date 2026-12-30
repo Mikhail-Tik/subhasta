@@ -38,3 +38,15 @@ it('leaves room for the people by the fire to move past the pack', () => {
     }
   }
 });
+
+it('keeps the clearing and every shelter, fire and figure clear of the new growth', () => {
+  const sites = scene.groves!.flatMap(g => g.at ?? []).filter(([x]) => x < -40);
+  expect(sites.length).toBeGreaterThan(0);
+  for (const [x, z] of sites) {
+    for (const c of scene.clutter!) for (const [a, b] of c.at) {
+      const margin = c.kind === 'shalash' ? 2.4 : c.kind === 'campfire' ? 2 : 0.8;
+      expect(Math.hypot(x - a, z - b), [c.kind, x, z, a, b].join(' ')).toBeGreaterThan(margin);
+    }
+    for (const f of scene.people!) expect(Math.hypot(x - f.at[0], z - f.at[1]), f.id).toBeGreaterThan(1);
+  }
+});
