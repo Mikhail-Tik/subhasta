@@ -1,3 +1,11 @@
+import { watering,handleAt } from './watering';
+import { roadfolk } from './roadfolk';
+import { miles } from './miles';
+import { hill } from './glass';
+import { daylight, ease } from './way';
+import { ear } from './hoof';
+import { sound } from './sound';
+import { skinReady, warmSkin } from '../room/skin';
 import { isVisit, visit } from './visits';
 import { Journey, isGait } from './journey';
 import { mountTime, smooth } from './ride';
@@ -58,27 +66,64 @@ export async function startCourier(host: HTMLElement) {
   resize();
   frame('main');
   const clock = { value: 0 }, u = morning(clock);
-  const assets = await wardrobe();
+  const [assets] = await Promise.all([wardrobe(), skinReady()]);
+  warmSkin(renderer);
   const horse = mount(u, assets), man = officer(courier, assets), leather = reins(), mist = exhale(u);
   const atFire = camp(scene, u, assets, camera);
   scene.add(horse.mesh, man.mesh, leather.mesh, mist.mesh);
   scene.fog = new T.FogExp2(0x8797b8, .026);
-  scene.add(sky(u), wood(u), land(u, assets.maps), meadow(u), boughs(u, assets.maps));
-  const rim = new T.DirectionalLight(0xffe1be, 1.05);
+  const dome = sky(u), field = land(u, assets.maps), copse = wood(u), blades = meadow(u), branches = boughs(u, assets.maps);
+  const road = miles(scene, u), site = hill(scene, camera), audio = sound();
+  scene.add(dome, copse, field, blades, branches);
+  const rim = new T.DirectionalLight(0xffc688, 1.9);
   rim.position.set(-1, 1, -4);
   const near = new T.PointLight(0xffa456, 5, 5);
   near.position.set(.57, .91, 1.87);
-  scene.add(new T.HemisphereLight(0xb3d1ff, 0x686976, .64), rim, near);
+  const skyLight = new T.HemisphereLight(0xbad5ff, 0xcea588, 1.27);
+  scene.add(skyLight, rim, near);
+  const fog = scene.fog;
+  const cold = new T.Color(0x8797b8), pale = new T.Color(0xc9c2ae);
 
   const journey = new Journey(course());
+  const folk = roadfolk(scene, camera, u);
+  const water=watering(scene,camera,u),handle=new T.Vector3();
+  const roadView=new T.Frustum(),projection=new T.Matrix4();
   let riding = false, observer: Mark | undefined;
-  function pose(s: number) {
+  function pose(s: number,warm=false) {
     clock.value = s;
+    const day = u.day.value = daylight(s);
+    const watch = journey.watch;
+    u.glass.value = watch.iris;
+    const east=ease(9,99,camera.position.x);
+    rim.position.set(-.08+.94*east,.18+.26*day,-.96+.45*east);
+    rim.intensity = 1.58-.43*day;
+    skyLight.intensity = 1.19-.16*day;
+    fog.color.lerpColors(cold, pale, day);
+    fog.density = .026-.012*day;
     const ride = riding && (journey.inSaddle || journey.ride.beside.side) ? journey.ride : undefined;
     const bit = horse.pose(s, ride);
     if (observer) frame(observer);
     else if (riding) optics.focus(journey.frame(camera, horse.mesh), journey.side ? .38 : .026 + .15 * journey.back);
-    const grip = man.pose(s, horse.mesh, ride, journey.progress, !observer && journey.eyes);
+    const grip = man.pose(s, horse.mesh, ride, journey.progress, !observer && journey.eyes, watch.lift, handleAt(journey,bit,handle),watch.spin,watch.nod);
+    const range = site.update(journey, grip.right, s,warm);
+    if (range) optics.focus(range, .119-.113*watch.iris);
+    const nearWater=water(journey,grip.right,bit,s,warm);
+    if(nearWater)optics.focus(nearWater,.115);
+    optics.light(day, watch.iris);
+    const x = camera.position.x;
+    camera.updateMatrixWorld();
+    roadView.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+    dome.position.copy(camera.position);
+    copse.visible = x<345;
+    blades.visible = branches.visible = x<133;
+    for (let i = 0; i<field.children.length; i++) {
+      const dx = x-38-50*(i-1);
+      const mesh = field.children[i] as T.Mesh;
+      mesh.visible = (i === 0 ? x<314 : dx >= -267 && dx<317)
+        && roadView.intersectsBox(mesh.geometry.boundingBox!);
+      if (i && mesh.visible)mesh.geometry.setIndex(dx < -63 || dx > 113 ? mesh.userData.far : mesh.userData.near);
+    }
+    road(x,warm,roadView);
     u.mountFrame.value.set(horse.mesh.position.x, horse.mesh.position.z,
       Math.sin(horse.mesh.rotation.y), Math.cos(horse.mesh.rotation.y));
     u.riderFrame.value.set(man.mesh.position.x, man.mesh.position.z, journey.progress, journey.ride.lean);
@@ -87,15 +132,27 @@ export async function startCourier(host: HTMLElement) {
       u.prints.value[i].set(f.x, f.z, f.lift);
     }
     leather.update(bit, grip.right, s, grip.left, grip.split, grip.reverse);
-    mist.update(bit);
-    atFire(s, ride?.columnTime, false, ride?.reactions, ride?.passage.motion);
+    mist.update(bit, s+(ride ? ride.breath-ride.elapsed : 0),ride?.water.drink);
+    folk.update(journey,s);
+    atFire(s, ride?.columnTime, false, ride?.reactions, ride?.passage.motion,ride?.queue);
   }
+  const cue=new T.Vector3();
   function draw(seconds: number) {
-    const arrival = smooth(journey.ride.arrival);
-    caption?.(riding, journey.noRoom, journey.standing, arrival);
+    const arrival = Math.max(smooth(journey.ride.arrival), ease(14, 55, journey.ride.x));
     optics.depart(arrival);
     pose(seconds);
     optics.draw(scene);
+    if(caption) {
+      const w=journey.watch, r=journey.ride;
+      const hint=w.line(r);
+      if(hint) {
+        cue.copy(r.water.here ? handle : site.at).project(camera);
+        if(cue.z>1 || cue.z< -1)cue.set(0,-.44,0);
+      } else cue.set(0,-.44,0);
+      const cx=T.MathUtils.clamp(50+cue.x*50,23,77);
+      const cy=T.MathUtils.clamp((w.holding?73:61)-cue.y*50,17,84);
+      caption(riding,journey.noRoom,journey.standing,arrival,hint,cx,cy,r.water.holding||w.observing);
+    }
   }
   const params = new URLSearchParams(location.search);
   let paused = params.has('still');
@@ -106,6 +163,7 @@ export async function startCourier(host: HTMLElement) {
     riding = false;
     paused = false;
     frame('main');
+    audio.reset();
     seconds = 2;
   }
   function shoot(t: number, view = 'main') {
@@ -126,9 +184,11 @@ export async function startCourier(host: HTMLElement) {
   }
 
   let caption: ReturnType<typeof card> | undefined;
-  pose(2);
+  pose(2,true);
   atFire(2, 2, true);
   for (const map of Object.values(assets.maps)) renderer.initTexture(map);
+  road(0, true);
+  folk.update(journey,2,true);
   await optics.prepare(scene);
   atFire(2);
   draw(2);
@@ -141,8 +201,7 @@ export async function startCourier(host: HTMLElement) {
     }
   }
   host.appendChild(renderer.domElement);
-  caption = card(host);
-  caption(riding);
+
   journey.bind(renderer.domElement, () => {
     if (riding) return;
     riding = true;
@@ -150,6 +209,17 @@ export async function startCourier(host: HTMLElement) {
     journey.ride.columnTime = seconds + mountTime;
     journey.progress = Number.EPSILON;
   }, reset);
+  caption = card(host, () =>{
+    const w = journey.watch;
+    if (!w.source)return false;
+    w.read = !w.read;
+    return true;
+  },()=>{
+    if(journey.standing&&!journey.ride.water.here&&!journey.watch.source) journey.changeSeat();
+    else if(journey.watch.source && journey.ride.speed && !journey.ride.encounters.asking)journey.target=0;
+    else journey.act();
+  },()=>journey.ride.encounters.answer(true));
+  caption(riding);
   addEventListener('resize', () => { resize(); draw(seconds) });
   addEventListener('keydown', e => {
     if (riding) return;
@@ -163,9 +233,22 @@ export async function startCourier(host: HTMLElement) {
     stage: { renderer }, firstFrame: true,
     seek(t: number, view = 'main') { shoot(60 * t, view) },
   };
+  // A film advances the same Journey in fixed steps, then reads the
+  // freshly painted canvas. Never expose a driving interface on live rides.
+  if (params.has('still')) Object.assign(window.__chrono as object, {
+    journey, record() {
+      riding = paused = true; observer = undefined;
+      seconds = 2+journey.time;
+      draw(seconds);
+      return ear(journey.ride, journey.watch.holding);
+    },
+  });
   const frameElement = window.frameElement;
   frameElement?.addEventListener('release', () => {
     renderer.setAnimationLoop(null);
+    audio.dispose();
+    site.dispose();
+    folk.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
   }, { once: true });
@@ -175,6 +258,7 @@ export async function startCourier(host: HTMLElement) {
     last = now;
     if (paused) return;
     if (riding) journey.advance(dt);
+    audio.update(journey.ride, journey.watch.holding);
     seconds += dt;
     draw(seconds);
   });

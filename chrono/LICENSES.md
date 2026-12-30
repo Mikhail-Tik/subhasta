@@ -62,6 +62,29 @@
 
 Vite 8.3.8 (MIT), TypeScript 7.0.2 (Apache-2.0), Vitest 5.1.0 (MIT), Zod 4.6.7 (MIT), `@types/three` 0.187.0 (MIT).
 
+### G-7 · Дорога гонца
+
+* [Parque Eduardo VII, Lisboa, Portugal - Crowd waiting for a parade](https://archive.org/details/aporee_22040_25598), mamuts@gma... (имя в каталоге radio aporee), Лиссабон, 9 марта 2014, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). В `src/field3d/courier/murmur.mp3` и записях проезда использован фрагмент 01:52,00–01:56,32. Переведён в моно, обрезан по частотам, изменены уровень, начало и затухание. Дальний гул людей служит звуковой реконструкцией, слов участников событий в нём нет.
+* Грунт дороги, новые деревья, мост, дома, оправа и линзы, рисунок ветра, шагов, колёс и сбруи — собственная работа проекта. Для наблюдателя использован общий набор лиц и материалов ChronoGlobe.
+* G-7, шаг 6. Ведро, колодец, ручной барабан, узлы, подводы, следы батареи и звук воды сделаны в проекте. Встречные используют общую геометрию и лица P-17, лес — функции L-106/107. В cavalry.gz упакованы без изменения три прежних GLB гонца, их авторы и условия те же, что у исходников.
+
+### G-7 · Шаг 7. Звук дороги
+
+В `src/field3d/courier/roadside.mp3` собраны фрагменты натурных записей. В `footfalls.wav` первые удары по грунту и настилу. Дорожки обрезаны, отфильтрованы, выровнены по уровню и сведены в моно, 24 кГц. В игре расположение звука задаётся при воспроизведении. Размеры отрезков в отсчётах приведены в `takes.ts`. Прежний гул людей из `murmur.mp3` сохраняет свою отдельную атрибуцию CC BY 3.0 выше.
+
+Собрания USC, Sunset Editorial и Red Library, оцифровка Крейга Смита (Craig Smith), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Дыхание, экипаж и птица взяты прямо из архивов. Остальные фрагменты — из набора V-10, `ab018224`, `docs/audio/foley/LICENSE.txt` и `chrono/SOUND.md`.
+
+- [Red Library Animals Horses 4](https://archive.org/details/Red_Library_Animals_Horses_4) — R23-49 Horse Breathing, R23-54 Horse Carriage in Distance, R22-05 Two Horses on Dirt Road.
+- [Red Library Animals Birds](https://archive.org/details/Red_Library_Animals_Birds) — R01-32 Small Bird Echoes in Forest. Вид птицы и точка записи не установлены.
+- [Gold Tape 38 Horses](https://archive.org/details/GOLD_TAPE_38_Horses) — G38-05 Horse Walks on Wood Floor, G38-08 Horses Snorting, G38-16 Four Horse Snorts.
+- [Red Library Foley Props 1](https://archive.org/details/Red_Library_Foley_Props_1) — R12-62 Bridle and Leather Foley. [Red Library Footsteps 4](https://archive.org/details/Red_Library_Footsteps_4) — R27-40 March on Gravel Road.
+- [Red Library Water 2](https://archive.org/details/Red_Library_Water_2) — R27-10 Water Pours into Tub, R27-11 Water Splash Into and Out of Tub, R27-12 Heavy Splashing in Water.
+- [Gold Tape 27 Creaks](https://archive.org/details/GOLD_TAPE_27_Creaks) — G27-04 Wood Pulley Creak. [SSE Wood](https://archive.org/details/SSE_Library_WOOD) — деревянная бочка, WOODImpt_Wooden barrel drop, several_CS_USC. Скрип блока и удар бочки служат заменами для ступицы и ведра.
+
+Ветер в пшенице — Frank Schulte, Лонгсдорф, Люксембург, 7 августа 2012. [LongsdorfnordlichKornfeldimWind.mp3](https://archive.org/details/aporee_14377_16731), [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/), из V-10. Пространство, темп, звучание травы, воды при питье и все привязки к действию — реконструкция. Никакая из этих записей не документирует 1812 год.
+
+Уши, пряди, верхний ремень, дужка, вода, перевязи и завязки выполнены в проекте. Для шерсти использован приём из `codex/torzhok`, 719eecb6, на той же основе G-1. Лица встречных — общий набор проекта P-17.
+
 ## «Восток» · 12 апреля 1961 года
 
 В [карточке материалов](briefs/gagarin-1961/shag-2/licences.md) перечислены модели и карты

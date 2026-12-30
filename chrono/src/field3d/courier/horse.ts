@@ -29,6 +29,18 @@ function skin(k: Carving, list: Volume[], near: Volume[], axis: V3[], rows: numb
   }
 }
 
+// Thin folded pinna. The two edges turn inwards, the tip leans
+// towards the other ear. The guard hairs use the very same edge.
+function pinna(s:number, t:number, x:number, z:number):V3 {
+  const round=Math.sin(t*Math.PI), curl=Math.max(0,-z);
+  const w=.00035+Math.sqrt(1-t)*(.018+.021*t+.011*round);
+  return [
+    s*(.049+.037*t+.012*round-.014*t**5+x*w),
+    1.846+.143*t+.005*round*x-.008*t**7,
+    -1.018-.039*t+.008*round+w*(z*.71-.32*x)+.034*round*curl**2-.009*round*x**4,
+  ];
+}
+
 function face(k: Carving) {
   const rnd = dice(50);
   for (const s of [-1, 1]) {
@@ -36,14 +48,22 @@ function face(k: Carving) {
     k.rows(28, 36, true, (j, i) => {
       const t = j / 27, a = i / 36 * 2 * Math.PI, x = Math.sin(a), z = Math.cos(a);
       const rim = Math.sin(Math.PI * t);
-      const width = .0004 + Math.sqrt(1 - t) * (.026 + .029 * rim);
-      const hollow = Math.max(0, -z) ** 3 * rim * .034;
-      const depth = width * (.69 * z - .26 * x * s) + hollow;
-      const rolled = z < 0 && Math.abs(x) > .72;
-      k.vertex([s * (.052 + .044 * t + .012 * rim * (t - .62) + x * width), 1.841 + .15 * t - .013 * rim * x,
-        -1.026 + .019 * rim - .021 * t + depth],
-        [s * x, .19, z], rolled ? 0x86583e : z < 0 ? 0x895546 : 0x503020, EAR, z < 0 ? .8 - .51 * rim : .86);
+      const inner=z<0 && Math.abs(x)<.81;
+      const rolled=z<0 && Math.abs(x)>.81;
+      const norm:V3=inner?[s*x*.49,.08,-.9]:[s*(x+.26*z),.04+.46*t,z-.17*x];
+      k.vertex(pinna(s,t,x,z),norm,rolled?0x936240:inner?0x8e4836:0x42251d,
+        EAR,inner?.81-.5*rim:.98-.46*t);
     });
+    // The edge of the crownpiece bends behind the ear, under the forelock.
+    for(const j of [-1,0,1]){
+      const path:V3[]=[];
+      for(let i=0;i<=16;i++){
+        const t=i/16;
+        path.push([s*(.078+.018*Math.sin(t*3.1)-.078*t*t),1.812+.083*Math.sin(t*1.53),
+          -.996-.063*t+.009*j]);
+      }
+      k.line(path,j?.00081:.011,j?0x906543:0x352016,LEATHER,1,22,[0,0,1]);
+    }
     // Dark limbus and tear line; the bright edge sits inside the upper lid.
     k.oval([s * .087, 1.756, -1.172], [.017, .015, .023], 0x251509, EYE, s * .31, -.23);
     k.oval([s * .1, 1.756, -1.176], [.005, .006, .014], 0x090706, EYE, s * .31, -.23);
@@ -99,26 +119,44 @@ function face(k: Carving) {
 
 function hair(k: Carving) {
   const rnd = dice(1773), colour = () => [0x1f1917, 0x30211b, 0x191415, 0x40271f][Math.floor(rnd() * 4)];
+  // Broken guard hairs on the ear rim pick up the light individually.
+  const tips=dice(193);
+  for (const s of [-1,1]) for (let i=0;i<93;i++) {
+    const t=.14+.831*tips(), side=i%2?-1:1;
+    const [x,y,z]=pinna(s,t,side*.96,-.28);
+    k.line([[x,y,z],[x+s*side*.002,y+.004,z-.001],[x+s*side*.0004,y+.005+tips()*.007,z+.002]],
+      .00044,i%5?0x4e3122:0xba905c,EAR,.04,4);
+  }
   // A dark continuous undercoat, then overlapping, tapering locks. Sink
   // each root into the crest instead of exposing blunt ends from the saddle.
   k.rows(94, 24, false, (j, i) => {
-    const t = .068 + .91 * j / 93, a = -.46 + i / 23 * 1.92;
+    const t = .068 + .91 * j / 93, a = -.34 + i / 23 * 1.78;
     const { p, y, z } = along(CREST, t);
     const x = Math.sin(a), dy = -Math.cos(a) * z, dz = Math.cos(a) * y;
-    const r = reach(BODY, p, x, dy, dz, .5) + .017 + .005 * Math.sin(37 * t)
+    const r = reach(BODY, p, x, dy, dz, .5) + .017 + .012 * Math.sin(37 * t) + .004*Math.sin(71*t)
       - .041 * ((i / 23 - .5) * 2) ** 4 - .034 * ((j / 93 - .5) * 2) ** 8;
-    k.vertex([x * r, p[1] + dy * r, p[2] + dz * r], [x, dy, dz], 0x211913, MANE);
+    k.vertex([x * r, p[1] + dy * r, p[2] + dz * r], [x, dy, dz], 0x100d0c, MANE);
   });
-  for (let i = 0; i < 562; i++) {
-    const t = .12 + .88 * rnd(), length = (.65 + .56 * rnd() + .13 * Math.sin(t * 47)) * 1.85;
-    const points: V3[] = [];
-    for (let j = 0; j <= 8; j++) {
-      const h = j / 8, { p, y, z } = along(CREST, Math.max(.008,t - h * (.165 + .066 * Math.sin(17 * t) + .041 * Math.sin(47 * i)))), a = -.45 + .19 * Math.sin(15 * i) + h * length + .06 * Math.sin(h * 7 + t * 38);
-      const x = Math.sin(a), dy = -Math.cos(a) * z, dz = Math.cos(a) * y;
-      const r = reach(BODY, p, x, dy, dz, .5) + .019 + .004 * rnd() - .041 * (1 - step(0, .30, h));
-      points.push([x * r, p[1] + dy * r - .043 * h * h, p[2] + dz * r + .009 * Math.sin(6 * h + 33 * t)]);
+  // Long curved clumps with shorter loose ends on both sides of the
+  // crest. Share the broad wave within a lock, not the length or curl.
+  for (let m=0;m<48;m++) {
+    const root=.09+.9*(m+rnd())/48, side=m%11===1?-1:1;
+    const length=1.21+.81*rnd(), sweep=.13+.21*rnd(), wave=rnd()*6;
+    const rise=.022+.039*rnd(), dark=colour();
+    for (let i=0;i<16;i++){
+      const t=Math.min(.995,root+.042*(rnd()-.5)), span=length*(.82+.36*rnd());
+      const loft=rise*(.71+.54*rnd()), phase=wave+rnd()*.94;
+      const points:V3[]=[];
+      for(let j=0;j<=9;j++){
+        const h=j/9, {p,y,z}=along(CREST,Math.max(.012,t-h*sweep));
+        const a=side*(-.33+h*span+.118*Math.sin(6*h+phase)+.086*Math.sin(10*h+wave));
+        const x=Math.sin(a), dy=-Math.cos(a)*z, dz=Math.cos(a)*y;
+        const r=reach(BODY,p,x,dy,dz,.5)+.018+.004*rnd()+loft*Math.sin(3.58*h)
+          -.037*(1-step(0,.21,h))+.019*h*h;
+        points.push([x*r,p[1]+dy*r-.036*h*h,p[2]+dz*r+.024*h*Math.sin(h*6+phase)]);
+      }
+      k.line(points,i<6?.0041:.00083+.00105*rnd(),i%3?dark:colour(),MANE,.018,15,[0,.58,1]);
     }
-    k.line(points, .0011 + rnd() * .00193, colour(), MANE, .026, 12, [0, .58, 1]);
   }
   for (let i = 0; i < 99; i++) {
     const x = (rnd() - .5) * .095, w = rnd();
@@ -219,7 +257,8 @@ export function mount(u: Air, assets: Wardrobe) {
   skin(k, skull, [...skull, ...NECK], FACE, 62, 56, .24, [9, 11]);
   face(k); hair(k); saddle(k);
   const neck = new T.Matrix4(), bit = new T.Matrix4();
-  const material = new T.ShaderMaterial({ uniforms: { ...u, tooling: { value: assets.maps.hide }, toolingNR: { value: assets.maps['hide-NR'] }, neck: { value: neck } }, vertexColors: true, side: T.DoubleSide, vertexShader: poseShader, fragmentShader: coatShader });
+  const listen={value:new T.Vector2()};
+  const material = new T.ShaderMaterial({ uniforms: { ...u, listen, tooling: { value: assets.maps.hide }, toolingNR: { value: assets.maps['hide-NR'] }, neck: { value: neck } }, vertexColors: true, side: T.DoubleSide, vertexShader: poseShader, fragmentShader: coatShader });
   const mesh = new T.Mesh(k.finish(), material);
   const { horse } = assets, rig = skeleton(horse);
   horse.traverse(o => {
@@ -241,7 +280,15 @@ export function mount(u: Air, assets: Wardrobe) {
   const pivot = new T.Matrix4().makeTranslation(0, 1.36, -.58);
   const turn = new T.Euler();
   function pose(t: number, ride?: Ride) {
+    // Near-side wheel, call at the bridge and the splash in the trough.
+    // An isolated sound turns the nearer ear first.
+    const startle=(age:number)=>step(.03,.23,age)*(1-step(.47,1.39,age));
+    listen.value.set(0,0);
     if (ride) {
+      const v=ride.encounters.visits;
+      const wheel=startle(v.push.time-5.15), call=startle(v.bridge.time-3.04);
+      const water=ride.water.state==='dip'?startle(ride.water.age-1.25):0;
+      listen.value.set(Math.max(wheel*.47,call*.6,water*.36),Math.max(call,water,wheel));
       const { x, z, yaw, lift, pitch, roll } = ride;
       const dx = .55 * Math.sin(yaw), dz = .55 * Math.cos(yaw);
       const slope = Math.atan2(surfaceHeight(x - dx, z - dz) - surfaceHeight(x + dx, z + dz), 1.1);
@@ -255,8 +302,12 @@ export function mount(u: Air, assets: Wardrobe) {
     solve(mesh.matrixWorld, ride);
     turn.set(-.026 + .054 * Math.sin(.84 * t) + .033 * Math.sin(t * 1.93), -.082 - .057 * Math.sin(t * .78), .013 * Math.sin(1.81 * t));
     if (ride) {
-      turn.x = .45 * turn.x + ride.hands * 1.56 - ride.pitch * .38;
-      turn.y = .35 * turn.y + ride.turn * .138;
+      turn.x = .45 * turn.x + ride.hands * 1.56 - ride.pitch * .38 - ride.exertion * (.167 + .037 * Math.sin(ride.breath * 1.78));
+      turn.y = .35 * turn.y + ride.turn * .138 - ride.thirst*.255;
+      const w=ride.water;
+      turn.x-=.187*ride.thirst;
+      turn.x+=(-.607-turn.x+.018*Math.sin(ride.breath*4.3)*w.contact)*w.drink;
+      turn.y+=(-.445-turn.y)*w.drink;
     }
     neck.makeRotationFromEuler(turn).premultiply(pivot).multiply(back);
     const phase = (t + 1.5) % 12, move = step(5, 5.65, phase) - step(8.8, 9.54, phase);
@@ -274,6 +325,7 @@ const poseShader = /* glsl */ `
   uniform float time;
   #include <skinning_pars_vertex>
   uniform mat4 neck;
+  uniform vec2 listen;
   attribute float kind;
   varying vec3 rest,pos,N,pigment;
   flat varying int surface;
@@ -288,13 +340,23 @@ const poseShader = /* glsl */ `
     vec3 p=transformed;
     float w=(1.-smoothstep(-.91,-.49,p.z))*smoothstep(.99,1.21,p.y);
     if(surface==5) {
-      float turn=smoothstep(.55,.96,sin(time*1.18+step(0.,p.x)*2.1));
-      p.z+=max(0.,p.y-1.861)*turn*.55;
-      p.x+=sign(p.x)*max(0.,p.y-1.873)*turn*.21;
+      float side=sign(p.x), h=smoothstep(1.854,1.981,p.y);
+      float attention=side<0.?listen.x:listen.y;
+      float flick=pow(.5+.5*sin(1.86*time+side*2.12+.93*sin(time*.94)),6.);
+      float a=side*(.36+.23*sin(time*1.32+side)+max(1.45*attention,1.16*flick))*smoothstep(1.849,1.924,p.y);
+      mat2 yaw=mat2(cos(a),sin(a),-sin(a),cos(a));
+      vec2 pivot=vec2(.051*side,-1.017);
+      p.xz=pivot+yaw*(p.xz-pivot);
+      p.z+=h*(.052*max(flick,attention)+.013*sin(time*2.3+side));
+      objectNormal.xz=yaw*objectNormal.xz;
     }
     if(surface==1){
       if(p.z>.8) p.x+=.145*max(0.,1.24-p.y)*sin(time*1.51+p.y*1.4);
-      else p.x+=.004*sin(2.7*time+33.*p.z+3.*p.y);
+      else {
+        float lift=smoothstep(1.36,1.68,p.y);
+        p.x+=lift*(.008*sin(5.1*time+17.*p.z+3.*p.y)+.005*sin(time*3.7+p.x*56.+p.z*49.));
+        p.y+=lift*.005*sin(4.8*time+8.*p.z+p.x*17.);
+      }
     }
     if(p.z>-.44 && p.z<.5) p.x*=1.+.013*sin(time*1.79)*max(0.,1.-abs(p.y-1.15)*3.4);
     p=mix(p,(neck*vec4(p,1.)).xyz,w);
@@ -303,6 +365,7 @@ const poseShader = /* glsl */ `
     gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
   }`;
 const coatShader = /* glsl */ `
+  uniform float day;
   uniform sampler2D grain,tooling,toolingNR;
   uniform mat4 modelMatrix;
   varying vec3 rest,pos,N,pigment;
@@ -338,18 +401,35 @@ const coatShader = /* glsl */ `
       float nap=noise2(vec2(rest.z-.41*rest.y,rest.x+.32*rest.y)*vec2(64.,782.));
       c=mix(c,c*vec3(.63,.425,.245)*(.69+.58*nap),crest);
       shine=mix(.055+.031*lay,.009+.013*nap,crest);
+      float flank=smoothstep(.39,.74,rest.z)*smoothstep(4.,38.,cameraPosition.x);
+      vec2 coat=vec2(rest.x-.12*rest.y,rest.y-rest.z*.74+rest.x*rest.x*.41);
+      float strand=noise2(coat*vec2(357.,41.));
+      c*=mix(vec3(1.),vec3(.59,.439,.245)*(.57+.84*strand),flank);
+      shine*=1.-flank*.85;
+      float bay=smoothstep(1.29,1.59,rest.y)*(1.-smoothstep(-.55,-.28,rest.z));
+      vec2 brush=vec2(rest.x+.29*rest.z,rest.y+.21*rest.z);
+      float stroke=noise2(brush*vec2(114.,1014.)+.45*skin);
+      float muscle=rest.y-1.49+.42*(rest.z+.81)+.012*sin(rest.z*28.)-.056*abs(rest.x);
+      float vein=exp(-abs(muscle)*188.)-.69*exp(-abs(muscle-.005)*172.);
+      vec3 warm=vec3(.088,.037,.014)*(.51+.76*stroke+.39*fleck+.14*vein);
+      c=mix(c,warm,bay*(1.-.88*velvet)*.77*(1.-smoothstep(.27,.41,c.r)));
+      n=normalize(n+bay*vec3(.072*stroke,.073*vein,.024*lay));
+      shine=mix(shine,.006+.012*stroke,bay);
       polish+=57.*crest;
       n=normalize(n+.052*vec3(lay,skin,fleck));
     }else if(surface==1){
       // Use the direction of the whole lock for its sheen.
-      if(rest.z<-.35) n=normalize(.19*n+mat3(modelMatrix)*vec3(.6*rest.x,.66,-.21));
-      c*=.79+.24*lay+.13*fleck;
-      shine=.009;polish=12.;
+      if(rest.z<-.35) n=normalize(.63*n+mat3(modelMatrix)*vec3(.6*rest.x,.55,-.21));
+      c*=.35+.22*lay+.27*fleck;
+      shine=.0016+.001*fleck;polish=34.;
     }else if(surface==5){
       float velvet=texture2D(grain,vec2(rest.x*6.,rest.y*.87)).r;
-      c*=vec3(1.19,1.13,1.08)*(.77+.33*velvet);
+      float whorl=noise2(vec2(rest.x+.25*rest.y,rest.y)*vec2(1197.,96.));
+      c*=vec3(.89,.89,.78)*(.41+.37*velvet+.46*whorl);
+      c*=1.-.53*smoothstep(1.93,1.99,rest.y);
+      n=normalize(n+vec3(.12*whorl,.03*skin,0.));
       c+=vec3(.103,.042,.014)*pow(1.-abs(dot(n,eye)),3.);
-      shine=.019;
+      shine=.004;
     }else if(surface==2){
       c*=1.+skin*.34+fleck*.25;
       shine=.064;polish=54.;
@@ -364,7 +444,8 @@ const coatShader = /* glsl */ `
     }else if(surface==4){
       shine=.39;polish=170.;
     }
-    vec3 sky=normalize(vec3(-.18,.44,-.97));
+    float road=smoothstep(10.,70.,cameraPosition.x);
+    vec3 sky=normalize(mix(vec3(-.18,.44,-.97),vec3(.83,.21+day*.36,-.47),road));
     vec3 d=vec3(1.57,.8,2.24)-pos;
     vec3 fire=normalize(d);
     vec3 amber=vec3(1.,.376,.109)*6.8/(1.+dot(d,d));
@@ -372,11 +453,33 @@ const coatShader = /* glsl */ `
     float rim=pow(1.-facing,3.);
     vec3 light=vec3(.39,.52,.78)*(.56+.44*n.y)+vec3(1.,.74,.61)*max(dot(sky,n),0.)*1.51;
     light+=amber*max(0.,dot(fire,n));
+    light+=road*(.6+.4*n.y)*vec3(.27,.265,.21)*(.55+day);
     vec3 r=reflect(-eye,n);
     vec3 gloss=vec3(.58,.72,1.)*pow(max(0.,r.y),3.)*(.42+.23*fleck);
     gloss+=vec3(1.,.8,.69)*pow(max(0.,dot(r,sky)),polish*.3)*1.4+amber*pow(max(0.,dot(r,fire)),polish);
     vec3 edge=surface==0?vec3(.53,.32,.18):vec3(.7,.79,.94);
     vec3 rgb=c*light+gloss*shine+edge*rim*(.024+.17*shine)*max(0.,n.y+.32);
+    if(surface==1)rgb=c*light+gloss*shine+rim*vec3(.003,.0019,.001);
+    if(surface==5)rgb=c*light+gloss*shine+rim*vec3(.015,.012,.006);
+    if(surface==0 || surface==5){
+      // Short coat follows the grain of neck and jaw. Broken, grazing
+      // highlights follow hairs rather than a polished shell.
+      float ripple=noise2(vec2(rest.z+.43*rest.y,rest.y-.29*rest.z)*vec2(62.,530.));
+      float dapple=noise2(rest.yz*13.+rest.x*.64);
+      float ridge=rest.y-1.57+.94*(rest.z+.84)+.012*sin(31.*rest.z+rest.x);
+      float vein=(exp(-abs(ridge)*142.)-.71*exp(-abs(ridge+.006)*188.))
+          *smoothstep(-1.15,-1.,rest.z)*(1.-smoothstep(-.81,-.53,rest.z));
+      vec3 fur=mix(c,vec3(dot(c,vec3(.31,.53,.16))),.153)*vec3(.72,.84,.82);
+      float roots=smoothstep(1.41,1.72,rest.y)*smoothstep(-1.09,-.9,rest.z)*(1.-smoothstep(.018,.074,abs(rest.x)));
+      fur*=1.-.54*roots;
+      vec3 fill=vec3(.29,.319,.36)+max(0.,n.y)*vec3(.24,.306,.442)
+        +vec3(.56,.406,.236)*smoothstep(-.39,.94,dot(sky,n))
+        +amber*.42*max(0.,dot(fire,n));
+      float sheen=pow(max(0.,dot(normalize(eye+sky),n)),15.);
+      rgb=fur*fill*(.671+.36*ripple+.22*dapple+.19*vein)
+        +vec3(.013,.012,.009)*sheen*(.24+.76*ripple)+rim*vec3(.016,.011,.007);
+    }
+    if(surface==1)rgb*=vec3(.76,.77,.8);
     if(surface==7)rgb=c;
     gl_FragColor=vec4(rgb*(.56+.44*smoothstep(.0,.23,rest.y)),1.);
     #include <colorspace_fragment>
