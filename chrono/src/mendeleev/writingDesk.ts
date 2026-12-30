@@ -101,7 +101,7 @@ export function writingDesk(stage:Stage){
     age=Math.min(dawn,age+dt);clock+=dt;
     energy=Math.max(0,energy-dt);
     const awake=age>=dawn;
-    if(awake)delete area.dataset.waking;else area.dataset.waking='1';
+    if(awake)delete area.dataset.waking;else area.dataset.waking=age>=3.47?'paper':'head';
     const table:Look={x:0,y:distance,z:z0,yaw:0,pitch:-Math.PI*.5,roll:0,t:0,
       fov:Math.atan(h*r/(2*distance))*360/Math.PI,focus:distance,soft:.058};
     const face:Look={x:-.12,y:1.24,z:.86,yaw:.052,pitch:.048,roll:.003,t:0,fov:32,focus:13.45,soft:.31};

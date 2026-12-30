@@ -136,10 +136,17 @@ export function cards(root:HTMLElement,signal:AbortSignal,play:(key:Touch,gain?:
   function human(){auto=false;schedule()}
   area.addEventListener('pointerdown',e=>{
     if(held||!e.isPrimary||e.button!==0)return;
-    if(area.dataset.waking){skip();return}
+    // The hand can take the card as soon as it comes into view, even if
+    // the tilt down to the desk has not completely settled.
+    const takeEarly=!!area.dataset.waking&&area.dataset.waking==='paper'&&state.phase==='move';
+    if(area.dataset.waking){
+      skip();
+      if(!takeEarly)return;
+      delete area.dataset.waking;
+    }
     human();
     if(!['move','blank'].includes(state.phase))return;
-    const near=(e.target as HTMLElement).closest<HTMLElement>('.mf-as,.mf-pack');
+    const near=takeEarly?as:(e.target as HTMLElement).closest<HTMLElement>('.mf-as,.mf-pack');
     if(near){
       drag={card:near,x:e.clientX,y:e.clientY,active:false};
       area.setPointerCapture(e.pointerId);near.classList.add('mf-lift');
@@ -164,7 +171,7 @@ export function cards(root:HTMLElement,signal:AbortSignal,play:(key:Touch,gain?:
     if(active&&row)move(row,card===as);
     else if(active){
       note.textContent='Отпусти карточку над столбцом.';play('slip',.3);
-    }else if(card===as&&state.phase==='move')move(state.as,true);
+    }else if(card===as&&state.phase==='move')move(row||state.as,true);
     else if(card===pack)select(empty.find(v=>!state.blanks.includes(v))!);
   },{signal});
   area.addEventListener('pointercancel',()=>{cancel();human()},{signal});
