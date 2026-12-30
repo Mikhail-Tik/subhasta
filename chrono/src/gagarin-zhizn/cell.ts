@@ -205,10 +205,11 @@ export function mannequin(){
         vec3 N=normalize(n),V=normalize(v),r=reflect(V,N);
         float f=pow(1.-max(0.,dot(-V,N)),3.);
         float edge=r.y+.19*r.x;
-        float port=exp(-14.*abs(length(r.xy-vec2(.43,.19))-.24));
+        float port=smoothstep(.17,.38,r.x)*(1.-smoothstep(.54,.66,r.x))*smoothstep(.01,.21,r.y)*(1.-smoothstep(.24,.40,r.y));
         vec3 c=vec3(.004,.011,.018)+vec3(.09,.18,.27)*(f+.23*smoothstep(.02,.84,edge));
         c+=vec3(.42,.68,1.)*port*(.21+.69*f);
-        c+=vec3(.66,.52,.33)*exp(-79.*abs(edge-.085))*.28;
+        c+=vec3(.87,.63,.39)*exp(-62.*abs(edge-.20))*.19*smoothstep(-.36,.4,-r.x);
+        c+=vec3(.24,.48,.77)*exp(-36.*abs(edge+.07))*.24*smoothstep(-.4,.48,r.x);
         gl_FragColor=vec4(c,.91+.087*f);
         #include <colorspace_fragment>
       }`

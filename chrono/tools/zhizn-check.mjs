@@ -58,10 +58,25 @@ try {
     await page.waitForFunction(()=>window.__life.settled);
     await page.screenshot({type:'jpeg',quality:95,path:join(dir,name+'.jpg')});
   };
-  await page.goto(origin+'/chrono/index.html?view=zhizn'+(process.env.PROFILE?'&profile':'')+'#gagarin-1961');
+  const primary=process.argv.includes('--seven');
+  await page.goto(origin+'/chrono/index.html'+(primary?'#gagarin':'?view=zhizn'+(process.env.PROFILE?'&profile':'')+'#gagarin-1961'));
   await page.waitForFunction(()=>window.__life);
   const seek=async s=>page.evaluate(s=>window.__life.seek(s,true),s);
   const flag=n=>process.argv.includes('--'+n);
+  if(primary){
+    await page.setViewportSize({width:1152,height:648});
+    await seek(394);
+    await shot('night');
+    await page.keyboard.press('l');
+    await page.waitForFunction(()=>window.__life.settled);
+    assert.equal(await page.locator('#lamp').getAttribute('aria-pressed'),'true');
+    await page.evaluate(()=>document.querySelector('#life .info').hidden=true);
+    await shot('stars');
+    await page.keyboard.press('l');
+    await page.waitForFunction(()=>window.__life.settled);
+    assert.equal(await page.locator('#lamp').getAttribute('aria-pressed'),'false');
+    for(const t of [285,290,310,343,417]){await seek(t);await shot('glass'+t);}
+  }
   if(flag('six'))await (await import('./zhizn-six.mjs')).six(page,dir);
   if(flag('shots')||flag('preview')){
     if(flag("preview"))await page.setViewportSize({width:960,height:540});

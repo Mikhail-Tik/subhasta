@@ -223,8 +223,8 @@ vec3 knownStar(vec3 ray){
   float m=6.-k.z/32.;
   float alpha=smoothstep(0.,1.5,5.3-1.17*glare-m);
   float adapt=smoothstep(.0,1.22,-glare);
-  float flux=clamp(exp2((1.8-m)*.83),.13,3.)*(1.+2.6*adapt);
-  float width=max(.109,angular)*(.47+.11*flux);
+  float flux=clamp(exp2((1.8-m)*.83),.13,3.)*(1.+5.55*adapt);
+  float width=max(.109,angular)*(.47+.11*min(flux,3.)+.18*adapt);
   float d=dot(offset,offset)/(width*width);
   return mix(vec3(1.,.8,.59),vec3(.83,.92,1.),k.w/255.)*alpha*flux*(exp(-.92*d)+.032*exp(-.095*d));
 }
@@ -342,8 +342,8 @@ void main(){
       // Keep the measured bed, but blend snow by watershed, not by
       // the sign of each ETOPO gradient. Fir forest fills low ground.
       float basin=grain(xy*.0034+vec2(-57.,42.))+.47*catchment;
-      float altitude=bed.r+.10*basin;
-      frostLine=.06+.76*smoothstep(.034,.57,altitude)+.13*catchment+
+      float altitude=.94*bed.r+.18*basin;
+      frostLine=.04+.78*smoothstep(.072,.63,altitude)+.18*catchment+
         .12*ridge*smoothstep(.14,.56,bed.r)+.041*grain(xy*.093);
     }
     vec3 snow = mix(vec3(.09,.135,.165),vec3(.93,.96,.99),clamp(frostLine,0.,1.));
@@ -351,10 +351,19 @@ void main(){
     float lena=max(max(texture2D(relief,tile+dx*vec2(1,0)).b,texture2D(relief,tile-dx*vec2(1,0)).b),
                    max(texture2D(relief,tile+dx*vec2(0,1)).b,texture2D(relief,tile-dx*vec2(0,1)).b));
     if(modern>.5){
-      vec3 fir=mix(vec3(.014,.063,.055),vec3(.078,.165,.124),smoothstep(-.32,.32,grain(xy*.014+62.)));
+      vec3 fir=mix(vec3(.009,.045,.034),vec3(.109,.191,.124),smoothstep(-.32,.32,grain(xy*.014+62.)));
       snow=mix(fir,vec3(.86,.928,1.),smoothstep(-.03,.97,frostLine));
     }
-    vec3 valley=mix(snow,modern>.5?vec3(.60,1.07,1.36):vec3(.90,1.02,1.13),smoothstep(.035,.52,max(bed.b,lena*.59)));
+    float ice=smoothstep(.035,.52,max(bed.b,lena*.59));
+    if(modern>.5){
+      // Average across a source texel before mapping coverage. The previous
+      // maximum of four samples doubled the edges at grazing angles.
+      vec2 k=.76/vec2(textureSize(relief,0));
+      float bank=.4*bed.b+.15*(texture2D(relief,tile+k).b+texture2D(relief,tile-k).b+
+          texture2D(relief,tile+vec2(-k.x,k.y)).b+texture2D(relief,tile+vec2(k.x,-k.y)).b);
+      ice=smoothstep(.013,.7,bank)*(.73+.14*grain(xy*.062));
+    }
+    vec3 valley=mix(snow,modern>.5?vec3(.44,.71,.81):vec3(.90,1.02,1.13),ice);
     col = mix(col,(valley*.9+ground*.13)*(.99-.69*shade)*vec3(.88,.94,1.),land);
     if(orbitMode>1.5&&land<.5&&sea<.42&&ll.y>43.){
       // Sub-atlas relief is an illustration, locked to Earth in km. The
