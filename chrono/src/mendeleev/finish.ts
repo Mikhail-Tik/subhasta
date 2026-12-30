@@ -6,16 +6,16 @@ const N3 = `float h3(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += do
 float n3(vec3 p) { vec3 i = floor(p), f = p - i; f = f * f * (3. - 2. * f); return mix(mix(mix(h3(i), h3(i + vec3(1,0,0)), f.x), mix(h3(i + vec3(0,1,0)), h3(i + vec3(1,1,0)), f.x), f.y), mix(mix(h3(i + vec3(0,0,1)), h3(i + vec3(1,0,1)), f.x), mix(h3(i + vec3(0,1,1)), h3(i + vec3(1,1,1)), f.x), f.y), f.z); }
 float f3(vec3 p) { return .52 * n3(p) + .27 * n3(p * 2.1 + 3.) + .14 * n3(p * 4.3 + 7.) + .07 * n3(p * 8.9 + 1.); }`;
 
-export interface Finish extends T.MeshStandardMaterial { /** 0..1: how red-hot; what light it gives of itself */ own: { hot: { value: number }; self: { value: T.Color }; frost: { value: number }; /** how far the air has dulled the cut: 0 bright, 1 its crust */ dull: { value: number } } }
+export interface Finish extends T.MeshStandardMaterial { /** 0..1: how red-hot; what light it gives of itself */ own: { hot: { value: number }; self: { value: T.Color }; frost: { value: number }; /** how far the air has dulled the cut: 0 bright, 1 its crust */ dull: { value: number }; /** its own light shows only over this height */ over: { value: number } } }
 /** a portion: its colours are kept at its corners (tools/mendeleev/things.py); `through`: light goes into it, as into wax or spar */
 export function portion(through = 0, fine = 1): Finish {
   const m = new T.MeshStandardMaterial({ roughness: 1, metalness: 1 }) as Finish;
-  m.own = { hot: { value: 0 }, self: { value: new T.Color(0, 0, 0) }, frost: { value: 0 }, dull: { value: 0 } };
+  m.own = { hot: { value: 0 }, self: { value: new T.Color(0, 0, 0) }, frost: { value: 0 }, dull: { value: 0 }, over: { value: -9 } };
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, LIT, m.own, { through: { value: through }, fine: { value: fine } });
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 tone; attribute vec4 gloss; varying vec4 vTone; varying vec3 vGloss; varying vec3 vL, vW;')
       .replace('#include <project_vertex>', 'vTone = tone; vGloss = gloss.xyz; vL = position; vW = (modelMatrix * vec4(transformed, 1.)).xyz;\n#include <project_vertex>');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vTone; varying vec3 vGloss; varying vec3 vL, vW; float gDull = 0.; uniform mat3 normalMatrix; uniform vec3 lamp, glow, self; uniform float hot, dull, through, fine;\n${N3}`)
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vTone; varying vec3 vGloss; varying vec3 vL, vW; float gDull = 0.; uniform mat3 normalMatrix; uniform vec3 lamp, glow, self; uniform float hot, dull, over, through, fine;\n${N3}`)
       .replace('#include <color_fragment>', 'vec3 tint = pow(vTone.rgb, vec3(2.2)); float dirt = f3(vL * 38.); if (vGloss.z > .5) { gDull = smoothstep(.0, .55, dull * 1.55 - f3(vL * 20.)); tint = mix(tint, mix(vec3(.30, .28, .26), vec3(.52, .50, .46), f3(vL * 46.)), gDull * .86); } diffuseColor.rgb = tint * mix(1., .72 + .56 * dirt, smoothstep(.22, .5, vGloss.x));')
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vGloss.z > .5 ? mix(.07 + .10 * n3(vec3(vL.y * 260. + vL.x * 40., vL.x * 9., 3.)), .62, gDull) : clamp(vGloss.x + (f3(vL * 60.) - .5) * .34 * fine * smoothstep(.12, .6, vGloss.x), .06, 1.);')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vGloss.y * (1. - .85 * gDull);')
@@ -26,7 +26,7 @@ export function portion(through = 0, fine = 1): Finish {
       .replace('#include <opaque_fragment>', `{ vec3 L = lamp - vW, V = normalize(cameraPosition - vW); float d2 = dot(L, L); L = normalize(L); vec3 nw = normalize((vec4(normal, 0.) * viewMatrix).xyz);
         float back = pow(max(0., dot(-V, L)) * .5 + .5, 3.) * (.35 + .65 * max(0., 1. - dot(nw, V)));
         outgoingLight += tint * glow / d2 * through * (back * .9 + .10) * mix(vTone.a, 1., .4);
-        float k = hot * (.6 + .8 * n3(vL * 60. + vec3(0., time * .4, 0.))); outgoingLight += vec3(1., .055 + .42 * k * k, .012 * k) * k * k * 5.5; outgoingLight += self * (.65 + .7 * f3(vL * 26. + vec3(0., time * .25, 0.))); }\n#include <opaque_fragment>`)
+        float k = hot * (.6 + .8 * n3(vL * 60. + vec3(0., time * .4, 0.))); outgoingLight += vec3(1., .055 + .42 * k * k, .012 * k) * k * k * 5.5; outgoingLight += self * smoothstep(over - .015, over + .03, vW.y) * (.65 + .7 * f3(vL * 26. + vec3(0., time * .25, 0.))); }\n#include <opaque_fragment>`)
       .replace('uniform float hot,', 'uniform float time, hot,');
   };
   return m;

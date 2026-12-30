@@ -5,14 +5,14 @@ import { strokes } from './signs';
    has fallen on it, white where the chalk went. The fibres follow the eye over a lattice of the cloth's own, so a fibre stays where it grew. */
 export const AREA = { x0: -1.7, z0: -7.3, wide: 4.4, deep: 8.8 };
 export interface Dent { x: number; z: number; r: number; /** 0..1 */ deep: number }
-export interface Mark { text: string; x: number; z: number; high: number; turn: number; /** a stroke from one x to another in place of a text */ line?: [number, number] }
+export interface Mark { text: string; x: number; z: number; high: number; turn: number; /** a stroke from one x to another in place of a text */ line?: [number, number]; /** how many strokes, one over another */ times?: number }
 
 const NOISE = `
 float h2(vec2 p) { vec3 q = fract(vec3(p.xyx) * vec3(.1031, .1030, .0973)); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float n2(vec2 p) { vec2 i = floor(p), f = p - i; f = f * f * (3. - 2. * f); return mix(mix(h2(i), h2(i + vec2(1,0)), f.x), mix(h2(i + vec2(0,1)), h2(i + vec2(1,1)), f.x), f.y); }
 float f2(vec2 p) { return .5 * n2(p) + .27 * n2(p * 2.1 + 3.) + .15 * n2(p * 4.3 + 7.) + .08 * n2(p * 8.7 + 1.); }`;
 const CLOTH = `
-uniform sampler2D chalk; uniform float wrote[22]; uniform vec4 shock; uniform float grow; uniform vec4 dents[20]; uniform float breath; uniform vec4 pond;
+uniform sampler2D chalk; uniform float wrote[22]; uniform vec4 shock; uniform float grow, dusk; uniform vec4 dents[20]; uniform float breath; uniform vec4 pond;
 ${NOISE}
 /* where chalk lies; the second number of the map says when the hand came there, the third whose sign it is */
 float chalkAt(vec2 p) { vec2 q = (p - vec2(${AREA.x0.toFixed(2)}, ${AREA.z0.toFixed(2)})) / vec2(${AREA.wide.toFixed(2)}, ${AREA.deep.toFixed(2)}); if (q.x < 0. || q.y < 0. || q.x > 1. || q.y > 1.) return 0.;
@@ -26,7 +26,7 @@ export function nap(plain: boolean) {
   const group = new T.Group();
   const c = document.createElement('canvas'); c.width = 1700; c.height = 3400;
   const map = new T.CanvasTexture(c); map.minFilter = T.LinearFilter; map.generateMipmaps = false; map.colorSpace = T.NoColorSpace; map.premultiplyAlpha = false;
-  const uniforms = { chalk: { value: map }, wrote: { value: new Array<number>(22).fill(0) }, shock: { value: new T.Vector4(0, 0, 9, 0) }, grow: { value: 1 }, dents: { value: Array.from({ length: 20 }, () => new T.Vector4()) }, breath: { value: 0 }, pond: { value: new T.Vector4(0, 0, .3, 0) }, eye: { value: new T.Vector3() }, /** which way it looks along the cloth: fibres are kept there and not behind the back */ ahead: { value: new T.Vector2(0, -1) }, lamp: { value: new T.Vector3() }, glow: { value: new T.Color() } };
+  const uniforms = { chalk: { value: map }, wrote: { value: new Array<number>(22).fill(0) }, shock: { value: new T.Vector4(0, 0, 9, 0) }, grow: { value: 1 }, dusk: { value: 1 }, dents: { value: Array.from({ length: 20 }, () => new T.Vector4()) }, breath: { value: 0 }, pond: { value: new T.Vector4(0, 0, .3, 0) }, eye: { value: new T.Vector3() }, /** which way it looks along the cloth: fibres are kept there and not behind the back */ ahead: { value: new T.Vector2(0, -1) }, lamp: { value: new T.Vector3() }, glow: { value: new T.Color() } };
 
   const floor = new T.MeshStandardMaterial({ roughness: 1, metalness: 0 });
   floor.onBeforeCompile = (s) => {
@@ -35,7 +35,7 @@ export function nap(plain: boolean) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vW; uniform vec3 lamp, glow;\n${CLOTH}`)
       .replace('#include <color_fragment>', `{ vec3 p = pressed(vW.xz); float far = smoothstep(1.5, 6., distance(cameraPosition, vW)); float k = chalkAt(vW.xz);
         diffuseColor.rgb = dye(vW.xz) * mix(.55, 1.05, far) * mix(1., .34, p.z); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.74, .72, .66), min(1., k * 1.5) * .92);
-        float wet = 1. - smoothstep(pond.z * .98, pond.z * 1.10, distance(vW.xz, pond.xy)); diffuseColor.rgb *= 1. - .62 * wet; }`)
+        float wet = 1. - smoothstep(pond.z * .98, pond.z * 1.10, distance(vW.xz, pond.xy)); diffuseColor.rgb = mix(diffuseColor.rgb, dye(vW.xz) * vec3(.80, 1.02, .98) * (.62 + .5 * f2(vW.xz * 40.)), wet); }`)
       /* the lens gathers the lamp into a bright bow on the side away from it */
       .replace('#include <opaque_fragment>', `{ vec2 v = (vW.xz - pond.xy) / pond.z, l = normalize(pond.xy - lamp.xz); float r = length(v), c = dot(v / max(r, .01), l); vec3 L = lamp - vW;
         outgoingLight += glow / dot(L, L) * vec3(.030, .038, .022) * (exp(-pow((r - .80 + .06 * f2(v * 9.)) * 12., 2.)) * smoothstep(.2, 1., c) * 1.6 + .5 * exp(-pow((r - .5) * 4., 2.)) * smoothstep(-.1, 1., c)); }\n#include <opaque_fragment>`)
@@ -64,7 +64,7 @@ export function nap(plain: boolean) {
           float lay = f2(root * 1.1 + 3.) * 5. + 1.2 * n2(root * 6.); vec2 way = vec2(cos(lay), sin(lay)); float th = a * 6.283; way = normalize(way * 1.1 + vec2(cos(th), sin(th)) * .9);
           vec3 pr = pressed(root); float k = chalkAt(root); float gust = breath * (.5 + .5 * sin(root.x * 1.7 - root.y * 2.3 + n2(root * 2.) * 3.));
           float H = size.x * grow * (.45 + .85 * b) * (.7 + .6 * n2(root * 3.1)) * (1. - .86 * pr.z) * (1. - smoothstep(size.w * .35, size.w, d + .5 * (n2(root * 5.) - .5))) * smoothstep(size.z * .8, size.z, d + .0001);
-          float wet = 1. - smoothstep(pond.z * .96, pond.z * 1.0, distance(root, pond.xy)); H *= 1. - wet; H *= 1. - .80 * min(1., k * 1.6);
+          float wet = 1. - smoothstep(pond.z * .96, pond.z * 1.0, distance(root, pond.xy)); H *= 1. - .62 * wet; H *= 1. - .80 * min(1., k * 1.6);
           float lean = .35 + .9 * a * b + 1.2 * k + .35 * gust; vec2 bend = way * lean + pr.xy * pr.z * 1.6; { vec2 q = root - shock.xy; float r = length(q), w = (r - .15 - shock.z * 3.4) * 3.2; bend += q / max(r, .01) * shock.w * exp(-w * w) * exp(-shock.z * 1.9) * 2.6; }
           vec3 transformed = vec3(root.x, 0., root.y); transformed.xz += bend * H * t * t; transformed.y += H * (t - .22 * lean * t * t);
           vec3 view = normalize(vec3(eye.x - root.x, 0., eye.z - root.y)); vec3 side = vec3(view.z, 0., -view.x);
@@ -95,7 +95,7 @@ export function nap(plain: boolean) {
     signs(all: readonly Mark[]): void {
       const g = c.getContext('2d')!, S = c.width / AREA.wide; g.clearRect(0, 0, c.width, c.height); g.lineCap = 'round';
       all.forEach((m, n) => {
-        const { lines, wide } = m.line ? { lines: [Array.from({ length: 40 }, (_, i): [number, number] => [m.line![0] / m.high + (m.line![1] - m.line![0]) / m.high * i / 39, -.35 + .05 * Math.sin(i * .31 + n) + .02 * Math.sin(i * 1.1)])], wide: 0 } : strokes(m.text, n + 3), total = lines.reduce((s, l) => s + l.length, 0); let k = 0; let r = n * 77 + 5; const rnd = (): number => (r = r * 16807 % 2147483647) / 2147483647;
+        const { lines, wide } = m.line ? { lines: Array.from({ length: m.times ?? 1 }, (_, k) => Array.from({ length: 40 }, (_, i): [number, number] => [m.line![0] / m.high + (m.line![1] - m.line![0]) / m.high * (i / 39 + .012 * Math.sin(k * 5 + n)), -.35 + (k - ((m.times ?? 1) - 1) / 2) * .52 + .05 * Math.sin(i * .31 + n + k * 2) + .02 * Math.sin(i * 1.1 + k)])), wide: 0 } : strokes(m.text, n + 3), total = lines.reduce((s, l) => s + l.length, 0); let k = 0; let r = n * 77 + 5; const rnd = (): number => (r = r * 16807 % 2147483647) / 2147483647;
         const P = (p: [number, number]): [number, number] => { const x = (p[0] - wide / 2) * m.high, y = (p[1] * (m.line ? 1 : 1.45) + .35) * m.high, q = Math.cos(m.turn), w = Math.sin(m.turn); return [(m.x + x * q - y * w - AREA.x0) * S, (m.z + x * w + y * q - AREA.z0) * S]; };
         for (const l of lines) for (let i = 1; i < l.length; i++) {
           const a = P(l[i - 1]!), b = P(l[i]!), when = Math.round(++k / total * 250), id = n * 12;

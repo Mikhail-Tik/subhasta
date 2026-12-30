@@ -1,8 +1,8 @@
 import type { Known } from './order';
 
-/* The fourteen of the dream and the rest of the cards. A portion of each holds one and the same number of atoms (its gram-atom), so its weight
-   IS its atomic weight, and its size is its true one: `volume`, cubic centimetres, by today's weight over the density (data/research/mendeleev/
-   veshchestva.json; Mendeleev's own volumes of 23 August 1869 lie close). A gas's portion is twelve litres: the flask holds a part of it. */
+/* The fourteen of the dream and the rest of the cards. In the dream a portion of each solid is one size, twelve cubic centimetres (GRAMS in
+   hours.ts), so the blow tells its density; the number in chalk is its atomic weight. `volume` is another thing, the gram-atom's own size in
+   cubic centimetres, today's weight over the density (data/research/mendeleev/veshchestva.json; Mendeleev's own volumes of 23 August 1869 lie close). */
 export interface Element extends Known { name: string; volume: number | null; /** by what it is known, one short line */ does: string }
 const e = (sign: string, name: string, weight: number, atomicity: Known['atomicity'], hydride: boolean, volume: number | null, does: string): Element =>
   ({ sign, name, weight, atomicity, hydride, volume, does });

@@ -1,4 +1,4 @@
-"""The portions of the dream: each lump in its true size (cubic centimetres of the gram-atom, chrono/src/mendeleev/elements.ts), with
+"""The portions of the dream: all of one size, twelve cubic centimetres, with
 colour, roughness, metal and hollows kept at its corners. python things.py <work dir>
 Writes things.bin, things.json. Metres ×10 (the dreamer is a tenth of himself), y up."""
 import json
@@ -14,8 +14,7 @@ from mathutils import Matrix, Quaternion, Vector, noise
 W = sys.argv[1]
 R = random.Random(1869)
 bpy.ops.wm.read_factory_settings(use_empty=True)
-# of fluor-spar: as much as holds a portion of fluorine, 39 g
-VOLUME = {'F': 12.3, 'Li': 13.0, 'Be': 4.87, 'B': 4.62, 'C': 5.46, 'Na': 23.7, 'Mg': 14.0, 'Al': 10.0, 'Si': 12.06, 'P': 17.0, 'S': 15.5}
+VOLUME = {k: 12.0 for k in ('Li', 'Be', 'B', 'C', 'F', 'Na', 'Mg', 'Al', 'Si', 'P', 'S')}      # one and the same for all: then the blow tells how dense it is
 srgb = lambda h: [(((h >> s) & 255) / 255) ** 2.2 for s in (16, 8, 0)]
 N = noise.noise
 
@@ -152,17 +151,23 @@ for i in range(26):
     c = srgb(R.choice((0x5a3018, 0x7a5424, 0x4a2a18)))
     keep('B', o, lambda p, n, c=c: (c, .08, .25), smooth=False)
 
-# ———————————————————————————————— graphite: a lump of leaves, grey sheen; a crumb of charcoal beside it (it glows in the page)
-o = dense(body(cube((.24, .19, .15), 1)), .0042)
-apply(o, 'SMOOTH', factor=.5, iterations=8)
-for v in o.data.vertices:
-    p = v.co.copy(); q = p + Vector((0, 0, .02 * fbm(p * 7, 3)))
-    leaf = math.floor(q.z * 62 + .6 * N(p * 16)) / 62                      # broken edge of leaf over leaf
-    k = .5 + .5 * N(Vector((p.x * 9, p.y * 9, leaf * 90)))
-    v.co.xy *= .80 + .24 * k + .06 * fbm(Vector((p.x * 30, p.y * 30, leaf * 70)), 3)
-    v.co.z += .010 * fbm(p * 22, 4)
-g1, g2 = srgb(0x2d2d2f), srgb(0x858585)
-keep('C', o, lambda p, n: (mixc(g1, g2, .45 + .9 * fbm(Vector((p.x * 30, p.y * 30, p.z * 120)), 4) + .3 * abs(n.z)), .34 + .2 * abs(N(p * 60)), .55))
+# ———————————————————————————————— graphite: a slippery lump split along its leaves, and flakes come off it; a crumb of charcoal beside it (it glows in the page)
+def leafy(size, seed, cuts):
+    r = random.Random(seed); o = dense(body(cube(size, 1)), min(size) / 26); apply(o, 'SMOOTH', factor=.6, iterations=6)
+    for v in o.data.vertices: v.co += v.co.normalized() * .030 * fbm(v.co * 9 + Vector((seed, 0, 0)), 3)
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    for k in range(cuts):                                              # most breaks run with the leaves, a few across
+        n = Vector((r.gauss(0, .16), r.gauss(0, .16), 1 if k % 2 else -1)) if k < cuts * .5 else Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, .35)))
+        n.normalize(); slice_(bm, Vector([a * b * .5 for a, b in zip(n, size)]) * (.66 + .24 * r.random()), n)
+    q = body(bm); bpy.data.objects.remove(o); dense(q, min(size) / 40); apply(q, 'SMOOTH', factor=.3, iterations=1)
+    for v in q.data.vertices:                                          # broad waves of the leaf, and its edges
+        p = v.co; v.co += Vector((0, 0, .0045 * fbm(Vector((p.x * 16, p.y * 16, 3 + seed)), 3))) + Vector((p.x, p.y, 0)) * (.060 * N(Vector((p.x * 5, p.y * 5, p.z * 62))) + .035 * N(Vector((p.x * 14, p.y * 14, p.z * 130))))
+    return q
+g1, g2 = srgb(0x585f6a), srgb(0xaab2be)
+graph = lambda p, n: (mixc(g1, g2, .30 + .45 * fbm(Vector((p.x * 16, p.y * 16, p.z * 90)), 4) + .40 * abs(n.z) ** 3), .40 + .20 * abs(N(Vector((p.x * 24, p.y * 24, p.z * 120)))), .55)
+keep('C', leafy((.30, .23, .17), 4, 9), graph)
+for i, (at, rot, sz) in enumerate((((-.17, -.10, -.066), (4, 0, 30), (.12, .09, .016)), ((.10, -.16, -.068), (-3, 5, 80), (.09, .07, .012)), ((.18, -.05, -.070), (0, 3, 10), (.06, .05, .010)))):
+    keep('C', place(leafy(sz, 20 + i, 3), at, rot), graph)
 def lump(r, seed, scale=(1, 1, 1), amp=.35, sub=5):
     bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=sub, radius=r); bmesh.ops.scale(bm, vec=scale, verts=bm.verts)
     o = body(bm)
@@ -225,11 +230,11 @@ for i, (s, at, rot) in enumerate([((.20, .17, .22), (0, 0, .10), (12, 0, 20)), (
 
 # ———————————————————————————————— phosphorus: waxy sticks (they lie in a jar of water the page draws)
 w1, w2 = srgb(0xe6dcae), srgb(0xc9b878)
-for i, (x, lean) in enumerate(((-.055, 7), (.045, -9), (.0, 4))):
-    bm = bmesh.new(); bmesh.ops.create_cone(bm, segments=40, radius1=.037, radius2=.036, depth=.40 - .03 * i, cap_ends=True)
+for i, (x, lean) in enumerate(((-.056, 5), (.056, -6), (.0, 3))):
+    bm = bmesh.new(); bmesh.ops.create_cone(bm, segments=40, radius1=.052, radius2=.050, depth=.235 - .02 * i, cap_ends=True)
     o = body(bm); apply(o, 'BEVEL', width=.006, segments=2); dense(o, .0042)
     for v in o.data.vertices: v.co += Vector((v.co.x, v.co.y, 0)) * .10 * fbm(v.co * 11 + Vector((i, 0, 0)), 4)
-    keep('P', place(o, (x, .05 if i == 2 else -.02, .215 - .015 * i), (3 * i, lean, i * 50)), lambda p, n: (mixc(w1, w2, .4 + fbm(p * 13, 4)), .34, 0.), 'wax')
+    keep('P', place(o, (x, .062 if i == 2 else -.034, .13 - .01 * i), (3 * i, lean, i * 50)), lambda p, n: (mixc(w1, w2, .4 + fbm(p * 13, 4)), .34, 0.), 'wax')
 
 # ———————————————————————————————— sulphur: blunt pyramids grown on one another
 y1, y2 = srgb(0xe8c41c), srgb(0xc79a12)
@@ -262,7 +267,7 @@ for item, ps in by.items():
         p[1].data.transform(Matrix.Translation((0, 0, -lo)))
         p[2] = (lambda f, d: lambda q, n: f(q + Vector((0, 0, d)), n))(p[2], lo)
 print(report)
-FEW = {'Be': 8000, 'B': 12000, 'C': 9500, 'ember': 1200, 'F': 9000, 'Mg': 6000, 'Al': 8000, 'P': 8000, 'S': 10000, 'Li': 9000, 'Na': 9500}
+FEW = {'Be': 8000, 'B': 12000, 'C': 13000, 'ember': 1200, 'F': 9000, 'Mg': 6000, 'Al': 8000, 'P': 8000, 'S': 10000, 'Li': 9000, 'Na': 9500}
 for item, ps in by.items():
     n = sum(len(p[1].data.vertices) for p in ps)
     if item in FEW and n > FEW[item]:
