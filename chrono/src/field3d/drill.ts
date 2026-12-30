@@ -11,6 +11,7 @@
        order (pairs 9 m apart, every other pair 6 m back) and the crews' places round a gun. */
 import { DRILL } from '../core/battle';
 import { partyPlace } from './shared/colours';
+import { bentLine, DRESS, woundColumn } from './shared/dressing';
 import type { Formation } from './crowd';
 import { LIMBER, TEAM } from './geometry';
 import { easeOf, gunnerAt, POSTS, READY } from './shared/gunners';
@@ -34,10 +35,11 @@ export const divisionFiles = (d: number, alive: number, cf: number, R: number): 
 export const columnRanks = (alive: number, g: { columnFiles: number; ranks: number }): number => { const R = divided(g) ? g.ranks : 1; return Math.ceil(alive / (Math.max(1, g.columnFiles) * R)) * R; };
 
 /** A man's place in his unit: x to the right of its centre, z behind its front, his own turn, his rank (see slot() in crowd.ts). */
+/* (L-118: 'posts' has its places from shared/posts.ts; whoever asks here is told the line it was) */
 export function slotOf(form: Formation, n: number, seed: number, alive: number, g: Lines): { x: number; z: number; turn: number; rank: number } {
   const R = Math.max(g.ranks, 1), sf = g.fileSpacing, sr = g.rankSpacing;
   const j1 = hash11(seed * 91.7) - 0.5, j2 = hash11(seed * 37.3) - 0.5;
-  if (form === 'line') {
+  if (form === 'line' || form === 'posts') {
     const F = Math.ceil(alive / R), f = Math.floor(n / R), r = n % R;
     return { x: (f - (F - 1) * 0.5) * sf + j1 * 0.14, z: r * sr + j2 * 0.13, turn: 0, rank: r };
   }
@@ -76,9 +78,11 @@ export function slotOf(form: Formation, n: number, seed: number, alive: number, 
    a battalion that goes back under fire, or runs with the bayonet, comes apart — some keep by their comrades, many run each for himself.
    How far and which man is ours (a reconstruction). Everything is a function of the
    second. The same reckoning stands in the figures' shader (crowd.ts stray()): keep the two in step.
-   `loose` 0…1 — how far the ranks have lost their dressing; `scatter` 0…1 — how far the body has come apart. */
-export function stray(form: Formation, n: number, alive: number, seed: number, row: number, x: number, loose: number, scatter: number, t: number): { x: number; z: number; turn: number; alone: number } {
+   `loose` 0…1 — how far the ranks have lost their dressing, each man for himself; what is over 1 — how far the body as a whole has (shared/dressing.ts);
+   `scatter` 0…1 — how far the body has come apart. x, z — his place in the formation. */
+export function stray(form: Formation, n: number, alive: number, seed: number, row: number, x: number, z: number, both: number, scatter: number, t: number): { x: number; z: number; turn: number; alone: number } {
   const h1 = hash11(seed * 53.9) - 0.5, h2 = hash11(seed * 67.3), h3 = hash11(seed * 79.1);
+  const loose = Math.min(1, both), k = both - loose;
   let dx = 0, dz = 0, turn = 0, alone = 0;
   if (form === 'line' || form === 'column') {
     dz = loose * (0.42 * Math.sin(x * 0.09 + row * 1.7 + t * 0.011) + 0.2 * Math.sin(x * 0.27 + row * 0.9)) + (h2 - 0.5) * 0.42 * loose;
@@ -89,6 +93,7 @@ export function stray(form: Formation, n: number, alive: number, seed: number, r
     const last = Math.max(0, (n + 1) / Math.max(alive, 1) - 0.88) / 0.12;
     dz = loose * (last * last * (6 + 34 * h2) + (h2 - 0.5) * 0.5); dx = loose * h1 * 0.5;
   }
+  if (k > 0) { const b = form === 'line' ? bentLine(x, row, k, t) : form === 'column' || form === 'march' ? woundColumn(z, row, k, t) : null; if (b) { dx += b.x; dz += b.z; } }
   if (scatter > 0 && (form === 'line' || form === 'column' || form === 'march')) {
     alone = Math.min(1, Math.max(0, scatter * 1.5 - h3 * 0.75));
     dx += alone * h1 * 30; dz += alone * (h2 * h2 * 40 - 7); turn += alone * h1 * 0.5;
@@ -227,10 +232,10 @@ export function aside(q: Gate | undefined, form: Formation, alive: number, g: Li
   const w = q && gateOf(q, form, alive, g, x, z, seed, horse);
   return w ? { x: w.x * w.gone, z: w.z * w.gone } : { x: 0, z: 0 };
 }
-/** all in one number of the units' texture: hundredths of `loose`, and `scatter` in the fraction; below zero the fraction is the leave of the
+/** all in one number of the units' texture: hundredths of `loose` (0…4), and `scatter` in the fraction; below zero the fraction is the leave of the
  *  wounded instead (a body stands and fires, or runs): up to a half — it grows or holds, over a half — the body is about to move, all come back */
 export const packStray = (loose: number, scatter: number, leave = 0, last = false): number => {
-  const L = Math.round(Math.min(1, Math.max(0, loose)) * 100), one = (v: number): number => Math.min(1, Math.max(0, v));
+  const L = Math.round(Math.min(1 + DRESS.most, Math.max(0, loose)) * 100), one = (v: number): number => Math.min(1, Math.max(0, v));
   return scatter <= 0 && leave > 0.001 ? -(L + (last ? 0.5 : 0) + one(leave) * 0.49) : L + one(scatter) * 0.99;
 };
 export const unpackStray = (v: number): { loose: number; scatter: number; leave: number; last: boolean } => {
@@ -258,7 +263,7 @@ export function led(n: number, ranks: number, rank: number, row: number, t: numb
  *  slotOf gives lies inside it (tests/cavalry.test.ts). */
 export function extentOf(form: Formation, alive: number, g: Lines): [number, number, number, number] {
   const R = Math.max(g.ranks, 1), sf = g.fileSpacing, sr = g.rankSpacing, side = (w: number, z0: number, z1: number): [number, number, number, number] => [-w, w, z0, z1];
-  if (form === 'line') return side((Math.ceil(alive / R) - 1) * 0.5 * sf + 0.1, -0.1, (R - 1) * sr + 0.1);
+  if (form === 'line' || form === 'posts') return side((Math.ceil(alive / R) - 1) * 0.5 * sf + 0.1, -0.1, (R - 1) * sr + 0.1);
   if (form === 'column') return side((Math.max(g.columnFiles, 1) - 1) * 0.5 * sf + 0.1, -0.1, depthOf(form, alive, g) + 0.1);
   if (form === 'march') return side(3.5 * Math.max(sf, 0.7) + 0.15, -0.2, depthOf(form, alive, g) + 0.2);
   if (form === 'open') { const k = sf / 0.62; return side(((Math.ceil(alive / 2) - 1) * 4.5 + 1.95) * k, -1.5 * k, 7.5 * k); }
@@ -302,7 +307,7 @@ export function oslotOf(form: Formation, k: number, K: number, alive: number, g:
 
 /** The depth of a formation behind its front, m (for the far block and for placing a second line). */
 export function depthOf(form: Formation, alive: number, g: Lines): number {
-  if (form === 'line') return Math.max(g.ranks, 1) * g.rankSpacing;
+  if (form === 'line' || form === 'posts') return Math.max(g.ranks, 1) * g.rankSpacing;
   if (form === 'column') { const rows = columnRanks(alive, g); return rows * g.rankSpacing + Math.floor(rows / Math.max(g.ranks, 1)) * DIVISION_GAP; }
   if (form === 'march') return Math.ceil(alive / 8) * Math.max(g.rankSpacing * 2, 1.3);
   if (form === 'team') return TEAM[1] + 1.5;

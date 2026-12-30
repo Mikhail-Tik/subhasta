@@ -175,6 +175,8 @@ export const metres = (a: { lat: number; lng: number }, b: { lat: number; lng: n
   Math.hypot((b.lng - a.lng) * M_LNG * Math.cos((a.lat * Math.PI) / 180), (b.lat - a.lat) * M_LAT);
 
 interface Coord { lat: number; lng: number }
+/** (ours) how near the end of a ford a record is to be, m, for the leg to go through it */
+const BANK = 300;
 /** The way of a leg between two records: its length, m, and the bridge it goes over — the ends in the order they are passed. */
 export interface LegWay { D: number; via: [Coord, Coord] | null }
 const WAYS = new WeakMap<TacticalBattle, Map<TacticalBattle['units'][number], LegWay[]>>();
@@ -201,9 +203,11 @@ export function legWays(b: TacticalBattle, u: TacticalBattle['units'][number]): 
         const e0 = f.line![0]!, e1 = f.line!.at(-1)!;
         if (!cross(e0, e1, r.line!) || !standsAt(b, f, a.m)) continue;
         for (const via of [[e0, e1], [e1, e0]] as [Coord, Coord][]) {
-          const L = metres(a.c, via[0]) + metres(...via) + metres(via[1], to.c);
+          const near = metres(a.c, via[0]), far = metres(via[1], to.c), L = near + metres(...via) + far;
+          /* L-123: a crossing the file calls something else than a bridge (`what`: a ford) is no road: a leg goes there only where a record puts the unit at its very bank */
+          if (f.what && Math.min(near, far) > BANK) continue;
           /* a bridge far out of the way is not the way (ours) */
-          if (L < D * 1.6 + 800 && (!best.via || L < best.D)) best = { D: L, via };
+          if (L < D * 2.3 + 800 && (!best.via || L < best.D)) best = { D: L, via };
         }
       }
     }
