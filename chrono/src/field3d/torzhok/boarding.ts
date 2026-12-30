@@ -74,6 +74,27 @@ export function reinsman(cart:Cart,r:Walker){
   };
 }
 
+// G-1 carries the scabbard on two short straps. Lift the tip past the
+// sill as he steps up, then lay it along the side above the floor.
+export function sling(body:T.Object3D) {
+  const trim=body.getObjectByName('Uniform') as T.SkinnedMesh;
+  const {position:p,finish,kind}=trim.geometry.attributes;
+  const blade:{i:number;y:number;z:number}[]=[];
+  for(let i=0;i<p.count;i++){
+    if(finish.getZ(i)===1&&p.getX(i)>.178&&p.getY(i)<.93&&p.getZ(i)<.099&&kind.getX(i)<4)
+      blade.push({i,y:p.getY(i)-.91,z:p.getZ(i)-.064});
+  }
+  let last=0;
+  return (t:number)=>{
+    const tilt=.709*ease(76.54,78.94,t);
+    if(tilt===last)return;
+    const c=Math.cos(tilt),s=Math.sin(tilt);
+    for(const {i,y,z} of blade)p.setXYZ(i,p.getX(i),.91+y*c-z*s,.064+y*s+z*c);
+    p.needsUpdate=true;
+    last=tilt;
+  };
+}
+
 // Bind the extra poses to the original rider. The officer has already
 // assumed the saddle pose when stage() finishes, so read the bind matrices
 // instead of treating that pose as the standing rest position.
@@ -112,7 +133,7 @@ export function boarding(cart:Cart,body:T.Object3D) {
     const x=track(t,[[70,-1.161],[72,-1.132],[74.76,-.974],[76.14,-.962],[77.5,-.607],[78.71,-.132],[79.56,-.067]])+(entry.x-.099)*here;
     const z=track(t,[[70,-5.403],[72,-3.064],[74.68,.039],[76.46,.147],[77.42,.183],[78.33,-.138],[79.48,-.23]])+(entry.z+4.03)*here;
     const floor=.108*(ease(-3.43,-3.72,z+1.373)+ease(-3.73,-4.01,z+1.373)+ease(-4.01,-4.32,z+1.373));
-    const h=.012+floor+.021*w*Math.abs(Math.sin(phase))+.786*climb-.585*settle-.114*(step-climb)+rattle;
+    const h=.012+floor+.021*w*Math.abs(Math.sin(phase))+.786*climb-.585*settle-.054*(step-climb)+rattle;
     parent.updateWorldMatrix(true,false);
     body.position.copy(parent.worldToLocal(local(x,h,z)));
     const facing=track(t,[[70,.056],[73,.127],[74.97,1.61],[76.96,1.51],[77.87,.927],[79.49,.066]]);
@@ -122,20 +143,28 @@ export function boarding(cart:Cart,body:T.Object3D) {
     r.turn('skull',-.04+.28*(ease(73.16,74.26,t)-ease(76.49,77.41,t)),.29*(1-ease(72.72,74.28,t))+.072*breath);
     for(const s of [-1,1]){
       const key=s>0?'L':'R',stride=s*Math.sin(phase)*w;
-      const lift=s>0?step-ease(77.37,78.19,t):ease(76.72,77.54,t)-settle;
+      // The near foot stays on the external step until the knee rises
+      // over the gunwale. The trailing boot follows it up, not through.
+      const lift=s>0?step-ease(77.63,78.47,t):ease(76.85,77.77,t)-settle;
+      const clear=s>0?ease(76.97,77.49,t)-ease(77.49,78.37,t):0;
       const high=w*Math.max(0,s*Math.cos(phase));
-      r.turn('thigh'+key,-.063-.429*stride-.191*high-1.17*lift-1.277*settle,0,s*(.091+.11*settle));
-      r.turn('shin'+key,.119+.416*high+1.246*lift+1.046*settle);
-      r.turn('foot'+key,-.06-.13*lift+.069*settle,s*.093);
-      r.turn('upper'+key,-.227+.328*stride-.52*settle,.035*s,.198*s);
-      r.turn('arm'+key,-.42-.57*settle,-.067*s);
+      r.turn('thigh'+key,-.063-.429*stride-.191*high-.895*lift-.644*clear-1.551*settle,0,s*(.091+.11*settle));
+      r.turn('shin'+key,.119+.416*high+1.705*lift-.132*clear+.996*settle);
+      r.turn('foot'+key,-.06-.648*lift+.453*clear+(.674+(s<0?.18:0))*settle,s*.093);
+      r.turn('upper'+key,-.227+.328*stride+.082*settle,.035*s,.198*s);
+      r.turn('arm'+key,-.42-.51*settle,-.067*s);
       r.turn('hand'+key,.145,-s*.41);
     }
-    const hold=ease(74.18,75.56,t)-ease(78.13,79.4,t);
+    const hold=ease(74.18,75.56,t)-ease(78.39,79.68,t);
     reach(r,'R',local(-.564,1.071,.764),hold);
     const stow=ease(74.26,75.31,t);
     const hand=1-ease(75.62,76.58,t);
     reach(r,'L',local(-.369,1.152+.234*Math.sin(place*Math.PI),-.167),hand*stow);
+    reach(r,'L',local(-.561,1.186,-.222),ease(75.68,76.58,t)-ease(77.62,79.36,t));
+    // He lets go of the support, keeping the right palm on the knee.
+    // The other hand checks the flap before resting on the thigh.
+    reach(r,'R',local(-.249,1.287+rattle,.079+.033*breath),ease(78.56,79.91,t));
+    reach(r,'L',local(.146,1.114+rattle+.054*breath,-.128+.247*ease(79.22,81.14,t)),ease(78.31,79.49,t));
     point.set(.206,.718,.012).applyMatrix4(bind);
     glove.localToWorld(point);
     frame.worldToLocal(point);
@@ -144,8 +173,8 @@ export function boarding(cart:Cart,body:T.Object3D) {
     bag.position.lerp(v.set(-.137,.971,-.225),ease(75.17,75.97,t));
     bag.position.y+=rattle;
     // The last foot braces against the plank before the traces go taut.
-    r.turn('shinR',.119+.416*w*Math.max(0,-Math.cos(phase))+1.246*(ease(76.72,77.54,t)-settle)
-      +1.046*settle-.281*ease(79.53,80.73,t));
+    r.turn('shinR',.119+.416*w*Math.max(0,-Math.cos(phase))+1.705*(ease(76.85,77.77,t)-settle)
+      +.996*settle-.214*ease(79.53,80.73,t));
     body.visible=over>.18;
     const rest=sight(70);
     const sit=ease(78.49,80.24,t), enter=ease(70,72.86,t);

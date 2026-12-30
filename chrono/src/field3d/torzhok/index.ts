@@ -1,6 +1,6 @@
 import { distance } from './distance';
 import { team } from './team';
-import { boarding, reinsman } from './boarding';
+import { boarding, reinsman, sling } from './boarding';
 import { barrel } from './brass';
 import { ballast } from './yard';
 import { portraits } from './portraits';
@@ -110,6 +110,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
   const gate=trip?approach(outside,assets):null;
   const drive=town&&cart?reinsman(cart,town.driver.body):undefined;
   const meet=trip&&town?meeting(town,drive):null;
+  const sabre=cart?sling(rider.mesh):null;
   const board=cart?boarding(cart,rider.mesh):null;
   const move=trip&&town?riding(pair,horse,rider,straps,ride,town):null;
   if(town)for(const lamp of town.lamps)root.add(lamp);
@@ -178,6 +179,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
         faces?.(clock,voice,outside.visible);
         move(waiting?70:t,clock,pat,camera,third);
         straps.mesh.visible=t<=64||!post&&t>=67.69;
+        sabre?.(waiting?t:0);
         if(waiting)board?.(t,clock,camera,third,entry);
         if(cart&&t<64){
           const hand=rider.mesh.getObjectByName('handL');

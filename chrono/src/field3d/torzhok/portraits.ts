@@ -144,6 +144,9 @@ function surface(expression:T.Vector2,gaze:T.Vector3,chestFromHead:T.Matrix4,rol
         int code=int(aSkin.x+.5);
         float low=code==${skinCode(1,2)}?1.-aSkin.y:0.;
         if((code&15)==1 && code!=${skinCode(1,2)})low=1.;
+        // The beard is as low as the throat but turns with the jaw.
+        // Only neck skin should stretch back towards the coat.
+        if(abs(aStuff.x-1.)<.5)low=0.;
         objectNormal=mix(objectNormal,mat3(chestFromHead)*objectNormal,low);
         vec3 arc=vec3(0.);
         if(aStuff.x>8.5 && color.r<.3){

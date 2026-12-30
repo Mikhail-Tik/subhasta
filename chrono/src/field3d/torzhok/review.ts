@@ -43,7 +43,9 @@ export function mountedFigure(who:Figure,yard=false):Figure {
 
 export function warrant(scene:RoomScene):RoomScene {
   if(scene.id!=='torzhok-1812')return scene;
-  return {...scene,items:scene.items.map(p=>p.id!=='podorozhnaya'||!p.detail?p:{...p,
+  return {...scene,
+    lede:{...scene.lede,text:scene.lede.text.replace('Пока закладывают свежую тройку','Пока готовят лошадей')},
+    items:scene.items.map(p=>p.id!=='podorozhnaya'||!p.detail?p:{...p,
     detail:{...p.detail,evidence:'reconstruction',text:'В кибитку одному седоку — две лошади. Курьеру можно дать до трёх. Верховой путь — реконструкция.',
       basis:'Реконструкция. «Почтовый дорожник», 2-е тиснение, 1829, с. 440–441. Указы 1797 и 1808 годов. Число лошадей этого гонца неизвестно. '+p.detail.text},
   })};
