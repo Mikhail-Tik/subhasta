@@ -48,27 +48,35 @@
 .mp .ml-final .mf-slot:disabled{pointer-events:none;cursor:default}
 /* In WebGL the paper is part of the room. These same buttons remain as hit
    regions. When the context is lost the ink and the edges become visible here. */
-.mp .ml-final{background:linear-gradient(#100d09a6,transparent 25%,transparent 74%,#100b06a6)}
-.mp .ml-final[data-waking]{background:transparent;cursor:pointer}
-.mp .ml-final[data-waking]>*{visibility:hidden}
+.mp .ml-final{background:transparent}
+.mp .ml-final::before{content:'';position:absolute;inset:0;background:linear-gradient(#100d09a6,transparent 25%,transparent 74%,#100b06a6);opacity:var(--appear,0)}
+.mp .ml-final[data-waking]{cursor:pointer}
+.mp .ml-final[data-waking]>*{pointer-events:none;opacity:var(--appear,0)}
 .mp .ml-final .mf-table{width:min(94vw,116vh);height:min(50vw,61.73vh);top:49%;transform:translate(-50%,-50%);font-size:min(2.14vh,1.76vw)}
 .mp .ml-final .mf-title,.mp .ml-final[data-now=light] .mf-title{top:10.3%;font-size:min(3.1vw,5.2vh);text-shadow:0 .045em .16em #150900}
 .mp .ml-final .mf-title{pointer-events:none}
-.mp .ml-final .mf-slot:not(.mf-card){border:0;background:none}
-.mp .ml-final .mf-slot:not(.mf-card)::after{content:'';position:absolute;inset:3%;border:1px dashed #ffedb960;border-radius:.32em;pointer-events:none}
+.mp .ml-final .mf-slot:not(.mf-card),.mp .ml-final .mf-slot:not(.mf-card):is(.mf-focus,:hover){border:0;background:none;box-shadow:none;opacity:var(--guides,1)}
+.mp .ml-final .mf-slot:not(.mf-card):enabled::after{content:'';position:absolute;inset:3%;border:1px dashed #ffedb960;border-radius:.32em;pointer-events:none}
+.mp .ml-final .mf-slot:not(.mf-card)::before{content:'';position:absolute;inset:3%;border:1.5px solid #ffe2a9;border-radius:.32em;pointer-events:none;box-shadow:inset 0 0 1em #ffce704d,0 0 1.2em #fbe2a54d;background:#ffebba29;opacity:var(--lit,0)}
 .mp .mf-slot{position:relative}
 .mp .ml-final .mf-as,.mp .ml-final .mf-card{transition:none;animation:none}
 .mp:not([data-sketch]) .ml-final .mf-card{opacity:0}
-.mp .ml-final .mf-slot.mf-focus,.mp .ml-final .mf-slot:not(.mf-card):hover{background:#ffebba29;outline:1px solid #ffe2a9}
 .mp .ml-final .mf-foot{top:82.5%}
-.mp .ml-final .mf-speech{font-size:min(2.55vw,4vh);text-shadow:0 .1em .16em #000}
+.mp .ml-final .mf-speech{font-size:min(2.35vw,3.65vh);text-shadow:0 .1em .16em #000}
 .mp .ml-final .mf-speech:empty{display:none}
 .mp .ml-final .mf-buttons{margin-top:1.15vh}
 .mp .ml-final .mf-buttons button:not(.mf-pack),.mp .ml-final .mf-buttons a{padding:.48em 1.15em}
 .mp .ml-final .mf-buttons button.mf-undo{display:block}
-.mp .ml-final .mf-pack{width:min(18vw,22vh);height:min(10vw,12vh)}
+.mp .ml-final .mf-pack{width:min(21.85vw,27vh);height:min(14.83vw,18.3vh)}
+.mp .ml-final[data-now=blank] .mf-foot{top:79.5%}
+.mp .ml-final[data-now=blank] .mf-undo{transform:translateX(max(-13vw,-22vh))}
 .mp .ml-final .mf-write{position:absolute;z-index:2;left:26.5%;top:71%;width:21%;height:23%;padding:0;margin:0;border:none;border-radius:0;border-bottom:.04em solid #47321585;outline:none;color:#3d4143;background:transparent;font:italic 600 min(4.6vw,6.1vh)/1 var(--script);user-select:text;-webkit-user-select:text;text-align:center;caret-color:#233448}
 .mp .ml-final .mf-write:focus{border-color:#503212}
+.mp .ml-final .mf-write{cursor:ns-resize;touch-action:none}
+.mp:not([data-sketch]) .ml-final .mf-write{opacity:0}
+.mp[data-sketch] .ml-final .mf-write::selection{background:#9b672440;color:#30251d}
+.mp .ml-final[data-now=quiet] .mf-foot{right:52%;left:17%}
+.mp .ml-final[data-now=quiet] .mf-speech{font-size:min(1.87vw,3.32vh)}
 .mp .ml-final .mf-as:disabled,.mp .ml-final[data-now=estimate] .mf-as{pointer-events:none}
 .mp .ml-final[data-now=quiet] .mf-slot:disabled{opacity:1}
 .mp:not([data-sketch]) .ml-final[data-now=quiet] .mf-slot:disabled{opacity:0}
@@ -77,6 +85,8 @@
 .mp .ml-final .mf-title,.mp .ml-final[data-now=light] .mf-title{top:15%;font-size:6.2vw}
 .mp .ml-final .mf-speech{font-size:4.3vw}
 .mp .ml-final .mf-foot{top:77%}
+.mp .ml-final[data-now=quiet] .mf-foot{right:29%;left:17%}
+.mp .ml-final[data-now=quiet] .mf-speech{font-size:3.8vw}
 .mp .ml-final .mf-buttons{font-size:min(3.3vw,2.25vh);flex-wrap:wrap}
 .mp .ml-final .mf-date{top:3.3%}
 }

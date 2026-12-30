@@ -1,6 +1,6 @@
 import { FIRST, LATER } from './elements';
 import { lay } from './order';
-import { estimate, parseMass } from './estimate';
+import { bounds, decimal, estimate, parseMass } from './estimate';
 
 const {places,gaps}=lay([...FIRST,...LATER.slice(0,2)]);
 export const zinc=places.find(v=>v.sign==='Zn')!.row;
@@ -9,6 +9,17 @@ export const empty=gaps.map(v=>v.row);
 export type Scene='move'|'blank'|'quiet'|'estimate'|'light';
 export type Layout={as:number;blanks:number[];phase:Scene;note:string;ink:string;tried:boolean};
 export const initial=():Layout=>({as:zinc+1,blanks:[],phase:'move',note:'',ink:'',tried:false});
+
+/** Always count from the start of this stroke. Returning the pencil there
+ * restores the exact spelling, even an empty card or a half-typed number. */
+export function dragMass(ink:string,up:number,pixels:number){
+  const steps=Math.trunc(up/pixels);
+  if(!steps)return ink;
+  const start=parseMass(ink)??bounds[0];
+  const mass=Math.max(0,Math.min(999.9,start+steps/10));
+  const word=decimal(mass,4);
+  return word.includes(',')?word:word+',0';
+}
 
 /** Only weight and combining properties determine the holes. The later discoveries
  * are kept out of this calculation. The evidence is available before a move. */
