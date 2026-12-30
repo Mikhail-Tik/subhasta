@@ -4,8 +4,8 @@ import { B, P, infantryman, teamHorse } from '../geometry';
 // anatomy as a single instanced middle tier, without the army's pose shader.
 // Extend only the ends of the *local* sleeves, trousers and stockings.
 // On either side of a cuff the same continuous bend is applied in road.ts.
-export function middle(mounted: boolean) {
-  const source = mounted ? teamHorse('hero', 'cap') : infantryman('hero', 'kiver');
+export function middle(mounted: boolean, detail: 'hero' | 'near' | 'far' = 'hero') {
+  const source = mounted ? teamHorse(detail, 'cap') : infantryman(detail, 'kiver');
   const { position: p, bone, part } = source.attributes;
   for (let i = 0; i < p.count; i++) {
     const b = bone.getX(i), panel = part.getX(i);

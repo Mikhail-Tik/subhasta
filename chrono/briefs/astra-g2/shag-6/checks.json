@@ -1,0 +1,3199 @@
+{
+  "head": "13b561fc",
+  "main": "4b72aa16",
+  "size": [
+    1920,
+    1080
+  ],
+  "system": "Linux, Chromium, WebGL software. No hardware FPS measurement.",
+  "checks": {
+    "64f7de30": {
+      "tsc": 0,
+      "vitest": 0,
+      "counts": [
+        "Test Files  269 passed | 1 skipped (270)",
+        "Tests  3444 passed | 1 skipped (3445)"
+      ],
+      "pack": 0,
+      "walk": {
+        "exit": 1,
+        "log": [
+          "        the globe alone: 7 textures, 4 framebuffers, 1 canvases, 14 MB of JS heap",
+          "FAIL  a 1:1 scene: Lomonosov’s laboratory, walked and flown       242.9 s",
+          "        TimeoutError: page.waitForFunction: Timeout 240000ms exceeded.",
+          "ok    courier from Borodino’s chapter and back                    173.4 s",
+          "ok    courier from Borodino’s plan and back                       300.6 s",
+          "ok    back on the globe, still drawing                             10.1 s",
+          "        45 MB now, 14 MB with the globe alone",
+          "ok    the JS heap is back near the globe’s own                     15.0 s",
+          "1 step(s) failed"
+        ]
+      },
+      "measure": {
+        "exit": 1,
+        "log": [
+          "FAIL  each part beside the page, heaviest        1020 KB (timemachine-Iwvsuvy0.js) ≤ 1000 KB",
+          "ok    battlefield files, read on opening         6057 KB                for the record",
+          "FAIL  files of the preview artifact              221                    ≤ 185",
+          "ok    first screen: page, code, data, fonts      1423 KB (14 files)     ≤ 1500 KB",
+          "ok    first screen with the relief pictures      1688 KB (relief 265)   ≤ 1800 KB",
+          "ok    requests outside the page                  0                      0",
+          "ok    page errors                                0                      0"
+        ]
+      }
+    },
+    "70166157": {
+      "tsc": 0,
+      "vitest": 0,
+      "counts": [
+        "Test Files  269 passed | 1 skipped (270)",
+        "Tests  3444 passed | 1 skipped (3445)"
+      ],
+      "pack": 0,
+      "walk": {
+        "exit": 1,
+        "log": [
+          "        the globe alone: 7 textures, 4 framebuffers, 1 canvases, 15 MB of JS heap",
+          "FAIL  a 1:1 scene: Lomonosov’s laboratory, walked and flown       243.0 s",
+          "        TimeoutError: page.waitForFunction: Timeout 240000ms exceeded.",
+          "ok    courier from Borodino’s chapter and back                    200.9 s",
+          "ok    courier from Borodino’s plan and back                       333.9 s",
+          "ok    back on the globe, still drawing                             10.4 s",
+          "        45 MB now, 15 MB with the globe alone",
+          "ok    the JS heap is back near the globe’s own                     17.3 s",
+          "1 step(s) failed"
+        ]
+      },
+      "measure": {
+        "exit": 1,
+        "log": [
+          "FAIL  each part beside the page, heaviest        1020 KB (timemachine-NrTk81dI.js) ≤ 1000 KB",
+          "ok    battlefield files, read on opening         6057 KB                for the record",
+          "FAIL  files of the preview artifact              221                    ≤ 185",
+          "ok    first screen: page, code, data, fonts      1423 KB (14 files)     ≤ 1500 KB",
+          "ok    first screen with the relief pictures      1688 KB (relief 265)   ≤ 1800 KB",
+          "ok    requests outside the page                  0                      0",
+          "ok    page errors                                0                      0"
+        ]
+      }
+    },
+    "4b72aa16": {
+      "pack": 0,
+      "walk": {
+        "exit": 1,
+        "log": [
+          "        the globe alone: 7 textures, 4 framebuffers, 1 canvases, 14 MB of JS heap",
+          "FAIL  a 1:1 scene: Lomonosov’s laboratory, walked and flown       247.3 s",
+          "        TimeoutError: page.waitForFunction: Timeout 240000ms exceeded.",
+          "ok    courier from Borodino’s chapter and back                    162.0 s",
+          "ok    courier from Borodino’s plan and back                       247.8 s",
+          "ok    back on the globe, still drawing                             11.7 s",
+          "        43 MB now, 14 MB with the globe alone",
+          "ok    the JS heap is back near the globe’s own                     17.7 s",
+          "1 step(s) failed"
+        ]
+      },
+      "measure": {
+        "exit": 1,
+        "log": [
+          "FAIL  each part beside the page, heaviest        1020 KB (timemachine-Dqr_vIil.js) ≤ 1000 KB",
+          "ok    battlefield files, read on opening         6057 KB                for the record",
+          "FAIL  files of the preview artifact              221                    ≤ 185",
+          "ok    first screen: page, code, data, fonts      1423 KB (14 files)     ≤ 1500 KB",
+          "ok    first screen with the relief pictures      1688 KB (relief 265)   ≤ 1800 KB",
+          "ok    requests outside the page                  0                      0",
+          "ok    page errors                                0                      0"
+        ]
+      }
+    },
+    "13b561fc": {
+      "tsc": 0,
+      "vitest": 0,
+      "counts": [
+        "Test Files  269 passed | 1 skipped (270)",
+        "Tests  3444 passed | 1 skipped (3445)"
+      ],
+      "pack": 0,
+      "walk": {
+        "exit": 1,
+        "log": [
+          "        the globe alone: 7 textures, 4 framebuffers, 1 canvases, 15 MB of JS heap",
+          "FAIL  a 1:1 scene: Lomonosov’s laboratory, walked and flown       244.4 s",
+          "        TimeoutError: page.waitForFunction: Timeout 240000ms exceeded.",
+          "ok    courier from Borodino’s chapter and back                    173.0 s",
+          "ok    courier from Borodino’s plan and back                       276.2 s",
+          "ok    back on the globe, still drawing                              9.1 s",
+          "        45 MB now, 15 MB with the globe alone",
+          "ok    the JS heap is back near the globe’s own                     13.7 s",
+          "1 step(s) failed"
+        ]
+      },
+      "measure": {
+        "exit": 1,
+        "log": [
+          "FAIL  each part beside the page, heaviest        1020 KB (timemachine-CUH8eAYe.js) ≤ 1000 KB",
+          "ok    battlefield files, read on opening         6057 KB                for the record",
+          "FAIL  files of the preview artifact              221                    ≤ 185",
+          "ok    first screen: page, code, data, fonts      1423 KB (14 files)     ≤ 1500 KB",
+          "ok    first screen with the relief pictures      1688 KB (relief 265)   ≤ 1800 KB",
+          "ok    requests outside the page                  0                      0",
+          "ok    page errors                                0                      0"
+        ]
+      }
+    }
+  },
+  "smooth": {
+    "tool": "node tools/smooth.mjs --set courier --size 1920x1080",
+    "renderer": "SwiftShader",
+    "cpuQuota": 4,
+    "gpuProcessCpus": [
+      0,
+      1,
+      2
+    ],
+    "limit": {
+      "p95CodeMs": 16.7,
+      "triangles": 3000000,
+      "calls": 200,
+      "programs": 110
+    },
+    "series": [
+      {
+        "series": "A",
+        "commit": "64f7de30",
+        "rendererMainCpus": [
+          4
+        ],
+        "runs": [
+          {
+            "utc": "Tue Dec 29 10:46:56 UTC 2026",
+            "mode": "courier: at rest",
+            "exit": 0,
+            "seconds": 201.1,
+            "frames": 22,
+            "gap": {
+              "p50": 8133,
+              "p95": 10249.6,
+              "p99": 10483,
+              "max": 10483,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 3.7,
+              "p95": 9.6,
+              "p99": 10,
+              "max": 10,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 10475
+            },
+            "gl": {
+              "buffer": {
+                "n": 9,
+                "ms": 1.6,
+                "max": 0.5
+              },
+              "upload": {
+                "n": 6,
+                "ms": 0.9,
+                "max": 0.3
+              }
+            },
+            "worst": [
+              "10 ms at +81.5 s",
+              "9.6 ms at +73.3 s",
+              "8.9 ms at +8.2 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 2314416,
+              "calls": 52,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 155
+            }
+          },
+          {
+            "utc": "Tue Dec 29 10:51:02 UTC 2026",
+            "mode": "courier: walk",
+            "exit": 0,
+            "seconds": 198,
+            "frames": 22,
+            "gap": {
+              "p50": 7983,
+              "p95": 9216.2,
+              "p99": 9432.9,
+              "max": 9432.9,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 5,
+              "p95": 11.5,
+              "p99": 12.1,
+              "max": 12.1,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 9434
+            },
+            "gl": {
+              "buffer": {
+                "n": 18,
+                "ms": 2,
+                "max": 0.2
+              },
+              "upload": {
+                "n": 9,
+                "ms": 1,
+                "max": 0.2
+              }
+            },
+            "worst": [
+              "12.1 ms at +120.6 s",
+              "11.5 ms at +7.9 s",
+              "8 ms at +15.8 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 2278004,
+              "calls": 59,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 163
+            }
+          },
+          {
+            "utc": "Tue Dec 29 10:55:11 UTC 2026",
+            "mode": "courier: trot",
+            "exit": 0,
+            "seconds": 203.5,
+            "frames": 22,
+            "gap": {
+              "p50": 8366.3,
+              "p95": 8816.4,
+              "p99": 10016.2,
+              "max": 10016.2,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 4.2,
+              "p95": 7.1,
+              "p99": 8.4,
+              "max": 8.4,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 10031
+            },
+            "gl": {
+              "upload": {
+                "n": 8,
+                "ms": 1,
+                "max": 0.2
+              },
+              "buffer": {
+                "n": 10,
+                "ms": 1.5,
+                "max": 0.6
+              }
+            },
+            "worst": [
+              "8.4 ms at +152.9 s",
+              "7.1 ms at +16.5 s",
+              "6.3 ms at +58.1 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 2130277,
+              "calls": 57,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 163
+            }
+          },
+          {
+            "utc": "Tue Dec 29 10:59:28 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 196.9,
+            "frames": 22,
+            "gap": {
+              "p50": 8116.4,
+              "p95": 9066.2,
+              "p99": 10199.5,
+              "max": 10199.5,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 6.4,
+              "p95": 13.1,
+              "p99": 21,
+              "max": 21,
+              "over16": 1,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 10192
+            },
+            "gl": {
+              "buffer": {
+                "n": 15,
+                "ms": 2,
+                "max": 0.4
+              },
+              "upload": {
+                "n": 10,
+                "ms": 1.1,
+                "max": 0.2
+              }
+            },
+            "worst": [
+              "21 ms at +8.6 s",
+              "13.1 ms at +43.1 s",
+              "9.4 ms at +180.9 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1753333,
+              "calls": 48,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 163
+            }
+          },
+          {
+            "utc": "Tue Dec 29 11:03:40 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 195,
+            "frames": 22,
+            "gap": {
+              "p50": 8016.4,
+              "p95": 8399.7,
+              "p99": 8533,
+              "max": 8533,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 4.7,
+              "p95": 13.8,
+              "p99": 15.3,
+              "max": 15.3,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 8526
+            },
+            "gl": {
+              "buffer": {
+                "n": 16,
+                "ms": 10.5,
+                "max": 8.5
+              },
+              "upload": {
+                "n": 11,
+                "ms": 1.4,
+                "max": 0.2
+              }
+            },
+            "worst": [
+              "15.3 ms at +56.9 s",
+              "13.8 ms at +129.4 s",
+              "9.1 ms at +16.2 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1753333,
+              "calls": 48,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 163
+            }
+          },
+          {
+            "utc": "Tue Dec 29 11:07:43 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 1,
+            "seconds": 205.1,
+            "frames": 22,
+            "gap": {
+              "p50": 8366.3,
+              "p95": 9583,
+              "p99": 9749.7,
+              "max": 9749.7,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 6.1,
+              "p95": 21.1,
+              "p99": 51.1,
+              "max": 51.1,
+              "over16": 2,
+              "over50": 1
+            },
+            "long": {
+              "n": 22,
+              "max": 9743
+            },
+            "gl": {
+              "buffer": {
+                "n": 12,
+                "ms": 1.4,
+                "max": 0.2
+              },
+              "upload": {
+                "n": 6,
+                "ms": 0.6,
+                "max": 0.1
+              }
+            },
+            "worst": [
+              "51.1 ms at +188.4 s",
+              "21.1 ms at +8.5 s",
+              "15 ms at +178.8 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1753333,
+              "calls": 48,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 163
+            }
+          },
+          {
+            "utc": "Tue Dec 29 11:12:03 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 199.5,
+            "frames": 22,
+            "gap": {
+              "p50": 8233,
+              "p95": 8849.6,
+              "p99": 8999.6,
+              "max": 8999.6,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 4,
+              "p95": 8.3,
+              "p99": 12.2,
+              "max": 12.2,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 23,
+              "max": 9005
+            },
+            "gl": {
+              "buffer": {
+                "n": 12,
+                "ms": 1.8,
+                "max": 0.3
+              },
+              "upload": {
+                "n": 5,
+                "ms": 0.6,
+                "max": 0.2
+              }
+            },
+            "worst": [
+              "12.2 ms at +166.0 s",
+              "8.3 ms at +58.2 s",
+              "7.9 ms at +131.2 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1753333,
+              "calls": 48,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 163
+            }
+          },
+          {
+            "utc": "Tue Dec 29 11:16:15 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 200,
+            "frames": 22,
+            "gap": {
+              "p50": 8166.3,
+              "p95": 8866.4,
+              "p99": 9066.3,
+              "max": 9066.3,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 6.1,
+              "p95": 10,
+              "p99": 22.8,
+              "max": 22.8,
+              "over16": 1,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 9066
+            },
+            "gl": {
+              "upload": {
+                "n": 7,
+                "ms": 0.8,
+                "max": 0.2
+              },
+              "buffer": {
+                "n": 11,
+                "ms": 1.2,
+                "max": 0.2
+              }
+            },
+            "worst": [
+              "22.8 ms at +88.7 s",
+              "10 ms at +48.0 s",
+              "9.6 ms at +72.1 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1753333,
+              "calls": 48,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 163
+            }
+          },
+          {
+            "utc": "Tue Dec 29 11:20:24 UTC 2026",
+            "mode": "courier: camp",
+            "exit": 0,
+            "seconds": 186.7,
+            "frames": 22,
+            "gap": {
+              "p50": 8033.1,
+              "p95": 8516.3,
+              "p99": 9083,
+              "max": 9083,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 5,
+              "p95": 13.8,
+              "p99": 37.5,
+              "max": 37.5,
+              "over16": 1,
+              "over50": 0
+            },
+            "long": {
+              "n": 21,
+              "max": 9075
+            },
+            "gl": {
+              "buffer": {
+                "n": 12,
+                "ms": 1.4,
+                "max": 0.2
+              },
+              "upload": {
+                "n": 9,
+                "ms": 1,
+                "max": 0.2
+              }
+            },
+            "worst": [
+              "37.5 ms at +48.1 s",
+              "13.8 ms at +8.0 s",
+              "8.8 ms at +154.9 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 2578966,
+              "calls": 78,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 169
+            }
+          },
+          {
+            "utc": "Tue Dec 29 11:24:15 UTC 2026",
+            "mode": "courier: road",
+            "exit": 0,
+            "seconds": 163.2,
+            "frames": 23,
+            "gap": {
+              "p50": 6999.7,
+              "p95": 7416.4,
+              "p99": 7533.1,
+              "max": 7533.1,
+              "over33": 22,
+              "over50": 21
+            },
+            "code": {
+              "p50": 5.2,
+              "p95": 11.3,
+              "p99": 13.2,
+              "max": 13.2,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 7768
+            },
+            "gl": {
+              "upload": {
+                "n": 7,
+                "ms": 0.8,
+                "max": 0.2
+              },
+              "buffer": {
+                "n": 19,
+                "ms": 2,
+                "max": 0.2
+              }
+            },
+            "worst": [
+              "13.2 ms at +49.2 s",
+              "11.3 ms at +140.9 s",
+              "8.8 ms at +14.7 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1845907,
+              "calls": 65,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 170
+            }
+          }
+        ]
+      },
+      {
+        "series": "A main",
+        "commit": "4b72aa16",
+        "rendererMainCpus": [
+          4
+        ],
+        "runs": [
+          {
+            "utc": "Tue Dec 29 11:27:54 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 146.6,
+            "frames": 22,
+            "gap": {
+              "p50": 5916.4,
+              "p95": 6933,
+              "p99": 6949.7,
+              "max": 6949.7,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 4.1,
+              "p95": 9.7,
+              "p99": 42.3,
+              "max": 42.3,
+              "over16": 1,
+              "over50": 0
+            },
+            "long": {
+              "n": 23,
+              "max": 8352
+            },
+            "gl": {
+              "buffer": {
+                "n": 11,
+                "ms": 1.1,
+                "max": 0.1
+              },
+              "upload": {
+                "n": 7,
+                "ms": 0.7,
+                "max": 0.1
+              }
+            },
+            "worst": [
+              "42.3 ms at +90.8 s",
+              "9.7 ms at +97.2 s",
+              "7.6 ms at +55.2 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1181631,
+              "calls": 23,
+              "programs": 28,
+              "textures": 34,
+              "geometries": 65
+            }
+          }
+        ]
+      },
+      {
+        "series": "profile",
+        "commit": "64f7de30",
+        "runs": [
+          {
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 209.8,
+            "frames": 23,
+            "gap": {
+              "p50": 8316.3,
+              "p95": 9016.3,
+              "p99": 9383,
+              "max": 9383,
+              "over33": 22,
+              "over50": 22
+            },
+            "code": {
+              "p50": 3.8,
+              "p95": 5.9,
+              "p99": 8.8,
+              "max": 8.8,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 23,
+              "max": 9372
+            },
+            "gl": {
+              "buffer": {
+                "n": 16,
+                "ms": 1.8,
+                "max": 0.2
+              },
+              "upload": {
+                "n": 8,
+                "ms": 1,
+                "max": 0.3
+              }
+            },
+            "worst": [
+              "8.8 ms at +167.5 s",
+              "5.9 ms at +140.9 s",
+              "5.6 ms at +42.1 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1722807,
+              "calls": 48,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 163
+            }
+          }
+        ]
+      },
+      {
+        "series": "B",
+        "commit": "70166157",
+        "rendererMainCpus": [
+          4
+        ],
+        "runs": [
+          {
+            "utc": "Tue Dec 29 12:38:48 UTC 2026",
+            "mode": "courier: at rest",
+            "exit": 0,
+            "seconds": 221.3,
+            "frames": 22,
+            "gap": {
+              "p50": 8149.7,
+              "p95": 13499.4,
+              "p99": 14499.5,
+              "max": 14499.5,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 2.6,
+              "p95": 12.4,
+              "p99": 14.9,
+              "max": 14.9,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 23,
+              "max": 14496
+            },
+            "gl": {
+              "upload": {
+                "n": 7,
+                "ms": 0.8,
+                "max": 0.2
+              },
+              "buffer": {
+                "n": 8,
+                "ms": 1.6,
+                "max": 0.9
+              }
+            },
+            "worst": [
+              "14.9 ms at +23.0 s",
+              "12.4 ms at +70.4 s",
+              "10.8 ms at +9.8 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 2202704,
+              "calls": 43,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 135
+            }
+          },
+          {
+            "utc": "Tue Dec 29 12:43:22 UTC 2026",
+            "mode": "courier: walk",
+            "exit": 0,
+            "seconds": 230.3,
+            "frames": 22,
+            "gap": {
+              "p50": 8916.3,
+              "p95": 15266.1,
+              "p99": 16432.7,
+              "max": 16432.7,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 6,
+              "p95": 12.1,
+              "p99": 13,
+              "max": 13,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 16413
+            },
+            "gl": {
+              "buffer": {
+                "n": 23,
+                "ms": 2.8,
+                "max": 0.3
+              },
+              "upload": {
+                "n": 11,
+                "ms": 1.2,
+                "max": 0.2
+              }
+            },
+            "worst": [
+              "13 ms at +84.4 s",
+              "12.1 ms at +69.2 s",
+              "9.4 ms at +119.4 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 2227538,
+              "calls": 49,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            }
+          },
+          {
+            "utc": "Tue Dec 29 12:48:07 UTC 2026",
+            "mode": "courier: trot",
+            "exit": 0,
+            "seconds": 248.4,
+            "frames": 22,
+            "gap": {
+              "p50": 9699.6,
+              "p95": 14466,
+              "p99": 19149.2,
+              "max": 19149.2,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 5.1,
+              "p95": 11.2,
+              "p99": 16.4,
+              "max": 16.4,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 19156
+            },
+            "gl": {
+              "buffer": {
+                "n": 18,
+                "ms": 1.9,
+                "max": 0.2
+              },
+              "upload": {
+                "n": 17,
+                "ms": 2.1,
+                "max": 0.4
+              }
+            },
+            "worst": [
+              "16.4 ms at +119.4 s",
+              "11.2 ms at +190.8 s",
+              "8 ms at +42.6 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 2079811,
+              "calls": 47,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            }
+          },
+          {
+            "utc": "Tue Dec 29 12:53:21 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 206.8,
+            "frames": 22,
+            "gap": {
+              "p50": 8516.3,
+              "p95": 9199.5,
+              "p99": 11216.3,
+              "max": 11216.3,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 6.6,
+              "p95": 10.4,
+              "p99": 81.6,
+              "max": 81.6,
+              "over16": 1,
+              "over50": 1
+            },
+            "long": {
+              "n": 22,
+              "max": 11215
+            },
+            "gl": {
+              "buffer": {
+                "n": 23,
+                "ms": 6.2,
+                "max": 3.5
+              },
+              "upload": {
+                "n": 12,
+                "ms": 3.3,
+                "max": 1.4
+              }
+            },
+            "worst": [
+              "81.6 ms at +138.7 s",
+              "10.4 ms at +72.5 s",
+              "9.4 ms at +20.7 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1695223,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            }
+          },
+          {
+            "utc": "Tue Dec 29 12:57:38 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 236.6,
+            "frames": 22,
+            "gap": {
+              "p50": 9549.6,
+              "p95": 11882.9,
+              "p99": 12849.5,
+              "max": 12849.5,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 5.4,
+              "p95": 12.7,
+              "p99": 73.4,
+              "max": 73.4,
+              "over16": 1,
+              "over50": 1
+            },
+            "long": {
+              "n": 22,
+              "max": 12854
+            },
+            "gl": {
+              "upload": {
+                "n": 6,
+                "ms": 0.7,
+                "max": 0.2
+              },
+              "buffer": {
+                "n": 15,
+                "ms": 1.8,
+                "max": 0.4
+              }
+            },
+            "worst": [
+              "73.4 ms at +90.9 s",
+              "12.7 ms at +205.8 s",
+              "8.7 ms at +153.3 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1695223,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            }
+          },
+          {
+            "utc": "Tue Dec 29 13:02:37 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 1,
+            "seconds": 209.4,
+            "frames": 22,
+            "gap": {
+              "p50": 8016.4,
+              "p95": 14166.1,
+              "p99": 14516.1,
+              "max": 14516.1,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 5.3,
+              "p95": 27.7,
+              "p99": 73.6,
+              "max": 73.6,
+              "over16": 2,
+              "over50": 1
+            },
+            "long": {
+              "n": 22,
+              "max": 14509
+            },
+            "gl": {
+              "buffer": {
+                "n": 16,
+                "ms": 1.8,
+                "max": 0.2
+              },
+              "upload": {
+                "n": 9,
+                "ms": 1,
+                "max": 0.2
+              }
+            },
+            "worst": [
+              "73.6 ms at +40.0 s",
+              "27.7 ms at +32.0 s",
+              "12.7 ms at +24.0 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1695223,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            }
+          },
+          {
+            "utc": "Tue Dec 29 13:07:00 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 222.8,
+            "frames": 22,
+            "gap": {
+              "p50": 8199.7,
+              "p95": 11082.9,
+              "p99": 16366,
+              "max": 16366,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 4.2,
+              "p95": 7.4,
+              "p99": 11,
+              "max": 11,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 16358
+            },
+            "gl": {
+              "buffer": {
+                "n": 15,
+                "ms": 2.9,
+                "max": 1.1
+              },
+              "upload": {
+                "n": 6,
+                "ms": 0.7,
+                "max": 0.2
+              }
+            },
+            "worst": [
+              "11 ms at +193.2 s",
+              "7.4 ms at +175.3 s",
+              "7.4 ms at +165.6 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1695223,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            }
+          },
+          {
+            "utc": "Tue Dec 29 13:11:31 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 200.8,
+            "frames": 22,
+            "gap": {
+              "p50": 8316.4,
+              "p95": 9116.3,
+              "p99": 10099.6,
+              "max": 10099.6,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 6.1,
+              "p95": 9.3,
+              "p99": 22.3,
+              "max": 22.3,
+              "over16": 1,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 10086
+            },
+            "gl": {
+              "buffer": {
+                "n": 20,
+                "ms": 2.2,
+                "max": 0.2
+              },
+              "upload": {
+                "n": 10,
+                "ms": 1.1,
+                "max": 0.2
+              }
+            },
+            "worst": [
+              "22.3 ms at +134.1 s",
+              "9.3 ms at +33.5 s",
+              "8.9 ms at +142.3 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1695223,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            }
+          },
+          {
+            "utc": "Tue Dec 29 13:15:42 UTC 2026",
+            "mode": "courier: camp",
+            "exit": 0,
+            "seconds": 240,
+            "frames": 22,
+            "gap": {
+              "p50": 9532.9,
+              "p95": 16215.9,
+              "p99": 19499.3,
+              "max": 19499.3,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 4.3,
+              "p95": 9.8,
+              "p99": 51.2,
+              "max": 51.2,
+              "over16": 1,
+              "over50": 1
+            },
+            "long": {
+              "n": 21,
+              "max": 19496
+            },
+            "gl": {
+              "upload": {
+                "n": 7,
+                "ms": 0.7,
+                "max": 0.1
+              },
+              "buffer": {
+                "n": 8,
+                "ms": 1.1,
+                "max": 0.3
+              }
+            },
+            "worst": [
+              "51.2 ms at +8.2 s",
+              "9.8 ms at +87.9 s",
+              "7 ms at +102.3 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 2578966,
+              "calls": 67,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 148
+            }
+          },
+          {
+            "utc": "Tue Dec 29 13:20:28 UTC 2026",
+            "mode": "courier: road",
+            "exit": 0,
+            "seconds": 185.8,
+            "frames": 23,
+            "gap": {
+              "p50": 7883.1,
+              "p95": 8383,
+              "p99": 9982.9,
+              "max": 9982.9,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 4.4,
+              "p95": 9.3,
+              "p99": 13.1,
+              "max": 13.1,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 10330
+            },
+            "gl": {
+              "buffer": {
+                "n": 10,
+                "ms": 1.1,
+                "max": 0.2
+              },
+              "upload": {
+                "n": 9,
+                "ms": 1,
+                "max": 0.2
+              }
+            },
+            "worst": [
+              "13.1 ms at +159.7 s",
+              "9.3 ms at +62.6 s",
+              "9 ms at +15.8 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1845907,
+              "calls": 54,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 149
+            }
+          }
+        ]
+      },
+      {
+        "series": "B main",
+        "commit": "4b72aa16",
+        "rendererMainCpus": [
+          4
+        ],
+        "runs": [
+          {
+            "utc": "Tue Dec 29 13:24:36 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 170.5,
+            "frames": 22,
+            "gap": {
+              "p50": 6916.5,
+              "p95": 8149.7,
+              "p99": 9149.6,
+              "max": 9149.6,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 3.8,
+              "p95": 8.4,
+              "p99": 12.6,
+              "max": 12.6,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 9157
+            },
+            "gl": {
+              "buffer": {
+                "n": 10,
+                "ms": 1,
+                "max": 0.1
+              },
+              "upload": {
+                "n": 10,
+                "ms": 2.2,
+                "max": 1.3
+              }
+            },
+            "worst": [
+              "12.6 ms at +114.2 s",
+              "8.4 ms at +150.1 s",
+              "8.2 ms at +14.5 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1181631,
+              "calls": 23,
+              "programs": 28,
+              "textures": 34,
+              "geometries": 65
+            }
+          }
+        ]
+      },
+      {
+        "series": "C",
+        "commit": "70166157",
+        "rendererMainCpus": [
+          3,
+          4
+        ],
+        "runs": [
+          {
+            "utc": "Tue Dec 29 13:34:33 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 214.2,
+            "frames": 22,
+            "gap": {
+              "p50": 8799.7,
+              "p95": 9783,
+              "p99": 10566.3,
+              "max": 10566.3,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 6.3,
+              "p95": 12,
+              "p99": 13.3,
+              "max": 13.3,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 10580
+            },
+            "gl": {
+              "buffer": {
+                "n": 21,
+                "ms": 2.3,
+                "max": 0.2
+              },
+              "upload": {
+                "n": 6,
+                "ms": 0.6,
+                "max": 0.1
+              }
+            },
+            "worst": [
+              "13.3 ms at +46.7 s",
+              "12 ms at +179.2 s",
+              "10.9 ms at +56.3 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1695223,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            }
+          },
+          {
+            "utc": "Tue Dec 29 13:39:03 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 206.4,
+            "frames": 22,
+            "gap": {
+              "p50": 8483,
+              "p95": 9099.7,
+              "p99": 11382.9,
+              "max": 11382.9,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 4.4,
+              "p95": 10.8,
+              "p99": 25.7,
+              "max": 25.7,
+              "over16": 1,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 11384
+            },
+            "gl": {
+              "buffer": {
+                "n": 21,
+                "ms": 2.2,
+                "max": 0.2
+              },
+              "upload": {
+                "n": 7,
+                "ms": 0.9,
+                "max": 0.3
+              }
+            },
+            "worst": [
+              "25.7 ms at +189.4 s",
+              "10.8 ms at +67.9 s",
+              "10.1 ms at +50.5 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1695223,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            }
+          },
+          {
+            "utc": "Tue Dec 29 13:43:26 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 1,
+            "seconds": 234.6,
+            "frames": 22,
+            "gap": {
+              "p50": 8966.2,
+              "p95": 15349.4,
+              "p99": 19199.3,
+              "max": 19199.3,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 7.2,
+              "p95": 19.1,
+              "p99": 25.4,
+              "max": 25.4,
+              "over16": 3,
+              "over50": 0
+            },
+            "long": {
+              "n": 23,
+              "max": 19184
+            },
+            "gl": {
+              "buffer": {
+                "n": 15,
+                "ms": 2,
+                "max": 0.4
+              },
+              "upload": {
+                "n": 6,
+                "ms": 1,
+                "max": 0.4
+              }
+            },
+            "worst": [
+              "25.4 ms at +209.8 s",
+              "19.1 ms at +51.5 s",
+              "19.1 ms at +122.7 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1695223,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            }
+          },
+          {
+            "utc": "Tue Dec 29 13:48:19 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 1,
+            "seconds": 212.9,
+            "frames": 22,
+            "gap": {
+              "p50": 8533.1,
+              "p95": 11549.5,
+              "p99": 11766.2,
+              "max": 11766.2,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 4.3,
+              "p95": 17,
+              "p99": 56.8,
+              "max": 56.8,
+              "over16": 2,
+              "over50": 1
+            },
+            "long": {
+              "n": 22,
+              "max": 11765
+            },
+            "gl": {
+              "buffer": {
+                "n": 17,
+                "ms": 3.3,
+                "max": 1.7
+              },
+              "upload": {
+                "n": 7,
+                "ms": 2,
+                "max": 1.4
+              }
+            },
+            "worst": [
+              "56.8 ms at +55.7 s",
+              "17 ms at +141.3 s",
+              "11.5 ms at +23.4 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1695223,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            }
+          },
+          {
+            "utc": "Tue Dec 29 13:52:40 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 201.1,
+            "frames": 22,
+            "gap": {
+              "p50": 8199.7,
+              "p95": 9449.6,
+              "p99": 9733,
+              "max": 9733,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 5.6,
+              "p95": 15.3,
+              "p99": 15.8,
+              "max": 15.8,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 23,
+              "max": 9733
+            },
+            "gl": {
+              "buffer": {
+                "n": 14,
+                "ms": 2.6,
+                "max": 0.6
+              },
+              "upload": {
+                "n": 9,
+                "ms": 0.9,
+                "max": 0.1
+              }
+            },
+            "worst": [
+              "15.8 ms at +174.8 s",
+              "15.3 ms at +165.9 s",
+              "10.2 ms at +126.5 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1695223,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            }
+          }
+        ]
+      },
+      {
+        "series": "C main",
+        "commit": "4b72aa16",
+        "rendererMainCpus": [
+          3,
+          4
+        ],
+        "runs": [
+          {
+            "utc": "Tue Dec 29 13:56:50 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 147.1,
+            "frames": 22,
+            "gap": {
+              "p50": 6099.7,
+              "p95": 6516.4,
+              "p99": 6633.1,
+              "max": 6633.1,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 3.9,
+              "p95": 7.7,
+              "p99": 12.8,
+              "max": 12.8,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 23,
+              "max": 6625
+            },
+            "gl": {
+              "upload": {
+                "n": 8,
+                "ms": 0.9,
+                "max": 0.2
+              },
+              "buffer": {
+                "n": 10,
+                "ms": 2.1,
+                "max": 0.8
+              }
+            },
+            "worst": [
+              "12.8 ms at +98.1 s",
+              "7.7 ms at +104.3 s",
+              "7.2 ms at +116.3 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1181631,
+              "calls": 23,
+              "programs": 28,
+              "textures": 34,
+              "geometries": 65
+            }
+          },
+          {
+            "utc": "Tue Dec 29 13:59:52 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 150.9,
+            "frames": 22,
+            "gap": {
+              "p50": 6066.5,
+              "p95": 8133,
+              "p99": 9316.3,
+              "max": 9316.3,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 3.8,
+              "p95": 7.5,
+              "p99": 31.6,
+              "max": 31.6,
+              "over16": 1,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 9307
+            },
+            "gl": {
+              "buffer": {
+                "n": 11,
+                "ms": 1.2,
+                "max": 0.2
+              },
+              "upload": {
+                "n": 10,
+                "ms": 1.8,
+                "max": 0.9
+              }
+            },
+            "worst": [
+              "31.6 ms at +103.6 s",
+              "7.5 ms at +97.4 s",
+              "7.5 ms at +109.7 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1181631,
+              "calls": 23,
+              "programs": 28,
+              "textures": 34,
+              "geometries": 65
+            }
+          }
+        ]
+      },
+      {
+        "series": "D",
+        "commit": "70166157",
+        "rendererMainCpus": [
+          4
+        ],
+        "runs": [
+          {
+            "utc": "Tue Dec 29 18:39:09 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 199.7,
+            "frames": 23,
+            "gap": {
+              "p50": 7966.4,
+              "p95": 8416.3,
+              "p99": 8549.6,
+              "max": 8549.6,
+              "over33": 22,
+              "over50": 22
+            },
+            "code": {
+              "p50": 5.6,
+              "p95": 10.4,
+              "p99": 40.3,
+              "max": 40.3,
+              "over16": 1,
+              "over50": 0
+            },
+            "long": {
+              "n": 23,
+              "max": 8543
+            },
+            "gl": {
+              "buffer": {
+                "n": 25,
+                "ms": 2.8,
+                "max": 0.2
+              },
+              "upload": {
+                "n": 8,
+                "ms": 0.9,
+                "max": 0.2
+              }
+            },
+            "worst": [
+              "40.3 ms at +176.0 s",
+              "10.4 ms at +32.0 s",
+              "10.4 ms at +111.3 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1664697,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            },
+            "sampling": "--profile gallop",
+            "totalSampledMs": 192371,
+            "gcInTopSelfMs": 45,
+            "topSelf": [
+              "192180 ms  (program) :0",
+              "         45 ms  (garbage collector) :0",
+              "          9 ms  (anon) courier-C_MqE0Nt.js:864",
+              "          7 ms  PerformanceObserver.observe.type :27",
+              "          7 ms  advance courier-C_MqE0Nt.js:786",
+              "          6 ms  (anon) :5",
+              "          6 ms  at index-DaU7mlAL.js:4223",
+              "          6 ms  o index-DaU7mlAL.js:14",
+              "          6 ms  c index-DaU7mlAL.js:4172",
+              "          5 ms  activeTexture :0",
+              "          4 ms  i index-DaU7mlAL.js:4223",
+              "          4 ms  nt index-DaU7mlAL.js:4223",
+              "          3 ms  (anon) courier-C_MqE0Nt.js:325",
+              "          3 ms  (anon) courier-C_MqE0Nt.js:1090"
+            ]
+          },
+          {
+            "utc": "Tue Dec 29 18:43:43 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 195.8,
+            "frames": 23,
+            "gap": {
+              "p50": 7783.1,
+              "p95": 8166.3,
+              "p99": 8533,
+              "max": 8533,
+              "over33": 22,
+              "over50": 22
+            },
+            "code": {
+              "p50": 4.1,
+              "p95": 9.2,
+              "p99": 9.9,
+              "max": 9.9,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 23,
+              "max": 8534
+            },
+            "gl": {
+              "buffer": {
+                "n": 25,
+                "ms": 4.4,
+                "max": 1.6
+              },
+              "upload": {
+                "n": 11,
+                "ms": 1.2,
+                "max": 0.2
+              }
+            },
+            "worst": [
+              "9.9 ms at +179.8 s",
+              "9.2 ms at +108.4 s",
+              "8.9 ms at +171.3 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1664697,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            },
+            "sampling": "--profile gallop",
+            "totalSampledMs": 188196,
+            "gcInTopSelfMs": 60,
+            "topSelf": [
+              "188042 ms  (program) :0",
+              "         60 ms  (garbage collector) :0",
+              "          7 ms  (anon) :5",
+              "          6 ms  bufferSubData :0",
+              "          6 ms  (anon) courier-C_MqE0Nt.js:864",
+              "          6 ms  Yt courier-C_MqE0Nt.js:1",
+              "          4 ms  step courier-C_MqE0Nt.js:786",
+              "          4 ms  bindFramebuffer :0",
+              "          4 ms  de index-DaU7mlAL.js:4199",
+              "          3 ms  texSubImage2D :0",
+              "          3 ms  ae courier-C_MqE0Nt.js:1090",
+              "          3 ms  c index-DaU7mlAL.js:4172",
+              "          3 ms  pr courier-C_MqE0Nt.js:325",
+              "          3 ms  dt index-DaU7mlAL.js:4223"
+            ]
+          },
+          {
+            "utc": "Tue Dec 29 18:48:09 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 1,
+            "seconds": 211.1,
+            "frames": 23,
+            "gap": {
+              "p50": 7816.4,
+              "p95": 11632.9,
+              "p99": 11782.8,
+              "max": 11782.8,
+              "over33": 22,
+              "over50": 22
+            },
+            "code": {
+              "p50": 5.6,
+              "p95": 48.6,
+              "p99": 56.4,
+              "max": 56.4,
+              "over16": 3,
+              "over50": 1
+            },
+            "long": {
+              "n": 23,
+              "max": 11778
+            },
+            "gl": {
+              "upload": {
+                "n": 12,
+                "ms": 1.3,
+                "max": 0.2
+              },
+              "buffer": {
+                "n": 24,
+                "ms": 3.6,
+                "max": 1.3
+              }
+            },
+            "worst": [
+              "56.4 ms at +33.8 s",
+              "48.6 ms at +142.1 s",
+              "17.4 ms at +22.2 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1664697,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            },
+            "sampling": "--profile gallop",
+            "totalSampledMs": 207657,
+            "gcInTopSelfMs": 102,
+            "topSelf": [
+              "207383 ms  (program) :0",
+              "        102 ms  (garbage collector) :0",
+              "         12 ms  line courier-C_MqE0Nt.js:786",
+              "         10 ms  PerformanceObserver.observe.type :27",
+              "         10 ms  getPoint three-B1hO3STg.js:1",
+              "          9 ms  (anon) courier-C_MqE0Nt.js:864",
+              "          8 ms  ae courier-C_MqE0Nt.js:1090",
+              "          8 ms  lookAt index-DaU7mlAL.js:10",
+              "          7 ms  dt index-DaU7mlAL.js:4223",
+              "          6 ms  upload index-DaU7mlAL.js:4121",
+              "          6 ms  advance courier-C_MqE0Nt.js:786",
+              "          5 ms  setXYZ index-DaU7mlAL.js:10",
+              "          5 ms  Yd index-DaU7mlAL.js:4172",
+              "          5 ms  (anon) :5"
+            ]
+          },
+          {
+            "utc": "Tue Dec 29 18:52:54 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 194.3,
+            "frames": 23,
+            "gap": {
+              "p50": 7733,
+              "p95": 8133.1,
+              "p99": 8283,
+              "max": 8283,
+              "over33": 22,
+              "over50": 22
+            },
+            "code": {
+              "p50": 4.2,
+              "p95": 10.8,
+              "p99": 12.1,
+              "max": 12.1,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 23,
+              "max": 8283
+            },
+            "gl": {
+              "buffer": {
+                "n": 17,
+                "ms": 2.4,
+                "max": 0.4
+              },
+              "upload": {
+                "n": 12,
+                "ms": 1.5,
+                "max": 0.4
+              }
+            },
+            "worst": [
+              "12.1 ms at +130.7 s",
+              "10.8 ms at +108.1 s",
+              "9.6 ms at +178.8 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1664697,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            },
+            "sampling": "--profile gallop",
+            "totalSampledMs": 186602,
+            "gcInTopSelfMs": null,
+            "topSelf": [
+              "186483 ms  (program) :0",
+              "          9 ms  (anon) :5",
+              "          8 ms  advance courier-C_MqE0Nt.js:325",
+              "          6 ms  pu index-DaU7mlAL.js:4121",
+              "          6 ms  renderBufferDirect index-DaU7mlAL.js:4223",
+              "          5 ms  PerformanceObserver.observe.type :27",
+              "          5 ms  copy index-DaU7mlAL.js:10",
+              "          4 ms  ae courier-C_MqE0Nt.js:1090",
+              "          4 ms  (idle) :0",
+              "          3 ms  (anon) courier-C_MqE0Nt.js:864",
+              "          3 ms  dt index-DaU7mlAL.js:4223",
+              "          3 ms  bufferSubData :0",
+              "          3 ms  step courier-C_MqE0Nt.js:786",
+              "          3 ms  clear courier-C_MqE0Nt.js:325"
+            ]
+          },
+          {
+            "utc": "Tue Dec 29 18:57:16 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 191.7,
+            "frames": 23,
+            "gap": {
+              "p50": 7633.1,
+              "p95": 8066.3,
+              "p99": 8099.7,
+              "max": 8099.7,
+              "over33": 22,
+              "over50": 22
+            },
+            "code": {
+              "p50": 3.6,
+              "p95": 8.1,
+              "p99": 21.7,
+              "max": 21.7,
+              "over16": 1,
+              "over50": 0
+            },
+            "long": {
+              "n": 24,
+              "max": 8098
+            },
+            "gl": {
+              "buffer": {
+                "n": 21,
+                "ms": 2.5,
+                "max": 0.5
+              },
+              "upload": {
+                "n": 9,
+                "ms": 0.9,
+                "max": 0.1
+              }
+            },
+            "worst": [
+              "21.7 ms at +30.4 s",
+              "8.1 ms at +129.1 s",
+              "7.6 ms at +137.2 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1664697,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            },
+            "sampling": "--profile gallop",
+            "totalSampledMs": 184352,
+            "gcInTopSelfMs": null,
+            "topSelf": [
+              "184229 ms  (program) :0",
+              "          9 ms  (anon) :5",
+              "          6 ms  sample :4",
+              "          6 ms  clear courier-C_MqE0Nt.js:325",
+              "          5 ms  ge index-DaU7mlAL.js:4199",
+              "          4 ms  compose index-DaU7mlAL.js:10",
+              "          4 ms  bufferSubData :0",
+              "          4 ms  c index-DaU7mlAL.js:4172",
+              "          3 ms  copy index-DaU7mlAL.js:10",
+              "          3 ms  d index-DaU7mlAL.js:3821",
+              "          3 ms  o index-DaU7mlAL.js:14",
+              "          3 ms  (anon) courier-C_MqE0Nt.js:1090",
+              "          3 ms  step courier-C_MqE0Nt.js:786",
+              "          3 ms  (idle) :0"
+            ]
+          }
+        ]
+      },
+      {
+        "series": "D main",
+        "commit": "4b72aa16",
+        "rendererMainCpus": [
+          4
+        ],
+        "runs": [
+          {
+            "utc": "Tue Dec 29 19:01:40 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 139.3,
+            "frames": 23,
+            "gap": {
+              "p50": 5583.1,
+              "p95": 5766.4,
+              "p99": 5949.7,
+              "max": 5949.7,
+              "over33": 22,
+              "over50": 22
+            },
+            "code": {
+              "p50": 4.1,
+              "p95": 13,
+              "p99": 20.1,
+              "max": 20.1,
+              "over16": 1,
+              "over50": 0
+            },
+            "long": {
+              "n": 23,
+              "max": 5950
+            },
+            "gl": {
+              "buffer": {
+                "n": 11,
+                "ms": 1.2,
+                "max": 0.2
+              },
+              "upload": {
+                "n": 11,
+                "ms": 1.2,
+                "max": 0.2
+              }
+            },
+            "worst": [
+              "20.1 ms at +99.8 s",
+              "13 ms at +72.1 s",
+              "6.8 ms at +94.1 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1137273,
+              "calls": 23,
+              "programs": 28,
+              "textures": 34,
+              "geometries": 65
+            },
+            "sampling": "--profile gallop",
+            "totalSampledMs": 133817,
+            "gcInTopSelfMs": 30,
+            "topSelf": [
+              "133693 ms  (program) :0",
+              "         30 ms  (garbage collector) :0",
+              "          8 ms  step courier-Dck9Za6B.js:217",
+              "          8 ms  advance courier-Dck9Za6B.js:217",
+              "          4 ms  requestAnimationFrame :0",
+              "          4 ms  PerformanceObserver.observe.type :27",
+              "          4 ms  (idle) :0",
+              "          4 ms  render index-B54cpZxv.js:4223",
+              "          3 ms  setValue index-B54cpZxv.js:4121",
+              "          3 ms  n index-B54cpZxv.js:4172",
+              "          3 ms  b courier-Dck9Za6B.js:786",
+              "          3 ms  H courier-Dck9Za6B.js:49",
+              "          3 ms  renderBufferDirect index-B54cpZxv.js:4223",
+              "          3 ms  st index-B54cpZxv.js:4223"
+            ]
+          }
+        ]
+      },
+      {
+        "series": "E0",
+        "commit": "13b561fc",
+        "rendererMainCpus": [
+          4
+        ],
+        "runs": [
+          {
+            "utc": "Tue Dec 29 19:45:45 UTC 2026",
+            "mode": "courier: at rest",
+            "exit": 0,
+            "seconds": 177.6,
+            "frames": 22,
+            "gap": {
+              "p50": 7266.3,
+              "p95": 8033.1,
+              "p99": 8166.3,
+              "max": 8166.3,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 2.9,
+              "p95": 7.4,
+              "p99": 8.5,
+              "max": 8.5,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 23,
+              "max": 8561
+            },
+            "gl": {
+              "upload": {
+                "n": 6,
+                "ms": 3.9,
+                "max": 3.3
+              },
+              "buffer": {
+                "n": 8,
+                "ms": 0.8,
+                "max": 0.1
+              }
+            },
+            "worst": [
+              "8.5 ms at +106.0 s",
+              "7.4 ms at +98.6 s",
+              "6.3 ms at +24.8 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 2202704,
+              "calls": 43,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 135
+            }
+          },
+          {
+            "utc": "Tue Dec 29 19:49:41 UTC 2026",
+            "mode": "courier: walk",
+            "exit": 0,
+            "seconds": 173.9,
+            "frames": 22,
+            "gap": {
+              "p50": 7116.4,
+              "p95": 7766.4,
+              "p99": 7933,
+              "max": 7933,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 4.7,
+              "p95": 11.4,
+              "p99": 82.7,
+              "max": 82.7,
+              "over16": 1,
+              "over50": 1
+            },
+            "long": {
+              "n": 22,
+              "max": 8293
+            },
+            "gl": {
+              "buffer": {
+                "n": 22,
+                "ms": 3.1,
+                "max": 0.7
+              },
+              "upload": {
+                "n": 12,
+                "ms": 1.3,
+                "max": 0.2
+              }
+            },
+            "worst": [
+              "82.7 ms at +50.8 s",
+              "11.4 ms at +43.8 s",
+              "8.6 ms at +29.4 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 2227538,
+              "calls": 49,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            }
+          },
+          {
+            "utc": "Tue Dec 29 19:53:32 UTC 2026",
+            "mode": "courier: trot",
+            "exit": 0,
+            "seconds": 180.3,
+            "frames": 22,
+            "gap": {
+              "p50": 7249.7,
+              "p95": 8266.3,
+              "p99": 10466.2,
+              "max": 10466.2,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 3.8,
+              "p95": 6.9,
+              "p99": 10.3,
+              "max": 10.3,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 10464
+            },
+            "gl": {
+              "upload": {
+                "n": 7,
+                "ms": 0.8,
+                "max": 0.2
+              },
+              "buffer": {
+                "n": 16,
+                "ms": 1.7,
+                "max": 0.2
+              }
+            },
+            "worst": [
+              "10.3 ms at +150.9 s",
+              "6.9 ms at +120.3 s",
+              "6.4 ms at +14.3 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 2079811,
+              "calls": 47,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            }
+          },
+          {
+            "utc": "Tue Dec 29 19:57:21 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 170.3,
+            "frames": 22,
+            "gap": {
+              "p50": 7049.7,
+              "p95": 7316.3,
+              "p99": 7499.7,
+              "max": 7499.7,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 4.3,
+              "p95": 12.9,
+              "p99": 14,
+              "max": 14,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 7500
+            },
+            "gl": {
+              "buffer": {
+                "n": 15,
+                "ms": 1.8,
+                "max": 0.3
+              },
+              "upload": {
+                "n": 6,
+                "ms": 0.8,
+                "max": 0.3
+              }
+            },
+            "worst": [
+              "14 ms at +155.6 s",
+              "12.9 ms at +105.3 s",
+              "11.8 ms at +141.0 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1695223,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            }
+          }
+        ]
+      },
+      {
+        "series": "E",
+        "commit": "13b561fc",
+        "rendererMainCpus": [
+          4
+        ],
+        "runs": [
+          {
+            "utc": "Tue Dec 29 20:11:38 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 1,
+            "seconds": 183.1,
+            "frames": 22,
+            "gap": {
+              "p50": 7333.1,
+              "p95": 9216.4,
+              "p99": 9682.9,
+              "max": 9682.9,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 7.5,
+              "p95": 81.3,
+              "p99": 91.5,
+              "max": 91.5,
+              "over16": 6,
+              "over50": 2
+            },
+            "long": {
+              "n": 23,
+              "max": 9571
+            },
+            "gl": {
+              "buffer": {
+                "n": 29,
+                "ms": 5.1,
+                "max": 1.9
+              },
+              "upload": {
+                "n": 16,
+                "ms": 2.4,
+                "max": 0.4
+              }
+            },
+            "worst": [
+              "91.5 ms at +21.3 s",
+              "81.3 ms at +129.2 s",
+              "44 ms at +7.0 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1695223,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            }
+          },
+          {
+            "utc": "Tue Dec 29 20:15:27 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 1,
+            "seconds": 190.3,
+            "frames": 22,
+            "gap": {
+              "p50": 7799.7,
+              "p95": 9433,
+              "p99": 9932.9,
+              "max": 9932.9,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 6.5,
+              "p95": 21.3,
+              "p99": 45.5,
+              "max": 45.5,
+              "over16": 2,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 9940
+            },
+            "gl": {
+              "buffer": {
+                "n": 25,
+                "ms": 2.7,
+                "max": 0.2
+              },
+              "upload": {
+                "n": 11,
+                "ms": 1.5,
+                "max": 0.4
+              }
+            },
+            "worst": [
+              "45.5 ms at +34.4 s",
+              "21.3 ms at +155.0 s",
+              "14 ms at +60.0 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1695223,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            }
+          },
+          {
+            "utc": "Tue Dec 29 20:19:22 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 206.5,
+            "frames": 22,
+            "gap": {
+              "p50": 8282.9,
+              "p95": 9916.3,
+              "p99": 10832.9,
+              "max": 10832.9,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 6.1,
+              "p95": 10,
+              "p99": 18,
+              "max": 18,
+              "over16": 1,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 10822
+            },
+            "gl": {
+              "buffer": {
+                "n": 17,
+                "ms": 4.3,
+                "max": 2.4
+              },
+              "upload": {
+                "n": 14,
+                "ms": 1.8,
+                "max": 0.3
+              }
+            },
+            "worst": [
+              "18 ms at +97.2 s",
+              "10 ms at +126.0 s",
+              "8.9 ms at +175.9 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1695223,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            }
+          },
+          {
+            "utc": "Tue Dec 29 20:23:41 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 1,
+            "seconds": 214.9,
+            "frames": 22,
+            "gap": {
+              "p50": 8816.3,
+              "p95": 10133,
+              "p99": 11332.9,
+              "max": 11332.9,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 7.5,
+              "p95": 76.5,
+              "p99": 163.2,
+              "max": 163.2,
+              "over16": 3,
+              "over50": 2
+            },
+            "long": {
+              "n": 23,
+              "max": 11316
+            },
+            "gl": {
+              "buffer": {
+                "n": 24,
+                "ms": 3.2,
+                "max": 0.4
+              },
+              "upload": {
+                "n": 12,
+                "ms": 1.2,
+                "max": 0.1
+              }
+            },
+            "worst": [
+              "163.2 ms at +117.3 s",
+              "76.5 ms at +143.5 s",
+              "17 ms at +109.1 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1695223,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            }
+          },
+          {
+            "utc": "Tue Dec 29 20:28:06 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 250.3,
+            "frames": 22,
+            "gap": {
+              "p50": 10199.6,
+              "p95": 13732.8,
+              "p99": 16215.9,
+              "max": 16215.9,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 6.3,
+              "p95": 16.6,
+              "p99": 138.9,
+              "max": 138.9,
+              "over16": 1,
+              "over50": 1
+            },
+            "long": {
+              "n": 22,
+              "max": 16201
+            },
+            "gl": {
+              "buffer": {
+                "n": 19,
+                "ms": 1.9,
+                "max": 0.1
+              },
+              "upload": {
+                "n": 12,
+                "ms": 1.2,
+                "max": 0.1
+              }
+            },
+            "worst": [
+              "138.9 ms at +121.7 s",
+              "16.6 ms at +37.9 s",
+              "13.8 ms at +91.8 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1695223,
+              "calls": 38,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 143
+            }
+          },
+          {
+            "utc": "Tue Dec 29 20:33:30 UTC 2026",
+            "mode": "courier: camp",
+            "exit": 1,
+            "seconds": 242.8,
+            "frames": 23,
+            "gap": {
+              "p50": 9949.6,
+              "p95": 11716.2,
+              "p99": 12832.9,
+              "max": 12832.9,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 8.3,
+              "p95": 57.2,
+              "p99": 136.1,
+              "max": 136.1,
+              "over16": 4,
+              "over50": 2
+            },
+            "long": {
+              "n": 21,
+              "max": 12823
+            },
+            "gl": {
+              "buffer": {
+                "n": 28,
+                "ms": 6.5,
+                "max": 1.2
+              },
+              "upload": {
+                "n": 19,
+                "ms": 2.5,
+                "max": 0.3
+              }
+            },
+            "worst": [
+              "136.1 ms at +10.5 s",
+              "57.2 ms at +162.3 s",
+              "40.2 ms at +150.5 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 2570678,
+              "calls": 66,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 148
+            }
+          },
+          {
+            "utc": "Tue Dec 29 20:38:27 UTC 2026",
+            "mode": "courier: road",
+            "exit": 1,
+            "seconds": 262.2,
+            "frames": 23,
+            "gap": {
+              "p50": 10749.6,
+              "p95": 15666.1,
+              "p99": 15799.4,
+              "max": 15799.4,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 6.1,
+              "p95": 17.7,
+              "p99": 24.3,
+              "max": 24.3,
+              "over16": 2,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 15789
+            },
+            "gl": {
+              "buffer": {
+                "n": 24,
+                "ms": 3,
+                "max": 0.3
+              },
+              "upload": {
+                "n": 5,
+                "ms": 0.7,
+                "max": 0.3
+              }
+            },
+            "worst": [
+              "24.3 ms at +241.8 s",
+              "17.7 ms at +11.2 s",
+              "14.5 ms at +47.5 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1845907,
+              "calls": 54,
+              "programs": 44,
+              "textures": 52,
+              "geometries": 149
+            }
+          }
+        ]
+      },
+      {
+        "series": "E main",
+        "commit": "4b72aa16",
+        "rendererMainCpus": [
+          4
+        ],
+        "runs": [
+          {
+            "utc": "Tue Dec 29 20:44:12 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 1,
+            "seconds": 190.9,
+            "frames": 22,
+            "gap": {
+              "p50": 7766.3,
+              "p95": 10849.6,
+              "p99": 11749.5,
+              "max": 11749.5,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 7.7,
+              "p95": 25.1,
+              "p99": 35.8,
+              "max": 35.8,
+              "over16": 2,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 11699
+            },
+            "gl": {
+              "buffer": {
+                "n": 18,
+                "ms": 1.9,
+                "max": 0.2
+              },
+              "upload": {
+                "n": 21,
+                "ms": 3.7,
+                "max": 0.9
+              }
+            },
+            "worst": [
+              "35.8 ms at +139.1 s",
+              "25.1 ms at +130.5 s",
+              "14.8 ms at +35.2 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1181631,
+              "calls": 23,
+              "programs": 28,
+              "textures": 34,
+              "geometries": 65
+            }
+          },
+          {
+            "utc": "Tue Dec 29 20:48:05 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 177.3,
+            "frames": 22,
+            "gap": {
+              "p50": 6233.1,
+              "p95": 10632.9,
+              "p99": 11749.5,
+              "max": 11749.5,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 3.8,
+              "p95": 5.9,
+              "p99": 8.5,
+              "max": 8.5,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 11747
+            },
+            "gl": {
+              "buffer": {
+                "n": 12,
+                "ms": 1.2,
+                "max": 0.1
+              },
+              "upload": {
+                "n": 6,
+                "ms": 0.6,
+                "max": 0.1
+              }
+            },
+            "worst": [
+              "8.5 ms at +127.4 s",
+              "5.9 ms at +11.4 s",
+              "5.4 ms at +44.2 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1181631,
+              "calls": 23,
+              "programs": 28,
+              "textures": 34,
+              "geometries": 65
+            }
+          },
+          {
+            "utc": "Tue Dec 29 20:51:57 UTC 2026",
+            "mode": "courier: gallop",
+            "exit": 0,
+            "seconds": 162.2,
+            "frames": 22,
+            "gap": {
+              "p50": 6583,
+              "p95": 7483,
+              "p99": 8599.6,
+              "max": 8599.6,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 6.8,
+              "p95": 14.7,
+              "p99": 28.1,
+              "max": 28.1,
+              "over16": 1,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 8586
+            },
+            "gl": {
+              "upload": {
+                "n": 9,
+                "ms": 2.8,
+                "max": 1.8
+              },
+              "buffer": {
+                "n": 17,
+                "ms": 3.2,
+                "max": 1.1
+              }
+            },
+            "worst": [
+              "28.1 ms at +109.0 s",
+              "14.7 ms at +101.8 s",
+              "11.4 ms at +85.7 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1181631,
+              "calls": 23,
+              "programs": 28,
+              "textures": 34,
+              "geometries": 65
+            }
+          },
+          {
+            "utc": "Tue Dec 29 20:55:20 UTC 2026",
+            "mode": "courier: camp",
+            "exit": 0,
+            "seconds": 168.9,
+            "frames": 22,
+            "gap": {
+              "p50": 7233.1,
+              "p95": 9082.9,
+              "p99": 9166.3,
+              "max": 9166.3,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 5.7,
+              "p95": 9.3,
+              "p99": 36.3,
+              "max": 36.3,
+              "over16": 1,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 10095
+            },
+            "gl": {
+              "buffer": {
+                "n": 13,
+                "ms": 1.3,
+                "max": 0.1
+              },
+              "upload": {
+                "n": 21,
+                "ms": 2.9,
+                "max": 0.6
+              }
+            },
+            "worst": [
+              "36.3 ms at +77.3 s",
+              "9.3 ms at +17.7 s",
+              "8.8 ms at +29.6 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 2180467,
+              "calls": 42,
+              "programs": 28,
+              "textures": 34,
+              "geometries": 65
+            }
+          },
+          {
+            "utc": "Tue Dec 29 20:58:43 UTC 2026",
+            "mode": "courier: road",
+            "exit": 1,
+            "seconds": 139.2,
+            "frames": 22,
+            "gap": {
+              "p50": 5549.9,
+              "p95": 8333.1,
+              "p99": 9182.9,
+              "max": 9182.9,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 6.6,
+              "p95": 25.9,
+              "p99": 42.4,
+              "max": 42.4,
+              "over16": 3,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 9176
+            },
+            "gl": {
+              "buffer": {
+                "n": 10,
+                "ms": 1.7,
+                "max": 0.6
+              },
+              "upload": {
+                "n": 6,
+                "ms": 0.6,
+                "max": 0.1
+              }
+            },
+            "worst": [
+              "42.4 ms at +13.5 s",
+              "25.9 ms at +5.8 s",
+              "25.7 ms at +97.0 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1432285,
+              "calls": 29,
+              "programs": 28,
+              "textures": 34,
+              "geometries": 65
+            }
+          }
+        ]
+      }
+    ],
+    "interrupted": {
+      "series": "E0",
+      "mode": "gallop",
+      "attempt": 2,
+      "reason": "Cloud computer disconnected at the second gallop. No frame statistics or exit code. Five fresh runs in E."
+    }
+  },
+  "separateAllocationProfile": {
+    "sampledFrames": 36,
+    "viewport": [
+      544,
+      306
+    ],
+    "dt": 0.08,
+    "heapSamplingIntervalBytes": 512,
+    "estimateBytesPerFrame": {
+      "70166157": {
+        "all": 453824,
+        "passageAdvanceAndClear": 132931
+      },
+      "13b561fc": {
+        "all": 392127,
+        "passageAdvanceAndClear": 74425
+      }
+    }
+  },
+  "captureComparison": {
+    "captureVersion": "70166157",
+    "checkedAgainst": "13b561fc",
+    "simulatedFrames": {
+      "direct": 6828,
+      "water": 8732
+    },
+    "match": [
+      "clock",
+      "x",
+      "z",
+      "hooves",
+      "trafficMotion",
+      "queueCarts",
+      "cue",
+      "audioInputs"
+    ],
+    "repeatedJpegChecks": {
+      "size": [
+        1920,
+        1080
+      ],
+      "pairedRouteIdenticalFiles": 10,
+      "rideRouteIdenticalFiles": 25,
+      "sameBytes": true
+    },
+    "interactionRepeat": "passed with mouse and keyboard at 1280x720"
+  },
+  "controlHostObservation": {
+    "source": "/proc/stat, aggregate CPU, not attributed to any individual frame",
+    "startUtc": "2026-12-29T20:47:09Z",
+    "endUtc": "2026-12-29T21:01:42Z",
+    "totalTicks": 447300,
+    "stealTicks": 93466
+  }
+}

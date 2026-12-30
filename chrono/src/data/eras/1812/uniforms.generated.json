@@ -345,7 +345,8 @@
    "headgearColour": "unknown",
    "metal": "gold",
    "weapon": "sword",
-   "armour": "cuirass-brass"
+   "armour": "cuirass-brass",
+   "plume": "#b22b2b"
   },
   "provenance": {
    "sourceId": "mus-e-de-l-arm-e-paris-3e813d",

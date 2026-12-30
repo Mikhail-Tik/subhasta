@@ -1,4 +1,6 @@
 import * as T from 'three';
+import { Watch } from './watch';
+import { bearing, ease } from './way';
 import { roadOffset } from './formation';
 import { headings, mountTime, pass, Ride, smooth, tick, type Gait, type Obstacle } from './ride';
 
@@ -10,6 +12,7 @@ export function isGait(name: string): name is Gait {
 // The camera follows that simulation. It never advances or rewinds the horse.
 export class Journey {
   ride: Ride;
+  watch = new Watch();
   target = 0;
   progress = 0;
   back = 0;
@@ -17,6 +20,8 @@ export class Journey {
   side = false;
   look = 0;
   tilt = 0;
+  inspect = false;
+  attention = 0;
   private directionOfMount = 1;
   private stopping = false;
   noRoom = false;
@@ -32,7 +37,9 @@ export class Journey {
     this.ride = new Ride(obstacles);
   }
   reset() {
+    this.watch = new Watch();
     this.target = this.progress = this.accumulator = this.elapsed = 0;
+    this.inspect=false;this.attention=0;
     this.back = this.look = this.tilt = 0;
     this.third = this.side = this.stopping = this.noRoom = false;
     this.directionOfMount = 1;
@@ -52,7 +59,20 @@ export class Journey {
   get inSaddle() { return this.progress >= 1 }
   get eyes() { return this.progress > .775 && this.back < .31 && !this.side }
   get standing() { return this.progress === 0 && this.ride.beside.side !== 0 }
+  act() {
+    const r=this.ride, w=this.watch;
+    if (r.encounters.answer()) return;
+    if (r.water.here && !r.water.holding && !this.standing) {this.changeSeat();return}
+    if (r.water.here) {
+      w.read=false;
+      if(r.water.served&&!r.water.holding)this.changeSeat(); else r.water.take(this.standing);
+      return;
+    }
+    if (w.holding && !w.observing && w.line(r)==='Смотреть') w.eye();
+    else w.take(r);
+  }
   changeSeat() {
+    if(this.ride.water.holding || this.watch.holding) return;
     if (this.standing) {
       this.directionOfMount = 1;
     } else if (this.inSaddle) {
@@ -65,6 +85,20 @@ export class Journey {
     addEventListener('keydown', e => {
       const k = e.code;
       if (k === 'KeyR') { this.reset(); reset(); return }
+      const w = this.watch;
+      if (k==='KeyZ'&&!e.repeat&&this.ride.encounters.answer(true))return;
+      if (k === 'KeyX' && (this.standing || this.inSaddle) && !e.repeat) { if (this.ride.water.here || this.ride.encounters.asking) this.act();
+        else w.take(this.ride);
+        return }
+      if (this.ride.water.holding) {
+        if ((k==='Space' || k==='KeyE') && !e.repeat) {e.preventDefault();this.act()}
+        return;
+      }
+      if (w.holding) {
+        if(k==='Space') {e.preventDefault(); if(!e.repeat)w.eye()}
+        if(k==='Escape'){e.stopImmediatePropagation();if(w.observing)w.eye();else w.take(this.ride)}
+        return;
+      }
       const go = k === 'KeyW' || k === 'ArrowUp';
       if ((k === 'KeyE' || go) && !e.repeat) {
         if (this.standing || (k === 'KeyE' && this.inSaddle)) this.changeSeat();
@@ -82,15 +116,30 @@ export class Journey {
       if (/^Digit[123]$/.test(k)) this.target = Number(k.slice(-1));
       if (k === 'KeyV') this.third = !this.third;
     });
-    addEventListener('keyup', e => this.buttons.delete(e.code));
+    addEventListener('keyup', e => {
+      this.buttons.delete(e.code);
+      // An attainable keyboard detent along either wheel track. Never
+      // restore a lateral position or interfere with a held turn.
+      if (['KeyA','KeyD','ArrowLeft','ArrowRight'].includes(e.code)) {
+        const r = this.ride, da = Math.sin(r.yaw - bearing);
+        if (Math.abs(roadOffset(r.x, r.z)) < 4 && Math.abs(da) < .032)
+          r.yaw -= Math.atan(Math.tan(r.yaw - bearing));
+      }
+    });
     addEventListener('blur', () => { this.buttons.clear(); this.target = 0 });
     canvas.addEventListener('pointerdown', e => canvas.setPointerCapture(e.pointerId));
     canvas.addEventListener('pointermove', e => {
       if ((this.inSaddle || this.standing) && canvas.hasPointerCapture(e.pointerId)) {
+        const bucket=this.ride.water;
+        if(bucket.holding){bucket.spin+=e.movementX*.009;bucket.nod=T.MathUtils.clamp(bucket.nod+e.movementY*.004,-.39,.39);return}
+        if(this.watch.holding){this.watch.pan(e.movementX,e.movementY);return}
         this.look = T.MathUtils.clamp(this.look - e.movementX * .006, -2.95, 2.95);
         this.tilt = T.MathUtils.clamp(this.tilt + e.movementY * .004, -.83, .54);
       }
     });
+    canvas.addEventListener('wheel', e => {
+      if(this.watch.observing){e.preventDefault();this.watch.zoom(e.deltaY, e.shiftKey)}
+    }, {passive:false});
     canvas.addEventListener('dblclick', () => { this.look = this.tilt = 0 });
   }
   advance(seconds: number, steering?: number) {
@@ -122,6 +171,9 @@ export class Journey {
           }
         }
       }
+      const peer=this.inSaddle&&!this.third&&(this.inspect||this.buttons.has('ShiftLeft')||this.buttons.has('ShiftRight'));
+      this.attention=T.MathUtils.clamp(this.attention+(peer?1:-1)*tick/.67,0,1);
+      this.watch.step(r,tick);
       if (this.inSaddle || this.standing) {
         if (this.buttons.has('KeyQ')) this.look = Math.min(2.84, this.look + tick * 3.5);
         if (this.buttons.has('KeyF')) this.look = Math.max(-2.84, this.look - tick * 3.5);
@@ -151,7 +203,7 @@ export class Journey {
     // The coat follows the saddle down the bank. Apply the same grade to
     // the eye socket, keeping the gait's nod damped and the horizon level.
     const grade = (horse.rotation.x - r.pitch) * (1 - turn) * smooth(t);
-    const pitch = .437 - .174 * turn + this.tilt + .15 * r.pitch - grade * Math.cos(this.look);
+    const pitch = .437 - .174 * turn - ease(8, 50, r.x) * (.154 - .048 * turn) + this.tilt + .15 * r.pitch - grade * Math.cos(this.look);
     const gaze = this.direction.set(-Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
     const peek = Math.sin(this.look) * .22;
     point.set(-peek, 2.297 + r.seat - r.lean * .096,
@@ -193,7 +245,7 @@ export class Journey {
       target.lerp(gaze.set(-.92, 1.52, 0), 1 - smooth((t - .19) / .81));
       target.lerp(gaze.set(.12, 1.04, 0), 1 - smooth(t / .31));
     }
-    camera.fov = 34 + smooth(t) * (36 - 15 * turn) + (r.beside.side ? 9 * (1 - smooth(t)) : 0);
+    camera.fov = 34 - 37*smooth(this.attention) + smooth(t) * (36 - 15 * turn) + (r.beside.side ? 9 * (1 - smooth(t)) : 0);
     camera.position.copy(point);
     camera.lookAt(target);
     camera.updateProjectionMatrix();
@@ -211,6 +263,6 @@ export class Journey {
       e[9] = (top - bottom) / (top + bottom);
       camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
     }
-    return 5.08 - smooth(t) * (3.81 - 3.46 * turn);
+    return 5.08 + .95*smooth(this.attention) - smooth(t) * (3.81 - 3.46 * turn);
   }
 }

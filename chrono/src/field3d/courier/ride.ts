@@ -1,10 +1,13 @@
+import { Water, Crossings } from './crossings';
+import { footing, limits, town, ease, yardDistance } from './way';
+import { trees, supplies, railPosts } from './scenery';
 import { Reactions } from './reactions';
-import { Passage, roadOffset } from './formation';
+import { byReach, Passage, Queue, roadOffset } from './formation';
 import { surfaceHeight, woodland } from './land';
 
 export const headings = { walk: 1, trot: 2, gallop: 3 } as const;
 export type Gait = keyof typeof headings;
-export type Obstacle = readonly [x: number, z: number, radius: number, tall?: boolean];
+export type Obstacle = readonly [x: number, z: number, radius: number, tall?: boolean | 1];
 export const origin = { x: -1.15, z: 0, yaw: -1.76 };
 export const mountTime = 2.16;
 export const tick = 1 / 120;
@@ -24,6 +27,8 @@ const mix = (a: number, b: number, f: number) => a + (b - a) * f;
 const approach = (v: number, x: number, d: number) => v + Math.min(d, Math.max(-d, x - v));
 
 const trunks: Obstacle[] = woodland.map(({ x, z, w }) => [x, z, .13 + .067 * w, true]);
+for (const tree of trees) trunks.push([tree.x,tree.z,tree.r + .04,true]);
+trunks.push(...supplies, ...railPosts);
 const byBank = new Map<number, Obstacle[]>();
 for (const tree of trunks) {
   const ix = Math.floor(tree[0] / 8), iz = Math.floor(tree[1] / 8);
@@ -76,19 +81,32 @@ export class Ride {
   hands = 0;
   blocked = false;
   arrival = 0;
+  exertion = 0;
+  breath = 0;
+  distance = 0;
+  surface: ReturnType<typeof footing> = 'grass';
+  impacts = 0;
+  stoppedAt = 0;
+  readonly encounters = new Crossings();
+  readonly water = new Water();
+  thirst = 0;
   readonly reactions = new Reactions();
   readonly feet = [foot(0), foot(1), foot(2), foot(3)];
   // When the reins change hands the horse and the man keep separate
   // footprints. A passing cart also has to leave room for the dismount.
   readonly beside = { x: 0, z: 0, side: 0 };
   readonly passage: Passage;
+  readonly queue=new Queue();
+  private readonly localObjects: ReturnType<typeof byReach>;
   private traffic: readonly Obstacle[] = [];
   constructor(readonly obstacles: readonly Obstacle[], public columnTime = 2 + mountTime) {
+    this.localObjects = byReach(obstacles, 1.7);
     this.passage = new Passage(obstacles, trunks);
   }
   private clear(x: number, z: number, yaw: number) {
     const near = byBank.get(Math.floor(x / 8) + 1024 * Math.floor(z / 8));
-    return canStand(x, z, yaw, this.obstacles) && canStand(x, z, yaw, this.traffic)
+    return limits(x, z) && canStand(x, z, yaw, this.localObjects(x)) && canStand(x, z, yaw, this.traffic)
+      && (x<580 || canStand(x,z,yaw,this.queue.discs))
       && (!near || canStand(x, z, yaw, near));
   }
 
@@ -106,7 +124,7 @@ export class Ride {
       const x = this.x + .73 * side * dx + .42 * dz;
       const z = this.z + .73 * side * dz - .42 * dx;
       if (!this.clearance(x, z, this.obstacles) || !this.clearance(x, z, this.traffic)
-        || !this.clearance(x, z, trunks)) continue;
+        || (x>580&&!this.clearance(x,z,this.queue.discs)) || !this.clearance(x, z, trunks)) continue;
       this.beside.x = x; this.beside.z = z; this.beside.side = side;
       return true;
     }
@@ -115,21 +133,35 @@ export class Ride {
 
   step(target: number, steer: number) {
     this.elapsed += tick;
+    this.queue.step(this,tick);
     this.traffic = this.passage.advance(this, tick);
     this.columnTime += tick;
     // The rider may no longer steer, but the horse must finish settling.
     // Freezing the last braking roll here carried it all the way through
     // a dismount, only releasing it when the rider was back in the saddle.
     if (this.beside.side) target = steer = 0;
-    this.speed = approach(this.speed, pace[target], (target === 0 ? 7.8 : 4.6) * tick);
+    this.surface = footing(this.x, this.z);
+    const far = ease(34, 65, this.x);
+    const fatigue = this.gait === 3 ? .0063 : this.gait === 2 ? .0006 : this.gait ? -.0038 : -.013;
+    this.exertion = Math.min(1, Math.max(0, this.exertion + tick * fatigue));
+    this.water.step(this,tick);
+    this.encounters.advance(this,tick);
+    const scent = ease(30,4,yardDistance(this.x,this.z)) * ease(.26,.6,this.exertion);
+    this.thirst = approach(this.thirst, this.water.served ? 0 : scent, tick*.74);
+    this.breath += tick * (1 + this.exertion * .92);
+    const resistance = this.surface === 'grass' ? .114 : this.surface === 'wood' ? .28 : .012;
+    const rate = 1 - far * (resistance + this.exertion * .086);
+    const limit = Math.sqrt(Math.max(0, 9 * (town - this.x))) + (Math.sin(this.yaw) > -.1 ? 6 : 0);
+    this.speed = approach(this.speed, Math.min(limit, pace[target] * rate), (target === 0 ? 7.8 : 4.6) * tick);
     this.turn = steer * 1.52 / (1 + .14 * this.speed);
     const angle = this.yaw + this.turn * tick;
-    if (this.clear(this.x, this.z, angle)) this.yaw = angle;
+    if (angle===this.yaw || this.clear(this.x, this.z, angle)) this.yaw = angle;
     else this.turn = 0;
     const dx = -Math.sin(this.yaw), dz = -Math.cos(this.yaw);
     const x = this.x + this.speed * tick * dx, z = this.z + this.speed * tick * dz;
     this.blocked = !this.clear(x, z, this.yaw);
-    if (!this.blocked) { this.x = x; this.z = z } else this.speed = 0;
+    if (!this.blocked) { this.x = x; this.z = z; this.distance += this.speed * tick } else this.speed = 0;
+    if (this.speed) this.stoppedAt = this.elapsed;
 
     // Leaving the field is a change of attention only. This envelope
     // cannot modify the reins, clock, speed or direction. It is reversible.
@@ -142,7 +174,8 @@ export class Ride {
 
     const moving = this.speed > .001 || this.turn !== 0;
     const mode = this.speed > 4.12 ? 3 : this.speed > 2.15 ? 2 : moving ? 1 : 0;
-    const hz = frequency[mode];
+    const stepRate = 1 + far * (this.surface === 'wood' ? .08 : this.surface === 'grass' ? -.046 : -.017 - .055 * this.exertion);
+    const hz = frequency[mode] * stepRate;
     this.cycle += hz * tick;
     this.blend = approach(this.blend, moving ? 1 : 0, tick * 4.2);
     const phase = this.cycle * tau;
@@ -150,7 +183,7 @@ export class Ride {
     // The rider absorbs a walk through the hips, rises on alternate
     // diagonals and folds forward over the horse's single galloping arc.
     const vertical = mode === 3 ? .066 * Math.sin(phase + 2.6) - .022 * b : mode === 2 ? -.048 * b : -.019 * b;
-    this.lift = mix(this.lift, vertical * this.blend, .235);
+    this.lift = mix(this.lift, vertical * this.blend * (1 + far * (this.surface === 'wood' ? .22 : this.surface === 'grass' ? -.16 : .05)), .235);
     this.roll = mix(this.roll, (.023 * a + this.turn * .028) * this.blend, .14);
     this.pitch = mix(this.pitch, (mode === 3 ? .078 * c : mode === 2 ? .022 * b : .019 * c) * this.blend, .19);
     this.seat = mix(this.seat, (mode === 3 ? .052 * (1 + c) : mode === 2 ? .064 * (1 - a) : .009 * (1 + b)) * this.blend, .19);
@@ -183,7 +216,7 @@ export class Ride {
       f.lift = Math.sin(Math.PI * f.arc) ** 2;
       const clearance = mode === 3 ? .258 : mode === 2 ? .166 : .101;
       f.y = mix(f.oy, surfaceHeight(f.x, f.z), w) + clearance * f.lift * (fore ? 1 : .96);
-      if (f.arc >= 1) { f.planted = true; f.lift = 0 }
+      if (f.arc >= 1) { this.impacts++; f.planted = true; f.lift = 0 }
     }
     this.gait = mode;
     this.reactions.step(this.elapsed, this.x, this.z, this.speed);

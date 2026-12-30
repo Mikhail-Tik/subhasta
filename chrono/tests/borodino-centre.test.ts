@@ -33,7 +33,8 @@ describe('the Russian centre at Borodino', () => {
     expect(metres(of(14 * 60 + 5, 'ru-4-corps'), battery)).toBeLessThan(800); expect(of(14 * 60 + 5, 'ru-4-corps').lat).toBeLessThan(battery.lat);      // left of the battery
     expect(metres(of(14 * 60 + 5, 'ru-6-corps'), battery)).toBeLessThan(600);
     expect(metres(of(11 * 60, 'ru-3-cav-kreutz'), battery)).toBeLessThan(600);
-    expect(metres(of(11 * 60, 'ru-1-cuir-div'), sem)).toBeLessThan(800); expect(metres(of(10 * 60 + 45, 'ru-4-cav-corps'), sem)).toBeLessThan(800);
+    /* (L-132: Borozdin's cuirassiers strike the Saxons in the fight for the village, after the dragoons of the 4th corps: the plan in Roth, p. 164, T. T.) */
+    expect(metres(of(11 * 60 + 50, 'ru-1-cuir-div'), sem)).toBeLessThan(800); expect(metres(of(10 * 60 + 45, 'ru-4-cav-corps'), sem)).toBeLessThan(800);
     /* the 4th corps has gone before the 4th hour to the battery's left, and behind the ravine after it */
     expect(metres(of(16 * 60 + 5, 'ru-4-corps'), battery)).toBeGreaterThan(800);
     expect(metres(of(7 * 60, 'ru-4-corps'), battery)).toBeGreaterThan(1500);

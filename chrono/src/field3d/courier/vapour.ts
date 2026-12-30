@@ -9,10 +9,11 @@ export function exhale(u: Air) {
   geometry.setIndex(quad.index);
   geometry.setAttribute('position', quad.attributes.position);
   geometry.instanceCount = 32;
+  const respiration = { value: 0 }, quiet = { value: 0 };
   const material = new T.ShaderMaterial({
-    uniforms: u, transparent: true, depthWrite: false,
+    uniforms: { ...u, respiration, quiet }, transparent: true, depthWrite: false,
     vertexShader: /* glsl */ `
-      uniform float time;
+      uniform float respiration, quiet;
       varying vec3 pos;
       varying vec2 v;
       varying float age, density, seed;
@@ -20,12 +21,12 @@ export function exhale(u: Air) {
         float side=float(gl_InstanceID%2)*2.-1.;
         float emission=float(gl_InstanceID/2)*.083;
         seed=float(gl_InstanceID)*.524;
-        age=mod(time-.51-emission,3.52);
+        age=mod(respiration-.51-emission,3.52);
         float pulse=smoothstep(-.14,.21,emission)*(1.-smoothstep(.74,1.37,emission));
-        density=pulse*(1.-smoothstep(.14,1.44,age));
+        density=(1.-.91*quiet)*pulse*(1.-smoothstep(.14,1.44,age));
         float jet=1.-exp(-3.1*age);
-        vec3 centre=vec3(side*(.053+.14*jet)+.128*age*age,
-          1.441-.202*jet+.163*age*age,-1.463-.43*jet-.085*age);
+        vec3 centre=vec3(side*(.053+.205*jet)+.198*age*age,
+          1.441-.152*jet+.37*age*age,-1.463-.43*jet-.085*age);
         centre.xz+=.034*age*vec2(sin(seed),cos(seed*1.4));
         pos=(modelMatrix*vec4(centre,1.)).xyz;
         v=position.xy;
@@ -41,11 +42,13 @@ export function exhale(u: Air) {
         float mist=billow(p);
         float edge=1.-smoothstep(.03,1.,length(v)+.48-mist);
         float a=edge*mix(.22,.053,smoothstep(.03,.68,age))*density;
-        gl_FragColor=vec4(.55,.61,.69,a*smoothstep(.22,.69,mist));
+        float backlit=dawn(normalize(pos-cameraPosition))*smoothstep(5.,68.,cameraPosition.x);
+        vec3 colour=mix(vec3(.55,.61,.69),vec3(1.,.812,.491),backlit);
+        gl_FragColor=vec4(colour,(1.+.91*backlit)*a*smoothstep(.22,.69,mist));
         #include <colorspace_fragment>
       }`
   });
   const mesh = new T.Mesh(geometry, material);
   mesh.frustumCulled = mesh.matrixAutoUpdate = false;
-  return { mesh, update(bit: T.Matrix4) { mesh.matrix.copy(bit); mesh.matrixWorldNeedsUpdate = true } };
+  return { mesh, update(bit: T.Matrix4, clock = u.time.value, drink=0) { quiet.value=drink; respiration.value = clock; mesh.matrix.copy(bit); mesh.matrixWorldNeedsUpdate = true } };
 }

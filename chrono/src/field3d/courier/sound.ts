@@ -1,0 +1,43 @@
+import road from './roadside.mp3?url&no-inline';
+import url from './murmur.mp3?inline';
+import { ear, RoadSound, sampleRate } from './hoof';
+import type { Ride } from './ride';
+
+export function sound() {
+  let ctx: AudioContext | undefined, mix: RoadSound | undefined, start = 0;
+  let heard = new Float32Array(0);
+  let tape=new Float32Array(0);
+  async function unlock() {
+    if (!ctx) {
+      ctx = new AudioContext({sampleRate});
+      const resume = ctx.resume();
+      const decode=(link:string)=>fetch(link).then(r=>r.arrayBuffer()).then(b=>ctx!.decodeAudioData(b));
+      const [decoded,fx]=await Promise.all([decode(url),decode(road)]);
+      tape=new Float32Array(fx.getChannelData(0));
+      heard = new Float32Array(decoded.getChannelData(0));
+      mix = new RoadSound(heard,tape);
+      await resume;
+    } else if (ctx.state==='suspended') await ctx.resume();
+  }
+  addEventListener('pointerdown', unlock);
+  addEventListener('keydown', unlock);
+  return {
+    reset() { if (mix) mix = new RoadSound(heard,tape) },
+    dispose() {
+      removeEventListener('pointerdown',unlock);
+      removeEventListener('keydown',unlock);
+      void ctx?.close();
+    },
+    update(r: Ride, glass: boolean) {
+      if (!ctx || !mix || ctx.state!=='running') return;
+      start = Math.max(start, ctx.currentTime);
+      while (start < ctx.currentTime+.082) {
+        const clip = ctx.createBuffer(2, sampleRate/30, sampleRate);
+        mix.fill(ear(r, glass), clip.getChannelData(0), clip.getChannelData(1));
+        const source = ctx.createBufferSource();
+        source.buffer = clip; source.connect(ctx.destination); source.start(start);
+        start += clip.duration;
+      }
+    }
+  };
+}

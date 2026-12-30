@@ -21,10 +21,36 @@ export function glove({ man, attach, turn }: ReturnType<typeof person>) {
     const dorsal = T.MathUtils.smoothstep(x, .233, .253);
     const knuckle = Math.exp(-(((y - .71) / .013) ** 2)) * (.6 + .4 * Math.cos((z - .012) * 283));
     const fold = Math.sin(409 * y + 51 * z + 1.6 * Math.sin(z * 83)) * Math.exp(-(((y - .78) / .02) ** 2));
-    const layer = .0021 + .004 * thumb + dorsal * (.0046 * knuckle + .0018 * fold);
+    const layer = .0021 - .00275 * (1-T.MathUtils.smoothstep(y,.708,.737)) + .0029 * thumb + dorsal * (.0046 * knuckle + .0018 * fold);
     p.setXYZ(i, p.getX(i) + layer * n.getX(i), y + layer * n.getY(i), z + layer * n.getZ(i));
   }
   hand.geometry.computeVertexNormals();
+  // The rein and the barrel have different radii. Bring the inside of
+  // the leather up against the actual brass cylinder after finger skinning.
+  const barrel={value:new T.Vector4()}, axis={value:new T.Vector3()};
+  const leather=hand.material as T.MeshStandardMaterial;
+  const previous=leather.onBeforeCompile;
+  leather.customProgramCacheKey=()=> 'courier-glove';
+  leather.onBeforeCompile=(shader,renderer)=>{
+    previous.call(leather,shader,renderer);
+    Object.assign(shader.uniforms,{barrel,axis});
+    shader.vertexShader='uniform vec4 barrel; uniform vec3 axis;\n'+shader.vertexShader
+      .replace('#include <skinning_vertex>',/* glsl */`
+        #include <skinning_vertex>
+        if(barrel.w>0.){
+          vec3 d=(modelMatrix*vec4(transformed,1.)).xyz-barrel.xyz;
+          vec3 radial=d-axis*dot(d,axis);
+          float r=length(radial);
+          float expand=barrel.w*(1.-smoothstep(.048,.082,abs(dot(d,axis))))*max(.0,.0301-r);
+          transformed+=(radial*mat3(modelMatrix))*(expand/max(.001,r));
+        }
+      `);
+  };
+  function hold(grip:Grip,weight:number){
+    const p=grip.palm;
+    barrel.value.set(p.x,p.y,p.z,weight);
+    axis.value.subVectors(grip.top,grip.exit).normalize();
+  }
   const seam = new T.MeshStandardMaterial({ vertexColors: true, roughness: .72, side: T.DoubleSide });
   const metal = new T.MeshStandardMaterial({ vertexColors: true, metalness: .43, roughness: .56 });
   const grips = [];
@@ -95,5 +121,5 @@ export function glove({ man, attach, turn }: ReturnType<typeof person>) {
       return grip;
     });
   }
-  return { right: grips[0], left: grips[1] };
+  return { hold, right: grips[0], left: grips[1] };
 }

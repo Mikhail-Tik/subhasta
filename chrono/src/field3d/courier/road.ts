@@ -1,19 +1,22 @@
+import { exhale } from './vapour';
 import { baggage } from './baggage';
 import { aftermath } from './aftermath';
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { team } from './team';
 import { middle } from './middle';
-import { B, P } from '../geometry';
+import { B, P, horseAndRider } from '../geometry';
 import { Kit } from '../room/props';
-import { order, loop, forwardX, forwardZ, type Motion } from './formation';
+import { rearGuard } from './scenery';
+import { centre, fileBend } from './way';
+import { order, loop, marcherX, type Queue, present, forwardX, forwardZ, type Motion } from './formation';
 import { atmosphere, type Air } from './air';
 import { rise, surfaceHeight } from './land';
 import { shako } from './portrait';
 import type { Wardrobe } from './skins';
 
 const iron = 0x352921, oak = 0x644531, strap = 0x3d281c;
-function wheel(broken: boolean) {
+export function wheel(broken: boolean) {
   const k = new Kit(), arc = broken ? 4.65 : 2 * Math.PI;
   for (let i = 0; i < 12; i++) {
     const a = i * Math.PI / 6, r = broken && a > 4.65 ? .26 - .13 * Math.sin(i) : .516;
@@ -27,7 +30,7 @@ function wheel(broken: boolean) {
   return k.done();
 }
 
-function pack() {
+export function pack() {
   const k = new Kit();
   k.put(new RoundedBoxGeometry(.338, .166, .317, 4, .026), 0x573e2c, [0, .091, 0]);
   k.put(new RoundedBoxGeometry(.343, .051, .301, 3, .017), 0x6c523b, [0, .16, .016]);
@@ -109,7 +112,9 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
   things(scene, maps);
   const heading = -Math.atan2(1, .19);
   const columnTime = { value: 0 };
-  function line(source: T.BufferGeometry, count: number, mode: number) {
+  function line(source: T.BufferGeometry, count: number, mode: number, guard = false) {
+    if (mode === 1 && !source.hasAttribute('bend'))
+      source.setAttribute('bend', new T.BufferAttribute(new Float32Array(source.attributes.position.count * 3), 3));
     const g = new T.InstancedBufferGeometry();
     g.setAttribute('position', source.getAttribute('position'));
     if (mode === 1) for (const name of ['normal', 'bend', 'tint']) g.setAttribute(name, source.getAttribute(name));
@@ -127,6 +132,10 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
       uniforms: { ...u, time: columnTime }, side: T.DoubleSide, vertexColors: mode === 2,
       vertexShader:/* glsl */`
         uniform float time;
+        #if KIND == 0
+          varying vec4 portrait;
+          varying vec2 faceSeed;
+        #endif
         #if KIND == 1
           attribute vec3 bend;
           attribute vec2 tint;
@@ -147,7 +156,16 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
         void main(){
           int b=int(bone+.5);
           float phase=anchor.w*8.33;
-          float t=(time+march.x)*4.55+phase;
+          float t=(time+march.x)*(4.55+.34*sin(phase*.18))+phase;
+          // For a hundred privates: 15 up to 20, 50 aged 21–30,
+          // 23 aged 31–40, 12 older. The order is a reconstruction.
+          float age=mod(anchor.w*37.+15.,100.)*.01;
+          float senior=smoothstep(.65,1.,age);
+          #if KIND == 0
+            float tash=step(mod(17.*anchor.w+9.,100.),age<.15?15.:60.);
+            faceSeed=vec2(tash,step(mod(31.*anchor.w+57.,100.),12.));
+            portrait=vec4(position,float(b==2&&int(part+.5)==${P.skin}));
+          #endif
           float pace=min(1.,march.y);
           vec3 p=position;
           int fabric=int(part+.5);
@@ -163,13 +181,47 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
             if(fabric==${P.skin}) dye*=vec3(.93,.89,.85)+vec3(.17,.15,.12)*cos(phase*.77);
             if(b==${B.head}){
               p.x*=1.+.087*sin(1.3*phase);
+              p.z*=.953+.109*age;
+              p.y-=.023*senior;
+              if(fabric==${P.skin})dye*=mix(.88,1.14,fract(.713*phase));
+              if(fabric==${P.hide})dye*=.66+senior*.69+fract(phase*.78)*.72;
               float a=.18*sin(phase*.81+time*.36)+march.z*.54;
+              #if KIND == 0
+                float talk=step(.74,fract(phase*.473))*sin(time*1.79+phase);
+                float tired=step(.79,fract(phase*.387));
+                float turn=pow(.5+.5*sin(.64*time+phase*.83),7.);
+                a+=.87*turn*(.68+.32*sign(talk))+.33*talk;
+                float droop=tired*(.22+.15*sin(1.54*time+phase));
+                p.yz=mat2(cos(droop),-sin(droop),sin(droop),cos(droop))*(p.yz-vec2(1.48,0.))+vec2(1.48,0.);
+              #endif
               p.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*p.xz;
             }
           #endif
           #if KIND == 0
             if (fabric==${P.flash}) p=vec3(0.,1.47,-.036);
-            float sway=.018*sin(t)*pace;
+            float limp=step(.867,fract(phase*1.836));
+            float drag=limp*max(0.,cos(t));
+            float sway=(.009+.022*age)*sin(t)*pace+.032*drag;
+            p.y-=.041*drag*smoothstep(.21,1.,p.y);
+            if(fabric==${P.pack}){
+              p.z+=.039*sin(phase*5.61)*smoothstep(.1,.16,p.z);
+              p.y+=.063*p.x*sin(phase*.92);
+              dye*=.66+.64*fract(.72*phase);
+            }
+            float width=.974+.089*sin(phase*7.1);
+            float stoop=.067+.069*sin(phase*2.41)+.08*senior;
+            float shoulder=.047*cos(phase*.93);
+            p.z-=stoop*smoothstep(1.05,1.79,p.y);
+            p.y+=p.x*shoulder*smoothstep(.8,1.36,p.y);
+            dye*=.937+.136*cos(phase*.41+5.33*p.x);
+
+            float reach=smoothstep(.93,.99,sin(.82*time+phase*13.21));
+            if(b!=${B.head}) p.x*=width;
+            float grime=.91+.19*sin(5.44*phase)+.08*sin(p.y*11.+phase);
+            dye*=grime;
+            if(fabric==${P.coat}) dye*=mix(vec3(.58,.81,.74),vec3(.98,.92,.84),age);
+            if(fabric==${P.trousers}) dye*=.85+.41*smoothstep(.09,.69,p.y);
+            if(fabric==${P.belts}) dye*=.79+.39*age;
             if(b==${B.musket}){
               float a=.238+.074*sin(phase)+.032*cos(t);
               p.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.yz;
@@ -178,28 +230,47 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
             if((b>=3&&b<=6)||b==26||b==27){
               float d=(b==3||b==4||b==26)?0.:3.14159;
               float swing=pace*(1.-smoothstep(.12,.98,p.y));
-              p.z+=.286*sin(t+d)*swing;
+              p.z+=(.287+.054*sin(phase*.6)-.117*limp*step(.1,d))*sin(t+d)*swing;
               p.y+=.107*max(0.,cos(t+d))*swing;
             }
             if(b==7||b==8){
               p.z+=(.18*sin(t)*pace+.047*sin(phase))*max(0.,1.43-p.y);
-              float lift=march.z*(2.17+.18*sin(time*9.+phase));
+              float lift=reach*1.88+march.z*(2.17+.18*sin(time*9.+phase));
               p.yz=mat2(cos(lift),sin(lift),-sin(lift),cos(lift))*(p.yz-vec2(1.39,0.))+vec2(1.39,0.);
-              p.x-=march.z*.12*smoothstep(.12,.53,-p.z);
+              p.x-=(march.z+reach)*.12*smoothstep(.12,.53,-p.z);
             }
             if(b==9||b==10) p.z-=.19*max(0.,1.19-p.y);
             p.x+=sway*smoothstep(.15,1.26,p.y);
             p.y-=.024*abs(sin(t))*smoothstep(.1,.81,p.y);
-            p.z-=(.096+.053*sin(phase))*max(.0,p.y-.95);
+            p.z-=(.031+.148*age)*max(.0,p.y-.95);
           #elif KIND == 1
             detail=1.-smoothstep(4.8,13.,distance(cameraPosition,anchor.xyz));
             p+=detail*bend;
+            // In the bridge guard a glance precedes a turn of the poll.
+            if(abs(anchor.x-466.)<.01 && abs(anchor.w-44.)<.01){
+              float notice=1.-smoothstep(2.5,9.,distance(cameraPosition,anchor.xyz));
+              float ear=smoothstep(1.86,2.,p.y);
+              float swivel=.217*notice+.069*sin(1.92*time);
+              float weight=smoothstep(.7,1.07,-p.z)*smoothstep(1.16,1.39,p.y);
+              p.x+=weight*swivel*(-p.z-.83);
+              p.z+=weight*ear*.069*notice;
+              if(b==${B.hhead} && fabric==${P.boots} && abs(p.y-1.758)<.028){
+                p.z+=.0046*notice;
+                float crescent=smoothstep(-1.154,-1.143,p.z)*notice;
+                dye=mix(vec3(.018,.011,.009),vec3(.34,.291,.248),crescent);
+                dye+=.361*max(0.,1.-distance(p.yz,vec2(1.764,-1.173))/.009);
+              }
+            }
             local=p;
             slopeNormal=normal;
             slopeNormal.xz=mat2(bearing.x,-bearing.y,bearing.y,bearing.x)*normal.xz;
             // Dye, dark leg points and the hollows under the cloth and harness.
             dye*=mix(1.,clamp(.57+.56*tint.x,.51,1.08),detail);
-            if(fabric==${P.hide}) dye*=1.-.51*tint.y;
+            if(fabric==${P.hide}){
+              float bay=.82+.16*sin(phase*15.81);
+              dye=vec3(.156,.096,.057)*bay*(1.-.69*tint.y)*(.52+.57*tint.x);
+              dye*=.58+.42*smoothstep(.16,.96,p.y);
+            }
             if(fabric==${P.coat}){
               // Draw in the waist. Keep the inset seam on each back panel.
               float cut=smoothstep(1.71,1.85,p.y)*(1.-smoothstep(2.05,2.16,p.y));
@@ -219,6 +290,9 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
             }
             p.y+=.016*sin(t*2.)*smoothstep(.15,1.,p.y);
             p.z-=.17*max(0.,p.y-1.72);
+            #if COVER == 1
+              p.y-=.025*sin(time*1.8+phase)*smoothstep(1.16,1.6,p.y);
+            #endif
             if(b>=7&&b<=10){
               float a=.95*(1.-smoothstep(1.83,1.98,p.y));
               p.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*(p.yz-vec2(1.89,.05))+vec2(1.89,.05);
@@ -227,8 +301,11 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
             canvas=p;
             yarnNormal=normal;
             yarnNormal.xz=mat2(bearing.x,-bearing.y,bearing.y,bearing.x)*normal.xz;
-            p.x+=.037*sin(phase)*smoothstep(1.06,1.64,p.y);
-            dye=pow(color,vec3(.4545))*(1.+.12*sin(phase+3.*p.x));
+            float load=smoothstep(1.03,1.51,p.y);
+            p.x+=.109*sin(phase)*load;
+            p.y+=load*(.126*sin(phase*2.23)-.048);
+            p.z+=load*.117*cos(phase);
+            dye=pow(color,vec3(.4545))*(1.+.256*sin(phase+3.*p.x));
           #elif KIND == 3
             float a=-(time+march.x)*.83/.55;
             p.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.yz;
@@ -245,8 +322,12 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
           opacity=.46+.13*sin(phase+.44);
           gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
         }`,
-      defines: { KIND: mode },
+      defines: { KIND: mode, COVER: guard ? 1 : 0 },
       fragmentShader: atmosphere +/* glsl */`
+        #if KIND == 0
+          varying vec4 portrait;
+          varying vec2 faceSeed;
+        #endif
         varying float opacity;
         varying vec3 dye;
         #if KIND == 2
@@ -267,11 +348,33 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
             normal=normalize(mix(normal,faceforward(rolled,pos-cameraPosition,rolled),.85));
           #endif
           float edge=max(.0,dot(normal,normalize(vec3(-.3,.68,-.7))));
-          vec3 cloth=dye*(.51+.74*edge);
+          float bright=max(.0,dot(normal,sun()));
+          vec3 cloth=dye*(vec3(.55,.64,.78)+.64*edge+vec3(.71,.41,.132)*bright);
+          cloth+=vec3(.139,.083,.034)*bright*pow(1.-min(1.,abs(dot(normal,normalize(pos-cameraPosition)))),2.);
+          #if KIND == 0
+            if(portrait.w>.9){
+              vec2 q=portrait.xy-vec2(0.,1.543);
+              float pits=smoothstep(.68,.89,n(q*209.))*faceSeed.y;
+              float hair=1.-smoothstep(.004,.011,abs(q.y+.116*abs(q.x)));
+              cloth*=1.-.26*pits-.68*hair*faceSeed.x*(1.-smoothstep(.023,.041,abs(q.x)))*step(portrait.z,-.056);
+            }
+          #endif
           #if KIND == 1
-            float nap=n(vec2(local.x+local.z*.47,local.y)*vec2(141.,74.));
+            float nap=n(vec2(local.x+local.z*.47,local.y)*vec2(258.,112.));
             float rim=pow(1.-abs(dot(normal,normalize(pos-cameraPosition))),3.);
-            cloth+=detail*(cloth*.35*(nap-.5)+vec3(.14,.12,.093)*rim*(.36+edge));
+            cloth+=detail*(cloth*.312*(nap-.5)+vec3(.089,.068,.037)*rim*(.36+edge)*(.31+nap));
+          #endif
+          #if KIND == 1 && COVER == 1
+            // A moving dark pupil behind a wet cornea. Only a slender
+            // crescent of the sclera is visible at the outside corner.
+            vec2 socket=(local.zy-vec2(-1.165,1.758))/vec2(.021,.016);
+            if(dot(socket,socket)<1. && abs(local.x)>.064 && local.y<1.79){
+              float glance=1.-smoothstep(2.4,7.4,distance(pos,cameraPosition));
+              vec2 iris=socket-vec2(.35*glance,0.);
+              cloth=mix(vec3(.061,.037,.026),vec3(.45,.421,.376),
+                smoothstep(1.,1.25,length(iris))*.77);
+              cloth+=vec3(.68,.771,.82)*exp(-72.*dot(iris-vec2(-.24,.35),iris-vec2(-.24,.35)));
+            }
           #endif
           #if KIND == 2
             vec2 uv=vec2(canvas.x+canvas.z*.63,canvas.y-.75*canvas.z);
@@ -285,27 +388,37 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
           // A single veil across the column. Patchy *density*, not a
           // separate blue overlay on boots at the bottom of the hollow.
           float veil=.08+.19*billow(pos.xz*.12+vec2(time*.02,.0));
-          float end=smoothstep(24.,48.,length(pos-cameraPosition));
-          vec3 lost=bank(normalize(pos-cameraPosition))*.77;
-          paint(mix(mix(fog,vec3(.358,.409,.515),veil*farFog*(1.23-opacity)),lost,end));
+          float end=smoothstep(30.,48.,length(pos-cameraPosition));
+          #if KIND == 0 || COVER == 1
+            end=mix(end,smoothstep(78.,134.,length(pos-cameraPosition)),smoothstep(23.,37.,cameraPosition.x));
+          #endif
+          // The same haze as the ground behind the men. A distant
+          // axle loses coverage, it never turns into a bright disc.
+          float spot=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))));
+          if(spot+.0001<end)discard;
+          paint(mix(fog,vec3(.358,.409,.515),veil*farFog*(1.23-opacity)*(1.-.89*glass)));
         }`});
     const mesh = new T.Mesh(g, material);
     mesh.frustumCulled = false;
     scene.add(mesh);
     return { mesh, rows, count: 0 };
   }
-  const train = line(wagon(), 4, 2), wheels = line(wheel(false).rotateY(Math.PI / 2), 16, 3);
-  const draught = line(team(), 4, 1);
+  const train = line(wagon(), 14, 2), wheels = line(wheel(false).rotateY(Math.PI / 2), 56, 3);
+  const draught = line(team(), 7, 1);
   const walking = line(middle(false), order.length, 0);
   // A single box around the entire procession also submitted all the
   // wagons behind the camera in a close-up of the hand.
-  const groups = [walking, train, draught, wheels];
+  const file = line(middle(false, 'near'), order.length*4, 0);
+  const further = line(middle(false, 'far'), order.length * 4, 0);
+  const pulling = line(middle(true, 'near'), 14, 1);
+  const rear = line(horseAndRider('hero','kiver'),rearGuard.length+4,1,true);
+  const groups = [walking, train, draught, wheels, file, further, pulling, rear];
   // One instanced draw for contact shadows, in the same sloping frames as
   // the figures. They fade into the hollow together with the feet.
   const contact = new T.InstancedBufferGeometry();
   contact.setIndex([0, 1, 2, 2, 1, 3]);
   contact.setAttribute('position', new T.Float32BufferAttribute([-1,0,-1, 1,0,-1, -1,0,1, 1,0,1], 3));
-  const prints = new T.InstancedInterleavedBuffer(new Float32Array((order.length + 8) * 2 * 7), 7).setUsage(T.StreamDrawUsage);
+  const prints = new T.InstancedInterleavedBuffer(new Float32Array((order.length + 44) * 2 * 7), 7).setUsage(T.StreamDrawUsage);
   contact.setAttribute('where', new T.InterleavedBufferAttribute(prints, 3, 0));
   contact.setAttribute('floorData', new T.InterleavedBufferAttribute(prints, 4, 3));
   const shade = new T.Mesh(contact, new T.ShaderMaterial({
@@ -318,8 +431,15 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
       void main(){
         uvShadow=position.xz;
         vec2 d=uvShadow*floorData.zw;
+        float dawn=smoothstep(47.,121.,where.x)*(1.-smoothstep(710.,952.,where.x));
+        float lengthen=3.86*dawn*step(.51,floorData.z)*(1.-step(.8,floorData.z));
+        float fraction=(1.-position.x)*.5;
+        d.x-=lengthen*fraction;
+        d.y+=lengthen*fraction*.34;
+        uvShadow.x=1.-2.*fraction;
+        uvShadow.y*=1.+.78*dawn*step(floorData.z,.55);
         d.y-=d.x*.19;
-        density=.61*(1.-smoothstep(6.,25.,distance(cameraPosition,where)));
+        density=mix(.61,.43,dawn)*(1.-smoothstep(6.,25.,distance(cameraPosition,where)));
         gl_Position=projectionMatrix*viewMatrix*vec4(where+vec3(d.x,.021+dot(d,floorData.xy),d.y),1.);
       }`,
     fragmentShader: /* glsl */ `
@@ -335,10 +455,16 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
   scene.add(shade);
   const m = new T.Matrix4(), view = new T.Frustum(), bound = new T.Sphere();
   function at(mesh: ReturnType<typeof line>, i: number, x: number, z: number, height = 1, angle = 0, lift = 0, motion?: Motion) {
-    if (Math.abs(x - camera.position.x) > 48 || Math.abs(z - camera.position.z) > 48) return;
+    const distance = Math.max(Math.abs(x - camera.position.x), Math.abs(z - camera.position.z));
+    if (distance > 48 && mesh !== walking && mesh !== rear) return;
+    const soldier = mesh === walking;
+    const projected=distance*Math.min(1,2.1/camera.projectionMatrix.elements[5]);
+    if (soldier && distance>39) mesh=projected>39 || distance>84?further:file;
+    else if(soldier && distance>14)mesh=file;
+    if (mesh === draught && distance > 14) mesh = pulling;
     const y = surfaceHeight(x, z) + lift;
     bound.center.set(x, y + (mesh === wheels ? 0 : 1), z);
-    bound.radius = mesh === train ? 3.65 : mesh === wheels ? .63 : mesh === draught ? 2.22 : 1.84;
+    bound.radius = mesh === train ? 3.65 : mesh === wheels ? .63 : mesh === draught || mesh === pulling ? 2.22 : 1.84;
     if (!view.intersectsSphere(bound)) return;
     const buffer = mesh.rows.array, j = mesh.count++ * 12;
     buffer[j] = x; buffer[j + 1] = y; buffer[j + 2] = z; buffer[j + 3] = i;
@@ -349,17 +475,20 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
     const sz = surfaceHeight(x, z + .5) - surfaceHeight(x, z - .5);
     buffer[j + 7] = sx; buffer[j + 8] = sz;
     buffer[j + 9] = motion?.lag ?? 0;
-    buffer[j + 10] = motion?.pace ?? 1;
+    buffer[j + 10] = mesh === rear ? 0 : (motion?.pace ?? 1);
     buffer[j + 11] = motion?.signal ?? 0;
-    if (mesh !== wheels) {
+    if (mesh !== wheels && distance < 48) {
       const a = prints.array, first = 7 * contact.instanceCount++;
       a[first] = x; a[first + 1] = y; a[first + 2] = z;
       a[first + 3] = sx; a[first + 4] = sz;
-      a[first + 5] = mesh === walking ? .52 : 1.37;
+      a[first + 5] = soldier ? .52 : 1.37;
       a[first + 6] = mesh === train ? .95 : .43;
     }
   }
-  return (t: number, motion?: Motion[]) => {
+  const steam=exhale(u),bridle=new T.Matrix4().makeRotationY(heading+Math.PI);
+  bridle.setPosition(466,surfaceHeight(466,centre(466)+3.55)-.06,centre(466)+3.55);
+  scene.add(steam.mesh);
+  return (t: number, motion?: Motion[],queue?:Queue) => {
     columnTime.value = t;
     camera.updateMatrixWorld();
     view.setFromProjectionMatrix(m.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
@@ -368,12 +497,38 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
     // Repeat through the fog, retaining the delay, path and wheel phase
     // of the instance used by Passage for collisions on the near road.
     const eye = camera.position.x;
+    steam.mesh.visible=Math.abs(eye-466)<23;
+    if (steam.mesh.visible)steam.update(bridle,t*.94);
+    if(Math.abs(eye-466)<107)at(rear,44,466,centre(466)+3.55,.983,Math.PI);
+    if(eye>933){
+      at(rear,53,1053.5,centre(1053.5)+5.39,1.021,.7);
+      at(rear,54,1060,centre(1060)-4.61,.958,-.12);
+      at(rear,55,1067,centre(1067)+3.42,1,.06);
+    }
+    if(queue&&eye>536){
+      for(const [i,f] of queue.fast.entries())
+        at(walking,153+i,f.x,centre(f.x)+f.d,1.012+i*.019,.024,0,
+          {side:0,angle:0,lag:(f.x-635+i*4.7)/.83-t,pace:f.x>=943-i*4.7?0:1,signal:0});
+      if(eye>895)queue.carts.forEach(({x,d,motion:m},k)=>{
+        const z=centre(x)+d, i=k+13;
+        at(train,i,x,z,1,0,0,m);
+        at(draught,i,x+2.46,z-.4674,1,0,0,m);
+        for(let a=0;a<4;a++) {
+          const dx=a<2?-.66:.66,dz=a%2?-.66:.66;
+          at(wheels,i*4+a,x+dx+.19*dz,z+dz-.19*dx,1,0,.55,m);
+        }
+      });
+    }
+    if(eye<196) rearGuard.forEach(([x,z,a],i)=>at(rear,27+i,x,z,.973+.016*i,a));
     for (let i = 0; i < order.length; i++) {
       const o = order[i], move = motion?.[i];
-      const first = loop(o.x + .83 * (t + (move?.lag ?? 0)), eye);
-      for (let x = first - 52; x <= first + 53; x += 52) {
+      const first = marcherX(i,loop(o.x + .83 * (t + (move?.lag ?? 0)), eye),t);
+      const depth = eye < 36 ? 49 : 134;
+      const repeat=depth===49?52:156;
+      for (let x = first - repeat; x <= first + repeat; x += 52) {
+        if (Math.abs(x - eye) > depth || !present(i, x, t + (move?.lag ?? 0))) continue;
         const angle = o.turn + .087 * Math.sin(1.15 * t + i) + (move?.angle ?? 0);
-        at(walking, i, x, -19.52 - .19 * x + o.z + (move?.side ?? 0), o.h, angle, 0, move);
+        at(walking, i + 59 * Math.round((x - o.x - .83 * (t + (move?.lag ?? 0))) / 52), x, -19.52 - .19 * x + o.z + fileBend(x, -3.24 + o.z) + (move?.side ?? 0), o.h, angle, 0, move);
       }
     }
     for (let i = 0; i < 4; i++) {
@@ -381,6 +536,7 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
       const first = loop(.83 * (t + (move?.lag ?? 0)) - .32 + i * 13, eye);
       const fx = forwardX(angle), fz = forwardZ(angle);
       for (let x = first - 52; x <= first + 53; x += 52) {
+        if (!present(order.length + i, x, t + (move?.lag ?? 0))) continue;
         const z = -16.28 - .19 * x + (move?.side ?? 0);
         at(train, i, x, z, 1, angle, 0, move);
         at(draught, i, x + 2.46 * fx, z + 2.46 * fz, 1, angle, 0, move);

@@ -1,0 +1,1484 @@
+{
+  "branch": "codex/astra-g2",
+  "test": {
+    "build": "d44c724765de",
+    "pack": 0,
+    "walk": {
+      "exit": 0,
+      "size": [
+        1920,
+        1080
+      ],
+      "lines": [
+        "first screen: 1420 KB in 14 files (budget 1500 KB)",
+        "ok    a 1:1 scene: Lomonosov’s laboratory, walked and flown        61.9 s",
+        "GPU memory in the courier: at most 185 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+        "ok    courier from Borodino’s chapter and back                    161.7 s",
+        "GPU memory in the courier: at most 185 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+        "ok    courier from Borodino’s plan and back                       258.4 s",
+        "ok    back on the globe, still drawing                              8.9 s",
+        "54 MB now, 15 MB with the globe alone",
+        "ok    the JS heap is back near the globe’s own                     14.0 s"
+      ]
+    },
+    "measure": {
+      "exit": 1,
+      "part": "100/100",
+      "lines": [
+        "ok    each part beside the page, heaviest        988 KB (timemachine-DXV9QB2r.js) ≤ 1000 KB",
+        "ok    battlefield files, read on opening         6057 KB                for the record",
+        "FAIL  files of the preview artifact              217                    ≤ 185",
+        "ok    first screen: page, code, data, fonts      1420 KB (14 files)     ≤ 1500 KB",
+        "ok    first screen with the relief pictures      1685 KB (relief 265)   ≤ 1800 KB",
+        "ok    requests outside the page                  0                      0",
+        "ok    page errors                                0                      0"
+      ]
+    }
+  },
+  "base": {
+    "build": "9bcf0fd84f30",
+    "pack": 0,
+    "walk": {
+      "exit": 1,
+      "size": [
+        1920,
+        1080
+      ],
+      "lines": [
+        "first screen: 1420 KB in 14 files (budget 1500 KB)",
+        "FAIL  a 1:1 scene: Lomonosov’s laboratory, walked and flown       242.5 s",
+        "TimeoutError: page.waitForFunction: Timeout 240000ms exceeded.",
+        "GPU memory in the courier: at most 185 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+        "ok    courier from Borodino’s chapter and back                    138.2 s",
+        "GPU memory in the courier: at most 185 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+        "ok    courier from Borodino’s plan and back                       210.1 s",
+        "ok    back on the globe, still drawing                              7.8 s",
+        "42 MB now, 15 MB with the globe alone",
+        "ok    the JS heap is back near the globe’s own                     13.6 s"
+      ]
+    },
+    "measure": {
+      "exit": 1,
+      "part": "100/100",
+      "lines": [
+        "ok    each part beside the page, heaviest        988 KB (timemachine-DuzYBf0J.js) ≤ 1000 KB",
+        "ok    battlefield files, read on opening         6057 KB                for the record",
+        "FAIL  files of the preview artifact              216                    ≤ 185",
+        "ok    first screen: page, code, data, fonts      1420 KB (14 files)     ≤ 1500 KB",
+        "ok    first screen with the relief pictures      1685 KB (relief 265)   ≤ 1800 KB",
+        "ok    requests outside the page                  0                      0",
+        "ok    page errors                                0                      0"
+      ]
+    }
+  },
+  "tsc": 0,
+  "vitest": {
+    "exit": 0,
+    "summary": [
+      "Test Files  260 passed | 1 skipped (261)",
+      "Tests  3387 passed | 1 skipped (3388)"
+    ]
+  },
+  "smooth": {
+    "rest": {
+      "exit": 0,
+      "size": [
+        1920,
+        1080
+      ],
+      "phone": false,
+      "results": {
+        "courier: at rest": {
+          "seconds": 165.9,
+          "frames": 22,
+          "gap": {
+            "p50": 6833.1,
+            "p95": 7066.4,
+            "p99": 8749.7,
+            "max": 8749.7,
+            "over33": 21,
+            "over50": 21
+          },
+          "code": {
+            "p50": 2.7,
+            "p95": 5.7,
+            "p99": 6.7,
+            "max": 6.7,
+            "over16": 0,
+            "over50": 0
+          },
+          "long": {
+            "n": 22,
+            "max": 8750
+          },
+          "gl": {
+            "buffer": {
+              "n": 9,
+              "ms": 0.9,
+              "max": 0.1
+            },
+            "upload": {
+              "n": 6,
+              "ms": 0.6,
+              "max": 0.1
+            }
+          },
+          "worst": [
+            "6.7 ms at +27.6 s",
+            "5.7 ms at +20.8 s",
+            "4.3 ms at +82.6 s"
+          ],
+          "error": "",
+          "problems": [],
+          "drawn": {
+            "triangles": 2279536,
+            "calls": 51,
+            "programs": 40,
+            "textures": 37,
+            "geometries": 94
+          }
+        }
+      }
+    },
+    "walk": {
+      "exit": 0,
+      "size": [
+        1920,
+        1080
+      ],
+      "phone": false,
+      "results": {
+        "courier: walk": {
+          "seconds": 167.3,
+          "frames": 22,
+          "gap": {
+            "p50": 6916.4,
+            "p95": 7749.7,
+            "p99": 7999.7,
+            "max": 7999.7,
+            "over33": 21,
+            "over50": 21
+          },
+          "code": {
+            "p50": 5,
+            "p95": 12.3,
+            "p99": 12.4,
+            "max": 12.4,
+            "over16": 0,
+            "over50": 0
+          },
+          "long": {
+            "n": 22,
+            "max": 8008
+          },
+          "gl": {
+            "buffer": {
+              "n": 24,
+              "ms": 2.9,
+              "max": 0.4
+            },
+            "upload": {
+              "n": 6,
+              "ms": 1.2,
+              "max": 0.5
+            }
+          },
+          "worst": [
+            "12.4 ms at +146.7 s",
+            "12.3 ms at +91.8 s",
+            "11.8 ms at +30.6 s"
+          ],
+          "error": "",
+          "problems": [],
+          "drawn": {
+            "triangles": 2052816,
+            "calls": 55,
+            "programs": 40,
+            "textures": 37,
+            "geometries": 100
+          }
+        }
+      }
+    },
+    "trot": {
+      "exit": 0,
+      "size": [
+        1920,
+        1080
+      ],
+      "phone": false,
+      "results": {
+        "courier: trot": {
+          "seconds": 180.8,
+          "frames": 22,
+          "gap": {
+            "p50": 6816.3,
+            "p95": 9033,
+            "p99": 10349.6,
+            "max": 10349.6,
+            "over33": 21,
+            "over50": 21
+          },
+          "code": {
+            "p50": 4.1,
+            "p95": 10.2,
+            "p99": 13.7,
+            "max": 13.7,
+            "over16": 0,
+            "over50": 0
+          },
+          "long": {
+            "n": 23,
+            "max": 12325
+          },
+          "gl": {
+            "buffer": {
+              "n": 11,
+              "ms": 3.1,
+              "max": 1
+            },
+            "upload": {
+              "n": 9,
+              "ms": 0.9,
+              "max": 0.1
+            }
+          },
+          "worst": [
+            "13.7 ms at +119.0 s",
+            "10.2 ms at +126.7 s",
+            "7.6 ms at +80.9 s"
+          ],
+          "error": "",
+          "problems": [],
+          "drawn": {
+            "triangles": 1905217,
+            "calls": 53,
+            "programs": 40,
+            "textures": 37,
+            "geometries": 100
+          }
+        }
+      }
+    },
+    "gallop": {
+      "exit": 0,
+      "size": [
+        1920,
+        1080
+      ],
+      "phone": false,
+      "results": {
+        "courier: gallop": {
+          "seconds": 162.8,
+          "frames": 22,
+          "gap": {
+            "p50": 6649.8,
+            "p95": 7116.3,
+            "p99": 7416.4,
+            "max": 7416.4,
+            "over33": 21,
+            "over50": 21
+          },
+          "code": {
+            "p50": 4.6,
+            "p95": 7.1,
+            "p99": 8.1,
+            "max": 8.1,
+            "over16": 0,
+            "over50": 0
+          },
+          "long": {
+            "n": 22,
+            "max": 7424
+          },
+          "gl": {
+            "buffer": {
+              "n": 16,
+              "ms": 1.8,
+              "max": 0.2
+            },
+            "upload": {
+              "n": 12,
+              "ms": 1.2,
+              "max": 0.1
+            }
+          },
+          "worst": [
+            "8.1 ms at +140.5 s",
+            "7.1 ms at +13.1 s",
+            "6.7 ms at +46.4 s"
+          ],
+          "error": "",
+          "problems": [],
+          "drawn": {
+            "triangles": 1528297,
+            "calls": 44,
+            "programs": 40,
+            "textures": 37,
+            "geometries": 100
+          }
+        }
+      }
+    },
+    "camp": {
+      "exit": 0,
+      "size": [
+        1920,
+        1080
+      ],
+      "phone": false,
+      "results": {
+        "courier: camp": {
+          "seconds": 165.5,
+          "frames": 22,
+          "gap": {
+            "p50": 6966.3,
+            "p95": 7282.9,
+            "p99": 7533.1,
+            "max": 7533.1,
+            "over33": 21,
+            "over50": 21
+          },
+          "code": {
+            "p50": 3.5,
+            "p95": 7.5,
+            "p99": 14,
+            "max": 14,
+            "over16": 0,
+            "over50": 0
+          },
+          "long": {
+            "n": 22,
+            "max": 10765
+          },
+          "gl": {
+            "buffer": {
+              "n": 17,
+              "ms": 2.5,
+              "max": 0.8
+            },
+            "upload": {
+              "n": 8,
+              "ms": 0.9,
+              "max": 0.2
+            }
+          },
+          "worst": [
+            "14 ms at +145.6 s",
+            "7.5 ms at +124.4 s",
+            "5.7 ms at +39.8 s"
+          ],
+          "error": "",
+          "problems": [],
+          "drawn": {
+            "triangles": 2435458,
+            "calls": 73,
+            "programs": 40,
+            "textures": 37,
+            "geometries": 105
+          }
+        }
+      }
+    },
+    "road": {
+      "exit": 0,
+      "size": [
+        1920,
+        1080
+      ],
+      "phone": false,
+      "results": {
+        "courier: road": {
+          "seconds": 141.4,
+          "frames": 23,
+          "gap": {
+            "p50": 6133.1,
+            "p95": 6383.1,
+            "p99": 6549.7,
+            "max": 6549.7,
+            "over33": 21,
+            "over50": 21
+          },
+          "code": {
+            "p50": 5.3,
+            "p95": 10.6,
+            "p99": 32.8,
+            "max": 32.8,
+            "over16": 1,
+            "over50": 0
+          },
+          "long": {
+            "n": 22,
+            "max": 6536
+          },
+          "gl": {
+            "buffer": {
+              "n": 17,
+              "ms": 1.7,
+              "max": 0.1
+            },
+            "upload": {
+              "n": 10,
+              "ms": 1,
+              "max": 0.1
+            }
+          },
+          "worst": [
+            "32.8 ms at +68.2 s",
+            "10.6 ms at +12.9 s",
+            "8.4 ms at +0.1 s"
+          ],
+          "error": "",
+          "problems": [],
+          "drawn": {
+            "triangles": 1702495,
+            "calls": 60,
+            "programs": 40,
+            "textures": 37,
+            "geometries": 106
+          }
+        }
+      }
+    }
+  },
+  "controls": {
+    "sound": {
+      "audioFrames": 3,
+      "peak": 0.050424009561538696,
+      "audioState": "running"
+    },
+    "ride": [
+      41.03333333333165,
+      130.39136237622833,
+      -15.085446816797146,
+      0,
+      "«Отсюда видна дорога. Взгляните.»   X · поднять трубу   I · источник"
+    ],
+    "start": {
+      "x": 130.39136237622833,
+      "z": -15.085446816797146,
+      "source": true,
+      "text": "«Отсюда видна дорога. Взгляните.»   X · поднять трубу   I · источник",
+      "iris": 0,
+      "yaw": 1.09,
+      "holding": false,
+      "field": 17,
+      "standing": false,
+      "mounted": true,
+      "exertion": 0.06992083333333081
+    },
+    "src": {
+      "x": 130.39136237622833,
+      "z": -15.085446816797146,
+      "source": true,
+      "text": "«при помощи зрительной трубки» · Михайловский-Данилевский, ч. 2, 1840, с. 268 · эта встреча — реконструкция",
+      "iris": 0,
+      "yaw": 1.09,
+      "holding": false,
+      "field": 17,
+      "standing": false,
+      "mounted": true,
+      "exertion": 0.06992083333333081
+    },
+    "take": {
+      "x": 130.39136237622833,
+      "z": -15.085446816797146,
+      "source": true,
+      "text": "Зрительная труба · мышью повернуть     Пробел · смотреть     X · вернуть     I · источник",
+      "iris": 0,
+      "yaw": 1.09,
+      "holding": true,
+      "field": 17,
+      "standing": false,
+      "mounted": true,
+      "exertion": 0.056920833333330575
+    },
+    "eye": {
+      "x": 130.39136237622833,
+      "z": -15.085446816797146,
+      "source": true,
+      "text": "Мышь · вести трубу     Колесо · приблизить     Пробел · опустить     I · источник",
+      "iris": 1,
+      "yaw": 1.09,
+      "holding": true,
+      "field": 17,
+      "standing": false,
+      "mounted": true,
+      "exertion": 0.04392083333333034
+    },
+    "pan": {
+      "x": 130.39136237622833,
+      "z": -15.085446816797146,
+      "source": true,
+      "text": "Мышь · вести трубу     Колесо · приблизить     Пробел · опустить     I · источник",
+      "iris": 1,
+      "yaw": 1.3463600000000002,
+      "holding": true,
+      "field": 12.86,
+      "standing": false,
+      "mounted": true,
+      "exertion": 0.03872083333333025
+    },
+    "put": {
+      "x": 130.39136237622833,
+      "z": -15.085446816797146,
+      "source": true,
+      "text": "«Оставьте трубу здесь. Я ещё посмотрю.»   X · поднять трубу   I · источник",
+      "iris": 0,
+      "yaw": 1.3463600000000002,
+      "holding": false,
+      "field": 12.86,
+      "standing": false,
+      "mounted": true,
+      "exertion": 0.012720833333330331
+    },
+    "stop": {
+      "x": 130.39136237622833,
+      "z": -15.085446816797146,
+      "source": true,
+      "text": "«Оставьте трубу здесь. Я ещё посмотрю.»   X · поднять трубу   I · источник",
+      "iris": 0,
+      "yaw": 1.3463600000000002,
+      "holding": false,
+      "field": 12.86,
+      "standing": true,
+      "mounted": false,
+      "exertion": 0
+    },
+    "takeOnFoot": {
+      "x": 130.39136237622833,
+      "z": -15.085446816797146,
+      "source": true,
+      "text": "Зрительная труба · мышью повернуть     Пробел · смотреть     X · вернуть     I · источник",
+      "iris": 0,
+      "yaw": 1.3463600000000002,
+      "holding": true,
+      "field": 12.86,
+      "standing": true,
+      "mounted": false,
+      "exertion": 0
+    },
+    "eyeOnFoot": {
+      "x": 130.39136237622833,
+      "z": -15.085446816797146,
+      "source": true,
+      "text": "Мышь · вести трубу     Колесо · приблизить     Пробел · опустить     I · источник",
+      "iris": 1,
+      "yaw": 1.3463600000000002,
+      "holding": true,
+      "field": 12.86,
+      "standing": true,
+      "mounted": false,
+      "exertion": 0
+    },
+    "mount": {
+      "x": 130.39136237622833,
+      "z": -15.085446816797146,
+      "source": true,
+      "text": "«Оставьте трубу здесь. Я ещё посмотрю.»   X · поднять трубу   I · источник",
+      "iris": 0,
+      "yaw": 1.3463600000000002,
+      "holding": false,
+      "field": 12.86,
+      "standing": false,
+      "mounted": true,
+      "exertion": 0
+    },
+    "reset": {
+      "x": -1.15,
+      "z": 0,
+      "source": false,
+      "text": "",
+      "iris": 0,
+      "yaw": 1.09,
+      "holding": false,
+      "field": 17,
+      "standing": false,
+      "mounted": false,
+      "exertion": 0
+    },
+    "error": "",
+    "external": []
+  },
+  "stills": [
+    {
+      "photo": "01-ot-lagerya.jpg",
+      "ride": "direct",
+      "frame": 362,
+      "seconds": 12.0667,
+      "triangles": 1669156,
+      "calls": 58,
+      "programs": 40
+    },
+    {
+      "photo": "02-koleya.jpg",
+      "ride": "direct",
+      "frame": 687,
+      "seconds": 22.9,
+      "triangles": 1605346,
+      "calls": 56,
+      "programs": 40
+    },
+    {
+      "photo": "03-podyom.jpg",
+      "ride": "hill",
+      "frame": 955,
+      "seconds": 31.8333,
+      "triangles": 1534597,
+      "calls": 57,
+      "programs": 40
+    },
+    {
+      "photo": "04-nablyudatel.jpg",
+      "ride": "hill",
+      "frame": 1270,
+      "seconds": 42.3333,
+      "triangles": 1595548,
+      "calls": 59,
+      "programs": 40
+    },
+    {
+      "photo": "05-truba.jpg",
+      "ride": "hill",
+      "frame": 1428,
+      "seconds": 47.6,
+      "triangles": 1568730,
+      "calls": 55,
+      "programs": 40
+    },
+    {
+      "photo": "06-v-kolonne.jpg",
+      "ride": "hill",
+      "frame": 1749,
+      "seconds": 58.3,
+      "triangles": 1670179,
+      "calls": 57,
+      "programs": 40
+    },
+    {
+      "photo": "07-pole.jpg",
+      "ride": "hill",
+      "frame": 2167,
+      "seconds": 72.2333,
+      "triangles": 2493984,
+      "calls": 59,
+      "programs": 40
+    },
+    {
+      "photo": "08-most.jpg",
+      "ride": "direct",
+      "frame": 2805,
+      "seconds": 93.5,
+      "triangles": 1465014,
+      "calls": 61,
+      "programs": 40
+    },
+    {
+      "photo": "09-utro.jpg",
+      "ride": "direct",
+      "frame": 5101,
+      "seconds": 170.0333,
+      "triangles": 1600911,
+      "calls": 57,
+      "programs": 40
+    },
+    {
+      "photo": "10-mozhaysk.jpg",
+      "ride": "direct",
+      "frame": 5921,
+      "seconds": 197.3667,
+      "triangles": 1221787,
+      "calls": 49,
+      "programs": 40
+    }
+  ],
+  "recordings": {
+    "direct": {
+      "verification": {
+        "sha256": "ca8d73ece63b8aec6de26586eb5929134e00dea8178cd2ff3d575c58af00249b",
+        "checkedTimes": 6327,
+        "rate": 30,
+        "videoStart": 0.0,
+        "lastFrame": 210.866667,
+        "sameLength": true,
+        "pathEndsAt": 1039.983694186237,
+        "exhaustion": 0.9348249999999751,
+        "firstFrameWithTube": null,
+        "firstFrameOnPlanks": 2797
+      },
+      "scene": {
+        "frames": 6327,
+        "duration": 210.9,
+        "rate": 30,
+        "terrainFrames": {
+          "grass": 226,
+          "mud": 5979,
+          "wood": 122
+        },
+        "moving": 6046,
+        "contacts": 1474,
+        "samples": 5061600,
+        "peakAudio": 0.819538414478302,
+        "rms": 0.06287477537850253,
+        "peak": 2397621,
+        "peakFrame": 92,
+        "calls": 67,
+        "programs": 40
+      },
+      "media": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 960,
+            "height": 540,
+            "r_frame_rate": "30/1",
+            "duration": "210.900000",
+            "nb_frames": "6327",
+            "side_data_list": [
+              {}
+            ]
+          },
+          {
+            "codec_name": "aac",
+            "sample_rate": "48000",
+            "r_frame_rate": "0/0",
+            "duration": "210.900000",
+            "nb_frames": "9887"
+          }
+        ],
+        "format": {
+          "duration": "210.900000",
+          "size": "67526026"
+        }
+      }
+    },
+    "hill": {
+      "verification": {
+        "sha256": "c70197b8b1ff0626086374088b8c70224ac7d3f8dee0925471c6c9066018e43d",
+        "checkedTimes": 8299,
+        "rate": 30,
+        "videoStart": 0.0,
+        "lastFrame": 276.6,
+        "sameLength": true,
+        "pathEndsAt": 1039.9843914600315,
+        "exhaustion": 0.9346849999999751,
+        "firstFrameWithTube": 1342,
+        "firstFrameOnPlanks": 4811
+      },
+      "scene": {
+        "frames": 8299,
+        "duration": 276.6333333333333,
+        "rate": 30,
+        "terrainFrames": {
+          "grass": 226,
+          "mud": 7954,
+          "wood": 119
+        },
+        "moving": 6229,
+        "contacts": 1514,
+        "samples": 6639200,
+        "peakAudio": 0.8119772672653198,
+        "rms": 0.055432949725029886,
+        "peak": 2673057,
+        "peakFrame": 2376,
+        "calls": 65,
+        "programs": 40
+      },
+      "media": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 960,
+            "height": 540,
+            "r_frame_rate": "30/1",
+            "duration": "276.633333",
+            "nb_frames": "8299",
+            "side_data_list": [
+              {}
+            ]
+          },
+          {
+            "codec_name": "aac",
+            "sample_rate": "48000",
+            "r_frame_rate": "0/0",
+            "duration": "276.633000",
+            "nb_frames": "12969"
+          }
+        ],
+        "format": {
+          "duration": "276.633333",
+          "size": "85488684"
+        }
+      }
+    }
+  },
+  "visualBuild": "99fb2a74207b",
+  "audioBuild": "d44c724765de",
+  "sameStillHashes": true,
+  "stillsSha256": {
+    "01-ot-lagerya.jpg": "99797e1da94eb46c0c33960bb6e58798d18274aec1fdce3cd9554ecb842201cc",
+    "02-koleya.jpg": "c18e0f9ac25c47d1f485ba2d98c135fd2a9e2b94d1ecb8e0c0dbe0177379c838",
+    "03-podyom.jpg": "73437283f3d6c3746f36f7b73516c02501f45ee74c040a96ce325fb5c16b45ff",
+    "04-nablyudatel.jpg": "9b4b14c5b3c67e894684764eeb8c8882b4aa0cf3af4bfb471fc052fd0f8b9cf9",
+    "05-truba.jpg": "e25074e7297b7cc1ab6e51826f053cc4df438243301c167ae4b49f3223ce9446",
+    "06-v-kolonne.jpg": "a197a6f6e6539f6cfc8af6dabcc5e4ece5a2555855184583256ded358961e6e0",
+    "07-pole.jpg": "a8960e861b28d0ac55e32e719487b9cf46439c2a5f226dd8163dbabe7b2fadac",
+    "08-most.jpg": "6e86d46e25ce0f848373ae6ab145327da1a19a7a22b264ed7921fc817a500066",
+    "09-utro.jpg": "eaa2a6ebc1a5c65bf39e954bc949ee5b891f85cdbbf15967201434b214e4985d",
+    "10-mozhaysk.jpg": "d87b715f340c31bd2608b4024cf85e12da947d1bd190fbce7904e36de9b58ec1"
+  },
+  "beforeAudioUpdate": {
+    "test": {
+      "build": "99fb2a74207b",
+      "pack": 0,
+      "walk": {
+        "exit": 1,
+        "size": [
+          1920,
+          1080
+        ],
+        "lines": [
+          "first screen: 1420 KB in 14 files (budget 1500 KB)",
+          "FAIL  a 1:1 scene: Lomonosov’s laboratory, walked and flown       244.2 s",
+          "TimeoutError: page.waitForFunction: Timeout 240000ms exceeded.",
+          "GPU memory in the courier: at most 185 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+          "ok    courier from Borodino’s chapter and back                    165.5 s",
+          "GPU memory in the courier: at most 185 MB, now 185 MB (textures 98, renderbuffers 0, the rest the canvases' own)",
+          "ok    courier from Borodino’s plan and back                       275.7 s",
+          "ok    back on the globe, still drawing                              8.8 s",
+          "43 MB now, 14 MB with the globe alone",
+          "ok    the JS heap is back near the globe’s own                     19.8 s"
+        ]
+      },
+      "measure": {
+        "exit": 1,
+        "part": "100/100",
+        "lines": [
+          "ok    each part beside the page, heaviest        988 KB (timemachine-DM3vsgLU.js) ≤ 1000 KB",
+          "ok    battlefield files, read on opening         6057 KB                for the record",
+          "FAIL  files of the preview artifact              217                    ≤ 185",
+          "ok    first screen: page, code, data, fonts      1420 KB (14 files)     ≤ 1500 KB",
+          "ok    first screen with the relief pictures      1685 KB (relief 265)   ≤ 1800 KB",
+          "ok    requests outside the page                  0                      0",
+          "ok    page errors                                0                      0"
+        ]
+      }
+    },
+    "tsc": 0,
+    "vitest": {
+      "exit": 0,
+      "summary": [
+        "Test Files  260 passed | 1 skipped (261)",
+        "Tests  3387 passed | 1 skipped (3388)"
+      ]
+    },
+    "smooth": {
+      "rest": {
+        "exit": 0,
+        "size": [
+          1920,
+          1080
+        ],
+        "phone": false,
+        "results": {
+          "courier: at rest": {
+            "seconds": 159.8,
+            "frames": 22,
+            "gap": {
+              "p50": 6633,
+              "p95": 6983.1,
+              "p99": 7049.7,
+              "max": 7049.7,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 4.4,
+              "p95": 11.7,
+              "p99": 12.2,
+              "max": 12.2,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 7052
+            },
+            "gl": {
+              "buffer": {
+                "n": 16,
+                "ms": 7.2,
+                "max": 5.7
+              },
+              "upload": {
+                "n": 4,
+                "ms": 0.4,
+                "max": 0.1
+              }
+            },
+            "worst": [
+              "12.2 ms at +7.0 s",
+              "11.7 ms at +60.9 s",
+              "7.6 ms at +47.6 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 2279536,
+              "calls": 51,
+              "programs": 40,
+              "textures": 37,
+              "geometries": 94
+            }
+          }
+        }
+      },
+      "walk": {
+        "exit": 0,
+        "size": [
+          1920,
+          1080
+        ],
+        "phone": false,
+        "results": {
+          "courier: walk": {
+            "seconds": 154.4,
+            "frames": 22,
+            "gap": {
+              "p50": 6399.7,
+              "p95": 6683,
+              "p99": 6899.7,
+              "max": 6899.7,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 3.5,
+              "p95": 8.6,
+              "p99": 8.8,
+              "max": 8.8,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 23,
+              "max": 6899
+            },
+            "gl": {
+              "buffer": {
+                "n": 17,
+                "ms": 1.8,
+                "max": 0.2
+              },
+              "upload": {
+                "n": 10,
+                "ms": 1.4,
+                "max": 0.3
+              }
+            },
+            "worst": [
+              "8.8 ms at +90.2 s",
+              "8.6 ms at +45.1 s",
+              "7.7 ms at +83.3 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 2052816,
+              "calls": 55,
+              "programs": 40,
+              "textures": 37,
+              "geometries": 100
+            }
+          }
+        }
+      },
+      "trot": {
+        "exit": 0,
+        "size": [
+          1920,
+          1080
+        ],
+        "phone": false,
+        "results": {
+          "courier: trot": {
+            "seconds": 153.4,
+            "frames": 22,
+            "gap": {
+              "p50": 6383,
+              "p95": 6699.7,
+              "p99": 6816.4,
+              "max": 6816.4,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 5.2,
+              "p95": 8.2,
+              "p99": 8.9,
+              "max": 8.9,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 6811
+            },
+            "gl": {
+              "upload": {
+                "n": 11,
+                "ms": 1.2,
+                "max": 0.2
+              },
+              "buffer": {
+                "n": 18,
+                "ms": 2.7,
+                "max": 0.6
+              }
+            },
+            "worst": [
+              "8.9 ms at +12.6 s",
+              "8.2 ms at +18.9 s",
+              "7.8 ms at +6.2 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1905217,
+              "calls": 53,
+              "programs": 40,
+              "textures": 37,
+              "geometries": 100
+            }
+          }
+        }
+      },
+      "gallop": {
+        "exit": 0,
+        "size": [
+          1920,
+          1080
+        ],
+        "phone": false,
+        "results": {
+          "courier: gallop": {
+            "seconds": 155.5,
+            "frames": 22,
+            "gap": {
+              "p50": 6316.5,
+              "p95": 7249.7,
+              "p99": 7266.4,
+              "max": 7266.4,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 4.8,
+              "p95": 7.1,
+              "p99": 7.4,
+              "max": 7.4,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 23,
+              "max": 7263
+            },
+            "gl": {
+              "buffer": {
+                "n": 10,
+                "ms": 1.9,
+                "max": 0.5
+              },
+              "upload": {
+                "n": 7,
+                "ms": 0.8,
+                "max": 0.2
+              }
+            },
+            "worst": [
+              "7.4 ms at +19.2 s",
+              "7.1 ms at +77.5 s",
+              "6.4 ms at +25.6 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1528297,
+              "calls": 44,
+              "programs": 40,
+              "textures": 37,
+              "geometries": 100
+            }
+          }
+        }
+      },
+      "camp": {
+        "exit": 0,
+        "size": [
+          1920,
+          1080
+        ],
+        "phone": false,
+        "results": {
+          "courier: camp": {
+            "seconds": 150.1,
+            "frames": 22,
+            "gap": {
+              "p50": 6533,
+              "p95": 7049.7,
+              "p99": 7066.4,
+              "max": 7066.4,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 4.3,
+              "p95": 8.5,
+              "p99": 11,
+              "max": 11,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 21,
+              "max": 7049
+            },
+            "gl": {
+              "buffer": {
+                "n": 21,
+                "ms": 3.2,
+                "max": 0.6
+              },
+              "upload": {
+                "n": 6,
+                "ms": 0.9,
+                "max": 0.3
+              }
+            },
+            "worst": [
+              "11 ms at +63.1 s",
+              "8.5 ms at +56.5 s",
+              "8.3 ms at +18.9 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 2435458,
+              "calls": 73,
+              "programs": 40,
+              "textures": 37,
+              "geometries": 105
+            }
+          }
+        }
+      },
+      "road": {
+        "exit": 0,
+        "size": [
+          1920,
+          1080
+        ],
+        "phone": false,
+        "results": {
+          "courier: road": {
+            "seconds": 130.9,
+            "frames": 22,
+            "gap": {
+              "p50": 5649.9,
+              "p95": 5766.4,
+              "p99": 6266.3,
+              "max": 6266.3,
+              "over33": 21,
+              "over50": 21
+            },
+            "code": {
+              "p50": 5,
+              "p95": 7.2,
+              "p99": 7.5,
+              "max": 7.5,
+              "over16": 0,
+              "over50": 0
+            },
+            "long": {
+              "n": 22,
+              "max": 6262
+            },
+            "gl": {
+              "upload": {
+                "n": 10,
+                "ms": 1.2,
+                "max": 0.3
+              },
+              "buffer": {
+                "n": 20,
+                "ms": 2.4,
+                "max": 0.4
+              }
+            },
+            "worst": [
+              "7.5 ms at +11.5 s",
+              "7.2 ms at +17.1 s",
+              "7.1 ms at +5.7 s"
+            ],
+            "error": "",
+            "problems": [],
+            "drawn": {
+              "triangles": 1702495,
+              "calls": 60,
+              "programs": 40,
+              "textures": 37,
+              "geometries": 106
+            }
+          }
+        }
+      }
+    }
+  },
+  "gallopRuns": {
+    "first": {
+      "exit": 1,
+      "size": [
+        1920,
+        1080
+      ],
+      "phone": false,
+      "results": {
+        "courier: gallop": {
+          "seconds": 177.2,
+          "frames": 22,
+          "gap": {
+            "p50": 6783,
+            "p95": 8783,
+            "p99": 11682.9,
+            "max": 11682.9,
+            "over33": 21,
+            "over50": 21
+          },
+          "code": {
+            "p50": 5.5,
+            "p95": 18.6,
+            "p99": 26.6,
+            "max": 26.6,
+            "over16": 2,
+            "over50": 0
+          },
+          "long": {
+            "n": 22,
+            "max": 11675
+          },
+          "gl": {
+            "buffer": {
+              "n": 13,
+              "ms": 5.7,
+              "max": 4.4
+            },
+            "upload": {
+              "n": 8,
+              "ms": 2.2,
+              "max": 1.5
+            }
+          },
+          "worst": [
+            "26.6 ms at +38.0 s",
+            "18.6 ms at +44.8 s",
+            "8.6 ms at +121.2 s"
+          ],
+          "error": "",
+          "problems": [],
+          "drawn": {
+            "triangles": 1528297,
+            "calls": 44,
+            "programs": 40,
+            "textures": 37,
+            "geometries": 100
+          }
+        }
+      }
+    },
+    "main": {
+      "exit": 0,
+      "size": [
+        1920,
+        1080
+      ],
+      "phone": false,
+      "results": {
+        "courier: gallop": {
+          "seconds": 126.1,
+          "frames": 22,
+          "gap": {
+            "p50": 5249.8,
+            "p95": 5599.7,
+            "p99": 5666.4,
+            "max": 5666.4,
+            "over33": 21,
+            "over50": 21
+          },
+          "code": {
+            "p50": 3.5,
+            "p95": 6.3,
+            "p99": 10.5,
+            "max": 10.5,
+            "over16": 0,
+            "over50": 0
+          },
+          "long": {
+            "n": 23,
+            "max": 5680
+          },
+          "gl": {
+            "upload": {
+              "n": 8,
+              "ms": 0.8,
+              "max": 0.1
+            },
+            "buffer": {
+              "n": 9,
+              "ms": 2.1,
+              "max": 1
+            }
+          },
+          "worst": [
+            "10.5 ms at +82.8 s",
+            "6.3 ms at +88.2 s",
+            "5.1 ms at +109.4 s"
+          ],
+          "error": "",
+          "problems": [],
+          "drawn": {
+            "triangles": 1181695,
+            "calls": 23,
+            "programs": 28,
+            "textures": 34,
+            "geometries": 65
+          }
+        }
+      }
+    },
+    "repeat1": {
+      "exit": 0,
+      "size": [
+        1920,
+        1080
+      ],
+      "phone": false,
+      "results": {
+        "courier: gallop": {
+          "seconds": 159.6,
+          "frames": 22,
+          "gap": {
+            "p50": 6583,
+            "p95": 7016.4,
+            "p99": 7299.7,
+            "max": 7299.7,
+            "over33": 21,
+            "over50": 21
+          },
+          "code": {
+            "p50": 3.2,
+            "p95": 7.8,
+            "p99": 17,
+            "max": 17,
+            "over16": 1,
+            "over50": 0
+          },
+          "long": {
+            "n": 23,
+            "max": 7294
+          },
+          "gl": {
+            "buffer": {
+              "n": 8,
+              "ms": 1,
+              "max": 0.3
+            },
+            "upload": {
+              "n": 7,
+              "ms": 0.9,
+              "max": 0.3
+            }
+          },
+          "worst": [
+            "17 ms at +26.0 s",
+            "7.8 ms at +146.2 s",
+            "5.2 ms at +132.8 s"
+          ],
+          "error": "",
+          "problems": [],
+          "drawn": {
+            "triangles": 1528297,
+            "calls": 44,
+            "programs": 40,
+            "textures": 37,
+            "geometries": 100
+          }
+        }
+      }
+    },
+    "repeat2": {
+      "exit": 0,
+      "size": [
+        1920,
+        1080
+      ],
+      "phone": false,
+      "results": {
+        "courier: gallop": {
+          "seconds": 162.8,
+          "frames": 22,
+          "gap": {
+            "p50": 6649.8,
+            "p95": 7116.3,
+            "p99": 7416.4,
+            "max": 7416.4,
+            "over33": 21,
+            "over50": 21
+          },
+          "code": {
+            "p50": 4.6,
+            "p95": 7.1,
+            "p99": 8.1,
+            "max": 8.1,
+            "over16": 0,
+            "over50": 0
+          },
+          "long": {
+            "n": 22,
+            "max": 7424
+          },
+          "gl": {
+            "buffer": {
+              "n": 16,
+              "ms": 1.8,
+              "max": 0.2
+            },
+            "upload": {
+              "n": 12,
+              "ms": 1.2,
+              "max": 0.1
+            }
+          },
+          "worst": [
+            "8.1 ms at +140.5 s",
+            "7.1 ms at +13.1 s",
+            "6.7 ms at +46.4 s"
+          ],
+          "error": "",
+          "problems": [],
+          "drawn": {
+            "triangles": 1528297,
+            "calls": 44,
+            "programs": 40,
+            "textures": 37,
+            "geometries": 100
+          }
+        }
+      }
+    }
+  }
+}
