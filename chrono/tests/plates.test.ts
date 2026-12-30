@@ -7,7 +7,7 @@ import { Army, ARMY_NOTES } from '../src/field3d/army';
 import { Crowd } from '../src/field3d/crowd';
 import { cutOf, horseAndRider, infantryman, P, PLAIN } from '../src/field3d/geometry';
 import type { Ground } from '../src/field3d/ground';
-import { cuirassed, horseKind, horseKinds, platesOfHorse } from '../src/field3d/shared/plates';
+import { armoured, horseKind, horseKinds, platesOfHorse } from '../src/field3d/shared/plates';
 
 const ix = loadEra(era1812), plates = [...ix.uniforms.values()], D2R = Math.PI / 180, k = 6371008.8 * D2R;
 const ids = (side: string, name: string): string[] => platesOfHorse({ side, name }, plates).map((d) => d.plate.id);
@@ -24,7 +24,10 @@ describe('the plate of a body of horse', () => {
     expect(platesOfHorse({ side: 'russia', name: '2-я кирасирская дивизия' }, plates)[0]!.own).toBe(false);
     expect(ids('russia', 'Новороссийский драгунский и Литовский уланский полки, 4 казачьих полка')).toEqual(['ru-dragoon-nizhny-novgorod-1812', 'ru-uhlan-polish-1812', 'ru-don-cossack-1812']);
     expect(ids('coalition', '9-й уланский полк')).toEqual(['fr-guard-polish-lancer']);
-    expect(ids('coalition', 'Резервная кавалерия')).toEqual(['fr-carabinier']);
+    expect(ids('coalition', 'Резервная кавалерия')).toEqual(['fr-cuirassier']);
+    /* L-133: the brass cuirass and the red crest are the carabiniers' alone; horse whose kind nobody names is not dressed as they are */
+    expect(ids('coalition', 'Карабинеры и кирасиры Дефранса')).toEqual(['fr-carabinier', 'fr-cuirassier']); expect(ids('coalition', 'Кирасиры Ватье')).toEqual(['fr-cuirassier']);
+    const [c, k] = platesOfHorse({ side: 'coalition', name: 'Карабинеры и кирасиры Дефранса' }, plates); expect(c!.plate.drawing.armour).toBe('cuirass-brass'); expect(k!.plate.drawing.armour).toBe('cuirass-steel'); expect(k!.hat?.id).toBe('fr-carabinier'); expect(c!.hat).toBeUndefined();
     expect(ids('coalition', 'Кирасирская дивизия')).not.toContain('fr-napoleon');
   });
   it('of every battle of the package: the kind of the plate is the kind of the name', () => {
@@ -32,8 +35,11 @@ describe('the plate of a body of horse', () => {
     for (const b of ix.battles.values()) for (const u of b.units ?? []) if (u.arm === 'cavalry') {
       const dress = platesOfHorse(u, plates), said = horseKind(u.name); expect(dress.length, u.name).toBeGreaterThan(0); seen++;
       for (const d of dress) expect(d.plate.side, u.name).toBe(u.side);
-      if (said === 'dragoon' || said === 'uhlan' || said === 'cuirassier' || (said === 'hussar' && u.side === 'russia')) expect(horseKind(dress[0]!.plate.name), u.name).toBe(said);
-      if (said && said !== 'cuirassier') expect(dress.some((d) => cuirassed(d.plate)), u.name).toBe(false);
+      if (said === 'dragoon' || said === 'uhlan' || said === 'cuirassier' || (said === 'hussar' && u.side === 'russia')) {
+        /* L-132: the French album has no dragoon: the cuirassier's helmet and cut stand for him, and the dress says so */
+        if (plates.some((p) => p.side === u.side && horseKind(p.name) === said)) expect(horseKind(dress[0]!.plate.name), u.name).toBe(said); else expect(dress[0]!.instead, u.name).toBe(said);
+      }
+      if (said) expect(dress.some((d, i) => armoured(d) && !['cuirassier', 'carabinier'].includes(horseKinds(u.name)[i]!)), u.name).toBe(false);
     }
     expect(seen).toBeGreaterThan(25);
   });
