@@ -490,3 +490,11 @@
   Public Domain Mark 1.0  https://creativecommons.org/publicdomain/mark/1.0/
   звучит как: ветер в открытом поле зимой
 
+Монтаж для spusk.mp3
+
+Выше приведены сведения о правах на весь исходный набор V-10. В записи спуска использованы
+фрагменты из трёх указателей foley.json в docs/audio/foley, cabin и field, коммит ab018224.
+Имена фрагментов в указателях — fan, watch, helmet, roar-cabin, draught, coals, wheat, click,
+ball-hit, suit, suit-move, rustle, step и breath-out. Монтаж, наложение, изменение скорости,
+фильтрация и нормализация описаны в chrono/tools/gagarin-spusk-sound.py.
+Это реконструкция звуковой среды. Подлинной фонограммы спуска в ней нет.
