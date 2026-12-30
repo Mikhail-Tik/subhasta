@@ -60,7 +60,12 @@ export function courses(scene:T.Scene,head:T.Sprite){
   function follow(cam:T.PerspectiveCamera,u:State) {
     const t=flightTime(u),track=course(u.speed),f=clamp(t/track.length),p=track.at(f);
     if(t>track.length&&track.result!=='orbit'){
-      p.x=R+100;p.y=0;
+      // With a manually closed map the observer sees the return.
+      // Sweep around the limb, never through the interior.
+      const back=u.mapStart<0?1:mix(0,1.6,t-track.length);
+      const bearing=(1-back)*Math.atan2(p.y,p.x);
+      const radius=lerp(Math.hypot(p.x,p.y),R+100,back);
+      p.x=radius*Math.cos(bearing);p.y=radius*Math.sin(bearing);
     }
     const radius=Math.hypot(p.x,p.y);
     const angle=Math.atan2(p.y,p.x)+(p.y<0?tau:0);

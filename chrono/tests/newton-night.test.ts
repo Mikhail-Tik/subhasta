@@ -99,3 +99,33 @@ it('держит конец недолёта на схеме, не объявл�
     expect(wide(u)).toBe(1);
   }
 });
+
+it('высокий эллипс оставляет Землю в кадре, после закрытия карты камера остаётся снаружи',async()=>{
+  const [{courses},{Scene,Sprite,PerspectiveCamera,Vector3}]=await Promise.all([
+    import('../src/newton/follow'),import('three')]);
+  const track=courses(new Scene(),new Sprite());
+  const camera=new PerspectiveCamera(53,16/9),origin=new Vector3(0,-R,0);
+  for(const pull of [0,.83,.956,1.02,1.28546,1.33,1.365,1.55]){
+    const u=initial();revisit(u,4);hold(u);u.power=pull;letGo(u);
+    const path=course(u.speed);
+    for(let n=0;n<=360;n++){
+      seek(u,.39+n*path.length/360);
+      track.follow(camera,u);
+      const towards=origin.clone().sub(camera.position);
+      const angle=camera.getWorldDirection(new Vector3()).angleTo(towards);
+      const limb=Math.asin(R/towards.length());
+      if(towards.length()<=R||!Number.isFinite(angle+limb)||angle-limb>=camera.fov*Math.PI/360){
+        throw Error('Горизонт '+[pull,n,towards.length(),angle,limb]);
+      }
+    }
+    if(u.velocity===5)continue;
+    seek(u,1);switchView(u);seek(u,2);switchView(u);
+    let last=new Vector3();
+    for(let n=0;n<=96;n++){
+      seek(u,.39+path.length+n/60);track.follow(camera,u);
+      if(n&&last.distanceTo(camera.position)>R*.08)throw Error('Скачок камеры '+[pull,n]);
+      if(camera.position.distanceTo(origin)<R)throw Error('Камера под землёй');
+      last=camera.position.clone();
+    }
+  }
+});

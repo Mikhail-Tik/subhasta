@@ -1,5 +1,5 @@
 import { label, routes, rate, entry } from './cargo';
-import { type State, wide, steering, shipTime, gardenToss, riseDuration, dropLimit, windowStart } from './journey';
+import { type State, flightTime, wide, steering, shipTime, gardenToss, riseDuration, dropLimit, windowStart } from './journey';
 import { swing, toss, returnTime } from './path';
 import { course } from './course';
 
@@ -89,7 +89,8 @@ export function lesson(u:State){
     why:'Здесь другой опыт. Переносим яблоко на высоту МКС и даём ему скорость станции. На высоте 400 км притяжение составляет около 89 % земного у поверхности. В кабине есть воздух. На несколько секунд пренебрегаем его движением. Окно и вид под ним условные. Показываем полёт по меридиану, а настоящая орбита наклонена к экватору на 51,6°. Движение за окном ускорено в 12 раз.',
     href:'https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/',source:'NASA · What Is Microgravity? · Why Do Objects Float in Orbit?'};
   if(orbit)return {
-    lines:wide(u)>.5?
+    lines:flight&&f&&id!==5&&flightTime(u)>=f.length?
+      [id===4?'Яблоко коснулось Земли.':'Яблоко уже не вернётся.','Ты возвращаешься на высоту старта.',id===4?'Попробуй чуть сильнее.':'Попробуй слабее.']:wide(u)>.5?
       ['Огонёк — яблоко.','Золотая дуга — пройденный путь.',...(u.previousSpeed>0?['Голубая дуга — прошлый бросок.']:[]),'Пробел вернёт тебя к яблоку.']:
       stage==='miss'&&age<1.6?['Ты на высоте старта.',id===6?'Яблоко улетело.':'Яблоко упало.','Снова потяни и отпусти.']:
       stage==='aim'||stage==='miss'?['Яблоко снова в руке.','Ты на высоте старта.',id===6?'Попробуй слабее.':'Брось сильнее.']:when?['Внизу сад и поля.','Яблоко поднимается над облаками.','Проследи, как загибается горизонт.']:stage==='turn'||stage==='catch'||stage==='caught'||stage==='lost'?
