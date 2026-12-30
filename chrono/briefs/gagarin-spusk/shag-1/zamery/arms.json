@@ -1,0 +1,15 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "peak": {
+    "triangles": 1892414,
+    "calls": 155
+  },
+  "errors": [],
+  "submission": {
+    "n": 23,
+    "p50": 10.1,
+    "p95": 37.5,
+    "max": 118.4
+  }
+}
