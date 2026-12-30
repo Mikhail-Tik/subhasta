@@ -9041,3 +9041,11 @@
 - branch: `codex/fizika-nyuton`
 - files: `chrono/src/newton/**`, `chrono/tests/newton*.test.ts`, `chrono/briefs/fizika-nyuton/noch/**`
 - Продолжение PHY-3 с проходом `5a22f56f` и его сдачей `08a7589c`. Полёт у яблока, ловля, обратная задача на МКС, сад и Луна. Без новых мест, только своя ветка до проверки Михаилом.
+
+### PHY-5 P1 Бросай · чистовая
+- status: claimed
+- owner: Codex · 2026-12-30 UTC
+- branch: `codex/fizika-nyuton`
+- files: `chrono/src/newton/**`, `chrono/tests/newton*.test.ts`, `chrono/briefs/fizika-nyuton/noch-2/**`
+- Продолжение PHY-4 на `af3b1b30`. Опись, покадровая сверка, чистовая сцена и материалы. По заданию Михаила только в своей ветке.
+- Координатору прав. В разделе источников ночной сдачи 2 будет описана производная сетка цветов поверхности по NASA Blue Marble. Прошу учесть её при обновлении общего каталога.
