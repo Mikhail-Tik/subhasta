@@ -195,6 +195,6 @@ export function notebook(showHelp:()=>void){
     else answer.textContent='От центра получится '+km(h+R)+' км. Остаётся '+km(100/ratio)+' % исходной силы. Для одной девятой нужно 3R от центра.'+(h>3*R?' На рисунке шкала до 4R.':'');
   };
   note('help').onclick=showHelp;note('close').onclick=()=>desk.close();
-  return {desk,open:()=>desk.showModal(),pins:()=>[
+  return {desk,open:()=>desk.showModal(),get written(){return !formula.hidden;},pins:()=>[
     pin('Формула',puzzle.hidden?formula:$('.phy-formula')),pin('Центр',$('.phy-measure circle')),pin('Тело',$('.phy-body'))]};
 }

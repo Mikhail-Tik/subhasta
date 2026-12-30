@@ -21,6 +21,7 @@ export function ladder(root:HTMLElement,light:Light,globe:Globe,luna:Moon,resume
       <button class="phy-cta" data-id="port">Внутрь МКС</button>
       <button class="phy-cta" data-id="release">Отпустить</button>
       <button data-id="outside">Снаружи</button>
+      <button data-id="retry">Другая догадка</button>
       <button data-id="tangent">Без притяжения</button>
       <button data-id="wide">Весь круг</button>
       <button data-id="backmoon">Вернуться в сад</button>
@@ -74,6 +75,9 @@ export function ladder(root:HTMLElement,light:Light,globe:Globe,luna:Moon,resume
   button('release').onclick=()=>{release=0;guessPercent=+guess.value;wasInside=true;resume();};
   button('outside').onclick=()=>{inside=false;release=-1;resume();};
   button('wide').onclick=()=>{wide=!wide;proof=release=-1;resume();};
+  button('retry').onclick=()=>{
+    wasInside=wide=false;proof=release=-1;resume();
+  };
   button('tangent').onclick=()=>{
     if(proof>3&&release<0){proof=-1;}
     else {proof=0;release=-1;wide=false;guessPercent=0;}
@@ -185,7 +189,7 @@ export function ladder(root:HTMLElement,light:Light,globe:Globe,luna:Moon,resume
     moon.visible=isMoon;moon.position.copy(at).applyAxisAngle(normal,moonArc);moon.quaternion.copy(camera.quaternion);
     moon.scale.setScalar(r*.213);
     // A blue copy is let go along the tangent at the start of the experiment.
-    // It advances 240 s without attraction while the white station keeps turning.
+    // The blue body feels the selected field for 240 s while the ISS keeps turning.
     ghost.visible=proof>=0;
     const seconds=clamp(proof/3)*240,angle=seconds*TAU/circle(h).period;
     const from=at.clone().applyAxisAngle(normal,-angle);
@@ -235,6 +239,7 @@ export function ladder(root:HTMLElement,light:Light,globe:Globe,luna:Moon,resume
     button('wide').hidden=!station||port;
     text(button('wide'),wide?'К станции':'Весь круг');
     button('tangent').hidden=!station||port||!wasInside;
+    button('retry').hidden=!station||port||!wasInside||release>=0;
     text(button('tangent'),proof>3&&release<0?'Продолжить':'Без притяжения');
     button('backmoon').hidden=!moon;
     $('.phy-rungs').hidden=port;
@@ -245,7 +250,7 @@ export function ladder(root:HTMLElement,light:Light,globe:Globe,luna:Moon,resume
   }
   return {enter,leave,draw,after,tick,labels,button,overlay,objects,iss,symbol,moon,fruit,ghost,sat,reference,
     get active(){return active;},get visible(){return mix>0;},get cabin(){return inside||section>.05;},
-    get step(){return step;},get released(){return wasInside;},get rate(){return rate;},get proof(){return proof>=0;},
+    get step(){return step;},get released(){return wasInside;},get free(){return release>=0;},get rate(){return rate;},get proof(){return proof>=0;},
     drag:(dx:number,dy:number)=>{look-=dx*.005;tilt=clamp(tilt+dy*.004,-.36,1.18);},
     zoom:(delta:number)=>{distanceScale=clamp(distanceScale*Math.exp(.001*delta),.71,1.75);},
     reset:()=>{look=tilt=0;distanceScale=1;}};

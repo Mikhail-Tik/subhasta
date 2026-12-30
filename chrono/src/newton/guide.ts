@@ -1,4 +1,4 @@
-import { questions, type Place } from './questions';
+import { moments, questions, type Place } from './questions';
 import { clamp } from '../core/math';
 
 export type Pin={label:string;x:number;y:number};
@@ -6,7 +6,8 @@ export const pin=(label:string,el:Element)=>{
   const box=el.getBoundingClientRect();
   return {label,x:box.left+box.width/2,y:box.top+box.height/2};
 };
-export function guide(root:HTMLElement,read:()=>{place:Place;pins:Pin[]}){
+export type View={place:Place;pins:Pin[];moment?:keyof typeof moments};
+export function guide(root:HTMLElement,read:()=>View){
   const panel=document.createElement('dialog');
   panel.className='phy-guide';panel.setAttribute('aria-label','Что я вижу');
   root.append(panel);
@@ -62,10 +63,11 @@ export function guide(root:HTMLElement,read:()=>{place:Place;pins:Pin[]}){
   new ResizeObserver(locate).observe(card);
   addEventListener('resize',locate);
   function open(){
-    const q=questions[read().place];
+    const {place,moment}=read(),q=questions[place];
+    const lines=moment?moments[moment]:q.lines;
     for(const d of panel.querySelectorAll('details'))d.open=false;
     panel.querySelector('h2')!.textContent=q.question;
-    panel.querySelector('div')!.innerHTML=q.lines.map(l=>'<p>'+l+'</p>').join('');
+    panel.querySelector('div')!.innerHTML=lines.map(l=>'<p>'+l+'</p>').join('');
     const notes=[q.why,q.grade+' класс · '+q.lesson,q.exam,q.answer().toLocaleString('ru-RU',{maximumFractionDigits:q.digits})+' '+q.unit,q.source];
     panel.querySelectorAll('details > p').forEach((p,i)=>p.textContent=notes[i]);
     panel.showModal();card.scrollTop=0;locate();

@@ -88,8 +88,15 @@ describe('PHY-2 · один закон, несколько высот',()=>{
   });
 });
 
-import { questions } from '../src/newton/questions';
+import { questions, moments } from '../src/newton/questions';
 describe('Вкладка «Что я вижу»',()=>{
+  it('подсказка учитывает стадию опыта',()=>{
+    for(const lines of Object.values(moments)){
+      expect(lines.length).toBeGreaterThanOrEqual(3);
+      expect(lines.length).toBeLessThanOrEqual(5);
+      expect(lines.every(line=>line.trim().length>0)).toBe(true);
+    }
+  });
   const a=TOP/(2-7.85**2*TOP/GM);
   const conic=(3*TOP)**2/GM;
   const expected:Record<keyof typeof questions,number>={

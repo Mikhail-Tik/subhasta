@@ -1,7 +1,6 @@
 import { forecast } from './forecast';
 import { notebook as worksheet } from './sheet';
-import { guide, pin, type Pin } from './guide';
-import type { Place } from './questions';
+import { guide, pin, type Pin, type View } from './guide';
 import { hands } from './hands';
 import { ladder } from './ladder';
 import { pocket } from './pocket';
@@ -121,24 +120,25 @@ export async function newton(host:HTMLElement){
   ui.button('close').onclick=()=>ui.dialog.close();
   ui.action.onclick=()=>{if(drop>=dropTime)ui.button('hands').click();else compare();};
   ui.tip.onclick=compare;
-  function context():{place:Place;pins:Pin[]}{
+  function context():View{
     const at=(name:string,p:T.Vector3,camera:T.PerspectiveCamera=cam):Pin=>{
       const q=p.clone().project(camera);
       return {label:name,x:q.z<1?(1+q.x)*canvas.clientWidth/2:-1,y:(1-q.y)*canvas.clientHeight/2};
     };
-    if(sheet.desk.open)return {place:'page',pins:sheet.pins()};
+    if(sheet.desk.open)return {place:'page',pins:sheet.pins(),moment:sheet.written?'written':undefined};
     if(pair.active){
       const pins=[at('Левое',pair.left.position),at('Правое',pair.right.position),at('Флажок',pair.flag.position.clone().add(new V(.06,.41,0)))];
-      return {place:'hands',pins};
+      return {place:'hands',pins,moment:pair.landed?'landed':pair.flight>=0?'together':undefined};
     }
     const point=(name:string,p:T.Vector3)=>at(name,p,earth.camera);
     if(orbit.visible){
-      if(orbit.cabin)return {place:'cabin',pins:[at('Яблоко',orbit.fruit.position,glass),{label:'Окно',x:innerWidth*.734,y:innerHeight*.45}]};
+      if(orbit.cabin)return {place:'cabin',moment:orbit.free?'free':undefined,pins:[at('Яблоко',orbit.fruit.position,glass),{label:'Окно',x:innerWidth*.734,y:innerHeight*.45}]};
       const pins=[point('Яблоко',orbit.symbol.position)];
       if(orbit.step===1){
         pins.push(point('МКС',orbit.iss.position));
         if(orbit.ghost.visible)pins.push(point('Догадка',orbit.ghost.position));
-        return {place:orbit.ghost.visible?'tangent':'station',pins};
+        return {place:orbit.ghost.visible?'tangent':'station',pins,
+          moment:orbit.released&&!orbit.ghost.visible?'outside':undefined};
       }
       if(orbit.step===2)pins.push(point('Спутник',orbit.sat.position),point('Экватор',orbit.reference.position));
       if(orbit.step===3)pins.push(point('Луна',orbit.moon.position));
@@ -154,11 +154,13 @@ export async function newton(host:HTMLElement){
         pin('Скорость',ui.choices[chosen]));
       return {place:southView()>.5?'pass':'hill',pins};
     }
-    if(lift>0)return {place:'rise',pins:[lift<.39?at('Дом',new V(-13,5,-18)):{label:lift<.76?'Поля':'Земля',x:innerWidth*.52,y:innerHeight*.54},pin('Пауза',ui.button('pause'))]};
+    if(lift>0)return {place:'rise',moment:ascent?undefined:'descent',pins:[lift<.39?at('Дом',new V(-13,5,-18)):{label:lift<.76?'Поля':'Земля',x:innerWidth*.52,y:innerHeight*.54},pin('Пауза',ui.button('pause'))]};
     const pins=[at('Яблоко',garden.hero.position),at('Луна',luna.moon.position)];
     if(focus<.34)pins.push(at('Яблоня',new V(-2.57,1.2,-9)));
-    if(!pins.some(q=>q.x>0&&q.y>0&&q.x<innerWidth&&q.y<innerHeight))pins.push(pin('В сад',ui.button('home')));
-    return {place:drop>=dropTime?'ground':align?'compare':'garden',pins};
+    const fruitOnScreen=pins[0].x>0&&pins[0].x<innerWidth&&pins[0].y>0&&pins[0].y<innerHeight;
+    if(!fruitOnScreen&&!ui.action.hidden)pins.push(pin('Найти',ui.action));
+    return {place:drop>=dropTime?'ground':align?'compare':'garden',pins,
+      moment:drop>=0&&drop<dropTime?'falling':!fruitOnScreen&&drop<0&&!align?'away':undefined};
   }
   const help=guide(ui.root,context);
   ui.button('see').onclick=help.open;
