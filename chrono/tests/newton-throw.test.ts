@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { Vector3 as V } from 'three';
+import { CylinderGeometry, Mesh, PerspectiveCamera, Vector3 as V } from 'three';
+import { grip } from '../src/newton/grip';
+import { lighting } from '../src/newton/light';
 import { palm } from '../src/newton/palm';
 import { awake, castDuration, duration, seek, dropLimit, roomTime, hold, idleDelay, initial, letGo, revisit, tick, type State } from '../src/newton/journey';
 import { home, launchPoint, ground, strength, toss, returnTime, stationTime } from '../src/newton/path';
@@ -156,4 +158,30 @@ it('кисть не меняет форму от количества кадро
   pose(12,.85);
   expect(bones()).toEqual(expected);
   hand.skeleton.dispose();hand.geometry.dispose();hand.material.dispose();
+});
+
+it('при перехвате в кабине дальний срез рукава остаётся за краем окна',()=>{
+  const arm=grip(lighting()),u=initial();
+  const tube=arm.pivot.getObjectByProperty('type','SkinnedMesh')!.children.find(
+    x=>x instanceof Mesh&&x.geometry instanceof CylinderGeometry
+  ) as Mesh<CylinderGeometry>;
+  const pos=tube.geometry.attributes.position,edge:V[]=[];
+  for(let i=0;i<pos.count;i++)if(pos.getY(i)<-.269)edge.push(new V().fromBufferAttribute(pos,i));
+  expect(edge.length).toBeGreaterThan(30);
+  for(const aspect of [390/844,4/3,1.6,16/9]){
+    const cam=new PerspectiveCamera(49,aspect,.01,6);
+    for(const push of [.131,.36,.75,1,1.55]){
+      revisit(u,7);start(u,push);
+      for(let i=0;i<228;i++){
+        u.t=156+i/60;u.age=i/60;
+        arm.atStation(u,aspect);arm.pivot.updateMatrixWorld(true);
+        for(const v of edge){
+          const p=v.clone().applyMatrix4(tube.matrixWorld);
+          if(p.z>=-cam.near)continue;
+          p.project(cam);
+          if(Math.max(Math.abs(p.x),Math.abs(p.y))<1.01)throw Error('Рукав '+[aspect,push,u.age,p.x,p.y]);
+        }
+      }
+    }
+  }
 });

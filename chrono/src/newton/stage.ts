@@ -4,8 +4,8 @@ import { grove } from './grove';
 import { lighting, moonRay, sunRay, V } from './light';
 import { grip } from './grip';
 import { prepare } from './motor';
-import { home, pitch, swing, toss, legSeconds, stationTime, returnTime, ground } from './path';
-import { type State, gardenToss, riseDuration, dropLimit } from './journey';
+import { home, pitch, swing, toss, legSeconds, returnTime, ground } from './path';
+import { type State, gardenToss, riseDuration } from './journey';
 import { climb, type Skyway, skyway } from './skyway';
 import type { relief } from './relief';
 
@@ -117,29 +117,7 @@ export function stage(r:T.WebGLRenderer){
       return;
     }
     if(rack||inside){
-      const gate=rack?1-mix(0,2,age)+mix(stationTime-2.8,stationTime,age):1;
-      const k=rack?mix(0,3,age):1,drift=stage==='drift'||stage==='night';
-      const after=stage==='night'?7+age:age;
-      const fall=drift?mix(.12,1.9,after):0;
-      const p=new V(.045-.049*k,-.019+.006*k+.0013*Math.sin(t*1.6),-.375-.06*k);
-      const open=drift?mix(0,.45,after)*(u.drift>dropLimit?1-mix(2.55,2.82,after):1):0;
-      const swingIn=u.held?u.power:drift?u.drift*(1-mix(0,.55,age)):0;
-      p.add(new V(.041*swingIn,-.047*swingIn,.082*swingIn));
-      hand.move(t,p.clone().add(new V(.115*fall,-.38*(1-gate)-.062*fall,0)),open);
-      fruit.position.copy(p);pivot.visible=fruit.visible=gate>.01;
-      if(rack)fruit.position.y-=.38*(1-gate);
-      if(drift){
-        // Relative velocity is zero only on release without a push.
-        const speed=u.drift>dropLimit?.132+.036*clamp(u.drift):.018*u.drift;
-        const path=after*speed;
-        fruit.position.add(new V(-path,.33*path,-.35*path));
-        fruit.rotation.z+=after*(.052+speed*3);
-        if(u.drift>dropLimit){
-          const recover=mix(2.74,3.8,age);
-          fruit.position.lerp(p,recover);
-          pivot.position.lerp(fruit.position,mix(1.44,2.71,age));
-        }
-      }
+      hand.atStation(u,lens.aspect);
       return;
     }
     fruit.visible=pivot.visible=false;
