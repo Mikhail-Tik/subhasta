@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v393 (30 Dec 2026) ChronoGlobe, first steps through 1812** (Codex, PR #50 `5740c2f6`, docs `12edbc5d`). Z-9, A-38 and B-72.
+  The 23 entries and transitions are in `chrono/briefs/polish-1812-d/`. Route eyes in `data/eras/index.ts`, camp and interior staging in
+  `timemachine/`, soldier stature in `room/peoples.ts`, and field margins in `cover.ts`. Rechecked the aisle at Borodino after L-124.
+  Types, 3,626 tests plus the scene check, and pack passed. Walk failed only D-77, +41 MiB against +42 on main (40 allowed).
+  Both retained 59 MiB. The room surface cache accounts for 5 MiB in either snapshot. No test limits changed.
 - **v392 (30 Dec 2026): ChronoGlobe — L-128, the chains of skirmishers stand between the lines** (codex-opus; code up to `0100ab17`, docs `04a9d90e`). On the fields of 1812 a chain went 150–270 m out and never asked where the enemy was: chains passed through each other and
   stood behind the other side's line (410 cases at Smolensk, 516 at Borodino, looked at every ten minutes). Now none does. A chain keeps its own half of the ground (`shared/noman.ts`), gives way and follows man after man, bent, at a run, musket in hand;
   it goes out before its battalion's wave and comes in before an assault. A company covers its own battalion's front (190 m, it was 370), its pairs scattered in depth. Fewer are out at one time: 5 % at Smolensk, 9 % at Borodino; they stand by their
