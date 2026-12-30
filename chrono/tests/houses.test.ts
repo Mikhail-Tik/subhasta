@@ -53,7 +53,7 @@ describe('Smolensk', () => {
     const ix = loadEra(era1812), m = readGrounds(GROUNDS['war-1812']).find((b) => b.battleId === 'smolensk')!, { heights, marks } = await groundOf(m), g = new Ground(m, heights, marks), plan = readPlan(relief(planOf(m.files.ground)), g)!;
     const city = new City(g, plan.city!, plan.masonry, new THREE.MeshBasicMaterial(), { uTime: { value: 0 } });
     const crowd = new Crowd(new THREE.DataTexture(new Float32Array(4), 2, 2, THREE.RedFormat, THREE.FloatType), new THREE.Vector4(0, 0, 1, 1), 1024, 16);
-    const army = new Army(ix.battles.get('smolensk')!, g, crowd, ix, 1), eye = new THREE.Vector3(1e6, 0, 0), cam = new THREE.PerspectiveCamera(), men = crowd as unknown as { manAt(row: number, n: number, out: Float64Array): boolean; fallen: { x: number; z: number; yaw: number }[] };
+    const army = new Army(ix.battles.get('smolensk')!, g, crowd, ix, 1, [], [], undefined, plan.masonry), eye = new THREE.Vector3(1e6, 0, 0), cam = new THREE.PerspectiveCamera(), men = crowd as unknown as { manAt(row: number, n: number, out: Float64Array): boolean; fallen: { x: number; z: number; yaw: number }[] };
     cam.position.copy(eye); crowd.aroundPerFrame = Infinity;
     const xz = new Float64Array(2), look = (sec: number, every: number): { all: number; inside: number; at: Map<string, [number, number]> } => {
       army.update(sec, eye); crowd.update(cam, sec);

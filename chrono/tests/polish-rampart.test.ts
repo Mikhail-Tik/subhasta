@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { INNER } from '../src/field3d/shared/banquette'; // the foot of the step behind the parapet (L-124; it was 3.4 m)
 import { buildRoads, buildWorks, workGround, type Work } from '../src/field3d/works';
 
 const work: Work = { kind: 'lunette', x: 0, z: 0, yaw: 0, trace: [{ x: -12, z: 0 }, { x: 12, z: 0 }] };
@@ -56,7 +57,7 @@ it('the pressed fringe meets the inner foot on a sloping survey', () => {
       expect(up).toBeGreaterThan(.029);
       expect(up).toBeLessThan(.036);
       grass.add([x,z].join(','));
-    } else if (Math.abs(z + 3.4) < 1e-4) toe.add([x,z].join(','));
+    } else if (Math.abs(z - INNER) < 1e-4) toe.add([x,z].join(','));
   }
   expect(toe.size).toBeGreaterThan(10);
   for (const point of toe) expect(grass.has(point)).toBe(true);

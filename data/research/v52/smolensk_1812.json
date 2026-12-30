@@ -44,6 +44,24 @@
    "author_or_institution": "Ж. де Шамбре (G. de Chambray)",
    "title": "Histoire de l’expédition de Russie. Seconde édition. Tome premier. Paris, 1825",
    "read_url": "https://www.digitale-sammlungen.de/de/view/bsb10405137"
+  },
+  "bernhardi-1856-1": {
+   "source_type": "academic_monograph",
+   "author_or_institution": "Т. фон Бернгарди (Th. von Bernhardi)",
+   "title": "Denkwürdigkeiten aus dem Leben des kaiserl. russ. Generals von der Infanterie Carl Friedrich Grafen von Toll. Bd. 1. Leipzig, 1856",
+   "read_url": "https://www.digitale-sammlungen.de/de/view/bsb10067416"
+  },
+  "eugen-1862-2": {
+   "source_type": "memoirs_letters",
+   "author_or_institution": "Принц Евгений Вюртембергский (Herzog Eugen von Württemberg)",
+   "title": "Memoiren des Herzogs Eugen von Württemberg. T. 2. Frankfurt a. O., 1862",
+   "read_url": "https://www.digitale-sammlungen.de/de/view/bsb10068884"
+  },
+  "martens-1862-1": {
+   "source_type": "memoirs_letters",
+   "author_or_institution": "Х. фон Мартенс (Chr. von Martens)",
+   "title": "Vor fünfzig Jahren. I. Tagebuch meines Feldzuges in Russland 1812. Stuttgart, 1862",
+   "read_url": "https://www.digitale-sammlungen.de/de/view/bsb10406566"
   }
  },
  "plans": {
@@ -428,6 +446,75 @@
       "page": "272",
       "flag": "S",
       "note": "в 4 часа утра 6 августа плавучие мосты разведены, постоянный зажжён"
+     }
+    ],
+    "story": "В ночь на 6 (18) августа армия уходит за Днепр по трём мостам. Когда прошли последние части, наплавные мосты разводят, а этот, на сваях, поджигают. Утром неприятель пойдёт через реку вброд.",
+    "story_sources": [
+     {
+      "edition": "chambray-1825-1",
+      "page": "318",
+      "flag": "V",
+      "quote": "on reploya les ponts de bateaux, et l’on brûla celui sur pilotis"
+     },
+     {
+      "edition": "bernhardi-1856-1",
+      "page": "373",
+      "flag": "V"
+     },
+     {
+      "edition": "bernhardi-1856-1",
+      "page": "374",
+      "flag": "V"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "272",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "id": "smolensk-ford",
+    "kind": "bridge",
+    "what": "брод",
+    "name": "Брод (ниже города)",
+    "px": [
+     815.1,
+     1833.2
+    ],
+    "line_px": [
+     [
+      815.5,
+      1821.8
+     ],
+     [
+      814.8,
+      1844.7
+     ]
+    ],
+    "evidence": "mentioned",
+    "placed_extra": "броды были ниже города (Толь); точное место на плане — допущение",
+    "story": "Утром 6 (18) августа вюртембержцы Нея идут здесь через Днепр: лето сухое, вода солдатам по пояс.",
+    "story_sources": [
+     {
+      "edition": "martens-1862-1",
+      "page": "98",
+      "flag": "V",
+      "quote": "durch eine Furth, wobei den Leuten das Wasser bis an die Lenden ging"
+     }
+    ],
+    "sources": [
+     {
+      "edition": "bernhardi-1856-1",
+      "page": "375",
+      "flag": "V",
+      "quote": "Vermöge der Fuhrten unterhalb der Stadt"
+     },
+     {
+      "edition": "chambray-1825-1",
+      "page": "319",
+      "flag": "V",
+      "quote": "la grande diminution des eaux ayant rendu le fleuve guéable"
      }
     ]
    },
@@ -827,6 +914,60 @@
         "flag": "S"
        }
       ]
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "02:30",
+      "px": [
+       730,
+       1984
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "«remplaça Raiewskoi par Doktorof» в ночь с 16 на 17 августа"
+       },
+       {
+        "edition": "chambray-1825-1",
+        "page": "308",
+        "flag": "V",
+        "note": "Багратион уходит по Московской дороге"
+       }
+      ],
+      "time_label": "ночь на 5 (17) августа: на их место становится Дохтуров",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "03:50",
+      "px": [
+       1330,
+       1585
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "«remplaça Raiewskoi par Doktorof» в ночь с 16 на 17 августа"
+       },
+       {
+        "edition": "chambray-1825-1",
+        "page": "308",
+        "flag": "V",
+        "note": "Багратион уходит по Московской дороге"
+       }
+      ],
+      "time_label": "ночь на 5 (17) августа: уходят за Днепр, к армии Багратиона",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
      }
     ],
     "commander": "И. Ф. Паскевич",
@@ -881,6 +1022,60 @@
        }
       ],
       "time_label": "к вечеру: атака Нея с 46-м линейным полком отбита батальоном Орловского полка"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "02:40",
+      "px": [
+       786,
+       2086
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "«remplaça Raiewskoi par Doktorof» в ночь с 16 на 17 августа"
+       },
+       {
+        "edition": "chambray-1825-1",
+        "page": "308",
+        "flag": "V",
+        "note": "Багратион уходит по Московской дороге"
+       }
+      ],
+      "time_label": "ночь на 5 (17) августа: на их место становится Дохтуров",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "04:00",
+      "px": [
+       1260,
+       1610
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "«remplaça Raiewskoi par Doktorof» в ночь с 16 на 17 августа"
+       },
+       {
+        "edition": "chambray-1825-1",
+        "page": "308",
+        "flag": "V",
+        "note": "Багратион уходит по Московской дороге"
+       }
+      ],
+      "time_label": "ночь на 5 (17) августа: уходят за Днепр, к армии Багратиона",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
      }
     ],
     "commander": "И. Ф. Паскевич",
@@ -910,6 +1105,60 @@
         "flag": "S"
        }
       ]
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "02:20",
+      "px": [
+       814,
+       2188
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "«remplaça Raiewskoi par Doktorof» в ночь с 16 на 17 августа"
+       },
+       {
+        "edition": "chambray-1825-1",
+        "page": "308",
+        "flag": "V",
+        "note": "Багратион уходит по Московской дороге"
+       }
+      ],
+      "time_label": "ночь на 5 (17) августа: на их место становится Дохтуров",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "04:05",
+      "px": [
+       1410,
+       1562
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "«remplaça Raiewskoi par Doktorof» в ночь с 16 на 17 августа"
+       },
+       {
+        "edition": "chambray-1825-1",
+        "page": "308",
+        "flag": "V",
+        "note": "Багратион уходит по Московской дороге"
+       }
+      ],
+      "time_label": "ночь на 5 (17) августа: уходят за Днепр, к армии Багратиона",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
      }
     ],
     "commander": "П. М. Колюбакин",
@@ -939,6 +1188,100 @@
         "flag": "S"
        }
       ]
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "03:00",
+      "px": [
+       957,
+       2237
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "в ночь с 16 на 17 августа Раевского сменил Дохтуров"
+       }
+      ],
+      "time_label": "ночь на 5 (17) августа",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "04:10",
+      "px": [
+       1129,
+       1943
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "в ночь с 16 на 17 августа Раевского сменил Дохтуров"
+       }
+      ],
+      "time_label": "со своей 27-й дивизией на левом крыле",
+      "note": "место в дивизии — допущение"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "01:50",
+      "px": [
+       1129,
+       1943
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "373–374",
+        "flag": "V",
+        "note": "командиры получали приказ один за другим и в том же порядке шли по мостам; ворота завалили"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "268",
+        "flag": "S"
+       }
+      ],
+      "time_label": "снимаются по приказу очистить город",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "03:20",
+      "px": [
+       1400,
+       1565
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "373–374",
+        "flag": "V",
+        "note": "командиры получали приказ один за другим и в том же порядке шли по мостам; ворота завалили"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "268",
+        "flag": "S"
+       }
+      ],
+      "time_label": "сворачивает на Московскую дорогу, вслед за Багратионом",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
      }
     ],
     "commander": "Д. П. Неверовский",
@@ -993,6 +1336,58 @@
        }
       ],
       "time_label": "остаётся в Смоленске на 5 августа"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "02:50",
+      "px": [
+       1112,
+       2151
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "eugen-1862-2",
+        "page": "8",
+        "flag": "V",
+        "note": "6-й егерский полк до приказа выносил раненых поляков из горевшей Рачевки"
+       },
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "374",
+        "flag": "V"
+       }
+      ],
+      "time_label": "до приказа выносили раненых поляков из горевшей Рачевки",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "04:20",
+      "px": [
+       1260,
+       1620
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "eugen-1862-2",
+        "page": "8",
+        "flag": "V",
+        "note": "6-й егерский полк до приказа выносил раненых поляков из горевшей Рачевки"
+       },
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "374",
+        "flag": "V"
+       }
+      ],
+      "time_label": "сворачивает на Московскую дорогу, вслед за Багратионом",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
      }
     ],
     "unit_id": "ru-c7"
@@ -1021,6 +1416,100 @@
         "flag": "S"
        }
       ]
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "03:20",
+      "px": [
+       992,
+       1868
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "в ночь с 16 на 17 августа Раевского сменил Дохтуров"
+       }
+      ],
+      "time_label": "ночь на 5 (17) августа",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "04:05",
+      "px": [
+       1110,
+       1915
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "в ночь с 16 на 17 августа Раевского сменил Дохтуров"
+       }
+      ],
+      "time_label": "со своей 27-й дивизией на левом крыле",
+      "note": "место в дивизии — допущение"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "02:00",
+      "px": [
+       1110,
+       1915
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "373–374",
+        "flag": "V",
+        "note": "командиры получали приказ один за другим и в том же порядке шли по мостам; ворота завалили"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "268",
+        "flag": "S"
+       }
+      ],
+      "time_label": "снимаются по приказу очистить город",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "03:20",
+      "px": [
+       1330,
+       1590
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "373–374",
+        "flag": "V",
+        "note": "командиры получали приказ один за другим и в том же порядке шли по мостам; ворота завалили"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "268",
+        "flag": "S"
+       }
+      ],
+      "time_label": "сворачивает на Московскую дорогу, вслед за Багратионом",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
      }
     ],
     "unit_id": "ru-27div",
@@ -1051,6 +1540,60 @@
        }
       ],
       "note": "наблюдение на левом фланге, близ московской дороги"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "02:00",
+      "px": [
+       1256,
+       1770
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "«remplaça Raiewskoi par Doktorof» в ночь с 16 на 17 августа"
+       },
+       {
+        "edition": "chambray-1825-1",
+        "page": "308",
+        "flag": "V",
+        "note": "Багратион уходит по Московской дороге"
+       }
+      ],
+      "time_label": "ночь на 5 (17) августа: на их место становится Дохтуров",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "03:05",
+      "px": [
+       1590,
+       1520
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "«remplaça Raiewskoi par Doktorof» в ночь с 16 на 17 августа"
+       },
+       {
+        "edition": "chambray-1825-1",
+        "page": "308",
+        "flag": "V",
+        "note": "Багратион уходит по Московской дороге"
+       }
+      ],
+      "time_label": "ночь на 5 (17) августа: уходят за Днепр, к армии Багратиона",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
      }
     ],
     "commander": "В. А. Сысоев (казаки)",
@@ -1086,6 +1629,47 @@
        }
       ],
       "time_label": "вскоре по полудни, на высотах за Петербургским предместьем"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "04:00",
+      "px": [
+       1373,
+       1631
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "308",
+        "flag": "V",
+        "note": "Багратион уходит по Московской дороге"
+       }
+      ],
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "04:50",
+      "px": [
+       1690,
+       1495
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "308",
+        "flag": "V",
+        "note": "Багратион уходит по Московской дороге"
+       }
+      ],
+      "time_label": "уходит с армией Багратиона",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
      }
     ],
     "unit_id": "ru-2-cuir2",
@@ -1117,6 +1701,60 @@
       ],
       "time_label": "в семь часов пополудни",
       "note": "в резерве в городе; место на плане не показано — середина крепости"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "02:20",
+      "px": [
+       990,
+       1920
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "«remplaça Raiewskoi par Doktorof» в ночь с 16 на 17 августа"
+       },
+       {
+        "edition": "chambray-1825-1",
+        "page": "308",
+        "flag": "V",
+        "note": "Багратион уходит по Московской дороге"
+       }
+      ],
+      "time_label": "ночь на 5 (17) августа: на их место становится Дохтуров",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "04:15",
+      "px": [
+       1490,
+       1540
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "«remplaça Raiewskoi par Doktorof» в ночь с 16 на 17 августа"
+       },
+       {
+        "edition": "chambray-1825-1",
+        "page": "308",
+        "flag": "V",
+        "note": "Багратион уходит по Московской дороге"
+       }
+      ],
+      "time_label": "ночь на 5 (17) августа: уходят за Днепр, к армии Багратиона",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
      }
     ],
     "unit_id": "ru-c8"
@@ -1177,6 +1815,47 @@
       "time_label": "против Красненского и Мстиславльского предместий"
      },
      {
+      "date_ns": "1812-08-16",
+      "time": "20:45",
+      "px": [
+       630,
+       2324
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "Раевский держался перед Смоленском «jusqu’à la nuit»"
+       }
+      ],
+      "time_label": "до темноты"
+     },
+     {
+      "date_ns": "1812-08-16",
+      "time": "21:15",
+      "px": [
+       612,
+       2340
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "Раевский держался перед Смоленском «jusqu’à la nuit»"
+       }
+      ],
+      "time_label": "к ночи бой стихает",
+      "note": "час и место ночлега — допущение"
+     },
+     {
       "date_ns": "1812-08-17",
       "time": "05:00",
       "px": [
@@ -1218,6 +1897,47 @@
        }
       ],
       "time_label": "овладевает Красненским предместьем; дивизия Маршана против Королевского бастиона"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "20:45",
+      "px": [
+       538,
+       2092
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "317",
+        "flag": "V",
+        "note": "«On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»; огни биваков — «par lignes sensiblement parallèles»"
+       }
+      ],
+      "time_label": "до темноты"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "21:15",
+      "px": [
+       455,
+       2065
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "317",
+        "flag": "V",
+        "note": "«On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»; огни биваков — «par lignes sensiblement parallèles»"
+       }
+      ],
+      "time_label": "ночь на 6 (18) августа: бивак вокруг города",
+      "note": "ночевали там же, где дрались; час и отход из-под стены на 300–400 метров — допущение"
      }
     ],
     "commander": "М. Ней",
@@ -1267,6 +1987,27 @@
        }
       ],
       "time_label": "утро 5 августа: три кавалерийских корпуса на крайнем правом фланге"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "21:15",
+      "px": [
+       1842,
+       2085
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "317",
+        "flag": "V",
+        "note": "«On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»; огни биваков — «par lignes sensiblement parallèles»"
+       }
+      ],
+      "time_label": "ночь на 6 (18) августа: бивак вокруг города",
+      "note": "час — допущение"
      }
     ],
     "commander": "И. Мюрат",
@@ -1297,6 +2038,47 @@
        }
       ],
       "time_label": "с девяти часов подходят войска Даву"
+     },
+     {
+      "date_ns": "1812-08-16",
+      "time": "20:45",
+      "px": [
+       1020,
+       2472
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "deployed",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "Раевский держался перед Смоленском «jusqu’à la nuit»"
+       }
+      ],
+      "time_label": "до темноты"
+     },
+     {
+      "date_ns": "1812-08-16",
+      "time": "21:15",
+      "px": [
+       1016,
+       2494
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "307",
+        "flag": "V",
+        "note": "Раевский держался перед Смоленском «jusqu’à la nuit»"
+       }
+      ],
+      "time_label": "к ночи бой стихает",
+      "note": "час и место ночлега — допущение"
      },
      {
       "date_ns": "1812-08-17",
@@ -1388,6 +2170,47 @@
        }
       ],
       "time_label": "в семь часов — новый штурм, отбит"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "20:45",
+      "px": [
+       900,
+       2230
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "317",
+        "flag": "V",
+        "note": "«On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»; огни биваков — «par lignes sensiblement parallèles»"
+       }
+      ],
+      "time_label": "до темноты"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "21:15",
+      "px": [
+       890,
+       2320
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "317",
+        "flag": "V",
+        "note": "«On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»; огни биваков — «par lignes sensiblement parallèles»"
+       }
+      ],
+      "time_label": "ночь на 6 (18) августа: бивак вокруг города",
+      "note": "ночевали там же, где дрались; час и отход из-под стены на 300–400 метров — допущение"
      }
     ],
     "commander": "Л. Н. Даву",
@@ -1456,6 +2279,47 @@
        }
       ],
       "time_label": "у подошвы стен; без лестниц отбиты"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "20:45",
+      "px": [
+       1130,
+       2070
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "317",
+        "flag": "V",
+        "note": "«On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»; огни биваков — «par lignes sensiblement parallèles»"
+       }
+      ],
+      "time_label": "до темноты"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "21:15",
+      "px": [
+       1230,
+       2060
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "317",
+        "flag": "V",
+        "note": "«On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»; огни биваков — «par lignes sensiblement parallèles»"
+       }
+      ],
+      "time_label": "ночь на 6 (18) августа: бивак вокруг города",
+      "note": "ночевали там же, где дрались; час и отход из-под стены на 300–400 метров — допущение"
      }
     ],
     "commander": "Ю. Понятовский",
@@ -1527,7 +2391,7 @@
      },
      {
       "date_ns": "1812-08-18",
-      "time": "01:00",
+      "time": "01:10",
       "px": [
        756,
        1932
@@ -1537,13 +2401,45 @@
       "evidence": "reconstruction",
       "sources": [
        {
+        "edition": "bernhardi-1856-1",
+        "page": "373–374",
+        "flag": "V",
+        "note": "командиры получали приказ один за другим и в том же порядке шли по мостам; ворота завалили"
+       },
+       {
         "edition": "bogdanovich-1859-1",
         "page": "268",
         "flag": "S"
        }
       ],
       "time_label": "снимаются по приказу очистить город",
-      "note": "по приказу в ночь на 6 (18) августа; место до приказа — допущение"
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "02:40",
+      "px": [
+       760,
+       1330
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "373–374",
+        "flag": "V",
+        "note": "командиры получали приказ один за другим и в том же порядке шли по мостам; ворота завалили"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "268",
+        "flag": "S"
+       }
+      ],
+      "time_label": "за Днепром, на пути к армии",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
      }
     ],
     "commander": "П. Г. Лихачёв",
@@ -1577,7 +2473,7 @@
      },
      {
       "date_ns": "1812-08-18",
-      "time": "01:00",
+      "time": "01:10",
       "px": [
        803,
        2080
@@ -1587,13 +2483,45 @@
       "evidence": "reconstruction",
       "sources": [
        {
+        "edition": "bernhardi-1856-1",
+        "page": "373–374",
+        "flag": "V",
+        "note": "командиры получали приказ один за другим и в том же порядке шли по мостам; ворота завалили"
+       },
+       {
         "edition": "bogdanovich-1859-1",
         "page": "268",
         "flag": "S"
        }
       ],
       "time_label": "снимаются по приказу очистить город",
-      "note": "по приказу в ночь на 6 (18) августа; место до приказа — допущение"
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "02:40",
+      "px": [
+       700,
+       1400
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "373–374",
+        "flag": "V",
+        "note": "командиры получали приказ один за другим и в том же порядке шли по мостам; ворота завалили"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "268",
+        "flag": "S"
+       }
+      ],
+      "time_label": "за Днепром, на пути к армии",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
      }
     ],
     "unit_id": "ru-c6"
@@ -1642,6 +2570,58 @@
        }
       ],
       "time_label": "отходит в город за стену"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "01:20",
+      "px": [
+       930,
+       2140
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "373–374",
+        "flag": "V",
+        "note": "командиры получали приказ один за другим и в том же порядке шли по мостам; ворота завалили"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "268",
+        "flag": "S"
+       }
+      ],
+      "time_label": "снимаются по приказу очистить город",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "03:10",
+      "px": [
+       860,
+       1310
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "373–374",
+        "flag": "V",
+        "note": "командиры получали приказ один за другим и в том же порядке шли по мостам; ворота завалили"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "268",
+        "flag": "S"
+       }
+      ],
+      "time_label": "за Днепром, на пути к армии",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
      }
     ],
     "commander": "П. М. Капцевич",
@@ -1675,7 +2655,7 @@
      },
      {
       "date_ns": "1812-08-18",
-      "time": "01:00",
+      "time": "01:10",
       "px": [
        1183,
        1900
@@ -1685,13 +2665,45 @@
       "evidence": "reconstruction",
       "sources": [
        {
+        "edition": "bernhardi-1856-1",
+        "page": "373–374",
+        "flag": "V",
+        "note": "командиры получали приказ один за другим и в том же порядке шли по мостам; ворота завалили"
+       },
+       {
         "edition": "bogdanovich-1859-1",
         "page": "268",
         "flag": "S"
        }
       ],
       "time_label": "снимаются по приказу очистить город",
-      "note": "по приказу в ночь на 6 (18) августа; место до приказа — допущение"
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "03:05",
+      "px": [
+       1480,
+       1545
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "373–374",
+        "flag": "V",
+        "note": "командиры получали приказ один за другим и в том же порядке шли по мостам; ворота завалили"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "268",
+        "flag": "S"
+       }
+      ],
+      "time_label": "сворачивает на Московскую дорогу, вслед за Багратионом",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
      }
     ],
     "commander": "Д. П. Неверовский",
@@ -1746,6 +2758,58 @@
        }
       ],
       "time_label": "опрокинуты атакой Брюйера, уходят в город Малаховскими воротами; Скалон убит"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "01:05",
+      "px": [
+       950,
+       2150
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "373–374",
+        "flag": "V",
+        "note": "командиры получали приказ один за другим и в том же порядке шли по мостам; ворота завалили"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "268",
+        "flag": "S"
+       }
+      ],
+      "time_label": "снимаются по приказу очистить город",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "02:00",
+      "px": [
+       1000,
+       1330
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "373–374",
+        "flag": "V",
+        "note": "командиры получали приказ один за другим и в том же порядке шли по мостам; ворота завалили"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "268",
+        "flag": "S"
+       }
+      ],
+      "time_label": "за Днепром, на пути к армии",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
      }
     ],
     "commander": "А. А. Скалон"
@@ -1799,6 +2863,77 @@
        }
       ],
       "time_label": "вместе с егерями принца Евгения опрокидывает штурмующих у ворот"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "21:00",
+      "px": [
+       945,
+       2170
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "267",
+        "flag": "S"
+       }
+      ],
+      "time_label": "канонада смолкает; дивизия остаётся у Малаховских ворот до приказа"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "02:20",
+      "px": [
+       945,
+       2170
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "373–374",
+        "flag": "V",
+        "note": "командиры получали приказ один за другим и в том же порядке шли по мостам; ворота завалили"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "268",
+        "flag": "S"
+       }
+      ],
+      "time_label": "предпоследней уходит 3-я дивизия Коновницына",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "03:55",
+      "px": [
+       950,
+       1400
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "373–374",
+        "flag": "V",
+        "note": "командиры получали приказ один за другим и в том же порядке шли по мостам; ворота завалили"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "268",
+        "flag": "S"
+       }
+      ],
+      "time_label": "за Днепром; её егеря остаются в предместье",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
      }
     ],
     "commander": "П. П. Коновницын",
@@ -1854,6 +2989,87 @@
        }
       ],
       "time_label": "4-й егерский полк из Малаховских ворот в прикрытый путь; батальон майора Гейдекена выбивает французов штыками"
+     },
+     {
+      "date_ns": "1812-08-17",
+      "time": "21:00",
+      "px": [
+       945,
+       2165
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "267",
+        "flag": "S"
+       }
+      ],
+      "time_label": "канонада смолкает; дивизия остаётся у Малаховских ворот до приказа"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "03:10",
+      "px": [
+       945,
+       2165
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "eugen-1862-2",
+        "page": "8",
+        "flag": "V",
+        "note": "к утру принц Евгений получил приказ у Малаховских ворот; его дивизия оставалась последней"
+       },
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "373–374",
+        "flag": "V"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "272",
+        "flag": "S"
+       }
+      ],
+      "time_label": "последней уходит 4-я дивизия принца Евгения",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "04:45",
+      "px": [
+       880,
+       1500
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "eugen-1862-2",
+        "page": "8",
+        "flag": "V",
+        "note": "к утру принц Евгений получил приказ у Малаховских ворот; его дивизия оставалась последней"
+       },
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "373–374",
+        "flag": "V"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "272",
+        "flag": "S"
+       }
+      ],
+      "time_label": "за Днепром; последние прошли по мосту после четырёх утра",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
      }
     ],
     "commander": "принц Евгений Вюртембергский",
@@ -1888,7 +3104,7 @@
      },
      {
       "date_ns": "1812-08-18",
-      "time": "01:00",
+      "time": "02:40",
       "px": [
        720,
        1905
@@ -1898,17 +3114,23 @@
       "evidence": "reconstruction",
       "sources": [
        {
+        "edition": "bernhardi-1856-1",
+        "page": "374",
+        "flag": "V",
+        "note": "егеря 17-й дивизии шли перед 4-й и остались у реки и в предместье"
+       },
+       {
         "edition": "bogdanovich-1859-1",
-        "page": "268",
+        "page": "273",
         "flag": "S"
        }
       ],
-      "time_label": "снимаются по приказу очистить город",
-      "note": "по приказу в ночь на 6 (18) августа; место до приказа — допущение"
+      "time_label": "снимаются перед 4-й дивизией",
+      "note": "час и место за рекой — допущение: книга называет порядок ухода"
      },
      {
       "date_ns": "1812-08-18",
-      "time": "05:00",
+      "time": "03:40",
       "px": [
        950,
        1770
@@ -1918,12 +3140,134 @@
       "evidence": "mentioned",
       "sources": [
        {
+        "edition": "bernhardi-1856-1",
+        "page": "374",
+        "flag": "V",
+        "note": "егеря 17-й дивизии шли перед 4-й и остались у реки и в предместье"
+       },
+       {
         "edition": "bogdanovich-1859-1",
         "page": "273",
         "flag": "S"
        }
       ],
-      "time_label": "6 августа: в кронверке и предместье; выбиты в поле вброд перешедшими вюртембержцами"
+      "time_label": "остаются у реки: в кронверке и предместье; выбиты в поле вюртембержцами"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "05:53",
+      "px": [
+       960.3,
+       1658.5
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "die 4 Bataillone russischer Jäger unter dem Obersten Potemkin"
+       },
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "aus dem verfallenen Brückenkopf und der Vorstadt zu vertreiben"
+       }
+      ],
+      "time_label": "выбиты из кронверка и предместья",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "06:12",
+      "px": [
+       960.3,
+       1658.5
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "note": "Толь «ordnete Potemkin’s Brigade zu neuem Angriff»"
+       }
+      ],
+      "time_label": "Толь собирает бригаду",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "06:20",
+      "px": [
+       958.1,
+       1695.2
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "ordnete Potemkin’s Brigade zu neuem Angriff"
+       }
+      ],
+      "time_label": "снова идут вперёд",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "06:44",
+      "px": [
+       950,
+       1770
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "und warf sich mit dem schon am Tage vorher leicht verwundeten Konownitzyn vereint, dem Feind entgegen"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "273",
+        "flag": "S"
+       }
+      ],
+      "time_label": "контратака Коновницына и Толя",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "07:06",
+      "px": [
+       823.5,
+       1553.5
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "Jetzt unter Korff’s Befehle gestellt"
+       }
+      ],
+      "time_label": "под началом Корфа, в его резерве",
+      "note": "где эти батальоны стояли в резерве, книга не говорит"
      }
     ],
     "unit_id": "ru-c2"
@@ -2080,6 +3424,27 @@
     "positions": [
      {
       "date_ns": "1812-08-18",
+      "time": "05:30",
+      "px": [
+       844.9,
+       1526.6
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "374",
+        "flag": "V",
+        "quote": "unter dem General-Lieutenant Korff eine Nachhut zu bilden"
+       }
+      ],
+      "time_label": "арьергард ещё собирается",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
       "time": "07:00",
       "px": [
        880,
@@ -2108,30 +3473,680 @@
    {
     "id": "smol-fr-wurttemberg",
     "side": "fr",
-    "name": "Вюртембергский батальон и две португальские роты; затем ещё 4 вюртембергских батальона",
+    "name": "Вюртембергская бригада Хюгеля: четыре батальона",
     "level": "detachment",
     "arm": "infantry",
     "positions": [
      {
-      "date_ns": "1812-08-18",
-      "time": "06:00",
+      "date_ns": "1812-08-17",
+      "time": "21:15",
       "px": [
-       930,
-       1790
+       523.0,
+       1930.1
       ],
       "plan": "voronovsky-5aug",
-      "state": "attacking",
+      "state": "reserve",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "317",
+        "flag": "V",
+        "note": "«On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»"
+       }
+      ],
+      "time_label": "к ночи бой стихает",
+      "note": "ночёвка у города, там же, где дрались; место — допущение"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "05:50",
+      "px": [
+       523.0,
+       1930.1
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "Durch eine Brigade von 4 Bataillonen Würtembergern verstärkt"
+       }
+      ],
+      "time_label": "утром",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "06:16",
+      "px": [
+       790.8,
+       1878.4
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "deployed",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "martens-1862-1",
+        "page": "98",
+        "flag": "V",
+        "quote": "Rasch drang zu gleicher Zeit unsere erste Infanterie-Brigade mit General v. Hügel durch eine Furth"
+       }
+      ],
+      "time_label": "спускаются к реке",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "06:52",
+      "px": [
+       913.5,
+       1766.2
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
       "evidence": "mentioned",
       "sources": [
+       {
+        "edition": "martens-1862-1",
+        "page": "98",
+        "flag": "V",
+        "quote": "durch eine Furth, wobei den Leuten das Wasser bis an die Lenden ging"
+       },
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V"
+       },
        {
         "edition": "bogdanovich-1859-1",
         "page": "273",
         "flag": "S"
        }
       ],
-      "time_label": "переходят Днепр вброд и выбивают егерей из кронверка; отброшены штыками Коновницына и Толя"
+      "time_label": "переходят вброд на помощь первым",
+      "note": "час и место — допущение; удержались ли они в кронверке, источники спорят: русские донесения говорят, что все были отброшены за реку (Толь, с. 375)"
+     }
+    ],
+    "commander": "фон Хюгель"
+   },
+   {
+    "id": "smol-fr-first",
+    "side": "fr",
+    "name": "Солдаты, вошедшие в город первыми",
+    "level": "regiment",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-17",
+      "time": "21:15",
+      "px": [
+       1044.5,
+       2301.5
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "317",
+        "flag": "V",
+        "note": "«On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»"
+       }
+      ],
+      "time_label": "к ночи бой стихает",
+      "note": "ночёвка у города, там же, где дрались; место — допущение"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "04:50",
+      "px": [
+       1044.5,
+       2301.5
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "318",
+        "flag": "V",
+        "quote": "des soldats, n’apercevant plus les factionnaires ennemis, pénétrèrent dans les chemins couverts, dans les fossés, enfin dans la place"
+       }
+      ],
+      "time_label": "на рассвете",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "05:22",
+      "px": [
+       949.9,
+       2085.2
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "318",
+        "flag": "V",
+        "quote": "par une des petites ouvertures qui avaient été pratiquées dans la muraille"
+       },
+       {
+        "edition": "martens-1862-1",
+        "page": "98",
+        "flag": "V",
+        "quote": "Mit Tagesanbruch nahmen die Franzosen Besitz von den rauchenden Trümmern der Stadt"
+       }
+      ],
+      "time_label": "на рассвете",
+      "note": "через какое отверстие в стене вошли, книга не говорит: здесь ведут через Молоховские ворота"
+     }
+    ],
+    "note": "Чьи это были солдаты и сколько их, книга не говорит; два батальона — схема."
+   },
+   {
+    "id": "smol-fr-guard-foot",
+    "side": "fr",
+    "name": "Пешие гренадеры и егеря гвардии с Наполеоном",
+    "level": "brigade",
+    "arm": "guard",
+    "positions": [
+     {
+      "date_ns": "1812-08-17",
+      "time": "05:00",
+      "px": [
+       1036.6,
+       2565.2
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "261",
+        "flag": "S"
+       },
+       {
+        "edition": "voronovsky-1912",
+        "page": "111",
+        "flag": "S"
+       }
+      ],
+      "time_label": "в резерве",
+      "note": "место рядом с гвардией — допущение"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "06:50",
+      "px": [
+       1036.6,
+       2565.2
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "318",
+        "flag": "V",
+        "quote": "Napoléon vint aussitôt s’y établir avec les grenadiers et les chasseurs à pied de sa garde"
+       }
+      ],
+      "time_label": "утром",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "07:50",
+      "px": [
+       920.1,
+       2008.5
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "318",
+        "flag": "V",
+        "quote": "Napoléon vint aussitôt s’y établir avec les grenadiers et les chasseurs à pied de sa garde"
+       }
+      ],
+      "time_label": "утром, с Наполеоном",
+      "note": "час — по въезду Наполеона, около 8 часов; место в городе — допущение"
+     }
+    ],
+    "note": "Остальная гвардия осталась на своём месте (Шамбре, с. 321)."
+   },
+   {
+    "id": "smol-ru-3-jaegers",
+    "side": "ru",
+    "name": "20-й и 21-й егерские полки 3-й дивизии",
+    "level": "brigade",
+    "arm": "infantry",
+    "commander": "П. П. Коновницын",
+    "unit_id": "ru-c3",
+    "positions": [
+     {
+      "date_ns": "1812-08-18",
+      "time": "03:55",
+      "px": [
+       900.7,
+       1734.8
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "374",
+        "flag": "V",
+        "quote": "ließ die Jäger seiner Division, das 20. und 21. Regiment, in der Vorstadt zurück, um die letzten Truppen aufzunehmen"
+       }
+      ],
+      "time_label": "прикрывают переход последних войск",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "04:50",
+      "px": [
+       900.7,
+       1734.8
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "374",
+        "flag": "V",
+        "quote": "Als aber die 4. Division vorbei war, zogen Konownitzyn’s Jäger ab"
+       }
+      ],
+      "time_label": "прошла 4-я дивизия",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "05:25",
+      "px": [
+       894.1,
+       1571.6
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "374",
+        "flag": "V"
+       }
+      ],
+      "time_label": "уходят вслед за корпусом",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "06:04",
+      "px": [
+       894.1,
+       1571.6
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "Barclay der zur Stelle war, ließ sogleich Konownitzyn’s Jäger umkehren"
+       }
+      ],
+      "time_label": "Барклай поворачивает их назад",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "06:16",
+      "px": [
+       882.2,
+       1661.9
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "dem Feind entgegen"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "273",
+        "flag": "S"
+       }
+      ],
+      "time_label": "идут в штыки",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "06:46",
+      "px": [
+       890.2,
+       1702.3
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "der Anfangs natürlich sehr leicht bis an den Fluß zurückgetrieben wurde"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "273",
+        "flag": "S"
+       }
+      ],
+      "time_label": "гонят неприятеля к реке",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "07:02",
+      "px": [
+       941.0,
+       1538.6
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "Jetzt unter Korff’s Befehle gestellt"
+       }
+      ],
+      "time_label": "под началом Корфа, в его резерве",
+      "note": "где эти полки стояли потом, книга не говорит: место в резерве арьергарда — допущение"
      }
     ]
+   },
+   {
+    "id": "smol-fr-wurttemberg-first",
+    "side": "fr",
+    "name": "Вюртембергский батальон и две португальские роты",
+    "level": "regiment",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-17",
+      "time": "21:15",
+      "px": [
+       568.4,
+       1949.8
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "317",
+        "flag": "V",
+        "note": "«On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»"
+       }
+      ],
+      "time_label": "к ночи бой стихает",
+      "note": "ночёвка у города, там же, где дрались; место — допущение"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "05:00",
+      "px": [
+       568.4,
+       1949.8
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "ein einziges, kaum über 400 Mann starkes Bataillon Würtemberger, dem erst später zwei Companien Portugiesen folgten"
+       }
+      ],
+      "time_label": "рано утром",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "05:18",
+      "px": [
+       800.1,
+       1874.1
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "deployed",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "durch eine Fuhrt über den Strom"
+       }
+      ],
+      "time_label": "спускаются к реке",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "05:35",
+      "px": [
+       858.7,
+       1756.5
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "deployed",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "martens-1862-1",
+        "page": "98",
+        "flag": "V",
+        "quote": "durch eine Furth, wobei den Leuten das Wasser bis an die Lenden ging"
+       },
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "273",
+        "flag": "S"
+       }
+      ],
+      "time_label": "переходят Днепр вброд, по пояс в воде",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "05:46",
+      "px": [
+       941.1,
+       1765.8
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "aus dem verfallenen Brückenkopf und der Vorstadt zu vertreiben"
+       }
+      ],
+      "time_label": "выбивают егерей из кронверка",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "05:58",
+      "px": [
+       901.7,
+       1701.5
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "attacking",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "den Thalrand hinan bis an den Kirchhof auf der Hochfläche vorzudringen, und auch diesen in Besitz zu nehmen"
+       }
+      ],
+      "time_label": "поднимаются на высоту, до кладбища, и держатся там",
+      "note": "где было кладбище, книга не говорит; час и место — допущение"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "06:44",
+      "px": [
+       837.5,
+       1776.5
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "der Anfangs natürlich sehr leicht bis an den Fluß zurückgetrieben wurde"
+       },
+       {
+        "edition": "martens-1862-1",
+        "page": "98",
+        "flag": "V",
+        "quote": "bis ans Ufer zurückgedrängt"
+       },
+       {
+        "edition": "bogdanovich-1859-1",
+        "page": "273",
+        "flag": "S"
+       }
+      ],
+      "time_label": "отброшены к реке",
+      "note": "час и место — допущение: книга называет порядок событий"
+     }
+    ],
+    "note": "В батальоне было чуть больше 400 человек (Толь, с. 375); на поле — два батальона по схеме."
+   },
+   {
+    "id": "smol-fr-wurttemberg-light",
+    "side": "fr",
+    "name": "Вюртембергская лёгкая бригада",
+    "level": "brigade",
+    "arm": "infantry",
+    "positions": [
+     {
+      "date_ns": "1812-08-17",
+      "time": "21:15",
+      "px": [
+       552.2,
+       1875.9
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "chambray-1825-1",
+        "page": "317",
+        "flag": "V",
+        "note": "«On bivouaqua autour de la place, sur le terrain même où l’on avait combattu»"
+       }
+      ],
+      "time_label": "к ночи бой стихает",
+      "note": "ночёвка у города, там же, где дрались; место — допущение"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "06:05",
+      "px": [
+       552.2,
+       1875.9
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "reserve",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "martens-1862-1",
+        "page": "98",
+        "flag": "V",
+        "quote": "Inzwischen verließen auch wir unsere Anhöhe"
+       }
+      ],
+      "time_label": "утром",
+      "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "06:40",
+      "px": [
+       692.8,
+       1857.1
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "defending",
+      "evidence": "mentioned",
+      "sources": [
+       {
+        "edition": "martens-1862-1",
+        "page": "98",
+        "flag": "V",
+        "quote": "besetzten mit der leichten Inf.-Brigade das linke Dnieperufer, in den Gärten der Vorstadt vertheilt"
+       }
+      ],
+      "time_label": "в садах предместья на левом берегу; перестрелка через реку до полудня",
+      "note": "час и место — допущение: книга называет порядок событий"
+     }
+    ],
+    "note": "Здесь был лейтенант Х. фон Мартенс, чей дневник рассказывает об этом утре."
    }
   ],
   "phases": [
@@ -2473,11 +4488,61 @@
    },
    {
     "date_ns": "1812-08-18",
-    "time": "06:00",
+    "time": "05:00",
+    "time_label": "на рассвете",
+    "title": "Французы входят в город",
+    "text": "Солдаты не видят на стене русских часовых и пробираются в город через отверстие в стене. Кругом убитые, раненые и пожар; жители укрылись в церквах.",
+    "sources": [
+     {
+      "edition": "chambray-1825-1",
+      "page": "318",
+      "flag": "V"
+     },
+     {
+      "edition": "martens-1862-1",
+      "page": "98",
+      "flag": "V"
+     }
+    ],
+    "evidence": "mentioned"
+   },
+   {
+    "date_ns": "1812-08-18",
+    "time": "05:35",
     "time_label": "утром",
     "title": "Бой за Петербургское предместье",
-    "text": "Вюртембержцы Нея переходят Днепр вброд; Коновницын и Толь штыками отбрасывают их. Предместье держит арьергард Корфа.",
+    "text": "Батальон вюртембержцев Нея переходит Днепр вброд, по пояс в воде, и выбивает егерей из старого кронверка до кладбища на высоте.",
     "sources": [
+     {
+      "edition": "bernhardi-1856-1",
+      "page": "375",
+      "flag": "V"
+     },
+     {
+      "edition": "martens-1862-1",
+      "page": "98",
+      "flag": "V"
+     },
+     {
+      "edition": "bogdanovich-1859-1",
+      "page": "273",
+      "flag": "S"
+     }
+    ],
+    "evidence": "mentioned"
+   },
+   {
+    "date_ns": "1812-08-18",
+    "time": "06:10",
+    "time_label": "утром; час — допущение",
+    "title": "Контратака Коновницына и Толя",
+    "text": "Барклай возвращает егерей. Коновницын, раненный накануне, и Толь ведут их в штыки и гонят неприятеля к реке. Предместье держит арьергард Корфа.",
+    "sources": [
+     {
+      "edition": "bernhardi-1856-1",
+      "page": "375",
+      "flag": "V"
+     },
      {
       "edition": "bogdanovich-1859-1",
       "page": "273",
@@ -2636,6 +4701,55 @@
      {
       "edition": "bogdanovich-1859-1",
       "page": "265",
+      "flag": "S"
+     }
+    ]
+   },
+   {
+    "who": "М. Б. Барклай-де-Толли",
+    "person_id": "barclay",
+    "date_ns": "1812-08-18",
+    "time": "06:04",
+    "px": [
+     909.4,
+     1597.3
+    ],
+    "plan": "voronovsky-5aug",
+    "place": "правый берег, у егерей Коновницына",
+    "evidence": "mentioned",
+    "placed_note": "он был «zur Stelle»; точка — допущение",
+    "sources": [
+     {
+      "edition": "bernhardi-1856-1",
+      "page": "375",
+      "flag": "V",
+      "quote": "Barclay der zur Stelle war"
+     }
+    ]
+   },
+   {
+    "who": "Наполеон",
+    "person_id": "napoleon",
+    "date_ns": "1812-08-18",
+    "time": "08:00",
+    "px": [
+     920.1,
+     2008.5
+    ],
+    "plan": "voronovsky-5aug",
+    "place": "в Смоленске, с пешей гвардией",
+    "evidence": "mentioned",
+    "placed_note": "место в городе — допущение",
+    "sources": [
+     {
+      "edition": "chambray-1825-1",
+      "page": "318",
+      "flag": "V",
+      "quote": "Napoléon vint aussitôt s’y établir"
+     },
+     {
+      "edition": "voronovsky-1912",
+      "page": "137",
       "flag": "S"
      }
     ]
@@ -3570,7 +5684,7 @@
     "id": "bridge",
     "building": "Мост на Днепре",
     "r": 16,
-    "from": "1812-08-18T04:00",
+    "from": "1812-08-18T04:25",
     "to": "1812-08-18T09:00",
     "strength": 0.5,
     "drift": [
@@ -3587,10 +5701,15 @@
       "edition": "voronovsky-1912",
       "page": "134",
       "flag": "S"
+     },
+     {
+      "edition": "bernhardi-1856-1",
+      "page": "373",
+      "flag": "V"
      }
     ],
     "evidence": "mentioned",
-    "note": "постоянный мост зажжён в 4 часа утра 6 августа, когда ушли последние защитники; конец — допущение"
+    "note": "постоянный мост зажжён последним: по Богдановичу, в 4 часа утра 6 августа; по Бернгарди, последние прошли по нему уже после четырёх; минута и конец — допущение"
    }
   ],
   "city": {
@@ -3624,5 +5743,148 @@
    "evidence": "reconstruction",
    "note": "Записи говорят о горящем городе и мест не называют: гранаты поджигают дома с четвёртого часа дня 5 августа, ночью при полном безветрии пламя стоит столбом. Очаги разложены по кварталам плана внутри стены равномерно, часы между 16:00 и 01:00 — по номеру очага: это не места и не часы из источника. Радиус взят так, чтобы к утру сгорело около пяти шестых домов: из 2250 уцелели 350 (Вороновский, с. 137; Богданович, с. 272). Дым без сноса — безветрие (Богданович, с. 268). Конец — допущение."
   }
- }
+ },
+ "floats": [
+  {
+   "name": "Наплавной мост ниже постоянного",
+   "px": [
+    863.6,
+    1834.6
+   ],
+   "to_px": [
+    863.3,
+    1843.7
+   ],
+   "w": 5,
+   "from": "1812-08-17T01:00",
+   "to": "1812-08-18T04:00",
+   "evidence": "documented",
+   "placed": "что мостов было два — по книгам; где они стояли, книги не говорят: место выше и ниже постоянного моста, лодки и настил — реконструкция",
+   "sources": [
+    {
+     "edition": "chambray-1825-1",
+     "page": "307",
+     "flag": "V",
+     "quote": "deux ponts de bateaux vis-à-vis de Smolensk pour augmenter la facilité des communications"
+    },
+    {
+     "edition": "chambray-1825-1",
+     "page": "318",
+     "flag": "V",
+     "quote": "on reploya les ponts de bateaux, et l’on brûla celui sur pilotis"
+    },
+    {
+     "edition": "bernhardi-1856-1",
+     "page": "373",
+     "flag": "V"
+    },
+    {
+     "edition": "bogdanovich-1859-1",
+     "page": "260",
+     "flag": "S",
+     "note": "«кромѣ постояннаго моста, еще два понтонныхъ»"
+    }
+   ]
+  },
+  {
+   "name": "Наплавной мост выше постоянного",
+   "px": [
+    987.4,
+    1830.9
+   ],
+   "to_px": [
+    987.1,
+    1841.0
+   ],
+   "w": 5,
+   "from": "1812-08-17T01:00",
+   "to": "1812-08-18T04:00",
+   "evidence": "documented",
+   "placed": "что мостов было два — по книгам; где они стояли, книги не говорят: место выше и ниже постоянного моста, лодки и настил — реконструкция",
+   "sources": [
+    {
+     "edition": "chambray-1825-1",
+     "page": "307",
+     "flag": "V",
+     "quote": "deux ponts de bateaux vis-à-vis de Smolensk pour augmenter la facilité des communications"
+    },
+    {
+     "edition": "chambray-1825-1",
+     "page": "318",
+     "flag": "V",
+     "quote": "on reploya les ponts de bateaux, et l’on brûla celui sur pilotis"
+    },
+    {
+     "edition": "bernhardi-1856-1",
+     "page": "373",
+     "flag": "V"
+    },
+    {
+     "edition": "bogdanovich-1859-1",
+     "page": "260",
+     "flag": "S",
+     "note": "«кромѣ постояннаго моста, еще два понтонныхъ»"
+    }
+   ]
+  }
+ ],
+ "exodus": {
+  "gate": "Молоховские ворота",
+  "from": "1812-08-17T14:10",
+  "to": "1812-08-17T20:10",
+  "parties": 2000,
+  "units": [
+   "smol-ru-3",
+   "smol-ru-24",
+   "smol-ru-7",
+   "smol-ru-27"
+  ],
+  "evidence": "mentioned",
+  "text": "Раненые 5 (17) августа 1812 г. идут от Малаховских ворот к мосту и за реку",
+  "placed": "принц Евгений Вюртембергский видел их за мостом и на улицах до Малаховских ворот; сколько их шло в какой час, кто с кем, каким шагом и куда за рекой — реконструкция",
+  "sources": [
+   {
+    "edition": "eugen-1862-2",
+    "page": "4",
+    "flag": "V",
+    "quote": "Jenseits der Brücke befand ich mich alsbald von einer so gedrängten Masse von Verwundeten umgeben, daß mir das Durchwinden fast unmöglich wurde",
+    "note": "толпа «von den Brücken bis zum Malachówskischen Thore die ganzen breiten Straßen anfüllte»"
+   }
+  ]
+ },
+ "fords": [
+  {
+   "name": "Брод (ниже города)",
+   "px": [
+    815.5,
+    1821.8
+   ],
+   "to_px": [
+    814.8,
+    1844.7
+   ],
+   "w": 9,
+   "depth": 0.95,
+   "evidence": "mentioned",
+   "placed": "что броды были ниже города и вода доходила до пояса — по книгам; где именно и какой ширины — реконструкция",
+   "sources": [
+    {
+     "edition": "martens-1862-1",
+     "page": "98",
+     "flag": "V",
+     "quote": "durch eine Furth, wobei den Leuten das Wasser bis an die Lenden ging"
+    },
+    {
+     "edition": "bernhardi-1856-1",
+     "page": "375",
+     "flag": "V"
+    },
+    {
+     "edition": "chambray-1825-1",
+     "page": "319",
+     "flag": "V"
+    }
+   ]
+  }
+ ]
 }

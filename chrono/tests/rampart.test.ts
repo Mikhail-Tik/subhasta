@@ -8,6 +8,7 @@ import { GROUNDS } from '../src/data/eras';
 import { loadEra } from '../src/core/load';
 import { Army, ARMY_NOTES } from '../src/field3d/army';
 import { City } from '../src/field3d/city';
+import { RoadNet } from '../src/field3d/crossing';
 import { Crowd } from '../src/field3d/crowd';
 import { Ground, readGrounds } from '../src/field3d/ground';
 import { readPlan } from '../src/field3d/plan1812';
@@ -18,7 +19,8 @@ import { groundOf, planOf, relief } from './relief';
 
 const ix = loadEra(era1812), H = 3600, D = 24 * H;
 const field = (async () => {
-  const m = readGrounds(GROUNDS['war-1812']).find((q) => q.battleId === 'smolensk')!, b = ix.battles.get('smolensk')!, { heights, marks } = await groundOf(m), g = new Ground(m, heights, marks), plan = readPlan(relief(planOf(m.files.ground)), g, b.date.start)!;
+  const m = readGrounds(GROUNDS['war-1812']).find((q) => q.battleId === 'smolensk')!, b = ix.battles.get('smolensk')!, { heights, marks } = await groundOf(m), g = new Ground(m, heights, marks), plan = (g.fitRiver(), readPlan(relief(planOf(m.files.ground)), g, b.date.start)!);
+  g.roads = RoadNet.of(g, plan.masonry, plan.city?.march);
   const crowd = new Crowd(new THREE.DataTexture(new Float32Array(4), 2, 2, THREE.RedFormat, THREE.FloatType), new THREE.Vector4(0, 0, 1, 1), 1024, 16), army = new Army(b, g, crowd, ix, 1, [], [], undefined, plan.masonry);
   const city = new City(g, plan.city!, plan.masonry, new THREE.MeshBasicMaterial(), { uTime: { value: 0 } }), izba = builtOn(villagesOf(plan).map((v) => settle(v, (x, z) => g.heightAt(x, z))));
   crowd.among((x, z) => city.solidAt(x, z) || izba(x, z));
@@ -70,7 +72,9 @@ describe('the men on the wall', () => {
     const { crowd, at, up } = await field, fires = (): number => up.filter(({ p }) => crowd.pose(p.row).gait === 'fire').length;
     at(12 * H); expect(fires()).toBe(0);
     at(D + 17.5 * H); expect(fires()).toBeGreaterThan(1);
-    at(D + 19 * H); expect(fires()).toBeGreaterThan(1);
+    at(D + 19 * H); expect(fires()).toBeGreaterThan(0);
+    /* (which of them has the enemy before him at a given minute, and none of his own nearer, goes by where the divisions below the wall stand; over the storm it is most of those the enemy comes to) */
+    const all = new Set<number>(); for (let h = 15; h < 20.5; h += 0.5) { at(D + h * H); up.forEach(({ p }) => { if (crowd.pose(p.row).gait === 'fire') all.add(p.row); }); } expect(all.size).toBeGreaterThan(2);
     at(D + 23.5 * H); expect(fires()).toBe(0);
     const held = up.flatMap(({ p }) => p.wall!.gaps);
     expect(new Set(held).size).toBe(held.length);
