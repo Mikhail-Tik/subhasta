@@ -1,54 +1,163 @@
 import * as T from 'three';
-import { Calm, CALM_PIXELS_4X } from '../field3d/shared/calm';
-import { dream } from './dream';
-import { type Look } from './hours';
+import { Calm, CALM_PIXELS_4X, calmRatio } from '../field3d/shared/calm';
+import { dream, type ActionView } from './dream';
+import { paperDesk, sketch } from './guardSketch';
+import type { Look } from './hours';
 import { lens } from './lens';
 import { portions } from './load';
+import handUrl from './hand.bin?url&no-inline';
+import skinUrl from './hand-skin.webp?url&no-inline';
+import normalUrl from './hand-normal.webp?url&no-inline';
+import roomUrl from './sleeper.webp?url&no-inline';
 
 export type Stage = Awaited<ReturnType<typeof playStage>>;
 
 export async function playStage(root: HTMLElement, signal: AbortSignal, changed: () => void) {
-  const renderer = new T.WebGLRenderer({ antialias:false, powerPreference:'high-performance' });
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = T.PCFShadowMap;
-  const canvas = renderer.domElement;
+  const canvas = document.createElement('canvas');
   canvas.className = 'mp-world';
   canvas.setAttribute('aria-label', 'Зелёное сукно, капля воды, кусочки веществ и склянки.');
   const camera = new T.PerspectiveCamera(42, 16 / 9, .06, 60);
-  const view = lens(renderer, camera, true);
-  const world = await dream(renderer, await portions(), true);
-  const calm = new Calm(renderer.getContext() as WebGL2RenderingContext, { resize, pixels:CALM_PIXELS_4X, signal });
-  function resize() {
-    const w = Math.max(1,root.clientWidth), h = Math.max(1,root.clientHeight);
-    renderer.setDrawingBufferSize(w,h,calm.ratio(w,h));
-    camera.aspect = w/h;
-    camera.updateProjectionMatrix();
-    view.resize(canvas.width,canvas.height);
-    world.tall.value=canvas.height;
-  }
-  resize();
-  addEventListener('resize',()=>{resize(); changed()},{signal});
+  let renderer: T.WebGLRenderer | undefined, calm: Calm | undefined;
+  let view: ReturnType<typeof lens> | undefined;
+  let room: Awaited<ReturnType<typeof dream>> | undefined;
+  let paper: HTMLCanvasElement | undefined, shot: ActionView | undefined;
+  let stopped = false, disposed = false, accepted = false, due = 0, last = 0;
+  let pendingSize = false, shaderError = '';
+  const started = performance.now();
   root.prepend(canvas);
+  function disposeGL() {
+    calm?.dispose(); calm = undefined;
+    view?.dispose(); view = undefined;
+    room?.dispose(); room = undefined;
+    renderer?.dispose();
+    if (renderer && !renderer.getContext().isContextLost()) renderer.forceContextLoss();
+    renderer = undefined;
+  }
+  function fallback(reason: unknown) {
+    if (disposed || paper) return;
+    console.warn('Сон Менделеева. Упрощённый рисунок.', reason);
+    paper = document.createElement('canvas');
+    Object.assign(paper.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', pointerEvents: 'none' });
+    root.prepend(paper);
+    canvas.style.opacity = '0';
+    root.dataset.sketch = 'yes';
+    disposeGL();
+    resize();
+  }
+  function resize() {
+    pendingSize = false;
+    const w = Math.max(1, root.clientWidth), h = Math.max(1, root.clientHeight);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    if (paper) {
+      const ratio = calmRatio(w, h, devicePixelRatio, CALM_PIXELS_4X);
+      paper.width = canvas.width = Math.floor(w * ratio);
+      paper.height = canvas.height = Math.floor(h * ratio);
+    } else if (renderer && calm && room && view) {
+      renderer.setDrawingBufferSize(w, h, calm.ratio(w, h));
+      view.resize(canvas.width, canvas.height);
+      room.tall.value = canvas.height;
+    }
+  }
+  try {
+    const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: true });
+    if (!gl) throw new Error('WebGL 2 недоступен');
+    renderer = new T.WebGLRenderer({ canvas, context: gl, antialias: false });
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = T.PCFShadowMap;
+    renderer.info.autoReset = false;
+    renderer.debug.checkShaderErrors = true;
+    renderer.debug.onShaderError = (context, program) => {
+      shaderError = context.getProgramInfoLog(program) || 'Ошибка сборки программы';
+    };
+    view = lens(renderer, camera);
+    // Fetch the hands and the back of the room while the first solids are being unpacked.
+    const links = [handUrl, skinUrl, normalUrl, roomUrl].map(href => {
+      const link = document.createElement('link');
+      link.rel = 'preload'; link.as = href === handUrl ? 'fetch' : 'image'; link.crossOrigin = 'anonymous';
+      link.href = href; document.head.append(link);
+      return link;
+    });
+    try { room = await dream(renderer, await portions(signal), true); }
+    finally { for (const link of links) link.remove(); }
+    signal.throwIfAborted();
+    calm = new Calm(gl, { resize, pixels: CALM_PIXELS_4X, signal });
+    resize();
+    await view.prepare(room.scene);
+    // LINK_STATUS once, after parallel compilation. Three also checks programs first used later, e.g. shadows.
+    for (const p of renderer.info.programs ?? []) {
+      const program = p.program as WebGLProgram;
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) || 'Ошибка программы');
+    }
+    if (shaderError || gl.isContextLost()) throw new Error(shaderError || 'Потеря контекста');
+  } catch (error) {
+    if (signal.aborted) { disposeGL(); canvas.remove(); throw error; }
+    fallback(error);
+  }
+  const scene = room ?? paperDesk();
+  const world = {
+    things: scene.things, desk: scene.desk,
+    get raw() { return room; },
+    step(t: number, frame?: ActionView) { shot = frame; return scene.step(t, frame); },
+  };
+  const prepared = Math.round(performance.now() - started);
+  addEventListener('resize', () => {
+    pendingSize = true;
+    if (document.hidden) return;
+    if (!stopped) resize();
+    changed();
+  }, { signal });
+  canvas.addEventListener('webglcontextlost', () => {
+    if (disposed || paper) return;
+    fallback('Потеря контекста');
+    if (!document.hidden && paper) sketch(paper, camera, world, shot, shot?.clock ?? 0);
+  }, { signal });
+  function begin(now: number) {
+    // Calm also accepts 75 and 90 Hz displays. Limit those to sixty here.
+    if (stopped || disposed || document.hidden || now + .15 < due) return null;
+    const dt = calm ? calm.begin(now) : Math.min(.1, (now - (last || now)) / 1000);
+    if (dt === null) return null;
+    due = Math.max(due + 1000 / 60, now);
+    if (due === now) due += 1000 / 60;
+    last = now;
+    accepted = true;
+    if (pendingSize) resize();
+    return dt;
+  }
   return {
-    canvas, camera, world, resize,
-    begin:(now:number)=>calm.begin(now),
-    rest:()=>calm.rest(), wake:()=>calm.wake(),
-    draw(time:number,look:Look,lid=0) {
-      camera.position.set(look.x,look.y,look.z);
-      camera.rotation.set(look.pitch,look.yaw,look.roll,'YXZ');
-      camera.fov=look.fov;
-      camera.updateProjectionMatrix();camera.updateMatrixWorld();
-      world.cloth.uniforms.eye.value.copy(camera.position);
-      const c=Math.cos(look.pitch);
-      world.cloth.uniforms.ahead.value.set(-Math.sin(look.yaw)*c,-Math.cos(look.yaw)*c);
-      view.time.value=time;view.focus.value=look.focus;
-      view.soft.value=look.soft;view.lids.value=lid;view.halo.value=.1;
-      renderer.info.autoReset=false;
-      renderer.info.reset();
-      view.draw(world.scene);
-      calm.end();
+    canvas, camera, world, resize, begin,
+    rest() { stopped = true; last = due = 0; calm?.rest(); },
+    wake() { stopped = false; calm?.wake(); },
+    draw(time: number, look: Look, lid = 0) {
+      if (disposed || document.hidden) return;
+      camera.position.set(look.x, look.y, look.z);
+      camera.rotation.set(look.pitch, look.yaw, look.roll, 'YXZ');
+      camera.fov = look.fov;
+      camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+      if (room && view && renderer && calm) {
+        room.cloth.uniforms.eye.value.copy(camera.position);
+        const c = Math.cos(look.pitch);
+        room.cloth.uniforms.ahead.value.set(-Math.sin(look.yaw) * c, -Math.cos(look.yaw) * c);
+        view.time.value = time; view.focus.value = look.focus;
+        view.soft.value = look.soft; view.lids.value = lid; view.halo.value = .1;
+        renderer.info.reset();
+        try {
+          view.draw(room.scene, calm.spare);
+          if (shaderError) throw new Error(shaderError);
+          if (accepted) calm.end();
+        } catch (error) { fallback(error); }
+      }
+      accepted = false;
+      if (paper) sketch(paper, camera, world, shot, time);
     },
-    stats:()=>({ ...renderer.info.render, width:canvas.width, height:canvas.height }),
-    dispose(){calm.dispose(); world.dispose(); view.dispose(); renderer.dispose(); canvas.remove();}
+    stats: () => ({
+      ...renderer?.info.render, width: canvas.width, height: canvas.height,
+      programs: renderer?.info.programs?.length, prepared, spare: calm?.spare, sketch: !!paper,
+    }),
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      disposeGL(); paper?.remove(); canvas.remove();
+    },
   };
 }
