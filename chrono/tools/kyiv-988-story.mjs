@@ -89,11 +89,15 @@ try {
     await studyViews(page,root);
   }
   const film=process.argv.includes('--film');
-  if(film){
+  const portrait=process.argv.includes('--portrait');
+  if(portrait){
+    const {portraitStudy}=await import('./kyiv-988-portrait.mjs');
+    await portraitStudy(page,root);
+  }else if(film){
     const {record}=await import('./kyiv-988-record.mjs');
     await record(page,root);
   }else if(!study)await shot('title');
-  if(!study && !film && (!process.argv.includes('--journey')||process.argv.includes('--all'))){
+  if(!study && !film && !portrait && (!process.argv.includes('--journey')||process.argv.includes('--all'))){
     for(const id of ['after','water','little-son','grandfather','mother','cold','sister','uncle']) {
       if(!process.env.ONLY || process.env.ONLY.split(',').includes(id)) await close(id,['mother','little-son','grandfather','cold','sister','uncle'].indexOf(id));
     }

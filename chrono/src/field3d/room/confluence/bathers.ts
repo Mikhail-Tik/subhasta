@@ -548,7 +548,7 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
         vec3 q=position-joint.xyz;
         float glance=.13*sin(.39*phase)+.056*sin(phase*1.58);
         // Rotate relative to the moving neck, without turning body sway into a nod.
-        float nod=.064*cos(phase*.78);
+        float nod=.064*cos(phase*.78),headYaw=0.;
         if(rite>=0.){
           float look=step(.01,ritePose.w)*smoothstep(10.2,12.3,dt)*(1.-smoothstep(13.1,16.9,dt));
           glance+=.43*look*sin(sway.x*3.8)+.17*inhale;
@@ -574,6 +574,7 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
             sought+=meeting.w*(.31*feel-.28*downLook+.108*sin(2.01*rite)+.17*meeting.x-.19*meeting.y);
             glance=glance*(1.-.79*search)+mix(.21*sonTurn,sought,search);
             nod-=.19*bow+.034*shake*sin(rite*32.);
+            headYaw=glance;
             float c=cos(glance),s=sin(glance);
             transformed.xz+=smoothstep(1.443,1.511,rest.y)*
               (mat2(c,-s,s,c)*q.xz-q.xz);
@@ -598,7 +599,18 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
           if(old)lift+=.19*gasp-.284*wipe;
           if(red)lift+=-.13+.154*sin(rite*.619);
           if(girl)lift-=.17+.161*cos(rite*1.11);
-          if(red){
+          if(boy){
+            // Pitch after yaw about the turned ear-to-ear axis. The initial
+            // -0.80 radian rotation is already baked into the local portrait.
+            float a=headYaw-.8,tilt=lift+nod;
+            vec2 dir=mat2(cos(a),-sin(a),sin(a),cos(a))*facing;
+            float proj=dot(q.xz,mat2(cos(.8),sin(.8),-sin(.8),cos(.8))*facing);
+            float k=smoothstep(1.443,1.511,rest.y);
+            transformed.y+=k*(proj*sin(tilt)+q.y*(cos(tilt)-1.));
+            transformed.xz+=k*dir*((cos(tilt)-1.)*proj-sin(tilt)*q.y);
+            objectNormal.xz=mat2(cos(headYaw-.78*search),-sin(headYaw-.78*search),sin(headYaw-.78*search),cos(headYaw-.78*search))*objectNormal.xz;
+            nod=0.;
+          }else if(red){
             // Pitch in the plane of the turned face. A shear along the
             // original bearing would stretch the crown in profile.
             float a=glance-.638+.132*sin(.318*phase);
@@ -671,6 +683,7 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
       vSkinUv=atlas.xy;
       vSkinW=vec2(max(0.,atlas.z-2.),floor(mod(thread.y+.5,100.)*.1)/9.);
       vCloth=vec4(thread,thread.x<.5?.52:thread.x>1.5?.43:1.);
+      if(atlas.z==-11.)vCloth.x=8.;
       if(thread.x>9.5 && thread.y<2.) {
         float drop=fract(clock*.73+sway.x+thread.y);
         transformed.y-=8.9*drop*drop;
@@ -733,7 +746,7 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
       }
       if(boy){
         if(atlas.z<=-8. && atlas.z> -10.)transformed.y+=soaked*(atlas.z+8.);
-        if(thread.x==1. && atlas.z> -8. && rest.y>1.619){
+        if(thread.x==1. && thread.y<1.5 && atlas.z> -8. && rest.y>1.619){
           float fringe=(1.-smoothstep(1.63,1.705,rest.y))*smoothstep(.02,.08,-rest.z);
           transformed.y-=soaked*fringe*smoothstep(1.619,1.631,rest.y)*(.008+.004*sin(rest.x*276.));
         }
@@ -801,7 +814,20 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
           float brow=smoothstep(1.624,1.632,vRest.y)*(1.-smoothstep(1.656,1.665,vRest.y));
           diffuseColor.rgb*=1.-years*years*brow*clNear*smoothstep(.073,.081,-vRest.z)*.21*pow(max(0.,lines),4.);
         }
-        if(vCloth.x>.5 && vCloth.x<1.5){
+        float comb=0.;
+        if(abs(vAtlas.z+11.)<.01){
+          float h=vRest.y-1.585;
+          float root=vAtlas.x*.054*smoothstep(.02,.103,h);
+          float a=atan(vRest.x-root,.023-vRest.z);
+          float sweep=a+vAtlas.y*sin(21.*h+19.*vRest.z)+.038*sin(3.*a+69.*h);
+          vec2 r=vec2(cos(sweep),sin(sweep));
+          float strand=clNoise(vec3(112.*r,29.*h));
+          float hair=clNoise(vec3(283.*r,46.*h));
+          float wav=clNoise(vec3(28.*r,11.*h));
+          if(.33*strand+.67*hair<vCloth.y*.91)discard;
+          comb=(.32*wav+.36*strand+.32*hair);
+          diffuseColor.rgb*=(1.-.57*soaked)*(.38+1.13*comb);
+        }else if(vCloth.x>.5 && vCloth.x<1.5){
           float strands=clNoise(vRest*vec3(277.,33.,253.));
           diffuseColor.rgb*=1.-(.764-.18*strands)*soaked;
         }
@@ -836,6 +862,7 @@ export function bathers(figures:Figure[],group:THREE.Group,clock:THREE.IUniform<
         #if NUM_DIR_LIGHTS > 0
         float sheen=vCloth.x>9.5?.09:vCloth.x>8.5?.011:(vCloth.x<.5?.021:.008*wet);
         if(vCloth.x>.5 && vCloth.x<1.5)sheen+=.045*soaked*clNoise(vRest*vec3(238.,19.,169.));
+        if(comb>0.)sheen+=.053*soaked*smoothstep(.39,.82,comb);
         if(wet>0.)sheen+=.033*wet*smoothstep(.38,.71,clNoise(vRest*vec3(161.,18.,127.)));
         if(soaked>0. && vCloth.x<.5 && vRest.y>1.48 && vRest.z<-.035){
           float stream=clNoise(vec3(248.*vRest.x,18.*vRest.y,41.*vRest.z));

@@ -1,3 +1,4 @@
+import {parting,wetLocks} from './parting';
 import {locks} from './locks';
 import * as THREE from 'three';
 import type {Figure} from '../../../types/sandbox';
@@ -120,7 +121,9 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
   head.shut.forEach(g=>b.add(g,tone));
   b.fabric=STUFF.hair;
   brows({...face,browThick:(face.browThick??1)*(woman?.65:young?.74:.96)},seed).forEach(g=>b.add(head.onFace(g),hair.clone().lerp(tone,woman?.189:.097).multiplyScalar(.84-.42*old)));
-  if(!woman) {
+  if(f.id==='little-son' && parting()){
+    wetLocks(b,face,hairLine(cut,seed,style),hair,tone);
+  }else if(!woman) {
     const mix=(x:number,y:number)=>Math.min(30,x/Math.max(.004,y));
     const tint:Point=[mix(tone.r,hair.r),mix(tone.g,hair.g),mix(tone.b,hair.b)];
     const hairpieces=hairOf(cut,face,seed,style,true,tint);
