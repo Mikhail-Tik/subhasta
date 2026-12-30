@@ -86,9 +86,10 @@ export function roadProps(scene:T.Scene,_u:Air) {
   }
   const town=cart(false,true);
   for (const [x,d] of [[1005.36,4.19],[1025.88,4.24],[1034,4.09],[1046,1.31],[1052,-1.3],
-    [1057,3.72],[1060,.45],[1071,2.68],[1078,-1.3]]) {
+    [1048.26,4.47],[1057,3.72],[1060,.45],[1071,2.68],[1078,-1.3],[1065,5.53],[1063,-4.13],[1085,1.29],[1091,5.31]]) {
     const wagon=add(town,x,d,bearing+.16*Math.sin(x));
     wagon.rotation.x=Math.atan2(world(x+1,d)[1]-world(x-1,d)[1],2);
+    if(x>=1046)wagon.rotation.y+=.2*Math.cos(x*1.29);
     wagon.rotation.order='YXZ';
   }
   const bag=new Kit();

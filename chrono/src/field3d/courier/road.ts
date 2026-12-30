@@ -255,8 +255,10 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
               p.x+=weight*swivel*(-p.z-.83);
               p.z+=weight*ear*.069*notice;
               if(b==${B.hhead} && fabric==${P.boots} && abs(p.y-1.758)<.028){
-                p.z+=.009*notice;
-                dye+=vec3(.67,.61,.52)*smoothstep(-1.177,-1.15,p.z)*notice;
+                p.z+=.0046*notice;
+                float crescent=smoothstep(-1.154,-1.143,p.z)*notice;
+                dye=mix(vec3(.018,.011,.009),vec3(.34,.291,.248),crescent);
+                dye+=.361*max(0.,1.-distance(p.yz,vec2(1.764,-1.173))/.009);
               }
             }
             local=p;
@@ -265,8 +267,8 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
             // Dye, dark leg points and the hollows under the cloth and harness.
             dye*=mix(1.,clamp(.57+.56*tint.x,.51,1.08),detail);
             if(fabric==${P.hide}){
-              float bay=.91+.17*sin(phase*15.81);
-              dye=vec3(.211,.107,.046)*bay*(1.-.69*tint.y)*(.52+.57*tint.x);
+              float bay=.82+.16*sin(phase*15.81);
+              dye=vec3(.156,.096,.057)*bay*(1.-.69*tint.y)*(.52+.57*tint.x);
               dye*=.58+.42*smoothstep(.16,.96,p.y);
             }
             if(fabric==${P.coat}){
@@ -360,7 +362,19 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
           #if KIND == 1
             float nap=n(vec2(local.x+local.z*.47,local.y)*vec2(258.,112.));
             float rim=pow(1.-abs(dot(normal,normalize(pos-cameraPosition))),3.);
-            cloth+=detail*(cloth*.57*(nap-.5)+vec3(.089,.068,.037)*rim*(.36+edge)*(.31+nap));
+            cloth+=detail*(cloth*.312*(nap-.5)+vec3(.089,.068,.037)*rim*(.36+edge)*(.31+nap));
+          #endif
+          #if KIND == 1 && COVER == 1
+            // A moving dark pupil behind a wet cornea. Only a slender
+            // crescent of the sclera is visible at the outside corner.
+            vec2 socket=(local.zy-vec2(-1.165,1.758))/vec2(.021,.016);
+            if(dot(socket,socket)<1. && abs(local.x)>.064 && local.y<1.79){
+              float glance=1.-smoothstep(2.4,7.4,distance(pos,cameraPosition));
+              vec2 iris=socket-vec2(.35*glance,0.);
+              cloth=mix(vec3(.061,.037,.026),vec3(.45,.421,.376),
+                smoothstep(1.,1.25,length(iris))*.77);
+              cloth+=vec3(.68,.771,.82)*exp(-72.*dot(iris-vec2(-.24,.35),iris-vec2(-.24,.35)));
+            }
           #endif
           #if KIND == 2
             vec2 uv=vec2(canvas.x+canvas.z*.63,canvas.y-.75*canvas.z);
@@ -397,7 +411,7 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
   const file = line(middle(false, 'near'), order.length*4, 0);
   const further = line(middle(false, 'far'), order.length * 4, 0);
   const pulling = line(middle(true, 'near'), 14, 1);
-  const rear = line(horseAndRider('hero','kiver'),rearGuard.length+1,1,true);
+  const rear = line(horseAndRider('hero','kiver'),rearGuard.length+4,1,true);
   const groups = [walking, train, draught, wheels, file, further, pulling, rear];
   // One instanced draw for contact shadows, in the same sloping frames as
   // the figures. They fade into the hollow together with the feet.
@@ -486,6 +500,11 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
     steam.mesh.visible=Math.abs(eye-466)<23;
     if (steam.mesh.visible)steam.update(bridle,t*.94);
     if(Math.abs(eye-466)<107)at(rear,44,466,centre(466)+3.55,.983,Math.PI);
+    if(eye>933){
+      at(rear,53,1053.5,centre(1053.5)+5.39,1.021,.7);
+      at(rear,54,1060,centre(1060)-4.61,.958,-.12);
+      at(rear,55,1067,centre(1067)+3.42,1,.06);
+    }
     if(queue&&eye>536){
       for(const [i,f] of queue.fast.entries())
         at(walking,153+i,f.x,centre(f.x)+f.d,1.012+i*.019,.024,0,

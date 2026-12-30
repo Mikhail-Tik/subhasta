@@ -32,6 +32,16 @@ const people:Spec[]=[
   {id:'sole',meeting:'shoe',x:923.85,side:3.71,turn:74,act:'mend',sitting:true,hat:'bare'},
   {id:'relief',meeting:'shoe',x:925,side:4.12,turn:56,act:'laugh',hat:'forage'},
   {id:'arrival',meeting:'town',x:1005.1,side:4.28,turn:87,act:'wait',hat:'bare',sitting:true,lift:.55},
+  // At the descent the wagons stand several abreast. Clothes and
+  // individuals are reconstructed, no photographed wound or body.
+  {id:'neighbour',meeting:'town',x:1033.27,side:4.28,turn:32,act:'listen',sitting:true,lift:.643,hat:'bare',age:37},
+  {id:'wrapped',meeting:'town',x:1045.17,side:1.48,turn:48,act:'doze',sitting:true,lift:.664,hat:'bare',age:21},
+  {id:'helping',meeting:'town',x:1044.93,side:2.11,turn:3,act:'wait',hat:'forage',age:48},
+  {id:'worn',meeting:'town',x:1047.52,side:4.47,turn:7,act:'listen',hat:'bare',sitting:true,lift:.61,age:31},
+  {id:'turning',meeting:'town',x:1051.7,side:4.07,turn:129,act:'listen',hat:'forage'},
+  {id:'tired',meeting:'town',x:1051.39,side:-1.29,turn:93,act:'doze',sitting:true,lift:.56,hat:'forage',age:35},
+  {id:'waiting',meeting:'town',x:1059.26,side:.45,turn:57,act:'listen',hat:'bare',sitting:true,lift:.57,age:19},
+  {id:'bending',meeting:'town',x:1055.22,side:3.79,turn:-74,act:'mend',hat:'bare',age:26},
   {id:'splint',meeting:'town',x:1025.6,side:4.43,turn:43,act:'doze',sitting:true,lift:.56,hat:'forage'},
 ];
 
@@ -194,9 +204,26 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
       }
       break;
     case 'town': {
+      if(p.id==='wrapped'||p.id==='worn'||p.id==='splint'){
+        const tilt=.19+.06*Math.sin(t*.72+p.x);
+        b.q[2]=qmul(turnX(-tilt),b.q[2]);
+        b.t[2][2]-=.038;
+        const worn=p.id==='worn';
+        lead(1,aim([worn?.024:-.095,worn?.627:.728,-.253],.54));
+        lead(-1,worn?aim([.172,.594,-.373],.39):aim([.117,.787,-.214],.63));
+        if(worn)glance(.5*watch);
+      }
+      if(p.id==='helping'){
+        const bend=.193+.121*Math.sin(t*1.41);
+        b.q[1]=qmul(turnX(-bend),b.q[1]);b.q[2]=qmul(turnX(-.39),b.q[2]);
+        b.t[2][2]-=.418*bend;
+        lead(-1,aim([.111,1.173+.17*bend,-.529],.61));
+        lead(1,aim([.176,1.068+.07*bend,-.412],.49));
+      }
+      if(p.id==='turning')glance(.71*watch);
       if(p.id==='arrival'){
-        lead(1,aim([.03,1.116,-.229],.68));
-        lead(-1,aim([.062,1.046,-.255],.51));
+        lead(1,aim([.03,.706,-.229],.68));
+        lead(-1,aim([.062,.636,-.255],.51));
         b.q[2]=qmul(turnX(-.179+.051*Math.sin(t*1.12)),b.q[2]);
       }
       break;
@@ -245,6 +272,12 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
     // Frustum culling and the distance gate happen before skinning.
     // Warm both meshes and the face during the 1-pixel preparation pass.
     mesh.position.set(p.x,surfaceHeight(p.x,centre(p.x)+p.side)+(p.lift??0),centre(p.x)+p.side);
+    // A sling follows the forearm of the seated man. The cloth crosses
+    // under his wrist and returns over the far shoulder.
+    const injured=p.id==='wrapped'||p.id==='splint'||p.id==='worn';
+    const sling=injured?new T.Mesh(new T.PlaneGeometry(1,1,8,16),
+      new T.MeshStandardMaterial({side:T.DoubleSide,color:p.id==='wrapped'?0xc3b49a:0xa6987d,roughness:1})):null;
+    if(sling){sling.frustumCulled=false;mesh.add(sling)}
     const bones:Bones={q:[],t:[],curl:[0,0]};
     for (let i=0;i<BONES;i++) {bones.q.push([0,0,0,1]);bones.t.push([0,0,0])}
     return {human,p,update(j:Journey,time:number,warm:boolean) {
@@ -269,7 +302,7 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
       if (!rows) return;
       // Use the current eye for the prepared head, including on a seek.
       // The default room selector remembers the previous render camera.
-      const face=mesh.children[2];
+      const face=mesh.children[2]?.name==='Лицо вблизи'?mesh.children[2]:undefined;
       if (face) {
         face.visible=warm||d<6.75;
         const scale=12*BONES+1;
@@ -302,6 +335,21 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
         }
       }
       if (p.id==='nearest') props.carry(mesh.position);
+      if(sling){
+        const a=sling.geometry.attributes.position;
+        const left=bones.t[3], elbow=bones.t[7], wrist=bones.t[8];
+        const ang=p.turn*Math.PI/180, sn=Math.sin(ang),cs=Math.cos(ang);
+        for(let i=0;i<a.count;i++){
+          const k=Math.floor(i/9)/16, f=(i%9)/8;
+          const end=ease(.53,.98,k);
+          const tip=elbow[0]*f+wrist[0]*(1-f);
+          const x=T.MathUtils.lerp(left[0]+.03*f,tip,k);
+          const y=T.MathUtils.lerp(left[1],elbow[1]*f+wrist[1]*(1-f)-.048,k)-.029*Math.sin(f*Math.PI)*end;
+          const z=T.MathUtils.lerp(left[2]-.063,elbow[2]*f+wrist[2]*(1-f)-.047,k)-.043*Math.sin(k*Math.PI)+.006*Math.sin(f*32+k*7);
+          a.setXYZ(i,cs*x+sn*z,y,cs*z-sn*x);
+        }
+        a.needsUpdate=true;sling.geometry.computeVertexNormals();
+      }
       layOut(bones,rows,0);
     }};
   });

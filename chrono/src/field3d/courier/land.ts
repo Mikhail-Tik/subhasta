@@ -229,6 +229,21 @@ export function land(u: Air, maps: Wardrobe['maps']) {
         c*=1.-.57*exp(-dot(v,v)*2.3);
         if(abs(p.x-463.)<12.) c*=.59+.41*smoothstep(3.,11.,abs(p.x-463.));
       }
+      // Occlusion and cast shadows at the descent. Warm shafts reach
+      // the space between the lanes, the wheels cut across them.
+      if(p.x>998.){
+        vec2 road=vec2(p.x,crossRoad);
+        float wagons=shadow(road,vec2(1005.,4.2),vec2(2.3,1.24))
+          +shadow(road,vec2(1025.48,4.24),vec2(2.72,1.36))
+          +shadow(road,vec2(1033.5,4.1),vec2(2.3,1.23))
+          +shadow(road,vec2(1045.4,1.5),vec2(2.41,1.21))
+          +shadow(road,vec2(1047.56,4.54),vec2(2.69,1.26))
+          +shadow(road,vec2(1051.62,-1.25),vec2(2.37,1.19));
+        float bars=.17+.36*smoothstep(-.03,.35,sin(.527*p.x+.76*crossRoad+.1*a));
+        c*=1.-.58*min(1.,wagons);
+        c*=1.-bars*smoothstep(3.67,9.14,abs(crossRoad));
+        c*=1.-.282*segment(road,vec2(1045.,1.38),vec2(1041.,3.12),.83);
+      }
       vec2 yardSoil=vec2(p.x-638.,crossRoad-13.5);
       c*=1.-.35*exp(-dot(yardSoil,yardSoil)*.15);
       c*=1.-.69*exp(-square(yardSoil.x*.87)-square((yardSoil.y+.49)*2.1));

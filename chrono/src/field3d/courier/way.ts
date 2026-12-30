@@ -34,7 +34,8 @@ const mound = (x: number, r: number) => Math.exp(-(x * x) / (r * r));
 export const spur = (x: number) => 2 + 24.15 * ease(67, 132, x) * (1 - ease(138, 203, x));
 export const topZ = centre(lookout.site.x) + lookout.site.side;
 export const fork = (x: number) => -2.6 - Math.max(0, 965 - x) * .48;
-export const stream = (x: number, side: number) => x - bridge - .16 * side - .009 * side * Math.sin(side * .27);
+export const stream = (x: number, side: number) => x - bridge - .16 * side - .009 * side * Math.sin(side * .27)
+  - ease(6,26,Math.abs(side))*(2.37*Math.sin(side*.17)+.61*Math.sin(side*.76));
 export const onDeck = (x: number, d: number) => Math.abs(x - bridge) <= span && d > -6.45 && d < 4.52;
 export function footing(x: number, z: number) {
   const d = roadOffset(x, z);
