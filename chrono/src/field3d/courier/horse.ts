@@ -272,8 +272,9 @@ export function mount(u: Air, assets: Wardrobe) {
   skin(k, skull, [...skull, ...NECK], FACE, 62, 56, .24, [9, 11]);
   face(k); hair(k); saddle(k);
   const neck = new T.Matrix4(), bit = new T.Matrix4();
+  const sweat={value:0};
   const listen={value:new T.Vector2()}, stride={value:new T.Vector2()};
-  const material = new T.ShaderMaterial({ uniforms: { ...u, listen, stride, tooling: { value: assets.maps.hide }, toolingNR: { value: assets.maps['hide-NR'] }, neck: { value: neck } }, vertexColors: true, side: T.DoubleSide, vertexShader: poseShader, fragmentShader: coatShader });
+  const material = new T.ShaderMaterial({ uniforms: { ...u, listen, stride, sweat, tooling: { value: assets.maps.hide }, toolingNR: { value: assets.maps['hide-NR'] }, neck: { value: neck } }, vertexColors: true, side: T.DoubleSide, vertexShader: poseShader, fragmentShader: coatShader });
   const mesh = new T.Mesh(k.finish(), material);
   const { horse } = assets, rig = skeleton(horse);
   horse.traverse(o => {
@@ -301,6 +302,7 @@ export function mount(u: Air, assets: Wardrobe) {
     // An isolated sound turns the nearer ear first.
     const startle=(age:number)=>step(.03,.23,age)*(1-step(.47,1.39,age));
     listen.value.set(0,0);
+    sweat.value=step(.18,.93,ride?.exertion??0);
     stride.value.set((ride?.cycle??0)*2*Math.PI,step(2.7,6.5,ride?.speed??0));
     if (ride) {
       const v=ride.encounters.visits;
@@ -388,7 +390,7 @@ const poseShader = /* glsl */ `
     gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
   }`;
 const coatShader = /* glsl */ `
-  uniform float day;
+  uniform float day, sweat;
   uniform sampler2D grain,tooling,toolingNR;
   uniform mat4 modelMatrix;
   varying vec3 rest,pos,N,pigment;
@@ -510,6 +512,16 @@ const coatShader = /* glsl */ `
         +vec3(.013,.012,.009)*sheen*(.24+.76*ripple)+rim*vec3(.016,.011,.007);
     }
     if(surface==1)rgb*=vec3(.76,.77,.8);
+    if(surface==0 || surface==1){
+      // Sweat first darkens the roots. Broken highlights follow the nap
+      // on the shoulder and flank. The forehead stays dry in this view.
+      vec2 hair=vec2(rest.z+.24*rest.y,rest.y-.46*rest.z+.34*rest.x);
+      float wet=sweat*smoothstep(-1.06,-.82,rest.z)*smoothstep(.54,1.,rest.y);
+      float tuft=noise2(hair*vec2(33.,246.));
+      float sheenMask=smoothstep(.13,.72,.34*tuft+.64*noise2(hair*5.)+.31*sweat);
+      rgb*=1.-.44*wet*sheenMask;
+      rgb+=wet*sheenMask*(.11+.89*tuft)*min(gloss,vec3(.86))*.058;
+    }
     if(surface==7)rgb=c;
     gl_FragColor=vec4(rgb*(.56+.44*smoothstep(.0,.23,rest.y)),1.);
     #include <colorspace_fragment>

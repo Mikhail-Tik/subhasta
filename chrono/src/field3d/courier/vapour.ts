@@ -50,5 +50,10 @@ export function exhale(u: Air) {
   });
   const mesh = new T.Mesh(geometry, material);
   mesh.frustumCulled = mesh.matrixAutoUpdate = false;
-  return { mesh, update(bit: T.Matrix4, clock = u.time.value, drink=0) { quiet.value=drink+(1-drink)*.49*u.day.value; respiration.value = clock; mesh.matrix.copy(bit); mesh.matrixWorldNeedsUpdate = true } };
+  return { mesh, update(bit: T.Matrix4, clock = u.time.value, drink=0, work=0) {
+    quiet.value=drink+(1-drink)*(.49*u.day.value-.45*work);
+    respiration.value = clock;
+    mesh.matrix.copy(bit);
+    mesh.matrixWorldNeedsUpdate = true;
+  } };
 }

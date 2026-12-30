@@ -89,6 +89,7 @@ export class Ride {
   blocked = false;
   arrival = 0;
   exertion = 0;
+  breathingOut = 0;
   breath = 0;
   distance = 0;
   surface: ReturnType<typeof footing> = 'grass';
@@ -149,7 +150,22 @@ export class Ride {
     if (this.beside.side) target = steer = 0;
     this.surface = footing(this.x, this.z);
     const far = ease(34, 65, this.x);
-    const fatigue = this.gait === 3 ? .0063 : this.gait === 2 ? .0006 : this.gait ? -.0038 : -.013;
+    let fatigue = this.gait === 3 ? .0063 : this.gait === 2 ? .0006 : this.gait ? -.0038 : -.013;
+    // Only the open road permits a sustained fast gallop. Work comes
+    // from the actual stride, so asking for speed on the bridge costs
+    // nothing extra. Easing the reins lets him catch his breath in trot.
+    if (this.urgency > 1) {
+      if (this.gait === 3) fatigue += .0041 * Math.max(0, this.speed - 6.2);
+      if (this.gait === 2) fatigue -= .0096 * ease(.08, .30, this.exertion);
+      if (this.exertion > .96) this.breathingOut = 13;
+      if (this.breathingOut > 0) {
+        this.breathingOut = Math.max(0, this.breathingOut - tick);
+        // Cap the request, preserving both the brake and the natural
+        // deceleration through trot. The rider can still turn or dismount.
+        target = Math.min(1, target);
+        fatigue -= .033;
+      }
+    }
     this.exertion = Math.min(1, Math.max(0, this.exertion + tick * fatigue));
     this.water.step(this,tick);
     this.encounters.advance(this,tick);

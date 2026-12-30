@@ -132,9 +132,18 @@ function houses(scene: T.Scene, mat: T.ShaderMaterial) {
             const t = row*.05;
             b.rod([sign*.047, h+peak+.03, w*(t-.5)], [sign*(l*.5+.442), h-.044, w*(t-.5)], .049, wood);
           }
-          b.box(.98, 1.98, .16, 0x36291e, [sign*l*.34, 1.02, side]);
-          b.box(1.35, .14, .7, timber, [sign*l*.34, 2.12, side+sign*.076], [sign*.17, 0, 0]);
-          b.box(1.22, .25, .94, timber, [sign*l*.34, .074, side+sign*.197]);
+          // Both doorways share the wall, but not the elevation of
+          // its centre. Place each existing sill on its own patch of soil.
+          const dx=sign*l*.34;
+          const at=side+sign*.22;
+          const ground=rise(x+dx*Math.cos(a)+at*Math.sin(a),z+at*Math.cos(a)-dx*Math.sin(a))-rise(x,z)+.09;
+          const sill=ground+.155, opening=Math.min(1.94,h-sill-.11);
+          b.box(.98,opening,.16,0x36291e,[dx,sill+opening*.5,side]);
+          for(let plank=0;plank<6;plank++)
+            b.box(.16,opening,.025,plank%2?0x674837:0x624433,
+              [dx+(plank-2.5)*.163,sill+opening*.5,side+sign*.082]);
+          b.box(1.35,.14,.7,timber,[dx,sill+opening+.08,side+sign*.076],[sign*.17,0,0]);
+          b.box(1.22,.34,.94,timber,[dx,sill-.154,at]);
         }
         const windows = r()<.31 ? [-.22, .167] : [-.29, .012, .29];
         for (const t of windows) {

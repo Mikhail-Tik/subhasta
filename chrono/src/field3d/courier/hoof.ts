@@ -30,7 +30,7 @@ export function ear(r: Ride, glass: boolean) {
     push:r.encounters.visits.push.age, bucket:w.state==='return'?w.age:-1,
     yard:ease(29,5,yardDistance(r.x,r.z)), sip:w.contact,
     steps: r.impacts, speed: r.speed, wood: r.surface === 'wood', grass: r.surface === 'grass',
-    air: r.exertion+.35*r.thirst, cart: town*.38+1/(1+.086*cart*cart), voices: .67*town+1/(1+.013*file*file),
+    air: r.exertion+.35*r.thirst+.68*Math.min(1,r.breathingOut), cart: town*.38+1/(1+.086*cart*cart), voices: .67*town+1/(1+.013*file*file),
     pan: .77*Math.sin(r.yaw)+.19*Math.cos(r.yaw), glass,
   };
 }

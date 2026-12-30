@@ -170,7 +170,7 @@ export async function startCourier(host: HTMLElement) {
       u.prints.value[i].set(f.x, f.z, f.lift);
     }
     leather.update(bit, grip.right, s, grip.left, grip.split, grip.reverse);
-    mist.update(bit, s+(ride ? ride.breath-ride.elapsed : 0),ride?.water.drink);
+    mist.update(bit, s+(ride ? ride.breath-ride.elapsed : 0),ride?.water.drink,ride?.exertion);
     folk.update(journey,s);
     letter.show(ride?.delivery??0,grip.right,folk.palm,warm);
     atFire(s, ride?.columnTime, false, ride?.reactions, ride?.passage.motion,ride?.queue);

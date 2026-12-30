@@ -8,10 +8,10 @@ const gaits=['Стой','Шаг','Рысь','Галоп'];
 const entry='Бородино  ·  рассвет 27 августа 1812 года';
 const question='Пока пакет у тебя, присмотрись к колонне. Куда идут солдаты?';
 const quote='«…я взял намерение отступить…» — из рапорта Кутузова государю. Богданович, т. 2, 1859, с. 230.';
-const verdict='О победе в донесении нет ни слова. Михайловский-Данилевский, ч. 2, с. 253–254.';
+const original='Прочти рапорт целиком у Михайловского-Данилевского, ч. 2, 1840, с. 253–254.';
 const last='«…я взял намерение отступить…» · Богданович, т. 2, 1859, с. 230';
 const source='Михайловский-Данилевский, ч. 2, 1840, с. 253–254. Богданович, т. 2, 1859, с. 230.';
-const reconstruction='Имя гонца неизвестно. Его путь, погода, встречи, слова и передача пакета в Можайске — реконструкция. Доля пути относится к сцене.';
+const reconstruction='Имя гонца неизвестно. Его путь, погода, встречи, слова и передача пакета в Можайске — реконструкция. Доля пути и время до въезда в город относятся к сцене.';
 const acts=new Set(['Спешиться','В седло','Напоить','Зачерпнуть','Вернуть','Взять','Смотреть','Придержать']);
 
 export function textAt(g:Guide,detail:string) {
@@ -19,7 +19,7 @@ export function textAt(g:Guide,detail:string) {
   const n=g.progress, t=g.ending, x=r.x;
   const place=x<13?'Бородино':g.atWater?'Колодец':g.ahead?'Пригорок':x>1015?'Можайск':x>=442&&x<472?'Мост':'Из Бородина';
   const when=place+'  ·  27 августа 1812';
-  const where=g.elapsed<10 ? entry : t ? when+'  ·  путь пройден'
+  const where=g.elapsed<10 ? entry : t ? when+'  ·  в пути '+Math.floor(g.arrivalSeconds/60)+' мин '+g.arrivalSeconds%60+' с'
     : when+'  ·  пройдено '+n+' %  ·  до Можайска '+(100-n)+' %';
   let sign='', words='';
   if(g.elapsed<10){
@@ -28,10 +28,10 @@ export function textAt(g:Guide,detail:string) {
   } else if(t) {
     if(g.offering)sign='Передать пакет';
     words=t<4.92?'Отсюда пакет повезут дальше, к государю.':t<8?'Пакет передан. Войска уже отходят.':
-      t<13?'Кутузов сообщает о намерении отступить за Можайск.':last;
+      t<13?'В пакете — донесение Кутузова государю. Вот его слова.':last;
   } else if(j.noRoom) words='Здесь тесно. Чуть дальше будет место.';
   else if(j.standing&&!g.atWater)sign='В седло';
-  else if(detail==='«'+well.person.first+'»')words='«Спасибо. Теперь я зачерпну.»';
+  else if(detail==='«'+well.person.first+'»')words='«Спасибо. Теперь я зачерпну».';
   else if(detail.startsWith('«')) words=detail;
   else if(detail===choices) sign=reply;
   else if(g.atWater && r.speed<.04){
@@ -90,7 +90,7 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
     info.hidden=!read;
     const g=get(),j=g.journey,town=j.ride.x>1015;
     fact.textContent=town?retreat:question;
-    page.textContent=town?verdict:source;
+    page.textContent=town?original:source;
     more.querySelectorAll<HTMLElement>('.cg-excerpt').forEach(line=>{line.hidden=town});
     title.textContent=read?'27 августа (8 сентября) 1812 года':g.ended?'Можайск':'Пауза';
     note.textContent=read ? town ? quote
@@ -155,13 +155,13 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
       sign.style.left='24%';
       sign.style.top='54%';
     } else if(txt.sign){
-      set(label,txt.sign);
+      set(label,txt.sign===reply?'Ответить «От Бородина»':g.atWater&&txt.sign==='Вернуть'?'Вернуть ведро':txt.sign);
       set(key,'E');
       const action=g.atWater||g.ahead;
       const mount=g.atWater&&txt.sign==='В седло';
       const bucket=g.atWater&&['Напоить','Вернуть','Зачерпнуть'].includes(txt.sign);
-      sign.style.left=(g.offering?34:bucket?72:mount?42:g.showingHint?23:action?x:50)+'%';
-      sign.style.top=(g.offering?73:bucket?78:mount?52:g.showingHint?55:action?Math.min(81,y):81)+'%';
+      sign.style.left=(g.offering?34:txt.sign===reply?77:bucket?72:mount?42:g.showingHint?23:action?x:50)+'%';
+      sign.style.top=(g.offering?73:txt.sign===reply?76:bucket?78:mount?52:g.showingHint?55:action?Math.min(81,y):81)+'%';
     }
   };
 }

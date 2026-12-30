@@ -23,6 +23,7 @@ export class Guide {
   private readyFor=0;
   private recover=0;
   private here=0;
+  private atGate=0;
   private accepted=false;
   private reachRate=1;
   private movingOff=false;
@@ -46,6 +47,7 @@ export class Guide {
   private view=0;
   constructor(readonly journey:Journey) {}
   get elapsed(){return this.time}
+  get arrivalSeconds(){return Math.round(this.atGate)}
   get started(){return this.live}
   get ending(){return this.here}
   get offering(){return !this.accepted&&this.here>=2.46}
@@ -245,6 +247,7 @@ export class Guide {
     const extra=gaps.find(m=>x>m-23&&x<m+12)??0;
     this.gaze(x,face || (extra===550||extra===63?extra:0));
     if(x>=finish||this.here){
+      if(!this.here)this.atGate=this.time;
       // Only the gesture slows down. The horse breathes, traffic passes
       // and both men look up. A tap releases the seal into the open hand.
       if(this.here>=2.99)this.accepted=true;
