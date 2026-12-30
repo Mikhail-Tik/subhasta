@@ -143,3 +143,20 @@ describe('SCI-5 · «Что я вижу»',()=>{
     expect(new Set(cases.map(s=>explain(s).lines[0])).size).toBeGreaterThan(15);
   });
 });
+
+import { visibleMarks } from '../src/gallium/light';
+
+it('SCI-5 · стрелки идут к видимым полоскам при неполном перекрытии и ко второй фиолетовой',()=>{
+  for(const [w,h] of [[390,844],[1280,720],[1920,1080]]){
+    const mode=opticalState();
+    mode.stencil=.51;
+    expect(visibleMarks(w,h,480,'ore',mode,false)[0]).toBeGreaterThan(.02*Math.min(w*.476,h*.88));
+    mode.stencil=1;
+    const [violet]=visibleMarks(w,h,480,'ore',mode,false);
+    expect(violet/w).toBeCloseTo(-.28255,3);
+    mode.stencil=0;
+    const [first,second]=visibleMarks(w,h,417.2042,'ore',mode,true);
+    expect(first).toBeCloseTo(0,5);
+    expect(second).toBeLessThan(first);
+  }
+});

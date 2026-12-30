@@ -95,3 +95,19 @@ export function lessonField(c:CanvasRenderingContext2D,w:number,h:number,slit:nu
   }
   name(mode.lesson==='lamp'?'Свет лампы':mode.lesson==='salt'?'Натрий':'Цинк',0,-height*.5-size*(upright?.81:1.2));
 }
+
+/** Pixel offsets of line centres that can actually be pointed to in the
+ * search field. Discard occulted zinc and off-axis marks. In the second
+ * exposure keep both Ga lines ahead of the comparison spectrum. */
+export function visibleMarks(w:number,h:number,centre:number,sample:Sample,mode:OpticalState,second:boolean){
+  const R=Math.min(w*.476,h*.88), f=Math.min(w*.845,h*1.55)/.142;
+  const x=(nm:number)=>f*Math.tan(angle(nm)-angle(centre));
+  const near=(a:number,b:number)=>Math.abs(a)-Math.abs(b);
+  const known=sample==='ore'?'zinc':sample;
+  const visible=(p:number)=>Math.abs(p)<R*.94;
+  const marks=lines[known].map(([nm])=>x(nm)).filter(visible).filter(p=>
+    sample!=='ore'||!mode.stencil||p>=(2*mode.stencil-1)*R).sort(near);
+  if(sample!=='ore')return marks;
+  const violet=lines.gallium.slice(0,second?2:1).map(([nm])=>x(nm)).filter(visible);
+  return second?[...violet,...marks]:[...marks,...violet];
+}

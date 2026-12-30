@@ -1,5 +1,5 @@
-import { angle, clamp, lines } from './physics';
-import { position, signatures } from './light';
+import { clamp, lines } from './physics';
+import { position, signatures, visibleMarks } from './light';
 import { explain, type Context } from './explain';
 import { correct, questions } from './questions';
 import './guide.css';
@@ -25,16 +25,13 @@ function locate(key:string,s:Settings,root:HTMLElement):XY {
       return [x+span*(-.24+.68*position(lines[sample][0][0])),y+(second?u:-u)];
     }
     case 'needle':return [x,y-Math.min(h*.241,w*.205)*.63];
-    case 'line':{
+    case 'pair':case 'line':{
       const mode=s.optic.lesson;
       if(mode!=='search')return [ref(mode==='spark'?lines.zinc[1][0]:lines.sodium[0][0]),y];
-      const mask=s.sample==='ore'&&s.optic.stencil>=.95&&!s.found;
-      const values=s.sample!=='ore'?lines[s.sample].map(a=>a[0]):
-        mask?[lines.gallium[0][0]]:[lines.gallium[0][0],...(s.second?[lines.gallium[1][0]]:[]),...lines.zinc.map(a=>a[0])];
-      const delta=(nm:number)=>Math.min(w*.845,h*1.55)/.142*Math.tan(angle(nm)-angle(s.centre));
-      const d=values.map(delta).sort((a,b)=>Math.abs(a)-Math.abs(b))[0];
-      if(Math.abs(d)>Math.min(w*.455,h*.829))return [x,y+Math.min(h*.241,w*.205)*1.2];
-      return [x+d,y+Math.min(h*.241,w*.205)*.51];
+      const marks=visibleMarks(w,h,s.centre,s.sample,s.optic,s.second);
+      const d=marks[key==='pair'?1:0];
+      if(d===undefined)return [x,y+Math.min(h*.241,w*.205)*1.2];
+      return [x+d,y+Math.min(h*.241,w*.205)*(key==='pair'?-.42:.51)];
     }
     default:{
       const a=root.querySelector(key)?.getBoundingClientRect();
