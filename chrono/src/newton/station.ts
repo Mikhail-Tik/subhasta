@@ -136,7 +136,7 @@ export function relay(){
 
 // View through an illustrative observation port. Receding rings move past
 // the eye as the section opens to show the same orbit from outside.
-export function cabin(){
+export function cabin(withHand=true){
   const room=new T.Group(),body=new Parts();
   const shell=(r:number,R:number,z:number,colour:number)=>{
     const ring=new T.RingGeometry(r,R,72);
@@ -164,6 +164,6 @@ export function cabin(){
     }
   }
   room.add(body.mesh());
-  const {hand,pose}=palm();room.add(hand);
+  const {hand,pose}=withHand?palm():{hand:new T.Group(),pose:(_t:number,_u:number)=>{}};room.add(hand);
   return {room,pose,slide:(u:number)=>{hand.position.y-=u*.57;hand.position.z-=u*.93;}};
 }

@@ -60,7 +60,7 @@ export function clouds(light:Light,sun:T.Vector3){
           vec2 location=vec2(lng/6.283185+.5/192.,.5-lat/3.14159265*94.5/94.);
           float measured=texture2D(cover,location).r*2.55;
           float frontEdge=texture2D(cover,location+.004*(p.xz+drift.xy)).r*2.55;
-          float ripple=(fine-.5)*.55+(fluff-.5)*.34+(broken-.5)*.29;
+          float ripple=(fine-.5)*.79+(fluff-.5)*.42+(broken-.5)*.025;
           cloud=smoothstep(.19,.95,.68*measured+.32*frontEdge+ripple);
         }
         float base=field((p+sun*.0032)*6.,w);

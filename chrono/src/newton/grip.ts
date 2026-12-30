@@ -4,14 +4,16 @@ import { V, picked, type Light } from './light';
 import { palm } from './palm';
 
 export function grip(light:Light) {
-  const pivot=new T.Group(),rig=new T.Group(),{hand,pose}=palm(),fruit=picked(light);
+  const pivot=new T.Group(),rig=new T.Group(),{hand,pose}=palm(.54,true),fruit=picked(light);
+  const body=fruit.children[0] as T.Mesh<T.BufferGeometry,T.ShaderMaterial>;
+  body.material.uniforms.sun.value.set(.89,.42,.51);
   pivot.add(rig);rig.add(hand);rig.scale.x=-1;
   rig.rotation.z=-.37;rig.rotation.y=.71;
-  const offset=new V(.022,.054,-.004);
+  const offset=new V(.021,.051,-.003);
   const point=new V();
   function move(t:number,center:T.Vector3,open:number,roll=0) {
     pose(t,clamp(open));
-    rig.rotation.z=-.37+roll;rig.rotation.y=-.72+.27*open;
+    rig.rotation.z=-.37+roll+.22*open;rig.rotation.y=-.61+.53*open;
     hand.position.copy(offset).applyQuaternion(hand.quaternion).negate();
     pivot.position.copy(center);
     fruit.position.copy(center);

@@ -33,13 +33,19 @@ function spare(m:T.Material) {
   const u=m instanceof T.ShaderMaterial?m.uniforms:{};
   const atlas=!!u.mapRect || (m instanceof T.ShaderMaterial && !Object.keys(u).length && !m.depthTest);
   const sky=!!u.dusk && !m.depthTest;
+  const orchard=!!u.canopy?.value && !u.farms;
+  const fields=!!u.farms && !u.loft && !m.vertexColors;
+  const trail=!!u.screen && !!u.progress;
   const vertex=/* glsl */ `
     varying vec2 st; varying vec3 tint;
-    ${u.canopy?.value?'attribute vec3 detail;':''}
+    ${orchard?'attribute vec3 detail;':''}
+    ${trail?'attribute vec3 other;':''}
     #include <skinning_pars_vertex>
     void main(){
       st=uv; tint=vec3(1.);
-      ${u.canopy?.value?'st=.5+.5*detail.xy;':''}
+      ${orchard?'st=.5+.5*detail.xy;':''}
+      ${fields?'st=position.xz*.00061;':''}
+      ${u.seed?'st=.5+.5*(normalMatrix*normal).xy;':''}
       #ifdef USE_COLOR
         tint=color.rgb;
       #endif
@@ -51,7 +57,11 @@ function spare(m:T.Material) {
       ${atlas?'gl_Position=vec4(position.xy,0.,1.);':''}
       ${sky?'gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);gl_Position.z=gl_Position.w;':''}
       ${m instanceof T.SpriteMaterial?'gl_Position=projectionMatrix*modelViewMatrix*vec4(0.,0.,0.,1.); gl_Position.xy+=(uv-.5)*.035*gl_Position.w;':''}
-      ${u.progress && u.screen?'gl_Position.x+=uv.x*.003*gl_Position.w;':''}
+      ${trail?`
+        vec4 q=projectionMatrix*modelViewMatrix*vec4(other,1.);
+        vec2 d=q.xy*gl_Position.w-gl_Position.xy*q.w;
+        gl_Position.xy+=vec2(-d.y,d.x)/max(length(d),1.e-8)*uv.x*.0023*gl_Position.w;
+      `:''}
     }`;
   let body='gl_FragColor=vec4(tint*vec3(.97,.86,.64),1.);', uniforms='';
   if (atlas) {
@@ -60,27 +70,35 @@ function spare(m:T.Material) {
   } else if (u.baked) {
     uniforms='uniform sampler2D baked;';
     body='vec4 c=texture2D(baked,st);gl_FragColor=vec4(.12+1.6*c.rgb+vec3(.0,.08,.23)*c.a,1.);';
-  } else if (u.progress && u.screen) {
+  } else if (trail) {
     uniforms='uniform float progress;';
     body='if(st.y>progress)discard; gl_FragColor=vec4(1.,.84,.44,.82);';
   } else if (u.dem) {
     uniforms='uniform sampler2D colour;';
     body='if(length(st-.5)>.5||st.x<.5)discard; gl_FragColor=vec4(.35+texture2D(colour,st).rgb,1.);';
-  } else if (sky) body='gl_FragColor=vec4(.34,.53,.75,1.);';
-  else if (u.shell || u.visibility) body='gl_FragColor=vec4(.15,.28,.51,.14);';
+  } else if (sky) {
+    uniforms='uniform float dusk;';
+    body='gl_FragColor=vec4(mix(vec3(.34,.53,.75),vec3(.035,.064,.14),dusk),1.);';
+  } else if (u.shell || u.visibility) body='gl_FragColor=vec4(.15,.28,.51,.14);';
   else if (u.canopy?.value) {
-    uniforms='uniform sampler2D canopy;';
-    body='if(texture2D(canopy,st).a<.4)discard;gl_FragColor=vec4(tint,1.);';
-  }
-  else if (u.farms) {
+    uniforms='uniform sampler2D canopy;'+(orchard?'':'uniform float weight;');
+    body='if(texture2D(canopy,st).a<.4)discard;gl_FragColor=vec4(tint,'+(orchard?'1.':'weight')+');';
+  } else if (fields) {
+    uniforms='uniform sampler2D farms; uniform float weight;';
+    body='gl_FragColor=vec4(texture2D(farms,st).rgb*.81+vec3(.11,.11,.10),weight);';
+  } else if (u.farms) {
     uniforms='uniform float weight;';
     body=u.loft?'gl_FragColor=vec4(.91,.94,1.,weight*.09);':'gl_FragColor=vec4(tint*vec3(.56,.59,.34),weight);';
   }
-  else if (u.seed) body='gl_FragColor=vec4(.88,.19,.06,1.);';
+  else if (u.seed) body='gl_FragColor=vec4(mix(vec3(.4,.06,.04),vec3(1.,.4,.09),clamp(.65*st.x+.35*st.y,0.,1.)),1.);';
   else if (u.throwTime) body='if(st.y>.3||st.x<.5)discard; gl_FragColor=vec4(.49,.38,.29,1.);';
   else if (!(m instanceof T.ShaderMaterial)) {
     uniforms='uniform vec3 diffuse;uniform float opacity;';
     body='gl_FragColor=vec4(.04+.96*tint*diffuse,opacity);\n#include <colorspace_fragment>\n';
+  }
+  if (u.night) {
+    uniforms+='uniform float night;';
+    body+='gl_FragColor.rgb*=mix(vec3(1.),vec3(.16,.24,.52),night);';
   }
   m.dispose();
   m.onBeforeCompile=p=>{

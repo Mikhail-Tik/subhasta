@@ -64,12 +64,16 @@ function ribbon(f:Flight){
   geom.setAttribute('position',new T.Float32BufferAttribute(points,3));geom.setAttribute('other',new T.Float32BufferAttribute(others,3));
   geom.setAttribute('uv',new T.Float32BufferAttribute(params,2));geom.setIndex(indices);
   const mat=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,forceSinglePass:true,
-    uniforms:{screen:{value:new T.Vector2()},progress:{value:1},isCurrent:{value:1}},
+    uniforms:{screen:{value:new T.Vector2()},progress:{value:1},heightScale:{value:1},isCurrent:{value:1}},
     vertexShader:`
-      uniform vec2 screen;attribute vec3 other;varying vec2 trail;
+      uniform vec2 screen;uniform float heightScale;attribute vec3 other;varying vec2 trail;
+      vec3 raised(vec3 p){
+        float radius=max(.0001,length(p));
+        return p*((1.+(radius-1.)*heightScale)/radius);
+      }
       void main(){
-        vec4 a=projectionMatrix*modelViewMatrix*vec4(position,1.);
-        vec4 b=projectionMatrix*modelViewMatrix*vec4(other,1.);
+        vec4 a=projectionMatrix*modelViewMatrix*vec4(raised(position),1.);
+        vec4 b=projectionMatrix*modelViewMatrix*vec4(raised(other),1.);
         float wa=abs(a.w)<1.e-7?1.e-7:a.w, wb=abs(b.w)<1.e-7?1.e-7:b.w;
         vec2 delta=(b.xy/wb-a.xy/wa)*screen;
         vec2 d=delta/max(.000001,length(delta));
@@ -117,7 +121,7 @@ export async function planet(renderer:T.WebGLRenderer,light:Light,observed=false
   air.uniforms.rim.value.set(.24,.53,1);
   const origin=polar(R,0);
   // In the local tangent frame y is altitude, x west and -z south, in km.
-  function pose(local:T.PerspectiveCamera,altitude:number,build:number,history:number[],id:number,fraction:number,seat=0){
+  function pose(local:T.PerspectiveCamera,altitude:number,build:number,history:number[],id:number,fraction:number,seat=0,diagram=0){
     camera.fov=local.fov;camera.aspect=local.aspect;camera.far=110;
     air.uniforms.sun.value.copy(sunlight);earth.uniforms.sun.value.copy(sunlight);
     weather.sky.material.uniforms.sun.value=air.uniforms.sun.value;
@@ -138,17 +142,21 @@ export async function planet(renderer:T.WebGLRenderer,light:Light,observed=false
       const u=i===id?fraction:history[i];
       line.visible=u>0 && build===1 && seat<.72;
       const uniforms=line.material.uniforms;
+      uniforms.heightScale.value=i===6?1:1+5*diagram;
+      line.material.depthTest=diagram<.99;
       uniforms.screen.value.copy(size); uniforms.progress.value=u;uniforms.isCurrent.value=+(id===i);
       const end=ends[i]; end.visible=line.visible && u===1 && flights[i].result==='land';
       if(end.visible){
         const p=flights[i].path.at(-1)!;
-        end.position.copy(polar(p.x,p.y)).multiplyScalar(1.00008);
+        end.position.copy(polar(p.x,p.y)).multiplyScalar(1.00008);end.material.depthTest=diagram<.99;
         end.scale.setScalar(72*scale(end.position));
       }
     }
     head.visible=seat<.72 && build===1 && id>=0 && fraction<1;
     if(head.visible){
-      const q=at(flights[id],fraction);head.position.copy(polar(q.x,q.y));head.scale.setScalar(146*scale(head.position));
+      const q=at(flights[id],fraction);head.position.copy(polar(q.x,q.y));
+      if(id!==6)head.position.setLength(1+(head.position.length()-1)*(1+5*diagram));
+      head.material.depthTest=diagram<.99;head.scale.setScalar(146*scale(head.position));
     }
     return distance;
   }

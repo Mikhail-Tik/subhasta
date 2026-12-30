@@ -1,3 +1,4 @@
+import { ground as meadowHeight } from './path';
 import { sprays } from './sprays';
 import * as T from 'three';
 import { apple, fruit, random, V, type Light } from './light';
@@ -41,7 +42,7 @@ class Batch {
       geo.setAttribute(name,new T.Float32BufferAttribute(data,3));
     geo.setIndex(this.index);
     const mat=new T.ShaderMaterial({
-      uniforms:{time:light.time,grain:light.grain,high:{value:0},canopy:{value:kind==='hedge'?sprays():null},
+      uniforms:{story:{value:0},night:{value:0},local:{value:0},time:light.time,grain:light.grain,high:{value:0},canopy:{value:kind==='hedge'?sprays():null},
         walker:{value:silhouette.map},foot:{value:silhouette.mesh.position}}, side:T.DoubleSide,transparent:kind==='ground',forceSinglePass:true,vertexColors:true,
       vertexShader:`
         uniform float time; attribute vec3 detail; varying vec3 col,P; varying vec2 uv0;
@@ -54,7 +55,7 @@ class Batch {
           P=p; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
         }`,
       fragmentShader:`
-        uniform sampler2D grain,canopy,walker; uniform vec3 foot; uniform float high;
+        uniform sampler2D grain,canopy,walker; uniform vec3 foot; uniform float high,night,local,story;
         varying vec3 col,P; varying vec2 uv0;
         void main(){
           vec3 c=col;
@@ -90,6 +91,13 @@ class Batch {
             }
           `:kind==='ground'?`
             c*=.5+.6*texture2D(grain,P.xz*.11).r+.32*texture2D(grain,P.xz*.019).r+.16*texture2D(grain,P.xz*2.).r;
+            if(story>.5 && P.z< -14. && P.z> -76.){
+              float furrow=abs(fract(P.x*.71+.074*P.z+texture2D(grain,P.xz*.031).r)-.5);
+              float cut=texture2D(grain,P.xz*vec2(.26,1.64)).r;
+              float dry=smoothstep(.23,.61,cut)*.7+.27*smoothstep(.12,.36,furrow);
+              c=mix(c,mix(vec3(.27,.24,.106),vec3(.83,.643,.32),dry),.72*smoothstep(14.,17.,-P.z)*(1.-smoothstep(68.,76.,-P.z)));
+              c*=.78+.21*dry+.08*texture2D(grain,P.xz*5.).r;
+            }
           `:''}
           ${kind==='blade'||kind==='ground'?`
             vec2 s=(P.xz-foot.xz+vec2(7.1,-.465)*P.y)/vec2(12.,-2.)+.5;
@@ -106,8 +114,10 @@ class Batch {
           c*=1.+smoothstep(16.,58.,length(P.xz))*(smoothstep(.36,.52,crop)*.44-.22);
           fade=1.-smoothstep(165.,605.,length(P.xz));
           fade*=1.-smoothstep(196.,1250.,cameraPosition.y);
+          fade*=1.-local*smoothstep(17.,31.,length(P.xz));
           c=mix(c,vec3(.46,.47,.29),high*.54);`:''}
-          gl_FragColor=vec4(c,fade);
+          vec3 nocturne=c*vec3(.105,.205,.395)+vec3(.004,.014,.043);
+          gl_FragColor=vec4(mix(c,nocturne,night),fade);
         }`
     });
     return new T.Mesh(geo,mat);
@@ -377,7 +387,7 @@ function tree(rand:()=>number, bark:Batch,leaves:Batch,world:T.Group,light:Light
       }
     }
   }
-  const small=new T.IcosahedronGeometry(.041,1);
+  const small=new T.IcosahedronGeometry(.041,2);
   const colour=[];
   for(let k=0;k<small.attributes.position.count;k++){
     const {position:p}=small.attributes,dx=p.getX(k),y=p.getY(k),z=p.getZ(k);
@@ -494,11 +504,26 @@ function shadow() {
   return {mesh,update,map};
 }
 
-export function grove(light:Light) {
+export function grove(light:Light,story=false) {
   const rand=random(6442),world=new T.Group(),ground=new Batch(),stone=new Batch(),grass=new Batch(),hedge=new Batch(),leaves=new Batch(),bark=new Batch();
   gardenFloor(rand,ground,grass,stone);manor(stone,rand);countryside(ground,hedge,bark,grass,rand);tree(random(1851),bark,leaves,world,light);
+  if(story) {
+    const draw=random(6649);
+    // Low stubble in the mown field. Keep the centre of the throw visible.
+    for(let j=0;j<12900;j++){
+      const x=draw()*24-8,z=-15-46*draw(),y=meadowHeight(x,z);
+      const boundary=x<1||x>9,straw=j%3===0;
+      const h=(.008+draw()**3*.079)*(boundary?1.74:.62);
+      const w=.003+draw()*.011;
+      const root=new V(x,y-.007,z),end=new V(x+.01+draw()*.03,y+h,z-.02);
+      const a=grass.point(root,tint(0x524327,.72)),b=grass.point(add(root,w,0,w),tint(0x594227,.82));
+      const tip=grass.point(end,tint(straw?0xeac97d:0x8d8631,.66+draw()*.43),0,0,.002);
+      grass.index.push(a,b,tip);
+    }
+  }
   const silhouette=shadow();
   const batches=[ground.mesh(light,silhouette,'ground'),hedge.mesh(light,silhouette,'hedge'),stone.mesh(light,silhouette,'stone'),bark.mesh(light,silhouette,'bark'),leaves.mesh(light,silhouette,'leaf'),grass.mesh(light,silhouette,'blade')];
+  if(story)for(const b of batches)b.material.uniforms.story.value=1;
   const hero=apple(light); hero.position.copy(fruit);
   const specks=new T.BufferGeometry(),dust=[];
   for(let i=0;i<188;i++)dust.push(rand()*19-9,rand()*1.5,rand()*17-12);
@@ -507,11 +532,16 @@ export function grove(light:Light) {
     vertexShader:`
       uniform float time;
       void main(){vec3 p=position; p+=.16*sin(p.yzx*2.+time*vec3(1.7,1.1,1.));vec4 q=modelViewMatrix*vec4(p,1.);
-      gl_Position=projectionMatrix*q;gl_PointSize=clamp(12./(-q.z),1.,7.);}`,
+      gl_Position=projectionMatrix*q;gl_PointSize=clamp(12./max(.01,-q.z),1.,7.);}`,
     fragmentShader:`void main(){gl_FragColor=vec4(1.,.89,.57,.84*(1.-smoothstep(.1,.5,length(gl_PointCoord-.5))));}`
   }));
   world.add(...batches,hero,bugs);
-  return {world,hero,silhouette, high:(u:number)=>{
+  return {world,hero,silhouette, stage:(height:number,night:number)=>{
+    for(const b of batches){
+      b.material.uniforms.local.value=T.MathUtils.smoothstep(height,7,15);
+      b.material.uniforms.night.value=night;
+    }
+  }, high:(u:number)=>{
     for(const b of batches)b.material.uniforms.high.value=u;
     bugs.visible=u<.4;
   }};
