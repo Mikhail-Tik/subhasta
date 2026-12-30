@@ -151,7 +151,35 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   const crumb = new T.Mesh(new T.IcosahedronGeometry(.036, 1), new T.MeshStandardMaterial({ color: 0xd8b41e, roughness: .4 })); crumb.position.set(things.S!.at.x - .30, .022, things.S!.at.z + .10); scene.add(crumb);
   /* it melts, clear and amber, under its own small fire; and splinters fly where the crystal struck */
   const amber = new T.Mesh(new T.SphereGeometry(.1, 40, 20).scale(1, .16, .86), clear({ tint: 0xe08a14, thin: .55, edge: .8, rough: .03 })); amber.position.set(things.S!.at.x - .30, .012, things.S!.at.z + .10); amber.renderOrder = 4; scene.add(amber);
-  const splinters = Array.from({ length: 9 }, (_, i) => { const m = new T.Mesh(new T.OctahedronGeometry(.014 + .018 * rnd(i + 60), 0).scale(1, .7, 1.4), new T.MeshStandardMaterial({ color: 0xdcb822, roughness: .32 })); m.castShadow = true; scene.add(m); return m; });
+  // The nine sulphur fragments share one geometry and one shadow submission.
+  const splinters = new T.InstancedMesh(
+    new T.OctahedronGeometry(1, 0).scale(1, .7, 1.4),
+    new T.MeshStandardMaterial({ color: 0xdcb822, roughness: .32 }), 9);
+  splinters.castShadow = true;
+  // Every flight is within .48 of the crystal horizontally and .28 vertically.
+  splinters.boundingSphere = new T.Sphere(things.S!.at.clone(), .68);
+  splinters.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  scene.add(splinters);
+  const fragment = new T.Object3D();
+  let previousFlight = -1;
+  function scatter(age: number) {
+    splinters.visible = age > 0;
+    const flight = Math.min(age, .42);
+    if (!splinters.visible || flight === previousFlight) return;
+    previousFlight = flight;
+    const origin = things.S!.at;
+    for (let i = 0; i < splinters.count; ++i) {
+      const k = Math.min(1, flight / (.30 + .12 * rnd(i)));
+      const r = i * 2.4 + rnd(i), d = .22 + .26 * rnd(i + 30);
+      fragment.position.set(origin.x + Math.cos(r) * d * k,
+        .012 + (.10 + .16 * rnd(i + 5)) * 4 * k * (1 - k), origin.z + Math.sin(r) * d * k);
+      fragment.rotation.set(k * 9 * rnd(i + 1), k * 7, i);
+      fragment.scale.setScalar(.014 + .018 * rnd(i + 60));
+      fragment.updateMatrix();
+      splinters.setMatrixAt(i, fragment.matrix);
+    }
+    splinters.instanceMatrix.needsUpdate = true;
+  }
 
   const mist = cloud(46, 0xe9e4da, { size: .16, dense: .34 }), smoke = cloud(18, 0xcfc9c0, { size: .17, dense: .55 }), green = cloud(70, 0xa6c62a, { size: .40, dense: .62, shine: 0 });
   /* flakes and dust that a blow throws up */
@@ -321,7 +349,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       const o = tip('O'); own.position.set(o.x, o.y + .16, o.z); own.color.setRGB(1, .52, .18); own.intensity = (1.5 + .25 * Math.sin(t * 17) * Math.sin(t * 7.3)) * flare;
       const sa = A('S'), su = smooth(.75, 1.2, sa) * (1 - .35 * smooth(4, 6, sa)); fires.S.u.power.value = su; fires.S.mesh.visible = su > .01; crumb.visible = sa > .06; { const k = Math.min(1, Math.max(0, sa / .40)); crumb.position.set(things.S!.at.x - .30 * k, .022 + .22 * 4 * k * (1 - k), things.S!.at.z + .10 * k); crumb.scale.setScalar(1 - .5 * smooth(1, 4, sa)); }
       amber.visible = sa > 1; { const k = .12 + .72 * smooth(1, 3.4, sa); amber.scale.set(k, k, k); } if (sa > .7 && A('Cl') < .5) { guest.position.copy(fires.S.mesh.position).setY(.22); guest.color.setRGB(.16, .30, 1); guest.intensity = 1.5 * su * (.9 + .1 * Math.sin(t * 13)); }
-      splinters.forEach((m, i) => { const k = Math.min(1, Math.max(0, sa / (.30 + .12 * rnd(i)))), r = i * 2.4 + rnd(i), d = .22 + .26 * rnd(i + 30); m.visible = sa > 0; m.position.set(things.S!.at.x + Math.cos(r) * d * k, .012 + (.10 + .16 * rnd(i + 5)) * 4 * k * (1 - k), things.S!.at.z + Math.sin(r) * d * k); m.rotation.set(k * 9 * rnd(i + 1), k * 7, i); });
+      scatter(sa);
       /* fire goes round the ingot and leaves it as it was */
       const al = A('Al'), nearIt = ease(.55, 1.15, al) * (1 - ease(1.95, 2.6, al)); splints.Al.visible = al > .5 && al < 2.65; splints.Al.position.set(things.Al!.at.x - 1.15 + .37 * nearIt, .03 + 1.6 * (1 - nearIt), things.Al!.at.z + .13);
       fires.Al.mesh.visible = splints.Al.visible; fires.Al.mesh.position.set(splints.Al.position.x + Math.sin(1.22) * .69 * K, splints.Al.position.y + Math.cos(1.22) * .69 * K - .03, splints.Al.position.z); fires.Al.u.lean.value = .10 * nearIt; fires.Al.u.power.value = 1; if (splints.Al.visible) { guest.position.copy(fires.Al.mesh.position).y += .14; guest.color.setRGB(1, .52, .18); guest.intensity = 1.1 * (.9 + .1 * Math.sin(t * 17)); }
@@ -345,6 +373,6 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       }
       return jolt;
     },
-    dispose(): void { desk.dispose(); cloth.dispose(); environment?.dispose(); lamp.shadow.dispose(); pic.dispose(); scene.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose();m.customDepthMaterial?.dispose(); for (const x of [m.material ?? []].flat()) (x as T.Material).dispose(); }); },
+    dispose(): void { splinters.dispose(); desk.dispose(); cloth.dispose(); environment?.dispose(); lamp.shadow.dispose(); pic.dispose(); scene.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose();m.customDepthMaterial?.dispose(); for (const x of [m.material ?? []].flat()) (x as T.Material).dispose(); }); },
   };
 }
