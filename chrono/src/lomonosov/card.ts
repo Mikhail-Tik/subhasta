@@ -45,7 +45,7 @@ export const ROOM_LINES = [
   'Двор за окном: лаборатория стояла на участке, отрезанном от Ботанического сада, во дворе Бонова дома. Дом перестраивали и кончили к августу 1752 года (ПСС, т. 9, с. 668), поэтому он в лесах. Деревья, забор, штабеля и сам вид дома: реконструкция.',
   'Микроскоп и термометры, около дюжины, названы в рапорте за май 1752 года (ПСС, т. 9, с. 663, 670). Как они выглядели, мы не нашли: их вид здесь реконструкция.',
   'Книги на полке он купил в Марбурге или ссылается на них сам. Список книг, стоявших именно в лаборатории, нам не встретился. Переплёты, надписи на корешках и место каждой книги: реконструкция.',
-  'Стремянка, чёрная доска, скамья и ушат есть в музейном макете лаборатории 1940-х годов. Двери с коваными петлями, полки кабинета, ящички, банки и бумаги: реконструкция.',
+  'Чёрной доски, стремянки и ушата в описи и рапортах, которые мы читали, нет: они взяты из музейного макета 1940-х годов, и здесь это реконструкция. Двери с коваными петлями, полки кабинета, ящички, банки и бумаги: реконструкция.',
   'Зеркала в описаниях лаборатории, которые мы прочли, нет. Поэтому нет его и здесь: отражает только вода в ушате. Источники прочитаны в электронном виде, со сканами не сверены.',
 ];
 
@@ -97,6 +97,7 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
     .lm-ask { display:flex; flex-wrap:wrap; justify-content:center; gap:.35em 1.1em; max-width:94vw; font-size:clamp(23px,2.1vw,54px) } .lm-ask:empty { display:none }
     .lm .lm-ask button { color:#ffd98f; min-height:44px; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.22em } .lm .lm-ask button:hover { color:#fff6e2 }
     .lm-line { position:relative; width:max-content; max-width:min(92vw,40em); font-size:clamp(23px,2.25vw,56px); letter-spacing:.012em; line-height:1.25; text-align:center; transition:opacity .45s }
+    .lm .lm-afar .lm-keys, .lm .lm-mute .lm-line { opacity:0 !important }
     .lm-keys { position:relative; width:max-content; max-width:94vw; text-align:center; font-size:clamp(16px,1.35vw,34px); opacity:1; transition:opacity 1.2s }
     .lm .lm-i { position:absolute; right:1.2vw; top:1.6vh; font-size:clamp(19px,1.6vw,40px); min-width:44px; min-height:44px }
     .lm-tag,.lm-name { position:absolute; left:0; top:0; white-space:nowrap; text-align:center; font-size:clamp(23px,2.1vw,54px); font-weight:700; text-shadow:0 0 2px #0b0806,0 1px 4px #0b0806,0 0 12px #0b0806,0 0 26px #0b0806cc; font-variant-numeric:lining-nums tabular-nums; line-height:1.12; will-change:transform; transition:opacity .3s }
@@ -170,6 +171,8 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
     lay(e: HTMLElement | null): void { if (e === laid) return; laid?.remove(); laid = e; if (e) foot.prepend(e); },
     /** the line that leads; facts called up by the viewer stand over it until they are turned through */
     say(s: string): void { if (s === story) return; story = s; if (fact < 0) show(s); },
+    /** what the table says is said at the table: across the room only what one looks at there speaks (`told`) */
+    afar(away: boolean, told: boolean): void { foot.classList.toggle('lm-afar', away); foot.classList.toggle('lm-mute', away && !told && fact < 0); },
     left: (at: [number, number] | null, small = '', big = '') => set(left, at, at ? `<small>${small}</small>${big}` : ''),
     right: (at: [number, number] | null, small = '', big = '') => set(right, at, at ? `<small>${small}</small>${big}` : ''),
     pot: (at: [number, number] | null, small = '', big = '') => { if (performance.now() < opening) at = null; set(pot, at, at ? `<small>${small}</small>${big}` : ''); },

@@ -276,6 +276,12 @@ void main() {
   { float l = dot(d, vec3(.33)); d = mix(l * vec3(.985, 1.0, 1.015), d, smoothstep(.10, .34, l) * .6); }
   #endif
   vec3 light = d * d * ${RANGE.day.toFixed(1)} * s.x * s.y + f;
+  #ifdef HALL
+  /* within the thickness of the wall the whitewash stands right in the daylight: the eye still tells its brush strokes and hollows there, and does not see a white sheet */
+  { float deep = max(max(-.65 - vP.x, vP.x - 8.98), max(vP.z - 1.14, -10.76 - vP.z)), in_ = vG > 4.5 && vG < 5.5 ? smoothstep(.0, .05, deep) : 0.;
+    float l = dot(light, vec3(.33)), soft = l < .9 ? l : .9 + (l - .9) / (1. + (l - .9) * .9); light *= mix(1., soft / max(l, 1e-4), max(in_, .5));
+    if (in_ > 0.) { vec3 q = vP + .03 * (n3(vP * 9.) - .5); float brush = n3(q * vec3(31., 11., 31.)) - .5, lay = n3(q * 5.3 + 3.) - .5, chip = smoothstep(.70, .76, n3(vP * 21. + 9.)); base *= 1. + in_ * (.30 * brush + .26 * lay - .22 * chip); } }
+  #endif
   #ifdef PEOPLED
   light += lampAt(vP) * max(0., n.y) * s.x;
   light += candleAt(vP, n);

@@ -304,6 +304,8 @@ export class Smelt {
   /** the pointer carries what is poured, and does not turn the head */
   get pours(): boolean { return (this.right === 'lye' || this.right === 'spirit' || !!this.pot) && this.walk.atTable(); }
   /** the first doings show themselves, until the first drop lies on the marble */
+  /** a line is being said of a thing one looked at */
+  get telling(): boolean { return this.lookFor > 0; }
   cue(): Target | null {
     const m = this.melt, b = m.beakers[0]!, p = this.pot ?? m.pots.find((x) => x.at === 'coals') ?? m.pots.find((x) => x.glass.in.fixed + x.glass.in.volatile + x.glass.in.purple > 0);
     if (this.busy || m.drops.length) return null;

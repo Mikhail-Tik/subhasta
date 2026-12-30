@@ -198,7 +198,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     words.ring(cue && c ? onPage((cue.ring ?? cue.at)()) : null);
     bench.tags(onPage);
     /* away from the table, or turned from it: where it is, and one touch to be back */
-    words.back(home, ahead);
+    words.back(home, ahead); words.afar(!!home && !walk.atTable(), bench.telling);
   }
   function draw(dt: number): void {
     const near = o3(bench);

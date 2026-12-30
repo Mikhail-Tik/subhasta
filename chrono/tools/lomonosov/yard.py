@@ -5,6 +5,7 @@ Bon house, some thirty metres from Lomonosov's own door; the house was being reb
 was a building site. How the yard looked no source tells: trees, fence, stacks and scaffolds are a reconstruction.
 Axes as in bench.py: the study's window looks along +y, to the south; the door to the yard is in the wall towards +x."""
 import math
+import os
 import random
 import sys
 import bpy
@@ -49,7 +50,7 @@ lime = mat('lime', 0xb9a47c, 0xd2c19c, 1.3, .95)
 roof = mat('roof', 0x4b3a31, 0x6d5648, 4, .9, (1, 1, 8))
 dark = mat('dark', 0x14161a, 0x262a30, 3, .15)
 trim = mat('trim', 0xc9c3b4, 0xddd8cb, 2, .9)
-mist, hoar, grove = mat('mist', 0x767b83, 0x8d9299, 3), mat('hoar', 0xd3dae2, 0xe0e5ea, 2), mat('grove', 0x868c95, 0x989ea6, 3)      # far off, in the frosty air
+grove = mat('grove', 0x6d6a68, 0x85827f, 3)      # far off, in the frosty air
 
 
 def add(v, f, m, name='x', smooth=False):
@@ -249,19 +250,31 @@ for x, y, t in ((21, -1.8, .1), (23.5, 6, .3), (26, 9, -.1)):
     white.box((1.5, .92, .14), (x, y, 1.2), t)
 for q in (base, bare, glassy, frame, tiles, white, poles, decks): q.done()
 
-# roofs of the island beyond the garden, low in the haze
-far, hats = Lot(mist), Lot(hoar)
-for i in range(46):
-    a = i / 46 * math.tau + R.gauss(0, .04)
-    if abs(a) < .55 or a > 5.75: continue
-    d, w, h = R.uniform(85, 130), R.uniform(9, 18), R.uniform(3.5, 6.5)
-    p = EYE + Vector((math.cos(a) * d, math.sin(a) * d, 0))
-    far.box((8, w, h), (p.x, p.y, h / 2), a)
-    k = len(hats.v); T = Matrix.Translation((p.x, p.y, h)) @ Matrix.Rotation(a, 4, 'Z')
-    hats.v += [T @ Vector(q) for q in ((-4.6, -w / 2 - .5, 0), (4.6, -w / 2 - .5, 0), (4.6, w / 2 + .5, 0), (-4.6, w / 2 + .5, 0), (0, -w / 2 - .5, 3.2), (0, w / 2 + .5, 3.2))]
-    hats.f += [tuple(k + i for i in q) for q in ((0, 1, 4), (1, 2, 5, 4), (2, 3, 5), (3, 0, 4, 5))]
-    if R.random() < .7: far.box((.9, .9, 2.6), (p.x, p.y, h + 3.2), a)
-far.done(); hats.done()
+# the island beyond the fence is flat: low wooden houses with snow on steep roofs, their chimneys smoking; past them the haze over the Neva
+far, hats, panes, pots = Lot(old), Lot(snow), Lot(dark), Lot(brick)
+SMOKE = []
+a = .60
+while a < 5.70:
+    d, w, h = R.uniform(58, 118), R.uniform(6.5, 10.5), R.uniform(2.7, 3.9)
+    turn = a + R.choice((0, 0, math.pi / 2)) + R.gauss(0, .12)
+    p = EYE + Vector((math.cos(a) * d, math.sin(a) * d, 0)); p.z = 0
+    T = Matrix.Translation(p) @ Matrix.Rotation(turn, 4, 'Z')
+    long, deep, up = w, R.uniform(5.2, 6.6), R.uniform(2.3, 3.2)
+    far.box((deep, long, h), (p.x, p.y, h / 2), turn)
+    k = len(far.v); far.v += [T @ Vector(q) for q in ((-deep / 2, -long / 2, h), (deep / 2, -long / 2, h), (0, -long / 2, h + up), (-deep / 2, long / 2, h), (deep / 2, long / 2, h), (0, long / 2, h + up))]
+    far.f += [(k, k + 1, k + 2), (k + 3, k + 5, k + 4)]
+    k = len(hats.v); e = .35
+    hats.v += [T @ Vector(q) for q in ((-deep / 2 - e, -long / 2 - e, h - .25), (0, -long / 2 - e, h + up + .12), (deep / 2 + e, -long / 2 - e, h - .25), (-deep / 2 - e, long / 2 + e, h - .25), (0, long / 2 + e, h + up + .12), (deep / 2 + e, long / 2 + e, h - .25))]
+    hats.f += [(k, k + 1, k + 4, k + 3), (k + 1, k + 2, k + 5, k + 4)]
+    for t in range(3):
+        for side in (-1, 1):
+            q = T @ Vector((side * (deep / 2 + .02), (t - 1) * long * .29, h * .52)); panes.box((.06, .62, .85), q, turn)
+            q = T @ Vector(((t - 1) * deep * .27, side * (long / 2 + .02), h * .52)); panes.box((.55, .06, .80), q, turn)
+    q = T @ Vector((.5, R.uniform(-.25, .25) * long, h + up + .2)); pots.box((.6, .6, 1.5), q, turn); hats.box((.62, .62, .12), q + Vector((0, 0, .8)), turn)
+    if R.random() < .62: SMOKE.append((q + Vector((0, 0, .8)), R.uniform(.7, 1.3)))
+    a += R.choice((.055, .075, .10, .17)) + w / d
+for q in (far, hats, panes, pots): q.done()
+for y in (-9, 10): SMOKE.append((Vector((HX + 5.5, y, 12.9)), 1.2))
 
 # ———————— a late winter morning: low sun from the south and a little east, thin cloud
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
@@ -301,13 +314,61 @@ sc.render.image_settings.file_format = 'OPEN_EXR'
 for i, turn in enumerate((180, 0)):            # the upper row looks along -x, the lower along +x; the left of each is +y turned by the left hand
     co.rotation_euler = (math.radians(90), 0, math.radians(turn - 90))
     sc.render.filepath = f'{OUT}.{i}.exr'
+    if not os.environ.get('KEEP'): bpy.ops.render.render(write_still=True)
+# how far everything stands, for the haze and the smoke
+ruler = bpy.data.materials.new('ruler'); ruler.use_nodes = True
+t = ruler.node_tree; t.nodes.clear()
+c, m, e, o = (t.nodes.new('ShaderNode' + k) for k in ('CameraData', 'Math', 'Emission', 'OutputMaterial'))
+m.operation = 'MULTIPLY'; m.inputs[1].default_value = .001
+t.links.new(c.outputs['View Distance'], m.inputs[0]); t.links.new(m.outputs[0], e.inputs[0]); t.links.new(e.outputs[0], o.inputs[0])
+sc.view_layers[0].material_override = ruler
+for l in list(bg.inputs[0].links): sc.world.node_tree.links.remove(l)
+bg.inputs[0].default_value = (1, 1, 1, 1)
+so.hide_render = True
+cy.samples, cy.use_denoising, cy.max_bounces = 4, False, 0
+for i, turn in enumerate((180, 0)):
+    co.rotation_euler = (math.radians(90), 0, math.radians(turn - 90))
+    sc.render.filepath = f'{OUT}.far{i}.exr'
     bpy.ops.render.render(write_still=True)
+def read(name):
+    im = bpy.data.images.load(name); im.colorspace_settings.name = 'Non-Color'
+    a = np.empty(im.size[0] * im.size[1] * 4, 'f4'); im.pixels.foreach_get(a)
+    return a.reshape(im.size[1], im.size[0], 4)[::-1, :, :3]
+def clouds(h, w, sizes, seed):
+    r, out = np.random.default_rng(seed), 0
+    for k, (sy, sx, a) in enumerate(sizes):
+        g = Image.fromarray((r.random((h // sy + 3, w // sx + 3)) * 255).astype('u1')).resize((w, h), Image.BICUBIC)
+        out = out + (np.asarray(g, 'f4') / 255 - .5) * a
+    return out
+from PIL import Image
 rows = []
+HAZE = np.array((.735, .765, .80), 'f4')
 for i in range(2):
-    im = bpy.data.images.load(f'{OUT}.{i}.exr'); im.colorspace_settings.name = 'Non-Color'
-    a = np.empty(im.size[0] * im.size[1] * 4, 'f4'); im.pixels.foreach_get(a); rows.append(a.reshape(im.size[1], im.size[0], 4)[::-1, :, :3])
+    a, deep = read(f'{OUT}.{i}.exr').copy(), read(f'{OUT}.far{i}.exr')[:, :, 0] * 1000
+    H, Wd = deep.shape
+    el = (HIGH - (np.arange(H) + .5) / H * (HIGH - LOW))[:, None]
+    lo = ((np.arange(Wd) + .5) / Wd * 180 - 90)[None, :]
+    soft = clouds(H, Wd, ((40, 260, 1.), (18, 90, .6)), 5 + i)
+    air = np.clip((deep - 170) / 830, 0, 1)                 # how much of the point is sky: a twig fills a part of it
+    near = np.where(air > 0, 45, deep)
+    fog = np.clip((1 - np.exp(-np.clip(near - 26, 0, 900) / 150)) * (1 + .35 * soft), 0, .9) * (1 - air) + np.exp(-np.clip(el - 1.0 + 1.6 * soft, 0, 40) / 4.2) * .92 * air
+    a = a * (1 - fog[:, :, None]) + HAZE * fog[:, :, None]
+    ppd = Wd / 180
+    for k, (q, big) in enumerate(SMOKE):                    # smoke goes up in the frost, leans with a light air and is lost
+        d = q - EYE; r = math.hypot(d.x, d.y); az = math.degrees(math.atan2(d.y, -d.x) if i == 0 else math.atan2(-d.y, d.x))
+        if abs(az) > 88: continue
+        e0, scale = math.degrees(math.atan2(d.z, r)), math.degrees(1 / r)
+        t = (el - e0) / scale                              # metres over the pot
+        up = np.clip(t / (15 * big), 0, 1)
+        bend = 5.5 * big * up ** 1.6 + .5 * np.sin(t * .55 + k) * np.clip(t / 5, 0, 1)
+        wide = .35 + 2.6 * big * up ** .8
+        x = (lo - az) / scale - bend
+        n = clouds(H, Wd, ((int(.9 * scale * ppd) + 3, int(1.1 * scale * ppd) + 3, 1.3), (int(.4 * scale * ppd) + 2, int(.4 * scale * ppd) + 2, .7)), 90 + k)
+        al = np.exp(-(x / wide) ** 2 * (1 + .9 * n)) * (t > 0) * (1 - up) ** 1.1 * np.clip(.62 + .5 * n, 0, 1) * np.clip(t / .3, 0, 1) * .75
+        al = (al * np.where(deep > 170, air, deep > r - 1))[:, :, None]
+        a = a * (1 - al) + np.array((.565, .58, .615), 'f4') * al
+    rows.append(a)
 a = np.concatenate(rows, 0)
 np.save(f'{OUT}.npy', a.astype('f2'))
-from PIL import Image
 Image.fromarray((np.clip(a / 1.6, 0, 1) ** (1 / 2.2) * 255 + .5).astype('u1')).save(OUT)
 print('yard', a.shape, float(a.mean()), float(np.percentile(a, 99)))

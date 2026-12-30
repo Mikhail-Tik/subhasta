@@ -272,6 +272,8 @@ export class Free {
   get pours(): boolean { return (!!this.pour || !!this.penning) && this.walk.atTable(); }
   /** what the trial he came for asks for now; nothing once it is written, or once he has gone his own way */
   private wants(): Stuff | undefined { const of = SHEETS[this.first ?? '']?.of, had = this.glass.order; return of && !this.leaves.length && had.every((s) => of.includes(s)) ? of.find((s) => !had.includes(s)) : undefined; }
+  /** a line is being said of a thing one looked at */
+  get telling(): boolean { return this.lookFor > 0; }
   cue(): Target | null {
     if (this.busy) return null; const g = this.glass, k = this.right;
     if (this.stage === 'test' && !g.drops) return this.find(k === 'dropper' ? 'glass0' : 'dropper') ?? null;

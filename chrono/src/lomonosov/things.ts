@@ -424,6 +424,8 @@ export class Bench {
   /** back to one's place at the table, from wherever one stands */
   home(): void { this.pending = null; this.walk.lean(-1); this.walk.walkTo(DESK.x, DESK.z, 'desk'); }
   /** what the hand may do next, shown by itself until the first weight is written: the spoon, the filings, the dish */
+  /** a line is being said of a thing one looked at */
+  get telling(): boolean { return this.lookFor > 0; }
   cue(): Target | null {
     const t = this.trial;
     if (t.notes.length || this.rightBusy || this.left) return null;
