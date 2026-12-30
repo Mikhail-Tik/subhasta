@@ -136,10 +136,11 @@ export class BrookMap {
     }
   }
   /** metres from the nearest brook's edge: below 0 in the water, never over REACH */
-  near(x: number, z: number): number {
+  near(x: number, z: number, /** L-132: only the brooks whose water is broader than twice this, m */ least = 0): number {
     const l = this.cells.get(`${Math.floor(x / 64)},${Math.floor(z / 64)}`);
     let d = REACH;
     if (l) for (let k = 0; k < l.length; k += 6) {
+      if (least && Math.max(l[k + 4]!, l[k + 5]!) < least) continue;
       const ax = l[k]!, az = l[k + 1]!, ux = l[k + 2]! - ax, uz = l[k + 3]! - az, t = Math.min(1, Math.max(0, ((x - ax) * ux + (z - az) * uz) / (ux * ux + uz * uz || 1)));
       d = Math.min(d, Math.hypot(x - ax - ux * t, z - az - uz * t) - l[k + 4]! - (l[k + 5]! - l[k + 4]!) * t);
     }
