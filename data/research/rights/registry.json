@@ -1,8 +1,8 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 401,
-  "open": 401,
+  "pictures": 403,
+  "open": 403,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
@@ -876,6 +876,42 @@
    "w": 960,
    "h": 540,
    "kb": 2,
+   "status": "open"
+  },
+  {
+   "key": "living-hands",
+   "file": "chrono/src/field3d/living/hands.webp",
+   "used": [
+    "chrono/src/field3d/living/look.ts (ChronoGlobe, the hands of the living body; tools/living/hands.py)"
+   ],
+   "inst": "MakeHuman Community, asset pack Skins 02",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+   "rights": "CC0 1.0 (given at the pack's item)",
+   "original": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+   "title": "Light Skin Male Freckles: the island of the hands, colour",
+   "author": "MargaretToigo",
+   "use": "chronoglobe",
+   "w": 860,
+   "h": 430,
+   "kb": 19,
+   "status": "open"
+  },
+  {
+   "key": "living-hands-relief",
+   "file": "chrono/src/field3d/living/hands-n.webp",
+   "used": [
+    "chrono/src/field3d/living/look.ts (ChronoGlobe, the hands of the living body; tools/living/hands.py)"
+   ],
+   "inst": "MakeHuman Community, asset pack Skins 02",
+   "page": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+   "rights": "CC0 1.0 (given at the pack's item)",
+   "original": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
+   "title": "Aksel: the island of the hands, normal map",
+   "author": "Mindfront",
+   "use": "chronoglobe",
+   "w": 860,
+   "h": 430,
+   "kb": 15,
    "status": "open"
   },
   {

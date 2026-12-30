@@ -1,0 +1,114 @@
+/* tools/living/motion.mjs — H-52: the movements of living people, out of the recordings of the Carnegie Mellon Graphics Lab (mocap.cs.cmu.edu,
+   funded by NSF EIA-0196217) in B. Hahne's BVH conversion (cgspeed), as kept at una-dinosauria/cmu-mocap: the pieces we need, turned onto our
+   man's bones, 30 pictures a second.
+     node tools/living/motion.mjs <folder with .bvh files> <folder with MakeHuman's files>  →  src/field3d/living/motion.bin
+   Each of our bones takes the turn its joint has made from the T-pose of the recording's first frame, after the bone itself has been laid
+   along that joint in the T-pose; so the lengths are ours and the turns are the living man's. */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import * as M from './mh.mjs';
+
+const [bvhDir, mhDir] = process.argv.slice(2), U = ((1 / 0.45) * 2.54) / 100, FPS = 30;
+/* name: file, from, to (seconds), what is there, when he stands quietly (seconds of the piece) */
+export const CLIPS = {
+  wait: ['137_28', 0.6, 16.6, 'an ordinary wait: weight from one leg to the other', [0, 16]],
+  bus: ['40_11', 0.5, 16.5, 'waiting for a bus: shifting, looking about', [0, 16]],
+  oldWait: ['40_10', 0.3, 18.3, 'another wait for a bus', [0, 18]],
+  hat: ['80_22', 0.4, 8.6, 'putting a hat on: takes it, both hands to the head, the head bows into it', [7.9, 8.2]],
+  cap: ['79_28', 0.2, 3.0, 'putting a ball cap on', [0, 0.4]],
+  fix: ['81_01', 0.3, 4.0, 'one hand goes up to put the hair right: the head leans to meet it, the weight goes over', [0, 0.3]],
+  lower: ['81_18', 4.5, 6.2, 'the hand comes down from the hair', [1.3, 1.6]],
+  snow: ['36_11', 4.3, 7.4, 'over uneven ground: high steps, the arms out for the balance', [0, 3.1]],
+  knead: ['80_17', 1.6, 11.4, 'mixing dough by hand', [0, 9.8]],
+  dough: ['79_14', 0.5, 5.5, 'making dough', [0, 5]],
+  sew: ['80_04', 0.5, 9.5, 'sewing', [0, 9]],
+  bow: ['113_02', 0.2, 4.4, 'a bow', [3.4, 4.2]],
+};
+const JOINT = { hips: 'Hips', sp1: 'LowerBack', sp2: 'Spine', sp4: 'Spine1', nk1: 'Neck', nk2: 'Neck1', head: 'Head' };
+for (const [s, S] of [['L', 'Left'], ['R', 'Right']]) Object.assign(JOINT, { ['clav' + s]: S + 'Shoulder', ['arm' + s]: S + 'Arm', ['fore' + s]: S + 'ForeArm', ['hand' + s]: S + 'Hand', ['thigh' + s]: S + 'UpLeg', ['shin' + s]: S + 'Leg', ['foot' + s]: S + 'Foot', ['toe' + s]: S + 'ToeBase' });
+const NAMES = ['hips', 'sp1', 'sp2', 'sp4', 'nk1', 'nk2', 'head', ...['L', 'R'].flatMap((s) => ['clav', 'arm', 'fore', 'hand', 'thigh', 'shin', 'foot', 'toe'].map((n) => n + s))];
+const PARENT = { hips: null, sp1: 'hips', sp2: 'sp1', sp4: 'sp2', nk1: 'sp4', nk2: 'nk1', head: 'nk2' };
+for (const s of ['L', 'R']) Object.assign(PARENT, { ['clav' + s]: 'sp4', ['arm' + s]: 'clav' + s, ['fore' + s]: 'arm' + s, ['hand' + s]: 'fore' + s, ['thigh' + s]: 'hips', ['shin' + s]: 'thigh' + s, ['foot' + s]: 'shin' + s, ['toe' + s]: 'foot' + s });
+
+function read(path) {
+  const L = readFileSync(path, 'latin1').split('\n'), J = [], st = []; let i = 0, end = false, n = 0, dt = 1 / 120;
+  for (; i < L.length; i++) {
+    const a = L[i].trim().split(/\s+/);
+    if (a[0] === 'ROOT' || a[0] === 'JOINT') { J.push({ name: a[1], p: st.length ? st[st.length - 1] : -1, off: null, ch: [] }); st.push(J.length - 1); end = false; }
+    else if (a[0] === 'End') { end = true; st.push(st[st.length - 1]); }
+    else if (a[0] === 'OFFSET') { if (!end) J[st[st.length - 1]].off = a.slice(1, 4).map(Number); }
+    else if (a[0] === 'CHANNELS') J[st[st.length - 1]].ch = a.slice(2);
+    else if (a[0] === '}') { st.pop(); end = false; } else if (a[0] === 'Frames:') n = +a[1]; else if (a[0] === 'Frame') { dt = +a[2]; i++; break; }
+  }
+  const F = L.slice(i, i + n).filter((l) => l.trim()).map((l) => l.trim().split(/\s+/).map(Number)), AX = { X: [1, 0, 0], Y: [0, 1, 0], Z: [0, 0, 1] };
+  const at = (f) => { let k = 0; const Q = {}, P = {}, row = F[Math.max(0, Math.min(F.length - 1, f))]; for (const j of J) { let q = [0, 0, 0, 1], t = j.off.slice(); for (const c of j.ch) { const v = row[k++]; if (c.endsWith('position')) { if (j.p < 0) t['XYZ'.indexOf(c[0])] = v; } else q = M.qmul(q, M.qaxis(AX[c[0]], (v * Math.PI) / 180)); } const pn = j.p < 0 ? null : J[j.p].name; if (pn) { Q[j.name] = M.qmul(Q[pn], q); const o = M.qrot(Q[pn], t); P[j.name] = P[pn].map((x, a) => x + o[a] * U); } else { Q[j.name] = q; P[j.name] = t.map((x) => x * U); } } return { Q, P }; };
+  return { at, n: F.length, dt };
+}
+const inv = (q) => [-q[0], -q[1], -q[2], q[3]];
+/* our man's bones at rest */
+const o = M.readObj(mhDir), N = o.V.length, V = M.add(M.add(o.V, M.readTarget(mhDir, 'caucasian-male-young', N)), M.readTarget(mhDir, 'universal-male-young-averagemuscle-averageweight', N)), rig = M.readRig(mhDir, N / 3), R = Object.fromEntries(M.BONES.map((b, i) => [b[0], M.meanOf(V, rig.groups[i])]));
+let floor = Infinity; for (const f of o.faces.body) for (const [v] of f) floor = Math.min(floor, V[3 * v + 1]);
+function lay(b) { /* how each of our bones is turned to lie as its joint does in the T-pose */
+  const T = b.at(0).P, C = Object.fromEntries(NAMES.map((n) => [n, [0, 0, 0, 1]])), dir = (P, a, c) => M.unit(M.sub(P[c], P[a]));
+  for (const [s, S, g] of [['L', 'Left', 1], ['R', 'Right', -1]]) {
+    const step = (n, child, tn, tc, up) => { const q0 = up ? C[up] : [0, 0, 0, 1], ours = M.qrot(q0, dir(R, n, child)), theirs = dir(T, tn, tc); C[n] = M.qmul(M.qaim(ours, theirs), q0); };
+    step('arm' + s, 'fore' + s, S + 'Arm', S + 'ForeArm');
+    /* (their elbow's hinge lies 25° round the arm from ours: measured over every piece, the same to a degree) */
+    C['arm' + s] = M.qmul(C['arm' + s], M.qaxis(M.sub(R['fore' + s], R['arm' + s]), (-g * 25 * Math.PI) / 180)); step('fore' + s, 'hand' + s, S + 'ForeArm', S + 'Hand', 'arm' + s);
+    /* the hand: along the fingers, the palm down in the T-pose */
+    const h = 'hand' + s, q0 = C['fore' + s], q1 = M.qmul(M.qaim(M.qrot(q0, dir(R, h, 'f31' + s)), [g, 0, 0]), q0), palm = M.qrot(q1, M.unit(M.cross(M.sub(R['f51' + s], R[h]), M.sub(R['f21' + s], R[h]))).map((x) => x * g)), a = Math.atan2(palm[2], -palm[1]);
+    C[h] = M.qmul(M.qaxis([1, 0, 0], a * 1), q1); const t = M.qrot(C[h], M.unit(M.cross(M.sub(R['f51' + s], R[h]), M.sub(R['f21' + s], R[h]))).map((x) => x * g)); if (t[1] > -0.9) C[h] = M.qmul(M.qaxis([1, 0, 0], -a), q1);
+    /* the forearm lies between the arm's turn and the hand's about its own line */
+    step('thigh' + s, 'shin' + s, S + 'UpLeg', S + 'Leg'); step('shin' + s, 'foot' + s, S + 'Leg', S + 'Foot', 'thigh' + s);
+  }
+  return C;
+}
+/** where each foot stands: while the living man's foot was still, ours stays on one spot, flat; between two such spots it goes the recorded
+    way. For each picture and foot: the ankle's x, its height over standing, z, and the foot's turn about the upright. */
+function plant(n, p, Wf, feet) {
+  ['L', 'R'].forEach((s, side) => {
+    const A = [], T = [], yaw = [];
+    for (let f = 0; f < n; f++) { const W = Wf[f], h = [p[3 * f], p[3 * f + 1], p[3 * f + 2]], go = (from, a, b, w) => { const o0 = M.qrot(W[w], M.sub(R[b], R[a])); return from.map((x, k) => x + o0[k]); }; const th = go(h, 'sp1', 'thigh' + s, 'hips'), kn = go(th, 'thigh' + s, 'shin' + s, 'thigh' + s), an = go(kn, 'shin' + s, 'foot' + s, 'shin' + s); A.push(an); T.push(go(an, 'foot' + s, 'toe' + s, 'foot' + s)); const d = M.qrot(W['foot' + s], [0, 0, 1]); yaw.push(Math.atan2(d[0], d[2])); }
+    const sp = (Q, f) => { const a = Q[Math.max(0, f - 1)], b = Q[Math.min(n - 1, f + 1)]; return (Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) * FPS) / 2; }, still = Array.from({ length: n }, (_, f) => sp(A, f) < 0.1 && sp(T, f) < 0.12);
+    const runs = []; for (let f = 0; f < n; ) { if (!still[f]) { f++; continue; } let e = f; while (e < n && still[e]) e++; if (e - f >= 5) runs.push([f, e - 1]); f = e; }
+    if (!runs.length) runs.push([0, n - 1]);
+    const mean = (a, b, g) => { let t = 0; for (let f = a; f <= b; f++) t += g(f); return t / (b - a + 1); }, spots = runs.map(([a, b]) => ({ a, b, x: mean(a, b, (f) => A[f][0]), y: mean(a, b, (f) => A[f][1]), z: mean(a, b, (f) => A[f][2]), w: mean(a, b, (f) => yaw[f]) }));
+    /* (two spots nearer than 1.5 cm are one: the foot did not go anywhere) */
+    for (let i = 1; i < spots.length; i++) if (Math.hypot(spots[i].x - spots[i - 1].x, spots[i].z - spots[i - 1].z) < 0.015 && spots[i].a - spots[i - 1].b < 12) { spots[i].x = spots[i - 1].x; spots[i].z = spots[i - 1].z; spots[i].w = spots[i - 1].w; spots[i - 1].b = spots[i].a; }
+    for (let f = 0; f < n; f++) {
+      let i = 0; while (i < spots.length - 1 && spots[i + 1].a <= f) i++; const c = spots[i], q = spots[i + 1] ?? c; let r;
+      if (f <= c.b || !spots[i + 1]) r = f < c.a ? [c.x, 0, c.z, c.w, 0] : [c.x, 0, c.z, c.w, 0];
+      else { const u = (f - c.b) / (q.a - c.b), e = u * u * (3 - 2 * u), at = (g, k0, k1) => g + k0 * (1 - e) + k1 * e; r = [at(A[f][0], c.x - A[c.b][0], q.x - A[q.a][0]), Math.max(0, at(A[f][1], -A[c.b][1], -A[q.a][1])), at(A[f][2], c.z - A[c.b][2], q.z - A[q.a][2]), at(yaw[f], c.w - yaw[c.b], q.w - yaw[q.a]), 1]; /* (a foot that goes to another spot is off the ground on the way: what the makers' markers show as a shuffle) */ r[1] += 0.014 * Math.sin(Math.PI * u) * Math.min(1, Math.hypot(q.x - c.x, q.z - c.z) / 0.04); }
+      for (let k = 0; k < 4; k++) feet[8 * f + 4 * side + k] = r[k];
+    }
+    console.log('  foot', s, spots.map((x) => `${(x.a / FPS).toFixed(1)}–${(x.b / FPS).toFixed(1)}`).join(' '));
+  });
+}
+const head = { about: 'tools/living/motion.mjs; CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu', fps: FPS, bones: NAMES, parents: NAMES.map((n) => PARENT[n]), clips: {} }, chunks = []; let at = 0;
+for (const [name, [file, a, z, what, quiet]] of Object.entries(CLIPS)) {
+  const b = read(join(bvhDir, file + '.bvh')), C = lay(b), G0 = b.at(0), n = Math.round((z - a) * FPS) + 1, q = new Int16Array(n * NAMES.length * 4), p = new Float32Array(n * 3), feet = new Float32Array(n * 8), Wf = [], last = NAMES.map(() => null);
+  const leg = Math.hypot(...M.sub(R.thighL, R.shinL)) + Math.hypot(...M.sub(R.shinL, R.footL)), theirs = Math.hypot(...M.sub(G0.P.LeftUpLeg, G0.P.LeftLeg)) + Math.hypot(...M.sub(G0.P.LeftLeg, G0.P.LeftFoot)), k = leg / theirs;
+  let yaw = null, x0 = 0, z0 = 0;
+  /* each living man's skeleton was fitted to the marks on his suit, and stands a few degrees off the plumb line in its own way: standing
+     quietly, he is set upright as a man stands — the trunk over the feet, the knees a little soft — and moves from there */
+  const LINE = { hips: [0, 1, 0], sp1: [0, 1, 0], sp2: [0, 1, 0], sp4: [0, 1, 0], nk1: [0, 1, 0], nk2: [0, 1, 0], head: [0, 1, 0], thigh: M.sub(R.shinL, R.thighL), shin: M.sub(R.footL, R.shinL) }, WANT = { hips: 1, sp1: 0, sp2: 1, sp4: 4, nk1: 6, nk2: 4, head: 1.5, thigh: 3, shin: -5 }, off = {};
+  for (const [m, line] of Object.entries(LINE)) { let t = 0, c = 0; for (let x = quiet[0]; x <= quiet[1]; x += 0.1) { const S = b.at(Math.round((a + x) / b.dt)), fw = M.qrot(S.Q.Hips, [0, 0, 1]), h = Math.atan2(fw[0], fw[2]); for (const n1 of m in PARENT ? [m] : [m + 'L', m + 'R']) { const l = [n1.endsWith('R') ? -line[0] : line[0], line[1], line[2]], d = M.qrot(M.qmul(M.qmul(S.Q[JOINT[n1]], inv(G0.Q[JOINT[n1]])), C[n1]), l); t += Math.atan2(d[0] * Math.sin(h) + d[2] * Math.cos(h), Math.abs(d[1])); c++; } } const up = line[1] > 0 ? 1 : -1; off[m] = up * ((WANT[m] * Math.PI) / 180 - t / c); }
+  const fix = (m) => { const k = m in off ? m : m.slice(0, -1); return k in off ? M.qaxis([1, 0, 0], off[k]) : [0, 0, 0, 1]; };
+  console.log('  off the plumb line:', Object.entries(off).map(([m, x]) => `${m} ${((x * 180) / Math.PI).toFixed(0)}`).join(' '));
+  for (let f = 0; f < n; f++) {
+    const S = b.at(Math.round((a + f / FPS) / b.dt)), W = {};
+    if (!yaw) { const fw = M.qrot(S.Q.Hips, [0, 0, 1]); yaw = M.qaxis([0, 1, 0], -Math.atan2(fw[0], fw[2])); x0 = S.P.Hips[0]; z0 = S.P.Hips[2]; }
+    for (const m of NAMES) W[m] = M.qmul(yaw, M.qmul(M.qmul(M.qmul(S.Q[JOINT[m]], inv(G0.Q[JOINT[m]])), C[m]), fix(m)));
+    Wf.push(W); NAMES.forEach((m, i) => { let l = PARENT[m] ? M.qmul(inv(W[PARENT[m]]), W[m]) : W[m]; if (last[i] && l[0] * last[i][0] + l[1] * last[i][1] + l[2] * last[i][2] + l[3] * last[i][3] < 0) l = l.map((x) => -x); last[i] = l; for (let c = 0; c < 4; c++) q[(f * NAMES.length + i) * 4 + c] = Math.round(l[c] * 32767); });
+    const h = M.qrot(yaw, [S.P.Hips[0] - x0, 0, S.P.Hips[2] - z0]); p[3 * f] = h[0] * k; p[3 * f + 1] = (S.P.Hips[1]) * k; p[3 * f + 2] = h[2] * k;
+  }
+  plant(n, p, Wf, feet);
+  /* the hips as high as the straighter of the standing legs holds them, the knees bent as the living man's were */
+  const high = []; for (let f = 0; f < n; f++) { let y = 0; for (const s of ['L', 'R']) { const W = Wf[f], go = (w, c, d) => M.qrot(W[w], M.sub(R[d], R[c]))[1]; y = Math.max(y, R['foot' + s][1] - floor - go('hips', 'hips', 'thigh' + s) - go('thigh' + s, 'thigh' + s, 'shin' + s) - go('shin' + s, 'shin' + s, 'foot' + s)); } high.push(y); }
+  for (let f = 0; f < n; f++) { let t = 0, w = 0; for (let k = -9; k <= 9; k++) { const g = Math.exp(-k * k / 24), q = Math.max(0, Math.min(n - 1, f + k)); t += g * high[q]; w += g; } p[3 * f + 1] = t / w; }
+  head.clips[name] = { from: `${file} ${a}–${z} s`, what, n, q: at, p: at + q.byteLength, feet: at + q.byteLength + p.byteLength }; chunks.push(Buffer.from(q.buffer), Buffer.from(p.buffer), Buffer.from(feet.buffer)); at += q.byteLength + p.byteLength + feet.byteLength;
+  console.log(name, file, n, 'pictures; legs ours / theirs', k.toFixed(3));
+}
+let text = JSON.stringify(head); while ((Buffer.byteLength(text) + 8) % 4) text += ' ';
+const tb = Buffer.from(text), len = Buffer.alloc(8); len.writeUInt32LE(0x564c4731, 0); len.writeUInt32LE(tb.length, 4);
+const out = new URL('../../src/field3d/living/motion.bin', import.meta.url).pathname, all = Buffer.concat([len, tb, ...chunks]); writeFileSync(out, all); console.log('motion.bin', (all.length / 1024).toFixed(0), 'KB');
