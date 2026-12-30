@@ -1,0 +1,25 @@
+#chrono.geo{position:fixed;inset:0;background:#26190e;color:#fff2da;user-select:none;touch-action:none;isolation:isolate}
+.geo canvas{display:block;width:100%;height:100%;cursor:none;outline:none}
+.geo [hidden]{display:none!important}
+.geo .geo-caption{position:absolute;inset:0 0 auto;box-sizing:border-box;text-align:center;background:linear-gradient(#170f0cdd,#170f0c77 53%,transparent);padding:2.1vh 6vw 5vh;pointer-events:none}
+.geo-caption strong{display:block;font:500 clamp(28px,4.6vh,66px)/1.07 var(--serif);text-shadow:0 1px 7px #110a02}
+.geo-caption span{font:500 clamp(15px,2.1vh,28px)/1.5 var(--sans)}
+.geo button{appearance:none;color:inherit;border:1px solid #ffedc35c;border-radius:6px;background:#211711db;font:500 max(16px,2.05vh)/1.2 var(--sans);cursor:pointer;padding:.57em .87em}
+.geo button:hover,.geo button:focus-visible{background:#513422;outline:1px solid #fff2db}
+.geo .geo-tools{position:absolute;right:1.5vw;bottom:2.3vh;display:flex;gap:.6em;align-items:center}
+.geo .geo-hint{border-left:2px solid #dca765;position:absolute;background:#21160ff0;box-shadow:0 5px 20px #1a0d0038;pointer-events:none;font:500 clamp(18px,2.35vh,34px)/1.42 var(--sans);padding:.48em .74em;max-width:80vw}
+.geo .geo-fade{transition:opacity .6s}
+.geo .geo-sheet{z-index:2;position:absolute;right:1.6vw;bottom:2vh;background:#201810f7;padding:1.5em 1.65em;box-sizing:border-box;width:min(28em,96vw);max-height:96dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;box-shadow:0 12px 64px #22130799;border:1px solid #c09656;border-radius:6px;font:400 max(17px,2.05vh)/1.52 var(--sans)}
+.geo-sheet h2{margin:.28em 0;font:500 2em/1.06 var(--serif)}
+.geo-sheet nav{display:flex;flex-wrap:wrap;gap:.45em;margin:1em 0}
+.geo-sheet button{padding:.46em .7em}
+.geo .geo-sheet summary{cursor:pointer;color:#ffe2a2}
+.geo-sheet details p{font-size:.94em}
+.geo-sheet small{display:block;color:#ebc790}
+.geo-sheet em{font-style:normal;color:#ffe2a2}
+.geo-sheet .geo-close{float:right;font-size:1.12em}
+.geo .geo-loading{position:absolute;top:45%;width:100%;text-align:center;font:500 4vh var(--serif)}
+@media(max-width:590px){.geo .geo-caption{padding:4vh 5vw 6vh}.geo .geo-sheet{padding:1.1em}.geo .geo-tools{right:3vw;bottom:3vh}}
+.geo::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 49% 47%,transparent 52%,#1a070436 93%,#13070062)}
+.geo .geo-tools{transition:opacity .6s}
+.geo .geo-tools.sleep:not(:hover):not(:focus-within){opacity:0}

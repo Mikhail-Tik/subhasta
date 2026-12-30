@@ -2378,6 +2378,7 @@ if (host && /^#(lomonosov(-1752)?|stol-himika(\/[\w-]+)?)$/.test(location.hash))
   const json = <T>(path: string): Promise<T> => fetchRetry(path).then((r) => { if (!r.ok) throw new Error(path); return r.json() as Promise<T>; });
   /* …and the world's own layers the first frame draws (the rivers), in the same breath */
   const boot = location.hash === '#courier' ? import('./field3d/courier').then(m => m.startCourier(host))
+    : location.hash === '#karta-1785' ? import('./atlas1785').then(m => m.openAtlas(host))
     : Promise.all([json<EraCore>(files.core), json<unknown>(ERAS.world.rivers)]).then(([core, rivers]) => {
     /* a shelf too heavy for one file comes as its pieces, read side by side and put back (core/shelves.ts joinShelf, D-55) */
     const ix = openEra(core, (name) => { const f = files.shelves[name]; return !f ? Promise.resolve({}) : typeof f === 'string' ? json<Shelf>(f) : Promise.all(f.map((p) => json<Record<string, unknown>>(p))).then((ps) => joinShelf(ps) as Shelf); });
