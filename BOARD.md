@@ -8520,7 +8520,7 @@
 Исключение из фокуса 1789–1815 дано автором проекта 28 декабря. Пока только ветка задачи, без слияния.
 
 ### E-1 P1 Из кресла «Востока» видна Земля ChronoGlobe
-- status: claimed
+- status: done · выпуск c1a897a7 по разрешению на часть 1 шага 7
 - owner: Codex · 2026-12-28 UTC
 - branch: codex/gagarin-1961
 - files: `chrono/briefs/gagarin-1961/**` (источники, план, кадры и замеры), `chrono/src/gagarin-1961/**`
@@ -8547,7 +8547,7 @@
   кадров 1483,3 мс, проверка на видеокарте остаётся открытой. Правка main.ts закончена. Слияния нет, шаги 2–3 ждут слова автора.
 
 ### E-2 P1 «Восток» · с бетона до пашни
-- status: claimed
+- status: done · выпуск c1a897a7 по разрешению на часть 1 шага 7
 - owner: Codex · 2026-12-28 UTC
 - branch: codex/gagarin-1961 · продолжение E-1 по слову автора, без слияния
 - files: `chrono/src/gagarin-1961/**`, `chrono/briefs/gagarin-1961/shag-2/**`,
@@ -8575,7 +8575,7 @@
   В самом полёте p95 интервала кадров 1 583,2 мс. Пороги сохранены. Без слияния, ждём решения автора.
 
 ### E-3 P1 «Восток» · перед просмотром автора
-- status: claimed
+- status: done · выпуск c1a897a7 по разрешению на часть 1 шага 7
 - owner: Codex · 2026-12-28 UTC
 - branch: codex/gagarin-1961 · влит origin/main d1f64d43. Только PR, без слияния.
 - files: `chrono/src/gagarin-1961/**`, `chrono/briefs/gagarin-1961/shag-3/**`,
@@ -8609,7 +8609,7 @@
   нет, нужен загруженный исходный материал. Ссылка на снимок № 90 сохранена в карточке.
 
 ### E-4 P1 «Восток» из кресла · расчёт полёта, посадка и выведение
-- status: claimed
+- status: done · выпуск c1a897a7 по разрешению на часть 1 шага 7
 - owner: Codex · 2026-12-28 UTC
 - branch: codex/gagarin-zhizn от origin/codex/gagarin-1961 f6da7d81. Без слияния в main.
 - files: `chrono/briefs/gagarin-zhizn/**`, `chrono/src/gagarin-zhizn/**`,
@@ -8643,7 +8643,7 @@
 - Передано на просмотр. Статус claimed до решения автора. В main не сливалось.
 
 ### E-5 P1 «Восток» · выведение из кресла и виток до ТДУ
-- status: claimed
+- status: done · выпуск c1a897a7 по разрешению на часть 1 шага 7
 - owner: Codex · 2026-12-29 UTC
 - branch: codex/gagarin-zhizn. Вливание origin/main f7f7f0d3 только в рабочую ветку.
 - Сначала совместить входы #lomonosov и #gagarin-1961 в chrono/src/main.ts и пересобрать
@@ -8691,7 +8691,7 @@
   Статус claimed до решения автора. В main не сливалось.
 
 ### E-6 P1 «Восток» · свобода движения в кресле, в кабине и снаружи
-- status: claimed
+- status: done · выпуск c1a897a7 по разрешению на часть 1 шага 7
 - owner: Codex · 2026-12-29 UTC
 - branch: codex/gagarin-zhizn, влить origin/main cce1d0ca только сюда.
 - files: chrono/src/gagarin-zhizn/**, chrono/src/gagarin-1961/{seat,sky,gloves,optics,hull,outdoors,workshop,light,return}.ts,
@@ -8724,7 +8724,7 @@
   падение по лимиту времени в Красном повторяется на чистом main. Все 19 тестов длинного
   пути прошли в обоих запусках. Статус claimed до ответа автора. В main не сливалось.
 ### E-7 P1 «Восток» · основной вход, Земля и свет в кабине
-- status: claimed
+- status: done · выпуск c1a897a7 по разрешению на часть 1 шага 7
 - owner: Codex · 2026-12-30 UTC
 - branch: codex/gagarin-zhizn. Разрешение автора на слияние E-1…7 после проверок. Спуск отдельно.
 - files: BOARD.md, STATE.md, chrono/src/main.ts (только свой вход #gagarin рядом с #gagarin-1961),
