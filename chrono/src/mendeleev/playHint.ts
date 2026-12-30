@@ -29,13 +29,11 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
       <div class="mp-token"><span></span><small></small></div>
       <svg class="mp-match" xmlns="http://www.w3.org/2000/svg"><path class="mp-old"/><path class="mp-new"/></svg>
     </div>
-    <svg class="mp-glint" xmlns="http://www.w3.org/2000/svg" hidden><path/></svg>
     <div class="mp-hint" hidden></div><div class="mp-say" aria-live="polite"></div>`;
   root.append(layer);
   const el=(s:string)=>layer.querySelector<HTMLElement>('.mp-'+s)!;
   const line=el('say'),legend=el('legend'),hint=el('hint'),track=el('track');
   const rack=el('rack'),token=el('token'),slots=[...layer.querySelectorAll<HTMLElement>('.mp-slot')];
-  const glint=el('glint'),spark=glint.children[0];
   const old=el('old'),fresh=el('new'),icon=el('icon'),run=el('run'),tip=el('tip'),circle=el('goal');
   let targets:Point[]=[];
   const temp=v(0,0,0);
@@ -54,7 +52,7 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     tip.setAttribute('d',`M${X+(dx*12-dy*6)*z} ${Y+(dy*12+dx*6)*z} L${X} ${Y} L${X+(dx*12+dy*6)*z} ${Y+(dy*12-dx*6)*z}`);
     circle.setAttribute('cx',String(a));circle.setAttribute('cy',String(b));
     circle.setAttribute('r',String(r*(1+.07*Math.sin(time*4))));
-    const u=.245*(1-Math.cos(3.7*time));
+    const u=.185+.18*(1-Math.cos(3.7*time));
     icon.setAttribute('transform',`translate(${x+(X-x)*u} ${y+(Y-y)*u}) scale(${z})`);
     write(hint,label);
     const bottle=label.includes('лучинку');
@@ -107,22 +105,6 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
       place(hint,[w*.5,h*(na?.806:.492)]);
     }
   }
-  function connection(s:Beat){
-    if(s.phase!=='pair'||s.line<=0){hide(glint,true);return}
-    const r=s.index-7,dx=.315+.002*r,z=.37-1.1*r;
-    const b=FIRST[s.index].atomicity;
-    const extent=Math.min(1,s.line);
-    let d='';
-    for(let k=0;k<b;k++){
-      const q=Math.min(1,Math.max(0,extent*b-k));
-      if(!q)break;
-      const ahead=z+(k-.5*(b-1))*.52*.150*(1+.15*r);
-      const [x,y]=project(v(-dx,.028,ahead)),[t,u]=project(v(-dx+2*dx*q,.028,ahead));
-      d+=`M${x} ${y} L${t} ${u}`;
-    }
-    hide(glint,false);
-    spark.setAttribute('d',d);glint.style.opacity=String(Math.max(.21,Math.sin(extent*2.3))*Math.min(1,Math.max(0,2.4-(s.age-(r?1:3)))));
-  }
   return {
     layer, project, targets:()=>targets,
     draw(s:Beat,t:Touch,started:boolean){
@@ -144,7 +126,6 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
         if(p==='pair')targets.push(project(stage.world.things[FIRST[i-7].sign].at));
         hide(hint,true);hide(track,true);
       }
-      connection(s);
       hide(legend,!first);
       write(line,speech(s));
     }

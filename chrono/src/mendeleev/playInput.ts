@@ -12,9 +12,10 @@ interface Controller {
   access:()=>void;
   commit:()=>void;
   replay:(n:number,p:string)=>void;
+  duration:()=>number;
 }
 const clamp=(x:number,min=0,max=1)=>Math.max(min,Math.min(max,x));
-type Down={x:number;y:number;hit:boolean;moved:boolean};
+type Down={x:number;y:number;hit:boolean;moved:boolean;age:number};
 export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
   const {signal}=c;
   let down:Down|null=null;
@@ -48,6 +49,12 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
     if(!a)return;
     dx=(x/w()-.5)*2;dy=(y/h()-.5)*2;
     if(down&&Math.hypot(x-down.x,y-down.y)>8)down.moved=true;
+    if(down?.hit&&down.moved&&(s.phase==='show'||s.phase==='pair')){
+      // Pull on the sample itself to rewind or examine its response slowly.
+      const length=c.duration();
+      s.age=clamp(down.age+(x-down.x)/(w()*.54)*length,0,length-.001);
+      return;
+    }
     if(s.phase==='catch'){
       if(!down&&!inside(x,y)(a)&&(y<.22*h()||y>.88*h()))return;
       t.reach=clamp((.64-x/w())/.214,-.18,1);
@@ -79,7 +86,7 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
     c.access();
     const x=e.clientX,y=e.clientY;
     const hit=c.targets().some(inside(x,y))||(s.phase==='catch'&&x>.48*w()&&x<.88*w()&&y>.32*h()&&y<.83*h());
-    down={x,y,hit,moved:false};
+    down={x,y,hit,moved:false,age:s.age};
     if(!canvas.hasPointerCapture(e.pointerId)&&e.isTrusted)canvas.setPointerCapture(e.pointerId);
   },{signal});
   canvas.addEventListener('pointermove',e=>{
@@ -103,7 +110,7 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
     }else if(s.phase==='try'){
       if(hit&&(!moved||inside(x,y)(b)||(t.reach>.72&&Math.abs(t.cross)<.6)))c.commit();
       else miss();
-    }else if(hit&&s.age>.65&&(s.phase==='show'||s.phase==='pair')){
+    }else if(!moved&&hit&&s.age>.65&&(s.phase==='show'||s.phase==='pair')){
       c.replay(s.index,s.phase==='pair'&&s.index===7?'place':trial(s.index)?'try':first(s.index));
     }
   },{signal});
@@ -153,6 +160,7 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
     reset,cancel,rest(){fast=false;down=null},
     fast:()=>fast,started:()=>started,
     dragging:()=>!!down,
+    studying:()=>!!down?.hit&&(s.phase==='show'||s.phase==='pair'),
     step(dt:number,duration:number){
       const u=1-Math.exp(-dt*13);
       px+=u*(dx-px);py+=u*(dy-py);

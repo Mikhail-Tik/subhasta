@@ -1,6 +1,6 @@
 import { playInput } from './playInput';
 import { touch, trials } from './playTouch';
-import { sequence, across, first, type Beat } from './playScore';
+import { sequence, across, first, waiting, type Beat } from './playScore';
 import { playView } from './playView';
 import { catcher } from './catch';
 import { hints } from './playHint';
@@ -38,7 +38,7 @@ export async function mendeleev(host:HTMLElement){
   const lab=trials(stage),t=touch();
   const ui=hints(root,stage,hand,lab);
   const frozen=()=>held||document.hidden||ended||signal.aborted;
-  const input=playInput(stage.canvas,s,t,{signal,targets:ui.targets,frozen,access,commit,replay:back});
+  const input=playInput(stage.canvas,s,t,{signal,targets:ui.targets,frozen,access,commit,replay:back,duration:score.duration});
   const controls={signal,hold,restart,targets:ui.targets,fast:input.fast,back,seek,preview,access,
     prelude(){back(0,'prelude')}
   };
@@ -76,7 +76,7 @@ export async function mendeleev(host:HTMLElement){
     const {px,py}=input.step(dt,score.duration());
     const {film,phase}=s;
     const {world}=stage;
-    const shake=world.step(film,phase==='prelude'?undefined:{index:phase==='desk'?-1:s.index,age:s.sample,clock:s.clock,chalk:s.ink,link:s.line,bare:phase==='desk',across:across(s),...t});
+    const shake=world.step(film,phase==='prelude'?undefined:{index:phase==='desk'?-1:s.index,age:s.sample,clock:s.clock,chalk:s.ink,link:s.line,bare:phase==='desk',across:across(s),testing:phase==='try'||phase==='show',...t});
     hand.step(s,t.reach);
     lab.respond(s,t);
     const look=playView(s,stage.camera.aspect,shake);
@@ -94,10 +94,19 @@ export async function mendeleev(host:HTMLElement){
   }
   function tick(dt:number){
     if(held||document.hidden||signal.aborted||ended)return;
-    idle+=dt;
-    if(idle>22&&!s.auto&&!input.dragging()){score.automate();input.cancel()}
+    const speed=input.fast()?2:1;
+    const elapsed=input.studying()?0:Math.max(0,dt);
     const before=s.phase;
-    score.tick(Math.max(0,dt)*(input.fast()?2:1));
+    if(waiting(before)&&idle+elapsed>22&&!s.auto&&!input.dragging()){
+      const until=Math.max(0,22-idle);
+      score.tick(until*speed);
+      score.automate();
+      input.cancel();
+      score.tick((elapsed-until)*speed);
+    }else score.tick(elapsed*speed);
+    // Watching a reaction counts as observing it. The wait for the next
+    // gesture starts only when that gesture is possible.
+    idle=waiting(before)?idle+elapsed:0;
     if(before!==s.phase)changed();
     paint(dt);
   }

@@ -22,7 +22,7 @@ export function trials({world}:Stage){
   const {things}=world;
   const live=world.raw;
   const splints=live?.splints;
-  const start=point(),end=point(),at=point(),hold=point();
+  const start=point(),end=point(),hold=point();
   const tip=point(),direction=point();
   const O=(splints?.O.children[1] as T.Mesh<T.BoxGeometry,T.MeshStandardMaterial>|undefined);
   if(O)O.material=O.material.clone();
@@ -35,7 +35,7 @@ export function trials({world}:Stage){
     const p=things[g].at;
     if(g==='Li'||g==='Na'){
       const side=g==='Li'?1:-1;
-      start.set(p.x+.064*side,.067,p.z+.202);
+      start.set(p.x+.131*side,.044,p.z+.214);
       end.set(.02,.06,.10);
     }else if(g==='C'){
       end.set(p.x+.22,.056,p.z+.1);
@@ -64,6 +64,13 @@ export function trials({world}:Stage){
       const ratio=5.58/(6.396+.031*row);
       na.position.z+=z*(-3.3+(3.3-row*1.1)*ratio-set.z);
       na.rotation.y=-.16+z*1.73;
+    }
+    if(raw&&p==='pair'&&s.line>0){
+      const light=raw.guest;
+      // One warm pool moves with the actual chalk, never a second line.
+      light.position.set(-.28+.56*Math.min(1,s.line),.31,-1.1*(i-7)+.37);
+      light.color.setRGB(1,.65,.18);
+      light.intensity=.60*Math.max(0,Math.sin(s.line*2.55))*(1-ease(i===7?3.2:1.1,i===7?4.1:2,a));
     }
     if(p==='predict'||p==='place'){
       const k=s.error>=0&&s.sinceError<.8?s.error:s.hover;
@@ -105,23 +112,7 @@ export function trials({world}:Stage){
     if(!tryNow&&p!=='show')return;
     const pick=tryNow?t.reach:t.reach+(1-t.reach)*ease(0,.55,a);
     const offset=tryNow?t.cross:0;
-    if(g==='Li'||g==='Na'){
-      const m=g==='Li'?raw.chip:raw.ball;
-      const level=tryNow?pick:t.reach*(1-ease(.02,.56,a));
-      if(tryNow||a<.56){
-        const water=tryNow?end:m.position;
-        at.lerpVectors(start,water,tryNow?unit(level)*.86:1);
-        if(tryNow||level>0){
-          if(!tryNow)at.lerp(start,1-ease(.02,.56,a)).lerp(end,unit(level)*.86);
-          at.y+=(.06+.083*Math.sin(unit(level)*Math.PI))*(tryNow?1:1-ease(.02,.56,a));
-          at.z+=offset*.19;
-          if(pick<0)at.x+=(g==='Li'?1:-1)*pick*.40;
-          m.visible=true;
-          m.position.copy(at);
-        }
-      }
-      return;
-    }
+    if(g==='Li'||g==='Na')return;
     const u=pick;
     const k=unit(u);
     if(g==='C'){
@@ -162,5 +153,5 @@ export function trials({world}:Stage){
     own.position.copy(tip).y+=.12;
     own.intensity=.71*intensity;
   }
-  return {start,end,at,respond};
+  return {start,end,respond};
 }

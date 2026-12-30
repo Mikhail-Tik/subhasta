@@ -27,9 +27,8 @@
 .mp .mp-tried span{color:#f9c793}
 .mp .mp-token{font-weight:600;color:#ffe3a6}
 .mp-token span{font-size:clamp(23px,min(3.55vw,6.3vh),84px)}
-.mp .mp-match,.mp .mp-glint{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#ffde9d;stroke-width:clamp(2px,.23vw,4.5px);stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 2px 6px #120e06)}
+.mp .mp-match{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#ffde9d;stroke-width:clamp(2px,.23vw,4.5px);stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 2px 6px #120e06)}
 .mp .mp-match .mp-faint{stroke:#e7d2a6;stroke-dasharray:2 7}
-.mp .mp-glint{stroke:#fffbd4;filter:drop-shadow(0 0 .24em #ffcb71) drop-shadow(0 0 .65em #ffc551)}
 .mp .mp-track{z-index:1}
 .mp .mp-hint{z-index:1}
 .mp .mp-date{z-index:1}

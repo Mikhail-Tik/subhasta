@@ -63,8 +63,8 @@ export function playView(s:Beat,aspect:number,shake:number):Look{
   }
   if(p==='leave'&&(i<7||i===13)){
     const u=ease(0,journey(i),a);
-    v=blend(v,i===13?{...LOOKS.at(-1)!}:i===6?right(7):observe(i+1),u);
-    if(i===6||i===13){v.y+=.72*Math.sin(u*Math.PI);v.pitch-=.14*Math.sin(u*Math.PI)}
+    v=blend(v,i===13?{...LOOKS.at(-1)!,y:5.26,pitch:-.706,fov:48,focus:8.3}:i===6?right(7):observe(i+1),u);
+    if(i===6||i===13){v.y+=(i===13?1.34:.72)*Math.sin(u*Math.PI);v.pitch-=(i===13?.22:.14)*Math.sin(u*Math.PI)}
   }
   const top=across(s);
   if(top>0)v=sweep(v,over,top);

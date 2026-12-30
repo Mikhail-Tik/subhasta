@@ -77,7 +77,7 @@ export function speech(s:Beat){
   if(p==='come'&&(i<=7||a>1.84))return before[i];
   if(p==='show'){
     if([1,6,11,13].includes(i)&&a<1.4)return 'Опасно. Только в лаборатории.';
-    if(a<.41)return '';
+    if(a<(i===0||i===7?.72:.41))return '';
     if(i===7&&a>5.61)return '';
     return note[i]&&a>(i===7?3.86:3.04)?note[i]:what[i];
   }

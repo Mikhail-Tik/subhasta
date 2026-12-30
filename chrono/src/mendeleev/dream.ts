@@ -13,7 +13,7 @@ import { strokes } from './signs';
 
 /* dream.ts — the cloth of the desk under the feet of one a card tall. The unit is ten centimetres. The lightest stand nearest; kin stand in
    a row, the weights go away from the viewer, towards the lamp and towards the one who sleeps. Where each stands is told by order.ts. */
-export interface ActionView { index:number; age:number; clock:number; chalk:number; link:number; bare?:boolean; across?:number; reach?:number; cross?:number; row?:number }
+export interface ActionView { index:number; age:number; clock:number; chalk:number; link:number; bare?:boolean; across?:number; reach?:number; cross?:number; row?:number; testing?:boolean }
 const STEP = { x: 1.24, z: 1.10 };
 const LAMP = new T.Vector3(4.7, 2.45, -9.0);
 const POND = new T.Vector3(.02, 0, .10), WET = .36;
@@ -66,7 +66,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   const cloth = nap(plain); scene.add(cloth.group);
   cloth.uniforms.lamp.value = LAMP; cloth.uniforms.glow.value.copy(LIT.glow.value); cloth.uniforms.pond.value.set(POND.x, POND.z, WET, 0);
   /* a sign in front of each, larger the farther it stands; strokes of chalk join two of a kind, as many as the atoms of hydrogen or chlorine that one atom of theirs takes */
-  const marks: Mark[] = FIRST.map((e, i) => { const p = placeOf(e.sign), r = spot(e.sign).row; return { text: `${e.sign} = ${String(e.weight).replace('.', ',')}`, x: p.x + (p.x > 0 ? .06 : -.06), z: -r * STEP.z + .37, high: .150 * (1 + .15 * r), turn: (rnd(i + 9) - .5) * .10 }; });
+  const marks: Mark[] = FIRST.map((e, i) => { const p = placeOf(e.sign), r = spot(e.sign).row; return { text: `${e.sign} = ${String(e.weight).replace('.', ',')}`, x: p.x + (e.sign==='S'?-.066:p.x > 0 ? .06 : -.06), z: -r * STEP.z + .37, high: .150 * (1 + .15 * r), turn: (rnd(i + 9) - .5) * .10 }; });
   for (let r = 0; r < 7; r++) marks.push({ line: [cross(0, r).x + .36 + .05 * r, cross(1, r).x - .40 - .05 * r], text: '', x: 0, z: -r * STEP.z + .37, high: .150 * (1 + .15 * r), turn: 0, times: FIRST.find((e) => spot(e.sign).row === r)!.atomicity });
   cloth.signs(marks);
   const desk = await awake(scene, cross, [...FIRST.map((e) => ({ sign: e.sign, ...pick(spot(e.sign)) })), ...['Zn', 'Se', 'Br'].map((g) => ({ sign: g, ...pick(spot(g)) }))]);
@@ -113,7 +113,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   const { pond, drops, bubbles } = playWater(scene,POND,WET);
   /* crumbs that go to work: of lithium and of sodium on the water, charcoal, a pinch of beryllium, the ribbon, sulphur */
   const metal = (rough: number, c: number): T.MeshStandardMaterial => new T.MeshStandardMaterial({ color: c, metalness: 1, roughness: rough });
-  const chip = new T.Mesh(new T.DodecahedronGeometry(.034, 0).scale(1.14, .76, 1), metal(.55, 0x9b958b)), ball = new T.Mesh(new T.SphereGeometry(.032, 32, 20), metal(.08, 0xf2eee6)); chip.castShadow = ball.castShadow = true; scene.add(chip, ball);
+  const chip = new T.Mesh(new T.DodecahedronGeometry(.034, 0).scale(1.14, .76, 1), metal(.55, 0xd3cabb)), ball = new T.Mesh(new T.SphereGeometry(.032, 32, 20), metal(.08, 0xf2eee6)); chip.material.emissive.setRGB(.068,.065,.06);chip.castShadow = ball.castShadow = true; scene.add(chip, ball);
   const emberPart = all.find((p) => p.item === 'ember')!, emberSkin = portion(0), ember = new T.Mesh(emberPart.geometry, emberSkin); ember.position.set(things.C!.at.x + .22, .004, things.C!.at.z + .10); ember.castShadow = true; scene.add(ember);
   const bark = new T.MeshStandardMaterial({ color: 0x9a6f43, roughness: .85 }), burnt = new T.MeshStandardMaterial({ color: 0x14100d, roughness: .95 });
   const splint = (x: number, z: number, turn: number): T.Group => { const g = new T.Group(), a = new T.Mesh(new T.BoxGeometry(.016, .62, .026), bark), b = new T.Mesh(new T.BoxGeometry(.015, .09, .024), burnt); a.position.y = .31; b.position.y = .655; a.castShadow = b.castShadow = true; g.add(a, b); g.position.set(x, 0, z); g.rotation.set(0, turn, -.55); scene.add(g); return g; };
@@ -178,7 +178,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       g.strokeStyle = 'rgba(44,32,30,.86)'; g.lineCap = 'round'; const rows = ['23', '7', '16', '39', '24', '15', '85,4', '65,2', '20,2', '133', '112', '21'];
       rows.forEach((w, i) => { const { lines } = strokes(w, i + n * 31), x = 60 + (i % 3) * 150 + rnd(i + n) * 20, y = 130 + Math.floor(i / 3) * 140 + rnd(i) * 26; for (const l of lines) { g.lineWidth = 3 + 2 * rnd(i + l.length); g.beginPath(); l.forEach((p, k) => (k ? g.lineTo(x + p[0] * 62, y + p[1] * 62) : g.moveTo(x + p[0] * 62, y + p[1] * 62))); g.stroke(); } if (i % 3 === 2) { g.lineWidth = 2; g.beginPath(); g.moveTo(40, y + 34); g.lineTo(300 + rnd(i) * 120, y + 28); g.stroke(); } });
       const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
-    const paper = (x: number, z: number, w: number, d: number, turn: number, y: number, n: number): void => { const q = new T.PlaneGeometry(w, d, 40, 40).rotateX(-Math.PI / 2), a = q.attributes.position as T.BufferAttribute; for (let i = 0; i < a.count; i++) a.setY(i, .035 * Math.pow(Math.abs(a.getX(i) / w * 2), 3) * (.65 + .35 * a.getZ(i) / d * 2) + .010 * Math.sin(a.getX(i) * 3 + n) + .008 * Math.sin(a.getZ(i) * 4 + n * 2)); q.computeVertexNormals(); const m = new T.Mesh(q, new T.MeshStandardMaterial({ map: sums(n), color: 0xe9e0cc, roughness: .9, side: T.DoubleSide })); m.position.set(x, y + .05, z); m.rotation.y = turn; m.castShadow = m.receiveShadow = true; scene.add(m); };
+    const paper = (x: number, z: number, w: number, d: number, turn: number, y: number, n: number): void => { const q = new T.PlaneGeometry(w, d, 40, 40).rotateX(-Math.PI / 2), a = q.attributes.position as T.BufferAttribute; for (let i = 0; i < a.count; i++) a.setY(i, .035 * Math.pow(Math.abs(a.getX(i) / w * 2), 3) * (.65 + .35 * a.getZ(i) / d * 2) + .010 * Math.sin(a.getX(i) * 3 + n) + .008 * Math.sin(a.getZ(i) * 4 + n * 2)); q.computeVertexNormals(); const m = new T.Mesh(q, new T.MeshStandardMaterial({ map: sums(n), color: 0x827863, roughness: .9, side: T.DoubleSide })); m.position.set(x, y + .05, z); m.rotation.y = turn; m.castShadow = m.receiveShadow = true; scene.add(m); };
     paper(-3.5, -4.9, 1.7, 2.4, .4, .01, 1); paper(-2.95, -5.9, 1.7, 2.4, -.25, .03, 2); paper(3.7, -4.6, .75, 1.1, .5, .012, 3); paper(3.35, -3.5, .75, 1.1, -.2, .012, 4); paper(4.0, -2.6, .75, 1.1, .15, .012, 5);
     const ink = new T.Mesh(lathe(eased([[0, 0], [.46, 0], [.50, .08], [.50, .46], [.36, .58], [.20, .62], [.20, .78], [.26, .80], [.15, .81], [.14, .5], [0, .5]])), new T.MeshStandardMaterial({ color: 0x10151c, roughness: .12 })); ink.position.set(-2.75, -.03, -3.4); ink.castShadow = true; scene.add(ink);
     const pen = new T.Mesh(new T.CylinderGeometry(.045, .032, 1.9, 20).rotateZ(Math.PI / 2), new T.MeshStandardMaterial({ color: 0x5a2f1b, roughness: .4 })); pen.position.set(-2.35, .05, -2.0); pen.rotation.y = .5; pen.castShadow = true; scene.add(pen);
@@ -240,11 +240,41 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       if(near>=90)cloth.uniforms.shock.value.set(0,0,99,0);
       if (near < 90) cloth.uniforms.shock.value.set(things[by]!.at.x, things[by]!.at.z, near, things[by]!.deep);
       /* a crumb leaps from each fresh cut into the water. Lithium keeps by its bank and hisses; sodium runs, a ball, and its wake with it */
-      const li = A('Li'), na = A('Na'), leap = (a: number, from: T.Vector3, to: T.Vector3, out: T.Vector3): void => { const k = Math.min(1, Math.max(0, a / .42)); out.lerpVectors(from, to, k); out.y += .42 * 4 * k * (1 - k); };
-      chip.visible = li > 1.05 && (!shot || li < 6); v.set(POND.x - .17 + .012 * Math.sin(t * 2.1), .066, POND.z + .06 + .010 * Math.cos(t * 1.7)); leap(li - 1.05, over.set(things.Li!.at.x + .05, .10, things.Li!.at.z + .18), v, chip.position); chip.rotation.set(.28, t*.28, -.16); chip.scale.setScalar(1 - .92 * smooth(2, 6.1, li));
+      const li=A('Li'),na=A('Na');
+      const leap=(age:number,from:T.Vector3,to:T.Vector3,out:T.Vector3,side:number):void=>{
+        if(!shot){
+          const k=Math.min(1, Math.max(0,(age-1.05)/.42));
+          out.lerpVectors(from,to,k);
+          out.y+=.42*4*k*(1-k);
+          return;
+        }
+        const hand=shot.reach??0;
+        const k=ease(.91,1.47,age);
+        // The piece follows the pointer all the way to the meniscus.
+        // A quick tap traverses the same path from the resting cut.
+        const q=.89*hand+(1-.89*hand)*k;
+        out.lerpVectors(from,to,Math.max(0,q));
+        out.x+=Math.min(0,q)*side*.32;
+        out.z+=.19*(shot.cross??0)*(1-k);
+        out.y+=.172*4*Math.max(0,q)*(1-q);
+      };
+      const onWater=(a:number)=>shot?a<6&&(a>.91||a===.91&&shot.testing===true):a>1.05;
+      chip.visible=onWater(li);
+      v.set(POND.x-.17+.012*Math.sin(t*2.1),.066,POND.z+.06+.010*Math.cos(t*1.7));
+      leap(li,over.set(things.Li.at.x+.131,.044,things.Li.at.z+.214),v,chip.position,1);
+      chip.rotation.set(.28,t*.28,-.16);
+      chip.scale.setScalar(1-.92*smooth(2,6.1,li));
       const run = (s: number, out: T.Vector3): T.Vector3 => { const a = s * 2.6 + .9 * Math.sin(s * 1.9), q = .20 + .035 * Math.sin(s * 3.3); return out.set(POND.x + .055 + Math.cos(a) * q * .82, .078, POND.z + Math.sin(a) * q * .8); };
-      ball.visible = na > 1.05 && (!shot || na < 6); run(t, v); leap(na - 1.05, over.set(things.Na!.at.x - .06, .12, things.Na!.at.z + .18), v, ball.position); ball.scale.setScalar(1.06 - .99 * smooth(1.5, 5.55, na));
-      const wetA = smooth(1.42, 1.7, li) * Number(chip.visible), wetB = smooth(1.42, 1.7, na) * Number(ball.visible);
+      ball.visible=onWater(na);
+      run(t,v);
+      leap(na,over.set(things.Na.at.x-.131,.044,things.Na.at.z+.214),v,ball.position,-1);
+      ball.scale.setScalar(1.06-.99*smooth(1.5,5.55,na));
+      // The sodium too is an angular chip until the reaction melts it.
+      if(shot&&ball.visible&&na<1.5){
+        chip.position.copy(ball.position);chip.scale.setScalar(1);
+        chip.visible=true;ball.visible=false;
+      }
+      const wetA = smooth(1.42, 1.7, li) * Number(chip.visible&&li<6), wetB = smooth(1.42, 1.7, na) * Number(ball.visible);
       drops.value[0]!.set(chip.position.x, chip.position.z, (.10 + .30 * burst(1.45, .03, .5, li)) * wetA, 22); drops.value[1]!.set(ball.position.x, ball.position.z, (.20 + .30 * burst(1.45, .03, .5, na)) * wetB, 34);
       for (let i = 0; i < mist.count; i++) { const own_ = i % 5 < 2, u = (t * (.55 + .3 * rnd(i)) + rnd(i + 3)) % 1; if (own_) v.copy(chip.position); else run(t - u * .55, v);
         mist.set(i, v.x + (rnd(i + 7) - .5) * .05 * (1 + u * 3), .075 + u * (.16 + .12 * rnd(i + 5)), v.z + (rnd(i + 8) - .5) * .05 * (1 + u * 3), .22 + u * .9, (1 - u) * smooth(0, .12, u) * (own_ ? .7 * wetA : wetB), rnd(i + 11)); }
