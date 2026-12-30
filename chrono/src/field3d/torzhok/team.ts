@@ -27,10 +27,10 @@ export function draught(assets:Wardrobe,air:Air,shaft:boolean){
   h.mesh.material.uniforms.fresh.value=shaft?.84:.039;
   collar(h.mesh,shaft);
   root.add(h.mesh);
-  const bits=[new T.Vector3(),new T.Vector3()], breast=bits[0].clone();
+  const bits=[new T.Vector3(),new T.Vector3()], breast=bits[0].clone(),runners=bits.map(b=>b.clone());
   const ground=surfaceHeight(r.x,0),x=shaft?0:1.017,step=shaft?1.748:1.812;
   return {
-    root,bits,breast,
+    root,bits,breast,runners,
     pose(t:number,clock:number,d:number,roadY:number,z:number){
       const go=ease(shaft?84.64:84.18,shaft?85.64:85.19,t);
       const advance=shaft?.075*go:-.188+.35*go+.053*go*Math.sin(d*.86);
@@ -46,6 +46,9 @@ export function draught(assets:Wardrobe,air:Air,shaft:boolean){
       root.position.set(x+r.x,roadHeight(z+front)-ground-roadY,front);
       root.updateMatrix();
       for(const [i,b] of bits.entries())b.set((1-2*i)*.075,1.447,-1.315).applyMatrix4(head).applyMatrix4(root.matrix);
+      for(const [i,runner] of runners.entries()){
+        runner.set((1-2*i)*.208,1.563,.418).applyMatrix4(h.mesh.matrix).applyMatrix4(root.matrix);
+      }
       breast.set(0,1.244,-.631).applyMatrix4(h.mesh.matrix).applyMatrix4(root.matrix);
     }
   };
@@ -92,7 +95,7 @@ function shade(frame:T.Group){
 export function team(root:T.Group,assets:Wardrobe,air:Air){
   const frame=new T.Group(),box=new T.Group(),a=draught(assets,air,true),b=draught(assets,air,false);
   const spare=leather(frame,2);
-  const line=leather(frame),shadow=shade(frame),bag=satchel(frame);
+  const line=leather(frame,12,.009),shadow=shade(frame),bag=satchel(frame);
   const roll=kibitka(box,assets),mud=splashes(frame);
   frame.add(box,a.root,b.root);root.add(frame);frame.visible=false;
   const v=new T.Vector3(),w=v.clone(),u=v.clone(),uMatrix=new T.Matrix4();
@@ -116,12 +119,15 @@ export function team(root:T.Group,assets:Wardrobe,air:Air){
       for(let i=0;i<2;i++){
         const s=2*i-1;
         v.set(.211+s*.28,1.16,1.032).lerp(w.copy(hands[i]).applyMatrix4(uMatrix),take);
-        const sag=mix(.046,.042,take)-.021*start;
+        const sag=mix(.052,.028,take)-.014*start;
         // Thread the lines past the cheeks of the collar.
         for(const [j,h] of [a,b].entries()){
           w.copy(h.breast);w.x+=s*.366;w.y+=.246;
-          line(2*j+i,v,w,sag,s*.035);
-          line(4+2*j+i,w,h.bits[i],.043,s*.041);
+          // A low hand cannot pull a straight line through the croup.
+          // Pass the rein through the terret on the rear backstrap.
+          line(2*j+i,v,h.runners[i],sag,s*.021);
+          line(4+2*j+i,h.runners[i],w,.013,s*.041);
+          line(8+2*j+i,w,h.bits[i],.018,s*.048);
         }
       }
     },

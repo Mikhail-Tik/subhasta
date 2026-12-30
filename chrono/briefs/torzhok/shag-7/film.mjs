@@ -19,8 +19,11 @@ const hush=!!process.env.HUSH;
 // before the overlap check with the continuous run. Keep the same absolute
 // frame numbers for the warmup and the selected span.
 const cues=[0,31,35,36,40,41,43,49,59,70,71.4,75,79,80,87,88,94,95,96,97,98,99,100,101,102,116,135.9,137,139];
-const frames=preview?(process.env.SHOTS||'0 4 10 16 22 24 25 31 33 36 37 37.5 38 39 40 41 42 43 49 57 62 68 71 74 75 79 80 81 83 85 88 89 90 91 92 93 94 95 95.5 96 97 98 99 100 101 102 104 105 106 107 108 109 110 111 112 114 115 116 118 120 122 124 126 127').split(' ').map(Number):
+const selected=preview?(process.env.SHOTS||'0 4 10 16 22 24 25 31 33 36 37 37.5 38 39 40 41 42 43 49 57 62 68 71 74 75 79 80 81 83 85 88 89 90 91 92 93 94 95 95.5 96 97 98 99 100 101 102 104 105 106 107 108 109 110 111 112 114 115 116 118 120 122 124 126 127').split(' ').map(Number):
   [...cues.filter(at=>at*fps<start),...Array.from({length:count},(_,i)=>(start+i)/fps)];
+// An input reaches the controls between renders, against the previous
+// scene clock. In a sparse preview include the same frame before the reply.
+const frames=selected.flatMap((t,i)=>t===139&&selected[i-1]!==4169/30?[4169/30,t]:[t]);
 const width=Number(process.env.W||1280),height=width*9/16;
 const opt=['--no-sandbox','--enable-webgl','--ignore-gpu-blocklist','--enable-unsafe-swiftshader'];
 if(process.env.MESA)opt.push('--use-gl=angle','--use-angle=gl-egl','--disable-software-rasterizer','--ozone-platform=headless','--enable-gpu');

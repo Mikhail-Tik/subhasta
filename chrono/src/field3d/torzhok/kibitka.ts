@@ -207,6 +207,8 @@ export function collar(horse:T.Object3D,shaft:boolean) {
       tack.line([[s*.327,1.116,z],[s*.29,1.358,z],[s*.148,1.473,z],[0,1.501,z]],.016,hide);
       tack.oval([s*.342,1.105,z],[.025,.023,.02],brass);
     }
+    tack.stick([s*.181,1.425,.418],[s*.208,1.536,.418],.01,0x675032);
+    tack.add(new T.TorusGeometry(.027,.005,6,13),0x987341,[s*.208,1.563,.418]);
     tack.add(new T.TorusGeometry(.046,.009,7,18).rotateY(Math.PI/2),brass,[s*.333,1.29,-.61]);
   }
   if(shaft)tack.oval([0,1.491,.142],[.211,.079,.139],0x453428);

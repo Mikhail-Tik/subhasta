@@ -24,7 +24,7 @@ function carrier(root:T.Group,assets:Wardrobe,air:Air) {
   axle.rotation.y=Math.PI;
   const driver=person(assets,5,'cap',0x715344,0x464033);
   lamplight(driver);axle.add(driver.man);
-  const line=leather(axle,4,.009),hand=[carried(driver,'handR'),carried(driver,'handL')];
+  const line=leather(axle,6,.009),hand=[carried(driver,'handR'),carried(driver,'handL')];
   const palm=new T.Vector3(),guide=palm.clone();
   const wheels=[-1,1].map(s=>{
     const wheel=new Batch();
@@ -84,8 +84,9 @@ function carrier(root:T.Group,assets:Wardrobe,air:Air) {
       guide.copy(horse.breast);
       guide.x+=s*.366;
       guide.y+=.246;
-      line(i,palm,guide,.073,s*.041);
-      line(i+2,guide,horse.bits[i],.046,s*.043);
+      line(i,palm,horse.runners[i],.034,s*.035);
+      line(i+2,horse.runners[i],guide,.015,s*.037);
+      line(i+4,guide,horse.bits[i],.018,s*.043);
     }
     return {x,z};
   };
