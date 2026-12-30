@@ -13,7 +13,7 @@ import { strokes } from './signs';
 
 /* dream.ts — the cloth of the desk under the feet of one a card tall. The unit is ten centimetres. The lightest stand nearest; kin stand in
    a row, the weights go away from the viewer, towards the lamp and towards the one who sleeps. Where each stands is told by order.ts. */
-export interface ActionView { index:number; age:number; clock:number; chalk:number; link:number; bare?:boolean; across?:number; reach?:number; cross?:number; row?:number; testing?:boolean }
+export interface ActionView { order?:readonly number[]; phase?:string; index:number; age:number; clock:number; chalk:number; link:number; bare?:boolean; across?:number; reach?:number; cross?:number; row?:number; testing?:boolean }
 const STEP = { x: 1.24, z: 1.10 };
 const LAMP = new T.Vector3(4.7, 2.45, -9.0);
 const POND = new T.Vector3(.02, 0, .10), WET = .36;
@@ -162,10 +162,10 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   scene.add(splinters);
   const fragment = new T.Object3D();
   let previousFlight = -1;
-  function scatter(age: number) {
+  function scatter(age: number, moving=false) {
     splinters.visible = age > 0;
     const flight = Math.min(age, .42);
-    if (!splinters.visible || flight === previousFlight) return;
+    if (!splinters.visible || !moving && flight === previousFlight) return;
     previousFlight = flight;
     const origin = things.S!.at;
     for (let i = 0; i < splinters.count; ++i) {
@@ -239,7 +239,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
     const d = Math.max(0, (t - (COMES.Na! - .34)) / .34); if (d > 0) out.set(home.x, 1.2 * (1 - d * d), home.z); return out;
   };
   return {
-    scene, cloth, things, tall, desk, chip, ball, pond, fires, splints, own, guest, ember,
+    scene, cloth, things, tall, desk, chip, ball, pond, fires, splints, own, guest, ember, rag, ribbon, raw:{still,deep,level,fill,rag,earths,amber,crumb,splinters,green,thread},
     complete(batch:Portion[]){
       addPortions(batch);
       const coal=batch.find(p=>p.item==='ember');
@@ -247,7 +247,8 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
     },
     /** the night at a moment, `t` seconds from its first look; answers how the ground shakes the one who stands on it */
     step(t: number, shot?:ActionView): number {
-      const age = (i: number): number => shot ? i === shot.index ? shot.age : i < shot.index ? 15 + (shot.index - i) * 6 : -30 : t - COMES[FIRST[i]!.sign]!;
+      const rank = (i:number) => shot?.order?.indexOf(i) ?? i;
+      const age = (i: number): number => shot ? i === shot.index ? shot.age : rank(i) < rank(shot.index) ? 15 + (rank(shot.index) - rank(i)) * 6 : -30 : t - COMES[FIRST[i]!.sign]!;
       const A = (g: string): number => age(FIRST.findIndex(e => e.sign === g));
       LIT.time.value = shot?.clock ?? t; const asleep = t > NIGHT.shut + .28; desk.step(t); lamp.shadow.normalBias = asleep ? .010 : .045; lamp.shadow.bias = asleep ? -.00008 : -.0004;
       const br = Math.sin(LIT.time.value * 1.35); breathing.value = 0; cloth.uniforms.breath.value = asleep ? .35 + .5 * Math.max(0, br) : 0;
@@ -259,25 +260,31 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       pond.scale.set(wetRadius, wetRadius, wetRadius);
       cloth.uniforms.pond.value.z = asleep ? WET * wetRadius : .0005;
       /* the lamp sinks for those who are seen only in the dark */
-      const on = asleep ? lampAt(t) : 1; cloth.uniforms.dusk.value = on; lamp.intensity = 820 * on; foot.intensity = 150 * on; LIT.glow.value.setRGB(1, .60, .275).multiplyScalar(820 / Math.PI * on); cloth.uniforms.glow.value.copy(LIT.glow.value); scene.environmentIntensity = .22 + .78 * on; window_.intensity = .30 * (.55 + .45 * on); wick.material.color.setRGB(26, 14, 5).multiplyScalar(.04 + .96 * on); he.material.color.setRGB(.74, .74, .78).multiplyScalar(.20 + .80 * on);
-      still.visible = asleep && (!shot || shot.index >= 11); fill.visible = rag.visible = asleep && (!shot || shot.index >= 13);
+      let on = asleep ? lampAt(t) : 1;
+      if(shot){
+        on = shot.index===11 && shot.phase==='try' ? 1-.90*T.MathUtils.clamp(shot.reach??0,0,1) :
+          [11,12].includes(shot.index) && ['come','try','show'].includes(shot.phase??'')
+            ? T.MathUtils.lerp(on,1,shot.across??0) : 1;
+      }
+       cloth.uniforms.dusk.value = on; lamp.intensity = 820 * on; foot.intensity = 150 * on; LIT.glow.value.setRGB(1, .60, .275).multiplyScalar(820 / Math.PI * on); cloth.uniforms.glow.value.copy(LIT.glow.value); scene.environmentIntensity = .22 + .78 * on; window_.intensity = .30 * (.55 + .45 * on); wick.material.color.setRGB(26, 14, 5).multiplyScalar(.04 + .96 * on); he.material.color.setRGB(.74, .74, .78).multiplyScalar(.20 + .80 * on);
+      still.visible = asleep && (!shot || A('P') > -20); fill.visible = rag.visible = asleep && (!shot || A('Cl') > -20);
       const dropHeight=shot?1.56:3.9;
       let jolt = 0, near = 99, by = 'Li'; const w = cloth.uniforms.wrote.value;
       FIRST.forEach((e, i) => {
         const g = things[e.sign]!, a = age(i), gas = e.volume === null && e.sign !== 'F', from = !shot && e.sign === 'Na' ? DOUBT.from - COMES.Na! : -FALL;
-        g.body.visible = gas ? asleep && (!shot || shot.index >= i) : a > from; if (g.with) g.with.visible = a > .15;
+        g.body.visible = gas ? asleep && (!shot || a > -20) : a > from; if (g.with) g.with.visible = a > .15;
         if (!shot && e.sign === 'Na' && a < 0) { sodium(t, g.body.position); g.body.rotation.set(.35 * Math.sin(t * 1.9) * Math.min(1, -a), -.16 + a * 1.1 * smooth(0, 1, -a), .25 * Math.sin(t * 1.3) * Math.min(1, -a)); }
         else { const f = gas ? 0 : Math.min(1,Math.max(0, -a / FALL)); g.body.position.set(g.at.x, -.012 + dropHeight * (1 - (1 - f) ** 2), g.at.z);
           /* the dense ones spring back from the wool, and rock before they lie */
           if(shot && e.sign!=="Li")g.body.rotation.x=g.body.rotation.z=0;
           const up = ({ Al: .17, Si: .10, S: .07, F: .06, Mg: .06 } as Record<string, number>)[e.sign] ?? 0; if (up && a > 0) { const T1 = .30, T2 = .17, u = a < T1 ? a / T1 : a < T1 + T2 ? (a - T1) / T2 : 0; g.body.position.y += (a < T1 ? up : up * .22) * 4 * u * (1 - u); g.body.rotation.z = up * 1.5 * Math.sin(a * 13) * Math.exp(-a * 4.2); g.body.rotation.x = up * Math.sin(a * 10 + 1) * Math.exp(-a * 4.2); }
           if (e.sign === 'P') { g.body.position.y = .05 + dropHeight * (1 - (1 - f) ** 2) + (a > 0 ? .035 * Math.exp(-a * 2.4) * Math.sin(a * 9) : 0); g.body.rotation.z = .05 * Math.sin(a * 7) * Math.exp(-Math.max(0, a) * 2); } if (e.sign === 'Na') g.body.rotation.set(0, -.16, 0); if(shot && e.sign==='Li')g.body.rotation.set(0,.20,0); }
-        const hit = gas || e.sign === 'P' ? (asleep ? 1 : 0) : a < 0 ? 0 : Math.min(1, a / .07) * (1 + .30 * burst(.05, .04, .16, a)); const open_ = g.slab ? smooth(.4, .75, a) : 0; cloth.dent(i, { x: g.at.x, z: g.at.z + .13 * open_, r: g.r * 1.02 + .12 * open_, deep: shot&&shot.index<i?0:Math.min(1, g.deep * hit) });
+        const hit = gas || e.sign === 'P' ? (asleep ? 1 : 0) : a < 0 ? 0 : Math.min(1, a / .07) * (1 + .30 * burst(.05, .04, .16, a)); const open_ = g.slab ? smooth(.4, .75, a) : 0; cloth.dent(i, { x: g.at.x, z: g.at.z + .13 * open_, r: g.r * 1.02 + .12 * open_, deep: shot&&a===-30?0:Math.min(1, g.deep * hit) });
         if (a >= 0) { if (!gas && a < near) { near = a; by = e.sign; } jolt += (gas ? 0 : e.sign === 'P' ? .25 : dense(e.sign)) * Math.exp(-a / .16) * Math.sin(a * 42) * .020; }
         const say = SAY[e.sign]!; w[i] = a < say ? -1 : 1.05 * smooth(0, 1, (a - say) / .75);
         if (spot(e.sign).column) w[14 + spot(e.sign).row] = a < say + .55 ? -1 : 1.05 * smooth(0, 1, (a - say - .55) / (e.sign === 'Na' ? .7 : .4));
         if (shot && i === shot.index) {
-          w[i] = shot.chalk;
+          w[i] = i>=7 && shot.phase!=='pair' && shot.phase!=='leave' ? -1 : shot.chalk;
           if (spot(e.sign).column) w[14 + spot(e.sign).row] = shot.link;
         }
         if (g.slab) { const k = Math.min(1, Math.max(0, (a - .34) / .44)); g.slab.m.rotation.x = 1.43 * k * k * (1 - .10 * Math.sin(k * Math.PI)) + (k >= 1 ? -.07 * Math.abs(Math.sin((a - .78) * 13)) * Math.exp(-(a - .78) * 6) : 0); g.slab.m.position.set(0, g.slab.low + .030 * k, g.slab.far + .02 * k); for (const s of g.skin) s.own.dull.value = (e.sign === 'Li' ? .66 : .62) * smooth(1.2, e.sign === 'Li' ? 8.5 : 6, a); }
@@ -335,7 +342,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       ribbon.material.emissive.setRGB(mg*2,mg*2,mg*2);
       const lit = be > mg ? earths[0]! : earths[1]!; flash.position.copy(lit.position).setY(.34); flash.intensity = 26 * Math.max(be, mg);
       emberSkin.own.hot.value = .73 * smooth(.2, 1, A('C')); ember.visible = A('C') > 0;
-      { const red = ease(.75, 1.35, A('Si')) * (1 - ease(1.7, 3.6, A('Si'))); things.Si!.skin.forEach((s) => { s.own.hot.value = .60 * red; }); if (A('Si') > 0) emberSkin.own.hot.value = .60 + .32 * red; ember.scale.setScalar(1 - .45 * smooth(0, 3.2, A(shot?'C':'Si'))); guest.intensity = 0; if (red > .01) { guest.position.copy(things.Si!.at).setY(.36); guest.color.setRGB(1, .22, .05); guest.intensity = 1.1 * red; } }
+      { const red = shot ? 0 : ease(.75, 1.35, A('Si')) * (1 - ease(1.7, 3.6, A('Si'))); things.Si!.skin.forEach((s) => { s.own.hot.value = .60 * red; }); if (A('Si') > 0) emberSkin.own.hot.value = .60 + .32 * red; ember.scale.setScalar(1 - .45 * smooth(0, 3.2, A(shot?'C':'Si'))); guest.intensity = 0; if (red > .01) { guest.position.copy(things.Si!.at).setY(.36); guest.color.setRGB(1, .22, .05); guest.intensity = 1.1 * red; } }
       /* the water sinks, and where the air touches it, it shines: greenish, cold, uneven */
       const pa = A('P'), wl = .37 + (pa > 0 ? .012 * Math.sin(pa * 15) * Math.exp(-pa * 2) : 0) - .27 * ease(1.05, 2.5, pa), ph = smooth(1.2, 2.2, pa) * (1 - .55 * smooth(3.4, 5, pa)); level.position.y = wl; deep.scale.y = Math.max(.01, wl - .03);
       things.P!.skin.forEach((s) => { s.own.over.value = wl * 1.02; s.own.self.value.setRGB(.13 * ph, .50 * ph, .21 * ph).multiplyScalar(.85 + .15 * Math.sin(t * 3.1) * Math.sin(t * 1.7)); });
@@ -348,10 +355,10 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       const n = tip('N'), sm = smooth(.6, .9, A('N')) * (1 - .8 * smooth(4, 12, A('N'))); for (let i = 0; i < smoke.count; i++) { const u = (t * .28 + i / smoke.count) % 1; smoke.set(i, n.x + .07 * Math.sin(u * 7 + t * .7) * u, n.y + u * .75, n.z + .05 * Math.cos(u * 6) * u, .12 + u * .8, (1 - u) * smooth(0, .1, u) * .8 * sm, rnd(i)); } smoke.done();
       const o = tip('O'); own.position.set(o.x, o.y + .16, o.z); own.color.setRGB(1, .52, .18); own.intensity = (1.5 + .25 * Math.sin(t * 17) * Math.sin(t * 7.3)) * flare;
       const sa = A('S'), su = smooth(.75, 1.2, sa) * (1 - .35 * smooth(4, 6, sa)); fires.S.u.power.value = su; fires.S.mesh.visible = su > .01; crumb.visible = sa > .06; { const k = Math.min(1, Math.max(0, sa / .40)); crumb.position.set(things.S!.at.x - .30 * k, .022 + .22 * 4 * k * (1 - k), things.S!.at.z + .10 * k); crumb.scale.setScalar(1 - .5 * smooth(1, 4, sa)); }
-      amber.visible = sa > 1; { const k = .12 + .72 * smooth(1, 3.4, sa); amber.scale.set(k, k, k); } if (sa > .7 && A('Cl') < .5) { guest.position.copy(fires.S.mesh.position).setY(.22); guest.color.setRGB(.16, .30, 1); guest.intensity = 1.5 * su * (.9 + .1 * Math.sin(t * 13)); }
-      scatter(sa);
+      amber.visible = sa > 1; { const k = .12 + .72 * smooth(1, 3.4, sa); amber.scale.set(k, k, k); } if (sa > .7 && (shot ? shot.index===12 : A('Cl') < .5)) { guest.position.copy(fires.S.mesh.position).setY(.22); guest.color.setRGB(.16, .30, 1); guest.intensity = 1.5 * su * (.9 + .1 * Math.sin(t * 13)); }
+      scatter(sa,!!shot);
       /* fire goes round the ingot and leaves it as it was */
-      const al = A('Al'), nearIt = ease(.55, 1.15, al) * (1 - ease(1.95, 2.6, al)); splints.Al.visible = al > .5 && al < 2.65; splints.Al.position.set(things.Al!.at.x - 1.15 + .37 * nearIt, .03 + 1.6 * (1 - nearIt), things.Al!.at.z + .13);
+      const al = A('Al'), nearIt = ease(.55, 1.15, al) * (1 - ease(1.95, 2.6, al)); splints.Al.visible = !shot && al > .5 && al < 2.65; splints.Al.position.set(things.Al!.at.x - 1.15 + .37 * nearIt, .03 + 1.6 * (1 - nearIt), things.Al!.at.z + .13);
       fires.Al.mesh.visible = splints.Al.visible; fires.Al.mesh.position.set(splints.Al.position.x + Math.sin(1.22) * .69 * K, splints.Al.position.y + Math.cos(1.22) * .69 * K - .03, splints.Al.position.z); fires.Al.u.lean.value = .10 * nearIt; fires.Al.u.power.value = 1; if (splints.Al.visible) { guest.position.copy(fires.Al.mesh.position).y += .14; guest.color.setRGB(1, .52, .18); guest.intensity = 1.1 * (.9 + .1 * Math.sin(t * 17)); }
       /* chlorine is the heavier: it sinks as a slow thread into the glass, fills it from below, runs over the rim and lies down on the grass */
       const c = things.Cl!.at, ca = A('Cl'), up = smooth(.5, 2.3, ca), spill = smooth(2.0, 3.6, ca); fill.visible = asleep && ca > .4; fill.scale.y = .02 + .22 * up;
@@ -368,7 +375,8 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
         mist.mesh.visible = chip.visible || ball.visible;
         puff.mesh.visible = near < 1.6;
         brown.mesh.visible = ba >= 0 && ba < 1.8;
-        green.mesh.visible = thread.mesh.visible = ca > -1.5;
+        // In the trial the glass is already filled. A falling stream would cross the fingers.
+        green.mesh.visible = thread.mesh.visible = false;
         smoke.mesh.visible = A('N') > .50 && A('N') < 6;
       }
       return jolt;

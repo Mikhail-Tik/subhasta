@@ -5,7 +5,7 @@ import { read, tableTurn, problem } from './guide';
 import { sequence, first, trial } from './playScore';
 import './lesson.css';
 
-export interface Moment {index:number;sign:string;phase:string;age:number;clock:number;film:number;acted:boolean;sample?:number;error?:number;auto?:boolean}
+export interface Moment {order?:readonly number[];index:number;sign:string;phase:string;age:number;clock:number;film:number;acted:boolean;sample?:number;error?:number;auto?:boolean}
 export interface Controls {
   hold(yes:boolean):void; restart():void; signal:AbortSignal;
   preview?:(n:number,phase:string,age:number)=>void;
@@ -13,8 +13,8 @@ export interface Controls {
   back?:(n:number,phase?:string)=>void;seek?:(n:number,phase:string,age:number)=>void;
 }
 
-export function moments(index:number,prelude=false){
-  const line=sequence(), spans:{phase:string,start:number,length:number}[]=[];
+export function moments(index:number,prelude=false,order?:readonly number[]){
+  const line=sequence(order), spans:{phase:string,start:number,length:number}[]=[];
   let total=0;
   line.back(index,prelude?'prelude':first(index));
   while(line.s.index===index&&line.s.phase!=='desk'){
@@ -32,7 +32,7 @@ const close=`<button class="ml-close" data-go="resume" aria-label="Закрыт�
 export function lesson(root:HTMLElement,c:Controls){
   const {signal}=c;
   const ears=hear(root,signal);
-  const desk=cards(root,signal,ears.play,()=>jump(0));
+  const desk=cards(root,signal,ears.play,()=>{desk.close();ears.clear();c.restart();resume()});
   let s:Moment={index:0,phase:'catch',sign:'Li',age:0,clock:0,film:0,acted:false};
   let muted=false;
   const bar=document.createElement('nav');
@@ -113,7 +113,7 @@ export function lesson(root:HTMLElement,c:Controls){
         </section>`;
     }else{
       const n=s.index, end=isFinal(), pre=s.phase==='prelude';
-      const route=moments(n,pre);
+      const route=moments(n,pre,s.order);
       const part=route.spans.find(v=>v.phase===s.phase);
       const at=part?part.start+Math.min(part.length-.01,s.age):0;
       dialog.innerHTML=`<section class="ml-paper">${close}
@@ -151,7 +151,7 @@ export function lesson(root:HTMLElement,c:Controls){
     }
     if(index!==undefined)jump(+index);
     if(go==='before')jump(0,'prelude');
-    if(go==='end'||go==='repeat'&&isFinal())jump(13,'desk');
+    if(go==='end'||go==='repeat'&&isFinal())jump(s.order?.at(-1)??13,'desk');
     else if(go==='repeat'){
       const n=s.index;
       jump(n,s.phase==='prelude'?'prelude':n===7&&['place','pair','leave'].includes(s.phase)?'place':

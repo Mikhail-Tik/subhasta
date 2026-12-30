@@ -38,7 +38,7 @@ export async function mendeleev(host:HTMLElement){
   const lab=trials(stage),t=touch();
   const ui=hints(root,stage,hand,lab);
   const frozen=()=>held||document.hidden||ended||signal.aborted;
-  const input=playInput(stage.canvas,s,t,{signal,targets:ui.targets,frozen,access,commit,replay:back,duration:score.duration});
+  const input=playInput(stage.canvas,s,t,{signal,targets:ui.targets,columns:ui.columns,frozen,access,commit,replay:back,duration:score.duration});
   const controls={signal,hold,restart,targets:ui.targets,fast:input.fast,back,seek,preview,access,
     prelude(){back(0,'prelude')}
   };
@@ -56,7 +56,7 @@ export async function mendeleev(host:HTMLElement){
     else{access();if(capture&&!ended)paint()}
 
   }
-  function restart(){back(0)}
+  function restart(){score.reshuffle();back(0)}
   function back(n:number,p?:string){seek(n,p??first(n),0)}
   function seek(n:number,p:string,a:number){
     ended=false;idle=0;input.reset();s.auto=false;
@@ -77,9 +77,10 @@ export async function mendeleev(host:HTMLElement){
     const {px,py}=input.step(dt,score.duration());
     const {film,phase}=s;
     const {world}=stage;
-    const shake=world.step(film,phase==='prelude'?undefined:{index:phase==='desk'?-1:s.index,age:s.sample,clock:s.clock,chalk:s.ink,link:s.line,bare:phase==='desk',across:across(s),testing:phase==='try'||phase==='show',...t});
-    hand.step(s,t.reach);
+    lab.prepare(s);
+    const shake=world.step(film,phase==='prelude'?undefined:{index:phase==='desk'?-1:s.index,order:s.order,phase,age:s.sample,clock:s.clock,chalk:s.ink,link:s.line,bare:phase==='desk',across:across(s),testing:phase==='try'||phase==='show',...t});
     lab.respond(s,t);
+    hand.step(s,t.reach,lab.grip,lab.active);
     const look=playView(s,stage.camera.aspect,shake,px,py);
     stage.draw(s.clock,look,phase==='prelude'?lids(film):0);
     ui.draw(s,t,input.started());
@@ -122,7 +123,7 @@ export async function mendeleev(host:HTMLElement){
   function changed(){
     input.cancel();
     if(s.phase!=='land'&&s.phase!=='show')Object.assign(t,touch());
-    if(s.phase==='pair'&&s.index===7)t.row=0;
+    if(s.phase==='pair')t.row=s.index-7;
   }
   function commit(){
     score.advance(true);changed();

@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { FIRST } from './elements';
 import { ease, smooth } from './hours';
+import { bench, testing } from './puzzle';
 import { across, type Beat } from './playScore';
 import type { Stage } from './playStage';
 
@@ -21,9 +22,36 @@ const point=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 export function trials({world}:Stage){
   const {things}=world;
   const live=world.raw;
+  const home=FIRST.map(e=>things[e.sign].at.clone());
+  // The question is asked on clear cloth. Until a placement, the location
+  // of the reaction must not preselect a gap. This also moves gas and light.
+  function prepare(s:Beat){
+    for(let i=8;i<FIRST.length;i++){
+      const at=things[FIRST[i].sign].at;
+      if(i===s.index&&testing(s)){
+        const [x,z]=bench(i);
+        at.set(x,0,z);
+      }else at.copy(home[i]);
+    }
+    if(!world.raw)return;
+    const {raw, ribbon, fires}=world.raw;
+    const at=things.Mg.at;
+    raw.earths[1].position.set(at.x-.34,.012,at.z+.12);
+    ribbon.position.copy(raw.earths[1].position);
+    fires.Mg.mesh.position.copy(ribbon.position);
+    const sulfur=things.S.at;
+    raw.amber.position.set(sulfur.x-.30,.012,sulfur.z+.10);
+    fires.S.mesh.position.set(sulfur.x-.30,.03,sulfur.z+.10);
+  }
   const splints=live?.splints;
   const start=point(),end=point(),hold=point();
-  const tip=point(),direction=point();
+  const tip=point(),direction=point(),grip=point();
+  let active=false;
+  const knob=live?new T.Mesh(new T.CylinderGeometry(.059,.059,.058,20).rotateX(Math.PI/2),new T.MeshStandardMaterial({color:0xbe803b,metalness:.62,roughness:.30})):null;
+  if(knob&&live){
+    const edge=new T.Mesh(new T.BoxGeometry(.098,.012,.015),new T.MeshStandardMaterial({color:0xf8ca78}));
+    edge.position.z=.034;knob.add(edge);live.scene.add(knob);
+  }
   const O=(splints?.O.children[1] as T.Mesh<T.BoxGeometry,T.MeshStandardMaterial>|undefined);
   if(O)O.material=O.material.clone();
   const lamp=(p:T.Vector3,u:number)=>{
@@ -35,18 +63,35 @@ export function trials({world}:Stage){
     const p=things[g].at;
     if(g==='Li'||g==='Na'){
       const side=g==='Li'?1:-1;
-      start.set(p.x+.221*side,.047,p.z+.255);
+      start.set(p.x+.221*side,.149,p.z+.255);
       end.set(.02,.06,.10);
     }else if(g==='C'){
       end.set(p.x+.22,.056,p.z+.1);
       start.copy(end).add(direction.set(.245,.315,0));
     }else if(g==='N'||g==='O'){
-      start.set(p.x+.197,.594,p.z);
+      start.set(p.x+.197,.514,p.z);
       end.set(p.x,.394,p.z);
+    }else if(g==='F'){
+      start.set(p.x+.54,.44,p.z+.12);
+      end.set(p.x+.233,.157,p.z+.13);
+    }else if(g==='Mg'||g==='S'){
+      end.set(p.x-(g==='Mg'?.241:.30),g==='Mg'?.232:.052,p.z+.108);
+      start.copy(end).add(direction.set(-.32,.29,0));
+    }else if(g==='P'){
+      start.set(4.53,.566,-9.36);
+      end.set(4.62,.403,-9.36);
+    }else if(g==='Cl'){
+      start.set(p.x+.135,.594,p.z);
+      end.set(p.x,.326,p.z);
+    }else if(g==='Si'||g==='Al'){
+      start.set(p.x,.259,p.z);
+      end.set(p.x-(g==='Si'?.38:.10),g==='Si'?.33:.535,p.z+.08);
     }
   }
   function respond(s:Beat,t:Touch){
     const {index:i,phase:p,age:a,sign:g}=s;
+    active=false;
+    if(knob)knob.visible=false;
     target(g);
     const raw=world.raw;
     const z=across(s);
@@ -55,6 +100,49 @@ export function trials({world}:Stage){
       for(let k=0;k<14;k++)w[k]=-1;
     }
 
+    if(raw){
+      if(testing(s)){
+        raw.cloth.uniforms.wrote.value[i]=-1;
+        raw.cloth.uniforms.wrote.value[14+i-7]=-1;
+      }
+      const {still,fill,rag}=raw.raw;
+      still.position.copy(things.P.at);
+      fill.position.copy(things.Cl.at).y=.034;
+      rag.position.copy(things.Cl.at).y=.205;
+      const glass=raw.things.F.with?.children[0];
+      if(glass)glass.position.set(.27,.125,.13);
+    }
+    if(i>7&&(p==='show'||p==='predict'||p==='pair')){
+      const moved=p==='pair'?1-ease(0,.44,a):z;
+      const row=p==='pair'?i-7:t.row;
+      const body=things[g].body,set=things[g].at;
+      const x=1.48;
+      const zoom=(6.0-.607*x-.24)/(6.396+.031*row);
+      body.position.x+=moved*(x-set.x);
+      body.position.y+=moved*(.29+.015*Math.sin(s.clock*3.13));
+      body.position.z+=moved*(-3.3+(3.3-row*1.1)*zoom-set.z);
+      if(raw){
+        const {still,fill,rag,earths,amber,crumb}=raw.raw;
+        if(i===11){
+          still.position.copy(body.position).y-=.05;
+        }else if(i===13){
+          fill.position.copy(body.position).y+=.046;
+          rag.position.copy(body.position).y+=.217;
+        }else if(i===8&&moved>.06)earths[1].visible=false;
+        else if(i===12&&moved>.06){
+          amber.visible=crumb.visible=raw.fires.S.mesh.visible=raw.raw.splinters.visible=false;
+          raw.guest.intensity=0;
+        }
+      }
+      if(raw&&i===13&&moved>.01){
+        raw.raw.green.mesh.visible=false;
+        raw.raw.thread.mesh.visible=false;
+      }
+      if(moved>.01){
+        grip.copy(body.position).y+=g==='Cl'||g==='P'?.25:.08;
+        active=true;
+      }
+    }
     if(z>.001&&i===7) {
       const na=things.Na.body;
       const row=p==='pair'?0:t.row;
@@ -64,6 +152,7 @@ export function trials({world}:Stage){
       const ratio=5.58/(6.396+.031*row);
       na.position.z+=z*(-3.3+(3.3-row*1.1)*ratio-set.z);
       na.rotation.y=-.16+z*1.73;
+      grip.copy(na.position).y+=.09;active=true;
     }
     if(raw&&p==='pair'&&s.line>0){
       const light=raw.guest;
@@ -112,24 +201,89 @@ export function trials({world}:Stage){
     if(!tryNow&&p!=='show')return;
     const pick=tryNow?t.reach:t.reach+(1-t.reach)*ease(0,.55,a);
     const offset=tryNow?t.cross:0;
-    if(g==='Li'||g==='Na')return;
+    if(g==='Li'||g==='Na'){
+      if((tryNow||a<.72)&&z<.01){
+        active=true;
+        grip.copy(raw.chip.position);
+        if(!tryNow){
+          const retreat=ease(.27,.72,a);
+          grip.y+=.45*retreat;
+          grip.x+=(i===7?1:-1)*.21*retreat;
+        }
+      }
+      return;
+    }
     const u=pick;
     const k=unit(u);
-    if(g==='C'){
+    if(g==='F'){
+      const glass=raw.things.F.with?.children[0];
+      if(glass){
+        glass.position.lerpVectors(start,end,k).sub(things.F.at);
+        glass.position.x+=.11*offset;
+        grip.copy(glass.position).add(things.F.at).x+=.132;
+        active=tryNow||a<1.3;
+      }
+      return;
+    }
+    if(g==='P'&&knob){
+      knob.visible=z<.36;
+      knob.position.set(4.58,.49,-9.42);
+      knob.rotation.z=1.2-2.24*k;
+      if(tryNow||a<.71){
+        grip.copy(knob.position).z+=.051;
+        grip.y+=.05*Math.sin(knob.rotation.z);
+        grip.x+=.05*Math.cos(knob.rotation.z);
+        active=true;
+      }
+      return;
+    }
+    if(g==='Cl'){
+      if(tryNow||a<1){
+        const rag=raw.rag;
+        rag.position.lerpVectors(start,end,k);
+        rag.position.x+=.16*offset*(1-k);
+        rag.position.y-=.125*(tryNow?0:ease(.49,1,a));
+        grip.copy(rag.position).y+=.138;
+        active=tryNow||a<.56;
+      }
+      return;
+    }
+    if(g==='Si'||g==='Al'){
+      const life=tryNow?1:1-ease(.75,1.4,a);
+      if(life>0){
+        const body=things[g].body;
+        body.position.lerpVectors(start,end,k*life);
+        body.position.x+=offset*.17;
+        body.position.y-=.067+.197*(1-life);
+        body.position.y+=life*(tryNow?.023*Math.sin(s.clock*2):.056*Math.sin(8*a));
+        body.rotation.z=-.17*life*k;
+        grip.copy(body.position);active=true;
+        if(g==='Si'){
+          const coal=things.C.body;
+          const here=things.Si.at;
+          coal.position.lerp(direction.set(here.x-.97,.008,here.z+.07),life);
+          lamp(grip,.31);
+        }
+      }
+      return;
+    }
+    if(g==='C'||g==='Mg'||g==='S'){
       const life=1-ease(.61,1.22,a)*Number(!tryNow);
       const fire=fires.Al, stick=splints.Al;
       fire.mesh.visible=stick.visible=life>.01;
       if(life>.01){
         tip.lerpVectors(start,end,k);
-        tip.x+=.15*offset+.40*(1-life);
+        tip.x+=.15*offset+(g==='C'?1:-1)*.40*(1-life);
         tip.y+=.52*(1-life)+.008*Math.sin(s.clock*2.7)-Math.min(0,u)*.25;
         fire.mesh.position.copy(tip).y-=.022;
         fire.u.power.value=life;
-        stick.rotation.z=-1.22;
-        stick.rotation.y=Math.PI;
+        stick.rotation.z=g==='S'?-1.77-.54*k:g==='Mg'?-1.92:-1.95;
+        stick.rotation.y=g==='C'?Math.PI:0;
         direction.set(0,.69*.80,0).applyEuler(stick.rotation);
         stick.position.copy(tip).sub(direction);
-        lamp(tip,life);
+        grip.copy(stick.position).addScaledVector(direction,.26);
+        active=true;
+        if(g!=='S'||tryNow||a<.5)lamp(tip,life);
       }
       return;
     }
@@ -149,9 +303,10 @@ export function trials({world}:Stage){
     stick.rotation.set(0,0,Math.PI-(.36-.308*down));
     hold.set(0,.69*.80,0).applyEuler(stick.rotation);
     stick.position.copy(tip).sub(hold);
+    grip.copy(stick.position).addScaledVector(hold,.36);active=stick.visible;
     O.material.emissive.setRGB(.38,.065,.009);
     own.position.copy(tip).y+=.12;
     own.intensity=.71*intensity;
   }
-  return {start,end,respond};
+  return {start,end,home,prepare,respond,grip,get active(){return active}};
 }

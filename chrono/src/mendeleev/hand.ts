@@ -82,6 +82,9 @@ export async function hands(scene: T.Scene) {
     const sleeve = new T.Group(), a = new T.Mesh(G.sleeve, wool), b = new T.Mesh(G.cuff, linen); for (const x of [a, b]) { x.castShadow = x.receiveShadow = true; x.frustumCulled = false; sleeve.add(x); } sleeve.matrixAutoUpdate = false;
     whole.add(mesh, sleeve);
     const turns = Object.fromEntries(Object.entries(POSES).map(([k, p]) => [k, p.turns.map((v) => new T.Quaternion().setFromEuler(new T.Euler(v[0], v[1], v[2], 'YXZ')))])) as Record<Way, T.Quaternion[]>;
+    // Unlike the flat card, a narrow tool sits between the index fingertip
+    // and the thumb. The last three fingers curl out of its path.
+    const pinch = turns.hold.map((q, n) => n < 3 ? turns.rest[n].clone().slerp(q,.68) : n < 6 ? q : turns.push[n]);
     const E = new T.Vector3(), up = new T.Vector3(), X = new T.Vector3(), Z = new T.Vector3();
     return {
       whole,
@@ -90,12 +93,18 @@ export async function hands(scene: T.Scene) {
         else contact.value.w = 0;
       },
       /** the hand at a wrist and a turn, its fingers between two ways, its elbow where two bones let it (all told for a right hand) */
-      set(at: T.Vector3, turn: T.Quaternion, from: Way, to: Way, k: number, shoulder: T.Vector3, out: T.Vector3, t: number): void {
+      set(at: T.Vector3, turn: T.Quaternion, from: Way, to: Way, k: number, shoulder: T.Vector3, out: T.Vector3, t: number, spread?: number): void {
         mesh.matrix.compose(at, turn, one.setScalar(S)); one.setScalar(1);
         for (let f = 0; f < 5; f++) for (let i = 0; i < 3; i++) {
           /* the little finger leaves last and the thumb first; at rest they are never quite still */
           const late = [0, .04, .10, .16, .22][f]!, u = ease(late, .78 + late, k), n = f * 3 + i;
-          bones[n]!.quaternion.slerpQuaternions(turns[from][n]!, turns[to][n]!, u).multiply(q0.setFromAxisAngle(Z.set(0, 0, 1), .016 * Math.sin(t * (.7 + f * .13) + f * 1.9 + i)));
+          const joint = bones[n].quaternion;
+          if (spread !== undefined) {
+            joint.copy(pinch[n]);
+            if (n === 0 || n === 3) joint.premultiply(q0.setFromAxisAngle(Z.set(0,0,1), n === 0 ? spread : -spread * 1.28));
+          } else joint.slerpQuaternions(turns[from][n], turns[to][n], u);
+          const tremor = spread !== undefined && f < 2 ? .003 : .016;
+          joint.multiply(q0.setFromAxisAngle(Z.set(0, 0, 1), tremor * Math.sin(t * (.7 + f * .13) + f * 1.9 + i)));
         }
         const d = v0.copy(at).sub(shoulder), L = T.MathUtils.clamp(d.length(), UPPER - FORE + .001, FORE + UPPER - .06); d.normalize(); const x = (UPPER * UPPER - FORE * FORE + L * L) / (2 * L), h = Math.sqrt(Math.max(1e-5, UPPER * UPPER - x * x));
         /* of all the ways to bend, the nearest to the side it leans to that keeps the elbow over the desk */
@@ -117,12 +126,18 @@ export async function hands(scene: T.Scene) {
   };
 }
 
+const flat = info.poses.hold;
+const card = new T.Matrix4().makeBasis(new T.Vector3(...flat.x), new T.Vector3(...flat.y), new T.Vector3(...flat.z));
+const cardToPalm = new T.Quaternion().setFromRotationMatrix(card).invert();
+const edgePad = new T.Vector3(...flat.at).multiplyScalar(S);
+// Measured from the pads of the two bent digits, in the frame of the card.
+const smallPad = new T.Vector3(.068,.193,-.14).applyMatrix4(card).add(edgePad);
+
 /** where the wrist is and how it is turned, for a held flat thing, fingers over it and the thumb beneath: `up` through it, `back` from its edge to the hand */
-export function holds(edge: T.Vector3, up: T.Vector3, back: T.Vector3, at: T.Vector3, turn: T.Quaternion): void {
-  const p = POSES.hold, x = v0.copy(up).normalize(), y = v1.copy(back).addScaledVector(x, -back.dot(x)).normalize(), z = v2.crossVectors(x, y);
+export function holds(edge: T.Vector3, up: T.Vector3, back: T.Vector3, at: T.Vector3, turn: T.Quaternion, small = false): void {
+  const x = v0.copy(up).normalize(), y = v1.copy(back).addScaledVector(x, -back.dot(x)).normalize(), z = v2.crossVectors(x, y);
   m0.makeBasis(x, y, z); q0.setFromRotationMatrix(m0);
-  m0.makeBasis(new T.Vector3(...(p.x as [number, number, number])), new T.Vector3(...(p.y as [number, number, number])), new T.Vector3(...(p.z as [number, number, number]))); q1.setFromRotationMatrix(m0).invert();
-  turn.copy(q0).multiply(q1); at.set(...(p.at as [number, number, number])).multiplyScalar(-S).applyQuaternion(turn).add(edge);
+  turn.copy(q0).multiply(cardToPalm); at.copy(small ? smallPad : edgePad).negate().applyQuaternion(turn).add(edge);
 }
 /** a hand by where its palm looks and where its fingers go */
 export function facing(palm: T.Vector3, fingers: T.Vector3, turn = new T.Quaternion()): T.Quaternion {

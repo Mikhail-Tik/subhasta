@@ -1,0 +1,144 @@
+import * as T from 'three';
+import { facing, holds } from './hand';
+import { ease, smooth } from './hours';
+import { across, writing, type Beat } from './playScore';
+import type { Stage } from './playStage';
+
+/** Poses are solved from the actual tool on every frame, including a scrub
+ * backwards. The positions are in the cloth frame. Only IK uses arm units. */
+export function nightHands({world}:Stage) {
+  const room=world.raw;
+  if(!room)return ()=>false;
+  const {cloth,scene,desk,things}=room;
+  const {right,left}=desk.hand;
+  let arm=right;
+  const shadow = (on:boolean)=>{
+    // The small hand is the shadow caster. Its sleeve has over 22,000
+    // triangles and projects away from the trial itself, mostly offscreen.
+    for(const hand of [right,left])hand.whole.children[1].children[0].castShadow=on;
+  };
+  const q=new T.Quaternion(), palm=new T.Vector3(.259,-.79,-.03);
+  const aim=new T.Vector3(), wrist=new T.Vector3(), shoulder=new T.Vector3(), elbow=new T.Vector3();
+  const base=new T.Vector3(), up=new T.Vector3(), back=new T.Vector3(), axis=new T.Vector3();
+  const chalk=new T.Mesh(new T.CylinderGeometry(.022,.014,.215,11).translate(0,.1075,0),
+    new T.MeshStandardMaterial({color:0xf5efda,roughness:1}));
+  chalk.visible=false;
+  scene.add(chalk);
+  const vertical=new T.Vector3(0,1,0);
+
+  // The elbow comes from the near-right edge. At the wide view, the
+  // camera is looking down the columns, from the +X side of the cloth.
+  function finish(scale:number,over:number,t:number,close:number,spread?:number) {
+    arm.whole.visible=true;
+    arm.whole.position.setScalar(0);
+    arm.whole.scale.set(arm===left?-scale:scale,scale,scale);
+    if(chalk.visible&&over<.5) {
+      shoulder.set(2.16,.29,4.62).add(wrist);
+      elbow.set(.88,-.18,-.27);
+    } else {
+      shoulder.set(3.84+1.11*over,1.77,.66+1.7*(1-over)).add(wrist);
+      elbow.set(.86,.08,-.36-over);
+    }
+    arm.set(wrist,q,'rest','loose',close,shoulder,elbow,t,spread);
+  }
+  function pinch(s:Beat,scale:number,aperture:number,over=0) {
+    aim.copy(base).multiplyScalar(1/scale);
+    if(arm===left)aim.x=-aim.x;
+    holds(aim,up,back,wrist,q,true);
+    finish(scale,over,s.clock,1,aperture);
+  }
+  function support(s:Beat,scale:number,over:number,pressure:number) {
+    up.set(-.09,.98,.17);
+    back.set(-.9,-.14+.22*over,-.48+.71*over);
+    facing(up,back,q);
+    wrist.copy(base).multiplyScalar(1/scale).sub(aim.copy(palm).applyQuaternion(q));
+    arm.contact(base);
+    finish(scale,over,s.clock,pressure);
+  }
+
+  function lettering(s:Beat) {
+    const i=s.index, pair=s.phase==='pair', n=pair?14+i-7:i;
+    if(!pair&&i>7)return false;
+    const start=pair?(i===7?2.13:.48):writing(i);
+    const elapsed=s.age-start;
+    const duration=pair&&i!==7?.76:.93;
+    if(elapsed<-.31 || elapsed>duration+.34) return false;
+    const progress=pair?s.line:s.ink;
+    if(!cloth.chalkTip(n,progress,base))return false;
+    const over=across(s);
+    const away=1-ease(-.31,0,elapsed)+ease(duration-.06,duration+.34,elapsed);
+    base.x+=away*(.85+over*.98);
+    base.z+=away*(.95-1.16*over);
+    base.y+=.50*away;
+    const scale=.29+over*.26;
+    axis.set(.49+.06*Math.sin(progress*8.3),1,.29-.74*over).normalize();
+    chalk.position.copy(base);
+    chalk.quaternion.setFromUnitVectors(vertical,axis);
+    chalk.material.color.setHex(n<14?0xfff2dc:n<17?0xffbb62:0x77dff8);
+    chalk.scale.setScalar(scale/.35);
+    chalk.visible=true;
+    base.addScaledVector(axis,.42*scale);
+    up.set(.69-1.21*over,.42+.16*over,-1);
+    back.set(.57+.43*over,.93+.31*over,1.39-2.37*over);
+    pinch(s,scale,.009,over);
+    return true;
+  }
+
+  return (s:Beat,progress:number,grip?:T.Vector3,active=false) => {
+    chalk.visible=false;
+    const {phase:p,sign:g,clock:t,age:a}=s;
+    arm=right;
+    left.whole.scale.set(-1,1,1);
+    shadow(s.index<7||p==='prelude'||p==='desk');
+    if(p==='prelude'||p==='catch'||p==='land'||p==='desk')return false;
+    if(!active||!grip)return (p==='show'||p==='pair') && lettering(s);
+    base.copy(grip);
+    if(p==='predict'||p==='place'||p==='pair'||(p==='show'&&across(s)>.001)) {
+      base.copy(things[g].body.position);
+      if(g==='P')base.y-=.05;
+      const over=across(s);
+      // As the sample comes to rest, the fingers relax and slip clear of it.
+      const leave=p==='pair'?1-smooth(.02,.26,base.y):0;
+      base.x+=1.05*leave;
+      base.y+=.23*leave;
+      support(s,.61,over,(.63+.12*Math.sin(2.9*t))*(1-leave));
+      return true;
+    }
+    if(p!=='try'&&p!=='show')return false;
+    const show=p==='show', u=show?1:smooth(0,1,progress);
+    if(g==='Li'||g==='Na') {
+      const open=show?ease(.245,.53,a):0;
+      // Lift the chip off the felt as the pads meet. Once the fingers open
+      // it retains the trajectory to the water and lands on the same frame.
+      const liftOff=show?1-smooth(.25,.51,a):Math.max(ease(.18,.36,a),smooth(0,.15,progress));
+      const rise=.102*liftOff;
+      base.y+=rise;
+      room.chip.position.y+=rise;
+      const pick=show?1:Math.max(smooth(0,.16,progress),ease(0,.40,a));
+      const lift=1-pick;
+      base.x+=.64*lift+.75*open*open;
+      base.y+=.35*lift+.21*open;
+      base.z+=.17*lift;
+      up.set(-.06,.69,-1);
+      back.set(.89,1.59-.15*u,.39);
+      pinch(s,.38,.063+.21*Math.max(lift,open));
+    } else if(g==='Al'||g==='Si') {
+      const leave=show?ease(.91,1.4,a):0;
+      base.x+=1.47*leave;
+      base.y+=.03+.30*leave;
+      base.z+=.38*leave;
+      support(s,.51,0,(.44+.43*u)*(1-leave));
+    } else {
+      const vertical=g==='N'||g==='O'||g==='Cl';
+      const knob=g==='P', pane=g==='F';
+      if(g==='Mg'||g==='S')arm=left;
+      const release=show?(g==='Cl'?ease(.43,.70,a):pane?ease(.88,1.30,a):knob?ease(.51,.75,a):0):0;
+      base.x+=.88*release;
+      base.y+=.65*release;
+      up.set(vertical?.28:.18,vertical?.48:.84,-1);
+      back.set(1,vertical?.62:pane||knob?1.24:.91,.47+.05*Math.sin(.98*t)+.14*u);
+      pinch(s,vertical?.40:.39,(knob?.049:pane?-.028:-.043)+.18*release);
+    }
+    return true;
+  };
+}

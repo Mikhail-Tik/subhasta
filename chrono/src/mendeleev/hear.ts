@@ -94,8 +94,12 @@ export function hear(root:HTMLElement, signal:AbortSignal) {
     if(g==='Be'&&hits(.45)||g==='Mg'&&hits(.36)||g==='O'&&hits(.79))play('spark',.65);
     if(g==='Mg'&&hits(.35)||g==='O'&&hits(.79)||g==='S'&&hits(1)||g==='C'&&hits(.72))play('flame',.33);
     if(g==='N'&&hits(.6))play('cloth',.22,1.3);
+    if(first&&phase==='show'&&g==='Cl')play('cloth',.28,.85);
+    if(first&&phase==='show'&&g==='P')play('tap',.17,.72);
+    if(first&&phase==='show'&&g==='Si')play('slip',.26,1.07);
+    if(first&&phase==='show'&&g==='F')play('ring',.17,.94);
     if(phase==='show'||phase==='pair'){
-      const start=phase==='pair'?(g==='Na'?2.13:.25):writing(s.index);
+      const start=phase==='pair'?(g==='Na'?2.13:.48):writing(s.index);
       if(during(start))play('line',.47,.68);
       if(during(start+.32))play('pen',.39,.72);
       if(during(start+.58))play('line',.32,.79);

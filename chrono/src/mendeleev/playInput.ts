@@ -2,12 +2,14 @@ import { choices, first, trial, waiting, type Beat } from './playScore';
 import type { Point } from './playHint';
 import { touch, type Touch } from './playTouch';
 import { FIRST } from './elements';
+import { testPlace } from './puzzle';
 import { rowOf } from './order';
 import { ease } from './hours';
 
 interface Controller {
   signal:AbortSignal;
   targets:()=>Point[];
+  columns:(y:number)=>Point[];
   frozen:()=>boolean;
   access:()=>void;
   commit:()=>void;
@@ -35,11 +37,11 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
   function put(k:number){
     if(k<0){miss();return}
     s.hover=k;t.row=k;
-    if(rowOf(FIRST[s.index])!==k){miss(k);return}
+    if(testPlace(s.order,s.index,k)!=='match'){miss(k);return}
     cancel();c.commit();
   }
   function row(x:number,y:number,drag=false){
-    const slots=c.targets().slice(1);
+    const slots=c.columns(y);
     if(slots.length!==7||x<.01*w()||x>.99*w()||y<h()*.096||y>h()*(drag?.83:.76))return -1;
     return slots.reduce((j,p,k)=>Math.abs(p[0]-x)<Math.abs(slots[j][0]-x)?k:j,0);
   }
@@ -74,8 +76,8 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
       const k=row(x,y,!!down);
       s.hover=k;keys=false;
       if(down?.hit){
-        const at=c.targets();
-        t.row=clamp((x-at[1][0])*6/(at[7][0]-at[1][0]),0,6);
+        const at=c.columns(y);
+        t.row=clamp((x-at[0][0])*6/(at[6][0]-at[0][0]),0,6);
         started=down.moved;
         if(started)s.sinceError=99;
       }
@@ -85,7 +87,7 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
     if(c.frozen()||!e.isPrimary||e.button!==0)return;
     c.access();
     const x=e.clientX,y=e.clientY;
-    const hit=c.targets().some(inside(x,y))||(s.phase==='catch'&&x>.48*w()&&x<.88*w()&&y>.32*h()&&y<.83*h());
+    const hit=(choices(s.phase)&&row(x,y,true)>=0)||c.targets().some(inside(x,y))||(s.phase==='catch'&&x>.48*w()&&x<.88*w()&&y>.32*h()&&y<.83*h());
     down={x,y,hit,moved:false,age:s.age};
     if(!canvas.hasPointerCapture(e.pointerId)&&e.isTrusted)canvas.setPointerCapture(e.pointerId);
   },{signal});
@@ -111,7 +113,7 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
       if(hit&&(!moved||inside(x,y)(b)||(t.reach>.72&&Math.abs(t.cross)<.6)))c.commit();
       else miss();
     }else if(!moved&&hit&&s.age>.65&&(s.phase==='show'||s.phase==='pair')){
-      c.replay(s.index,s.phase==='pair'&&s.index===7?'place':trial(s.index)?'try':first(s.index));
+      c.replay(s.index,s.phase==='pair'?(s.index===7?'place':'predict'):trial(s.index)?'try':first(s.index));
     }
   },{signal});
   canvas.addEventListener('pointercancel',cancel,{signal});

@@ -17,7 +17,7 @@ export function paperDesk() {
       FIRST.forEach(({ sign }, i) => {
         const { body, at } = things[sign];
         body.position.copy(at);
-        body.visible = !!shot && i <= shot.index;
+        body.visible = !!shot && (shot.order?.indexOf(i)??i) <= (shot.order?.indexOf(shot.index)??shot.index);
         if (i === shot?.index && FIRST[i].volume !== null) body.position.y += 2.7 * Math.min(1, Math.max(0, -shot.age * 1.7));
       });
       return 0;
@@ -69,7 +69,7 @@ export function sketch(canvas: HTMLCanvasElement, camera: T.PerspectiveCamera, w
   const stroke = (a: {x: number; y: number}, b: {x: number; y: number}, width: number, colour: string) => {
     c.lineWidth = width; c.strokeStyle = colour; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke();
   };
-  for (let i = shot.index; i >= 0; i--) {
+  for (let i = FIRST.length-1; i >= 0; i--) {
     const e = FIRST[i], { body } = world.things[e.sign];
     if (!body.visible) continue;
     const v = body.position.clone(); v.y += .098;
@@ -85,14 +85,14 @@ export function sketch(canvas: HTMLCanvasElement, camera: T.PerspectiveCamera, w
       c.fillRect(x - r, top.y, r * 2, y + .63 * r - top.y); c.strokeRect(x - r, top.y, r * 2, y + .63 * r - top.y);
       oval(x, top.y, r, r * .23, '#c6f1d396');
     } else oval(x, y, r, r * .79, shine);
-    if (across && i >= 7 && (i < shot.index || shot.link > .08)) {
+    if (across && i >= 7 && (i !== shot.index || shot.link > .08)) {
       const left = point(world.things[FIRST[i - 7].sign].at);
       for (let n = 0; n < e.atomicity; n++) {
         const y0 = y + (n - (e.atomicity - 1) / 2) * size * .015;
         stroke({ x: left.x + 1.8 * r, y: y0 }, { x: x - 1.8 * r, y: y0 }, size * .004, '#fff2d9');
       }
     }
-    if (!across && (i < shot.index || shot.chalk > .08)) {
+    if (!across && (i !== shot.index || shot.chalk > .08)) {
       c.textAlign = 'center'; c.fillStyle = '#fff2d9'; c.font = 'italic ' + Math.max(16, size * .046) + 'px Georgia';
       c.fillText(e.sign + ' = ' + String(e.weight).replace('.', ','), x, y + 1.36 * r);
     }

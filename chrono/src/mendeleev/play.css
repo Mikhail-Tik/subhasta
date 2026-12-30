@@ -39,3 +39,23 @@
   .mp .mp-hint{white-space:normal;text-wrap:balance}
 }
 .mp .mp-busy:not([hidden]){position:absolute;inset:0;display:grid;place-items:center;background:#171509a8;z-index:4;pointer-events:none;font-size:1.35em}
+.mp-traits{position:absolute;top:19%;display:flex;gap:clamp(2px,.34vw,7px);filter:drop-shadow(0 1px 3px #17110b)}
+.mp-traits i{display:block;width:clamp(2px,.24vw,6px);height:clamp(13px,1.66vw,36px);border-radius:60%}
+.mp-h{left:calc(50% + 1.65vw)}
+.mp-h i{background:#77dff8}
+.mp-cl{right:calc(50% + 1.65vw);flex-direction:column}
+.mp-cl i{background:#ffbb62;width:clamp(13px,1.66vw,36px);height:clamp(2px,.24vw,6px)}
+.mp .mp-gap{position:absolute;top:0;left:0;width:6vw;height:3.5vw;display:flex;align-items:flex-end;justify-content:center;font:600 clamp(12px,1.8vw,40px) Manrope,system-ui,sans-serif;color:#f9e9c3}
+.mp .mp-gap small{transform:translateY(106%)}
+.mp-gap.mp-empty{border:2px dashed #ead79a94;border-radius:50%}
+.mp-gap.mp-selected{border:2px solid #ffdc8c;box-shadow:0 0 14px #ebb95170;border-radius:50%}
+.mp-evidence,.mp-mass{position:absolute;left:0;top:0}
+.mp-mass{font:600 clamp(23px,min(3.55vw,6.3vh),84px)/1 'Cormorant Garamond',Georgia,serif;color:#ffe3a6;white-space:nowrap}
+.mp-evidence{display:flex;gap:clamp(3px,.5vw,9px);filter:drop-shadow(0 1px 2px #060902) drop-shadow(0 0 6px #06090288)}
+.mp-evidence i{width:clamp(3px,.4vw,8px);height:clamp(22px,3vw,52px);background:#77dff8;border-radius:40%;transform:rotate(-3deg)}
+.mp-evidence.mp-gold{flex-direction:column}
+.mp-evidence.mp-gold i{height:clamp(3px,.4vw,8px);width:clamp(22px,3vw,52px);background:#ffbb62}
+.mp-evidence i:nth-child(2){transform:rotate(1deg)}
+.mp-evidence i:nth-child(4){transform:rotate(-1deg)}
+.mp .mp-gap small{transform:translateY(73%);text-shadow:0 0 3px #030900,0 0 6px #030900}
+.mp-gap.mp-empty{border-color:#feefc8bd;box-shadow:0 0 6px #180c0059,inset 0 0 8px #180c0059}

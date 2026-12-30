@@ -1,5 +1,6 @@
 import { LOOKS, ease, lookAt, type Look } from './hours';
-import { across, journey, type Beat } from './playScore';
+import { bench } from './puzzle';
+import { across, journey, last, type Beat } from './playScore';
 
 const first:Look={x:-.17,y:.545,z:2.33,yaw:.03,pitch:-.078,roll:0,fov:42,focus:2.20,soft:.65,t:0};
 const table:Look={x:0,y:3.8,z:1.12,yaw:0,pitch:-1.28,roll:0,fov:42,focus:3.94,soft:1.9,t:0};
@@ -35,8 +36,10 @@ function observe(i:number){
 }
 const right=(i:number):Look=>{
   if(i===7)return {...close,x:.12,yaw:-.109};
-  const row=i%7;
-  return {...sign,x:.29+row*.05,y:.93,z:1.83-row*1.10,pitch:i===13?-.32:-.39,yaw:-.20,fov:41,focus:2.00};
+  const [x,z]=bench(i);
+  const pan=i===10?-.40:i===8||i===12?-.20:i===11?.12:0;
+  const pitch=i===13?-.28:i===9||i===10?-.31:-.37;
+  return {...sign,x:x+pan-.12,y:.93,z:z+1.83,pitch,yaw:-.066,fov:41,focus:1.93};
 };
 
 export function playView(s:Beat,aspect:number,shake:number,px=0,py=0):Look{
@@ -54,17 +57,17 @@ export function playView(s:Beat,aspect:number,shake:number,px=0,py=0):Look{
     }
   }else if(i>=7){
     const at=right(i);
-    if(p==='come'||p==='try')v=at;
+    if(p==='come'||p==='try'||i>7)v=at;
     if(p==='show'){
       const w=i===7?{...water,x:.126,yaw:-.054}:at;
       v=blend(at,w,ease(.05,1.24,a));
-      v=blend(v,observe(i),ease(i===7?3:1.65,i===7?5.34:4.22,a));
+      if(i===7)v=blend(v,observe(i),ease(3,5.34,a));
     }
   }
-  if(p==='leave'&&(i<7||i===13)){
+  if(p==='leave'&&(i<7||last(s))){
     const u=ease(0,journey(i),a);
-    v=blend(v,i===13?{...LOOKS.at(-1)!,y:5.26,pitch:-.706,fov:48,focus:8.3}:i===6?right(7):observe(i+1),u);
-    if(i===6||i===13){v.y+=(i===13?1.34:.72)*Math.sin(u*Math.PI);v.pitch-=(i===13?.22:.14)*Math.sin(u*Math.PI)}
+    v=blend(v,last(s)?{...LOOKS.at(-1)!,y:5.26,pitch:-.706,fov:48,focus:8.3}:i===6?right(7):observe(i+1),u);
+    if(i===6){v.y+=.46*Math.sin(u*Math.PI);v.pitch-=.10*Math.sin(u*Math.PI)}
   }
   const top=across(s);
   if(top>0)v=sweep(v,over,top);
