@@ -48,7 +48,8 @@ async function panel(): Promise<number> {
 
 async function place(p: (typeof PLACES)[number], over: HTMLElement): Promise<{ seen: Seen; small: HTMLCanvasElement | null }> {
   const frame = el('iframe', 'pv-place'), none = (bad: string, absent = false): { seen: Seen; small: null } => ({ seen: { name: p.name, bad, absent }, small: null });
-  const u = new URL(location.href); u.searchParams.set('mesto', p.hash.slice(1)); u.hash = p.hash; frame.src = u.href;
+  /* `all`: every place by its own address, also those the first screen does not name (claude/dva-vhoda, open/places.ts) */
+  const u = new URL(location.href); u.searchParams.set('all', '1'); u.searchParams.set('mesto', p.hash.slice(1)); u.hash = p.hash; frame.src = u.href;
   over.before(frame);
   try {
     /* the scene's own complaints are heard from the first moment */
