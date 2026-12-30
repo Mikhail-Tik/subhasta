@@ -39,7 +39,7 @@ describe('the plate of a body of horse', () => {
         /* L-132: the French album has no dragoon: the cuirassier's helmet and cut stand for him, and the dress says so */
         if (plates.some((p) => p.side === u.side && horseKind(p.name) === said)) expect(horseKind(dress[0]!.plate.name), u.name).toBe(said); else expect(dress[0]!.instead, u.name).toBe(said);
       }
-      if (said && said !== 'cuirassier') expect(dress.some((d, i) => armoured(d) && horseKinds(u.name)[i] !== 'cuirassier'), u.name).toBe(false);
+      if (said) expect(dress.some((d, i) => armoured(d) && !['cuirassier', 'carabinier'].includes(horseKinds(u.name)[i]!)), u.name).toBe(false);
     }
     expect(seen).toBeGreaterThan(25);
   });
