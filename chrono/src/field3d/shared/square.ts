@@ -16,9 +16,11 @@ function onFace(w: number, deep: number, count: number, g: SquareLines): { x: nu
   const s = k === 1 ? 1 : k === -1 ? -1 : 0, c = k === 0 ? 1 : k === 2 || k === -2 ? -1 : 0;
   return { x: c * e + s * out, z: s * e - c * out + H, turn, face: k };
 }
+/** (ours) no face is drawn with a ruler: how far a file stands behind or before the line of its face, m, a slow wave and a quicker one, each battalion's own; at the corners it keeps its place, or two faces would press into one another */
+const sway = (file: number, count: number, w: number, quarter: number): number => { const u = 2 * (w / quarter - Math.floor(w / quarter + 0.5)); return (0.19 * Math.sin(file * 0.13 + count) + 0.09 * Math.sin(file * 0.41 + count * 1.7)) * (1 - u * u); };
 /** The place of the n-th man: x to the right of the middle of the front face, z behind it, which way he fronts. `j1`, `j2` — his own two numbers, −½…½. */
 export function squareAt(n: number, count: number, g: SquareLines, j1 = 0, j2 = 0): { x: number; z: number; turn: number; rank: number; face: number } {
-  const R = Math.max(g.ranks, 1), f = Math.floor(n / R), r = n % R, q = onFace(f - (Math.ceil(count / R) - 1) * 0.5, r * g.rankSpacing, count, g);
+  const R = Math.max(g.ranks, 1), F = Math.ceil(count / R), f = Math.floor(n / R), r = n % R, w = f - (F - 1) * 0.5, q = onFace(w, r * g.rankSpacing + sway(f, count, w, F / 4), count, g);
   return { x: q.x + j1 * 0.12, z: q.z + j2 * 0.12, turn: q.turn, rank: r, face: q.face };
 }
 /** an officer or a sergeant: inside, behind his company's part of the faces; `along` 0…1 from the right end of the line to its left, `inward` files more */
@@ -75,8 +77,8 @@ vec3 onFace(float w, float deep, float count, vec4 g) {
 float faceOf(float n, float count, vec4 g) { float R = max(g.y, 1.0), F = ceil(count / R); return min(2.0, abs(floor((floor(n / R + 0.0001) - (F - 1.0) * 0.5) / (F / 4.0) + 0.5))); }
 float faceLate(float face, bool second) { return face < 0.5 ? (second ? ${f(faceLate(0, true))} : ${f(faceLate(0, false))}) : face < 1.5 ? (second ? ${f(faceLate(1, true))} : ${f(faceLate(1, false))}) : (second ? ${f(faceLate(2, true))} : ${f(faceLate(2, false))}); }
 vec4 squareAt(float n, float count, vec4 g, float j1, float j2) {
-  float R = max(g.y, 1.0), file = floor(n / R + 0.0001), r = n - file * R;
-  vec3 q = onFace(file - (ceil(count / R) - 1.0) * 0.5, r * g.w, count, g);
+  float R = max(g.y, 1.0), file = floor(n / R + 0.0001), r = n - file * R, F = ceil(count / R), w = file - (F - 1.0) * 0.5, u = 2.0 * (w * 4.0 / F - floor(w * 4.0 / F + 0.5));
+  vec3 q = onFace(w, r * g.w + (0.19 * sin(file * 0.13 + count) + 0.09 * sin(file * 0.41 + count * 1.7)) * (1.0 - u * u), count, g);
   return vec4(q.x + j1 * 0.12, q.y + j2 * 0.12, q.z, r);
 }
 vec4 squareOfficer(float along, float inward, float role, float count, vec4 g) {

@@ -16,8 +16,8 @@ describe('a battalion in square', () => {
     for (const [k, turn] of [0, Math.PI / 2, -Math.PI / 2].entries()) { const n = at.filter((q) => Math.abs(q.turn - turn) < 0.01).length; expect(n, String(k)).toBeGreaterThan(N * 0.2); expect(n, String(k)).toBeLessThan(N * 0.3); }
     expect(at.filter((q) => Math.abs(Math.abs(q.turn) - Math.PI) < 0.01).length).toBeGreaterThan(N * 0.2);
     for (const q of at) { const out = Math.sin(q.turn) * q.x - Math.cos(q.turn) * (q.z - H); expect(out).toBeCloseTo(H - q.rank * G.rankSpacing, 0); }
-    /* the first face stands where the battalion's line stood */
-    for (const q of at) if (q.turn === 0 && q.rank === 0) expect(Math.abs(q.z)).toBeLessThan(0.1);
+    /* the first face stands where the battalion's line stood — men, not a ruler: it sways by a hand or two, at the corners less */
+    const front = at.filter((q) => q.turn === 0 && q.rank === 0).map((q) => q.z); expect(Math.max(...front.map(Math.abs))).toBeLessThan(0.3); expect(Math.max(...front) - Math.min(...front)).toBeGreaterThan(0.1);
     const b = extentOf('square', N, G); for (const q of at) { expect(q.x).toBeGreaterThan(b[0] - 0.1); expect(q.x).toBeLessThan(b[1] + 0.1); expect(q.z).toBeGreaterThan(b[2] - 0.1); expect(q.z).toBeLessThan(b[3] + 0.1); }
   });
   it('has its officers, its sergeants and its colours inside', () => {
@@ -53,7 +53,7 @@ describe('the horse round a square', () => {
 it('is the same in the shader', () => {
   const js = SQUARE_GLSL.replace(/\b(?:float|vec[234]) (\w+)\(((?:float|vec4|bool) [^)]*)\) \{/g, (_m, n: string, a: string) => `function ${n}(${a.replace(/(float|vec4|bool) /g, '')}) {`).replace(/\b(?:float|vec[34]) (?=\w+ =)/g, 'let ')
     .replace('return vec4(onFace(', 'return join(onFace(');
-  const V = { hash11, vec2: (x: number, y: number) => ({ x, y }), vec3: (x: number, y: number, z: number) => ({ x, y, z }), vec4: (x: number, y: number, z: number, w: number) => ({ x, y, z, w }), join: (a: object, w: number) => ({ ...a, w }), clamp: (v: number, a: number, b: number) => Math.min(b, Math.max(a, v)), floor: Math.floor, ceil: Math.ceil, abs: Math.abs, max: Math.max, atan: Math.atan, sign: Math.sign };
+  const V = { hash11, vec2: (x: number, y: number) => ({ x, y }), vec3: (x: number, y: number, z: number) => ({ x, y, z }), vec4: (x: number, y: number, z: number, w: number) => ({ x, y, z, w }), join: (a: object, w: number) => ({ ...a, w }), clamp: (v: number, a: number, b: number) => Math.min(b, Math.max(a, v)), floor: Math.floor, ceil: Math.ceil, abs: Math.abs, max: Math.max, atan: Math.atan, sin: Math.sin, sign: Math.sign };
   // eslint-disable-next-line @typescript-eslint/no-implied-eval
   const f = new Function(...Object.keys(V), `${js}; return { squareAt, squareOfficer, rounded };`)(...Object.values(V)) as Record<'squareAt' | 'squareOfficer' | 'rounded', (...a: unknown[]) => { x: number; y: number; z: number; w: number }>;
   for (const count of [417, 412, 380, 96]) {
