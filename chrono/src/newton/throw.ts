@@ -193,7 +193,7 @@ export async function play(host:HTMLElement){
       if(dirty)resize();
       while(dt>0){const h=Math.min(dt,1/60);advance(h);dt-=h;}
       eye=space.draw(u);wind=eye.wind;sound.update(wind);
-      tip.hidden=u.held||u.stage!=='aim'||u.turn!==0||u.auto;
+      tip.hidden=u.held||u.auto||!((u.stage==='aim'&&u.turn===0)||(u.stage==='miss'&&u.age>2.8));
       pin.hidden=u.stage!=='catch'||u.armed||u.age<returnTime-2.5;
       pin.style.left=(1+eye.x)*50+'%';pin.style.top=(1-eye.y)*50+'%';
       const [date,at]=place(u);
@@ -208,7 +208,7 @@ export async function play(host:HTMLElement){
     if(paused||document.hidden||dormant){calm.rest();calm.begin(now);return;}
     const dt=calm.begin(now);if(dt===null)return;
     frame(dt*(fast?2:1));calm.end();
-    if(u.stage==='end'||(waiting(u)&&!u.held&&!u.auto&&u.age>13)){
+    if(u.stage==='end'&&u.zoom===+u.closer||(waiting(u)&&!u.held&&!u.auto&&u.age>13)){
       dormant=true;calm.rest();
       if(u.stage!=='end')wakeAt=window.setTimeout(()=>{
         if(!document.hidden&&!paused){u.idle=idleDelay;wake();}

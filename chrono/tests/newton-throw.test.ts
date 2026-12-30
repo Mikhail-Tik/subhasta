@@ -35,7 +35,10 @@ describe('Бросай · решение за человеком',()=>{
     expect(events.filter(k=>k==='pass')).toHaveLength(1);
     expect(events.filter(k=>k==='sleeve')).toHaveLength(5);
     travel(u,41,events);expect(u.stage).toBe('end');
-    hold(u);expect(u.turn).toBe(0);
+    hold(u);letGo(u);travel(u,1.5);
+    expect(u.stage).toBe('end');expect(u.zoom).toBe(1);
+    hold(u);travel(u,1.5);expect(u.zoom).toBe(0);
+    revisit(u,0);expect(u.turn).toBe(0);
   });
   it('не заставляет сперва промахнуться, допускает слабый и чрезмерный замах',()=>{
     expect([.12,.29,.4,.8,1,1.4].map(v=>strength(3,v))).toEqual([-1,2,3,4,5,6]);

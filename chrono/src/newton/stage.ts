@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { clamp, smoothstep, smoother } from '../core/math';
 import { grove } from './grove';
-import { lighting, sunRay, V } from './light';
+import { lighting, moonRay, sunRay, V } from './light';
 import { grip } from './grip';
 import { prepare } from './motor';
 import { home, pitch, swing, toss, legSeconds, stationTime, returnTime, ground } from './path';
@@ -94,6 +94,10 @@ export function stage(r:T.WebGLRenderer){
     const {stage,age,t}=u;
     const wait=stage==='catch',caught=stage==='caught';
     const rack=stage==='station',inside=stage==='cabin'||stage==='drift'||stage==='night';
+    if(stage==='miss'){
+      hand.aim(t,cam.aspect,0,0,0,turn((age-.68)/.92));
+      return;
+    }
     if(wait||caught||stage==='lost'){
       const back=returnTime-age;
       const close=wait?mix(3.9,.13,back):1;
@@ -169,6 +173,10 @@ export function stage(r:T.WebGLRenderer){
     }else if(night){
       pivot.visible=fruit.visible=false;
       cam.rotation.x=.145+.078*mix(1.6,9,stage==='end'?11:age);cam.fov=49-11*mix(1.6,9,stage==='end'?11:age);
+      const close=turn(u.zoom);
+      cam.rotation.x+=(Math.asin(moonRay.y)-cam.rotation.x)*close;
+      cam.rotation.y=-Math.atan2(moonRay.x,-moonRay.z)*close;
+      cam.fov+=(9-cam.fov)*close;
     }else near(u);
     if(local)look(cam,u);
     cam.updateProjectionMatrix();cam.updateMatrixWorld();

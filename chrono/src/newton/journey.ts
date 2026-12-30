@@ -11,7 +11,7 @@ export const roomTime=7;
 export const initial=()=>({
   stage:'aim' as Stage,turn:0,t:0,age:0,power:0,side:0,lookX:0,lookY:0,
   high:false,velocity:-1,held:false,idle:0,auto:false,armed:false,retry:false,holding:0,
-  stationClock:0,drift:0,completed:0,trail:[] as [number,number][],first:true
+  zoom:0,closer:false,stationClock:0,drift:0,completed:0,trail:[] as [number,number][],first:true
 });
 export type State=ReturnType<typeof initial>;
 export const waiting=(u:State)=>u.stage==='aim'||u.stage==='cabin'||u.stage==='lost'||u.stage==='miss';
@@ -28,7 +28,7 @@ export function enter(u:State,stage:Stage){
   if(stage==='night')u.completed=8;
 }
 export function revisit(u:State,step:number){
-  u.auto=false;u.idle=0;u.retry=false;u.first=true;
+  u.auto=false;u.idle=0;u.retry=false;u.first=true;u.zoom=0;u.closer=false;
   u.turn=clamp(step,0,4);u.high=step>=4;u.velocity=step>=4?5:-1;
   enter(u,step<=4?'aim':step===5?'catch':step===6?'station':step===7?'cabin':'night');
 }
@@ -38,7 +38,7 @@ export function awake(u:State) {
 }
 export function hold(u:State){
   awake(u);
-  if(u.stage==='end'||u.stage==='night'){revisit(u,0);}
+  if(u.stage==='end'||u.stage==='night'){u.closer=!u.closer;return;}
   if(u.stage==='miss'){u.turn=4;u.high=true;enter(u,'aim');}
   if(u.stage==='lost')enter(u,'catch');
   if(u.stage==='drift')enter(u,'cabin');
@@ -60,6 +60,7 @@ export function letGo(u:State){
 }
 export function tick(u:State,dt:number,hit:(event:Impact)=>void){
   const was=u.age;
+  u.zoom=clamp(u.zoom+dt*(u.closer?.83:-.83));
   u.age+=dt;u.t+=dt;
   if(u.stage==='station'||u.stage==='cabin'||u.stage==='drift'||u.stage==='night')u.stationClock+=dt;
   if(u.held)u.holding+=dt;
