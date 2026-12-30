@@ -3,7 +3,7 @@ import {type Pilot} from './pilot'
 import {cargo,deck,tone,oval,brush,cord} from './cloth'
 import {crew} from './crew'
 
-function palm(){
+export function palm(){
  const c=paper(330,286),r=random(11)
  c.scale(2,2);c.translate(119,71)
  const shade=tone(c,-56,35,17,-66,'#462319','#935435','#b8744c','#e7aa72','#fee1a4')
@@ -31,7 +31,7 @@ function palm(){
  for(let i=0;i<164;i++)oval(c,'#6132213d',r()*98-78,r()*40-16,.45,.36)
  return c.canvas
 }
-function arm(){
+export function arm(){
  const c=paper(1440,360),r=random(35)
  c.scale(1.5,1.5);c.translate(895,120)
  const wool=tone(c,-186,-69,-14,153,'#7e806d','#636f60','#434f46','#293933','#202922','#151817')

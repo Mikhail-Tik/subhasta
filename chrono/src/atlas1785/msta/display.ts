@@ -92,7 +92,7 @@ export function display(host:HTMLElement,paint:(c:CanvasRenderingContext2D,dt:nu
      if(canvas!==source){source.width=a;source.height=b}
      if(output&&!output.resize(a,b))direct()
    }
-   scale=Math.max(a/1280,b/720)
+   scale=Math.min(a/1280,b/720)
    x=(a-scale*1280)/2;y=(b-scale*720)/2
  }
  function wake(){
@@ -119,8 +119,9 @@ export function display(host:HTMLElement,paint:(c:CanvasRenderingContext2D,dt:nu
    due=(due>0&&now-due<period?due:now)+period
    if(dirty)resize()
    c.resetTransform()
-   c.clearRect(0,0,source.width,source.height)
+   c.fillStyle='#172321';c.fillRect(0,0,source.width,source.height)
    c.save();c.setTransform(scale,0,0,scale,x,y)
+   c.beginPath();c.rect(0,0,1280,720);c.clip()
    const moving=paint(c,dt,calm?.spare??bare.spare)
    c.restore()
    if(output){

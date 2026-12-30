@@ -2,7 +2,7 @@ import {type C,grad,line,patch} from './canvas'
 import {brush,oval,tone} from './cloth'
 import {fade,type Pilot} from './pilot'
 
-function face(c:C,near:boolean,turn:number){
+export function face(c:C,near:boolean,turn:number){
  // Three-quarter view towards the oar. The profile travels beneath the fixed brim.
  c.save();c.translate(-turn*3,0)
  brush(c,tone(c,-17,0,31,0,'#f0b378','#c07b4d','#7d3c27','#442b20'),
