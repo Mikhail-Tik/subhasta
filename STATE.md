@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v389 (30 Dec 2026): ChronoGlobe — L-123, the dawn of 6 (18) August at Smolensk** (codex-opus; code `b9056227`, docs `edab4af1`). The living field used to end with the night. Now the first French are inside the walls at 05:22, Ney's Württembergers wade the Dnieper
+  below the town to the waist, with rings and foam about each man, climb to the cemetery of the Petersburg suburb, Konovnitsyn's jägers go at them with the bayonet at 06:23, and Korff holds the suburb from 07:00. Read in Chambray, Toll (Bernhardi) and
+  Martens; the books give the order of things, the minutes are ours and signed so. General rules for every field: who holds houses and is not stormed fires from where he is; a company stays by its battalion at a brook. `chrono/tests/fielded.ts` builds a
+  field for a test just as the page does. Skirmishers behind the enemy's back: L-128. Note and pictures: `audit/2026-12-30/l123-dawn.md`. Nothing removed.
 - **v388 (30 Dec 2026): ChronoGlobe — SCI-3, the viewer's own table in the section Chemistry** (lane SCI, Claude; accepted by the coordinator from the film; code `7cfa5046`, docs `56fedf0b`). Three trials more under Lomonosov: `#chemistry-blue-precipitate`,
   `#chemistry-copper-nail`, `#chemistry-neutral`; one chooses, comes down through the roof and window, and stands at the table. The written leaf goes into the notebook, the exam's task under its line, and one touch leads back to the very card, with the
   formula on it; no white screen on the way. The line at the foot names what to take and leaves any other free. The nail is seen through the solution, bent by it, and reddens with copper grain by grain (`blown.ts`). Arrows of a sediment and of a gas stand
