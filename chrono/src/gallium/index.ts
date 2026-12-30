@@ -8,10 +8,13 @@ import { clamp, contrast, ease, type Sample, violet, warmth } from './physics';
 import { identify, opticalState, type Lesson, signatures } from './light';
 import './desk.css';
 import './light.css';
+import './paper.css';
+import { article } from './article';
 
-type View = 'desk'|'eye'|'palm';
+type View = 'desk'|'eye'|'article'|'balance'|'palm'|'pen';
 const samples:Record<Sample,string>={sodium:'Натрий',zinc:'Цинк',copper:'Медь',ore:'Руда'};
 const controls=`
+  <div class="ga-lab" hidden><section class="ga-article"></section><section class="ga-balance"></section><section class="ga-pen"></section></div>
   <div class="ga-shade"></div>
   <div class="ga-ui">
     <header>
@@ -34,10 +37,10 @@ const controls=`
     <div class="ga-temp"><small>Галлий на ладони</small><output></output></div>
     <footer>
       <nav aria-label="Место опыта">
-        <button data-view="desk">Стол</button><button data-view="eye">Окуляр</button><button data-view="palm">Ладонь</button>
+        <button data-view="desk">Стол</button><button data-view="eye">Окуляр</button><button data-view="article">Клетка</button><button data-view="balance">Весы</button><button data-view="palm">Ладонь</button><button data-view="pen">Перо</button>
       </nav>
       <span class="ga-note">Дома не повторяйте. Искра и соли — только в лаборатории.</span>
-      <div class="ga-actions"><button class="ga-close">Ближе</button><button class="ga-again">Ещё раз</button></div>
+      <div class="ga-actions"><button class="ga-close">Ближе</button><button class="ga-again">Ещё раз</button><button class="ga-write">Записать →</button></div>
     </footer>
 
   </div>
@@ -122,6 +125,10 @@ export async function gallium(host:HTMLElement) {
     canvas.style.cursor=glass.style.cursor=off?'none':'';
   }
   select('.ga-hide').onclick=()=>clutter(true);
+  labRestore();
+  function labRestore(){
+    select('.ga-lab').addEventListener('pointerdown',()=>{if(clean)clutter(false);},{capture:true});
+  }
 
   function prompt(text:string,action?:string) {
     if(message.dataset.key===text)return;
@@ -132,10 +139,15 @@ export async function gallium(host:HTMLElement) {
       message.append(b);
     }else message.textContent=text;
   }
+  const lab=select('.ga-lab');
+  article(select('.ga-article'),{play:audio.play,next:()=>go('balance')});
+  select('.ga-write').onclick=()=>go('pen');
   function labels() {
     root.dataset.view=view;
     const palm=view==='palm', scope=view==='eye';
-    glass.hidden=!scope;canvas.hidden=scope;
+    const work=view==='article'||view==='balance'||view==='pen';
+    glass.hidden=!scope;canvas.hidden=scope||work;lab.hidden=!work;
+    for(const id of ['article','balance','pen'])select('.ga-'+id).hidden=view!==id;
     root.dataset.lesson=optic.lesson;
     choices.hidden=!scope;
     dropdown.hidden=true;picker.setAttribute('aria-expanded','false');
@@ -144,7 +156,7 @@ export async function gallium(host:HTMLElement) {
     select('.ga-negative').hidden=!scope||optic.lesson!=='search'||sample!=='ore'||optic.stencil>=1;
     select('.ga-actions').hidden=select('.ga-temp').hidden=!palm;
     select('.ga-note').hidden=view!=='desk';
-    select('time').textContent=palm?'Франция  ·  1876 год':'Франция  ·  27 августа 1875';
+    select('time').textContent=view==='pen'?'Тетрадь':view==='article'?'Франция  ·  1875–1876':view==='balance'||palm?'Франция  ·  1876 год':'Франция  ·  27 августа 1875';
     root.querySelectorAll<HTMLElement>('button[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
     root.querySelectorAll<HTMLElement>('[data-sample]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sample===(['lamp','match'].includes(optic.lesson)?optic.lesson:sample))));
     hint.hidden=intro.hidden=true;prompt('');
@@ -178,7 +190,8 @@ export async function gallium(host:HTMLElement) {
     labels();
   }
   function go(id:View){
-    touch();audio.play(id==='palm'?'sleeve':'move');
+    touch();audio.play(id==='palm'?'sleeve':id==='article'||id==='pen'?'page':'move');
+    if(clean)clutter(false);
     view=id; switched=clock; heading=pitch=zoom=targetZoom=0;
     closer.textContent='Ближе';breath=0;
     if(id==='eye') {
@@ -216,7 +229,7 @@ export async function gallium(host:HTMLElement) {
     if(action==='salt'||action==='match'){audio.play('glass');teach(action);}
     if(action==='ore')choose('ore');
     if(action==='second'){repeat=clock;audio.play('glass');}
-    if(action==='palm')go('palm');
+    if(action==='article')go('article');
   };
   slider.oninput=()=>{touch();jaws(Number(slider.value)/100);adjusted=true;};
   slider.onpointerdown=()=>{touch();audio.play('click');};
@@ -276,6 +289,7 @@ export async function gallium(host:HTMLElement) {
   }
   window.addEventListener('keydown',e=>{
     if(dialog.open||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.target instanceof HTMLInputElement && e.target.type!=='range')return;
     if(e.code==='KeyH'){clutter(!clean);return;}
     if(e.key==='Escape'){if(clean)clutter(false);else go('desk');return;}
     if(e.target instanceof HTMLInputElement)return;
@@ -355,7 +369,7 @@ export async function gallium(host:HTMLElement) {
       else prompt('Проверить на второй пробе','second');
     }else if(clock-repeat<3.35)prompt('Две фиолетовые линии. Галлий.');
     else if(clock-repeat<6.8)prompt('Не его ли предсказал Менделеев?');
-    else prompt('Взять галлий на ладонь','palm');
+    else prompt('Сверить с прогнозом Менделеева →','article');
     if(Number.isFinite(found))optic.stencil=0;
     const mask=ore&&lesson==='search'&&optic.stencil<.95&&!Number.isFinite(found);
     select('.ga-negative').hidden=!mask;
@@ -392,7 +406,8 @@ export async function gallium(host:HTMLElement) {
     cover.style.opacity=String(1-ease(age/.42));
     if(view==='desk')desk(age,previous);
     else if(view==='eye')observe();
-    else palm(age);
+    else if(view==='palm')palm(age);
+    else audio.update(0);
     if(first){
       first=false;loading.remove();jaws(Number(jaw.value)/100);
       root.dataset.ready='true';

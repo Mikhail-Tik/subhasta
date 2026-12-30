@@ -1,11 +1,12 @@
 import url from './desk.mp3?url&no-inline';
 
-// Times in the local recording reel. Credits in briefs/himiya-gallij/shag-1.
+// Times in the local recording reel. Credits in briefs/himiya-gallij/shag-1 and shag-2.
 const cuts = {
+  page:[19.25,.56,.22], weight:[20,.24,.32], pans:[20.5,.49,.23], pen:[21.25,.13,.19], paper:[21.65,.33,.24], pen2:[22.25,.12,.18],
   click: [0,.15,.42], glass: [.25,.35,.42], move: [.75,.31,.33], sleeve: [1.25,1.605,.34],
   inhale: [3,1.08,.096], exhale: [4.25,1,.12], fire: [5.5,8,.072], arc: [13.7,5.3,.38],
 } as const;
-type Cut = keyof typeof cuts;
+export type Cut = keyof typeof cuts;
 export function sound() {
   let context: AudioContext | undefined, loaded: Promise<AudioBuffer> | undefined, enabled=false;
   let arc: GainNode | undefined, fire: GainNode | undefined;
