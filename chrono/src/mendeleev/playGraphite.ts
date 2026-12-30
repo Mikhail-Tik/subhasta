@@ -1,21 +1,24 @@
 import type { Portion } from './load';
+import { grains, softMetal } from './nightArtMetal';
 
-/** Shift the leaves along their cleavage planes. Each section keeps its area
- * under shear. Widening the leaves compensates for the change in height. */
+/** Shape the samples before their bounds and hinged cuts are prepared. */
 export function graphite(p: Portion): void {
+  if (p.item === 'Li' || p.item === 'Na') return softMetal(p);
+  if (p.item === 'Be') return grains(p);
+  if (p.item !== 'C') return;
+  // A shallow shear along each cleavage plane, with a broad polished face.
+  // The two stretches are compensated vertically to preserve volume.
   const geometry = p.geometry;
   const points = geometry.getAttribute('position'), tone = geometry.getAttribute('tone'), gloss = geometry.getAttribute('gloss');
   if (!points.count || gloss.getW(0) > .5) return;
   for (let i = 0; i < points.count; i++) {
     const x = points.getX(i), y = points.getY(i), z = points.getZ(i);
-    const layer = y + .008 * Math.sin(z * 27) + .011 * z;
-    const edge = Math.tanh(4 * Math.sin(layer * 198 + Math.sin(layer * 92))) * Math.sin(layer * 84);
-    const u = x + .21 * z + .018 * Math.sin(z * 33 + 2) + .052 * y + .014 * edge;
-    const v = z - .18 * u + .018 * Math.sin(26 * u + 13 * y) - .018 * y + .012 * Math.sin(y * 142);
-    points.setXYZ(i, u * 1.11, y / (1.11 * 1.12), v * 1.12);
-    const shine = Math.max(0, edge) ** 4, light = .86 + .32 * shine;
-    tone.setXYZ(i, tone.getX(i) * light, tone.getY(i) * light, tone.getZ(i) * light);
-    gloss.setXYZW(i, .31 + .15 * edge, .55 + .18 * shine, 0, 1);
+    const u = x + .24*z + .39*(y-.072);
+    const v = z - .14*u - .14*(y-.072);
+    points.setXYZ(i, u * 1.09, y / (1.09 * .94), v * .94);
+    const graphiteGray=.275+.22*tone.getY(i);
+    tone.setXYZ(i,graphiteGray*.91,graphiteGray*.965,graphiteGray*1.04);
+    gloss.setXYZW(i, .245+.035*Math.sin(y*92), .83, 0, 1);
   }
   geometry.deleteAttribute('normal');
   geometry.computeVertexNormals();

@@ -17,9 +17,19 @@ export function portion(through = 0, fine = 1, alkali = false): Finish {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 tone; attribute vec4 gloss; varying vec4 vTone; varying vec4 vGloss; varying vec3 vL, vW;')
       .replace('#include <project_vertex>', 'vTone = tone; vGloss = gloss; vL = position; vW = (modelMatrix * vec4(transformed, 1.)).xyz;\n#include <project_vertex>');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vTone; varying vec4 vGloss; varying vec3 vL, vW; float gDull = 0.; uniform bool alkali; uniform mat3 normalMatrix; uniform vec3 lamp, glow, self; uniform float hot, dull, over, through, fine;\n${N3}`)
-      .replace('#include <color_fragment>', 'vec3 tint = pow(max(vTone.rgb,vec3(0.)), vec3(2.2)); float dirt = f3(vL * 38.); if (vGloss.z > .5) { gDull = smoothstep(.0, .55, dull * 1.55 - f3(vL * 20.)); tint = mix(tint, mix(vec3(.30, .28, .26), vec3(.52, .50, .46), f3(vL * 46.)), gDull * .86); } diffuseColor.rgb = tint * mix(1., .72 + .56 * dirt, smoothstep(.22, .5, vGloss.x));')
-      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vGloss.z > .5 ? mix(.07 + .10 * n3(vec3(vL.y * 260. + vL.x * 40., vL.x * 9., 3.)), .62, gDull) : clamp(vGloss.x + (f3(vL * 60.) - .5) * .34 * fine * smoothstep(.12, .6, vGloss.x), .06, 1.);')
-      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vGloss.y * (1. - .85 * gDull);')
+      .replace('#include <color_fragment>', `vec3 tint = pow(max(vTone.rgb,vec3(0.)), vec3(2.2));
+        float dirt = f3(vL * 38.);
+        if (vGloss.z > .5) {
+          // A very thin film clouds the grooves of the knife cut first.
+          gDull = smoothstep(.08, .77, dull * 1.54 - .38 * dirt + .08 * vL.y);
+          tint = mix(vec3(.85, .88, .92), vec3(.305, .317, .33) * (.92 + .16 * dirt), gDull);
+        }
+        float speckle = alkali ? .90 + .20 * dirt : .72 + .56 * dirt;
+        diffuseColor.rgb = tint * mix(1., speckle, smoothstep(.22, .5, vGloss.x));`)
+      .replace('#include <roughnessmap_fragment>', `float roughnessFactor = vGloss.z > .5
+        ? mix(.08 + .08 * n3(vec3(vL.y * 260. + vL.x * 40., vL.x * 9., 3.)), .43, gDull)
+        : clamp(vGloss.x + (f3(vL * 60.) - .5) * .29 * fine * smoothstep(.12, .6, vGloss.x), .06, 1.);`)
+      .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vGloss.y * (1. - .45 * gDull);')
       .replace('#include <normal_fragment_maps>', `{ float seen = 1. - smoothstep(2., 9., length(vViewPosition)), e = .0022, k = (vGloss.z > .5 ? mix(.0016, .05, gDull) : fine * (.018 + .27 * vGloss.x * vGloss.x)) * seen; vec3 p = vL * 42.; vec3 q = p * 3.3 + 5.;
         #define H3(o) (f3(p + (o) * 42.) + .30 * n3(q + (o) * 138.))
         float h = H3(vec3(0.)); vec3 g = vec3(H3(vec3(e, 0., 0.)), H3(vec3(0., e, 0.)), H3(vec3(0., 0., e))) - h; g = normalMatrix * g; g -= normal * dot(g, normal); normal = unit3(normal - g * k * 3.4); if (vGloss.z > .5) { vec3 b = vec3(n3(vL * 13.) - .5, n3(vL * 13. + 7.) - .5, 0.) * .13 + vec3(0., n3(vec3(vL.y * 230. + vL.x * 36., vL.x * 7., 1.)) - .5, 0.) * .045; normal = unit3(normal + normalMatrix * b * (1. - .6 * gDull)); } }`)
@@ -30,23 +40,32 @@ export function portion(through = 0, fine = 1, alkali = false): Finish {
         vec3 ray = reflect(-V, nw);
         float daylight = .14 + .86 * clamp(glow.r / 260., 0., 1.);
         if (alkali) {
-          float streak = n3(vec3(vL.x * 7., (vL.y + .16 * vL.x) * 490., vL.z * 8.));
-          float band = ray.y - .22 * ray.x + .14 + .035 * (streak - .5);
-          float sky = smoothstep(-.64, .44, ray.y + .15 * ray.x);
-          float windowLine = exp(-band * band * 110.);
-          float oxidized = (.034 + .077 * dirt + .063 * sky + .046 * windowLine) * (.76 + .45 * dirt);
-          float fresh = .125 + .21 * sky + .65 * windowLine + .16 * streak;
-          float flash = smoothstep(.16, .76, vGloss.z) * (1. - gDull);
-          outgoingLight += vec3(.83,.93,1.06) * daylight * mix(oxidized, fresh, flash) * mix(.60, 1., vTone.a);
+          float groove = n3(vec3(vL.x * 9., (vL.y + .13 * vL.x) * 425., vL.z * 9.)) - .5;
+          float sky = smoothstep(-.67, .46, ray.y + .12 * ray.x);
+          float band = ray.y - .26 * ray.x - .14 + .041 * groove;
+          float light = exp(-band * band * 45.);
+          float edge = exp(-(band - .115) * (band - .115) * 850.);
+          float rim = 1. - clamp(dot(nw, V), 0., 1.);
+          float brush = smoothstep(-.22, .05, ray.x + .24 * ray.y);
+          float cold = .046 + .035 * dirt + .079 * sky + .086 * brush + .16 * rim * rim + .033 * groove;
+          float silver = .063 + .19 * sky + .73 * light + 1.50 * edge + .18 * groove;
+          float sheen = smoothstep(.16, .76, vGloss.z) * (1. - gDull);
+          outgoingLight += vec3(.83,.93,1.06) * daylight * mix(cold, silver, sheen) * mix(.52, 1., vTone.a);
         }
         if (vGloss.w > .5) {
-          float ridge = vL.y + .0038 * sin(17. * vL.x + .65 * vL.z) - .006 * vL.z;
-          float flute = sin(ridge * 532. + 1.2 * sin(ridge * 238.) + dirt * .85);
-          float side = 1. - smoothstep(.48, .94, abs(nw.y));
-          float edge = smoothstep(.76, .99, flute) * side;
-          float fold = .5 + .5 * sin(ridge * 122. + 17. * vL.x);
-          outgoingLight *= 1. + side * (flute * .32 - .1);
-          outgoingLight += vec3(.65,.78,.92) * daylight * (.022 + .041 * dirt + edge * (.035 + .33 * fold)) * vTone.a;
+          // Thin flakes, a dark fractured edge and a broader satin reflection
+          // on the exposed graphite. The fine striations fade below a pixel.
+          float ridge = vL.y + .002 * sin(21. * vL.x - 8. * vL.z) - .018 * vL.z;
+          float fineLines = 1. - smoothstep(.0018, .0045, fwidth(ridge));
+          float flute = sin(ridge * 545. + 1.05 * sin(ridge * 193.) + dirt * 1.7);
+          float side = 1. - smoothstep(.48, .88, abs(nw.y));
+          float edge = smoothstep(.16, 1., flute) * side * fineLines;
+          float plate = smoothstep(.4, .95, nw.y);
+          float scratch = n3(vec3(vL.x * 39., vL.z * 285. - vL.x * 84., 2.)) - .5;
+          float band = ray.x + .45 * ray.z + .44 + .09 * scratch;
+          float shine = exp(-band * band * 9.);
+          outgoingLight *= .84 + .21 * scratch - .17 * side;
+          outgoingLight += vec3(.72,.82,.98) * daylight * (.01 + .034 * dirt + edge * .074 + plate * (.058 + .23 * shine + .086 * scratch)) * vTone.a;
         }
         float back = pow(max(0., dot(-V, L)) * .5 + .5, 3.) * (.35 + .65 * max(0., 1. - dot(nw, V)));
         outgoingLight += tint * glow / d2 * through * (back * .9 + .10) * mix(vTone.a, 1., .4);

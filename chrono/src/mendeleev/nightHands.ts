@@ -34,8 +34,8 @@ export function nightHands({world}:Stage) {
     arm.whole.position.setScalar(0);
     arm.whole.scale.set(arm===left?-scale:scale,scale,scale);
     if(chalk.visible&&over<.5) {
-      shoulder.set(4.18,.38,3.05).add(wrist);
-      elbow.set(.84,-.16,-.62);
+      shoulder.set(2.73,.18,4.59).add(wrist);
+      elbow.set(.84,-.19,-.51);
     } else {
       shoulder.set(3.84+1.11*over,1.77,.66+1.7*(1-over)).add(wrist);
       elbow.set(.86,.08,-.36-over);
@@ -71,16 +71,16 @@ export function nightHands({world}:Stage) {
     base.x+=away*(.85+over*.98);
     base.z+=away*(.95-1.16*over);
     base.y+=.50*away;
-    const scale=.27+over*.28;
-    axis.set(.49+.06*Math.sin(progress*8.3),1,.29-.74*over).normalize();
+    const scale=.214+over*.336;
+    axis.set(.39+.06*Math.sin(progress*8.3),1,.64-1.09*over).normalize();
     chalk.position.copy(base);
     chalk.quaternion.setFromUnitVectors(vertical,axis);
     chalk.material.color.setHex(n<14?0xfff2dc:n<17?0xffbb62:0x77dff8);
     chalk.scale.setScalar(scale/.35);
     chalk.visible=true;
-    base.addScaledVector(axis,.42*scale);
-    up.set(.24-.76*over,.54+.04*over,-1);
-    back.set(.93+.07*over,1+.24*over,.72-1.70*over);
+    base.addScaledVector(axis,(.52-.10*over)*scale);
+    up.set(.62-1.14*over,.53+.05*over,-1);
+    back.set(.83+.17*over,.65+.59*over,1.08-2.06*over);
     pinch(s,scale,.009,over);
     return true;
   }
@@ -116,6 +116,12 @@ export function nightHands({world}:Stage) {
       const rise=.102*liftOff;
       base.y+=rise;
       room.chip.position.y+=rise;
+      // On the far bank the little finger passes in front of the fallen sliver.
+      if(g==='Na') {
+        const toward=.108*liftOff*(1-smooth(0,1,progress));
+        base.z+=toward;
+        room.chip.position.z+=toward;
+      }
       const pick=show?1:Math.max(smooth(0,.16,progress),ease(0,.40,a));
       const lift=1-pick;
       base.x+=.64*lift+.75*open*open;

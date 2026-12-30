@@ -1,6 +1,6 @@
 import * as T from 'three';
 
-/** Tileable nap. R holds the clouds of dye, G the combed thread and BA its slope.
+/** Tileable nap. R holds the direction of brushing, G the combed thread and BA its slope.
  * Generated once, with mipmaps so fine hairs disappear gradually into the distance. */
 export function feltTexture(): T.DataTexture {
   const n = 256, count = n * n, rgba = new Uint8Array(count * 4), height = new Float32Array(count);
@@ -19,11 +19,15 @@ export function feltTexture(): T.DataTexture {
     const a = .52 * sample(x * 8, y * 8, 8) + .27 * sample(x * 16, y * 16, 16) +
       .14 * sample(x * 32, y * 32, 32) + .07 * sample(x * 64, y * 64, 64);
     rgba[i * 4] = Math.round(255 * a);
-    height[i] = .20 + a * .45 + rand() * .13;
+    // Little of the underlying weave shows through the close-clipped wool.
+    // The threads follow two regular directions, shorn of any hard edges.
+    const warp = Math.sin(6.283185 * (x * 64 + .08 * sample(x*8,y*8,8)));
+    const weft = Math.sin(6.283185 * (y * 64 + .12 * sample(y*8,x*8,8)));
+    height[i] = .455 + .026 * warp * weft + .009 * (warp + weft) + rand() * .09;
   }
   for (let i = 0; i < count / 4; i++) {
-    const x = rand() * n, y = rand() * n, theta = rgba[index(x, y) * 4]! * .019 + rand() * 1.4;
-    const dx = Math.cos(theta), dy = Math.sin(theta), k = (rand() - .5) * .45;
+    const x = rand() * n, y = rand() * n, theta = (rgba[index(x, y) * 4]! - 128) * .004 + .36 + rand() * .54;
+    const dx = Math.cos(theta), dy = Math.sin(theta), k = (rand() - .5) * .25;
     for (let j = 0; j < 8; j++) {
       const p = index(Math.round(x + j * dx), Math.round(y + j * dy));
       height[p] = T.MathUtils.clamp(height[p]! + k * (1 - .08 * j), 0, 1);
