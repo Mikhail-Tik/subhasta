@@ -185,6 +185,13 @@
   Осталось: на телефоне соляной спирт у края, из раздела голова повёрнута к склянкам (`walk.look(-.17, -.13)`), по адресу `#stol-himika` ещё нет.
 - лист для «Стекла цвета моря»: done, принят координатором. (CuOH)₂CO₃ = 2CuO + CO₂↑ + H₂O (`reactions.json` B24, лист `sea-glass`); на листе сказано, что цвет дают ионы Cu²⁺ и школьного уравнения для этого нет.
 
+### SCI-4 P1 Галлий, металл, который предсказали · шаг 1
+- status: claimed
+- owner: Codex · 2026-12-30 UTC · branch: `codex/himiya-gallij`
+- files: `chrono/src/gallium/**`, `chrono/tests/gallium.test.ts`, `chrono/briefs/himiya-gallij/**`, `chrono/src/main.ts` (только строка входа `#gallij`)
+- accept: источники и страницы, искра у прибора, поиск фиолетовой линии и таяние на ладони, два кадра 1920×1080 и запись со звуком 40–60 с. Остановиться до слияния.
+- **полосе SCI:** строку меню и лист передаю в отчёте. Общие файлы предметов, Ломоносова и Менделеева остаются у владельцев.
+
 ## Полоса MEN — Менделеев, 1869: карточки, сон, пустые места
 Владелец: поток Claude «Менделеев». Файлы: `chrono/src/mendeleev/**`, `chrono/tools/mendeleev/**`, `chrono/tests/mendeleev*.test.ts`, `data/research/mendeleev/**`,
 `chrono/src/data/eras/timemachine/mendeleev-1869.ts`. Замысел: `/mnt/project-files/briefs/mendeleev-son.md`, `mendeleev.md`.
