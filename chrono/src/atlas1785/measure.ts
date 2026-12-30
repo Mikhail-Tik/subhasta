@@ -32,8 +32,10 @@ export function measure(p:T.Object3D){
  }
  pins.finish(.14);
  const dots: T.Mesh[]=[];
+ const pointMesh=new T.SphereGeometry(.004,10,8);
+ const inks=[0x9b2712,0x5a130d].map(color=>new T.MeshBasicMaterial({color}));
  for(let i=0;i<42;i++){
-   const bead=new T.Mesh(new T.SphereGeometry(.004,10,8),new T.MeshBasicMaterial({color:i%2?0x5a130d:0x9b2712}));
+   const bead=new T.Mesh(pointMesh,inks[i%2]);
    layer.add(bead);dots.push(bead);
  }
  const thread=new T.Mesh(new T.CylinderGeometry(.0013,.0013,1,8),new T.MeshBasicMaterial({color:0x8a2815}));

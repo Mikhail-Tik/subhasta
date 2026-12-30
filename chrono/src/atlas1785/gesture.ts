@@ -6,6 +6,49 @@ import { group, bench, brass, amber, V, UP } from './joinery';
 import { lens } from './instruments';
 import { clamp, ease } from './route';
 
+// The cut and bend of a sleeve are fixed. Only the phase of the gathered
+// fabric changes with the arm. Expand cos(a + phase) once per vertex.
+export function elbowFold(g:T.BufferGeometry){
+ const pos=g.getAttribute('position') as T.BufferAttribute;
+ const normal=g.getAttribute('normal') as T.BufferAttribute;
+ const vertices=pos.array,original=vertices.slice(),normals=normal.array;
+ const index=g.getIndex()!.array;
+ const wave=new Float64Array(pos.count*3);
+ for(let i=0;i<vertices.length;i+=3){
+   const y=original[i+1],angle=y*172+Math.atan2(original[i],original[i+2])*1.6;
+   const amplitude=.17*Math.exp(-((y-.30)**2)/.006);
+   wave[i]=amplitude*Math.cos(angle);
+   wave[i+1]=amplitude*Math.sin(angle);
+   wave[i+2]=ease((y-.204)/.255);
+ }
+ pos.setUsage(T.DynamicDrawUsage);normal.setUsage(T.DynamicDrawUsage);
+ return (phase:number)=>{
+   const c=Math.cos(phase),s=Math.sin(phase);
+   for(let i=0;i<vertices.length;i+=3){
+     const k=1+c*wave[i]-s*wave[i+1];
+     vertices[i]=original[i]*k-.029*wave[i+2];
+     vertices[i+2]=original[i+2]*k+.03*wave[i+2];
+   }
+   // Area-weighted normals on the indexed cylinder, in its own packed
+   // arrays. Keep both cap seams and the full original tessellation.
+   normals.fill(0);
+   for(let i=0;i<index.length;i+=3){
+     const a=index[i]*3,b=index[i+1]*3,d=index[i+2]*3;
+     const x=vertices[d]-vertices[b],y=vertices[d+1]-vertices[b+1],z=vertices[d+2]-vertices[b+2];
+     const u=vertices[a]-vertices[b],v=vertices[a+1]-vertices[b+1],w=vertices[a+2]-vertices[b+2];
+     const nx=y*w-z*v,ny=z*u-x*w,nz=x*v-y*u;
+     normals[a]+=nx;normals[a+1]+=ny;normals[a+2]+=nz;
+     normals[b]+=nx;normals[b+1]+=ny;normals[b+2]+=nz;
+     normals[d]+=nx;normals[d+1]+=ny;normals[d+2]+=nz;
+   }
+   for(let i=0;i<normals.length;i+=3){
+     const x=normals[i],y=normals[i+1],z=normals[i+2],k=1/(Math.sqrt(x*x+y*y+z*z)||1);
+     normals[i]=x*k;normals[i+1]=y*k;normals[i+2]=z*k;
+   }
+   pos.needsUpdate=normal.needsUpdate=true;
+ };
+}
+
 // One right-handed pinch, mirrored for the handle in the other hand.
 // The folded elbow bends separately, a little behind the fingers.
 export async function gesture(p:T.Group){
@@ -25,8 +68,7 @@ export async function gesture(p:T.Group){
    const base=group(p);base.scale.x=sign;
    const fingers=hand(buf,map,'R',true);
    const holder=new T.Scene(); const cloth=sleeve(holder,0x1f464a);
-   const fold=(cloth.children[2] as T.Mesh).geometry;
-   const pos=fold.getAttribute('position'),original=pos.array.slice();
+   const fold=elbowFold((cloth.children[2] as T.Mesh).geometry);
    base.add(fingers.m,cloth);
    const grip=new V(),direction=new V(),elbow=new V();
    return (where:T.Vector3,axis:T.Vector3,sz:number,speed:number,t:number,on:boolean)=>{
@@ -43,14 +85,7 @@ export async function gesture(p:T.Group){
      elbow.set(.53+.075*Math.sin(t*1.22-.48),-.66,1.45+.18*speed).normalize();
      cloth.quaternion.setFromUnitVectors(UP,elbow);
      const pull=Math.sin(t*1.2-.48)*.42+speed;
-     for(let i=0;i<pos.count;i++){
-       const u=original[3*i],v=original[3*i+1],w=original[3*i+2];
-       const bend=ease((v-.204)/.255);
-       const k=1+.17*Math.cos(v*172+Math.atan2(u,w)*1.6+pull*1.3)*Math.exp(-((v-.30)**2)/.006);
-       pos.setXYZ(i,u*k-.029*bend,v,w*k+.03*bend);
-     }
-     pos.needsUpdate=true;
-     fold.computeVertexNormals();
+     fold(pull*1.3);
    };
  }
  const right=make(1),left=make(-1),grip=new V(),axis=new V();

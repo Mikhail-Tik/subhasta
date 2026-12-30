@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
-import { PerspectiveCamera,Vector3 } from 'three';
+import { sleeve } from '../src/atlas1785/hands';
+import { elbowFold } from '../src/atlas1785/gesture';
+import { Mesh,PerspectiveCamera,Scene,Vector3 } from 'three';
 import { describe,expect,it } from 'vitest';
-import { bend, desk, eastMinutes, eye, flight, framing, H, homeView, onSheet, read, ridge, riverDistance, selo, source, unit, volga, W, water } from '../src/atlas1785/route';
+import { bend, desk, eastMinutes, ease, eye, flight, framing, H, homeView, onSheet, read, ridge, riverDistance, selo, source, unit, volga, W, water } from '../src/atlas1785/route';
 
 describe('GEO-1 · лист',()=>{
   it('сохраняет пропорции скана с полями и знак у Сарского села',()=>{
@@ -132,4 +134,27 @@ describe('GEO-2 · мерило, нить и две стороны гребня'
     expect(questions[5].answer()).toBe(3*60/4+'° к востоку');
     expect(questions[6].answer()).toBe(printed(Math.acos(.5)/DEG)+'° с. ш.');
   });
+});
+
+it('складка рукава сохраняет форму и освещение при движении руки',()=>{
+  const cloth=sleeve(new Scene(),0x1f464a);
+  const actual=(cloth.children[2] as Mesh).geometry;
+  const reference=actual.clone(), pos=reference.getAttribute('position');
+  const original=pos.array.slice(), update=elbowFold(actual);
+  for(const phase of [0,.76,-.53,1.82,0]){
+    update(phase);
+    for(let i=0;i<pos.count;i++){
+      const u=original[3*i],v=original[3*i+1],w=original[3*i+2];
+      const bend=ease((v-.204)/.255);
+      const k=1+.17*Math.cos(v*172+Math.atan2(u,w)*1.6+phase)*Math.exp(-((v-.3)**2)/.006);
+      pos.setXYZ(i,u*k-.029*bend,v,w*k+.03*bend);
+    }
+    reference.computeVertexNormals();
+    for(const key of ['position','normal']){
+      const a=actual.getAttribute(key).array,b=reference.getAttribute(key).array;
+      let error=0;
+      for(let i=0;i<a.length;i++)error=Math.max(error,Math.abs(a[i]-b[i]));
+      expect(error).toBeLessThan(1e-6);
+    }
+  }
 });
