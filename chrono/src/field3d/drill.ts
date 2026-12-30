@@ -27,9 +27,9 @@ export const DIVISION_GAP = 3 * 0.65;
 
 export interface Lines { files: number; ranks: number; fileSpacing: number; rankSpacing: number; columnFiles: number; crewPerGun: number; men: number }
 
-/** L-128 (ours): a company in open order goes in pairs, nine metres from pair to pair, or nearer, so that it covers no more than its own battalion's ground; how deep the pairs lie
+/** L-128 (ours): a company in open order goes in pairs, nine metres from pair to pair, or nearer, so that it covers its own battalion's ground and half an interval more to either hand, not its neighbours'; how deep the pairs lie
  *  scattered, m */
-export const OPEN = { pair: 9, front: 130, deep: 12 } as const;
+export const OPEN = { pair: 9, front: 190, deep: 20 } as const;
 export const pairStep = (men: number): number => Math.min(OPEN.pair, OPEN.front / Math.max(1, Math.ceil(men / 2) - 1));
 
 /** L-101: a battalion on foot has divisions, each a rank of the column wide; a company of skirmishers and a squadron fill theirs rank by rank */
