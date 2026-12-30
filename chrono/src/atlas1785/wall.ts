@@ -481,7 +481,8 @@ export async function openWall(host:HTMLElement){
    lamp.visible=!furniture.visible&&!down;
    showValley(landscape);
    valleyLight.visible=landscape>0;
-   works.basin.visible=atLock&&landscape>.66;
+   works.basin.visible=atLock&&landscape>.55;
+   works.basin.scale.y=.0001*ease((landscape-.55)/.19);
    if(works.basin.visible)works.update(wheel,time);
    if(mode==='lock'){
      if(spin){wheel=clamp(wheel+dt*.139);if(wheel===1){spin=false;controls();}}

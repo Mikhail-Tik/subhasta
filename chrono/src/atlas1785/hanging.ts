@@ -75,7 +75,7 @@ void main(){
   p.z*=1.-flatten;
   p.y-=max(0.,1.-p.x*p.x*1.87)*.004*(1.-flatten);
   wp=p;st=uv;
-  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+  gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
 }`;
 const fragment=`
 uniform sampler2D paper,idx,lime,flow;

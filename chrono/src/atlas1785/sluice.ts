@@ -1,13 +1,41 @@
 import * as T from 'three';
 import { group, bench, brass, amber, ebony, walnut } from './joinery';
 import { gate } from './questions';
-import { bend,water } from './route';
+import { bend,water,ease } from './route';
 import { random } from './plate';
+
+
+// Bank both sides of the upper reach up to the natural banks. Without
+// these shoulders the stored water could go around the closed gates.
+function embankments(channel:T.Group){
+ const r=random(198);
+ for(const side of [-1,1]){
+   const bank=new T.PlaneGeometry(1,1,52,86),a=bank.getAttribute('position'),uv=bank.getAttribute('uv');
+   const tones=new Float32Array(a.count*3);
+   for(let i=0;i<a.count;i++){
+     const u=uv.getX(i),s=uv.getY(i),x=6.49+u*32,z=-46+61*s;
+     const shoulder=ease((z+45+1.6*Math.sin(x*.47))/14)*ease((12-z+1.42*Math.cos(x*.36))/12);
+     const crest=2.64-.27*ease((x-9)/6)-1.65*ease((x-17)/19);
+     const noise=.12*Math.sin(x*1.8+z*.51)+.092*Math.cos(z*1.44)+.11*r();
+     const h=-.85+shoulder*(crest+.85+noise)-2.9*ease((x-31)/7);
+     a.setXYZ(i,side*x,h,z);
+     const path=Math.abs(z+14+Math.sin(x*.23+side)*3);
+     const tint=new T.Color(h<.66?0xb89c62:path<1.14?0xaa8756:r()>.27?0x73723e:0x717040);
+     tint.multiplyScalar(.65+.28*r()+noise*.21).toArray(tones,3*i);
+   }
+   bank.setAttribute('color',new T.BufferAttribute(tones,3));
+   bank.computeVertexNormals();
+   const mesh=new T.Mesh(bank,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide}));
+   channel.add(mesh);
+ }
+}
+
 
 // Local coordinates in metres. One reach for the accumulated water.
 // The windlass and its link to three different sets of gates are a model.
 export function sluice(parent:T.Object3D){
  const basin=group(parent,bend[0],water,bend[1]);basin.scale.setScalar(.0001);
+ embankments(basin);
  const walls=bench(basin),rng=random(887);
  const plank=()=>[0x8f6942,0x815233,0x885733,0x9c754c,0x59362a][Math.floor(rng()*5)];
  for(const s of [-1,1]){
