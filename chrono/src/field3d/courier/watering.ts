@@ -10,11 +10,14 @@ const oak=0x644831, rope=0xb49766, iron=0x352b21;
 const wellAt=centre(640)+15.65;
 export const trough=new T.Vector3(638.1,surfaceHeight(638.1,wellZ+1.61),wellZ+1.61);
 
-export const rest=trough.clone().add(new T.Vector3(-.19,.973,0));
+// Two planks spanning the lips make a dry seat for the empty bucket.
+const restYaw=-1.685, shelf=.08, top=.643, bottom=.4846;
+const dipping=(age:number)=>Math.sin(Math.PI*ease(.961,1.81,age));
+export const rest=trough.clone().add(new T.Vector3(shelf,top+bottom,0));
 
 export function handleAt(j:Journey,bit:T.Matrix4,out:T.Vector3) {
   const w=j.ride.water;
-  const dip=w.state==='dip'?Math.sin(Math.PI*ease(.71,1.86,w.age)):0;
+  const dip=w.state==='dip'?dipping(w.age):0;
   const lip=out.set(0,1.373,-1.432).applyMatrix4(bit);
   // Carry below the elbow. Until the horse lowers its muzzle the
   // bail is independent of the bit, with the load beside the thigh.
@@ -25,7 +28,13 @@ export function handleAt(j:Journey,bit:T.Matrix4,out:T.Vector3) {
     T.MathUtils.lerp(surfaceHeight(chest.x,chest.z)+1.024,lip.y,w.drink),
     T.MathUtils.lerp(carryZ,lip.z,w.drink));
   out.lerpVectors(rest,lip,w.lift);
-  out.y+=.128*Math.sin(Math.PI*w.lift)-.202*dip+.008*w.lift*Math.sin(chest.elapsed*2);
+  // Lift clear of the boards, draw the bucket sideways and dip the
+  // leading stave. Keep the bottom clear of the near wall on return.
+  const over=w.state==='dip'?ease(.69,1.04,w.age)*(1-ease(.14,.59,w.lift)):0;
+  out.x-=.427*over;
+  out.y+=.128*Math.sin(Math.PI*w.lift)-.48*dip+.008*w.lift*Math.sin(chest.elapsed*2);
+  if (w.state==='dip') out.y+=.062*Math.sin(Math.PI*over);
+  else if (w.state==='return') out.y+=.082*Math.sin(Math.PI*ease(0,.56,w.lift));
   return out;
 }
 
@@ -64,6 +73,7 @@ function drawWell() {
       b.rod([sign*.64,.079,-.43],[sign*.64,.079,.43],.27,oak);
     }
     b.box(1.87,.09,.62,oak,[0,.244,0]);
+    for(const s of [-1,1])b.box(.176,.037,.753,s<0?0x835d40:0x765239,[shelf+s*.089,top-.0185,0]);
   },trough.toArray());
   return k.done();
 }
@@ -144,7 +154,7 @@ export function watering(scene:T.Scene,camera:T.PerspectiveCamera,u:Air) {
   };
   const {material:water,centre:pool,level}=surface(u);
   const wet=new T.Mesh(new T.PlaneGeometry(1.822,.577).rotateX(-Math.PI/2),water);
-  wet.position.copy(trough);wet.position.y+=.543;
+  wet.position.copy(trough);wet.position.y+=.565;
   const well=new T.Mesh(drawWell(),wood), bucket=new T.Mesh(pail(),wood);
   const filling=new T.Mesh(new T.CircleGeometry(.159,48).rotateX(-Math.PI/2),water);
   const ripples=new T.Mesh(new T.RingGeometry(.75,1,46),new T.MeshBasicMaterial({
@@ -163,17 +173,19 @@ export function watering(scene:T.Scene,camera:T.PerspectiveCamera,u:Air) {
     const r=j.ride,w=r.water;
     drops.visible=bucket.visible=wet.visible=well.visible=warm || Math.abs(r.x-638)<78;
     if (!bucket.visible) return 0;
-    const dip=w.state==='dip'?Math.sin(Math.PI*ease(.71,1.86,w.age)):0;
+    const dip=w.state==='dip'?dipping(w.age):0;
     const work=w.lift, drink=w.drink, slosh=.007*Math.sin(11*time);
-    handleAt(j,bit,bucket.position).lerp(hand.palm,w.reaching);
+    // No motion until the fingers have closed around the bail.
+    const held=w.state==='dip'?ease(.69,.77,w.age):w.state==='return'?1-ease(2.91,3.04,w.age):w.reaching;
+    handleAt(j,bit,bucket.position).lerp(hand.palm,held);
     // Align the wooden grip with the gap through the curled fingers.
     // The body swings under the grip, the free surface stays almost level.
     axis.subVectors(hand.top,hand.exit).normalize();
     const yaw=Math.atan2(-axis.z,axis.x);
     const swing=Math.sin(Math.PI*work)*.131+.021*work*Math.sin(time*3.6);
     const roll=Math.asin(T.MathUtils.clamp(axis.y,-.24,.24));
-    bucket.rotation.set(w.nod*work*(1-drink)*.6+.31*dip+swing,
-      w.reaching*yaw,(roll+.057*dip)*w.reaching,'YXZ');
+    bucket.rotation.set(w.nod*work*(1-drink)*.6-.645*dip+swing,
+      T.MathUtils.lerp(restYaw,yaw,held),(roll+.057*dip)*held,'YXZ');
     filling.visible=w.filled>0;
     filling.scale.setScalar(.852+.148*w.filled);
     filling.position.y=-.441+.213*w.filled+slosh*w.contact;
@@ -257,10 +269,18 @@ export function drawArm(bones:Record<string,T.Bone>) {
   const joints=[bones.armR,bones.upperR];
   return (handle:T.Vector3,grasp:()=>Grip,weight:number) => {
     goal.lerpVectors(grasp().palm,handle,weight);
+    // Keep the wrist aligned with the bail over the trough. Otherwise
+    // crossing the elbow axis can flip the pail through half a turn.
+    const bail=Math.abs(handle.x-trough.x)<1.2?weight*(1-ease(.22,.63,trough.z-handle.z)):0;
     for(let i=0;i<8;i++) {
       const grip=grasp(), hand=bones.handR;
       axis.subVectors(grip.top,grip.exit).normalize();
       level.copy(axis);level.y*=1-weight;level.normalize();
+      if(bail>0){
+        const yaw=Math.atan2(-axis.z,axis.x), delta=restYaw-yaw;
+        const aim=yaw+bail*Math.atan2(Math.sin(delta),Math.cos(delta));
+        level.set(Math.cos(aim),0,-Math.sin(aim));
+      }
       hand.parent!.getWorldQuaternion(parent);
       q.setFromUnitVectors(axis,level).multiply(parent).premultiply(parent.invert());
       hand.quaternion.premultiply(q);

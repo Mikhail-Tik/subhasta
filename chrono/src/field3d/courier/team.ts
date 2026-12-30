@@ -13,7 +13,7 @@ export function team() {
   const edges = new Map<number, number>();
   const a = new T.Vector3(), d = a.clone(), l = a.clone(), r = a.clone(), v = a.clone();
   function midpoint(i: number, j: number) {
-    const key = Math.min(i, j) * position.count + Math.max(i, j);
+    const key = Math.min(i, j) * (position.count + g.index!.count * 3) + Math.max(i, j);
     const known = edges.get(key);
     if (known !== undefined) return known;
     const k = b.length;
@@ -36,7 +36,11 @@ export function team() {
     // The two ends of a rein belong to different joints. A midpoint
     // pinned to the forearm would stretch the narrow strap into a sail.
     if(b[x]!==b[y]||b[y]!==b[z]){
-      triangles.push(x,y,z);
+      // Split the short side on the same joint into four instead.
+      // The two links are still refined, with no partly rotated edge.
+      const [i,j,k]=b[x]===b[y]?[x,y,z]:b[y]===b[z]?[y,z,x]:[z,x,y];
+      const mid=midpoint(i,j), left=midpoint(i,mid), right=midpoint(mid,j);
+      triangles.push(i,left,k,left,mid,k,mid,right,k,right,j,k);
       continue;
     }
     const xy = midpoint(x, y), yz = midpoint(y, z), zx = midpoint(z, x);

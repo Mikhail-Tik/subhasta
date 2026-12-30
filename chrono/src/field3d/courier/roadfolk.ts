@@ -111,7 +111,7 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array,bo
         lead(-1,aim([.354,1.861,-.19],.77),lift*.72);
         const q=new T.Quaternion().fromArray(b.q[2]);
         const hat=new T.Vector3(0,.277*s,0).applyQuaternion(q).add(new T.Vector3(...b.t[2]));
-        const wrist=new T.Vector3(...b.t[5]).add(new T.Vector3(-.052,-.088,-.098));
+        const wrist=new T.Vector3(...b.t[5]).add(new T.Vector3(-.047,-.136,-.127));
         hat.lerp(wrist,ease(0,.42,off));
         hat.y+=lift*.049;
         q.slerp(new T.Quaternion().setFromEuler(new T.Euler(.09*Math.sin(t*1.5),0,-.53)),off);
@@ -155,9 +155,11 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array,bo
       const reply=answered?wave(.16,2.6,since):0;
       const silence=h.encounters.silent?wave(7.57,10.24,t):0;
       const held=wave(.77,4.1,t);
+      lead(-1,hang({at:[.212,.941,-.132],free:true,fingers:[.43,-.95,-.28],
+        palm:[.12,-.11,1],curl:.37}),watch);
       if(answered) {
         const space=h.encounters.urgent;
-        lead(-1,aim([space?.56:.284,space?1.34:1.096,-.26],.25),reply);
+        lead(-1,aim([space?.56:.318,space?1.34:1.096,-.26],.25),reply);
         b.q[1]=qmul(turnY(-reply*(space?.46:.17)),b.q[1]);
         b.q[2]=qmul(turnX(-.29*reply*Math.sin(Math.min(3.14,since*3))),b.q[2]);
       } else {
@@ -273,11 +275,11 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array,bo
         // breathe together once the second has taken the opposite edge.
         const settle=.012*Math.sin(2.2*h.delivery);
         const lift=ease(2.85,3.42,h.delivery);
-        lead(-1,hang({at:[.112,1.453+.132*lift,-.492],palm:[-.37+.16*grip,1,0],fingers:[.04,-.067,-1],free:true,curl:.01*grip}),take);
-        lead(-1,hang({at:[.091,1.161+settle,-.23],palm:[-.414,.96,-.232],fingers:[-.21,-.692,-1],free:true,curl:.01}),keep);
+        lead(-1,hang({at:[.112,1.453+.132*lift,-.492],palm:[-.37+.16*grip,1,0],fingers:[.04,-.142,-1],free:true,curl:.196-.166*grip}),take);
+        lead(-1,hang({at:[.091,1.161+settle,-.23],palm:[-.414,.96,-.232],fingers:[-.21,-.692,-1],free:true,curl:.043}),keep);
         const under=ease(3.91,5.54,h.delivery);
         lead(1,hang({at:[.054,1.138+settle-.068*Math.sin(Math.PI*under),-.224],
-          palm:[-.02,.96,-.232],fingers:[-.13,-.646,-1],free:true,curl:.013*ease(5.31,5.88,h.delivery)}),under);
+          palm:[-.02,.96,-.232],fingers:[-.13,-.646,-1],free:true,curl:.038*ease(5.31,5.88,h.delivery)}),under);
       }
       if(p.id==='turning')glance(.71*watch);
       if(p.id==='arrival'){
@@ -305,6 +307,19 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
     const human=buildPeople([f],{year:1812,field})!;
     human.fineNow();
     const gaze=expression(human.mesh,p.id,s);
+    if(p.id==='helping'){
+      // The paper rests across neighbouring fingers. Keep the thumb on
+      // the near face and draw the fingertips closer, to the same fold.
+      const {position,aSkin}=human.mesh.geometry.attributes;
+      for(let i=0;i<position.count;i++){
+        const code=aSkin.getX(i);
+        if((code>>8)!==KIND.finger)continue;
+        const h=.828-position.getY(i)/s;
+        const z=position.getZ(i)/s;
+        const pad=ease(.068,.138,h);
+        position.setZ(i,s*(z-.21*pad*(z+.007)));
+      }
+    }
     if (p.meeting==='water') {
       // On the local dress only. Keep the shared face, kerchief and
       // moving sleeves. Pale linen shows at the sleeves and apron.
@@ -440,6 +455,7 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
       const since=r.elapsed-r.water.returned;
       const reply=r.water.served&&r.water.returned>=0;
       const attention=p.id==='path'?wave(.49,4.47,t)
+        :p.meeting==='hail'?ease(12,4,d)
         :p.id==='clear'?wave(.23,2.93,t)+wave(4.57,7.38,t)
         :p.meeting==='water'&&reply?wave(.67,3.66,since)
         :nearWheel?wave(3.78,5.78,t)
@@ -447,7 +463,7 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
         :p.id==='helping'?coming*(1-ease(2.91,4.51,r.delivery)):0;
       const clock=p.id==='helping'?r.delivery:t;
       const beat=p.id==='old'?3.85:nearWheel?4.29:p.id==='helping'?1.86:p.meeting==='water'?1.37:3.33;
-      if(p.id==='path'||p.id==='clear'||p.id==='old'||p.meeting==='push'||p.meeting==='water'||p.id==='helping'){
+      if(p.id==='path'||p.id==='clear'||p.meeting==='hail'||p.id==='old'||p.meeting==='push'||p.meeting==='water'||p.id==='helping'){
         const a=Math.atan2(xx-x,z-camera.position.z)-mesh.rotation.y-T.MathUtils.degToRad(p.turn);
         const yaw=Math.atan2(Math.sin(a),Math.cos(a));
         const pitch=Math.atan2(camera.position.y-mesh.position.y-1.568*s,Math.max(.36,d));

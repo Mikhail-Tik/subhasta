@@ -10,7 +10,7 @@ export function expression(body:T.Mesh, id:string, scale:number) {
   const veteran=id==='old', helper=id==='helping', woman=id==='yard-at-dawn';
   const pivot=new T.Vector4(0,0,0,0);
   const glance={value:new T.Vector2(),pivot};
-  const visitor=helper||woman||id==='path'||id==='clear'||id==='nearWheel'||id==='farWheel';
+  const visitor=id==='call'||helper||woman||id==='path'||id==='clear'||id==='nearWheel'||id==='farWheel';
   if(!head)return glance;
   const a=head.geometry.attributes,p=a.position,ink=a.color;
   const lid=(i:number)=>(a.aSkin.getX(i)>>8)===KIND.lid;
@@ -101,8 +101,8 @@ export function expression(body:T.Mesh, id:string, scale:number) {
     const x=g.position.getX(i)/scale,y=g.position.getY(i)/scale,z=g.position.getZ(i)/scale;
     const texture=g.aStuff.getX(i);
     const rough=.5+.28*Math.sin(108*x+26*z+9*Math.cos(y*42))+.22*Math.sin(590*z+311*x-227*y);
-    if((woman||helper)&&kind===KIND.hat){
-      if(helper&&y>1.62)g.position.setY(i,g.position.getY(i)+.011*ease(1.62,1.687,y));
+    if((woman||helper||id==='call')&&kind===KIND.hat){
+      if((helper||id==='call')&&y>1.62)g.position.setY(i,g.position.getY(i)+.011*ease(1.62,1.687,y));
       if(woman){
         // A folded edge over the brow and down the cheek to the knot.
         const brow=ease(1.59,1.65,y);

@@ -150,7 +150,7 @@ export async function startCourier(host: HTMLElement) {
     dome.position.copy(camera.position);
     copse.visible = x<345;
     if(copse.visible)copse.select(roadView);
-    blades.visible = x<133 && blades.select(roadView);
+    blades.visible = x<133 && blades.select(roadView,camera.position);
     branches.visible = x<133;
     if(branches.visible)branches.select(roadView);
     for (let i = 0; i<field.children.length; i++) {

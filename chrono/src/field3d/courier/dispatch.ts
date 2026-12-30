@@ -29,9 +29,9 @@ export function dispatch(scene:T.Scene){
   function reach(r:Ride) {
     const t=r.delivery,k=ease(1.7,3.4,t);
     // Slide the glove clear of the short edge before lowering the arm.
-    return mark.set(r.x+.42-.394*k-.11*ease(3.77,4.35,t),
+    return mark.set(r.x+.453-.394*k-.11*ease(3.77,4.35,t),
       surfaceHeight(r.x,r.z)+1.41+.172*k-.047*ease(3.99,4.38,t),
-      r.z+.182+.266*k-.116*ease(3.88,4.33,t));
+      r.z+.117+.266*k-.116*ease(3.88,4.33,t));
   }
   return {
     reach, at:paper.position,
@@ -42,9 +42,9 @@ export function dispatch(scene:T.Scene){
       paper.rotation.set(.338-.54*depart,-.25*depart,-.05-.13*depart);
       // Bring the other corner over the supporting hand as the soldier
       // draws the fold in. The edge remains under his thumb throughout.
-      // The gloved hand pinches the near short edge. Grip.palm is
+      // The glove holds the near corner, leaving the seal clear. Grip.palm is
       // measured between the fingers curled around a rein.
-      edgeAt.set(.133,-.005,.02).applyQuaternion(paper.quaternion);
+      edgeAt.set(.10125,.01465,.08102).applyQuaternion(paper.quaternion);
       paper.position.copy(grip.palm).add(edgeAt);
       edgeAt.set(.064-.113*depart,0,.05-.008*depart).applyQuaternion(paper.quaternion);
       paper.position.lerp(other.copy(receiver).sub(edgeAt),k);

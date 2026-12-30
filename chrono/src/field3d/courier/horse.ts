@@ -226,16 +226,22 @@ function saddle(k: Carving) {
     });
     k.line([[s * .173, 1.48, -.24], [s * .213, 1.452, -.112], [s * .243, 1.442, .083], [s * .206, 1.509, .264]], .0062, 0x82543e, LEATHER, 1, 28);
   }
-  // A rolled blanket secured immediately behind the seat.
-  {
-    const r = .081;
-    k.line([[-.31, 1.485, .397], [-.19, 1.537, .398], [0, 1.575, .398], [.19, 1.537, .398], [.31, 1.485, .397]],
-      r, 0x88745e, LINEN, 1, 16);
-  }
+  // Both the cloth and its straps follow the same curved centreline.
+  // The leather compresses the roll and its turned edges tuck underneath.
+  const roll=(x:number,i:number,band=-1)=>{
+    const a=i*Math.PI/12, y=Math.cos(a), z=Math.sin(a);
+    const cinch=1-step(.011,.035,Math.abs(Math.abs(x)-.21));
+    const lift=band<0?0:band===0||band===12?-.005:.004+.0014*Math.sin(Math.PI*band/3)**2;
+    const r=.079-.004*cinch+lift;
+    const tone=.77+.1*Math.sin(9*a+10*x)+.056*Math.sin(21*a-6*x)-.18*cinch;
+    k.vertex([x,1.575-.9365*x*x+r*y,.397+r*z],[1.873*x*y,y,z],
+      band<0?0x70614f:hide,band<0?LINEN:LEATHER,band<0?tone:.83+.13*Math.sin(Math.PI*band/3));
+  };
+  k.rows(33,24,true,(j,i)=>roll(.62*(j/32-.5),i));
   for (const s of [-1, 1]) {
+    k.rows(13,24,true,(j,i)=>roll(s*.21+.0028*(j-6),i,j));
     k.oval([s * .31, 1.485, .397], [.009, .078, .079], 0x71614d, LINEN);
     for (let i = 0; i < 4; i++) k.add(new T.TorusGeometry(.017 + i * .017, .0032, 6, 28).rotateY(Math.PI / 2).translate(s * .32, 1.485, .397), 0x4a3b30, LINEN);
-    for (const y of [-.013, -.005, .003, .011]) k.add(new T.TorusGeometry(.08, .006, 8, 24).rotateY(Math.PI / 2).translate(s * (.21 + y), 1.527, .397), hide, LEATHER);
     // A turned skirt, fuller at the knee and hollowed under the thigh.
     const welt: V3[] = [];
     k.rows(27, 80, true, (j, i) => {
