@@ -77,6 +77,12 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
     const body = new T.Group(), skin: Finish[] = [], at = placeOf(e.sign); let r = .15;
     let slab: { m: T.Object3D; low: number; far: number } | undefined;
     for (const p of all.filter((q) => q.item === e.sign)) {
+      // The boron surface is an open mound. Volume to the base plane before
+      // scaling, from the oriented triangles of things.bin, is 14.8760293 cm³.
+      if(p.item==='B'){
+        const scale=Math.cbrt(12/14.8760293);
+        p.geometry.scale(scale,scale,scale);
+      }
       if (p.item === 'C') graphite(p);
       const m = portion(p.kind === 'wax' ? (e.sign === 'P' ? .22 : .7) : p.kind === 'crystal' ? 1.35 : 0, p.kind === 'crystal' ? .15 : e.sign === 'Li' || e.sign === 'Na' ? .55 : 1, e.sign === 'Li' || e.sign === 'Na'), x = new T.Mesh(p.geometry, m);
       x.castShadow = true; x.receiveShadow = e.sign !== 'Li' && e.sign !== 'Na'; skin.push(m);      // soft lumps of few corners would lie in their own shade
@@ -120,6 +126,21 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   const earths = (['Be', 'Mg'] as const).map((g, n) => { const q = new T.CircleGeometry(.115, 60, 0), R2 = new T.PlaneGeometry(.30, .30, 44, 44).rotateX(-Math.PI / 2), a = R2.attributes.position as T.BufferAttribute; q.dispose(); for (let i = 0; i < a.count; i++) { const x = a.getX(i), z = a.getZ(i), r = Math.hypot(x, z) / (.115 * (1 + .16 * Math.sin(Math.atan2(z, x) * 3 + n * 2) + .08 * Math.sin(Math.atan2(z, x) * 7))); a.setY(i, Math.max(-.03, .060 * Math.pow(Math.max(0, 1 - r), .85) - (r > 1 ? .03 : 0) + .010 * (rnd(i + n) - .5) * Math.max(0, 1 - r * .8))); } R2.computeVertexNormals();
     const m = new T.Mesh(R2, new T.MeshStandardMaterial({ color: 0xe9e8e2, roughness: 1 })); m.position.set(things[g]!.at.x + (n ? -.34 : .30), .012, things[g]!.at.z + .12); m.castShadow = m.receiveShadow = true; scene.add(m); return m; });
   fires.Be.mesh.position.copy(earths[0]!.position); fires.Mg.mesh.position.copy(earths[1]!.position);
+  // A separate magnesium ribbon, like the separate pinch beside beryllium.
+  // Only this specimen burns. A short arc curls as its white oxide settles.
+  const ribbon=(()=>{
+    const geometry=new T.PlaneGeometry(.048,.28,1,24),p=geometry.attributes.position;
+    for(let j=0;j<p.count;j++){
+      const x=p.getX(j),t=(p.getY(j)+.14)/.28;
+      p.setXYZ(j,x,.016+.248*t,.035*Math.sin(4*t));
+    }
+    geometry.computeVertexNormals();
+    const material=metal(.33,0xe6e9ea);material.side=T.DoubleSide;
+    const m=new T.Mesh(geometry,material);
+    m.position.copy(earths[1].position);
+    m.rotation.set(.09,-.14,-.42);
+    m.castShadow=true;scene.add(m);return m;
+  })();
   const crumb = new T.Mesh(new T.IcosahedronGeometry(.036, 1), new T.MeshStandardMaterial({ color: 0xd8b41e, roughness: .4 })); crumb.position.set(things.S!.at.x - .30, .022, things.S!.at.z + .10); scene.add(crumb);
   /* it melts, clear and amber, under its own small fire; and splinters fly where the crystal struck */
   const amber = new T.Mesh(new T.SphereGeometry(.1, 40, 20).scale(1, .16, .86), clear({ tint: 0xe08a14, thin: .55, edge: .8, rough: .03 })); amber.position.set(things.S!.at.x - .30, .012, things.S!.at.z + .10); amber.renderOrder = 4; scene.add(amber);
@@ -195,16 +216,17 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       /* the lamp sinks for those who are seen only in the dark */
       const on = asleep ? lampAt(t) : 1; cloth.uniforms.dusk.value = on; lamp.intensity = 820 * on; foot.intensity = 150 * on; LIT.glow.value.setRGB(1, .60, .275).multiplyScalar(820 / Math.PI * on); cloth.uniforms.glow.value.copy(LIT.glow.value); scene.environmentIntensity = .22 + .78 * on; window_.intensity = .30 * (.55 + .45 * on); wick.material.color.setRGB(26, 14, 5).multiplyScalar(.04 + .96 * on); he.material.color.setRGB(.74, .74, .78).multiplyScalar(.20 + .80 * on);
       still.visible = asleep && (!shot || shot.index >= 11); fill.visible = rag.visible = asleep && (!shot || shot.index >= 13);
+      const dropHeight=shot?1.56:3.9;
       let jolt = 0, near = 99, by = 'Li'; const w = cloth.uniforms.wrote.value;
       FIRST.forEach((e, i) => {
         const g = things[e.sign]!, a = age(i), gas = e.volume === null && e.sign !== 'F', from = !shot && e.sign === 'Na' ? DOUBT.from - COMES.Na! : -FALL;
         g.body.visible = gas ? asleep && (!shot || shot.index >= i) : a > from; if (g.with) g.with.visible = a > .15;
         if (!shot && e.sign === 'Na' && a < 0) { sodium(t, g.body.position); g.body.rotation.set(.35 * Math.sin(t * 1.9) * Math.min(1, -a), -.16 + a * 1.1 * smooth(0, 1, -a), .25 * Math.sin(t * 1.3) * Math.min(1, -a)); }
-        else { const f = gas ? 0 : Math.min(1,Math.max(0, -a / FALL)); g.body.position.set(g.at.x, -.012 + 3.9 * (1 - (1 - f) ** 2), g.at.z);
+        else { const f = gas ? 0 : Math.min(1,Math.max(0, -a / FALL)); g.body.position.set(g.at.x, -.012 + dropHeight * (1 - (1 - f) ** 2), g.at.z);
           /* the dense ones spring back from the wool, and rock before they lie */
           if(shot && e.sign!=="Li")g.body.rotation.x=g.body.rotation.z=0;
           const up = ({ Al: .17, Si: .10, S: .07, F: .06, Mg: .06 } as Record<string, number>)[e.sign] ?? 0; if (up && a > 0) { const T1 = .30, T2 = .17, u = a < T1 ? a / T1 : a < T1 + T2 ? (a - T1) / T2 : 0; g.body.position.y += (a < T1 ? up : up * .22) * 4 * u * (1 - u); g.body.rotation.z = up * 1.5 * Math.sin(a * 13) * Math.exp(-a * 4.2); g.body.rotation.x = up * Math.sin(a * 10 + 1) * Math.exp(-a * 4.2); }
-          if (e.sign === 'P') { g.body.position.y = .05 + 3.9 * (1 - (1 - f) ** 2) + (a > 0 ? .035 * Math.exp(-a * 2.4) * Math.sin(a * 9) : 0); g.body.rotation.z = .05 * Math.sin(a * 7) * Math.exp(-Math.max(0, a) * 2); } if (e.sign === 'Na') g.body.rotation.set(0, -.16, 0); if(shot && e.sign==='Li')g.body.rotation.set(0,.20,0); }
+          if (e.sign === 'P') { g.body.position.y = .05 + dropHeight * (1 - (1 - f) ** 2) + (a > 0 ? .035 * Math.exp(-a * 2.4) * Math.sin(a * 9) : 0); g.body.rotation.z = .05 * Math.sin(a * 7) * Math.exp(-Math.max(0, a) * 2); } if (e.sign === 'Na') g.body.rotation.set(0, -.16, 0); if(shot && e.sign==='Li')g.body.rotation.set(0,.20,0); }
         const hit = gas || e.sign === 'P' ? (asleep ? 1 : 0) : a < 0 ? 0 : Math.min(1, a / .07) * (1 + .30 * burst(.05, .04, .16, a)); const open_ = g.slab ? smooth(.4, .75, a) : 0; cloth.dent(i, { x: g.at.x, z: g.at.z + .13 * open_, r: g.r * 1.02 + .12 * open_, deep: shot&&shot.index<i?0:Math.min(1, g.deep * hit) });
         if (a >= 0) { if (!gas && a < near) { near = a; by = e.sign; } jolt += (gas ? 0 : e.sign === 'P' ? .25 : dense(e.sign)) * Math.exp(-a / .16) * Math.sin(a * 42) * .020; }
         const say = SAY[e.sign]!; w[i] = a < say ? -1 : 1.05 * smooth(0, 1, (a - say) / .75);
@@ -233,6 +255,9 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       /* two white lights, four seconds of thought apart, and after both the same white earth */
       const be = burst(.45, .07, .22, A('Be')), mg = smooth(.30, .42, A('Mg')) * (1 - smooth(1.25, 1.55, A('Mg'))) * (.85 + .15 * Math.sin(t * 31) * Math.sin(t * 47)); fires.Be.u.power.value = be; fires.Mg.u.power.value = mg; fires.Be.mesh.visible = be > .01; fires.Mg.mesh.visible = mg > .01;
       earths[0]!.visible = A('Be') > -.05; earths[0]!.scale.setScalar(.35 + .65 * smooth(.4, .8, A('Be'))); (earths[0]!.material as T.MeshStandardMaterial).color.setHex(0x77766f).lerp(over_.setHex(0xe9e8e2), smooth(.42, .7, A('Be'))); earths[1]!.visible = A('Mg') > .5; earths[1]!.scale.setScalar(.2 + .8 * smooth(.5, 1.5, A('Mg')));
+      ribbon.visible=!!shot && A('Mg')>-.04&&A('Mg')<1.57;
+      ribbon.scale.y=1-.995*smooth(.34,1.55,A('Mg'));
+      ribbon.material.emissive.setRGB(mg*2,mg*2,mg*2);
       const lit = be > mg ? earths[0]! : earths[1]!; flash.position.copy(lit.position).setY(.34); flash.intensity = 26 * Math.max(be, mg);
       emberSkin.own.hot.value = .73 * smooth(.2, 1, A('C')); ember.visible = A('C') > 0;
       { const red = ease(.75, 1.35, A('Si')) * (1 - ease(1.7, 3.6, A('Si'))); things.Si!.skin.forEach((s) => { s.own.hot.value = .60 * red; }); if (A('Si') > 0) emberSkin.own.hot.value = .60 + .32 * red; ember.scale.setScalar(1 - .45 * smooth(0, 3.2, A(shot?'C':'Si'))); guest.intensity = 0; if (red > .01) { guest.position.copy(things.Si!.at).setY(.36); guest.color.setRGB(1, .22, .05); guest.intensity = 1.1 * red; } }

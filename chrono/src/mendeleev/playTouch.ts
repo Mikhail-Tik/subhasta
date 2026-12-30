@@ -59,9 +59,10 @@ export function trials({world}:Stage){
       const na=things.Na.body;
       const row=p==='pair'?0:t.row;
       const set=things.Na.at;
-      na.position.x+=z*(.37+row*.04);
+      na.position.x+=z*(.38-set.x);
       na.position.y+=z*(.22+.023*Math.sin(s.clock*3.55));
-      na.position.z+=z*(-row*1.1-set.z);
+      const ratio=5.58/(6.396+.031*row);
+      na.position.z+=z*(-3.3+(3.3-row*1.1)*ratio-set.z);
       na.rotation.y=-.16+z*1.73;
     }
     if(p==='predict'||p==='place'){
@@ -81,9 +82,19 @@ export function trials({world}:Stage){
 
     if(!raw||!splints||!O)return;
     const {fires,own,ember}=raw;
-    if(i!==4&&i!==5){
+    if(i===4||i===5){
+      const other=i===4?'O':'N';
+      splints[other].visible=fires[other].mesh.visible=false;
+      if(p!=='try'&&p!=='show'){
+        splints.N.visible=splints.O.visible=fires.N.mesh.visible=fires.O.mesh.visible=false;
+        own.intensity=0;
+      }
+    }else{
       splints.N.visible=splints.O.visible=fires.N.mesh.visible=fires.O.mesh.visible=false;
       own.intensity=0;
+    }
+    if(i!==12){
+      fires.S.mesh.visible=false;
     }
     if(i!==3){
       ember.visible=false;

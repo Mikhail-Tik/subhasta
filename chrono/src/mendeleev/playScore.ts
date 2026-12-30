@@ -17,9 +17,10 @@ export const trial=(i:number)=>[0,3,4,5,7].includes(i);
 export const first=(i:number):Phase=>i===0?'catch':i>=8?'predict':'come';
 export const impact=(i:number)=>i===0?2.44:i===7?2.15:i>=8?3.12:1.48;
 export const still=(i:number)=>i===0||i===7?.91:i===4||i===5?-.09:i===3?.11:.08;
+export const writing=(i:number)=>i===0||i===7?3.35:i>=8?2.94:1.4;
 export const showing=[6.7,5.6,5.3,6.1,5.9,5.9,6.6,7.9,4.7,5,4.65,5.1,5.25,5.2];
 export const journey=(i:number)=>i===13?4.3:i===6?3.35:i>=7?2.17:1.45;
-export const exposure=(i:number)=>i===7?7.25:4.5;
+export const exposure=(i:number)=>i===7?8.15:4.5;
 /** Looking across all seven families, as opposed to looking into one. */
 export function across({phase:p,index:i,age:a}:Beat){
   if(choices(p))return 1;
@@ -69,7 +70,6 @@ export function sequence(){
   }
   function sample(){
     const {index:i,sign:g,phase:p,age:a}=s;
-    const split=i===0||i===7;
     let b:number;
     if(p==='prelude')b=-12;
     else if(p==='catch'||p==='predict')b=-3;
@@ -78,7 +78,8 @@ export function sequence(){
     else if(p==='show')b=still(i)+a;
     else b=still(i)+showing[i]+(p==='place'?0:a);
     s.sample=b;
-    s.ink=p==='show'?smooth(split?1.6:1.4,split?2.55:2.32,a)*1.08:['place','pair','leave'].includes(p)?1.08:-1;
+    const write=writing(i);
+    s.ink=p==='show'?smooth(write,write+.93,a)*1.08:['place','pair','leave'].includes(p)?1.08:-1;
     const start=i===7?2.13:.25;
     s.line=p==='pair'?smooth(start,start+(i===7?.94:.76),a)*1.08:p==='leave'?1.08:-1;
     s.film=p==='prelude'?a*9.15/7.7:Math.max(12.62,COMES[g]+b);

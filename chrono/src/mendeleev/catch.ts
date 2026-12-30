@@ -22,6 +22,7 @@ export function catcher({world}:Stage) {
     palm,centre,
     step(s:Beat, progress:number){
       const waiting=s.phase==='catch', inHand=s.phase==='land';
+      if('contact' in arm) arm.contact(null);
       if(s.phase==='prelude'){arm.whole.scale.setScalar(1);arm.whole.position.setScalar(0);return}
       arm.whole.visible=waiting||(inHand&&s.age<3.38);
       if(!arm.whole.visible){arm.whole.scale.setScalar(1);return}
@@ -61,6 +62,7 @@ export function catcher({world}:Stage) {
       }else{
         lump.rotation.set(0,.2,0);
       }
+      if(inHand && a<drop && 'contact' in arm) arm.contact(lump.position);
       centre.copy(lump.position).y+=.098;
     }
   };

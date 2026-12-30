@@ -37,12 +37,25 @@ export async function hands(scene: T.Scene) {
     return g;
   };
   const G = { hand: part('hand'), sleeve: part('sleeve'), cuff: part('cuff') };
+  const contact = { value: new T.Vector4(0, 0, 0, 0) };
   const flesh = new T.MeshPhysicalMaterial({ map: skin, normalMap: bump, normalScale: new T.Vector2(.84, .84), color: 0xf4f1f1, roughness: .61, sheen: .12, sheenRoughness: .64, sheenColor: new T.Color(0x956a57) });
   /* the light goes a little way into it and comes out red */
-  flesh.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `{ vec3 V = vViewPosition / max(.0001,length(vViewPosition));
+  flesh.onBeforeCompile = (s) => {
+    s.uniforms.uContact = contact;
+    s.fragmentShader = 'uniform vec4 uContact;\n' + s.fragmentShader.replace('#include <opaque_fragment>', `{ vec3 V = vViewPosition / max(.0001,length(vViewPosition));
     float e = 1. - clamp(abs(dot(normal, V)),0.,1.);
     float windowLight = .52 + .48 * clamp(dot(normal,vec3(-.61,.36,.70)), -1., 1.);
-    outgoingLight += diffuseColor.rgb * (vec3(.054, .020, .016) * (.28 + e) + vec3(.058,.095,.152) * windowLight); }\n#include <opaque_fragment>`); };
+    outgoingLight += diffuseColor.rgb * (vec3(.054, .020, .016) * (.28 + e) + vec3(.058,.095,.152) * windowLight);
+    if (uContact.w > .5) {
+      // The underside of the metal screens the window just above the hollow of the palm.
+      vec3 p = cameraPosition - (vec4(vViewPosition, 0.) * viewMatrix).xyz - uContact.xyz;
+      float gap = max(0., abs(p.y) - .031);
+      vec2 q = (p.xz + vec2(.018,-.023)) * vec2(6.0, 7.6);
+      float cover = (1. - smoothstep(.36, 1.83, dot(q,q))) * exp(-gap * gap * 121.);
+      outgoingLight *= 1. - vec3(.57, .66, .69) * cover;
+    }
+    }\n#include <opaque_fragment>`);
+  };
   const cloth = (c: number, weave: number, rough: number, sheen: number, bend: { value: T.Matrix4 }): T.MeshPhysicalMaterial => {
     const m = new T.MeshPhysicalMaterial({ color: c, roughness: rough, sheen, sheenRoughness: .55, sheenColor: new T.Color(0x6b5138), side: T.DoubleSide });
     m.onBeforeCompile = (s) => {
@@ -72,6 +85,10 @@ export async function hands(scene: T.Scene) {
     const E = new T.Vector3(), up = new T.Vector3(), X = new T.Vector3(), Z = new T.Vector3();
     return {
       whole,
+      contact(base: T.Vector3 | null): void {
+        if (base) contact.value.set(base.x, base.y, base.z, 1);
+        else contact.value.w = 0;
+      },
       /** the hand at a wrist and a turn, its fingers between two ways, its elbow where two bones let it (all told for a right hand) */
       set(at: T.Vector3, turn: T.Quaternion, from: Way, to: Way, k: number, shoulder: T.Vector3, out: T.Vector3, t: number): void {
         mesh.matrix.compose(at, turn, one.setScalar(S)); one.setScalar(1);

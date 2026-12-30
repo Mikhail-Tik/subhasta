@@ -39,7 +39,7 @@ export async function mendeleev(host:HTMLElement){
   const ui=hints(root,stage,hand,lab);
   const frozen=()=>held||document.hidden||ended||signal.aborted;
   const input=playInput(stage.canvas,s,t,{signal,targets:ui.targets,frozen,access,commit,replay:back});
-  const controls={signal,hold,restart,targets:ui.targets,fast:input.fast,back,seek,access,
+  const controls={signal,hold,restart,targets:ui.targets,fast:input.fast,back,seek,preview,access,
     prelude(){back(0,'prelude')}
   };
   const book=lesson(root,controls);
@@ -63,8 +63,15 @@ export async function mendeleev(host:HTMLElement){
     score.seek(n,p,a);
     if(initialized&&!frozen()){if(capture)paint();wake()}
   }
-  function paint(dt=0){
-    if(held||document.hidden||signal.aborted)return;
+  // A scrub is an explicit request for just one frame. It never starts the clock.
+  function preview(n:number,p:string,a:number){
+    if(!held){seek(n,p,a);return}
+    if(document.hidden||signal.aborted||p==='desk')return;
+    seek(n,p,a);
+    stage.resize();paint(0,true);stage.rest();
+  }
+  function paint(dt=0,previewing=false){
+    if(held&&!previewing||document.hidden||signal.aborted)return;
     score.tick(0);
     const {px,py}=input.step(dt,score.duration());
     const {film,phase}=s;
@@ -82,7 +89,7 @@ export async function mendeleev(host:HTMLElement){
     ui.draw(s,t,input.started());
     root.dataset.phase=phase;root.dataset.sign=s.sign;
     book.step({...s});
-    if(phase==='desk'&&!ended){ended=true;stage.rest();ui.layer.hidden=true;book.end()}
+    if(phase==='desk'&&!ended&&!previewing){ended=true;stage.rest();ui.layer.hidden=true;book.end()}
     else if(phase!=='desk')ui.layer.hidden=false;
   }
   function tick(dt:number){

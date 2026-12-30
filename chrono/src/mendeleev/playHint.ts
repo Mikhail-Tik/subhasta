@@ -57,7 +57,8 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     const u=.245*(1-Math.cos(3.7*time));
     icon.setAttribute('transform',`translate(${x+(X-x)*u} ${y+(Y-y)*u}) scale(${z})`);
     write(hint,label);
-    place(hint,[Math.max(.23*w,Math.min(.77*w,(x+a)/2)),Math.min(.756*h,Math.max(y,b)+r+44*z)]);
+    const bottle=label.includes('лучинку');
+    place(hint,bottle&&w>h?[w*.292,b+.05*h]:[Math.max(.23*w,Math.min(.77*w,(x+a)/2)),Math.min(.756*h,Math.max(y,b)+r+44*z)]);
   }
   const guideWords=(i:number)=>i===0||i===7?'В воду — только крошку':i===3?'Поднеси огонь к угольку':'Опусти лучинку в склянку';
   function family(s:Beat,t:Touch,started:boolean){
@@ -66,7 +67,7 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     const scale=Math.min(w/1350,h/720);
     const centers=FIRST.slice(0,7).map(e=>project(stage.world.things[e.sign].at));
     const x=centers[0][0]+(centers[6][0]-centers[0][0])*t.row/6;
-    const y=.665*h;
+    const y=(na?.665:.778)*h;
     const source:Point=na?project(stage.world.things.Na.body.position):[x,y];
     targets=[source,...centers];
     const pick=s.sinceError<1.65&&s.error>=0?s.error:s.hover;
@@ -80,7 +81,7 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
       slot.classList.toggle('mp-picked',pick===i);
       slot.classList.toggle('mp-tried',s.sinceError<1.65&&s.error===i);
     }
-    const at:Point=na?[source[0],source[1]+h*.073]:source;
+    const at:Point=na?[source[0],source[1]+h*.113]:source;
     place(token,at);
     write(token.children[0] as HTMLElement,symbol(e));
     write(token.children[1] as HTMLElement,na?'':mark(e));
@@ -100,10 +101,10 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
       fresh.setAttribute('d',lines(na?1:e.atomicity,false));
       old.classList.toggle('mp-faint',s.sinceError<1.65);
     }
-    hide(track,true);hide(hint,started||s.sinceError<3);
+    hide(track,true);hide(hint,started||s.sinceError<3||pick>=0);
     if(!started&&s.sinceError>=3){
       write(hint,na?'Перетащи натрий к паре':'Покажи место до падения');
-      place(hint,[w*.5,h*.802]);
+      place(hint,[w*.5,h*(na?.806:.492)]);
     }
   }
   function connection(s:Beat){

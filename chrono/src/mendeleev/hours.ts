@@ -4,7 +4,7 @@ export const NIGHT = { /** the last card touches the cloth */ laid: 2.9, /** and
 /** the moment each touches the cloth. Sodium first goes on along the line, after fluorine, hangs, and comes back to lithium */
 export const COMES: Readonly<Record<string, number>> = { Li: 13.4, Be: 17.0, B: 18.6, C: 20.0, N: 21.4, O: 22.9, F: 24.4, Na: 29.3, Mg: 33.0, Al: 36.6, Si: 40.4, P: 44.4, S: 48.8, Cl: 52.4 };
 /** grams in twelve cubic centimetres, one size for all: how hard it strikes. Fluorine's is its spar, boron's a loose heap; a gas has none */
-export const GRAMS: Readonly<Record<string, number>> = { Li: 6.4, Be: 22.2, B: 18, C: 26.4, F: 38, Na: 11.6, Mg: 20.9, Al: 32.4, Si: 28, P: 21.9, S: 24.8 };
+export const GRAMS: Readonly<Record<string, number>> = { Li: 6.4, Be: 22.2, B: 18, C: 26.4, F: 38.2, Na: 11.6, Mg: 20.9, Al: 32.4, Si: 28, P: 21.9, S: 24.8 };
 /** the chalk writes only after it has shown what it does: seconds from its coming */
 export const SAY: Readonly<Record<string, number>> = { Li: 1.75, Be: .85, B: .40, C: .70, N: .70, O: .70, F: .70, Na: 1.7, Mg: 1.35, Al: 1.9, Si: 1.7, P: 2.4, S: 1.65, Cl: 2.4 };
 export const FALL = .72;
