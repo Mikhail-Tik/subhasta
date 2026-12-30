@@ -1,0 +1,76 @@
+Первый полный запуск
+ ✓ tests/army-walk.test.ts > the troops on the march > borodino 58347ms
+ ✓ tests/army-walk.test.ts > the troops on the march > moscow 6868ms
+ ✓ tests/army-walk.test.ts > the troops on the march > smolensk 29233ms
+ × tests/army-walk.test.ts > the troops on the march > berezina 62184ms
+ ✓ tests/army-walk.test.ts > the troops on the march > klyastitsy 3623ms
+ × tests/army-walk.test.ts > the troops on the march > krasnoe 69537ms
+ ✓ tests/army-walk.test.ts > the troops on the march > maloyaroslavets 7461ms
+ ✓ tests/army-walk.test.ts > the troops on the march > ostrovno 4682ms
+ ✓ tests/army-walk.test.ts > the troops on the march > saltanovka 2546ms
+ ✓ tests/army-walk.test.ts > the troops on the march > valutina-gora 5088ms
+ ✓ tests/army-walk.test.ts > the troops on the march > austerlitz 681ms
+ ✓ tests/gagarin-zhizn-freedom.test.ts > E-6 · глаз и кресло > не отдаёт зрительский взгляд монтажу и не кувыркается 66ms
+ ✓ tests/gagarin-zhizn-freedom.test.ts > E-6 · глаз и кресло > проверяет путь между каждой парой остановок, включая закрытый проход через шлем 204ms
+ ✓ tests/gagarin-zhizn-freedom.test.ts > E-6 · глаз и кресло > не пробивает спинку, тело и оболочку при запаздывании кадра 246ms
+ ✓ tests/gagarin-zhizn-freedom.test.ts > проверяет каждый шаг камеры в минутном обходе всех трёх окон 118ms
+ ✓ tests/gagarin-zhizn.test.ts > E-4 · показания одного полёта > не смешивает программу с отчётом 3ms
+ ✓ tests/gagarin-zhizn.test.ts > E-4 · показания одного полёта > масса и число двигателей меняют опорную силу на границе команды 1ms
+ ✓ tests/gagarin-zhizn.test.ts > E-4 · показания одного полёта > выходит на эллипс без скачка положения и скорости 1ms
+ ✓ tests/gagarin-zhizn.test.ts > E-4 · показания одного полёта > не пропускает секунды и не даёт невозможных значений 20ms
+ ✓ tests/gagarin-zhizn.test.ts > не меняет местами команду, ответ, свет, отсечку и отделение 53ms
+ ✓ tests/gagarin-zhizn-orbit.test.ts > E-5 · единое время до наддува ТДУ > сохраняет документальные отметки и не начинает спуск 6ms
+ ✓ tests/gagarin-zhizn-orbit.test.ts > E-5 · единое время до наддува ТДУ > в свободном полёте сохраняет удельную энергию и не путает две скорости 63ms
+ ✓ tests/gagarin-zhizn-orbit.test.ts > E-5 · единое время до наддува ТДУ > показывает величину расхождения края тени с наблюдением 1ms
+ ✓ tests/gagarin-zhizn-orbit.test.ts > E-5 · единое время до наддува ТДУ > удар, движение нити, свет и тишина следуют за командами 2ms
+ ✓ tests/gagarin-zhizn-outer.test.ts > E-6 · за стеклом > раздельные тела появляются в момент из отчёта 6ms
+ ✓ tests/gagarin-zhizn-outer.test.ts > E-6 · за стеклом > нулевой импульс даёт только начальный зазор и малую разницу длины дуги 13ms
+ ✓ tests/gagarin-zhizn-outer.test.ts > E-6 · за стеклом > проходит только через проём, не через стенку 24ms
+ ✓ tests/gagarin-zhizn-outer.test.ts > E-6 · за стеклом > до старта проходит только через проём, возвращается от конуса до сопел 6ms
+ ✓ tests/gagarin-zhizn-outer.test.ts > E-6 · за стеклом > после пяти длинных кадров возвращает непрозрачную оболочку 1ms
+ ✓ tests/gagarin-zhizn-outer.test.ts > E-6 · за стеклом > по команде отходит от стекла, сохраняя верх 1ms
+ FAIL  tests/army-walk.test.ts > the troops on the march > berezina
+ FAIL  tests/army-walk.test.ts > the troops on the march > krasnoe
+Error: Test timed out in 60000ms.
+ Test Files  1 failed | 278 passed | 1 skipped (280)
+      Tests  2 failed | 3503 passed | 1 skipped (3506)
+   Start at  19:12:18
+   Duration  2808.80s (tests 80%, import 19%, transform 1%)
+
+Второй полный запуск
+ ✓ tests/army-walk.test.ts > the troops on the march > borodino 50469ms
+ ✓ tests/army-walk.test.ts > the troops on the march > moscow 3651ms
+ ✓ tests/army-walk.test.ts > the troops on the march > smolensk 30240ms
+ ✓ tests/army-walk.test.ts > the troops on the march > berezina 49498ms
+ ✓ tests/army-walk.test.ts > the troops on the march > klyastitsy 3047ms
+ × tests/army-walk.test.ts > the troops on the march > krasnoe 69733ms
+ ✓ tests/army-walk.test.ts > the troops on the march > maloyaroslavets 6856ms
+ ✓ tests/army-walk.test.ts > the troops on the march > ostrovno 3304ms
+ ✓ tests/army-walk.test.ts > the troops on the march > saltanovka 3636ms
+ ✓ tests/army-walk.test.ts > the troops on the march > valutina-gora 6605ms
+ ✓ tests/army-walk.test.ts > the troops on the march > austerlitz 549ms
+ ✓ tests/gagarin-zhizn-freedom.test.ts > E-6 · глаз и кресло > не отдаёт зрительский взгляд монтажу и не кувыркается 5ms
+ ✓ tests/gagarin-zhizn-freedom.test.ts > E-6 · глаз и кресло > проверяет путь между каждой парой остановок, включая закрытый проход через шлем 34ms
+ ✓ tests/gagarin-zhizn-freedom.test.ts > E-6 · глаз и кресло > не пробивает спинку, тело и оболочку при запаздывании кадра 52ms
+ ✓ tests/gagarin-zhizn-freedom.test.ts > проверяет каждый шаг камеры в минутном обходе всех трёх окон 17ms
+ ✓ tests/gagarin-zhizn.test.ts > E-4 · показания одного полёта > не смешивает программу с отчётом 7ms
+ ✓ tests/gagarin-zhizn.test.ts > E-4 · показания одного полёта > масса и число двигателей меняют опорную силу на границе команды 1ms
+ ✓ tests/gagarin-zhizn.test.ts > E-4 · показания одного полёта > выходит на эллипс без скачка положения и скорости 1ms
+ ✓ tests/gagarin-zhizn.test.ts > E-4 · показания одного полёта > не пропускает секунды и не даёт невозможных значений 35ms
+ ✓ tests/gagarin-zhizn.test.ts > не меняет местами команду, ответ, свет, отсечку и отделение 77ms
+ ✓ tests/gagarin-zhizn-orbit.test.ts > E-5 · единое время до наддува ТДУ > сохраняет документальные отметки и не начинает спуск 11ms
+ ✓ tests/gagarin-zhizn-orbit.test.ts > E-5 · единое время до наддува ТДУ > в свободном полёте сохраняет удельную энергию и не путает две скорости 75ms
+ ✓ tests/gagarin-zhizn-orbit.test.ts > E-5 · единое время до наддува ТДУ > показывает величину расхождения края тени с наблюдением 1ms
+ ✓ tests/gagarin-zhizn-orbit.test.ts > E-5 · единое время до наддува ТДУ > удар, движение нити, свет и тишина следуют за командами 4ms
+ ✓ tests/gagarin-zhizn-outer.test.ts > E-6 · за стеклом > раздельные тела появляются в момент из отчёта 2ms
+ ✓ tests/gagarin-zhizn-outer.test.ts > E-6 · за стеклом > нулевой импульс даёт только начальный зазор и малую разницу длины дуги 12ms
+ ✓ tests/gagarin-zhizn-outer.test.ts > E-6 · за стеклом > проходит только через проём, не через стенку 68ms
+ ✓ tests/gagarin-zhizn-outer.test.ts > E-6 · за стеклом > до старта проходит только через проём, возвращается от конуса до сопел 5ms
+ ✓ tests/gagarin-zhizn-outer.test.ts > E-6 · за стеклом > после пяти длинных кадров возвращает непрозрачную оболочку 1ms
+ ✓ tests/gagarin-zhizn-outer.test.ts > E-6 · за стеклом > по команде отходит от стекла, сохраняя верх 4ms
+ FAIL  tests/army-walk.test.ts > the troops on the march > krasnoe
+Error: Test timed out in 60000ms.
+ Test Files  1 failed | 278 passed | 1 skipped (280)
+      Tests  1 failed | 3504 passed | 1 skipped (3506)
+   Start at  20:07:18
+   Duration  2591.75s (tests 80%, import 19%, transform 1%)

@@ -18,6 +18,20 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v395 (30 Dec 2026): ChronoGlobe — L-129, hand to hand is no longer two ruled lines** (codex-opus; code up to `b9e34097`, docs `cdbaa7bb`). On the fields of 1812 two battalions met with the bayonet along a ruler, every man in one and the same lunge, and many stood inside
+  an enemy. Now the place where they meet bends and breaks: knots of men, up to ten metres of daylight between them, those behind stand apart, the end of the longer front laps round, some strike with the butt. One field over the ground moves both sides
+  (`shared/fray.ts`), so an enemy nearer than 0.45 m is found 2 times instead of 1548 at Borodino and 19 instead of 931 at Smolensk. An old fault is gone too: the page looked for a fighting man half a metre from where he was drawn. How far, how wide and
+  how fast is a reconstruction. Note and pictures: `audit/2026-12-30/l129-fray.md`. Nothing removed.
+- **v394 (30 Dec 2026) ChronoGlobe, the first flight in orbit** (Codex, E-1 through E-7, code c8266e89, build c1a897a7).
+  #gagarin opens the flight from the seat. #gagarin-1961 keeps the four-minute showing. L switches the cabin lights.
+  See chrono/briefs/gagarin-zhizn/shag-7 for the controls, sources and checks. Types, pack and 53 affected tests passed.
+  Troop timeouts and the walk heap limit also failed on clean main. Software rendering missed the frame target.
+  The new descent remains outside this release.
+- **v393 (30 Dec 2026) ChronoGlobe, first steps through 1812** (Codex, PR #50 `5740c2f6`, docs `12edbc5d`). Z-9, A-38 and B-72.
+  The 23 entries and transitions are in `chrono/briefs/polish-1812-d/`. Route eyes in `data/eras/index.ts`, camp and interior staging in
+  `timemachine/`, soldier stature in `room/peoples.ts`, and field margins in `cover.ts`. Rechecked the aisle at Borodino after L-124.
+  Types, 3,626 tests plus the scene check, and pack passed. Walk failed only D-77, +41 MiB against +42 on main (40 allowed).
+  Both retained 59 MiB. The room surface cache accounts for 5 MiB in either snapshot. No test limits changed.
 - **v392 (30 Dec 2026): ChronoGlobe — L-128, the chains of skirmishers stand between the lines** (codex-opus; code up to `0100ab17`, docs `04a9d90e`). On the fields of 1812 a chain went 150–270 m out and never asked where the enemy was: chains passed through each other and
   stood behind the other side's line (410 cases at Smolensk, 516 at Borodino, looked at every ten minutes). Now none does. A chain keeps its own half of the ground (`shared/noman.ts`), gives way and follows man after man, bent, at a run, musket in hand;
   it goes out before its battalion's wave and comes in before an assault. A company covers its own battalion's front (190 m, it was 370), its pairs scattered in depth. Fewer are out at one time: 5 % at Smolensk, 9 % at Borodino; they stand by their
