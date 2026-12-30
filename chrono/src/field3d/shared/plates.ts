@@ -18,23 +18,25 @@ const guards = (name: string): boolean => /гвард|лейб/i.test(name);
 /** the word that names the regiment («Сумской» → «сумск»), where it is not merely the kind's own */
 const stem = (name: string): string | null => { const w = /^[А-ЯЁа-яё]+/.exec(name)?.[0]?.toLowerCase().replace(/(?:ой|ый|ий|ая|ое|ие|ые)$/, '') ?? ''; return (w.length >= 5 || w === 'лейб') && !horseKind(w) ? w : null; };
 
-export interface Dress { plate: UniformPlate; own: boolean }
+export interface Dress { plate: UniformPlate; own: boolean; /** L-132: the album has no plate of this kind of horse on this side, and the nearest stands for it */ instead?: HorseKind }
 /** The plates of a body of horse by its name, one for each kind it speaks of, in its order: a detachment of dragoons, uhlans and cossacks stands on the
  *  field as dragoons, uhlans and cossacks. `own` — the plate is this very regiment's. */
 export function platesOfHorse(unit: { side: string; name: string }, plates: readonly UniformPlate[]): Dress[] {
   const mine = plates.filter((p) => p.side === unit.side && p.drawing.weapon !== 'none' && (/cavalry/.test(p.arm) || horseKind(p.name)));
   const guard = guards(unit.name), name = unit.name.toLowerCase(), out: Dress[] = [];
-  const add = (plate: UniformPlate | undefined, own = false): void => { if (plate && !out.some((d) => d.plate === plate)) out.push({ plate, own }); };
+  const add = (plate: UniformPlate | undefined, own = false, instead?: HorseKind): void => { if (plate && !out.some((d) => d.plate === plate && d.instead === instead)) out.push({ plate, own, ...(instead ? { instead } : {}) }); };
   const said = horseKinds(unit.name);
   /* the record does not say what horse: the guard's own, else the horse of the line in general, else the heavy */
   if (!said.length) add((guard ? mine.find((p) => guards(p.name)) : undefined) ?? mine.find((p) => p.arm === 'cavalry') ?? mine.find((p) => p.arm === 'heavy-cavalry') ?? mine[0]);
   for (const kind of said) for (const near of NEAREST[kind]) {
     const list = mine.filter((p) => horseKind(p.name) === near); if (!list.length) continue;
     const own = near !== kind ? undefined : list.find((p) => { const w = stem(p.name); return w ? (guards(p.name) ? guard : name.includes(w)) : false; });
-    add(own ?? list.find((p) => guards(p.name) === guard) ?? list[0], !!own); break;
+    add(own ?? list.find((p) => guards(p.name) === guard) ?? list[0], !!own, near === kind ? undefined : kind); break;
   }
   if (/каза(?:к|ч)/i.test(unit.name)) add(plates.find((p) => p.side === unit.side && p.arm === 'cossacks'));
   return out;
 }
 /** Of the plates that name a cuirass only the heavy horse wears it (BOARD C-33: a dragoon's helmet «as the cuirassiers'» is no cuirass). */
 export const cuirassed = (p: UniformPlate | null | undefined): boolean => !!p?.drawing.armour && p.arm === 'heavy-cavalry';
+/** …and a dragoon dressed after the cuirassiers' plate has their helmet and cut, not their cuirass (L-132). */
+export const armoured = (d: Dress): boolean => cuirassed(d.plate) && (!d.instead || d.instead === 'cuirassier');

@@ -2356,12 +2356,603 @@
        }
       },
       {
+       "time": "1812-09-07, около 08:00",
+       "lat": 55.507655,
+       "lng": 35.820722,
+       "state": "attacking",
+       "description_ru": "бригада дивизии Брюйера отбросила русских кирасир (дивизия Дуки)",
+       "coord_source": "по плану при книге Рота (1855), знак II. A. 1–2; план приведён к полю по восьми опорным точкам, ±130 м",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 29, прим. 21; с. 162: «zur Unterstützung von Ney und Davoust gegen den General Duca verwendet»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      },
+      {
+       "time": "1812-09-07, около 10:45",
+       "lat": 55.508553,
+       "lng": 35.83024,
+       "state": "attacking",
+       "description_ru": "кирасиры Сен-Жермена и лёгкая конница Брюйера бросаются на каре Измайловского и Литовского полков",
+       "coord_source": "по плану при книге Рота (1855), знак III. A. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: у левого крыла каре гвардии, где нет дворов",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 31, прим. 24: каре гвардейских полков Измайловского и Литовского",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец. У автора «gegen 10 Uhr»; час — по приходу гвардии на место в пакете (10:30–11:00)."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 11:35",
+       "lat": 55.509272,
+       "lng": 35.835237,
+       "state": "attacking",
+       "description_ru": "бросаются на каре снова, уже за ручьём, и обскакивают их кругом",
+       "coord_source": "по плану при книге Рота (1855), знак III. A. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: у левого крыла каре гвардии, за кустами ручья",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 31, прим. 24: «nach wiederholten und selbst umringenden Angriffen»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец. Час между приходом гвардии и отходом этой конницы — допущение."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 12:05",
+       "lat": 55.509272,
+       "lng": 35.835237,
+       "state": "attacking",
+       "description_ru": "после повторных атак отходят с потерями",
+       "coord_source": "по плану при книге Рота (1855), знак III. A. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: у левого крыла каре гвардии, за кустами ручья",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 31, прим. 24: «nach wiederholten und selbst umringenden Angriffen mit Verlust abziehen»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 12:25",
+       "lat": 55.510081,
+       "lng": 35.823577,
+       "state": "deployed",
+       "description_ru": "стоят возле войск Нея и Даву под огнём русских батарей",
+       "coord_source": "по словам источника: возле Нея и Даву; точка — между флешами и ручьём, допущение",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 30–31, прим. 22: до двух часов пополудни «das heftigste Feuer von 2 Russischen Batterieen»; с. 31: «blieb … in der Nähe von Ney und Davoust»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 18:00",
+       "lat": 55.508733,
+       "lng": 35.834047,
+       "state": "attacking",
+       "description_ru": "последняя атака дня: за ручьём, выше Семёновской, конница встречает пехоту в кустах",
+       "coord_source": "по словам источника: за ручьём, выше деревни; точка — допущение",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 30–31, прим. 22: «am Abend um 6 Uhr mit dieser Kavallerie noch eine Attake»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      }
+     ],
+     "notes_ru": "Дивизии Брюйера и Сен-Жермена 1-го кавалерийского корпуса, девять полков (Рот, с. 27); дивизия Валанса оставалась в резерве. Монбрён убит около 14:30, Коленкур повёл кирасир Ватье на редут около 15:00 (Benoît)."
+    },
+    {
+     "id": "fr-4-cav-lorge",
+     "side": "fr",
+     "name_ru": "Кирасиры Лоржа (4-й кавалерийский корпус)",
+     "level": "division",
+     "commander_ru": "Лорж; саксонская бригада Тильмана",
+     "arm": "cavalry",
+     "positions": [
+      {
+       "time": "1812-09-07, рассвет",
+       "lat": 55.504421,
+       "lng": 35.802954,
+       "state": "reserve",
+       "description_ru": "до рассвета встали на сборном месте у Шевардина",
+       "coord_source": "по плану при книге Рота (1855), знак C. 2; план приведён к полю по восьми опорным точкам, ±130 м",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 163: «auf dem Rendezvous. Die Division Rozniecky 1., Lorge 2.»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      },
+      {
+       "time": "1812-09-07, около 09:00",
+       "lat": 55.510152,
+       "lng": 35.809918,
+       "state": "deployed",
+       "description_ru": "корпус медленно идёт за войсками Даву; ядра уже долетают",
+       "coord_source": "по плану при книге Рота (1855), знак II. C. 2; план приведён к полю по восьми опорным точкам, ±130 м",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 27, 163: «der Bewegung von Davoust … auf dem linken Flügel langsam gefolgt war»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      },
+      {
+       "time": "1812-09-07, около 10:00",
+       "lat": 55.512497,
+       "lng": 35.819135,
+       "state": "deployed",
+       "description_ru": "ждут приказа в сухой ложбине Каменки, под гранатами",
+       "coord_source": "по плану при книге Рота (1855), знак III. C. 2; план приведён к полю по восьми опорным точкам, ±130 м",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 45–46, 163: «durch eine Niederung (den ausgetrockneten Kamenka-Bach) durchgegangen»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      },
+      {
+       "time": "1812-09-07, около 10:45",
+       "lat": 55.514842,
+       "lng": 35.825957,
+       "state": "attacking",
+       "description_ru": "саксонские кирасиры поднялись из оврага и бросились на каре у Семёновской",
+       "coord_source": "по плану при книге Рота (1855), знак s. q. r.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: к северу от деревни, где нет дворов",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 49, 164: «Drei Russische Bataillone, die bei Semenofskoy von den Königlich Sächsischen Regimentern attakirt wurden»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 11:10",
+       "lat": 55.514842,
+       "lng": 35.825957,
+       "state": "attacking",
+       "description_ru": "три русских батальона у деревни отбиваются от кирасир",
+       "coord_source": "по плану при книге Рота (1855), знак s. q. r.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: к северу от деревни, где нет дворов",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 49, 60: вслед за саксонцами на третье каре пошла вестфальская бригада",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 11:18",
+       "lat": 55.515291,
+       "lng": 35.829764,
+       "state": "attacking",
+       "description_ru": "полк Застрова гонит драгун, но на него налетает русская резервная конница",
+       "coord_source": "по плану при книге Рота (1855), знак t. 1–2, IV. C. 2. z.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: к северу от деревни, где нет дворов",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 58–60, 164: «Russische Dragoner, die vom Regiment v. Zastrow zurückgedrängt wurden»; резервная конница «prallte jetzt an die wenig geordnete Linie»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 12:05",
+       "lat": 55.515291,
+       "lng": 35.829764,
+       "state": "attacking",
+       "description_ru": "строятся заново на высоте; пехота Фриана подходит к деревне",
+       "coord_source": "по плану при книге Рота (1855), знак IV. C. 2. z.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: к северу от деревни, где нет дворов",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 60–61",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 12:20",
+       "lat": 55.515111,
+       "lng": 35.824053,
+       "state": "deployed",
+       "description_ru": "отошли на 100–150 шагов за гребень и стоят под ядрами; атак нет",
+       "coord_source": "по словам источника: 100–150 шагов за гребень высоты; точка — допущение",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 76: «(etwa 100 bis 150 Schritt) bis hinter den Kamm der Anhöhe»; с. 74: «nichts Erhebliches unternommen»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 14:30",
+       "lat": 55.514869,
+       "lng": 35.821007,
+       "state": "deployed",
+       "description_ru": "шагом сдвинулись влево, ближе к батарее Раевского; оттуда бьют ядра и гранаты",
+       "coord_source": "по плану при книге Рота (1855), знак V. C. 2; план приведён к полю по восьми опорным точкам, ±130 м",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 76, 164: «mehrere Bewegungen stets im Schritt links seitwärts»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      },
+      {
+       "time": "1812-09-07, около 15:15",
+       "lat": 55.516279,
+       "lng": 35.824212,
+       "state": "attacking",
+       "description_ru": "кирасиры идут правее батареи Раевского, на каре позади неё",
+       "coord_source": "по плану при книге Рота (1855), знак VI. C. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: правее укрепления",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 84, 93–94: «Die feindliche Infanterie bestand … aus drei Quarrées (w. w. w.)»; с. 95: пехота ложилась на землю",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 15:50",
+       "lat": 55.516279,
+       "lng": 35.824212,
+       "state": "attacking",
+       "description_ru": "новые атаки на пехоту за батареей",
+       "coord_source": "по плану при книге Рота (1855), знак VI. C. 2, VII. C. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: правее укрепления",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 94, 98: пехота стреляла «höchstens auf 20 Schritte»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 17:15",
+       "lat": 55.516279,
+       "lng": 35.824212,
+       "state": "deployed",
+       "description_ru": "собираются у взятой батареи",
+       "coord_source": "по плану при книге Рота (1855), знак IX. C. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: на этой стороне оврага",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "план, знак IX. C. 2",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      }
+     ],
+     "notes_ru": "Саксонские полки Гар дю Кор и Застрова, польский кирасирский и два вестфальских (Л. Рот фон Шрекенштейн). Полк в день боя — около 350 лошадей."
+    },
+    {
+     "id": "fr-4-cav-rozniecki",
+     "side": "fr",
+     "name_ru": "Польские уланы Рожнецкого (4-й кавалерийский корпус)",
+     "level": "division",
+     "commander_ru": "А. Рожнецкий",
+     "arm": "cavalry",
+     "positions": [
+      {
+       "time": "1812-09-07, рассвет",
+       "lat": 55.505409,
+       "lng": 35.801368,
+       "state": "reserve",
+       "description_ru": "до рассвета встали на сборном месте у Шевардина",
+       "coord_source": "по плану при книге Рота (1855), знак C. 1; план приведён к полю по восьми опорным точкам, ±130 м",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 163: «auf dem Rendezvous. Die Division Rozniecky 1., Lorge 2.»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      },
+      {
+       "time": "1812-09-07, около 09:00",
+       "lat": 55.509443,
+       "lng": 35.811854,
+       "state": "deployed",
+       "description_ru": "корпус медленно идёт за войсками Даву, прикрывает батареи; ядра уже долетают",
+       "coord_source": "по плану при книге Рота (1855), знак II. C. 1; план приведён к полю по восьми опорным точкам, ±130 м",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 27, 163: «der Bewegung von Davoust … auf dem linken Flügel langsam gefolgt war»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      },
+      {
+       "time": "1812-09-07, около 11:20",
+       "lat": 55.517087,
+       "lng": 35.825957,
+       "state": "attacking",
+       "description_ru": "передние полки улан, развернувшись влево от кирасир, несколько раз ходили на пехоту",
+       "coord_source": "по плану при книге Рота (1855), знак II. n. n.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: левее кирасир Лоржа, на открытом поле",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 61: «führten die an der Tête befindlichen Ulanen-Regimenter sofort einige Attaken auf Infanterie aus»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 12:00",
+       "lat": 55.517087,
+       "lng": 35.825957,
+       "state": "attacking",
+       "description_ru": "уланы стоят на высоте левее кирасир",
+       "coord_source": "по плану при книге Рота (1855), знак II. n. n.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: левее кирасир Лоржа, на открытом поле",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 61: «daß die Ulanen ziemlich weit auf dem Plateau vordrangen»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 12:20",
+       "lat": 55.514105,
+       "lng": 35.824942,
+       "state": "deployed",
+       "description_ru": "стоят за гребнем позади своих батарей, под ядрами; атак нет",
+       "coord_source": "по плану при книге Рота (1855), знак V. C. 1; план приведён к полю по восьми опорным точкам, ±130 м",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 79, прим. 54; с. 164: «am Nachmittage zwischen 12–2 Uhr zur Deckung der Artillerie»; с. 74: «fortwährend dem Geschützfeuer ausgesetzt»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      },
+      {
+       "time": "1812-09-07, около 15:45",
+       "lat": 55.514105,
+       "lng": 35.824942,
+       "state": "deployed",
+       "description_ru": "стоят на том же месте, пока кирасиры берут батарею",
+       "coord_source": "по плану при книге Рота (1855), знак V. C. 1; план приведён к полю по восьми опорным точкам, ±130 м",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 102, прим. 73: Латур-Мобур начал атаку с левого крыла, уланы оставались резервом",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      },
+      {
+       "time": "1812-09-07, около 16:15",
+       "lat": 55.51547,
+       "lng": 35.831827,
+       "state": "attacking",
+       "description_ru": "правее батареи рубятся с русской конницей «с переменным счастьем»",
+       "coord_source": "по плану при книге Рота (1855), знак R. R.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: к северу от деревни",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 102: «gegen Russische Kavallerie, die mit abwechselndem Glück bis an die Artillerie heranprallte»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 17:15",
+       "lat": 55.51547,
+       "lng": 35.831827,
+       "state": "attacking",
+       "description_ru": "схватки с русской конницей продолжаются",
+       "coord_source": "по плану при книге Рота (1855), знак R. R.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: к северу от деревни",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 102, прим. 72: атаки улан отражали русскую конницу",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 18:00",
+       "lat": 55.51547,
+       "lng": 35.831827,
+       "state": "deployed",
+       "description_ru": "остаются правее батареи до конца боя",
+       "coord_source": "по словам источника: на том же месте; точка — допущение",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 102, прим. 72: батареи корпуса стояли возле дивизии и стреляли",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      }
+     ],
+     "notes_ru": "4-й кавалерийский корпус Латур-Мобура: 12 полков, из них 5 кирасирских (Л. Рот фон Шрекенштейн)."
+    },
+    {
+     "id": "fr-2-cav-wathier",
+     "side": "fr",
+     "name_ru": "Кирасиры Ватье (2-й кавалерийский корпус)",
+     "level": "division",
+     "commander_ru": "Ватье; атаку вёл О. Коленкур",
+     "arm": "cavalry",
+     "positions": [
+      {
+       "time": "1812-09-07, рассвет",
+       "lat": 55.50638,
+       "lng": 35.804128,
+       "state": "reserve",
+       "description_ru": "до рассвета встали на сборном месте у Шевардина",
+       "coord_source": "по плану при книге Рота (1855), знак B; план приведён к полю по восьми опорным точкам, ±130 м",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 162: «Das II. Kavallerie-Corps (Montbrun) auf dem Rendezvous»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      },
+      {
+       "time": "1812-09-07, около 12:00",
+       "lat": 55.515255,
+       "lng": 35.812631,
+       "state": "deployed",
+       "description_ru": "стоят против батареи Раевского под её огнём; здесь ядром убит Монбрён",
+       "coord_source": "по плану при книге Рота (1855), знак II. B. 2; план приведён к полю по восьми опорным точкам, ±130 м",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 74, 162: «2. Wathier»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      },
+      {
+       "time": "1812-09-07, около 15:00",
+       "lat": 55.515255,
+       "lng": 35.812631,
+       "state": "deployed",
+       "description_ru": "стоят там же до приказа атаковать",
+       "coord_source": "по плану при книге Рота (1855), знак II. B. 2; план приведён к полю по восьми опорным точкам, ±130 м",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 162: «2. Wathier»; с. 74",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      },
+      {
+       "time": "1812-09-07, около 15:20",
+       "lat": 55.52086,
+       "lng": 35.822308,
+       "state": "attacking",
+       "description_ru": "кирасиры Коленкура обходят батарею Раевского и идут на пехоту за ней",
+       "coord_source": "по плану при книге Рота (1855), знак III. B. 2; план приведён к полю по восьми опорным точкам, ±130 м",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 162: «Die Division Wathier, oder der Angriff von Caulincourt auf die Rajefsky-Schanze»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      },
+      {
        "time": "1812-09-07, 16:00",
-       "lat": 55.518611,
-       "lng": 35.825,
+       "lat": 55.520591,
+       "lng": 35.824529,
        "state": "attacking",
        "description_ru": "кавалерия Мюрата захватывает Курганную высоту (по БРЭ)",
-       "coord_source": "placed from the description: «кавалерия Мюрата захватывает Курганную высоту (по БРЭ)»; опорная точка — «Батарея Раевского (Курганная батарея, Большой редут)» (по плану Неелова 1839 г., ±68 м)",
+       "coord_source": "высота — по плану Неелова 1839 г., ±68 м; конница поставлена левее укрепления, допущение",
        "provenance": {
         "source_type": "academic_monograph",
         "author_or_institution": "Большая российская энциклопедия (научное издательство «Большая российская энциклопедия»)",
@@ -2371,9 +2962,311 @@
         "flag": "S",
         "note": "энциклопедическая статья; прочитана двумя запросами WebFetch (общий пересказ с короткими цитатами и затем точные цитаты по цифрам); имя автора статьи на странице не показано."
        }
+      },
+      {
+       "time": "1812-09-07, около 17:15",
+       "lat": 55.520591,
+       "lng": 35.824529,
+       "state": "attacking",
+       "description_ru": "рубятся у взятой батареи с русской конницей",
+       "coord_source": "высота — по плану Неелова 1839 г., ±68 м; конница поставлена левее укрепления, допущение",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 102: «mußte in dieser Zeit noch ins Gefecht gekommen sein»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 18:00",
+       "lat": 55.520591,
+       "lng": 35.824529,
+       "state": "deployed",
+       "description_ru": "стоят за взятой батареей рядом с пехотой вице-короля",
+       "coord_source": "по плану при книге Рота (1855), знак IV. B. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: на этой стороне оврага",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 162: «nach der Eroberung der Rajefsky-Schanze am Ende der Schlacht»; с. 102",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
       }
      ],
-     "notes_ru": "Генерал Монбрён (2-й кавалерийский корпус) убит около 14:30 (Benoît); Огюст Коленкур повёл кирасир Ватье и карабинеров Дефранса на Большой редут около 15:00 (Benoît). 18-й бюллетень: Монбрён убит пушечным ядром; посланный ему на смену Коленкур через час, отличившись в атаке, убит ядром."
+     "notes_ru": "2-й кавалерийский корпус Монбрёна: 15 полков, из них 6 кирасирских (Л. Рот фон Шрекенштейн)."
+    },
+    {
+     "id": "fr-2-cav-defrance",
+     "side": "fr",
+     "name_ru": "Карабинеры и кирасиры Дефранса (2-й кавалерийский корпус)",
+     "level": "division",
+     "commander_ru": "Дефранс",
+     "arm": "cavalry",
+     "positions": [
+      {
+       "time": "1812-09-07, рассвет",
+       "lat": 55.507476,
+       "lng": 35.805492,
+       "state": "reserve",
+       "description_ru": "до рассвета встали на сборном месте у Шевардина",
+       "coord_source": "по плану при книге Рота (1855), знак B; план приведён к полю по восьми опорным точкам, ±130 м",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 162: «Das II. Kavallerie-Corps (Montbrun) auf dem Rendezvous»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      },
+      {
+       "time": "1812-09-07, около 12:00",
+       "lat": 55.514572,
+       "lng": 35.815867,
+       "state": "deployed",
+       "description_ru": "стоят против батареи Раевского под её огнём",
+       "coord_source": "по плану при книге Рота (1855), знак II. B. 3; план приведён к полю по восьми опорным точкам, ±130 м",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 74, 162: «3. Defrance»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      },
+      {
+       "time": "1812-09-07, около 15:15",
+       "lat": 55.514572,
+       "lng": 35.815867,
+       "state": "deployed",
+       "description_ru": "стоят там же до приказа атаковать",
+       "coord_source": "по плану при книге Рота (1855), знак II. B. 3; план приведён к полю по восьми опорным точкам, ±130 м",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 162: «3. Defrance»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      },
+      {
+       "time": "1812-09-07, около 16:05",
+       "lat": 55.518615,
+       "lng": 35.830557,
+       "state": "attacking",
+       "description_ru": "карабинеры прошли за батарею, атаковали пехоту и были отброшены русской конницей",
+       "coord_source": "по плану при книге Рота (1855), знак III. B. 3; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: на этом берегу Горицкого оврага",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 95: «von der Russischen Kavallerie (nach ihrer Attake auf die Infanterie) zurückgetrieben worden»; с. 162",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 17:15",
+       "lat": 55.518615,
+       "lng": 35.830557,
+       "state": "attacking",
+       "description_ru": "схватки с русской конницей за батареей",
+       "coord_source": "по плану при книге Рота (1855), знак III. B. 3; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: на этом берегу Горицкого оврага",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 95, 162",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 18:00",
+       "lat": 55.518615,
+       "lng": 35.830557,
+       "state": "deployed",
+       "description_ru": "стоят за взятой батареей",
+       "coord_source": "по плану при книге Рота (1855), знак IV. B. 3; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: на этом берегу Горицкого оврага",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 162: «am Ende der Schlacht»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      }
+     ],
+     "notes_ru": "2-й кавалерийский корпус Монбрёна: 15 полков, из них 6 кирасирских (Л. Рот фон Шрекенштейн)."
+    },
+    {
+     "id": "fr-2-cav-sebastiani",
+     "side": "fr",
+     "name_ru": "Гусары и конно-егеря Себастиани (2-й кавалерийский корпус)",
+     "level": "division",
+     "commander_ru": "О. Себастиани",
+     "arm": "cavalry",
+     "positions": [
+      {
+       "time": "1812-09-07, рассвет",
+       "lat": 55.506937,
+       "lng": 35.802795,
+       "state": "reserve",
+       "description_ru": "до рассвета встали на сборном месте у Шевардина",
+       "coord_source": "по плану при книге Рота (1855), знак B; план приведён к полю по восьми опорным точкам, ±130 м",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 162: «Das II. Kavallerie-Corps (Montbrun) auf dem Rendezvous»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      },
+      {
+       "time": "1812-09-07, около 12:00",
+       "lat": 55.516351,
+       "lng": 35.812028,
+       "state": "deployed",
+       "description_ru": "стоит против батареи Раевского под её огнём",
+       "coord_source": "по плану при книге Рота (1855), знак II. B. 1; план приведён к полю по восьми опорным точкам, ±130 м",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 162: «Die Division Sebastiani»; с. 74",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      }
+     ],
+     "notes_ru": "Что делала эта дивизия после полудня, Л. Рот фон Шрекенштейн не говорит."
+    },
+    {
+     "id": "fr-3-cav-grouchy",
+     "side": "fr",
+     "name_ru": "Драгуны Ла Уссе и конно-егеря Домманже (3-й кавалерийский корпус)",
+     "level": "division",
+     "commander_ru": "Э. Груши",
+     "arm": "cavalry",
+     "positions": [
+      {
+       "time": "1812-09-07, около 10:00",
+       "lat": 55.520501,
+       "lng": 35.810648,
+       "state": "deployed",
+       "description_ru": "стоят за пехотой вице-короля под огнём батареи Раевского",
+       "coord_source": "по плану при книге Рота (1855), знак F. 1, F. 2; план приведён к полю по восьми опорным точкам, ±130 м",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 33, прим. 25; с. 163: «wie sie vor dem 2. Angriff auf die Rajefsky-Schanze aufgestellt waren»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      },
+      {
+       "time": "1812-09-07, около 15:30",
+       "lat": 55.520501,
+       "lng": 35.810648,
+       "state": "deployed",
+       "description_ru": "стоят там же, пока идёт штурм батареи",
+       "coord_source": "по плану при книге Рота (1855), знак F. 1, F. 2; план приведён к полю по восьми опорным точкам, ±130 м",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 163",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      },
+      {
+       "time": "1812-09-07, около 16:30",
+       "lat": 55.522747,
+       "lng": 35.821039,
+       "state": "attacking",
+       "description_ru": "после падения батареи Груши ведёт драгун и конно-егерей к заросшему оврагу",
+       "coord_source": "по плану при книге Рота (1855), знак II. F. 1, II. F. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: на этой стороне оврага",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 82, 163: «bei den Angriffen, die der General Grouchy nach der Eroberung der Rajefsky-Schanze ausführte»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "mentioned"
+      },
+      {
+       "time": "1812-09-07, около 17:15",
+       "lat": 55.522747,
+       "lng": 35.821039,
+       "state": "attacking",
+       "description_ru": "атаки за заросшим оврагом продолжаются",
+       "coord_source": "по плану при книге Рота (1855), знак III. F. 1, III. F. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: на этой стороне оврага",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 82, 163: «Die Richtung, in der die Attaken ausgeführt wurden»",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 18:00",
+       "lat": 55.522747,
+       "lng": 35.821039,
+       "state": "deployed",
+       "description_ru": "стоят у оврага до конца боя",
+       "coord_source": "по смыслу слов источника; точка — допущение",
+       "provenance": {
+        "source_type": "memoir",
+        "author_or_institution": "Ludwig Freiherr Roth von Schreckenstein",
+        "title": "Die Kavallerie in der Schlacht an der Moskwa (von den Russen Schlacht bei Borodino genannt) am 7. September 1812. Mit einem Plane. Münster, 1855",
+        "citation_detail": "с. 82, 163",
+        "read_url": "https://www.digitale-sammlungen.de/de/view/bsb11960246",
+        "flag": "V",
+        "note": "сверено по изображению листа 30 дек 2026; автор служил при 4-м кавалерийском корпусе и пишет как очевидец."
+       },
+       "evidence": "reconstruction"
+      }
+     ]
     },
     {
      "id": "fr-guard",
@@ -2846,16 +3739,33 @@
       },
       {
        "time": "1812-09-07, около 16:15",
-       "lat": 55.519968,
-       "lng": 35.82738,
+       "lat": 55.522298,
+       "lng": 35.829288,
        "state": "attacking",
        "description_ru": "корпус подошёл, и изюмские гусары, польские уланы, за ними псковские драгуны пошли на кирасир Ватье и карабинеров Дефранса",
-       "coord_source": "placed from the description: «корпус подошёл, и изюмские гусары, польские уланы, за ними псковские драгуны пошли на кирасир Ватье и карабинеров Дефранса»; опорная точка — «Батарея Раевского (Курганная батарея, Большой редут)» (по плану Неелова 1839 г., ±68 м); смещение +0.1 км к востоку, +0.1 км к северу — по смыслу слов описания",
+       "coord_source": "по плану при книге Рота (1855), знак IV. B. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: против кирасир Ватье",
        "provenance": {
         "source_type": "academic_monograph",
         "author_or_institution": "Т-во И. Д. Сытина (ред. К. И. Величко, В. Ф. Новицкий и др.)",
         "title": "Военная энциклопедия (1911–1915). Т. 5: Бомбарда — Верещагин",
-        "citation_detail": "статья «Бородино», с. 19–31: «Тем временем прибыл II кав. к-с. Изюмск. гус. и Польск. ул. пп. с ген. Панчулидзевым 2-м тотчас же атаковали кирасир Ватье и карабинер Дефранса»; «Псковский драг. п. полк. Засса… отошел в порядке»; час — следом за падением батареи",
+        "citation_detail": "статья «Бородино», с. 19–31: «Тем временем прибыл II кав. к-с. Изюмск. гус. и Польск. ул. пп. с ген. Панчулидзевым 2-м тотчас же атаковали кирасир Ватье и карабинер Дефранса»; «Псковский драг. п. полк. Засса… отошел в порядке»; час — следом за падением батареи (план: Рот фон Шрекенштейн, 1855, с. 162)",
+        "read_url": "",
+        "flag": "S",
+        "note": "прочитано по набору статьи, сверенному с изданием (указатель — Викитека), лист скана не открыт; L-93, 28 декабря 2026 г."
+       }
+      },
+      {
+       "time": "1812-09-07, около 17:15",
+       "lat": 55.522298,
+       "lng": 35.829288,
+       "state": "attacking",
+       "description_ru": "«атаки следовали за атаками с переменным успехом»",
+       "coord_source": "по плану при книге Рота (1855), знак IV. B. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: против кирасир Ватье",
+       "provenance": {
+        "source_type": "academic_monograph",
+        "author_or_institution": "Т-во И. Д. Сытина (ред. К. И. Величко, В. Ф. Новицкий и др.)",
+        "title": "Военная энциклопедия (1911–1915). Т. 5: Бомбарда — Верещагин",
+        "citation_detail": "статья «Бородино», с. 19–31: «Тем временем прибыл II кав. к-с. Изюмск. гус. и Польск. ул. пп. с ген. Панчулидзевым 2-м тотчас же атаковали кирасир Ватье и карабинер Дефранса»; «Псковский драг. п. полк. Засса… отошел в порядке»; час — следом за падением батареи (план: Рот фон Шрекенштейн, 1855, с. 162)",
         "read_url": "",
         "flag": "S",
         "note": "прочитано по набору статьи, сверенному с изданием (указатель — Викитека), лист скана не открыт; L-93, 28 декабря 2026 г."
@@ -3022,17 +3932,52 @@
        }
       },
       {
-       "time": "1812-09-07, около 16:30",
-       "lat": 55.516802,
-       "lng": 35.82738,
-       "state": "attacking",
-       "description_ru": "корпус подошёл к кургану: атаки следовали за атаками",
-       "coord_source": "placed from the description: «корпус подошёл к кургану: атаки следовали за атаками»; опорная точка — «Батарея Раевского (Курганная батарея, Большой редут)» (по плану Неелова 1839 г., ±68 м); смещение +0.1 км к востоку, -0.2 км к северу — по смыслу слов описания",
+       "time": "1812-09-07, около 16:05",
+       "lat": 55.517716,
+       "lng": 35.846421,
+       "state": "reserve",
+       "description_ru": "идёт к центру вслед за 2-м кавалерийским корпусом",
+       "coord_source": "на пути от леса за Семёновской к кургану; точка — допущение",
        "provenance": {
         "source_type": "academic_monograph",
         "author_or_institution": "Т-во И. Д. Сытина (ред. К. И. Величко, В. Ф. Новицкий и др.)",
         "title": "Военная энциклопедия (1911–1915). Т. 5: Бомбарда — Верещагин",
-        "citation_detail": "статья «Бородино», с. 19–31: «Между тем, прибыл III кав. к-с (5 полков из 6). В окр-стях кургана началась кав-рийская сеча: атаки следовали за атаками с перемен. успехом»; час — следом за 2-м кавалерийским корпусом",
+        "citation_detail": "статья «Бородино», с. 19–31: «Между тем, прибыл III кав. к-с (5 полков из 6). В окр-стях кургана началась кав-рийская сеча: атаки следовали за атаками с перемен. успехом»; час — следом за 2-м кавалерийским корпусом (план: Рот фон Шрекенштейн, 1855, с. 102); где отряд был на пути, источник не говорит — наше допущение",
+        "read_url": "",
+        "flag": "S",
+        "note": "прочитано по набору статьи, сверенному с изданием (указатель — Викитека), лист скана не открыт; L-93, 28 декабря 2026 г."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 16:25",
+       "lat": 55.516099,
+       "lng": 35.834841,
+       "state": "attacking",
+       "description_ru": "корпус подошёл к кургану: атаки следовали за атаками",
+       "coord_source": "по плану при книге Рота (1855), знак R. R.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: против улан Рожнецкого",
+       "provenance": {
+        "source_type": "academic_monograph",
+        "author_or_institution": "Т-во И. Д. Сытина (ред. К. И. Величко, В. Ф. Новицкий и др.)",
+        "title": "Военная энциклопедия (1911–1915). Т. 5: Бомбарда — Верещагин",
+        "citation_detail": "статья «Бородино», с. 19–31: «Между тем, прибыл III кав. к-с (5 полков из 6). В окр-стях кургана началась кав-рийская сеча: атаки следовали за атаками с перемен. успехом»; час — следом за 2-м кавалерийским корпусом (план: Рот фон Шрекенштейн, 1855, с. 102)",
+        "read_url": "",
+        "flag": "S",
+        "note": "прочитано по набору статьи, сверенному с изданием (указатель — Викитека), лист скана не открыт; L-93, 28 декабря 2026 г."
+       }
+      },
+      {
+       "time": "1812-09-07, около 17:15",
+       "lat": 55.516099,
+       "lng": 35.834841,
+       "state": "attacking",
+       "description_ru": "«атаки следовали за атаками с переменным успехом»",
+       "coord_source": "по плану при книге Рота (1855), знак R. R.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: против улан Рожнецкого",
+       "provenance": {
+        "source_type": "academic_monograph",
+        "author_or_institution": "Т-во И. Д. Сытина (ред. К. И. Величко, В. Ф. Новицкий и др.)",
+        "title": "Военная энциклопедия (1911–1915). Т. 5: Бомбарда — Верещагин",
+        "citation_detail": "статья «Бородино», с. 19–31: «Между тем, прибыл III кав. к-с (5 полков из 6). В окр-стях кургана началась кав-рийская сеча: атаки следовали за атаками с перемен. успехом»; час — следом за 2-м кавалерийским корпусом (план: Рот фон Шрекенштейн, 1855, с. 102)",
         "read_url": "",
         "flag": "S",
         "note": "прочитано по набору статьи, сверенному с изданием (указатель — Викитека), лист скана не открыт; L-93, 28 декабря 2026 г."
@@ -3084,25 +4029,44 @@
        }
       },
       {
-       "time": "1812-09-07, около 10:45",
-       "lat": 55.513002,
-       "lng": 35.83427,
+       "time": "1812-09-07, около 11:18",
+       "lat": 55.51556,
+       "lng": 35.834999,
        "state": "attacking",
        "description_ru": "драгуны встретили саксонских кирасир у Семёновской",
-       "coord_source": "placed from the description: «драгуны встретили саксонских кирасир у Семёновской»; опорная точка — «Семёновское» (рис. 90 разбора 2023 г., ±80 м); смещение +0.2 км к востоку, +0.1 км к северу — по смыслу слов описания",
+       "coord_source": "по плану при книге Рота (1855), знак t. 1, t. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: к северу от деревни, где нет дворов",
        "provenance": {
         "source_type": "academic_monograph",
         "author_or_institution": "Т-во И. Д. Сытина (ред. К. И. Величко, В. Ф. Новицкий и др.)",
         "title": "Военная энциклопедия (1911–1915). Т. 5: Бомбарда — Верещагин",
-        "citation_detail": "статья «Бородино», с. 19–31: «Драгуны у Сиверса (IV к-са) также не могли удержать саксонцев»; час — в бою за Семёновское (Земцов и Попов: 10:00–10:30 и полчаса спустя)",
+        "citation_detail": "статья «Бородино», с. 19–31: «Драгуны у Сиверса (IV к-са) также не могли удержать саксонцев»; час — в бою за Семёновское (Земцов и Попов: 10:00–10:30 и полчаса спустя) (план: Рот фон Шрекенштейн, 1855, с. 164); точный час — наше допущение",
         "read_url": "",
         "flag": "S",
         "note": "прочитано по набору статьи, сверенному с изданием (указатель — Викитека), лист скана не открыт; L-93, 28 декабря 2026 г."
-       }
+       },
+       "evidence": "reconstruction"
       },
       {
-       "time": "1812-09-07, около 11:00",
-       "lat": 55.518428,
+       "time": "1812-09-07, около 11:32",
+       "lat": 55.51556,
+       "lng": 35.834999,
+       "state": "attacking",
+       "description_ru": "драгуны ещё держатся против саксонских кирасир",
+       "coord_source": "по плану при книге Рота (1855), знак t. 1, t. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: к северу от деревни, где нет дворов",
+       "provenance": {
+        "source_type": "academic_monograph",
+        "author_or_institution": "Т-во И. Д. Сытина (ред. К. И. Величко, В. Ф. Новицкий и др.)",
+        "title": "Военная энциклопедия (1911–1915). Т. 5: Бомбарда — Верещагин",
+        "citation_detail": "статья «Бородино», с. 19–31: «Драгуны у Сиверса (IV к-са) также не могли удержать саксонцев»; час — в бою за Семёновское (Земцов и Попов: 10:00–10:30 и полчаса спустя) (план: Рот фон Шрекенштейн, 1855, с. 164); точный час — наше допущение",
+        "read_url": "",
+        "flag": "S",
+        "note": "прочитано по набору статьи, сверенному с изданием (указатель — Викитека), лист скана не открыт; L-93, 28 декабря 2026 г."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 11:45",
+       "lat": 55.518426,
        "lng": 35.846961,
        "state": "withdrawing",
        "description_ru": "отброшены саксонцами; за конницей корпуса потом собирались остатки 7-го корпуса",
@@ -3147,24 +4111,43 @@
        }
       },
       {
-       "time": "1812-09-07, около 11:00",
-       "lat": 55.511374,
-       "lng": 35.840933,
+       "time": "1812-09-07, около 11:46",
+       "lat": 55.51556,
+       "lng": 35.834999,
        "state": "attacking",
        "description_ru": "ударили на саксонских латников у Семёновской",
-       "coord_source": "placed from the description: «ударили на саксонских латников у Семёновской»; опорная точка — «Семёновское» (рис. 90 разбора 2023 г., ±80 м); смещение +0.6 км к востоку, -0.0 км к северу — по смыслу слов описания",
+       "coord_source": "по плану при книге Рота (1855), знак T. T.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: к северу от деревни, где нет дворов",
        "provenance": {
         "source_type": "academic_monograph",
         "author_or_institution": "Т-во И. Д. Сытина (ред. К. И. Величко, В. Ф. Новицкий и др.)",
         "title": "Военная энциклопедия (1911–1915). Т. 5: Бомбарда — Верещагин",
-        "citation_detail": "статья «Бородино», с. 19–31: «ген. Бороздин 2-й с кирасирами Его и Её Вел. и астраханцами… ударил на саксонских латников»; час — в бою за Семёновское",
+        "citation_detail": "статья «Бородино», с. 19–31: «ген. Бороздин 2-й с кирасирами Его и Её Вел. и астраханцами… ударил на саксонских латников»; час — в бою за Семёновское (план: Рот фон Шрекенштейн, 1855, с. 164); точный час — наше допущение",
         "read_url": "",
         "flag": "S",
         "note": "прочитано по набору статьи, сверенному с изданием (указатель — Викитека), лист скана не открыт; L-93, 28 декабря 2026 г."
-       }
+       },
+       "evidence": "reconstruction"
       },
       {
-       "time": "1812-09-07, около 12:00",
+       "time": "1812-09-07, около 12:05",
+       "lat": 55.51556,
+       "lng": 35.834999,
+       "state": "attacking",
+       "description_ru": "рубятся с саксонскими латниками",
+       "coord_source": "по плану при книге Рота (1855), знак T. T.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: к северу от деревни, где нет дворов",
+       "provenance": {
+        "source_type": "academic_monograph",
+        "author_or_institution": "Т-во И. Д. Сытина (ред. К. И. Величко, В. Ф. Новицкий и др.)",
+        "title": "Военная энциклопедия (1911–1915). Т. 5: Бомбарда — Верещагин",
+        "citation_detail": "статья «Бородино», с. 19–31: «ген. Бороздин 2-й с кирасирами Его и Её Вел. и астраханцами… ударил на саксонских латников»; час — в бою за Семёновское (план: Рот фон Шрекенштейн, 1855, с. 164); точный час — наше допущение",
+        "read_url": "",
+        "flag": "S",
+        "note": "прочитано по набору статьи, сверенному с изданием (указатель — Викитека), лист скана не открыт; L-93, 28 декабря 2026 г."
+       },
+       "evidence": "reconstruction"
+      },
+      {
+       "time": "1812-09-07, около 12:25",
        "lat": 55.511374,
        "lng": 35.85521,
        "state": "withdrawing",

@@ -199,6 +199,14 @@
 - accept: управляемая щель, наложение спектров, печатный прогноз, весы, ладонь, формула своей рукой и лист. Источники, вопросы с проверкой, идеи и одна рабочая проба, три кадра и запись. Сдача в ветке без слияния.
 - **полосе SCI:** подключение листа к общей тетради опишу в отчёте. Маршрут остаётся `#gallij`.
 
+### SCI-6 P1 Эталон «Галлий» · проверка на Mac
+- status: claimed
+- owner: Codex · 2026-12-30 UTC · branch: `codex/himiya-gallij`
+- files: `chrono/src/gallium/**`, `chrono/tests/gallium.test.ts`, `chrono/briefs/himiya-gallij/etalon/**`
+- **Для claude/dva-vhoda** · один вход `/chrono/#gallij`. Модуль `src/gallium/index.ts`, экспорт `gallium(host)`. Возврат на первый экран по Esc и «Выйти». Вход на полном сайте через ту же метку из SCI-4.
+- **Для claude/mac-proverka** · подключаю ваш `field3d/shared/calm.ts` с пределом 2 500 000 пикселей и учитываю смену окончания модели кисти в сборке. Нужен этот модуль в main.
+- Условия приёмки · четыре шага, остановка при паузе, проход без нажатий и с трекпадом, защита камеры, хронология по первоисточникам. Принимает Михаил после прохода на Mac в Safari.
+
 ## Полоса MEN — Менделеев, 1869: карточки, сон, пустые места
 Владелец: поток Claude «Менделеев». Файлы: `chrono/src/mendeleev/**`, `chrono/tools/mendeleev/**`, `chrono/tests/mendeleev*.test.ts`, `data/research/mendeleev/**`,
 `chrono/src/data/eras/timemachine/mendeleev-1869.ts`. Замысел: `/mnt/project-files/briefs/mendeleev-son.md`, `mendeleev.md`.

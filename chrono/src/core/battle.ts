@@ -115,9 +115,11 @@ export function legPlan(D: number, T: number, attack: boolean, horse: boolean, b
       /* from the far end: the walk up to 600 m out, then the trot, the gallop, the charge — whatever of them fits in D */
       const legs: Leg[] = [];
       const marks: [number, number, HorseGait][] = [[DRILL.trotFrom, DRILL.trot, 'trot'], [DRILL.gallopFrom, DRILL.gallop, 'gallop'], [DRILL.chargeFrom, DRILL.charge, 'charge']];
-      if (D > DRILL.trotFrom) legs.push(go('route', D - DRILL.trotFrom, DRILL.walk, 'walk'));
+      /* a walk shorter than 100 m is not worth ploying into column for, as with the foot below: the line trots off from where it stands */
+      const walks = D > DRILL.trotFrom + 100;
+      if (walks) legs.push(go('route', D - DRILL.trotFrom, DRILL.walk, 'walk'));
       marks.forEach(([from, v, gait], k) => {
-        const to = marks[k + 1]?.[0] ?? 0, len = Math.max(0, Math.min(D, from) - to);
+        const to = marks[k + 1]?.[0] ?? 0, len = Math.max(0, Math.min(D, k || walks ? from : D) - to);
         if (len > 0) legs.push(go(gait === 'charge' ? 'run' : 'approach', len, v, gait));
       });
       plans = [legs];
