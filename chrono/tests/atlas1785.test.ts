@@ -70,3 +70,66 @@ describe('GEO-1 · лист',()=>{
     expect(flight(view,1.13,0,1).glance).toBe(0);
   });
 });
+
+import { A, B, DEG, along, catchment, degrees, frameWidth, gate, half, km, nose, paperKm, petersburg, printed, questions, relief, routeLength, span, stepFor, summit, tver, upstream, xyz } from '../src/atlas1785/questions';
+
+describe('GEO-2 · мерило, нить и две стороны гребня',()=>{
+  it('калибрует мерило по оригиналу, независимо от ширины экрана',()=>{
+    expect(paperKm([0,0],[frameWidth*unit,0])).toBeCloseTo(141*72.5);
+    expect(span).toBeCloseTo(Math.hypot(14355-3686,2195-1924)*141*72.5/16380);
+    expect(stepFor(span)).toBeCloseTo(Math.hypot(nose[0]-petersburg[0],nose[1]-petersburg[1]));
+  });
+  it('сверяет длину дуги гаверсинусом и проверяет обе половины',()=>{
+    const h=Math.sin((B[0]-A[0])*DEG/2)**2+Math.cos(A[0]*DEG)*Math.cos(B[0]*DEG)*Math.sin((B[1]-A[1])*DEG/2)**2;
+    const independently=12742*Math.atan2(Math.sqrt(h),Math.sqrt(1-h));
+    expect(km(A,B)).toBeCloseTo(independently,8);
+    expect(km(A,half)).toBeCloseTo(km(half,B),7);
+    expect(routeLength(half)).toBeCloseTo(independently,7);
+    expect(half[0]).toBeGreaterThan(83);
+    for(let i=0;i<=20;i++){
+      const p=along(A,B,i/20);
+      expect(Math.hypot(...xyz(p))).toBeCloseTo(1);
+      expect(km(A,p)).toBeCloseTo(i/20*independently,2);
+      expect(routeLength([55+i,60+i])).toBeGreaterThan(independently);
+    }
+    expect(questions[2].answer()).toBe(printed(independently)+' км');
+  });
+  it('вода уходит вниз по обе стороны, вершина не назначена ни одной реке',()=>{
+    for(const ridge of [-.55,-.2,0,.2,.55]){
+      expect(catchment(ridge,ridge)).toEqual('гребень');
+      for(const direction of [-1,1]) {
+        for(let i=0;i<10;i++) {
+          const x=ridge+(direction-ridge)*i/10;
+          expect(relief(x,ridge)).toBeGreaterThan(relief(x+(direction-ridge)/10,ridge));
+        }
+      }
+    }
+    expect(catchment(.15,0)).toBe('Цна');
+    expect(catchment(.15,.35)).toBe('Тверца');
+  });
+  it('Тверца ведёт от Твери мимо Торжка, к разным стокам',()=>{
+    expect(upstream[0]).toEqual([bend[0],-bend[1]]);
+    expect(tver[0]/unit+W/2).toBeCloseTo(3625);
+    expect(summit[0]/unit+W/2).toBeCloseTo(3670);
+    for(let i=1;i<upstream.length;i++)expect(Math.hypot(upstream[i][0]-upstream[i-1][0],upstream[i][1]-upstream[i-1][1])).toBeLessThan(.005);
+  });
+  it('сначала закрытие, потом подъём, потом выпуск. За преждевременным поворотом барка не уходит',()=>{
+    for(let i=0;i<=100;i++){
+      const v=gate(i/100);
+      if(v.level>0)expect(v.intake).toBe(0);
+      if(v.outlet>0)expect(v.level).toBeCloseTo(1);
+      if(v.boat>0)expect(v.outlet).toBeCloseTo(1);
+    }
+    expect(gate(1).boat).toBeCloseTo(1);
+  });
+  it('проверяет расчётные ответы семи опытов другим способом',()=>{
+    expect(questions.length).toBeGreaterThanOrEqual(6);
+    expect(questions[0].answer()).toBe(2*72.5+' км');
+    expect(questions[1].answer()).toBe(4*25+' км');
+    expect(questions[3].answer()).toBe(catchment(-.15,.25));
+    expect(questions[4].answer()).toBe((350-200)+' см');
+    expect(degrees(3)*4).toBe(180);
+    expect(questions[5].answer()).toBe(3*60/4+'° к востоку');
+    expect(questions[6].answer()).toBe(printed(Math.acos(.5)/DEG)+'° с. ш.');
+  });
+});
