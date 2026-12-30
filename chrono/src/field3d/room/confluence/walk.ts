@@ -1,3 +1,4 @@
+import {bankCue} from './shoal';
 import { Vector3 } from 'three';
 import { smooth } from '../wind';
 import { descent, heightAt } from './ridge';
@@ -72,6 +73,7 @@ export class Walk {
   lane:Lane='road';
   mode:Mode='walk';
   elapsed=0;
+  seconds=0;
   stopping=0;
   ending?:Ending;
   barefoot=false;
@@ -83,9 +85,10 @@ export class Walk {
   get finished(){return this.mode==='ending' && this.elapsed>=7;}
   get immersion(){return this.ending==='river'?1.27*smooth(.35,6.5,this.elapsed):0;}
   get gesture(){return this.mode==='hand'?smooth(0,.86,this.elapsed)*smooth(4.3,3.3,this.elapsed):0;}
-  enter(mode:Mode){this.elapsed=0;this.mode=mode;}
+  enter(mode:Mode){this.seconds=this.elapsed=0;this.mode=mode;}
   advance(dt:number,strafe=0,back=false){
-    this.elapsed+=Math.max(0,dt);
+    this.seconds+=Math.max(0,dt);
+    this.elapsed=this.ending==='bank'?bankCue(this.seconds):this.seconds;
     if(this.mode!=='walk') return;
     this.side=Math.min(1.26,Math.max(-1.26,this.side+strafe*dt*1.37));
     if(back){

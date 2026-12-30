@@ -1,3 +1,4 @@
+import {faceRiver,beat} from './shoal';
 import type { moment } from './rite';
 import * as THREE from 'three';
 import { atDetail, bareFoot, hand, hairOf, head, surface, trunk, trunkAt } from '../figure';
@@ -102,7 +103,7 @@ function arm(body:THREE.Group,k:number){
     mesh.scale.y=axis.length();
     mesh.quaternion.setFromUnitVectors(up,axis.normalize());
   }
-  return (swing:number,near:boolean,reach:number,grip:number,wrap:number,cold:number,bend:number,wet:number,guide:number,damp:number,drawBack:number,dive:number,pin?:THREE.Vector3,rub=0)=>{
+  return (swing:number,near:boolean,reach:number,grip:number,wrap:number,cold:number,bend:number,wet:number,guide:number,damp:number,drawBack:number,dive:number,pin?:THREE.Vector3,rub=0,crown?:THREE.Vector3,stroke=0)=>{
     const point=new THREE.Vector3(.179*k,1.35,0);
     const joint=new THREE.Vector3(.224*k,1.095,-.046+swing*.118);
     const end=new THREE.Vector3(.214*k,.864,-.137+swing*.207);
@@ -126,7 +127,11 @@ function arm(body:THREE.Group,k:number){
       joint.lerp(new THREE.Vector3(k*.275,1.176,-.24),dive);
       end.lerp(new THREE.Vector3(k*(.144+.045*cos(swing)),1.327+.039*k+.027*swing,-.49-.064*k),dive);
     }
-    const pinch=grip*(1-.62*rub);
+    if(crown){
+      joint.lerp(new THREE.Vector3(.324,1.39+.075*stroke,crown.z*.43),stroke);
+      end.lerp(crown,stroke);
+    }
+    const pinch=grip*(1-.62*rub)*(1-stroke);
     if(pinch!==previousGrip){
       for(const set of gripShape)set(smooth(0,.78,pinch));
       previousGrip=pinch;
@@ -156,6 +161,10 @@ function arm(body:THREE.Group,k:number){
     if(guide>0 && k<0)palm.rotation.set(1.34,.34*k,-k*.76);
     if(dive>0)palm.quaternion.slerp(new THREE.Quaternion().setFromEuler(
       new THREE.Euler(1.54-.19*k,.37*k+.16*swing,-.58*k)),dive);
+    if(crown){
+      const resting=new THREE.Quaternion().setFromEuler(new THREE.Euler(1.44,.14,1.35,'YZX'));
+      palm.quaternion.slerp(resting,stroke);
+    }
     moist((k>0?damp:cold)*(1-grip));
     return palm;
   };
@@ -357,28 +366,30 @@ export function traveller(world:THREE.Group) {
   const weave=cloth.geometry.getAttribute('position'),flat=weave.clone();
   const upAxis=new THREE.Vector3(0,1,0),edge=new THREE.Vector3(),target=new THREE.Vector3();
   const covered=flat.clone();
+  const colourMap=cloth.geometry.getAttribute('color'),dryTone=colourMap.clone();
+  let lastTuck=0;
   // The first few centimetres rest on the shoulders. From the sleeve
   // seam down the warp hangs freely. Keep the front open at the neck.
   for(let i=0;i<flat.count;i++){
     edge.fromBufferAttribute(flat,i);
     if(i>=clothSize){
       const k=Math.sign(edge.x);
-      covered.setXYZ(i,.048*k+.46*(edge.x-.18*k),-.05-.49*edge.y,.137+.38*(edge.z+.033));
+      covered.setXYZ(i,.06*k+.74*(edge.x-.18*k),-.041+.57*edge.y,.168+.56*(edge.z+.033));
       continue;
     }
     const v=weft[i]!,u=warp[i]!,a=(u*2-1)*(2.762+.168*smooth(0,.35,v));
-    const yoke=smooth(0,.206,v),fold=(.011*sin(46*u-3*v)+.008*cos(79*u+sin(11*v)))*(.32+.68*yoke);
+    const yoke=smooth(0,.19,v),fold=(.007*sin(46*u-3*v)+.005*cos(79*u+sin(11*v)))*(.32+.68*yoke);
     const front=smooth(.38,1,Math.abs(u-.5)*2);
     const turn=smooth(.865,1,Math.abs(2*u-1)),curl=sin(3.1416*turn);
     const held=turn*(1-smooth(.08,.55,v));
-    const width=.122+.039*yoke+.014*v;
-    const tuck=front*.009+.006*sin(Math.PI*u);
-    const shoulder=.021*sin(a)**2+.017*front;
-    const drop=smooth(.059,.115,Math.abs(sin(a))*.122)*.009*(1-yoke);
-    const drape=smooth(0,.52,v),ridge=.008*cos(39*u+3*v+.7*sin(27*u))+.006*sin(57*u-v*4);
-    covered.setXYZ(i,(width+fold+.65*ridge)*sin(a)+.003*held*Math.sign(a),
-      .022-tuck-.059*front-.023*yoke+shoulder*(1-.54*yoke)-.54*Math.max(0,v-.18)+.52*fold+.007*sin(17*u+v)+.46*ridge-drop-.01*curl,
-      -(.079+.014*yoke+.011*v+fold+ridge)*cos(a)+(.034-.042*drape)*front+.014*held-.007*curl+.009*smooth(1.19,1.86,Math.abs(a)));
+    const width=.102+.047*yoke+.012*v;
+    const tuck=.004*sin(Math.PI*u)-.008*held;
+    const shoulder=.009*sin(a)**2+.018*front;
+    const drop=smooth(.034,.111,Math.abs(sin(a))*.122)*(.006+.021*yoke);
+    const drape=smooth(0,.52,v),ridge=.004*cos(39*u+3*v+.7*sin(27*u))+.003*sin(57*u-v*4);
+    covered.setXYZ(i,(width+fold+.65*ridge)*sin(a)+.009*held*Math.sign(a),
+      .049-tuck-.046*front-.036*yoke+shoulder*(1-.54*yoke)-.529*Math.max(0,v-.163)+.38*fold+.004*sin(17*u+v)+.39*ridge-drop-.008*curl,
+      -(.079+.014*yoke+.011*v+fold+ridge)*cos(a)+(.034-.042*drape)*front+.03*held-.012*curl+.009*smooth(1.19,1.86,Math.abs(a)));
   }
   let bent=false,previousWrap=-1;
   const drift=new Batch();
@@ -436,25 +447,42 @@ export function traveller(world:THREE.Group) {
       cloth.position.lerp(target,across);
       cloth.position.y+=raised*(child.bed+1.318-p.y-cloth.position.y);
       cloth.rotation.z*=1-up;
-      cloth.rotation.y=(-Math.PI/2-yaw)*across;
+      cloth.rotation.y=(-Math.PI/2-yaw+faceRiver(w.elapsed))*across;
       cloth.scale.y=1;
-      if(previousWrap!==wrap || child.rub>0 || wrap===1 && grip>0){
+      if(previousWrap!==wrap || child.rub>0 || wrap===1 && grip>0 || lastTuck!==child.gather){
+        lastTuck=child.gather;
         for(let i=0;i<flat.count;i++){
           edge.fromBufferAttribute(flat,i);
           const x=covered.getX(i),y=covered.getY(i);
           const opening=across*(1-smooth(.75,.978,wrap));
           const front=smooth(.02,.114,covered.getZ(i));
           const press=child.rub*smooth(-.28,-.054,y)*sin(9.7*w.elapsed+6*x+11*y);
-          weave.setXYZ(i,edge.x+(x-edge.x)*across-.008*press*Math.sign(x)+.118*opening*front*Math.sign(x),
-            (edge.y+(y-edge.y)*across)*(1-.869*raised)+.013*press,
-            edge.z+(covered.getZ(i)-edge.z)*across+.007*press+.039*opening*front-.027*opening*(1-front));
+          const pull=child.gather*front*smooth(-.32,-.04,y);
+          const side=Math.sign(x);
+          const fingers=smooth(.071,.042,Math.abs(x))*front;
+          const pinch=pull*fingers;
+          const hold=across*fingers*smooth(-.22,-.066,y);
+          const hemX=side*(.059+.34*(Math.abs(x)-.048)+.003*sin(133*y));
+          const hemY=.006*side+.004*child.breath;
+          const fan=pull*Math.sin(134*x+.83*sin(32*y));
+          const wet=across*(.82-.26*smooth(-.29,.02,y)+.09*sin(27*x+7*y)+.068*cos(36*y+12*x));
+          colourMap.setXYZ(i,dryTone.getX(i)*(1-.44*wet),dryTone.getY(i)*(1-.43*wet),dryTone.getZ(i)*(1-.41*wet));
+          const rise=(edge.y+(y-edge.y)*across)*(1-.869*raised)+.008*press+
+            .031*pull-.006*across*(1-front);
+          const gathered=rise+hold*(hemY-.02-.6*y)+.011*pinch;
+          const corner=x+(hemX-x)*hold;
+          weave.setXYZ(i,edge.x+(corner-edge.x)*across-(.004*pull+.004*press-.003*fan)*side+.074*opening*front*side,
+            gathered-.027*hold*smooth(.024,.103,gathered),
+            edge.z+(covered.getZ(i)-edge.z)*across+.005*press+.012*pull+.006*fan+
+            .039*opening*front-.027*opening*(1-front)+hold*(.163-covered.getZ(i)));
         }
-        weave.needsUpdate=true;cloth.geometry.computeVertexNormals();
+        colourMap.needsUpdate=true;weave.needsUpdate=true;cloth.geometry.computeVertexNormals();
       }
       bent=true;
     }else if(bent){
+      colourMap.array.set(dryTone.array);lastTuck=0;
       for(let i=0;i<flat.count;i++)weave.setXYZ(i,flat.getX(i),flat.getY(i),flat.getZ(i));
-      weave.needsUpdate=true;cloth.geometry.computeVertexNormals();bent=false;
+      colourMap.needsUpdate=true;weave.needsUpdate=true;cloth.geometry.computeVertexNormals();bent=false;
     }
     previousWrap=wrap;
     for(const limb of limbs){
@@ -466,8 +494,15 @@ export function traveller(world:THREE.Group) {
         .021-.041*smooth(.66,1,wrap)+rub*(.057*stroke-.033),
         .014+.151*smooth(.29,.66,wrap)+rub*(.023*stroke-.041))
         .applyEuler(cloth.rotation).add(cloth.position):undefined;
+      const caress=limb.k===1 && w.ending==='bank' && shot?beat(w.elapsed,65.13,65.78,66.24,66.7):0;
+      const c=shot?.child;
+      const crown=c && caress?new THREE.Vector3(
+        c.x-c.lean-.118+.063*smooth(65.8,66.3,w.elapsed),
+        c.bed+1.176+c.sink+.45*c.lift+.086*sin(Math.PI*caress),
+        c.z+.054+.334*(1-caress))
+        .sub(p).applyAxisAngle(upAxis,-yaw):undefined;
       const palm=limb.arm(limb.k*(gait+.06*cos(clock*2.7)+cold*sin(9*clock)),!back,reach,grip,
-        w.person?.id==='anxious'?w.gesture:0,cold,bend,wet,guide,w.touched?(w.mode==='choice'?smooth(.79,1.18,w.elapsed):1):cold,lifted,dive,pin,rub);
+        w.person?.id==='anxious'?w.gesture:0,cold,bend,wet,guide,w.touched?(w.mode==='choice'?smooth(.79,1.18,w.elapsed):1):cold,lifted,dive,pin,rub,crown,caress);
       if(limb.k===1){
         drops.visible=w.mode==='choice' && w.elapsed>2.31 && wet>.22;
         if(drops.visible){

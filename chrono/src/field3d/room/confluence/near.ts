@@ -19,7 +19,7 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
   const variant=f.id==='mother'?3:f.id==='anxious'?2:f.id==='little-son'?4:f.id==='joy'?1:0;
   const face=faceFor(f,variant,988),looks=looksOf(f),r=rng(seedOf(f.id));
   const woman=f.dress==='rus-woman',young=(f.years??30)<16;
-  if(young)Object.assign(face,{nose:.66,noseLen:.71,jaw:.81,browThick:.62,eyeSize:1.16,squint:[0,0],gaze:[.009,.021]});
+  if(young)Object.assign(face,{nose:.66,noseLen:.71,jaw:.81,browThick:.62,eyeSize:1.12,rough:.78,squint:[0,0],gaze:[0,0]});
   const old=young?0:looks?.old??smooth(22,70,f.years??30),seed=.4+60*r();
   const cut=young||f.id==='joy'||f.id==='father'||f.id==='guest'?'short':'long';
   // The bank has no recorded hair colours. Keep the same man recognisable
@@ -52,8 +52,8 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
         // With the lowered child's hair line the dome of the scalp touched
         // the inner whorl when viewed from above. Allow for the full nod.
         const crown=smooth(.071,.107,y);
-        p.setXYZ(i,x*(1+.136*mid-.05*crown),y+.0146*low+.58*dy*socket-.006*crown,
-          z*(1-.048*crown)-.0068*mid+.006*nose);
+        p.setXYZ(i,x*(1+.175*mid-.05*crown),y+.016*low+.43*dy*socket-.006*crown,
+          z*(1-.048*crown)-.0073*mid+.0075*nose);
       }
       return g;
     };
@@ -105,22 +105,24 @@ export function nearHead(b:Batch,f:Figure,body:THREE.Matrix4,tone:THREE.Color,ha
     b.add(g,0xcabfb3);
     return centre;
   });
-  const iris=colour([0x4a3220,0x4a5133,0x485258,0x37281f][seedOf(f.id)%4]!);
+  const iris=f.id==='little-son'?colour(0x647062):colour([0x4a3220,0x4a5133,0x485258,0x37281f][seedOf(f.id)%4]!);
   b.fold=1;
   head.iris.forEach((g,i)=>{
     const centre=centres[i]!;
-    const tilt=f.holds?-.177:young?.021:-.027;
-    const radius=young?1.052:1.024;
+    const tilt=f.holds?-.177:young?-.135:-.027;
+    const radius=young?1.027:1.024;
     const project=(part:THREE.BufferGeometry)=>part.translate(-centre.x,-centre.y,-centre.z)
-      .scale(radius,radius,radius).rotateX(tilt)
+      .scale(radius,radius,radius).rotateX(tilt).rotateY(young?.031*Math.sign(centre.x):0)
       .translate(centre.x,centre.y,centre.z-(young?.00033:0));
     b.add(project(g),iris);
-    b.add(project(head.glint[i]!),colour(0xfff9e4,1.49));
+    if(young)b.fold=2;
+    b.add(project(head.glint[i]!),colour(0xfff9e4,young?2.34:1.49));
+    b.fold=1;
   });
   b.eye=0;b.fold=0;b.fabric=STUFF.skin;
   head.shut.forEach(g=>b.add(g,tone));
   b.fabric=STUFF.hair;
-  brows({...face,browThick:(face.browThick??1)*(woman?.65:young?.74:.96)},seed).forEach(g=>b.add(head.onFace(g),hair.clone().lerp(tone,woman?.189:.097).multiplyScalar(.84-.42*old)));
+  brows({...face,browThick:(face.browThick??1)*(woman?.65:young?.74:.96)},seed).forEach(g=>b.add(head.onFace(g),hair.clone().lerp(tone,woman?.189:young?.245:.097).multiplyScalar(.84-.42*old)));
   if(f.id==='little-son' && parting()){
     wetLocks(b,face,hairLine(cut,seed,style),hair,tone);
   }else if(!woman) {

@@ -31,7 +31,7 @@ function target(id:string,k:number,t:number,clock:number,bank:boolean,phase:numb
     const balance=bank?beat(t,47.58,49.29,54.3,55.56):0;
     const fold=bank?beat(t,54.34+(k<0?.25:0),55.67,57.42,58.21+(k>0?.44:0)):0;
     const wipe=bank&&k>0?beat(t,50.39,51.28,51.75,52.72):0;
-    const dry=bank?beat(t,k>0?61.95:62.37,63.71,66.47,68.14):0;
+    const dry=bank?smooth(k>0?61.95:62.37,63.71,t):0;
     const across=beat(t,51.29,51.92,52.1,52.52);
     const tap=sin(c.stride+.71*k);
     const cold=sin(27.3*t+.83*k)*sin(t*3.85);
@@ -45,8 +45,9 @@ function target(id:string,k:number,t:number,clock:number,bank:boolean,phase:numb
     to(fold,-k*.116,1.206+.059*k-.018*wave,-.192+.019*k,-k,.49,.47,.34);
     const gather=bank?beat(t,61.64,62.55,63.06,63.67):0;
     to(gather,k*.251,1.063,-.379,-k*.42,.23,-.8,.23);
-    to(dry,k*((k>0?.153:.111)+.004*c.breath-.007*c.nest),1.267+.014*k+.01*c.nest,-.257+.008*c.nest,
-      -.441*k,.869,.142,.26+.66*smooth(63.28,64.32,t-.092*k));
+    const draw=c.gather;
+    to(dry,k*((k>0?.166:.153)+.004*c.breath-.031*draw),1.279+.016*k+.099*draw,-.223+.017*draw,
+      -.62*k,.74,.23,.23+.54*smooth(63.28,64.32,t-.092*k));
     pole.set(k*(.39+.71*balance+.15*fold-.28*dry),-1.12,.64-.76*fold-1.29*dry-.37*wipe);
   }else if(id==='grandfather'){
     const eye=k<0?beat(t,51.38,52.39,53.54,55.14):0;
@@ -128,9 +129,9 @@ export class Sleeves {
       const across=side.addScaledVector(now.hand,-side.dot(now.hand)).normalize();
       const back=normal.copy(across).cross(now.hand).negate();
       q.setFromRotationMatrix(basis.makeBasis(across,now.hand.negate(),back));
-      const turn=id==='little-son'&&bank?beat(t,61.86,63.51,66.9,68.42):0;
+      const turn=id==='little-son'&&bank?smooth(61.86,63.51,t):0;
       if(turn){
-        const edge=side.set(.47,0,-.86*k);
+        const edge=side.set(.751,0,.66*k);
         edge.addScaledVector(now.hand,-edge.dot(now.hand)).normalize();
         const width=normal.copy(edge).cross(now.hand);
         q.slerp(roll.setFromRotationMatrix(basis.makeBasis(edge,now.hand,width)),turn);
@@ -138,7 +139,7 @@ export class Sleeves {
       bind(joints[2]!,q.multiply(rotation),c,wrist);
       // Finger flexion follows the wrist and closes on the edge of the linen.
       const grip=target(id,k,t-.118,clock-.118,bank,phase,goal,point).curl;
-      const closed=turn*beat(t+.067*k,63.34,63.91,66.48,67.37);
+      const closed=turn*smooth(63.34,63.91,t+.067*k);
       bend.set(k*grip*(1-closed),closed,0,0);
     });
     return index;
