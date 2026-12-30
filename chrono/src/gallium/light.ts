@@ -28,7 +28,7 @@ export const opticalState=():OpticalState=>({lesson:'lamp',unknown:'zinc',offset
 export function lessonField(c:CanvasRenderingContext2D,w:number,h:number,slit:number,mode:OpticalState){
   const upright=w<h, span=Math.min(w*.78,h*1.42), unit=span/1000;
   const height=Math.min(h*.34,span*.47);
-  const size=Math.max(14,Math.min(w/20,h*.035));
+  const size=Math.max(14,Math.min(w/18,h*.041));
   const width=aperture(slit)*unit;
   const name=(text:string,x:number,y:number)=>{
     c.fillStyle='#eddec0';c.font='500 '+size+'px "Manrope", sans-serif';c.textAlign='center';c.fillText(text,x,y);

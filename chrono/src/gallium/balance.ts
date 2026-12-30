@@ -77,13 +77,13 @@ export function balance(root:HTMLElement,act:Actions){
     }else{
       info.innerHTML=`<div class="ga-sum">${format(air,0)} / ${format(air-submerged,2)} ≈ <strong>${format(rho)} г/см³</strong></div>
         <div class="ga-compare"><i style="left:${100*(guess-3.5)/3.5}%"></i><b style="left:${100*(rho-3.5)/3.5}%"></b></div>
-        <small>Ваша метка ${format(guess)} &ensp;·&ensp; Прогноз ${format(forecast)}</small>`;
+        <small>Твоя метка ${format(guess)} &ensp;·&ensp; Прогноз ${format(forecast)}</small>`;
       refs.innerHTML='Показания — реконструкция. '+trial.source+'<br>'+(second?
         'У Лекока в среднем 5,935. Лекок допускал пустоты, Менделеев — примесь натрия.':
         'У Лекока около 4,7. Чем объяснить разницу?');
     }
     const reading:Record<State,string>={
-      pick:'Ваша метка',air:'В воздухе · 64 мг',water:'Плотность · 4,7 г/см³',
+      pick:'Твоя метка',air:'В воздухе · 64 мг',water:'Плотность · 4,7 г/см³',
       lens:'Внутри пустоты?',join:'Собрали 0,58 г',cooled:'Металл затвердел',
       secondAir:'В воздухе · 580 мг',secondWater:'В среднем · 5,935 г/см³'
     };

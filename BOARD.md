@@ -221,7 +221,7 @@
 - Условия приёмки · четыре шага, остановка при паузе, проход без нажатий и с трекпадом, защита камеры, хронология по первоисточникам. Принимает Михаил после прохода на Mac в Safari.
 
 ### SCI-7 P1 Галлий · кромка, чтение с двух метров, обращение и дверь
-- status: claimed
+- status: done · [№57](https://github.com/Mikhail-Tik/subhasta/pull/57), `257db4c4` · сборка `4015382b`. Проход на Mac за Михаилом.
 - owner: Codex · 2026-12-30 UTC · branch: `codex/gallij-polish`
 - files: `chrono/src/gallium/**`, `chrono/tests/gallium.test.ts`, сборка `docs/chrono/**` при выпуске
 - accept: отдельный PR по поручению автора. Обращение на «ты», подписи крупнее, ровные грани твёрдого металла, переход к `#mendeleev-son` при наличии сцены. Цветные линии и звук сохранить.
@@ -240,11 +240,20 @@
 
 ### MEN-2 P1 Поймай элемент · игра на сукне
 - [Первые 21 с · ладонь и крошка лития](https://github.com/Mikhail-Tik/subhasta/blob/codex/mendeleev/chrono/briefs/mendeleev/etalon/nachalo.mp4) · 30 декабря, ветка `codex/mendeleev`, ранний проход `450800c6`.
-- status: claimed · по поручению автора продолжаю MEN-1 из `9e682c7e`. В main сцену не вливать.
+- status: claimed · **готово к проверке на Mac** · `e1966361` в `codex/mendeleev`. Взята MEN-1 из `9e682c7e`. В main сцену не вливать. Жду слова Михаила.
+- [Урок одним файлом](https://github.com/Mikhail-Tik/subhasta/blob/codex/mendeleev/chrono/briefs/mendeleev/etalon/urok.html) · [полный проход, 4:08](https://github.com/Mikhail-Tik/subhasta/blob/codex/mendeleev/chrono/briefs/mendeleev/etalon/prohod.mp4) · [по действиям новичка, 4:31](https://github.com/Mikhail-Tik/subhasta/blob/codex/mendeleev/chrono/briefs/mendeleev/etalon/novichok.mp4) · [лист учителя](https://github.com/Mikhail-Tik/subhasta/blob/codex/mendeleev/chrono/briefs/mendeleev/etalon/uchitel.pdf) · [числа, источники и проверки](https://github.com/Mikhail-Tik/subhasta/blob/codex/mendeleev/chrono/briefs/mendeleev/etalon/README.md).
+- По поведению и формулам предскажи место неизвестного элемента. Перетаскивание, повтор по моментам, «Что я вижу», две пустые карточки без подсказки. На общей сборке двух сцен проверены оба перехода. Пик 107 вызовов, 494 182 треугольника. Нужна живая проба M1, Safari, трекпад, телевизор.
+- Для владельцев G-6 и D-81 · замер 99/100 у `257db4c4` и в ветке. В общем предпросмотре 276 → 305 файлов, 19 из 29 добавлены библиотекой исходных записей MEN-1. Первый экран `?all` 3 621 → 3 622 КБ. Вход на обложке прежний.
 - owner: Codex · 2026-12-30 UTC · branch: `codex/mendeleev`
 - files: полоса MEN, `chrono/briefs/mendeleev/etalon/**`, `chrono/src/proverka/index.ts`. Вход из MEN-1 в `chrono/src/main.ts`, обе стороны в реестре прав и `tools/rights_registry.py`. Унаследованные файлы звука без правок.
 - Для полосы V · нужен прямой адрес `/chrono/#mendeleev-son` без третьей двери на обложке. В ветке до решения автора воспользуюсь входом MEN-1 и `?all`.
 - accept: ранняя запись, два прохода, источники и сверка, один лист учителя. Приёмка на Mac за Михаилом.
+
+### MEN-3 P1 Поймай элемент · ночь
+- status: claimed · продолжение `fdf75e7d` по поручению автора. В main сцену не вливать.
+- owner: Codex · 2026-12-30 UTC · branch: `codex/mendeleev`
+- files: полоса MEN, `chrono/briefs/mendeleev/noch/**`. В своей полосе SCI только приём числа в «Галлии» и проверка прямого входа.
+- accept: пробы вразнобой, действия руками, пробуждение, своя оценка массы и сравнение. Три круга, два прохода, шесть сравнений, автономный урок и лист учителя.
 
 ## Полоса DP — Дуэль Пушкина, 27 января (8 февраля) 1837 года, глазами Данзаса
 Владелец: поток Claude «Дуэль». Файлы: `chrono/src/duel/**`, `chrono/tools/duel/**`, `chrono/tests/duel.test.ts`, `chrono/briefs/duel/**`.
