@@ -31,7 +31,7 @@ const hit = (s: State) => Math.hypot(s.x, s.y) <= R;
 
 /** The first contact or the first crossing of the starting ray after a turn.
  * Unbound trajectories are shown out to three Earth radii. No endpoint is fitted to the table. */
-export function launch(speed: typeof speeds[number]): Flight {
+export function launch(speed: number): Flight {
   let s: State = { t: 0, x: TOP, y: 0, vx: 0, vy: speed };
   const path = [s], unbound = speed * speed / 2 >= GM / TOP;
   while (s.t < 10000) {

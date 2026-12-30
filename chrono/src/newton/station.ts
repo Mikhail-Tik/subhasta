@@ -167,3 +167,43 @@ export function cabin(withHand=true){
   const {hand,pose}=withHand?palm():{hand:new T.Group(),pose:(_t:number,_u:number)=>{}};room.add(hand);
   return {room,pose,slide:(u:number)=>{hand.position.y-=u*.57;hand.position.z-=u*.93;}};
 }
+
+// An uncrewed supply craft. Long axis along z, twin photovoltaic wings,
+// docking collar towards the observer. One draw call, no extra maps.
+export function freighter(){
+  const m=new Parts();
+  const ring=(z:number,r:number,d:number,col:number)=>{
+    m.place(new T.TorusGeometry(r,d,7,36),new V(0,0,z),col);
+  };
+  const barrel=(a:number,b:number,r:number,end:number,c:number)=>{
+    m.pipe(new V(0,0,a),new V(0,0,b),r,c,36,end);
+  };
+  barrel(-1.6,-.91,.86,.97,0x424f66);
+  barrel(-.91,.02,.97,.94,0xa9b2b7);
+  barrel(.02,1.15,.95,.90,white);
+  barrel(1.16,1.61,.9,.52,0xb9b3a8);
+  barrel(1.61,1.81,.50,.50,charcoal);
+  ring(-1.59,.83,.052,gold);ring(-.92,.97,.04,silver);
+  ring(-.065,.95,.055,charcoal);ring(.06,.95,.026,gold);
+  ring(1.16,.885,.05,gold);ring(1.75,.49,.046,white);
+  ring(1.81,.34,.027,silver);barrel(1.815,1.82,.23,.23,0x111c2e);
+  for(let i=0;i<16;i++){
+    const a=i*Math.PI/8,x=Math.cos(a),y=Math.sin(a);
+    m.pipe(new V(.958*x,.958*y,-.89),new V(.933*x,.933*y,0),.032,white,6);
+    m.pipe(new V(.94*x,.94*y,.14),new V(.889*x,.889*y,1.14),.019,silver,5);
+    if(i%4===0)m.box(.95*x,.95*y,.95,.16,.16,.32,charcoal);
+    m.box(.449*x,.449*y,1.856,.044,.044,.036,gold);
+  }
+  for(const s of [-1,1]){
+    m.box(1.14*s,0,-.42,.58,.19,.16,gold);
+    m.box(2.84*s,0,-.42,3.08,1.22,.044,gold);
+    for(let i=0;i<9;i++){
+      const x=(1.492+i*.337)*s;
+      m.box(x,0,-.417,.309,1.15,.047,i%2?0x203d72:0x314b85);
+      for(let k=-2;k<=2;k++)m.box(x,k*.192,-.39,.31,.008,.003,0x9bb3d2);
+    }
+    m.pipe(new V(.65*s,.62,1),new V(.82*s,1.39,.82),.022,white);
+    m.box(.82*s,1.39,.82,.15,.09,.21,charcoal);
+  }
+  return m.mesh();
+}

@@ -3,15 +3,18 @@ import { clamp, lerp, smoothstep, smoother, EARTH_KM as R } from '../core/math';
 import { type Light, V, quarter, moonRay } from './light';
 import { planet } from './orbit';
 import { prepare } from './motor';
-import { station, cabin } from './station';
+import { chartRadius, pullOut } from './cargo';
+import { station, cabin, freighter } from './station';
 import { circle } from './motion';
-import { legSeconds, liftTime, pitch, stationTime, swing } from './path';
+import { courses } from './follow';
+import { liftTime, pitch, stationTime, swing } from './path';
 import { riseDuration, type State } from './journey';
 
-const mixDiagram=(k:number)=>smoothstep(.1,.78,k);
+
 const TAU=Math.PI*2;
 const turning=circle(400);
 const panorama=new V(0,100,0);
+export const nightRay=new V(.153,.397,-.906).normalize();
 const speedList=[0,0,0,0,0,0,0];
 const blend=(t:number,span:number)=>smoother(clamp(t/span));
 
@@ -34,19 +37,21 @@ export async function skyway(r:T.WebGLRenderer,l:Light,garden:T.Scene,cam:T.Pers
   luna.moon.visible=false;garden.add(luna.moon);
   luna.soft.value=0;
   const {scene,camera,head,air}=globe;
+  const tracks=courses(scene,head);
   const stationView=new T.Scene(),port=cabin(false),iss=station(),sun=new T.DirectionalLight(0xfff5db,3.2);
   const outside=new T.PerspectiveCamera(45,1,.5,3000);
   sun.position.set(4,6,3);
   stationView.add(iss,sun,new T.HemisphereLight(0xdbeaff,0x658db2,1.73));
-  port.room.visible=false;front.add(port.room);
+  const ship=freighter();
+  port.room.visible=false;front.add(port.room,ship);
   const local=new T.PerspectiveCamera();
   await prepare(r,[scene,camera],[stationView,outside],[front,lens],[garden,cam]);
-  port.room.visible=false;
+  port.room.visible=ship.visible=false;
   function moon(eye:T.PerspectiveCamera,night:number){
-    luna.moon.position.copy(eye.position).addScaledVector(moonRay,350);
+    luna.moon.position.copy(eye.position).addScaledVector(night?nightRay:moonRay,350);
     luna.moon.quaternion.copy(eye.quaternion);
     luna.daylight.value=1-night;
-    luna.moon.scale.setScalar(.008889*350*(1+5*night));
+    luna.moon.scale.setScalar(.008889*350*(1+8*night));
   }
   const focus=new V();
   function draw(u:State,h:number,night:number) {
@@ -54,18 +59,19 @@ export async function skyway(r:T.WebGLRenderer,l:Light,garden:T.Scene,cam:T.Pers
     const dt=stage==='cast'?age-swing-riseDuration(u):0;
     const launch=stage==='cast'&&velocity>=0;
     const early=launch&&dt<0&&!u.high;
-    const stationShot=stage==='station'||stage==='cabin'||stage==='drift'||(stage==='night'&&night===0);
-    const around=stage==='catch'||stage==='lost'||stage==='caught';
+    const chart=stage==='burn'?blend(age+pullOut-u.delay,pullOut):+(stage==='night'&&night===0);
+    const stationShot=stage==='station'||stage==='cabin'||stage==='drift'||stage==='cargo'||stage==='burn'||chart>0;
+    ship.visible=stage==='cargo'||stage==='burn'&&chart<.95;
+    const around=stage==='turn'||stage==='catch'||stage==='lost'||stage==='caught';
     const orbital=launch&&dt>=0;
     const above=!early&&(stage==='miss'||orbital||around||stationShot||(u.high&&(stage==='aim'||launch)));
     const show=above||h>15000;
     const zoom=stage==='station'?age:stage==='night'?stationTime+age:stationTime;
-    port.room.visible=stationShot&&zoom>stationTime-3;
+    port.room.visible=stationShot&&zoom>stationTime-3&&chart<.83;
     if(!show)return;
     local.aspect=cam.aspect;
     local.up.set(0,1,0);
-    let id=-1,frac=0,height=100,diagram=0;
-    const under=orbital||stage==='miss';
+    let height=100;
     if(!above){
       local.position.copy(cam.position).multiplyScalar(.001);
       local.quaternion.copy(cam.quaternion);local.fov=cam.fov;height=h/1000;
@@ -81,30 +87,25 @@ export async function skyway(r:T.WebGLRenderer,l:Light,garden:T.Scene,cam:T.Pers
       const direction=along.multiplyScalar(-1).addScaledVector(q,-.25-.11*step).addScaledVector(x,.16*step);
       local.up.copy(q);local.lookAt(focus.copy(local.position).add(direction));local.rotateZ(.15*step);
       local.fov=53;height=100+300*step;
+      if(chart){
+        const distance=R*Math.hypot(1,.5/(Math.tan(53*Math.PI/360)*chartRadius(cam.aspect)));
+        const center=new V(0,-R,0);
+        const dir=q.lerp(x,chart).normalize();
+        local.position.copy(center).addScaledVector(dir,lerp(turning.radius,distance,chart));
+        const flat=new T.Quaternion().setFromAxisAngle(new V(0,1,0),Math.PI/2);
+        local.quaternion.slerp(flat,chart);height=local.position.distanceTo(center)-R;
+      }
+    }else if(orbital){
+      height=tracks.follow(local,u);
     }else{
-      const duration=legSeconds[velocity]||1;
-      if(under){id=velocity;frac=stage==='miss'?1:clamp(dt/duration);}
-      const inbound=around||id===5&&frac>.5;
-      const k=under?Math.min(smoothstep(0,.31,frac),id===5?1-smoothstep(.69,1,frac):1):0;
-      const wide=1.06/Math.min(1.06,Math.max(.35,cam.aspect));
-      diagram=mixDiagram(k);
-      const distance=(id===6?59500:52200)*wide;
-      const a=(u.lookX*.13+(id>=0?u.side*.048:0))*k;
+      const yaw=stage==='turn'?Math.PI*u.heading:around?Math.PI:0;
       local.position.copy(panorama);
-      local.position.x=distance*k*k*Math.cos(a);
-      local.position.z=distance*k*k*Math.sin(a);
-      local.position.y+=Math.sin(k*Math.PI)*3400-6471*k*k+u.lookY*2000*k;
-      const ahead=inbound?1:-1;
-      focus.set(0,100-1328*(1-k)-6471*k,5200*(1-k)*ahead);
-      local.lookAt(focus);
-      local.fov=lerp(53,id===6?33:18.8,k*k);
-      if(!k){local.rotateY(.37*u.lookX);local.rotateX(.18*u.lookY);}
-      height=Math.max(100,Math.hypot(local.position.x,local.position.y+R,local.position.z)-R);
+      local.rotation.set(-.25+.15*u.lookY,yaw+.48*u.lookX,0,'YXZ');
+      local.fov=53;
     }
-    globe.pose(local,height,id>=0?1:0,speedList,id,frac,0,diagram);
+    globe.pose(local,height,0,speedList,-1,0);
     globe.peak.visible=false;
-    // At the very start and return the apple is near enough for the actual model.
-    if(id>=0)head.visible=frac>.032&&(id!==5||frac<.97)&&frac<1;
+    tracks.paint(u,camera);
     air.group.visible=above||h>15500;
     r.render(scene,camera);r.clearDepth();
     if(stationShot){
@@ -119,10 +120,18 @@ export async function skyway(r:T.WebGLRenderer,l:Light,garden:T.Scene,cam:T.Pers
         r.render(stationView,outside);r.clearDepth();
       }
       const gate=smoothstep(stationTime-3,stationTime-.3,zoom);
-      port.room.position.z=(1-gate)*.66;
+      port.room.position.z=(1-gate)*.66+.94*chart;
+      if(ship.visible){
+        const fit=Math.min(1,cam.aspect*1.32);
+        ship.scale.setScalar(.152*fit*(1-chart*.95));
+        const approach=stage==='cargo'?1-blend(age,1.24):0;
+        ship.position.set((-.1+.06*Math.sin(u.t*.67)-1.9*approach)*fit,.105+.018*Math.sin(u.t),-2.7);
+        ship.rotation.set(.2,-.44+.09*Math.sin(u.t*.54),.145);
+      }
     }
   }
   function marker(u:State){
+    if(ship.visible)return ship.position.clone().project(lens);
     if(u.stage==='station')return iss.position.clone().project(outside);
     if(head.visible)return head.position.clone().project(camera);
     const end=globe.trails.find(o=>o instanceof T.Sprite&&o.visible);

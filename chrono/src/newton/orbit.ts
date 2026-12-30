@@ -12,7 +12,7 @@ const up=new V(...llToVec(52.81,-.63));
 const west=new V().crossVectors(up,new V(0,1,0)).normalize();
 const north=new V().crossVectors(west,up).normalize();
 const frame=new T.Matrix4().makeBasis(west,up,north);
-const polar=(r:number,s:number)=>up.clone().multiplyScalar(r/R).addScaledVector(north,-s/R);
+export const polar=(r:number,s:number)=>up.clone().multiplyScalar(r/R).addScaledVector(north,-s/R);
 const sunlight=sunRay.clone().applyMatrix4(frame);
 
 function mountain(){
@@ -122,7 +122,7 @@ export async function planet(renderer:T.WebGLRenderer,light:Light,observed=false
   const origin=polar(R,0);
   // In the local tangent frame y is altitude, x west and -z south, in km.
   function pose(local:T.PerspectiveCamera,altitude:number,build:number,history:number[],id:number,fraction:number,seat=0,diagram=0){
-    camera.fov=local.fov;camera.aspect=local.aspect;camera.far=110;
+    camera.fov=local.fov;camera.aspect=local.aspect;camera.far=Math.max(110,3*altitude/R);
     air.uniforms.sun.value.copy(sunlight);earth.uniforms.sun.value.copy(sunlight);
     weather.sky.material.uniforms.sun.value=air.uniforms.sun.value;
     camera.near=clamp(altitude/R*.025,.00000025,.06);

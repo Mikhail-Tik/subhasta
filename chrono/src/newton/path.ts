@@ -1,4 +1,5 @@
 import { clamp, lerp, smoothstep, smoother } from '../core/math';
+import { course, speedFor } from './course';
 import { Vector3 as V } from 'three';
 
 export const home=new V(0,1.67,0), pitch=.082;
@@ -23,35 +24,49 @@ export function ground(x:number,z:number) {
   return height(a,c)*(1-Math.max(u,v))+height(b,d)*Math.min(u,v)+(u>v?height(b,c)*(u-v):height(a,d)*(v-u));
 }
 
-export const stepName=['В руке','За ограду','Через поле','За горизонт','Обратный путь','Поймать','МКС','Внутри МКС','Ночь'];
+export const stepName=['В руке','За ограду','Через поле','За горизонт','Обратный путь','Поймать','МКС','Внутри МКС','Грузовик','Ночь'];
 export const liftTime=18, returnTime=6, stationTime=13, nightTime=11;
-export const legSeconds=[8,10,11,13,16,26,16];
+// The value here describes the outcome only. The actual trajectory always
+// uses the full, unrounded release speed, also on subsequent attempts.
 export function strength(turn:number,power:number){
-  if(turn<3||power<.22)return -1;
-  if(power>1.33)return 6;
-  if(turn===3)return power<.38?2:power<.53?3:power<.93?4:5;
-  return power<.35?3:power<.54?4:5;
+  if(turn<3||turn===3&&power<.26)return -1;
+  const path=course(speedFor(power));
+  return path.result==='land'?4:path.result==='orbit'?5:6;
 }
 export const nextTurn=(turn:number,range:number)=>turn===0?1:turn===1?(range>14?2:1):range>30?3:2;
 export function toss(turn:number,power:number,bearing:number){
-  const push=clamp(power),side=clamp(bearing,-1,1);
-  // A short pull lands on this side. The higher throw clears the hedge
-  // including its sprays, even at the two extreme lateral angles.
-  const range=turn===0?2.65+2.42*push:turn===1?
-    (push<.37?6+7*push:17+7*push):push<.31?17+8*push:31+20*push;
-  const x=range*(turn===0?.213:.125)+range*side*(turn===0?.085:.055),z=launchPoint.z-range;
+  const push=clamp(power,0,1.55),side=clamp(bearing,-1,1);
+  // Same swing, same range on every visit. The interruption in the range
+  // is physical: a short shot can strike the hedge, or graze its top.
+  const full=2.35+52*(1-Math.exp(-1.43*push**2.55));
+  const x=full*(.166+side*.065),z=launchPoint.z-full;
   const y=ground(x,z)+.039,g=9.80665;
-  const vy=1.51+Math.sqrt(range)*1.35,time=(vy+Math.sqrt(vy*vy+2*g*(launchPoint.y-y)))/g;
-  const vx=(x-launchPoint.x)/time,vz=-range/time;
+  const vy=1.51+Math.sqrt(full)*1.35,free=(vy+Math.sqrt(vy*vy+2*g*(launchPoint.y-y)))/g;
+  const vx=(x-launchPoint.x)/free,vz=-full/free;
+  const wall=(-10.32-launchPoint.z)/vz;
+  const top=(vy+Math.sqrt(Math.max(0,vy*vy+2*g*(launchPoint.y-2.92))))/g;
+  const sideHit=wall<=free&&wall>=top,clip=!sideHit&&wall<top&&launchPoint.z+vz*top>=-12.84;
+  const impact=sideHit?wall:clip?top:Infinity;
+  const after=sideHit?-.135:clip?.57:1;
+  const yAt=(t:number)=>launchPoint.y+t*(vy-.5*g*t);
+  const groundTime=(h:number,v:number)=>(v+Math.sqrt(v*v+2*g*(h-.039)))/g;
+  const rebound=sideHit?.61:2.86;
+  const time=Number.isFinite(impact)?impact+groundTime(yAt(impact),rebound):free;
+  const along=(t:number)=>Math.min(t,impact)+Math.max(0,t-impact)*after;
+  const range=-vz*along(time);
   const bounce=.235,roll=.94;
   function at(t:number) {
     t=Math.max(0,t);
-    if(t<=time)return new V(launchPoint.x+vx*t,launchPoint.y+vy*t-.5*g*t*t,launchPoint.z+vz*t);
-    const s=t-time;
-    const d=(.87+push*.24)*(1-(1-clamp(s/roll))**2);
-    const h=s<=bounce?g*.5*s*(bounce-s):0;
-    const a=x+d*vx/-vz,b=z-d;
-    return new V(a,ground(a,b)+.039+h,b);
+    const sec=Math.min(t,time),d=along(sec),s=Math.max(0,t-time);
+    const dist=Math.sign(after)*(.87+push*.24)*(1-(1-clamp(s/roll))**2);
+    const a=launchPoint.x+vx*d+dist*vx/-vz;
+    const b=Math.max(full+(-launchPoint.z)<10.32?-10.32:-Infinity,launchPoint.z+vz*d-dist);
+    const h=ground(a,b)+.039;
+    if(t<time){
+      const fall=t-impact;
+      return new V(a,Math.max(h,fall>0?yAt(impact)+fall*(rebound-.5*g*fall):yAt(t)),b);
+    }
+    return new V(a,h+(s<=bounce?g*.5*s*(bounce-s):0),b);
   }
   function eye(t:number) {
     const p=at(t);
@@ -70,8 +85,9 @@ export function toss(turn:number,power:number,bearing:number){
     const back=smoother(clamp((dt-length+1.82)/1.82));
     const p=eye(dt/slow).lerp(home,back);
     p.y+=Math.sin(Math.PI*back)*Math.min(9,range*.25);
+    p.y=Math.max(p.y,3.22*(1-smoothstep(1.6,4.5,Math.abs(p.z+11.5))));
     return {p,back};
   }
-  return {time,at,camera,range,slow,length,angle:(t:number)=>-4.9*Math.min(time,t)-20*clamp((t-time)/roll)*(2-clamp((t-time)/roll))};
+  return {time,impact,at,camera,range,slow,length,angle:(t:number)=>-4.9*Math.min(time,t)-20*clamp((t-time)/roll)*(2-clamp((t-time)/roll))};
 }
 export type Toss=ReturnType<typeof toss>;

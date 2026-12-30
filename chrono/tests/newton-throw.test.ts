@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CylinderGeometry, Mesh, PerspectiveCamera, Vector3 as V } from 'three';
+import { pushShip } from '../src/newton/journey';
 import { grip } from '../src/newton/grip';
 import { lighting } from '../src/newton/light';
 import { palm } from '../src/newton/palm';
@@ -33,9 +34,9 @@ describe('Бросай · решение за человеком',()=>{
     while(u.t<240&&u.stage!=='end'){visits.add(u.stage);travel(u,.05,events);}
     expect(u.t).toBeGreaterThan(179);expect(u.t).toBeLessThan(240);
     expect(u.stage).toBe('end');expect(words(u)).toBe('И она.');
-    expect(visits).toEqual(new Set(['aim','cast','catch','caught','miss','station','cabin','drift','night']));
+    expect(visits).toEqual(new Set(['aim','cast','turn','catch','caught','miss','station','cabin','drift','cargo','burn','night']));
     expect(events.filter(k=>k==='thud')).toHaveLength(4);
-    expect(events.filter(k=>k==='pass')).toHaveLength(1);
+    expect(events.filter(k=>k==='pass')).toHaveLength(0);
     expect(events.filter(k=>k==='sleeve')).toHaveLength(5);
     travel(u,41,events);expect(u.stage).toBe('end');
     hold(u);letGo(u);travel(u,1.5);
@@ -44,11 +45,14 @@ describe('Бросай · решение за человеком',()=>{
     revisit(u,0);expect(u.turn).toBe(0);
   });
   it('не заставляет сперва промахнуться, допускает слабый и чрезмерный замах',()=>{
-    expect([.12,.29,.4,.8,1,1.4].map(v=>strength(3,v))).toEqual([-1,2,3,4,5,6]);
+    expect([.12,.29,.4,.8,1,1.4].map(v=>strength(3,v))).toEqual([-1,4,4,4,5,6]);
     const u=initial();revisit(u,3);start(u,1.4);travel(u,castDuration(u)+1);
     expect(u.stage).toBe('miss');expect(words(u)).toContain('слабее');
-    start(u,.72);expect(u.velocity).toBe(5);expect(u.high).toBe(true);
-    travel(u,castDuration(u)+returnTime+2);expect(u.stage).toBe('lost');
+    start(u,1);expect(u.velocity).toBe(5);expect(u.high).toBe(true);
+    travel(u,castDuration(u)+returnTime+2);expect(u.stage).toBe('turn');
+    const events:string[]=[];
+    hold(u);letGo(u);travel(u,returnTime+2,events);expect(u.stage).toBe('lost');
+    expect(events).toEqual(['pass']);
     hold(u);letGo(u);travel(u,returnTime+1.4);expect(u.stage).toBe('lost');
     hold(u);travel(u,returnTime-.45);letGo(u);travel(u,.5);
     expect(u.stage).toBe('caught');
@@ -60,7 +64,7 @@ describe('Бросай · решение за человеком',()=>{
     start(u,dropLimit+.1);travel(u,4);
     expect(u.stage).toBe('cabin');expect(u.retry).toBe(true);
     start(u,0);travel(u,2.5);expect(words(u)).toContain('вместе');
-    travel(u,roomTime);expect(u.stage).toBe('night');
+    travel(u,roomTime);expect(u.stage).toBe('cargo');
   });
   it('перематывает руку, яблоко и Землю за окном одним движением и отдаёт ход человеку',()=>{
     const u=initial();revisit(u,6);travel(u,stationTime+.1);
@@ -79,22 +83,24 @@ describe('Бросай · решение за человеком',()=>{
       expect(u.stage).toBe('drift');
       travel(u,.1);
     }
+    expect(u.stage).toBe('cargo');
+    pushShip(u,'back');travel(u,duration(u)+.1);
     expect(u.stage).toBe('night');
     seek(u,9);expect(place(u)[1]).toBe('Вулсторп');
-    seek(u,0);expect(place(u)[1]).toBe('Внутри МКС');
-    revisit(u,5);seek(u,returnTime+.4);seek(u,returnTime-1);
+    seek(u,0);expect(place(u)[1]).toBe('120 км над Землёй');
+    revisit(u,5);hold(u);letGo(u);travel(u,1);seek(u,returnTime+.4);seek(u,returnTime-1);
     hold(u);letGo(u);travel(u,1.2);expect(u.stage).toBe('caught');
     expect(duration(u)).toBeGreaterThan(3);
   });
   it('можно вернуться на каждый пройденный шаг и увидеть только его подсказку',()=>{
     const u=initial();travel(u,210);
-    for(let i=8;i>=0;i--){
+    for(let i=9;i>=0;i--){
       revisit(u,i);
       const n=lesson(u).lines.length;
       expect(n).toBeGreaterThanOrEqual(3);expect(n).toBeLessThanOrEqual(5);
       expect(place(u)).toHaveLength(2);
       expect(u.auto).toBe(false);
-      expect(u.completed).toBe(8);
+      expect(u.completed).toBe(9);
     }
   });
 });
@@ -114,7 +120,7 @@ describe('Камера и предметы · метр по обе сторон�
   });
   it('любой угол и замах, туда и обратно мимо земли, ствола, дома и изгороди',()=>{
     let tested=0;
-    for(let turn=0;turn<3;turn++)for(let j=-5;j<=5;j++)for(let k=0;k<=20;k++){
+    for(let turn=0;turn<3;turn++)for(let j=-5;j<=5;j++)for(let k=0;k<=31;k++){
       const a=toss(turn,k/20,j/5);
       for(let i=0;i<=300;i++){
         const dt=a.length*i/300;
@@ -128,7 +134,7 @@ describe('Камера и предметы · метр по обе сторон�
         }
       }
     }
-    expect(tested).toBe(417186);
+    expect(tested).toBe(635712);
   });
   it('свободная прогулка из каждой остановки во все стороны, включая полёт и возврат',()=>{
     function barrier(p:V){

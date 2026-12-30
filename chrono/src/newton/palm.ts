@@ -1,8 +1,10 @@
 import * as T from 'three';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
-import { clamp, smoothstep } from '../core/math';
+import { clamp, lerp, smoothstep } from '../core/math';
 import { V } from './light';
 
+// Little finger to thumb. The final two joints follow the knuckle.
+export type Articulation=(finger:number,delay:number)=>number;
 type Digit={base:T.Bone;mid:T.Bone;tip:T.Bone;length:number;width:number};
 const unit=.147,N=84;
 const point=(i:number)=>(2*i/N-1)*unit;
@@ -114,11 +116,27 @@ export function palm(sleeveLength=.54,close=false){
       tip.add(nail);
     }
   }
-  function pose(t:number,u:number){
+  function pose(t:number,u:number,spread?:Articulation){
     const a=smoothstep(.02,.91,u);
     hand.position.set(-.041-.069*a,-.057-.047*u+.0017*Math.sin(2*t),-.502+.026*a);
     hand.rotation.set(.25+.34*u,-.26+.38*u,.09-.18*u+.018*Math.cos(2.43*t));
+    if(spread){
+      hand.rotation.x=.25+.085*u;
+      hand.rotation.y=-.26+.086*u;
+    }
     digits.forEach(({base,mid,tip},i)=>{
+      if(spread){
+        // An opposed thumb, and a fan that opens from the index side.
+        // Retain some curl even in extension. All angles are absolute,
+        // so the joints follow the same path when time runs backwards.
+        const a=spread(i,0),b=spread(i,.044),c=spread(i,.093);
+        const breathe=.019*Math.sin(1.7*t+i*2.3);
+        base.rotation.z=lerp([.46,.337,.43,.548,1.1][i],[.14,.108,.061,.017,.67][i],a)+breathe;
+        mid.rotation.z=lerp([.76,.73,.72,.735,.39][i],[.29,.23,.18,.125,.18][i],b);
+        tip.rotation.z=lerp([.47,.54,.52,.61,.45][i],[.18,.14,.116,.073,.12][i],c);
+        base.rotation.y=lerp([.14,.03,-.025,-.092,-.26][i],[.245,.089,-.083,-.32,-.81][i],a);
+        return;
+      }
       const flex=(lag:number)=>1-smoothstep(.03*i+lag,.77+.03*i+lag,u);
       const drift=.028*Math.sin(i+t*2.2);
       base.rotation.z=(i===4?.88:.49)*flex(0)+drift;

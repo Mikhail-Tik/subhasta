@@ -3,8 +3,10 @@ import { clamp } from '../core/math';
 import { Calm, CALM_PIXELS_4X } from '../field3d/shared/calm';
 import { ear } from './ear';
 import { stage } from './stage';
-import { idleDelay, initial, awake, hold, letGo, tick, revisit, waiting, duration, seek, holdTime, type Impact } from './journey';
-import { stepName, returnTime } from './path';
+import { plot } from './chart';
+import { directions, type Direction } from './cargo';
+import { steering, pushShip, flying, wide, switchView, turnAround, idleDelay, initial, awake, hold, letGo, tick, revisit, waiting, duration, seek, holdTime, type Impact } from './journey';
+import { stepName } from './path';
 import { lesson, place, words } from './cues';
 import './throw.css';
 
@@ -21,10 +23,21 @@ export async function play(host:HTMLElement){
     <nav><button aria-label="Пауза">${pauseMark}</button><button aria-label="Звук" aria-pressed="false">${speaker(false)}</button>
     <button aria-label="Что я вижу">${svg('M12 11V17M12 7V7.3M12 2A10 10 0 1 0 12.01 2')}</button></nav></header>
     <div class="ny-tip"><svg viewBox="0 0 87 100"><circle cx="74" cy="14" r="7"/><path d="M74 29Q80 68 46 82M52 68L43 83L61 89"/></svg><span>Потяни к себе<br>и отпусти</span></div>
+    <button class="ny-orbit" aria-label="Весь путь" hidden>${svg('M13 5A7 7 0 1 0 19 11 M6 11Q-4 21 10 15T22 6Q21 4 17 5 M18 5a1 1 0 1 0 2 0a1 1 0 1 0-2 0')}</button>
+    <button class="ny-turn" aria-label="Обернуться" hidden><svg viewBox="0 0 116 39"><path d="M15 7C-20 36 134 36 101 7 M87 10L101 6L105 20"/></svg></button>
+    <div class="ny-memory" hidden></div>
+    <div class="ny-course" hidden>
+      <span aria-label="Направление движения">Полёт ⟶</span>
+      <button data-d="back">← Назад</button><button data-d="down">↓ Вниз</button><button data-d="ahead">Вперёд →</button>
+    </div>
     <footer aria-live="polite"></footer><aside hidden></aside>`;
   host.replaceChildren(root);
   const $=(k:string)=>root.querySelector<HTMLElement>(k)!;
   const [pauseButton,audioButton,infoButton]=root.querySelectorAll('button'),tip=$('.ny-tip'),line=$('footer'),panel=$('aside');
+  const map=$('.ny-orbit'),turn=$('.ny-turn'),memory=$('.ny-memory');
+  const controls=$('.ny-course'),plotter=plot(),choices=controls.querySelectorAll('button');
+  root.insertBefore(plotter.svg,controls);
+  let steeringNow=false,choice:Direction|null=null,elapsed=0;
   const signal=new AbortController(),how={signal:signal.signal};
   const r=new T.WebGLRenderer({antialias:true}),canvas=r.domElement;
   r.autoClear=false;r.info.autoReset=false;root.prepend(canvas);
@@ -39,6 +52,7 @@ export async function play(host:HTMLElement){
   const pin=document.createElement('div');
   pin.className='ny-catch';pin.hidden=true;root.append(pin);
   let wind=.44,paused=false,audio=false,fast=false,ready=false,dirty=false,preview=false,dormant=false,wakeAt=0;
+  let spinning=false,fromHeading=0;
   let active=-1,x0=0,y0=0,keyboard=false,looking=false,x=0,y=0;
   let eye={x:0,y:0,wind,height:0};
   const space=stage(r);
@@ -64,7 +78,7 @@ export async function play(host:HTMLElement){
     audioButton.innerHTML=speaker(audio);audioButton.setAttribute('aria-pressed',String(audio));
   }
   function cancel(){
-    keys.clear();active=-1;keyboard=fast=looking=false;
+    keys.clear();active=-1;steeringNow=false;choice=null;spinning=keyboard=fast=looking=false;
     if(u.held)u.held=false;
     // A catch requested on approach survives a pause, tab switch or guide.
   }
@@ -92,6 +106,7 @@ export async function play(host:HTMLElement){
     arrow.innerHTML='<defs><marker id="ny-point" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L10 6L1 11"/></marker></defs><path d="'+path+'" marker-end="url(#ny-point)"/>';
   }
   function pause(v:boolean,info=false){
+    root.classList.toggle('ny-paused',v);
     paused=v;preview=false;cancel();wake();
     pauseButton.innerHTML=v?playMark:pauseMark;pauseButton.setAttribute('aria-label',v?'Продолжить':'Пауза');
     panel.hidden=!v;arrow.replaceChildren();panel.classList.remove('ny-right','ny-above');
@@ -106,7 +121,8 @@ export async function play(host:HTMLElement){
       ${max?`<label>Вернуться к моменту<input aria-label="Вернуться к моменту" type="range" min="0" max="${max}" step=".01" value="${u.age}"></label>`:''}
       <details open><summary>Повторить</summary>${stepName.slice(0,u.completed+1).map((n,i)=>'<button data-step="'+i+'">'+n+'</button>').join('')}</details>
       <details><summary>Как играть</summary>
-      <p>Потяни и отпусти. Или держи пробел и отпусти. Во время полёта веди мышью, чтобы оглядеться. Стрелки и WASD делают то же.</p>
+      <p>Потяни и отпусти. Или держи пробел и отпусти. Во время полёта веди мышью, чтобы оглядеться. Стрелки и WASD делают то же. В полёте пробел покажет весь путь. На обратном пути нажми пробел, чтобы обернуться, и ещё раз, чтобы поймать.</p>
+      <p>За окном грузовик летит вправо. Толкни его мышью, нажми стрелку или держи пробел и отпусти на нужном направлении.</p>
       <p>Колесо или два пальца на трекпаде меняют момент полёта. Shift ускоряет вдвое. Esc ставит на паузу. Ещё раз — продолжить.</p></details>
       <details><summary>Опыты и тетрадь</summary>
       ${[['garden','Сад и Луна'],['hands','Две руки'],['hill','Гора Ньютона и скорости'],['orbit','От МКС до Луны'],['page','Тетрадь · 9 класс']].map(([q,n])=>'<a data-experiment href="?all&study='+q+'#nyuton">'+n+'</a>').join('')}
@@ -134,16 +150,28 @@ export async function play(host:HTMLElement){
   pauseButton.onclick=()=>{input();pause(!paused);};
   infoButton.onclick=()=>{input();pause(true,true);};
   audioButton.onclick=()=>{input();audio=!audio;listen();audioButton.blur();};
+  map.onclick=()=>{if(!paused){input();switchView(u);map.blur();}};
+  turn.onclick=()=>{if(!paused){input();turnAround(u);turn.blur();}};
+  for(const btn of choices)btn.onclick=()=>{
+    if(!paused){input();pushShip(u,btn.dataset.d as Direction);btn.blur();}
+  };
   function down(key:boolean){
     input();
-    if(u.stage==='cast'||u.stage==='station'||u.stage==='caught'){
+    if(steering(u)){
+      steeringNow=true;choice=key?'back':null;elapsed=0;
+    }else if(u.stage==='turn'&&!key){
+      spinning=true;u.rotate=0;fromHeading=u.heading;
+    }else if(u.stage==='cast'||u.stage==='station'||u.stage==='caught'){
       looking=true;x=u.lookX;y=u.lookY;
     }else hold(u);
     keyboard=key;
   }
   function release(){
     if(paused)return;
-    keyboard=looking=false;active=-1;
+    if(steeringNow&&choice)pushShip(u,choice);
+    steeringNow=false;choice=null;
+    if(spinning&&u.stage==='turn')turnAround(u,Math.sign(u.heading)||1);
+    spinning=keyboard=looking=false;active=-1;
     letGo(u);wake();
   }
   function hitsFruit(e:PointerEvent){
@@ -156,8 +184,6 @@ export async function play(host:HTMLElement){
     if(!e.isPrimary||e.button!==0||paused)return;
     if(u.stage==='catch'&&!hitsFruit(e)){
       input();u.armed=false;
-      u.lookX=clamp((e.clientX/innerWidth-.5)*2,-1,1);
-      u.lookY=clamp(1-e.clientY/innerHeight*2,-1,1);
       return;
     }
     canvas.setPointerCapture(e.pointerId);down(false);
@@ -167,8 +193,14 @@ export async function play(host:HTMLElement){
     if(paused)return;
     if(e.movementX||e.movementY)input();
     if(e.pointerId!==active)return;
-    const dx=(e.clientX-x0)/(.25*canvas.clientWidth),dy=(e.clientY-y0)/(.24*canvas.clientHeight);
-    if(u.held){
+    const dx=(e.clientX-x0)/(.25*canvas.clientWidth),dy=(e.clientY-y0)/(.287*canvas.clientHeight);
+    if(steeringNow){
+      const a=e.clientX-x0,b=e.clientY-y0;
+      choice=Math.hypot(a,b)<16?null:b>Math.abs(a)?'down':a<0?'back':'ahead';
+    }else if(spinning&&u.stage==='turn'){
+      u.heading=clamp(fromHeading+dx,-1,1);
+      if(Math.abs(u.heading)>.99)turnAround(u,Math.sign(u.heading));
+    }else if(u.held){
       u.side=clamp(dx,-1,1);
       u.power=clamp(Math.hypot(dy,dx*.66),0,1.55);
     }else if(looking){
@@ -194,6 +226,12 @@ export async function play(host:HTMLElement){
     if(e.key==='Shift'){fast=true;input();}
     if(!actions.includes(e.code)||e.target instanceof HTMLButtonElement)return;
     e.preventDefault();if(e.repeat)return;
+    if(steering(u)&&e.code!=='Space'){
+      input();
+      pushShip(u,['KeyA','ArrowLeft'].includes(e.code)?'back':['KeyS','ArrowDown'].includes(e.code)?'down':'ahead');
+      return;
+    }
+    if(e.code==='Space'&&flying(u)){input();switchView(u);return;}
     keys.add(e.code);if(!keyboard)down(true);
   },how);
   addEventListener('keyup',e=>{
@@ -211,7 +249,9 @@ export async function play(host:HTMLElement){
     if(keyboard){
       const k=(a:string,b:string)=>+(keys.has(a)||keys.has(b));
       const dx=k('KeyD','ArrowRight')-k('KeyA','ArrowLeft'),dy=k('KeyW','ArrowUp')-k('KeyS','ArrowDown');
-      if(u.held){
+      if(steeringNow){
+        elapsed+=dt;choice=directions[Math.floor(elapsed/.92)%3];
+      }else if(u.held){
         u.power=clamp((u.holding+.001)/holdTime,0,1.55);
         u.side=clamp(u.side+dt*dx,-1,1);
       }else if(looking){
@@ -219,7 +259,7 @@ export async function play(host:HTMLElement){
       }
     }
     if(!ready&&u.stage==='cast'&&u.velocity>=0)return;
-    tick(u,dt,hit);
+    if(!steeringNow)tick(u,dt,hit);
   }
   function frame(dt:number){
     if(!paused||preview){
@@ -227,8 +267,30 @@ export async function play(host:HTMLElement){
       if(dirty)resize();
       while(dt>0){const h=Math.min(dt,1/60);advance(h);dt-=h;}
       eye=space.draw(u);wind=eye.wind;sound.update(wind);
+      const marker=plotter.draw(u,canvas.clientWidth/canvas.clientHeight);
+      if(marker)Object.assign(eye,marker);
+      controls.hidden=!steering(u);
+      if(!controls.hidden){
+        controls.classList.toggle('ny-burn',u.stage==='burn');
+        for(const btn of choices)btn.setAttribute('aria-pressed',String((choice||u.direction)===btn.dataset.d));
+      }
       tip.hidden=u.held||u.auto||!((u.stage==='aim'&&u.turn===0)||(u.stage==='miss'&&u.age>2.8));
-      pin.hidden=u.stage!=='catch'||u.armed||u.age<returnTime-2.5;
+      pin.hidden=u.stage!=='catch'||u.age>2.4;
+      if(!pin.hidden)pin.style.opacity=String(clamp((2.4-u.age)*1.2));
+      turn.hidden=u.stage!=='turn'||u.rotate!==0||spinning;
+      map.hidden=!flying(u);
+      if(!map.hidden){
+        map.classList.toggle('wide',wide(u)>.5);
+        map.setAttribute('aria-label',wide(u)>.5?'К яблоку':'Весь путь');
+      }
+      memory.hidden=!(u.previousPull>0&&(u.stage==='aim'||u.stage==='miss')&&u.held);
+      if(!memory.hidden){
+        const d=.339-.061*u.previousPull,ratio=canvas.clientWidth/canvas.clientHeight;
+        const pos=(.088+.036*u.previousPull+.025*u.previousSide)*clamp(ratio/1.43,.37,1);
+        const k=50/Math.tan(49*Math.PI/360)/d;
+        memory.style.left=(50+pos*k/ratio)+'%';memory.style.top=(50+(.033+.026*u.previousPull)*k)+'%';
+        memory.style.width=(k*.080)+'vh';
+      }
       pin.style.left=(1+eye.x)*50+'%';pin.style.top=(1-eye.y)*50+'%';
       const [date,at]=place(u);
       set(where,at);set(when,date);set(line,words(u));
@@ -256,7 +318,7 @@ export async function play(host:HTMLElement){
     const dt=calm.begin(now);if(dt===null)return;
     frame(dt*(fast?2:1));calm.end();
     if(paused)return;
-    if(u.stage==='end'&&u.zoom===+u.closer||(waiting(u)&&!u.held&&!u.auto&&u.age>13)){
+    if(u.stage==='end'&&u.zoom===+u.closer||!steeringNow&&(waiting(u)||u.stage==='burn'&&u.age>=duration(u))&&(!u.held&&!u.auto&&(u.age>13||u.stage==='burn')&&!spinning&&!u.rotate)){
       dormant=true;calm.rest();
       if(u.stage!=='end')wakeAt=window.setTimeout(()=>{
         if(!document.hidden&&!paused){u.idle=idleDelay;wake();}

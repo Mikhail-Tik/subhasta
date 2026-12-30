@@ -1,12 +1,12 @@
 import * as T from 'three';
 import { clamp, smoothstep, smoother } from '../core/math';
 import { grove } from './grove';
-import { lighting, moonRay, sunRay, V } from './light';
+import { lighting, sunRay, V } from './light';
 import { grip } from './grip';
 import { prepare } from './motor';
-import { home, pitch, swing, toss, legSeconds, returnTime, ground } from './path';
-import { type State, gardenToss, riseDuration } from './journey';
-import { climb, type Skyway, skyway } from './skyway';
+import { home, pitch, swing, toss, ground } from './path';
+import { type State, gardenToss, riseDuration, wide } from './journey';
+import { climb, nightRay, type Skyway, skyway } from './skyway';
 import type { relief } from './relief';
 
 const mix=smoothstep;
@@ -82,38 +82,27 @@ export function stage(r:T.WebGLRenderer){
     trace(u,dt,back);
   }
   function fly(u:State,dt:number){
-    const sec=dt-riseDuration(u),f=sec/legSeconds[u.velocity];
+    const sec=dt-riseDuration(u),k=wide(u);
     const lift=1-mix(.0,4,dt);
     const flySide=.035+.016*Math.sin(.71*dt)+u.side*.057*mix(0,2,dt);
-    const distance=.448+1.78*(1-lift)+39*mix(0,1.6,sec);
-    fruit.position.set(flySide,.011+.073*Math.sin(dt*1.12)*mix(0,.52,dt),-distance);
-    fruit.rotation.set(.27-2.8*dt,-.29+dt*2,.13+Math.sin(dt)*.39);
-    fruit.visible=f<.072;
+    const orbit=mix(-1,1.5,sec),free=mix(.1,1.5,dt);
+    const distance=.448+1.05*(1-lift)*(1-orbit)+.17*free*orbit+5.36*mix(0,.18,k);
+    const x=flySide*(1-orbit)+(.03+.047*Math.sin(sec*.78)-.095*u.lookX)*orbit;
+    const y=.011+.043*Math.sin(dt*1.12)*free-.086*u.lookY*orbit;
+    fruit.position.set(x,y,-distance);
+    fruit.rotation.set(.27-1.85*dt,-.29+dt*1.15,.13+Math.sin(dt)*.39);
+    fruit.visible=k<.18;
   }
   function near(u:State){
     const {stage,age,t}=u;
     const wait=stage==='catch',caught=stage==='caught';
-    const rack=stage==='station',inside=stage==='cabin'||stage==='drift'||stage==='night';
+    const rack=stage==='station',inside=stage==='cabin'||stage==='drift';
     if(stage==='miss'){
       hand.aim(t,cam.aspect,0,0,0,turn((age-.68)/.92));
       return;
     }
     if(wait||caught||stage==='lost'){
-      const back=returnTime-age;
-      const close=wait?mix(3.9,.13,back):1;
-      const follow=caught?.028*Math.sin(Math.min(1,age/.54)*Math.PI):0;
-      const open=caught?1-mix(0,.31,age):u.armed?.7:.95;
-      const target=new V(.045+.024*u.lookX,-.019+.017*u.lookY-follow,-.375+follow);
-      hand.move(t,target.clone().add(new V(0,-.29*(1-close)-.022*open,0)),open,-.13*open);
-      if(wait){
-        const d=Math.max(0,back);
-        const missed=age>returnTime&&!u.armed;
-        fruit.position.copy(target).add(new V(-.048*d*d+.016*Math.sin(3*d),.045*d,.0));
-        fruit.position.z-=.23*d+.071*d*d+.15*d**3;
-        if(missed)fruit.position.add(new V(-(age-returnTime)*1.23,(age-returnTime)*.24,0));
-        fruit.rotation.set(.19+4.8*d,-.29+2.41*d,-.13-.62*d);
-      }
-      if(stage==='lost')fruit.visible=false;
+      hand.receive(u,lens.aspect);
       return;
     }
     if(rack||inside){
@@ -137,7 +126,7 @@ export function stage(r:T.WebGLRenderer){
     if(sky)sky.port.room.visible=false;
     pivot.visible=fruit.visible=true;
     if(stage==='aim'||cast){
-      if(!airborne)hand.aim(t,cam.aspect,clamp(u.power,0,1.38),u.side,cast?age/swing:0,u.first||cast||u.held?1:turn(age/.68));
+      if(!airborne)hand.aim(t,cam.aspect,clamp(u.power,0,1.55),u.side,cast?age/swing:0,u.first||cast||u.held?1:turn(age/.68));
       else {
         const a=mix(.02,.55,dt);
         hand.move(t,base.clone().add(new V(.16*a,.034*Math.sin(a*5)-.47*a,-.08*a)),.53+.47*mix(0,.18,dt),.26-.23*a);
@@ -149,11 +138,12 @@ export function stage(r:T.WebGLRenderer){
         fly(u,dt);
       }
     }else if(night){
-      pivot.visible=fruit.visible=false;
+      hand.aim(t,cam.aspect,0,0,0,(1-turn(u.zoom))*mix(1.6,4,stage==='end'?11:age));
+      pivot.visible=fruit.visible=u.zoom<.97;
       cam.rotation.x=.145+.078*mix(1.6,9,stage==='end'?11:age);cam.fov=49-11*mix(1.6,9,stage==='end'?11:age);
       const close=turn(u.zoom);
-      cam.rotation.x+=(Math.asin(moonRay.y)-cam.rotation.x)*close;
-      cam.rotation.y=-Math.atan2(moonRay.x,-moonRay.z)*close;
+      cam.rotation.x+=(Math.asin(nightRay.y)-cam.rotation.x)*close;
+      cam.rotation.y=-Math.atan2(nightRay.x,-nightRay.z)*close;
       cam.fov+=(9-cam.fov)*close;
     }else near(u);
     if(local)look(cam,u);
@@ -177,7 +167,7 @@ export function stage(r:T.WebGLRenderer){
     }
     const p=fruit.visible?fruit.position.clone().project(fruit.parent===front?lens:cam):null;
     const pin=night&&sky?sky.luna.moon.position.clone().project(cam):p??sky?.marker(u);
-    const wind=local?.44*(1-mix(5,2700,height))*(1-night*.57):0;
+    const wind=local?.44*(1-mix(5,2700,height))*(1-night*.57)*(1-(stage==='end'?1:night*mix(5.5,9,age))):0;
     return {x:pin?.x??0,y:pin?.y??0,wind,height};
   }
   return {draw,ready:()=>prepare(r,[s,cam],[front,lens]),resize(aspect:number){

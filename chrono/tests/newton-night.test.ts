@@ -1,0 +1,77 @@
+import { describe, expect, it } from 'vitest';
+import { EARTH_KM as R } from '../src/core/math';
+import { TOP, GM } from '../src/newton/physics';
+import { directions, entry, impulse, pullOut, rate, routes } from '../src/newton/cargo';
+import { course, circularSpeed, escapeSpeed, grazingSpeed, speedFor } from '../src/newton/course';
+import { initial, revisit, pushShip, seek, duration, hold, letGo, tick, wide, switchView } from '../src/newton/journey';
+import { words, lesson } from '../src/newton/cues';
+
+describe('Полёт с яблоком',()=>{
+  it('не округляет силу до готовых скоростей, включая окрестность круга',()=>{
+    expect(speedFor(0)).toBe(0);
+    for(let i=1;i<=1550;i++){
+      const d=speedFor(i/1000)-speedFor((i-1)/1000);
+      if(!(d>0&&d<.055))throw Error(String(i));
+    }
+    expect(course(grazingSpeed-1e-6).result).toBe('land');
+    expect(course(grazingSpeed+1e-6).result).toBe('orbit');
+    expect(course(escapeSpeed-1e-6).result).toBe('orbit');
+    expect(course(escapeSpeed+1e-6).result).toBe('escape');
+  });
+  it('решает и круг, и эллипс, и прямое падение',()=>{
+    for(const v of [0,2,5,7.817,circularSpeed,7.88,9,10.99]){
+      const f=course(v),end=f.at(1);
+      expect(Math.hypot(end.x,end.y)).toBeCloseTo(f.result==='land'?R:TOP,5);
+      if(f.result==='orbit'){
+        expect(end.x).toBeCloseTo(TOP,5);
+        const t=f.at(.5),a=(TOP-t.x)/2;
+        expect(v*v).toBeCloseTo(GM*(2/TOP-1/a),7);
+        expect(f.duration).toBeCloseTo(2*Math.PI*Math.sqrt(a**3/GM),6);
+      }
+    }
+  });
+  it('даёт вызвать дальний план на 5,5 секунд и прервать его',()=>{
+    const u=initial();revisit(u,4);hold(u);u.power=1;letGo(u);
+    seek(u,1);expect(wide(u)).toBe(0);
+    switchView(u);seek(u,2);expect(wide(u)).toBe(1);
+    switchView(u);seek(u,3);expect(wide(u)).toBe(0);
+    switchView(u);seek(u,8.51);expect(wide(u)).toBe(0);
+    expect(u.auto).toBe(false);
+  });
+});
+describe('Верни грузовик',()=>{
+  it('импульс одинаков, начальный круг общий, время ускорено в 400 раз',()=>{
+    for(const key of directions){
+      const d=routes[key];
+      expect(Math.hypot(d.radial,d.along-Math.sqrt(GM/(R+400)))).toBeCloseTo(impulse,11);
+      expect(impulse).toBeCloseTo(.09906,9);
+      expect(d.point(0).x).toBeCloseTo(6771,8);
+      expect(d.length*400).toBeCloseTo(d.seconds,9);
+    }
+  });
+  it('совпадает с независимым интегрированием декартовых ускорений, шаг 1 c',()=>{
+    const {down,ahead,back}=routes;
+    expect(down.height(1363.767922/rate)).toBeCloseTo(313.694709,5);
+    expect(down.height(2727.535843/rate)).toBeCloseTo(400,5);
+    expect(down.seconds).toBeCloseTo(4136.888843,5);
+    expect(down.height(down.length)).toBeCloseTo(488.562995,5);
+    expect(ahead.seconds).toBeCloseTo(2884.124802,5);
+    expect(ahead.height(ahead.length)).toBeCloseTo(761.325903,5);
+    expect(back.seconds).toBeCloseTo(1955.806047,5);
+    expect(back.height(back.length)).toBeCloseTo(entry,5);
+    expect(back.height(300)).toBeCloseTo(120,5);
+    const p=back.point(back.length);
+    expect(Math.atan2(p.y,p.x)*180/Math.PI).toBeCloseTo(129.663074,5);
+  });
+  it('без подсказки, разрешает новый толчок и перемотку на лету',()=>{
+    const u=initial();revisit(u,8);expect(words(u)).toMatch(/Куда/);
+    expect(JSON.stringify(lesson(u))).not.toMatch(/тормоз|назад|медленн/i);
+    pushShip(u,'down');seek(u,4+pullOut);
+    expect(words(u)).toContain('поднимается');
+    seek(u,duration(u));tick(u,.016,()=>{});expect(u.stage).toBe('burn');
+    pushShip(u,'ahead');expect(u.lastBurn).toBe('down');
+    seek(u,.6);pushShip(u,'back');expect(u.age).toBe(0);
+    expect(u.lastBurn).toBe('down');
+    seek(u,duration(u));tick(u,.016,()=>{});expect(u.stage).toBe('night');
+  });
+});
