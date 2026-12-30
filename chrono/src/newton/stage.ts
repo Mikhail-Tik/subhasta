@@ -64,9 +64,9 @@ export function stage(r:T.WebGLRenderer){
     let back=0;
     if(u.stage==='cast'&&dt>=0){
       const shot=gardenToss(u),sec=dt/shot.slow,p=shot.at(sec);
-      back=turn((dt-shot.length+1.82)/1.82);
-      cam.position.copy(shot.eye(sec)).lerp(home,back);
-      cam.position.y+=Math.sin(Math.PI*back)*Math.min(9,shot.range*.25);
+      const view=shot.camera(dt);
+      back=view.back;
+      cam.position.copy(view.p);
       const out=cam.quaternion.clone();
       cam.lookAt(p);
       cam.quaternion.slerp(out,1-mix(0,.49,dt)*(1-back));
@@ -118,7 +118,7 @@ export function stage(r:T.WebGLRenderer){
       const after=stage==='night'?7+age:age;
       const fall=drift?mix(.12,1.9,after):0;
       const p=new V(.045-.049*k,-.019+.006*k+.0013*Math.sin(t*1.6),-.375-.06*k);
-      const open=drift?mix(0,.45,after):0;
+      const open=drift?mix(0,.45,after)*(u.drift>dropLimit?1-mix(2.55,2.82,after):1):0;
       const swingIn=u.held?u.power:drift?u.drift*(1-mix(0,.55,age)):0;
       p.add(new V(.041*swingIn,-.047*swingIn,.082*swingIn));
       hand.move(t,p.clone().add(new V(.115*fall,-.38*(1-gate)-.062*fall,0)),open);
@@ -131,9 +131,9 @@ export function stage(r:T.WebGLRenderer){
         fruit.position.add(new V(-path,.33*path,-.35*path));
         fruit.rotation.z+=after*(.052+speed*3);
         if(u.drift>dropLimit){
-          const recover=mix(2.2,3.8,age);
+          const recover=mix(2.74,3.8,age);
           fruit.position.lerp(p,recover);
-          pivot.position.lerp(fruit.position,mix(1.65,2.9,age));
+          pivot.position.lerp(fruit.position,mix(1.44,2.71,age));
         }
       }
       return;
@@ -190,7 +190,7 @@ export function stage(r:T.WebGLRenderer){
       r.clearDepth();r.render(front,lens);
     }
     const p=fruit.visible?fruit.position.clone().project(fruit.parent===front?lens:cam):null;
-    const pin=night&&sky?sky.luna.moon.position.clone().project(cam):p;
+    const pin=night&&sky?sky.luna.moon.position.clone().project(cam):p??sky?.marker(u);
     const wind=local?.44*(1-mix(5,2700,height))*(1-night*.57):0;
     return {x:pin?.x??0,y:pin?.y??0,wind,height};
   }

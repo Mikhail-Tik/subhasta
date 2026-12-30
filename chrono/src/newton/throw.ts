@@ -54,8 +54,8 @@ export async function play(host:HTMLElement){
   }
   function cancel(){
     keys.clear();active=-1;keyboard=fast=looking=false;
-    if(u.held){u.held=false;u.power=u.side=0;}
-    u.armed=false;
+    if(u.held)u.held=false;
+    // A catch requested on approach survives a pause, tab switch or guide.
   }
   function wake(){
     calm.wake();dormant=false;clearTimeout(wakeAt);
@@ -100,7 +100,11 @@ export async function play(host:HTMLElement){
         revisit(u,+btn.dataset.step!);pause(false);
       });
       const dial=panel.querySelector('input');
-      if(dial)dial.oninput=()=>{u.age=+dial.value;awake(u);};
+      if(dial)dial.oninput=()=>{
+        const delta=+dial.value-u.age;
+        if(u.stage==='station')u.stationClock=Math.max(0,u.stationClock+delta);
+        u.t+=delta;u.age=+dial.value;awake(u);
+      };
       panel.querySelectorAll<HTMLAnchorElement>('a[data-experiment]').forEach(a=>a.onclick=()=>{
         history.replaceState({...history.state,throwState:{...u,held:false}},'');
       });
@@ -217,7 +221,7 @@ export async function play(host:HTMLElement){
   },how);
   await new Promise(resolve=>setTimeout(resolve,90));
   await space.load();ready=true;
-  if(saved)Object.assign(u,saved);
+  if(saved){Object.assign(u,saved);history.replaceState({...history.state,throwState:undefined},'');}
   wake();
   if(take)Object.assign(window,{__newton:{frame}});
 }

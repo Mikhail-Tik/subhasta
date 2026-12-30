@@ -65,6 +65,13 @@ export function toss(turn:number,power:number,bearing:number){
     return eye;
   }
   const slow=turn===0?2.65:2.15;
-  return {time,at,eye,range,slow,length:(time+roll)*slow+1.82,angle:(t:number)=>-4.9*Math.min(time,t)-20*clamp((t-time)/roll)*(2-clamp((t-time)/roll))};
+  const length=(time+roll)*slow+1.82;
+  function camera(dt:number){
+    const back=smoother(clamp((dt-length+1.82)/1.82));
+    const p=eye(dt/slow).lerp(home,back);
+    p.y+=Math.sin(Math.PI*back)*Math.min(9,range*.25);
+    return {p,back};
+  }
+  return {time,at,camera,range,slow,length,angle:(t:number)=>-4.9*Math.min(time,t)-20*clamp((t-time)/roll)*(2-clamp((t-time)/roll))};
 }
 export type Toss=ReturnType<typeof toss>;

@@ -122,6 +122,12 @@ export async function skyway(r:T.WebGLRenderer,l:Light,garden:T.Scene,cam:T.Pers
       port.room.position.z=(1-gate)*.66;
     }
   }
-  return {draw,moon,port,globe,luna};
+  function marker(u:State){
+    if(u.stage==='station')return iss.position.clone().project(outside);
+    if(head.visible)return head.position.clone().project(camera);
+    const end=globe.trails.find(o=>o instanceof T.Sprite&&o.visible);
+    return end?end.position.clone().project(camera):null;
+  }
+  return {draw,moon,port,globe,luna,marker};
 }
 export type Skyway=Awaited<ReturnType<typeof skyway>>;
