@@ -98,3 +98,26 @@ describe('SCI-5 · гидростатические весы',()=>{
     expect(()=>density(64,64)).toThrow();
   });
 });
+
+import { chemical, correct, exercises, questions } from '../src/gallium/questions';
+
+describe('SCI-5 · контрольные вычисления на листе и во вкладке',()=>{
+  it('соответствие листу, разность длин волн, баланс зарядов и единицы',()=>{
+    const check:Record<string,number>={
+      light:6e-7/4e-7,doublet:Math.round(5895.924-5889.95)/10,
+      oxide:6/2,balance:Math.round(10*(.064/.01362))/10,hand:(330-Math.round(melting*10))/10,
+      mass:Math.round((1-48/188)*1000)/10,period:sheet.table.period,group:sheet.table.group,outer:31-28
+    };
+    expect(Object.keys(questions).sort()).toEqual(Object.keys(check).sort());
+    for(const [id,q] of Object.entries(questions)){
+      expect(q.answer()).toBeCloseTo(check[id],8);
+      expect(correct(q,String(check[id]).replace('.',','))).toBe(true);
+      expect(correct(q,String(check[id]+1))).toBe(false);
+      expect(correct(q,'')).toBe(false);
+    }
+    expect(exercises.map(k=>questions[k].answer())).toEqual([sheet.answer,4,13,3]);
+    expect(correct(questions.mass,'74,5 %')).toBe(true);
+    expect(chemical('Ga2O3')&&chemical('Ga₂O₃')).toBe(true);
+    for(const wrong of ['Ga3O2','GA2O3','GaO','Га2О3'])expect(chemical(wrong)).toBe(false);
+  });
+});

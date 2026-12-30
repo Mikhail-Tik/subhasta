@@ -1,0 +1,45 @@
+.ga-deskbook{width:min(82vw,143vh);gap:3%;height:66%;top:11.6%;font-size:min(1.53vw,2.65vh)}
+.ga-worksheet,.ga-journal{padding:6% 9%;transform:rotate(-2deg);color:#39352a;background:
+  linear-gradient(90deg,transparent 5%,#b67e7e90 5%,#b67e7e90 calc(5% + 1px),transparent calc(5% + 1px)),
+  repeating-linear-gradient(0deg,#587daa3d,#587daa3d 1px,transparent 1px,transparent 1.35em),
+  repeating-linear-gradient(90deg,#587daa3d,#587daa3d 1px,transparent 1px,transparent 1.35em),
+  radial-gradient(ellipse at 40% 8%,#fff9ec,#f1e7d2 80%,#dcc9a3)}
+.ga-journal{transform:rotate(1.7deg);box-shadow:-.52em -.08em .12em #293d40,.3em .2em .1em #2e4546,.2em .48em .08em #a68b65,0 1.2em 2em #130705}
+.ga-sheet-cap{font:500 .77em var(--sans);color:#846444;letter-spacing:.06em}
+.ga-worksheet h2,.ga-empty h2{font-size:2.3em;margin:.29em 0 .13em;line-height:1;color:#264265}
+.ga-deskbook p{font-size:1.13em;margin:0;line-height:1.13}
+.ga-nib{width:100%;display:block;height:44%;cursor:crosshair;touch-action:none}
+.ga-corrections,.ga-fields label,.ga-periodic{display:flex;align-items:center;justify-content:space-between}
+.ga-corrections{height:10%}
+.ga-lab .ga-deskbook button{color:#1d405c;font:500 .825em var(--sans);border-bottom:1px solid #44669375}
+.ga-lab .ga-deskbook .ga-bind,.ga-lab .ga-deskbook form button{font:600 1.24em var(--serif);margin-top:.46em}
+.ga-lab .ga-deskbook button:hover,.ga-lab .ga-deskbook button:focus-visible{color:#923d25}
+.ga-local{margin-top:.6em;font:500 .73em var(--sans)}
+.ga-empty{margin:20% 8%}
+.ga-empty h2{margin-bottom:.6em}
+.ga-journal form{margin-top:.8em}
+.ga-deskbook input{font:500 .9em var(--mono);color:#1b4169;border:none;background:#fff9eec9;border-bottom:1px solid #52708d;width:4em;text-align:center;border-radius:0;outline-offset:2px}
+.ga-corrections input{width:7em}
+.ga-fraction,.ga-fields label{font-size:1.12em;line-height:1.18}
+.ga-fraction span{white-space:nowrap}
+.ga-fields label{margin-top:.26em}
+.ga-periodic{margin:.65em 0;justify-content:start;gap:1.4em;color:#16395e}
+.ga-periodic span{border:1px solid;padding:.05em .45em;font:500 .68em var(--mono)}
+.ga-periodic b{display:block;font:600 2.7em/1 var(--serif)}
+.ga-periodic p{font-size:1.16em}
+.ga-pen .ga-instruction{font-size:min(2vw,3.3vh);bottom:13%}
+@media(max-aspect-ratio:1/1){
+ .ga-deskbook{width:82vw;max-width:47vh;height:68%;top:10.5%;gap:2%;font-size:min(3.78vw,1.78vh)}
+ .ga-worksheet,.ga-journal{padding:3.5% 9%}
+ .ga-worksheet h2,.ga-empty h2{font-size:1.65em;margin:.25em 0 .12em}
+ .ga-deskbook p{font-size:1em}
+ .ga-nib{height:40%}
+ .ga-journal form{margin-top:.24em}
+ .ga-periodic{margin:.48em 0}
+ .ga-periodic b{font-size:2em}
+ .ga-fields label{margin:.1em 0}
+ .ga-fields label,.ga-fraction{font-size:.99em}
+ .ga-pen .ga-instruction{font-size:min(4.7vw,2.37vh);bottom:11%}
+ .ga-lab .ga-deskbook .ga-bind,.ga-lab .ga-deskbook form button{margin-top:.36em;font-size:1.13em}
+ .ga-local{display:inline;font-size:.65em;margin-left:1em}
+}

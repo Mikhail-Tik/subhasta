@@ -11,8 +11,10 @@ import './light.css';
 import './paper.css';
 import { article } from './article';
 import { balance } from './balance';
+import { writing } from './writing';
+import type { View } from './questions';
 
-type View = 'desk'|'eye'|'article'|'balance'|'palm'|'pen';
+
 const samples:Record<Sample,string>={sodium:'Натрий',zinc:'Цинк',copper:'Медь',ore:'Руда'};
 const controls=`
   <div class="ga-lab" hidden><section class="ga-article"></section><section class="ga-balance"></section><section class="ga-pen"></section></div>
@@ -22,7 +24,7 @@ const controls=`
       <div><a href="#chemistry">Химия</a><time></time></div>
       <div class="ga-tools">
         <button class="ga-sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="ga-waves"/></svg>Звук</button>
-        <button class="ga-about">Почему?</button>
+        <button class="ga-about">Что я вижу</button>
         <button class="ga-hide" aria-label="Скрыть подписи" title="Вернуть касанием или клавишей H">⛶</button>
       </div>
     </header>
@@ -84,10 +86,11 @@ export async function gallium(host:HTMLElement) {
   const select=<E extends Element=HTMLElement>(s:string)=>root.querySelector<E>(s)!;
   const hint=select('.ga-tip'), intro=select('.ga-intro'), message=select('.ga-message'), ui=select('.ga-ui');
   const slider=select<HTMLInputElement>('.ga-scale input'), dialog=select<HTMLDialogElement>('dialog');
-  const cover=select('.ga-cover'), temp=select('output'), closer=select('.ga-close'), speaker=select('.ga-sound');
+  const cover=select('.ga-cover'), temp=select('.ga-temp output'), closer=select('.ga-close'), speaker=select('.ga-sound');
   const optic=opticalState(), choices=select('.ga-choices'), dropdown=select('.ga-probes');
   const picker=select('.ga-select'), negative=select<HTMLInputElement>('.ga-negative input');
   let view:View='desk', sample:Sample='zinc', centre=480, slit=Number(jaw.value)/100;
+  let handTemp=33;
   let first=true, revisit=false, matchCount=0, adjusted=false;
   function jaws(value:number){
     slit=clamp(value);
@@ -142,6 +145,7 @@ export async function gallium(host:HTMLElement) {
   }
   const lab=select('.ga-lab');
   article(select('.ga-article'),{play:audio.play,next:()=>go('balance')});
+  writing(select('.ga-pen'),{play:audio.play});
   const weigh=balance(select('.ga-balance'),{play:audio.play,next:()=>go('palm')});
   select('.ga-write').onclick=()=>go('pen');
   function labels() {
@@ -172,6 +176,7 @@ export async function gallium(host:HTMLElement) {
       optic.unknown=signatures[matchCount++%2];
     }
     if(id==='lamp'||id==='spark')jaws(.82);
+    if(id==='lamp')extinguished=Infinity;
     selected=clock;labels();
   }
   function weighSignature(index:number){
@@ -273,7 +278,7 @@ export async function gallium(host:HTMLElement) {
         if(view==='desk'){
           if(Math.hypot(e.clientX-marker.x,e.clientY-marker.y)<.13*root.clientHeight)lamp();
           else if(Number.isFinite(extinguished))go('eye');
-          else if(Math.abs(e.clientX-root.clientWidth/2)<root.clientWidth*.16)dialog.showModal();
+
         }else if(view==='eye'){
           if(optic.lesson==='search')centre=eye.aim(centre,(e.clientX/root.clientWidth-.5)*canvas.width);
           else {jaws(e.clientX/root.clientWidth);adjusted=true;}
@@ -325,7 +330,7 @@ export async function gallium(host:HTMLElement) {
     arm.update(clock,false,tube?(since<0?age:since-2.12):since,lit,.011,tube);
     drop(false,clock,0,arm.contact,arm.wrist.quaternion);
     const fov=31-zoom*8, narrow=Math.min(1,ratio()/1.57);
-    look(V(.036,.135+.003*Math.sin(clock*1.25),0),.866/narrow,.36+.004*Math.sin(clock*.84),fov);
+    look(V(.055,.09+.003*Math.sin(clock*1.25),.034),.928/narrow,.36+.004*Math.sin(clock*.84),fov);
     camera.updateMatrixWorld();
     marker.copy(bench.eyepiece).project(camera);
     marker.x=(marker.x+1)*root.clientWidth*.5;marker.y=(1-marker.y)*root.clientHeight*.5;
@@ -370,7 +375,7 @@ export async function gallium(host:HTMLElement) {
       if(clock-found<2.8)prompt('У цинка здесь пусто');
       else prompt('Проверить на второй пробе','second');
     }else if(clock-repeat<3.35)prompt('Две фиолетовые линии. Галлий.');
-    else if(clock-repeat<6.8)prompt('Не его ли предсказал Менделеев?');
+    else if(clock-repeat<4.95)prompt('Не его ли предсказал Менделеев?');
     else prompt('Сверить с прогнозом Менделеева →','article');
     if(Number.isFinite(found))optic.stencil=0;
     const mask=ore&&lesson==='search'&&optic.stencil<.95&&!Number.isFinite(found);
@@ -380,7 +385,7 @@ export async function gallium(host:HTMLElement) {
     audio.update(lesson==='lamp'?0:.225);
   }
   function palm(age:number) {
-    const heat=warmth(age);
+    const heat=warmth(age,handTemp);
     bench.update(clock,1,0,sample);
     arm.update(clock,true,age,1,.0103+.0013*heat.liquid);
     if(!drop(true,clock,heat.liquid,arm.contact,arm.wrist.quaternion)){
@@ -390,7 +395,7 @@ export async function gallium(host:HTMLElement) {
     const target=arm.contact.clone().lerp(V(0,.1,.32),.28);
     look(target,.274/Math.min(1,ratio()/1.43),.788+.012*Math.sin(clock*.97),26-zoom*11);
     renderer.render(scene,camera);
-    const reading=age<2.1?'Кожа ≈ 33 °C':heat.liquid<1?'Плавление при 29,8 °C':'Галлий расплавился';
+    const reading=age<2.1?'Кожа ≈ '+handTemp+' °C':handTemp<29.8?'Галлий остался твёрдым':heat.liquid===0?'Галлий нагревается':heat.liquid<1?'Плавление при 29,8 °C':'Галлий расплавился';
     if(temp.textContent!==reading) temp.textContent=reading;
     if(age>3.3&&breath===0){audio.play('inhale');breath++;}
     if(age>5&&breath===1){audio.play('exhale');breath++;}
@@ -402,7 +407,8 @@ export async function gallium(host:HTMLElement) {
   function frame(now:number){
     const previous=clock,dt=Math.max(0,Math.min((now-last)/1000,.35));
     last=now;
-    if(!dialog.open&&!document.hidden)clock+=dt;
+    if(dialog.open){raf=requestAnimationFrame(frame);return;}
+    if(!document.hidden)clock+=dt;
     const age=clock-switched;
     zoom+=(targetZoom-zoom)*(1-Math.exp(-dt*4));
     cover.style.opacity=String(1-ease(age/.42));
