@@ -82,9 +82,9 @@ export const GROUND_ROUTES: Record<string, GroundRoute[]> = {
          half past seven (a recorded phase of the field: a door lands on one): the guns face the attack, Vorontsov's grenadiers about
          them, and at eight Razout's division bursts in (the field's phase of 08:00, Zemtsov and Popov). The two views before it stay as views: before the flèches looking west at the
          French lines (B-62, 08:00) and by Utitsa looking south (the first, 06:00); the night of the bivouac stays on the line. */
-      /* A-38: the aisle between two limbers. The pole runs almost four metres
-         behind the axle. Both the canister and the round shot are ahead. */
-      arrival: { date: '1812-09-07', time: '0730' }, eye: { x: 1140.8, z: -39.2, bearing: 254, tilt: -6 },
+      /* A-38, L-124: seven guns now occupy both faces of the lunette. Start
+         behind the gap between two poles on one face, looking down the aisle. */
+      arrival: { date: '1812-09-07', time: '0730' }, eye: { x: 1143.5, z: -36.5, bearing: 230, tilt: -6 },
       views: [
         { title: 'Перед флешами', x: 1000, z: 250, bearing: 265, tilt: 2, fov: 45 },
         { title: 'У Утицы', x: 951, z: 1594, bearing: 205, tilt: 2, fov: 45 },
