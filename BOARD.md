@@ -9016,9 +9016,12 @@
 - [Шаг 2 на просмотр](chrono/briefs/geografiya-karta/shag-2/README.md) · [запись](chrono/briefs/geografiya-karta/shag-2/karta-na-stene.mp4) · [опыты](chrono/briefs/geografiya-karta/idei.md). Обновлено от `cd75bc94`. Просьба GEO-1 о записи в реестре выполнена в этой ветке. Исходные проверки и оговорки приведены в отчёте. Слияние ждёт решения автора.
 
 ### GEO-3 P1 Проведи барку · Мста, июнь 1785
-- status: claimed
+- status: claimed · готово к проверке на Mac
 - owner: Codex · 2026-12-30 UTC
-- branch: `codex/geografiya-karta` от GEO-2 и `f65fef88`. До просмотра Михаилом только в ветке.
+- branch: `codex/geografiya-karta` от GEO-2 и `f65fef88`, обновлена от `origin/main` до `727c04ca`. До просмотра Михаилом только в ветке.
 - files: полоса GEO, свои строки доски и одна запрошенная строка PLACES в `chrono/src/proverka/index.ts`. Вход прежний, `#karta-1785`.
 - accept: сначала первые 20–30 секунд с веслом на пороге. Далее семь остановок, настоящий рельеф, проверка управления и нагрева, источники, два обхода новичка и лист учителя в `chrono/briefs/geografiya-karta/etalon/`.
-- [Первые 25 секунд на Мсте](chrono/briefs/geografiya-karta/etalon/porog.mp4) · первый проход с веслом и звуком. Дальше работаю над картой и попуском.
+- [Первые 25 секунд на Мсте](chrono/briefs/geografiya-karta/etalon/porog.mp4) · первый проход с веслом и звуком.
+- note: [Путь и проверки](chrono/briefs/geografiya-karta/etalon/README.md) · [Запись 3 мин 14 с](chrono/briefs/geografiya-karta/etalon/msta.mp4) · [Лист учителя](chrono/briefs/geografiya-karta/etalon/uchitel.pdf) · [Новичок](chrono/briefs/geografiya-karta/etalon/novichok.md). Вход `?all=1#karta-1785`, отдельная проверка на Mac через `#proverka`. Ждём решения Михаила. В main не влито.
+- note: 40 из 40 проверок географии, типы и pack прошли. В общем Vitest пять тайм-аутов в army-walk и gunners. У walk 19 из 21, D-81 и D-77. У smooth восемь из двенадцати маршрутов выше 16,7 мс по p95. На первом пороге в программной графике Chromium p95 кода 32,6 мс. Проверка нагрева на M1 впереди.
+- note: в GitHub код игры на `5601cf77`, короткая запись и лист учителя. Полная запись, итоговые отчёты, лист кадров, последние правки тестов и эти строки сохранены локально. Проверка разрешений отклонила отправку листа кадров и журнала просмотра.
