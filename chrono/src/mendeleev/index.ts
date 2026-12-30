@@ -1,51 +1,147 @@
-import * as T from 'three';
-import { softwareRenderer } from '../field3d/shared/frameGate';
-import { dream } from './dream';
-import { COMES, NIGHT, LOOKS, lids, lookAt, smooth, type Look } from './hours';
-import { lens } from './lens';
-import { portions } from './load';
-import { rendered, sound } from './sound';
+import { sequence, type Beat } from './playScore';
+import { playView } from './playView';
+import { catcher } from './catch';
+import { hints } from './playHint';
+import { lesson } from './lesson';
+import { lids } from './hours';
+import { playStage } from './playStage';
+import './play.css';
 
-/* «Менделеев, 1869»: the dream of the table, `#mendeleev-son`. One thought a line, over the picture. */
-declare global { interface Window { __men?: { rendered: typeof rendered; frame(t: number): void; camera: T.PerspectiveCamera; eye: { yaw: number; pitch: number }; lens: ReturnType<typeof lens> } } }
-const SAID: readonly [number, number, string][] = [
-  [NIGHT.stands - 2.0, NIGHT.stands + 2.0, '<b>Легенда.</b> О сне рассказал Иностранцев через полвека, сам Менделеев о нём не писал.'],
-  [COMES.Cl! + 4.9, NIGHT.end - .5, 'Сколько черт, столько атомов водорода или хлора берёт один атом.'],
-];
-export async function mendeleev(host: HTMLElement): Promise<{ leave(): void }> {
-  const off = new AbortController(), signal = off.signal, asked = new URLSearchParams(location.search);
-  const renderer = new T.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
-  renderer.toneMapping = T.NoToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap;
-  const canvas = renderer.domElement, plain = asked.has('plain') || softwareRenderer(renderer.getContext()) && !asked.has('full');
-  Object.assign(canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', background: '#0b0807', touchAction: 'none', cursor: 'grab' });
-  canvas.setAttribute('aria-label', 'Сон о таблице. Зелёное сукно стола, на нём вещества двумя рядами, лампа и тот, кто спит.'); canvas.tabIndex = 0;
-  const camera = new T.PerspectiveCamera(40, 16 / 9, .06, 60), view = lens(renderer, camera, plain), world = await dream(renderer, await portions(), plain);
-  host.replaceChildren(canvas);
-  const words = document.createElement('div');
-  words.innerHTML = `<style>.mn{position:fixed;left:0;right:0;bottom:max(3.4vh,env(safe-area-inset-bottom));z-index:2;pointer-events:none;text-align:center;padding:0 6vw;color:#f3ead8;text-wrap:balance;font:500 clamp(20px,2.55vw,58px)/1.22 'Cormorant Garamond',Georgia,serif;text-shadow:0 0 3px #0b0806,0 1px 6px #0b0806,0 0 22px #0b0806}.mn b{font-weight:600}</style><p class="mn" style="opacity:0"></p>`;
-  host.append(words);
-  /* the eye is carried; whoever drags the picture turns it as he likes. A tall narrow picture sees the two rows from farther and higher */
-  const tallOne = (): boolean => innerWidth < innerHeight, eye = { yaw: 0, pitch: 0 }, look: Look = { ...LOOKS[0]! }, line = words.querySelector<HTMLElement>('.mn')!;
-  const resize = (): void => {
-    const ratio = Math.min(devicePixelRatio, 2); renderer.setPixelRatio(ratio); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight;
-    camera.updateProjectionMatrix(); view.resize(Math.round(innerWidth * ratio), Math.round(innerHeight * ratio)); world.tall.value = innerHeight * ratio;
-  };
-  resize(); addEventListener('resize', resize, { signal });
-  let down: { x: number; y: number } | null = null, still = false, t0 = 0;
-  canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); }, { signal });
-  canvas.addEventListener('pointermove', (e) => { if (!down) return; eye.yaw += (e.clientX - down.x) / innerHeight * 1.2; eye.pitch = Math.max(-1.0, Math.min(.9, eye.pitch + (e.clientY - down.y) / innerHeight)); down = { x: e.clientX, y: e.clientY }; }, { signal });
-  canvas.addEventListener('pointerup', () => { down = null; }, { signal });
-  const draw = (t: number): void => {
-    lookAt(t, look); const jolt = world.step(t), tall = tallOne(), up = tall ? smooth(NIGHT.opens + 1, NIGHT.stands, t) : 0;
-    camera.position.set(look.x * (1 - .5 * up), look.y + .62 * up + .010 * Math.sin(t * 1.35) + jolt, look.z + 1.0 * up); camera.rotation.set(look.pitch - .13 * up + eye.pitch + jolt * .3, look.yaw * (1 - .7 * up) + eye.yaw, look.roll, 'YXZ');
-    const fov = tall ? look.fov * 1.32 : look.fov; if (Math.abs(camera.fov - fov) > 1e-4) { camera.fov = fov; camera.updateProjectionMatrix(); } camera.updateMatrixWorld();
-    world.cloth.uniforms.eye.value.copy(camera.position); { const c = Math.cos(camera.rotation.x); world.cloth.uniforms.ahead.value.set(-Math.sin(camera.rotation.y) * c, -Math.cos(camera.rotation.y) * c); } view.time.value = t; view.focus.value = look.focus + .9 * up; view.soft.value = look.soft; view.lids.value = lids(t); view.halo.value = .10 + .9 * smooth(6.0, 8.0, t) * (1 - smooth(NIGHT.opens + .6, NIGHT.stands, t));
-    const now = t < 30 ? 0 : 1, [from, to] = SAID[now]!, said = smooth(from, from + .7, t) * (1 - smooth(to, to + .6, t)); if (line.dataset.n !== String(now)) { line.dataset.n = String(now); line.innerHTML = SAID[now]![2]; } if (Math.abs(+line.style.opacity - said) > .004) line.style.opacity = said.toFixed(3);
-    view.draw(world.scene);
-  };
-  window.__men = { rendered, frame(t) { still = true; draw(t); }, camera, eye, lens: view };
-  /* the picture does not wait for the sound: the first touch opens it, and it falls in */
-  const heard = sound(); let film = 0; for (const e of ['pointerdown', 'keydown'] as const) addEventListener(e, () => void heard.wake(() => film), { signal });
-  renderer.setAnimationLoop((now) => { if (still) return; t0 ||= now; film = (now - t0) / 1000; draw(film); });
-  return { leave() { off.abort('left'); renderer.setAnimationLoop(null); heard.stop(); world.dispose(); view.dispose(); renderer.dispose(); renderer.forceContextLoss(); words.remove(); canvas.remove(); delete window.__men; } };
+interface Rehearsal {
+  state():Beat;
+  targets():[number,number][];
+  tick(dt:number):void;
+  hold(on:boolean):void;
+  restart():void;
+  seek(n:number,phase:string,age:number):void;
+  stats():unknown;
+}
+declare global { interface Window { __menPlay?:Rehearsal } }
+
+export async function mendeleev(host:HTMLElement){
+  const abort=new AbortController(),{signal}=abort;
+  const root=document.createElement('div');
+  root.className='mp';
+  root.innerHTML=`<div class="mp-wait">Петербург · 1869<span>Сон Менделеева</span></div>`;
+  host.replaceChildren(root);
+  const capture=new URLSearchParams(location.search).has('capture');
+  const score=sequence(),{s}=score;
+  let held=false,fast=false,ended=false,last=0,raf=0,idle=0,initialized=false;
+  let progress=0,started=false,down:null|{x:number;y:number}=null;
+  const stage=await playStage(root,signal,()=>{if(initialized)paint()});
+  const hand=catcher(stage);
+  const ui=hints(root,stage,hand);
+  const book=lesson(root,{signal,hold,restart,targets:ui.targets,fast:()=>fast,back,seek,
+    prelude(){back(0,'prelude')}
+  });
+  function wake(){
+    if(held||signal.aborted||document.hidden||ended)return;
+    stage.wake();
+    if(!capture&&!raf)raf=requestAnimationFrame(frame);
+  }
+  function hold(on:boolean){
+    held=on;
+    if(raf)cancelAnimationFrame(raf);
+    raf=0;last=0;
+    if(on||document.hidden){stage.rest();down=null;fast=false}
+    else wake();
+  }
+  function restart(){back(0)}
+  function back(n:number,p?:string){seek(n,p??(n===0?'catch':n>=8?'predict':'come'),0)}
+  function seek(n:number,p:string,a:number){
+    ended=false;idle=progress=0;started=false;s.auto=false;
+    score.seek(n,p,a);
+    if(initialized){paint();wake()}
+  }
+  function paint(){
+    score.tick(0);
+    const {film,phase}=s;
+    const {world}=stage;
+    const shake=world.step(film,phase==='prelude'?undefined:{index:phase==='desk'?-1:s.index,age:s.sample,clock:s.clock,chalk:s.ink,link:s.line,bare:phase==='desk'});
+    hand.step(s,progress);
+    stage.draw(s.clock,playView(s,stage.camera.aspect,shake),phase==='prelude'?lids(film):0);
+    ui.draw(s,started);
+    root.dataset.phase=phase;root.dataset.sign=s.sign;
+    book.step({...s});
+    if(phase==='desk'&&!ended){ended=true;stage.rest();ui.layer.hidden=true;book.end()}
+    else if(phase!=='desk')ui.layer.hidden=false;
+  }
+  function tick(dt:number){
+    if(held||document.hidden||signal.aborted||ended)return;
+    idle+=dt;
+    if(idle>22&&!s.auto){score.automate();started=false;down=null}
+    const before=s.phase;
+    score.tick(Math.max(0,dt)*(fast?2:1));
+    if(before!==s.phase){started=false;down=null}
+    paint();
+  }
+  function frame(now:number){
+    raf=0;
+    if(held||signal.aborted||document.hidden||ended)return;
+    if(stage.begin(now)!==null){
+      const delta=last?Math.max(0,(now-last)/1000):0;
+      last=now;tick(delta);
+    }
+    wake();
+  }
+  function interact(){idle=0;s.auto=false;wake()}
+  function action(){
+    if(['catch','try','place','predict'].includes(s.phase))score.advance(true);
+    else if((s.phase==='show'||s.phase==='pair')&&s.age>2.6)score.advance(true);
+    started=false;
+    if(capture)paint();
+  }
+  const frozen=()=>held||document.hidden||ended||signal.aborted;
+  const world=stage.canvas;
+  world.addEventListener('pointerdown',e=>{
+    if(frozen()||!e.isPrimary)return;
+    interact();
+    down={x:e.clientX,y:e.clientY};
+    if(world.hasPointerCapture(e.pointerId)===false&&e.isTrusted)world.setPointerCapture(e.pointerId);
+  },{signal});
+  world.addEventListener('pointermove',e=>{
+    if(frozen())return;
+    interact();
+    if(s.phase==='catch'){
+      const x=e.clientX/root.clientWidth;
+      progress=Math.max(0,Math.min(1,(.64-x)/.25));
+      if(progress>.10)started=true;
+      if(progress>.86&&s.age>.32)action();
+      else if(capture)paint();
+    }else if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>15)started=true;
+  },{signal});
+  world.addEventListener('pointerup',e=>{
+    if(frozen()||!e.isPrimary||!down)return;
+    interact();down=null;action();
+  },{signal});
+  world.addEventListener('pointercancel',()=>{down=null;started=false},{signal});
+  world.addEventListener('wheel',e=>{
+    if(frozen())return;
+    e.preventDefault();interact();
+    if(s.phase==='catch'){
+      progress=Math.max(0,Math.min(1,progress+Math.abs(e.deltaX+e.deltaY)*.006));
+      if(progress>.12)started=true;
+      if(progress>.86)action();
+    }
+  },{passive:false,signal});
+  addEventListener('keydown',e=>{
+    if(frozen()||e.metaKey||e.altKey||e.ctrlKey||(e.target as HTMLElement)?.closest?.('.ml-ui,.ml-final,.mp-bar,dialog,input,textarea'))return;
+    const {code}=e;
+    if(code.startsWith('Shift')){fast=true;return}
+    if(!['Space','Enter','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyA','KeyS','KeyW','KeyD'].includes(code))return;
+    e.preventDefault();interact();
+    if(!e.repeat)action();
+  },{signal});
+  addEventListener('keyup',e=>{if(e.code.startsWith('Shift'))fast=false},{signal});
+  document.addEventListener('visibilitychange',()=>hold(held),{signal});
+  if(capture)window.__menPlay={state:()=>({...s}),tick,targets:ui.targets,hold,restart,seek,stats:stage.stats};
+  initialized=true;
+  paint();
+  root.querySelector('.mp-wait')?.remove();
+  root.dataset.ready='yes';
+  wake();
+  return {leave(){
+    hold(true);abort.abort();book.dispose();stage.dispose();root.remove();
+    delete window.__menPlay;
+  }};
 }

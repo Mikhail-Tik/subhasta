@@ -1,0 +1,18 @@
+.mp{position:fixed;inset:0;isolation:isolate;overflow:hidden;background:#120e09;color:#fff1d3;font-family:Manrope,system-ui,sans-serif;font-size:clamp(15px,min(1.27vw,2.12vh),25px);font-weight:500;line-height:1.36;user-select:none;-webkit-user-select:none;touch-action:none}
+.mp-world{width:100%;height:100%;position:absolute;inset:0;display:block;z-index:0;touch-action:none;cursor:grab}
+.mp-world:active{cursor:grabbing}
+.mp .mp-act{position:absolute;z-index:1;inset:0;pointer-events:none;text-align:center;background:linear-gradient(to bottom,rgba(14,8,3,.44),transparent 16%,transparent 76%,rgba(8,8,2,.64));text-shadow:0 2px 6px #130d04,0 0 20px #100c03}
+.mp .mp-act [hidden]{display:none}
+.mp-act .mp-date{position:absolute;left:3.2%;top:4.4%;font-weight:500;color:#eadabf;letter-spacing:.01em}
+.mp-wait{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.65;background:radial-gradient(ellipse at 55% 65%,#384023,#182519 42%,#100f09 84%);z-index:3}
+.mp-wait span{font:500 clamp(28px,4.5vw,74px)/1.7 'Cormorant Garamond',Georgia,serif}
+.mp-act .mp-legend{position:absolute;bottom:4.8%;width:94%;left:3%;text-wrap:balance;font-size:1.07em;color:#f1e3cd}
+.mp-act .mp-legend b{font-weight:600;color:#ffe3aa}
+.mp-act .mp-say{position:absolute;bottom:6%;width:92%;left:4%;font:500 clamp(24px,min(2.5vw,4.2vh),62px)/1.13 'Cormorant Garamond',Georgia,serif;color:#fff5dc;text-wrap:balance}
+.mp-act .mp-track{width:100%;height:100%;position:absolute;inset:0;overflow:visible;filter:drop-shadow(0 1px 2px #17110b)}
+.mp-track>*{stroke:#ffde9d;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none;vector-effect:non-scaling-stroke}
+.mp-track .mp-run{stroke-dasharray:3 7;opacity:.83;stroke-width:1.6}
+.mp-track .mp-icon{fill:#100c0344;stroke-width:1.55}
+.mp-act .mp-hint{position:absolute;width:max-content;max-width:80vw;transform:translate(-50%,-50%);padding:.4em .95em;border-radius:2em;color:#ffe1a8;background:#170f0599;box-shadow:0 0 22px #170f0544;font-size:1.18em;font-weight:500}
+@media(max-aspect-ratio:1/1){.mp .mp-act .mp-date{top:3%;font-size:.85em}.mp .mp-legend{font-size:.98em}.mp .mp-hint{font-size:1.02em}}
+

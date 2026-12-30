@@ -48,7 +48,7 @@ export async function awake(scene: T.Scene, placeOf: (column: number, row: numbe
   /* the left arm lies on the desk all the while: on it the head will come to rest. Told for a right hand, mirrored */
   const lying = facing(v(-.12, -.99, 0), v(-.86, -.10, -.50)), lies = v(.70, .33, 1.42), shoulderL = v(2.0, 1.7, 5.2);
   return {
-    group,
+    group, hand,
     step(t: number): void {
       const on = t < NIGHT.shut + .28; group.visible = on; hand.right.whole.visible = hand.left.whole.visible = on; if (!on) return;
       let i = 0; while (i < keys.length - 2 && t >= keys[i + 1]!.t) i++;

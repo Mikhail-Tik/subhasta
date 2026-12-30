@@ -11,6 +11,7 @@ import { strokes } from './signs';
 
 /* dream.ts — the cloth of the desk under the feet of one a card tall. The unit is ten centimetres. The lightest stand nearest; kin stand in
    a row, the weights go away from the viewer, towards the lamp and towards the one who sleeps. Where each stands is told by order.ts. */
+export interface ActionView { index:number; age:number; clock:number; chalk:number; link:number; bare?:boolean }
 const STEP = { x: 1.24, z: 1.10 };
 const LAMP = new T.Vector3(4.7, 2.45, -9.0);
 const POND = new T.Vector3(.02, 0, .10), WET = .36;
@@ -178,20 +179,22 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
     const d = Math.max(0, (t - (COMES.Na! - .34)) / .34); if (d > 0) out.set(home.x, 1.2 * (1 - d * d), home.z); return out;
   };
   return {
-    scene, cloth, things, tall,
+    scene, cloth, things, tall, desk, chip, ball, pond, fires, splints,
     /** the night at a moment, `t` seconds from its first look; answers how the ground shakes the one who stands on it */
-    step(t: number): number {
-      LIT.time.value = t; const asleep = t > NIGHT.shut + .28; desk.step(t); lamp.shadow.normalBias = asleep ? .010 : .045; lamp.shadow.bias = asleep ? -.00008 : -.0004;
-      const br = Math.sin(t * 1.35); breathing.value = br; cloth.uniforms.breath.value = asleep ? .35 + .5 * Math.max(0, br) : 0;
+    step(t: number, shot?:ActionView): number {
+      const age = (i: number): number => shot ? i === shot.index ? shot.age : i < shot.index ? 15 + (shot.index - i) * 6 : -30 : t - COMES[FIRST[i]!.sign]!;
+      const A = (g: string): number => age(FIRST.findIndex(e => e.sign === g));
+      LIT.time.value = shot?.clock ?? t; const asleep = t > NIGHT.shut + .28; desk.step(t); lamp.shadow.normalBias = asleep ? .010 : .045; lamp.shadow.bias = asleep ? -.00008 : -.0004;
+      const br = Math.sin(LIT.time.value * 1.35); breathing.value = shot ? 0 : br; cloth.uniforms.breath.value = asleep ? .35 + .5 * Math.max(0, br) : 0;
       cloth.uniforms.grow.value = asleep ? .22 + .78 * ease(NIGHT.opens - .2, NIGHT.stands - .4, t) : .10;
-      he.visible = snow.visible = pond.visible = asleep; cloth.uniforms.pond.value.z = asleep ? WET : .0005;
+      he.visible = snow.visible = pond.visible = asleep && !shot?.bare; cloth.uniforms.pond.value.z = asleep ? WET : .0005;
       /* the lamp sinks for those who are seen only in the dark */
       const on = asleep ? lampAt(t) : 1; cloth.uniforms.dusk.value = on; lamp.intensity = 820 * on; foot.intensity = 150 * on; LIT.glow.value.setRGB(1, .60, .275).multiplyScalar(820 / Math.PI * on); cloth.uniforms.glow.value.copy(LIT.glow.value); scene.environmentIntensity = .22 + .78 * on; window_.intensity = .30 * (.55 + .45 * on); wick.material.color.setRGB(26, 14, 5).multiplyScalar(.04 + .96 * on); he.material.color.setRGB(.74, .74, .78).multiplyScalar(.20 + .80 * on);
-      still.visible = asleep; fill.visible = rag.visible = asleep;
+      still.visible = asleep && (!shot || shot.index >= 11); fill.visible = rag.visible = asleep && (!shot || shot.index >= 13);
       let jolt = 0, near = 99, by = 'Li'; const w = cloth.uniforms.wrote.value;
       FIRST.forEach((e, i) => {
-        const g = things[e.sign]!, a = t - COMES[e.sign]!, gas = e.volume === null && e.sign !== 'F', from = e.sign === 'Na' ? DOUBT.from - COMES.Na! : -FALL;
-        g.body.visible = gas ? asleep : a > from; if (g.with) g.with.visible = a > .15;
+        const g = things[e.sign]!, a = age(i), gas = e.volume === null && e.sign !== 'F', from = e.sign === 'Na' ? DOUBT.from - COMES.Na! : -FALL;
+        g.body.visible = gas ? asleep && (!shot || shot.index >= i) : a > from; if (g.with) g.with.visible = a > .15;
         if (e.sign === 'Na' && a < 0) { sodium(t, g.body.position); g.body.rotation.set(.35 * Math.sin(t * 1.9) * Math.min(1, -a), -.16 + a * 1.1 * smooth(0, 1, -a), .25 * Math.sin(t * 1.3) * Math.min(1, -a)); }
         else { const f = gas ? 0 : Math.max(0, -a / FALL); g.body.position.set(g.at.x, -.012 + 3.9 * (1 - (1 - f) ** 2), g.at.z);
           /* the dense ones spring back from the wool, and rock before they lie */
@@ -201,21 +204,25 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
         if (a >= 0) { if (a < near) { near = a; by = e.sign; } jolt += (gas ? 0 : e.sign === 'P' ? .25 : dense(e.sign)) * Math.exp(-a / .16) * Math.sin(a * 42) * .020; }
         const say = SAY[e.sign]!; w[i] = a < say ? -1 : 1.05 * smooth(0, 1, (a - say) / .75);
         if (spot(e.sign).column) w[14 + spot(e.sign).row] = a < say + .55 ? -1 : 1.05 * smooth(0, 1, (a - say - .55) / (e.sign === 'Na' ? .7 : .4));
+        if (shot && i === shot.index) {
+          w[i] = shot.chalk;
+          if (spot(e.sign).column) w[14 + spot(e.sign).row] = shot.link;
+        }
         if (g.slab) { const k = Math.min(1, Math.max(0, (a - .34) / .44)); g.slab.m.rotation.x = 1.43 * k * k * (1 - .10 * Math.sin(k * Math.PI)) + (k >= 1 ? -.07 * Math.abs(Math.sin((a - .78) * 13)) * Math.exp(-(a - .78) * 6) : 0); g.slab.m.position.set(0, g.slab.low + .030 * k, g.slab.far + .02 * k); for (const s of g.skin) s.own.dull.value = (e.sign === 'Li' ? .66 : .62) * smooth(1.2, e.sign === 'Li' ? 8.5 : 6, a); }
       });
       if (near < 90) cloth.uniforms.shock.value.set(things[by]!.at.x, things[by]!.at.z, near, things[by]!.deep);
       /* a crumb leaps from each fresh cut into the water. Lithium keeps by its bank and hisses; sodium runs, a ball, and its wake with it */
-      const li = t - COMES.Li!, na = t - COMES.Na!, leap = (a: number, from: T.Vector3, to: T.Vector3, out: T.Vector3): void => { const k = Math.min(1, Math.max(0, a / .42)); out.lerpVectors(from, to, k); out.y += .42 * 4 * k * (1 - k); };
-      chip.visible = li > 1.05; v.set(POND.x - .17 + .012 * Math.sin(t * 2.1), .066, POND.z + .06 + .010 * Math.cos(t * 1.7)); leap(li - 1.05, over.set(things.Li!.at.x + .05, .10, things.Li!.at.z + .18), v, chip.position); chip.rotation.set(0, t * .3, 0); chip.scale.setScalar(1 - .45 * smooth(2, 24, li));
+      const li = A('Li'), na = A('Na'), leap = (a: number, from: T.Vector3, to: T.Vector3, out: T.Vector3): void => { const k = Math.min(1, Math.max(0, a / .42)); out.lerpVectors(from, to, k); out.y += .42 * 4 * k * (1 - k); };
+      chip.visible = li > 1.05 && (!shot || li < 6); v.set(POND.x - .17 + .012 * Math.sin(t * 2.1), .066, POND.z + .06 + .010 * Math.cos(t * 1.7)); leap(li - 1.05, over.set(things.Li!.at.x + .05, .10, things.Li!.at.z + .18), v, chip.position); chip.rotation.set(0, t * .3, 0); chip.scale.setScalar(1 - .45 * smooth(2, 24, li));
       const run = (s: number, out: T.Vector3): T.Vector3 => { const a = s * 2.6 + .9 * Math.sin(s * 1.9), q = .20 + .035 * Math.sin(s * 3.3); return out.set(POND.x + .055 + Math.cos(a) * q * .82, .078, POND.z + Math.sin(a) * q * .8); };
-      ball.visible = na > 1.05; run(t, v); leap(na - 1.05, over.set(things.Na!.at.x - .06, .12, things.Na!.at.z + .18), v, ball.position); ball.scale.setScalar(1.12 - .35 * smooth(1.5, 9, na));
-      const wetA = smooth(1.42, 1.7, li), wetB = smooth(1.42, 1.7, na);
+      ball.visible = na > 1.05 && (!shot || na < 6); run(t, v); leap(na - 1.05, over.set(things.Na!.at.x - .06, .12, things.Na!.at.z + .18), v, ball.position); ball.scale.setScalar(1.12 - .35 * smooth(1.5, 9, na));
+      const wetA = smooth(1.42, 1.7, li) * Number(chip.visible), wetB = smooth(1.42, 1.7, na) * Number(ball.visible);
       drops.value[0]!.set(chip.position.x, chip.position.z, (.10 + .30 * burst(1.45, .03, .5, li)) * wetA, 22); drops.value[1]!.set(ball.position.x, ball.position.z, (.20 + .30 * burst(1.45, .03, .5, na)) * wetB, 34);
       for (let i = 0; i < mist.count; i++) { const own_ = i % 5 < 2, u = (t * (.55 + .3 * rnd(i)) + rnd(i + 3)) % 1; if (own_) v.copy(chip.position); else run(t - u * .55, v);
         mist.set(i, v.x + (rnd(i + 7) - .5) * .05 * (1 + u * 3), .075 + u * (.16 + .12 * rnd(i + 5)), v.z + (rnd(i + 8) - .5) * .05 * (1 + u * 3), .22 + u * .9, (1 - u) * smooth(0, .12, u) * (own_ ? .7 * wetA : wetB), rnd(i + 11)); }
       mist.done();
       fires.Na.mesh.visible = false;
-      const A = (g: string): number => t - COMES[g]!;
+
       /* two white lights, four seconds of thought apart, and after both the same white earth */
       const be = burst(.45, .07, .22, A('Be')), mg = smooth(.30, .42, A('Mg')) * (1 - smooth(1.25, 1.55, A('Mg'))) * (.85 + .15 * Math.sin(t * 31) * Math.sin(t * 47)); fires.Be.u.power.value = be; fires.Mg.u.power.value = mg; fires.Be.mesh.visible = be > .01; fires.Mg.mesh.visible = mg > .01;
       earths[0]!.visible = A('Be') > -.05; earths[0]!.scale.setScalar(.35 + .65 * smooth(.4, .8, A('Be'))); (earths[0]!.material as T.MeshStandardMaterial).color.setHex(0x77766f).lerp(over_.setHex(0xe9e8e2), smooth(.42, .7, A('Be'))); earths[1]!.visible = A('Mg') > .5; earths[1]!.scale.setScalar(.2 + .8 * smooth(.5, 1.5, A('Mg')));
@@ -248,6 +255,15 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       /* what a blow throws up: snow lying on the wool, and boron's own dust */
       const g = things[by]!, hard = near < 1.6 && by !== 'P' ? g.deep : 0; for (let i = 0; i < puff.count; i++) { const r = i / puff.count * 6.283 + rnd(i) * .3, out = g.r * .8 + (1 - Math.exp(-near * (2.2 + 2 * rnd(i + 2)))) * (.20 + .42 * rnd(i + 5)) * hard; puff.set(i, g.at.x + Math.cos(r) * out, .03 + .30 * rnd(i + 7) * hard * (1 - Math.exp(-near * 5)) - .10 * near * near, g.at.z + Math.sin(r) * out, .35 + near * .7, hard * .8 * Math.exp(-near * 2.6) * smooth(0, .06, near), rnd(i + 3)); } puff.done();
       const b = things.B!, ba = A('B'); for (let i = 0; i < brown.count; i++) { const r = rnd(i) * 6.283, k = Math.max(0, ba), out = (1 - Math.exp(-k * 2.4)) * (.12 + .30 * rnd(i + 5)); brown.set(i, b.at.x + Math.cos(r) * out, .06 + .22 * rnd(i + 7) * (1 - Math.exp(-k * 3)), b.at.z + Math.sin(r) * out, .5 + k * .5, ba < 0 ? 0 : .9 * Math.exp(-k * 1.3) * smooth(0, .08, k), rnd(i + 3)); } brown.done();
+      if (shot) {
+        // Wake to an empty desk behind the real, moveable cards.
+        if (shot.bare) { cloth.uniforms.grow.value = .12; cloth.uniforms.pond.value.z = .0005; }
+        mist.mesh.visible = chip.visible || ball.visible;
+        puff.mesh.visible = near < 1.6;
+        brown.mesh.visible = ba >= 0 && ba < 1.8;
+        green.mesh.visible = thread.mesh.visible = ca > -1.5;
+        smoke.mesh.visible = A('N') > .50 && A('N') < 6;
+      }
       return jolt;
     },
     dispose(): void { desk.dispose(); cloth.dispose(); scene.environment?.dispose(); pic.dispose(); scene.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose(); for (const x of [m.material ?? []].flat()) (x as T.Material).dispose(); }); },
