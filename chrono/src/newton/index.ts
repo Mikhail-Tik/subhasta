@@ -1,3 +1,5 @@
+import { guide, pin, type Pin } from './guide';
+import type { Place } from './questions';
 import { hands } from './hands';
 import { ladder } from './ladder';
 import { pocket } from './pocket';
@@ -46,7 +48,7 @@ export async function newton(host:HTMLElement){
   };
   const era=ui.root.querySelector<HTMLElement>('.phy-where small')!;
   let returningHome=false;
-  ui.button('book').hidden=true;
+  ui.button('book').hidden=false;
   function resize(){
     const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;
     renderer.setPixelRatio(Math.min(1.6,devicePixelRatio,Math.sqrt(3000000/(w*h))));
@@ -115,9 +117,49 @@ export async function newton(host:HTMLElement){
   ui.button('close').onclick=()=>ui.dialog.close();
   ui.action.onclick=()=>{if(drop>=dropTime)ui.button('hands').click();else compare();};
   ui.tip.onclick=compare;
+  function context():{place:Place;pins:Pin[]}{
+    const at=(name:string,p:T.Vector3,camera:T.PerspectiveCamera=cam):Pin=>{
+      const q=p.clone().project(camera);
+      return {label:name,x:q.z<1?(1+q.x)*canvas.clientWidth/2:-1,y:(1-q.y)*canvas.clientHeight/2};
+    };
+    if(pair.active){
+      const pins=[at('Левое',pair.left.position),at('Правое',pair.right.position),at('Флажок',pair.flag.position.clone().add(new V(.06,.41,0)))];
+      return {place:'hands',pins};
+    }
+    const point=(name:string,p:T.Vector3)=>at(name,p,earth.camera);
+    if(orbit.visible){
+      if(orbit.cabin)return {place:'cabin',pins:[at('Яблоко',orbit.fruit.position,glass),{label:'Окно',x:innerWidth*.734,y:innerHeight*.45}]};
+      const pins=[point('Яблоко',orbit.symbol.position)];
+      if(orbit.step===1){
+        pins.push(point('МКС',orbit.iss.position));
+        if(orbit.ghost.visible)pins.push(point('Догадка',orbit.ghost.position));
+        return {place:orbit.ghost.visible?'tangent':'station',pins};
+      }
+      if(orbit.step===2)pins.push(point('Спутник',orbit.sat.position),point('Экватор',orbit.reference.position));
+      if(orbit.step===3)pins.push(point('Луна',orbit.moon.position));
+      if(orbit.step!==2)pins.push(point('Земля',new V()));
+      return {place:orbit.step===2?'sync':orbit.step===3?'moon':'ladder',pins};
+    }
+    if(onHill()){
+      const pins=[];
+      if(held.visible)pins.push(at('Яблоко',held.position,glass));
+      if(earth.head.visible)pins.push(point('Полёт',earth.head.position));
+      if(southView()>.5)pins.push({label:'Уступ',x:innerWidth*.938,y:innerHeight*.946});
+      else pins.push(point('Вершина',earth.peak.localToWorld(new V().fromBufferAttribute(earth.peak.geometry.attributes.position,0))),
+        pin('Скорость',ui.choices[chosen]));
+      return {place:southView()>.5?'pass':'hill',pins};
+    }
+    if(lift>0)return {place:'rise',pins:[lift<.39?at('Дом',new V(-13,5,-18)):{label:lift<.76?'Поля':'Земля',x:innerWidth*.52,y:innerHeight*.54},pin('Пауза',ui.button('pause'))]};
+    const pins=[at('Яблоко',garden.hero.position),at('Луна',luna.moon.position)];
+    if(focus<.34)pins.push(at('Яблоня',new V(-2.57,1.2,-9)));
+    return {place:drop>=dropTime?'ground':align?'compare':'garden',pins};
+  }
+  const help=guide(ui.root,context);
+  ui.button('see').onclick=help.open;
+  const reading=()=>ui.dialog.open||help.panel.open;
   const keysWalk=['KeyW','KeyS','KeyA','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyE','KeyQ'];
   addEventListener('keydown',e=>{
-    if(ui.dialog.open)return;
+    if(reading())return;
     if(e.code==='Space'){e.preventDefault();if(!e.repeat)pauseOrPlay();}
     if(e.code==='Escape')travel(false);
     if(orbit.active||pair.active)return;
@@ -353,14 +395,14 @@ export async function newton(host:HTMLElement){
     if(!gate.ready())return;
     const real=Math.max(0,(now-last)/1000);last=now;
     slow=real>SLOW_FRAME?slow+1:0;
-    if(!ui.dialog.open)tick(diveStep(real,real,slow));
+    if(!reading())tick(diveStep(real,real,slow));
     draw();gate.submit(renderer.info.render.calls);
   }
   // Fixed clock for offline capture and frame-by-frame inspection. Same drawing and input as the live page.
   if(new URLSearchParams(location.search).has('take')){
     Object.assign(window,{__newton:{frame:(dt:number)=>{
       const start=performance.now();
-      while(dt>1e-8){const step=Math.min(dt,1/30);tick(step);dt-=step;}
+      while(dt>1e-8&&!reading()){const step=Math.min(dt,1/30);tick(step);dt-=step;}
       draw();
       const {calls,triangles}=renderer.info.render;
       return {ms:performance.now()-start,calls,triangles,lift,progress,elapsed,drop,id,orbit:orbit.step,cabin:orbit.cabin,pairs:pair.attempts,flight:pair.flight};

@@ -239,7 +239,7 @@ export function ladder(root:HTMLElement,light:Light,globe:Globe,luna:Moon,resume
       button('tangent').title=shown;
     }
   }
-  return {enter,leave,draw,after,tick,labels,button,overlay,objects,iss,symbol,moon,fruit,ghost,
+  return {enter,leave,draw,after,tick,labels,button,overlay,objects,iss,symbol,moon,fruit,ghost,sat,reference,
     get active(){return active;},get visible(){return mix>0;},get cabin(){return inside||section>.05;},
     get step(){return step;},get released(){return wasInside;},get rate(){return rate;},get proof(){return test;},
     drag:(dx:number,dy:number)=>{look-=dx*.005;tilt=clamp(tilt+dy*.004,-.36,1.18);},

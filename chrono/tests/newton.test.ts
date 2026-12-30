@@ -87,3 +87,27 @@ describe('PHY-2 · один закон, несколько высот',()=>{
     expect(weaker(9,6400)).toBe(12800);
   });
 });
+
+import { questions } from '../src/newton/questions';
+describe('Вкладка «Что я вижу»',()=>{
+  const a=TOP/(2-7.85**2*TOP/GM);
+  const conic=(3*TOP)**2/GM;
+  const expected:Record<keyof typeof questions,number>={
+    garden:180*.08/(9*Math.PI),compare:4.903325,
+    ground:384400e6*.5*(2*Math.PI/(27.32*86400))**2,
+    hands:5*.6,rise:100*(R/TOP)**2,
+    hill:R*Math.acos((conic/R-1)/(conic/TOP-1)),
+    pass:2*Math.PI*Math.sqrt(a**3/GM)/60,
+    ladder:TOP*Math.sqrt(GM/TOP**3),
+    station:100*R**2/6771**2,cabin:2*Math.PI*6771/7.673/60,
+    tangent:6771*(1-Math.cos(240*Math.sqrt(GM/6771**3))),
+    sync:Math.cbrt(GM/(2*Math.PI/day)**2)-R,moon:27.322*24,page:6400*2,
+  };
+  it.each(Object.keys(questions) as (keyof typeof questions)[])('%s · есть опыт и вычисляемый ответ',id=>{
+    const q=questions[id];
+    expect(q.answer()).toBeCloseTo(expected[id],q.digits);
+    for(const s of [q.mistake,q.source,q.why,q.question,q.lesson,q.exam])expect(s.trim()).toBeTruthy();
+    expect(q.lines.length).toBeGreaterThanOrEqual(3);
+    expect(q.lines.length).toBeLessThanOrEqual(5);
+  });
+});

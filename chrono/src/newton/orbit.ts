@@ -147,7 +147,7 @@ export async function planet(renderer:T.WebGLRenderer,light:Light){
     }
     return distance;
   }
-  return {scene,camera,pose,earth,peak,air,weather,trails:[...trails,...ends,head]};
+  return {scene,camera,pose,earth,peak,air,weather,head,trails:[...trails,...ends,head]};
 }
 
 /** The last sliver of the lookout, in the foreground plane with the held apple.

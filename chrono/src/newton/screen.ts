@@ -13,7 +13,7 @@ export function screen(host:HTMLElement){
     <header>
       <div class="phy-where"><small>Исаак Ньютон · 1666</small><strong>Вулсторп</strong></div>
       <nav>
-        <button data-id="book">Тетрадь</button><button data-id="hands">Две руки</button><button data-id="home">В сад</button><button data-id="hill">На гору</button>
+        <button data-id="see">Что я вижу</button><button data-id="book">Тетрадь</button><button data-id="hands">Две руки</button><button data-id="home">В сад</button><button data-id="hill">На гору</button>
         <button data-id="ladder">Выше</button><button data-id="sound" aria-label="Включить звук">${muted}</button>
         <button data-id="pause" aria-label="Пауза">${stop}</button>
         <button data-id="info" aria-label="Как играть и что известно">${icon('M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M12 11v6 M12 7v.3')}</button>
