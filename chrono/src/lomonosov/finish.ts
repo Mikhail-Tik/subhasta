@@ -42,7 +42,9 @@ float ridge(float a) { a = 2. * a - 1.; return 1. - sqrt(a * a + .05); }
 float fold(vec3 p) {
   vec2 d = normalize(p.xz + 1e-5);
   vec3 q = vec3(d * 1.9, p.y * 6.) + .45 * vec3(e3(p * 15.), e3(p * 15. + 5.), e3(p * 12. + 9.));
-  return ridge(e3(q)) * .60 + ridge(e3(q * vec3(2.1, 2.1, 1.6) + 7.)) * .28 + ridge(e3(p * vec3(15., 34., 15.) + 3.)) * .22;
+  /* where the linen is drawn into the band it stands in narrow gathers, which open out up the arm */
+  float drawn = 1. - smoothstep(.05, .17, p.y), pleat = ridge(e3(vec3(d * 5.2, p.y * 3.4 + 11.)));
+  return mix(ridge(e3(q)) * .60 + ridge(e3(q * vec3(2.1, 2.1, 1.6) + 7.)) * .28, pleat * .88, drawn * .75) + ridge(e3(p * vec3(15., 34., 15.) + 3.)) * .22;
 }
 #endif
 void main() {
@@ -57,11 +59,13 @@ void main() {
   #ifdef SLEEVE
   {
     vec3 a1 = normalize(cross(m, vec3(.3, .2, .9))), a2 = cross(m, a1);
-    float amp = .0125 * smoothstep(.026, .10, vL.y), e = .004, h = fold(vL);
+    float amp = .0115 * smoothstep(.024, .062, vL.y), e = .0030, h = fold(vL);
     vec3 g = (a1 * (fold(vL + a1 * e) - h) + a2 * (fold(vL + a2 * e) - h)) * (amp / e);
     q.xyz += m * (h - .55) * amp; m = normalize(m - g);
-    vFold = mix(1., .42 + .72 * smoothstep(.15, .85, h), smoothstep(.026, .10, vL.y));
+    vFold = mix(1., .30 + .86 * smoothstep(.15, .85, h), smoothstep(.024, .062, vL.y));
   }
+  /* a working shirt, cut no wider than it needs to be: the arm is told under it */
+  q.xz *= 1. - .50 * smoothstep(.030, .115, vL.y);
   /* loose linen hangs from the arm and swings after it, most where it is widest; its upper side lies on the arm */
   q.xyz += sway * smoothstep(.030, .13, vL.y) * (.35 + .65 * smoothstep(-.6, .8, dot(normalize(vL.xz + 1e-5), normalize(sway.xz + 1e-5))));
   float bend = smoothstep(elbow - .075, elbow + .075, vL.y);
@@ -252,29 +256,39 @@ void main() {
   light += candleAt(vP, n);
   #endif
   float r = texture2D(rough, vUv2).r;
+  #ifdef PEOPLED
+  /* the stone of the hearth's top has its own grain from near by, reckoned below: the finest tooth is not counted twice */
+  float close = vP.y > .815 && vP.y < .885 && vG > 4.5 && vG < 5.5 && metal < .5 ? 1. - smoothstep(1.1, 2.6, distance(cameraPosition, vP)) : 0.;
+  float fine = close < 1. ? tooth(vL) * (1. - close) : 0.;
+  #else
   float fine = tooth(vL);
+  #endif
   #ifdef PEOPLED
   /* close to the hearth the map has a point to several millimetres: pits, chips and hair cracks of the stone, dents and scale of the iron are reckoned here */
   { float near = 1. - smoothstep(1.1, 2.6, distance(cameraPosition, vP));
     bool iron = metal > .5 || vG < .5;
     if (near > 0. && (iron || vG > 4.5 && vG < 5.5)) {
-      vec3 w = vP + .004 * vec3(n3(vP * 31.), n3(vP * 37. + 4.), n3(vP * 29. + 8.));
+      float w1 = n3(vP * 31.), w2 = n3(vP * 37. + 4.); vec3 w = vP + .004 * vec3(w1, w2, 1. - w1);
       float lump = n3(w * 26.) - .5, mid = (n3(w * 84. + 2.) - .5) * shown(w * 84.), small = (n3(w * 240. + 5.) - .5) * shown(w * 240.);
       if (iron) { fine += near * (lump * .34 + mid * .50 + small * .44); base = mix(base, base * vec3(1.25, .86, .62), near * .7 * smoothstep(.05, .28, mid + lump * .5)); }
       else {
-        float wide = n3(w * 7.), crack = (1. - smoothstep(.0, .035, abs(n3(w * 13. + 3.) - .5))) * smoothstep(.52, .70, wide) * shown(w * 84.), pit = smoothstep(.13, .20, n3(w * 260. + 9.) - .5) * smoothstep(-.10, .22, mid) * shown(w * 260.);
-        float grit = (e3(vP * 620.) - .5) * shown(vP * 620.);
+        float wide = n3(w * 7.), crack = (1. - smoothstep(.0, .035, abs(n3(w * 13. + 3.) - .5))) * smoothstep(.52, .70, wide) * shown(w * 84.), pit = smoothstep(.13, .20, close > 0. ? small : n3(w * 260. + 9.) - .5) * smoothstep(-.10, .22, mid) * shown(w * 260.);
+        float grit = ((close > 0. ? n3(vP * 620.) : e3(vP * 620.)) - .5) * shown(vP * 620.);
         /* the smears of the map give way to grains with an edge: dark ones, pale ones, and soot lying in the hollows */
         bool slab = vP.y > .815 && vP.y < .885;
+        /* the hearth's top is of dressed stone, laid in blocks: grey under the soot, a dark seam between them */
+        if (slab) { vec2 b = vec2(vP.z + 3.39, vP.x - 2.56) / vec2(.71, .575); b.x += .37 * mod(floor(b.y), 2.); vec2 id = floor(b), e = (.5 - abs(fract(b) - .5)) * vec2(.71, .575); float one = h3(vec3(id, 5.));
+          float seam = 1. - smoothstep(.0014, .0042, min(e.x, e.y) + .0022 * (lump + .5) - .0010);
+          base = mix(base, vec3(dot(base, vec3(.36))) * vec3(1.05, 1., .93), .80) * (1.12 + .30 * one) * (1. - .72 * seam); fine -= seam * .5; }
         base = mix(base, texture2D(colour, vUv2, slab ? 6. : 3.).rgb, (slab ? .80 : .62) * near);
         /* the slab has grains of its own, below: these are for the rest */
         if (!slab) { float g1 = n3(vP * 390. + 11.), g2 = n3(vP * 460. + 23.), g3 = n3(vP * 170. + 31.), sharp = near * shown(vP * 390.);
         base *= 1. - sharp * (.34 * smoothstep(.60, .68, g1) - .42 * smoothstep(.63, .70, g2)) - near * .26 * smoothstep(.70, .75, g3); }
-        base *= 1. + near * ((slab ? .34 : .55) * (n3(w * 9. + 1.) - .5) + .28 * lump);
+        base *= 1. + near * ((slab ? .18 * (wide - .5) : .55 * (n3(w * 9. + 1.) - .5)) + .28 * lump);
         /* granular: pale feldspar, grey quartz and black mica a few millimetres across, worn level by use; soot has gone into the low places */
         if (slab) { vec3 k = vP * 176. + 2.2 * vec3(mid, small, -mid); float s1 = shown(k), one = n3(k), two = n3(k * 1.9 + 13.), low = smoothstep(.40, .66, wide * .6 + (lump + .5) * .4);
           base *= 1. + near * s1 * (.34 * smoothstep(.58, .70, one) - .40 * smoothstep(.63, .72, two) + .14 * (one - .5));
-          base = mix(base, base * vec3(.42, .39, .38), near * .70 * low); }
+          base = mix(base, base * vec3(.42, .39, .38), near * .30 * low); }
         fine += near * (lump * .20 + mid * .34 + small * .50 + grit * .60 - crack * .34 - pit * .42);
         r += near * .10 * mid;
       }
@@ -294,9 +308,9 @@ void main() {
   }
   /* smoke has settled for years above the hearth and on the wall behind it, thickest where the hood lets it by */
   {
-    float up = smoothstep(.75, 3.1, vP.y), by = 1. - smoothstep(1.2, 5.2, distance(vP.xz, vec2(4.1, -3.3)));
+    if (vP.y > .9 || n.y < .8) { float up = smoothstep(.75, 3.1, vP.y), by = 1. - smoothstep(1.2, 5.2, distance(vP.xz, vec2(4.1, -3.3)));
     float drift = fbm(vec3(vP.x * 1.1, vP.y * .55, vP.z * 1.1)), soot = by * (.30 + .70 * up) * smoothstep(.22, .62, drift + .22 * up) * (n.y > .8 ? .35 : 1.);
-    base = mix(base, vec3(dot(base, vec3(.33))) * vec3(.30, .26, .22), clamp(soot, 0., 1.) * .88);
+    base = mix(base, vec3(dot(base, vec3(.33))) * vec3(.30, .26, .22), clamp(soot, 0., 1.) * .88); }
   }
   #endif
   /* where the map is stretched beyond its points it has no relief to give */
@@ -330,6 +344,10 @@ ${EMBER}
 #ifdef CLOTH
 varying float vFold;
 #endif
+#ifdef SKIN
+uniform vec4 spot[5], fold[15];
+uniform vec3 way[5], face[5];
+#endif
 varying vec3 vP, vL;
 centroid varying vec3 vN;
 varying float vG;
@@ -355,6 +373,35 @@ void main() {
   n = sloped(n, vP, fine * .00028);
   base *= max(.25, 1. + fine);
   float r = clamp(ra.r - fine * .3, .05, 1.);
+  #ifdef SKIN
+  { /* nails, and the skin folded over the joints: he is a man of forty who works with his hands */
+    float h = 0., plate = 0., red = 0.;
+    for (int f = 0; f < 5; f++) {
+      vec3 d = vL - spot[f].xyz; if (dot(d, d) < .0009) {
+        vec3 x = cross(way[f], face[f]); float w = spot[f].w; vec2 q = vec2(dot(d, x) / w, dot(d, way[f]) / (w * 1.28)); float up = dot(d, face[f]);
+        /* square at the free edge, round at the root */
+        float e = q.y > 0. ? pow(pow(abs(q.x), 3.) + pow(abs(q.y), 4.), .28) : length(q), on = (1. - smoothstep(.93, 1.02, e)) * step(-.0042, up);
+        float moon = (1. - smoothstep(.36, .44, length(q - vec2(0., -.98)))) * on, edge = smoothstep(.80, .90, q.y) * on;
+        plate = max(plate, on);
+        h += on * .00016 - .00030 * exp(-pow((e - 1.03) / .055, 2.)) * step(-.0042, up) + on * .000018 * sin(q.x * 40.);
+        base = mix(base, base * vec3(1.05, .93, .90) + vec3(.030, .010, .006), on * .8); base = mix(base, base * 1.10 + .03, moon * .7); base = mix(base, vec3(.62, .55, .44), edge * .75);
+        base *= 1. - .42 * exp(-pow((e - 1.02) / .05, 2.)) * step(-.0042, up);
+      }
+      for (int k = 0; k < 3; k++) {
+        vec4 j = fold[f * 3 + k]; vec3 c = vL - j.xyz; if (j.w > 0. && dot(c, c) < .0005) {
+          float y = dot(c, way[f]), up = smoothstep(.0005, .0060, dot(c, face[f])), under = smoothstep(.0005, .0050, -dot(c, face[f])), x = dot(c, cross(way[f], face[f]));
+          y += .0016 * (n3(vL * 420.) - .5) + x * x * 14.; float far = exp(-y * y / .0000300);
+          float line = pow(.5 + .5 * cos(y * 2700.), 4.) * far; h -= (line * .00030 * up + pow(.5 + .5 * cos(y * 2100.), 9.) * far * .00026 * under) * j.w;
+          red += far * up * j.w; base *= 1. - .22 * line * up * j.w;
+        }
+      }
+    }
+    base = mix(base, base * vec3(1.03, .84, .78), min(1., red) * .55);
+    /* pores and the fine net of the back of the hand */
+    if (plate < .5) h += (n3(vL * 1500.) - .5) * .00005 * smoothstep(.0009, .0002, length(px) + length(py));
+    n = sloped(n, vP, h); r = mix(r, .24, plate);
+  }
+  #endif
   vec3 s = shade(vP + g * .002, g);
   /* skin lets light in: it turns the corner, reddened */
   vec4 a = airAt(vP + g * .01, normalize(mix(n, g, skin * .35)));

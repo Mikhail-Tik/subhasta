@@ -73,10 +73,10 @@ export function solved(notes: readonly Entry[]): string[] {
   ];
 }
 
-export interface CardActs { up?: () => void; home(): void; since?: number; keys: Pick<Window, 'addEventListener'>; /** the hearth of 1752 in place of the table of 1756 */ hearth?: boolean }
+export interface CardActs { up?: () => void; home(): void; since?: number; keys: Pick<Window, 'addEventListener'>; /** the hearth of 1752 in place of the table of 1756 */ hearth?: boolean; /** the viewer's own table */ free?: boolean; /** what he came for */ want?: string }
 export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums: () => string[] = () => []) {
   const year = act.hearth ? 1752 : 1756;
-  document.title = `Лаборатория Ломоносова · ${year}`;
+  document.title = act.free ? 'Свободный стол химика' : `Лаборатория Ломоносова · ${year}`;
   const style = document.createElement('style');
   style.textContent = `
     .lm { position:absolute; inset:0; pointer-events:none; color:#fff6e2; font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; text-shadow:0 1px 3px #0b0806,0 0 14px #0b0806cc; user-select:none; -webkit-user-select:none }
@@ -104,6 +104,11 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
     .lm-open::before { content:''; position:absolute; z-index:-1; inset:-1.4em -5em; background:radial-gradient(closest-side,#0b0806d0,#0b080690 60%,#0b080600) }
     .lm-open b { display:block; font-weight:600; font-size:clamp(64px,8.4vw,210px); line-height:.95; letter-spacing:.02em; font-variant-numeric:lining-nums }
     .lm-open span { display:block; margin-top:.35em; font-size:clamp(23px,2.3vw,58px); line-height:1.2 }
+    /* what is of today is written in another ink than what is of 1752 */
+    .lm-eq { position:relative; text-align:center; color:#bfe0ff; font-size:clamp(28px,3vw,76px); letter-spacing:.02em; font-variant-numeric:lining-nums }
+    .lm-eq::before { content:''; position:absolute; z-index:-1; inset:-.5em -2em; background:radial-gradient(closest-side,#0b0806d0,#0b080690 60%,#0b080600) }
+    .lm .lm-eq button { padding:.1em .12em; min-height:44px; border-radius:.2em } .lm .lm-eq button:hover:not(:disabled) { background:#bfe0ff26 } .lm .lm-eq button:disabled { cursor:default }
+    .lm-eq b { color:#ffd98f; font-weight:700; margin-right:.08em } .lm-done b { color:inherit } .lm-put b { display:inline-block; color:#ffd98f; animation:lm-put .9s cubic-bezier(.2,.9,.3,1) } @keyframes lm-put { 0% { transform:translateY(-.5em) scale(1.7); opacity:0 } 45% { transform:none; opacity:1 } } .lm-count { font-size:.5em; min-height:1.3em; color:#fff6e2 }
     @media (prefers-reduced-motion: reduce) { .lm-ring::before { animation:none } }`;
   const box = document.createElement('div');
   box.className = 'lm';
@@ -118,6 +123,7 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
   back.addEventListener('click', act.home);
   /* where one is, and who: said once on sitting down */
   open.innerHTML = `<b>${year}</b><span>${act.since && act.since !== year ? 'Та же лаборатория, четыре года спустя.' : 'Петербург, химическая лаборатория.'}<br>Вы Михаил Ломоносов.</span>`;
+  if (act.free) open.innerHTML = '<b>Ваш стол</b><span>Лаборатория Ломоносова. Пять веществ и один стакан.<br>' + (act.want ?? 'Смешайте любые два.') + '</span>';
   keys.textContent = matchMedia('(pointer: coarse)').matches ? 'Ведите пальцем, чтобы смотреть. Коснитесь вещи, чтобы взять. Коснитесь пола, чтобы подойти.'
     : 'Нажмите на вещь, чтобы взять. Тяните мышью, чтобы осмотреться. W A S D, чтобы ходить. Колесо, чтобы наклониться.';
   let story = '', fact = -1, timer = 0;
@@ -127,7 +133,7 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
     clearTimeout(timer);
     timer = window.setTimeout(() => { line.textContent = s; line.style.opacity = '1'; }, line.textContent ? 380 : 0);
   };
-  const next = (): void => { const all = [...sums(), ...(act.hearth ? GLASS_LINES : LINES)]; fact = fact + 1 < all.length ? fact + 1 : -1; show(fact < 0 ? story : all[fact]!); about.textContent = fact < 0 ? 'Что здесь известно' : 'Дальше'; };
+  const next = (): void => { const all = [...sums(), ...(act.free ? [] : act.hearth ? GLASS_LINES : LINES)]; fact = fact + 1 < all.length ? fact + 1 : -1; show(fact < 0 ? story : all[fact]!); about.textContent = fact < 0 ? 'Что здесь известно' : 'Дальше'; };
   about.addEventListener('click', next);
   act.keys.addEventListener('keydown', (e) => { if (e.code === 'KeyI' && !e.repeat) next(); }, { signal });
   const foot = add('div', 'lm-foot'); foot.append(line, keys);
@@ -141,12 +147,14 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
     const w = e.offsetWidth / 2 + 12, y = Math.max(about.offsetTop + about.offsetHeight + (dy[0] === '-' ? e.offsetHeight * 1.6 : 0), Math.min(at[1], innerHeight * .885 - e.offsetHeight * 1.4)), x = Math.max(w, Math.min(innerWidth - w, at[0]));
     e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,${dy})`;
   };
-  const ask = add('div', 'lm-ask'); foot.prepend(ask);
+  const ask = add('div', 'lm-ask'); foot.prepend(ask); let laid: HTMLElement | null = null;
   return {
     /** a question answered with one touch; an empty list takes it away */
     choose(all: readonly (readonly [string, () => void])[]): void {
       ask.replaceChildren(...all.map(([text, take]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', take); return b; }));
     },
+    /** something of its own over the line: the equation; nothing takes it away */
+    lay(e: HTMLElement | null): void { if (e === laid) return; laid?.remove(); laid = e; if (e) foot.prepend(e); },
     /** the line that leads; facts called up by the viewer stand over it until they are turned through */
     say(s: string): void { if (s === story) return; story = s; if (fact < 0) show(s); },
     left: (at: [number, number] | null, small = '', big = '') => set(left, at, at ? `<small>${small}</small>${big}` : ''),

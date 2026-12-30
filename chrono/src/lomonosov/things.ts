@@ -173,8 +173,8 @@ export class Bench {
     const x = up.multiplyScalar(-side), z = new T.Vector3().crossVectors(x, y);
     this.q.setFromRotationMatrix(this.m.makeBasis(x, y, z));
     out.turn.copy(new T.Quaternion().setFromAxisAngle(Y, w.yaw)).multiply(this.q);
-    out.at.copy(desk ? V(side < 0 ? -.285 : .275, side < 0 ? .034 : 0, side < 0 ? -.285 : -.265) : V(side * .27, 0, -.12)).applyAxisAngle(Y, w.yaw).add(V(w.body.x, desk ? TOP + .052 : w.eye.y - .74, w.body.y));
-    out.at.y += .012 * Math.sin(this.time * 1.35 + side);
+    out.at.copy(desk ? V(side < 0 ? -.285 : .275, side < 0 ? .031 : .029, side < 0 ? -.290 : -.262) : V(side * .27, 0, -.12)).applyAxisAngle(Y, w.yaw).add(V(w.body.x, desk ? TOP + .052 : w.eye.y - .74, w.body.y));
+    out.at.y += (desk ? .0012 : .012) * Math.sin(this.time * 1.35 + side);
   }
 
   // ——— going, taking, putting

@@ -642,6 +642,15 @@
   "host": "academic_edition"
  },
  {
+  "id": "kh-fon-martens-chr-von-marte-b07eaf",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Х. фон Мартенс (Chr. von Martens)",
+  "title": "Vor fünfzig Jahren. I. Tagebuch meines Feldzuges in Russland 1812. Stuttgart, 1862",
+  "year": 1862,
+  "url": "https://www.digitale-sammlungen.de/de/view/bsb10406566",
+  "host": "academic_edition"
+ },
+ {
   "id": "kh-m-rot-christoph-melchior-c67a33",
   "sourceType": "map_dataset",
   "authorOrInstitution": "Х. М. Рот (Christoph Melchior Roth); экземпляр Библиотеки Конгресса",
@@ -1166,6 +1175,15 @@
   "host": "facsimile"
  },
  {
+  "id": "prints-evgenii-vyurtembergsk-21e437",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Принц Евгений Вюртембергский (Herzog Eugen von Württemberg)",
+  "title": "Memoiren des Herzogs Eugen von Württemberg. T. 2. Frankfurt a. O., 1862",
+  "year": 1862,
+  "url": "https://www.digitale-sammlungen.de/de/view/bsb10068884",
+  "host": "academic_edition"
+ },
+ {
   "id": "protoierei-a-ilyashenko-gosu-4a6324",
   "sourceType": "academic_monograph",
   "authorOrInstitution": "Протоиерей А. Ильяшенко; Государственный Бородинский военно-исторический музей-заповедник (borodino.ru)",
@@ -1279,6 +1297,15 @@
   "title": "Численность и потери русской армии в Бородинском сражении (PDF доклада на сайте музея-заповедника; выходные данные сборника в файле не показаны)",
   "url": "https://www.borodino.ru/wp-content/uploads/2017/08/8_shvedov.pdf",
   "host": "museum"
+ },
+ {
+  "id": "t-fon-berngardi-th-von-bernh-4d6df6",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Т. фон Бернгарди (Th. von Bernhardi)",
+  "title": "Denkwürdigkeiten aus dem Leben des kaiserl. russ. Generals von der Infanterie Carl Friedrich Grafen von Toll. Bd. 1. Leipzig, 1856",
+  "year": 1856,
+  "url": "https://www.digitale-sammlungen.de/de/view/bsb10067416",
+  "host": "academic_edition"
  },
  {
   "id": "t-vo-i-d-sytina-red-k-i-veli-8d0348",
@@ -1445,6 +1472,15 @@
   "title": "Петербургское ополчение в сражениях 1812 года (к критике надписей на памятных досках в храме Христа Спасителя) (PDF доклада на сайте музея-заповедника)",
   "url": "https://www.borodino.ru/wp-content/uploads/2017/08/10_zhmodikov.pdf",
   "host": "museum"
+ },
+ {
+  "id": "zh-de-shambre-g-de-chambray-bc1467",
+  "sourceType": "academic_monograph",
+  "authorOrInstitution": "Ж. де Шамбре (G. de Chambray)",
+  "title": "Histoire de l’expédition de Russie. Seconde édition. Tome premier. Paris, 1825",
+  "year": 1825,
+  "url": "https://www.digitale-sammlungen.de/de/view/bsb10405137",
+  "host": "academic_edition"
  },
  {
   "id": "zh-e-makdonald-izd-k-russe-c-9a750a",

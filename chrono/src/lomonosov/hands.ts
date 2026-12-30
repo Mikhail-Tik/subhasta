@@ -7,6 +7,23 @@ import type { finishes } from './finish';
 const FORE = .262, UPPER = .30, UP = new T.Vector3(0, 1, 0), FLEX = new T.Vector3(0, 0, 1);
 const smooth = (x: number): number => { const t = Math.min(1, Math.max(0, x)); return t * t * t * (t * (t * 6 - 15) + 10); };
 
+/** where on this hand the nails sit and the joints fold, found on its own shape: each nail's middle and half width, the way it points, the way it looks */
+function marks(p: Part, joints: readonly T.Vector3[], side: 'L' | 'R'): Record<string, T.IUniform> {
+  const s = side === 'L' ? -1 : 1, g = p.geometry, at = g.getAttribute('position'), { lo, span } = g.userData as { lo: T.Vector3; span: T.Vector3 }, v = new T.Vector3();
+  const spot: T.Vector4[] = [], way: T.Vector3[] = [], face: T.Vector3[] = [], fold: T.Vector4[] = [];
+  for (let f = 0; f < 5; f++) {
+    const [a, b, c] = [0, 1, 2].map((i) => joints[f * 3 + i]!) as [T.Vector3, T.Vector3, T.Vector3], y = c.clone().sub(b).normalize();
+    /* the back of a finger; the thumb stands across the others and shows its nail up and outward */
+    const z = f ? new T.Vector3(-s, 0, 0) : new T.Vector3(-s * .55, .0, .85); z.addScaledVector(y, -z.dot(y)).normalize(); if (!f) z.applyAxisAngle(y, -s * .52); const x = new T.Vector3().crossVectors(y, z);
+    let end = 0; const last: T.Vector3[] = [];
+    for (let i = 0; i < at.count; i++) { v.set(at.getX(i), at.getY(i), at.getZ(i)).multiply(span).add(lo).sub(c); const l = v.dot(y); if (l > .002 && v.clone().addScaledVector(y, -l).length() < .0125) { end = Math.max(end, l); last.push(v.clone()); } }
+    const ring = last.filter((q) => Math.abs(q.dot(y) - end * .62) < .0035), mid = ring.reduce((q, r) => q.add(r), new T.Vector3()).divideScalar(Math.max(1, ring.length)), half = Math.max(.004, ...ring.map((q) => Math.abs(q.clone().sub(mid).dot(x)))), top = Math.max(.003, ...ring.map((q) => q.clone().sub(mid).dot(z)));
+    spot.push(new T.Vector4().set(...c.clone().add(mid).addScaledVector(y, end * .62 - mid.dot(y)).addScaledVector(z, top * .8).toArray(), half * .74)); way.push(y); face.push(z);
+    fold.push(new T.Vector4(b.x, b.y, b.z, f ? 1 : .7), new T.Vector4(c.x, c.y, c.z, .7), new T.Vector4(a.x, a.y, a.z, f ? .55 : 0));
+  }
+  return { spot: { value: spot }, way: { value: way }, face: { value: face }, fold: { value: fold } };
+}
+
 export interface Aim { at: T.Vector3; turn: T.Quaternion }
 interface Hold { turns: T.Quaternion[]; grip: T.Matrix4; /** the same fingers opened round the thing, before they close on it */ open?: T.Quaternion[] }
 
@@ -44,15 +61,17 @@ export class Arm {
   constructor(readonly side: 'L' | 'R', files: Files, f: ReturnType<typeof finishes>, scene: T.Scene, mine: T.Vector2) {
     this.joints = files.rig.joints[side].map((p) => new T.Vector3(p[0], p[1], p[2]));
     for (const [name, p] of Object.entries(files.rig.poses[side])) this.poses[name] = this.read(p);
-    /* at rest the hand lies loose: the fingers long and apart, the little one bent most, the thumb away; the two hands not alike */
-    { const s = side === 'L' ? -1 : 1, k = side === 'L' ? 0 : .05; this.poses.rest = { turns: this.fingers([[.20, s * .05, s * (.34 + k)], [.10, s * .04, s * .12], [.12, 0, s * .10],
-      [.115, 0, s * (.10 + k)], [0, 0, s * .20], [0, 0, s * .10], [.030, 0, s * .13], [0, 0, s * (.27 + k)], [0, 0, s * .13], [-.055, 0, s * (.17 + k)], [0, 0, s * .33], [0, 0, s * .16], [-.165, 0, s * .22], [0, 0, s * (.38 + k)], [0, 0, s * .19]]).turns, grip: this.poses.rest!.grip }; }
+    /* at rest the hand lies loose on its finger-tips, none of them in the stone: the fingers long and apart, the little one bent most, the thumb away; the two hands not alike */
+    { const s = side === 'L' ? -1 : 1, k = side === 'L' ? 0 : .05; this.poses.rest = { turns: this.fingers([[.12, s * .05, s * (-.43 + k)], [.04, s * .04, s * -.10], [.06, 0, s * -.06],
+      [.095, 0, s * (-.03 + k)], [0, 0, s * -.16], [0, 0, s * -.34], [.030, 0, s * .04], [0, 0, s * (-.12 + k)], [0, 0, s * -.32], [-.045, 0, s * (.08 + k)], [0, 0, s * -.05], [0, 0, s * -.28], [-.140, 0, s * .12], [0, 0, s * (.02 + k)], [0, 0, s * -.24]]).turns, grip: this.poses.rest!.grip }; }
+    /* writing, the hand rides on the paper: the two last fingers are drawn in under it, not through it */
+    { const p = files.rig.poses[side].pinch, h = this.poses.pinch; if (p && h) this.poses.quill = { ...h, ...this.fingers(p.turns.map((v, i) => { const more = ({ 6: .10, 9: .30, 10: .10, 12: .22, 13: .20 } as Record<number, number>)[i] ?? 0; return [v[0]!, v[1]!, v[2]! + (side === 'L' ? -1 : 1) * more]; })) }; }
     this.to = this.poses.rest!;
     this.now = this.to.turns.map((q) => q.clone());
     this.from = this.now.map((q) => q.clone());
     this.grip.copy(this.to.grip);
     for (const p of files.moving) {
-      if (p.item === 'hand' + side) this.hand.add(this.mesh(f.live(p, mine, { bones: { value: this.bones } }, { SKIN: '' }), p));
+      if (p.item === 'hand' + side) this.hand.add(this.mesh(f.live(p, mine, { bones: { value: this.bones }, ...marks(p, this.joints, side) }, { SKIN: '' }), p));
       if (p.item === 'sleeve' + side && p.kind === 'solid') this.rest = (p.geometry.userData.lo as T.Vector3).y + (p.geometry.userData.span as T.Vector3).y - FORE;
       if (p.item === 'sleeve' + side) this.sleeve.add(this.mesh(f.live(p, mine, { upper: { value: this.upper }, elbow: { value: FORE }, sway: this.sway }, { SLEEVE: '' }), p));
     }

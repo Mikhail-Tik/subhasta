@@ -127,7 +127,7 @@ export class Fire {
     this.points.renderOrder = 4;
     this.group.add(this.lines, this.points);
     const dark = NIGHTS.get(g);
-    this.night = dark ? new Night(g, shared, dark.b, dark.men) : null;
+    this.night = dark ? new Night(g, shared, dark.b, dark.men, dark.walls) : null;
     if (this.night) this.group.add(this.night.group);
   }
 

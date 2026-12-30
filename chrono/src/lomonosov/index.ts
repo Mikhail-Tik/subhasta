@@ -7,6 +7,8 @@ import { card, page } from './card';
 import { FILLS, finishes } from './finish';
 import { hall } from './hall';
 import { Smelt } from './forge';
+import { Free } from './free';
+import { SHEETS } from './pairs';
 import { aheadOf, forgeFiles, laboratoryFiles } from './load';
 import { optics } from './optics';
 import { sound } from './sound';
@@ -16,7 +18,7 @@ import { TUB, WIDE, Water } from './water';
 
 /* «Прожить опыт Ломоносова»: the laboratory from his own eyes, `#lomonosov` in place of the film. The viewer walks where he likes,
    takes the weights, the spoon and the tongs in his own hands, and the copper answers (trial.ts). */
-declare global { interface Window { __lab?: { bench: Bench | Smelt; walk: Walk; scene: T.Scene; camera: T.Camera; glass: T.Scene; lens: ReturnType<typeof optics>; renderer: T.WebGLRenderer; frame(dt: number, seen?: number): void; run(seconds: number, seen?: boolean): void; cost(): number; at(x: number, y: number): void; on(id: string): void } } }
+declare global { interface Window { __lab?: { bench: Bench | Smelt | Free; walk: Walk; scene: T.Scene; camera: T.Camera; glass: T.Scene; lens: ReturnType<typeof optics>; renderer: T.WebGLRenderer; frame(dt: number, seen?: number): void; run(seconds: number, seen?: boolean): void; cost(): number; at(x: number, y: number): void; on(id: string): void } } }
 
 /** `from`: where the eyes are when the room opens (page axes: x from the window wall, y up, −z down the hall); they come to the table by
  *  themselves. `leave` stops everything and gives the page back. */
@@ -28,6 +30,10 @@ export interface Arrival {
   up?: () => void;
   /** the hearth of 1752 and its glass, in place of the table of 1756 */
   hearth?: boolean;
+  /** the viewer's own table on the same hearth: any two of five substances (free.ts) */
+  free?: boolean;
+  /** the trial he came to that table for, by the name of its sheet (pairs.ts SHEETS); `chrono:trial` tells when it is written down */
+  sheet?: string;
   /** goes over to the room's other work, once this one is done */
   on?: () => void;
 }
@@ -45,7 +51,7 @@ export const hearth = {
   open: (layer: HTMLElement, o: { when: Promise<void>; up: () => void; since: number; on?: () => void }) => laboratory(layer, { ...o, hearth: true }),
 };
 export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Promise<{ leave(): void; hide(): void; show(): void }> {
-  const off = new AbortController(), signal = off.signal, over = !!arrival.when, hearth = !!arrival.hearth;
+  const off = new AbortController(), signal = off.signal, over = !!arrival.when, hearth = !!arrival.hearth || !!arrival.free;
   if (over) host.style.visibility = 'hidden';
   /* over a room the keys are heard where the focus is: in the layer, not in the window, whose keys are the room's */
   const keys: Pick<Window, 'addEventListener'> = over ? host as unknown as Window : window;
@@ -54,7 +60,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
   renderer.toneMapping = T.NoToneMapping;
   const canvas = renderer.domElement;
   Object.assign(canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', background: '#17110c', cursor: 'grab', touchAction: 'none', outline: 'none' });
-  canvas.setAttribute('aria-label', hearth ? 'Реконструкция. Лаборатория, зима 1752 года, глазами Ломоносова: очаг, угли, тигли, мраморная плита, мозаика.' : 'Реконструкция. Лаборатория, 1756 год, глазами Ломоносова: весы, медь, угли, окно слева.');
+  canvas.setAttribute('aria-label', arrival.free ? 'Свободный стол в лаборатории Ломоносова: пять веществ, стакан, весы, угли. Набор и порядок придумали мы.' : hearth ? 'Реконструкция. Лаборатория, зима 1752 года, глазами Ломоносова: очаг, угли, тигли, мраморная плита, мозаика.' : 'Реконструкция. Лаборатория, 1756 год, глазами Ломоносова: весы, медь, угли, окно слева.');
   canvas.tabIndex = 0;
   const camera = new T.PerspectiveCamera(58, 16 / 9, .045, 26), scene = new T.Scene(), weak = softwareRenderer(renderer.getContext()), lens = optics(renderer, camera, weak);
   const [files, wares] = await Promise.all([laboratoryFiles(renderer), hearth ? forgeFiles(renderer) : null]);
@@ -77,8 +83,8 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
   const tub = new Water(TUB, WIDE, f.air, f.time);
   scene.add(tub.mesh);
 
-  const walk = new Walk(hearth ? HEARTH : DESK), words = card(host, signal, { up: arrival.from && !arrival.up ? undefined : stand, home: () => { bench.home(); canvas.focus({ preventScroll: true }); }, since: arrival.since, keys, hearth }, () => bench.sums()), noise = sound();
-  const bench: Bench | Smelt = wares ? new Smelt(files, wares, f, scene, glass, walk, words, noise, arrival.on ?? ((): void => { location.hash = '#lomonosov'; location.reload(); }), lens.room) : new Bench(files, f, scene, glass, walk, words, sheet, noise), fire = bench instanceof Smelt ? bench.coals : coals;
+  const walk = new Walk(hearth ? HEARTH : DESK), words = card(host, signal, { up: arrival.from && !arrival.up ? undefined : stand, home: () => { bench.home(); canvas.focus({ preventScroll: true }); }, since: arrival.since, keys, hearth, free: !!arrival.free, want: SHEETS[arrival.sheet ?? '']?.says }, () => bench.sums()), noise = sound();
+  const bench: Bench | Smelt | Free = wares && arrival.free ? new Free(files, wares, f, scene, glass, walk, words, noise, lens.room, arrival.sheet) : wares ? new Smelt(files, wares, f, scene, glass, walk, words, noise, arrival.on ?? ((): void => { location.hash = '#lomonosov'; location.reload(); }), lens.room) : new Bench(files, f, scene, glass, walk, words, sheet, noise), fire = 'coals' in bench && !(bench instanceof Bench) ? bench.coals : coals;
   host.prepend(canvas);
   let ratio = Math.min(devicePixelRatio, 2);
   const resize = (): void => {
@@ -201,7 +207,7 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     tub.draw(renderer, scene, camera);
     lens.draw(scene, glass);
   }
-  const o3 = (b: Bench | Smelt): number => Math.max(.3, b.over && !b.over.far ? b.over.at().distanceTo(camera.position) : walk.atTable() ? 1.0 - walk.leaning * .45 : 2.4);
+  const o3 = (b: Bench | Smelt | Free): number => Math.max(.3, b.over && !b.over.far ? b.over.at().distanceTo(camera.position) : walk.atTable() ? 1.0 - walk.leaning * .45 : 2.4);
 
   for (let i = 0; i < 40; i++) tick(1 / 60);
   coming = whole; since = 0;

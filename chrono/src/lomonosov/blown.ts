@@ -32,6 +32,8 @@ uniform float fallen, settled, fresh, sunk, ripple;
 uniform vec2 strike;
 uniform vec4 flow, falls;             // a stream inside it: where it meets the level and how thick; the way it comes down
 uniform vec4 fire;                    // the coals: where, and how wide
+uniform mat4 rod; uniform float rods; // a smith's nail standing in it: from the vessel's measure to the nail's own; none: 0
+uniform vec4 red;                     // the copper that settles on it, and how much of it is there
 varying vec3 vP, vN; varying float vY;
 uniform float brim;
 ${PROBE}
@@ -94,6 +96,34 @@ float bore(float y) {
   float r = 0.;
   for (int i = 0; i < N - 1; i++) { if (i < lip) continue; if (i >= count - 1) break; vec4 a = line[i], b = line[i + 1]; float lo = min(a.y, b.y), hi = max(a.y, b.y); if (y >= lo && y <= hi && hi > lo) r = max(r, mix(a.x, b.x, (y - a.y) / (b.y - a.y))); }
   return r;
+}
+/* the nail: a square shaft drawn thin, a head struck flat */
+float nailAt(vec3 p) {
+  vec2 q = abs(vec2(p.x - .05 * sin(p.y * 1.6), p.z)); float w = mix(.05, .185, clamp((p.y + 5.8) / 5.8, 0., 1.)), crust = .05 * red.a * n3(p * 8.);
+  float a = max(max(q.x, q.y) - w, abs(p.y + 2.9) - 2.9), b = max(length(p.xz) - .52, abs(p.y - .08) - .14);
+  return min(a, b) - crust;
+}
+/* how far along the ray it stands; behind the end of it, or missed: -1 */
+float nailOn(vec3 o, vec3 d, float far, out vec3 n) {
+  n = vec3(0.); if (rods < .5) return -1.;
+  vec3 a = (rod * vec4(o, 1.)).xyz, k = mat3(rod) * d;
+  /* a tight barrel round it first: most rays pass by */
+  float A = dot(k.xz, k.xz), B = dot(a.xz, k.xz), C = dot(a.xz, a.xz) - .38, D = B * B - A * C; if (D < 0. || A < 1e-6) return -1.;
+  float t = max(0., (-B - sqrt(D)) / A), end = min(far, (-B + sqrt(D)) / A);
+  for (int i = 0; i < 28; i++) {
+    if (t > end) return -1.;
+    float h = nailAt(a + k * t);
+    if (h < .006) { vec3 p = a + k * t; vec2 e = vec2(.012, 0.); n = transpose(mat3(rod)) * normalize(vec3(nailAt(p + e.xyy) - nailAt(p - e.xyy), nailAt(p + e.yxy) - nailAt(p - e.yxy), nailAt(p + e.yyx) - nailAt(p - e.yyx))); return t; }
+    t += max(h * .9, .006);
+  }
+  return -1.;
+}
+/* its own colour: dark iron, and the copper that takes it over in grains, a matt red */
+vec3 nailLit(vec3 p, vec3 n, vec3 d, vec3 sky, vec3 glow, vec3 sun, float deep) {
+  vec3 q = (rod * vec4(p, 1.)).xyz; float g = n3(q * 7.) * .6 + n3(q * 19.) * .4, on = p.y < level.w + .15 ? smoothstep(1. - red.a - .15, 1.12 - red.a, g) : 0.;
+  vec3 c = mix(mix(vec3(.105, .10, .10), vec3(.035, .03, .027), smoothstep(.3, .7, g)), red.rgb * (.45 + .95 * n3(q * 31.)), on), wet = exp(-takes * deep);
+  float back = pow(max(0., dot(reflect(d, n), normalize(sun + vec3(0., .4, 0.)))), 14.);
+  return c * (sky * (.22 + .55 * smoothstep(-.4, 1., n.y) + .28 * max(0., -dot(n, d))) + glow * (.12 + 1.1 * max(0., dot(n, sun)))) * wet + (sky + glow) * back * mix(.09, .03, on) * wet;
 }
 /* hand-blown: the wall is never quite even, drawn out along the turn of the pipe, and holds small bubbles pulled long */
 vec3 uneven(vec3 n, vec3 p, float k) {
@@ -172,6 +202,7 @@ void main() {
       float l = length(x) / flow.w;
       if (ta > 0. && ta < t && la > 0. && l < 1.) { vec3 g = normalize(x / flow.w - d * sqrt(1. - l * l)); vec3 at = back * (o + d * ta) * .01 + (vP - back * ((inv * vec4(vP, 1.)).xyz)); sum += thru * smoothstep(1., .8, l) * (mirrored(at, normalize(back * reflect(d, g)), .5) * (.05 + .8 * pow(l, 5.)) + (sky + glow) * .06); thru *= 1. - .45 * smoothstep(1., .75, l) * l; }
     }
+    if (rods > .5 && in1 == 0) { vec3 nn; float tn = nailOn(o, d, min(t, 40.), nn); if (tn > 0. && (b > 0 || hold || inside || plane)) { sum += thru * nailLit(o + d * tn, nn, d, sky, glow, normalize(mat3(inv) * (fire.xyz - vP)), 0.); gl_FragColor = vec4(sum, 1.); return; } }
     if (t > 1e5) break;
     vec3 p = o + d * t; float path = min(t, 14.);
     if (b > 0) {
@@ -179,6 +210,7 @@ void main() {
       else if (in1 == 2) {
         /* the bed at the bottom ends the ray */
         vec3 sun = normalize(mat3(inv) * (fire.xyz - vP)); bool lies = false; float len = path;
+        vec3 nn; float tn = nailOn(o, d, len, nn); if (tn > 0.) len = tn;
         if (fallen > .02) {
           float y0 = bedAt(o.xz); if (o.y < y0) { lies = true; len = 0.; } else if (d.y < -1e-3) { float tb = (y0 - o.y) / d.y; for (int i = 0; i < 3; i++) tb = (bedAt(o.xz + d.xz * tb) - o.y) / d.y; if (tb < path) { lies = true; len = max(0., tb); } }
           flakes(o, d, len, .92, 1., 0., sun, sky, glow, sum, thru);
@@ -188,6 +220,7 @@ void main() {
         thru *= exp(-takes * len);
         /* the solution itself gives a little of the light back, in its own colour */
         sum += thru * (sky * .55 + glow * .22) * exp(-takes * 1.1) * .034 * len;
+        if (tn > 0. && !lies) { vec3 b1 = o + d * len; sum += thru * nailLit(b1, nn, d, sky, glow, sun, min(1.2, max(0., level.w - b1.y)) * .7); gl_FragColor = vec4(sum, 1.); return; }
         if (lies) {
           vec3 b1 = o + d * len; float a = n3(b1 * 9. + seed), c1 = n3(b1 * 3.4 + 5.), h1 = bedAt(b1.xz), dx = bedAt(b1.xz + vec2(.09, 0.)) - h1, dz = bedAt(b1.xz + vec2(0., .09)) - h1; vec3 f = len > 0. ? normalize(vec3(-dx, .09, -dz)) : vec3(-d.x, .25, -d.z);
           vec3 lit = sky * exp(-takes * max(0., level.w - b1.y) * .7) * (.35 + .85 * smoothstep(-.2, 1., f.y)) + glow * exp(-takes * 1.6) * (.20 + 1.1 * max(0., dot(f, sun)));
@@ -260,7 +293,7 @@ export function blower(f: Finishes, room: T.Texture, coals: T.Vector3, stone: nu
     const geometry = new T.LatheGeometry(at.map((p) => new T.Vector2(p.x / 100, p.y / 100)), 96);
     const u: Record<string, T.IUniform> = { ...base, mine: { value: new T.Vector2(-1, -1) }, inv: { value: new T.Matrix4() }, line: { value: full.line }, count: { value: full.at.length }, lip: { value: lip }, most: { value: NEAR[1] }, brim: { value: (lip - .5) / (at.length - 1) },
       level: { value: new T.Vector4(0, 1, 0, 0) }, wall: { value: new T.Vector3(...wall) }, takes: { value: new T.Vector3(...takes) }, sediment: { value: new T.Vector3(.5, .7, .6) }, filled: { value: part > 0 ? 1 : 0 }, full: { value: part }, seed: { value: 3.7 + seed++ * 5.3 },
-      fallen: { value: 0 }, settled: { value: 0 }, fresh: { value: 0 }, sunk: { value: 0 }, flow: { value: new T.Vector4() }, falls: { value: new T.Vector4(0, 1, 0, 0) }, ripple: { value: 0 }, strike: { value: new T.Vector2() } };
+      fallen: { value: 0 }, rod: { value: new T.Matrix4() }, rods: { value: 0 }, red: { value: new T.Vector4(.60, .115, .035, 0) }, settled: { value: 0 }, fresh: { value: 0 }, sunk: { value: 0 }, flow: { value: new T.Vector4() }, falls: { value: new T.Vector4(0, 1, 0, 0) }, ripple: { value: 0 }, strike: { value: new T.Vector2() } };
     const mesh = new T.Mesh(geometry, new T.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: u, side: T.FrontSide }));
     /* its nearest side first, in depth alone: the ray is then followed once for a point, not again for the wall behind */
     const front = new T.Mesh(geometry, new T.ShaderMaterial({ vertexShader: VERT, fragmentShader: 'void main() { gl_FragColor = vec4(0.); }', colorWrite: false })); front.renderOrder = -5; mesh.add(front);

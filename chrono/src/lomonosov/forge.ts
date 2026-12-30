@@ -170,9 +170,9 @@ export class Smelt {
     const w = this.walk, by = w.atTable(), y = V(side * (by ? side < 0 ? .10 : .24 : .16), by ? .15 : .55, by ? .95 : .83).normalize(), up = V(-side * .15, 1, 0); up.addScaledVector(y, -up.dot(y)).normalize();
     const x = up.multiplyScalar(-side), z = new T.Vector3().crossVectors(x, y);
     this.q.setFromRotationMatrix(this.m.makeBasis(x, y, z)); out.turn.copy(new T.Quaternion().setFromAxisAngle(Y, w.yaw)).multiply(this.q);
-    if (by) out.at.copy(V(side * .350, 0, -.278)).applyAxisAngle(Y, HEARTH.yaw + (w.yaw - HEARTH.yaw) * .4).add(V(w.body.x, TOP + .043, w.body.y));
+    if (by) out.at.copy(V(side * .350, 0, -.212)).applyAxisAngle(Y, HEARTH.yaw + (w.yaw - HEARTH.yaw) * .4).add(V(w.body.x, TOP + .0565, w.body.y));
     else out.at.copy(V(side * .27, 0, -.12)).applyAxisAngle(Y, w.yaw).add(V(w.body.x, w.eye.y - .74, w.body.y));
-    out.at.y += .010 * Math.sin(this.time * 1.35 + side);
+    out.at.y += (by ? .0012 : .010) * Math.sin(this.time * 1.35 + side);
   }
   private go(aim: (o: Aim) => void, secs: number, rise: number, done: () => void, touch: ((speed: number) => void) | null = null, down = 0): void { this.busy = true; this.way.go(aim, secs, rise, () => { this.busy = false; done(); }, touch, down); }
   private rest(): void { const s = this.lefty ? -1 : 1; this.arm.pose('rest'); this.way.heavy = 0; this.way.hold(.17); this.way.go((o) => this.restAim(s, o), 1.05, .045); }
