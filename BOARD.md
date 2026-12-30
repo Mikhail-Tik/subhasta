@@ -9036,9 +9036,12 @@
 - note: в GitHub код игры на `5601cf77`, короткая запись и лист учителя. Полная запись, итоговые отчёты, лист кадров, последние правки тестов и эти строки сохранены локально. Проверка разрешений отклонила отправку листа кадров и журнала просмотра.
 
 ### GEO-4 P1 Проведи барку · ночная проба и новый ход
-- status: claimed
+- status: claimed · готово к проверке на Mac
 - owner: Codex · 2026-12-30 UTC
-- branch: `codex/geografiya-karta` от GEO-3, обновлена от `b1d3a2cc`. В main не вливать.
+- branch: `codex/geografiya-karta` от GEO-3, обновлена от `418bdc6b`. В main не вливать.
 - files: только `chrono/src/atlas1785`, `chrono/tests/atlas1785*.test.ts`, `chrono/briefs/geografiya-karta/noch` и своя полоса доски.
 - note: [Вечерняя игра](chrono/briefs/geografiya-karta/etalon/msta.html), [полный проход](chrono/briefs/geografiya-karta/etalon/msta.mp4) и остальные материалы GEO-3 загружены по разрешению Михаила на `e73efb71`.
 - accept: объём и рисунок рядом, управление и столкновения, три метки и самостоятельный проход, карта и щит, три круга проверки и автономный урок.
+- note: [Ночной урок и отчёт](chrono/briefs/geografiya-karta/noch/README.md) · [игра одним файлом](chrono/briefs/geografiya-karta/noch/msta.html) · [полный проход](chrono/briefs/geografiya-karta/noch/prohod.mp4) · [новичок](chrono/briefs/geografiya-karta/noch/novichok.mp4) · [шесть пар](chrono/briefs/geografiya-karta/noch/do-posle.jpg) · [лист учителя](chrono/briefs/geografiya-karta/noch/uchitel.pdf).
+- note: восемь кругов. У двух последних новых игроков и учителя существенных замечаний нет. Оба игрока довели 9 из 9, совпало 5 из 5. Все роли проверки выполняли ИИ-помощники. Проверка с учеником и на Mac с телевизором предстоит. Вход в проекте `?all=1#karta-1785`. Для замера на Mac открыть `#proverka` в Safari. Ждём слова Михаила.
+- note: 55 из 55 проверок географии, типы и сборка прошли. Три старых тайм-аута в army-walk. Общий обход 19 из 21, затем лаборатория прошла отдельно за 107,2 с. Первый экран 3 624 КБ при бюджете 1 500 КБ. В smooth семь маршрутов из двенадцати выше 16,7 мс по p95 кода. Замеры самой барки и ограничения в [README](chrono/briefs/geografiya-karta/noch/README.md#что-стоит-кадр).
