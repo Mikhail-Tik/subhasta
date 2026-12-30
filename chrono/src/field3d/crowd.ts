@@ -2334,10 +2334,12 @@ take(from: { row: number; man: number; what: Taken } | null): void { (this.unifo
   private woods: Woods | null = null;
   /** L-107: the ground where a body of troops stands or passes at some hour (army.ts says it) */
   trodden: ((b: Block) => boolean) | null = null;
+  /** L-135: and the ground where one stands */
+  taken: ((b: Block) => boolean) | null = null;
   /** L-100: trees stand on the field (field3d/trees.ts): near the eye the men go round their trunks. */
   underTrees(trees: TreeList): void {
     this.woods?.dispose();
-    const w = this.woods = new Woods(trees); trees.trodden = this.trodden;
+    const w = this.woods = new Woods(trees); trees.trodden = this.trodden; trees.taken = this.taken;
     this.uniforms.uWoods!.value = w.texture; this.uniforms.uWoodsAt!.value = w.at; this.uniforms.uWoodsEye!.value = w.eye;
     this.fallenKey = '';
   }

@@ -124,6 +124,8 @@ interface Look { palette: number; head: Headgear; cuirass: boolean; lance: boole
 interface Way { narrow?: number; x: number; z: number; dx: number; dz: number; L: number; head: number; from: Stand; go: { yaw: number; flip: boolean }; to: Stand; depart: number; arrive: number; walked: number; still: boolean; over?: Over; bend?: Bend }
 /** (ours) for so many minutes a battalion waits for its own who move before it to stand there again */
 const CHANGES = 8;
+/** (ours) one who stands longer than this has chosen his ground clear of bushes, s */
+const STOOD = 600;
 /** (ours) a squadron goes from its column into line at the trot, s */
 const SPREAD = 25;
 /* L-69: the same leg over a bridge: its way (a row of Army.ways, `L` metres of it), the second it begins to form for the road, the
@@ -381,7 +383,7 @@ export class Army {
     /** L-118: what stands on the lots of its villages: who fights there fights from behind it */ private readonly houses: readonly House[] = []) {
     if (wood) this.trees = (x, z) => thickOf(wood.at(wood.wood, x, z));
     if (wood?.yard) this.growth(wood as Growth);
-    crowd.trodden = (b) => this.trodden(b);
+    crowd.trodden = (b) => this.trodden(b); crowd.taken = (b) => !this.camped.free(b, 0, 1, 0);
     const plates = [...ix.uniforms.values()];
     const day0 = isoToJdn(b.date.start), day1 = isoToJdn(b.date.end ?? b.date.start);
     (crowd.uniforms.uRoad!.value as THREE.Vector4).set(...roadIn(Number(b.date.start.slice(5, 7))));   // the ground they have marched over
@@ -1597,6 +1599,8 @@ export class Army {
   /* L-107: all the ground where a body of troops stands or passes at any hour of the day: no fallen trunk lies across it */
   private readonly trod = new Taking();
   trodden(b: Block): boolean { return !this.trod.free(b, 0, 1, 1.5); }
+  /* L-135: the ground where one stands longer than it takes to go through a bush: no thicket grows among its ranks */
+  private readonly camped = new Taking();
   private rows = new Taking();
   /* L-109: and who stands where, from when to when: nobody lies under their feet */
   private stands: { b: Block; from: number; to: number }[] = [];
@@ -1618,7 +1622,7 @@ export class Army {
           /* a horse is longer than its place in the rank */
           if (part.kind === 'horse') { box[2] -= 1.3; box[3] += 1.3; }
           const row: Row = { a, part, group: bat ?? part, dense: form === 'column', x, z, yaw: q.yaw, box, behind: behind(form, part.men, lines), horse: part.kind === 'horse', from, to };
-          const own = blockOf(row, box); rows.add(own, from, to, row); this.trod.add(own, 0, 1);
+          const own = blockOf(row, box); rows.add(own, from, to, row); this.trod.add(own, 0, 1); if (to - from > STOOD) this.camped.add(own, 0, 1);
           /* of a battery the ground of each gun with its men, its limber and its team, not what lies between them */
           const wild = this.woodAt(part, x, z, q.yaw, form);
           if (wild && wild[0] + wild[1] > 0.004) for (const e of this.tornGround(part, form, box, wild)) this.stands.push({ b: blockOf(row, e), from, to });

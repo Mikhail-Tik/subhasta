@@ -10,7 +10,7 @@ import type { Block } from './elbowroom';
 import { GIRTH, ownOf } from './stand';
 
 /** the list of trees as field3d/trees.ts gives it: x, z, height, kind + its own number, four numbers a tree */
-export interface TreeList { readonly list: Float32Array; readonly count: number; readonly listed: number; update(eye: THREE.Vector3): void; trodden?: ((b: Block) => boolean) | null }
+export interface TreeList { readonly list: Float32Array; readonly count: number; readonly listed: number; update(eye: THREE.Vector3): void; trodden?: ((b: Block) => boolean) | null; taken?: ((b: Block) => boolean) | null }
 
 /** a square's side, m; squares along the sheet's side; trunks a square holds; the eye's own square, m */
 export const CELL = 4, SIDE = 72, DEEP = 8, HOP = 48;

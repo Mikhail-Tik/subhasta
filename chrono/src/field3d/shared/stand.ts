@@ -158,6 +158,16 @@ export function bushOf(k: number, t: number, x: number, z: number): Bush {
   const out = Math.sqrt(lot2(k, e + 1)), a = lot2(k, e + 2) * TAU, r = clumps[c + 2]! * out, p = Math.cos(a) * r * 1.4, q = Math.sin(a) * r * 0.72, C = Math.cos(clumps[c + 3]!), S = Math.sin(clumps[c + 3]!);
   return { x: clumps[c]! + p * C - q * S, z: clumps[c + 1]! + p * S + q * C, out };
 }
+/** L-135: a thicket begins beside a body of troops that stands on its ground for hours, not in the midst of its ranks: the bush whose place is taken grows elsewhere
+ *  in its thicket or at the thicket's edge, by its own number, so it is there all day and at every coming. Undefined — there is no room round it: it stays, broken down. */
+export function clearOf(k: number, t: number, b: Bush, free: (b: Bush) => boolean): Bush | undefined {
+  const a = lot2(k, 40000 + t) * TAU;
+  for (let q = 0; q < 24; q++) {
+    const r = 2.5 + q * 0.9, w = a + q * 2.399963, at = { x: b.x + Math.cos(w) * r, z: b.z + Math.sin(w) * r, out: Math.min(1, b.out + q * 0.02) };
+    if (free(at)) return at;
+  }
+  return undefined;
+}
 /** a bush's height by its place: the oldest in the middle; `lot` its own, 0–1 */
 export const bushTall = (b: Bush, lot: number): number => (2.4 + 2.8 * lot) * (1.06 - 0.56 * b.out * b.out);
 
