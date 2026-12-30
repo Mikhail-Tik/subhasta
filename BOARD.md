@@ -106,7 +106,7 @@
   `data/research/rights/registry.json`. Реестр пишет `tools/rights_registry.py`. Файлы не мои, не трогал.
 
 ### LAB-14 P1 Комната Ломоносова: кабинет, книги, доска, ушат с водой
-- status: claimed · построена, ждёт просмотра координатора; owner: Claude, поток «Ломоносов» · 2026-12-29 UTC · branch: `claude/lab-room`
+- status: done · v391, принята координатором с четырьмя правками; owner: Claude, поток «Ломоносов» · 2026-12-30 UTC · branch: `claude/lab-room`
 - files: `chrono/tools/lomonosov/{bench,study,spines,yard,bake,pack}.py`, `chrono/src/lomonosov/{study,water,walk,load,hall,finish,index}.ts`, `chrono/tests/lomonosov-room.test.ts`, карты `lab-*-c.webp`, `lab-*-b.webp`, `lab-yard.webp`
 - источники: `/mnt/project-files/briefs/lomonosov-komnata-istochniki.md`. Зеркала в открытых описях нет, поэтому зеркала нет и здесь: отражает вода в ушате.
 - **полосам P и H:** место для лица и тела зрителя готово: слой `MIRRORED` в `water.ts` виден только в отражении. Старое тело туда не ставлю.
