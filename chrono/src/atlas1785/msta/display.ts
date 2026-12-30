@@ -56,7 +56,8 @@ function presenter(gl: GL){
  }
 }
 
-export function display(host:HTMLElement,paint:(c:CanvasRenderingContext2D,dt:number,spare:number)=>boolean){
+export function display(host:HTMLElement,paint:(c:CanvasRenderingContext2D,dt:number,spare:number)=>boolean,
+ before?:(c:CanvasRenderingContext2D,dt:number)=>void){
  const canvas=document.createElement('canvas')
  canvas.className='msta-screen'
  canvas.style.cssText='position:fixed;inset:0;width:100%;height:100%;touch-action:none'
@@ -117,6 +118,10 @@ export function display(host:HTMLElement,paint:(c:CanvasRenderingContext2D,dt:nu
    previous=now
    const period=1000/(!calm&&bare.half?30:60)
    due=(due>0&&now-due<period?due:now)+period
+   if(before){
+     c.save();c.setTransform(scale,0,0,scale,x,y)
+     before(c,dt);c.restore()
+   }
    if(dirty)resize()
    c.resetTransform()
    c.fillStyle='#172321';c.fillRect(0,0,source.width,source.height)

@@ -1,3 +1,4 @@
+import {engraving} from './nightEngrave'
 import {type C,grad,line,patch} from './canvas'
 import {oval} from './cloth'
 import {profile,profX,comparing,type Night} from './nightJourney'
@@ -20,6 +21,8 @@ export function plan(c:C,s:Night){
  c.fillStyle=grad(c,129,408,'#f3dea7','#f4e6c0','#d6b985')
  c.beginPath();c.roundRect(120,129,1040,402,6);c.fill()
  c.shadowBlur=0
+ c.save();c.globalAlpha=.115;c.clip()
+ engraving(c);c.restore()
  c.strokeStyle='#977245';c.lineWidth=1.5;c.strokeRect(134,143,1012,374)
  for(let i=0;i<13;i++)line(c,'#7942171e',1,158,176+25*i,1122,176+25*i)
  for(let i=0;i<25;i++)line(c,'#7942171e',1,187+i*37.75,163,187+i*37.75,493)

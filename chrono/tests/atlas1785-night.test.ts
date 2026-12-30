@@ -105,6 +105,19 @@ describe('Ночной рейс по Мсте',()=>{
    touch(s,570,501);run(s,2);touch(s,506,328);run(s,1)
    expect(s.route).toBe(2);action(s);expect(s.stage).toBe(4)
  })
+ it('кувшин плавно догоняет резкий жест, наклон и уход за край занимают несколько кадров',()=>{
+   const s=initial();s.stage=4;s.pouring=true
+   touch(s,388,310)
+   expect(s.cupX).toBe(524);expect(s.tilt).toBe(0)
+   run(s,1/60)
+   expect(s.cupX).toBeGreaterThan(490);expect(s.tilt).toBeLessThan(.1)
+   run(s,.7)
+   expect(s.cupX).toBeCloseTo(388,1);expect(s.tilt).toBeGreaterThan(.99)
+   touch(s,1030,310,false);run(s,.3)
+   s.pouring=false;run(s,1/60)
+   expect(s.away).toBeLessThan(.04);expect(s.away).toBeGreaterThan(0)
+   run(s,.8);expect(s.away).toBe(1)
+ })
  it('название появляется после проведённой черты между ручьями',()=>{
    const s=initial();s.stage=4
    touch(s,400,220);run(s,.2);touch(s,875,410)

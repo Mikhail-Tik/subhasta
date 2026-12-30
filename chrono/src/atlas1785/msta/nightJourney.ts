@@ -7,6 +7,7 @@ import {closest,xOf,yOf,cell,side,top,sy,rows} from './water'
 export const names=['','Мста','У берега','Лист 1776 года','Волочёк','У щита','Пороги Мсты','Новый порог','Нева']
 export const initial=(seed=1)=>({
  ...old(),...mapInitial(),p:launchHull(0,seed),tracing:[] as number[],drawing:false,pouring:false,target:0,front:0,
+ cupX:524,cupY:348,leadX:524,leadY:348,tilt:0,tip:0,away:0,ridgeAt:0,changedAt:0,
  planning:false,marks:[] as number[],hover:0,edit:-1,results:[] as {wet:number,matched:number,steep:boolean,atFork:boolean}[]
 })
 export type Night=ReturnType<typeof initial>
@@ -37,7 +38,7 @@ export function profile(p:Hull){
 }
 export const hits=(s:Night)=>grades[s.p.leg].filter(z=>s.marks.some(m=>Math.abs(z-m)<(z===split(s.p)?19:10))).length
 function go(s:Night,stage:number){
- s.stage=stage;s.age=s.answered=0;s.moved=s.drawing=s.pouring=false;s.edit=-1
+ s.stage=stage;s.changedAt=0;s.age=s.answered=0;s.moved=s.drawing=s.pouring=false;s.edit=-1
  if(stage===3){s.x=s.mapX;s.y=s.mapY}
  if(stage===4){s.x=524;s.y=348}
  if(stage===6||stage===7){
@@ -46,6 +47,7 @@ function go(s:Night,stage:number){
  }
 }
 export function point(s:Night,x:number,y:number){
+ s.changedAt=s.age
  if(s.planning){s.x=clamp(x,187,1093);s.y=y;s.hover=profZ(s.p,s.x)}
  else aim(s,x,y)
 }
@@ -58,12 +60,13 @@ export function pour(s:Night){
      s.drawing=s.pouring
      if(!s.tracing.includes(k))s.tracing.push(k)
      const ys=s.tracing.map(yOf)
-     if(ys.length>=3&&Math.max(...ys)-Math.min(...ys)>128)s.found=true
+     if(ys.length>=3&&Math.max(...ys)-Math.min(...ys)>128&&!s.found){s.found=true;s.ridgeAt=s.age}
      return
    }
    if(s.drawing)return
  }
  if(last&&(s.age-last.t<.072||last.i===i&&s.age-last.t<.33))return
+ s.changedAt=s.age
  s.pours.push({i,t:s.age})
  // Retain at least one witness from each basin even after a long pour.
  if(s.pours.length>32){
@@ -130,7 +133,19 @@ export function tick(s:Night,dt:number,dx:number,dy:number,auto=false){
  }else if(s.stage===3||s.stage===4){
    if(dx||dy){s.moved=true;point(s,s.x+dx*246*dt,s.y+dy*246*dt)}
    if(s.stage===3)mapTick(s,dt,auto)
-   if(s.stage===4&&s.pouring)pour(s)
+   if(s.stage===4){
+     if(s.pouring)pour(s)
+     const lead=1-Math.exp(-dt*21),tip=1-Math.exp(-dt*14)
+     const puttingDown=pointing(s)
+     if(!puttingDown){
+       s.leadX+=lead*(s.x-s.leadX);s.leadY+=lead*(s.y-s.leadY)
+       s.cupX+=lead*(s.leadX-s.cupX);s.cupY+=lead*(s.leadY-s.cupY)
+     }
+     const pouring=!puttingDown&&(s.pouring||s.age-(s.pours.at(-1)?.t??-1)<.27)
+     s.tip+=tip*(Number(pouring)-s.tip)
+     s.tilt+=tip*(s.tip-s.tilt)
+     s.away=clamp(s.away+(puttingDown?1:-1)*dt*1.52)
+   }
    if(auto&&s.answered>2.1){
      s.answered=0
      if(s.stage===4&&!s.found){

@@ -44,13 +44,20 @@ export function picture(){
  const draw=bend(flat)
  return (c:C,s:Night,spare:number,auto:boolean)=>{
    const {stage,p,age}=s
-   if(stage<=2||stage===6||stage===7||stage===3&&age<1.3)draw(c,p,spare,stage===2?fade(age/.78):stage===3?1:0)
-   if(stage===3||stage===4){
-     c.save()
-     if(stage===3){const f=fade(age/1.3);c.globalAlpha=f;c.translate(0,110*(1-f))}
-     nightChart(c,s);c.restore()
+   if(stage<=2||stage===6||stage===7)draw(c,p,spare,stage===2?fade(age/.78):0)
+   if(stage===3||stage===4)nightChart(c,s)
+   if(stage===5){
+     nightGate(c,s.lift,s.wave,age,s.front)
+     c.save();c.translate(0,Math.sin(age*1.4)*3)
+     c.fillStyle=grad(c,665,68,'#d39553','#a56939','#57341e','#3d291b')
+     c.beginPath();c.moveTo(0,659);c.quadraticCurveTo(670,715,1280,660)
+     c.lineTo(1280,730);c.lineTo(0,730);c.fill()
+     for(const h of [0,3,12,13,23,37,45]){
+       c.beginPath();c.moveTo(0,659+h);c.quadraticCurveTo(670,715+h,1280,660+h)
+       c.strokeStyle=h===0?'#f0ce8c':h%2?'#3d2316':'#f8cf8b92';c.lineWidth=h===0?4:2;c.stroke()
+     }
+     c.restore()
    }
-   if(stage===5)nightGate(c,s.lift,s.wave,age,s.front)
    if(stage===8)nightPort(c,9-p.wet,age)
    c.save()
    if(s.planning)plan(c,s)

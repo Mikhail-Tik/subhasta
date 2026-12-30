@@ -1,3 +1,4 @@
+import {leaf} from './leaf'
 import {warmMap} from './nightChart'
 import {prepareNightGate} from './nightGate'
 import {prepareNightPort} from './nightPort'
@@ -10,7 +11,7 @@ import {initial,point,action,touch,tick,approaching,lastIncident,names,sailing} 
 import {clamp} from './pilot'
 import './deck.css'
 
-const session='msta-1785-night'
+const session='msta-1785-finish'
 type Page=''|'see'|'guide'|'pause'
 const clock=(t:number)=>Math.floor(t/60)+'∶'+String(Math.floor(t%60)).padStart(2,'0')
 export function start(host:HTMLElement){
@@ -25,7 +26,7 @@ export function start(host:HTMLElement){
  <svg aria-hidden="true"></svg><section class="pop" role="dialog" aria-modal="true" hidden></section>`
  const el=<T extends HTMLElement=HTMLElement>(q:string)=>host.querySelector<T>(q)!
  const mobile=el('.mobile'),nav=el('.quick'),next=el<HTMLButtonElement>('.primary'),pop=el('.pop'),arrows=host.querySelector('svg')!
- const draw=picture(),audio=riverSound(),keys=new Set<string>()
+ const fold=leaf(),draw=picture(),audio=riverSound(),keys=new Set<string>()
  let s=initial(1+Math.floor(Math.random()*120)),past=[structuredClone(s)],index=-1
  if(new URLSearchParams(location.search).has('resume'))try{
     const data=JSON.parse(sessionStorage.getItem(session)??'null')
@@ -45,6 +46,7 @@ export function start(host:HTMLElement){
    if(force||s.stage!==end.stage||s.time-end.time>=.1)past.push(structuredClone(s))
  }
  function select(i:number){
+   fold.reset()
    index=clamp(i,0,past.length-1);s=structuredClone(past[index])
    release();wake()
  }
@@ -92,9 +94,8 @@ export function start(host:HTMLElement){
    const flow=s.stage===5?s.lift:s.stage===4&&s.age-(s.pours.at(-1)?.t??-10)<1?.71:0
    audio.update(s.p,sailing(s),flow,s.p.hit,s.p.pole,s.p.rumble)
  }
- const {canvas,wake}=display(host,(c,dt,spare)=>{
-   if(!page)frame(dt)
-   draw(c,s,spare,auto)
+ const {canvas,wake}=display(host,(c,_dt,spare)=>{
+   fold.show(c,s,()=>draw(c,s,spare,auto))
    if(s.stage>=2&&!preparing){preparing=1;warmMap();prepareNightGate()}
    if(s.stage>=3&&preparing===1){preparing=2;prepareNightPort()}
    const msg=message(s),button=advance(s)
@@ -107,12 +108,15 @@ export function start(host:HTMLElement){
    canvas.dataset.auto=String(auto);canvas.dataset.wet=String(s.p.wet)
    if(page)return false
    if(s.stage===8&&s.age>=16)return false
-   if((s.stage===4||s.planning)&&!auto&&!holding&&!keys.size&&s.age-(s.planning?0:s.pours.at(-1)?.t??0)>1.55){
+   if((s.stage===4||s.planning)&&!auto&&!holding&&!keys.size&&s.age-s.changedAt>1.55){
      clearTimeout(timer)
      timer=window.setTimeout(()=>{idle=45;wake()},(45-idle)*1000)
      return false
    }
    return true
+ },(c,dt)=>{
+   if(!page)frame(dt)
+   fold.before(c,s)
  })
  canvas.tabIndex=-1;resize()
  print.onload=()=>wake()

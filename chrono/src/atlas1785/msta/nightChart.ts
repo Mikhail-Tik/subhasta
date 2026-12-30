@@ -1,11 +1,12 @@
 import {type C,paper,line,grad,patch,random} from './canvas'
 import {brush,oval,tone} from './cloth'
+import {rills} from './rills'
 import {arm,palm} from './boat'
 import {label} from './chart'
 import {engraving,warmScan} from './nightEngrave'
 import {pointing,type Night} from './nightJourney'
 import {clamp,fade} from './pilot'
-import {cols,rows,left,top,sx,sy,divide,cell,xOf,yOf,height,trail} from './water'
+import {cols,rows,left,top,sx,sy,cell,height} from './water'
 import {tvertsa,volgaOut,volgaIn,msta,mill,position} from './nightMap'
 
 const tan='#ffefc0',iron='#25372f',ink='#37210e'
@@ -230,17 +231,21 @@ function hillshade(){
 let relief:HTMLCanvasElement
 function pitcher(c:C,s:Night){
  hand??=palm();sleeve??=arm()
- const {x,y,pours,age}=s,dt=age-(pours.at(-1)?.t??-1),a=s.pouring?1:1-fade(dt/.76)
- c.save();c.translate(x,y)
+ const {cupX:x,cupY:y,age,tilt:a}=s
+ const pull=fade(s.away),angle=-.54+.64*a
+ c.save();c.translate(x,y-pull*(y+104))
  oval(c,'#37210c5b',36,5,33,8)
- if(a>0){
-   c.save();c.globalAlpha=a
-   oval(c,'#f5edceed',0,0,15,5);oval(c,'#326372',0,-1,9,2)
-   const drift=Math.sin(age*9)*3; c.beginPath();c.moveTo(2,-26-29*a);c.quadraticCurveTo(drift-4,-25,0,1);c.strokeStyle='#275260';c.lineWidth=9;c.stroke();c.strokeStyle='#a2e1ed';c.lineWidth=5;c.stroke()
-   for(let n=0;n<4;n++){const f=(n*.25+age*2.5)%1;oval(c,'#fff9dc',drift*f-1,f*(26+29*a)-26-29*a,1.55,3.8)}
+ if(a>.04&&pull<.1){
+   c.save();c.globalAlpha=fade((a-.04)/.64)*(1-pull*10)
+   const dx=clamp(s.x-x,-34,34),dy=clamp(s.y-y,-16,22)
+   oval(c,'#f5edceed',dx,dy,15,5);oval(c,'#326372',dx,dy-1,9,2)
+   const drift=Math.sin(age*9)*3
+   c.beginPath();c.moveTo(2,-26-29*a);c.quadraticCurveTo(drift-4+dx*.45,-25,dx,dy+1)
+   c.strokeStyle='#275260';c.lineWidth=9;c.stroke();c.strokeStyle='#a2e1ed';c.lineWidth=5;c.stroke()
+   for(let n=0;n<4;n++){const f=(n*.25+age*2.5)%1;oval(c,'#fff9dc',(drift+dx)*f-1,f*(26+29*a+dy)-26-29*a,1.55,3.8)}
    c.restore()
  }
- c.scale(x>965?-1:1,1);c.translate(2,-26-29*a);c.rotate(-.58+a*.65)
+ c.translate(2,-26-29*a);c.rotate(angle)
  c.lineCap='round'
  brush(c,'#522e19','M52 -33Q104 -68 75 -25L58 -8',12)
  brush(c,'#dc8a4f','M52 -36Q104 -68 75 -28L58 -10',6)
@@ -249,8 +254,18 @@ function pitcher(c:C,s:Night){
  brush(c,'#31190e','M0 0Q-5 -5 6 -31L10 -34Q15 -18 0 0')
  brush(c,'#fae0a1','M0 0Q-5 -5 6 -31L12 -36M22 -33Q28 -17 44 -7M24 -36Q31 -20 48 -9',2)
  brush(c,'#6c3b1b','M16 -9L13 -14Q10 -11 5 -9M18 -24L27 -12',2)
- c.translate(78,-32);c.scale(-.54,.54);c.rotate(-.46)
- c.drawImage(sleeve,0,0,975,360,-2460,-120,2216,240);c.drawImage(sleeve,973,0,467,360,-246,-120,311,240);c.drawImage(hand,-119,-71,165,143);c.restore()
+ // The grip rotates around the jug handle. The elbow enters from
+ // above the sheet, independently of how far the lip has tipped.
+ c.translate(78,-32);c.rotate(-angle)
+ c.scale(-.54,.54);c.rotate(1.02+.19*a-.17*(x-640)/460)
+ c.drawImage(sleeve,973,0,467,360,-246,-120,311,240)
+ c.save();c.translate(-223,0)
+ brush(c,tone(c,-500,-72,-510,194,'#797c63','#596754','#35463a','#1b2824'),
+  'M18 -56L-61 -86Q-186 -130 -287 -85Q-446 6 -1350 -399L-1500 14Q-475 248 -290 163Q-180 122 -27 74L19 69Z')
+ brush(c,'#28363385','M-266 138Q-160 57 -152 -27L-124 73L-29 38L-51 77ZM-230 -31Q-91 -75 -49 -24L-121 -40Z')
+ brush(c,'#e8c68945','M-244 -76Q-149 -103 -52 -67L-148 -77ZM-51 46L-132 73L-85 37Z')
+ c.restore()
+ c.drawImage(hand,-119,-71,165,143);c.restore()
 }
 
 function south(c:C){
@@ -273,37 +288,7 @@ function experiments(c:C,s:Night){
  c.strokeStyle='#59422a';c.strokeRect(left-11,top-12,w+22,h+24)
  c.drawImage(relief,left,top)
  c.lineJoin=c.lineCap='round'
- const running:number[]=[]
- c.beginPath()
- for(const {i,t} of s.pours){
-   const way=trail(i),head=clamp((s.age-t)/1.28)*(way.length-1)
-   c.moveTo(xOf(i),yOf(i))
-   for(let j=1;j<=head;j++){
-     if(j+1<=head&&way[j+1]-way[j]===way[j]-way[j-1])continue
-     c.lineTo(xOf(way[j]),yOf(way[j]))
-   }
-   if(head<way.length-1)running.push(way[Math.floor(head)])
- }
- c.strokeStyle='#133c43';c.lineWidth=6;c.stroke()
- c.strokeStyle='#a9e1e5';c.lineWidth=2.8;c.stroke()
- for(const k of running)oval(c,'white',xOf(k),yOf(k),5,5)
- for(const {i} of s.pours){
-   oval(c,'#fff2d3',xOf(i),yOf(i),5,5)
-   oval(c,'#24576a',xOf(i),yOf(i),3.6,3.6)
- }
- if(s.found){
-   c.beginPath()
-   for(const i of divide){c.moveTo(xOf(i),yOf(i));c.lineTo(xOf(i),yOf(i)+1)}
-   c.strokeStyle='#893719';c.lineWidth=5.6;c.stroke()
- }
- if(s.tracing.length){
-   c.beginPath()
-   for(const k of s.tracing)c.lineTo(xOf(k),yOf(k))
-   c.strokeStyle='#ffedbd';c.lineWidth=7;c.stroke()
-   c.strokeStyle='#90300f';c.lineWidth=4;c.stroke()
-   const last=s.tracing.at(-1)!
-   pin(c,xOf(last),yOf(last))
- }
+ rills(c,s)
  // A thin paper halo keeps heights legible where a stream crosses ink.
  c.save()
  c.font='600 23px "Cormorant Garamond",Georgia,serif';c.textAlign='center'
@@ -316,7 +301,12 @@ function experiments(c:C,s:Night){
  if(pointing(s)){
    oval(c,'#f8e8c4',s.x,s.y,6,6)
    oval(c,'#963714',s.x,s.y,4,4)
- }else pitcher(c,s)
+ }
+ if(s.away<1){
+   c.save();c.beginPath();c.rect(0,77,1280,643);c.clip();pitcher(c,s);c.restore()
+ }
+ c.fillStyle=grad(c,0,77,'#30251d','#453323','#785235');c.fillRect(0,0,1280,77)
+ line(c,'#e3c283',2,0,77,1280,77)
  south(c)
  tag(c,'К Волге',111,360,!!(s.seen&1));tag(c,'К Мсте',1152,360,!!(s.seen&2))
  if(s.seen&1)tag(c,'Каспийское море',322,558,false,24)
