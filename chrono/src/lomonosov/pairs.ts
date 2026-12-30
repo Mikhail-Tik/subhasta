@@ -1,10 +1,10 @@
-/* The free table's own knowledge: five substances, ten pairs, an indicator. Every answer is a line of the checked table
-   (briefs/stol-himika.md, section 2, with its sources); where there is no line there is no picture either: `unknown`. Nothing is guessed
+/* The free table's own knowledge: eight substances, twenty-eight pairs, an indicator, and lime water in a glass of its own for the gas. Every answer is a line of the checked table
+   (briefs/stol-himika.md, section 2; data/research/chemistry/reactions.json, with its sources); where there is no line there is no picture either: `unknown`. Nothing is guessed
    from a pair that looks alike. Amounts are in moles and grams; they are rounded only on the screen. */
-export const AR = { H: 1, N: 14, O: 16, S: 32, Cl: 35.5, K: 39, Fe: 56, Cu: 64 } as const;
+export const AR = { H: 1, C: 12, N: 14, O: 16, S: 32, Cl: 35.5, K: 39, Ca: 40, Fe: 56, Cu: 64 } as const;
 type El = keyof typeof AR;
-export type Stuff = 'vitriol' | 'potash' | 'ammonia' | 'acid' | 'iron';
-export type What = Stuff | 'water' | 'hydroxide' | 'basic' | 'complex' | 'potassium' | 'ammonium' | 'green' | 'copper' | 'chloride' | 'hydrogen' | 'salt' | 'sal';
+export type Stuff = 'vitriol' | 'potash' | 'ammonia' | 'acid' | 'iron' | 'carbonate' | 'chalk' | 'lime';
+export type What = Stuff | 'water' | 'hydroxide' | 'basic' | 'complex' | 'potassium' | 'ammonium' | 'green' | 'copper' | 'chloride' | 'hydrogen' | 'salt' | 'sal' | 'gas' | 'calcium';
 /** each thing by its atoms; the charge of the screen's formula is its own writing */
 export const OF: Record<What, { atoms: Partial<Record<El, number>>; says: string; name: string }> = {
   vitriol: { atoms: { Cu: 1, S: 1, O: 4 }, says: 'CuSO₄', name: 'сульфат меди(II)' },
@@ -12,6 +12,11 @@ export const OF: Record<What, { atoms: Partial<Record<El, number>>; says: string
   ammonia: { atoms: { N: 1, H: 3 }, says: 'NH₃', name: 'аммиак' },
   acid: { atoms: { H: 1, Cl: 1 }, says: 'HCl', name: 'соляная кислота' },
   iron: { atoms: { Fe: 1 }, says: 'Fe', name: 'железо' },
+  carbonate: { atoms: { K: 2, C: 1, O: 3 }, says: 'K₂CO₃', name: 'карбонат калия' },
+  chalk: { atoms: { Ca: 1, C: 1, O: 3 }, says: 'CaCO₃', name: 'карбонат кальция' },
+  lime: { atoms: { Ca: 1, O: 2, H: 2 }, says: 'Ca(OH)₂', name: 'гидроксид кальция' },
+  gas: { atoms: { C: 1, O: 2 }, says: 'CO₂', name: 'углекислый газ' },
+  calcium: { atoms: { Ca: 1, Cl: 2 }, says: 'CaCl₂', name: 'хлорид кальция' },
   water: { atoms: { H: 2, O: 1 }, says: 'H₂O', name: 'вода' },
   hydroxide: { atoms: { Cu: 1, O: 2, H: 2 }, says: 'Cu(OH)₂', name: 'гидроксид меди(II)' },
   basic: { atoms: { Cu: 2, O: 6, H: 2, S: 1 }, says: '(CuOH)₂SO₄', name: 'основный сульфат меди' },
@@ -33,9 +38,18 @@ export const STOCK: Record<Stuff, { share: number; now: string; then: string }> 
   ammonia: { share: .034, now: 'раствор аммиака', then: 'животная щёлочь' },
   acid: { share: .073, now: 'соляная кислота, разбавленная', then: 'соляной спирт' },
   iron: { share: 1, now: 'железо', then: 'железо' },
+  carbonate: { share: 1, now: 'карбонат калия', then: 'поташ' },
+  chalk: { share: 1, now: 'карбонат кальция', then: 'мел' },
+  lime: { share: .0016, now: 'известковая вода', then: 'известковая вода' },
 };
+/** what is put in dry and at one time, weighed beforehand, grams: a nail, a paper of potash, a lump of chalk; each of the last two is a tenth of a mole */
+export const DRY = { iron: 5.6, carbonate: 13.8, chalk: 10 } as const;
+export type Dry = keyof typeof DRY;
+export const dry = (k: Stuff): k is Dry => k in DRY;
+/** seconds in which most of it is done: iron slowly, chalk from its face inwards, potash in a rush; the seconds are ours */
+const PACE: Record<Dry, number> = { iron: 14, chalk: 8, carbonate: 4 };
 /** the nail put in, grams; what the glass holds */
-export const NAIL = 5.6, FULL = 160;
+export const NAIL = DRY.iron, FULL = 160;
 
 export type Sign = '↓' | '↑' | '';
 export interface Equation { left: readonly (readonly [What, number])[]; right: readonly (readonly [What, number, Sign?])[]; ion: string }
@@ -55,6 +69,24 @@ export const PAIRS: Record<string, Pair> = {
     equation: { left: [['potash', 1], ['acid', 1]], right: [['salt', 1], ['water', 1]], ion: 'H⁺ + OH⁻ = H₂O' } },
   [key('ammonia', 'acid')]: { no: 20, answer: 'hidden', why: 'Аммиак и кислота дали соль, и она растворилась. Над склянками от неё бывает белый дымок.',
     equation: { left: [['ammonia', 1], ['acid', 1]], right: [['sal', 1]], ion: 'NH₃ + H⁺ = NH₄⁺' } },
+  [key('carbonate', 'acid')]: { no: 13, answer: 'seen', sees: 'бурно идёт газ', why: 'Кислота вытеснила из поташа угольную кислоту, а она сразу распалась на воду и углекислый газ.',
+    equation: { left: [['carbonate', 1], ['acid', 2]], right: [['salt', 2], ['gas', 1, '↑'], ['water', 1]], ion: 'CO₃²⁻ + 2H⁺ = CO₂↑ + H₂O' } },
+  [key('chalk', 'acid')]: { no: 16, answer: 'seen', sees: 'мел шипит и тает', why: 'Мел в воде не растворяется, а в кислоте тает: его углерод уходит углекислым газом.',
+    equation: { left: [['chalk', 1], ['acid', 2]], right: [['calcium', 1], ['gas', 1, '↑'], ['water', 1]], ion: 'CaCO₃ + 2H⁺ = Ca²⁺ + CO₂↑ + H₂O' } },
+  [key('carbonate', 'lime')]: { no: 14, answer: 'seen', sees: 'белая муть', why: 'Кальций из известковой воды встретился с карбонатом, и вышел мел. Муть слабая: извести в этой воде очень мало.',
+    equation: { left: [['carbonate', 1], ['lime', 1]], right: [['chalk', 1, '↓'], ['potash', 2]], ion: 'Ca²⁺ + CO₃²⁻ = CaCO₃↓' } },
+  [key('lime', 'acid')]: { no: 19, answer: 'hidden', why: 'Известковая вода тоже щёлочь. С кислотой она дала соль и воду, и то и другое бесцветно.',
+    equation: { left: [['lime', 1], ['acid', 2]], right: [['calcium', 1], ['water', 2]], ion: 'H⁺ + OH⁻ = H₂O' } },
+  [key('potash', 'carbonate')]: { no: 0, answer: 'silent', why: 'В обоих калий, меняться им нечем.' },
+  [key('ammonia', 'carbonate')]: { no: 0, answer: 'silent', why: 'Что бы ни встретилось, всё растворимо: ни осадка, ни газа.' },
+  [key('iron', 'carbonate')]: { no: 0, answer: 'silent', why: 'Калий активнее железа, и железо его не вытеснит.' },
+  [key('potash', 'chalk')]: { no: 0, answer: 'silent', why: 'Мел почти нерастворим, и щёлочь его не трогает.' },
+  [key('ammonia', 'chalk')]: { no: 0, answer: 'silent', why: 'Мел почти нерастворим, а аммиак основание слабое.' },
+  [key('iron', 'chalk')]: { no: 0, answer: 'silent', why: 'Кальций активнее железа, и мел в воде не растворяется.' },
+  [key('carbonate', 'chalk')]: { no: 0, answer: 'silent', why: 'Оба карбонаты, меняться им нечем.' },
+  [key('chalk', 'lime')]: { no: 0, answer: 'silent', why: 'В обоих кальций, меняться им нечем.' },
+  [key('ammonia', 'lime')]: { no: 0, answer: 'silent', why: 'Обе склянки щелочные, меняться им нечем.' },
+  [key('iron', 'lime')]: { no: 0, answer: 'silent', why: 'В щелочной воде железо не меняется.' },
   [key('vitriol', 'acid')]: { no: 0, answer: 'silent', why: 'Не получается ни осадка, ни газа, ни воды: все ионы остались в растворе.' },
   [key('potash', 'ammonia')]: { no: 0, answer: 'silent', why: 'Обе склянки щелочные, меняться им нечем.' },
   [key('potash', 'iron')]: { no: 0, answer: 'silent', why: 'С разбавленной щёлочью железо не реагирует.' },
@@ -66,6 +98,8 @@ export const pair = (a: Stuff, b: Stuff): Pair => PAIRS[key(a, b)] ?? { no: -1, 
 export const SHEETS: Readonly<Record<string, { no: number; of: readonly [Stuff, Stuff]; says: string }>> = {
   'blue-precipitate': { no: 1, of: ['vitriol', 'potash'], says: 'Начните с купороса и щёлочи.' },
   'copper-nail': { no: 4, of: ['vitriol', 'iron'], says: 'Начните с купороса и железного гвоздя.' },
+  'lost-grams': { no: 13, of: ['acid', 'carbonate'], says: 'Начните с кислоты, потом поставьте стакан на весы.' },
+  'chalk-gas': { no: 16, of: ['acid', 'chalk'], says: 'Начните с кислоты, потом поставьте стакан на весы.' },
   neutral: { no: 18, of: ['potash', 'acid'], says: 'Начните со щёлочи и кислоты.' },
 };
 /** the exact words of the four answers */
@@ -97,20 +131,20 @@ export class Glass {
   /** drops of the indicator; the share of a slow doing that is done */
   drops = 0; done = 0;
   /** grams of gas gone */
-  get gone(): number { return this.lot().hydrogen ? this.lot().hydrogen! * molar('hydrogen') : 0; }
+  get gone(): number { const o = this.lot(); return (o.hydrogen ?? 0) * molar('hydrogen') + (o.gas ?? 0) * molar('gas'); }
   get put(): number { return this.order.reduce((s, k) => s + this.in[k]!, 0); }
   /** what the scales say: nothing is lost but the gas */
   get mass(): number { return this.put - this.gone; }
   /** the volume of liquid, as grams */
-  get wet(): number { return this.order.reduce((s, k) => s + (k === 'iron' ? 0 : this.in[k]!), 0); }
+  get wet(): number { return this.order.reduce((s, k) => s + (dry(k) ? 0 : this.in[k]!), 0); }
   /** 'yes', or why not: the glass is full, or a third thing would come to two */
   takes(k: Stuff): 'yes' | 'full' | 'unknown' {
-    if (k === 'iron' ? this.in.iron : this.wet >= FULL) return 'full';
+    if (dry(k) ? this.in[k] : this.wet >= FULL) return 'full';
     return this.order.includes(k) || this.order.length < 2 ? 'yes' : 'unknown';
   }
   add(k: Stuff, grams: number): void {
     if (this.takes(k) !== 'yes') return;
-    const more = k === 'iron' ? NAIL : Math.min(grams, FULL - this.wet), was = this.much;
+    const more = dry(k) ? DRY[k] : Math.min(grams, FULL - this.wet), was = this.much;
     if (!this.order.includes(k)) { this.order.push(k); this.in[k] = 0; }
     this.in[k]! += more;
     /* the slow doings go on from where they were: what is done is counted in moles */
@@ -126,9 +160,12 @@ export class Glass {
     const [a, b] = q.left.map(([w, n]) => [w as Stuff, this.mol(w as Stuff) / n] as const);
     return Math.abs(a![1] - b![1]) < 1e-6 ? null : a![1] < b![1] ? a![0] : b![0];
   }
-  /** metals work slowly, solutions at once */
-  get slow(): boolean { return this.order.includes('iron') && !!this.pair?.equation; }
-  step(dt: number): void { if (this.slow) this.done += (1 - this.done) * (1 - Math.exp(-dt / 14)); }
+  /** what is dry is eaten from its face, solutions meet at once; with lime water the potash is dissolved before one sees it */
+  get slow(): boolean { return !!this.pace; }
+  private get pace(): number { const k = this.order.find(dry); return k && this.pair?.equation && !this.order.includes('lime') ? PACE[k] : 0; }
+  step(dt: number): void { const p = this.pace; if (p) { this.done = Math.min(1, 1.05 - (1.05 - this.done) * Math.exp(-dt / p)); /* slower and slower, and yet it comes to an end */ } }
+  /** grams of gas that leave in a second, now */
+  get breath(): number { const p = this.pace; return p && this.lot().gas !== undefined ? this.much * (1 - this.done) / p * molar('gas') : 0; }
   lot(): Lot {
     const o: Lot = {}; for (const k of this.order) o[k] = this.mol(k);
     const q = this.pair?.equation; if (!q) return o;
@@ -148,16 +185,18 @@ export class Glass {
   look(): Look {
     const o = this.lot(), v = Math.max(1, this.wet), free = (w: What): number => (o[w] ?? 0) / v * 1000;
     const nail = this.order.includes('iron'), blue = free('vitriol') / 1.0, deep = free('complex') / 1.0, green = (free('green') + free('chloride')) / 1.0;
+    const milk = this.order.includes('chalk') ? 0 : (o.chalk ?? 0) * molar('chalk');
     const down = (o.hydroxide ?? 0) * molar('hydroxide') + (o.basic ?? 0) * molar('basic');
-    const alkali = (o.potash ?? 0) + (o.ammonia ?? 0) > 1e-5, copper = this.order.includes('vitriol');
-    return { blue, deep, green, down, nail, coat: nail && copper ? clamp(this.done * 1.6) : 0, gas: nail && this.order.includes('acid') ? clamp((o.acid ?? 0) / .04) * clamp((o.iron ?? 0) / .01) : 0,
+    const alkali = (o.potash ?? 0) + (o.ammonia ?? 0) + (o.lime ?? 0) + (this.wet > 1 ? o.carbonate ?? 0 : 0) > 1e-5, copper = this.order.includes('vitriol');
+    return { blue, deep, green, down, nail, coat: nail && copper ? clamp(this.done * 1.6) : 0, gas: nail && this.order.includes('acid') ? clamp((o.acid ?? 0) / .04) * clamp((o.iron ?? 0) / .01) : clamp(this.breath / .55) ** .6,
+      milk: clamp(milk / .11), left: this.order.includes('chalk') ? (o.chalk ?? 0) / Math.max(1e-9, this.mol('chalk')) : this.order.includes('carbonate') ? (this.wet > 3 && !this.slow ? 0 : (o.carbonate ?? 0) / Math.max(1e-9, this.mol('carbonate'))) : 0,
       smoke: this.order.includes('ammonia') && this.order.includes('acid'), crimson: this.drops > 0 && alkali && !copper ? 1 : 0 };
   }
   /** the indicator in a glass with copper is not in the table */
   get tint(): 'yes' | 'unknown' { return this.order.includes('vitriol') ? 'unknown' : 'yes'; }
   empty(): void { for (const k of this.order) delete this.in[k]; this.order.length = 0; this.drops = this.done = 0; }
 }
-export interface Look { blue: number; deep: number; green: number; /** grams of sediment */ down: number; nail: boolean; coat: number; gas: number; smoke: boolean; crimson: number }
+export interface Look { blue: number; deep: number; green: number; /** grams of sediment */ down: number; nail: boolean; coat: number; gas: number; /** a white cloud, 0 to 1 */ milk: number; /** how much of the lump or the powder is still there, 0 to 1 */ left: number; smoke: boolean; crimson: number }
 
 /** the problem made of the viewer's own glass: what ended first, and how much fell */
 export function problem(g: Glass): { ask: string; told: string; mass: number; rows: readonly { w: What; was: number; now: number }[]; ends: Stuff } | null {
@@ -168,3 +207,29 @@ export function problem(g: Glass): { ask: string; told: string; mass: number; ro
     ask: `К ${one(g.in[a]!)} г раствора сульфата меди(II) с массовой долей ${of(a)} % прилили ${one(g.in[b]!)} г раствора гидроксида калия с массовой долей ${of(b)} %. Найдите массу осадка.`,
     told: `CuSO₄: ${one(g.in[a]!)} · ${STOCK[a].share.toString().replace('.', ',')} : ${molar(a)} = ${mol(na)} моль. KOH: ${one(g.in[b]!)} · ${STOCK[b].share.toString().replace('.', ',')} : ${molar(b)} = ${mol(nb)} моль. По уравнению на ${mol(na)} моль соли нужно ${mol(2 * na)} моль щёлочи. ${end === a ? 'Щёлочь в избытке, считаем по соли' : 'Щёлочи не хватает, считаем по ней'}: ${mol(m)} моль осадка, ${mol(m)} · ${molar('hydroxide')} = ${one(m * molar('hydroxide'))} г.` };
 }
+
+/** Lime water in a glass of its own. The gas is poured over it like water: it is half as heavy again as air (44 against 29) and lies in the
+ *  glass where it was made. A little of it makes chalk and the water is white, much more and the chalk goes into solution again
+ *  (reactions.json B5, three sources). How much of what is poured the water takes up is our number. */
+export class Trap {
+  static readonly WATER = 60; static readonly TAKES = .3;
+  /** moles of gas taken up */
+  took = 0;
+  get lime(): number { return Trap.WATER * STOCK.lime.share / molar('lime'); }
+  /** 0 clear, 1 as white as it can be */
+  get white(): number { const x = this.took / this.lime; return clamp(x <= 1 ? x : 2 - x); }
+  /** it was white and is clear again */
+  get cleared(): boolean { return this.took / this.lime > 1.9; }
+  lead(mol: number): void { this.took += mol * Trap.TAKES; }
+  fresh(): void { this.took = 0; }
+}
+/** moles of the gas that can lie in the glass over the liquid, `room` millilitres of it; some air is always mixed in, that share is ours */
+export const lying = (g: Glass, room: number): number => Math.min(g.gone / molar('gas'), Math.max(0, room) / 24000 * .7);
+/** the exam's question on the gas of this very glass */
+export function gasProblem(g: Glass): { ask: string; told: string } | null {
+  const k = g.order.includes('carbonate') ? 'carbonate' : g.order.includes('chalk') ? 'chalk' : null; if (!k || !g.order.includes('acid') || g.ends === 'acid') return null;
+  const one = (x: number): string => String(+x.toFixed(1)).replace('.', ','), n = g.much;
+  return { ask: `В избыток соляной кислоты опустили ${one(g.in[k]!)} г ${k === 'chalk' ? 'карбоната кальция' : 'карбоната калия'}. Какой объём газа (н. у.) выделился?`,
+    told: `${OF[k].says}: ${one(g.in[k]!)} : ${molar(k)} = ${one(n)} моль. По уравнению газа столько же: ${one(n)} · 22,4 = ${String(+(n * 22.4).toFixed(2)).replace('.', ',')} л. Масса газа ${one(n)} · 44 = ${one(n * 44)} г: их и не хватило на весах.` };
+}
+export const CAUGHT: Equation = { left: [['gas', 1], ['lime', 1]], right: [['chalk', 1, '↓'], ['water', 1]], ion: 'CO₂ + Ca²⁺ + 2OH⁻ = CaCO₃↓ + H₂O' };

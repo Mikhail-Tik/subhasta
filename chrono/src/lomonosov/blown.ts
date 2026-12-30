@@ -33,6 +33,7 @@ uniform vec2 strike;
 uniform vec4 flow, falls;             // a stream inside it: where it meets the level and how thick; the way it comes down
 uniform vec4 fire;                    // the coals: where, and how wide
 uniform mat4 rod; uniform float rods; // a smith's nail standing in it: from the vessel's measure to the nail's own; none: 0
+uniform float fizz, lump, milk;          // how hard gas rises through it; instead of a nail a lump of chalk so wide, centimetres; how white the liquid is of chalk too fine to be seen
 uniform vec4 red;                     // the copper that settles on it, and how much of it is there
 varying vec3 vP, vN; varying float vY;
 uniform float brim;
@@ -99,6 +100,7 @@ float bore(float y) {
 }
 /* the nail: a square shaft drawn thin, a head struck flat */
 float nailAt(vec3 p) {
+  if (lump > 0.) { vec3 q = p / lump; return (length(q * vec3(.86, 1.18, 1.)) - 1. + .20 * (n3(q * 1.7 + 4.) - .5) + .10 * (n3(q * 4.3) - .5) + .035 * (n3(q * 13.) - .5)) * lump * .72; }
   vec2 q = abs(vec2(p.x - .05 * sin(p.y * 1.6), p.z)); float w = mix(.05, .185, clamp((p.y + 5.8) / 5.8, 0., 1.)), crust = .05 * red.a * n3(p * 8.);
   float a = max(max(q.x, q.y) - w, abs(p.y + 2.9) - 2.9), b = max(length(p.xz) - .52, abs(p.y - .08) - .14);
   return min(a, b) - crust;
@@ -108,7 +110,7 @@ float nailOn(vec3 o, vec3 d, float far, out vec3 n) {
   n = vec3(0.); if (rods < .5) return -1.;
   vec3 a = (rod * vec4(o, 1.)).xyz, k = mat3(rod) * d;
   /* a tight barrel round it first: most rays pass by */
-  float A = dot(k.xz, k.xz), B = dot(a.xz, k.xz), C = dot(a.xz, a.xz) - .38, D = B * B - A * C; if (D < 0. || A < 1e-6) return -1.;
+  float A = dot(k.xz, k.xz), B = dot(a.xz, k.xz), C = dot(a.xz, a.xz) - (lump > 0. ? lump * lump * 1.9 : .38), D = B * B - A * C; if (D < 0. || A < 1e-6) return -1.;
   float t = max(0., (-B - sqrt(D)) / A), end = min(far, (-B + sqrt(D)) / A);
   for (int i = 0; i < 28; i++) {
     if (t > end) return -1.;
@@ -121,6 +123,7 @@ float nailOn(vec3 o, vec3 d, float far, out vec3 n) {
 /* its own colour: dark iron, and the copper that takes it over in grains, a matt red */
 vec3 nailLit(vec3 p, vec3 n, vec3 d, vec3 sky, vec3 glow, vec3 sun, float deep) {
   vec3 q = (rod * vec4(p, 1.)).xyz; float g = n3(q * 7.) * .6 + n3(q * 19.) * .4, on = p.y < level.w + .15 ? smoothstep(1. - red.a - .15, 1.12 - red.a, g) : 0.;
+  if (lump > 0.) { vec3 c = vec3(.78, .76, .69) * (.80 + .22 * n3(q * 9.) + .16 * n3(q * 26.)); return c * (sky * (.30 + .75 * smoothstep(-.5, 1., n.y)) + glow * (.10 + .9 * max(0., dot(n, sun)))) * exp(-takes * deep); }
   vec3 c = mix(mix(vec3(.105, .10, .10), vec3(.035, .03, .027), smoothstep(.3, .7, g)), red.rgb * (.45 + .95 * n3(q * 31.)), on), wet = exp(-takes * deep);
   float back = pow(max(0., dot(reflect(d, n), normalize(sun + vec3(0., .4, 0.)))), 14.);
   return c * (sky * (.22 + .55 * smoothstep(-.4, 1., n.y) + .28 * max(0., -dot(n, d))) + glow * (.12 + 1.1 * max(0., dot(n, sun)))) * wet + (sky + glow) * back * mix(.09, .03, on) * wet;
@@ -218,6 +221,18 @@ void main() {
           float mist = fallen * (1. - .85 * smoothstep(0., .8, settled)) * .055 * len; sum += thru * mist * sediment * (sky * .8 + glow * .35); thru *= exp(-mist);
         }
         thru *= exp(-takes * len);
+        if (fizz > .01) {
+          /* gas: beads that rise, layer behind layer, small at the foot and larger on the way; the top is covered with them */
+          float wide = .16 + .10 * fizz;
+          for (int i = 0; i < 9; i++) { float s = len * (float(i) + .5) / 9.; vec3 q = o + d * s; float k = float(i) * 3.7, high = clamp((q.y - .7) / max(.5, level.w - .7), 0., 1.);
+            vec3 c = vec3(q.x + .05 * sin(time * 7. + q.y * 3. + k), q.y - time * (7. + 4. * hash(vec3(floor(q.xz / .34), k))), q.z) / .34, e = floor(c), h = vec3(hash(e + k), hash(e + k + 7.), hash(e + k + 13.)); if (h.x > fizz * .62) continue;
+            float R = (.10 + .20 * h.y) * mix(.55, 1.15, high); vec3 m = (fract(c) - .5) - (h - .5) * .3; m -= d * dot(m, d); float l = length(m) / R; if (l > 1.) continue;
+            float rim = smoothstep(.55, .95, l), spark = smoothstep(.34, .10, length(m / R - vec3(-.25, .30, -.12))); float al = (.10 + .62 * rim) * smoothstep(1., .92, l) * (.45 + .55 * fizz);
+            sum += thru * (al * (sky * 1.05 + glow * .5) * (.55 + .6 * rim) + spark * (sky + glow) * .9); thru *= 1. - al * .8; }
+          float up1 = level.w - (o.y + d.y * (d.y > 0. ? len : 0.)), thick = .10 + .62 * fizz; if (up1 < thick) { vec3 q = o + d * (d.y > 0. ? max(0., len - max(0., thick - up1) / max(d.y, .25)) : 0.);
+            float f1 = n3(vec3(q * 8.) + vec3(0., -time * 1.7, 0.)), f2 = n3(q * 21. + vec3(time * .9, -time * 2., 0.)), a = smoothstep(thick, thick * .35, up1) * smoothstep(.30, .55, f1 * .55 + f2 * .45 + .22 * fizz) * min(1., fizz * 1.6) * .82; sum += thru * a * (sky * (.75 + .5 * f2) + glow * .42) * .92; thru *= 1. - a; }
+        }
+        if (milk > 0.) { float a = 1. - exp(-milk * 1.15 * len); sum += thru * a * vec3(.88, .89, .86) * (sky * (.62 + .30 * smoothstep(-1., 1., d.y)) + glow * (.16 + .34 * max(0., dot(d, sun)))); thru *= 1. - a; }
         /* the solution itself gives a little of the light back, in its own colour */
         sum += thru * (sky * .55 + glow * .22) * exp(-takes * 1.1) * .034 * len;
         if (tn > 0. && !lies) { vec3 b1 = o + d * len; sum += thru * nailLit(b1, nn, d, sky, glow, sun, min(1.2, max(0., level.w - b1.y)) * .7); gl_FragColor = vec4(sum, 1.); return; }
@@ -293,7 +308,7 @@ export function blower(f: Finishes, room: T.Texture, coals: T.Vector3, stone: nu
     const geometry = new T.LatheGeometry(at.map((p) => new T.Vector2(p.x / 100, p.y / 100)), 96);
     const u: Record<string, T.IUniform> = { ...base, mine: { value: new T.Vector2(-1, -1) }, inv: { value: new T.Matrix4() }, line: { value: full.line }, count: { value: full.at.length }, lip: { value: lip }, most: { value: NEAR[1] }, brim: { value: (lip - .5) / (at.length - 1) },
       level: { value: new T.Vector4(0, 1, 0, 0) }, wall: { value: new T.Vector3(...wall) }, takes: { value: new T.Vector3(...takes) }, sediment: { value: new T.Vector3(.5, .7, .6) }, filled: { value: part > 0 ? 1 : 0 }, full: { value: part }, seed: { value: 3.7 + seed++ * 5.3 },
-      fallen: { value: 0 }, rod: { value: new T.Matrix4() }, rods: { value: 0 }, red: { value: new T.Vector4(.60, .115, .035, 0) }, settled: { value: 0 }, fresh: { value: 0 }, sunk: { value: 0 }, flow: { value: new T.Vector4() }, falls: { value: new T.Vector4(0, 1, 0, 0) }, ripple: { value: 0 }, strike: { value: new T.Vector2() } };
+      fallen: { value: 0 }, rod: { value: new T.Matrix4() }, rods: { value: 0 }, fizz: { value: 0 }, lump: { value: 0 }, milk: { value: 0 }, red: { value: new T.Vector4(.60, .115, .035, 0) }, settled: { value: 0 }, fresh: { value: 0 }, sunk: { value: 0 }, flow: { value: new T.Vector4() }, falls: { value: new T.Vector4(0, 1, 0, 0) }, ripple: { value: 0 }, strike: { value: new T.Vector2() } };
     const mesh = new T.Mesh(geometry, new T.ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms: u, side: T.FrontSide }));
     /* its nearest side first, in depth alone: the ray is then followed once for a point, not again for the wall behind */
     const front = new T.Mesh(geometry, new T.ShaderMaterial({ vertexShader: VERT, fragmentShader: 'void main() { gl_FragColor = vec4(0.); }', colorWrite: false })); front.renderOrder = -5; mesh.add(front);

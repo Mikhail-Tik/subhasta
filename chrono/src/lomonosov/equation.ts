@@ -2,7 +2,7 @@ import { balanced, atoms, OF, type Equation } from './pairs';
 
 /* The equation of today, put together by the viewer: the numbers before the formulas are his, one touch adds one. The atoms on both sides
    are counted under it; when they agree the scales are level and the line is his own. */
-const EL = { H: 'водорода', N: 'азота', O: 'кислорода', S: 'серы', Cl: 'хлора', K: 'калия', Fe: 'железа', Cu: 'меди' } as const;
+const EL = { H: 'водорода', C: 'углерода', Ca: 'кальция', N: 'азота', O: 'кислорода', S: 'серы', Cl: 'хлора', K: 'калия', Fe: 'железа', Cu: 'меди' } as const;
 export function equation(q: Equation, done: () => void): HTMLElement {
   const box = document.createElement('div'), line = document.createElement('div'), foot = document.createElement('div');
   box.className = 'lm-eq'; foot.className = 'lm-count'; box.append(line, foot);
