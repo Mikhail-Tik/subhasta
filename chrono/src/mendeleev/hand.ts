@@ -1,0 +1,101 @@
+import * as T from 'three';
+import bin from './hand.bin?url&no-inline';
+import info from './hand.json';
+import normalPic from './hand-normal.webp?url&no-inline';
+import skinPic from './hand-skin.webp?url&no-inline';
+import { ease } from './hours';
+
+/* hand.ts — his own two hands, seen as one sees one's own. The meshes and the ways the fingers stand come from tools/mendeleev/hand.py: the
+   hand is told from the wrist, fingers down −y, palm to +x, thumb to +z; the left is the mirror of the right. The page's unit is ten centimetres. */
+const S = 10, FORE = 2.62, UPPER = 3.0;
+export type Way = keyof typeof info.poses;
+const POSES = info.poses as unknown as Record<Way, { turns: number[][]; at?: number[]; x?: number[]; y?: number[]; z?: number[]; tip?: number[] }>;
+export interface Key { /** when it is there */ t: number; at: T.Vector3; turn: T.Quaternion; way: Way; /** how high it goes over on its way here */ arc?: number }
+const q0 = new T.Quaternion(), q1 = new T.Quaternion(), v0 = new T.Vector3(), v1 = new T.Vector3(), v2 = new T.Vector3(), v3 = new T.Vector3(), v4 = new T.Vector3(), m0 = new T.Matrix4(), one = new T.Vector3(1, 1, 1);
+
+const NOISE = `float hh(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float hn(vec2 p) { vec2 i = floor(p), f = p - i; f = f * f * (3. - 2. * f); return mix(mix(hh(i), hh(i + vec2(1,0)), f.x), mix(hh(i + vec2(0,1)), hh(i + vec2(1,1)), f.x), f.y); }`;
+
+export async function hands(scene: T.Scene) {
+  const [r, skin, bump] = await Promise.all([fetch(bin).then((x) => { if (!x.ok) throw new Error(bin); return x.arrayBuffer(); }), new T.TextureLoader().loadAsync(skinPic), new T.TextureLoader().loadAsync(normalPic)]);
+  skin.colorSpace = T.SRGBColorSpace; skin.anisotropy = bump.anisotropy = 8;
+  const part = (n: 'hand' | 'sleeve' | 'cuff'): T.BufferGeometry => {
+    const p = info.parts[n] as Record<string, number[]>, g = new T.BufferGeometry(), f = (k: string): Float32Array => new Float32Array(r, p[k]![0], p[k]![1]);
+    g.setAttribute('position', new T.BufferAttribute(f('position'), 3)); g.setAttribute('normal', new T.BufferAttribute(f('normal'), 3)); g.setIndex(new T.BufferAttribute(new Uint16Array(r, p.index![0], p.index![1]), 1));
+    if (p.uv) { g.setAttribute('uv', new T.BufferAttribute(f('uv'), 2)); g.setAttribute('skinIndex', new T.BufferAttribute(new Uint8Array(r, p.joint![0], p.joint![1]), 4)); g.setAttribute('skinWeight', new T.BufferAttribute(new Uint8Array(r, p.weight![0], p.weight![1]), 4, true)); }
+    return g;
+  };
+  const G = { hand: part('hand'), sleeve: part('sleeve'), cuff: part('cuff') };
+  const flesh = new T.MeshPhysicalMaterial({ map: skin, normalMap: bump, normalScale: new T.Vector2(.9, .9), color: 0xffe9dc, roughness: .52, sheen: .25, sheenRoughness: .5, sheenColor: new T.Color(0x8a3a20) });
+  /* the light goes a little way into it and comes out red */
+  flesh.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `{ float e = 1. - abs(dot(normal, normalize(vViewPosition))); outgoingLight += diffuseColor.rgb * vec3(.045, .012, .006) * (.4 + e); }\n#include <opaque_fragment>`); };
+  const cloth = (c: number, weave: number, rough: number, sheen: number, bend: { value: T.Matrix4 }): T.MeshPhysicalMaterial => {
+    const m = new T.MeshPhysicalMaterial({ color: c, roughness: rough, sheen, sheenRoughness: .55, sheenColor: new T.Color(0x6b5138), side: T.DoubleSide });
+    m.onBeforeCompile = (s) => {
+      s.uniforms.bend = bend;      /* past the elbow the sleeve goes with the upper arm */
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vQ; uniform mat4 bend;').replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nfloat past = smoothstep(.205, .315, position.y); objectNormal = normalize(mix(objectNormal, mat3(bend) * objectNormal, past));').replace('#include <begin_vertex>', '#include <begin_vertex>\nvQ = position; transformed = mix(transformed, (bend * vec4(transformed, 1.)).xyz, past);');
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vQ;\n${NOISE}`).replace('#include <color_fragment>', `vec2 w = vec2(atan(vQ.x, vQ.z) * .05, vQ.y) * ${weave.toFixed(1)}; float th = .5 + .5 * sin((w.x + w.y) * 6.283); float fz = hn(w * 2.1) * .5 + hn(w * .31) * .5; diffuseColor.rgb *= .62 + .30 * th + .42 * fz;`)
+        .replace('#include <normal_fragment_maps>', `normal = normalize(normal + vec3(cos((w.x + w.y) * 6.283) * .10 + (hn(w * 1.3) - .5) * .30, (hn(w * 1.3 + 9.) - .5) * .30, 0.));`);
+    };
+    return m;
+  };
+  const wools: T.Material[] = [], linen = cloth(0xe2dccd, 1500, .86, .15, { value: new T.Matrix4() });
+
+  const make = (side: 1 | -1) => {
+    /* `side` 1 is the right hand. The mirror turns the picture, not the reckoning: all is told for the right and mirrored over x */
+    const whole = new T.Group(), root = new T.Bone(), bones: T.Bone[] = [];
+    whole.scale.x = side; scene.add(whole);
+    const J = info.joints.map((p) => new T.Vector3(...(p as [number, number, number])));
+    J.forEach((p, i) => { const b = new T.Bone(); b.rotation.order = 'YXZ'; if (i % 3) { b.position.copy(p).sub(J[i - 1]!); bones[i - 1]!.add(b); } else { b.position.copy(p); root.add(b); } bones.push(b); });
+    const wrist = new T.Bone(); root.add(wrist); bones.push(root, wrist);
+    const mesh = new T.SkinnedMesh(G.hand, flesh); mesh.add(root); mesh.bind(new T.Skeleton(bones, [...J.map((p) => new T.Matrix4().makeTranslation(-p.x, -p.y, -p.z)), new T.Matrix4(), new T.Matrix4()]), new T.Matrix4());
+    mesh.frustumCulled = false; mesh.castShadow = mesh.receiveShadow = true; mesh.matrixAutoUpdate = false;
+    const bend = { value: new T.Matrix4() }, wool = cloth(0x5a4a3b, 520, .92, .9, bend); wools.push(wool);
+    const sleeve = new T.Group(), a = new T.Mesh(G.sleeve, wool), b = new T.Mesh(G.cuff, linen); for (const x of [a, b]) { x.castShadow = x.receiveShadow = true; x.frustumCulled = false; sleeve.add(x); } sleeve.matrixAutoUpdate = false;
+    whole.add(mesh, sleeve);
+    const turns = Object.fromEntries(Object.entries(POSES).map(([k, p]) => [k, p.turns.map((v) => new T.Quaternion().setFromEuler(new T.Euler(v[0], v[1], v[2], 'YXZ')))])) as Record<Way, T.Quaternion[]>;
+    const E = new T.Vector3(), up = new T.Vector3(), X = new T.Vector3(), Z = new T.Vector3();
+    return {
+      whole,
+      /** the hand at a wrist and a turn, its fingers between two ways, its elbow where two bones let it (all told for a right hand) */
+      set(at: T.Vector3, turn: T.Quaternion, from: Way, to: Way, k: number, shoulder: T.Vector3, out: T.Vector3, t: number): void {
+        mesh.matrix.compose(at, turn, one.setScalar(S)); one.setScalar(1);
+        for (let f = 0; f < 5; f++) for (let i = 0; i < 3; i++) {
+          /* the little finger leaves last and the thumb first; at rest they are never quite still */
+          const late = [0, .04, .10, .16, .22][f]!, u = ease(late, .78 + late, k), n = f * 3 + i;
+          bones[n]!.quaternion.slerpQuaternions(turns[from][n]!, turns[to][n]!, u).multiply(q0.setFromAxisAngle(Z.set(0, 0, 1), .016 * Math.sin(t * (.7 + f * .13) + f * 1.9 + i)));
+        }
+        const d = v0.copy(at).sub(shoulder), L = Math.min(d.length(), FORE + UPPER - .06); d.normalize(); const x = (UPPER * UPPER - FORE * FORE + L * L) / (2 * L), h = Math.sqrt(Math.max(1e-5, UPPER * UPPER - x * x));
+        /* of all the ways to bend, the nearest to the side it leans to that keeps the elbow over the desk */
+        v1.copy(out).addScaledVector(d, -out.dot(d)).normalize(); const low = shoulder.y + d.y * x; let go = 0; for (let i = 0; i < 40; i++) { go = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * .08; if (low + v2.copy(v1).applyAxisAngle(d, go).y * h > .62) break; }
+        E.copy(v1.applyAxisAngle(d, go)).multiplyScalar(h).addScaledVector(d, x).add(shoulder);
+        /* the sleeve lies along the forearm, its top to the light, and rolls half as far as the hand does */
+        const Y = v1.copy(E).sub(at).normalize(); up.set(0, 1, 0).addScaledVector(v2.set(-1, 0, 0).applyQuaternion(turn), .55); up.addScaledVector(Y, -up.dot(Y)).normalize(); Z.copy(up).negate(); X.crossVectors(Y, Z);
+        sleeve.matrix.makeBasis(X, Y, Z).scale(one.set(S * .88, S, S * .88)).setPosition(at.x - Y.x * .04, at.y - Y.y * .04, at.z - Y.z * .04); one.setScalar(1);
+        /* the forearm under the sleeve, and the upper arm from the elbow on */
+        v2.copy(up).negate(); wrist.quaternion.copy(q1.copy(turn).invert()).multiply(q0.setFromRotationMatrix(m0.makeBasis(v2, Y, v3.crossVectors(v2, Y))));
+        const U = v3.copy(shoulder).sub(E).normalize(), u = v2.set(U.dot(X), U.dot(Y), U.dot(Z)); q0.setFromUnitVectors(v4.set(0, 1, 0), u); bend.value.makeRotationFromQuaternion(q0).multiply(m0.makeTranslation(0, -FORE / S, 0)); bend.value.premultiply(m0.makeTranslation(0, FORE / S, 0));
+      },
+    };
+  };
+  const right = make(1), left = make(-1);
+  return {
+    right, left,
+    dispose(): void { for (const g of Object.values(G)) g.dispose(); for (const m of [flesh, linen, ...wools]) m.dispose(); skin.dispose(); bump.dispose(); right.whole.removeFromParent(); left.whole.removeFromParent(); },
+  };
+}
+
+/** where the wrist is and how it is turned, for a held flat thing, fingers over it and the thumb beneath: `up` through it, `back` from its edge to the hand */
+export function holds(edge: T.Vector3, up: T.Vector3, back: T.Vector3, at: T.Vector3, turn: T.Quaternion): void {
+  const p = POSES.hold, x = v0.copy(up).normalize(), y = v1.copy(back).addScaledVector(x, -back.dot(x)).normalize(), z = v2.crossVectors(x, y);
+  m0.makeBasis(x, y, z); q0.setFromRotationMatrix(m0);
+  m0.makeBasis(new T.Vector3(...(p.x as [number, number, number])), new T.Vector3(...(p.y as [number, number, number])), new T.Vector3(...(p.z as [number, number, number]))); q1.setFromRotationMatrix(m0).invert();
+  turn.copy(q0).multiply(q1); at.set(...(p.at as [number, number, number])).multiplyScalar(-S).applyQuaternion(turn).add(edge);
+}
+/** a hand by where its palm looks and where its fingers go */
+export function facing(palm: T.Vector3, fingers: T.Vector3, turn = new T.Quaternion()): T.Quaternion {
+  const y = v0.copy(fingers).normalize().negate(), x = v1.copy(palm).addScaledVector(y, -palm.dot(y)).normalize(), z = v2.crossVectors(x, y);
+  return turn.setFromRotationMatrix(m0.makeBasis(x, y, z));
+}
+/** the wrist, when the forefinger's tip is there */
+export const pushes = (tip: T.Vector3, turn: T.Quaternion, out: T.Vector3): T.Vector3 => out.set(...(POSES.push.tip as [number, number, number])).multiplyScalar(-S).applyQuaternion(turn).add(tip);

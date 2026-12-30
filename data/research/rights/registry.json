@@ -1,8 +1,8 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 403,
-  "open": 403,
+  "pictures": 406,
+  "open": 406,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
@@ -524,6 +524,54 @@
    "status": "open"
   },
   {
+   "key": "dream-hand-normal",
+   "file": "chrono/src/mendeleev/hand-normal.webp",
+   "used": [
+    "chrono/src/mendeleev (ChronoGlobe, Менделеев, сон о таблице)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/mendeleev, Blender). The only outside part is the human body and its skin: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Сон о таблице: рельеф кожи рук",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 494,
+   "h": 768,
+   "kb": 39,
+   "status": "open"
+  },
+  {
+   "key": "dream-hand-skin",
+   "file": "chrono/src/mendeleev/hand-skin.webp",
+   "used": [
+    "chrono/src/mendeleev (ChronoGlobe, Менделеев, сон о таблице)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/mendeleev, Blender). The only outside part is the human body and its skin: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Сон о таблице: цвет кожи рук",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 494,
+   "h": 768,
+   "kb": 28,
+   "status": "open"
+  },
+  {
+   "key": "dream-sleeper",
+   "file": "chrono/src/mendeleev/sleeper.webp",
+   "used": [
+    "chrono/src/mendeleev (ChronoGlobe, Менделеев, сон о таблице)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/mendeleev, Blender). The only outside part is the human body and its skin: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Сон о таблице: спящий за столом, лица не видно",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 1200,
+   "h": 600,
+   "kb": 53,
+   "status": "open"
+  },
+  {
    "key": "fumeur",
    "file": "chrono/src/data/eras/timemachine/prechistenka/fumeur.webp",
    "used": [
@@ -555,7 +603,7 @@
    "use": "chronoglobe",
    "w": 1920,
    "h": 800,
-   "kb": 22,
+   "kb": 14,
    "status": "open"
   },
   {
@@ -571,7 +619,7 @@
    "use": "chronoglobe",
    "w": 1200,
    "h": 540,
-   "kb": 66,
+   "kb": 60,
    "status": "open"
   },
   {

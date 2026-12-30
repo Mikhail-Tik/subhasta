@@ -1,0 +1,36 @@
+{
+ "asof": "2026-12-29",
+ "what": "Картинки сцены «Сон о таблице» (chrono/src/mendeleev). Их считают программы проекта, как и формы веществ в things.bin и рук в hand.bin. Чужое одно: тело и кожа MakeHuman, CC0.",
+ "items": [
+  {
+   "key": "dream-sleeper",
+   "file": "chrono/src/mendeleev/sleeper.webp",
+   "title": "Сон о таблице: спящий за столом, лица не видно",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/mendeleev, Blender). The only outside part is the human body and its skin: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/mendeleev (ChronoGlobe, Менделеев, сон о таблице)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "dream-hand-skin",
+   "file": "chrono/src/mendeleev/hand-skin.webp",
+   "title": "Сон о таблице: цвет кожи рук",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/mendeleev, Blender). The only outside part is the human body and its skin: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/mendeleev (ChronoGlobe, Менделеев, сон о таблице)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "dream-hand-normal",
+   "file": "chrono/src/mendeleev/hand-normal.webp",
+   "title": "Сон о таблице: рельеф кожи рук",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/mendeleev, Blender). The only outside part is the human body and its skin: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/mendeleev (ChronoGlobe, Менделеев, сон о таблице)",
+   "read": "2026-12-29"
+  }
+ ]
+}

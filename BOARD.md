@@ -231,9 +231,9 @@
 `chrono/src/data/eras/timemachine/mendeleev-1869.ts`. Замысел: `/mnt/project-files/briefs/mendeleev-son.md`, `mendeleev.md`.
 
 ### MEN-1 P1 Сон о таблице: проба на 30 секунд
-- status: claimed · сценарий и проба, в main только после приёмки координатора
+- status: claimed · проба понравилась автору (30 дек); второй ряд Al–Cl переделан крупно, у всех один объём, ждёт взгляда координатора; потом пробуждение; в main только после приёмки
 - owner: Claude, поток «Менделеев» · 2026-12-29 UTC · branch: `claude/mendeleev-1`
-- files: полоса MEN; `chrono/src/main.ts` одной строкой адреса `#mendeleev-son`; строки карт в `data/research/rights/`
+- files: полоса MEN; `chrono/src/main.ts` одной строкой адреса `#mendeleev-son`; строки карт в `data/research/rights/`, `tools/rights_registry.py` (один файл в списке)
 - что: последняя карточка (мышьяк) наяву, засыпание, рождение первых двух рядов; каждое вещество узнаётся по проверенному поведению; раскладку считает программа по массам и сходству 1869 года.
 - **полосе LAB:** беру `hands.ts` ветки `claude/lab-corner` как есть; когда он будет в main, моя копия станет ссылкой на него.
 - **полосе V:** беру `foley.ts` и наборы ветки `claude/V-10-real-sounds` без правок.
