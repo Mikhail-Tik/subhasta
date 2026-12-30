@@ -23,6 +23,18 @@
    "page": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
    "rights": "CC0 1.0 (given at the pack's item)",
    "original": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+  },
+  {
+   "key": "truscott",
+   "file": "chrono/src/atlas1785/truscott.webp",
+   "title": "Tabula geographica generalis Imperii Russici ad normam novissimarum observationum astronomicarum concinnata",
+   "author": "Johann Truscott, Jacob Schmidt",
+   "inst": "Library of Congress, Geography and Map Division",
+   "year": "1776",
+   "page": "https://www.loc.gov/item/2002624010/",
+   "original": "https://hdl.loc.gov/loc.gmd/g7000.ct000746",
+   "rights": "Public domain by age (1776). Public Domain Mark 1.0 on the scan copy. See chrono/briefs/geografiya-karta/istochniki.md.",
+   "used": "chrono/src/atlas1785/plate.ts (GEO-1, #karta-1785, overview and plate-0.bin to plate-2.bin)"
   }
  ]
 }

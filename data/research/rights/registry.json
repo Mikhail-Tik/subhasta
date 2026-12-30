@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 397,
-  "open": 397,
+  "pictures": 398,
+  "open": 398,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
-  "at_least_2000px": 149,
-  "original_at_least_2000px": 227
+  "at_least_2000px": 150,
+  "original_at_least_2000px": 228
  },
  "pictures": [
   {
@@ -1115,6 +1115,25 @@
    "w": 900,
    "h": 507,
    "kb": 15,
+   "status": "open"
+  },
+  {
+   "key": "truscott",
+   "file": "chrono/src/atlas1785/truscott.webp",
+   "used": [
+    "chrono/src/atlas1785/plate.ts (GEO-1, #karta-1785, overview and plate-0.bin to plate-2.bin)"
+   ],
+   "inst": "Library of Congress, Geography and Map Division",
+   "page": "https://www.loc.gov/item/2002624010/",
+   "rights": "Public domain by age (1776). Public Domain Mark 1.0 on the scan copy. See chrono/briefs/geografiya-karta/istochniki.md.",
+   "original": "https://hdl.loc.gov/loc.gmd/g7000.ct000746",
+   "title": "Tabula geographica generalis Imperii Russici ad normam novissimarum observationum astronomicarum concinnata",
+   "author": "Johann Truscott, Jacob Schmidt",
+   "year": "1776",
+   "use": "chronoglobe",
+   "w": 4096,
+   "h": 1990,
+   "kb": 2009,
    "status": "open"
   },
   {

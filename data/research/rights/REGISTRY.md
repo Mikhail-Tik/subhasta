@@ -4,7 +4,7 @@ Written by `tools/rights_registry.py` from the harvest records; do not edit by h
 
 Original project illustrations are listed separately by origin and file digest in the JSON. For these files, “open” refers to the project’s right to use its own output. It does not grant a public licence to third parties.
 
-**397 pictures**: 397 open, 0 to check, 0 without a file; 149 web copies of 2000 px or more, 227 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
+**398 pictures**: 398 open, 0 to check, 0 without a file; 150 web copies of 2000 px or more, 228 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
 
 | Picture | Institution | Rights, as the institution gives them | Web copy | Used in |
 |---|---|---|---|---|
@@ -71,6 +71,7 @@ Original project illustrations are listed separately by origin and file digest i
 | Свободный стол: гвоздь в растворе купороса | ChronoGlobe | Made in this project: a frame of its own scene (chrono/src/lomonosov). The only outside part is the pair of ha | 960×540, 38 KB | chrono/src/subjects (ChronoGlobe, школьные предметы) |
 | Небо Аустерлица | ChronoGlobe | Made in this project: a frame of its own scene (chrono/src/austerlitz, branch claude/AU-1-austerlitz-sky); no  | 1400×788, 16 KB | chrono/src/subjects (ChronoGlobe, школьные предметы) |
 | Стол Ломоносова: запаянный сосуд | ChronoGlobe | Made in this project: a frame of its own scene (chrono/src/lomonosov). The only outside part is the pair of ha | 900×507, 15 KB | chrono/src/subjects (ChronoGlobe, школьные предметы) |
+| [Tabula geographica generalis Imperii Russici ad normam novissimarum observationu](https://www.loc.gov/item/2002624010/) · Johann Truscott, Jacob Schmidt | Library of Congress, Geography and Map Division | Public domain by age (1776). Public Domain Mark 1.0 on the scan copy. See chrono/briefs/geografiya-karta/istoc | 4096×1990, 2009 KB | chrono/src/atlas1785/plate.ts (GEO-1, #karta-1785, overview and plate-0.bin to plate-2.bin |
 | [Ste Victoire bei Aix in der Provence. Sammlung Morosoff, Moskau](https://archive.org/details/cezanneundseinkr00meie) · Paul Cézanne | J. Meier-Graefe, Cézanne und sein Kreis, München, 1918, с. 1 | archive.org: a plate printed in Munich in 1918 after a painting by Paul Cézanne (1839–1906) — public domain by | 960×749, 257 KB | chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова) |
 | [Камчатка, сетка высот и уклон по направлению к Солнцу](https://doi.org/10.7289/V5C8276M) · C. Amante, B. W. Eakins | NOAA NGDC | Public domain · NOAA ETOPO1 Bed | — | chrono/src/gagarin-1961/sky.ts |
 | [Сетка высот, производная и русла в Якутии](https://doi.org/10.7289/V5C8276M) · C. Amante, B. W. Eakins / Natural Earth | NOAA NGDC / Natural Earth | Public domain · NOAA ETOPO1 and Natural Earth, 1:10m rivers | 2701×1201, 4851 KB | chrono/src/gagarin-1961/sky.ts |
