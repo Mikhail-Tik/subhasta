@@ -10,6 +10,7 @@
    map for metal and glass, the sky of the hour, shafts of sun with dust from the windows, the fire's and the candles' light,
    people of the time at work (people.ts), the far mountains (atmosphere.ts). Budget: ≤ 115 draws, DPR ≤ 1.5. */
 
+import { entrance, mountedFigure, section, threshold, warrant } from '../torzhok/review';
 import { linked } from '../shared/linked';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -50,6 +51,9 @@ import { FEEL } from './props';
 import { planArrival } from './arrival';
 import { borrow, placeBuildError } from '../shared/borrow';
 import { PRODUCT_NAME } from '../../brand';
+import { asking, deskOf } from '../../story/courier/station';
+import { placeAt } from './gait';
+import { TALK } from './heed';
 
 /** The month and day of a scene's ISO date, the year allowed to be negative and expanded ('-000781-09-15': 782 BC). */
 export function partsOfDate(iso: string): { year: number; month: number; day: number } {
@@ -162,7 +166,19 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   scene.add(hemi, sun, sun.target, fire, lamp, ...gas, handLight, handLight.target, handRim, handRim.target);
   /* what stands beyond the panes, in the season of the scene's date */
   const year = seasonOf(data.date, data.lat);
-  const fabric = buildFabric(data.fabric, true, data.view ?? 'city', { autumn: year.season === 'autumn' ? year.k : 0, bare: year.season === 'bare', snow: winter, open: !!data.groves?.length }, data, weather);
+  let state: SandboxState = readState(data, location.hash), holding = '', hover = '';
+  let proof = entrance(data.id, state.space, location.search, location.hash);
+  const mounted=proof==='ride';
+  const parts=(key:ReturnType<typeof section>)=>({...data.fabric,parts:data.fabric.parts.filter(p=>section(p)===key).map(p=>{
+    // Lift the crossbar onto the extended posts. The porch light remains
+    // visible along the open seam between the two moving leaves.
+    if(key==='yard'&&Math.abs(p.at[2]-14.55)<.01&&p.size[0]===5.2)return {...p,at:[p.at[0],3.12,p.at[2]] as [number,number,number]};
+    return p;
+  })});
+  const yard=mounted ? buildFabric(parts('yard'),true,data.view) : null;
+  const office=mounted ? buildFabric(parts('office'),true,data.view) : null;
+  if(yard&&office)scene.add(yard.group,office.group);
+  const fabric = buildFabric(mounted?parts('shell'):data.fabric, true, data.view ?? 'city', { autumn: year.season === 'autumn' ? year.k : 0, bare: year.season === 'bare', snow: winter, open: !!data.groves?.length }, data, weather);
   scene.add(fabric.group);
   /* 2.20: a turning stage: what is built on the disc is a fabric of its own that comes round (RoomScene.turntable) */
   const disc = data.turntable ? buildFabric({ parts: data.turntable.parts, measure: data.turntable.note, reconstructed: [] }, true, data.view ?? 'city') : null;
@@ -170,7 +186,12 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const turned = () => (disc && (state.acts[data.turntable!.item] ?? 0) === 1 ? Math.PI : 0);
   let spin = 0, spinFrom = 0, spinTo = 0, spinAt = -1;
   /* 2.6: water, trees, the streets' things, roads, smoke — one draw a class, seen from the yard and through the windows */
-  const outdoors = buildOutdoors(data, weather);
+  // The visiting carriage and its three horses are to one side of the
+  // through lane. Keep the original scene data and every member of the team.
+  const outdoors = buildOutdoors(mounted ? {
+    ...data, clutter:data.clutter?.map(c=>c.kind==='cart'?{...c,at:[[5.1,3.35,155]]}:
+      c.kind==='horse'&&c.at.some(([x])=>x===0)?{...c,at:[[3.29,5.65,161],[4.76,6.12,174],[8.6,4.96,214]]}:c)
+  } : data, weather);
   if (outdoors) scene.add(outdoors.group);
   /* a palace and its garden are larger than a yard: the sun's shadow covers what casts it, the air thins with the scene's size */
   const shade = fabric.shadowBox, reach = shade ? Math.min(200, Math.max(40, Math.hypot(shade.max.x - shade.min.x, shade.max.z - shade.min.z) / 2 + 4)) : 40;
@@ -249,12 +270,15 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   const rays = buildSearchlights(data.searchlights);
   if (rays) scene.add(rays.group);
 
+  let arrivalShot: ReturnType<typeof import('../torzhok').stage> | undefined;
+  // The free camera claims Space and the arrows during capture. While
+  // mounted the same keys belong to the journey, including its rest stops.
+  if (mounted) window.addEventListener('keydown', e => arrivalShot?.trip?.key(e), { capture: true, signal });
   const eye = roomCamera(canvas, signal), camera = eye.camera;
   const software = softwareRenderer(renderer.getContext());
   const touch = matchMedia('(pointer: coarse)').matches;
   let resolution = new Resolution(preference(), software, touch);
   const gate = new FrameGate(renderer.getContext() as WebGL2RenderingContext, onFrame);
-  let state: SandboxState = readState(data, location.hash), holding = '', hover = '';
   /* the thing in hand: its turn (a quaternion with an angular velocity that settles), its distance before the eye, how far it has
      come up from its place (0..1 on a spring) */
   let inHand = false, handK = 0, handDist = 0.62;
@@ -550,8 +574,73 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     dirty = true;
   }
   const heavy = new Set([...things].filter(([, t]) => t.size > HAND_MAX).map(([id]) => id));
-  const ui = roomUi(host, data, signal, {
-    figure: (who) => { ui.showFigure(who, heed ? heedLine(heed.way(inScene(data.id, [who])[0]!, seconds)) : undefined); dirty = true; },
+  /* a person's card; one who asks the rider (F-45, story/courier/station.ts) asks in it, and the card is shown anew after an answer */
+  const heedOf = (who: Figure): string | undefined => (heed ? heedLine(heed.way(inScene(data.id, [who])[0]!, seconds)) : undefined);
+  /* F-45: a talk in the scene. One who has something to ask the rider is not opened as a card: he turns to the rider and speaks,
+     his words by his head, the rider's answers under them (ui.talk). His card — the editions, and whose words these are — is one
+     touch away («Источник»); the stationmaster's last line opens the rider's own report beside the real one. */
+  let talkWith: Figure | null = null;
+  /* `left`: those the rider has walked off from or sent away — they do not speak again till he has been well away; `mute`:
+     those who have nothing to ask now (asked again only when an answer has changed the memory) */
+  const left = new Set<string>(), mute = new Set<string>(), headAt = new THREE.Vector3();
+  const showCard = (who: Figure, sources: boolean): void => {
+    mute.clear();
+    const a = asking(data.id, who.id, () => showCard(who, sources));
+    ui.showFigure(who, heedOf(who), a ? { ...a, reply: '', question: null, ...(sources ? { report: null, rumours: [], left: '' } : {}) } : null);
+    if(sources)arrivalShot?.trip?.sources();
+    dirty = true;
+  };
+  const talkView = (): void => {
+    mute.clear();
+    const who = talkWith, a = who ? asking(data.id, who.id, () => talkView()) : null;
+    const road=arrivalShot?.trip;
+    if (!who || !a) { road?.address(''); talkWith = null; ui.talk(null); heed?.address(null); dirty = true; return; }
+    heed?.address(who.id);
+    if (road) {
+      road.address(who.id, a.reply.length + (a.question?.line.length ?? 0));
+      road.speech(a, view => ui.talk(view, {
+        source: () => showCard(who, true),
+        close: () => { endTalk(); road.depart(); },
+        report: () => openDesk(who),
+      }));
+    } else ui.talk(a, { source: () => showCard(who, true), close: () => endTalk(), report: () => openDesk(who) });
+    dirty = true;
+  };
+  const endTalk = (): void => { if (talkWith) { left.add(talkWith.id); talkWith = null; talkView(); } };
+  /* the rider's own report (F-45): he steps to the table and looks down at it; his sheet lies there, the lines he may write
+     beside it, and — when he asks — the real report is laid by its side. The one at the table still looks at him. */
+  let deskWith: Figure | null = null;
+  const deskPoint = new THREE.Vector3(), deskStand = new THREE.Vector3();
+  const deskView = (): void => {
+    const who = deskWith, rep = who ? asking(data.id, who.id, () => deskView())?.report ?? null : null;
+    arrivalShot?.trip?.address('',0,!!rep);
+    if (!who || !rep) { deskWith = null; ui.desk(null); heed?.address(null); dirty = true; return; }
+    heed?.address(who.id);
+    ui.desk(rep, { source: () => showCard(who, true), close: () => closeDesk() });
+    dirty = true;
+  };
+  const closeDesk = (): void => { if (deskWith) { left.add(deskWith.id); deskWith = null; deskView(); } };
+  const openDesk = (who: Figure): void => {
+    const table = things.get(deskOf(data.id));
+    talkWith = null; ui.talk(null);
+    if (!table) { showCard(who, false); return; }
+    /* a step from the table, on the side away from the one who sits at it; the eye looks down at the sheet */
+    const p = placeAt(who, seconds), dx = table.centre.x - p.x, dz = table.centre.z - p.z, d = Math.hypot(dx, dz) || 1, sp = spaceOf(who.space);
+    deskPoint.set(table.centre.x + (dx / d) * 0.28, table.centre.y, table.centre.z + (dz / d) * 0.28);
+    deskStand.set(table.centre.x + (dx / d) * 1.2, (sp.floor ?? 0) + EYE, table.centre.z + (dz / d) * 1.2);
+    eye.enter(boundsOf(sp.id), deskStand.clone(), deskPoint.clone(), 58, false);
+    deskWith = who;
+    deskView();
+  };
+  const showWho = (person: Figure): void => {
+    const who = mounted ? mountedFigure(person,true) : person;
+    if (asking(data.id, who.id, () => undefined)) { ui.hideFigure(); talkWith = who; left.delete(who.id); talkView(); return; }
+    endTalk();
+    ui.showFigure(who, heedOf(who), null);
+    dirty = true;
+  };
+  const ui = roomUi(host, mounted?warrant(data):data, signal, {
+    figure: (who) => showWho(who),
     lens: (l) => commit({ ...state, lens: l }),
     horizon: (h) => commit({ ...state, horizon: h }),
     hour: (h) => commit({ ...state, hour: h === hourAt(data, state.space) ? null : h }),
@@ -643,7 +732,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     /* DPR held at 1.5 at most by the tiers (shared/quality.ts), lowered by the frame's own pace */
-    renderer.setPixelRatio(resolution.ratio(w, h, window.devicePixelRatio) * resolution.scale);
+    renderer.setPixelRatio(proof ? 1 : resolution.ratio(w, h, window.devicePixelRatio) * resolution.scale);
     renderer.setSize(w, h, false);
     dirty = true;
   }
@@ -651,10 +740,10 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   window.addEventListener('resize', resize, { signal });
   resize();
   /* the painted surfaces come after the first frame, one by one, at the tier's size */
-  const paintTimer = setTimeout(() => { fabric.paint(surfaceSize(resolution.tier)); disc?.paint(surfaceSize(resolution.tier)); outdoors?.paint(surfaceSize(resolution.tier)); }, 60);
+  const paintTimer = setTimeout(() => { yard?.paint(512);office?.paint(512);fabric.paint(surfaceSize(resolution.tier)); disc?.paint(surfaceSize(resolution.tier)); outdoors?.paint(surfaceSize(resolution.tier)); }, 60);
   /* the arrival from the globe: out of the haze at a bird's height, down onto the place one stands on; a scene that opens in a room
      comes down before its door and walks in (field3d/room/arrival.ts). The address keeps the space the scene opens in. */
-  const plan = planArrival(data, state.space, paused, opening && opening.space === state.space ? { at: [opening.x, opening.y, opening.z], aim: aimOf(opening) } : undefined);
+  const plan = proof ? null : planArrival(data, state.space, paused, opening && opening.space === state.space ? { at: [opening.x, opening.y, opening.z], aim: aimOf(opening) } : undefined);
   const haze = document.createElement('div');
   haze.className = 'rm-haze';
   host.append(haze);
@@ -700,7 +789,9 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     rule.style.cssText = `width:3.2rem;height:1px;background:rgba(${ink},.34)`;
     note.textContent = yearLabel(data.year);
     note.style.cssText = `font:500 max(.68rem,10px)/1 var(--mono);letter-spacing:.26em;color:rgba(${ink},.58)`;
-    line.textContent = openingWords(data.lede.text);
+    line.textContent = openingWords(mounted
+      ? data.lede.text.replace('Пока закладывают свежую тройку', 'Пока готовят лошадей')
+      : data.lede.text);
     line.style.cssText = `max-width:min(34rem,84vw);font:400 clamp(1.02rem,1.3vw,1.2rem)/1.5 var(--serif);color:rgba(${ink},.8);text-wrap:pretty`;
     card.append(name, rule, note, line);
     haze.append(card);
@@ -746,7 +837,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   let hoverWho = false;
   let flyingShown = false;
   canvas.addEventListener('pointermove', (e) => {
-    if (e.buttons) return;
+    if (proof || e.buttons) return;
     const id = pick(e), who = !id && !holding && !!whoAt(e, false);
     if (id !== hover || who !== hoverWho) { const was = hover; hover = id; hoverWho = who; canvas.style.cursor = id || who ? 'pointer' : ''; if (id !== was) applyThings(); }
   }, { signal });
@@ -766,22 +857,23 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   /* two fingers apart bring the thing in hand nearer; together, further */
   eye.pinch((k) => { if (inHand) { handDist = THREE.MathUtils.clamp(handDist * k, 0.38, 1.1); dirty = true; } });
   canvas.addEventListener('pointerup', (e) => {
-    if (eye.dragged > 6 || inHand) return;
+    if (proof || eye.dragged > 6 || inHand) return;
     const id = pick(e);
     if (id && id !== holding) take(id);
     else if (!id && holding) { holding = ''; eye.release(); commit(state, false); }
     else if (!id && !holding) {
       /* a figure under the touch: its card, and the eye stays where it is; the floor: the eye walks there */
       const who = whoAt(e, true);
-      if (who) { ui.showFigure(who, heed ? heedLine(heed.way(inScene(data.id, [who])[0]!, seconds)) : undefined); dirty = true; }
+      if (who) showWho(who);
       else { ui.hideFigure(); const p = floorHit(e); if (p) eye.goTo(p.x, p.z); }
     }
   }, { signal });
   window.addEventListener('keydown', (e) => {
-    if ((e.target as Element)?.closest?.('input,select,textarea,dialog,[contenteditable]')) return;
+    if(proof==='ride'&&e.key==='Escape'){ui.hideFigure();endTalk();closeDesk();if(holding){holding='';ui.show(state,holding,false);}}
+    if (proof || (e.target as Element)?.closest?.('input,select,textarea,dialog,[contenteditable]')) return;
     if (e.key === 'Escape' && inHand) { putBack(); ui.show(state, holding, inHand); return; }
     if (e.key === 'Escape' && holding) { holding = ''; eye.release(); commit(state, false); }
-    else if (e.key === 'Escape') ui.hideFigure();
+    else if (e.key === 'Escape') { ui.hideFigure(); endTalk(); closeDesk(); }
     if (e.code === 'KeyF' && !e.ctrlKey && !e.metaKey && !holding) { const up = eye.toggleFly(); ui.setFlying(up); dirty = true; }
     /* E: the thing one looks at goes into the hand, and back (the author's choice of 22 Dec; H is the projector's key everywhere) */
     if (e.code === 'KeyE' && !e.ctrlKey && !e.metaKey && holding) { if (inHand) putBack(); else toHand(); ui.show(state, holding, inHand); }
@@ -832,6 +924,66 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     }
   }
 
+  // G-3. Review the same instant with and without the new staging, in the real yard.
+  let staging: Promise<void> | undefined;
+  if (proof) {
+    const mode = proof;
+    if(mode==='ride')performance.mark('torzhok-load');
+    staging = import('../torzhok').then(async ({ stage, load }) => {
+      const assets = await load();
+      if (signal.aborted) {
+        for (const map of Object.values(assets.maps)) map.dispose();
+        return;
+      }
+      if(mode==='ride')performance.mark('torzhok-build');
+      arrivalShot = stage(scene, sky.mesh, hemi, sun, assets, mode !== 'before', mode==='ride'?{canvas,signal}:undefined);
+      if(mode==='ride'){
+        state={...state,acts:{...state.acts,book:1,candles:1,icons:1}};
+        applyThings();
+        arrivalShot.trip?.select(e=>{
+          if(talkWith||deskWith){endTalk();closeDesk();ui.hideFigure();return true;}
+          if(holding){holding='';ui.show(state,holding,false);return true;}
+          const shot=arrivalShot;
+          if(!shot?.trip)return false;
+          const rect=canvas.getBoundingClientRect();
+          const x=e.clientX-rect.left,y=e.clientY-rect.top;
+          for(const who of data.people??[]){
+            if(!shot.locate(who.id,headAt))continue;
+            const distance=headAt.distanceTo(camera.position);
+            if(distance>4.8||who.id==='torzhok-master'&&shot.trip.time<58)continue;
+            headAt.project(camera);
+            const scale=rect.height/(distance*2*Math.tan(camera.fov*Math.PI/360));
+            if(headAt.z<1&&Math.abs((headAt.x*.5+.5)*rect.width-x)<.34*scale&&
+              Math.abs((.5-headAt.y*.5)*rect.height-y+.407*scale)<.652*scale){
+              showWho(who);return true;
+            }
+          }
+          if(shot.trip.time>53){
+            const id=pick(e);
+            if(id){take(id);return true;}
+          }
+          return false;
+        },()=>{endTalk();ui.hideFigure();});
+        if(people)people.mesh.visible=false;
+        // D-71. Keep moonlight in the light list when the yard disappears
+        // beyond the threshold. A different count relinks every shader.
+        const moon:THREE.DirectionalLight[]=[];
+        outdoors?.group.traverse(o=>{ if(o instanceof THREE.DirectionalLight)moon.push(o); });
+        for(const light of moon)scene.add(light,light.target);
+        for(const studio of [handLight,handRim,...gas])studio.layers.set(1);
+      }
+      await arrivalShot.upload(renderer, signal);
+      if (signal.aborted) return;
+      canvas.style.zIndex = '100';
+      canvas.dataset.torzhok = mode;
+      renderer.shadowMap.needsUpdate = dirty = true;
+    }).catch(error => {
+      if (signal.aborted) return;
+      console.error('Торжок. Не удалось открыть вид из седла', error);
+      proof = null;
+      resize();
+    });
+  }
   let warm = false;
   /** Through a door (F-32). A threshold whose two sides stand together is walked: the eye goes on at a man's pace and stands a
    *  pace inside, looking where it was going; the scene takes the next space when the eye is half-way. A staircase or a passage
@@ -869,12 +1021,46 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   };
   function draw(now: number, covered: boolean) {
     if (signal.aborted || switching || still4 || document.hidden || covered) { previous = 0; return; }
-    if (!gate.ready() || !warm) return;
+    if (!gate.ready() || !warm || (proof && !arrivalShot)) return;
     const dt = previous ? Math.min(0.1, (now - previous) / 1000) : 0;
     previous = now;
-    if (!paused && !held) seconds += dt;
-    const { walking, moving } = eye.update(now, dt);
+    if (proof) seconds = 2;
+    else if (!paused && !held) seconds += dt;
+    const { walking, moving } = arrivalShot ? { walking: false, moving: false } : eye.update(now, dt);
     for (const s of places4) if (s.in.sitting && camera.position.distanceTo(s.at) < 0.05) s.in.arrived();
+    arrivalShot?.frame(camera,now);
+    const trip=arrivalShot?.trip;
+    if(trip){
+      seconds=trip.time;
+      const inside=seconds>=threshold;
+      if(outdoors)outdoors.group.visible=!inside;
+      if(yard&&office){
+        yard.group.visible=!inside;
+        office.group.visible=inside;
+        (inside?office:yard).update(camera.position,seconds,fog.color);
+      }
+      for(const [id,thing] of things)thing.mesh.visible=id==='bell'?!inside:inside;
+      const space=seconds<52.8?'yard':'room';
+      if(state.space!==space){
+        state={...state,space};ui.show(state,holding,inHand);
+      }
+      const greet=trip.greet;
+      if(greet&&!talkWith&&!deskWith&&!holding&&!ui.open&&!left.has(greet)){
+        const who=data.people?.find(person=>person.id===greet);
+        if(who&&arrivalShot?.locate(greet,headAt))showWho(who);
+      }
+      if(talkWith&&arrivalShot?.locate(talkWith.id,headAt)){
+        headAt.project(camera);
+        const x=(headAt.x*.5+.5)*host.clientWidth,w=host.clientWidth;
+        const offset=Math.max(0,.086*w-54);
+        const edge=x<w*.56?Math.min(w*.552,x+offset):Math.max(w*.57,x-offset);
+        ui.talkAt(edge,(.5-headAt.y*.5)*host.clientHeight,headAt.z<1);
+      }
+      if(deskWith){
+        headAt.copy(deskPoint).project(camera);
+        ui.deskAt((headAt.x*.5+.5)*host.clientWidth,(.5-headAt.y*.5)*host.clientHeight,headAt.z<1);
+      }
+    }
     clearHaze(now);
     /* the eye is in the doorway: the scene takes the next space — its light, its things, its address — and the eye begins to
        meet that light; the door it came in by keeps quiet until it has walked away from it */
@@ -906,6 +1092,11 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
         : own ? (flame ? flicker(seconds * 1.2 + i * 1.7) : 1) : f;
     });
     lamp.intensity = litLamp() ? 3.2 * flicker(seconds * 1.3 + 7) : 0;
+    if(trip) {
+      lamp.intensity=0;
+      glowOf.get('candles')!.value=(3.6+.37*Math.sin(13*trip.clock))*(1-.71*Math.exp(-(((seconds-58.93)*6)**2)));
+      glowOf.get('icons')!.value=1.3;
+    }
     shafts.tick(seconds);
     sky.follow(camera);
     const drawn = new Set([...(spaceOf(state.space).sees ?? []), ...(spaceOf(state.space).kind === 'interior' ? [] : data.spaces.filter((s) => s.kind !== 'interior').map((s) => s.id))]);
@@ -917,7 +1108,43 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       went.x = x; went.z = z;
       heed.see({ x, z, space: state.space, open: drawn, afoot, vx: went.vx, vz: went.vz });
     }
-    if (people) people.update(seconds, state.space, drawn);
+    // During the ride, the moving figures use their own poses and speak only on touch.
+    if (!trip) {
+      /* F-45: one who has a question for the rider speaks when the rider comes up to him on foot; the talk ends when the rider
+         walks off, flies up or takes a thing in hand. His words stand by his head. */
+      if (data.people) {
+        const x = camera.position.x, z = camera.position.z, afoot = !eye.flying && !eye.arriving && !inHand;
+        if (talkWith) { const p = placeAt(talkWith, seconds); if (!afoot || talkWith.space !== state.space || Math.hypot(p.x - x, p.z - z) > TALK) endTalk(); }
+        /* the sheet stays while the rider stands at the table: a step away, a flight or a thing in the hand puts it by */
+        if (deskWith) {
+          if (eye.flying || inHand || deskWith.space !== state.space || (!eye.arriving && Math.hypot(deskStand.x - x, deskStand.z - z) > 1.1)) closeDesk();
+          else { headAt.copy(deskPoint).project(camera); ui.deskAt((headAt.x * 0.5 + 0.5) * host.clientWidth, (-headAt.y * 0.5 + 0.5) * host.clientHeight, headAt.z < 1); }
+        }
+        /* (the rider who turns from the one he speaks with and walks up to another who has something to say is spoken to by
+           that other: the talk passes on) */
+        const held = talkWith ? placeAt(talkWith, seconds) : null, heldFar = held ? Math.hypot(held.x - x, held.z - z) : Infinity;
+        camera.getWorldDirection(headAt);
+        const fl = Math.hypot(headAt.x, headAt.z) || 1, fx = headAt.x / fl, fz = headAt.z / fl;
+        const before = (px: number, pz: number, far: number): number => ((px - x) * fx + (pz - z) * fz) / (far || 1);
+        const turned = !held || before(held.x, held.z, heldFar) < 0.3;
+        if (afoot && !deskWith) for (const f of data.people) {
+          if (f.space !== state.space || f === talkWith) continue;
+          const p = placeAt(f, seconds), far = Math.hypot(p.x - x, p.z - z);
+          if (far > 4) left.delete(f.id);
+          else if (far < (held ? 2.6 : 2.3) && turned && (!held || before(p.x, p.z, far) > 0.7) && !left.has(f.id) && !mute.has(f.id)) {
+            const a = asking(data.id, f.id, () => undefined);
+            if (a?.question || a?.report) { talkWith = f; talkView(); break; }
+            mute.add(f.id);
+          }
+        }
+        if (talkWith) {
+          const p = placeAt(talkWith, seconds);
+          headAt.set(p.x, (spaceOf(talkWith.space).floor ?? 0) + (talkWith.height ?? 1.7) - 0.05, p.z).project(camera);
+          ui.talkAt((headAt.x * 0.5 + 0.5) * host.clientWidth, (-headAt.y * 0.5 + 0.5) * host.clientHeight, headAt.z < 1 && Math.abs(headAt.x) < 1.1 && Math.abs(headAt.y) < 1.1);
+        }
+      }
+      if (people) people.update(seconds, state.space, drawn);
+    }
     /* H-25: what is said near by, and what is going on there; quiet in flight, with a thing in hand and while a song is sung */
     if (seconds - heardAt > 0.25 || seconds < heardAt) {
       heardAt = seconds;
@@ -966,7 +1193,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     /* in flight the eye is high above the roofs: the near plane moves out with the height, so floors laid a few millimetres apart
        (layers.ts) and the roofs' ridges keep their depth from a hundred metres up */
     const near = eye.flying || eye.arriving ? THREE.MathUtils.clamp(camera.position.y * 0.008, groundNear, 1.5) : groundNear;
-    if (Math.abs(camera.near - near) > 1e-3) { camera.near = near; camera.updateProjectionMatrix(); }
+    if (!arrivalShot && Math.abs(camera.near - near) > 1e-3) { camera.near = near; camera.updateProjectionMatrix(); }
     if (sound && audible) {
       const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
       sound.listen(camera.position, fwd, { fire: fire.position });
@@ -977,7 +1204,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     falls?.update(camera.position, seconds, daylight);
     rays?.update(seconds);
     breath?.update(seconds, spaceOf(state.space).kind !== 'interior');
-    if (resolution.sample(dt * 1000)) resize();
+    if (!proof && resolution.sample(dt * 1000)) resize();
     if (sound && audible) sound.update({ space: state.space, outside: spaceOf(state.space).kind !== 'interior', walking, fire: lit, seconds, halted });
     /* the kit's near and far detail by the eye, its water by the clock, the skyline's haze by the fog */
     fabric.update(camera.position, seconds, fog.color);
@@ -994,7 +1221,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     if (!moving && !walking && !dirty && !pass && !adapt && !lit && !falls && !breath && !people && !outdoorsLive && !litLamp() && !shafts.mesh.visible && !(fabric.animated && !paused)) { gate.submit(0); return; }
     dirty = false;
     camera.updateMatrixWorld();
-    project();
+    if(!trip)project();
     renderer.info.autoReset = false;
     renderer.info.reset();
     const { toneMapping, toneMappingExposure } = renderer;
@@ -1014,6 +1241,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
       renderer.toneMappingExposure = 1.2 * (1 + (opened - 1) * (1 - handK)) * meets;
       /* the thing in hand is drawn last over a cleared depth: a wall or a table nearer than the hand never cuts it */
       const held = holding && handK > 0.01 ? things.get(holding)?.mesh : undefined;
+      if (arrivalShot) renderer.toneMappingExposure = arrivalShot.exposure;
       if (held) {
         held.layers.set(1);
         /* the room behind the thing goes soft as the thing comes up (a lens focused at half a metre): the room is drawn into a
@@ -1049,6 +1277,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
         held.layers.set(0);
         if (made && seatOf!.id === data.items.find((i) => i.id === holding)?.space) held.layers.enable(2);
       } else if (inMade()) inMade()!.draw(scene, camera, seconds, madeHow(meets));
+      else if (arrivalShot?.finish) arrivalShot.finish.paint(renderer, scene, camera);
       else renderer.render(scene, camera);
     } finally {
       sun.intensity = day;
@@ -1059,6 +1288,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     gate.submit(calls);
     maxCalls = Math.max(maxCalls, calls);
     const ds = canvas.dataset;
+    if(trip&&frame===0)performance.mark('torzhok-first');
     ds.frame = String(++frame);
     ds.calls = String(calls);
     ds.maxCalls = String(maxCalls);
@@ -1073,10 +1303,12 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
   function dispose() {
     if (signal.aborted) return;
     lifetime.abort();
+    arrivalShot?.dispose();
+    delete canvas.dataset.torzhok;
     gate.dispose();
     clearTimeout(paintTimer);
     sound?.dispose();
-    fabric.dispose(); disc?.dispose(); nooks.dispose(); lamplight.dispose(); made?.dispose(); made = null;
+    office?.dispose();yard?.dispose();fabric.dispose(); disc?.dispose(); nooks.dispose(); lamplight.dispose(); made?.dispose(); made = null;
     heedIn(null);
     sky.dispose(); shafts.dispose(); skyline?.dispose(); people?.dispose(); breath?.dispose(); rays?.dispose(); outdoors?.dispose();
     veil.geometry.dispose(); (veil.material as THREE.Material).dispose();
@@ -1110,14 +1342,38 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
      (KHR_parallel_shader_compile); until then the host's dark ground stands, and the first frame does not stop the page */
   /* D-57: the programs are made with the curve the frame draws with (ACES, set in draw): made with the globe's flat curve they
      were all made twice, here and again on the first frame */
-  const curve = renderer.toneMapping;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  let compiled: Promise<unknown>;
-  try { compiled = renderer.compileAsync(scene, camera).catch(() => undefined); } finally { renderer.toneMapping = curve; }
-  /* D-64: and linked before the first frame, one program to a task, where the GPU links them only when asked (linked.ts) */
-  /* the scene that opens in the made room, or walks into it from the sky, waits for it a while under its haze */
-  const first = seating && (plan?.then ?? state.space) === seatOf!.id ? Promise.race([making, new Promise((r) => setTimeout(r, 15000))]) : null;
-  void Promise.all([first, Promise.race([compiled, new Promise((r) => setTimeout(r, 4000))])]).then(() => linked(renderer, () => !signal.aborted)).then(() => { warm = true; if (seating && !signal.aborted) setTimeout(() => { if (!signal.aborted) seating.ahead(); }, 1500); });   // made within 4 s
+  function prepare() {
+    if (signal.aborted) return;
+    if(arrivalShot?.trip)performance.mark('torzhok-compile');
+    const curve = renderer.toneMapping;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    let compiled: Promise<unknown>;
+    try {
+      compiled = (arrivalShot?.finish?.compile(renderer, scene, camera) ?? renderer.compileAsync(scene, camera)).catch(() => undefined);
+    } finally { renderer.toneMapping = curve; }
+    /* D-64: and linked before the first frame, one program to a task, where the GPU links them only when asked (linked.ts) */
+    const first = seating && (plan?.then ?? state.space) === seatOf!.id ? Promise.race([making, new Promise((r) => setTimeout(r, 15000))]) : null;
+    void Promise.all([first, Promise.race([compiled, new Promise((r) => setTimeout(r, 4000))])]).then(() => {
+      if(arrivalShot?.trip)performance.mark('torzhok-link');
+      return linked(renderer, () => !signal.aborted);
+    }).then(() => {
+      if(signal.aborted)return;
+      if(arrivalShot?.trip){
+        performance.mark('torzhok-prepare');
+        arrivalShot.frame(camera,performance.now());
+        if(office)office.group.visible=false;
+        for(const [id,thing] of things)thing.mesh.visible=id==='bell';
+        arrivalShot.finish?.prepare(renderer,scene,camera);
+        performance.mark('torzhok-ready');
+      }
+      warm=true;
+      if (seating && !signal.aborted) setTimeout(() => { if (!signal.aborted) seating.ahead(); }, 1500);
+    });
+  }
+  // The opt-in view adds lights and an offscreen target. Compile the actual
+  // programs for that view once, after its models have arrived.
+  if (staging) void staging.then(prepare);
+  else prepare();
   return {
     kind: 'room' as const,
     draw, dispose,
