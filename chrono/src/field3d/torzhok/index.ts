@@ -138,7 +138,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
   if(trip)trip.notes.bind(()=>stationNotes(scene,cart?.frame??null,horse.mesh,trip.road,trip.post));
   const detail=trip?distance(root):null;
   const cold=new T.Color(0x8cbaff);
-  const finish = after ? dusk(!!trip) : null;
+  const finish = after ? dusk(!!trip,root) : null;
   return {
     finish, trip, town,
     locate(id:string,head:T.Vector3){

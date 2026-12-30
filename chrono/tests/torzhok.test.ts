@@ -374,3 +374,29 @@ describe('G-7 · За воротами',()=>{
     expect(event.when).toBe(107.78);
   });
 });
+
+import { PlaneGeometry, HemisphereLight } from 'three';
+import { warmActors } from '../src/field3d/torzhok/dusk';
+
+it('G-7 · при ранней загрузке даже прерывание возвращает видимость и диапазоны моделей',()=>{
+  const scene=new Scene(),group=new Group(),camera=new PerspectiveCamera();
+  const g=new PlaneGeometry(1,1,43,32),actor=new Mesh(g),other=new Mesh(g);
+  g.setDrawRange(3,5400);
+  const light=new HemisphereLight();
+  group.add(actor,other);scene.add(group,light);
+  group.visible=false;actor.visible=false;
+  const mask=camera.layers.mask;
+  expect(()=>warmActors(group,camera,()=>{
+    expect(group.visible&&actor.visible).toBe(true);
+    expect(actor.frustumCulled).toBe(false);
+    expect(g.drawRange).toEqual({start:3,count:3});
+    expect(camera.layers.test(actor.layers)&&camera.layers.test(light.layers)).toBe(true);
+    expect(camera.layers.test(other.layers)).toBe(false);
+    throw Error('interrupted');
+  })).toThrow('interrupted');
+  expect(g.drawRange).toEqual({start:3,count:5400});
+  expect(group.visible||actor.visible).toBe(false);
+  expect(actor.frustumCulled).toBe(true);
+  for(const o of [light,actor,camera,other])expect(o.layers.mask).toBe(mask);
+  g.dispose();
+});

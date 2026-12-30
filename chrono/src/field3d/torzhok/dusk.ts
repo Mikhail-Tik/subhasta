@@ -2,7 +2,7 @@ import * as T from 'three';
 
 // Keep radiance until after the lantern and the pale sky have bled into
 // neighbouring pixels. Warm the lights, leaving blue in the open shadows.
-export function dusk(continuous=false) {
+export function dusk(continuous=false, actors?:T.Group) {
   const target = new T.WebGLRenderTarget(1, 1, {type: T.HalfFloatType, samples:4});
   const screen = new T.Scene(), ortho = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const dim = new T.Vector2();
@@ -106,6 +106,11 @@ export function dusk(continuous=false) {
         target.scissor.set(0,0,4,4);target.scissorTest=true;
         renderer.setRenderTarget(target);
         renderer.render(scene,camera);
+        if(continuous&&actors){
+          // The first view has already populated the shadow map. Upload
+          // the other skins before motion, on the same offscreen target.
+          warmActors(actors,camera,()=>renderer.render(scene,camera));
+        }
         if(continuous){
           renderer.setRenderTarget(glow);
           renderer.render(small,ortho);
@@ -133,4 +138,45 @@ export function dusk(continuous=false) {
     },
     dispose() {target.dispose();glow.dispose();spread.dispose();material.dispose();plane.dispose();}
   };
+}
+
+// Three compiles hidden actors but sends their vertex and index buffers
+// on first draw. On the turn out of the yard that used to mean four people,
+// a vehicle and a horse on one frame. Warm one triangle per geometry inside
+// the loading pass. Leave every camera, light and animation clock untouched.
+export function warmActors(root:T.Group,camera:T.Camera,draw:()=>void){
+  const layer=30;
+  const save=new Map<T.Object3D,boolean>();
+  const masks=new Map<T.Object3D,number>();
+  const culling=new Map<T.Mesh,boolean>();
+  const ranges=new Map<T.BufferGeometry,{start:number;count:number}>();
+  const mask=camera.layers.mask;
+  const show=(o:T.Object3D)=>{
+    if(masks.has(o))return;
+    masks.set(o,o.layers.mask);o.layers.enable(layer);
+  };
+  try{
+    root.traverse(o=>{
+      if(!(o instanceof T.Mesh)||o.geometry.groups.length||Array.isArray(o.material))return;
+      const g=o.geometry as T.BufferGeometry;
+      if(!g.index||g.index.count<4096||ranges.has(g)||g.drawRange.count<3)return;
+      ranges.set(g,{...g.drawRange});g.setDrawRange(g.drawRange.start,3);
+      for(let node:T.Object3D|null=o;node;node=node.parent){
+        if(!node.visible){save.set(node,false);node.visible=true;}
+        if(node===root)break;
+      }
+      show(o);culling.set(o,o.frustumCulled);o.frustumCulled=false;
+    });
+    let scene:T.Object3D=root;
+    while(scene.parent)scene=scene.parent;
+    scene.traverseVisible(o=>{if(o instanceof T.Light&&o.layers.test(camera.layers))show(o);});
+    camera.layers.set(layer);
+    draw();
+  }finally{
+    camera.layers.mask=mask;
+    for(const [object,was] of masks)object.layers.mask=was;
+    for(const [object,was] of save)object.visible=was;
+    for(const [mesh,was] of culling)mesh.frustumCulled=was;
+    for(const [g,r] of ranges)g.setDrawRange(r.start,r.count);
+  }
 }
