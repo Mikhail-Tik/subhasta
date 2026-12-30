@@ -131,7 +131,7 @@ export function guide(root:HTMLElement,dialog:HTMLDialogElement,context:()=>Sett
     let i=0;
     const ask=()=>{
       const q=tasks[i];
-      task.innerHTML=`<p>${q.ask}</p><form><input aria-label="Ваш ответ" autocomplete="off" inputmode="decimal"> ${q.unit}
+      task.innerHTML=`<p>${q.ask}</p><form><input aria-label="Твой ответ" autocomplete="off" inputmode="decimal"> ${q.unit}
         <button>Сверить</button></form><p role="status"></p>
         ${tasks.length>1?'<button class="ga-another">Ещё вопрос →</button>':''}<p class="ga-ref">${q.grade} класс · ${q.source}</p>`;
       const form=task.querySelector('form')!;
@@ -163,14 +163,14 @@ export function guide(root:HTMLElement,dialog:HTMLDialogElement,context:()=>Sett
 
 function simple(s:Context){
   switch(s.view){
-    case 'desk':return 'Смотрите в трубку. В ней свет разложится на цвета.';
-    case 'eye':return s.optic.lesson==='lamp'?'Лампа даёт целую радугу. Сузьте щель, как будто прищурились.':
-      s.optic.lesson==='match'?'Наложите полоски друг на друга. Если совпали все, вы узнали пробу.':
-      s.sample==='ore'?'Спрячьте знакомые полоски. У цинка на месте фиолетовой полоски темно.':
+    case 'desk':return 'Смотри в трубку. В ней свет разложится на цвета.';
+    case 'eye':return s.optic.lesson==='lamp'?'Лампа даёт целую радугу. Сузь щель, как будто прищурились.':
+      s.optic.lesson==='match'?'Наложи полоски друг на друга. Если совпали все, ты знаешь, что в пробе.':
+      s.sample==='ore'?'Спрячь знакомые полоски. У цинка на месте фиолетовой полоски темно.':
       'Узнать элемент можно по тому, где стоят цветные полоски.';
     case 'article':return 'В таблице было пустое место. Менделеев описал, какой металл туда подойдёт. Подходит ли галлий?';
     case 'balance':return 'Вода поддерживает металл. Чем он объёмнее, тем сильнее она его выталкивает. Так весы помогают измерить объём.';
     case 'palm':return 'Лёд тает уже при нуле. Этому металлу нужно почти тридцать градусов. Тепла руки бывает достаточно.';
-    case 'pen':return 'Сосчитайте, сколько весят два атома галлия. Какая это часть массы всего оксида?';
+    case 'pen':return 'Сосчитай, сколько весят два атома галлия. Какая это часть массы всего оксида?';
   }
 }

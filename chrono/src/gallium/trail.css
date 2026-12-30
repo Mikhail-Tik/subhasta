@@ -57,3 +57,19 @@
 .ga .ga-scale::after,.ga .ga-negative::after{content:'';width:3.5em;position:absolute;left:101%}
 .ga .ga-pen .ga-instruction button{margin-left:.55em}
 @media(max-aspect-ratio:1/1){.ga .ga-negative::after{width:2em;left:100%}.ga .ga-scale::after{width:2.35em}}
+.ga .ga-finale a{display:inline-block;margin-left:1.6em;pointer-events:auto;color:#ffda9c;border-bottom:1px solid #d4b888;font:500 .72em/1.45 var(--sans)}
+@media (min-aspect-ratio:1/1){
+ .ga{--u:clamp(15px,min(1.61vw,2.88vh),38px)}
+ .ga .ga-papers{width:min(90vw,158vh);height:66%;font-size:min(1.81vw,3.11vh)}
+ .ga .ga-print,.ga .ga-record{padding:4.2% 6% 3%}
+ .ga .ga-record-name,.ga .ga-citation{font-size:.74em;line-height:1.17}
+ .ga .ga-print .ga-volume{font-size:.74em}
+ .ga .ga-notes span{font-size:.78em}
+ .ga .ga-leaf h2{font-size:1.8em}
+ .ga .ga-deskbook{width:min(88vw,152vh);font-size:min(1.76vw,3.08vh)}
+ .ga .ga-worksheet,.ga .ga-journal{padding:4% 7%}
+ .ga .ga-instruction{bottom:13%}
+}
+@media(max-aspect-ratio:1/1){
+ .ga .ga-finale a{margin:0 .45em;font-size:4.3vw}
+}

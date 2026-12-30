@@ -30,7 +30,7 @@ const controls=`
         <button class="ga-hide" aria-label="Скрыть подписи" title="Вернуть касанием или клавишей H">⛶</button>
       </div>
     </header>
-    <div class="ga-intro">Вы — Лекок де Буабодран</div>
+    <div class="ga-intro">Ты — Лекок де Буабодран</div>
     <button class="ga-tip">Взглянуть в окуляр</button>
     <div class="ga-message" aria-live="polite"></div>
     <div class="ga-choices">
@@ -38,7 +38,7 @@ const controls=`
       <div hidden class="ga-probes" role="group" aria-label="Пробы"><button data-sample="lamp">Лампа</button>${Object.entries(samples).map(([id,name])=>'<button data-sample="'+id+'">'+name+'</button>').join('')}<button data-sample="match">Угадай</button></div>
     </div>
     <label class="ga-scale"><b aria-hidden="true"></b><span>Щель</span><input type="range" min="0" max="100" value="65" aria-label="Ширина щели"></label>
-    <label class="ga-negative">Закройте цинк<input type="range" value="0" min="0" max="100" aria-label="Трафарет цинка"></label>
+    <label class="ga-negative">Закрой цинк<input type="range" value="0" min="0" max="100" aria-label="Трафарет цинка"></label>
     <div class="ga-temp"><small>Галлий на ладони</small><output></output></div>
     <footer>
       <nav class="ga-thread" aria-label="Четыре шага">
@@ -48,7 +48,7 @@ const controls=`
       <nav class="ga-places" aria-label="Место опыта">
         <button data-view="desk">Стол</button><button data-view="eye">Окуляр</button><button data-view="article">Клетка</button><button data-view="balance">Весы</button><button data-view="palm">Ладонь</button><button data-view="pen">Перо</button>
       </nav>
-      <span class="ga-note">Дома не повторяйте. Искра и соли — только в лаборатории.</span>
+      <span class="ga-note">Дома не повторяй. Искра и соли — только в лаборатории.</span>
       <div class="ga-actions"><button class="ga-close">Ближе</button><button class="ga-again">Ещё раз</button><button class="ga-write">Записать →</button></div>
     </footer>
 
@@ -56,11 +56,12 @@ const controls=`
   <div class="ga-finale" hidden>
     <p>По свету узнали галлий. По месту в таблице предсказали его свойства.</p>
     <button class="ga-exam">Задача про галлий →</button>
+    <a class="ga-dream" href="?all#mendeleev-son" hidden>Поймай элемент →</a>
   </div>
   <div class="ga-cover"></div>
   <dialog aria-label="Об опыте">
     <h2>Две фиолетовые линии</h2>
-    <p>Вам 37 лет. Вы у искрового спектроскопа во Франции. Поверните стол мышью или пальцем. Посмотрите в окуляр, смените пробу. Коснитесь деления или ведите шкалу под нитью. Стрелки ← → поворачивают трубку, ↑ ↓ меняют щель. Клавиша H скрывает подписи.</p>
+    <p>Тебе 37 лет. Ты у искрового спектроскопа во Франции. Поверни стол мышью или пальцем. Посмотри в окуляр, смени пробу. Коснись деления или веди шкалу под нитью. Стрелки ← → поворачивают трубку, ↑ ↓ меняют щель. Клавиша H скрывает подписи.</p>
     <p><strong>27 августа 1875.</strong> В растворе из цинковой обманки рудника Пьерфит Лекок заметил слабую линию. Повторил опыт с большей пробой. К ночи на 28 августа был уверен, что нашёл новый элемент.</p>
     <p><strong>22 ноября.</strong> Дмитрий Менделеев предположил, что галлий и есть предсказанный им в России экаалюминий. Для него в таблице оставалось пустое место. Расчётная плотность — 5,9. Первое измерение дало 4,7, повторные на большей пробе — в среднем 5,935.</p>
     <p><strong>Источники.</strong> Лекок, «Световые спектры» (1874), с. 3, 9–10, 15–16. «О новом металле, галлии» (1877), с. 103–105, 114, 138–139. Парижская академия наук, т. 81, с. 493–495, 969–972, 1104–1105, т. 82, с. 168, 1036–1037, т. 83, с. 612–613.</p>
@@ -69,7 +70,7 @@ const controls=`
     <p>Статья изложена по печатному тексту. Масса 69,723 дана по современным данным. Вид весов, полости, слияние и показания в мг — реконструкция, размеры увеличены. Плотность воды принята за 1 г/см³, подвес обнулён, влиянием воздуха пренебрегаем.</p>
     <p>Металл в начале при 21 °C. Температуру кожи можно изменить во вкладке «Почему так» на ладони. Форма кристалла, плёнка и след пальца условны. Отражение комнаты записано в начале опыта. На листе Aᵣ округлены до 70 и 16. Запись хранится только в этом браузере.</p>
     <p>Кисть и кожа — MakeHuman HM08, MargaretToigo и Mindfront (CC0). Звук — USC, Крейг Смит (CC0), collettivocromocinque (общественное достояние). Голоса и музыки нет.</p>
-    <p>Дома не повторяйте. Искра и соли — только в лаборатории.</p>
+    <p>Дома не повторяй. Искра и соли — только в лаборатории.</p>
     <button>К опыту</button>
   </dialog>
   <dialog class="ga-pause" aria-label="Пауза">
@@ -83,11 +84,11 @@ export async function gallium(host:HTMLElement) {
   root.className='ga';root.setAttribute('aria-label','Галлий. Опыт Лекока де Буабодрана');
   // A usable aperture is painted before WebGL, texture decoding or the first shader compilation.
   root.innerHTML=`<div class="ga-loading"><small>Франция · 27 августа 1875</small>
-    <h1>Вы — Поль Эмиль Лекок де Буабодран</h1>
+    <h1>Ты — Поль Эмиль Лекок де Буабодран</h1>
     <div class="ga-beam"><i></i></div>
-    <label>Пока глаза привыкают, измените ширину щели
+    <label>Пока глаза привыкают, измени ширину щели
       <input aria-label="Щель лампы" type="range" value="78"></label>
-    <p>Дома не повторяйте. Искра и соли — только в лаборатории.</p></div>`;
+    <p>Дома не повторяй. Искра и соли — только в лаборатории.</p></div>`;
   host.append(root);
   // Request both digit and Cyrillic ranges before the first reading. An
   // arriving fallback replacement must not move the scale during a pause.
@@ -100,7 +101,7 @@ export async function gallium(host:HTMLElement) {
   const room=await stage(root,events.signal,()=>{if(initialized)wake();});
   const canvas=room.screen,glass=document.createElement('canvas');
   glass.className='ga-eye';glass.hidden=true;glass.tabIndex=0;
-  glass.setAttribute('aria-label','Зрительная трубка. Ведите шкалу или нажимайте стрелки.');
+  glass.setAttribute('aria-label','Зрительная трубка. Веди шкалу или нажимай стрелки.');
   const eye=ocular(glass),audio=sound();
   root.append(canvas,glass);
   root.insertAdjacentHTML('beforeend',controls);
@@ -192,6 +193,9 @@ export async function gallium(host:HTMLElement) {
     tryPalm:value=>{handTemp=value;go('palm');}
   }),pause);
   const finale=select('.ga-finale');
+  // Do not send a visitor to an unavailable scene on a build with only the two doors.
+  const dreams=import.meta.glob('../mendeleev/index.ts');
+  select('.ga-dream').hidden=!dreams['../mendeleev/index.ts'];
   select('.ga-exam').onclick=select('.ga-write').onclick=()=>go('pen');
   const page=select('.ga-article'),scale=select('.ga-balance');
   function step(){
@@ -201,10 +205,10 @@ export async function gallium(host:HTMLElement) {
   }
   function where(){
     return view==='pen'?'Задача после опыта. Доля элемента в оксиде.':
-      ['','1 из 4. Различите свет лампы и искры. Затем найдём незнакомую линию.',
-      '2 из 4. Проверьте линию в новой пробе. Впереди прогноз Менделеева.',
-      '3 из 4. Сверьте свойства и проверьте плотность. Затем согреем металл рукой.',
-      '4 из 4. Проверьте, хватит ли тепла руки. После опыта можно решить задачу.'][step()];
+      ['','1 из 4. Различи свет лампы и искры. Затем найдём незнакомую линию.',
+      '2 из 4. Проверь линию в новой пробе. Впереди прогноз Менделеева.',
+      '3 из 4. Сверь свойства и проверь плотность. Затем согреем металл рукой.',
+      '4 из 4. Проверь, хватит ли тепла руки. После опыта можно решить задачу.'][step()];
   }
   function stamp(){
     const date=view==='pen'?'Тетрадь  ·  Сегодня':
@@ -453,26 +457,26 @@ export async function gallium(host:HTMLElement) {
     const ore=sample==='ore';
     const lesson=optic.lesson;
     if(lesson==='lamp'){
-      if(!adjusted||slit>.36)prompt('Сузьте щель. Как меняется радуга?');
+      if(!adjusted||slit>.36)prompt('Сузь щель. Как меняется радуга?');
       else prompt('Видны все цвета. Погасить лампу →','flash');
     }else if(lesson==='spark'){
-      if(!adjusted||slit>.35)prompt('Куда делись цвета? Сузьте ту же щель');
+      if(!adjusted||slit>.35)prompt('Куда делись цвета? Сузь ту же щель');
       else prompt('Каждая полоска — та же щель в одном цвете. К натрию →','salt');
     }else if(lesson==='salt'){
       if(clock-selected<3.1)prompt('Натрий в поваренной соли так же окрашивает пламя');
       else prompt('У каждого элемента свои цвета. Угадать пробу →','match');
     }else if(lesson==='match'){
-      if(optic.choice<0)prompt('Наложите пробу на знакомые полоски');
+      if(optic.choice<0)prompt('Наложи пробу на знакомые полоски');
       else if(identify(optic.unknown,signatures[optic.choice]))prompt('Все линии совпали. Теперь руда из Пьерфита →','ore');
-      else prompt('Полоски разошлись. Сдвиньте пробу');
+      else prompt('Полоски разошлись. Сдвинь пробу');
     }else if(!ore){
       if(clock-selected<3.6)prompt('У каждого элемента свой рисунок линий');
       else prompt('Сравнить с рудой из Пьерфита','ore');
-    }else if(optic.stencil<.95&&!Number.isFinite(found))prompt('Заслоните знакомые линии цинка');
+    }else if(optic.stencil<.95&&!Number.isFinite(found))prompt('Заслони знакомые линии цинка');
     else if(!Number.isFinite(found)){
-      if(Math.abs(centre-violet)>6)prompt(centre>violet?'Подведите нить к слабой линии слева':'Слабая линия правее нити');
-      else if(slit>.31)prompt('Сузьте щель');
-      else if(contrast(centre,slit,dark)<.73)prompt('Дайте глазам привыкнуть к темноте');
+      if(Math.abs(centre-violet)>6)prompt(centre>violet?'Подведи нить к слабой линии слева':'Слабая линия правее нити');
+      else if(slit>.31)prompt('Сузь щель');
+      else if(contrast(centre,slit,dark)<.73)prompt('Дай глазам привыкнуть к темноте');
       else {found=clock;audio.play('inhale');}
     }else if(!Number.isFinite(repeat)){
       if(clock-found<2.8)prompt('У цинка здесь пусто');
