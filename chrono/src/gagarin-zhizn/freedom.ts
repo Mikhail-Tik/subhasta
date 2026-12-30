@@ -40,7 +40,7 @@ export function pose(p:XYZ,a:XYZ,fov:number):Pose{
 export const seat=pose([0,0,0],[0,0,-900],48);
 export const hub=pose([0,68,-318],[0,-80,-900],65);
 export const nearGlass=pose([178,19,-246],ports[0],19);
-export const reflection=pose([-20,-4,-40],[-74,-95,-320],18);
+export const reflection=pose([-20,-4,-40],[-74,-95,-320],24);
 export const lookBack=pose([-90,39,19],ports[2],57);
 export const docks=[
   pose([346,31,-765],ports[0],53),

@@ -77,7 +77,7 @@ export async function life(host:HTMLElement){
   let exterior:ReturnType<typeof orbitView>|undefined;
   const prepareExterior=()=>exterior??=orbitView(renderer,sky,outside);
   let modeKey='',starHint=false;
-  const full=()=>{if(!ctx){ctx=new AudioContext();sound=foley(ctx,false,bank);}void ctx.resume();};
+  const full=()=>{if(!ctx){ctx=new AudioContext();if(bank||legacy)sound=foley(ctx,false,bank);}void ctx.resume();};
   function explain(title:string,body:string,links:string) {
     if(modal.hidden)returnToRun=running;
     running=false;sound?.silent();

@@ -85,7 +85,10 @@ export function vessel(){
     color:0x729ac2,depthWrite:false}),new T.CircleGeometry(.121,80),0,0,0);
   pane.position.copy(normal).multiplyScalar(1.156);
   pane.quaternion.setFromUnitVectors(new V(0,0,1),normal);
-  const seat=room().root;
+  const {root:seat,cycle}=room();
+  const pencil=group(seat);
+  disc(pencil,vermilion,0,0,0,4.3,150,8).rotation.x=Math.PI/2;
+  disc(pencil,bronze,0,76,0,2,8,8).rotation.x=Math.PI/2;
   seat.scale.setScalar(.001);
   // The back of the scale chair and head are otherwise in permanent
   // shadow. This is the soft lamp in the pressure sphere.
@@ -155,7 +158,12 @@ export function vessel(){
   clipped.push(hull.material,liner);
   root.add(skin,frame,rim,inside,whips,boundary);
   const local=new V();
-  function update(camera:T.Camera,fraction:number,onPad=false){
+  function update(camera:T.Camera,fraction:number,onPad=false,s=0){
+    cycle(s);
+    const dt=s-361;
+    pencil.visible=dt>=-2&&dt<14;
+    pencil.position.set(148-20*dt,-152+16*dt,-415-12*dt);
+    pencil.rotation.set(.25,.24,-.8+.41*dt);
     whips.visible=!onPad;
     view.visible=!onPad&&(fraction>0||camera.position.length()<4.2);
     pane.visible=fraction<.05;

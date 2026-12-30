@@ -355,7 +355,7 @@ export function controls(legacy=false){
       entry.visible=rig.state.time>=22&&rig.state.time<24.9&&!rig.eye;
       light.position.copy(camera.position);light.intensity=rig.eye?113000*(1-.92*(rig.state.dim??0)):0;
       if(!rig.eye?.mirror)glint.material=original;
-      cabin.draw(renderer,camera,rig.eye,glint);
+      cabin.draw(renderer,camera,rig.eye,glint,rig.state.time);
     };
   };
   const wrist=()=>mirror;

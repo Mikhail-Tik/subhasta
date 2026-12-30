@@ -2,6 +2,7 @@ import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {buildPeople} from '../field3d/room/people';
 import {box,disc,enamel,group,part,ring,cable,painted,tau,randomSequence,type XYZ} from '../gagarin-1961/workshop';
+import {wave} from './route';
 import type {Eye} from './freedom';
 
 // Single vertex-coloured draw per rigid, independently movable assembly.
@@ -60,6 +61,7 @@ function commonHead(){
 
 export function mannequin(){
   const root=new T.Group(),coat=new T.Group(),straps=new T.Group(),helmet=new T.Group();
+  const forearm=new T.Group(),mitt=new T.Group(),tips=new T.Group();
   const orange=enamel(0xf16620),crease=enamel(0xa5350b),thread=enamel(0xf78537),white=enamel(0xf2eee1);
   oval(coat,orange,[0,-401,37],[202,291,165]);
   oval(coat,orange,[0,-596,-50],[185,131,167]);
@@ -73,17 +75,17 @@ export function mannequin(){
   }
   for(const k of [-1,1]){
     oval(coat,orange,[k*194,-291,14],[91,186,90]).rotation.z=k*.18;
-    oval(coat,orange,[k*235,-407,-152],[73,72,201]).rotation.x=.16;
-    oval(coat,ivory,[k*225,-365,-384],[58,41,83]).rotation.x=.21;
+    oval(k>0?forearm:coat,orange,[k*235,-407,-152],[73,72,201]).rotation.x=.16;
+    oval(k>0?mitt:coat,ivory,[k*225,-365,-384],[58,41,83]).rotation.x=.21;
     for(let i=0;i<4;i++){
-      oval(coat,ivory,[k*(192+21*i),-353,-444],[13-i*.6,17,46-i*2]).rotation.x=-.51;
+      oval(k>0?tips:coat,ivory,[k*(192+21*i),-353,-444],[13-i*.6,17,46-i*2]).rotation.x=-.51;
     }
-    oval(coat,ivory,[k*177,-373,-401],[17,16,51]).rotation.y=k*.63;
+    oval(k>0?mitt:coat,ivory,[k*177,-373,-401],[17,16,51]).rotation.y=k*.63;
     oval(coat,orange,[k*92,-577,-243],[113,133,231]).rotation.x=.12;
     oval(coat,orange,[k*101,-717,-456],[97,214,99]).rotation.x=.27;
     oval(coat,ink,[k*104,-884,-585],[95,83,151]);
     for(let i=0;i<11;i++){
-      const a=ring(coat,i%4===0?crease:i%2?orange:thread,k*234,-418+i*4,-92-i*19,69+Math.sin(i*57)*3,3+i%3);
+      const a=ring(k>0?forearm:coat,i%4===0?crease:i%2?orange:thread,k*234,-418+i*4,-92-i*19,69+Math.sin(i*57)*3,3+i%3);
       a.rotation.set(.13+.095*Math.cos(i*4),.08*k,.12*i);
     }
     for(let i=0;i<6;i++){
@@ -91,7 +93,7 @@ export function mannequin(){
       a.rotation.x=.12+.12*Math.cos(i*6);a.scale.y=1.18;
     }
     for(const [j,mat] of [ink,steel,blue,ink].entries()){
-      disc(straps,mat,k*229,-378,-278-j*13,67,12).rotation.x=.21;
+      disc(k>0?forearm:straps,mat,k*229,-378,-278-j*13,67,12).rotation.x=.21;
     }
     const belt:XYZ[]=[[k*138,-172,107],[k*157,-169,-42],[k*123,-265,-105],[k*51,-440,-136],[k*13,-512,-159]];
     const curve=new T.CatmullRomCurve3(belt.map(x=>new T.Vector3(...x)));
@@ -116,11 +118,11 @@ export function mannequin(){
   for(const k of [-1,1]){
     for(let j=0;j<4;j++){
       const x=k*(192+j*21);
-      cable(coat,ochre,.74,[[x,-332,-429],[x,-343,-452],[x,-365,-477+j*2]]);
+      cable(k>0?tips:coat,ochre,.74,[[x,-332,-429],[x,-343,-452],[x,-365,-477+j*2]]);
     }
     for(const n of [-1,0,1]){
       const x=k*(224+18*n);
-      cable(coat,ochre,1.18,[[x,-335,-338],[x,-329+3*Math.abs(n),-381],[x,-325+4*Math.abs(n),-419]]);
+      cable(k>0?mitt:coat,ochre,1.18,[[x,-335,-338],[x,-329+3*Math.abs(n),-381],[x,-325+4*Math.abs(n),-419]]);
     }
   }
   for(const [j,m] of [ink,steel,blue,steel].entries()){
@@ -173,21 +175,64 @@ export function mannequin(){
     shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',
       '#include <color_fragment>\n diffuseColor.rgb *= .932 + .133*fract(sin(dot(floor(gl_FragCoord.xy),vec2(26.36,52.58)))*487.);');
   };
-  root.add(fabric,packed(straps),packed(helmet,.34,.21));
-  const head=commonHead();
-  root.add(head);group(root).name='portrait-port';
+  // A pressure-suit demonstrator. No individual facial features or eye animation.
+  const helmetMount=group(root);helmetMount.name='seal';
+  fabric.name='bellows';
+  root.add(fabric,packed(straps));
+  const head=commonHead();head.material.color.setHex(0x383c43);
+  helmetMount.add(head,packed(helmet,.34,.21));group(helmetMount).name='portrait-port';
+  const elbow=group(root,235,-413,-105),wristJoint=group(elbow,-6,41,-207);
+  const knuckle=group(wristJoint,-4,21,-107);
+  elbow.name='elbow';wristJoint.name='wrist';knuckle.name='knuckle';
+  const pivot=(g:T.Group,src:T.Group,x:number,y:number,z:number)=>{
+    const mesh=packed(src);mesh.position.set(-x,-y,-z);g.add(mesh);
+  };
+  pivot(elbow,forearm,235,-413,-105);pivot(wristJoint,mitt,229,-372,-312);
+  pivot(knuckle,tips,225,-351,-419);
   const letters=painted(512,128,c=>{
     c.fillStyle='#f6f3e8';c.fillRect(0,0,512,128);
     c.fillStyle='#a92619';c.font='bold 104px serif';c.textAlign='center';c.fillText('СССР',256,102);
   });
-  box(root,enamel(0xffffff,0,.52,letters),0,141,-101,103,26,2,0).rotation.set(.67,Math.PI,0);
+  box(helmetMount,enamel(0xffffff,0,.52,letters),0,141,-101,103,26,2,0).rotation.set(.67,Math.PI,0);
   const mask=new T.SphereGeometry(1,48,30,0,tau,0,.837);mask.rotateX(-Math.PI/2);
-  const glass=new T.MeshStandardMaterial({color:0x8bafbe,roughness:.15,metalness:.54,transparent:true,opacity:.2,depthWrite:false,side:T.FrontSide});
-  part(root,glass,mask,0,0,6).scale.set(156,175,169);
+  const glass=new T.ShaderMaterial({
+    transparent:true,depthWrite:false,
+    vertexShader:`varying vec3 v,n;
+      void main(){vec4 p=modelViewMatrix*vec4(position,1.);
+        n=normalMatrix*normal;v=p.xyz;gl_Position=projectionMatrix*p;}`,
+    fragmentShader:`varying vec3 v,n;
+      void main(){
+        vec3 N=normalize(n),V=normalize(v),r=reflect(V,N);
+        float f=pow(1.-max(0.,dot(-V,N)),3.);
+        float edge=r.y+.19*r.x;
+        float port=exp(-14.*abs(length(r.xy-vec2(.43,.19))-.24));
+        vec3 c=vec3(.004,.011,.018)+vec3(.09,.18,.27)*(f+.23*smoothstep(.02,.84,edge));
+        c+=vec3(.42,.68,1.)*port*(.21+.69*f);
+        c+=vec3(.66,.52,.33)*exp(-79.*abs(edge-.085))*.28;
+        gl_FragColor=vec4(c,.91+.087*f);
+        #include <colorspace_fragment>
+      }`
+  });
+  part(helmetMount,glass,mask,0,0,6).scale.set(156,175,169);
   root.name='СК-1 · манекен для масштаба';
   return root;
 }
 
+// The same mechanical test cycle is visible in the section and mirror.
+function joints(root:T.Object3D){
+  const dome=root.getObjectByName('seal')!,bellows=root.getObjectByName('bellows')!;
+  const elbow=root.getObjectByName('elbow')!,wrist=root.getObjectByName('wrist')!,tips=root.getObjectByName('knuckle')!;
+  return (s:number)=>{
+    const cycle=Math.sin(1.52*s+.23*Math.sin(.41*s)),lift=wave(s,356.5,359,361,364.1);
+    bellows.scale.z=1+.023*cycle;
+    dome.position.y=2.8*cycle;
+    dome.rotation.set(.038*cycle-.132*wave(s,355.6,358,361,363),.12*Math.sin(.68*s)+.052*Math.sin(.93*s),-.024*cycle);
+    elbow.rotation.set(.061*Math.sin(.73*s)+.39*lift,.175*lift,0);
+    elbow.position.y=-413+5*cycle+46*wave(s,356.2,358.9,361,364.35);
+    wrist.rotation.set(.057*cycle+.31*wave(s,356.85,359.2,361,363.9),.08*lift,.14*Math.cos(s*.54));
+    tips.rotation.x=-.19-.53*wave(s,358.77,359.55,360.82,361.29)+.09*Math.sin(.89*s);
+  };
+}
 export function room(){
   const root=new T.Group(),back=new T.Group(),fixed=new T.Group(),chair=new T.Group(),pilot=mannequin();
   const rng=randomSequence(484);
@@ -297,7 +342,8 @@ export function room(){
   // The mirror has its own virtual eye. Its contents are geometry in the
   // same coordinates as the cabin. No image of a person is loaded.
   const reflection=new T.Scene();
-  reflection.add(pilot.clone(),chairMesh.clone(),backMesh.clone(),gear.clone());
+  const reflectedSuit=pilot.clone(),cycle=joints(pilot),echo=joints(reflectedSuit);
+  reflection.add(reflectedSuit,chairMesh.clone(),backMesh.clone(),gear.clone());
   const lining=new T.MeshStandardMaterial({color:0x768880,side:T.BackSide});
   part(reflection,lining,new T.SphereGeometry(1172,40,24),0,0,0);
   const key=new T.DirectionalLight(0xffe6bd,2.5);
@@ -311,11 +357,13 @@ export function room(){
   mirror.texture.matrixAutoUpdate=false;
   mirror.texture.matrix.set(0,-1,1,-1,0,1,0,0,1);
   const pos=new T.Vector3(),normal=new T.Vector3(),incident=new T.Vector3();
-  function draw(renderer:T.WebGLRenderer,camera:T.Camera,eye:Eye|undefined,glass:T.Mesh){
+  function draw(renderer:T.WebGLRenderer,camera:T.Camera,eye:Eye|undefined,glass:T.Mesh,s:number){
     const inside=!!eye?.free;
     root.visible=!!eye;
     pilot.visible=chairMesh.visible=inside;
+    if(inside)cycle(s);
     if(!eye?.mirror)return;
+    echo(s);
     glass.material=shader;
     glass.getWorldPosition(pos);
     normal.set(0,0,1).transformDirection(glass.matrixWorld);
@@ -325,5 +373,5 @@ export function room(){
     reflected.updateMatrixWorld();
     renderer.setRenderTarget(mirror);renderer.render(reflection,reflected);renderer.setRenderTarget(null);
   }
-  return {root,pilot,draw};
+  return {root,pilot,draw,cycle};
 }

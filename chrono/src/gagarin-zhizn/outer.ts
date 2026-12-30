@@ -195,7 +195,9 @@ export function orbitView(renderer:T.WebGLRenderer,sky:Awaited<ReturnType<typeof
       direction.copy(stage.position).normalize().applyAxisAngle(new V(0,1,0),a+.33);
       direction.y+=h-.29;direction.normalize();
     }
-    camera.position.copy(direction).multiplyScalar(d);
+    // The detent still measures from the shell. Back off the lens at
+    // the end of the move so the frame includes the window surround.
+    camera.position.copy(direction).multiplyScalar(d+.45*v.zoom);
     if(v.block)camera.position.add(stage.position);
     camera.lookAt(aim);
     if(v.turn<1){
@@ -205,13 +207,13 @@ export function orbitView(renderer:T.WebGLRenderer,sky:Awaited<ReturnType<typeof
       camera.quaternion.slerpQuaternions(q,back,v.turn);
     }
     camera.aspect=renderer.domElement.width/renderer.domElement.height;
-    camera.fov=47+.85*v.turn-13*v.zoom;
+    camera.fov=47+.85*v.turn-3*v.zoom;
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
     const angle=Math.tan(camera.fov*Math.PI/360);
     surround.lens.set(angle*camera.aspect,angle);
     surround.orientation.setFromMatrix4(camera.matrixWorld).premultiply(fromShip);
-    craft.update(camera,v.cut);
+    craft.update(camera,v.cut,false,p.s);
     renderer.render(scene,camera);
     renderer.localClippingEnabled=false;
   };

@@ -67,11 +67,12 @@ export function foley(ac:BaseAudioContext,offline=false,bank?:Awaited<ReturnType
     tape?.update(p,vent,last);
     out.gain.setTargetAtTime(sound*(tape?(coast?.677:.90):.72),instant(),coast?.014:.04);
     for(const [when,hz,size] of impacts)if(last<when&&s>=when&&s-last<2){
-      if(tape&&!size){tape.play(hz>460?'toggle':'click',.68);continue;}
+      if(tape){tape.play(hz>460?'toggle':'click',size?1.08:.68);continue;}
       tap(hz,size??1.18,size ? .135:.066);
       tap(hz*3.86,size ? .87:.38,.025,.054);
       tap(hz*1.5,size ? .75:.48,.052,.112);
     }
+    if(tape){last=s;return;}
     const ramp=(start:number,duration:number)=>{
       const u=Math.max(0,s-start);
       return u<duration?u*u/(2*duration):u-duration/2;
@@ -80,11 +81,7 @@ export function foley(ac:BaseAudioContext,offline=false,bank?:Awaited<ReturnType
     const phase=beat%1;
     const breathing=.5+.5*Math.sin(s*2*Math.PI*24/60+.3*Math.sin(s*.75));
     pulse(inside*(.35+.58*p.burden)*(.95*Math.exp(-phase*16)+.67*Math.exp(-Math.abs(phase-.26)*27)));
-    if(tape){
-      air((.53+.17*Math.sin(.6*s))*(1-inside)+.12*p.gap);
-      radio(p.words?(.22+.03*Math.cos(59*s))*v*rx:0);
-      last=s;return;
-    }
+
     breath((.024+sealed*.166+p.burden*.15)*breathing**2,880+271*breathing);
     air(.35*(1-inside)+.07+.27*p.gap*inside+.032*Math.sin(s*1.08));
     fan(vent*(inside*.147+.19*wave(s,12,13,19,20)),s<22?185:836+22*Math.sin(s*.84));

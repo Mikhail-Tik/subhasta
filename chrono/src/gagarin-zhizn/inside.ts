@@ -120,9 +120,16 @@ export function falling(live:T.Scene,tablet:T.Group,pen:T.Group,bolt:T.Group,cor
       -266+74*z+flight*(122+21*Math.sin(t*.47))+lift*163+freed*140+172*ease(s,392,436)+4*r.flex,
       -617-135*z+61*flight+lift*71+freed*62);
     pen.position.x+=Math.sin(t*.39)*flight*32;
+    const held=r.natural?wave(s,356.7,359,362,370):0;
+    pen.position.lerp(v.set(148-20*(s-361),-152+16*(s-361),-415-12*(s-361)),held);
     pen.position.lerp(v.set(118,-79,-485),see[0]);
     pen.rotation.set(-.21+.36*lift+.018*r.chatter,.37*z+.17*flight,
       .42+.31*z+.037*r.flex+flight*(.11*t-.83)+.45*lift);
+    if(held>0){
+      pen.rotation.x=T.MathUtils.lerp(pen.rotation.x,.25,held);
+      pen.rotation.y=T.MathUtils.lerp(pen.rotation.y,.24,held);
+      pen.rotation.z+=Math.atan2(Math.sin(-.8+.41*(s-361)-pen.rotation.z),Math.cos(-.8+.41*(s-361)-pen.rotation.z))*held;
+    }
     pen.rotation.z=T.MathUtils.lerp(pen.rotation.z,-.69,see[0]);
     end.set(0,-77,0).applyEuler(pen.rotation).add(pen.position);
     end.lerp(v.set(177+41*Math.sin(t*.3),-123,-583).lerp(start,.45),ease(s,361,365));

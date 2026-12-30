@@ -20,7 +20,7 @@ export async function recordings():Promise<Bank|undefined>{
     const [beds,strikes,cues]=await Promise.all([load('beds'),load('strikes'),open('foley.json').then(r=>r.json())]);
     return {beds,strikes,cues};
   }catch(error){
-    console.warn('Звуки кабины недоступны. Включены расчётные шумы.',error);
+    console.warn('Звуки кабины недоступны. В основном пути будет тишина.',error);
   }
 }
 
