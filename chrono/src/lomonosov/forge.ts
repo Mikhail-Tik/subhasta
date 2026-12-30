@@ -10,7 +10,7 @@ import { Melt, SPOTS, type Answer, type Drop, type Pinch, type Pot } from './mel
 import { BOTTLE, blower, cast, falling, mound, PHIAL, TUMBLER, type Vessel } from './blown';
 import { DUST, levelOf, molten } from './molten';
 import type { sound } from './sound';
-import { study } from './study';
+import { over, study } from './study';
 import { Bench, fit, type Target } from './things';
 import { HEARTH, type Walk } from './walk';
 
@@ -284,10 +284,9 @@ export class Smelt {
     see('athanor', V(3.76, 1.6, -3.0), .4, 'атанор', 'Уголь сыплется сверху сам, и печь держит ровный жар долго.');
     see('coalbox', V(2.56, .6, .66), .6, 'древесный уголь', 'Горит почти без пламени и дыма, но даёт угарный газ: без тяги нельзя.');
     see('table', V(-.1, .9, -1.0), .7, 'стол у окна', 'Точные весы держали подальше от огня. Через четыре года здесь будет другой опыт.');
-    see('door', V(8.9, 1.1, -1.89), .55, 'дверь', 'За ней двор под снегом и Ботанический сад.');
     see('shelf', V(.95, 1.75, -7.75), .9, 'полки с посудой', 'Стекло трескалось от жара, запас держали большой.');
     see('barrel', V(8.52, .5, -3.05), .4, 'бочка с водой', 'На случай пожара и для холодильника реторты.');
-    study((id, at, r, what, line, when) => add({ id, r, far: true, at: () => at, say: () => this.right && this.right !== 'bellows' || when && !when() ? null : [what, 'рассмотреть'], act: () => this.say(line, 5) }), this.walk, this.files.places.books);
+    study((id, at, r, what, line, when, go) => add({ id, r, far: true, at: () => at, mark: over(id, at), say: () => this.right && this.right !== 'bellows' || when && !when() ? null : [what, go?.[0] ?? 'рассмотреть'], act: go?.[1] ?? (() => this.say(line, 5)) }), this.walk, this.files.places.books, this.words.leave);
   }
   find(id: string): Target | undefined { return this.targets.find((x) => x.id === id); }
   pick(ray: T.Ray): Target | null { this.ray.copy(ray); return Bench.nearest(this.targets, ray, this.over); }

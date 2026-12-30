@@ -106,10 +106,11 @@
   `data/research/rights/registry.json`. Реестр пишет `tools/rights_registry.py`. Файлы не мои, не трогал.
 
 ### LAB-14 P1 Комната Ломоносова: кабинет, книги, доска, ушат с водой
-- status: claimed · строится; owner: Claude, поток «Ломоносов» · 2026-12-29 UTC · branch: `claude/lab-room`
-- files: `chrono/tools/lomonosov/{bench,study,bake,pack}.py`, `chrono/src/lomonosov/{study,water,walk,load,hall,finish,index}.ts`, карты `lab-*-c.webp`
+- status: claimed · построена, ждёт просмотра координатора; owner: Claude, поток «Ломоносов» · 2026-12-29 UTC · branch: `claude/lab-room`
+- files: `chrono/tools/lomonosov/{bench,study,spines,yard,bake,pack}.py`, `chrono/src/lomonosov/{study,water,walk,load,hall,finish,index}.ts`, `chrono/tests/lomonosov-room.test.ts`, карты `lab-*-c.webp`, `lab-*-b.webp`, `lab-yard.webp`
 - источники: `/mnt/project-files/briefs/lomonosov-komnata-istochniki.md`. Зеркала в открытых описях нет, поэтому зеркала нет и здесь: отражает вода в ушате.
 - **полосам P и H:** место для лица и тела зрителя готово: слой `MIRRORED` в `water.ts` виден только в отражении. Старое тело туда не ставлю.
+- видно от стола и от двери: двор за стёклами по направлению взгляда (`yard.py`, `PANE` в `finish.ts`), стены без швов, двери с петлями и замком, полка с подписанными корешками, микроскоп и термометры. К столу ведёт один знак, дорогу находит `Walk.route`. Дверь во двор выпускает из сцены.
 
 ### LAB-13 P1 Свободный стол химика (адрес `#stol-himika`)
 - status: done · v386, запись принята координатором; owner: Claude, поток «Ломоносов» · 2026-12-29 UTC · branch: `claude/lab-free`

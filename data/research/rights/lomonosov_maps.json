@@ -125,10 +125,10 @@
   {
    "key": "lab-yard",
    "file": "chrono/src/lomonosov/lab-yard.webp",
-   "title": "Лаборатория Ломоносова: двор за окном",
+   "title": "Лаборатория Ломоносова: двор и сад за окнами, реконструкция",
    "inst": "ChronoGlobe",
    "year": "2026",
-   "rights": "Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "rights": "Made in this project (chrono/tools/lomonosov/yard.py, Blender). No outside part",
    "used": "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)",
    "read": "2026-12-28"
   },

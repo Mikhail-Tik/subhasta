@@ -846,7 +846,7 @@ for i, (a, b) in enumerate(wins):
 
 
 for i, (loc, rot, along) in enumerate(DAYS):
-    area('day-%d' % i, loc, rot, (1.2, 1.9) if along == 0 else (1.9, 1.2), 170, (.80, .90, 1.))
+    area('day-%d' % i, loc, rot, (1.2, 1.9) if along == 0 else (1.9, 1.2), 620 if loc[1] > YB + 1 else 170, (.80, .90, 1.))      # the study looks south, over the snow of the garden
 
 
 def lamp(name, loc, power, radius, colour=(1., .47, .16)):

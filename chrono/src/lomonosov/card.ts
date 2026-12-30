@@ -39,6 +39,16 @@ export const GLASS_LINES = [
   'F. E. Wagner et al. Before striking gold in gold-ruby glass. Nature 407, 2000, p. 691–692.',
 ];
 
+/** the room itself, whichever table one came to: each thing with where it is known from, or said to be ours */
+export const ROOM_LINES = [
+  'Кабинет вынесли вперёд, к фасаду, и дали ему окно в сад на солнечную сторону; кладовая ушла к задней стене, дверь в неё из зала. Так в энциклопедии «Ломоносов», 1999, статья «Химическая лаборатория».',
+  'Двор за окном: лаборатория стояла на участке, отрезанном от Ботанического сада, во дворе Бонова дома. Дом перестраивали и кончили к августу 1752 года (ПСС, т. 9, с. 668), поэтому он в лесах. Деревья, забор, штабеля и сам вид дома: реконструкция.',
+  'Микроскоп и термометры, около дюжины, названы в рапорте за май 1752 года (ПСС, т. 9, с. 663, 670). Как они выглядели, мы не нашли: их вид здесь реконструкция.',
+  'Книги на полке он купил в Марбурге или ссылается на них сам. Список книг, стоявших именно в лаборатории, нам не встретился. Переплёты, надписи на корешках и место каждой книги: реконструкция.',
+  'Стремянка, чёрная доска, скамья и ушат есть в музейном макете лаборатории 1940-х годов. Двери с коваными петлями, полки кабинета, ящички, банки и бумаги: реконструкция.',
+  'Зеркала в описаниях лаборатории, которые мы прочли, нет. Поэтому нет его и здесь: отражает только вода в ушате. Источники прочитаны в электронном виде, со сканами не сверены.',
+];
+
 /** the viewer's own number taken apart, for whoever asks: nothing is said of it unasked */
 export function parts(notes: readonly Entry[]): string[] {
   const e = [...notes].reverse().find((n) => n.sum && !n.vessel), s = e?.sum;
@@ -97,6 +107,9 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
     .lm .lm-out { position:absolute; left:1.2vw; top:1.6vh; font-size:clamp(19px,1.6vw,40px); min-height:44px }
     .lm .lm-back { position:absolute; left:0; top:0; white-space:nowrap; font-size:clamp(24px,2.2vw,56px); font-weight:700; color:#ffe1a4; opacity:0; transition:opacity .35s }
     .lm .lm-back::before { content:''; position:absolute; z-index:-1; inset:-.5em -1.2em; background:radial-gradient(closest-side,#0b0806c8,#0b080684 55%,#0b080600) }
+    .lm .lm-back::after { position:absolute; content:''; pointer-events:none }
+    .lm .lm-back[data-way=here]::after { left:50%; top:calc(50% + .72em); width:2px; height:1.7em; margin-left:-1px; background:linear-gradient(#ffe1a400,#ffe1a4e6); box-shadow:0 0 .4em #ffb84d99; border-radius:2px }
+    .lm .lm-back[data-way=left]::after { content:'‹'; right:100%; top:50%; transform:translateY(-56%) } .lm .lm-back[data-way=right]::after { content:'›'; left:100%; top:50%; transform:translateY(-56%) }
     .lm-ring { position:absolute; left:0; top:0; width:3.4vw; height:3.4vw; margin:-1.7vw 0 0 -1.7vw; opacity:0; transition:opacity .6s }
     .lm-ring::before { content:''; position:absolute; inset:0; border-radius:50%; background:radial-gradient(closest-side,#ffe2a000 52%,#ffe2a0d0 74%,#ffe2a000); animation:lm-ring 1.9s ease-in-out infinite }
     @keyframes lm-ring { 0%,100% { transform:scale(.8); opacity:.35 } 50% { transform:scale(1.12); opacity:1 } }
@@ -116,7 +129,7 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
     const e = document.createElement(tag); e.className = name; e.textContent = text; box.append(e); return e;
   };
   const left = add('div', 'lm-tag'), right = add('div', 'lm-tag'), pot = add('div', 'lm-tag'), name = add('div', 'lm-name');
-  const line = add('div', 'lm-line'), keys = add('div', 'lm-keys'), about = add('button', 'lm-i', 'Что здесь известно'), out = add('button', 'lm-out', act.hearth ? 'Отойти от огня' : 'Встать из-за стола'), back = add('button', 'lm-back', act.hearth ? 'к огню' : 'к столу'), ring = add('div', 'lm-ring'), open = add('div', 'lm-open');
+  const line = add('div', 'lm-line'), keys = add('div', 'lm-keys'), about = add('button', 'lm-i', 'Что здесь известно'), out = add('button', 'lm-out', act.hearth ? 'Отойти от огня' : 'Встать из-за стола'), back = add('button', 'lm-back', 'к столу'), ring = add('div', 'lm-ring'), open = add('div', 'lm-open');
   line.setAttribute('aria-live', 'polite');
   about.type = out.type = back.type = 'button';
   if (act.up) out.addEventListener('click', act.up); else out.remove();
@@ -133,7 +146,7 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
     clearTimeout(timer);
     timer = window.setTimeout(() => { line.textContent = s; line.style.opacity = '1'; }, line.textContent ? 380 : 0);
   };
-  const next = (): void => { const all = [...sums(), ...(act.free ? [] : act.hearth ? GLASS_LINES : LINES)]; fact = fact + 1 < all.length ? fact + 1 : -1; show(fact < 0 ? story : all[fact]!); about.textContent = fact < 0 ? 'Что здесь известно' : 'Дальше'; };
+  const next = (): void => { const all = [...sums(), ...(act.free ? [] : act.hearth ? GLASS_LINES : LINES), ...ROOM_LINES]; fact = fact + 1 < all.length ? fact + 1 : -1; show(fact < 0 ? story : all[fact]!); about.textContent = fact < 0 ? 'Что здесь известно' : 'Дальше'; };
   about.addEventListener('click', next);
   act.keys.addEventListener('keydown', (e) => { if (e.code === 'KeyI' && !e.repeat) next(); }, { signal });
   const foot = add('div', 'lm-foot'); foot.append(line, keys);
@@ -168,11 +181,14 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
       back.style.opacity = at ? '1' : '0'; back.style.pointerEvents = at ? 'auto' : 'none'; back.tabIndex = at ? 0 : -1;
       if (!at) return;
       const w = back.offsetWidth / 2 + 16, x = front ? at[0] : innerWidth - at[0] > innerWidth / 2 ? 0 : innerWidth, y = front ? at[1] : innerHeight / 2;
+      back.dataset.way = front && x > w && x < innerWidth - w ? 'here' : x > innerWidth / 2 ? 'right' : 'left';
       back.style.transform = `translate(${Math.max(w, Math.min(innerWidth - w, x)).toFixed(1)}px,${Math.max(innerHeight * .12, Math.min(innerHeight * .78, y)).toFixed(1)}px) translate(-50%,-50%)`;
     },
     /** the opening words: the year, the place, who one is; then they go */
     open(): void { opening = performance.now() + 4200; open.animate([{ opacity: 0 }, { opacity: 1, offset: .1 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: 4600, easing: 'ease-in-out' }); },
     quiet(): void { keys.style.opacity = '0'; },
+    /** out of the scene, where there is a way out */
+    leave: act.up,
     remove(): void { clearTimeout(timer); box.remove(); style.remove(); },
   };
 }

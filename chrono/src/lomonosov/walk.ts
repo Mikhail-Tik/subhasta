@@ -4,7 +4,7 @@ import * as T from 'three';
 type Box = [number, number, number, number];           // x0, z0, x1, z1
 const HALL: Box = [-.42, -7.55, 8.74, .92];
 /** the study before the far wall, and its doorway (tools/lomonosov/study.py) */
-const STUDY: Box = [-.60, -10.70, 4.70, -8.42], DOORWAY: Box = [2.96, -9.2, 3.84, -7.0], OUT = new T.Vector2(3.4, -7.05), IN = new T.Vector2(3.4, -8.75);
+const STUDY: Box = [-.60, -10.70, 4.70, -8.42], DOORWAY: Box = [2.96, -9.2, 3.84, -7.0];
 const SOLID: Box[] = [
   [-.70, -1.98, .40, -.10],                            // the table
   [2.56, -5.53, 5.76, -1.25],                          // the hearth
@@ -59,19 +59,48 @@ export class Walk {
   get going(): boolean { return this.goal !== null; }
   /** goes there and turns to what it went for */
   walkTo(x: number, z: number, face: T.Vector3 | 'desk' | null = null): void { this.stuck = 0; this.reached = false;
-    /* the table with the brazier beside it is walked round by its open side, a step from the hearth */
-    const b = this.body, near = b.y > -.3 && b.x < .75, there = z > -.3 && x < .75;
-    this.way = near === there ? [] : near ? [new T.Vector2(1.02, .08)] : [new T.Vector2(1.06, Math.max(-2.25, Math.min(b.y, -.5))), new T.Vector2(1.02, .08)];
-    if (near && !there && z < -2.3) this.way.push(new T.Vector2(1.06, -2.25));
-    /* from behind the hearth to its front: round its nearer end */
-    if (this.seat === HEARTH && b.x > 2.5 && x < 2.5) { if (b.x > 5.8) this.way.push(new T.Vector2(6.05, b.y > -3.4 ? -.95 : -5.85)); this.way.push(new T.Vector2(2.2, b.y > -3.4 ? -.95 : -5.85)); }
-    /* to the study and back only by its door */
-    const DEEP = -7.9;
-    if (b.y > DEEP && z < DEEP) this.way.push(OUT.clone(), IN.clone()); else if (b.y < DEEP && z > DEEP) this.way.unshift(IN.clone(), OUT.clone());
-    this.way.push(new T.Vector2(x, z));
+    this.way = this.route(new T.Vector2(x, z));
     this.goal = this.way.shift()!;
     this.face = face === 'desk' ? face : face?.clone() ?? null; }
   private way: T.Vector2[] = [];
+  private open(x: number, y: number): boolean { const p = this.probe.set(x, y); this.free(p); return Math.hypot(p.x - x, p.y - y) < .012; }
+  private readonly probe = new T.Vector2();
+  /** nothing stands between the two */
+  private clear(a: T.Vector2, b: T.Vector2): boolean {
+    const n = Math.ceil(a.distanceTo(b) / .06);
+    for (let i = 1; i < n; i++) if (!this.open(a.x + (b.x - a.x) * i / n, a.y + (b.y - a.y) * i / n)) return false;
+    return true;
+  }
+  /** the way there round whatever stands in the room, and into the study and out only by its door: over a grid of steps, then drawn straight */
+  private route(to: T.Vector2): T.Vector2[] {
+    const from = this.body.clone(), end = to.clone(); this.free(end);
+    if (this.clear(from, end)) return [to];
+    const S = .14, X = -.6, Z = -10.75, W = 68, H = 86, at = (i: number): T.Vector2 => new T.Vector2(X + (i % W) * S, Z + Math.floor(i / W) * S);
+    const cell = (p: T.Vector2): number => { let best = 0, far = Infinity; for (let i = 0; i < W * H; i++) { const q = at(i), d = q.distanceToSquared(p); if (d < far && this.open(q.x, q.y)) { far = d; best = i; } } return best; };
+    const a = cell(from), b = cell(end), cost = new Float32Array(W * H).fill(Infinity), back = new Int32Array(W * H).fill(-1), shut = new Uint8Array(W * H), goal = at(b), heap: [number, number][] = [[0, a]];
+    cost[a] = 0;
+    while (heap.length) {
+      let m = 0; for (let i = 1; i < heap.length; i++) if (heap[i]![0] < heap[m]![0]) m = i;
+      const c = heap[m]![1]; heap[m] = heap[heap.length - 1]!; heap.pop();
+      if (c === b) break;
+      if (shut[c]) continue;
+      shut[c] = 1;
+      const x = c % W, y = Math.floor(c / W);
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+        const u = x + dx, w = y + dy, n = w * W + u;
+        if (!dx && !dy || u < 0 || w < 0 || u >= W || w >= H || shut[n]) continue;
+        const q = at(n); if (!this.open(q.x, q.y)) { shut[n] = 1; continue; }
+        const g = cost[c]! + Math.hypot(dx, dy) * S;
+        if (g < cost[n]!) { cost[n] = g; back[n] = c; heap.push([g + q.distanceTo(goal), n]); }
+      }
+    }
+    if (back[b] < 0) return [to];
+    const steps: T.Vector2[] = []; for (let c = b; c !== a && c >= 0; c = back[c]!) steps.unshift(at(c));
+    const way: T.Vector2[] = []; let here = from;
+    for (let i = 0; i < steps.length;) { let k = steps.length - 1; while (k > i && !this.clear(here, steps[k]!)) k--; way.push(here = steps[k]!); i = k + 1; }
+    way.pop(); way.push(to);
+    return way;
+  }
   /** whether the last walk came to its end, and did not stop against something */
   reached = false;
   private face: T.Vector3 | 'desk' | null = null;

@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 389,
-  "open": 389,
+  "pictures": 393,
+  "open": 393,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
-  "at_least_2000px": 145,
-  "original_at_least_2000px": 223
+  "at_least_2000px": 148,
+  "original_at_least_2000px": 226
  },
  "pictures": [
   {
@@ -495,7 +495,23 @@
    "use": "chronoglobe",
    "w": 4096,
    "h": 4096,
-   "kb": 1414,
+   "kb": 1284,
+   "status": "open"
+  },
+  {
+   "key": "lab-colour-c",
+   "file": "chrono/src/lomonosov/lab-colour-c.webp",
+   "used": [
+    "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/lomonosov, Blender). No outside part",
+   "title": "Лаборатория Ломоносова: цвет кабинета",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 3072,
+   "h": 3072,
+   "kb": 934,
    "status": "open"
   },
   {
@@ -559,7 +575,23 @@
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
-   "kb": 298,
+   "kb": 293,
+   "status": "open"
+  },
+  {
+   "key": "lab-day-c",
+   "file": "chrono/src/lomonosov/lab-day-c.webp",
+   "used": [
+    "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/lomonosov, Blender). No outside part",
+   "title": "Лаборатория Ломоносова: дневной свет кабинета",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 2048,
+   "h": 2048,
+   "kb": 326,
    "status": "open"
   },
   {
@@ -591,7 +623,23 @@
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
-   "kb": 148,
+   "kb": 189,
+   "status": "open"
+  },
+  {
+   "key": "lab-fire-c",
+   "file": "chrono/src/lomonosov/lab-fire-c.webp",
+   "used": [
+    "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/lomonosov, Blender). No outside part",
+   "title": "Лаборатория Ломоносова: свет огня кабинета",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 1024,
+   "h": 1024,
+   "kb": 24,
    "status": "open"
   },
   {
@@ -671,7 +719,23 @@
    "use": "chronoglobe",
    "w": 2048,
    "h": 2048,
-   "kb": 164,
+   "kb": 146,
+   "status": "open"
+  },
+  {
+   "key": "lab-rough-c",
+   "file": "chrono/src/lomonosov/lab-rough-c.webp",
+   "used": [
+    "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/lomonosov, Blender). No outside part",
+   "title": "Лаборатория Ломоносова: шероховатость кабинета",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 1024,
+   "h": 1024,
+   "kb": 62,
    "status": "open"
   },
   {
@@ -713,13 +777,13 @@
     "chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова)"
    ],
    "inst": "ChronoGlobe",
-   "rights": "Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
-   "title": "Лаборатория Ломоносова: двор за окном",
+   "rights": "Made in this project (chrono/tools/lomonosov/yard.py, Blender). No outside part",
+   "title": "Лаборатория Ломоносова: двор и сад за окнами, реконструкция",
    "year": "2026",
    "use": "chronoglobe",
-   "w": 1024,
-   "h": 1024,
-   "kb": 18,
+   "w": 3072,
+   "h": 2390,
+   "kb": 353,
    "status": "open"
   },
   {
@@ -1018,7 +1082,7 @@
    "use": "chronoglobe",
    "w": 960,
    "h": 540,
-   "kb": 37,
+   "kb": 38,
    "status": "open"
   },
   {

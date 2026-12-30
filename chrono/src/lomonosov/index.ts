@@ -165,6 +165,8 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
   function tick(dt: number): void {
     time += dt; since += dt;
     lens.time.value = time;
+    /* the study has one window: turned from it the eyes open wider, and narrow again in the hall */
+    { const b = walk.body, x = 1.3 - b.x, z = -10.75 - b.y, l = Math.hypot(x, z) || 1, to = b.y < -8.2 ? 1.5 - .42 * Math.max(0, (-Math.sin(walk.yaw) * x - Math.cos(walk.yaw) * z) / l) : 1; lens.open.value += (to - lens.open.value) * (1 - Math.exp(-dt * 1.5)); }
     /* coals breathe slowly, the forge behind quicker */
     f.flicker.value = 1 + .055 * Math.sin(time * 2.1) + .04 * Math.sin(time * 5.3 + 1) + .03 * Math.sin(time * 11.7 + 2) + bench.flash * 1.3;
     walk.step(dt, time, still);
@@ -189,12 +191,14 @@ export async function laboratory(host: HTMLElement, arrival: Arrival = {}): Prom
     const s = o?.say();
     /* the first thing to take shows itself: its name stands over it, and a ring of light, until the first weight is written down */
     const cue = !(o && s) && !bench.pressed && since > 2.2 && walk.seated() ? bench.cue() : null, c = cue?.say();
-    words.name(o && s && !bench.pressed ? onPage((o.mark ?? o.at)()) : cue && c ? onPage((cue.mark ?? cue.at)()) : null, (cue && c ? c : s)?.[0], (cue && c ? c : s)?.[1]);
+    /* one sign at a time: beside the way back to the table no far thing says its name */
+    const home = walk.seated() || walk.homing ? null : onPage(HOME), ahead = v.z < 1, name = o && s && !bench.pressed ? onPage((o.mark ?? o.at)()) : null;
+    const crowded = !!(home && ahead && name && o?.far && Math.abs(name[0] - home[0]) < innerWidth * .2 && Math.abs(name[1] - home[1]) < innerHeight * .1);
+    words.name(crowded ? null : name ?? (cue && c ? onPage((cue.mark ?? cue.at)()) : null), (cue && c ? c : s)?.[0], (cue && c ? c : s)?.[1]);
     words.ring(cue && c ? onPage((cue.ring ?? cue.at)()) : null);
     bench.tags(onPage);
     /* away from the table, or turned from it: where it is, and one touch to be back */
-    if (walk.seated() || walk.homing) words.back(null);
-    else { const [x, y] = onPage(HOME), front = v.z < 1; words.back([x, y], front); }
+    words.back(home, ahead);
   }
   function draw(dt: number): void {
     const near = o3(bench);

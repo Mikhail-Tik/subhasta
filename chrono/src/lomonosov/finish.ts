@@ -16,6 +16,31 @@ float e3(vec3 p) {
 `;
 
 /** corners in a part's own box; `where` is the world matrix of the thing (three's own modelMatrix unless a hand bends it) */
+/** A window: the yard all round as tools/lomonosov/yard.py drew it, two rows of half a circle, read by the way one looks and not by where the
+    glass is, so that it moves as far things do; before it blown glass, no pane flat nor like its neighbour, with frost in the corners. */
+const PANE = /* glsl */ `uniform sampler2D map; varying vec3 vP; centroid varying vec3 vN; varying vec2 vUv2;
+  ${EXACT}
+  vec3 far(vec3 d) {
+    float side = d.x < 0. ? 0. : 1., a = side < .5 ? atan(-d.z, -d.x) : atan(d.z, d.x), v = (.6981 - asin(clamp(d.y, -1., 1.))) / 1.2217;
+    return texture2D(map, vec2(clamp(a / 3.14159265 + .5, .0003, .9997), (side + clamp(v, .001, .999)) * .5)).rgb;
+  }
+  void main() {
+    vec2 q = vUv2 * vec2(1.1, 1.8) - vec2(.03, .05), k = q / vec2(.34667, .34), c = floor(k), f = k - c;
+    vec3 own = vec3(c, floor(vP.x * .5) * 3. + floor(vP.z * .5)), look = normalize(vP - cameraPosition);
+    vec3 h = vec3(h3(own + .5), h3(own + 7.3), h3(own + 13.1)) - .5, w = vP * vec3(9., 5.5, 9.) + own;
+    float s0 = e3(w), wave = .022;
+    vec3 bend = vec3(e3(w + vec3(.35, 0., .35)) - s0, e3(w + vec3(0., .35, 0.)) - s0, 0.);
+    vec3 d = normalize((vP - vec3(4.1, 1.6, -4.2)) + 26. * normalize(look + h * .018 + bend.xyx * wave));
+    vec3 seen = far(d) * vec3(3.05, 3.17, 3.10) * (1. + h * vec3(.05, .02, .06) + h.x * .06);
+    /* frost: it grows from the corners below, where the cold lead runs, in feathers */
+    float low = f.y * 1.35 + .55 * abs(f.x - .5 + h.y * .5) * -1. + .28 + h.z * .5, n = e3(vP * 38.) * .6 + e3(vP * 90.) * .4;
+    float feather = abs(e3(vec3(q.x * 46. + 9. * s0, q.y * 13., own.z)) - .5) * 2., rim = smoothstep(.30, .02, low + n * .28 - .10);
+    float ice = rim * mix(.35, 1., smoothstep(.55, .05, feather)) * .82;
+    seen = mix(seen, vec3(1.05, 1.13, 1.22) * (.72 + .5 * n), ice);
+    float F = pow(1. - abs(dot(look, normalize(vN))), 5.);
+    gl_FragColor = vec4(mix(seen, vec3(.16, .13, .10), F * .8), 1.);
+  }`;
+
 export const VERT = /* glsl */ `
 uniform vec3 lo, span;
 attribute float grain;
@@ -258,16 +283,19 @@ void main() {
   float r = texture2D(rough, vUv2).r;
   #ifdef PEOPLED
   /* the stone of the hearth's top has its own grain from near by, reckoned below: the finest tooth is not counted twice */
-  float close = vP.y > .815 && vP.y < .885 && vG > 4.5 && vG < 5.5 && metal < .5 ? 1. - smoothstep(1.1, 2.6, distance(cameraPosition, vP)) : 0.;
+  float close = vP.x > 2.4 && vP.x < 5.9 && vP.z > -5.7 && vP.z < -1.1 && vP.y > .815 && vP.y < .885 && vG > 4.5 && vG < 5.5 && metal < .5 ? 1. - smoothstep(1.1, 2.6, distance(cameraPosition, vP)) : 0.;
   float fine = close < 1. ? tooth(vL) * (1. - close) : 0.;
   #else
   float fine = tooth(vL);
   #endif
   #ifdef PEOPLED
+  /* the plaster of the walls: lime laid by hand, a sweep of the trowel and the sand in it. The stone and the bricks of the hearth are below */
+  bool plain = vP.x < -.5 || vP.x > 8.88 || vP.z > 1. || vP.z < -7.9;
+  if (plain && vG > 4.5 && vG < 5.5) { float near = 1. - smoothstep(1.2, 3.2, distance(cameraPosition, vP)); if (near > 0.) { vec3 q = vP + .05 * (n3(vP * 6.) - .5); float sweep = n3(q * vec3(23., 34., 23.)) - .5, sand = (n3(vP * 330.) - .5) * shown(vP * 330.), lime = (n3(vP * 95.) - .5) * shown(vP * 95.); base *= 1. + near * (.045 * sweep + .07 * lime + .12 * sand); fine += near * (.10 * sweep + .20 * lime + .28 * sand); } }
   /* close to the hearth the map has a point to several millimetres: pits, chips and hair cracks of the stone, dents and scale of the iron are reckoned here */
   { float near = 1. - smoothstep(1.1, 2.6, distance(cameraPosition, vP));
     bool iron = metal > .5 || vG < .5;
-    if (near > 0. && (iron || vG > 4.5 && vG < 5.5)) {
+    if (near > 0. && (iron || !plain && vG > 4.5 && vG < 5.5)) {
       float w1 = n3(vP * 31.), w2 = n3(vP * 37. + 4.); vec3 w = vP + .004 * vec3(w1, w2, 1. - w1);
       float lump = n3(w * 26.) - .5, mid = (n3(w * 84. + 2.) - .5) * shown(w * 84.), small = (n3(w * 240. + 5.) - .5) * shown(w * 240.);
       if (iron) { fine += near * (lump * .34 + mid * .50 + small * .44); base = mix(base, base * vec3(1.25, .86, .62), near * .7 * smoothstep(.05, .28, mid + lump * .5)); }
@@ -275,7 +303,7 @@ void main() {
         float wide = n3(w * 7.), crack = (1. - smoothstep(.0, .035, abs(n3(w * 13. + 3.) - .5))) * smoothstep(.52, .70, wide) * shown(w * 84.), pit = smoothstep(.13, .20, close > 0. ? small : n3(w * 260. + 9.) - .5) * smoothstep(-.10, .22, mid) * shown(w * 260.);
         float grit = ((close > 0. ? n3(vP * 620.) : e3(vP * 620.)) - .5) * shown(vP * 620.);
         /* the smears of the map give way to grains with an edge: dark ones, pale ones, and soot lying in the hollows */
-        bool slab = vP.y > .815 && vP.y < .885;
+        bool slab = vP.x > 2.4 && vP.x < 5.9 && vP.z > -5.7 && vP.z < -1.1 && vP.y > .815 && vP.y < .885;
         /* the hearth's top is of dressed stone, laid in blocks: grey under the soot, a dark seam between them */
         if (slab) { vec2 b = vec2(vP.z + 3.39, vP.x - 2.56) / vec2(.71, .575); b.x += .37 * mod(floor(b.y), 2.); vec2 id = floor(b), e = (.5 - abs(fract(b) - .5)) * vec2(.71, .575); float one = h3(vec3(id, 5.));
           float seam = 1. - smoothstep(.0014, .0042, min(e.x, e.y) + .0022 * (lump + .5) - .0010);
@@ -624,11 +652,7 @@ export function finishes(b: Files, room: T.Texture, coals: T.Vector3, sheet: T.T
         ${SHADE} ${AIR}
         void main() { vec4 c = texture2D(ink, vUv2); if (c.a < .01) discard; vec4 a = airAt(vP + vec3(0., .02, 0.), vec3(0., 1., 0.)); gl_FragColor = vec4(vec3(.05, .026, .012) * a.rgb, c.a); }`,
     });
-    if (p.kind === 'yard') return new T.ShaderMaterial({
-      vertexShader: VERT, side: T.DoubleSide, uniforms: { ...box(p), map: { value: b.yard } },
-      fragmentShader: /* glsl */ `uniform sampler2D map; varying vec3 vP; centroid varying vec3 vN; varying vec2 vUv2;
-        void main() { gl_FragColor = vec4(texture2D(map, vec2(vUv2.x, 1. - vUv2.y)).rgb * 1.75, 1.); }`,
-    });
+    if (p.kind === 'yard') return new T.ShaderMaterial({ vertexShader: VERT, side: T.DoubleSide, uniforms: { ...box(p), map: { value: b.yard } }, fragmentShader: PANE });
     if (p.kind === 'sheet') return new T.ShaderMaterial({
       vertexShader: VERT, fragmentShader: SHEET, side: T.DoubleSide, uniforms: { ...box(p), probe, flicker },
       transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor,

@@ -25,7 +25,7 @@ stem = lambda o: o.name.split('.')[0]
 def grain_of(mat):
     """what the page draws finer than the map can hold (finish.ts): wood along x, y, z; cloth; stone and clay; paper"""
     return {'oakX': 1, 'walnut': 1, 'plankX': 1, 'pine': 2, 'plank': 2, 'oakY': 2, 'oak': 3, 'plankZ': 3, 'pineZ': 3, 'lawn': 4, 'linen': 4, 'cloth_b': 4,
-            'plaster': 5, 'clay': 5, 'sooty': 5, 'brick': 5, 'floor': 5, 'stone': 5, 'white': 6, 'leaf-l': 6, 'leaf-r': 6, 'note': 6, 'leather': 7, 'calf': 7, 'calf2': 7, 'vellum': 6, 'skin': 8}.get(mat, 0)
+            'plaster': 5, 'clay': 5, 'sooty': 5, 'brick': 5, 'floor': 5, 'stone': 5, 'white': 6, 'leaf-l': 6, 'leaf-r': 6, 'note': 6, 'leather': 7, 'calf': 7, 'calf2': 7, 'vellum': 6, 'skin': 8, 'paper2': 6, 'label': 6, 'scale': 6, 'enamel2': 6, 'spine': 7}.get(mat, 0)
 
 
 class Blob:
@@ -186,17 +186,19 @@ if step == 'atlas':
         o['mat'] = mat
         o['when'] = o.get('year', 0)
     K = {'case': 1.25, 'cover': .4, 'apron': .3, 'cup': 1.5, 'coolstone': 1.2, 'sill': .5, 'leg': .5, 'floor': .8, 'wall': .7, 'far': .55, 'vault': .35, 'rear': .5, 'side': .45, 'coalbox': .6, 'board2': .8, 'lintel': .3, 'beam': .35,
-         'hood': .35, 'front2': .5, 'side2': .45, 'ceil': .3, 'steps': .7, 'stave': .7, 'easel': .6, 'door2': .7, 'hearth': .25, 'coal': .5, 'crumb': .5, 'dust': .5, 'twig': .3, 'bar': .7}
+         'hood': .35, 'front2': .40, 'side2': .28, 'ceil': .2, 'floor2': .3, 'wall2': .28, 'back2': .28, 'spine': 5., 'tome': 2.2, 'slip': 1.5, 'label': 3.4, 'scale': 3.2, 'jar2': 2.2, 'tied': 2.2, 'bookshelf': 1.6, 'chest': 2.2, 'micro': 1.6, 'papers': 1.5, 'cover2': 1.2, 'leafboard': .9, 'steps': .7, 'stave': .7, 'easel': .6, 'door2': .7, 'hearth': .25, 'coal': .5, 'crumb': .5, 'dust': .5, 'twig': .3, 'bar': .7}
     blob = Blob()
     for name, objs in sets.items():
         print(name, len(objs), sum(len(o.data.polygons) for o in objs))
-        unwrap(objs, lambda o: K.get(stem(o), 1) / o['near'], .0009)
+        unwrap(objs, lambda o: K.get(stem(o), 1) / o['near'], .0016 if name == 'c' else .0009)
         for kind, year in (('metal', 0), ('solid', 0), ('metal', 1756), ('solid', 1756)):
             some = [arrays(o) for o in objs if o['kind'] == kind and o['when'] == year]
             if some:
                 write(blob, {'kind': kind, 'set': name, 'mat': '', **({'year': year} if year else {})}, some)
     lots = {}
     for o, kind, mat in out:
+        if o.get('hid'):                     # it lights the baking and is not of the page
+            continue
         lots.setdefault((kind, mat), []).append(o)
         o['kind'] = kind
     for (kind, mat), objs in sorted(lots.items()):
@@ -424,7 +426,7 @@ if step == 'volume':
     json.dump(out, open(f'{W}/air.json', 'w'))
     sys.exit()
 
-size = SIZE[name] // (2 if which == 'c' else 1)
+size = 3072 if (name, which) == ('colour', 'c') else SIZE[name] // (2 if which == 'c' and name != 'day' else 1)      # titles are read on the backs of the books
 solids = [o for o in solids if o['solid'] == which]
 im = bpy.data.images.new(name, size, size, float_buffer=name in ('day', 'fire', 'ao', 'normal'), is_data=name != 'colour')
 for m in {m for o in solids for m in o.data.materials if m}:

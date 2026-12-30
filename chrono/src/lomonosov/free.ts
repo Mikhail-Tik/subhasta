@@ -10,6 +10,7 @@ import { Arm, Way, type Aim } from './hands';
 import type { Files, ForgeFiles } from './load';
 import { Glass, NAIL, OF, problem, SAYS, SHEETS, STOCK, type Equation, type Stuff } from './pairs';
 import type { sound } from './sound';
+import { over, study } from './study';
 import { Bench, fit, type Target } from './things';
 import { HEARTH, type Walk } from './walk';
 
@@ -71,7 +72,7 @@ export class Free {
   private readonly nail = new T.Mesh(); private readonly nailM = new T.Matrix4(); private readonly dropper = new T.Group(); private readonly beam = new T.Group(); private readonly pans: T.Group[] = []; private readonly weights: T.Mesh[] = []; private readonly fizz: T.Points; private readonly bead: T.Mesh;
   readonly sheet = new Sheet(); /** the leaves already written, the newest last */ readonly leaves: { no: number; picture: string }[] = []; private readonly leaf: T.CanvasTexture; private readonly pen = new T.Group(); private readonly trace: T.Mesh; private readonly penM = new T.Matrix4(); private readonly nib = V(); private penning: (() => void) | null = null; private lifted = 0; private inked = 0;
 
-  constructor(files: Files, forge: ForgeFiles, private readonly f: ReturnType<typeof finishes>, private readonly scene: T.Scene, glass: T.Scene, private readonly walk: Walk, private readonly words: ReturnType<typeof card>, private readonly noise: ReturnType<typeof sound>, room: T.Texture, /** the trial the viewer came for, if for one (pairs.ts SHEETS) */ private readonly first?: string) {
+  constructor(private readonly files: Files, forge: ForgeFiles, private readonly f: ReturnType<typeof finishes>, private readonly scene: T.Scene, glass: T.Scene, private readonly walk: Walk, private readonly words: ReturnType<typeof card>, private readonly noise: ReturnType<typeof sound>, room: T.Texture, /** the trial the viewer came for, if for one (pairs.ts SHEETS) */ private readonly first?: string) {
     this.R = new Arm('R', files, f, scene, new T.Vector2(6, 12)); this.L = new Arm('L', files, f, scene, new T.Vector2(0, 6));
     this.taper = candle(f, CANDLE); scene.add(this.taper.group);
     const blow = blower(f, room, COALS, TOP);
@@ -250,8 +251,9 @@ export class Free {
     const see = (id: string, at: T.Vector3, r: number, what: string, line: string): void => add({ id, r, far: true, at: () => at, say: () => this.right ? null : [what, 'рассмотреть'], act: () => this.say(line, 5) });
     see('coals', P(.40, .06, .62), .15, 'угли', 'Греть на этом столе пока нельзя: таких опытов мы ещё не посчитали.');
     see('furnace', V(3.21, 1.35, -4.0), .42, 'ветряная печь', 'Тяга сама раздувает жар. Здесь плавили стекло.'); see('athanor', V(3.76, 1.6, -3.0), .4, 'атанор', 'Уголь сыплется сверху сам, и печь держит ровный жар долго.');
-    see('table', V(-.1, .9, -1.0), .7, 'стол у окна', 'Точные весы держали подальше от огня.'); see('door', V(8.9, 1.1, -1.89), .55, 'дверь', 'За ней двор под снегом и Ботанический сад.');
+    see('table', V(-.1, .9, -1.0), .7, 'стол у окна', 'Точные весы держали подальше от огня.');
     see('shelf', V(.95, 1.75, -7.75), .9, 'полки с посудой', 'Стекло трескалось от жара, запас держали большой.'); see('barrel', V(8.52, .5, -3.05), .4, 'бочка с водой', 'На случай пожара и для холодильника реторты.');
+    study((id, at, r, what, line, when, go) => add({ id, r, far: true, at: () => at, mark: over(id, at), say: () => this.right || when && !when() ? null : [what, go?.[0] ?? 'рассмотреть'], act: go?.[1] ?? (() => this.say(line, 5)) }), this.walk, this.files.places.books, this.words.leave);
   }
   private unknown(): void { this.say(SAYS.unknown, 5); }
   find(id: string): Target | undefined { return this.targets.find((x) => x.id === id); }

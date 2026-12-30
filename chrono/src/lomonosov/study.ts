@@ -17,16 +17,25 @@ export const BOOKS: Readonly<Record<string, readonly [string, string]>> = {
   hoffmann: ['Гофман, «Избранные наблюдения», Галле, 1736', 'Он указывает из неё страницы: соли и щёлочи разобраны опыт за опытом.'],
   commentarii: ['«Новые комментарии» Академии, том 1, Петербург, 1750', 'Здесь напечатаны и его собственные работы, на латыни, чтобы их прочли в Европе.'],
 };
-type See = (id: string, at: T.Vector3, r: number, what: string, line: string, when?: () => boolean) => void;
+type See = (id: string, at: T.Vector3, r: number, what: string, line: string, when?: () => boolean, /** in place of a look: the word and what it does */ go?: readonly [string, () => void]) => void;
 const V = (x: number, y: number, z: number): T.Vector3 => new T.Vector3(x, y, z);
+/** a book is named over the row, so that its own back can be read */
+export const over = (id: string, at: T.Vector3): (() => T.Vector3) => { const p = id.startsWith('book-') ? V(at.x, 1.72, at.z) : at; return () => p; };
 /** `books` as bench.json has them: the middle of each back, Blender's axes */
-export function study(see: See, walk: Walk, books: Readonly<Record<string, number[]>> | undefined): void {
+export function study(see: See, walk: Walk, books: Readonly<Record<string, number[]>> | undefined, /** out into the yard and out of the scene, where there is a way */ leave?: () => void): void {
   if (!books) return;
   const b = walk.body, inside = (): boolean => b.y < -8.2, before = (): boolean => b.y < -5.6 && Math.abs(b.x - 3.4) < 1.3;
   for (const [id, at] of Object.entries(books)) { const t = BOOKS[id]; if (t) see('book-' + id, V(at[0]!, at[2]!, -at[1]!), .034, t[0], t[1], inside); }
   see('bookshelf', V(3.62, 1.5, -10.58), .5, 'книги', 'Книги, которые он купил в Марбурге или на которые ссылается сам. Что стояло именно на этой полке, в описях не нашлось.', () => before() && !inside());
   see('study', V(3.4, 1.3, -8.2), .55, 'кабинет', 'Здесь записывали опыты, держали малые инструменты и книги. Окно выходило в сад, на солнечную сторону.', () => !before() && !inside());
   see('desk2', V(1.3, .85, -10.3), .45, 'стол у окна', 'Запись опыта начиналась здесь, начисто. Как стоял стол, мы придумали.', inside);
+  see('micro', V(3.46, 1.2, -10.56), .075, 'микроскоп', 'Он назван в рапорте за май 1752 года. Каким он был, не сказано: этот вид придумали мы.', inside);
+  see('thermo', V(3.76, 1.2, -10.64), .10, 'термометры', 'Их было около дюжины. С градусником опыт можно повторить, а не только рассказать.', inside);
+  see('chest', V(3.765, 1.53, -10.57), .10, 'ящички', 'Гирьки, пробки, образцы. Малые инструменты держали в кабинете, а этот ящик придумали мы.', inside);
+  see('jars', V(3.2, 1.1, -10.55), .11, 'банки с образцами', 'К 1757 году в описи около 520 препаратов. Банки и надписи наши.', inside);
+  see('garden', V(1.3, 2.0, -10.75), .5, 'окно в сад', 'Солнечная сторона: здесь светлее всего писать. Сад и забор за стеклом: реконструкция.', inside);
+  see('door', V(8.9, 1.1, -1.89), .55, 'дверь во двор', 'За ней двор под снегом и Бонов дом в лесах.', () => !inside(), leave && ['выйти', leave]);
+  for (const [k, at, line] of [['yard', V(8.96, 2.0, -6.59), 'Напротив Бонов дом: его перестраивали до августа 1752 года. Леса и штабеля: реконструкция.'], ['yard2', V(8.96, 2.0, -.09), 'Двор, где идёт стройка. Как он выглядел, источники не говорят: реконструкция.'], ['garden2', V(-.64, 2.0, -3.9), 'За стеклом бывший край Ботанического сада. Деревья и забор: реконструкция.'], ['garden3', V(-.64, 2.0, -6.25), 'За стеклом бывший край Ботанического сада. Деревья и забор: реконструкция.']] as const) see(k, at, .5, 'окно', line, () => !inside());
   see('store', V(6.6, 1.1, -7.9), .55, 'кладовая', 'Запас стекла, руды и материалов. Заперта.', () => !inside());
   see('board', V(-.44, 1.5, -5.02), .45, 'чёрная доска', 'Лаковая доска есть в музейном макете лаборатории. С 1752 года он читал здесь студентам курс физической химии.', () => !inside());
   see('tub', V(2.2, .36, -5.02), .25, 'ушат с водой', 'Огонь рядом, вода под рукой. Ушаты известны по музейному макету.', () => !inside());
