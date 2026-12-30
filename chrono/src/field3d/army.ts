@@ -128,6 +128,8 @@ interface Ride { at: number; halt: number; to: number; yaw: number; behind: numb
 /* L-128: a body of troops where it stands, from when to when */
 interface Body extends Front { side: FactionId; part: Part; from: number; to: number; b: Block }
 interface Occupied { from: number; to: number; d0: number; d1: number }
+/** (ours) a chain gives ground to what comes in the next minute and a half: the moments looked at, s */
+const SOON = [0, 30, 60, 90];
 /** (ours) how far aside a chain may go out, m */
 const ASIDE = [0, 12, -12, 24, -24, 36, -36, 48, -48, 60, -60];
 const BODIES: ReadonlySet<Part['kind']> = new Set(['foot', 'horse', 'gun']), IN = { k: 0, back: false }, OVER_SMOKE = 24;
@@ -900,12 +902,15 @@ export class Army {
   }
   /* the distances, from `d0` to `d1` m before the line and `aside` m to its right, where a body of its own side stands: the chain does not stand there */
   private taken(part: Part, side: FactionId, q: { x: number; z: number; yaw: number }, box: readonly [number, number, number, number], aside: number, from: number, to: number): Occupied[] {
-    const out: Occupied[] = [], s = Math.sin(q.yaw), c = Math.cos(q.yaw), most = AHEAD * 3;
+    const out: Occupied[] = [], s = Math.sin(q.yaw), c = Math.cos(q.yaw), most = AHEAD * 3, at0 = blockOf({ x: q.x + c * aside, z: q.z + s * aside, yaw: q.yaw }, box), b = { ...at0 };
     for (const f of this.bodies) {
       if (f.side !== side || f.part === part.bat || f.from >= to || f.to <= from || Math.abs(f.x - q.x) > 500 || Math.abs(f.z - q.z) > 500) continue;
+      /* (looked at only where the two are within reach of one another at all) */
+      const reach = at0.r + f.b.r + 3, dx = f.b.x - at0.x, dz = f.b.z - at0.z, ahead = s * dx - c * dz; if (Math.abs(c * dx + s * dz) > reach || ahead < CHAIN.least - reach || ahead > most + reach) continue;
       let d0 = -1;
-      for (let d = CHAIN.least; d <= most; d += 4) {
-        const hit = d < most - 4 && touch(blockOf({ x: q.x + s * d + c * aside, z: q.z - c * d + s * aside, yaw: q.yaw }, box), f.b, 2);
+      for (let d = CHAIN.least + 4 * Math.max(0, Math.floor((ahead - reach - CHAIN.least) / 4)); d <= most && (d0 >= 0 || d <= ahead + reach); d += 4) {
+        b.x = at0.x + s * d; b.z = at0.z - c * d;
+        const hit = d < most - 4 && touch(b, f.b, 2);
         if (hit && d0 < 0) d0 = d; else if (!hit && d0 >= 0) { out.push({ from: Math.max(from, f.from), to: Math.min(to, f.to), d0: d0 - 4, d1: d }); d0 = -1; }
       }
     }
@@ -917,14 +922,16 @@ export class Army {
     const goers: { side: FactionId; part: Part; half: number; from: number; to: number; a: { x: number; z: number; yaw: number }; b: { x: number; z: number; yaw: number } }[] = [];
     for (const a of this.units) { const p = this.plans.get(a.u.id)!, laid = this.laid.get(a)!; a.parts.forEach((part, k) => { if (BODIES.has(part.kind) && !part.wall) p.legs.forEach((leg, i) => { if (leg.D > 1) goers.push({ side: a.u.side, part, half: this.ground(a, k, p.recs[i + 1]!.state)[1], from: leg.go0, to: leg.go1, a: laid[i]![k]!, b: laid[i + 1]![k]! }); }); }); }
     /* where a battalion is that goes at the enemy from its place, in a wave or with the bayonet */
-    const sallies = (part: Part): [number, number][] => [...(this.waves.get(part) ?? []).map((q): [number, number] => [q.at, q.to]), ...(this.strikes.get(part) ?? []).filter((q) => q.mine).map((q): [number, number] => [q.at, q.at + q.out + CLASH + BACK_FOR + 5])];
-    const sallied = (part: Part, q: { x: number; z: number; yaw: number }, sec: number): { x: number; z: number; yaw: number } => { const pose: UnitPose = { x: q.x, z: q.z, yaw: q.yaw, form: 'line', gait: 'order', odometer: 0, alive: 1 }; if (!this.waved(part, pose, sec)) this.struck(part, pose, sec); return pose; };
+    const known = new Map<Part, [number, number][]>(), sallies = (part: Part): [number, number][] => { let l = known.get(part); if (!l) known.set(part, l = [...(this.waves.get(part) ?? []).map((q): [number, number] => [q.at, q.to]), ...(this.strikes.get(part) ?? []).filter((q) => q.mine).map((q): [number, number] => [q.at, q.at + q.out + CLASH + BACK_FOR + 5])]); return l; };
+    const seen = new Map<object, Map<number, UnitPose>>(), sallied = (part: Part, q: { x: number; z: number; yaw: number }, sec: number): { x: number; z: number; yaw: number } => { let by = seen.get(q); if (!by) seen.set(q, by = new Map()); const had = by.get(sec); if (had) return had; const pose: UnitPose = { x: q.x, z: q.z, yaw: q.yaw, form: 'line', gait: 'order', odometer: 0, alive: 1 }; if (!this.waved(part, pose, sec)) this.struck(part, pose, sec); by.set(sec, pose); return pose; };
     for (const a of this.units) if (this.skirmishing.has(a)) {
       const engaged = this.engagedGrid[this.index.get(a)!]!, p = this.plans.get(a.u.id)!, laid = this.laid.get(a)!, side = a.u.side;
+      /* the next minute, from each, at which its chain may be out */
+      const next = new Int32Array(n + 1).fill(n); for (let m = n - 1; m >= 0; m--) next[m] = engaged[m] || engaged[m - 1] || engaged[m - 2] ? m : next[m + 1]!;
       a.parts.forEach((part, k) => {
         if (part.kind !== 'skirm' || !part.bat) return;
         const kb = a.parts.indexOf(part.bat), r1 = p.recs.at(-1)!.m, box = extentOf('open', part.men, { ...part.spec, crewPerGun: 8 }), hi = new Float32Array(n).fill(AHEAD * 3), lo = new Float32Array(n).fill(CHAIN.least), held = new Uint8Array(n), shut: Occupied[] = [], sides = new Float32Array(n);
-        const cut = (from: number, to: number, d: (sec: number) => number): void => { for (let m = Math.max(0, Math.floor(from / 60) - this.gridFrom); m < n && T(m) < to; m++) if (engaged[m] || engaged[m - 1] || engaged[m - 2]) hi[m] = Math.min(hi[m]!, d(T(m)), d(T(m) + 30)); };
+        const cut = (from: number, to: number, d: (m: number) => number): void => { for (let m = next[Math.min(n, Math.max(0, Math.floor(from / 60) - this.gridFrom))]!; m < n && T(m) < to; m = next[m + 1]!) hi[m] = Math.min(hi[m]!, d(m)); };
         for (const post of this.outpost.get(part) ?? []) {
           const nook = post.recs.some((i) => this.nooks.has(`${part.row}:${i}`));
           const span = (i: number): [number, number] => [i && p.legs[i - 1]!.D > 1 ? p.legs[i - 1]!.go1 : p.recs[i]!.m * 60, i < p.legs.length ? (p.legs[i]!.D > 1 ? p.legs[i]!.go0 : p.recs[i + 1]!.m * 60) : T(n)];
@@ -945,20 +952,28 @@ export class Army {
             for (let m = Math.max(0, Math.floor(from / 60) - this.gridFrom); m < n && T(m) < to; m++) { sides[m] = aside; if (nook) held[m] = 1; }
             for (const e of this.taken(part, side, q, box, aside, from, to)) shut.push({ ...e, from: Math.floor(e.from / 60) - this.gridFrom, to: Math.ceil(e.to / 60) - this.gridFrom });
             const own = { x: q.x + Math.cos(q.yaw) * aside, z: q.z + Math.sin(q.yaw) * aside, s: Math.sin(q.yaw), c: Math.cos(q.yaw) }, far = 700, near = (x: number, z: number): boolean => Math.abs(x - q.x) < far && Math.abs(z - q.z) < far;
+            /* the half of the ground is reckoned from where the lines are: its battalion goes on in a wave, and the chain before it; by the minute and the next one and a half */
+            const mine = sallies(part.bat!).filter(([at, end]) => at < to && end > from), ahead_ = new Map<number, number>();
+            const farthest = (m: number): number => { let d = ahead_.get(m); if (d === undefined) { d = 0; if (mine.some(([at, end]) => at < T(m) + 90 && end > T(m))) for (const j of SOON) { const e = sallied(part.bat!, q, T(m) + j); d = Math.max(d, own.s * (e.x - q.x) - own.c * (e.z - q.z)); } ahead_.set(m, d); } return d; };
+            const roomAt = (m: number, f: Front): number => { const g = farthest(m); return g + halfWay(g ? { ...own, x: own.x + own.s * g, z: own.z - own.c * g } : own, box[1], f) + box[2]; };
             for (const f of this.bodies) {
               if (f.side === side || f.from >= to || f.to <= from || !near(f.x, f.z)) continue;
-              const d = halfWay(own, box[1], f) + box[2]; cut(Math.max(from, f.from), Math.min(to, f.to), () => d);
-              for (const [at, end] of sallies(f.part)) if (at < Math.min(to, f.to) && end > Math.max(from, f.from)) cut(Math.max(at, from), Math.min(end, to), (sec) => halfWay(own, box[1], { ...f, ...sallied(f.part, f, sec) }) + box[2]);
+              const his = sallies(f.part).filter(([at, end]) => at < Math.min(to, f.to) && end > Math.max(from, f.from)), still = halfWay(own, box[1], f) + box[2];
+              cut(Math.max(from, f.from), Math.min(to, f.to), (m) => {
+                if (!his.some(([at, end]) => at < T(m) + 90 && end > T(m))) return farthest(m) ? roomAt(m, f) : still;
+                return Math.min(...SOON.map((j) => roomAt(m, { ...f, ...sallied(f.part, f, T(m) + j) })));
+              });
             }
             for (const f of goers) {
               if (f.side === side || f.from >= to || f.to <= from || !(near(f.a.x, f.a.z) || near(f.b.x, f.b.z) || near((f.a.x + f.b.x) / 2, (f.a.z + f.b.z) / 2))) continue;
-              cut(Math.max(from, f.from), Math.min(to, f.to), (sec) => { const e = Math.min(1, Math.max(0, (sec - f.from) / Math.max(1, f.to - f.from))); return halfWay(own, box[1], { x: f.a.x + (f.b.x - f.a.x) * e, z: f.a.z + (f.b.z - f.a.z) * e, yaw: f.b.yaw, half: f.half }) + box[2]; });
+              cut(Math.max(from, f.from), Math.min(to, f.to), (m) => Math.min(...SOON.map((j) => { const e = Math.min(1, Math.max(0, (T(m) + j - f.from) / Math.max(1, f.to - f.from))); return roomAt(m, { x: f.a.x + (f.b.x - f.a.x) * e, z: f.a.z + (f.b.z - f.a.z) * e, yaw: f.b.yaw, half: f.half }); })));
             }
-            /* its own battalion goes no farther than its chain, or the chain is in: three minutes before */
-            for (const [at, end] of sallies(part.bat!)) if (at < to && end > from) for (let sec = at; sec < end; sec += 15) {
+            /* its own battalion never goes past its chain: a minute before it goes on, three minutes before it goes in with the bayonet */
+            const charges = (this.strikes.get(part.bat!) ?? []).filter((e) => e.mine);
+            for (const [at, end] of mine) { const early = charges.some((e) => e.at === at) ? 3 : 1; for (let sec = at; sec < end; sec += 15) {
               const e = sallied(part.bat!, q, sec), out = own.s * (e.x - q.x) - own.c * (e.z - q.z);
-              for (let m = Math.max(0, Math.floor(sec / 60) - this.gridFrom - 3); m <= Math.min(n - 1, Math.floor(sec / 60) - this.gridFrom); m++) lo[m] = Math.max(lo[m]!, out + CHAIN.least);
-            }
+              for (let m = Math.max(0, Math.floor(sec / 60) - this.gridFrom - early); m <= Math.min(n - 1, Math.floor(sec / 60) - this.gridFrom); m++) lo[m] = Math.max(lo[m]!, out + CHAIN.least);
+            } }
           }
         }
         const room = inTime(hi), grid = new Uint8Array(n);
