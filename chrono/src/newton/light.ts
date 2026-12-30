@@ -141,3 +141,28 @@ export function apple(light: Light, seed=0) {
   obj.add(body,stem);
   return obj;
 }
+
+/** A curved, folded blade on a petiole, attached only to the picked fruit. */
+export function picked(light:Light){
+  const obj=apple(light);
+  const blade=new T.PlaneGeometry(1,1,30,8),p=blade.attributes.position;
+  for(let i=0;i<p.count;i++){
+    const t=p.getX(i)+.5,v=p.getY(i)*2;
+    const width=.0145*Math.sin(Math.PI*t)**.81*(1-.064*(i%2));
+    p.setXYZ(i,-.0063+.064*t,.049+.018*Math.sin(t*3.43)+v*width*.57,v*width+.007*t*t+.005*Math.abs(v));
+  }
+  blade.computeVertexNormals();
+  const leaf=new T.Mesh(blade,new T.ShaderMaterial({
+    side:T.DoubleSide,uniforms:{grain:light.grain},
+    vertexShader:`varying vec2 st; varying vec3 n;
+    void main(){n=normalMatrix*normal;st=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`uniform sampler2D grain;varying vec2 st;varying vec3 n;
+    void main(){
+      float side=abs(st.y-.5),vein=exp(-side*79.)+.31*exp(-abs(fract(st.x*10.-side*1.55)-.5)*57.);
+      float glow=.38+.48*abs(n.x+.17*n.y)+.41*texture2D(grain,st*.83).r;
+      gl_FragColor=vec4(vec3(.41,.53,.13)*glow+vec3(.32,.28,.09)*vein,1.);
+    }`
+  }));
+  obj.add(leaf);
+  return obj;
+}

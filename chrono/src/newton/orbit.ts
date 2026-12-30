@@ -112,7 +112,7 @@ export async function planet(renderer:T.WebGLRenderer,light:Light){
   air.uniforms.rim.value.set(.24,.53,1);
   const origin=polar(R,0);
   // In the local tangent frame y is altitude, x west and -z south, in km.
-  function pose(local:T.PerspectiveCamera,altitude:number,build:number,history:number[],id:number,fraction:number){
+  function pose(local:T.PerspectiveCamera,altitude:number,build:number,history:number[],id:number,fraction:number,seat=0){
     camera.fov=local.fov;camera.aspect=local.aspect;
     camera.near=clamp(altitude/R*.025,.00000025,.06);
     camera.position.copy(local.position).applyMatrix4(frame).divideScalar(R).add(origin);
@@ -129,7 +129,7 @@ export async function planet(renderer:T.WebGLRenderer,light:Light){
     const scale=(p:T.Vector3)=>camera.position.distanceTo(p)*Math.tan(camera.fov*Math.PI/360)/size.y;
     for(const [i,line] of trails.entries()){
       const u=i===id?fraction:history[i];
-      line.visible=u>0 && build===1;
+      line.visible=u>0 && build===1 && seat<.72;
       const uniforms=line.material.uniforms;
       uniforms.screen.value.copy(size); uniforms.progress.value=u;uniforms.isCurrent.value=+(id===i);
       const end=ends[i]; end.visible=line.visible && u===1 && flights[i].result==='land';
@@ -139,7 +139,7 @@ export async function planet(renderer:T.WebGLRenderer,light:Light){
         end.scale.setScalar(72*scale(end.position));
       }
     }
-    head.visible=build===1 && id>=0 && fraction<1;
+    head.visible=seat<.72 && build===1 && id>=0 && fraction<1;
     if(head.visible){
       const q=at(flights[id],fraction);head.position.copy(polar(q.x,q.y));head.scale.setScalar(146*scale(head.position));
     }
@@ -152,10 +152,10 @@ export async function planet(renderer:T.WebGLRenderer,light:Light){
  * A bent arm's shadow trails the wind-up, then leaves the rock at release. */
 export function ledge(){
   const geom=new T.PlaneGeometry(2,2);
-  const mat=new T.ShaderMaterial({uniforms:{throwTime:{value:-1},aspect:{value:1}},depthWrite:false,
+  const mat=new T.ShaderMaterial({uniforms:{pass:{value:-2},throwTime:{value:-1},aspect:{value:1}},depthWrite:false,
     vertexShader:`varying vec2 q;void main(){q=position.xy;gl_Position=vec4(position.xy,.9999,1.);}`,
     fragmentShader:`
-      varying vec2 q;uniform float throwTime,aspect;
+      varying vec2 q;uniform float throwTime,aspect,pass;
       float hash(vec2 p){return fract(sin(dot(p,vec2(49.21,38.73)))*4128.4);}
       float noise(vec2 p){
         vec2 v=floor(p),u=fract(p);
@@ -167,17 +167,20 @@ export function ledge(){
       }
       void main(){
         vec2 p=vec2((q.x-1.)*aspect,q.y);
-        if(p.x< -1.6||p.y>-.36)discard;
+        if(p.x< -1.6||p.y>-.23)discard;
         vec2 st=p*vec2(5.,12.);
         float h=noise(st)*.56+noise(st*3.)*.26+noise(st*11.)*.12+.06*hash(floor(p*330.));
-        if(p.y>-.60+.37*p.x+.29*(h-.5))discard;
+        if(p.y>-.51+.31*p.x+.25*(h-.5))discard;
         float u=smoothstep(-.64,-.19,throwTime)-smoothstep(-.19,.0,throwTime);
         vec2 elbow=vec2(-.23+.18*u,-.78);
         vec2 wrist=vec2(-.51+.38*u,-.66-.1*u+.67*smoothstep(-.19,.045,throwTime));
         float shadow=min(bar(elbow,wrist,p)-.062,length(p-wrist)-.114);
         shadow=min(shadow,bar(vec2(.33,-1.25),elbow,p)-.105);
         float sun=.32+.68*smoothstep(-.012,.015,shadow);
-        gl_FragColor=vec4(mix(vec3(.10,.075,.09),vec3(.84,.56,.32),h*h*sun),1.);
+        vec2 centre=vec2(-.44-1.4*pass,-.74+.76*pass);
+        vec2 shift=(p-centre)*vec2(.64,1.);
+        float moving=1.-smoothstep(.061,.132,length(shift));
+        gl_FragColor=vec4(mix(vec3(.16,.125,.113),vec3(.97,.703,.426),h*h*sun)*(1.-.91*moving),1.);
       }`
   });
   const rock=new T.Mesh(geom,mat);rock.frustumCulled=false;rock.renderOrder=-10;

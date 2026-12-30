@@ -5,7 +5,7 @@ import { linked } from '../field3d/shared/linked';
 import { FrameGate } from '../field3d/shared/frameGate';
 import { diveStep, SLOW_FRAME } from '../globe/flight';
 import { grove, valley } from './grove';
-import { apple, fruit, lighting, moonRay, quarter, sunRay, V } from './light';
+import { picked, fruit, lighting, moonRay, quarter, sunRay, V } from './light';
 import { flights, ledge, planet } from './orbit';
 import { destinations, dropTime, fall, speeds } from './physics';
 import { screen } from './screen';
@@ -27,7 +27,7 @@ export async function newton(host:HTMLElement){
   const cam=new T.PerspectiveCamera(),vantage=new T.PerspectiveCamera(),glass=new T.PerspectiveCamera(38,1,.01,8);
   const scene=new T.Scene(),front=new T.Scene(),light=lighting();
   const loading=Promise.all([quarter(),planet(renderer,light)]);
-  const garden=grove(light),held=apple(light);
+  const garden=grove(light),held=picked(light);
   function lights(s:T.Scene){
     const sun=new T.DirectionalLight(0xffda8b,3.5);sun.position.copy(sunRay);
     s.add(sun,new T.HemisphereLight(0xffebd5,0x9a5b41,1.21));
@@ -53,7 +53,9 @@ export async function newton(host:HTMLElement){
   let timeOnPeak=0,time=0,paused=false,audio=false,chosen=0,id=-1,elapsed=0,progress=0;
   let azimuth=0,tilt=0,scale=1,span=0,manual=false;
   const onHill=()=>lift===1 && ascent;
-  const playing=()=>id>=0 && elapsed<swing+times[id]+.9;
+  const playing=()=>id>=0 && elapsed<swing+times[id]+(id===5?2.6:.9);
+  const passTime=()=>elapsed-swing-times[5];
+  const southView=()=>id!==5||manual?0:smoother(clamp((passTime()+2.55)/2.12))*(1-smoother(clamp((passTime()-1.28)/2.24)));
   const resetAngle=()=>{azimuth=tilt=0;scale=1;manual=false;};
   function listen(v:boolean){audio=v;sound.enable(v);ui.audio(v);}
   function pause(v:boolean){paused=v;ui.pause(v);}
@@ -169,7 +171,7 @@ export async function newton(host:HTMLElement){
       const before=elapsed;elapsed+=dt;
       if(before<swing && elapsed>=swing)sound.hit('sleeve');
       const end=swing+times[id];
-      if(id===5 && before<end-.25 && elapsed>=end-.25)sound.hit('pass');
+      if(id===5 && before<end-.27 && elapsed>=end-.27)sound.hit('pass');
       progress=clamp((elapsed-swing)/times[id]); history[id]=Math.max(history[id],progress);
       if(!manual)span=lerp(span,desired(id),1-Math.exp(-dt*2.3));
       if(before<end && elapsed>=end && chosen===id && id<5)choose(id+1);
@@ -182,13 +184,14 @@ export async function newton(host:HTMLElement){
     const visible=p.z<1&&p.x>-.66&&p.x<.66&&p.y<.8&&p.y>-.46;
     ui.tip.hidden=!wide || align || drop>=0 || !visible;
     ui.tip.style.left=(50+p.x*50)+'%';ui.tip.style.top=`calc(${50-p.y*50}% + 2.2em)`;
-    ui.panel.hidden=!hill;
+    ui.panel.hidden=!hill || southView()>.37;
     ui.button('hill').hidden=ascent;ui.button('home').hidden=wide && !align && drop<0 && eye.distanceTo(home)<.2 && Math.abs(yaw)<.2;
-    set(ui.where,hill?'Гора · 100 км':lift?'Над Вулсторпом':'Вулсторп');
+    set(ui.where,hill?southView()>.79?'На вершине · к югу':'Гора · 100 км':lift?'Над Вулсторпом':'Вулсторп');
     let msg='',cta='';
     if(hill){
       if(id<0)msg='Бросьте яблоко вдоль горизонта';
       else if(elapsed<swing)msg=speedText(id);
+      else if(id===5 && southView()>.54 && passTime()<.51)msg='';
       else if(progress<1)msg=id===5?'86 минут за 8 секунд':speedText(id)+' · '+Math.round(flights[id].duration*progress)+' с';
       else if(id===5)msg=elapsed<swing+times[id]+2.8?'Вернулось с севера!':'Яблоко падает. Земля уходит из-под него.';
       else if(id===6)msg='11,2 км/с · Уже не вернётся';
@@ -235,10 +238,23 @@ export async function newton(host:HTMLElement){
     const blend=smoothstep(.685,1,lift),remote=mountainView();
     vantage.position.copy(cam.position).multiplyScalar(.001).lerp(remote.p,blend);
     vantage.lookAt(remote.target);vantage.quaternion.slerp(cam.quaternion,1-blend);
-    const lens=lerp(39,15,smoothstep(.67,1,span));
+    const seat=southView()*blend;
+    if(seat>0){
+      // Logarithmic dolly from the west to a position above the summit,
+      // then along the southbound tangent. A drag hands back the camera.
+      const summit=new V(0,100.12,0);
+      const dir=vantage.position.clone().sub(summit);
+      const radius=dir.length()*Math.exp(-8.76*seat)*(1-seat);
+      const bearing=Math.atan2(dir.x,dir.z)*(1-seat);
+      const angle=Math.asin(dir.y/dir.length())*(1-seat)+.58*Math.sin(Math.PI*seat);
+      vantage.position.set(Math.sin(bearing)*radius*Math.cos(angle),summit.y+radius*Math.sin(angle),Math.cos(bearing)*radius*Math.cos(angle));
+      const gaze=remote.target.clone().lerp(summit,smoothstep(0,.32,seat));
+      vantage.lookAt(gaze.add(new V(0,-.19*seat,-seat)));
+    }
+    const lens=lerp(lerp(39,15,smoothstep(.67,1,span)),48,seat);
     vantage.fov=lerp(cam.fov,Math.min(95,Math.max(lens,lens/vantage.aspect)),blend);vantage.updateProjectionMatrix();
     if(lift>.32){
-      const distance=earth.pose(vantage,Math.max(altitude,vantage.position.y),smoothstep(.83,.99,lift),history,id,progress);
+      const distance=earth.pose(vantage,lerp(Math.max(altitude,vantage.position.y),.47,seat),smoothstep(.83,.99,lift),history,id,progress,seat);
       earth.earth.update(earth.camera,distance);
       renderer.render(earth.scene,earth.camera);
       renderer.clearDepth();
@@ -258,7 +274,7 @@ export async function newton(host:HTMLElement){
       renderer.clearDepth();renderer.render(front,glass);
     }
     if(onHill()){
-      const ready=id<0||!playing(),returning=id===5 && progress>.94 && elapsed<swing+times[id]+.77;
+      const ready=id<0||!playing(),returning=id===5 && progress>.94 && passTime()<1.34;
       const dt=elapsed-swing,near=dt-times[id];
       held.visible=ready || dt<.22 || returning;
       let t=ready?0:clamp(elapsed/swing);
@@ -269,13 +285,14 @@ export async function newton(host:HTMLElement){
         t=smoother(dt/.22);held.position.lerp(new V(-.46,.057,-1.6),t);held.scale.setScalar(1-t);
       }else held.scale.setScalar(1);
       if(returning){
-        const u=clamp((near+.21)/.97);
-        held.scale.setScalar(1);
-        held.position.set(.086+u*.09-u*u*.73,-.021+u*.19,-.006-u*u*2.7);
-        held.scale.setScalar(1-smoothstep(.67,1,u));
-        held.rotation.set(u*6,u*11,.8-u*6);
+        const u=Math.max(0,near);
+        held.visible=near>0;
+        held.position.set(.108-.019*u,.004+.043*u-.051*u*u,-.535*u-1.36*u*u);
+        held.scale.setScalar(1-smoothstep(.77,1.34,u));
+        held.rotation.set(-1.55+u*4.9,-1.83+u*7.65,.84-u*2.63);
       }
-      if(ready && id>=0)held.position.y-=.23*(1-smoothstep(.9,1.34,near));
+      rock.material.uniforms.pass.value=returning?near:-2;
+      if(ready && id>=0)held.position.y-=.23*(1-smoothstep(id===5?2.6:.9,id===5?3.1:1.34,near));
       held.position.y-=.26*(1-smoothstep(.0,.46,timeOnPeak));
       rock.material.uniforms.aspect.value=glass.aspect;
       rock.material.uniforms.throwTime.value=ready?-1:dt;
