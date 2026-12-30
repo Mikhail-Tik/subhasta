@@ -965,7 +965,7 @@ ${BEARER_VS.start}
     if (U(0, row).w > 1.5 && U(0, row).w < 2.5) {
       /* L-132: a square under horse. Its first rank has the bayonets down as long as the riders are near, the second fires at them as they come, the third at their backs */
       vec4 u5 = U(5, row); float h = hash11(seed * 3.7), down = smoothstep(u5.y + 1.4 * h, u5.y + 1.4 * h + 1.1, uTime) * (1.0 - smoothstep(u5.z + 2.0 * h, u5.z + 2.0 * h + 1.4, uTime));
-      tau = rank < 0.5 ? -1.0 : uTime - (rank < 1.5 ? u3.w : u5.w) - hash11(seed * 3.1) * 0.9;
+      tau = rank < 0.5 ? -1.0 : uTime - (rank < 1.5 ? u3.w : u5.w) - faceLate(faceOf(max(nth, 0.0), u5.x, U(1, row)), rank > 1.5) - hash11(seed * 3.1) * 0.9;
       hd = rank < 0.5 ? vec3(0.0, 1.0, down) : tau < 0.0 ? vec3(0.0, 0.0, 1.0) : volleyAt(min(tau, ${VOLLEY_AT.over.toFixed(1)}), seed); calm = 1.0 - down;
     } else if (u4.y > 0.5 && nth > -0.5) {
       /* L-111: the fire of two ranks, each file by itself (shared/filefire.ts): his file from the right of its platoon, his rank, a number of the file's own */

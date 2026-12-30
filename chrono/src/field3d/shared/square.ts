@@ -27,6 +27,29 @@ export function squareOfficer(along: number, inward: number, role: number, count
   return { x: q.x, z: q.z, turn: q.turn, rank: Math.max(g.ranks, 1) };
 }
 
+/* ───────── a battalion in square through a day ───────── */
+/** From when to when a battalion is in square, the forming and the going back into line in it (SQUARE.form s each); its place in line; how far out the faces are; from when to when its first rank
+ *  has the bayonets down; at which seconds the second rank fires, as the riders come, and the third, at those who go home past it */
+export interface Stand { at: number; to: number; x: number; z: number; yaw: number; half: number; downs: [number, number][]; shots: [number[], number[]] }
+/** (ours) the skirmishers' company of a battalion about to form goes in behind the middle of the line, and the square closes round it: straight back and then along the line, s; for so
+ *  long before the change and after it the ranks shoulder arms and rest again, s; a rank does not fire again before it has loaded, s */
+export const TUCK = { back: 14, all: 62, ready: 13, rests: 14, loads: 57 } as const;
+/** how far behind the front face the company's column stands in it; `deep` — how deep it is, m */
+export const companyIn = (half: number, deep: number): number => half - deep / 2 + 1.5;
+/** (ours) the faces fire one after another as the riders pass them, s: 0 the front, 1 a side, 2 the rear; the second time from the rear on */
+export const faceLate = (face: number, second: boolean): number => (second ? [7.5, 3.5, 0] : [0, 3, 6.5])[Math.abs(face)]!;
+/** the last of the shots by this second */
+export function shotAt(list: readonly number[], sec: number): number { let t = -1e6; for (const q of list) if (q <= sec && q > t) t = q; return t; }
+/** the bayonets: the span it is in, or was last, or comes to first; spans that touch are one */
+export function downAt(downs: readonly [number, number][], sec: number): [number, number] {
+  let on: [number, number] | null = null;
+  for (const [from, to] of [...downs].sort((p, q) => p[0] - q[0])) {
+    if (on && from <= on[1] + 12) on[1] = Math.max(on[1], to);
+    else { if (on && sec < on[1] + 6) break; on = [from, to]; }
+  }
+  return on ?? [1e6, 1e6];
+}
+
 /* ───────── the horse round it ───────── */
 /** (ours) how far a rider keeps from the front rank, m; over how many metres before it and behind it the files part and close again; at how many times the way out nobody has to give way any
  *  more; how far beyond it they turn, m */
@@ -48,6 +71,9 @@ vec3 onFace(float w, float deep, float count, vec4 g) {
   float s = abs(k) > 0.5 && abs(k) < 1.5 ? k : 0.0, c = abs(k) < 0.5 ? 1.0 : abs(k) > 1.5 ? -1.0 : 0.0;
   return vec3(c * e + s * out_, s * e - c * out_ + H, k * 1.5707963);
 }
+/* on which face he stands, and how long after the first it fires */
+float faceOf(float n, float count, vec4 g) { float R = max(g.y, 1.0), F = ceil(count / R); return min(2.0, abs(floor((floor(n / R + 0.0001) - (F - 1.0) * 0.5) / (F / 4.0) + 0.5))); }
+float faceLate(float face, bool second) { return face < 0.5 ? (second ? ${f(faceLate(0, true))} : ${f(faceLate(0, false))}) : face < 1.5 ? (second ? ${f(faceLate(1, true))} : ${f(faceLate(1, false))}) : (second ? ${f(faceLate(2, true))} : ${f(faceLate(2, false))}); }
 vec4 squareAt(float n, float count, vec4 g, float j1, float j2) {
   float R = max(g.y, 1.0), file = floor(n / R + 0.0001), r = n - file * R;
   vec3 q = onFace(file - (ceil(count / R) - 1.0) * 0.5, r * g.w, count, g);

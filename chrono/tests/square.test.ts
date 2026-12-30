@@ -51,7 +51,7 @@ describe('the horse round a square', () => {
 });
 
 it('is the same in the shader', () => {
-  const js = SQUARE_GLSL.replace(/\b(?:float|vec[234]) (\w+)\(((?:float|vec4) [^)]*)\) \{/g, (_m, n: string, a: string) => `function ${n}(${a.replace(/(float|vec4) /g, '')}) {`).replace(/\b(?:float|vec[34]) (?=\w+ =)/g, 'let ')
+  const js = SQUARE_GLSL.replace(/\b(?:float|vec[234]) (\w+)\(((?:float|vec4|bool) [^)]*)\) \{/g, (_m, n: string, a: string) => `function ${n}(${a.replace(/(float|vec4|bool) /g, '')}) {`).replace(/\b(?:float|vec[34]) (?=\w+ =)/g, 'let ')
     .replace('return vec4(onFace(', 'return join(onFace(');
   const V = { hash11, vec2: (x: number, y: number) => ({ x, y }), vec3: (x: number, y: number, z: number) => ({ x, y, z }), vec4: (x: number, y: number, z: number, w: number) => ({ x, y, z, w }), join: (a: object, w: number) => ({ ...a, w }), clamp: (v: number, a: number, b: number) => Math.min(b, Math.max(a, v)), floor: Math.floor, ceil: Math.ceil, abs: Math.abs, max: Math.max, atan: Math.atan, sign: Math.sign };
   // eslint-disable-next-line @typescript-eslint/no-implied-eval
