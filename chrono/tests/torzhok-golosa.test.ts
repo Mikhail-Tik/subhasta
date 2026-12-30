@@ -11,14 +11,14 @@ import { cues } from '../tools/torzhok-morning/cues.mjs';
 const DIR = 'src/field3d/torzhok-morning/voices', RATE = 16000;
 /** bursts of a plain hum where speech would be: [from, to] seconds */
 const hum = (len: number, ...at: [number, number][]): Recording => { const s = new Float32Array(Math.round(len * RATE)); for (const [a, b] of at) for (let i = Math.round(a * RATE); i < b * RATE; i++) s[i] = 0.4 * Math.sin(i * 0.09); return { samples: s, rate: RATE }; };
-const ASK = hum(1.66, [0.05, 0.8], [1.12, 1.55]), NAME = hum(2.13, [0.05, 0.7], [0.95, 2.05]);
+const ASK = hum(1.66, [0.05, 0.8], [1.12, 1.55]), NAME = hum(2.13, [0.05, 0.6], [0.95, 2.05]);
 const two = async (k: Said): Promise<Recording | null> => (k === 'kutuzov-1' ? ASK : k === 'grishka-3' ? NAME : null);
 
 describe('the living voices of the morning at Torzhok', () => {
   it('the scene has a file for each of its five lines', () => { for (const k of Object.keys(LINES) as Said[]) expect(addressOf(k), k).toMatch(/\.mp3/); });
   it('the files are named by role and number, and carry no tag of any kind', () => {
     const names = readdirSync(DIR).sort(); expect(names).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `grishka-${n}.mp3`).concat('kutuzov-1.mp3', 'kutuzov-kluch.mp3'));
-    for (const n of names) { const b = readFileSync(`${DIR}/${n}`); expect(b[0], n).toBe(0xff); /* the sound begins at the first byte: no ID3 before it */ expect(b.subarray(-128, -125).toString('latin1'), n).not.toBe('TAG'); expect(b.toString('latin1'), n).not.toMatch(/ID3|APETAG|LYRICS|ftyp|moov/); expect(b.length, n).toBeLessThan(40_000); }
+    for (const n of names) { const b = readFileSync(`${DIR}/${n}`), text = new TextDecoder('latin1').decode(b); expect(b[0], n).toBe(0xff); /* the sound begins at the first byte: no ID3 before it */ expect(text.slice(-128, -125), n).not.toBe('TAG'); expect(text, n).not.toMatch(/ID3|APETAG|LYRICS|ftyp|moov/); expect(b.length, n).toBeLessThan(40_000); }
   });
   it('a line without its file stays a caption; a file that fails to come does not stop the scene', async () => {
     const { voices, laid } = await withRecordings(new Voices(), async (k) => { if (k === 'grishka-1') throw new Error('no network'); return two(k); });
