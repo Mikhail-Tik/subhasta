@@ -218,17 +218,17 @@
    "title": "Первый экран, вход «Гонец»: рассвет на дороге из Бородина",
    "inst": "ChronoGlobe",
    "year": "2026",
-   "rights": "Made in this project: a frame of the courier's scene (codex/astra-g2, chrono/briefs/astra-g2/shag-7/sun-after.jpg) drawn by ChronoGlobe",
+   "rights": "Made in this project: a frame of the courier's scene (codex/astra-g2, chrono/briefs/astra-g2/shag-7/sun-after.jpg) drawn by ChronoGlobe, toned down (chrono/tools/open-art.py)",
    "used": "chrono/src/open (ChronoGlobe, первый экран)",
    "read": "2026-12-30"
   },
   {
    "key": "gallij",
    "file": "chrono/src/open/gallij.webp",
-   "title": "Первый экран, вход «Галлий»: капля металла на ладони",
+   "title": "Первый экран, вход «Галлий»: две фиолетовые линии галлия рядом с синими линиями цинка",
    "inst": "ChronoGlobe",
    "year": "2026",
-   "rights": "Made in this project: a frame of the gallium scene (codex/himiya-gallij, chrono/briefs/himiya-gallij/shag-1/ladon.jpg) drawn by ChronoGlobe; the hand is MakeHuman, CC0",
+   "rights": "Made in this project: drawn by chrono/tools/open-art.py from the wavelengths and the prism of the gallium scene (codex/himiya-gallij, physics.ts). No outside part",
    "used": "chrono/src/open (ChronoGlobe, первый экран)",
    "read": "2026-12-30"
   }

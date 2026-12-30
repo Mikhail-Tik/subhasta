@@ -133,7 +133,7 @@ const early = (tex) => `<script>if(${ALL}){var ask=function(h,a){var l=document.
   + `else document.documentElement.className='cg-doors'</script>`;
 const boot = `<div class="cg-load cg-boot" aria-hidden="true" style="position:fixed;inset:0;z-index:1;display:grid;place-items:center;background:#07090D;color:#F2ECE1">`
   + `<div class="cg-load-in"><div class="cg-kick">${esc(PRODUCT)}</div><div class="cg-load-name">${esc(eraTitle)}</div><div class="cg-load-bar"><i></i></div>`
-  + `<p>Загрузка</p></div></div>\n<style>#chrono:not(:empty)~.cg-boot,.cg-doors .cg-boot{display:none!important}.cg-doors,.cg-doors body{background:#1a110b}</style>`;
+  + `<p>Загрузка</p></div></div>\n<style>#chrono:not(:empty)~.cg-boot,.cg-doors .cg-boot{display:none!important}.cg-doors,.cg-doors body{background:#140d0b}</style>`;
 const body = (tex, audio) => `<div id="chrono"></div>\n${boot}\n<script>window.__CHRONO_TEX=${JSON.stringify(tex)};window.__CHRONO_AUDIO=${JSON.stringify(audio)};try{var cgEra=new URLSearchParams(location.search).get('era');if(cgEra)window.__CHRONO_ERA=cgEra}catch(e){}</script>\n<script type="module" src="assets/${entry}"></script>`;
 
 /* the website */
