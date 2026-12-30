@@ -1,0 +1,10 @@
+FAIL  each part beside the page, heaviest        1020 KB (timemachine-XTpBr3BL.js) ≤ 1000 KB
+ok    battlefield files, read on opening         6057 KB                for the record
+FAIL  files of the preview artifact              221                    ≤ 185
+ok    first screen: page, code, data, fonts      1423 KB (14 files)     ≤ 1500 KB
+ok    first screen with the relief pictures      1688 KB (relief 265)   ≤ 1800 KB
+first screen: index.html 5, index.css 99, core.json 273, rivers.json 73, index.js 812, jetbrains-mono-latin-wght-normal.woff2 39, cormorant-garamond-cyrillic-500-normal.woff2 13, cormorant-garamond-latin-500-normal.woff2 23, jetbrains-mono-cyrillic-wght-normal.woff2 12, rolldown-runtime.js 0, manrope-cyrillic-wght-normal.woff2 14, cormorant-garamond-latin-500-italic.woff2 23, cormorant-garamond-cyrillic-500-italic.woff2 12, manrope-latin-wght-normal.woff2 24
+ok    requests outside the page                  0                      0
+ok    page errors                                0                      0
+
+2 row(s) over budget in part 100/100
