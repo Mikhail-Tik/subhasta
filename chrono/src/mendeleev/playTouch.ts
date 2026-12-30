@@ -100,10 +100,18 @@ export function trials({world}:Stage){
   function respond(s:Beat,t:Touch){
     const {index:i,phase:p,age:a,sign:g}=s;
     active=false;
-    if(knob)knob.visible=false;
+    if(knob){
+      knob.visible=p!=='prelude'&&p!=='desk'&&i===11&&(p==='come'||p==='try'||p==='show')||p==='leave'&&s.order[s.order.indexOf(i)+1]===11;
+      knob.position.set(4.58,.49,-9.42);
+      knob.rotation.z=1.2;
+    }
     trialEnds(g,things[g].at,start,end);
     const raw=world.raw;
     const z=across(s);
+    // Bring all fourteen equal volumes nearer in the same proportion.
+    // Bottle contents follow the wall and the card slots stay in world space.
+    const size=1+.125*z;
+    for(const e of FIRST)things[e.sign].body.scale.setScalar(size);
     if(raw){
       raw.cloth.uniforms.lettering.value=1-ease(.12,.86,z);
       if(testing(s)){
@@ -111,6 +119,9 @@ export function trials({world}:Stage){
         raw.cloth.uniforms.wrote.value[14+i-7]=-1;
       }
       const {still,fill,rag}=raw.raw;
+      still.scale.set(1.12*size,1.02*size,1.12*size);
+      fill.scale.x=fill.scale.z=.8*size;
+      rag.scale.setScalar(size);
       still.position.copy(things.P.at);
       fill.position.copy(things.Cl.at).y=.034;
       rag.position.copy(things.Cl.at).y=.205;
@@ -120,10 +131,18 @@ export function trials({world}:Stage){
         fill.visible=true;
         fill.scale.y=.24;
         rag.visible=p!=='come';
+      }else if(i!==13&&p==='leave'&&s.order[s.order.indexOf(i)+1]===13){
+        const [x,z]=bench(13);
+        fill.position.set(x,.034,z);
+        fill.visible=true;fill.scale.y=.24;
       }
       const glass=raw.things.F.with?.children[0];
-      if(glass)glass.position.set(.27,.125,.13);
+      if(glass){
+        glass.position.set(.332,.14,.13);
+        glass.rotation.set(1.02,0,-.30,'YXZ');
+      }
     }
+    if(raw)raw.raw.fill.scale.y*=size;
     arriving(s);
     if(i>7&&(p==='show'||p==='predict'||p==='pair')){
       const moved=p==='pair'?1-ease(0,.44,a):z;
@@ -215,7 +234,8 @@ export function trials({world}:Stage){
     // material. Magnesium ignites sooner than sulphur.
     const contact=g==='Mg'?.22:g==='S'?.33:g==='Cl'?.31:g==='C'?.32:.55;
     const pick=tryNow?t.reach:t.reach+(1-t.reach)*ease(0,contact,a);
-    const offset=tryNow?t.cross:0;
+    const offset=t.cross*(tryNow?1:1-ease(0,contact,a));
+    const enter=tryNow?1-Math.max(ease(0,.56,a),smooth(0,.37,t.reach)):0;
     if(g==='Li'||g==='Na'){
       if((tryNow||a<.72)&&z<.01){
         active=true;
@@ -233,62 +253,75 @@ export function trials({world}:Stage){
     if(g==='F'){
       const glass=raw.things.F.with?.children[0];
       if(glass){
-        glass.position.lerpVectors(start,end,k).sub(things.F.at);
-        glass.position.x+=.11*offset;
-        grip.copy(glass.position).add(things.F.at).x+=.132;
-        active=tryNow||a<1.3;
+        // The pads straddle the *rotated rim*. Keep the plate on the felt
+        // until the wrist arrives, then bring it back to the same support.
+        const reach=tryNow?1-Math.max(ease(0,.38,a),smooth(0,.16,k)):0;
+        const lift=tryNow?Math.max(ease(.32,.75,a),smooth(.14,.46,k)):1-ease(.85,1.59,a);
+        tip.lerpVectors(start,end,k).sub(things.F.at);
+        tip.x+=.11*offset;
+        glass.position.lerp(tip,lift);
+        glass.rotation.x-=.14*lift;
+        grip.set(.127,.031,0).applyQuaternion(glass.quaternion).add(glass.position).add(things.F.at);
+        grip.x+=1.36*reach;
+        grip.y+=.61*reach;
+        active=tryNow||a<2.04;
       }
       return;
     }
     if(g==='P'&&knob){
-      knob.visible=z<.36;
-      knob.position.set(4.58,.49,-9.42);
-      knob.rotation.z=1.2-2.24*k;
-      if(tryNow||a<.71){
+
+      knob.rotation.z=1.2-2.24*k*(tryNow?1:1-z);
+      if(tryNow||a<1.04){
         grip.copy(knob.position).z+=.051;
         grip.y+=.05*Math.sin(knob.rotation.z);
-        grip.x+=.05*Math.cos(knob.rotation.z);
+        grip.x+=.05*Math.cos(knob.rotation.z)+enter;
+        grip.y+=.58*enter;
         active=true;
       }
       return;
     }
     if(g==='Cl'){
-      if(tryNow||a<1){
+      if(tryNow||a<1.17){
         const rag=raw.rag;
         rag.position.lerpVectors(start,end,k);
         rag.position.x+=.16*offset*(1-k);
-        rag.position.y-=.125*(tryNow?0:ease(.49,1,a));
-        grip.copy(rag.position).y+=.138;
-        active=tryNow||a<.56;
+        rag.position.y+=.94*enter-.121*(tryNow?0:ease(.49,1,a));
+        grip.copy(rag.position).y+=.136;
+        grip.z+=.031;
+        active=tryNow||a<1.04;
       }
       return;
     }
     if(g==='Si'||g==='Al'){
-      const life=tryNow?1:1-ease(.75,1.4,a);
-      if(life>0){
+      const life=tryNow?Math.max(ease(.28,.72,a),smooth(0,.5,k)):1-ease(.75,1.34,a);
+      if(tryNow||a<1.85){
         const body=things[g].body;
-        body.position.lerpVectors(start,end,k*life);
-        body.position.x+=offset*.17;
-        body.position.y-=.067+.197*(1-life);
-        body.position.y+=life*(tryNow?.023*Math.sin(s.clock*2):.056*Math.sin(8*a));
+        tip.lerpVectors(start,end,k);
+        tip.x+=offset*.17;
+        tip.y+=.023*Math.sin(s.clock*2)-.067+(tryNow?0:.046*Math.sin(8*a)*(1-ease(.5,1.1,a)));
+        body.position.lerp(tip,life);
         body.rotation.z=-.17*life*k;
-        grip.copy(body.position);active=true;
+        grip.copy(body.position);
+        const reach=tryNow?1-Math.max(ease(0,.36,a),smooth(0,.21,k)):0;
+        grip.x+=1.76*reach;grip.y+=.55*reach;
+        active=true;
         if(g==='Si'){
           const coal=things.C.body;
           const here=things.Si.at;
-          coal.position.lerp(direction.set(here.x-.97,.008,here.z+.07),life);
-          lamp(grip,.31);
+          const slide=tryNow?1-enter:1-ease(.8,1.51,a);
+          coal.position.lerp(direction.set(here.x-.97,.008,here.z+.07),slide);
+          coal.position.z+=.49*Math.sin(slide*Math.PI);
         }
       }
       return;
     }
     if(g==='C'||g==='Mg'||g==='S'){
-      const life=1-ease(.61,1.22,a)*Number(!tryNow);
+      const life=tryNow?1-enter:1-ease(.61,1.35,a);
       const fire=fires.Al, stick=splints.Al;
       fire.mesh.visible=stick.visible=life>.01;
       if(life>.01){
         tip.lerpVectors(start,end,k);
-        tip.x+=.15*offset+(g==='C'?1:-1)*.40*(1-life);
+        tip.x+=.15*offset+(g==='C'?1:-1)*1.33*(1-life);
         tip.y+=.52*(1-life)+.008*Math.sin(s.clock*2.7)-Math.min(0,u)*.25;
         fire.mesh.position.copy(tip).y-=.022;
         fire.u.power.value=life;
@@ -298,7 +331,7 @@ export function trials({world}:Stage){
         stick.position.copy(tip).sub(direction);
         grip.copy(stick.position).addScaledVector(direction,.26);
         active=true;
-        if(g!=='S'||tryNow||a<.5)lamp(tip,life);
+        if(g!=='S'||tryNow||a<.53)lamp(tip,life*(g==='S'&&!tryNow?1-ease(.17,.53,a):1));
       }
       return;
     }
@@ -306,10 +339,10 @@ export function trials({world}:Stage){
     const stick=splints[g],fire=fires[g],withdraw=tryNow?0:ease(2.15,3.54,a);
     const down=k*(1-ease(0,.28,withdraw));
     tip.lerpVectors(start,end,smooth(0,.74,down));
-    tip.y+=.011*Math.sin(s.clock*3.07)*(1-down)-.089*ease(.65,1,down)+.62*withdraw-.2*Math.min(0,u);
+    tip.y+=.011*Math.sin(s.clock*3.07)*(1-down)-.089*ease(.65,1,down)+.95*(withdraw+enter)-.2*Math.min(0,u);
     tip.x+=.24*offset*(1-ease(.43,.8,down));
     const burn=g==='N'?(tryNow?1:1-smooth(.50,.72,a)):tryNow?0:smooth(.57,.74,a)*(1+.62*Math.exp(-Math.max(0,a-.78)*7));
-    const intensity=burn*(1-smooth(.2,.85,withdraw));
+    const intensity=burn*(1-enter)*(1-smooth(.2,.85,withdraw));
     fire.mesh.visible=intensity>.008;
     fire.u.power.value=intensity;
     fire.mesh.position.copy(tip).y-=.022;

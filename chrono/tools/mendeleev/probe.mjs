@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const html = readFileSync(new URL('../../briefs/mendeleev/noch/urok.html', import.meta.url));
+const html = readFileSync(new URL('../../briefs/mendeleev/noch-2/urok.html', import.meta.url));
 const server = createServer((req, res) => {
   if (req.url === '/favicon.ico') return res.writeHead(204).end();
   if (req.url.split('?')[0] !== '/urok.html') return res.writeHead(404).end();
@@ -82,8 +82,8 @@ try {
   for (let k = 0; k < 53; k++) await measure(last, 'pair', k / 30);
   for (let k = 0; k < 36; k++) await measure(last, 'leave', k / 30);
   console.log(JSON.stringify(peak));
-  assert.ok(peak.calls.calls <= 115);
-  assert.ok(peak.triangles.triangles <= 543600);
+  assert.ok(peak.calls.calls <= 106);
+  assert.ok(peak.triangles.triangles <= 520118);
   assert.ok(peak.points.points <= 2600);
   await page.setViewportSize({ width: 3200, height: 1800 });
   await page.waitForFunction(() => window.__menPlay.stats().width > 1280);
@@ -98,11 +98,11 @@ try {
     await tick(.4);
     const stats=await page.evaluate(()=>__menPlay.stats());
     assert.equal(stats.sketch,false);
-    assert.ok(stats.triangles<=543600);
+    assert.ok(stats.triangles<=520118);
     deskCalls=Math.max(deskCalls,stats.calls);
   }
   console.log('Desk calls',deskCalls);
-  assert.ok(deskCalls<=115);
+  assert.ok(deskCalls<=106);
   const card = i => page.locator(`[data-slot="${i}"]`).click();
   await card(3);
   assert.match(await page.locator('.mf-title').innerText(), /кремния/);
@@ -165,8 +165,8 @@ try {
     }
     assert.equal(seen.size, 6);
     console.log('Extra frames', samples, JSON.stringify(peak));
-    assert.ok(peak.calls.calls <= 115);
-    assert.ok(peak.triangles.triangles <= 543600);
+    assert.ok(peak.calls.calls <= 106);
+    assert.ok(peak.triangles.triangles <= 520118);
     assert.ok(peak.points.points <= 2600);
   }
   assert.deepEqual(errors, []);

@@ -26,7 +26,7 @@ const built=await build({configFile:false,root,publicDir:false,base:'./',logLeve
 const code=built.output.find(f=>f.type==='chunk').code,css=built.output.find(f=>f.fileName.endsWith('.css')).source;
 console.log(built.output.map(o=>o.fileName),code.length,css.length);
 const licenses=['three-MIT','jetbrains-mono-OFL','manrope-OFL','cormorant-garamond-OFL'].map(n=>readFileSync(path.join(root,'licenses',n+'.txt'),'utf8')).join('\n');
-writeFileSync(path.join(root,'briefs/mendeleev/noch/urok.html'),`<!DOCTYPE html>
+writeFileSync(path.join(root,'briefs/mendeleev/noch-2/urok.html'),`<!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1d2519"><title>Поймай элемент · Сон Менделеева</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#19150d;color:#fff7e4;font-family:Manrope,system-ui,sans-serif}button{font:inherit;color:inherit}${css}</style>
 </head><body><main id="app"></main>

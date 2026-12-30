@@ -7,7 +7,7 @@ const table:Look={x:0,y:3.8,z:1.12,yaw:0,pitch:-1.28,roll:0,fov:42,focus:3.94,so
 const close:Look={x:-.12,y:.95,z:1.68,yaw:.109,pitch:-.457,roll:0,fov:38,focus:1.85,soft:.50,t:0};
 const water:Look={x:-.074,y:.77,z:1.28,yaw:.072,pitch:-.54,roll:0,fov:38,focus:1.36,soft:.41,t:0};
 const sign:Look={x:-.13,y:1.14,z:1.9,yaw:.107,pitch:-.428,roll:0,fov:40,focus:2.17,soft:.52,t:0};
-const over:Look={x:3.65,y:4.75,z:-3.3,yaw:Math.PI/2,pitch:-.906,roll:0,fov:45,focus:6.1,soft:.15,t:0};
+const over:Look={x:3.65,y:4.75,z:-3.3,yaw:Math.PI/2,pitch:-.942,roll:0,fov:42.6,focus:6.1,soft:.15,t:0};
 const angles:(keyof Look)[]=['x','y','z','yaw','pitch','roll','fov','focus','soft'];
 const blend=(a:Look,b:Look,u:number):Look=>{
   const l={...a};

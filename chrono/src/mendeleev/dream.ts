@@ -1,3 +1,4 @@
+import { crumbs, spar } from './nightArtMetal';
 import { graphite as finishSample } from './playGraphite';
 import { playWater } from './playWater';
 import * as T from 'three';
@@ -92,6 +93,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
           p.geometry.scale(scale,scale,scale);
         }
         finishSample(p);
+        if(p.item==='F')spar(p);
         const m = portion(p.kind === 'wax' ? (e.sign === 'P' ? .22 : .7) : p.kind === 'crystal' ? 1.35 : 0, p.kind === 'crystal' ? .15 : e.sign === 'Li' || e.sign === 'Na' ? .55 : 1, e.sign === 'Li' || e.sign === 'Na'), x = new T.Mesh(p.geometry, m);
         x.castShadow = true; x.receiveShadow = e.sign !== 'Li' && e.sign !== 'Na'; skin.push(m);      // soft lumps of few corners would lie in their own shade
         p.geometry.computeBoundingBox(); const b = p.geometry.boundingBox!;
@@ -121,7 +123,9 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   const { pond, drops, bubbles } = playWater(scene,POND,WET);
   /* crumbs that go to work: of lithium and of sodium on the water, charcoal, a pinch of beryllium, the ribbon, sulphur */
   const metal = (rough: number, c: number): T.MeshStandardMaterial => new T.MeshStandardMaterial({ color: c, metalness: 1, roughness: rough });
-  const chip = new T.Mesh(new T.DodecahedronGeometry(.034, 0).scale(1.14, .76, 1), metal(.55, 0xd3cabb)), ball = new T.Mesh(new T.SphereGeometry(.032, 32, 20), metal(.08, 0xf2eee6)); chip.material.emissive.setRGB(.068,.065,.06);chip.castShadow = ball.castShadow = true; scene.add(chip, ball);
+  const { chip, ball, melt } = crumbs();
+  chip.castShadow = ball.castShadow = true;
+  scene.add(chip, ball);
   const emberPart = all.find((p) => p.item === 'ember'), emberSkin = portion(0), ember = new T.Mesh(emberPart?.geometry??new T.BufferGeometry(), emberSkin); ember.position.set(things.C!.at.x + .22, .004, things.C!.at.z + .10); ember.castShadow = true; scene.add(ember);
   const bark = new T.MeshStandardMaterial({ color: 0x9a6f43, roughness: .85 }), burnt = new T.MeshStandardMaterial({ color: 0x14100d, roughness: .95 });
   const splint = (x: number, z: number, turn: number): T.Group => { const g = new T.Group(), a = new T.Mesh(new T.BoxGeometry(.016, .62, .026), bark), b = new T.Mesh(new T.BoxGeometry(.015, .09, .024), burnt); a.position.y = .31; b.position.y = .655; a.castShadow = b.castShadow = true; g.add(a, b); g.position.set(x, 0, z); g.rotation.set(0, turn, -.55); scene.add(g); return g; };
@@ -231,11 +235,20 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   const pic = await new T.TextureLoader().loadAsync(sleeperPic); pic.colorSpace = T.SRGBColorSpace;
   // The return to the lamp uses 30 new poses of the same skeleton and cloth.
   // Decode it in parallel. The room can draw without waiting for this texture.
-  const poses=new T.TextureLoader().load(risingUrl,()=>{ posesReady=true });
-  let posesReady=false;
+  const poses=await new T.TextureLoader().loadAsync(risingUrl);
+  const shift={value:new T.Vector2()}, mixPose={value:0};
   poses.colorSpace=T.SRGBColorSpace;poses.repeat.set(.2,1/6);
   const breathing = { value: 0 }, he = new T.Mesh(new T.PlaneGeometry(12.4, 6.2, 40, 24).translate(0, 3.1, 0), new T.MeshBasicMaterial({ map: pic, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
-  he.material.onBeforeCompile = (s) => { s.uniforms.breathing = breathing; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float breathing;').replace('#include <begin_vertex>', 'vec3 transformed = position; { vec2 b = (position.xy - vec2(.35, 3.75)) / vec2(2.5, 1.35); float k = exp(-dot(b, b)); transformed.y += .085 * breathing * k; transformed.x += .030 * breathing * k * b.x; transformed.y += .018 * breathing * exp(-dot((position.xy - vec2(-.1, 2.6)) / 1.2, (position.xy - vec2(-.1, 2.6)) / 1.2)); }'); };
+  he.material.onBeforeCompile = (s) => {
+    // Sample adjacent cells of the same atlas. Avoid interpolating through
+    // the neighbouring row when the last column rolls back to the first.
+    s.uniforms.poseShift=shift;
+    s.uniforms.poseWeight=mixPose;
+    s.fragmentShader='uniform vec2 poseShift; uniform float poseWeight;\n'+s.fragmentShader.replace('#include <map_fragment>',`
+      vec4 face=texture2D(map,vMapUv);
+      if(poseWeight>0.)face=mix(face,texture2D(map,vMapUv+poseShift),poseWeight);
+      diffuseColor*=face;`);
+    s.uniforms.breathing = breathing; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float breathing;').replace('#include <begin_vertex>', 'vec3 transformed = position; { vec2 b = (position.xy - vec2(.35, 3.75)) / vec2(2.5, 1.35); float k = exp(-dot(b, b)); transformed.y += .085 * breathing * k; transformed.x += .030 * breathing * k * b.x; transformed.y += .018 * breathing * exp(-dot((position.xy - vec2(-.1, 2.6)) / 1.2, (position.xy - vec2(-.1, 2.6)) / 1.2)); }'); };
   he.material.color.setRGB(.74, .74, .78); he.position.set(-2.6, -.62, -12.9); he.renderOrder = -1; scene.add(he);
 
   const v = new T.Vector3(), over = new T.Vector3(), home = things.Na!.at.clone(), next = cross(0, 7), over_ = new T.Color();
@@ -249,11 +262,12 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
     scene, cloth, things, tall, desk, writingKit, chip, ball, pond, fires, splints, own, guest, ember, rag, ribbon, raw:{still,deep,level,fill,rag,earths,amber,crumb,splinters,green,thread},
     rise(f:number){
       he.visible=true;
-      const k=Math.max(0,Math.min(29,Math.floor(f*30)));
-      if(posesReady && f>0){
-        poses.offset.set(k%5/5,(5-Math.floor(k/5))/6);
-        he.material.map=poses;
-      }
+      const frame=T.MathUtils.clamp(f*29,0,29);
+      const k=Math.floor(frame), next=Math.min(k+1,29);
+      mixPose.value=frame-k;
+      poses.offset.set(k%5/5,(5-Math.floor(k/5))/6);
+      shift.value.set((next%5-k%5)/5,(Math.floor(k/5)-Math.floor(next/5))/6);
+      he.material.map=f>0?poses:pic;
       he.material.color.setRGB(.74+.5*f,.74+.42*f,.78+.3*f);
     },
     complete(batch:Portion[]){
@@ -270,6 +284,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       LIT.time.value = shot?.clock ?? t; const asleep = t > NIGHT.shut + .28; desk.step(t); lamp.shadow.normalBias = asleep ? .010 : .045; lamp.shadow.bias = asleep ? -.00008 : -.0004;
       const br = Math.sin(LIT.time.value * 1.35); breathing.value = 0; cloth.uniforms.breath.value = asleep ? .35 + .5 * Math.max(0, br) : 0;
       cloth.uniforms.grow.value = asleep ? .22 + .78 * ease(NIGHT.opens - .2, NIGHT.stands - .4, t) : .10;
+      mixPose.value=0;
       he.material.map=pic; he.material.color.setRGB(.74,.74,.78);
       he.visible = snow.visible = pond.visible = asleep && !shot?.bare;
       // Once the last crumb is gone the cloth takes up the water. Leave the
@@ -295,7 +310,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       let jolt = 0, near = 99, by = 'Li'; const w = cloth.uniforms.wrote.value;
       FIRST.forEach((e, i) => {
         const g = things[e.sign]!, a = age(i), gas = e.volume === null && e.sign !== 'F', from = !shot && e.sign === 'Na' ? DOUBT.from - COMES.Na! : -FALL;
-        g.body.visible = gas ? asleep && (!shot || a > -20) : a > from; if (g.with) g.with.visible = a > .15;
+        g.body.visible = gas ? asleep && (!shot || a > -20) : a > from; if (g.with) g.with.visible = shot?a>-.5:a>.15;
         if (!shot && e.sign === 'Na' && a < 0) { sodium(t, g.body.position); g.body.rotation.set(.35 * Math.sin(t * 1.9) * Math.min(1, -a), -.16 + a * 1.1 * smooth(0, 1, -a), .25 * Math.sin(t * 1.3) * Math.min(1, -a)); }
         else { const f = gas ? 0 : Math.min(1,Math.max(0, -a / FALL)); g.body.position.set(g.at.x, -.012 + dropHeight * (1 - (1 - f) ** 2), g.at.z);
           /* the dense ones spring back from the wool, and rock before they lie */
@@ -324,7 +339,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
           out.y+=.42*4*k*(1-k);
           return;
         }
-        const hand=shot.reach??0;
+        const hand=shot.testing?shot.reach??0:0;
         const k=ease(.91,1.47,age);
         // The piece follows the pointer all the way to the meniscus.
         // A quick tap traverses the same path from the resting cut.
@@ -334,26 +349,28 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
         out.z+=.19*(shot.cross??0)*(1-k);
         out.y+=.172*4*Math.max(0,q)*(1-q);
       };
-      const onWater=(a:number)=>shot?a<6&&(a>.91||a===.91&&shot.testing===true):a>1.05;
+      const onWater=(a:number)=>shot?a<6&&a>.68:a>1.05;
       chip.visible=onWater(li);
-      v.set(POND.x-.17+.012*Math.sin(t*2.1),.066,POND.z+.06+.010*Math.cos(t*1.7));
+      v.set(POND.x-.17+.012*Math.sin(t*2.1),.022+.007*(1-smooth(2,5.95,li)),POND.z+.06+.010*Math.cos(t*1.7));
       leap(li,over.set(things.Li.at.x+.221,.047,things.Li.at.z+.255),v,chip.position,1);
-      chip.rotation.set(.28,t*.28,-.16);
-      chip.scale.setScalar(1-.92*smooth(2,6.1,li));
-      const run = (s: number, out: T.Vector3): T.Vector3 => { const a = s * 2.6 + .9 * Math.sin(s * 1.9), q = .20 + .035 * Math.sin(s * 3.3); return out.set(POND.x + .055 + Math.cos(a) * q * .82, .078, POND.z + Math.sin(a) * q * .8); };
+      chip.rotation.set(.28,(shot?.clock??t)*.28,-.16);
+      chip.scale.setScalar(Math.max(.0001,ease(.68,.91,li)*(1-smooth(2,5.95,li))));
+      const run = (s: number, out: T.Vector3): T.Vector3 => { const a = s * 2.6 + .9 * Math.sin(s * 1.9), q = .20 + .035 * Math.sin(s * 3.3); return out.set(POND.x + .055 + Math.cos(a) * q * .82, .022+.010*(1-smooth(1.5,5.95,na)), POND.z + Math.sin(a) * q * .8); };
       ball.visible=onWater(na);
       run(t,v);
       leap(na,over.set(things.Na.at.x-.221,.047,things.Na.at.z+.255),v,ball.position,-1);
-      ball.scale.setScalar(1.06-.99*smooth(1.5,5.55,na));
+      ball.scale.setScalar(Math.max(.0001,1-smooth(1.5,5.95,na)));
       // The sodium too is an angular chip until the reaction melts it.
       if(shot&&ball.visible&&na<1.5){
-        chip.position.copy(ball.position);chip.scale.setScalar(1);
+        chip.position.copy(ball.position);chip.scale.setScalar(ease(.68,.91,na));
         chip.visible=true;ball.visible=false;
       }
-      const wetA = smooth(1.42, 1.7, li) * Number(chip.visible&&li<6), wetB = smooth(1.42, 1.7, na) * Number(ball.visible);
+      ball.rotation.copy(chip.rotation);
+      melt(smooth(1.5,2.12,na));
+      const wetA = smooth(1.42, 1.7, li) * Number(chip.visible&&li<6)*(1-smooth(5,6,li)), wetB = smooth(1.5, 1.7, na) * Number(ball.visible)*(1-smooth(5,6,na));
       drops.value[0]!.set(chip.position.x, chip.position.z, (.10 + .30 * burst(1.45, .03, .5, li)) * wetA, 22); drops.value[1]!.set(ball.position.x, ball.position.z, (.20 + .30 * burst(1.45, .03, .5, na)) * wetB, 34);
       for (let i = 0; i < mist.count; i++) { const own_ = i % 5 < 2, u = (t * (.55 + .3 * rnd(i)) + rnd(i + 3)) % 1; if (own_) v.copy(chip.position); else run(t - u * .55, v);
-        mist.set(i, v.x + (rnd(i + 7) - .5) * .05 * (1 + u * 3), .075 + u * (.16 + .12 * rnd(i + 5)), v.z + (rnd(i + 8) - .5) * .05 * (1 + u * 3), .22 + u * .9, (1 - u) * smooth(0, .12, u) * (own_ ? .7 * wetA : wetB), rnd(i + 11)); }
+        mist.set(i, v.x + (rnd(i + 7) - .5) * .05 * (1 + u * 3), .041 + u * (.16 + .12 * rnd(i + 5)), v.z + (rnd(i + 8) - .5) * .05 * (1 + u * 3), .22 + u * .9, (1 - u) * smooth(0, .12, u) * (own_ ? .7 * wetA : wetB), rnd(i + 11)); }
       mist.done();
       bubbles(shot?.clock ?? t,chip.position,wetA,ball.position,wetB);
       fires.Na.mesh.visible = false;
@@ -380,7 +397,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       const flare = smooth(.58, .72, A('O')) * (1 + .8 * burst(.62, .08, .30, A('O'))); fires.O.mesh.position.y = tip('O').y - .03 + splints.O.position.y; fires.O.u.power.value = flare; fires.O.mesh.visible = flare > .01; fires.O.mesh.scale.setScalar(.7 + .3 * flare);
       const n = tip('N'), sm = smooth(.6, .9, A('N')) * (1 - .8 * smooth(4, 12, A('N'))); for (let i = 0; i < smoke.count; i++) { const u = (t * .28 + i / smoke.count) % 1; smoke.set(i, n.x + .07 * Math.sin(u * 7 + t * .7) * u, n.y + u * .75, n.z + .05 * Math.cos(u * 6) * u, .12 + u * .8, (1 - u) * smooth(0, .1, u) * .8 * sm, rnd(i)); } smoke.done();
       const o = tip('O'); own.position.set(o.x, o.y + .16, o.z); own.color.setRGB(1, .52, .18); own.intensity = (1.5 + .25 * Math.sin(t * 17) * Math.sin(t * 7.3)) * flare;
-      const sa = A('S'), su = smooth(.75, 1.2, sa) * (1 - .35 * smooth(4, 6, sa)); fires.S.u.power.value = su; fires.S.mesh.visible = su > .01; crumb.visible = sa > .06; { const k = Math.min(1, Math.max(0, sa / .40)); crumb.position.set(things.S!.at.x - .30 * k, .022 + .22 * 4 * k * (1 - k), things.S!.at.z + .10 * k); crumb.scale.setScalar(1 - .5 * smooth(1, 4, sa)); }
+      const sa = A('S'), su = smooth(.75, 1.2, sa) * (1 - (shot?ease(2.43,3.06,sa):.35 * smooth(4, 6, sa))); fires.S.u.power.value = su; fires.S.mesh.visible = su > .01; crumb.visible = sa > .06; { const k = Math.min(1, Math.max(0, sa / .40)); crumb.position.set(things.S!.at.x - .30 * k, .022 + .22 * 4 * k * (1 - k), things.S!.at.z + .10 * k); crumb.scale.setScalar(1 - .5 * smooth(1, 4, sa)); }
       amber.visible = sa > 1; { const k = .12 + .72 * smooth(1, 3.4, sa); amber.scale.set(k, k, k); } if (sa > .7 && (shot ? shot.index===12&&shot.phase==='show' : A('Cl') < .5)) { guest.position.copy(fires.S.mesh.position).setY(.22); guest.color.setRGB(.16, .30, 1); guest.intensity = 1.5 * su * (.96 + .04 * Math.sin(t * 13)) * (1-ease(2.58,3.01,sa)); }
       scatter(sa,!!shot);
       /* fire goes round the ingot and leaves it as it was */

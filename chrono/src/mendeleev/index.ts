@@ -33,16 +33,20 @@ export async function mendeleev(host:HTMLElement){
   let held=false,ended=false,last=0,raf=0,idle=0,initialized=false;
   const stage=await playStage(root,signal,()=>{
     if(!initialized||document.hidden||signal.aborted)return;
-    if(held){if(!ended)ui.draw(s,t,input.started())}
-    else if(ended){stage.resize();paper.paint(0)}
-    else if(capture)paint();
+    if(held||capture||(ended&&!paper.active))resizeStill();
   });
   const hand=catcher(stage);
   const lab=trials(stage),t=touch();
   const ui=hints(root,stage,hand,lab);
   const frozen=()=>held||document.hidden||ended||signal.aborted;
-  const input=playInput(stage.canvas,s,t,{signal,targets:ui.targets,columns:ui.columns,frozen,access,commit,replay:back,duration:score.duration});
   const paper=writingDesk(stage);
+  await stage.prepare();
+  const input=playInput(stage.canvas,s,t,{signal,targets:ui.targets,columns:ui.columns,frozen,access,commit,replay:back,duration:score.duration});
+  function resizeStill(){
+    if(!stage.needsResize||document.hidden||signal.aborted)return;
+    stage.resize();
+    if(ended)paper.paint(0);else paint(0,true);
+  }
   const controls={
     paintDesk(move:TableMove){if(ended){paper.change(move);wake()}},
     skip(){paper.scrub(dawn);wake()},signal,hold,restart,targets:ui.targets,fast:input.fast,back,seek,preview,access,
@@ -60,14 +64,15 @@ export async function mendeleev(host:HTMLElement){
     if(raf)cancelAnimationFrame(raf);
     raf=0;last=0;
     if(on||document.hidden){stage.rest();input.rest()}
-    else{access();if(capture&&!ended)paint()}
+    else{access();if(capture&&!ended&&!stage.needsResize)paint()}
+    if(held||capture||(ended&&!paper.active))resizeStill();
 
   }
   function restart(){score.reshuffle();back(0)}
   function back(n:number,p?:string){seek(n,p??first(n),0)}
   function seek(n:number,p:string,a:number){
     if(ended){ended=false;book.closeDesk();paper.reset()}
-    idle=0;input.reset();s.auto=false;
+    idle=0;input.reset();ui.reset();s.auto=false;
     score.seek(n,p,a);
     if(initialized&&!frozen()){if(capture)paint();wake()}
   }
@@ -81,7 +86,6 @@ export async function mendeleev(host:HTMLElement){
   }
   function paint(dt=0,previewing=false){
     if(held&&!previewing||document.hidden||signal.aborted)return;
-    if(!stage.ready(s.index))return;
     score.tick(0);
     const {px,py}=input.step(dt,score.duration());
     const {film,phase}=s;
@@ -115,7 +119,6 @@ export async function mendeleev(host:HTMLElement){
     }
     const speed=input.fast()?2:1;
     const elapsed=input.studying()?0:Math.max(0,dt);
-    if(!stage.ready(s.index))return;
     const before=s.phase;
     if(waiting(before)&&idle+elapsed>22&&!s.auto&&!input.dragging()){
       const until=Math.max(0,22-idle);
@@ -155,6 +158,7 @@ export async function mendeleev(host:HTMLElement){
   document.addEventListener('visibilitychange',()=>hold(held),{signal});
   if(capture)window.__menPlay={state:()=>({...s}),tick,targets:ui.targets,hold,restart,seek,stats:stage.stats};
   initialized=true;
+  if(stage.needsResize)stage.resize();
   paint();
   root.querySelector('.mp-wait')?.remove();
   root.dataset.ready='yes';

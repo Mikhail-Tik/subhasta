@@ -68,8 +68,8 @@ export function nightHands({world}:Stage) {
     if(!cloth.chalkTip(n,progress,base))return false;
     const over=across(s);
     const away=1-ease(-.31,0,elapsed)+ease(duration-.06,duration+.34,elapsed);
-    base.x+=away*(.85+over*.98);
-    base.z+=away*(.95-1.16*over);
+    base.x+=away*(1.58+over*1.45);
+    base.z+=away*(1.23-1.44*over);
     base.y+=.50*away;
     const scale=.214+over*.336;
     axis.set(.39+.06*Math.sin(progress*8.3),1,.64-1.09*over).normalize();
@@ -126,14 +126,14 @@ export function nightHands({world}:Stage) {
       }
       const pick=show?1:Math.max(smooth(0,.16,progress),ease(0,.40,a));
       const lift=1-pick;
-      base.x+=.64*lift+.75*open*open;
+      base.x+=1.54*lift+1.15*open*open;
       base.y+=.35*lift+.21*open;
       base.z+=.17*lift;
       up.set(-.06,.69,-1);
       back.set(.89,1.59-.15*u,.39);
       pinch(s,.38,.063+.21*Math.max(lift,open));
     } else if(g==='Al'||g==='Si') {
-      const leave=show?ease(1.01,1.4,a):0;
+      const leave=show?ease(1.21,1.76,a):0;
       base.x+=1.47*leave;
       base.y+=(g==='Si'?.052:.03)+.30*leave;
       base.z+=.38*leave;
@@ -142,12 +142,17 @@ export function nightHands({world}:Stage) {
       const vertical=g==='N'||g==='O'||g==='Cl';
       const knob=g==='P', pane=g==='F';
       if(g==='Mg'||g==='S')arm=left;
-      const release=show?(g==='Cl'?ease(.43,.70,a):pane?ease(.88,1.30,a):knob?ease(.51,.75,a):0):0;
-      base.x+=.88*release;
+      const release=show?(g==='Cl'?ease(.50,.99,a):pane?ease(1.54,2.03,a):knob?ease(.51,1.02,a):0):0;
+      base.x+=1.42*release;
       base.y+=.65*release;
       up.set(vertical?.28:.18,vertical?.48:.84,-1);
       back.set(1,vertical?.62:pane||knob?1.24:.91,.47+.05*Math.sin(.98*t)+.14*u);
-      pinch(s,vertical?.40:.39,(knob?.049:pane?-.028:-.043)+.18*release);
+      if(pane){
+        const rim=things.F.with!.children[0].quaternion;
+        up.set(0,1,0).applyQuaternion(rim);
+        back.set(.94,0,-.33).applyQuaternion(rim);
+      }
+      pinch(s,vertical?.40:.39,(knob?.049:pane?-.034:vertical?-.055:-.043)+.18*release);
     }
     return true;
   };

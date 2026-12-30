@@ -1,16 +1,19 @@
 import * as T from 'three';
 import { clear } from './finish';
 
-/** Meltwater beads on the wool. More rings near the lip, where the surface
- * bends quickly. One shared centre keeps the normal continuous under the drop. */
+// In scene units: 2.2 mm above the cloth. Leave the pool almost level
+// through the middle, then turn it into the wetted fibres at the edge.
+const surface = .022;
 function lens(radius: number): T.BufferGeometry {
-  const rings = 18, sides = 108, v: number[] = [0, .058, 0], ix: number[] = [];
+  const rings = 16, sides = 104, v: number[] = [0, surface, 0], ix: number[] = [];
   for (let j = 1; j <= rings; j++) {
     const radial = Math.sin(j / rings * Math.PI * .5);
+    const height = .0006 + (surface - .0006) * Math.pow(Math.max(0, 1 - radial ** 15), .78);
     for (let i = 0; i < sides; i++) {
       const a = i / sides * Math.PI * 2;
-      const w = radius * (1 + .10 * Math.sin(a * 2 + 1) + .06 * Math.sin(a * 3 + 2.4) + .025 * Math.sin(a * 7));
-      v.push(Math.cos(a) * w * radial, .058 * Math.sqrt(Math.max(0, 1 - radial ** 7)), Math.sin(a) * w * radial);
+      const w = radius * (1 + .087 * Math.sin(a * 2 + 1) + .065 * Math.sin(a * 3 + 2.4)
+        + .019 * Math.sin(a * 7) + .013 * Math.sin(a * 11 + 1) + .006 * Math.sin(a * 17));
+      v.push(Math.cos(a) * w * radial, height, Math.sin(a) * w * radial);
       const k = (j - 1) * sides + 1, m = k + i, n = k + (i + 1) % sides;
       if (j === 1) ix.push(0, n, m);
       else ix.push(m - sides, n - sides, m, n - sides, n, m);
@@ -25,8 +28,8 @@ function lens(radius: number): T.BufferGeometry {
 
 export function playWater(scene: T.Scene, POND: T.Vector3, WET: number) {
   const drops = { value: Array.from({ length: 4 }, () => new T.Vector4()) };
-  const wet = clear({ tint: 0xa0ddf5, thin: .056, edge: .35, rough: .035 });
-  wet.envMapIntensity = 2.15;
+  const wet = clear({ tint: 0x6c989f, thin: .19, edge: .54, rough: .035 });
+  wet.envMapIntensity = 1.1;
   const was = wet.onBeforeCompile;
   wet.onBeforeCompile = (s, r) => {
     was.call(wet, s, r);
@@ -41,22 +44,26 @@ export function playWater(scene: T.Scene, POND: T.Vector3, WET: number) {
           if (d.z <= .0001) continue;
           vec2 v = vW.xz - d.xy;
           float q = length(v);
-          g += v / max(q, .004) * cos(q * 150. - time * d.w) * d.z * exp(-q * 8.);
+          g += v / max(q, .004) * cos(q * 138. - time * d.w) * d.z * exp(-q * 8.);
         }
-        g += (vec2(n3(vec3(vW.xz * 13., time * .5)), n3(vec3(vW.zx * 13. + 7., time * .5))) - .5) * .042;
+        g += (vec2(n3(vec3(vW.xz * 13., time * .5)), n3(vec3(vW.zx * 13. + 7., time * .5))) - .5) * .025;
         nw = unit3(nw + vec3(g.x, 0., g.y));
         normal = unit3((viewMatrix * vec4(nw, 0.)).xyz);`)
       .replace('gl_FragColor = vec4(outgoingLight * (1. - f * .9) + body, a);', `
-        /* Cool skylight reflected opposite the lamp, concentrated at the meniscus. */
+        /* The cloth stays visible through the water. Glints of the cool
+           window fragment around the wake and the thin contact line. */
         vec3 ray = reflect(-V, nw);
-        float edgeLight = smoothstep(.35, .85, 1. - abs(nw.y));
-        float windowLine = ray.y + .22 * ray.x - .48;
+        float windowLine = ray.y + .18 * ray.x - .47;
         float wake = min(1., length(g) * 4.);
-        float sky = smoothstep(-.15, .65, ray.y);
-        float band = exp(-windowLine * windowLine * 360.);
-        vec3 light = vec3(.34,.72,1.) * (.019 + .056 * sky + .066 * rim + .14 * edgeLight);
-        light += vec3(.72,.90,1.) * (band * (.06 + .58 * wake) + wake * .17);
-        gl_FragColor = vec4(outgoingLight + body + light * (.22 + .78 * clamp(glow.r / 260., 0., 1.)), a);`);
+        float sky = smoothstep(.12, .73, ray.y);
+        float band = exp(-windowLine * windowLine * 560.);
+        float lip = 1. - smoothstep(.002, .012, vL.y);
+        float contact = smoothstep(.0006, .006, vL.y);
+        vec3 light = vec3(.39,.71,.89) * (.003 + .007 * sky + .021 * rim);
+        light += vec3(.80,.91,1.) * (band * (.012 + .44 * wake + .26 * lip)
+          + .088 * wake + lip * (.006 + .066 * sky + .03 * rim));
+        float day = .14 + .86 * clamp(glow.r / 260., 0., 1.);
+        gl_FragColor = vec4(outgoingLight * .77 + light * day, a) * contact;`);
   };
   const pond = new T.Mesh(lens(WET), wet);
   pond.position.copy(POND); pond.renderOrder = 3; scene.add(pond);
@@ -102,7 +109,7 @@ export function playWater(scene: T.Scene, POND: T.Vector3, WET: number) {
       const r = activity * (.004 + .009 * seed) * Math.sin(Math.PI * u);
       const x = origin.x + radius * Math.cos(h), z = origin.z + radius * Math.sin(h);
       if ((x - POND.x) ** 2 + (z - POND.z) ** 2 > (WET * .81) ** 2) continue;
-      sphere.setXYZW(n++, x, .057 + r * .51, z, r);
+      sphere.setXYZW(n++, x, surface + r * .51, z, r);
     }
     gas.instanceCount = n; foam.visible = pond.visible && n > 0;
     if (n) sphere.needsUpdate = true;

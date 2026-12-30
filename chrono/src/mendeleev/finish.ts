@@ -19,20 +19,44 @@ export function portion(through = 0, fine = 1, alkali = false): Finish {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec4 vTone; varying vec4 vGloss; varying vec3 vL, vW; float gDull = 0.; uniform bool alkali; uniform mat3 normalMatrix; uniform vec3 lamp, glow, self; uniform float hot, dull, over, through, fine;\n${N3}`)
       .replace('#include <color_fragment>', `vec3 tint = pow(max(vTone.rgb,vec3(0.)), vec3(2.2));
         float dirt = f3(vL * 38.);
-        if (vGloss.z > .5) {
-          // A very thin film clouds the grooves of the knife cut first.
-          gDull = smoothstep(.08, .77, dull * 1.54 - .38 * dirt + .08 * vL.y);
-          tint = mix(vec3(.85, .88, .92), vec3(.305, .317, .33) * (.92 + .16 * dirt), gDull);
+        float cut = alkali ? smoothstep(.08, .92, vGloss.z) : 0.;
+        float groove = 0.;
+        if (alkali) {
+          // The knife leaves parallel, slightly ragged tool marks. Where a
+          // groove fits within one pixel it merges into the satin finish.
+          float stroke = vL.y + .124 * vL.x + .034 * vL.z + .0015 * dirt;
+          float seen = 1. - smoothstep(.0016, .005, fwidth(stroke));
+          groove = (n3(vec3(vL.x * 8., stroke * 395., vL.z * 9.)) - .5) * seen;
+          gDull = cut * smoothstep(.08, .83, dull * 1.58 - .31 * dirt + .18 * groove);
+          vec3 fresh = vec3(.81, .845, .89) * (.94 + .13 * groove);
+          vec3 filmed = vec3(.22, .235, .25) * (.66 + .62 * dirt);
+          tint = mix(mix(tint, fresh, cut), filmed, gDull);
+        }
+        if (through > 1.) {
+          // The dark violet and sea-green growth zones have nearly clear margins.
+          float violet = smoothstep(.03, .30, vTone.b - vTone.g);
+          tint = mix(vec3(.078,.171,.16), vec3(.102,.065,.245), violet)
+            * (.30 + .74 * vTone.b);
         }
         float speckle = alkali ? .90 + .20 * dirt : .72 + .56 * dirt;
         diffuseColor.rgb = tint * mix(1., speckle, smoothstep(.22, .5, vGloss.x));`)
-      .replace('#include <roughnessmap_fragment>', `float roughnessFactor = vGloss.z > .5
-        ? mix(.08 + .08 * n3(vec3(vL.y * 260. + vL.x * 40., vL.x * 9., 3.)), .43, gDull)
-        : clamp(vGloss.x + (f3(vL * 60.) - .5) * .29 * fine * smoothstep(.12, .6, vGloss.x), .06, 1.);`)
+      .replace('#include <roughnessmap_fragment>', `float roughnessFactor = clamp(vGloss.x + (f3(vL * 60.) - .5) * .29 * fine * smoothstep(.12, .6, vGloss.x), .06, 1.);
+        if (alkali) roughnessFactor = mix(mix(roughnessFactor, .14 + .09 * groove, cut), .49, gDull);`)
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vGloss.y * (1. - .45 * gDull);')
-      .replace('#include <normal_fragment_maps>', `{ float seen = 1. - smoothstep(2., 9., length(vViewPosition)), e = .0022, k = (vGloss.z > .5 ? mix(.0016, .05, gDull) : fine * (.018 + .27 * vGloss.x * vGloss.x)) * seen; vec3 p = vL * 42.; vec3 q = p * 3.3 + 5.;
+      .replace('#include <normal_fragment_maps>', `{ float seen = 1. - smoothstep(2., 9., length(vViewPosition)), e = .0022;
+        float k = mix(fine * (.018 + .27 * vGloss.x * vGloss.x), mix(.0016, .05, gDull), cut) * seen;
+        // The dissolving crumb shrinks uniformly. Do not magnify its grain.
+        float scale = alkali ? 1. / max(length(normalMatrix[0]), .0001) : 1.;
+        vec3 p = vL * 42.; vec3 q = p * 3.3 + 5.;
         #define H3(o) (f3(p + (o) * 42.) + .30 * n3(q + (o) * 138.))
-        float h = H3(vec3(0.)); vec3 g = vec3(H3(vec3(e, 0., 0.)), H3(vec3(0., e, 0.)), H3(vec3(0., 0., e))) - h; g = normalMatrix * g; g -= normal * dot(g, normal); normal = unit3(normal - g * k * 3.4); if (vGloss.z > .5) { vec3 b = vec3(n3(vL * 13.) - .5, n3(vL * 13. + 7.) - .5, 0.) * .13 + vec3(0., n3(vec3(vL.y * 230. + vL.x * 36., vL.x * 7., 1.)) - .5, 0.) * .045; normal = unit3(normal + normalMatrix * b * (1. - .6 * gDull)); } }`)
+        float h = H3(vec3(0.)); vec3 g = vec3(H3(vec3(e, 0., 0.)), H3(vec3(0., e, 0.)), H3(vec3(0., 0., e))) - h; g = normalMatrix * g * scale; g -= normal * dot(g, normal); normal = unit3(normal - g * k * 3.4);
+        if (alkali) {
+          vec3 b = vec3(n3(vL * 14.), n3(vL * 13. + 7.), n3(vL * 19. + 2.)) - .5;
+          b *= mix(.29, .14, cut);
+          b += vec3(dirt - .5) * .15 * (1. - cut);
+          b.y += groove * .091 * cut;
+          normal = unit3(normal + normalMatrix * b * scale * (1. - .6 * gDull) - g * 1.65 * (1. - cut));
+        } }`)
       .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= vTone.a; reflectedLight.indirectSpecular *= mix(vTone.a, 1., .25); reflectedLight.directDiffuse *= mix(vTone.a, 1., .6);')
       .replace('#include <opaque_fragment>', `{ vec3 L = lamp - vW, V = unit3(cameraPosition - vW); float d2 = max(dot(L, L),.0001); L = unit3(L); vec3 nw = unit3((vec4(normal, 0.) * viewMatrix).xyz);
         /* Cool window opposite the desk lamp. The broad, broken reflection moves across
@@ -40,17 +64,17 @@ export function portion(through = 0, fine = 1, alkali = false): Finish {
         vec3 ray = reflect(-V, nw);
         float daylight = .14 + .86 * clamp(glow.r / 260., 0., 1.);
         if (alkali) {
-          float groove = n3(vec3(vL.x * 9., (vL.y + .13 * vL.x) * 425., vL.z * 9.)) - .5;
-          float sky = smoothstep(-.67, .46, ray.y + .12 * ray.x);
-          float band = ray.y - .26 * ray.x - .14 + .041 * groove;
-          float light = exp(-band * band * 45.);
-          float edge = exp(-(band - .115) * (band - .115) * 850.);
-          float rim = 1. - clamp(dot(nw, V), 0., 1.);
-          float brush = smoothstep(-.22, .05, ray.x + .24 * ray.y);
-          float cold = .046 + .035 * dirt + .079 * sky + .086 * brush + .16 * rim * rim + .033 * groove;
-          float silver = .063 + .19 * sky + .73 * light + 1.50 * edge + .18 * groove;
-          float sheen = smoothstep(.16, .76, vGloss.z) * (1. - gDull);
-          outgoingLight += vec3(.83,.93,1.06) * daylight * mix(cold, silver, sheen) * mix(.52, 1., vTone.a);
+          float sheen = cut * (1. - gDull);
+          float band = ray.y - .16 * ray.x - .225;
+          float light = exp(-band * band * 82.);
+          float edge = exp(-(band - .065) * (band - .065) * 1550.);
+          float cloud = smoothstep(-.35, .45, ray.y + .17 * ray.x);
+          float pane = smoothstep(.025, .16, abs(ray.x + .46 * ray.y - .12));
+          float cold = .009 + .043 * dirt + .024 * cloud + .116 * light;
+          float silver = .021 + pane * (.06 + .41 * light) + .63 * edge;
+          vec3 room = vec3(.85,.93,1.04) * daylight * mix(cold, silver, sheen) * vTone.a;
+          outgoingLight = room + outgoingLight * mix(.7, .29 + .36 * pane, sheen);
+          outgoingLight *= (.70 + .60 * dirt + .32 * groove * sheen) / (1. + (1.24 - .38 * sheen) * outgoingLight);
         }
         if (vGloss.w > .5) {
           // Thin flakes, a dark fractured edge and a broader satin reflection
@@ -68,7 +92,29 @@ export function portion(through = 0, fine = 1, alkali = false): Finish {
           outgoingLight += vec3(.72,.82,.98) * daylight * (.01 + .034 * dirt + edge * .074 + plate * (.058 + .23 * shine + .086 * scratch)) * vTone.a;
         }
         float back = pow(max(0., dot(-V, L)) * .5 + .5, 3.) * (.35 + .65 * max(0., 1. - dot(nw, V)));
-        outgoingLight += tint * glow / d2 * through * (back * .9 + .10) * mix(vTone.a, 1., .4);
+        if (through > 1.) {
+          // Refract into two shallow layers. The intersecting cleavage planes
+          // drift under the facets as the eye moves, without a second mesh.
+          vec3 dir = unit3((viewMatrix * vec4(refract(-V,nw,.70),0.)).xyz * normalMatrix);
+          vec3 q = vL + dir * .038;
+          float veil = f3(q * 53.);
+          float inclusions = n3(q * 145.);
+          float layer = vGloss.z + .046 * veil;
+          float margin = smoothstep(.74, .89, layer);
+          float zone = .26 + .61 * smoothstep(.24,.73,veil) + .13 * sin(layer * 82.)
+            * (1. - smoothstep(.012,.044,fwidth(layer)));
+          vec2 trace = vec2(dot(q,vec3(.89,1.,.46)),dot(vL + dir * .016,vec3(.57,-1.,1.))) * 20.;
+          vec2 width = clamp(fwidth(trace),vec2(.018),vec2(.17));
+          vec2 crack = 1. - smoothstep(vec2(0.),width,abs(fract(trace) - .5));
+          float flake = (crack.x + crack.y) * smoothstep(.38,.69,inclusions);
+          float grain = smoothstep(.77,.96,inclusions) * smoothstep(.47,.62,dirt);
+          float rim = 1. - clamp(dot(nw,V),0.,1.);
+          float fill = .008 + .083 * rim + .105 * flake + .34 * grain;
+          fill += margin * margin * (.026 + .21 * inclusions);
+          outgoingLight *= .31 + .60 * zone;
+          outgoingLight += tint * glow / d2 * (.21 + .29 * back) * zone * vTone.a;
+          outgoingLight += vec3(.77,.88,1.) * (fill + .32 * tint * zone) * daylight * vTone.a;
+        } else outgoingLight += tint * glow / d2 * through * (back * .9 + .10) * mix(vTone.a, 1., .4);
         float k = hot * (.6 + .8 * n3(vL * 60. + vec3(0., time * .4, 0.))); outgoingLight += vec3(1., .055 + .42 * k * k, .012 * k) * k * k * 5.5; outgoingLight += self * smoothstep(over - .015, over + .03, vW.y) * (.65 + .7 * f3(vL * 26. + vec3(0., time * .25, 0.))); }\n#include <opaque_fragment>`)
       .replace('uniform float hot,', 'uniform float time, hot,');
   };

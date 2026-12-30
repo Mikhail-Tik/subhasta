@@ -1,6 +1,6 @@
 import * as T from 'three';
 import { ease } from './hours';
-import { choices, showing, writing, type Beat } from './playScore';
+import { across, choices, showing, writing, type Beat } from './playScore';
 import type { Stage } from './playStage';
 import type { catcher } from './catch';
 import type { trials, Touch } from './playTouch';
@@ -90,6 +90,7 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     circle.setAttribute('r',String(r*(1+.07*Math.sin(time*4))));
     const u=label.includes('крошку')?.12+.058*(1-Math.cos(3.7*time)):.185+.18*(1-Math.cos(3.7*time));
     icon.setAttribute('transform',`translate(${x+(X-x)*u} ${y+(Y-y)*u}) scale(${z})`);
+    hint.classList.remove('mp-key');
     write(hint,label);
     const bottle=label.includes('лучинку')||label.includes('ткань');
     place(hint,bottle&&w>h?[w*.292,b+.05*h]:[Math.max(.23*w,Math.min(.77*w,(x+a)/2)),Math.min(.756*h,Math.max(y,b)+r+44*z)]);
@@ -107,7 +108,7 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     for(const [i,slot] of slots.entries()){
       const row=FIRST[i];
       const [sx,sy]=centers[i];
-      place(slot,[sx,sy-h*.153]);
+      place(slot,[sx,sy-h*.154]);
 
       write(slot.children[1] as HTMLElement,na?row.name:mass(row));
       hide(slot.children[2],na);
@@ -120,7 +121,7 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
       slot.classList.toggle('mp-picked',pick===i);
       slot.classList.toggle('mp-tried',s.sinceError<1.65&&s.error===i);
     }
-    const at:Point=na?[source[0],source[1]+h*.113]:[source[0],h*.853];
+    const at:Point=na?[w*.22,h*.827]:[w*.241,h*.856];
     place(token,at);
     write(token.children[0] as HTMLElement,symbol(e));
     write(token.children[1] as HTMLElement,'');
@@ -132,10 +133,11 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
       fresh.setAttribute('d',`M${x} ${source[1]} Q${x} ${mid} ${(a+x)/2} ${mid+split}`);
       old.classList.toggle('mp-faint',s.sinceError<1.65);
     }
-    hide(track,true);hide(hint,started||s.sinceError<3);
-    if(!started&&s.sinceError>=3){
-      write(hint,na?'Перетащи натрий к паре':'Золотая черта — атом хлора · Голубая — водорода');
-      place(hint,[w*.5,h*(na?.806:.48)]);
+    hide(track,true);hide(hint,started||s.sinceError<5);
+    if(!started&&s.sinceError>=5){
+      hint.classList.add('mp-key');
+      write(hint,na?'Перетащи натрий к паре':'Золотая черта — атом хлора. Голубая — водорода.');
+      place(hint,[w*.788,h*.858]);
     }
   }
   // One count from the handbook, unlocked by the observation. The
@@ -144,12 +146,13 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     const {index:i,phase:p,age:a}=s,e=FIRST[i];
     const w=root.clientWidth,h=root.clientHeight;
     const sample=project(stage.world.things[e.sign].body.position);
-    const x=Math.max(.108*w,Math.min(.892*w,sample[0]));
+    const rise=i>=8?across(s):0;
+    const x=(1-rise)*Math.max(.108*w,Math.min(.892*w,sample[0]))+rise*.241*w;
     const recording=i>=8&&(p==='try'||p==='show');
     hide(value,!recording);
     if(recording){
       write(value,symbol(e));
-      place(value,[x,h*.826]);
+      place(value,[x,h*(.826+.03*rise)]);
     }
     const start=i>=8?showing[i]-1.52:writing(i)+.3;
     const ok=i!==7&&(p==='show'&&a>=start||p==='predict');
@@ -157,14 +160,18 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     if(!ok)return;
     const react=s.sinceError<.85?Math.sin(21*s.sinceError)*(1-s.sinceError/.85):0;
     const sign=e.hydride?1:-1;
-    const off=i>=8?.088:.153;
+    const off=i>=8?.106:.153;
 
     proof.classList.toggle('mp-gold',!e.hydride);
     for(let k=0;k<proof.children.length;k++)hide(proof.children[k],k>=e.atomicity);
-    place(proof,[x+sign*(off+.009*react)*w,(i>=8?.776:.627)*h]);
+    place(proof,[x+sign*(off+.009*react)*w,(i>=8?.826+.03*rise:.627)*h]);
   }
   return {
     layer, project,columns,targets:()=>targets,
+    reset(){
+      previous=-1;
+      for(const f of fades.values()){f.level=0;f.show=false}
+    },
     draw(s:Beat,t:Touch,started:boolean){
       const p=s.phase,a=s.age,i=s.index,g=stage.world.things[s.sign];
       const first=p==='catch',investigate=p==='try';
@@ -193,7 +200,8 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
       }
       evidence(s);
       hide(legend,!first);
-      captions(s,speech(s));
+      const legendBelow=choices(p)&&!started&&s.sinceError>=5;
+      captions(s,legendBelow?'':speech(s));
     }
   };
 }

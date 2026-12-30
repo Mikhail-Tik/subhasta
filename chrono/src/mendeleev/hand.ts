@@ -94,7 +94,7 @@ export async function hands(scene: T.Scene) {
         else contact.value.w = 0;
       },
       /** the hand at a wrist and a turn, its fingers between two ways, its elbow where two bones let it (all told for a right hand) */
-      set(at: T.Vector3, turn: T.Quaternion, from: Way, to: Way, k: number, shoulder: T.Vector3, out: T.Vector3, t: number, spread?: number): void {
+      set(at: T.Vector3, turn: T.Quaternion, from: Way, to: Way, k: number, shoulder: T.Vector3, out: T.Vector3, t: number, spread?: number, pinchBlend=1): void {
         mesh.matrix.compose(at, turn, one.setScalar(S)); one.setScalar(1);
         for (let f = 0; f < 5; f++) for (let i = 0; i < 3; i++) {
           /* the little finger leaves last and the thumb first; at rest they are never quite still */
@@ -103,6 +103,7 @@ export async function hands(scene: T.Scene) {
           if (spread !== undefined) {
             joint.copy(pinch[n]);
             if (n === 0 || n === 3) joint.premultiply(q0.setFromAxisAngle(Z.set(0,0,1), n === 0 ? spread : -spread * 1.28));
+            if(pinchBlend<1)joint.slerp(q0.slerpQuaternions(turns[from][n],turns[to][n],u),1-pinchBlend);
           } else joint.slerpQuaternions(turns[from][n], turns[to][n], u);
           const tremor = spread !== undefined && f < 2 ? .003 : .016;
           joint.multiply(q0.setFromAxisAngle(Z.set(0, 0, 1), tremor * Math.sin(t * (.7 + f * .13) + f * 1.9 + i)));
