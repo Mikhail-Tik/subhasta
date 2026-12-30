@@ -10,7 +10,7 @@ import { hash11 } from '../drill';
  *  often the knots come, rad/m, and how unevenly; how far the files draw together in them, m; how far apart the ranks stand behind, m to a rank; how long before they meet the attackers' line breaks, s;
  *  how long the bend grows, s, and the latest file begins, s; when after the fight the files walk back and how long, s; how far the end of a longer front laps round: ahead, m, and its turn, rad */
 export const FRAY = {
-  a: 2.6, ka: 0.11, b: 1.2, kb: 0.27, c: 0.3, kc: 0.61, wander: 0.05, gap: 3.2, close: 0.22, kg: 0.19, uneven: 1.1, draw: 0.9, deep: 0.9,
+  a: 3.4, ka: 0.09, b: 1.2, kb: 0.27, c: 0.3, kc: 0.61, wander: 0.05, gap: 4.2, close: 0.22, kg: 0.19, uneven: 1.1, draw: 0.9, deep: 0.9,
   early: 14, runs: 12, grows: 16, late: 5, rest: 8, falls: 26, lapse: 60, lap: 3.2, laps: 9, turn: 0.75,
 } as const;
 /** the farthest anybody is moved, ahead or back, m; and to the side */
