@@ -21,6 +21,7 @@ export class Journey {
   look = 0;
   tilt = 0;
   inspect = false;
+  framing = 0;
   attention = 0;
   private directionOfMount = 1;
   private stopping = false;
@@ -39,7 +40,7 @@ export class Journey {
   reset() {
     this.watch = new Watch();
     this.target = this.progress = this.accumulator = this.elapsed = 0;
-    this.inspect=false;this.attention=0;
+    this.framing=0;this.inspect=false;this.attention=0;
     this.back = this.look = this.tilt = 0;
     this.third = this.side = this.stopping = this.noRoom = false;
     this.directionOfMount = 1;
@@ -245,7 +246,7 @@ export class Journey {
       target.lerp(gaze.set(-.92, 1.52, 0), 1 - smooth((t - .19) / .81));
       target.lerp(gaze.set(.12, 1.04, 0), 1 - smooth(t / .31));
     }
-    camera.fov = 34 - 37*smooth(this.attention) + smooth(t) * (36 - 15 * turn) + (r.beside.side ? 9 * (1 - smooth(t)) : 0);
+    camera.fov = 34 - 37*Math.max(smooth(this.attention),this.framing*(1-turn)) + smooth(t) * (36 - 15 * turn) + (r.beside.side ? 9 * (1 - smooth(t)) : 0);
     camera.position.copy(point);
     camera.lookAt(target);
     camera.updateProjectionMatrix();

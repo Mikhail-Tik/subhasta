@@ -1,0 +1,134 @@
+import './passage.css';
+import { lines } from './card';
+import { choices, reply, witness } from './crossings';
+import { well, lookout } from './way';
+import type { Guide } from './guide';
+
+const gaits=['Стой','Шаг','Рысь','Галоп'];
+const entry='Бородино  ·  рассвет 27 августа 1812 года';
+const source='Михайловский-Данилевский, ч. 2, 1840, с. 253–254. Богданович, т. 2, 1859, с. 230.';
+const reconstruction='Имя гонца неизвестно. Его путь, погода, встречи, слова и передача пакета в Можайске — реконструкция. Доля пути относится к сцене.';
+const acts=new Set(['Спешиться','В седло','Напоить','Зачерпнуть','Вернуть','Взять','Смотреть','Придержать']);
+
+export function textAt(g:Guide,detail:string) {
+  const j=g.journey, r=j.ride, w=r.water;
+  const n=g.progress, t=g.ending, x=r.x;
+  const place=x<13?'Бородино':g.atWater?'Колодец':g.ahead?'Пригорок':x>1015?'Можайск':x>=442&&x<472?'Мост':'Из Бородина';
+  const when=place+'  ·  27 августа 1812';
+  const where=g.elapsed<10 ? entry : t ? when+'  ·  путь пройден'
+    : when+'  ·  пройдено '+n+' %  ·  до Можайска '+(100-n)+' %';
+  let sign='', words='';
+  if(g.elapsed<10){
+    if(g.showingHint)sign='В седло';
+    words=g.elapsed<5.1?'Вы гонец. У вас пакет Кутузова.':'Донесение ждёт государь. Ваш путь лежит к Можайску.';
+  } else if(t) {
+    words=t<3.8?'Можайск. Передайте пакет дальше.':t<8?'Пакет передан.':
+      t<13?'Теперь государь узнает о решении Кутузова.':'Армия отходит за Можайск.';
+  } else if(j.noRoom) words='Здесь тесно. Чуть дальше будет место.';
+  else if(detail.startsWith('«')) words=detail;
+  else if(detail===choices) sign=reply;
+  else if(g.atWater && r.speed<.04){
+    if (w.state==='full')sign='Напоить';
+    else if(w.state==='offer'&&w.age>=6)sign='Вернуть';
+    else if(!w.holding && !w.served)sign=j.standing?'Зачерпнуть':j.inSaddle?'Спешиться':'';
+    else if(detail==='В седло' && j.standing)sign=detail;
+  } else if(g.ahead && acts.has(detail)) sign=detail;
+  else if(j.standing) sign='В седло';
+  else if(g.stopped)sign='В дорогу';
+  else if(g.change)words=gaits[g.pace];
+  return {where,words,sign};
+}
+
+export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>void, reset:()=>void) {
+  const layer=document.createElement('section');
+  layer.className='cg-road';
+  const frame=window.frameElement;
+  const home=frame?.getAttribute('data-home');
+  layer.innerHTML=`
+    <button class="cg-date" title="О донесении и управлении · I"><span></span><i>i</i></button>
+    <button class="cg-back"></button>
+    <div class="cg-words" aria-live="polite"></div>
+    <button class="cg-sign"><svg viewBox="0 0 20 30" aria-hidden="true">
+      <rect x="1" y="1" width="18" height="28" rx="9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M3 13V10Q3 4 9 3V13Z" fill="currentColor"/></svg><span></span><kbd>E</kbd></button>
+    <div class="cg-sheet" hidden><article role="dialog" aria-modal="true" aria-label="Дорога гонца">
+      <h2></h2><p></p><section>
+      <p>В донесении Кутузов пишет о намерении отступить за Можайск. О победе в нём ни слова.</p>
+      <p>${source}</p><p>${reconstruction}</p>
+      <details><summary>Езда и взгляд</summary>
+        <p>Конь идёт сам. Нажмите на рисунок или E, чтобы сделать то, что показано. E в пути — спешиться. Пробел — стой или ехать дальше.</p>
+        <p>Ведите мышь с нажатой кнопкой или проведите двумя пальцами по трекпаду. C — прямо. V — вид сзади. Правая кнопка — всмотреться.</p>
+        <p>Стрелки или WASD — ход и поворот. Shift — быстрее. 1, 2, 3 — шаг, рысь, галоп. Вправо перед пригорком — к трубе.</p>
+        <p>X — действие или ответ. Z — «С пакетом. Пусти!» Колесо у трубы — резкость, с Shift — увеличение. R — сначала.</p>
+      </details>
+      <details><summary>Источники и допущения</summary></details></section>
+      <footer><button>Продолжить</button><button>Сначала</button><button>Выйти</button></footer>
+    </article></div>`;
+  const element=<N extends HTMLElement>(css:string)=>layer.querySelector<N>(css)!;
+  const date=element<HTMLButtonElement>('.cg-date'), value=element('span'), back=element<HTMLButtonElement>('.cg-back');
+  const words=element('.cg-words'), sign=element<HTMLButtonElement>('.cg-sign'), label=element('.cg-sign span');
+  const sheet=element('.cg-sheet'), note=element('article > p'), info=element('article section'), title=element('h2');
+  const more=element('details:last-child'),[resume,again,leave]=layer.querySelectorAll<HTMLButtonElement>('footer button');
+  for(const line of lines.slice(3)){
+    const p=document.createElement('p');
+    p.textContent=line;more.append(p);
+  }
+  back.hidden=!home;back.textContent=home?'Esc · '+home:'';
+  let reading=false;
+  function freeze(on:boolean,read=false){
+    reading=read;
+    sheet.hidden=!on;
+    info.hidden=!read;
+    const g=get(),j=g.journey;
+    title.textContent=read?'27 августа (8 сентября) 1812 года':g.ended?'Можайск':'Пауза';
+    note.textContent=read ? j.ride.water.here ? well.find.source : j.ride.encounters.nearQuestion ? witness
+      : g.ahead ? lookout.find.source : j.ride.x>1015?'У Можайска дороги сходились в одну. Ермолов, «Записки», с. 196–197.':'На рассвете Кутузов продиктовал донесение государю.'
+      :g.ended?'Пакет передан.':value.textContent;
+    resume.hidden=g.ended;
+    hold(on);
+    if(on) (g.ended?again:resume).focus({preventScroll:true});
+    else {date.blur();resume.blur()}
+  }
+  function exit(){
+    hold(true);
+    if(home) frame?.dispatchEvent(new Event('return'));
+    else location.assign(location.pathname+location.search);
+  }
+  const flip=()=>freeze(!!sheet.hidden||!reading,!!sheet.hidden||!reading);
+  back.onclick=leave.onclick=exit;
+  resume.onclick=()=>freeze(false);
+  again.onclick=()=>{reset();freeze(false)};
+  date.onclick=flip;
+  sign.onclick=()=>{get().act();sign.blur()};
+  sheet.addEventListener('click',e=>{if(e.target===sheet)freeze(false)});
+  addEventListener('keydown',e=>{
+    if(e.code==='KeyI'||e.key==='Escape'){
+      e.preventDefault();e.stopImmediatePropagation();
+      if(!e.repeat) {
+        if(e.code==='KeyI')flip();
+        else if(!sheet.hidden)freeze(false);
+        else if(home)exit();
+        else freeze(true);
+      }
+    }else if(!sheet.hidden) {
+      if(e.code==='Space'&&e.target===resume)e.preventDefault();
+      if(e.code==='Space'&&!e.repeat)freeze(false);
+      e.stopImmediatePropagation();
+    }
+  },true);
+  host.append(layer);
+  const set=(el:HTMLElement,s:string)=>{if(el.textContent!==s)el.textContent=s};
+  return (detail:string,x:number,y:number)=>{
+    const g=get(), txt=textAt(g,detail);
+    set(value,txt.where);
+    words.hidden=!txt.words;
+    set(words,txt.words);
+    sign.hidden=!txt.sign;
+    if(txt.sign){
+      set(label,txt.sign);
+      const action=g.atWater||g.ahead;
+      sign.style.left=(g.showingHint?29:action?x:50)+'%';
+      sign.style.top=(g.showingHint?63:action?Math.min(81,y):81)+'%';
+    }
+  };
+}

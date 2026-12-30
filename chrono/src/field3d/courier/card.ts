@@ -1,7 +1,7 @@
 import { choices, urgent } from './crossings';
 // The same page numbers as the cartridge's mikhailovsky-danilevsky-1840-2
 // and c10-bogdanovich-t2-1859-doc editions. No quotation or invented name.
-const lines = [
+export const lines = [
   'Бородино  ·  27 августа (8 сентября) 1812 года',
   'E · сесть или спешиться     W / S · ход     A / D · поворот     Пробел · стой     V · вид',
   'Мышь · оглянуться     C · прямо     Shift · вглядеться     R · к началу     I · дальше',

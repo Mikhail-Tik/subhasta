@@ -18,6 +18,9 @@ import { morning, sky } from './air';
 import { boughs } from './boughs';
 import { camp, courier } from './camp';
 import { card } from './card';
+import { message } from './message';
+import { controls } from './controls';
+import { Guide } from './guide';
 import { mount } from './horse';
 import { land, wood } from './land';
 import { lens } from './lens';
@@ -97,6 +100,7 @@ export async function startCourier(host: HTMLElement) {
   const cold = new T.Color(0x8797b8), pale = new T.Color(0xc9c2ae);
 
   const journey = new Journey(course());
+  let guide = new Guide(journey);
   await breathe();
   const folk = roadfolk(scene, camera, u);
   const water=watering(scene,camera,u),handle=new T.Vector3();
@@ -155,7 +159,7 @@ export async function startCourier(host: HTMLElement) {
     optics.depart(arrival);
     pose(seconds);
     optics.draw(scene);
-    if(caption) {
+    if(caption || story) {
       const w=journey.watch, r=journey.ride;
       const hint=w.line(r);
       if(hint) {
@@ -164,7 +168,8 @@ export async function startCourier(host: HTMLElement) {
       } else cue.set(0,-.44,0);
       const cx=T.MathUtils.clamp(50+cue.x*50,23,77);
       const cy=T.MathUtils.clamp((w.holding?73:61)-cue.y*50,17,84);
-      caption(riding,journey.noRoom,journey.standing,arrival,hint,cx,cy,r.water.holding||w.observing);
+      story?.(hint,cx,cy);
+      caption?.(riding,journey.noRoom,journey.standing,arrival,hint,cx,cy,r.water.holding||w.observing);
     }
   }
   const params = new URLSearchParams(location.search);
@@ -172,6 +177,7 @@ export async function startCourier(host: HTMLElement) {
   const gait = params.get('gait') ?? '';
   let seconds = 2;
   function reset() {
+    guide = new Guide(journey);
     observer = undefined;
     riding = false;
     paused = false;
@@ -197,6 +203,34 @@ export async function startCourier(host: HTMLElement) {
   }
 
   let caption: ReturnType<typeof card> | undefined;
+  let story: ReturnType<typeof message> | undefined;
+  const guided=!gait && !params.has('free');
+  let frozen=false, released=false;
+  function advance(dt:number) {
+    guide.advance(dt);
+    riding=guide.started;
+    seconds=2+guide.elapsed;
+  }
+  function hold(pause:boolean) {
+    frozen=pause;
+    guide.release();
+    audio.suspend(pause||document.hidden||guide.ended);
+    schedule();
+  }
+  function restart() {
+    journey.reset();
+    reset();
+    hold(false);
+  }
+  function schedule(){
+    if(released)return;
+    const sleep=frozen||document.hidden||paused||guide.ended;
+    if(sleep) {
+      calm.rest();
+      calm.begin(performance.now());
+    } else calm.wake();
+    renderer.setAnimationLoop(sleep?null:loop);
+  }
   pose(2,true);
   atFire(2, 2, true);
   for (const map of Object.values(assets.maps)) renderer.initTexture(map);
@@ -210,33 +244,40 @@ export async function startCourier(host: HTMLElement) {
     paused = params.has('still') || params.has('hold');
     if (params.has('hold')) {
       // Let smooth start right on the approach even on a fast machine.
-      addEventListener('courier-release', () => { paused = false }, { once: true });
+      addEventListener('courier-release', () => { paused = false; schedule() }, { once: true });
     }
   }
   host.appendChild(renderer.domElement);
 
-  journey.bind(renderer.domElement, () => {
-    if (riding) return;
-    riding = true;
-    paused = false;
-    journey.ride.columnTime = seconds + mountTime;
-    journey.progress = Number.EPSILON;
-  }, reset);
-  caption = card(host, () =>{
-    const w = journey.watch;
-    if (!w.source)return false;
-    w.read = !w.read;
-    return true;
-  },()=>{
-    if(journey.standing&&!journey.ride.water.here&&!journey.watch.source) journey.changeSeat();
-    else if(journey.watch.source && journey.ride.speed && !journey.ride.encounters.asking)journey.target=0;
-    else journey.act();
-  },()=>journey.ride.encounters.answer(true));
-  caption(riding);
+  if (guided) {
+    story=message(host,()=>guide,hold,restart);
+    story('',50,52);
+    controls(renderer.domElement,()=>guide,restart,life.signal);
+  } else {
+    // Keep the free field and the original named observation points.
+    journey.bind(renderer.domElement, () => {
+      if (riding) return;
+      riding = true;
+      paused = false;
+      journey.ride.columnTime = seconds + mountTime;
+      journey.progress = Number.EPSILON;
+    }, reset);
+    caption = card(host, () =>{
+      const w = journey.watch;
+      if (!w.source)return false;
+      w.read = !w.read;
+      return true;
+    },()=>{
+      if(journey.standing&&!journey.ride.water.here&&!journey.watch.source) journey.changeSeat();
+      else if(journey.watch.source && journey.ride.speed && !journey.ride.encounters.asking)journey.target=0;
+      else journey.act();
+    },()=>journey.ride.encounters.answer(true));
+    caption(riding);
+  }
   let pendingSize = false;
   addEventListener('resize', () => { pendingSize = true });
   addEventListener('keydown', e => {
-    if (riding) return;
+    if (guided || riding) return;
     const mark = (Object.keys(marks) as Mark[])[Number(e.key) - 1];
     if (mark) { frame(mark); draw(seconds) }
   });
@@ -250,7 +291,14 @@ export async function startCourier(host: HTMLElement) {
   // A film advances the same Journey in fixed steps, then reads the
   // freshly painted canvas. Never expose a driving interface on live rides.
   if (params.has('still')) Object.assign(window.__chrono as object, {
-    journey, record() {
+    journey,
+    tour(dt:number) {
+      if (!frozen) advance(dt);
+      draw(seconds);
+      return ear(journey.ride, journey.watch.holding);
+    },
+    guide:()=>guide,
+    record() {
       riding = paused = true; observer = undefined;
       seconds = 2+journey.time;
       draw(seconds);
@@ -259,6 +307,7 @@ export async function startCourier(host: HTMLElement) {
   });
   const frameElement = window.frameElement;
   frameElement?.addEventListener('release', () => {
+    released=true;
     renderer.setAnimationLoop(null);
     audio.dispose();
     site.dispose();
@@ -271,21 +320,25 @@ export async function startCourier(host: HTMLElement) {
   }, { once: true });
   frameElement?.dispatchEvent(new Event('ready'));
   document.addEventListener('visibilitychange', () => {
-    audio.suspend(document.hidden || paused);
-    if (document.hidden) calm.begin(performance.now());
+    guide.release();
+    audio.suspend(document.hidden || paused || frozen || guide.ended);
+    schedule();
   },{signal:life.signal});
-  renderer.setAnimationLoop(now => {
-    if (paused || document.hidden) { calm.rest(); return }
-    if (!cadence.accepts(now)) return;
-    calm.wake();
+  function loop(now:number) {
+    if (paused || frozen || document.hidden || released || guide.ended || !cadence.accepts(now)) return;
     const dt = calm.begin(now);
     if (dt === null) return;
     if (pendingSize) { pendingSize = false; resize() }
     optics.spare(calm.spare,dt);
-    if (riding) journey.advance(dt);
+    if(guided)advance(dt);
+    else {
+      if (riding) journey.advance(dt);
+      seconds += dt;
+    }
     audio.update(journey.ride, journey.watch.holding);
-    seconds += dt;
     draw(seconds);
     calm.end();
-  });
+    if(guide.ended)queueMicrotask(()=>{audio.suspend(true);schedule()});
+  }
+  schedule();
 }
