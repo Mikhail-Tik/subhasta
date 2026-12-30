@@ -1,4 +1,4 @@
-import {names,pointing,profile,profX,type Night} from './nightJourney'
+import {names,pointing,comparing,profile,profX,type Night} from './nightJourney'
 import {xOf,yOf} from './water'
 import {library as book,source as previous,type Mark} from './notes'
 import {deckProjection} from './hull'
@@ -11,6 +11,11 @@ export function notes(s:Night):[Mark[],string,string]{
    const at=Math.round(h.length*.54)
    return [[[profX(p,Math.round(h.length*.31)),h[Math.round(h.length*.31)],'По горизонтали — путь.'],[profX(p,at),h[at],'Линия показывает, как меняется высота воды.'],[1093,450,'Справа конец участка.']],
     'Ставь метки касанием. Любую можно передвинуть.','Это условный профиль. Горизонталь показывает путь, вертикаль — падение. Вытянули его по высоте для наглядности.']
+ }
+ if((s.stage===6||s.stage===7)&&comparing(p)){
+   const picked='Золотом показан твой скат.'
+   return [[[493,623,'Вода опустилась на 22 см.'],[670,650,'Короткий путь — 20 м.'],[797,650,'Длинный путь — 40 м.']],
+     picked+' Сравни наклон линий.', 'Перепад один. На коротком пути на метр приходится вдвое больше падения. При том же дне и той же глубине течение там примерно в 1,4 раза быстрее.']
  }
  switch(s.stage){
    case 2:return [[[1063,398,'Листья у берега почти стоят.'],[444,272,'Струя уносит пену.'],[640,431,'Хлеб надо довезти с Волги в Петербург.']],'Разверни карту. Проследи путь по воде.','С Волги барки тянули вверх по Тверце до Волочка. Озеро Мстино давало запас для спуска по Мсте.']
@@ -32,7 +37,7 @@ export function notes(s:Night):[Mark[],string,string]{
    }
  }
 }
-export const source=(s:Night)=>s.stage===8?'И. Г. Георги, 1794, с. 126 и 215. «Судоходный дорожник», 1855, с. CDXCVIII и DI.':s.stage>=6?'«Судоходный дорожник», 1855, с. CCCXXV и DVIII. Я. Сиверс у К. Блума, т. II, с. 70–72. Профили учебные.':previous(s)
+export const source=(s:Night)=>s.stage!==8&&comparing(s.p)?'King и Wisler, Hydraulics, 1922, с. 185, § 116. Размеры рукавов учебные.':s.stage===8?'И. Г. Георги, 1794, с. 126 и 215. «Судоходный дорожник», 1855, с. CDXCVIII и DI.':s.stage>=6?'«Судоходный дорожник», 1855, с. CCCXXV и DVIII. Я. Сиверс у К. Блума, т. II, с. 70–72. Профили учебные.':previous(s)
 export function library(s:Night){
  const more=book({...s,stage:1}).split('</small>').slice(1).join('</small>')
    .replace('Тяните рукой или ведите','Тяни рукой или веди')

@@ -25,6 +25,9 @@ export function lastIncident(past:Night[]){
  }
  return null
 }
+// Both runs settle at the same elevation. Keep the prediction in sight
+// until even the stern has cleared the longer (40 m) branch.
+export const comparing=(p:Hull)=>p.leg>0&&p.z>=split(p)+24
 export const profX=(p:Hull,z:number)=>187+906*z/lengths[p.leg]
 export const profZ=(p:Hull,x:number)=>clamp((x-187)/906)*lengths[p.leg]
 export function profile(p:Hull){

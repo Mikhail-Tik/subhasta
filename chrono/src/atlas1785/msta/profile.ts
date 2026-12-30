@@ -1,6 +1,6 @@
 import {type C,grad,line,patch} from './canvas'
 import {oval} from './cloth'
-import {profile,profX,type Night} from './nightJourney'
+import {profile,profX,comparing,type Night} from './nightJourney'
 import {grades,lengths,type Hull} from './flow'
 import {clamp} from './pilot'
 const white='#ffedbf',ink='#233f3a'
@@ -39,6 +39,27 @@ export function plan(c:C,s:Night){
 // A compact strip relates the pilot's own marks to the arriving waves.
 // A crest is revealed only as the bow reaches it.
 export function logline(c:C,p:Hull,marks:number[],x:number,y:number,w:number){
+ if(comparing(p)){
+   // One scale, two lengths, the same vertical change. The chosen course
+   // has a solid end mark. These are retrospective marks, never buttons.
+   c.save();c.translate(x,y)
+   c.fillStyle='#112522ee';c.beginPath();c.roundRect(-33,-33,w+66,116,9);c.fill()
+   const a=65,b=w-5,mid=(a+b)/2
+   line(c,'#c6d8c39c',1.6,a,-18,a,31)
+   line(c,'#c6d8c39c',1.6,a,31,b,31)
+   line(c,'#c6d8c39c',1.6,a-6,-18,a+6,-18)
+   c.font='600 22px Manrope,sans-serif';c.fillStyle=white;c.textAlign='center'
+   c.fillText('22 см',15,14)
+   for(const [k,end] of [[20,mid],[40,b]]){
+     const own=!!p.rough===(k===20)
+     const color=own?'#ffd176':'#d0e9e1'
+     line(c,color,own?4.3:2.5,a,-18,end,31)
+     oval(c,color,end,31,own?6:4,own?6:4)
+     c.fillStyle=color;c.fillText(k+' м',end,64)
+   }
+   c.restore()
+   return
+ }
  const r=profile(p),u=(i:number)=>x+i*w/lengths[p.leg],v=(i:number)=>y+(r[Math.round(i)]-214)/4.5
  c.save()
  c.fillStyle='#162320bd';c.beginPath();c.roundRect(x-18,y-27,w+36,101,9);c.fill()

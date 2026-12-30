@@ -4,7 +4,7 @@ import {nightChart} from './nightChart'
 import {nightGate} from './nightGate'
 import {nightPort} from './nightPort'
 import {guide} from './river'
-import {names,type Night,sailing} from './nightJourney'
+import {names,type Night,sailing,comparing} from './nightJourney'
 import {mapMessage} from './nightMap'
 import {grades,split} from './flow'
 import {bend} from './bend'
@@ -27,7 +27,8 @@ export function message(s:Night){
    if(p.pole>0&&!p.splash)return 'От камня отталкиваемся шестами.'
    if(stage===1)return age<5?'Ты лоцман. Потяни весло.':''
    if(p.rough&&p.z<split(p)+9)return p.wet<9?'На коротком скате залило два мешка.':'На коротком скате захлестнуло борт.'
-   if(p.z>split(p)+16&&p.z<split(p)+36)return (p.rough?'Короткий скат. ':'Длинный скат. ')+'Сухих мешков — '+(9-p.wet)+'.'
+   if(comparing(p))return p.z<split(p)+34?'В обоих рукавах вода падает на 22 см.':'Короткий скат вдвое круче. Там вода быстрее.'
+   if(p.z>split(p)+12)return (p.rough?'Короткий скат. ':'Длинный скат. ')+'Сухих мешков — '+(9-p.wet)+'.'
    if(stage===6&&p.z>split(p)-50&&p.z<split(p)-26)return 'Впереди два рукава. Выбирай веслом.'
    return stage===6&&age<5?'Веди барку. Следи за своими метками.':''
  }
@@ -35,7 +36,7 @@ export function message(s:Night){
  if(stage===3)return mapMessage(s)
  if(stage===4)return found?'Это водораздел. Капли расходятся к разным морям.':seen===3?s.tracing.length?'Продли черту вдоль гребня вверх или вниз.':'Проведи пальцем по гребню между ручьями.':seen?'Найди склон, с которого вода уйдёт в другое море.':'Вылей воду на любой склон.'
  if(stage===5)return s.wave>=.88?'Всплыли! Вода пойдёт из Мстина на пороги.':s.target>.89?'Смотри на барку. Часы здесь сжаты в секунды.':s.target>.04&&age>3?'Воды мало. Подними щит выше.':'На мели. Подними щит за кольцо.'
- return age<4?'Ты довёз хлеб до Петербурга.':age<9?'Обратно барку не повели. Её продали на разборку.':'Перед сплавом проверь порог с берега.'
+ return age<4?'Ты довёз хлеб до Петербурга.':age<9?'Обратно барку не повели. Её продали на разборку.':'Одного уклона мало. Осмотри порог с берега.'
 }
 export function picture(){
  const flat=new URLSearchParams(location.search).has('paper')
@@ -52,9 +53,10 @@ export function picture(){
    if(stage===8)nightPort(c,9-p.wet,age)
    c.save()
    if(s.planning)plan(c,s)
-   else if(stage===6||stage===7)logline(c,p,s.marks,478,619,324)
+   else if((stage===6||stage===7)&&!comparing(p))logline(c,p,s.marks,478,619,324)
    c.fillStyle=grad(c,0,120,'#112120e2','#101e198a','#1d281500');c.fillRect(0,0,1280,120)
    c.fillStyle=grad(c,stage===8?466:570,stage===8?254:150,'#0c171700','#1019166a','#0c1717c0');c.fillRect(0,stage===8?466:570,1280,254)
+   if(!s.planning&&(stage===6||stage===7)&&comparing(p))logline(c,p,s.marks,478,619,324)
    c.shadowColor='#19160e';c.shadowBlur=5;c.fillStyle='#fff7e0'
    c.font='21px Manrope,sans-serif';c.textAlign='left';c.fillText(names[stage],30,37)
    c.font='17px Manrope,sans-serif';c.fillStyle='#f8db9f';c.fillText(stage===8?'Лето 1785':'Июнь 1785',30,64)
@@ -72,7 +74,7 @@ export function picture(){
    }
    if(stage===8){
      const report=s.results.slice(1).map(o=>o.matched).reduce((a,b)=>a+b,0)
-     const result=age<5?'Метки на быстринах  '+report+' из 5':age<11?'Спуск на 22 см за 20 м и за 40 м  ·  11 и 5,5 м/км':'Одного уклона для сплава мало.'
+     const result=age>=5&&age<11?'Спуск на 22 см за 20 м и за 40 м  ·  11 и 5,5 м/км':'Метки на быстринах  '+report+' из 5'
      label(c,'Сухих мешков  '+(9-p.wet)+' из 9     ·     '+result,640,571,31,'#fff1cd')
    }
    const next=advance(s)

@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest'
-import {initial,action,point,tick,touch,lastIncident,profile,hits,type Night} from '../src/atlas1785/msta/nightJourney'
+import {initial,action,point,tick,touch,comparing,lastIncident,profile,hits,type Night} from '../src/atlas1785/msta/nightJourney'
 import {launchHull,helm,field,grades,coach,chezy,stones,lengths,bank,shortSide,gradeAt,split} from '../src/atlas1785/msta/flow'
 import {closest,xOf,yOf,side} from '../src/atlas1785/msta/water'
 
@@ -140,6 +140,23 @@ describe('Ночной рейс по Мсте',()=>{
    expect(s.marks.length).toBe(0)
    point(s,1644,-340)
    expect(s.x).toBeLessThanOrEqual(1093)
+ })
+ it('сравнение появляется только после выхода из обоих рукавов, перед новым прогнозом снова скрыто',()=>{
+   for(const leg of [1,2]){
+     const p=launchHull(leg,5)
+     for(const z of [0,split(p)-12,split(p),split(p)+20]){
+       p.z=z;expect(comparing(p)).toBe(false)
+     }
+     p.z=split(p)+24
+     expect(comparing(p)).toBe(true)
+     expect(lengths[leg]-p.z).toBeGreaterThan(15)
+   }
+   const s=initial()
+   s.stage=6;s.p=launchHull(1,1);s.p.z=lengths[1]
+   tick(s,1/60,0,0)
+   expect(s.stage).toBe(7)
+   expect(s.planning).toBe(true)
+   expect(comparing(s.p)).toBe(false)
  })
  it('возврат перед решением и оба исхода развилки воспроизводятся из одного состояния',()=>{
    for(const seed of [1,2]){
