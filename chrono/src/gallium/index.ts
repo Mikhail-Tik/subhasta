@@ -11,6 +11,7 @@ import './light.css';
 import './paper.css';
 import { article } from './article';
 import { balance } from './balance';
+import { guide, type XY } from './guide';
 import { writing } from './writing';
 import type { View } from './questions';
 
@@ -55,6 +56,9 @@ const controls=`
     <p><strong>22 ноября.</strong> Дмитрий Менделеев предположил, что галлий и есть предсказанный им в России экаалюминий. Для него в таблице оставалось пустое место. Расчётная плотность — 5,9. Первое измерение дало 4,7, повторные на большей пробе — в среднем 5,935.</p>
     <p><strong>Источники.</strong> Лекок, «Световые спектры» (1874), с. 3, 9–10, 15–16. «О новом металле, галлии» (1877), с. 103–105, 114. Парижская академия наук, т. 81, с. 493–495, 969–972, т. 82, с. 168, 1036–1037, т. 83, с. 612–613.</p>
     <p><strong>Реконструкция.</strong> Обстановка, рука, записи и звук. Шкала в нанометрах и часть линий по справочнику NIST. Яркость условна. Температура кожи принята за 33 °C, время нагрева сокращено. Температура плавления по справочнику Королевского химического общества.</p>
+    <p><strong>Упрощения.</strong> Ход лучей, тень и положение зеркал условны. Сплошной свет лампы идеализирован. Прибор и шкала современные по расчёту. Показываем часть линий, их ширина и яркость усилены. Подвижный трафарет и сравнение проб придуманы для опыта.</p>
+    <p>Статья изложена по печатному тексту. Масса 69,723 дана по современным данным. Вид весов, полости, слияние и показания в мг — реконструкция, размеры увеличены. Плотность воды принята за 1 г/см³, подвес обнулён, влиянием воздуха пренебрегаем.</p>
+    <p>Металл в начале при 21 °C. Температуру кожи можно изменить во вкладке «Почему так» на ладони. Форма кристалла, плёнка и след пальца условны. Отражение комнаты записано в начале опыта. На листе Aᵣ округлены до 70 и 16. Запись хранится только в этом браузере.</p>
     <p>Кисть и кожа — MakeHuman HM08, MargaretToigo и Mindfront (CC0). Звук — USC, Крейг Смит (CC0), collettivocromocinque (общественное достояние). Голоса и музыки нет.</p>
     <p>Дома не повторяйте. Искра и соли — только в лаборатории.</p>
     <button>К опыту</button>
@@ -121,8 +125,7 @@ export async function gallium(host:HTMLElement) {
   select('.ga-waves').setAttribute('d','M16 9l6 6m0-6-6 6');
   function touch(){ if(!started)listen(true); }
   speaker.onclick=()=>listen(!started||muted);
-  select('.ga-about').onclick=()=>dialog.showModal();
-  select('dialog button').onclick=()=>dialog.close();
+
   select('header a').onclick=()=>{location.hash='chemistry';location.reload();};
   function clutter(off:boolean){
     clean=off;ui.hidden=off;
@@ -147,6 +150,17 @@ export async function gallium(host:HTMLElement) {
   article(select('.ga-article'),{play:audio.play,next:()=>go('balance')});
   writing(select('.ga-pen'),{play:audio.play});
   const weigh=balance(select('.ga-balance'),{play:audio.play,next:()=>go('palm')});
+  const removeGuide=guide(root,dialog,()=>({
+    view,optic,sample,centre,dark:clock>extinguished+1.13,found:Number.isFinite(found),second:Number.isFinite(repeat),
+    stage:select('.ga-'+(view==='balance'?'balance':'pen')).dataset.stage??'',
+    heat:warmth(clock-switched,handTemp).liquid,skin:handTemp,
+    project:(key):XY=>{
+      const obj=key==='wick'?wick:key==='arc'?bench.electrode:key==='tube'?bench.eyepiece:arm.contact;
+      const pt=obj.clone().project(camera);
+      return [(pt.x+1)*root.clientWidth*.5,(1-pt.y)*root.clientHeight*.5];
+    },
+    tryPalm:value=>{handTemp=value;go('palm');}
+  }),audio.pause);
   select('.ga-write').onclick=()=>go('pen');
   function labels() {
     root.dataset.view=view;
@@ -206,7 +220,7 @@ export async function gallium(host:HTMLElement) {
       if(Number.isFinite(extinguished)&&optic.lesson==='lamp')teach('spark');
       adapted=clock;selected=clock;
     }
-    if(id==='desk'){extinguished=Infinity;optic.lesson='lamp';revisit=true;adjusted=false;}
+    if(id==='desk'){extinguished=Infinity;optic.lesson='lamp';revisit=true;adjusted=false;jaws(.78);}
     labels();
   }
   function lamp(){
@@ -231,7 +245,7 @@ export async function gallium(host:HTMLElement) {
   message.onclick=event=>{
     const action=(event.target as HTMLElement).dataset.action;
     if(action==='flash'){
-      go('desk');extinguished=clock;audio.play('sleeve');return;
+      go('desk');sample='zinc';extinguished=clock;audio.play('sleeve');return;
     }
     if(action==='salt'||action==='match'){audio.play('glass');teach(action);}
     if(action==='ore')choose('ore');
@@ -354,7 +368,7 @@ export async function gallium(host:HTMLElement) {
       else prompt('Видны все цвета. Погасить лампу →','flash');
     }else if(lesson==='spark'){
       if(!adjusted||slit>.35)prompt('Куда делись цвета? Сузьте ту же щель');
-      else prompt('Полоска — свет щели одного цвета. К натрию →','salt');
+      else prompt('Каждая полоска — та же щель в одном цвете. К натрию →','salt');
     }else if(lesson==='salt'){
       if(clock-selected<3.1)prompt('Натрий в поваренной соли так же окрашивает пламя');
       else prompt('У каждого элемента свои цвета. Угадать пробу →','match');
@@ -425,7 +439,7 @@ export async function gallium(host:HTMLElement) {
   raf=requestAnimationFrame(frame);
   window.addEventListener('hashchange',()=>{if(location.hash!=='#gallij')location.reload();},options);
   return {leave(){
-    cancelAnimationFrame(raf);observer.disconnect();events.abort();void audio.close();
+    cancelAnimationFrame(raf);observer.disconnect();removeGuide();events.abort();void audio.close();
     scene.traverse(o=>{
       if(o instanceof T.Mesh||o instanceof T.Sprite||o instanceof T.Points||o instanceof T.Line){
         o.geometry.dispose();o.material.dispose();

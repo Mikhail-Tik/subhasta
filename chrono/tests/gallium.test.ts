@@ -121,3 +121,25 @@ describe('SCI-5 · контрольные вычисления на листе �
     for(const wrong of ['Ga3O2','GA2O3','GaO','Га2О3'])expect(chemical(wrong)).toBe(false);
   });
 });
+
+import { explain, type Context } from '../src/gallium/explain';
+import { opticalState } from '../src/gallium/light';
+
+describe('SCI-5 · «Что я вижу»',()=>{
+  const start:Context={view:'desk',optic:opticalState(),sample:'zinc',dark:false,found:false,second:false,stage:'pick',heat:0,skin:33};
+  it('у каждого этапа своя короткая вкладка с двумя указателями и источником',()=>{
+    const cases:Context[]=[start,{...start,dark:true},{...start,view:'article'},{...start,view:'palm'},{...start,view:'palm',heat:1}];
+    for(const stage of ['pick','air','water','lens','join','cooled','secondAir','secondWater'])cases.push({...start,view:'balance',stage});
+    for(const stage of ['write','quiz','done'])cases.push({...start,view:'pen',stage});
+    for(const lesson of ['lamp','spark','salt','match','search'] as const)cases.push({...start,view:'eye',optic:{...start.optic,lesson}});
+    for(const i of [0,1,2,3])cases.push({...start,view:'eye',sample:'ore',optic:{...start.optic,lesson:'search',stencil:Math.min(i,1)},found:i>1,second:i>2});
+    for(const s of cases){
+      const {lines,targets,ref,why,lesson}=explain(s);
+      expect(lines.length).toBeGreaterThanOrEqual(3);
+      expect(lines.length).toBeLessThanOrEqual(5);
+      expect(targets).toHaveLength(2);
+      for(const text of [ref,why,lesson])expect(text.length).toBeGreaterThan(30);
+    }
+    expect(new Set(cases.map(s=>explain(s).lines[0])).size).toBeGreaterThan(15);
+  });
+});

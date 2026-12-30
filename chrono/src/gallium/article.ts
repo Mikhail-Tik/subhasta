@@ -76,7 +76,7 @@ export function article(root:HTMLElement,act:Actions) {
       if(fixed.has(i))return;
       el.setPointerCapture(e.pointerId);
       start={x:e.clientX,y:e.clientY};selected=i;render();act.play('move');
-      message.textContent='Подберите строку в статье слева';
+      message.textContent='Подберите строку в статье';
     };
     el.onpointermove=e=>{
       if(!start)return;
@@ -91,7 +91,7 @@ export function article(root:HTMLElement,act:Actions) {
       clear();if(target)place(i,Number(target.dataset.left));
     };
     el.onclick=e=>{if(!e.detail&&!fixed.has(i)){selected=i;render();message.textContent='Выберите строку статьи';}};
-    print[i].onclick=()=>{if(selected>=0)place(selected,i);else message.textContent='Сначала возьмите запись о галлии';};
+    print[i].onclick=()=>{if(fixed.size===4)return;if(selected>=0)place(selected,i);else message.textContent='Сначала возьмите запись о галлии';};
   });
   reset();
 }

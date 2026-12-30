@@ -1,0 +1,40 @@
+.ga .ga-about{font-weight:500;letter-spacing:.02em;color:#ecdfca;padding:.5em 0}
+.ga-reading :is(.ga-intro,.ga-message,.ga-tip){visibility:hidden}
+.ga dialog.ga-guide{box-sizing:border-box;position:fixed;inset:0;padding:0;margin:0;background:none;border:0;box-shadow:none;color:#f8eddd;max-width:none;max-height:none;width:100%;height:100%;font:500 clamp(17px,1.49vw,30px)/1.37 var(--sans);overflow:hidden}
+.ga dialog.ga-guide::backdrop{background:#0906068c}
+.ga dialog.ga-guide[data-part=look]::backdrop{background:#09060622}
+.ga-arrows{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;stroke:#ffe1a6;stroke-width:1.75;fill:none;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px #1f0e05)}
+.ga-answer{outline:none;position:absolute;display:flex;flex-direction:column;background:linear-gradient(139deg,#29201bfa,#181311fa);box-shadow:0 1.2em 3em #07030170,inset 0 0 1em #38210f6b;border:1px solid #b68b58;max-height:90%;width:min(36em,92vw);box-sizing:border-box;padding:1.05em 1.3em 1.15em;transform:translate(-50%,-50%)}
+.ga-guide[data-part=look] .ga-answer{width:min(26.4em,43vw);transform:none}
+.ga-answer section{overflow:auto;overscroll-behavior:contain;touch-action:pan-y;max-height:62vh;margin:.52em 0 .68em}
+.ga .ga-answer p{margin:.4em 0;font-size:.94em;letter-spacing:0;text-wrap:pretty}
+.ga .ga-answer h2{font-size:1.35em}
+.ga-guide[data-part=look] .ga-answer p:last-child{color:#ffdd9f}
+.ga .ga-answer :is(button,label){margin:0;border:0}
+.ga .ga-answer button{padding:.28em 0}
+.ga-heading,.ga-more{display:flex;gap:.9em;align-items:center;justify-content:space-between}
+.ga .ga-heading{border-bottom:1px solid #af8c5b80;padding-bottom:.46em}
+.ga .ga-heading button:first-child{font:500 1.6em/1.05 var(--serif);padding:0;margin-right:auto}
+.ga .ga-heading button:nth-child(2){font:italic 600 1.04em/1 var(--serif);border:1px solid;border-radius:100%;width:1.3em;height:1.3em;padding:0}
+.ga .ga-dismiss{font:400 1.4em/1 var(--sans);padding:0 .12em}
+.ga .ga-more{font-size:.77em;gap:.6em;flex-wrap:wrap;border-top:1px solid #af8c5b80;padding-top:.7em}
+.ga .ga-more button{color:#efcf9e}
+.ga .ga-answer button[aria-pressed=true]{color:#fff8e7;text-decoration:underline;text-decoration-color:#c09758;text-underline-offset:.33em}
+.ga .ga-heading button:first-child[aria-pressed=true]{text-decoration:none}
+.ga .ga-answer input{border:1px solid #b4996f;background:#130f0c;color:#fff2e0;width:6em;padding:.18em .33em;font:inherit;accent-color:#e2ba7e}
+.ga .ga-answer input[type=range]{width:min(16em,60%);margin:1em .7em 0 0}
+.ga .ga-answer section button{display:block;border-bottom:1px solid;font-size:.93em;margin:.45em 0}
+.ga .ga-answer .ga-ref{font-size:.78em;color:#c7b29b}
+@media(max-aspect-ratio:1/1){
+ .ga .ga-guide[data-part=look] .ga-answer{width:93vw}
+ .ga .ga-answer{padding:.8em 1em}
+ .ga .ga-guide .ga-heading button:first-child{font-size:1.38em}
+ .ga .ga-answer p{font-size:.92em;margin:.31em 0}
+ .ga .ga-more{font-size:clamp(12px,3.32vw,16px)}
+ .ga .ga-answer section{margin:.3em 0}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .ga dialog.ga-guide{font-size:14px}
+ .ga .ga-answer{padding:.76em}
+ .ga .ga-more{font-size:12px}
+}

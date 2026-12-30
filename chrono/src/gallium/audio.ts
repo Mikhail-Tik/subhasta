@@ -37,7 +37,9 @@ export function sound() {
     }
     void context.resume();
   }
-  return { start, play, update(level:number) {
+  return { start, play, pause(on:boolean){
+    if(context&&enabled)void (on?context.suspend():context.resume());
+  }, update(level:number) {
     if(!context || !enabled)return;
     arc?.gain.setTargetAtTime(cuts.arc[2]*level,context.currentTime,.052);
     fire?.gain.setTargetAtTime(cuts.fire[2]*(level>0?.3:1),context.currentTime,.11);
