@@ -1,3 +1,4 @@
+import { notebook as worksheet } from './sheet';
 import { guide, pin, type Pin } from './guide';
 import type { Place } from './questions';
 import { hands } from './hands';
@@ -48,7 +49,7 @@ export async function newton(host:HTMLElement){
   };
   const era=ui.root.querySelector<HTMLElement>('.phy-where small')!;
   let returningHome=false;
-  ui.button('book').hidden=false;
+
   function resize(){
     const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;
     renderer.setPixelRatio(Math.min(1.6,devicePixelRatio,Math.sqrt(3000000/(w*h))));
@@ -122,6 +123,7 @@ export async function newton(host:HTMLElement){
       const q=p.clone().project(camera);
       return {label:name,x:q.z<1?(1+q.x)*canvas.clientWidth/2:-1,y:(1-q.y)*canvas.clientHeight/2};
     };
+    if(sheet.desk.open)return {place:'page',pins:sheet.pins()};
     if(pair.active){
       const pins=[at('Левое',pair.left.position),at('Правое',pair.right.position),at('Флажок',pair.flag.position.clone().add(new V(.06,.41,0)))];
       return {place:'hands',pins};
@@ -156,7 +158,13 @@ export async function newton(host:HTMLElement){
   }
   const help=guide(ui.root,context);
   ui.button('see').onclick=help.open;
-  const reading=()=>ui.dialog.open||help.panel.open;
+  const sheet=worksheet(()=>{
+    const going=sheet.desk.getAnimations({subtree:true}).filter(a=>a.playState==='running');
+    going.forEach(a=>a.pause());help.open();
+    help.panel.addEventListener('close',()=>going.forEach(a=>a.play()),{once:true});
+  });
+  ui.button('book').onclick=sheet.open;
+  const reading=()=>ui.dialog.open||help.panel.open||sheet.desk.open;
   const keysWalk=['KeyW','KeyS','KeyA','KeyD','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyE','KeyQ'];
   addEventListener('keydown',e=>{
     if(reading())return;

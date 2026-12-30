@@ -5,7 +5,7 @@ const model='The Physics Classroom · Circular Motion, урок 4, Mathematics o
 const apple='У. Стьюкли, MS/142, л. 15r. Дж. Кондуитт, Keynes 130.04, л. 5v–6r. Дата и расположение предметов восстановлены условно.';
 const moon='JPL, Planetary Satellite Mean Elements, Earth → Moon, DE405/LE405. Фаза в саду по JPL Horizons, 5 сентября 1666 года.';
 const nasa='NASA · What Is Microgravity? (5–8), раздел о свободном падении. Reference Guide to the ISS, с. 53, 54, 78.';
-const gravity='И. Ньютон, «Начала», книга III, предложения IV и VII. Современная запись по The Physics Classroom, Circular Motion, урок 3.';
+const gravity='И. Ньютон, «Начала», книга III, предложения IV и VII, изд. Мотта 1846 года, с. 391–392 и 397–398. Современная запись по The Physics Classroom, Circular Motion, урок 3.';
 const hill='И. Ньютон, A Treatise of the System of the World, 1728, с. 6 и гравюра. Числа опыта рассчитаны по GM Земли из JPL.';
 const vector='The Physics Classroom · Vectors, урок 2, Horizontally Launched Projectiles. Harvard, Shoot the Monkey, раздел What it shows.';
 export type Question={
@@ -111,7 +111,7 @@ export const questions={
   page:{
     question:'Откуда мерить высоту?',mistake:'Три радиуса от центра — это высота трёх радиусов.',
     answer:()=>weaker(9,6400),unit:'км',digits:0,why:'Расстояние между центрами стало втрое больше. Из него надо вычесть один радиус до поверхности.',
-    grade:9,source:gravity,lesson:'F = G · m₁m₂ / r². При r = 3R остаётся '+forceRatio(3).toLocaleString('ru-RU',{style:'percent',maximumFractionDigits:1})+' силы.',
+    grade:9,source:gravity+' Обозначение G · И. Фалконер, The Gravitational Constant, 2022, лист 3.',lesson:'F = G · m₁m₂ / r². При r = 3R остаётся '+forceRatio(3).toLocaleString('ru-RU',{style:'percent',maximumFractionDigits:1})+' силы.',
     exam:'На какой высоте сила в девять раз меньше, чем на поверхности? В задаче радиус Земли 6 400 км.',
     lines:['Вверху и внизу дроби есть места для величин.','Мерка начинается у центра Земли.','Соберите формулу и проверьте высоту.']
   }
