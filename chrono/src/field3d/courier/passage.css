@@ -20,7 +20,7 @@
 .cg-road .cg-back{position:absolute;top:2vh;right:2.1vw}
 .cg-road .cg-words,.cg-road .cg-sign{position:absolute;left:50%;transform:translate(-50%,-50%);
   text-align:center;font-size:var(--caption);white-space:nowrap;line-height:1.2}
-.cg-road .cg-words{top:90%;text-shadow:var(--shadow),0 0 18px #1d120b;
+.cg-road .cg-words{top:94.3%;text-shadow:var(--shadow),0 0 18px #1d120b;
   padding:.65em 2.4em;background:radial-gradient(ellipse at center,#15100abe 0%,#14101373 44%,transparent 73%)}
 .cg-road .cg-sign{display:flex;align-items:center;gap:.47em;font-size:calc(var(--caption)*.81);
   padding:.44em .74em;border-radius:2.2em;background:#161412bb;box-shadow:0 1px 12px #21170957;

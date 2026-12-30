@@ -34,7 +34,11 @@ export function verges(scene: T.Scene, u: Air) {
           vec3 axis=normalize(end.xyz-origin.xyz);
           vec3 a=normalize(cross(axis,vec3(.73,.11,.19)));
           float k=position.y+.5;
-          pos=mix(origin.xyz,end.xyz,k)+origin.w*(1.-.72*k)*(a*position.x+cross(a,axis)*position.z);
+          // The next ring starts at the same radius. Reserve full taper for twigs.
+          // Trunks store the upper radius, signed by bark, in the stem pair.
+          float radius=origin.w<0.?mix(-origin.w,abs(seed),k):origin.w*(1.-.72*k);
+          if(origin.w<0.) seed=seed<0.?2.:3.;
+          pos=mix(origin.xyz,end.xyz,k)+radius*(a*position.x+cross(a,axis)*position.z);
           shade=.48+.36*position.x+.14*k;
         #elif KIND == 1
           float phase=origin.x+origin.z;
@@ -65,10 +69,12 @@ export function verges(scene: T.Scene, u: Air) {
         #elif KIND == 1
           vec2 p=vec2(pos.x+.58*pos.z,pos.y+.72*pos.z);
           float dist=distance(pos,cameraPosition);
-          float grainLeaf=textureLod(grain,(p*26.+.5)/256.,0.).b;
+          float lod=clamp(log2(max(.001,dist*.026)),0.,1.58);
+          float grainLeaf=textureLod(grain,(p*26.+.5)/256.,lod).b;
           vec2 cut=p+vec2(seed*3.7,seed*5.8);
           float small=textureLod(grain,(cut*7.3+.5)/256.,0.).g;
           float cluster=.37*n(p*2.9)+.32*small+.31*grainLeaf;
+          cluster+=.064*(n(p*1.74)-.5);
           float grazing=abs(dot(normalize(leaf),normalize(pos-cameraPosition)));
           float airspace=.477+.234*(1.-smoothstep(.08,.76,grazing))+.054*sin(seed*137.);
           if(cluster<airspace-.019*smoothstep(45.,122.,dist)) discard;
@@ -163,8 +169,9 @@ export function verges(scene: T.Scene, u: Air) {
       for(let j=0;j<parts;j++){
         const t=.9*j/parts, u=.9*(j+1)/parts;
         const [a,b]=offAt(type,t),[c,d]=offAt(type,u);
-        stems.push(x+h*a,y+h*t-(j?.027:.44),z+h*b,1.46*r*type.stout*(1-t),
-          x+h*c,y+u*h,z+h*d,species);
+        const trunk=1.16*r;
+        stems.push(x+h*a,y+h*t-(j?.056:.71),z+h*b,-trunk*(1-t)*(j?1:1.18),
+          x+h*c,y+u*h,z+h*d,trunk*(1-u)*(species<2.67?-1:1));
       }
       for (let k = 0; k < 10; k++) {
         const a = k*2.4 + species*57, t = .39 + k*.058;

@@ -1,5 +1,5 @@
 import { canopy } from './shade';
-import { centre, ease, onDeck, relief, roadOffset, spur } from './way';
+import { centre, deckHeight, ease, onDeck, relief, roadOffset, spur } from './way';
 import type { Wardrobe } from './skins';
 import * as T from 'three';
 import { atmosphere, dice, world, type Air } from './air';
@@ -13,7 +13,7 @@ export function rise(x: number, z: number) {
   return T.MathUtils.lerp(original, relief(x, z), ease(26, 60, x));
 }
 export function surfaceHeight(x: number, z: number) {
-  if (x > 60) return onDeck(x, roadOffset(x, z)) ? -5.722 : relief(x, z);
+  if (x > 60) return onDeck(x, roadOffset(x, z)) ? deckHeight : relief(x, z);
   const track = Math.abs(x - .8 - .5 * Math.sin(.64 * z) + .08 * z + .032 * Math.sin(z * 2));
   const cut = Math.exp(-(((track - .455) * 11) ** 2));
   const lip = Math.exp(-(((track - .552) * 16) ** 2));

@@ -95,7 +95,8 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
       : j.ride.water.here ? well.find.source : j.ride.encounters.nearQuestion ? witness
       : g.ahead ? lookout.find.source : dawn
       :g.ended?'Пакет передан.':value.textContent;
-    resume.hidden=g.ended;
+    resume.hidden=g.ended&&!read;
+    resume.textContent=g.ended?'К кадру':'Продолжить';
     hold(on);
     if(on){
       // A source opened earlier must never scroll the current note off screen.
@@ -146,8 +147,9 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
       set(label,txt.sign);
       const action=g.atWater||g.ahead;
       const mount=g.atWater&&txt.sign==='В седло';
-      sign.style.left=(g.offering?65:mount?42:g.showingHint?23:action?x:50)+'%';
-      sign.style.top=(g.offering?76:mount?52:g.showingHint?55:action?Math.min(81,y):81)+'%';
+      const bucket=g.atWater&&['Напоить','Вернуть','Зачерпнуть'].includes(txt.sign);
+      sign.style.left=(g.offering?34:bucket?72:mount?42:g.showingHint?23:action?x:50)+'%';
+      sign.style.top=(g.offering?73:bucket?78:mount?52:g.showingHint?55:action?Math.min(81,y):81)+'%';
     }
   };
 }

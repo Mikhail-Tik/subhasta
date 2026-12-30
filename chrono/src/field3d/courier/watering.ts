@@ -202,10 +202,11 @@ export function watering(scene:T.Scene,camera:T.PerspectiveCamera,u:Air) {
     // The point of view moves in an arc, continuously from the dismount.
     if (!w.here || !r.beside.side) return 0;
     const k=ease(.04,.97,1-j.progress);
+    if (!k) return 0;
     const a=r.yaw+1.38*r.beside.side;
     const dist=3.13-1.83*work+.12*drink;
     eye.set(r.x+dist*Math.sin(a),surfaceHeight(r.x,r.z)+1.61+.089*work-.093*drink,r.z+dist*Math.cos(a));
-    eye.addScaledVector(point.set(-Math.sin(r.yaw),0,-Math.cos(r.yaw)),1.02+work*1.44+drink*.12);
+    eye.addScaledVector(point.set(-Math.sin(r.yaw),0,-Math.cos(r.yaw)),.61+work*1.85+drink*.12);
     look.set(r.x,surfaceHeight(r.x,r.z)+1.17,r.z).lerp(trough,.25);
     look.y+=.11;
     point.copy(bucket.position);
@@ -214,17 +215,35 @@ export function watering(scene:T.Scene,camera:T.PerspectiveCamera,u:Air) {
     // On giving the bucket back the woman, her bundle and the open
     // road behind her belong in the same view. Pass above the rim.
     const since=r.elapsed-w.returned;
-    const reply=w.served && w.returned>=0?ease(0,1.32,since)*(1-ease(4.04,5.84,since)):0;
+    const reply=w.served && w.returned>=0?ease(0,1.81,since)*(1-ease(3.91,5.76,since)):0;
     if(reply>0){
       const x=639.7, z=centre(x)+13.75, y=surfaceHeight(x,z);
-      eye.lerp(point.set(x-1.35,y+1.56,z-1.53),reply);
-      eye.y+=.23*Math.sin(reply*Math.PI);
-      look.lerp(point.set(x,y+1.17,z),reply);
+      // Changing the target in a straight line used to drag it under
+      // the moving eye. Pan at eye level over the trough instead.
+      const heading=Math.atan2(look.z-eye.z,look.x-eye.x);
+      const along=1.05, across=1.24;
+      const arc=Math.atan2(across,along)-heading;
+      const bearing=heading+reply*Math.atan2(Math.sin(arc),Math.cos(arc));
+      const radius=T.MathUtils.lerp(Math.hypot(look.z-eye.z,look.x-eye.x),Math.hypot(across,along),reply);
+      eye.lerp(point.set(x-along,y+1.56,z-across),reply);
+      eye.x+=.16*Math.sin(reply*Math.PI);
+      eye.y+=.09*Math.sin(reply*Math.PI);
+      look.set(eye.x+radius*Math.cos(bearing),T.MathUtils.lerp(look.y,y+1.17,reply),eye.z+radius*Math.sin(bearing));
     }
     camera.position.lerp(eye,k);start.copy(camera.quaternion);camera.lookAt(look);
     camera.quaternion.slerpQuaternions(start,rotation.copy(camera.quaternion),k);
-    camera.fov=T.MathUtils.lerp(camera.fov,51+5*work+2*drink-7*reply,k);
+    // The riding lens is off-centre. Retain its vertical shift through
+    // the dismount and ease the same three coefficients back on remount.
+    const lens=camera.projectionMatrix.elements;
+    const scaleX=lens[0],scaleY=lens[5],shift=lens[9];
+    camera.fov=T.MathUtils.lerp(camera.fov,51+5*work+2*drink-3*reply,k);
     camera.updateProjectionMatrix();
+    if (k<1) {
+      lens[0]=T.MathUtils.lerp(scaleX,lens[0],k);
+      lens[5]=T.MathUtils.lerp(scaleY,lens[5],k);
+      lens[9]=shift*(1-k);
+      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+    }
     return camera.position.distanceTo(look);
   };
 }

@@ -22,10 +22,12 @@ export function boughs(u: Air, maps: Record<string, T.Texture>) {
   let cursor = 0;
   function limb(a: T.Vector3, b: T.Vector3, r: number, s: number, leaf = 0) {
     const j = cursor * 4;
-    v.setXYZ(j, a.x - r, a.y, a.z);
-    v.setXYZ(j + 1, a.x + r, a.y, a.z);
-    v.setXYZ(j + 2, b.x - s, b.y, b.z);
-    v.setXYZ(j + 3, b.x + s, b.y, b.z);
+    // Curl each hanging leaf around its vein, with a bowed shoulder.
+    const tilt=leaf?Math.sin(leaf*53)*.72:0;
+    v.setXYZ(j, a.x - r, a.y + tilt*r*.38, a.z-tilt*r);
+    v.setXYZ(j + 1, a.x + r, a.y - tilt*r*.38, a.z+tilt*r);
+    v.setXYZ(j + 2, b.x - s, b.y + tilt*s*.38, b.z-tilt*s);
+    v.setXYZ(j + 3, b.x + s, b.y - tilt*s*.38, b.z+tilt*s);
     marks.array.fill(leaf, j, j + 4);
     cursor++;
   }
@@ -79,16 +81,17 @@ export function boughs(u: Air, maps: Record<string, T.Texture>) {
     vertexShader: /* glsl */ `
       uniform float time;
       varying vec3 pos;
-      varying float green;
+      varying float green; varying vec2 uvLeaf;
       attribute float leaf;
       void main(){
         pos=position;
         pos.x+=leaf*.02*sin(time*1.6+pos.z+pos.y*2.);
         green=leaf;
+        uvLeaf=vec2(float(gl_VertexID%2),float((gl_VertexID%4)/2));
         gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
       }`,
     fragmentShader: atmosphere + /* glsl */ `
-      varying float green;
+      varying float green; varying vec2 uvLeaf;
       uniform sampler2D barkColor,barkRelief,barkNR;
       void main(){
         vec2 uv=vec2(pos.x+.34*pos.z,pos.y)*vec2(1.4,.82);
@@ -97,6 +100,11 @@ export function boughs(u: Air, maps: Record<string, T.Texture>) {
         float h=texture2D(barkRelief,uv).r;
         vec3 colour=vec3(.117,.137,.157)*(.28+h*1.35+.3*rough.x-.15*rough.z)+bark*.205;
         vec3 c=mix(colour,vec3(.032,.048,.05)+vec3(.12,.14,.087)*green,step(.01,green));
+        if(green>.0){
+          float v=abs(uvLeaf.x-.5);
+          if(v>.34+.16*sin(uvLeaf.y*3.14159))discard;
+          c*=.72+.38*uvLeaf.x+.17*n(pos.xy*80.);
+        }
         paint(air(c,pos));
       }`});
   // A tree behind the rider no longer submits all its leaves.
