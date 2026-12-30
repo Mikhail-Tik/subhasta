@@ -63,8 +63,8 @@ class Ground2 {
     for (const o of this.edge()) { const a = Math.floor(o / nv), b = o % nv, wall = what[o] === 1; for (let p = Math.max(0, a - 1); p <= Math.min(nu - 1, a + 1); p++) for (let q = Math.max(0, b - 1); q <= Math.min(nv - 1, b + 1); q++) if (wall || p === a || q === b) body[p * nv + q] = 1; }
   }
   free(u: number, v: number): boolean { const o = this.at(u, v); return o >= 0 && !this.body[o]; }
-  /** how far a ball flies from here before a wall, m */
-  sees(u: number, v: number, s: number, c: number, far = SEE): number { for (let d = CELL; d < far; d += CELL) { const o = this.at(u + s * d, v - c * d); if (o < 0) return far; if (this.what[o] === 1) return d; } return far; }
+  /** how far a ball flies from here before a wall, m; close by looked at twice as finely, so that no corner slips between (L-128) */
+  sees(u: number, v: number, s: number, c: number, far = SEE): number { for (let d = CELL; d < far; d += d < 8 ? CELL / 2 : CELL) { const o = this.at(u + s * d, v - c * d); if (o < 0) return far; if (this.what[o] === 1) return d; } return far; }
 }
 
 /** The posts of bodies that stand near each other: in turn, no two men on one place. Null for a body the ground offers too little. */
