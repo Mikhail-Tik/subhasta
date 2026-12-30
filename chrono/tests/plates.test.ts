@@ -7,7 +7,7 @@ import { Army, ARMY_NOTES } from '../src/field3d/army';
 import { Crowd } from '../src/field3d/crowd';
 import { cutOf, horseAndRider, infantryman, P, PLAIN } from '../src/field3d/geometry';
 import type { Ground } from '../src/field3d/ground';
-import { cuirassed, horseKind, horseKinds, platesOfHorse } from '../src/field3d/shared/plates';
+import { armoured, cuirassed, horseKind, horseKinds, platesOfHorse } from '../src/field3d/shared/plates';
 
 const ix = loadEra(era1812), plates = [...ix.uniforms.values()], D2R = Math.PI / 180, k = 6371008.8 * D2R;
 const ids = (side: string, name: string): string[] => platesOfHorse({ side, name }, plates).map((d) => d.plate.id);
@@ -32,8 +32,11 @@ describe('the plate of a body of horse', () => {
     for (const b of ix.battles.values()) for (const u of b.units ?? []) if (u.arm === 'cavalry') {
       const dress = platesOfHorse(u, plates), said = horseKind(u.name); expect(dress.length, u.name).toBeGreaterThan(0); seen++;
       for (const d of dress) expect(d.plate.side, u.name).toBe(u.side);
-      if (said === 'dragoon' || said === 'uhlan' || said === 'cuirassier' || (said === 'hussar' && u.side === 'russia')) expect(horseKind(dress[0]!.plate.name), u.name).toBe(said);
-      if (said && said !== 'cuirassier') expect(dress.some((d) => cuirassed(d.plate)), u.name).toBe(false);
+      if (said === 'dragoon' || said === 'uhlan' || said === 'cuirassier' || (said === 'hussar' && u.side === 'russia')) {
+        /* L-132: the French album has no dragoon: the cuirassier's helmet and cut stand for him, and the dress says so */
+        if (plates.some((p) => p.side === u.side && horseKind(p.name) === said)) expect(horseKind(dress[0]!.plate.name), u.name).toBe(said); else expect(dress[0]!.instead, u.name).toBe(said);
+      }
+      if (said && said !== 'cuirassier') expect(dress.some((d, i) => armoured(d) && horseKinds(u.name)[i] !== 'cuirassier'), u.name).toBe(false);
     }
     expect(seen).toBeGreaterThan(25);
   });

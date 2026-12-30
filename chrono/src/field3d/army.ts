@@ -31,7 +31,7 @@ import { type Aim, LAY, laying, type Mark, markOf } from './shared/laying';
 import { gunSeed, LATE, lateOf, READY, ROUND, type Rounds } from './shared/gunners';
 import { hotOf } from './shared/underfire';
 import { lipOf, onRight } from './shared/whiskers';
-import { type Lines, aside, BATTALION_INTERVAL, behind, depthOf, divided, divisionFiles, evenly, extentOf, GATE, mirror, MIX, rideOf, slotOf, type Bout, waveOf, type WaveStep } from './drill';
+import { type Lines, aside, BATTALION_INTERVAL, behind, depthOf, divided, divisionFiles, evenly, extentOf, type Gate, GATE, gateOf, mirror, MIX, rideOf, slotOf, type Bout, waveOf, type WaveStep } from './drill';
 import { coloursOf, coloursTold, madeWay, partyOf, POST } from './shared/colours';
 import { SHOT_LIFE, type Shot } from './fire';
 import { type Cut, cutOf, type Headgear, PLAIN, TEAM } from './geometry';
@@ -44,7 +44,7 @@ import { lapped, strapOf } from './shared/nap';
 import { asideOfBrooks, onDryGround, wetAt } from './shared/dryground';
 import { type Bend, type Block, block as groundBlock, blockOf, goRound, MOST_ASIDE, onBend, standAside, Taking, touch, turnsOf } from './shared/elbowroom';
 import { both, type Cut as Through, cutOf as wayCut, type Goer, openFor, type Standing, type Way as Opening } from './shared/passage';
-import { cuirassed, type Dress, platesOfHorse } from './shared/plates';
+import { armoured, cuirassed, type Dress, platesOfHorse } from './shared/plates';
 import { marksOf, powderAfter, roadIn } from './shared/worn';
 import { type Falls, Lying, ROOM } from './shared/lying';
 import { SIT } from './shared/sitting';
@@ -120,7 +120,12 @@ interface Stand { form: Formation; yaw: number; flip: boolean }
    next record's minute. */
 /* what the men of a part wear */
 interface Look { palette: number; head: Headgear; cuirass: boolean; lance: boolean; cut: Cut; wears?: Dress; loose?: boolean }
-interface Way { x: number; z: number; dx: number; dz: number; L: number; head: number; from: Stand; go: { yaw: number; flip: boolean }; to: Stand; depart: number; arrive: number; walked: number; still: boolean; over?: Over; bend?: Bend }
+/* `narrow` (L-132): squadrons that attack through their own go in column as long as those stand in their way: the second they begin to form line, s */
+interface Way { narrow?: number; x: number; z: number; dx: number; dz: number; L: number; head: number; from: Stand; go: { yaw: number; flip: boolean }; to: Stand; depart: number; arrive: number; walked: number; still: boolean; over?: Over; bend?: Bend }
+/** (ours) for so many minutes a battalion waits for its own who move before it to stand there again */
+const CHANGES = 8;
+/** (ours) a squadron goes from its column into line at the trot, s */
+const SPREAD = 25;
 /* L-69: the same leg over a bridge: its way (a row of Army.ways, `L` metres of it), the second it begins to form for the road, the
    second it sets off, how fast it goes, m/s, and the second it comes */
 /* L-88: a wave of an attack: from when to when, and its steps (drill.ts waveOf()) */
@@ -421,7 +426,7 @@ export class Army {
         const per = u.arm === 'cossacks' ? 100 : 125;
         const n = source ? Math.max(2, Math.min(48, Math.round(source.men / per))) : SCHEME_SQUADRONS[u.level];
         const men = source ? Math.round(source.men / n) : per;
-        const look = (p: UniformPlate | null, wears?: Dress): Look => { const loose = u.arm === 'cossacks'; return { palette: rowOf(p), head: hat(p), cuirass: cuirassed(p), lance: loose || p?.arm === 'cossacks' || p?.drawing.weapon === 'lance', cut: cutBy(p), ...(wears ? { wears } : {}), loose }; };
+        const look = (p: UniformPlate | null, wears?: Dress): Look => { const loose = u.arm === 'cossacks'; return { palette: rowOf(p), head: hat(p), cuirass: wears ? armoured(wears) : cuirassed(p), lance: loose || p?.arm === 'cossacks' || p?.drawing.weapon === 'lance', cut: cutBy(p), ...(wears ? { wears } : {}), loose }; };
         this.lines(a, n, men, 'horse', 160, dress.length ? dress.map((d) => look(d.plate, d)) : [look(plate)]);
       } else {
         const n = source ? Math.max(1, Math.min(40, Math.round(source.men / 520))) : SCHEME_BATTALIONS[u.level];
@@ -1592,7 +1597,7 @@ export class Army {
   private passages(): void {
     interface Row extends Standing { a: ArmyUnit; part: Part; group: Part }
     this.gates.clear(); this.stands = [];
-    const rows = this.rows = new Taking(), wanted = new Map<Part, { cut: Through; row: Row }[]>();
+    const rows = this.rows = new Taking(), wanted = new Map<Part, { cut: Through; row: Row; g: Goer }[]>(), going = new Taking();
     for (const a of this.units) {
       const p = this.plans.get(a.u.id)!, laid = this.laid.get(a)!, { ways } = this.track(a);
       a.parts.forEach((part, k) => {
@@ -1616,6 +1621,7 @@ export class Army {
         });
       });
     }
+    this.threading(rows);
     for (const a of this.units) {
       const p = this.plans.get(a.u.id)!, { ways } = this.track(a);
       p.legs.forEach((leg, i) => {
@@ -1636,7 +1642,7 @@ export class Army {
             if (!go) return;
             const v = Math.max(0.5, w.L / Math.max(1, leg.going)), path = go.share.map((h, j) => { const r = w.bend ? onBend(w.bend, h) : null, off = r ? r.v / w.L : 0; return { x: w.x + h * w.dx - off * w.dz, z: w.z + h * w.dz + off * w.dx, t: go.times[j]! }; });
             /* an attack goes by the road in column of route, long and narrow, and changes to the column of attack on the way */
-            const change = leg.attack && (part.kind === 'foot' || part.kind === 'horse' && !part.loose) ? leg.stages.findIndex((q) => q === 'approach' || q === 'run') : 0, tc = change > 0 ? p.recs[i]!.m * 60 + leg.starts[change]! : -Infinity, thin = path.filter((q) => q.t < tc + 25), thick = path.filter((q) => q.t > tc + 15);
+            const change = leg.attack && (part.kind === 'foot' || part.kind === 'horse' && !part.loose) ? leg.stages.findIndex((q) => q === 'approach' || q === 'run') : 0, tc = w.narrow ?? (change > 0 ? p.recs[i]!.m * 60 + leg.starts[change]! : -Infinity), thin = path.filter((q) => q.t < tc + 25), thick = path.filter((q) => q.t > tc + 15);
             if (thin.length > 1) { const long = depthOf(horse ? 'column' : 'march', part.men, lines) + (company ? 2 + depthOf('march', company.men, { ...company.spec, crewPerGun: 8 }) : 0); gs.push({ path: tail(thin, long, v, leg.move0 + w.depart * 0.4), half: horse ? 6.4 : 3.6, lag: long / v, long, stays: tc + 45 }); }
             const whole = thin.length < 2;
             if (thick.length > 1) gs.push({ path: whole ? tail(thick, go.deep, v, leg.move0 + w.depart * 0.4) : thick, half: gun ? 1.9 : go.half + 0.3, lag: go.deep / v, long: go.deep, stays: Math.min(next, leg.go1) + w.arrive * 0.7, ...(gun ? { guns: part.men, every: part.spacing ?? 18 } : {}) });
@@ -1645,37 +1651,73 @@ export class Army {
             const met = new Set<Row>();
             for (let j = 1; j < g.path.length; j++) {
               const A = g.path[j - 1]!, B = g.path[j]!, b = groundBlock((A.x + B.x) / 2, (A.z + B.z) / 2, Math.atan2(B.x - A.x, A.z - B.z), g.guns ? part.front / 2 : g.half, Math.hypot(B.x - A.x, B.z - A.z) / 2 + 1);
-              this.trod.add(b, 0, 1);
+              this.trod.add(b, 0, 1); going.add(b, A.t, B.t + g.lag, g);
               for (const t of rows.near(b, A.t, B.t + g.lag)) if (touch(b, t)) met.add((t as Block & { own: Row }).own);
             }
             for (const row of met) {
               if (row.a.u.side !== a.u.side || row.group === part || row.part.kind === 'gun') continue;
               const cut = wayCut(g, row);
-              if (cut && cut.to > row.from && cut.from < row.to) (wanted.get(row.part) ?? wanted.set(row.part, []).get(row.part)!).push({ cut, row });
+              if (cut && cut.to > row.from && cut.from < row.to) (wanted.get(row.part) ?? wanted.set(row.part, []).get(row.part)!).push({ cut, row, g });
             }
           }
         });
       });
     }
+    /* how much of a body's ground is under those who go by, with a way open or without, in square metres by seconds */
+    const crush = (row: Row, gate: Omit<Gate, 't' | 'closing'> | null, cut: Through): number => {
+      const [x0, x1, z0, z1] = row.box, c = Math.cos(row.yaw), s = Math.sin(row.yaw), big = blockOf(row, [x0 - 30, x1 + 30, z0 - 30, z1 + 30]), its = going.near(big, cut.from, cut.to) as (Block & { from: number; to: number; own: Goer })[], form: Formation = row.dense ? 'column' : 'line', lines = { ...row.part.spec, crewPerGun: 8 };
+      let n = 0;
+      for (let x = x0 + 0.5; x < x1; x += 1.2) for (let z = z0 + 0.5; z < z1; z += 1.2) {
+        const q = gate && gateOf({ ...gate, t: 999, closing: false }, form, row.part.men, lines, x, z, 0.5, row.horse), u = x + (q?.x ?? 0), v = z + (q?.z ?? 0), X = row.x + c * u - s * v, Z = row.z + s * u + c * v;
+        for (const b of its) { const dx = X - b.x, dz = Z - b.z; if (Math.abs(dx * b.c + dz * b.s) < b.hx && Math.abs(-dx * b.s + dz * b.c) < b.hz) n += Math.min(b.to, cut.to) - Math.max(b.from, cut.from); }
+      }
+      return n;
+    };
     for (const [part, list] of wanted) {
       const out: { open: number; shut: number; gate: Opening }[] = [], strikes = this.strikes.get(part) ?? [];
       /* it opens in time, and is closed again before it has anything else to do */
-      const plan = (cut: Through, row: Row): { open: number; shut: number; gate: Opening } | null => {
-        const way = openFor(cut, row, (b) => rows.free(b, Math.max(row.from, cut.from - 40), Math.min(row.to, cut.to + 40), 0.2, row));
+      const plan = (cut: Through, row: Row, by: readonly Goer[]): { open: number; shut: number; gate: Opening } | null => {
+        /* L-132: nor do they step out of one column's way into another's: of the ways to open, the one that leaves fewest under anybody's feet, and none that helps nobody */
+        const clear = (b: Block): boolean => rows.free(b, Math.max(row.from, cut.from - 40), Math.min(row.to, cut.to + 40), 0.2, row), apart = (b: Block): boolean => clear(b) && !going.near(b, cut.from, cut.to).some((t) => touch(b, t) && !by.includes((t as Block & { own: Goer }).own));
+        const shut0 = crush(row, null, cut), ways = [openFor(cut, row, apart), openFor(cut, row, clear)].flatMap((q) => (q ? [{ ...q, n: crush(row, q.gate, cut) }] : [])).sort((p, q) => p.n - q.n), way = ways[0] && ways[0].n < shut0 * 0.7 ? ways[0] : null;
         if (!way) return null;
         const need = GATE.late + way.far / (row.horse ? GATE.horse : GATE.foot) + 1, open = Math.max(row.from, cut.from - need), shut = Math.min(row.to, Math.max(cut.to, open + need) + need);
         return shut - open < need * 1.6 || strikes.some((e) => e.at - 20 < shut && e.at + e.out + CLASH + BACK_FOR + 20 > open) ? null : { open, shut, gate: way.gate };
       };
-      let held: { cut: Through; row: Row } | null = null;
-      for (const { cut, row } of list.sort((x, y) => x.cut.from - y.cut.from)) {
-        const q = plan(cut, row), last = out.at(-1);
-        if (q && (!last || q.open >= last.shut)) { out.push(q); held = { cut, row }; continue; }
+      let held: { cut: Through; row: Row; by: Goer[] } | null = null;
+      for (const { cut, row, g } of list.sort((x, y) => x.cut.from - y.cut.from)) {
+        const q = plan(cut, row, [g]), last = out.at(-1);
+        if (q && (!last || q.open >= last.shut)) { out.push(q); held = { cut, row, by: [g] }; continue; }
         /* two at one time: one way for both */
-        const two: Through | null = last && held && held.row === row && cut.from < last.shut ? both(held.cut, cut) : null, r = two && plan(two, row);
-        if (r && (out.length < 2 || r.open >= out.at(-2)!.shut)) { out[out.length - 1] = r; held = { cut: two!, row }; }
+        const two: Through | null = last && held && held.row === row && cut.from < last.shut ? both(held.cut, cut) : null, r = two && plan(two, row, [...held!.by, g]);
+        if (r && (out.length < 2 || r.open >= out.at(-2)!.shut)) { out[out.length - 1] = r; held = { cut: two!, row, by: [...held!.by, g] }; }
       }
       if (out.length) this.gates.set(part.row, out);
     }
+  }
+  /* L-132: horse that goes to the attack through its own infantry goes between the battalions squadron by squadron, in column, and forms line when it has them behind it
+     (Roth, p. 79 n. 54, has the regiments of the 4th corps in columns «behind the crest»; where on its way a squadron formed line no source says: ours). A line fifty
+     metres wide finds no gap, and no battalion can make one for it. */
+  private threading(rows: Taking): void {
+    for (const a of this.units) this.plans.get(a.u.id)!.legs.forEach((leg, i) => {
+      if (!leg.attack || !(leg.D > 1)) return;
+      a.parts.forEach((part, k) => {
+        const w = this.track(a).ways[i]![k]!, go = part.kind === 'horse' && !part.loose && !w.over ? this.goes.get(`${this.index.get(a)}:${i}:${k}`) : undefined;
+        if (!go) return;
+        const v = Math.max(1, w.L / Math.max(1, leg.going)), depart = Math.max(w.depart, w.from.form === 'column' ? 0 : Math.min(60, leg.firstLen * 0.7)), first = leg.move0 + depart, last = leg.go1 - SPREAD - 15;
+        const at = go.share.map((h) => { const q = w.bend ? onBend(w.bend, h) : null, off = q ? q.v / w.L : 0; return { x: w.x + h * w.dx - off * w.dz, z: w.z + h * w.dz + off * w.dx }; });
+        let until = -Infinity;
+        for (let j = 1; j < at.length; j++) {
+          const p = at[j - 1]!, q = at[j]!, t = go.times[j]! + go.deep / v;
+          if (t > last) break;
+          const b = groundBlock((p.x + q.x) / 2, (p.z + q.z) / 2, Math.atan2(q.x - p.x, p.z - q.z), go.half, Math.hypot(q.x - p.x, q.z - p.z) / 2 + 1);
+          if (rows.near(b, go.times[j - 1]!, t).some((e) => { const own = (e as Block & { own: { a: ArmyUnit; group: Part; part: Part } }).own; return own.a.u.side === a.u.side && own.group !== part && own.part.kind !== 'gun' && touch(b, e); })) until = t;
+        }
+        const line = leg.stages.findIndex((q) => q === 'approach' || q === 'run'), formed = line > 0 ? this.plans.get(a.u.id)!.recs[i]!.m * 60 + leg.starts[line]! : leg.move0;
+        if (until < first || until < formed) return;
+        w.narrow = until; w.depart = depart;
+      });
+    });
   }
   /* the way open through a standing body at this second */
   private opened(part: Part, pose: UnitPose, sec: number): boolean {
@@ -2070,7 +2112,7 @@ export class Army {
         lay = p.facing[i]!;
         const before = leg.stages[n - 1], since = sec - leg.move0;
         const pace = this.gaitOf(part, at, v, moving);
-        const form = this.marching(part, stage === 'form' ? leg.stages[n + 1]! : stage === 'regroup' ? before! : stage, leg.attack);
+        const form = w.narrow !== undefined ? (sec < w.narrow ? 'column' : 'line') : this.marching(part, stage === 'form' ? leg.stages[n + 1]! : stage === 'regroup' ? before! : stage, leg.attack);
         pose = { ...base, x: w.x + g * w.dx - off * w.dz, z: w.z + g * w.dz + off * w.dx, yaw: go.yaw, flip: w.go.flip, form, ...pace, free: part.kind === 'gun' || (onFoot && moving && (stage === 'route' || (stage === 'even' && !leg.attack))) };
         const change = (from: Stand, formTo: Formation, t: number, span: number): void => { Object.assign(pose, { form: from.form, yaw: from.yaw, flip: from.flip, formTo, yawTo: go.yaw, flipTo: go.flip, blend: Math.min(1, t / span), span }); };
         /* a column goes round man behind man */
@@ -2078,6 +2120,7 @@ export class Army {
         if (q) { const back = line!.at(r!.gone - 40), yaw = Math.atan2(q.x - back.x, back.z - q.z); go = { yaw, flip: w.go.flip }; Object.assign(pose, { x: q.x, z: q.z, yaw, way: w.bend!.way, s: r!.gone, on: since >= w.depart, onTo: true }); }
         /* forming up, before the first step or on it; the attack column formed at a halt or, with no time for one, on the move */
         if (since < w.depart) { change(w.from, form, since, w.depart); pose.rest = { x: w.x, z: w.z, yaw: w.from.yaw }; }
+        else if (w.narrow !== undefined) { if (sec >= w.narrow && sec < w.narrow + SPREAD) change({ form: 'column', ...go }, 'line', sec - w.narrow, SPREAD); }
         else if (stage === 'regroup') { if (onFoot || part.kind === 'horse') change({ form, ...go }, this.marching(part, leg.stages[n + 1]!, leg.attack), sAt, at.stageLength); }
         else if ((onFoot || part.kind === 'horse') && before && MOVING.has(before)) {
           const was = this.marching(part, before, leg.attack), span = Math.min(60, at.stageLength * 0.6);
@@ -2201,13 +2244,15 @@ export class Army {
     interface Row { a: ArmyUnit; part: Part; group: Part }
     const minutes = this.gridTo - this.gridFrom + 1, of = OWN.map(() => 0);
     for (const a of this.units) {
-      const p = this.plans.get(a.u.id)!, laid = this.laid.get(a)!, near = this.nearGrid[this.index.get(a)!]!;
+      const p = this.plans.get(a.u.id)!, laid = this.laid.get(a)!, near = this.nearGrid[this.index.get(a)!]!, { ways } = this.track(a);
       a.parts.forEach((part, k) => {
         if (part.kind !== 'foot' || !part.first || part.wall) return;
         p.recs.forEach((r, i) => {
-          const q = laid[i]![k]!, from = Math.max(0, Math.floor(r.m) - this.gridFrom), to = Math.min(minutes, i < p.legs.length ? Math.ceil(p.recs[i + 1]!.m) - this.gridFrom : minutes);
+          /* (from when it comes there, which may be long before the hour of its record) */
+          const came = p.legs[i - 1] && p.legs[i - 1]!.D > 1 ? Math.min(r.m, (ways[i - 1]![k]!.over?.came ?? p.legs[i - 1]!.go1) / 60) : r.m;
+          const q = laid[i]![k]!, from = Math.max(0, Math.floor(came) - this.gridFrom), to = Math.min(minutes, i < p.legs.length ? Math.ceil(p.recs[i + 1]!.m) - this.gridFrom : minutes);
           const c = Math.cos(q.yaw), s = Math.sin(q.yaw), half = part.front / 2, ahead = groundBlock(q.x + s * (MASKED / 2 + 3), q.z - c * (MASKED / 2 + 3), q.yaw, half, MASKED / 2);
-          const own = this.rows.near(ahead, r.m * 60, (to + this.gridFrom) * 60).filter((b) => { const e = (b as unknown as { own: Row }).own; return e.a.u.side === a.u.side && e.group !== part && e.part.kind !== 'skirm'; }) as (Block & { from: number; to: number })[];
+          const own = this.rows.near(ahead, came * 60, (to + this.gridFrom) * 60).filter((b) => { const e = (b as unknown as { own: Row }).own; return e.a.u.side === a.u.side && e.group !== part && e.part.kind !== 'skirm'; }) as (Block & { from: number; to: number })[];
           if (!own.length) return;
           /* how much of its front each of them shuts, and how far ahead it stands */
           const cuts = own.map((b) => { const dx = b.x - q.x, dz = b.z - q.z, u = c * dx + s * dz, w = Math.abs(b.hx * (b.c * c + b.s * s)) + Math.abs(b.hz * (b.c * s - b.s * c)); return { lo: Math.max(-half, u - w), hi: Math.min(half, u + w), far: s * dx - c * dz, deep: Math.abs(b.hx * (b.c * s - b.s * c)) + Math.abs(b.hz * (b.c * c + b.s * s)), b, from: b.from, to: b.to, what: OWN.indexOf((b as unknown as { own: Row }).own.part.kind as typeof OWN[number]) }; }).filter((e) => e.hi > e.lo && e.far > 4).sort((x, y) => x.lo - y.lo);
@@ -2221,6 +2266,9 @@ export class Army {
             if (sum > half) { let g = this.shut.get(part); if (!g) this.shut.set(part, (g = new Uint8Array(minutes))); g[m] = 1 + of.indexOf(Math.max(...of)); }
           }
         });
+        /* while a battery before it limbers up, goes a few yards and unlimbers again, it holds its fire on */
+        const g = this.shut.get(part);
+        if (g) for (let m = 1, last = -99; m < minutes; m++) if (g[m]) { if (m - last > 1 && m - last <= CHANGES) g.fill(g[last]!, last + 1, m); last = m; }
       });
     }
   }
@@ -3010,6 +3058,7 @@ export class Army {
       if (dress.length > 110) notes.push(`Мундир по листу: ${dress}.`);
       provenance.push(plate.provenance);
       notes.push(`Мундир: лист «${plate.name}» (${plate.army}, ${plate.year}) — ${part.wears?.own && !served ? 'форма этого полка' : 'образец рода войск, не форма именно этой части'}. Чего лист не называет (ранец, чепрак, этишкет, шарф офицера), — нейтральный тон: реконструкция.`);
+      if (!served && part.wears?.instead === 'dragoon') notes.push('Листа драгун в альбоме этой стороны нет: каска и покрой взяты с листа кирасир, кирасы на драгуне нет — реконструкция.');
       if (plate.drawing.body === 'kaftan') notes.push(`Бороды у большей части людей${part.spec.pike ? ', длина пики и цвета кушаков' : ''} — реконструкция: лист их не описывает.`);
     } else notes.push('Мундир: образца для этой части в альбоме пакета нет — сукно, кожа и металл даны нейтральными тонами (реконструкция).');
     const kinds = served ? ['cannon', 'unicorn'] : part.kind === 'foot' && plate?.drawing.weapon === 'lance' ? [] : part.kind === 'horse' ? (plate?.drawing.weapon === 'lance' ? ['lance'] : ['sword', 'sabre']) : ['musket'];
