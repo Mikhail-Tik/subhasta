@@ -8738,3 +8738,12 @@
   обновлённого army-walk на 9c791cae ещё Бородино и Березина. Все четыре превышают минуту
   на чистом c7d2829c. Рост памяти в walk на 41 МБ при пороге 40, на чистом c509254a на 44 МБ.
   smooth код 0, 10 из 12 выше порога. Полёт p95 36,7 мс против 39,1 в E-6. Графика программная.
+
+### E-8 P1 «Восток» · от ожидания ТДУ до первых шагов
+- status: claimed
+- owner: Codex · 2026-12-30 UTC
+- branch: codex/gagarin-spusk от a44c3a1f. Только здесь, слияние в main запрещено автором.
+- files: BOARD.md, chrono/briefs/gagarin-spusk/**, chrono/src/gagarin-spusk/**, chrono/tests/gagarin-spusk*.test.ts,
+  chrono/tools/gagarin-spusk*.mjs, chrono/src/gagarin-1961/** и chrono/src/gagarin-zhizn/** для подключения к креслу,
+  перемотке, свету, звуку и входу, docs/audio/foley/spusk/** из набора V-10 с правами. Общие лица не меняются.
+- Граница показа — первые шаги на пашне. Сначала документы. Встреча и Москва за пределами шага.
