@@ -25,18 +25,31 @@ const cover=/* glsl */ `
  * hamlet and the curvature beneath the high cloud. No screen-space zoom. */
 export function relief(light:Light,orchard?:T.Group) {
   const village=cottages(orchard);
+  // Cottage yards and shadows share a canvas whose axes are still in metres.
+  // A broad crown shadow anchors each trunk before we see it from above.
+  const woods=orchard?.userData.woods as number[]|undefined;
+  if(woods){
+    const mark=village.marks.image.getContext('2d')!;
+    for(let i=0;i<woods.length;i+=3){
+      const x=woods[i],z=woods[i+1],r=woods[i+2];
+      mark.beginPath();mark.ellipse(x-2.3*r,z+.15*r,3.14*r,1.2*r,-.065,0,2*Math.PI);
+      mark.fillStyle='rgba(23,20,10,.52)';mark.fill();
+      mark.beginPath();mark.ellipse(x-.26*r,z,1.21*r,.92*r,0,0,2*Math.PI);
+      mark.fillStyle='rgba(23,20,10,.24)';mark.fill();
+    }
+  }
   const world=new T.Group(),uniforms={grain:light.grain,wind:{value:0},weight:{value:0},farms:{value:farmMap()},marks:{value:village.marks}};
   const farmland=downs();
   const hill=new T.Mesh(farmland,new T.ShaderMaterial({
     transparent:true,uniforms,side:T.DoubleSide,forceSinglePass:true,
     vertexShader:/* glsl */ `
-      attribute float tint; varying vec3 p; varying float slope;
+      attribute float tint; uniform sampler2D grain; varying vec3 p; varying float slope,bend;
       void main(){
-        p=position;slope=tint;
+        p=position;slope=tint;bend=texture2D(grain,p.xz*(.00078*.24)).r;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
       }`,
     fragmentShader:cover+/* glsl */ `
-      varying vec3 p; varying float slope;
+      varying vec3 p; varying float slope,bend;
       uniform sampler2D farms,marks;
       uniform float weight;
       void main(){
@@ -56,8 +69,9 @@ export function relief(light:Light,orchard?:T.Group) {
         float rough=texture2D(grain,q*14.2).r;
         float leaf=texture2D(grain,q*55.).r;
         float broad=texture2D(grain,q*.24).r;
-        // Bend the lines of the strip fields, keeping their rows parallel.
-        vec2 uv=mat2(.957,.29,-.29,.957)*q+vec2(bush*.036,rough*.004+broad*.16);
+        // Interpolate the broad bend between vertices at low altitude:
+        // a single 8-bit step in the grain shifts a field edge by 80 cm.
+        vec2 uv=mat2(.957,.29,-.29,.957)*q+vec2(bush*.036,rough*.004+mix(bend,broad,smoothstep(150.,320.,length(m)))*.16);
         vec3 crop=texture2D(farms,uv+vec2(.14,.03)).rgb;
         vec3 forest=vec3(.187,.218,.117)*(.47+.44*rough+.43*leaf+.36*bush);
         float trees=smoothstep(.52,.617,.41*broad+.31*bush+.14*rough+.14*leaf);
@@ -189,8 +203,10 @@ export function relief(light:Light,orchard?:T.Group) {
   });
   world.add(hill,hamlet,bushes,...clouds);
   function update(height:number,time:number){
-    world.visible=height>6&&height<62000;
-    uniforms.weight.value=smoothstep(6,12,height)*(1-smoothstep(15800,62000,height));
+    world.visible=height>3.65&&height<62000;
+    // During the fade the hill must not cut holes in the orchard floor.
+    hill.material.depthWrite=height>=7.6;
+    uniforms.weight.value=smoothstep(3.65,7.6,height)*(1-smoothstep(15800,62000,height));
     uniforms.wind.value=time;
     hamlet.visible=height<4600;
     bushes.visible=!!village.canopy&&hamlet.visible;

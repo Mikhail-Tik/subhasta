@@ -30,14 +30,15 @@ export function clouds() {
   return tex;
 }
 export function lighting() {
+  const nightGlow={value:0};
   const grain = { value: clouds() }, time = { value: 0 }, dusk = { value: 0 };
   const sky = new T.Mesh(new T.SphereGeometry(1,32,16), new T.ShaderMaterial({
-    side:T.BackSide, depthWrite:false, depthTest:false, uniforms:{grain,time,dusk,sun:{value:sunRay}},
+    side:T.BackSide, depthWrite:false, depthTest:false, uniforms:{grain,time,dusk,nightGlow,sun:{value:sunRay}},
     vertexShader:`
       varying vec3 ray;
       void main(){ray=position; gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);gl_Position.z=gl_Position.w;}`,
     fragmentShader:`
-      uniform sampler2D grain; uniform float time,dusk; uniform vec3 sun; varying vec3 ray;
+      uniform sampler2D grain; uniform float time,dusk,nightGlow; uniform vec3 sun; varying vec3 ray;
       void main(){
         vec3 d=normalize(ray); float y=max(0.,d.y), a=distance(d,sun);
         float w=smoothstep(-.6,1.,d.x);
@@ -52,12 +53,15 @@ export function lighting() {
         float veil=texture2D(grain,d.xy*vec2(4.,29.)+time*.001).r;
         c+=vec3(.29,.16,.072)*(veil-.37)*(1.-smoothstep(.14,.32,y));
         c=mix(c,vec3(.024,.043,.079)+vec3(.05,.064,.092)*n*n,dusk);
+        vec3 stars=floor(d*470.);
+        float star=fract(sin(dot(stars,vec3(15.7,78.41,42.7)))*8541.3);
+        c+=nightGlow*(vec3(.044,.081,.121)*(.47+.72*n)+.48*smoothstep(.9981,1.,star));
         float dust=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))));
         gl_FragColor=vec4(c+(dust-.5)*.012,1.);
       }`
   }));
   sky.frustumCulled=false; sky.renderOrder=-100;
-  return {sky,grain,time,dusk};
+  return {sky,grain,time,dusk,nightGlow};
 }
 export type Light = ReturnType<typeof lighting>;
 
@@ -81,6 +85,11 @@ export async function quarter() {
         float rock=texture2D(colour,uv,soft*3.).r;
         vec3 c=vec3(1.,.928,.745)*(.12+rock*1.13+.085*sqrt(max(0.,light)));
         float edge=smoothstep(-e,e,light)*(1.-smoothstep(1.-e,1.+e,r));
+        if(daylight<.5){
+          vec3 earthshine=vec3(.136,.195,.282)*(.5+.78*rock);
+          c=mix(earthshine,c,smoothstep(-e,e,light));
+          edge=1.-smoothstep(1.-e,1.+e,r);
+        }
         gl_FragColor=vec4(mix(c,vec3(.456,.558,.636)+c*.446,daylight),edge*.98);
       }`
   }));
@@ -100,7 +109,7 @@ export function apple(light: Light, seed=0) {
   }
   skin.computeVertexNormals();
   const body=new T.Mesh(skin,new T.ShaderMaterial({
-    uniforms:{grain:light.grain, seed:{value:seed},sun:{value:new V(1,.18,.04)}},
+    uniforms:{grain:light.grain,nightGlow:light.nightGlow, seed:{value:seed},sun:{value:new V(1,.18,.04)}},
     vertexShader:`
       varying vec3 p,N,E;
       void main(){
@@ -109,7 +118,7 @@ export function apple(light: Light, seed=0) {
         gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
       }`,
     fragmentShader:`
-      varying vec3 p,N,E; uniform vec3 sun; uniform sampler2D grain; uniform float seed;
+      varying vec3 p,N,E; uniform vec3 sun; uniform sampler2D grain; uniform float seed,nightGlow;
       float fleck(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.54);}
       void main(){
         vec2 uv=vec2(atan(p.x,abs(p.z)<.00001?.00001:p.z),p.y);
@@ -133,6 +142,7 @@ export function apple(light: Light, seed=0) {
         c+=vec3(1.,.87,.57)*(.21*pow(h,12.)+.68*pow(h,122.));
         c+=vec3(.32,.32,.42)*max(0.,n.y)*.32+vec3(.31,.18,.12)*pow(rim,3.);
         c*=1.-.65*smoothstep(.54,.74,p.y)*(1.-smoothstep(.04,.4,length(p.xz)));
+        c=mix(c,c*vec3(.56,.61,.78)+vec3(.26,.37,.5)*pow(rim,3.),nightGlow);
         gl_FragColor=vec4(c,1.);
       }`
   }));
@@ -153,14 +163,14 @@ export function picked(light:Light){
   }
   blade.computeVertexNormals();
   const leaf=new T.Mesh(blade,new T.ShaderMaterial({
-    side:T.DoubleSide,uniforms:{grain:light.grain},
+    side:T.DoubleSide,uniforms:{grain:light.grain,nightGlow:light.nightGlow},
     vertexShader:`varying vec2 st; varying vec3 n;
     void main(){n=normalMatrix*normal;st=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader:`uniform sampler2D grain;varying vec2 st;varying vec3 n;
+    fragmentShader:`uniform sampler2D grain;uniform float nightGlow;varying vec2 st;varying vec3 n;
     void main(){
       float side=abs(st.y-.5),vein=exp(-side*79.)+.31*exp(-abs(fract(st.x*10.-side*1.55)-.5)*57.);
       float glow=.38+.48*abs(n.x+.17*n.y)+.41*texture2D(grain,st*.83).r;
-      gl_FragColor=vec4(vec3(.41,.53,.13)*glow+vec3(.32,.28,.09)*vein,1.);
+      gl_FragColor=vec4((vec3(.41,.53,.13)*glow+vec3(.32,.28,.09)*vein)*(1.-.52*nightGlow),1.);
     }`
   }));
   obj.add(leaf);

@@ -7,7 +7,8 @@ type Point = T.Vector3;
 const tint = (hex:number,k=1) => new V(hex>>16,(hex>>8)&255,hex&255).multiplyScalar(k/255);
 const add = (p:Point,x:number,y:number,z:number) => new V(p.x+x,p.y+y,p.z+z);
 
-/** One buffer for many different trees, stalks or stones. UV.z is movement in the breeze. */
+/** One buffer per surface. Detail.z stores crown light for the hedges,
+ * movement in the breeze for the remaining batches. */
 class Batch {
   points:number[]=[]; colours:number[]=[]; detail:number[]=[]; index:number[]=[];
   point(p:Point,c:Point,u=0,v=0,wind=0) {
@@ -45,13 +46,15 @@ class Batch {
       uniforms:{story:{value:0},night:{value:0},local:{value:0},time:light.time,grain:light.grain,high:{value:0},canopy:{value:kind==='hedge'?sprays():null},
         walker:{value:silhouette.map},foot:{value:silhouette.mesh.position}}, side:T.DoubleSide,transparent:kind==='ground',forceSinglePass:true,vertexColors:true,
       vertexShader:`
-        uniform float time; attribute vec3 detail; varying vec3 col,P; varying vec2 uv0;
+        uniform float time,local,story; attribute vec3 detail; varying vec3 col,P; varying vec2 uv0;
         void main(){
           vec3 p=position; uv0=detail.xy; col=color;
+          float sway=${kind==='hedge'?'(1.+detail.y)*.009':'detail.z'};
+          ${kind==='hedge'?'col*=mix(1.,detail.z,local*story);':''}
           float wind=sin(time*1.74-p.x*.93+p.z*.62);
-          p.x+=detail.z*(.5+wind+.35*sin(time*3.2+p.z*3.+p.y*4.));
-          p.y-=abs(detail.z)*wind*.23;
-          if(detail.z>0.)col*=1.+.108*wind;
+          p.x+=sway*(.5+wind+.35*sin(time*3.2+p.z*3.+p.y*4.));
+          p.y-=abs(sway)*wind*.23;
+          if(sway>0.)col*=1.+.108*wind;
           P=p; gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
         }`,
       fragmentShader:`
@@ -106,7 +109,13 @@ class Batch {
           float d=distance(cameraPosition,P);
           float mist=1.-exp(-max(0.,d-9.)*(.0096+.004*exp(-max(0.,P.y)*.45)));
           vec3 fog=mix(vec3(.736,.72,.674),vec3(.973,.82,.631),smoothstep(-.5,1.,normalize(P-cameraPosition).x));
-          c=mix(c,fog,mist*(1.-.944*smoothstep(4.,117.,cameraPosition.y)));
+          mist*=1.-.944*smoothstep(4.,117.,cameraPosition.y);
+          ${kind==='hedge'||kind==='bark'?`
+            float aerial=local*story;
+            float distanceFog=1.-exp(-max(d-52.,0.)/(490.+5.6*max(0.,cameraPosition.y)));
+            mist=mix(mist,distanceFog*.92,aerial);
+            fog=mix(fog,vec3(.86,.74,.55),aerial);`:''}
+          c=mix(c,fog,mist);
           float fade=1.;
           ${kind==='ground'?`vec2 uv=P.xz*.003;
           float cloud=texture2D(grain,uv).r;
@@ -306,6 +315,7 @@ function gardenFloor(rand:()=>number, ground:Batch,grass:Batch,stone:Batch) {
   }
 }
 function countryside(g:Batch,hedge:Batch,bark:Batch,grass:Batch,rand:()=>number) {
+  const woods:number[]=[];
   const height=(x:number,z:number)=>{
     const d=Math.hypot(x,z);
     return d<29?-.09:Math.min(1,(d-29)/110)*(5*Math.sin(.024*x-.013*z)+3*Math.cos(z*.047)+d*.055)-.12;
@@ -317,15 +327,21 @@ function countryside(g:Batch,hedge:Batch,bark:Batch,grass:Batch,rand:()=>number)
     g.face(a,b,c,d,tint(0x8d813e,.88+rand()*.033));
   }
   // Leaf clusters form layered crowns in depth, branches below are actual tapered stems.
-  const shrub=(x:number,y:number,z:number,r:number,hex:number,distant:boolean)=>{
+  const shrub=(x:number,y:number,z:number,r:number,hex:number,crown?:Point,size=1)=>{
     const centre=new V(x,y,z);
-    for(let j=0;j<(distant?3:5);j++){
+    for(let j=0;j<(crown?3:5);j++){
       const a=j*2.399+rand()*.68;
       const q=new V(Math.cos(a)*r,0,Math.sin(a)*r);
       const rise=new V(r*(rand()-.5)*.68,r*(.68+rand()*.52),r*(rand()-.5)*.72);
       const offset=add(centre,r*(rand()-.5)*.76,r*(rand()-.5)*.69,r*(rand()-.5)*.77);
-      const point=(s:number,t:number)=>hedge.point(offset.clone().addScaledVector(q,s).addScaledVector(rise,t),
-        tint(hex,(.64+.44*t+s*.094)*(.68+rand()*.41)),s,t,(1+t)*.009);
+      // A shared light gradient across a whole crown, independent of the
+      // angle of each spray. Its wind weight already follows the v axis.
+      const point=(s:number,t:number)=>{
+        const p=offset.clone().addScaledVector(q,s).addScaledVector(rise,t);
+        const k=(.64+.44*t+s*.094)*(.68+rand()*.41);
+        const sun=crown?T.MathUtils.clamp(.865+(.61*(p.x-crown.x)+.42*(p.y-crown.y))/size,.34,1.85):1;
+        return hedge.point(p,tint(hex,k),s,t,sun);
+      };
       hedge.quad(point(-1,-1),point(1,-1),point(1,1),point(-1,1));
     }
   };
@@ -333,12 +349,13 @@ function countryside(g:Batch,hedge:Batch,bark:Batch,grass:Batch,rand:()=>number)
     const a=rand()*Math.PI*2,r=62+rand()*230,x=r*Math.cos(a),z=r*Math.sin(a);
     const size=rand()**2*3.66+1.43;
     const y=height(x,z);
+    if(z<55)woods.push(x,z,size);
     const hex=rand()<.7?0x484a1f:0x826329;
     const base=new V(x,y-.56,z),crown=add(base,0,size*1.02,0);
     bark.twig(base,crown,.18,.073,0x635036,4);
     for(let k=0;k<5;k++){
       const node=add(crown,size*Math.cos(k*2.4)*.43,size*(.06+rand()*.63),size*Math.sin(k*2.4)*.42);
-      shrub(node.x,node.y,node.z,size*(.58+rand()*.53),hex,true);
+      shrub(node.x,node.y,node.z,size*(.58+rand()*.53),hex,crown,size);
     }
   }
   for(let i=0;i<506;i++){
@@ -363,9 +380,10 @@ function countryside(g:Batch,hedge:Batch,bark:Batch,grass:Batch,rand:()=>number)
           grass.quad(v(stem),v(add(mid,.014,-.006,.009)),v(q),v(add(mid,-.014,.016,-.011)));
         }
       }
-      shrub(node.x,node.y,node.z,.26+rand()*.31,node.y<h*.65?0x44451c:rand()>.36?0x828c37:0xa8923b,false);
+      shrub(node.x,node.y,node.z,.26+rand()*.31,node.y<h*.65?0x44451c:rand()>.36?0x828c37:0xa8923b);
     }
   }
+  return woods;
 }
 
 function tree(rand:()=>number, bark:Batch,leaves:Batch,world:T.Group,light:Light) {
@@ -478,7 +496,8 @@ function tree(rand:()=>number, bark:Batch,leaves:Batch,world:T.Group,light:Light
   // Main anchors run up to the fork and along the adjacent leaf.
   web.push(...centre.toArray(),...fork.toArray(),...centre.toArray(),...add(fork,-.088,-.103,.004).toArray());
   const thread=new T.BufferGeometry();thread.setAttribute('position',new T.Float32BufferAttribute(web,3));
-  world.add(new T.LineSegments(thread,new T.LineBasicMaterial({color:0xffe4ad,transparent:true,opacity:.27})));
+  const silk=new T.LineSegments(thread,new T.LineBasicMaterial({color:0xffe4ad,transparent:true,opacity:.27}));
+  world.add(silk);return silk;
 }
 
 function shadow() {
@@ -506,7 +525,9 @@ function shadow() {
 
 export function grove(light:Light,story=false) {
   const rand=random(6442),world=new T.Group(),ground=new Batch(),stone=new Batch(),grass=new Batch(),hedge=new Batch(),leaves=new Batch(),bark=new Batch();
-  gardenFloor(rand,ground,grass,stone);manor(stone,rand);countryside(ground,hedge,bark,grass,rand);tree(random(1851),bark,leaves,world,light);
+  gardenFloor(rand,ground,grass,stone);manor(stone,rand);
+  world.userData.woods=countryside(ground,hedge,bark,grass,rand);
+  const web=tree(random(1851),bark,leaves,world,light);
   if(story) {
     const draw=random(6649);
     // Low stubble in the mown field. Keep the centre of the throw visible.
@@ -537,8 +558,11 @@ export function grove(light:Light,story=false) {
   }));
   world.add(...batches,hero,bugs);
   return {world,hero,silhouette, stage:(height:number,night:number)=>{
+    if(story)web.visible=night<=0;
+    // Draw the lawn over the hill but before the fading cottages and trees.
+    batches[0].renderOrder=height>3.65?-58:0;
     for(const b of batches){
-      b.material.uniforms.local.value=T.MathUtils.smoothstep(height,7,15);
+      b.material.uniforms.local.value=T.MathUtils.smoothstep(height,3.65,7.6);
       b.material.uniforms.night.value=night;
     }
   }, high:(u:number)=>{

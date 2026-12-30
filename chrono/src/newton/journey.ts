@@ -12,12 +12,14 @@ export const windowStart=2.1;
 export const roomTime=7;
 const settle=3.45, recover=3.8, missedBy=.85;
 const inStation=(u:State)=>u.stage==='station'||u.stage==='cabin'||u.stage==='drift'||u.stage==='cargo'||u.stage==='burn'||u.stage==='night';
+type Attempt={turn:number;high:boolean;power:number;side:number;velocity:number;speed:number;
+  previousSpeed:number;trail:[number,number][]};
 export const initial=()=>({
   stage:'aim' as Stage,turn:0,t:0,age:0,power:0,side:0,lookX:0,lookY:0,
   speed:0,previousSpeed:0,previousPull:0,previousSide:0,heading:0,rotate:0,
   direction:null as Direction|null,lastBurn:null as Direction|null,delay:0,
   mapStart:-1,mapFrom:0,mapOpen:false,
-  high:false,velocity:-1,held:false,idle:0,auto:false,armed:false,retry:false,holding:0,
+  attempts:[] as Attempt[],high:false,velocity:-1,held:false,idle:0,auto:false,armed:false,retry:false,holding:0,
   zoom:0,closer:false,stationClock:0,drift:0,completed:0,trail:[] as [number,number][],first:true
 });
 export type State=ReturnType<typeof initial>;
@@ -85,11 +87,24 @@ export function enter(u:State,stage:Stage){
   }
   if(stage==='night')u.completed=9;
 }
+// Attempts contain only the launch conditions. Replaying one runs the
+// same equations and leaves the player's list of attempts intact.
+export function replay(u:State,index:number){
+  const shot=u.attempts[index];
+  if(!shot)return;
+  awake(u);u.retry=false;u.zoom=0;u.closer=false;
+  Object.assign(u,shot,{trail:shot.trail.slice(),previousPull:shot.power,previousSide:shot.side});
+  enter(u,'cast');
+}
 export function revisit(u:State,step:number){
   u.auto=false;u.idle=0;u.retry=false;u.first=true;u.zoom=0;u.closer=false;
   u.turn=clamp(step,0,4);u.high=step>=4;u.velocity=step>=4?5:-1;
   if(step<4){u.speed=u.previousSpeed=u.previousPull=0;u.trail.length=Math.min(step,u.trail.length);}
   if(step>=4&&!u.speed)u.speed=speedFor(1);
+  if(step===5){
+    const last=u.attempts.slice().reverse().find(a=>a.velocity===5);
+    u.speed=last?.speed??speedFor(1);
+  }
   enter(u,step<=4?'aim':step===5?'turn':step===6?'station':step===7?'cabin':step===8?'cargo':'night');
 }
 export const steering=(u:State)=>u.stage==='cargo'||u.stage==='burn';
@@ -127,6 +142,8 @@ export function letGo(u:State){
     u.previousPull=u.power;u.previousSide=u.side;
     if(u.velocity<0)u.trail[u.turn]=[u.power,u.side];
     else {u.previousSpeed=u.speed;u.speed=speedFor(u.power);}
+    const {turn,high,power,side,velocity,speed,previousSpeed,trail}=u;
+    u.attempts.push({turn,high,power,side,velocity,speed,previousSpeed,trail:trail.slice()});
     enter(u,'cast');
   }
 }

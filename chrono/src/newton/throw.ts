@@ -5,7 +5,7 @@ import { ear } from './ear';
 import { stage } from './stage';
 import { plot } from './chart';
 import { directions, type Direction } from './cargo';
-import { steering, pushShip, flying, wide, switchView, turnAround, idleDelay, initial, awake, hold, letGo, tick, revisit, waiting, duration, seek, holdTime, type Impact } from './journey';
+import { replay, steering, pushShip, flying, wide, switchView, turnAround, idleDelay, initial, awake, hold, letGo, tick, revisit, waiting, duration, seek, holdTime, type Impact } from './journey';
 import { stepName } from './path';
 import { lesson, place, words } from './cues';
 import './throw.css';
@@ -25,6 +25,7 @@ export async function play(host:HTMLElement){
     <div class="ny-tip"><svg viewBox="0 0 87 100"><circle cx="74" cy="14" r="7"/><path d="M74 29Q80 68 46 82M52 68L43 83L61 89"/></svg><span>Потяни к себе<br>и отпусти</span></div>
     <button class="ny-orbit" aria-label="Весь путь" hidden>${svg('M13 5A7 7 0 1 0 19 11 M6 11Q-4 21 10 15T22 6Q21 4 17 5 M18 5a1 1 0 1 0 2 0a1 1 0 1 0-2 0')}</button>
     <button class="ny-turn" aria-label="Обернуться" hidden><svg viewBox="0 0 116 39"><path d="M15 7C-20 36 134 36 101 7 M87 10L101 6L105 20"/></svg></button>
+    <button class="ny-loupe" hidden aria-label="Приблизить Луну">${svg('M14 14L21 21 M16 9A7 7 0 1 0 2 9A7 7 0 1 0 16 9 M6 9H12 M9 6V12')}</button>
     <div class="ny-memory" hidden></div>
     <div class="ny-course" hidden>
       <span aria-label="Направление движения">Полёт ⟶</span>
@@ -35,6 +36,7 @@ export async function play(host:HTMLElement){
   const $=(k:string)=>root.querySelector<HTMLElement>(k)!;
   const [pauseButton,audioButton,infoButton]=root.querySelectorAll('button'),tip=$('.ny-tip'),line=$('footer'),panel=$('aside');
   const map=$('.ny-orbit'),turn=$('.ny-turn'),memory=$('.ny-memory');
+  const loupe=$('.ny-loupe');
   const controls=$('.ny-course'),plotter=plot(),choices=controls.querySelectorAll('button');
   root.insertBefore(plotter.svg,controls);
   let steeringNow=false,choice:Direction|null=null,elapsed=0;
@@ -101,6 +103,9 @@ export async function play(host:HTMLElement){
     const start=panel.classList.contains('ny-right')?panel.offsetLeft:panel.offsetWidth;
     const from=wide?Math.min(innerHeight*.4,240):
       panel.classList.contains('ny-above')?panel.offsetHeight:panel.offsetTop;
+    if(['turn','lost'].includes(u.stage)||Math.abs(eye.y)>1.06||Math.abs(eye.x)>1.06||u.stage==='miss'&&u.age<1){
+      arrow.replaceChildren();return;
+    }
     const path=wide?'M'+start+' '+from+' Q'+(left+start)*.5+' '+from+' '+left+' '+top:
       'M'+innerWidth*.5+' '+from+' L'+left+' '+top;
     arrow.innerHTML='<defs><marker id="ny-point" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L10 6L1 11"/></marker></defs><path d="'+path+'" marker-end="url(#ny-point)"/>';
@@ -117,9 +122,11 @@ export async function play(host:HTMLElement){
       ${info?`<div class="ny-notes">${page.lines.map(s=>'<p>'+s+'</p>').join('')}</div>
       <details><summary>Почему так</summary><p>${page.why}</p>
       <p>Облака из космоса — по данным NOAA за 12 апреля 1961 года. Мелкие детали, свет, сад и рука — реконструкция.</p>
-      <a href="${page.href}" target="_blank" rel="noopener">${page.source} ↗</a></details>`:''}
+      <a href="${page.href}" target="_blank" rel="noopener">${page.source} ↗</a>${page.other?`<a href="${page.other}" target="_blank" rel="noopener">${page.otherLabel} ↗</a>`:''}</details>`:''}
       ${max?`<label>Вернуться к моменту<input aria-label="Вернуться к моменту" type="range" min="0" max="${max}" step=".01" value="${u.age}"></label>`:''}
       <details open><summary>Повторить</summary>${stepName.slice(0,u.completed+1).map((n,i)=>'<button data-step="'+i+'">'+n+'</button>').join('')}</details>
+      ${u.attempts.length?`<details><summary>Мои броски · ${u.attempts.length}</summary>${u.attempts.map((a,n)=>
+        '<button data-shot="'+n+'">'+(n+1)+' · '+(a.velocity<0?'сад':a.speed.toLocaleString('ru-RU',{maximumFractionDigits:4})+' км/с')+'</button>').reverse().join('')}</details>`:''}
       <details><summary>Как играть</summary>
       <p>Потяни и отпусти. Или держи пробел и отпусти. Во время полёта веди мышью, чтобы оглядеться. Стрелки и WASD делают то же. В полёте пробел покажет весь путь. На обратном пути нажми пробел, чтобы обернуться, и ещё раз, чтобы поймать.</p>
       <p>За окном грузовик летит вправо. Толкни его мышью, нажми стрелку или держи пробел и отпусти на нужном направлении.</p>
@@ -132,6 +139,9 @@ export async function play(host:HTMLElement){
       panel.querySelector('button')!.onclick=()=>pause(false);
       panel.querySelectorAll<HTMLButtonElement>('button[data-step]').forEach(btn=>btn.onclick=()=>{
         revisit(u,+btn.dataset.step!);pause(false);
+      });
+      panel.querySelectorAll<HTMLButtonElement>('button[data-shot]').forEach(btn=>btn.onclick=()=>{
+        replay(u,+btn.dataset.shot!);pause(true);preview=true;
       });
       const dial=panel.querySelector('input');
       if(dial&&info)dial.onchange=()=>showArrow();
@@ -151,6 +161,7 @@ export async function play(host:HTMLElement){
   infoButton.onclick=()=>{input();pause(true,true);};
   audioButton.onclick=()=>{input();audio=!audio;listen();audioButton.blur();};
   map.onclick=()=>{if(!paused){input();switchView(u);map.blur();}};
+  loupe.onclick=()=>{if(!paused){input();hold(u);loupe.blur();}};
   turn.onclick=()=>{if(!paused){input();turnAround(u);turn.blur();}};
   for(const btn of choices)btn.onclick=()=>{
     if(!paused){input();pushShip(u,btn.dataset.d as Direction);btn.blur();}
@@ -158,7 +169,7 @@ export async function play(host:HTMLElement){
   function down(key:boolean){
     input();
     if(steering(u)){
-      steeringNow=true;choice=key?'back':null;elapsed=0;
+      steeringNow=true;choice=key?'down':null;elapsed=0;
     }else if(u.stage==='turn'&&!key){
       spinning=true;u.rotate=0;fromHeading=u.heading;
     }else if(u.stage==='cast'||u.stage==='station'||u.stage==='caught'){
@@ -250,7 +261,7 @@ export async function play(host:HTMLElement){
       const k=(a:string,b:string)=>+(keys.has(a)||keys.has(b));
       const dx=k('KeyD','ArrowRight')-k('KeyA','ArrowLeft'),dy=k('KeyW','ArrowUp')-k('KeyS','ArrowDown');
       if(steeringNow){
-        elapsed+=dt;choice=directions[Math.floor(elapsed/.92)%3];
+        elapsed+=dt;choice=directions[(1+Math.floor(elapsed/.92))%3];
       }else if(u.held){
         u.power=clamp((u.holding+.001)/holdTime,0,1.55);
         u.side=clamp(u.side+dt*dx,-1,1);
@@ -277,6 +288,7 @@ export async function play(host:HTMLElement){
       tip.hidden=u.held||u.auto||!((u.stage==='aim'&&u.turn===0)||(u.stage==='miss'&&u.age>2.8));
       pin.hidden=u.stage!=='catch'||u.age>2.4;
       if(!pin.hidden)pin.style.opacity=String(clamp((2.4-u.age)*1.2));
+      loupe.hidden=u.stage!=='end'||u.closer;
       turn.hidden=u.stage!=='turn'||u.rotate!==0||spinning;
       map.hidden=!flying(u);
       if(!map.hidden){

@@ -4,6 +4,7 @@ import { grove } from './grove';
 import { lighting, sunRay, V } from './light';
 import { grip } from './grip';
 import { prepare } from './motor';
+import { course } from './course';
 import { home, pitch, swing, toss, ground } from './path';
 import { type State, gardenToss, riseDuration, wide } from './journey';
 import { climb, nightRay, type Skyway, skyway } from './skyway';
@@ -21,7 +22,8 @@ export function stage(r:T.WebGLRenderer){
   const sun=new T.DirectionalLight(0xffdfae,2.74),fill=new T.HemisphereLight(0xfff0d2,0x995738,1.28);
   sun.position.copy(sunRay).add(new V(0,.27,.35));
   s.add(g.world,l.sky,cam,sun,fill);
-  front.add(pivot,fruit,sun.clone(),fill.clone());
+  const key=sun.clone(),bounce=fill.clone();
+  front.add(pivot,fruit,key,bounce);
   g.silhouette.update(home,0);
   const patch=document.createElement('canvas');patch.width=patch.height=64;
   const ctx=patch.getContext('2d')!,shade=ctx.createRadialGradient(32,32,0,32,32,32);
@@ -89,7 +91,10 @@ export function stage(r:T.WebGLRenderer){
     const distance=.448+1.05*(1-lift)*(1-orbit)+.17*free*orbit+5.36*mix(0,.18,k);
     const x=flySide*(1-orbit)+(.03+.047*Math.sin(sec*.78)-.095*u.lookX)*orbit;
     const y=.011+.043*Math.sin(dt*1.12)*free-.086*u.lookY*orbit;
-    fruit.position.set(x,y,-distance);
+    const finish=u.velocity===5?mix(20.85,22,sec):0;
+    const loss=u.velocity===4?mix(-1.1,0,sec-course(u.speed).length):0;
+    const escape=u.velocity===6?mix(8.3,11,sec):0;
+    fruit.position.set(x-finish*.52,y-.59*loss+.36*escape,-distance-.42*finish-4.8*escape);
     fruit.rotation.set(.27-1.85*dt,-.29+dt*1.15,.13+Math.sin(dt)*.39);
     fruit.visible=k<.18;
   }
@@ -118,8 +123,12 @@ export function stage(r:T.WebGLRenderer){
     const night=stage==='night'?mix(1.56,1.62,age):+(stage==='end');
     const local=night>0||(!high&&(stage==='aim'||cast&&id<0||rising));
     let height=1.67;
-    l.time.value=t;
-    cam.position.copy(home);cam.rotation.set(pitch,0,0);cam.fov=49;cam.near=.017;cam.far=1300;
+    l.time.value=t;l.nightGlow.value=night;
+    key.intensity=2.74-1.48*night;bounce.intensity=1.28-.43*night;
+    key.color.setHex(night?0xaccbff:0xffdfae);
+    bounce.color.setHex(night?0xa7cbff:0xfff0d2);
+    g.hero.visible=!night;
+    cam.position.copy(home);cam.rotation.set(pitch,0,0,'XYZ');cam.fov=49;cam.near=.017;cam.far=1300;
     if(fruit.parent!==front)front.add(fruit);
     contact.visible=false;
     for(const line of lines)line.visible=false;
@@ -142,9 +151,10 @@ export function stage(r:T.WebGLRenderer){
       pivot.visible=fruit.visible=u.zoom<.97;
       cam.rotation.x=.145+.078*mix(1.6,9,stage==='end'?11:age);cam.fov=49-11*mix(1.6,9,stage==='end'?11:age);
       const close=turn(u.zoom);
+      cam.rotation.order='YXZ';
       cam.rotation.x+=(Math.asin(nightRay.y)-cam.rotation.x)*close;
       cam.rotation.y=-Math.atan2(nightRay.x,-nightRay.z)*close;
-      cam.fov+=(9-cam.fov)*close;
+      cam.fov+=(Math.min(28,9/Math.min(1,cam.aspect*1.42))-cam.fov)*close;
     }else near(u);
     if(local)look(cam,u);
     cam.updateProjectionMatrix();cam.updateMatrixWorld();

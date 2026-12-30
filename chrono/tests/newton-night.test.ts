@@ -75,3 +75,17 @@ describe('Верни грузовик',()=>{
     seek(u,duration(u));tick(u,.016,()=>{});expect(u.stage).toBe('night');
   });
 });
+
+it('не просит уже выполненный бросок, хранит каждый замах и допускает новое решение',async()=>{
+  const {replay}=await import('../src/newton/journey');
+  const u=initial();hold(u);u.power=1;u.side=.3;letGo(u);
+  seek(u,duration(u));tick(u,1/60,()=>{});
+  expect(words(u)).toContain('За оградой!');
+  revisit(u,3);hold(u);u.power=1.041;letGo(u);
+  const velocity=u.speed;
+  replay(u,0);expect(u.power).toBe(1);expect(u.side).toBe(.3);
+  expect(u.turn).toBe(0);expect(u.stage).toBe('cast');
+  replay(u,1);expect(u.speed).toBe(velocity);expect(u.turn).toBe(3);
+  expect(u.age).toBe(0);expect(u.attempts).toHaveLength(2);
+  expect(u.auto).toBe(false);
+});

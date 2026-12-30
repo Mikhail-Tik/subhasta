@@ -37,9 +37,10 @@
 .ny .ny-turn,.ny .ny-orbit{position:absolute;filter:drop-shadow(0 1px 4px #08112180)}
 .ny .ny-turn{bottom:16%;left:50%;transform:translateX(-50%);width:6.8em;padding:.45em 1.2em;color:#ffe1a1}
 .ny-turn svg{stroke-width:2.4;width:100%}
+.ny .ny-loupe{position:absolute;bottom:5%;right:3.8%;width:1.3em;height:1.3em;padding:.62em}
 .ny .ny-orbit{bottom:12%;right:3.8%;width:1.68em;height:1.68em;padding:.65em}
 .ny .ny-orbit.wide{background:#f7dfab;color:#1b2533}
-.ny-paused :is(.ny-orbit,.ny-turn,.ny-memory,.ny-tip){display:none}
+.ny-paused :is(.ny-orbit,.ny-turn,.ny-memory,.ny-tip,.ny-loupe){display:none}
 .ny footer{font-size:clamp(21px,2.55vw,48px)}
 @media(max-width:700px){.ny aside{top:61%;width:100%}.ny aside.ny-above{top:0;bottom:61%}}
 .ny .ny-plot{position:absolute;height:100%;width:100vh;left:50%;top:0;transform:translateX(-50%);overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 2px #172236aa)}

@@ -15,24 +15,34 @@ const magnify=(p:Point)=>{
 export function courses(scene:T.Scene,head:T.Sprite){
   function ribbon(colour:number){
     const geo=new T.BufferGeometry();
-    const pos=new T.BufferAttribute(new Float32Array(3*(samples+1)),3);
+    const pos=new T.BufferAttribute(new Float32Array(6*(samples+1)),3);
     geo.setAttribute('position',pos);
-    const line=new T.Line(geo,new T.LineBasicMaterial({color:colour,transparent:true,depthWrite:false}));
+    const index:number[]=[];
+    for(let i=0;i<samples*2;i+=2)index.push(i,i+1,i+2,i+2,i+1,i+3);
+    geo.setIndex(index);
+    const line=new T.Mesh(geo,new T.MeshBasicMaterial({color:colour,side:T.DoubleSide,transparent:true,depthWrite:false}));
+    line.material.forceSinglePass=true;
     line.frustumCulled=false;line.visible=false;line.renderOrder=4;scene.add(line);
-    let key=-1;
-    function paint(speed:number,f:number,alpha:number){
+    let key=-1,aperture=0;
+    function paint(speed:number,f:number,alpha:number,range=4){
       line.visible=alpha>0&&speed>0;
       if(!line.visible)return;
       const track=course(speed);
-      if(speed!==key){
-        key=speed;
+      if(speed!==key||range!==aperture){
+        key=speed;aperture=range;
+        const correction=range/Math.sqrt(range*range-1);
+        const width=.00167*range;
         for(let i=0;i<=samples;i++){
-          const p=track.at(i/samples),w=polar(p.x,p.y).setLength(magnify(p)/R);
-          pos.setXYZ(i,w.x,w.y,w.z);
+          const p=track.at(i/samples),w=polar(p.x,p.y).normalize();
+          const r=correction*magnify(p)/R;
+          for(const j of [0,1]){
+            const edge=r+(j-.5)*2*width;
+            pos.setXYZ(2*i+j,w.x*edge,w.y*edge,w.z*edge);
+          }
         }
         pos.needsUpdate=true;
       }
-      geo.setDrawRange(0,1+Math.floor(samples*clamp(f)));
+      geo.setDrawRange(0,6*Math.floor(samples*clamp(f)));
       line.material.opacity=alpha;
     }
     return paint;
@@ -66,7 +76,7 @@ export function courses(scene:T.Scene,head:T.Sprite){
       target.lerp(center,smoother(k));
       const roll=angle>Math.PI?angle-tau:angle;
       // Avoid a roll discontinuity when crossing the far side.
-      const corrected=track.result==='orbit'&&f>.42?angle-tau:angle;
+      const corrected=f>.5?angle-tau:angle;
       const theta=(track.result==='orbit'?corrected:roll)*(1-mix(.1,.75,k));
       up.set(0,Math.cos(theta),-Math.sin(theta));
     }
@@ -78,11 +88,12 @@ export function courses(scene:T.Scene,head:T.Sprite){
     const k=wide(u),alpha=mix(.12,.72,k);
     if(!alpha){path(0,0,0);ghost(0,0,0);return;}
     const track=course(u.speed),frac=clamp(flightTime(u)/track.length);
-    path(u.speed,frac,alpha);ghost(u.previousSpeed,1,alpha*.65);
+    const range=Math.max(3.76,camera.position.length());
+    path(u.speed,frac,alpha,range);ghost(u.previousSpeed,1,alpha*.69,range);
     const point=track.at(frac);
-    head.position.copy(polar(point.x,point.y)).setLength(magnify(point)/R);
+    head.position.copy(polar(point.x,point.y)).setLength(magnify(point)*range/(R*Math.sqrt(range*range-1)));
     head.visible=true;head.material.opacity=mix(.06,.25,k);
-    head.scale.setScalar(head.position.distanceTo(camera.position)*Math.tan(camera.fov*Math.PI/360)*.14);
+    head.scale.setScalar(head.position.distanceTo(camera.position)*Math.tan(camera.fov*Math.PI/360)*.17);
     head.renderOrder=6;
   }
   return {follow,paint};

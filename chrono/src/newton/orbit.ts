@@ -1,5 +1,5 @@
 import { prepareAtlas } from './motor';
-import { clouds } from './air';
+import { clouds, ocean } from './air';
 import type { Light } from './light';
 import * as T from 'three';
 import { clamp, EARTH_KM as R, llToVec, smoothstep } from '../core/math';
@@ -110,11 +110,13 @@ export async function planet(renderer:T.WebGLRenderer,light:Light,observed=false
   const base=window.__CHRONO_TEX??'tex/';
   await prepareAtlas(renderer,earth);
   await earth.build(renderer,base,null,false,()=>{});
-  const weather=clouds(light,sunlight);
+  if(observed)ocean(earth.mesh.material as T.ShaderMaterial,light);
+  const source=observed?new V(.77,.51,-.33).normalize().applyMatrix4(frame):sunlight;
+  const weather=clouds(light,source);
   if(observed)await weather.read();
   scene.add(weather.sky,earth.mesh,air.group,peak,...trails,...ends,head);
   camera.up.copy(up);
-  for(const u of [earth.uniforms,air.uniforms])u.sun.value.copy(sunlight);
+  for(const u of [earth.uniforms,air.uniforms])u.sun.value.copy(source);
   earth.uniforms.haze.value.set(.36,.56,.81);
   earth.uniforms.tint.value.set(.83,.69,.4);
   earth.uniforms.saturation.value=1.16;
@@ -123,7 +125,7 @@ export async function planet(renderer:T.WebGLRenderer,light:Light,observed=false
   // In the local tangent frame y is altitude, x west and -z south, in km.
   function pose(local:T.PerspectiveCamera,altitude:number,build:number,history:number[],id:number,fraction:number,seat=0,diagram=0){
     camera.fov=local.fov;camera.aspect=local.aspect;camera.far=Math.max(110,3*altitude/R);
-    air.uniforms.sun.value.copy(sunlight);earth.uniforms.sun.value.copy(sunlight);
+    air.uniforms.sun.value.copy(source);earth.uniforms.sun.value.copy(source);
     weather.sky.material.uniforms.sun.value=air.uniforms.sun.value;
     camera.near=clamp(altitude/R*.025,.00000025,.06);
     camera.position.copy(local.position).applyMatrix4(frame).divideScalar(R).add(origin);
@@ -133,8 +135,8 @@ export async function planet(renderer:T.WebGLRenderer,light:Light,observed=false
     for(const u of [earth.uniforms,air.uniforms])u.camP.value.copy(camera.position);
     earth.uniforms.exposure.value=1.13+.29*smoothstep(5000,250,distance);
     air.group.visible=altitude>24;
-    weather.visibility.value=smoothstep(16,81,distance);
-    weather.sky.visible=distance>16;
+    weather.visibility.value=smoothstep(10,46,distance);
+    weather.sky.visible=distance>10;
     peak.visible=build>0; peak.position.copy(up).multiplyScalar((build-1)*100/R);
     renderer.getDrawingBufferSize(size);
     const scale=(p:T.Vector3)=>camera.position.distanceTo(p)*Math.tan(camera.fov*Math.PI/360)/size.y;
