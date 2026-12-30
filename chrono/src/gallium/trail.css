@@ -29,9 +29,9 @@
  filter:drop-shadow(0 1px 3px #170804)
 }
 .ga[data-gesture=mask] .ga-negative::after{transform:scaleX(-1)}
-.ga[data-gesture=match] .ga-ui::before,.ga[data-gesture=aim] .ga-ui::before{position:absolute;left:18%;top:47%;transform:rotate(90deg)}
+.ga[data-gesture=match] .ga-ui::before,.ga[data-gesture=aim] .ga-ui::before{position:absolute;left:33%;top:47%;transform:rotate(90deg)}
 .ga[data-gesture=aim] .ga-ui::before{left:26%;top:55%;transform:scaleX(-1)}
-.ga-article[data-pairs="0"] .ga-today::after{position:absolute;left:48%;width:2.65em}
+.ga-article[data-pairs="0"] .ga-today::after{position:absolute;left:46%;width:2.65em}
 .ga-article[data-pairs="0"] .ga-today.ga-held::after{visibility:hidden}
 .ga .ga-choices{bottom:4vh}
 .ga .ga-temp{left:var(--pad);top:13%}
@@ -43,7 +43,7 @@
  .ga .ga-tools{font-size:.96em;gap:1.2em}
  .ga .ga-choices{bottom:11%}
  .ga .ga-scale,.ga .ga-negative{bottom:18.6%;font-size:.9em}
- .ga[data-gesture=match] .ga-ui::before{left:7%;top:40%}
+ .ga[data-gesture=match] .ga-ui::before{left:31%;top:40%}
  .ga[data-gesture=aim] .ga-ui::before{left:24%;top:46%}
  .ga .ga-message{top:15%;font-size:5vw}
  .ga .ga-finale{bottom:14%;padding-inline:6%}
@@ -52,3 +52,8 @@
  .ga-article[data-pairs="0"] .ga-today::after{transform:rotate(90deg);left:44%;width:2em}
 }
 .ga-stop svg{display:block;width:100%;height:100%}
+
+.ga[data-match=sodium][data-gesture=match] .ga-ui::before{transform:rotate(-90deg)}
+.ga .ga-scale::after,.ga .ga-negative::after{content:'';width:3.5em;position:absolute;left:101%}
+.ga .ga-pen .ga-instruction button{margin-left:.55em}
+@media(max-aspect-ratio:1/1){.ga .ga-negative::after{width:2em;left:100%}.ga .ga-scale::after{width:2.35em}}

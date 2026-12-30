@@ -71,7 +71,11 @@ void main() {
     f+=crease(finger,-106.,.11,.032,10.)+.65*crease(finger,-103.9,.1,.016,9.);
     f+=crease(finger,-131.,.06,.032,9.)+.65*crease(finger,-134.,.06,.03,10.)+crease(finger,-152.,-.06,.02,9.);
   }
-  float wrinkle=(folds*.54+f*.45)*palm;
+  float wrinkle=(folds*.33+f*.28)*palm;
+  // Local colour is in bind space so the mottling stays on the skin.
+  vec3 tint=texture2D(noiseMap,(uv+vec2(21.,95.))*.00059).rgb-.5;
+  float tips=smoothstep(.128,.173,-B.y);
+  float blush=.5+.5*sin(.128*uv.x+.045*uv.y+2.*tint.r);
   float nl=dot(n,l), edge=pow(max(0.,1.-abs(dot(n,v))),3.);
   float wrapped=clamp((nl+.47)*.68,0.,1.);
   float scatter=smoothstep(.42,.99,dot(-v,l));
@@ -81,12 +85,14 @@ void main() {
   col=(col*vec3(.94,.92,.88)+.064*tooth.r)*(warm*lightOn+sky+vec3(.13,.056,.039));
   col+=vec3(.19,.12,.085)*(glint+.48*edge)*lightOn;
   float valley=.5+.5*cos(.54*u.y+.172*u.x+.002*u.x*u.x);
-  col*=1.-.69*wrinkle;
+  col*=1.-.63*wrinkle;
+  col+=vec3(.072,.021,-.016)*tint.g+vec3(.041,-.016,-.021)*(blush-.5);
+  col+=tips*(vec3(.097,.034,.023)+vec3(.056,.036,.021)*(edge+.45*blush));
   col*=vec3(1.)+vec3(.072,-.067,-.049)*pad-vec3(.38,.33,.22)*min(1.,shade);
   col*=.965+.058*valley;
-  col*=1.-.28*smoothstep(.016,.046,B.x*.2+abs(B.z))-.19*smoothstep(.083,.163,-B.y);
+  col*=1.-.28*smoothstep(.016,.046,B.x*.2+abs(B.z))-.112*smoothstep(.083,.163,-B.y);
   col+=tooth.r*.036;
-  col*=1.-.34*smoothstep(.024,.087,length(B.yz-centre.yz))*holding;
+  col*=1.-.27*smoothstep(.024,.087,length(B.yz-centre.yz))*holding;
   col*=vec3(.97,.965,.98);
   col+=vec3(.12,.119,.14)*max(0.,dot(n,safeUnit(vec3(-1.,.12,.11))))*holding;
   vec2 local=(B.yz-centre.yz)/max(radius,.00001);
@@ -108,7 +114,7 @@ export async function hand(scene:T.Scene, bench:ReturnType<typeof laboratory>) {
   const p=rig.parts.find(a=>a.item==='handL')!, g=new T.BufferGeometry();
   if(p.joints===undefined||p.weights===undefined)throw Error('hand data');
   const offset=(address:number)=>address-p.position;
-  if(data.byteLength!==offset(p.weights)+p.vertices*4)throw Error('hand size');
+  if(data.byteLength!==offset(p.weights)+p.vertices*4||new DataView(data).getUint32(0)===0x53424832)throw Error('hand size');
   const points=new Uint16Array(data,0,p.vertices*4), normals=new Int8Array(data,offset(p.normal),p.vertices*4);
   const links=new Uint8Array(data,offset(p.joints),p.vertices*4);
   const weights=new Uint8Array(data,offset(p.weights),p.vertices*4);
@@ -161,7 +167,8 @@ export async function hand(scene:T.Scene, bench:ReturnType<typeof laboratory>) {
       for(let j=0;j<3;j++) {
         const i=finger*3+j,o=joints[i]!;
         const x=finger===0 ? [.25,.08,.04][j]! : j===0?(finger-2.2)*-.051:0;
-        const z=finger===0 ? (palm?-.01:-.36)+flex : (palm?.16:0)-curl*(j===1?1.22:.83);
+        const settle=.037*Math.sin((time-.087*j)*(1.73+finger*.133)+finger*2.62)*ease(lag/1.5);
+        const z=finger===0 ? (palm?-.01:-.36)+flex : (palm?.16:0)-curl*(j===1?1.22:.83)+(palm?settle*(.55+.35*j):0);
         bend.makeRotationFromEuler(euler.set(x,0,z,'YXZ'));
         step.multiply(bend.setPosition(o)).multiply(bend.makeTranslation(-o.x,-o.y,-o.z));
         bones[i+1]!.copy(step);

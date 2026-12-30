@@ -63,7 +63,7 @@ const controls=`
     <p>Вам 37 лет. Вы у искрового спектроскопа во Франции. Поверните стол мышью или пальцем. Посмотрите в окуляр, смените пробу. Коснитесь деления или ведите шкалу под нитью. Стрелки ← → поворачивают трубку, ↑ ↓ меняют щель. Клавиша H скрывает подписи.</p>
     <p><strong>27 августа 1875.</strong> В растворе из цинковой обманки рудника Пьерфит Лекок заметил слабую линию. Повторил опыт с большей пробой. К ночи на 28 августа был уверен, что нашёл новый элемент.</p>
     <p><strong>22 ноября.</strong> Дмитрий Менделеев предположил, что галлий и есть предсказанный им в России экаалюминий. Для него в таблице оставалось пустое место. Расчётная плотность — 5,9. Первое измерение дало 4,7, повторные на большей пробе — в среднем 5,935.</p>
-    <p><strong>Источники.</strong> Лекок, «Световые спектры» (1874), с. 3, 9–10, 15–16. «О новом металле, галлии» (1877), с. 103–105, 114. Парижская академия наук, т. 81, с. 493–495, 969–972, 1104–1105, т. 82, с. 168, 1036–1037, т. 83, с. 612–613.</p>
+    <p><strong>Источники.</strong> Лекок, «Световые спектры» (1874), с. 3, 9–10, 15–16. «О новом металле, галлии» (1877), с. 103–105, 114, 138–139. Парижская академия наук, т. 81, с. 493–495, 969–972, 1104–1105, т. 82, с. 168, 1036–1037, т. 83, с. 612–613.</p>
     <p><strong>Реконструкция.</strong> Обстановка, рука, записи и звук. Шкала в нанометрах и часть линий по справочнику NIST. Яркость условна. Почта показана условно. Лекок сообщает о получении ноябрьского выпуска в заметке от 6 декабря. Точный день неизвестен. Температура кожи принята за 33 °C, время нагрева сокращено. Температура плавления по справочнику Королевского химического общества.</p>
     <p><strong>Упрощения.</strong> Ход лучей, тень и положение зеркал условны. Сплошной свет лампы идеализирован. Прибор и шкала современные по расчёту. Показываем часть линий, их ширина и яркость усилены. Подвижный трафарет и сравнение проб придуманы для опыта.</p>
     <p>Статья изложена по печатному тексту. Масса 69,723 дана по современным данным. Вид весов, полости, слияние и показания в мг — реконструкция, размеры увеличены. Плотность воды принята за 1 г/см³, подвес обнулён, влиянием воздуха пренебрегаем.</p>
@@ -143,7 +143,7 @@ export async function gallium(host:HTMLElement) {
     audio.start(on);
   }
   select('.ga-waves').setAttribute('d','M16 9l6 6m0-6-6 6');
-  function touch(){ if(!started&&navigator.userActivation.isActive)listen(true); }
+  function touch(){ if(!started&&navigator.userActivation?.isActive)listen(true); }
   speaker.onclick=()=>listen(!started||muted);
 
   const menu=select<HTMLDialogElement>('.ga-pause');
@@ -243,7 +243,7 @@ export async function gallium(host:HTMLElement) {
     if(id==='spark')sample='zinc';
     if(id==='match'){
       optic.offset=0;optic.choice=-1;
-      optic.unknown=signatures[matchCount++%2];
+      optic.unknown=signatures[matchCount++%2];root.dataset.match=optic.unknown;
     }
     if(id==='lamp'||id==='spark')jaws(.82);
     if(id==='lamp')extinguished=Infinity;
@@ -267,10 +267,11 @@ export async function gallium(host:HTMLElement) {
     labels();
   }
   function go(id:View){
+    if(initialized){wake();alarm.reset();}
     touch();audio.play(id==='palm'?'sleeve':id==='article'||id==='pen'?'page':'move');
     if(clean)clutter(false);
     if(id==='article')pages.mail();
-    if(id==='balance')weigh.reset();
+    if(id==='balance'){weigh.reset();weigh.update(0);}
     view=id; switched=clock; heading=pitch=zoom=targetZoom=0;
     closer.textContent='Ближе';breath=0;
     if(id==='eye') {
@@ -317,7 +318,7 @@ export async function gallium(host:HTMLElement) {
       go('desk');sample='zinc';extinguished=clock;audio.play('sleeve');return;
     }
     if(action==='salt'||action==='match'){audio.play('glass');teach(action);}
-    if(action==='ore')choose('ore');
+    if(action==='ore'){found=repeat=Infinity;choose('ore');}
     if(action==='second'){repeat=clock;audio.play('glass');}
     if(action==='article')go('article');
   };
@@ -331,14 +332,14 @@ export async function gallium(host:HTMLElement) {
   const marker={x:0,y:0};
   let down:{x:number;y:number;heading:number;pitch:number;centre:number;stencil:number}|undefined;
   function drag(e:PointerEvent){
-    if(!down)return;wake();
+    if(!down||!e.isPrimary)return;wake();
     const dx=e.clientX-down.x, dy=e.clientY-down.y;
     if(view==='eye'&&optic.lesson==='match'){
       optic.offset=clamp((e.clientY-root.clientHeight*(ratio()<1?.439:.505))/Math.min(root.clientHeight*.15,root.clientWidth*.158),-1,1);
       optic.choice=-1;
     }
     else if(view==='eye'&&optic.lesson!=='search'){jaws(e.clientX/root.clientWidth);adjusted=true;}
-    else if(view==='eye'&&covering())mask(down.stencil+dx/(root.clientWidth*.38));
+    else if(view==='eye'&&down.stencil<.95&&sample==='ore'&&!Number.isFinite(found))mask(down.stencil+dx/(root.clientWidth*.38));
     else if(view==='eye')aim(eye.aim(down.centre,-dx*glass.width/root.clientWidth));
     else {
       const pos=limits(view==='palm',down.heading-dx*3/root.clientWidth,down.pitch+dy*2.2/root.clientHeight);
@@ -520,7 +521,7 @@ export async function gallium(host:HTMLElement) {
     if(view==='article'){pages.advance();return;}
     if(view==='balance'){weigh.advance();return;}
     if(view==='palm'){if(!finale.hidden)go('pen');else magnify(1-targetZoom);return;}
-    if(view==='pen')return;
+    if(view==='pen'){if(select('.ga-pen').dataset.stage==='done')leave();else select('.ga-step').click();return;}
     const action=message.querySelector('button');
     if(action){action.click();return;}
     const id=optic.lesson;
@@ -605,12 +606,12 @@ export async function gallium(host:HTMLElement) {
   function frame(now:number){
     raf=0;
     if(frozen())return;
-    if(now-drawn<16.5){wake();return;}
+    if(now+.15<drawn){wake();return;}
     const gl=view==='desk'||view==='palm';
     if(dirty)resize();
     if(gl&&!room.begin(now)){wake();return;}
     const previous=clock,dt=Math.max(0,(now-last)/1000);
-    last=drawn=now;clock+=dt*(fast?2:1);
+    last=now;drawn=Math.max(now,drawn)+1000/60;clock+=dt*(fast?2:1);
     if(sweep){
       const t=clamp((clock-sweep.start)/1.1);sweep.set(ease(t));
       if(t===1)sweep=undefined;

@@ -134,7 +134,9 @@ export function balance(root:HTMLElement,act:Actions){
     button.click();
   }
   function record(){
-    return [title,book,info,refs].map(x=>x.innerText||x.textContent).join(' ');
+    const copy=Array.from([title,book,info,refs],x=>x.cloneNode(true) as HTMLElement);
+    for(const part of copy)part.querySelectorAll('b,span,div,p,small,br').forEach(el=>el.after(' '));
+    return copy.map(x=>x.textContent?.trim()).join(' ');
   }
   return {advance,reset,update,record};
 }

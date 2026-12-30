@@ -141,6 +141,8 @@ export function writing(el:HTMLElement,act:Pick<Actions,'play'>){
     }
     hint.textContent=input.value.replace(',','.').includes('74.4')?'С табличными массами получается 74,4 %.':'С округлёнными массами получается 74,5 %.';
     el.dataset.stage='done';get('form button').textContent='Проверено';
+    hint.insertAdjacentHTML('beforeend',' <button type="button" class="ga-next">К началу сайта →</button>');
+    hint.querySelector('button')!.onclick=()=>{history.replaceState(null,'',location.pathname);location.reload();};
   }
   form.onsubmit=e=>{e.preventDefault();act.play('paper');check();};
   input.value=sheet.values[0]??'';

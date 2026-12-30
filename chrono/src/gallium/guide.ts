@@ -42,19 +42,24 @@ function locate(key:string,s:Settings,root:HTMLElement):XY {
   }
 }
 function arrows(root:HTMLElement,box:HTMLElement,svg:SVGElement,spots:XY[]){
-  const W=root.clientWidth,H=root.clientHeight,w=box.offsetWidth,h=box.offsetHeight;
+  const W=root.clientWidth,H=root.clientHeight,w=box.offsetWidth;
   const gap=Math.min(W*.032,H*.04);
-  // Choose a free corner. A narrow screen can also put the note between targets.
-  const candidates=[gap,H-h-gap,(H-h)/2].flatMap(top=>[gap,W-w-gap].map(left=>{
-    let score=0;
-    for(const [x,y] of spots){
-      const dx=x-clamp(x,left,left+w),dy=y-clamp(y,top,top+h);
-      const d=Math.hypot(dx,dy);
-      score+=d<55?15000-d*100:d;
-    }
-    return {top,left,score};
-  }));
-  const {top,left}=candidates.sort((a,b)=>a.score-b.score)[0];
+  // For each side, exclude vertical bands containing an object under
+  // the panel. Choose the tallest free strip. Long answers scroll inside.
+  const space=H-2*gap;
+  const candidates=[gap,W-w-gap].flatMap(left=>{
+    const ys=spots.filter(([x])=>x>=left-38&&x<=left+w+38).map(([,y])=>y).sort((a,b)=>a-b);
+    const bounds=[gap-38,...ys,H-gap+38];
+    return bounds.slice(1).map((end,i)=>{
+      const start=bounds[i]+38;
+      const height=Math.min(space,end-38-start);
+      return {left,start,height};
+    });
+  });
+  const {left,start,height}=candidates.sort((a,b)=>b.height-a.height)[0];
+  box.style.maxHeight=Math.min(space,Math.max(135,height))+'px';
+  const h=box.offsetHeight;
+  const top=clamp(start+(height-h)*.5,gap,H-h-gap);
   box.style.left=left+'px';box.style.top=top+'px';
   svg.innerHTML=`<defs><marker id="ga-point" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#ffe1a6" stroke-width="1.6"/></marker></defs>`;
   spots.forEach(([x,y],i)=>{
@@ -85,7 +90,13 @@ export function guide(root:HTMLElement,dialog:HTMLDialogElement,context:()=>Sett
   const draw=()=>{
     if(!dialog.open)return;
     const s=context();
-    arrows(root,box,svg,explain(s).targets.map(key=>locate(key,s,root)));
+    const targets=explain(s).targets.map(key=>{
+      if(key==='.ga-temp output'&&!root.querySelector<HTMLElement>('.ga-finale')!.hidden)return '.ga-exam';
+      if(key==='.ga-notes button:not(.ga-attached),.ga-cell b:not(:empty)'&&s.stage==='compare')
+        return root.querySelector('.ga-article')!.getAttribute('data-pairs')==='0'?'.ga-today':key;
+      return key;
+    });
+    arrows(root,box,svg,targets.map(key=>locate(key,s,root)));
   };
   function show(){
     const s=context(),data=explain(s);
