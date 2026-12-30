@@ -63,9 +63,9 @@ describe('a fight hand to hand', () => {
     for (const x of [30, -30]) { const a = frayed(p, x, 0, FILE, RANK, 40, CLASH), b = frayed(near, x, 0, FILE, RANK, 40, CLASH); expect(a.z).toBeLessThan(b.z - 1); expect(Math.sign(a.turn - b.turn)).toBe(-Math.sign(x)); }
   });
   it('is the same in the shader', () => {
-    const src = frayGlsl(CLASH).replace(/\/\*[\s\S]*?\*\//g, '').replace(/#define.*\n/, '').replace(/FRAY_P\(([\d.]+)\)/g, '(6.2831853 * hash11(seed * 31.7 + $1))')
+    const src = frayGlsl(CLASH).replace(/\/\*[\s\S]*?\*\//g, '').replace(/6\.2831853 \* vec4\(/g, 'turns(')
       .replace(/\b(?:float|vec4) (\w+)\(([^)]*)\) \{/g, (_m, n: string, a: string) => `function ${n}(${a.replace(/(out )?(float|vec2|vec4) /g, '')}) {`).replace(/\b(?:float|vec4) /g, 'let ').replace('return q;', 'q.v = v; return q;');
-    const pick = { hash11, clamp: (v: number, a: number, b: number) => Math.min(b, Math.max(a, v)), sin: Math.sin, cos: Math.cos, abs: Math.abs, floor: Math.floor, min: Math.min, max: Math.max, vec4: (x: number, y: number, z: number, w: number) => ({ x, y, z, w }) };
+    const TAU = 6.2831853, pick = { hash11, turns: (x: number, y: number, z: number, w: number) => ({ x: x * TAU, y: y * TAU, z: z * TAU, w: w * TAU }), clamp: (v: number, a: number, b: number) => Math.min(b, Math.max(a, v)), sin: Math.sin, cos: Math.cos, abs: Math.abs, floor: Math.floor, min: Math.min, max: Math.max, vec4: (x: number, y: number, z: number, w: number) => ({ x, y, z, w }) };
     // eslint-disable-next-line @typescript-eslint/no-implied-eval
     const f = new Function(...Object.keys(pick), `${src}; return [frayed, tornLeft];`)(...Object.values(pick)) as [(p: number, a: { x: number; y: number }, file: number, rank: number, t: number) => { x: number; y: number; z: number; w: number; v: number }, (t: number) => number];
     for (let k = 0; k < 200; k++) {

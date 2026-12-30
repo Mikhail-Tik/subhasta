@@ -49,23 +49,24 @@ export const frayGlsl = (clash: number): string => /* glsl */ `
 /* L-129: how far the fight moves a man from his place (shared/fray.ts frayed(), the same reckoning): to his right, back, his turn, the daylight before him */
 float frayEase(float v) { float k = clamp(v, 0.0, 1.0); return k * k * (3.0 - 2.0 * k); }
 float tornLeft(float t) { return 1.0 - frayEase((t + ${F(FRAY.early)}) / ${F(FRAY.runs)}) * (1.0 - frayEase((t - ${F(clash)} - ${F(FRAY.rest)}) / ${F(FRAY.falls)})); }
-vec4 frayAt(float side, float foe, float seed, float u, float back, float t) {
-#define FRAY_P(k) (6.2831853 * hash11(seed * 31.7 + k))
-  float late = ${F(FRAY.late)} * (0.5 + 0.5 * sin(u * 0.23 + FRAY_P(6.0)));
+vec4 frayAt(float side, float foe, vec4 pa, vec4 pb, float u, float back, float t) {
+  float late = ${F(FRAY.late)} * (0.5 + 0.5 * sin(u * 0.23 + pb.y));
   float falls = side > 0.0 ? 1.0 - frayEase((t - ${F(clash)} - ${F(FRAY.rest)} - late) / ${F(FRAY.falls)}) : 1.0 - frayEase((t - ${F(clash)}) / ${F(FRAY.lapse)});
   float rise = frayEase((t - late) / ${F(FRAY.grows)}) * falls, hang = (side > 0.0 ? frayEase((t - late) / ${F(FRAY.grows)}) : frayEase((t + ${F(FRAY.early)}) / ${F(FRAY.runs)})) * falls;
-  float wa = u * ${F(FRAY.ka)} + FRAY_P(1.0), wb = u * ${F(FRAY.kb)} + FRAY_P(2.0) + ${F(FRAY.wander)} * clamp(t, 0.0, ${F(clash)}), wc = u * ${F(FRAY.kc)} + FRAY_P(3.0), wg = u * ${F(FRAY.kg)} + FRAY_P(4.0) + ${F(FRAY.uneven)} * sin(u * 0.07 + FRAY_P(5.0));
+  float wa = u * ${F(FRAY.ka)} + pa.x, wb = u * ${F(FRAY.kb)} + pa.y + ${F(FRAY.wander)} * clamp(t, 0.0, ${F(clash)}), wc = u * ${F(FRAY.kc)} + pa.z, wg = u * ${F(FRAY.kg)} + pa.w + ${F(FRAY.uneven)} * sin(u * 0.07 + pb.x);
   float f = ${F(FRAY.a)} * sin(wa) + ${F(FRAY.b)} * sin(wb) + ${F(FRAY.c)} * sin(wc), slope = ${F(FRAY.a * FRAY.ka)} * cos(wa) + ${F(FRAY.b * FRAY.kb)} * cos(wb) + ${F(FRAY.c * FRAY.kc)} * cos(wc);
   float gap = frayEase((sin(wg) - 0.1) / 0.75), over = max(0.0, abs(u) - foe - 1.0), lap = min(1.0, over / ${F(FRAY.laps)}), to = u > 0.0 ? -side : side;
   return vec4(-side * ${F(FRAY.draw)} * cos(wg) * hang,
-    -side * f * rise + ${F(FRAY.gap)} * gap * hang * (1.0 - lap) + ${F(FRAY.deep)} * back * (0.5 + 0.5 * sin(u * 1.3 + FRAY_P(7.0))) * hang - (${F(FRAY.lap)} * lap * (2.0 - lap) + ${F(FRAY.close)} * (1.0 - gap)) * rise,
+    -side * f * rise + ${F(FRAY.gap)} * gap * hang * (1.0 - lap) + ${F(FRAY.deep)} * back * (0.5 + 0.5 * sin(u * 1.3 + pb.z)) * hang - (${F(FRAY.lap)} * lap * (2.0 - lap) + ${F(FRAY.close)} * (1.0 - gap)) * rise,
     (-slope - side * 0.35 * cos(wg) * gap) * rise + to * ${F(FRAY.turn)} * lap * rise, gap * hang * (1.0 - lap));
 }
 /* v — how fast he goes ahead, m/s */
 vec4 frayed(float packed, vec2 a, float file, float rank, float since, out float v) {
   float side = packed < 0.0 ? -1.0 : 1.0, foe = floor(abs(packed)), seed = abs(packed) - foe, u = side * floor(a.x / (file * 0.5) + 0.5) * file * 0.5, back = max(0.0, a.y) / rank;
-  vec4 q = frayAt(side, foe, seed, u, back, since);
-  v = (q.y - frayAt(side, foe, seed, u, back, since + 0.5).y) * 2.0;
+  float s = seed * 31.7;
+  vec4 pa = 6.2831853 * vec4(hash11(s + 1.0), hash11(s + 2.0), hash11(s + 3.0), hash11(s + 4.0)), pb = 6.2831853 * vec4(hash11(s + 5.0), hash11(s + 6.0), hash11(s + 7.0), 0.0);
+  vec4 q = frayAt(side, foe, pa, pb, u, back, since);
+  v = (q.y - frayAt(side, foe, pa, pb, u, back, since + 0.5).y) * 2.0;
   return q;
 }
 `;
