@@ -39,7 +39,7 @@ const right=(i:number):Look=>{
   return {...sign,x:.29+row*.05,y:.93,z:1.83-row*1.10,pitch:i===13?-.32:-.39,yaw:-.20,fov:41,focus:2.00};
 };
 
-export function playView(s:Beat,aspect:number,shake:number):Look{
+export function playView(s:Beat,aspect:number,shake:number,px=0,py=0):Look{
   const {index:i,age:a,phase:p}=s;
   let v=observe(i);
   if(p==='prelude')return lookAt(s.film,{...LOOKS[0]});
@@ -81,5 +81,10 @@ export function playView(s:Beat,aspect:number,shake:number):Look{
       v.focus+=d;
     }
   }
+  // The eye can turn. It never travels off the camera path, even with
+  // a pointer dragged far beyond the canvas while pointer capture is on.
+  const strength=(1-top)*(p==='catch'||p==='try'?.009:.032);
+  v.yaw-=strength*Math.min(1,Math.max(-1,px));
+  v.pitch-=strength*.63*Math.min(1,Math.max(-1,py));
   return v;
 }

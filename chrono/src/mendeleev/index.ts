@@ -79,12 +79,7 @@ export async function mendeleev(host:HTMLElement){
     const shake=world.step(film,phase==='prelude'?undefined:{index:phase==='desk'?-1:s.index,age:s.sample,clock:s.clock,chalk:s.ink,link:s.line,bare:phase==='desk',across:across(s),testing:phase==='try'||phase==='show',...t});
     hand.step(s,t.reach);
     lab.respond(s,t);
-    const look=playView(s,stage.camera.aspect,shake);
-    if(phase!=='desk'&&phase!=='prelude'){
-      const strength=(1-across(s))*(phase==='catch'||phase==='try'?.009:.032);
-      look.yaw-=strength*px;
-      look.pitch-=strength*.63*py;
-    }
+    const look=playView(s,stage.camera.aspect,shake,px,py);
     stage.draw(s.clock,look,phase==='prelude'?lids(film):0);
     ui.draw(s,t,input.started());
     root.dataset.phase=phase;root.dataset.sign=s.sign;

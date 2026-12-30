@@ -63,6 +63,7 @@ export function lesson(root:HTMLElement,c:Controls){
     const {width:w,height:h}=root.getBoundingClientRect();
     const points=targets().filter(([x,y])=>x>0&&x<w&&y>0&&y<h);
     const family=points.length===8&&['place','predict'].includes(s.phase);
+    dialog.classList.toggle('ml-family',family);
     const left=family?points[0][0]>w*.5:points.reduce((sum,z)=>sum+z[0],0)>points.length*w*.5;
     dialog.classList.toggle('ml-west',left);
     const b=paper.getBoundingClientRect();

@@ -47,6 +47,7 @@ export function cards(root:HTMLElement,signal:AbortSignal,play:(key:Touch,gain?:
     const p=state.phase;
     const light=p==='light',blank=p==='blank';
     area.dataset.now=p;
+    el('.mf-date').firstChild!.textContent=light?'1875–1886 ':'Петербург · 1869 ';
     as.style.setProperty('--place',String(state.as-zinc));
     as.setAttribute('aria-disabled',String(light||p==='quiet'));
     for(const r of rows.slice(1)){
@@ -58,9 +59,9 @@ export function cards(root:HTMLElement,signal:AbortSignal,play:(key:Touch,gain?:
       b.innerHTML=light&&white?(r===empty[0]?'<span>Ga</span><em>Галлий, 1875</em>':'<span>Ge</span><em>Германий, 1886</em>'):'';
     }
     el('.mf-title').textContent=light?'Свойства повторяются. Пустое место можно предсказать.':
-      p==='quiet'?'Их ещё никто не видел':blank?(state.blanks.length?'Положи вторую карточку':'Положи чистые карточки в пропуски'):'Куда поставить мышьяк?';
+      p==='quiet'?'Их ещё никто не видел':blank?(state.blanks.length?'Положи вторую карточку':'Положи чистые карточки в пропуски'):'Куда поставить мышьяк As?';
     note.textContent=state.note||(light?life:p==='quiet'?'На старом листке у двух мест стоят вопросы.':
-      blank?'Для родни в каждом столбце нашлось своё место.':'По массе мышьяк идёт сразу за цинком.');
+      blank?'В NH₃, PH₃ и AsH₃ по три атома водорода.':'По массе мышьяк идёт сразу за цинком.');
     pack.hidden=!blank;next.hidden=p!=='quiet';undo.hidden=!history.length;
     again.hidden=door.hidden=!light;
     pack.classList.toggle('mf-single',state.blanks.length>0);
@@ -183,6 +184,6 @@ export function cards(root:HTMLElement,signal:AbortSignal,play:(key:Touch,gain?:
     close(){cancel();clearTimeout(timer);area.hidden=true;held=false},
     name(){return area.hidden?'':state.phase},
     hold(on:boolean){held=on;if(on)cancel();else auto=false;schedule()},
-    targets():Position[]{return state.phase==='light'?empty.map(n=>centre(slot(n))):[centre(as),centre(state.phase==='blank'?pack:el('.mf-static'))]}
+    targets():Position[]{return state.phase==='light'||state.phase==='quiet'?empty.map(n=>centre(slot(n))):[centre(as),centre(state.phase==='blank'?pack:el('.mf-static:nth-child(9)'))]}
   };
 }
