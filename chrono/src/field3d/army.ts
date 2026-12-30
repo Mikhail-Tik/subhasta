@@ -932,6 +932,8 @@ export class Army {
         const room = inTime(hi), grid = new Uint8Array(n);
         for (let m = 0; m < n; m++) grid[m] = engaged[m] && (held[m] ? hi[m]! >= CHAIN.least && lo[m]! <= CHAIN.least : room[m]! >= lo[m]!) ? 1 : 0;
         for (let m = 1, came = -9; m < n; m++) { if (!grid[m] && grid[m - 1]) came = m; if (grid[m] && m - came < 4) grid[m] = 0; }
+        /* it is in before its battalion forms for the road, or comes in as it forms: not across the second it begins */
+        for (let m = 1; m <= n; m++) if (engaged[m - 1] && !engaged[m] && !grid[m - 1]) for (let j = m - 2; j >= m - 4 && j >= 0; j--) grid[j] = 0;
         for (let m = 0, from = 0; m <= n; m++) if (grid[m] !== 1) { if (m - from < CHAIN.stays) grid.fill(0, from, Math.min(m, n)); from = m + 1; }
         const overs: Shift[] = [], least = (from: number, to: number): number => { let d = Infinity; for (let m = from; m < Math.min(n, to); m++) d = Math.min(d, room[m]!); return d; };
         for (let m = 0; m < n; m++) if (grid[m] && !(m && grid[m - 1])) {
@@ -2264,7 +2266,7 @@ export class Army {
       /* the poses at the second of a fall, by steps of 10 s while the unit moves or changes formation, of 2 min while it stands */
       const plan = this.plans.get(a.u.id)!;
       const busy = (t: number): boolean => plan.legs.some((l) => t >= l.move0 - DRILL.form - 10 && t <= l.move1 + DRILL.form + 10)
-        || plan.recs.some((r) => t >= r.m * 60 && t <= r.m * 60 + DRILL.form + 10) || a.parts.some((q) => this.away(q, t));
+        || plan.recs.some((r) => t >= r.m * 60 && t <= r.m * 60 + DRILL.form + 10) || a.parts.some((q) => this.away(q, t) || !!this.outAt(q, t)?.over);
       const poseAt = (t: number): PartPose[] | null => {
         const step = busy(t) ? 10 : 120, key = Math.round(t / step) * step;
         if (cache.has(key)) return cache.get(key)!;
@@ -2281,7 +2283,8 @@ export class Army {
           const pose = ps.pose, alive = Math.max(1, Math.round(pose.alive * part.men));
           const form = (pose.blend ?? 0) > 0.5 && pose.formTo ? pose.formTo : pose.form;
           const yaw = (pose.blend ?? 0) > 0.5 && pose.yawTo !== undefined ? pose.yawTo : pose.yaw;
-          const ox = (pose.blend ?? 0) > 0.5 ? pose.toX ?? 0 : 0, oz = (pose.blend ?? 0) > 0.5 ? pose.toZ ?? 0 : 0;
+          const over = pose.over ? 1 - gone(seedOf(part.row, j), hash11, t - pose.volley!, Math.hypot(pose.toX!, pose.toZ!)) : (pose.blend ?? 0) > 0.5 ? 1 : 0;   // (L-128: on his way with the chain)
+          const ox = over && (pose.toX ?? 0) * over, oz = over && (pose.toZ ?? 0) * over;
           /* (L-118: at his post, among the houses) */
           const nook = (pose.blend ?? 0) > 0.5 && pose.formTo ? pose.postTo : pose.post;
           const s = nook ? postAt(nook, Math.floor(h(0.1) * alive)) : slotOf(form, Math.floor(h(0.1) * alive), seedOf(part.row, j), alive, { ...part.spec, crewPerGun: part.spec.crewPerGun ?? 8 });

@@ -5,7 +5,7 @@
 
 /** (ours) how far short of the middle of the ground between the lines a chain keeps, m; the nearest to its line it stays out at; how fast its men go, m/s; within how many seconds the last of them
  *  sets off; the longest way at one time, m; how fast the whole may give ground, m a minute; for how many minutes it goes out at all */
-export const CHAIN = { short: 8, least: 28, pace: 1.9, late: 22, most: 60, rate: 28, stays: 6, sees: 9 } as const;
+export const CHAIN = { short: 8, least: 40, pace: 1.9, late: 22, most: 60, rate: 28, stays: 6, sees: 9 } as const;
 
 export interface Front { x: number; z: number; yaw: number; half: number }
 /** How far before the line of `own` its chain, `wide` m to either flank, may stand for this body of the enemy: up to the middle of the ground between them; Infinity — he isn't before it. */
