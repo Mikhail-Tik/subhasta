@@ -7,7 +7,7 @@ import { Army, ARMY_NOTES } from '../src/field3d/army';
 import { Crowd } from '../src/field3d/crowd';
 import { cutOf, horseAndRider, infantryman, P, PLAIN } from '../src/field3d/geometry';
 import type { Ground } from '../src/field3d/ground';
-import { armoured, cuirassed, horseKind, horseKinds, platesOfHorse } from '../src/field3d/shared/plates';
+import { armoured, horseKind, horseKinds, platesOfHorse } from '../src/field3d/shared/plates';
 
 const ix = loadEra(era1812), plates = [...ix.uniforms.values()], D2R = Math.PI / 180, k = 6371008.8 * D2R;
 const ids = (side: string, name: string): string[] => platesOfHorse({ side, name }, plates).map((d) => d.plate.id);
