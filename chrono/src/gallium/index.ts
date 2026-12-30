@@ -85,6 +85,14 @@ export async function gallium(host:HTMLElement) {
   glass.setAttribute('aria-label','Зрительная трубка. Ведите шкалу или нажимайте стрелки.');
   const eye=ocular(glass), bench=laboratory(scene), audio=sound();
   const arm=await hand(scene,bench), drop=galliumDrop(scene,renderer,bench.noiseMap,wick);
+  // Upload the skinned hand and prepare the light and spark together on a
+  // small, detached surface. The aperture stays usable during compilation.
+  renderer.setSize(192,108,false);
+  camera.aspect=16/9;camera.position.set(.055,.417,.902);
+  camera.lookAt(.055,.09,.034);camera.updateProjectionMatrix();
+  bench.update(0,1,1,'zinc');arm.update(0,false,1,1,.011,true);
+  await renderer.compileAsync(scene,camera);
+  renderer.render(scene,camera);
   root.append(canvas,glass);
   root.insertAdjacentHTML('beforeend',controls);
   const select=<E extends Element=HTMLElement>(s:string)=>root.querySelector<E>(s)!;
