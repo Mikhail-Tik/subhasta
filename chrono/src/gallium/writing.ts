@@ -29,7 +29,7 @@ export function writing(el:HTMLElement,act:Pick<Actions,'play'>){
       <div class="ga-sheet-cap">Химия &ensp; / &ensp; Лист опыта</div>
       <h2>Галлий</h2>
       <p>Оксид галлия(III) &emsp; Ga (+3) &ensp; O (−2)</p>
-      <svg class="ga-nib" viewBox="0 0 438 222" role="img" aria-label="Поле для письма. Обведите формулу оксида галлия">
+      <svg class="ga-nib" viewBox="0 0 438 222" role="img" aria-label="Поле для письма. Обведи формулу оксида галлия">
         <g fill="none" stroke="#5e719044" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
           ${letters.map(d=>`<path data-guide d="${d}"/>`).join('')}
         </g>
@@ -46,7 +46,7 @@ export function writing(el:HTMLElement,act:Pick<Actions,'play'>){
     </article>
     <article class="ga-leaf ga-journal">
       <div class="ga-sheet-cap">Химия &ensp; / &ensp; Задача в формате ОГЭ</div>
-      <div class="ga-empty"><h2>Мои опыты</h2><p>Напишите формулу по бледным линиям и вложите лист в тетрадь.</p></div>
+      <div class="ga-empty"><h2>Мои опыты</h2><p>Напиши формулу по бледным линиям и вложи лист в тетрадь.</p></div>
       <form autocomplete="off">
         <label class="ga-fraction">${questions.mass.ask}
           <span><input data-q="mass" inputmode="decimal" maxlength="8" aria-label="Доля галлия в процентах"> %</span>
@@ -86,7 +86,7 @@ export function writing(el:HTMLElement,act:Pick<Actions,'play'>){
     get<SVGGElement>('svg g').style.visibility=ready?'hidden':'visible';
     ink.style.visibility=typed.hidden?'visible':'hidden';
     if(!sheet.book&&el.dataset.stage==='write')hint.textContent=ready?'Формула готова':typed.hidden?
-      points.length?'Допишите выделенные знаки':'Обведите формулу рукой':'Введите формулу латиницей, индексы можно писать цифрами';
+      points.length?'Допиши выделенные знаки':'Обведи формулу рукой':'Введи формулу латиницей, индексы можно писать цифрами';
     samples.forEach((_,i)=>pad.querySelectorAll('[data-guide]')[i].setAttribute('stroke',hits[i]>=23?'transparent':'#5e719055'));
     return ready;
   }
@@ -136,7 +136,7 @@ export function writing(el:HTMLElement,act:Pick<Actions,'play'>){
   };
   function check(){
     if(!correct(questions.mass,input.value)){
-      hint.textContent=input.value?'Сравните массу двух Ga с массой всего оксида.':'Впишите долю галлия в процентах.';
+      hint.textContent=input.value?'Сравни массу двух Ga с массой всего оксида.':'Впиши долю галлия в процентах.';
       input.focus();return;
     }
     hint.textContent=input.value.replace(',','.').includes('74.4')?'С табличными массами получается 74,4 %.':'С округлёнными массами получается 74,5 %.';
@@ -164,7 +164,7 @@ export function writing(el:HTMLElement,act:Pick<Actions,'play'>){
   typed.addEventListener('focus',()=>{el.dataset.stage='write';progress();});
   bind.onclick=()=>{
     if(!sheet.book&&!progress()){
-      hint.textContent=typed.hidden?'Пройдите пером по каждому бледному знаку':'Проверьте регистр и индексы. На два Ga приходится три O.';return;
+      hint.textContent=typed.hidden?'Пройди пером по каждому бледному знаку':'Проверь регистр и индексы. На два Ga приходится три O.';return;
     }
     sheet.book=!sheet.book;act.play('page');show();save();
     get('.ga-worksheet').animate([{translate:'0'},{translate:'5% -3%',rotate:'3deg'},{translate:'0'}],{duration:460});
