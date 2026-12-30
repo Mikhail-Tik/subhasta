@@ -24,12 +24,12 @@ export function riverSound(){
    if(!ac)return
    master.gain.setTargetAtTime(v||muted?0:.75,ac.currentTime,.025)
  }
- function update(p:Pilot,oar:boolean,flow=0,hit=0,pole=0){
+ function update(p:Pilot,oar:boolean,flow=0,hit=0,pole=0,rumble=0){
    if(!ac||!buf)return
    const now=ac.currentTime,b=oar?p.chop:0
    wind.gain.setTargetAtTime(.18+.68*b,now,.23)
    water.gain.setTargetAtTime(oar?.59:.16,now,.2)
-   white.gain.setTargetAtTime(oar?.045+.56*b:0,now,.14)
+   white.gain.setTargetAtTime(oar?.045+.43*b+.38*rumble:0,now,.14)
    pour.gain.setTargetAtTime(flow*.56,now,.12)
    if(oar&&p.splash>splash+.08)play(30.66,1.16,.68)
    splash=p.splash

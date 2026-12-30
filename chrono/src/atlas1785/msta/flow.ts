@@ -1,9 +1,9 @@
 import {clamp,fade,launch} from './pilot'
 const {sin,cos,sqrt,abs,exp,sign}=Math
-export const lengths=[106,206,143]
+export const lengths=[94,204,131]
 export const grades=[[40,78],[48,100,163],[42,89]]
 export function launchHull(leg:number,seed:number,wet=0){
- return {...launch(leg>0),leg,seed,wet,yaw:0,pitch:0,bob:0,hit:0,pole:0,effort:0,speed:2.9,
+ return {...launch(leg>0),leg,seed,wet,yaw:0,pitch:0,bob:0,hit:0,pole:0,effort:0,drench:0,brace:0,rumble:0,speed:2.9,
     contact:-1,push:0,ground:false,off:0,rough:0,loss:0,impact:0,strike:0,struckSide:0}
 }
 export type Hull=ReturnType<typeof launchHull>
@@ -12,8 +12,14 @@ export const split=(p:Hull)=>grades[p.leg].at(-1)!
 export const center=(z:number)=>9*sin(.036*z-.9)+4*sin(.062*z+1)
 export const bearing=(z:number)=>.324*cos(.036*z-.9)+.248*cos(.062*z+1)
 export const bank=(z:number)=>17+1.5*sin(z*.056)
-export const gapX=(p:Hull,i:number)=>p.leg===0?(i===0?3.1:-1.6):((i+p.seed)%2?4.2:-4.2)
-export function stones(p:Hull){
+export const gapX=(p:Hull,i:number)=>p.leg===0?(i===0?4.5:-1.6):((i+p.seed)%2?4.2:-4.2)
+// A given reach has two possible layouts. Keep the immutable rows of
+// rocks out of the per-step allocator. Return a copy only to the painter.
+const rows=new Map<number,{x:number,z:number,r:number}[]>()
+export function stones(p:Hull){return stoneRow(p).slice()}
+function stoneRow(p:Hull){
+ const key=p.leg*2+(p.seed&1),row=rows.get(key)
+ if(row)return row
  const r:{x:number,z:number,r:number}[]=[]
  grades[p.leg].forEach((z,i)=>{
    const fork=p.leg>0&&z===split(p)
@@ -26,6 +32,7 @@ export function stones(p:Hull){
      }
    }
  })
+ rows.set(key,r)
  return r
 }
 // Model reach, not a survey. S in m/km. R≈depth for a wide channel.
@@ -78,7 +85,7 @@ export function helm(p:Hull,force:number,dt:number){
  const target=p.effort*.275+p.turn*.103+sin(p.t*1.8)*.012+p.off
  const backing=p.pole>0
  p.yaw=ease(p.yaw,backing?p.push*.12+.15*target:target,backing?3.4:2.1)
- p.speed=ease(p.speed,backing?.26:f.speed*(1-.72*p.hit),3)
+ p.speed=ease(p.speed,backing?(p.ground ? .26 : 1.1):f.speed*(1-.72*p.hit),3)
  p.v=ease(p.v,backing?p.push*3.4:f.drift+p.yaw*(4.2+p.speed)+p.oar*.62,backing?4.2:1.62)
  p.x+=p.v*dt
  p.z+=p.speed*dt
@@ -89,16 +96,19 @@ export function helm(p:Hull,force:number,dt:number){
    const d=abs(bow)>abs(p.x)?-sign(bow):-direction
    p.ground=true;p.push=d;p.pole=1;p.hit=.55;p.speed=.18;p.v=d*.4;p.off=d*.16;p.impact=d
  }
- // Closest point on a moving capsule to a real stone. Project the
- // overlap along its normal, including the upstream component.
- const rocks=stones(p)
+ // The sides extend to ±3.34 m. The core extends 1.29 m to either
+ // side, with a further 2.05 m rounded around the ends. Project the
+ // nearest point in the moving core and resolve along the true normal.
+ const rocks=stoneRow(p),norm=1+p.yaw*p.yaw,unit=1/sqrt(norm)
  for(let iter=0;iter<10;iter++){
    let done=true
    for(const b of rocks){
      const d=b.z-p.z
-     if(d< -4.3||d>15.3)continue
-     const a=clamp((d+(b.x-p.x)*p.yaw)/(1+p.yaw*p.yaw),0,11)
-     const dx=p.x+a*p.yaw-b.x,dz=a-d
+     if(d< -5.5||d>16.5)continue
+     const across=b.x-p.x
+     const a=clamp((d+across*p.yaw)/norm,0,11)
+     const sideCore=clamp((across-d*p.yaw)*unit,-1.29,1.29)*unit
+     const dx=a*p.yaw+sideCore-across,dz=a-sideCore*p.yaw-d
      const r=2.05+b.r
      if(dx*dx+dz*dz>=r*r-1e-9)continue
      const dist=Math.max(1e-7,sqrt(dx*dx+dz*dz))
@@ -112,7 +122,9 @@ export function helm(p:Hull,force:number,dt:number){
        p.loss++;p.wet=Math.min(9,p.wet+1);p.impact=side
        p.strike=1.9;p.struckSide=abs(dx-dz*p.yaw)<.65?0:sign(dx-dz*p.yaw)
      }
-     if(nz<-.35&&p.pole<.36){p.ground=false;p.push=side;p.pole=.97}
+     // A grazing contact needs a short push. A full stroke on each
+     // side in succession would keep the boat pinned above the fork.
+     if(nz<-.35&&p.pole<.36){p.ground=false;p.push=side;p.pole=.42+.55*nz**4}
      done=false
    }
    if(done)break
@@ -127,10 +139,29 @@ export function helm(p:Hull,force:number,dt:number){
      if(hard&&!p.rough){p.wet=Math.min(9,p.wet+2);p.rough=2}
    }
  }
+ // From the stern we feel three separate moments. The bow passes
+ // over the lip, the wave breaks against the waist, then the stern
+ // crosses and the load settles. The time comes from distance to water.
+ let drop=0,rise=0,rock=0,breaking=0,brace=0,roar=0
+ for(const e of grades[p.leg]){
+   const d=p.z-e
+   if(d< -52||d>25)continue
+   const strength=p.leg&&e===split(p)?(p.fork===shortSide(p)?1.08:.69):1
+   const bell=(at:number,width:number)=>exp(-(((d-at)/width)**2))
+   drop+=bell(-7.2,3.85)*strength
+   rise+=bell(.4,3.4)*strength
+   rock+=(bell(-7.6,3.1)-.87*bell(-2,3.4)+.5*bell(3.3,4))*strength*(sin(e*3)>0?1:-1)
+   breaking+=strength*(.91*bell(-5.4,3.9)+.64*bell(.35,3.3))
+   brace+=strength*bell(-6.5,6.6)
+   roar+=strength*fade((d+39)/25)*fade((22-d)/17)
+ }
+ p.brace=ease(p.brace,brace,6)
+ p.rumble=ease(p.rumble,roar,4)
+ p.drench=ease(p.drench,breaking,9)
  const wave=surface(p,p.z+11,p.fork)-surface(p,p.z,p.fork)
- p.pitch=ease(p.pitch,wave*.097+.016*sin(p.t*3.2)*p.chop,3.6)
- p.bob=ease(p.bob,.11*sin(p.t*2.5)+p.chop*.27*sin(p.t*4.8)-p.hit*.18,5)
- p.heel=ease(p.heel,-.084*p.turn+.017*sin(p.t*1.55)+p.chop*.085*sin(p.t*4.77)+.19*p.impact*p.hit-.096*direction*p.pole,4.8)
+ p.pitch=ease(p.pitch,wave*.068-.126*drop+.109*rise+.016*sin(p.t*3.2)*p.chop,3.6)
+ p.bob=ease(p.bob,.11*sin(p.t*2.5)+p.chop*.105*sin(p.t*4.8)+.42*drop-.27*rise-p.hit*.18,5)
+ p.heel=ease(p.heel,-.084*p.turn+.017*sin(p.t*1.55)+p.chop*.036*sin(p.t*4.77)+.179*rock+.19*p.impact*p.hit-.096*direction*p.pole,4.8)
 }
 export function coach(p:Hull){
  const i=grades[p.leg].findIndex(z=>z>p.z-1)

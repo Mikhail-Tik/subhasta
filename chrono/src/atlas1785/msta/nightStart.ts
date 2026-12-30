@@ -90,7 +90,7 @@ export function start(host:HTMLElement){
    if(!holding&&decay>0){decay-=dt;if(decay<=0)steering=0}
    record()
    const flow=s.stage===5?s.lift:s.stage===4&&s.age-(s.pours.at(-1)?.t??-10)<1?.71:0
-   audio.update(s.p,sailing(s),flow,s.p.hit,s.p.pole)
+   audio.update(s.p,sailing(s),flow,s.p.hit,s.p.pole,s.p.rumble)
  }
  const {canvas,wake}=display(host,(c,dt,spare)=>{
    if(!page)frame(dt)

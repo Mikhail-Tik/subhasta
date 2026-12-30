@@ -1,11 +1,12 @@
+import {breakers} from './breakers'
 import {type C,grad,random,line,patch} from './canvas'
 import {valley} from './shore'
-import {center,bearing,surface,split,shortSide,stones,grades,type Hull} from './flow'
+import {center,bearing,surface,split,stones,type Hull} from './flow'
 import {clamp,fade} from './pilot'
 import {stone,spray,ripples} from './current'
 import {boat} from './boat'
 import {buildHull} from './hull'
-const {sin,abs}=Math
+const {sin}=Math
 // The view from the same boat at rest. The tongue in midstream carries
 // white flecks downstream. A few leaves turn slowly in the bank eddy.
 function slack(c:C,t:number,foam:HTMLCanvasElement,strength:number){
@@ -34,7 +35,7 @@ function slack(c:C,t:number,foam:HTMLCanvasElement,strength:number){
 }
 export function bend(flat=false){
  const {sky,shore}=valley(),hull=flat?null:buildHull(),wave=ripples()
- const rocks=[stone(45),stone(26),stone(17)],foam=[spray(12),spray(8)]
+ const rocks=[stone(45),stone(26),stone(17)],foam=[spray(12),spray(8)],surf=breakers()
  return (c:C,p:Hull,spare:number,rest=0)=>{
    const {z,t}=p
    if(flat)spare=2
@@ -52,63 +53,33 @@ export function bend(flat=false){
    // A pair of perspective meshes, split at the island. Render from far
    // to near, so a standing crest can hide the trough beyond it.
    const fork=split(p)
-   for(const s of [-1,1]){
-     let prev=h+22
-     const step=spare===2?7:4
-     for(let j=23;j<688;j+=step){
-       const d=z+3413/j-4.2,k=j/4.49
-       const y=h+(head-surface(p,d,s))*k
-       const x=pan+(center(d)-pos)*k
-       const w=Math.max(0,Math.min(1280,x))
-       const left=s<0?0:w,width=s<0?w:1280-w
-       if(width>0&&y>prev){
-         const v=(((d-p.t*.62)*13.4)%432+432)%432
-         const size=Math.min(750,115000/(j+24)),u=768+((pos*23-pan*.36+9*sin(d+t))%657)
-         const delta=y-prev
-         c.globalAlpha=.87
-         c.drawImage(wave,u+size*left/1280,v,size*width/1280,Math.min(28,step*21500/(j*j)+1.5),left,prev,width,delta+.8)
-         if(p.leg&&s===shortSide(p)&&abs(d-fork)<6){
-            c.globalAlpha=fade((6-abs(d-fork))/3)*.77;c.fillStyle=d<fork?'#173733':'#d2d7bf';c.fillRect(left,prev,width,delta+.6)
-         }
-       }
-       prev=y
-     }
+   // Most of the reach has one surface. Split just the apron of
+   // the island. Matching texture coordinates along the common edge.
+   let l=h+22,rh=l
+   for(let j=23;j<628;j+=5){
+     const d=z+3413/j-4.2,k=j/4.49
+     const half=p.leg>0&&Math.abs(d-fork)<27
+     const v=(((d-p.t*.62)*13.4)%432+432)%432
+     const size=Math.min(750,115000/(j+24)),u=768+((pos*23-pan*.36+9*sin(d+t))%768)
+     const slice=Math.min(28,107500/(j*j)+1.5)
+     const y=h+(head-surface(p,d,-1))*k
+     const y2=half?h+(head-surface(p,d,1))*k:y
+     if(half||l!==rh){
+       const w=clamp(pan+(center(d)-pos)*k,0,1280)
+       if(w>0&&y>l)c.drawImage(wave,u,v,size*w/1280,slice,0,l,w+.3,y-l+.74)
+       if(w<1280&&y2>rh)c.drawImage(wave,u+size*w/1280,v,size*(1280-w)/1280,slice,w,rh,1280-w,y2-rh+.74)
+     }else if(y>l)c.drawImage(wave,u,v,size,slice,0,l,1280,y-l+.74)
+     l=y;rh=y2
    }
    c.globalAlpha=1
    const r=random(12)
-   for(let j=0;j<(spare?48:146);j++){
+   for(let j=0;j<55;j++){
      const q=r(),x=pan+191+(r()+r()-1)*(74+q*245)
-     c.globalAlpha=(.51+.48*sin(j*10+t*4))*(1-q*.8)
+     c.globalAlpha=(.51+.48*sin(j*10+t*4))*(1-q*.8)*(spare&&j>44?.88:1)
      c.fillStyle='#ffe2a3';c.fillRect(x+7*sin(t+j),h+q*q*334+18,3+r()*27,1+q*2)
    }
    c.globalAlpha=1
-   shore(c,p,pan,h)
-   c.globalAlpha=1
-   for(const e of grades[p.leg]){
-     if(e-z< -1||e-z>150)continue
-     const two=p.leg&&e===fork
-     for(const s of [-1,1]){
-       const sharp=two&&s===shortSide(p)
-       const [mid,v,k]=project(s*7.4,e-1)
-       const alpha=fade((157-e+z)/95)
-       c.globalAlpha=alpha
-       if(sharp){
-         const g=grad(c,v-.25*k,1.1*k,'#b8cec2','#627e6f','#203630')
-         patch(c,g,mid-5.5*k,v,mid+5.5*k,v,mid+6*k,v+.92*k,mid-6*k,v+.92*k)
-         line(c,'#e2edd9',k*.105,mid-5.5*k,v,mid+5.5*k,v)
-         line(c,'#ffedb7',k*.056,mid-4.8*k,v+3,mid+4.8*k,v+3)
-       }
-       for(let i=0;i<(two&&!sharp?7:14);i++){
-         const f=(t*(sharp?1.32:.8)+i*.813)%1
-         const d=e+(sharp?4:1)+sin(i*2.1+s)*3+f*3
-         const [x,y,m]=project(s*(7.5+sin(i*33)*5.3),d)
-         if(d<z-.2||x< -4*m||x>1280+4*m)continue
-         c.globalAlpha=alpha*sin(f*3.14)*(sharp?.94:two?.28:.79)
-         c.drawImage(foam[i%2],x-4*m,y-(.94+f*.23)*m,8*m,(sharp?2:1.42)*m)
-       }
-       c.globalAlpha=1
-     }
-   }
+   surf.ahead(c,p,project)
    for(const b of stones(p).reverse()){
      if(b.z-z< -2||b.z-z>166)continue
      const [x,y,k]=project(b.x,b.z)
@@ -122,22 +93,14 @@ export function bend(flat=false){
      c.drawImage(foam[0],x-1.71*w+w*.12*sin(t*3),y-w*.38,3.55*w,w*.73)
    }
    c.globalAlpha=1
+   shore(c,p,pan,h)
    if(rest>0)slack(c,t,foam[1],rest)
    if(hull)hull(c,p)
    else{
      c.save();c.translate(640,420+p.bob*13);c.rotate(p.heel);c.translate(-640,-420)
      boat(c,p);c.restore()
    }
-   if(p.splash>0||p.chop>.32){
-    for(let i=0;i<(spare?58:153);i++){
-     const u=(p.t*1.41+i*.461)%1,s=i%2?-1:1
-     const power=(.24+p.splash)*(.39+1.23*r())+p.chop*.23
-     const x=640+s*(242+334*r()+u*(r()-.48)*300),y=546-111*r()-u*(1-u)*954*power
-     c.globalAlpha=Math.min(1,p.chop+p.splash)*sin(u*3.14)
-     line(c,'#ffffeed9',.7+r()*2,x,y,x+s*(r()-.5)*5,y+(u-.5)*19)
-    }
-    c.globalAlpha=1
-   }
+   surf.over(c,p)
    c.fillStyle=grad(c,560,160,'#1f120500','#130d0780');c.fillRect(0,560,1280,160)
  }
 }

@@ -57,7 +57,7 @@ export function buildHull(){
    }
    const deck=u(0,9.1,.51),l=u(-3.22,9.1,.51),b=u(3.22,9.1,.51)
    c.save();c.translate(deck[0],deck[1]);c.transform((b[0]-l[0])/450,(b[1]-l[1])/450,.072*sin(p.heel),deck[2]*.0155,0,0)
-   team(c,p.t,p.effort,p.hit,p.pole,p.heel,p.pitch)
+   team(c,p.t,p.effort,p.hit,p.pole,p.heel,p.pitch,p.brace)
    c.restore()
    let count=0
    for(const [z,n] of [[6.6,3],[4.64,3],[2.71,3]]){

@@ -145,7 +145,7 @@ function bone(c:C,s:Sprite,span:number,x:number,y:number,u:number,v:number,w=1){
 }
 const xDeck=[45,108,175],yDeck=[2,-3,1],hat=[0,1,2,3,0,1]
 const builds=[1.07,.94,1.03,.95,.92,1.03]
-export function team(c:C,t:number,effort:number,hit:number,pole:number,heel=0,trim=0){
+export function team(c:C,t:number,effort:number,hit:number,pole:number,heel=0,trim=0,brace=0){
  const {dress,caps,visage,ear,grip,leg,shin,boot,planks,sweep,helpers,wake}=art??=rig()
  for(const side of [-1,1]){
   c.save();c.scale(side,1);c.translate(18,0)
@@ -163,7 +163,7 @@ export function team(c:C,t:number,effort:number,hit:number,pole:number,heel=0,tr
   const plunge=fade((shaft(tip)+8-water)/14)
   for(let row=0;row<2;row++){
    const ix=side===1?row:row+2,h=.82+.09*sin(ix*1.17)
-   helpers[ix](c,row*66+78,-9,.047*sin(t*1.71+ix)+.105*power,.88,h-.095*hit)
+   helpers[ix](c,row*66+78,-9,.047*sin(t*1.71+ix)+.105*power,.88,h-.095*hit-.115*brace)
   }
   c.save()
   c.beginPath();c.rect(-10,-147,610,147+water);c.clip()
@@ -183,7 +183,7 @@ export function team(c:C,t:number,effort:number,hit:number,pole:number,heel=0,tr
    // Hit and pole both count down from one. Delay the fall by a
    // different fraction of the stroke, keeping rewind entirely reversible.
    const kneel=fade((1-hit)*5-.12*(id%3))*fade(hit*2.25)
-   const bend=kneel*(j===0?.42:.97)
+   const bend=Math.max(kneel*(j===0?.42:.97),brace*(.52+.13*sin(id*4)))
    const push=j===2?fade((1-pole)*7)*fade(pole*5):0
    const work=.073*flex+.31*power-.19*bend+.17*push
    const pelvis=x+power*4+3*flex,cy=y-54*weight+2*flex+25*bend+5*Math.abs(power)+3*push

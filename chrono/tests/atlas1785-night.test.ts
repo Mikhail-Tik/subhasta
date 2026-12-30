@@ -84,6 +84,21 @@ describe('Ночной рейс по Мсте',()=>{
    expect(overbank).toBeLessThan(0)
    expect(snap).toBeLessThan(.28)
  })
+ it('весло необходимо на первой гряде, на всех трёх участках остаётся сухой ход',()=>{
+   let grazed=0
+   for(let seed=1;seed<=120;seed++){
+     const loose=launchHull(0,seed)
+     while(loose.z<grades[0][0]+6&&loose.t<90)helm(loose,0,1/60)
+     if(loose.loss)grazed++
+     for(const leg of [0,1,2]){
+       const p=launchHull(leg,seed)
+       while(p.z<lengths[leg]&&p.t<150)helm(p,coach(p),1/60)
+       expect(p.z).toBeGreaterThanOrEqual(lengths[leg])
+       expect(p.wet).toBe(0)
+     }
+   }
+   expect(grazed).toBeGreaterThan(60)
+ })
  it('ошибка на гравюре сносит груз, курс можно исправить рукой',()=>{
    const s=initial();s.stage=2;action(s)
    touch(s,922,484);run(s,1);expect(s.along).toBeLessThan(-80)
