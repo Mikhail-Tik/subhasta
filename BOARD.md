@@ -8491,3 +8491,14 @@
 - accept: сначала сверка источников и план, затем один вид 1920×1080 с техникой, дымом и разными прохожими.
   tsc, полный vitest, pack, walk, smooth, p95 кода ≤ 16,7 мс, ≤ 3 млн треугольников и 200 вызовов.
 - note: без изменений гонца. Остановка после кадра, без слияния сцены. Роли и ползунок ждут решения автора.
+
+### E-7 P1 «Восток» · основной вход, Земля и свет в кабине
+- status: claimed
+- owner: Codex · 2026-12-30 UTC
+- branch: codex/gagarin-zhizn. Разрешение автора на слияние E-1…7 после проверок. Спуск отдельно.
+- files: BOARD.md, STATE.md, chrono/src/main.ts (только свой вход #gagarin рядом с #gagarin-1961),
+  chrono/src/gagarin-1961/**, chrono/src/gagarin-zhizn/**, chrono/tests/gagarin-zhizn*.test.ts,
+  chrono/tools/zhizn-*.mjs, chrono/briefs/gagarin-zhizn/shag-7/**, docs/chrono/** при выпуске.
+  Сведение прежних записей E-1…6 о правах с main при конфликте в data/research/rights/registry.json,
+  data/research/rights/REGISTRY.md и tools/rights_registry.py. Общие головы вне задачи.
+
