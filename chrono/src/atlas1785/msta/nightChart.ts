@@ -75,26 +75,37 @@ function coat(){
 let head:HTMLCanvasElement,body:HTMLCanvasElement
 function cartographer(c:C,s:Night){
  head??=portrait();body??=coat();hand??=palm();sleeve??=arm()
- const t=s.age,q=position(s),lean=clamp((735-s.lookX)/250,-1,1)
- const nod=Math.atan2(269-q.y,1164-q.x)
- const breath=Math.sin(t*1.74)
- const x=1189-17*lean+4*Math.sin(t*.79),y=262+breath*2+8*lean
+ const t=s.age,q=position(s),lean=clamp((704-s.lookX)/157,-1,1)
+ const breath=Math.sin(t*1.5),turn=Math.atan2(s.lookY-258,1130-s.lookX)
+ const x=1167-20*lean+4*Math.sin(t*.79),y=258+breath*3+7*lean
  c.save();c.translate(x,y)
- c.save();c.rotate(.06+.18*nod+.022*Math.sin(t*1.21))
+ // Pivot around the base of the neck. Glance at the boat first, then
+ // turn the face and let the shoulder follow.
+ c.save();c.translate(13,35)
+ c.rotate(-.79*turn+.056+.031*Math.sin(t*1.21))
+ c.transform(1-.055*lean,0,.053*lean,1,0,0);c.translate(-13,-35)
  c.drawImage(head,-88,-126,201,236.5)
- const wink=.18+.82*fade(Math.abs((t+1.7)%4.13-2.06)*7)
- c.save();c.translate(-44,-4);c.scale(1,wink)
- oval(c,'#e8bb82',0,0,5,1.8)
- oval(c,'#351911',-2,-nod*2,2.3,2.1)
- oval(c,'#ffe1af',-2.6,-.7-nod*2,.92,.94)
- c.restore();c.restore()
- c.drawImage(body,-111,-3+breath,270,480)
+ const wink=.074+.926*fade(Math.abs((t+1.7)%4.13-2.06)*7.7)
+ const glance=clamp((q.y-389)*.027,-1.3,1.45),eye=-2.4+clamp((q.x-675)*.013,-1.5,1.7)
+ c.save();c.translate(-43,-4.8);c.scale(1,wink)
+ brush(c,'#572e1d','M-8 1Q-4 -7 8 -1Q1 5 -8 1')
+ brush(c,'#ffe5b4','M-7 1Q-4 -4 6 -1Q1 2 -7 1')
+ oval(c,'#412818',eye,.49*glance-.4,2.9,2.45)
+ oval(c,'#1c1815',eye-.7,.49*glance-.35,1.7,1.85)
+ oval(c,'#ffedc3',eye-.85,-1.2+.49*glance,.77,.78)
  c.restore()
- // Elbow, cuff and pointer trail the eyes. The tip follows the current
- // position of the player's boat, never the way to the next town.
- const hx=1038-46*lean+Math.sin(t*1.33)*4,hy=394+9*Math.sin(t*.93)+.47*(s.lookY-450)
- const ex=1214+Math.sin(t*1.3)*5,ey=474+breath*5
- const a=Math.atan2(hy-s.lookY,hx-s.lookX),length=Math.max(36,Math.hypot(hx-s.lookX,hy-s.lookY)-58)
+ c.save();c.translate(-43,-10.8-1.9*lean)
+ brush(c,'#402317','M-9 1Q-3 -8 10 0Q-1 -3 -8 3Z')
+ c.restore();c.restore()
+ c.save();c.translate(35,354);c.rotate(-.042*lean+.008*breath);c.translate(-35,-354)
+ c.drawImage(body,-111,-3+breath,270,522)
+ c.restore();c.restore()
+ // The pointer follows only the boat. Its tip stays outside the hull,
+ // including during a sudden reversal at Tver.
+ const hx=1023-48*lean+Math.sin(t*1.33)*4,hy=368+10*Math.sin(t*.93)+.59*(s.lookY-410)
+ const ex=x+49+Math.sin(t*1.3)*4,ey=472+breath*5-5*lean
+ const focusX=q.x*.72+s.lookX*.28,focusY=q.y*.72+s.lookY*.28-34+21*fade((400-q.y)/50)
+ const a=Math.atan2(hy-focusY,hx-focusX),length=Math.max(36,Math.hypot(hx-focusX,hy-focusY)-43)
  c.save();c.translate(ex,ey);c.rotate(.06*lean)
  brush(c,tone(c,-58,-85,114,6,'#4a5a45','#314535','#1b2921','#111c18'),
    'M-59 -86Q-67 -124 -29 -151Q35 -177 54 -101L72 -10Q73 71 -11 57L-47 27Z')
@@ -102,7 +113,8 @@ function cartographer(c:C,s:Night){
  brush(c,'#9c9d7166','M-58 -82Q-64 -141 -19 -151M-36 -49L-43 -28',2.5)
  c.restore()
  c.save();c.translate(hx,hy);c.rotate(a)
- line(c,'#402719',7,55,0,-length,0);line(c,'#cc8e47',3,55,-1,-length,-1)
+ line(c,'#28190752',6,38,9,-length,5)
+ line(c,'#402719',5,55,0,-length,0);line(c,'#ebb56a',2,55,-1,-length,-1)
  oval(c,'#523118',-length,0,7,5);oval(c,'#e0ad61',-length,-2,5,3);c.restore()
  c.save();c.translate(hx,hy);c.scale(-1,1)
  c.rotate(-Math.atan2(ey-hy,ex-hx))
@@ -117,28 +129,41 @@ function cartographer(c:C,s:Night){
 }
 
 
-// Faint watercolour precisely registered to the black line of the river.
-// Short moving strokes carry direction even at the scale of the wall map.
+// Keep the copperplate visible through the blue-green wash. The small
+// streaks follow the very same bend as the boat, in the flow direction.
+const strokes=new WeakMap<typeof tvertsa,Path2D>()
 function flow(c:C,course:typeof tvertsa,t:number,reverse=false){
- const width=course===tvertsa?5.3:6.1
- c.save();c.lineCap='round';c.lineJoin='round';c.beginPath()
- for(const {x,y} of course.points)c.lineTo(x,y)
- c.lineWidth=width+5;c.strokeStyle='#fbedbdc2';c.stroke()
- c.lineWidth=width+1.6;c.strokeStyle='#204343';c.stroke()
- c.lineWidth=width*.78;c.strokeStyle='#529398';c.stroke()
+ c.save();c.lineCap='round';c.lineJoin='round'
+ let route=strokes.get(course)
+ if(!route){
+   route=new Path2D()
+   for(const {x,y} of course.points)route.lineTo(x,y)
+   strokes.set(course,route)
+ }
+ // Feather only the ends of the two Volga washes back into the
+ // original black line. The river itself continues on the print.
+ const wash=(colour:string)=>{
+   if(course!==volgaOut&&course!==volgaIn)return colour
+   const g=course===volgaOut?c.createLinearGradient(0,384,0,332):c.createLinearGradient(0,519,0,564)
+   g.addColorStop(0,colour);g.addColorStop(1,colour.slice(0,7)+'00');return g
+ }
+ c.lineWidth=6;c.strokeStyle=wash('#fbe7adad');c.stroke(route)
+ c.lineWidth=3.8;c.strokeStyle=wash('#113e40');c.stroke(route)
+ c.lineWidth=2.1;c.strokeStyle=wash('#57908a');c.stroke(route)
  c.beginPath()
- for(let j=0;j<course.length;j+=40){
-   const d=(j+(t*22)%40)
-   if(d>course.length)continue
-   const a=course.at(reverse?course.length-d:d),b=course.at(reverse?course.length-d+9:d-9)
+ for(let j=0;j<course.length;j+=31){
+   const d=j+(t*18)%31
+   if(d>course.length+6)continue
+   const a=course.at(reverse?course.length-d:d),b=course.at(reverse?course.length-d+6:d-6)
    c.moveTo(a.x,a.y);c.lineTo(b.x,b.y)
  }
- c.strokeStyle='#fffcdd';c.lineWidth=1.9;c.stroke()
- for(let i=45;i<course.length;i+=126){
-   const a=course.at(reverse?course.length-i:i),b=course.at(reverse?course.length-i+11:i-11)
+ c.strokeStyle=wash('#fff4bc');c.lineWidth=1.35;c.stroke()
+ for(let i=43;i<course.length-15;i+=89){
+   if(course===volgaOut&&i>course.length-49)continue
+   const a=course.at(reverse?course.length-i:i),b=course.at(reverse?course.length-i+8:i-8)
    c.save();c.translate(a.x,a.y);c.rotate(Math.atan2(a.y-b.y,a.x-b.x))
-   patch(c,'#153f3c',8,0,-9,-8,-6,0,-9,8)
-   patch(c,'#fceebf',5,0,-6,-5,-4,0,-6,5)
+   patch(c,'#153f3c',6,0,-7,-6,-5,0,-7,6)
+   patch(c,'#fceebf',3,0,-5,-3,-3,0,-5,3)
    c.restore()
  }
  c.restore()
@@ -158,11 +183,9 @@ function pin(c:C,x:number,y:number){
  oval(c,ink,x,y,8,8);oval(c,tan,x,y,6,6);oval(c,'#8a3519',x,y,4,4)
 }
 function barge(c:C,s:Night){
- const {x,y}=position(s),waterway=s.along<0?volgaOut:tvertsa
- const a=waterway.at(Math.abs(s.along)-21),b=waterway.at(Math.abs(s.along)+21)
- const way=Math.atan2(b.y-a.y,b.x-a.x)+(s.along<0&&s.destination>=0?Math.PI:0)
+ const {x,y}=position(s)
  c.save();c.translate(x,y)
- c.save();c.rotate(way)
+ c.save();c.rotate(s.heading);c.scale(.76,.76)
  c.shadowColor='#4a2510a8';c.shadowBlur=8;c.shadowOffsetY=7
  brush(c,'#ffebba','M-31 -16L16 -16L35 -8L35 8L16 16L-31 16L-36 7L-36 -7Z')
  c.shadowColor='transparent'
@@ -175,8 +198,9 @@ function barge(c:C,s:Night){
  }
  patch(c,'#cd4a28',16,-11,38,0,16,11,20,0)
  c.restore()
- if(!s.drift&&s.along<2&&s.route!==2){
-   const r=37+6*Math.sin(s.age*3)
+ if(s.halo>0){
+   c.globalAlpha*=fade(s.halo)
+   const r=30+4*Math.sin(s.age*3)
    c.strokeStyle='#fff2c5';c.lineWidth=2;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.stroke()
    c.strokeStyle='#7d3c1f';c.lineWidth=1.5;c.beginPath();c.arc(0,0,r+2,0,Math.PI*2);c.stroke()
  }
@@ -184,27 +208,36 @@ function barge(c:C,s:Night){
 }
 function pathOnMap(c:C,s:Night){
  const {age}=s
- const lamp=c.createRadialGradient(586,350,51,619,369,741)
- lamp.addColorStop(0,'#ffedb72b');lamp.addColorStop(.64,'#ead5a42e');lamp.addColorStop(1,'#52270455')
+ const lamp=c.createRadialGradient(629,383,41,597,359,746)
+ lamp.addColorStop(0,'#ffebbd39');lamp.addColorStop(.6,'#f9dea84f');lamp.addColorStop(1,'#592d0a68')
  c.fillStyle=lamp;c.fillRect(0,0,1280,720)
  flow(c,volgaOut,age);flow(c,volgaIn,age);flow(c,tvertsa,age,true);flow(c,msta,age)
- if(s.route===2)flow(c,mill,age)
- line(c,ink,1,585,304,504,330)
- line(c,ink,1,484,484,566,506)
- for(const [x,y] of [[780,485],[566,506],[504,330]])pin(c,x,y)
- tag(c,'Тверь',803,423)
- tag(c,'Торжок',439,480,false,25)
- tag(c,'Вышний Волочёк',688,280,false,30)
- tag(c,'Тверца',461,399,false,25)
- tag(c,'Волга',915,540,false,25)
- tag(c,'Мста',327,199,false,25)
- if(s.drift)tag(c,'К Каспию',880,331,true)
- if(s.route===2)tag(c,'К Ильменю',143,152,true,25)
- barge(c,s)
- if(Math.hypot(s.x-s.lookX,s.y-s.lookY)>44){
-   oval(c,'#37220c',s.x,s.y,6,6)
-   oval(c,tan,s.x,s.y,4,4)
+ const marker=fade((Math.hypot(s.penX-s.lookX,s.penY-s.lookY)-36)/23)
+ if(marker>0){
+   c.save();c.globalAlpha*=marker
+   c.strokeStyle='#27170b';c.lineWidth=3;c.beginPath();c.arc(s.penX,s.penY,8,0,Math.PI*2);c.stroke()
+   c.strokeStyle=tan;c.lineWidth=1.6;c.stroke()
+   c.restore()
  }
+ if(s.ilmen>0){
+   c.save();c.globalAlpha*=fade(s.ilmen)
+   flow(c,mill,age);tag(c,'К Ильменю',191,332,true,25)
+   c.restore()
+ }
+ if(s.caspy>0){
+   c.save();c.globalAlpha*=fade(s.caspy);tag(c,'К Каспию',925,273,true,25);c.restore()
+ }
+ for(const [x,y,u,v] of [[545,471,592,441],[631,301,559,346],[739,485,708,430],[516,400,584,390],[866,475,784,432],[391,286,415,231]]){
+   line(c,'#ffebc1ab',3,x,y,u,v);line(c,ink,1.15,x,y,u,v)
+ }
+ for(const [x,y] of [[708,430],[592,441],[559,346]])pin(c,x,y)
+ tag(c,'Тверь',764,499)
+ tag(c,'Торжок',506,482,false,26)
+ tag(c,'Вышний Волочёк',706,285,false,29)
+ tag(c,'Тверца',474,402,false,25)
+ tag(c,'Волга',903,483,false,25)
+ tag(c,'Мста',360,296,false,25)
+ barge(c,s)
  cartographer(c,s)
 }
 
@@ -314,7 +347,7 @@ function experiments(c:C,s:Night){
 }
 export function nightChart(c:C,s:Night){
  c.save()
- engraving(c)
+ engraving(c,s.time)
  if(s.stage===4)experiments(c,s)
  else pathOnMap(c,s)
  c.restore()

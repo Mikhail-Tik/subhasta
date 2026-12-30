@@ -101,8 +101,8 @@ describe('Ночной рейс по Мсте',()=>{
  })
  it('ошибка на гравюре сносит груз, курс можно исправить рукой',()=>{
    const s=initial();s.stage=2;action(s)
-   touch(s,922,484);run(s,1);expect(s.along).toBeLessThan(-80)
-   touch(s,570,501);run(s,2);touch(s,506,328);run(s,1)
+   touch(s,800,436);run(s,1);expect(s.along).toBeLessThan(-80)
+   touch(s,592,441);run(s,2);touch(s,559,346);run(s,1)
    expect(s.route).toBe(2);action(s);expect(s.stage).toBe(4)
  })
  it('кувшин плавно догоняет резкий жест, наклон и уход за край занимают несколько кадров',()=>{

@@ -22,7 +22,7 @@ export function plan(c:C,s:Night){
  c.beginPath();c.roundRect(120,129,1040,402,6);c.fill()
  c.shadowBlur=0
  c.save();c.globalAlpha=.115;c.clip()
- engraving(c);c.restore()
+ engraving(c,s.time);c.restore()
  c.strokeStyle='#977245';c.lineWidth=1.5;c.strokeRect(134,143,1012,374)
  for(let i=0;i<13;i++)line(c,'#7942171e',1,158,176+25*i,1122,176+25*i)
  for(let i=0;i<25;i++)line(c,'#7942171e',1,187+i*37.75,163,187+i*37.75,493)
