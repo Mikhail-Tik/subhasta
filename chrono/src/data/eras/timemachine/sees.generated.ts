@@ -65,6 +65,10 @@ export const SEES: Readonly<Record<string, Readonly<Record<string, readonly stri
  "kyiv-988": {
   "tent": ["shore"]
  },
+ "torzhok-1812": {
+  "yard": ["room"],
+  "room": ["yard"]
+ },
  "pushkin-mikhailovskoe-1825": {
   "study": ["nanny"]
  },

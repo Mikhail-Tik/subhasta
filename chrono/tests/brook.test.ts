@@ -3,9 +3,9 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import grounds from '../src/data/eras/1812/grounds.generated.json';
-import { type Brook, brookGeometry, BrookMap, BrookWindow, courses, crossings, townBrooks } from '../src/field3d/brook';
+import { type Brook, brookGeometry, BrookMap, brookMaterial, BrookWindow, courses, crossings, townBrooks } from '../src/field3d/brook';
 import { City } from '../src/field3d/city';
-import { Ground, type GroundManifest } from '../src/field3d/ground';
+import { Ground, type GroundManifest, TERRAIN_FS } from '../src/field3d/ground';
 import { readPlan } from '../src/field3d/plan1812';
 import { buildRoads, buildWorks, worksMaterial } from '../src/field3d/works';
 import { groundOf, planOf, relief } from './relief';
@@ -41,6 +41,26 @@ describe('the brooks of a field', () => {
     const { g, run } = await read('borodino'), geo = brookGeometry(g, run), p = geo.getAttribute('position');
     for (let k = 0; k < p.count; k += 7) { const d = p.getY(k) - g.heightAt(p.getX(k), p.getZ(k)); expect(d).toBeGreaterThan(0); expect(d).toBeLessThan(1.6); }
     expect(geo.index!.count / 3).toBeLessThan(300_000);
+  });
+
+  /* L-130: the land folds between two points of a course, and a wedge of stubble stood across the water (up to 0.46 m over it) */
+  it('has no ground standing through it, however the land folds, and still lies close to it', async () => {
+    for (const id of ['borodino', 'austerlitz']) {
+      const { g, run } = await read(id), geo = brookGeometry(g, run), p = geo.getAttribute('position').array, ix = geo.index!.array;
+      let all = 0, over = 0, most = 0;
+      for (let t = 0; t < ix.length; t += 3) for (const [u, v, w] of [[1 / 3, 1 / 3, 1 / 3], [0.5, 0.5, 0], [0.5, 0, 0.5], [0, 0.5, 0.5], [0.7, 0.15, 0.15], [0.15, 0.7, 0.15], [0.15, 0.15, 0.7]] as const) {
+        const at = (k: number): number => p[ix[t]! * 3 + k]! * u + p[ix[t + 1]! * 3 + k]! * v + p[ix[t + 2]! * 3 + k]! * w, up = g.heightAt(at(0), at(2)) - at(1);
+        all++; if (up > 0) { over++; most = Math.max(most, up); }
+      }
+      expect(over / all, id).toBeLessThan(0.0002); expect(most, id).toBeLessThan(0.12); geo.dispose();
+    }
+  }, 60000);
+  it('is no hose: each bank gives way and draws in by itself, and both have the light of the field beside them', () => {
+    const fs = brookMaterial({}).fragmentShader, m = /vec3 light = uSky \* ([.\d]+) \+ uSunColour \* \(min\(max\(uSun\.y, 0\.\) \/ \.08, 1\.\) \* lit \* ([.\d]+)\);/.exec(fs)!;
+    const land = /amb \* \(([.\d]+) - [.\d]+ \* under\) \+ uSunColour \* \(rel \* ([.\d]+)/.exec(TERRAIN_FS)!;
+    expect(m.slice(1).map(Number)).toEqual(land.slice(1).map(Number));
+    for (const k of ['pinch', 'wide', 'bare']) expect(fs).toMatch(new RegExp(`float ${k} = [^;]*mix\\(surfNoise\\(p \\* ([.\\d]+) \\+ ([.\\d]+)\\), surfNoise\\(p \\* \\1 \\+ (?!\\2\\))[.\\d]+\\), side\\)`));
+    expect(fs).toContain('ragged * near_');                         /* from the air it is an even thread again, or it would flicker */
   });
 
   it('tells how far the water is, and the grass one and the same window from any way there', async () => {
