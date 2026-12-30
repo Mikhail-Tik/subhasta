@@ -8,7 +8,7 @@ export type Position=[number,number];
 const rows=Array.from({length:arsenic-zinc+1},(_,i)=>i+zinc);
 const face=(e:Element,formula:string)=>`<span>${e.sign}</span><b>${String(e.weight).replace('.',',')}</b><em>${formula}</em>`;
 const centre=(el:HTMLElement):Position=>{const b=el.getBoundingClientRect();return [b.left+b.width*.5,b.top+b.height*.5]};
-const life='В аккумуляторах пробуют заменить литий натрием. Оба образуют ионы с зарядом +1.';
+const life='Так ищут замену литию в аккумуляторах. У родственного натрия тоже есть ион с зарядом +1.';
 
 export function cards(root:HTMLElement,signal:AbortSignal,play:(key:Touch,gain?:number,rate?:number)=>void,replay:()=>void) {
   const area=document.createElement('section');
@@ -60,7 +60,7 @@ export function cards(root:HTMLElement,signal:AbortSignal,play:(key:Touch,gain?:
     }
     el('.mf-title').textContent=light?'Свойства повторяются. Пустое место можно предсказать.':
       p==='quiet'?'Их ещё никто не видел':blank?(state.blanks.length?'Положи вторую карточку':'Положи чистые карточки в пропуски'):'Куда поставить мышьяк As?';
-    note.textContent=state.note||(light?life:p==='quiet'?'На старом листке у двух мест стоят вопросы.':
+    note.textContent=state.note||(light?life:p==='quiet'?'Два места для ещё неизвестных элементов.':
       blank?'В NH₃, PH₃ и AsH₃ по три атома водорода.':'По массе мышьяк идёт сразу за цинком.');
     pack.hidden=!blank;next.hidden=p!=='quiet';undo.hidden=!history.length;
     again.hidden=door.hidden=!light;

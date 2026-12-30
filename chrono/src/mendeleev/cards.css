@@ -45,3 +45,4 @@
 }
 @media(max-height:500px) and (min-aspect-ratio:1/1){.mp .mf-buttons{font-size:.92em;margin-top:.4em}.mp .mf-speech{font-size:4vh}}
 @media(prefers-reduced-motion:reduce){.mp .ml-final .mf-ga{animation:none}.mp .ml-final .mf-as{transition:none}}
+.mp .ml-final .mf-slot:disabled{pointer-events:none;cursor:default}
