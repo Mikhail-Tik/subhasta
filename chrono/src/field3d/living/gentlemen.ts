@@ -6,6 +6,7 @@ import type { Body, Motion } from './data';
 import { cloth } from './look';
 import { makePerson, type Dress, type Looks, type Person } from './person';
 import type { V } from './q';
+import type { Worn } from './man';
 
 const wool = (color: number, more: object = {}, snow = 0): THREE.Material => shines(cloth({ color, kind: 1, dust: 0, rough: 0.96, ...more }), { nap: 0.082, snow });
 const leather = (color: number, rough: number, snow = 0): THREE.Material => shines(cloth({ color, kind: 1, dust: 0, rough }), { gloss: 0.1, snow });
@@ -19,7 +20,7 @@ export const dressed = (s: Suit): Dress => (th) => [
   ...(s.coat === 'greatcoat' ? [{ part: 'cape', material: wool(s.color) }] : []),
 ];
 const face = { jaw: 1, nose: 1, brow: 1, long: 1, wide: 1, cheek: 0.2, noseLen: 1, bulb: 0.4, forehead: 0.2, rough: 0.3 };
-export interface Gentleman { looks: Looks; suit: Suit; hat: 'top' | 'forage' | null; /** how high he is, m, with his boots off */ high: number }
+export interface Gentleman { looks: Looks; suit: Suit; hat: 'top' | 'forage' | null; /** other clothes than the suit's own */ dress?: (list: Worn[]) => Worn[]; /** how high he is, m, with his boots off */ high: number }
 export const DARCHIAC: Gentleman = { high: 1.74, hat: 'top', suit: { coat: 'frock', color: 0x2a2d3b, collar: 0x14141a, trousers: 0x37373c, gloves: 0x54473a, buttons: 0x0b0b0e },
   looks: { id: 'darchiac', seed: 23, own: 'darchiac', shape: { thin: 0.5 }, face, old: 0.2, skin: 0xd8ae92, hair: 0x2e2018, tips: 0x5a4130, iris: 0x4c4234, beard: 0.5, shaven: 'whiskers', cut: 0.55, shirt: 0, trousers: 0, belt: 0 } };
 export const DANTES: Gentleman = { high: 1.8, hat: 'forage', suit: { coat: 'greatcoat', color: 0x77766f, collar: 0x6c6b65, trousers: 0x4a4e58, gloves: 0x4e4236, buttons: 0xb9bcc2 },
@@ -86,7 +87,7 @@ export interface Dressed { person: Person; hat: THREE.Group | null; /** sets the
 export function gentleman(body: Body, motion: Motion, g: Gentleman): Dressed {
   /* (his height by that of his eyes: the body's own tall or short net, as much of it as it takes) */
   const base = body.joints[body.index.eyeL!]![1]! / 0.936, want = g.high - base, tall = body.jointsBy[body.shapes.indexOf('tall')]![body.index.eyeL!]![1]! / 0.936, short = -body.jointsBy[body.shapes.indexOf('short')]![body.index.eyeL!]![1]! / 0.936;
-  const looks: Looks = { ...g.looks, shape: { ...g.looks.shape, ...(want > 0 ? { tall: want / tall } : { short: -want / short }) } }, person = makePerson(body, motion, looks, dressed(g.suit)), h = g.hat ? hat(g.hat, person.brim) : null, head = body.index.head!, rig = person.man.rig;
+  const looks: Looks = { ...g.looks, shape: { ...g.looks.shape, ...(want > 0 ? { tall: want / tall } : { short: -want / short }) } }, own = dressed(g.suit), person = makePerson(body, motion, looks, g.dress ? (th, J) => g.dress!(own(th, J)) : own), h = g.hat ? hat(g.hat, person.brim) : null, head = body.index.head!, rig = person.man.rig;
   person.man.group.traverse((o) => { if (o instanceof THREE.Mesh) for (const m of [o.material].flat() as THREE.Material[]) if (!m.userData.sky) { m.userData.sky = 1; skylit(m, person.crown[1], SHEEN.get(m) ?? {}); } });
   /* (these two weighed faces frown of themselves: the forehead is let go, the inner ends of the brows come up a little, as a tired man's) */
   if (g.looks.own) person.mood.uFeel.value.set(0, 0.16, 0.3, 0);

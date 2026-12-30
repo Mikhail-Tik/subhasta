@@ -68,7 +68,7 @@ function lay(b) { /* how each of our bones is turned to lie as its joint does in
 function plant(n, p, Wf, feet) {
   ['L', 'R'].forEach((s, side) => {
     const A = [], T = [], yaw = [];
-    for (let f = 0; f < n; f++) { const W = Wf[f], h = [p[3 * f], p[3 * f + 1], p[3 * f + 2]], go = (from, a, b, w) => { const o0 = M.qrot(W[w], M.sub(R[b], R[a])); return from.map((x, k) => x + o0[k]); }; const th = go(h, 'sp1', 'thigh' + s, 'hips'), kn = go(th, 'thigh' + s, 'shin' + s, 'thigh' + s), an = go(kn, 'shin' + s, 'foot' + s, 'shin' + s); A.push(an); T.push(go(an, 'foot' + s, 'toe' + s, 'foot' + s)); const d = M.qrot(W['foot' + s], [0, 0, 1]); yaw.push(Math.atan2(d[0], d[2])); }
+    for (let f = 0; f < n; f++) { const W = Wf[f], h = [p[3 * f], p[3 * f + 1], p[3 * f + 2]], go = (from, a, b, w) => { const o0 = M.qrot(W[w], M.sub(R[b], R[a])); return from.map((x, k) => x + o0[k]); }; const th = go(h, 'hips', 'thigh' + s, 'hips'), kn = go(th, 'thigh' + s, 'shin' + s, 'thigh' + s), an = go(kn, 'shin' + s, 'foot' + s, 'shin' + s); A.push(an); T.push(go(an, 'foot' + s, 'toe' + s, 'foot' + s)); const d = M.qrot(W['foot' + s], [0, 0, 1]); yaw.push(Math.atan2(d[0], d[2])); }
     const sp = (Q, f) => { const a = Q[Math.max(0, f - 1)], b = Q[Math.min(n - 1, f + 1)]; return (Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) * FPS) / 2; }, still = Array.from({ length: n }, (_, f) => sp(A, f) < 0.1 && sp(T, f) < 0.12);
     const runs = []; for (let f = 0; f < n; ) { if (!still[f]) { f++; continue; } let e = f; while (e < n && still[e]) e++; if (e - f >= 5) runs.push([f, e - 1]); f = e; }
     if (!runs.length) runs.push([0, n - 1]);
