@@ -1,0 +1,124 @@
+bank n = 3522 distinct = 3522
+[{"codec_name": "h264", "width": 1280, "height": 720, "r_frame_rate": "30/1", "duration": "117.400000", "nb_frames": "3522", "side_data_list": [{}]}, {"codec_name": "aac", "sample_rate": "48000", "r_frame_rate": "0/0", "duration": "117.400000", "nb_frames": "5505"}]
+sha256 a906d57b2333a2262be3cfcb5491b911ef66dc3900ef0ba1203e22b8793ef2b0
+{'fps': 30, 'seconds': 117.4, 'frames': 3522, 'maxClockError': 8.00540189693777e-14, 'maxCalls': 129, 'maxTris': 2492768, 'audio': {'bytes': 5635200, 'events': 163, 'rate': 24000}, 'peakCallsAt': 85.56666666666666, 'peakTrisAt': 85.56666666666666}
+
+{
+ "bytes": 28286924,
+ "source_clock_error": 8.00540189693777e-14,
+ "input_i": -16.07,
+ "input_tp": -2.67,
+ "input_lra": 8.5,
+ "touch": {
+  "key": "lake0",
+  "frame": 27,
+  "at": 0.91,
+  "frameMs": 23.33,
+  "attackMs": 3.11,
+  "lagMs": 26.44
+ },
+ "sand": {
+  "n": 20,
+  "below_threshold": 0,
+  "frame_ms": {
+   "median": 0.0,
+   "p95": 28.22,
+   "max": 28.82
+  },
+  "onset_ms": {
+   "median": 0.28,
+   "p95": 0.34,
+   "max": 0.34
+  },
+  "total_ms": {
+   "median": 0.34,
+   "p95": 28.4,
+   "max": 29.14
+  }
+ },
+ "contacts": {
+  "n": 139,
+  "below_threshold": 0,
+  "frame_ms": {
+   "median": 10,
+   "p95": 29.99,
+   "max": 33
+  },
+  "onset_ms": {
+   "median": 1.84,
+   "p95": 12.2,
+   "max": 12.2
+  },
+  "total_ms": {
+   "median": 11.86,
+   "p95": 30.18,
+   "max": 38.15
+  }
+ },
+ "clothes": {
+  "n": 14,
+  "below_threshold": 0,
+  "frame_ms": {
+   "median": 16.66,
+   "p95": 30,
+   "max": 30
+  },
+  "onset_ms": {
+   "median": 0.88,
+   "p95": 3.4,
+   "max": 3.4
+  },
+  "total_ms": {
+   "median": 17.16,
+   "p95": 31.41,
+   "max": 31.41
+  }
+ },
+ "splashes": {
+  "n": 116,
+  "below_threshold": 0,
+  "frame_ms": {
+   "median": 10.0,
+   "p95": 26.67,
+   "max": 33
+  },
+  "onset_ms": {
+   "median": 1.86,
+   "p95": 12.2,
+   "max": 12.2
+  },
+  "total_ms": {
+   "median": 11.86,
+   "p95": 28.46,
+   "max": 38.15
+  }
+ },
+ "all_events": {
+  "n": 163,
+  "below_threshold": 0,
+  "frame_ms": {
+   "median": 10,
+   "p95": 28.82,
+   "max": 33
+  },
+  "onset_ms": {
+   "median": 1.79,
+   "p95": 12.2,
+   "max": 95.69
+  },
+  "total_ms": {
+   "median": 11.8,
+   "p95": 30.29,
+   "max": 102.56
+  }
+ }
+}
+
+stream,h264,2560,800,30/1,20.000000,600
+stream,aac,48000,0/0,20.000000,939
+format,18883316
+vstrecha n = 600 distinct = 600
+ad371e2ded2ac196bd4a8f11cb46b6d27ca91dddbd85c5b1d28265ed480846b8  vstrecha.mp4
+	"input_i" : "-16.07",
+	"input_tp" : "-4.40",
+	"input_lra" : "8.50",

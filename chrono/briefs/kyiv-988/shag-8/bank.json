@@ -1,0 +1,49 @@
+{
+  "fps": 30,
+  "seconds": 117.4,
+  "frames": 3522,
+  "maxClockError": 8.00540189693777e-14,
+  "maxCalls": 129,
+  "maxTris": 2492768,
+  "audio": {
+    "bytes": 5635200,
+    "events": 163,
+    "rate": 24000
+  },
+  "peakCallsAt": 85.56666666666666,
+  "peakTrisAt": 85.56666666666666,
+  "intervals": [
+    {
+      "at": 0,
+      "action": "touch",
+      "meeting": "",
+      "frames": 180,
+      "calls": 81,
+      "triangles": 2161018
+    },
+    {
+      "at": 6,
+      "action": "bank",
+      "meeting": "",
+      "frames": 2223,
+      "calls": 81,
+      "triangles": 2197324
+    },
+    {
+      "at": 80.1,
+      "action": "wander",
+      "meeting": "",
+      "frames": 720,
+      "calls": 129,
+      "triangles": 2492768
+    },
+    {
+      "at": 104.1,
+      "action": "son",
+      "meeting": "",
+      "frames": 399,
+      "calls": 105,
+      "triangles": 2246548
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "bytes": 28286924,
+  "source_clock_error": 8.00540189693777e-14,
+  "input_i": -16.07,
+  "input_tp": -2.67,
+  "input_lra": 8.5,
+  "touch": {
+    "key": "lake0",
+    "frame": 27,
+    "at": 0.91,
+    "frameMs": 23.33,
+    "attackMs": 3.11,
+    "lagMs": 26.44
+  },
+  "sand": {
+    "n": 20,
+    "below_threshold": 0,
+    "frame_ms": {
+      "median": 0.0,
+      "p95": 28.22,
+      "max": 28.82
+    },
+    "onset_ms": {
+      "median": 0.28,
+      "p95": 0.34,
+      "max": 0.34
+    },
+    "total_ms": {
+      "median": 0.34,
+      "p95": 28.4,
+      "max": 29.14
+    }
+  },
+  "contacts": {
+    "n": 139,
+    "below_threshold": 0,
+    "frame_ms": {
+      "median": 10,
+      "p95": 29.99,
+      "max": 33
+    },
+    "onset_ms": {
+      "median": 1.84,
+      "p95": 12.2,
+      "max": 12.2
+    },
+    "total_ms": {
+      "median": 11.86,
+      "p95": 30.18,
+      "max": 38.15
+    }
+  },
+  "clothes": {
+    "n": 14,
+    "below_threshold": 0,
+    "frame_ms": {
+      "median": 16.66,
+      "p95": 30,
+      "max": 30
+    },
+    "onset_ms": {
+      "median": 0.88,
+      "p95": 3.4,
+      "max": 3.4
+    },
+    "total_ms": {
+      "median": 17.16,
+      "p95": 31.41,
+      "max": 31.41
+    }
+  },
+  "splashes": {
+    "n": 116,
+    "below_threshold": 0,
+    "frame_ms": {
+      "median": 10.0,
+      "p95": 26.67,
+      "max": 33
+    },
+    "onset_ms": {
+      "median": 1.86,
+      "p95": 12.2,
+      "max": 12.2
+    },
+    "total_ms": {
+      "median": 11.86,
+      "p95": 28.46,
+      "max": 38.15
+    }
+  },
+  "all_events": {
+    "n": 163,
+    "below_threshold": 0,
+    "frame_ms": {
+      "median": 10,
+      "p95": 28.82,
+      "max": 33
+    },
+    "onset_ms": {
+      "median": 1.79,
+      "p95": 12.2,
+      "max": 95.69
+    },
+    "total_ms": {
+      "median": 11.8,
+      "p95": 30.29,
+      "max": 102.56
+    }
+  }
+}
