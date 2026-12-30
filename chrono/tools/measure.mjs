@@ -98,7 +98,7 @@ if (!browser) {
   add(['draw calls, titles, requests, errors', 'not measured', 'no browser here', true]);
 } else {
   const server = given ? null : await serve(docs);
-  const url = given ?? `http://127.0.0.1:${server.address().port}/chrono/index.html`;
+  const url = given ?? `http://127.0.0.1:${server.address().port}/chrono/index.html?all`;
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   page.setDefaultTimeout(240000);
   const errors = [], outside = [];

@@ -57,8 +57,9 @@ export class WayLine {
   across = false;
   /** L-117: a line whose points say themselves how far along each of them is */
   static along(p: WayLine['p']): WayLine { const l = new WayLine([]); l.p.push(...p); l.across = true; (l as { length: number }).length = p.at(-1)?.s ?? 0; return l; }
-  /** `turns`: the points of the way in order; its corners are rounded (14 m, between houses 2.5 to 5, or less where the stretches are short). */
-  constructor(turns: Turn[]) {
+  /** `turns`: the points of the way in order; its corners are rounded (14 m, between houses 2.5 to 5, or less where the stretches are short).
+   *  `even` (L-132): the points lie on a curve already — the way turns evenly from one to the next, not by a jerk at each of them. */
+  constructor(turns: Turn[], even = false) {
     const t = turns.filter((q, i) => i === 0 || Math.hypot(q.x - turns[i - 1]!.x, q.z - turns[i - 1]!.z) > 0.5);
     const put = (x: number, z: number, y: number, yaw: number, narrow: number): void => {
       const was = this.p.at(-1);
@@ -68,7 +69,7 @@ export class WayLine {
       const a = t[i - 1], b = t[i + 1], y = q.y ?? NONE, narrow = q.narrow ?? 1;
       if (!a || !b) { put(q.x, q.z, y, a ? heading(a, q) : b ? heading(q, b) : 0, narrow); return; }
       const h0 = heading(a, q), h1 = heading(q, b), turn = wrap(h1 - h0);
-      if (Math.abs(turn) < 0.05 || q.y !== undefined) { put(q.x, q.z, y, h0 + turn / 2, narrow); return; }
+      if (even || Math.abs(turn) < 0.05 || q.y !== undefined) { put(q.x, q.z, y, h0 + turn / 2, narrow); return; }
       const La = Math.hypot(q.x - a.x, q.z - a.z), Lb = Math.hypot(b.x - q.x, b.z - q.z), d = Math.min((narrow < 0.7 ? 2.5 : q.narrow !== undefined ? 5 : 14) * Math.tan(Math.min(Math.abs(turn), 2.6) / 2), La * 0.45, Lb * 0.45);
       if (narrow < 1 && Math.abs(turn) < 0.35) { put(q.x, q.z, y, h0 + turn / 2, narrow); return; }
       const p0 = { x: q.x + ((a.x - q.x) * d) / La, z: q.z + ((a.z - q.z) * d) / La }, p1 = { x: q.x + ((b.x - q.x) * d) / Lb, z: q.z + ((b.z - q.z) * d) / Lb };

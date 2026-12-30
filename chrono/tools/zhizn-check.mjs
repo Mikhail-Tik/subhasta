@@ -59,7 +59,7 @@ try {
     await page.screenshot({type:'jpeg',quality:95,path:join(dir,name+'.jpg')});
   };
   const primary=process.argv.includes('--seven');
-  await page.goto(origin+'/chrono/index.html'+(primary?'#gagarin':'?view=zhizn'+(process.env.PROFILE?'&profile':'')+'#gagarin-1961'));
+  await page.goto(origin+'/chrono/index.html?all'+(primary?'#gagarin':'&view=zhizn'+(process.env.PROFILE?'&profile':'')+'#gagarin-1961'));
   await page.waitForFunction(()=>window.__life);
   const seek=async s=>page.evaluate(s=>window.__life.seek(s,true),s);
   const flag=n=>process.argv.includes('--'+n);

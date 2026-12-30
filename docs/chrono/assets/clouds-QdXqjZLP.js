@@ -1,0 +1,1 @@
+var e=new URL(`clouds-DVbVoYve.dat`,import.meta.url).href;export{e as t};
