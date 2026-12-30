@@ -4,7 +4,7 @@ import {fade} from './pilot'
 import {group,hillside,shelf} from './shoreArt'
 
 function distance(){
-  const c=paper(2070,400),r=random(38)
+  const c=paper(2070,270),r=random(38)
   c.fillStyle=grad(c,0,295,'#6d91a1','#bdc5bd','#f4d098','#ffe4b3')
   c.fillRect(0,0,2070,400)
   for(let i=0;i<4700;i++){
@@ -37,7 +37,7 @@ const right=[0,3,2,4,3,0,2,1,2,0,3,2,4,0,2,0,3,1,2,3,0]
 export function valley(){
   const sky=distance()
   const banks=[[-1,left],[1,right]] as const
-  const images=banks.map(([side])=>Array.from({length:side<0?4:5},(_,i)=>group(i,side<0)))
+  const images=banks.map(([side])=>Array.from({length:side<0?4:5},(_,i)=>side<0&&!i?null:group(i,side<0)))
   const meadow=banks.map(([s])=>hillside(s<0))
   const margin=banks.map(([s])=>[0,1,2].map(seed=>shelf(seed,s<0)))
   function shore(c:C,p:Hull,pan:number,h:number){
@@ -56,6 +56,7 @@ export function valley(){
       c.save()
       c.beginPath()
       c.moveTo(limit+10,-180)
+      let bottom=0
       const far=p.z+236
       const farX=(bank(far)+s*(center(far)-pos))*760/240.2
       c.lineTo(farX,-180)
@@ -63,11 +64,14 @@ export function valley(){
         const k=760/(d-p.z+4.2)
         const x=(bank(d)+.63+s*(center(d)-pos))*k
         const y=(head-surface(land,d,s))*k
+        bottom=Math.max(bottom,y)
         c.lineTo(x,y)
         if(x>limit+25&&d-p.z<22)break
       }
       c.closePath();c.clip()
-      c.drawImage(meadow[id],farX-111,-82)
+      const field=meadow[id]
+      c.drawImage(field,farX-111,-82)
+      if(bottom>=397)c.drawImage(field,0,479,1152,1,farX-111,397,1152,341)
       c.restore()
       const stride=l?13:12
       const offset=l?4:8
@@ -81,7 +85,7 @@ export function valley(){
         if(dz<=-4)break
         const k=760/(dz+4.2)
         const x=(bank(d)+s*(center(d)-pos))*k
-        if(x-(next?1:2)*k>limit)continue
+        if(x-(next?.7:.25)*k>limit)continue
         const y=(head-surface(land,d,s))*k
         if(next){
           c.globalAlpha=fade((92-dz)/36)
@@ -89,10 +93,11 @@ export function valley(){
           continue
         }
         const kind=kinds[(i+p.leg*(l?3:2))%kinds.length]
-        if(l&&kind===0)continue
-        const {art,depth}=images[id][kind]
+        const image=images[id][kind]
+        if(!image)continue
+        const {art,depth}=image
         c.globalAlpha=fade((185-dz)/121)
-        c.drawImage(art,x-2*k,y-depth*k,18*k,(depth+3)*k)
+        c.drawImage(art,x-.25*k,y-depth*k,13.5*k,(depth+.25)*k)
       }
       c.restore()
     }

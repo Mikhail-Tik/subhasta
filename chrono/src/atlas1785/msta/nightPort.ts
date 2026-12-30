@@ -9,7 +9,7 @@ const {sin,cos,atan2,hypot}=Math
 
 // A reconstructed river landing in the timber suburb above Smolny.
 // The houses and the arrangement of the working quay are conjectural.
-function* bank(){
+function* bank(chimneys:XY[]){
  const c=paper(1280,293),r=random(245)
  yield* dawn(c,652,174,true)
  for(let j=0;j<4;j++){
@@ -35,6 +35,7 @@ function* bank(){
    line(c,'#39281975',1.2,-1,-n,w*1.11,-n)
    line(c,'#ffcc8575',.9,1,-n-1,w*.65,-n-1)
   }
+  if(i===1||i===14||i===19)chimneys.push([x+w*.75+2,y-h-24])
   c.fillStyle='#766350';c.fillRect(w*.75,-h-24,4,17)
   line(c,'#594639',2,w*.75-1,-h-24,w*.75+5,-h-24)
   patch(c,'#45392e',-.11*w,-h+3,w*.34,-h-18,w*.77,-h+3)
@@ -157,7 +158,22 @@ function* boards(){
  c.fillStyle=grad(c,402,301,'#ffd97d33','#a074450e','#2d1c12a9');c.fillRect(0,403,1280,317)
  cord(c,-31,303,119,376,10)
  cord(c,1153,393,1312,316,9)
- timberPost(c,118,430,.91);timberPost(c,1160,458,1.12)
+ // A short slope down from the barge, with cleats nailed across four planks.
+ brush(c,'#2c1b13a8','M119 400L628 515L658 532L137 476Z')
+ beam(c,116,426,611,536,17,169,true)
+ for(let j=-2;j<2;j++){
+  const dy=14*j+6
+  beam(c,114,395+dy,612,506+dy,15,171+j,true)
+ }
+ for(let j=0;j<9;j++){
+  const x=138+j*56,y=ground(x)
+  beam(c,x+7,y-26,x-6,y+26,6,241+j)
+  for(const d of [-15,14]){
+   oval(c,'#422819',x-d*.25,y+d,1.9,1.3)
+   oval(c,'#e6bd7a',x-d*.25,y+d-1,.8,.5)
+  }
+ }
+ timberPost(c,86,452,.91);timberPost(c,1183,458,1.12)
  for(let i=0;i<130;i++){
   const x=606+r()*460,y=474+r()*55
   line(c,i%2?'#ffda8d95':'#4a241477',1+r()*.9,x,y,x+4*r(),y+2*r())
@@ -174,8 +190,9 @@ function link(c:C,x:number,y:number,u:number,v:number,draw:()=>void){
  c.scale(hypot(v-y,u-x)/60,1)
  draw();c.restore()
 }
-function shoe(c:C,x:number,y:number,up:number,sign:number){
- c.save();c.translate(x,y-up);c.scale(sign,1)
+const ground=(x:number)=>405+Math.min(1,(x-158)/446)*99
+function shoe(c:C,x:number,y:number,up:number){
+ c.save();c.translate(x,y-up);c.rotate(.22*clamp((605-x)/34)+up*.009)
  brush(c,grad(c,-28,30,'#5f3c27','#402419','#231911','#18110f'),
   'M-12 -32L12 -31L11 -24L15 -15L25 -9Q41 -8 38 0L9 0L4 -2L-1 0L-10 0L-14 -9L-10 -20Z')
  brush(c,'#b07a4a','M-11 -22L10 -19M-3 -15Q9 -21 14 -14M19 -9L31 -7',1.2)
@@ -185,13 +202,17 @@ function shoe(c:C,x:number,y:number,up:number,sign:number){
 type Stance={x:number,y:number,a:number,r:boolean,foot1:number,foot2:number,step1:number,step2:number}
 function loader(c:C,p:Stance,t:number){
  const {x,y,a,r}=p,shirt=r?moss:madder
- const dir=r?-1:1,sole=r?505:471
- oval(c,'#2116075a',x+47,sole,128,12,.013)
- oval(c,'#20140677',x,sole,67,6)
+ const tilt=.22*clamp((607-x)/64)
+ oval(c,'#2116075a',x+54,ground(x+54),121,12,tilt)
  for(const d of [-1,1]){
   const boot=d>0?p.foot2:p.foot1,up=d>0?p.step2:p.step1
-  const knee=boot+dir*(7+.33*(131-sole+y))-dir*up*.28
-  const middle=sole-68-up*.52
+  const sole=ground(boot)+3*d
+  oval(c,'#2415078c',boot+8,sole+2,33,5-up*.15,.22*clamp((607-boot)/45))
+  // The supporting sole stays fixed. Solve the bent knee from ankle and hip.
+  const dx=boot-x-15*d,dy=sole-16-up-y
+  const dist=Math.max(1,hypot(dx,dy)),rise=Math.sqrt(Math.max(30,56*56-dist*dist*.25))
+  const knee=x+15*d+dx*.5+rise*dy/dist
+  const middle=y+dy*.5-rise*dx/dist
   link(c,x+15*d,y,knee,middle,()=>{
    brush(c,grad(c,-24,48,'#937552','#5c4937','#392f24','#251d19'),
     'M-8 -18L5 -23L29 -21L38 -18L50 -19L60 -16L67 -7L64 12L48 16L42 21L29 20L22 23L-5 19Z')
@@ -203,9 +224,9 @@ function loader(c:C,p:Stance,t:number){
     'M-3 -19L8 -19L6 -16L17 -14L39 -13L48 -16L57 -11L62 -12L62 13L55 12L45 15L36 12L18 15L7 17L9 19L-4 19Z')
    brush(c,'#cd9153','M1 -17L1 11M7 -15L7 -1M23 -12L29 -6M33 -11L42 -7L46 0',1.4)
   })
-  shoe(c,boot,sole,up,dir)
+  shoe(c,boot,sole,up)
  }
- c.save();c.translate(x,y);c.rotate(a);c.scale(dir,1)
+ c.save();c.translate(x,y);c.rotate(a)
  brush(c,tone(c,-43,-63,86,19,...shirt),
   'M-38 -75Q-39 -89 -18 -96L-1 -98L18 -95Q31 -92 35 -84L39 -68L37 -50L30 -36L34 -24L31 -12L41 16L21 22L7 20L-7 25L-45 18L-35 -9L-37 -16L-29 -33L-33 -42Z')
  brush(c,'#2216094d',
@@ -216,26 +237,34 @@ function loader(c:C,p:Stance,t:number){
  brush(c,'#dc9a62','M-34 -15Q0 -10 32 -17M-35 -10Q0 -6 29 -11',1.6)
  brush(c,r?'#8c3d24':'#463024','M-34 -11Q-35 14 -47 31L-36 28L-20 -11Z')
  brush(c,shirt[2],'M-13 -93L-10 -105L16 -101L20 -91L7 -86Z')
+ // A few narrow stitches and the shadow under the collar.
+ brush(c,'#44251c64','M-21 -91Q0 -79 21 -90Q-1 -72 -21 -91Z')
+ brush(c,'#f8d292a6','M10 -83L15 -56M13 -84L18 -56M-33 -4L-40 14L-9 19L10 16M15 17L34 14',1)
+ for(let j=0;j<4;j++)line(c,'#64391e94',1,11+j,-80+j*5,15+j,-79+j*5)
  c.restore()
- if(!r)profile(c,p,t)
+ profile(c,p,t)
 }
 function profile(c:C,p:Stance,t:number){
  const {x,y,a,r}=p
- c.save();c.translate(x,y);c.rotate(a);c.scale(r?-1:1,1)
+ c.save();c.translate(x,y);c.rotate(a)
  c.translate(4+sin(t*1.49)*2,-110+cos(t*2.2)*2)
- c.scale(-1.16,1.16);c.rotate(.07*sin(t*1.7)+.1*a)
+ c.scale(-1.16,1.16);c.rotate(.09*sin(t*1.7)+.51*a)
  face(c,r,.55+.43*sin(t*1.34))
  c.restore()
 }
-function arm(c:C,p:Stance,wrist:XY,near:boolean){
- const side=p.r?-1:1,shirt=p.r?moss:madder
+function arm(c:C,p:Stance,wrist:XY,near:boolean,angle:number,bend=1){
+ const shirt=p.r?moss:madder
  const left=near?-16:19
- const ax=p.x+side*left+79*sin(p.a),ay=p.y-79*cos(p.a)+side*left*sin(p.a)
+ const ax=p.x+cos(p.a)*left+79*sin(p.a),ay=p.y-79*cos(p.a)+left*sin(p.a)
  const [wx,wy]=wrist
  const length=Math.max(1,hypot(wx-ax,wy-ay))
- const h=Math.sqrt(Math.max(4,51*51-length*length/4))
- const elbowX=(ax+wx)/2-side*(wy-ay)*h/length
- const elbowY=(ay+wy)/2+side*(wx-ax)*h/length
+ // Keep the joint supple as the arm reaches its full extension.
+ const delta=51*51-length*length/4
+ const h=Math.sqrt(36+(delta+hypot(delta,240))*.5)
+ // As the bag rolls forward, the elbow passes towards the viewer.
+ const fold=1-bend*bend
+ const elbowX=mix((ax+wx)/2-bend*(wy-ay)*h/length,ax-47,fold)
+ const elbowY=mix((ay+wy)/2+bend*(wx-ax)*h/length,ay+36,fold)
  link(c,ax,ay,elbowX,elbowY,()=>{
   brush(c,grad(c,-18,36,...shirt),
    'M-10 -12Q2 -25 18 -18L23 -19L32 -16L37 -18L43 -15L53 -17L60 -13L63 -15L69 -5L67 8L61 11L57 15L51 14L40 18L35 15L21 19L11 16Q-5 21 -15 6Z')
@@ -249,8 +278,9 @@ function arm(c:C,p:Stance,wrist:XY,near:boolean){
   brush(c,'#f7c38b','M-3 -8L3 -10L9 -9M13 -10L14 1M22 -9L33 -8',1.3)
   brush(c,'#411f165e','M0 9L14 4L10 9L20 8L14 11L7 10ZM25 6L39 2L52 4L36 7Z')
  })
- c.save();c.translate(wx,wy);c.scale(side,1);c.rotate(-.24+.15*sin(wx*.018))
+ c.save();c.translate(wx,wy);c.rotate(angle)
  c.lineCap='round'
+ oval(c,'#39190f52',1,2,11,10)
  oval(c,'#853d23',0,1,10,9)
  for(let j=-1;j<3;j++){
   line(c,'#672e1b',4.8,-3,j*3.6,12-Math.abs(j)*1.5,j*3.8-1)
@@ -261,45 +291,138 @@ function arm(c:C,p:Stance,wrist:XY,near:boolean){
  line(c,'#dc8850',5,-5,-3,5,-10)
  c.restore()
 }
-function landingParty(c:C,t:number,dry:number,grain:HTMLCanvasElement){
- const handoff=fade((t-.52)/3.07),carry=fade((t-2.65)/1.48)
- const ease=fade((t-.11)/.83),reach=fade((t-2.44)/1.03)
- const carrying=dry>0
- const help=carrying?handoff:0,letGo=carrying?carry:0
- const lift=sin(help*Math.PI)
- const a=fade((t-5.6)/1.11),b=fade((t-6.35)/1.28)
- const step=carrying?(a+b)*21:0
- const bob=sin(t*1.56)+sin(t*.61)
- const older:Stance={x:266+14*lift+13*help-10*letGo,y:354+9*ease-10*help+2*cos(1.33*t),a:.11+.19*lift+.09*help-.19*letGo+.041*bob,
-  r:false,foot1:226,foot2:298,step1:0,step2:0}
- const porter:Stance={x:467+step,y:377+7*ease-13*help+1.8*sin(t*1.9+1),a:-.14-.08*lift+.18*help+.023*bob,
-  r:true,foot1:433+42*b,foot2:491+42*a,step1:carrying?14*sin(b*Math.PI):0,step2:carrying?11*sin(a*Math.PI):0}
- const x=353+67*help+27*letGo+step+sin(t*1.26)*2
- const y=305-67*help-10*lift+sin(t*1.9+1)*1.8+6*letGo+3*sin(letGo*3.14)
- const bag=(dx:number,dy:number):XY=>[x+dx,y+dy]
- const lower=(w:XY,idle:XY,a:number):XY=>[w[0]*(1-a)+idle[0]*a,w[1]*(1-a)+idle[1]*a]
- const release=carrying?reach:1
- const rest=carrying?letGo:1
- const left:XY=[287+sin(t)*6,351+bob*3],right:XY=[422+sin(t*1.6)*6,354+bob*3]
- if(!carrying){
-  cord(c,51,365,left[0],left[1],8);cord(c,...left,...right,8);cord(c,...right,604,412,8)
- }
- arm(c,older,lower(bag(-8,30),[305,328+bob*4],release),false)
- arm(c,porter,lower(bag(31,14),[427,344+bob*3],carrying?0:1),false)
- loader(c,older,t+.65);loader(c,porter,t)
- if(carrying){
-  c.save();c.translate(x,y);c.rotate(-.35+.27*lift-.55*help+.78*letGo)
-  c.scale(.94,.94)
-  c.drawImage(grain,-75,-78,150,126);c.restore()
-  }
- profile(c,porter,t)
- arm(c,older,lower(bag(-42,16),left,rest),true)
- arm(c,porter,lower(bag(23-36*help,19+3*help-7*letGo),right,carrying?0:1),true)
+const mix=(x:number,y:number,u:number)=>x+(y-x)*u
+const between=(a:XY,b:XY,u:number):XY=>[mix(a[0],b[0],u),mix(a[1],b[1],u)]
+function landingPose(t:number,dry:number){
+ const slide=(start:number,span:number)=>dry?fade((t-start)/span):0
+ const take=slide(.61,1.59),dip=sin(Math.PI*take),load=slide(1.58,.88)
+ const release=slide(2.15,.82),signal=slide(3.5,1.22)-slide(4.73,1.29)
+ const pass=slide(5.94,1.14),swing=slide(6.79,1.19),bend=slide(7.26,.87)
+ const set=slide(7.77,.36),open=slide(8.16,.57),rise=slide(8.31,1.25)
+ const lower=dry<3
+ // Four separate footfalls. The near boot takes the load at the end.
+ const a=slide(2.61,.78),b=slide(3.39,.78),d=slide(4.17,.78),e=slide(4.95,.78)
+ const back=slide(8.42,.62),follow=slide(9.04,.55)
+ const foot1=375+105*a+104*d-57*back,foot2=420+110*b+100*e-46*follow
+ const step1=17*sin((a+d)*Math.PI)**2+14*sin(back*Math.PI),step2=17*sin((b+e)*Math.PI)**2+12*sin(follow*Math.PI)
+ const roll=sin((a+b+d+e)*Math.PI)
+ // Constant forward speed between acceleration and braking.
+ const pace=dry?clamp((t-2.39)/3.56):0,edge=Math.min(pace,1-pace)
+ const distance=edge<.14?edge**2/.28:edge-.07
+ const travel=pace<.5?distance/.86:1-distance/.86
+ const haul=dry?0:sin(2.2*t)*.5
+ const x=397.5+210*travel+4*roll-6*dip+15*swing-59*rise+14*haul
+ const advance=slide(1.07,.68)-slide(6.58,.7),retreat=slide(6,.61)
+ const older:Stance={
+  x:224+17*take-9*release+4*advance-24*retreat+4*sin(1.7*t)+16*haul,
+  y:ground(226)-108+10*dip-5*take+6*release+3*advance-5*retreat+2*cos(1.7*t),
+  a:.12+.17*take-.23*release+.057*sin(1.8*t)+.19*haul,r:false,
+  foot1:188-19*retreat,foot2:257+24*advance,
+  step1:13*sin(Math.PI*retreat),step2:14*sin(Math.PI*advance)}
+ const porter:Stance={
+  x,y:ground(x)-111+19*dip+7*load+6*roll*roll+6*pass+(lower?36:19)*bend-(lower?49:32)*rise+1.5*sin(1.73*t),
+  a:.035+.25*dip+.18*load+.048*roll+.21*pass+.17*bend-.52*rise+.018*cos(2*t)+.21*haul,
+  r:true,foot1,foot2,step1,step2}
+ const shoulder:XY=[porter.x+89*sin(porter.a)-51,porter.y-89*cos(porter.a)-22]
+ const lap:XY=[porter.x+1,porter.y-12]
+ const front:XY=[lower?703:751,lower?478:419]
+ const initial:XY=[296+5*sin(t*1.4),266+10*dip+cos(1.7*t)*2]
+ const held=between(initial,shoulder,take)
+ const path=between(between(held,lap,pass),front,swing)
+ const bx=path[0],by=path[1]-15*sin(swing*Math.PI)-(lower?64:24)*(swing-set)+2*sin(set*Math.PI)
+ const pitch=-.22-.28*take-.07*roll-.78*pass+1.18*swing+.12*set
+ return {older,porter,bx,by,pitch,front,set,signal,release,haul,bend,swing,pass,open,lower}
 }
 
+// The optional reading tab can point to the actual load even mid-stride.
+export function cargoPoint(dry:number,t:number):XY{
+ const {bx,by}=landingPose(t,dry)
+ return dry?[bx,by]:[318,322]
+}
+
+function landingParty(c:C,t:number,dry:number,grain:HTMLCanvasElement){
+ const {older,porter,bx,by,pitch,front,set,signal,release,haul,bend,swing,pass,open,lower}=landingPose(t,dry)
+ const sack=(x:number,y:number,angle:number,compress=0)=>{
+  c.save();c.translate(x,y);c.rotate(angle);c.scale(.827+compress*.05,.88-compress*.071)
+  c.drawImage(grain,-75,-78,150,126);c.restore()
+ }
+ // Exactly dry - 1 are already ashore. Only the last sack changes hands.
+ for(let j=0;j<dry-1;j++){
+  const upper=j>=5
+  const px=upper?847+(j-5)*96:703+(j+(dry===2?1:0))*96
+  const py=(upper?419:478)+sin(7*j)*1.6
+  oval(c,upper?'#321f1280':'#29170fa6',px+12,py+25,60,12)
+  sack(px,py,.092*sin(j*5),1)
+ }
+ const grip=(dx:number,dy:number):XY=>[bx+dx,by+dy]
+ const left:XY=!dry?[older.x+33+28*haul,319+8*haul]:between(grip(-36,15),[older.x+17+signal*27,older.y+11-128*signal+4*cos(t)],release)
+ const rollOff=sin(Math.PI*pass)
+ const right:XY=!dry?[porter.x-5+33*haul,327+8*haul]:between(grip(-10-12*swing+16*rollOff,-5-14*rollOff+(lower?10:17)*swing),[porter.x+9,porter.y+10+4*sin(t)],open)
+ const give:XY=!dry?[left[0]+34,left[1]+2]:between(grip(-8,23),[older.x+41,older.y-24+6*sin(1.74*t)],release)
+ const steady:XY=!dry?[right[0]+60,right[1]+4]:between(grip(23-46*swing,22),[porter.x+48,porter.y-18+4*cos(t)],open)
+ if(dry){
+  arm(c,older,give,false,-.25+release)
+  arm(c,porter,steady,false,-.58+1.53*open,-1+2*pass)
+ }else{
+  cord(c,87,407,...left,8)
+ }
+ loader(c,older,t+.65);loader(c,porter,t)
+ if(dry){
+  c.save();c.globalAlpha=.16+.76*bend
+  oval(c,'#29170fa6',bx+10,mix(ground(bx),front[1]+25,swing),58,10)
+  c.restore()
+  sack(bx,by,pitch,set+.2*sin(Math.PI*set))
+ }else{
+  // No dry grain. Haul in the mooring line instead.
+  cord(c,...left,...right,8);cord(c,...right,...steady,8)
+  cord(c,...steady,619,435,8)
+  oval(c,'#29190c70',669,442,74,12)
+  for(let i=0;i<4;i++){
+   c.save();c.translate(668,438-i*5)
+   for(const [col,w] of [['#412616',8],['#ae7843',6],['#d39c66',2]] as const){
+    c.beginPath();c.ellipse(0,0,51,9,0,0,Math.PI*2)
+    c.strokeStyle=col;c.lineWidth=w;c.stroke()
+   }
+   c.restore()
+  }
+  arm(c,older,give,false,.15)
+  arm(c,porter,steady,false,.15)
+ }
+ arm(c,older,left,true,dry?-.23+release*(1.47-1.34*signal):.3)
+ arm(c,porter,right,true,dry?-1.37+.91*pass+1.74*open:.3,dry?-1+2*pass:1)
+}
+
+function boatman(c:C,t:number,y:number){
+ // A long pole rests in the river while the worker leans on it.
+ const push=sin(t*1.44),lift=Math.max(0,cos(t*1.44))
+ const u=9+push*6,w=22+push*13
+ c.save();c.translate(1168,y-38)
+ line(c,'#493120',4,-6,0,-3,-10)
+ line(c,'#493120',4,7,-1,4,-10)
+ c.save();c.translate(0,-9);c.rotate(.18+.27*push)
+ brush(c,grad(c,-23,26,'#f5d695','#aa6a40','#723821'),
+  'M-8 2L-6 -5L-7 -19Q0 -24 7 -18L5 -5L8 1Z')
+ line(c,'#523120',2,-6,-5,6,-6)
+ c.save();c.translate(0,-24);c.scale(-.253,.253);face(c,false,.64);c.restore()
+ c.restore()
+ const top:XY=[u,-37+push*5],toe:XY=[w+26,45-18*lift]
+ line(c,'#342013',2.35,...top,...toe)
+ line(c,'#ca8a53',.8,top[0]+.7,top[1],toe[0]+.7,toe[1])
+ c.lineCap='round'
+ for(const side of [1,-1]){
+  const hand=between(top,toe,side>0?.09:.255)
+  line(c,'#703e28',4.7,u-8,-25,hand[0]-8,hand[1]+6)
+  line(c,'#b47440',3.3,u-8,-26,hand[0]-8,hand[1]+5)
+  line(c,'#e2a267',2.9,hand[0]-8,hand[1]+5,...hand)
+  oval(c,'#d58b55',...hand,2.4,1.9)
+ }
+ c.globalAlpha=1-lift
+ oval(c,'#ffecbc',...toe,6+3*push,1)
+ c.restore()
+}
 function skiff(c:C,t:number){
- const x=782-7*t,y=325+1.4*sin(2.2*t)
- c.save();c.translate(x,y)
+ const x=540+37*t+sin(2.1*t)*2,y=325+1.4*sin(2.2*t)
+ c.save();c.translate(x,y);c.scale(-1,1)
  oval(c,'#38251969',0,2,53,3)
  const body=sin(2.1*t)
  c.save();c.translate(0,-13);c.rotate(body*.32)
@@ -311,10 +434,17 @@ function skiff(c:C,t:number){
  brush(c,'#ecc16f','M-57 -19Q-13 -7 57 -15',1.6)
  line(c,'#4c321e',2,2+body*3,-19,27+body*10,4+3*cos(t*2.1))
  oval(c,'#fff8c480',29+body*10,6,8,1)
+ for(let j=0;j<4;j++){
+  const u=(t*.91+j/4)%1
+  c.globalAlpha=1-u
+  line(c,'#fff2bd',1.2,29+u*70,-1+u*8,34+u*88,1+u*8)
+  line(c,'#fffbd1',1,31+u*73,-4-u*5,41+u*86,-4-u*5)
+ }
  c.restore()
 }
 function* morning(){
- const village=yield* bank()
+ const chimneys:XY[]=[]
+ const village=yield* bank(chimneys)
  const river=yield* waterSheet(1280,211,643,false)
  const boats=[lighter(true),lighter(false)]
  yield
@@ -322,13 +452,22 @@ function* morning(){
  const grain=bagSprites()[0]
  return (c:C,dry:number,t:number)=>{
   const count=clamp(Math.round(dry),0,9)
-  c.save();c.drawImage(river,0,292)
+  c.save();c.lineJoin="round";c.drawImage(river,0,292)
   c.drawImage(village,0,0)
+  // Wood smoke beyond the water. Each plume thins before it recycles.
+  for(const [x,y] of chimneys){
+   for(let j=0;j<21;j++){
+    const f=(j/21+t*.156)%1
+    c.globalAlpha=.077*(1-f)
+    oval(c,'#f5e2c9',x-f*f*72+3*sin(9*f+t),y-58*f,3+24*f,5+5*f,-.36)
+   }
+  }
+  c.globalAlpha=1
   for(let i=0;i<64;i+=3){
    c.globalAlpha=.4*(1-i/64)
    c.drawImage(village,0,289-i*1.6,1280,6,5*sin(t*1.76+i),293+i,1280,3.1)
   }
-  for(const [x,y,k,id] of [[20,298,.21,0],[473,301,.18,1],[972,300,.29,1],[1231,297,.25,0],[85,351,.73,1],[1074,332,.63,0]]){
+  for(const [x,y,k,id] of [[20,298,.21,0],[473,301,.18,1],[972,300,.29,1],[1231,297,.25,0],[61,382,.93,1],[1074,332,.63,0]]){
    const bottom=y+sin(t*1.42+x*.31)*k*2
    c.globalAlpha=clamp(k*1.56,.54,1)
    c.drawImage(boats[id],x-220*k,bottom-136*k,444*k,145*k)
@@ -339,9 +478,10 @@ function* morning(){
   }
   c.globalAlpha=1
   shimmer(c,0,308,1280,109,647,t)
+  boatman(c,t,332+sin(t*1.42+1074*.31)*1.26)
   skiff(c,t)
   for(let i=0;i<4;i++){
-   const x=559-10*t+33*i,y=145+sin(t*.75+i*.33)*6+i*7
+   const x=660-22*t+33*i,y=145+sin(t*.75+i*.33)*6+i*7
    const wing=5*sin(t*4.5+i*2)
    c.strokeStyle='#554536';c.lineWidth=1.3
    c.beginPath();c.moveTo(x-9,y-wing);c.quadraticCurveTo(x-5,y-3,x,y)
@@ -349,14 +489,6 @@ function* morning(){
   }
   c.drawImage(quay,0,270)
   landingParty(c,t,count,grain)
-  // The person carries sack one. Front and rear rows never repeat it.
-  for(let i=1;i<count;i++){
-   const j=i-1,k=j<4?.91:.98
-   const x=677+119*(j%4)-(j<4?0:32),y=(j<4?399:477)+3*sin(7*i)
-   oval(c,'#2a160e8c',x+19,y+26,67,14)
-   c.save();c.translate(x,y);c.rotate(.19*sin(i*2.1))
-   c.scale(k,.84*k);c.drawImage(grain,-75,-78,150,126);c.restore()
-  }
   c.restore()
  }
 }

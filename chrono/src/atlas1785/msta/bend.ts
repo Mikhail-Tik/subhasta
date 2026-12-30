@@ -5,7 +5,7 @@ import {center,bearing,surface,split,stones,type Hull} from './flow'
 import {clamp,fade} from './pilot'
 import {stone,spray,ripples} from './current'
 import {boat} from './boat'
-import {buildHull} from './hull'
+import {buildHull,deckProjection} from './hull'
 const {sin}=Math
 // The view from the same boat at rest. The tongue in midstream carries
 // white flecks downstream. A few leaves turn slowly in the bank eddy.
@@ -34,7 +34,7 @@ function slack(c:C,t:number,foam:HTMLCanvasElement,strength:number){
  c.restore()
 }
 export function bend(flat=false){
- const {sky,shore}=valley(),hull=flat?null:buildHull(),wave=ripples()
+ const {sky,shore}=valley(),hull=flat?null:buildHull(),wave=ripples(true)
  const rocks=[stone(45),stone(26),stone(17)],foam=[spray(12),spray(8)],surf=breakers()
  return (c:C,p:Hull,spare:number,rest=0)=>{
    const {z,t}=p
@@ -53,6 +53,11 @@ export function bend(flat=false){
    // A pair of perspective meshes, split at the island. Render from far
    // to near, so a standing crest can hide the trough beyond it.
    const fork=split(p)
+   const deck=deckProjection(p)
+   const [lx,ly]=deck(-3.35,11),[rx,ry]=deck(3.35,11)
+   const [a,b]=deck(-3.35,-1),[e,f]=deck(3.35,-1)
+   const bow=Math.max(ly,ry)+3,stern=Math.min(b,f)-3
+   const slopeL=(a-lx)/Math.max(1,b-ly),slopeR=(e-rx)/Math.max(1,f-ry)
    // Most of the reach has one surface. Split just the apron of
    // the island. Matching texture coordinates along the common edge.
    let l=h+22,rh=l
@@ -60,7 +65,7 @@ export function bend(flat=false){
      const d=z+3413/j-4.2,k=j/4.49
      const half=p.leg>0&&Math.abs(d-fork)<27
      const v=(((d-p.t*.62)*13.4)%432+432)%432
-     const size=Math.min(750,115000/(j+24)),u=768+((pos*23-pan*.36+9*sin(d+t))%768)
+     const size=Math.min(750,115000/(j+24)),u=((pos*23-pan*.36+9*sin(d+t))%768+768)%768
      const slice=Math.min(28,107500/(j*j)+1.5)
      const y=h+(head-surface(p,d,-1))*k
      const y2=half?h+(head-surface(p,d,1))*k:y
@@ -68,7 +73,15 @@ export function bend(flat=false){
        const w=clamp(pan+(center(d)-pos)*k,0,1280)
        if(w>0&&y>l)c.drawImage(wave,u,v,size*w/1280,slice,0,l,w+.3,y-l+.74)
        if(w<1280&&y2>rh)c.drawImage(wave,u+size*w/1280,v,size*(1280-w)/1280,slice,w,rh,1280-w,y2-rh+.74)
-     }else if(y>l)c.drawImage(wave,u,v,size,slice,0,l,1280,y-l+.74)
+     }else if(y>l){
+       if(hull&&l>bow&&y<stern&&slopeL<=0&&slopeR>=0){
+         // The deck is opaque. Leave a few extra pixels under each edge
+         // and sample the same ripple coordinates as on a full strip.
+         const x1=clamp(lx+(l-ly)*slopeL+3,0,1280),x2=clamp(rx+(l-ry)*slopeR-3,0,1280)
+         if(x1>0)c.drawImage(wave,u,v,size*x1/1280,slice,0,l,x1,y-l+.74)
+         if(x2<1280)c.drawImage(wave,u+size*x2/1280,v,size*(1280-x2)/1280,slice,x2,l,1280-x2,y-l+.74)
+       }else c.drawImage(wave,u,v,size,slice,0,l,1280,y-l+.74)
+     }
      l=y;rh=y2
    }
    c.globalAlpha=1

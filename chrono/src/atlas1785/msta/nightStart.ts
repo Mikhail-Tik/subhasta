@@ -122,7 +122,7 @@ export function start(host:HTMLElement){
    canvas.dataset.z=s.p.z.toFixed(3);canvas.dataset.x=s.p.x.toFixed(3)
    canvas.dataset.auto=String(auto);canvas.dataset.wet=String(s.p.wet)
    if(page)return false
-   if(s.stage===8&&s.age>=16)return false
+   if(s.stage===8&&s.age>=10)return opacity>0&&still<4
    if((s.stage===4||s.planning)&&!auto&&!holding&&!keys.size&&s.age-s.changedAt>1.55&&opacity===0){
      clearTimeout(timer)
      timer=window.setTimeout(()=>{idle=45;wake()},(45-idle)*1000)
@@ -130,7 +130,7 @@ export function start(host:HTMLElement){
    }
    return true
  },(c,dt)=>{
-   if(!page){controls(dt);frame(dt)}
+   if(!page){controls(dt);if(s.stage!==8||s.age<10)frame(dt)}
    fold.before(c,s)
  })
  for(const name of ['pointermove','pointerdown','keydown','wheel','focusin'])window.addEventListener(name,reveal,{capture:true,passive:true})

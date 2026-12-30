@@ -37,7 +37,7 @@ export function message(s:Night){
  if(stage===3)return mapMessage(s)
  if(stage===4)return found?'Это водораздел. Капли расходятся к разным морям.':seen===3?s.tracing.length?'Продли черту вдоль гребня вверх или вниз.':'Проведи пальцем по гребню между ручьями.':seen?'Найди склон, с которого вода уйдёт в другое море.':'Вылей воду на любой склон.'
  if(stage===5)return s.wave>=.88?'Всплыли! Вода пойдёт из Мстина на пороги.':s.target>.89?'Смотри на барку. Часы здесь сжаты в секунды.':s.target>.04&&age>3?'Воды мало. Подними щит выше.':'На мели. Подними щит за кольцо.'
- return age<4?'Ты довёз хлеб до Петербурга.':age<9?'Обратно барку не повели. Её продали на разборку.':'Перед сплавом с берега ищут мели и камни.'
+ return age<3.55?(p.wet===9?'Ты у пристани. Весь хлеб намок.':'Ты довёз хлеб до Петербурга.'):age<7.25?'Обратно барку не повели. Её продали на разборку.':'Перед сплавом с берега ищут мели и камни.'
 }
 // A caption leaves the sheet before the next one is printed. Rewinding
 // must not bring text from a later decision back onto the screen.
@@ -105,7 +105,7 @@ export function picture(){
    }
    if(stage===8){
      const report=s.results.slice(1).map(o=>o.matched).reduce((a,b)=>a+b,0)
-     const result=age>=5&&age<11?'Спуск на 22 см за 20 м и за 40 м  ·  11 и 5,5 м/км':'Метки на быстринах  '+report+' из 5'
+     const result=age>=3.55&&age<7.25?'Спуск на 22 см за 20 м и за 40 м  ·  11 и 5,5 м/км':'Метки на быстринах  '+report+' из 5'
      tally(c,s,result,v=>label(c,'Сухих мешков  '+(9-p.wet)+' из 9     ·     '+v,640,571,31,'#fff1cd'))
    }
    button(c,s,advance(s),next=>{

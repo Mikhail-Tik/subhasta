@@ -155,9 +155,9 @@ export function group(kind:number,left:boolean){
   const r=random(1872+kind*47+(left?231:0))
   const house=kind===1||kind===4
   const top=left?(kind===0?1.3:2.1):kind===2?4.05:kind===0?2.53:3.3
-  const depth=left?9:12
-  const c=paper(18*scale,(depth+3)*scale)
-  c.scale(scale,scale);c.translate(2,depth)
+  const depth=left?8:house?9:11
+  const c=paper(13.5*scale,(depth+.25)*scale)
+  c.scale(scale,scale);c.translate(.25,depth)
   const rise=(x:number)=>-top*Math.min(1,Math.max(0,(x+.22)*.22))**.61
   const grass=(x:number)=>rise(x)-.06+.07*sin(3*x)+.09*cos(.78*x)
   const shelf=left?'#8e924a':'#626732'
@@ -240,7 +240,7 @@ export function group(kind:number,left:boolean){
 // A distant continuous meadow, seen between the nearer tree groups.
 // The far quilt is painted once. Nothing in a near crown is masked.
 export function hillside(left:boolean){
-  const c=paper(1280,820),r=random(left?791:221)
+  const c=paper(1152,480),r=random(left?791:221)
   const crest=(x:number)=>94-(left?.022:.042)*x+6*cos(x*.022)+3*sin(x*.056)
   c.fillStyle=grad(c,34,144,'#c1b68a',left?'#b0a152':'#88803e',left?'#ad9651':'#796c3b',left?'#736a3b':'#5c5533')
   c.beginPath()
