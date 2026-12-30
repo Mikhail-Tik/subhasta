@@ -68,7 +68,7 @@ export function trials({world}:Stage){
     if(raw&&p==='pair'&&s.line>0){
       const light=raw.guest;
       // One warm pool moves with the actual chalk, never a second line.
-      light.position.set(-.28+.56*Math.min(1,s.line),.31,-1.1*(i-7)+.37);
+      light.position.set(-.28+.56*Math.min(1,s.line),.31,-1.1*(i-7)+(i===8?.45:.37));
       light.color.setRGB(1,.65,.18);
       light.intensity=.60*Math.max(0,Math.sin(s.line*2.55))*(1-ease(i===7?3.2:1.1,i===7?4.1:2,a));
     }

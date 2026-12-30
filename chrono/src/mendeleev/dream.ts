@@ -66,8 +66,9 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   const cloth = nap(plain); scene.add(cloth.group);
   cloth.uniforms.lamp.value = LAMP; cloth.uniforms.glow.value.copy(LIT.glow.value); cloth.uniforms.pond.value.set(POND.x, POND.z, WET, 0);
   /* a sign in front of each, larger the farther it stands; strokes of chalk join two of a kind, as many as the atoms of hydrogen or chlorine that one atom of theirs takes */
-  const marks: Mark[] = FIRST.map((e, i) => { const p = placeOf(e.sign), r = spot(e.sign).row; return { text: `${e.sign} = ${String(e.weight).replace('.', ',')}`, x: p.x + (e.sign==='S'?-.066:p.x > 0 ? .06 : -.06), z: -r * STEP.z + .37, high: .150 * (1 + .15 * r), turn: (rnd(i + 9) - .5) * .10 }; });
-  for (let r = 0; r < 7; r++) marks.push({ line: [cross(0, r).x + .36 + .05 * r, cross(1, r).x - .40 - .05 * r], text: '', x: 0, z: -r * STEP.z + .37, high: .150 * (1 + .15 * r), turn: 0, times: FIRST.find((e) => spot(e.sign).row === r)!.atomicity });
+  // The rolled end of the magnesium strip extends past the other solids.
+  const marks: Mark[] = FIRST.map((e, i) => { const p = placeOf(e.sign), r = spot(e.sign).row; return { text: `${e.sign} = ${String(e.weight).replace('.', ',')}`, x: p.x + (e.sign==='S'?-.066:p.x > 0 ? .06 : -.06), z: -r * STEP.z + (e.sign === 'Mg' ? .535 : .37), high: .150 * (1 + .15 * r), turn: (rnd(i + 9) - .5) * .10 }; });
+  for (let r = 0; r < 7; r++) marks.push({ line: [cross(0, r).x + .36 + .05 * r, cross(1, r).x - .40 - .05 * r], text: '', x: 0, z: -r * STEP.z + (r === 1 ? .45 : .37), high: .150 * (1 + .15 * r), turn: 0, times: FIRST.find((e) => spot(e.sign).row === r)!.atomicity });
   cloth.signs(marks);
   const desk = await awake(scene, cross, [...FIRST.map((e) => ({ sign: e.sign, ...pick(spot(e.sign)) })), ...['Zn', 'Se', 'Br'].map((g) => ({ sign: g, ...pick(spot(g)) }))]);
 
@@ -223,7 +224,12 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       LIT.time.value = shot?.clock ?? t; const asleep = t > NIGHT.shut + .28; desk.step(t); lamp.shadow.normalBias = asleep ? .010 : .045; lamp.shadow.bias = asleep ? -.00008 : -.0004;
       const br = Math.sin(LIT.time.value * 1.35); breathing.value = 0; cloth.uniforms.breath.value = asleep ? .35 + .5 * Math.max(0, br) : 0;
       cloth.uniforms.grow.value = asleep ? .22 + .78 * ease(NIGHT.opens - .2, NIGHT.stands - .4, t) : .10;
-      he.visible = snow.visible = pond.visible = asleep && !shot?.bare; cloth.uniforms.pond.value.z = asleep ? WET : .0005;
+      he.visible = snow.visible = pond.visible = asleep && !shot?.bare;
+      // Once the last crumb is gone the cloth takes up the water. Leave the
+      // Li–Na stroke fully visible as the viewer brings the two together.
+      const wetRadius = shot ? 1 - .49 * ease(6.1, 8.67, A('Na')) : 1;
+      pond.scale.set(wetRadius, wetRadius, wetRadius);
+      cloth.uniforms.pond.value.z = asleep ? WET * wetRadius : .0005;
       /* the lamp sinks for those who are seen only in the dark */
       const on = asleep ? lampAt(t) : 1; cloth.uniforms.dusk.value = on; lamp.intensity = 820 * on; foot.intensity = 150 * on; LIT.glow.value.setRGB(1, .60, .275).multiplyScalar(820 / Math.PI * on); cloth.uniforms.glow.value.copy(LIT.glow.value); scene.environmentIntensity = .22 + .78 * on; window_.intensity = .30 * (.55 + .45 * on); wick.material.color.setRGB(26, 14, 5).multiplyScalar(.04 + .96 * on); he.material.color.setRGB(.74, .74, .78).multiplyScalar(.20 + .80 * on);
       still.visible = asleep && (!shot || shot.index >= 11); fill.visible = rag.visible = asleep && (!shot || shot.index >= 13);
