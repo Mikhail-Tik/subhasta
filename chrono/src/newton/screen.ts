@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from "../brand";
 import { speeds } from './physics';
 import './style.css';
 
@@ -39,7 +40,7 @@ export function screen(host:HTMLElement){
       <p>Гору Ньютон описал почти двадцать лет спустя. В нашей модели Земля не вращается, воздуха нет. Гора лишь отмечает высоту старта. Яблоко в полёте увеличено, звук условный. След показывает путь, расстояние измерено по поверхности.</p>
       <details><summary>Источники и звук</summary>
       <p>У. Стьюкли, MS/142, л. 15r (V, поздняя запись). «Why should it not go sideways, or upwards?» Перевод редакции. Дж. Кондуитт, Keynes MS 130.04, л. 5v–6r (V). И. Ньютон, A Treatise of the System of the World, 1728, с. 6 и гравюра (V). Датировка рукописи — Cambridge, Add. 3990 (S).</p>
-      <p>Луна — NASA/GSFC, Ernie Wright, LRO, LROC и LOLA, SVS 4720. Земля — глобус ChronoGlobe, Natural Earth. Открытые данные.</p>
+      <p>Луна — NASA/GSFC, Ernie Wright, LRO, LROC и LOLA, SVS 4720. Земля — глобус ${PRODUCT_NAME}, Natural Earth. Открытые данные.</p>
       <p>Ветер — Frank Schulte, Longsdorf, 2012 (Public Domain Mark). Шорох рукава и пролёт — ткань, удар в траву — деревянная бочка. Замены из архива USC, Craig Smith (CC0).</p></details>
     </dialog>`;
   const get=<E extends HTMLElement>(s:string)=>root.querySelector<E>(s)!;
