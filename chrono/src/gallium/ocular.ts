@@ -108,7 +108,8 @@ export function ocular(canvas:HTMLCanvasElement) {
     for(let nm=385;nm<=700;nm++){
       const pos=x(nm), spacing=x(nm+1)-pos;
       if(Math.abs(pos)>R*.948||spacing<2.7&&nm%5)continue;
-      const label=nm%10===0&&pos-last>size*2.9;
+      // Keep all three digits clear of the curved edge of the glass.
+      const label=nm%10===0&&pos-last>size*2.9&&Math.hypot(Math.abs(pos)+size,-y+size+8*scale)<R*.98;
       c.globalAlpha=label?.85:.51;
       c.fillRect(pos,y,Math.max(1,scale*(label?1.5:.72)),(label?17:nm%5?5:10)*scale);
       if(label){ c.fillText(String(nm),pos,y-8*scale);last=pos; }

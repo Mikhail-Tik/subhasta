@@ -8,7 +8,7 @@ const cuts = {
 type Cut = keyof typeof cuts;
 export function sound() {
   let context: AudioContext | undefined, loaded: Promise<AudioBuffer> | undefined, enabled=false;
-  let arc: GainNode | undefined;
+  let arc: GainNode | undefined, fire: GainNode | undefined;
   function play(which:Cut) {
     if(!context || !enabled || !loaded)return;
     const ctx=context;
@@ -19,6 +19,7 @@ export function sound() {
       src.buffer=buffer;src.connect(gain).connect(ctx.destination);
       if(which==='arc'||which==='fire'){
         if(which==='arc'){arc=gain;gain.gain.value=0;}
+        else fire=gain;
         src.loop=true;src.loopStart=from;src.loopEnd=from+len;
         src.start(0,from);
       } else src.start(0,from,len);
@@ -36,6 +37,8 @@ export function sound() {
     void context.resume();
   }
   return { start, play, update(level:number) {
-    if(arc && context && enabled) arc.gain.setTargetAtTime(cuts.arc[2]*level,context.currentTime,.052);
+    if(!context || !enabled)return;
+    arc?.gain.setTargetAtTime(cuts.arc[2]*level,context.currentTime,.052);
+    fire?.gain.setTargetAtTime(cuts.fire[2]*(level>0?.3:1),context.currentTime,.11);
   }, close:()=>context?.close() };
 }

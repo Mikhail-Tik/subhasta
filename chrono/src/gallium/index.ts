@@ -267,7 +267,10 @@ export async function gallium(host:HTMLElement) {
     const heat=warmth(age);
     bench.update(clock,1,0,sample);
     arm.update(clock,true,age,1,.0103+.0013*heat.liquid);
-    drop(true,clock,heat.liquid,arm.contact,arm.wrist.quaternion);
+    if(!drop(true,clock,heat.liquid,arm.contact,arm.wrist.quaternion)){
+      cover.style.opacity='1';
+      return;
+    }
     const target=arm.contact.clone().lerp(V(0,.1,.32),.28);
     look(target,.274/Math.min(1,ratio()/1.43),.788+.012*Math.sin(clock*.97),26-zoom*11);
     renderer.render(scene,camera);

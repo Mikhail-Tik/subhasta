@@ -86,20 +86,42 @@ export function galliumDrop(scene:T.Scene, renderer:T.WebGLRenderer, noiseMap:T.
   const uniforms={room:{value:mirror.texture},seconds:{value:0},phase:{value:0},lamp:{value:light},noiseMap:{value:noiseMap}};
   const drop=new T.Mesh(new T.SphereGeometry(1,144,88),new T.ShaderMaterial({vertexShader,fragmentShader,uniforms}));
   scene.add(drop);drop.visible=false;
-  let captured=false;
+  drop.material.addEventListener('dispose',()=>mirror.dispose());
+
+  // Two faces per frame during the fade. Rendering all six at once would
+  // exceed the draw-call budget even though the room is captured only once.
+  let face=0;
+  function reflect(at:T.Vector3) {
+    if(face===0){
+      camera.position.copy(at).add(V(0,.017,0));
+      camera.coordinateSystem=renderer.coordinateSystem;
+      camera.updateMatrixWorld();
+      camera.updateCoordinateSystem();
+    }
+    drop.visible=false;
+    shadow.visible=true;
+    const target=renderer.getRenderTarget();
+    for(let i=0;i<2;i++,face++){
+      mirror.texture.mipmapsAutoUpdate=face===5;
+      renderer.setRenderTarget(mirror,face);
+      renderer.render(scene,camera.children[face] as T.PerspectiveCamera);
+    }
+    renderer.setRenderTarget(target);
+    shadow.visible=false;
+  }
   return function update(palm:boolean, t:number, phase:number, at:T.Vector3, turn:T.Quaternion) {
     drop.visible=palm;
-    if(!palm)return;
+    if(!palm)return true;
+    if(face<6) {
+      reflect(at);
+      if(face<6)return false;
+      drop.visible=true;
+    }
     drop.position.copy(at);
     drop.quaternion.copy(turn).multiply(new T.Quaternion().setFromAxisAngle(V(0,0,1),Math.PI/2));
     drop.rotateY(.43);
     drop.scale.setScalar(.0104*(1-.047*ease(phase)));
-    if(!captured){
-      drop.visible=false;shadow.visible=true;
-      camera.position.copy(at).add(V(0,.017,0));
-      camera.update(renderer,scene);
-      drop.visible=true;shadow.visible=false;captured=true;
-    }
     uniforms.seconds.value=t;uniforms.phase.value=phase;
+    return true;
   };
 }
