@@ -542,7 +542,9 @@ export async function gallium(host:HTMLElement) {
     if(sweep||pressing||view==='pen'||view==='palm'||clean||!dropdown.hidden){alarm.reset();return;}
     if(view==='desk'){
       if(hint.hidden){alarm.reset();return;}
-      alarm.plan('desk',Number.isFinite(extinguished)?2.3:6);return;
+      // Let the visitor take in the instrument before the first automatic cut.
+      // This also keeps the 3D scene up through the shared device check (2.5 s + 7 s + sampling).
+      alarm.plan('desk',Number.isFinite(extinguished)?2.3:12.5);return;
     }
     if(view==='article'){
       const n=Number(page.dataset.pairs);
