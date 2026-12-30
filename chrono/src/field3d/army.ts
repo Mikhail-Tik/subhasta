@@ -1744,9 +1744,9 @@ export class Army {
     const river = this.g.river, brooks = this.g.brooks, wet = (x: number, z: number): boolean => this.g.waterAt(x, z) > EDGE * 0.6;
     const size = a.parts.map((q) => ({ front: q.front + 6, deep: q.kind === 'team' ? 14 : 8 })), dry = river ? onDryGround(wet, r, placed, size) : placed;
     if (!brooks) return [...dry];
-    /* L-74: nor in a brook of the field — a battery's guns, gunners and teams go aside together */
+    /* L-74: nor in a brook of the field — a battery's guns, gunners and teams go aside together, and a company with its battalion (L-123: by itself it came to stand among the battalion's files) */
     let battery = -1;
-    const group = a.parts.map((q, k) => (q.kind === 'gun' ? (battery = k) : (q.kind === 'crew' || q.kind === 'team') && battery >= 0 ? battery : k));
+    const group = a.parts.map((q, k) => (q.kind === 'gun' ? (battery = k) : (q.kind === 'crew' || q.kind === 'team') && battery >= 0 ? battery : q.bat ? a.parts.indexOf(q.bat) : k));
     return [...asideOfBrooks((x, z) => brooks.near(x, z) < BROOK || (river !== null && wet(x, z)), dry, size, group)];
   }
 

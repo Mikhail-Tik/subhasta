@@ -4,18 +4,15 @@ import * as THREE from 'three';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { legWays, unitsAt } from '../src/core/battle';
 import { loadEra } from '../src/core/load';
-import { GROUNDS } from '../src/data/eras';
 import { era1812 } from '../src/data/eras/1812';
-import { Army, type ArmyUnit } from '../src/field3d/army';
-import { type Deck, RoadNet } from '../src/field3d/crossing';
-import { Crowd } from '../src/field3d/crowd';
-import { Ground, readGrounds } from '../src/field3d/ground';
-import { type Masonry, readPlan } from '../src/field3d/plan1812';
+import type { Army, ArmyUnit } from '../src/field3d/army';
+import type { Deck } from '../src/field3d/crossing';
+import type { Crowd } from '../src/field3d/crowd';
+import type { Ground } from '../src/field3d/ground';
 import { WADE } from '../src/field3d/shared/ford';
 import { within } from '../src/field3d/shared/rampart';
 import { downstream, surfaceAt, Wade } from '../src/field3d/shared/wade';
-import { layOut, shelterOf, villagesOf } from '../src/field3d/village';
-import { groundOf, planOf, relief } from './relief';
+import { fielded } from './fielded';
 
 const ix = loadEra(era1812), b = ix.battles.get('smolensk')!, DAWN = 2 * 86400, eye = new THREE.Vector3(1e6, 0, 0);
 const FIRST = ['smol-fr-wurttemberg', 'smol-fr-wurttemberg-first'];
@@ -29,13 +26,8 @@ const men = (a: ArmyUnit, k: number): { x: number; z: number; y: number; row: nu
 const on = (x: number, z: number, d: Deck): { s: number; c: number } => ({ s: (x - d.a.x) * d.ux + (z - d.a.z) * d.uz, c: (x - d.a.x) * -d.uz + (z - d.a.z) * d.ux });
 const crossing = (d: Deck, x: number, z: number): boolean => { const { s, c } = on(x, z, d); return s > -45 && s < d.len + 45 && Math.abs(c) < d.half; };
 beforeAll(async () => {
-  const m = readGrounds(GROUNDS['war-1812']).find((q) => q.battleId === 'smolensk')!, { heights, marks } = await groundOf(m);
-  g = new Ground(m, heights, marks); g.fitRiver();
-  const plan = readPlan(relief(planOf(m.files.ground)), g, b.date.start)!; g.roads = RoadNet.of(g, plan.masonry!, plan.city?.march);
-  ford = g.roads!.decks.find((d) => d.ford)!; ring = plan.masonry!.walls.find((w) => w.guard)!.pts;
-  const laid = layOut(villagesOf(plan), (x, z) => g.heightAt(x, z), plan.roads, (x, z) => !!g.river && g.waterAt(x, z) > 0.05), houses = laid.flatMap((v) => v.laid.lots.map((q) => shelterOf(q, q.garden ?? v.houses <= 20)));
-  crowd = new Crowd(new THREE.DataTexture(new Float32Array(4), 2, 2, THREE.RedFormat, THREE.FloatType), new THREE.Vector4(0, 0, 1, 1), 1024, 16);
-  army = new Army(b, g, crowd, ix, 1, [], [], undefined, plan.masonry as Masonry, houses);
+  const f = await fielded(ix, 'smolensk'); ({ g, crowd, army } = f);
+  ford = g.roads!.decks.find((d) => d.ford)!; ring = f.plan!.masonry!.walls.find((w) => w.guard)!.pts;
   wade = (army as unknown as { wades: Wade[] }).wades[0]!;
 }, 60000);
 

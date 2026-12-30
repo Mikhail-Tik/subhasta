@@ -3247,6 +3247,27 @@
       ],
       "time_label": "контратака Коновницына и Толя",
       "note": "час и место — допущение: книга называет порядок событий"
+     },
+     {
+      "date_ns": "1812-08-18",
+      "time": "07:06",
+      "px": [
+       823.5,
+       1553.5
+      ],
+      "plan": "voronovsky-5aug",
+      "state": "withdrawing",
+      "evidence": "reconstruction",
+      "sources": [
+       {
+        "edition": "bernhardi-1856-1",
+        "page": "375",
+        "flag": "V",
+        "quote": "Jetzt unter Korff’s Befehle gestellt"
+       }
+      ],
+      "time_label": "под началом Корфа, в его резерве",
+      "note": "где эти батальоны стояли в резерве, книга не говорит"
      }
     ],
     "unit_id": "ru-c2"
@@ -3523,8 +3544,8 @@
       "date_ns": "1812-08-18",
       "time": "06:52",
       "px": [
-       908.1,
-       1792.4
+       913.5,
+       1766.2
       ],
       "plan": "voronovsky-5aug",
       "state": "defending",
@@ -3782,7 +3803,7 @@
      },
      {
       "date_ns": "1812-08-18",
-      "time": "06:06",
+      "time": "06:04",
       "px": [
        894.1,
        1571.6
@@ -4688,7 +4709,7 @@
     "who": "М. Б. Барклай-де-Толли",
     "person_id": "barclay",
     "date_ns": "1812-08-18",
-    "time": "06:06",
+    "time": "06:04",
     "px": [
      909.4,
      1597.3
