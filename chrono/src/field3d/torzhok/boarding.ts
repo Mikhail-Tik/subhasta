@@ -175,7 +175,9 @@ export function boarding(cart:Cart,body:T.Object3D) {
     // The last foot braces against the plank before the traces go taut.
     r.turn('shinR',.119+.416*w*Math.max(0,-Math.cos(phase))+1.705*(ease(76.85,77.77,t)-settle)
       +.996*settle-.214*ease(79.53,80.73,t));
-    body.visible=over>.18;
+    // G-1 suppresses the cap and Face draw in the eye view. Keep the
+    // uniform out too until the whole figure is below the frustum.
+    body.visible=over>=.28;
     const rest=sight(70);
     const sit=ease(78.49,80.24,t), enter=ease(70,72.86,t);
     const px=mix(entry.x-1.26,x-.307*sit,enter);
@@ -183,8 +185,13 @@ export function boarding(cart:Cart,body:T.Object3D) {
     const pz=mix(entry.z-1.373,z+.178*sit,enter);
     const ox=track(t,[[70,-1.166],[72.99,-2.025],[75,-2.231],[77.21,-2.168],[79.73,-2.174],[81.83,-1.518],[84,-2.55]]);
     const oz=track(t,[[70,-5.402],[72.87,-3.844],[74.71,-2.18],[76.67,-.821],[77.67,-.568],[79.89,-.314],[81.83,.086],[85,-2.946]]);
+    // Clear the crown before pulling back. Let the cap enter from below
+    // and leave by the side of the box on the return to first person.
+    const rise=(ease(.028,.264,over)-ease(.352,.854,over))*(1-ease(73,74.5,t));
+    const aside=ease(79.8,80.18,t)*(1-ease(81.92,82.02,t))
+      *(ease(.04,.264,over)-ease(.34,.78,over));
     const bob=pull*(.012*Math.sin(t*7.82)+.006*Math.sin(t*12.113));
-    camera.position.copy(local(mix(px,ox,over),mix(py,1.688+.28*climb,over)+bob+.019*tug+.163*Math.sin(over*Math.PI),mix(pz,oz,over)+.04*tug));
+    camera.position.copy(local(mix(px,ox,over)-.115*aside,mix(py,1.688+.28*climb,over)+bob+.019*tug+.163*Math.sin(over*Math.PI)+.594*rise,mix(pz,oz,over)+.04*tug+.22*rise+.154*aside));
     const look=track(t,[[70,Math.PI],[74,3.711],[77,4.207],[79.75,3.594],[81.92,3.56],[83.49,3.429],[85.396,3.386],[93,3.387],[99,3.356],[108,3.311],[114,3.318]]);
     const pan=track(t,[[70,Math.PI],[73,3.638],[75,3.669],[77.64,4.354],[79.93,4.592],[81.9,4.42],[85,3.832]]);
     const pitch=track(t,[[70,-.134],[74.6,-.287],[77,-.143],[79.96,-.147],[81.93,-.048],[83.614,-.064],[86,-.151],[92,-.169],[101,-.076],[114,-.104]]);
