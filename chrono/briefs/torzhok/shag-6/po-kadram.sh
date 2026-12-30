@@ -9,5 +9,5 @@ for start in 108 112 116; do
     -frames:v 1 -q:v 1 "$D/$start.jpg"
 done
 ffmpeg -v error -y -i "$D/prohod.mp4" -an \
-  -vf "select=not(mod(n\,120)),scale=384:216:flags=lanczos,tile=5x8:padding=3:color=0x1e1b18" \
+  -vf "select=not(mod(n\,111)),scale=384:216:flags=lanczos,tile=5x8:padding=3:color=0x1e1b18" \
   -frames:v 1 -q:v 1 "$D/put.jpg"
