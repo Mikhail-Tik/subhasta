@@ -1,0 +1,7 @@
+RUN  v5.1.0 chrono
+
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  08:30:12
+   Duration  2.37s (tests 54%, transform 29%, import 17%)

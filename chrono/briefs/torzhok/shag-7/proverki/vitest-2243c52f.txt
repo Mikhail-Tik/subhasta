@@ -1,0 +1,7 @@
+RUN  v5.1.0 /workspace/subhasta/chrono
+
+
+ Test Files  6 passed (6)
+      Tests  67 passed (67)
+   Start at  09:23:38
+   Duration  26.45s (tests 88%, transform 7%, import 6%)

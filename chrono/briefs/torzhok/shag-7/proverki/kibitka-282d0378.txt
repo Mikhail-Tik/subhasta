@@ -1,0 +1,31 @@
+{
+  width: 1920,
+  height: 1080,
+  draws: 115,
+  triangles: 2487706,
+  calls: 154,
+  programs: 73,
+  marks: {
+    'torzhok-load': 1589,
+    'torzhok-build': 2444,
+    'torzhok-compile': 7217,
+    'torzhok-link': 7373,
+    'torzhok-prepare': 8832,
+    'torzhok-ready': 9368,
+    'torzhok-first': 9383
+  }
+}
+{
+  first: 15.300000000745058,
+  codeP95: 10.199999999254942,
+  codeMax: 60.80000000074506,
+  gapP95: 6783.100000000035
+}
+file://chrono/briefs/torzhok/shag-6/zamer.mjs:105
+  if(issues.length) throw Error(issues.join('\n'));
+                          ^
+
+Error: Frame time over budget
+    at file://chrono/briefs/torzhok/shag-6/zamer.mjs:105:27
+
+Node.js v24.22.3

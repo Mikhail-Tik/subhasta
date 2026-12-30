@@ -1,0 +1,107 @@
+smoothness (set showing) at 960×540; the browser draws in software here
+globe to borodino’s plan               8 frames  gap p50 616.6 p95 966.6 p99 966.6 max 966.6 (>33: 4, >50: 4)
+                                    code p50 58.9 p95 163.2 p99 163.2 max 163.2 (>16.7: 5, >50: 4)  long tasks 5, longest 926 ms
+                                    GL waits: upload 4.9 ms (3 calls, longest 2.2); buffer 0.7 ms (6 calls, longest 0.2); shader 14.2 ms (13 calls, longest 5.2)
+                                    worst frames: 163.2 ms at +2.4 s, 136.1 ms at +1.7 s, 74.2 ms at +0.7 s
+borodino’s ground at 1:1: in          68 frames  gap p50 16.7 p95 349.9 p99 1416.6 max 2816.6 (>33: 10, >50: 8)
+                                    code p50 0.1 p95 0.3 p99 1.3 max 125.6 (>16.7: 1, >50: 1)  long tasks 14, longest 4188 ms
+                                    GL waits: upload 12.9 ms (12 calls, longest 11.5); buffer 1434.5 ms (28 calls, longest 1355); shader 741.4 ms (154 calls, longest 511.9)
+                                    worst frames: 125.6 ms at +7.4 s, 1.3 ms at +3.7 s, 0.8 ms at +0.6 s
+borodino’s ground: walked and flown   108 frames  gap p50 16.8 p95 866.5 p99 899.9 max 916.5 (>33: 52, >50: 52)
+                                    code p50 0.5 p95 7.1 p99 10.3 max 11.2 (>16.7: 0, >50: 0)  long tasks 52, longest 926 ms
+                                    GL waits: upload 1.5 ms (14 calls, longest 0.2); buffer 3.6 ms (36 calls, longest 0.1); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 11.2 ms at +38.1 s, 10.3 ms at +28.5 s, 9.7 ms at +2.6 s
+back to the globe (Borodino)           5 frames  gap p50 699.9 p95 816.7 p99 816.7 max 816.7 (>33: 4, >50: 4)
+                                    code p50 13.9 p95 34 p99 34 max 34 (>16.7: 2, >50: 0)  long tasks 5, longest 713 ms
+                                    GL waits: upload 0 ms (0 calls, longest 0); buffer 0.1 ms (1 calls, longest 0.1); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 34 ms at +0.0 s, 17.6 ms at +2.8 s, 13.9 ms at +0.8 s
+the ground of Moscow: in              73 frames  gap p50 16.7 p95 683.3 p99 1149.9 max 7133.1 (>33: 22, >50: 21)
+                                    code p50 0.1 p95 26.7 p99 56.6 max 1559.2 (>16.7: 5, >50: 3)  long tasks 24, longest 7139 ms
+                                    GL waits: upload 261.9 ms (12 calls, longest 253.9); buffer 61.5 ms (41 calls, longest 34); shader 763 ms (177 calls, longest 586.5)
+                                    worst frames: 1559.2 ms at +8.8 s, 56.6 ms at +17.8 s, 51.4 ms at +19.0 s
+the ground of Moscow: walked          86 frames  gap p50 33.3 p95 1050 p99 1083.3 max 1166.6 (>33: 41, >50: 41)
+                                    code p50 6.4 p95 24 p99 28.1 max 34.7 (>16.7: 17, >50: 0)  long tasks 43, longest 1133 ms
+                                    GL waits: upload 2 ms (12 calls, longest 0.9); buffer 16.2 ms (92 calls, longest 2.3); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 34.7 ms at +3.1 s, 28.1 ms at +40.5 s, 25.9 ms at +31.9 s
+back to the globe (Moscow)             5 frames  gap p50 633.4 p95 850 p99 850 max 850 (>33: 4, >50: 4)
+                                    code p50 49.7 p95 69.8 p99 69.8 max 69.8 (>16.7: 4, >50: 2)  long tasks 4, longest 832 ms
+                                    GL waits: upload 5.8 ms (2 calls, longest 5.6); buffer 0.4 ms (4 calls, longest 0.1); shader 6.2 ms (5 calls, longest 4.5)
+                                    worst frames: 69.8 ms at +0.9 s, 51.7 ms at +1.5 s, 49.7 ms at +0.0 s
+1:1 poklonnaya-1812: in               48 frames  gap p50 16.7 p95 3199.8 p99 6316.4 max 6316.4 (>33: 18, >50: 17)
+                                    code p50 0.4 p95 15 p99 391 max 391 (>16.7: 2, >50: 1)  long tasks 20, longest 6314 ms
+                                    GL waits: upload 3.5 ms (10 calls, longest 1.6); buffer 117.2 ms (38 calls, longest 49.4); shader 438.3 ms (184 calls, longest 123.8)
+                                    worst frames: 391 ms at +11.0 s, 19 ms at +2.4 s, 15 ms at +3.6 s
+1:1 poklonnaya-1812: walked and flown   110 frames  gap p50 33.4 p95 666.7 p99 749.9 max 766.7 (>33: 53, >50: 52)
+                                    code p50 0.3 p95 6.1 p99 7.8 max 8.5 (>16.7: 0, >50: 0)  long tasks 54, longest 737 ms
+                                    GL waits: upload 2.2 ms (20 calls, longest 0.3); buffer 0.2 ms (2 calls, longest 0.1); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 8.5 ms at +14.6 s, 7.8 ms at +2.8 s, 6.8 ms at +28.9 s
+back to the globe (poklonnaya-1812)     7 frames  gap p50 616.6 p95 833.3 p99 833.3 max 833.3 (>33: 6, >50: 6)
+                                    code p50 14.1 p95 15.8 p99 15.8 max 15.8 (>16.7: 0, >50: 0)  long tasks 8, longest 838 ms
+                                    GL waits: upload 1.9 ms (2 calls, longest 1.1); buffer 0.2 ms (2 calls, longest 0.1); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 15.8 ms at +3.7 s, 14.8 ms at +1.1 s, 14.8 ms at +2.3 s
+1:1 petrovsky-1812: in                50 frames  gap p50 16.7 p95 4049.8 p99 6583.1 max 6583.1 (>33: 18, >50: 17)
+                                    code p50 0.2 p95 20.9 p99 256.2 max 256.2 (>16.7: 3, >50: 2)  long tasks 20, longest 6593 ms
+                                    GL waits: upload 1.7 ms (11 calls, longest 0.7); buffer 200.5 ms (46 calls, longest 25.6); shader 245.3 ms (237 calls, longest 19.5)
+                                    worst frames: 256.2 ms at +10.0 s, 56.6 ms at +2.5 s, 20.9 ms at +1.6 s
+1:1 petrovsky-1812: walked and flown   103 frames  gap p50 33.4 p95 6133 p99 6166.4 max 6233.1 (>33: 51, >50: 50)
+                                    code p50 0.4 p95 6.9 p99 13.6 max 73.3 (>16.7: 1, >50: 1)  long tasks 51, longest 6245 ms
+                                    GL waits: upload 1.3 ms (12 calls, longest 0.2); buffer 0 ms (0 calls, longest 0); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 73.3 ms at +24.8 s, 13.6 ms at +127.4 s, 12.3 ms at +101.9 s
+back to the globe (petrovsky-1812)     9 frames  gap p50 450 p95 750 p99 750 max 750 (>33: 7, >50: 7)
+                                    code p50 10.1 p95 27 p99 27 max 27 (>16.7: 3, >50: 0)  long tasks 9, longest 659 ms
+                                    GL waits: upload 1 ms (1 calls, longest 1); buffer 0 ms (0 calls, longest 0); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 27 ms at +1.4 s, 23.2 ms at +0.7 s, 16.9 ms at +3.2 s
+1:1 fili-1812: in                     42 frames  gap p50 16.7 p95 4633.1 p99 9783 max 9783 (>33: 17, >50: 16)
+                                    code p50 0.3 p95 13.4 p99 288.3 max 288.3 (>16.7: 2, >50: 2)  long tasks 18, longest 9788 ms
+                                    GL waits: upload 57.4 ms (11 calls, longest 55.1); buffer 82.3 ms (34 calls, longest 23); shader 208 ms (187 calls, longest 87.9)
+                                    worst frames: 288.3 ms at +10.6 s, 55.9 ms at +0.4 s, 13.4 ms at +1.5 s
+1:1 fili-1812: walked and flown       90 frames  gap p50 33.4 p95 4083.1 p99 4266.5 max 4266.6 (>33: 45, >50: 41)
+                                    code p50 0.2 p95 8.9 p99 14.3 max 30.9 (>16.7: 1, >50: 0)  long tasks 44, longest 4264 ms
+                                    GL waits: upload 2.1 ms (19 calls, longest 0.3); buffer 3.4 ms (9 calls, longest 2.6); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 30.9 ms at +54.2 s, 14.3 ms at +3.9 s, 12.2 ms at +10.1 s
+back to the globe (fili-1812)          7 frames  gap p50 583.4 p95 1499.9 p99 1499.9 max 1499.9 (>33: 5, >50: 5)
+                                    code p50 13.2 p95 20.3 p99 20.3 max 20.3 (>16.7: 3, >50: 0)  long tasks 7, longest 1512 ms
+                                    GL waits: upload 1.9 ms (1 calls, longest 1.9); buffer 0.2 ms (2 calls, longest 0.1); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 20.3 ms at +2.9 s, 19.4 ms at +1.5 s, 18.5 ms at +2.3 s
+1:1 tarutino-1812: in                 40 frames  gap p50 16.7 p95 2799.9 p99 14349.3 max 14349.3 (>33: 16, >50: 15)
+                                    code p50 0.4 p95 15.2 p99 721.3 max 721.3 (>16.7: 1, >50: 1)  long tasks 16, longest 14364 ms
+                                    GL waits: upload 2.9 ms (15 calls, longest 0.8); buffer 610.3 ms (41 calls, longest 448.6); shader 164.8 ms (184 calls, longest 67.1)
+                                    worst frames: 721.3 ms at +10.6 s, 15.5 ms at +3.3 s, 15.2 ms at +31.2 s
+1:1 tarutino-1812: walked and flown   100 frames  gap p50 33.3 p95 1983.3 p99 2033.2 max 2066.6 (>33: 47, >50: 46)
+                                    code p50 0.3 p95 9.7 p99 10.7 max 23.9 (>16.7: 1, >50: 0)  long tasks 49, longest 2022 ms
+                                    GL waits: upload 1.6 ms (16 calls, longest 0.1); buffer 0.5 ms (5 calls, longest 0.1); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 23.9 ms at +85.8 s, 10.7 ms at +49.6 s, 10.4 ms at +84.1 s
+back to the globe (tarutino-1812)      7 frames  gap p50 700 p95 1166.6 p99 1166.6 max 1166.6 (>33: 5, >50: 5)
+                                    code p50 12.4 p95 22.5 p99 22.5 max 22.5 (>16.7: 1, >50: 0)  long tasks 5, longest 1173 ms
+                                    GL waits: upload 1.5 ms (2 calls, longest 1.4); buffer 0.4 ms (4 calls, longest 0.1); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 22.5 ms at +1.2 s, 16.5 ms at +2.0 s, 15 ms at +3.4 s
+1:1 maloyaroslavets-1812: in          52 frames  gap p50 16.7 p95 1249.8 p99 11049.5 max 11049.5 (>33: 17, >50: 16)
+                                    code p50 0.2 p95 13.2 p99 20.4 max 279.4 (>16.7: 2, >50: 1)  long tasks 18, longest 11058 ms
+                                    GL waits: upload 1.2 ms (6 calls, longest 0.7); buffer 124 ms (39 calls, longest 97.8); shader 348.2 ms (215 calls, longest 108.1)
+                                    worst frames: 279.4 ms at +11.5 s, 20.4 ms at +1.8 s, 15.3 ms at +26.0 s
+1:1 maloyaroslavets-1812: walked and flown   106 frames  gap p50 33.3 p95 1000 p99 1016.7 max 1083.4 (>33: 52, >50: 49)
+                                    code p50 0.3 p95 6.3 p99 8.6 max 9.6 (>16.7: 0, >50: 0)  long tasks 49, longest 1065 ms
+                                    GL waits: upload 2.4 ms (22 calls, longest 0.2); buffer 0.5 ms (5 calls, longest 0.1); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 9.6 ms at +19.0 s, 8.6 ms at +1.0 s, 8.2 ms at +37.0 s
+back to the globe (maloyaroslavets-1812)     8 frames  gap p50 566.7 p95 933.3 p99 933.3 max 933.3 (>33: 6, >50: 6)
+                                    code p50 11 p95 16.6 p99 16.6 max 16.6 (>16.7: 0, >50: 0)  long tasks 7, longest 863 ms
+                                    GL waits: upload 1.1 ms (1 calls, longest 1.1); buffer 0.2 ms (2 calls, longest 0.1); shader 0 ms (0 calls, longest 0)
+                                    worst frames: 16.6 ms at +0.6 s, 13.3 ms at +2.7 s, 12.1 ms at +1.6 s
+
+Витрина 1812 перед показом, 2026-12-30 08:49 UTC, 960×540, отрисовка без видеокарты
+
+| Место | Вход | Самый долгий кадр входа | Ходьба: p95 / худший | Кадр: треугольники / вызовы / программы | Ошибки | Итог |
+| --- | --- | --- | --- | --- | --- | --- |
+| Первая загрузка (глобус) | 0.6 с | — | — | — | 0 | зелёное |
+| Бородино: план | 5.1 с | 163.2 мс | — | 0.47 млн / 46 / 11 | 0 | зелёное |
+| Бородино: земля 1:1 | 13.4 с | 125.6 мс | 7.1 / 11.2 мс | 0.60 млн / 22 / 51 | 0 | зелёное |
+| Москва 1812: земля | 21.1 с | 1559.2 мс | 24 / 34.7 мс | 0.74 млн / 49 / 62 | 0 | КРАСНОЕ: вход: кадр 1559.2 мс > 1500; ходьба p95 24 мс > 16.7 |
+| Поклонная гора | 26.1 с | 391 мс | 6.1 / 8.5 мс | 1.11 млн / 56 / 46 | 0 | зелёное |
+| Петровский дворец | 35.8 с | 256.2 мс | 6.9 / 73.3 мс | 1.41 млн / 81 / 62 | 0 | КРАСНОЕ: ходьба: кадр 73.3 мс > 50 |
+| Совет в Филях | 33.1 с | 288.3 мс | 8.9 / 30.9 мс | 1.27 млн / 88 / 58 | 0 | зелёное |
+| Тарутино | 36.7 с | 721.3 мс | 9.7 / 23.9 мс | 2.39 млн / 108 / 58 | 0 | зелёное |
+| Малоярославец | 31 с | 279.4 мс | 6.3 / 9.6 мс | 1.68 млн / 72 / 61 | 0 | зелёное |
+
+Красных мест: 2 из 9.
+Пороги: ходьба — наш код за кадр p95 ≤ 16.7 мс и ни одного кадра > 50 мс; вход — ни одного кадра > 1500 мс; первая загрузка ≤ 20 с; ни одной ошибки; кадр не больше 3 млн треугольников, 200 вызовов отрисовки и 110 программ.
+Время кадра здесь включает и ожидание программной отрисовки: на поле, которое рисуется в несколько проходов, оно выше, чем было бы с видеокартой.

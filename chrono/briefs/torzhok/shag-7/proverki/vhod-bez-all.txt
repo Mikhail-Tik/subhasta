@@ -1,0 +1,10 @@
+locator.waitFor: Timeout 120000ms exceeded.
+Call log:
+  - waiting for locator('canvas[data-torzhok=ride]') to be visible
+
+    at /workspace/scratch/g8/entry.cjs:12:9 {
+  log: [
+    "  - waiting for locator('canvas[data-torzhok=ride]') to be visible"
+  ],
+  name: 'TimeoutError'
+}

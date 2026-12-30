@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const base=new URL(process.env.CHRONO_URL||'http://127.0.0.1:4173/chrono/');
 // F-45 memory.ts: errand, camp and the left wing of the field.
-base.search='?torzhok=ride&take=1&dialogue=1&courier=01238';
+base.search='?all&torzhok=ride&take=1&dialogue=1&courier=01238';
 if(process.env.HORSE)base.searchParams.set('mount','horse');
 base.hash='ground-torzhok-1812';
 const dir=process.env.DIR||join(tmpdir(),'g3');

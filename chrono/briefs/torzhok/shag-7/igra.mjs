@@ -8,7 +8,7 @@ const {chromium}=createRequire(import.meta.url)('playwright');
 const dir=process.env.DIR||join(tmpdir(),'torzhok-live');
 mkdirSync(dir,{recursive:true});
 const url=new URL(process.env.CHRONO_URL||'http://127.0.0.1:4173/chrono/');
-url.search='?courier=01238';
+url.search='?all&courier=01238';
 url.hash='ground-torzhok-1812';
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:[
   '--no-sandbox','--ignore-gpu-blocklist','--enable-webgl','--enable-unsafe-swiftshader',

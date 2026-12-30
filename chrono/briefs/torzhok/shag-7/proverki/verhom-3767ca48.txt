@@ -1,0 +1,23 @@
+{
+  width: 1920,
+  height: 1080,
+  draws: 115,
+  triangles: 2734508,
+  calls: 173,
+  programs: 73,
+  marks: {
+    'torzhok-load': 1191,
+    'torzhok-build': 2165,
+    'torzhok-compile': 6308,
+    'torzhok-link': 6515,
+    'torzhok-prepare': 8483,
+    'torzhok-ready': 9345,
+    'torzhok-first': 9363
+  }
+}
+{
+  first: 18.100000001490116,
+  codeP95: 8.699999999254942,
+  codeMax: 29.900000002235174,
+  gapP95: 5916.3000000000175
+}
