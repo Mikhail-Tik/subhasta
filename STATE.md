@@ -18,6 +18,10 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v402 (30 Dec 2026): ChronoGlobe — D-80, the locked site's files and a check on one's own machine**. On the author's Mac the laboratory had no walls and its people were black: the site's service worker (`tools/lock_site.js`) hands
+  every `.bin` over still sealed, so the room's shapes and light, and the flight's clouds and relief, came as noise to every browser. The build now names them `.dat`, `tools/pack.mjs` stops on a `.bin`. Checked by running the real worker over the packed
+  files under a test password: none broken. New: `#proverka` (files, card, scenes, one sheet to send; it sends nothing), one guard against heat for scenes with their own canvas (`field3d/shared/calm.ts`, the laboratory is on it), `chrono/briefs/mac-pravila.md`.
+  Not yet seen in a browser, nor on the Mac: that is the next step.
 - **v401 (30 Dec 2026): ChronoGlobe — V-1, the visitor's page is two doors** (code up to `65a4094b`, docs `32dcdfb2`). By the author's word of 30 Dec the first screen offers the courier (Borodino, 27 August 1812) and gallium (France, 27 August 1875) and
   nothing else. The page now starts in `chrono/src/open/index.ts`; the one list of open places is `chrono/src/open/places.ts`, a place comes back with one entry. The film, the globe, Physics, Geography, the laboratory and every scene are whole and open with
   `?all`, e.g. `chrono/?all#ground-borodino`; without it an old link leads to the first screen, and nothing of the hidden places is read. The project's tools use `?all`. Gallium reads «Скоро» until `chrono/src/gallium` is in `main`, then its door opens by itself;
