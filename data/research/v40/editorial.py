@@ -30,9 +30,9 @@ UNIFORM = {
     'fr-guard-chasseur': {'body': 'coatee', 'headgear': 'bearskin', 'coat': U, 'facing': U, 'trousers': U, 'belts': U, 'headgearColour': U,
                           'plume': R + '/' + G, 'epaulettes': True, 'epaulettesColour': R + '/' + G},
     # 1812 is after 1810: «le port de la cuirasse et du casque»; «La feuille de laiton qui recouvre le plastron»; the coat after 1810
-    # is not named («Цвет мундира после 1810 г. лист не называет»). The straight sword is the heavy horse's (a convention).
+    # is not named («Цвет мундира после 1810 г. лист не называет»). The crest is: «chenille rouge» (L-133). The straight sword is the heavy horse's (a convention).
     'fr-carabinier': {'body': 'coatee', 'headgear': 'helmet-crest', 'coat': U, 'facing': U, 'lapels': None, 'trousers': U, 'belts': U,
-                      'headgearColour': U, 'armour': 'cuirass-brass', 'weapon': 'sword'},
+                      'headgearColour': U, 'plume': R, 'armour': 'cuirass-brass', 'weapon': 'sword'},
     # «la luxueuse tenue à la hussarde»: the dolman; «le colback en peau d'ours»; «Цвета не названы». The sabre is the light horse's.
     'fr-guard-chasseur-cheval': {'body': 'dolman', 'headgear': 'colpack', 'coat': U, 'facing': U, 'trousers': U, 'belts': U, 'headgearColour': U,
                                  'weapon': 'sabre', 'frogging': None, 'pelisse': None},

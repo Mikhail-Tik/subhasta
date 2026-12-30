@@ -46,7 +46,7 @@ const server = createServer((req, res) => {
 }).listen(0, '127.0.0.1');
 await new Promise((r) => server.once('listening', r));
 const origin = `http://127.0.0.1:${server.address().port}`;
-const url = `${origin}/chrono/index.html`;
+const url = `${origin}/chrono/index.html?all`;
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const args = ['--enable-precise-memory-info', '--js-flags=--expose-gc', '--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--no-sandbox'];

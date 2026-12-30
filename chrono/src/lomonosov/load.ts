@@ -88,7 +88,13 @@ const reader = (renderer: T.WebGLRenderer) => ({
     t.anisotropy = Math.min(new URLSearchParams(location.search).has('plain') ? 1 : 8, renderer.capabilities.getMaxAnisotropy());
     return t;
   },
-  async bytes(url: string): Promise<ArrayBuffer> { const r = await fetch(url); if (!r.ok) throw new Error(url); return r.arrayBuffer(); },
+  async bytes(url: string): Promise<ArrayBuffer> {
+    const r = await fetch(url); if (!r.ok) throw new Error(url);
+    const b = await r.arrayBuffer();
+    /* a file the site's lock has left sealed is noise: better no room than one without walls (vite.config.ts, assetFileNames) */
+    if (new TextDecoder().decode(b.slice(0, 4)) === 'SBH2') throw new Error(`sealed: ${url}`);
+    return b;
+  },
 });
 
 export async function laboratoryFiles(renderer: T.WebGLRenderer) {
