@@ -2165,7 +2165,7 @@
 - branch: `codex-opus/L-133-steel`
 - found: codex-opus · 2026-12-30 UTC (кадр при L-132)
 - evidence: `chrono/src/field3d/shared/plates.ts`, `platesOfHorse()`: «кирасир» и «карабинер» — один род, берётся первый лист, `fr-carabinier`, с кирасой `cuirass-brass`. Лист `fr-cuirassier` (`cuirass-steel`, кираса 1810 г., Музей армии, инв. 21098) не берётся никогда. Запись того же музея о карабинере (инв. 5077I): латунь на нагруднике и красный гребень каски отличают карабинеров от кирасир. На Бородине так одеты эскадроны Мюрата, Лоржа, Ватье и Дефранса
-- files: `chrono/src/field3d/shared/plates.ts`, `chrono/src/field3d/army.ts` (чей лист, справка), `chrono/tests/plates.test.ts`, `audit/2026-12-30/l133-*`
+- files: `chrono/src/field3d/shared/plates.ts`, `chrono/src/field3d/army.ts` (чей лист, справка), `chrono/tests/plates.test.ts`, `data/research/v40/editorial.py` (красный гребень карабинера), `data/research/v40/raw/battles.json` (в имени конницы Мюрата назван её род) и сгенерированные `chrono/src/data/eras/1812/{battles,uniforms}.generated.json`, `audit/2026-12-30/l133-*`
 - accept: кирасиры — в стальной кирасе по своему листу, карабинеры — в латунной; где лист молчит о каске, справка говорит, откуда она взята; русские кирасиры не изменились.
 
 ### L-134 P2 Бородино: прорванное каре, люди под копытами ложатся и встают
