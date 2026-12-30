@@ -74,13 +74,14 @@ export function sequence(order:readonly number[]=openingOrder){
   }
   function sample(){
     const {index:i,sign:g,phase:p,age:a}=s;
+    const contact=i===11?1.9:i===13?1.45:still(i);
     let b:number;
     if(p==='prelude')b=-12;
     else if(p==='catch')b=-3;
     else if(p==='come'||p==='land')b=Math.min(still(i),a-impact(i));
     else if(p==='try')b=still(i);
-    else if(p==='show')b=(i===11?1.9:i===13?1.45:still(i))+a;
-    else b=still(i)+showing[i]+(choices(p)?0:a);
+    else if(p==='show')b=contact+a;
+    else b=contact+showing[i]+(choices(p)?0:a)+(p==='leave'&&i>=7?exposure(i):0);
     s.sample=b;
     const write=writing(i);
     s.ink=p==='show'?smooth(write,write+.93,a)*1.08:['place','predict','pair','leave'].includes(p)?1.08:-1;

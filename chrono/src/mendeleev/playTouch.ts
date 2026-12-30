@@ -11,7 +11,7 @@ export interface Touch {
   reach:number;
   /** Lateral miss, kept small enough that the tool cannot pass through a vessel. */
   cross:number;
-  /** Where sodium is being placed, between the centres of the seven specimens. */
+  /** Horizontal position of the held sample, in first-row intervals. */
   row:number;
 }
 export const touch=():Touch=>({reach:0,cross:0,row:3});
@@ -118,16 +118,24 @@ export function trials({world}:Stage){
       still.position.copy(things.P.at);
       fill.position.copy(things.Cl.at).y=.034;
       rag.position.copy(things.Cl.at).y=.205;
+      // Here the jar already contains chlorine. Only the cloth comes in
+      // with the hand. Its colour starts changing after contact.
+      if(i===13&&testing(s)){
+        fill.visible=true;
+        fill.scale.y=.24;
+        rag.visible=p!=='come';
+      }
       const glass=raw.things.F.with?.children[0];
       if(glass)glass.position.set(.27,.125,.13);
     }
     arriving(s);
     if(i>7&&(p==='show'||p==='predict'||p==='pair')){
       const moved=p==='pair'?1-ease(0,.44,a):z;
-      const row=p==='pair'?i-7:t.row;
+      const row=p==='pair'?t.row+((i-7)-t.row)*ease(0,.30,a):t.row;
       const body=things[g].body,set=things[g].at;
-      const x=1.48;
-      const zoom=(6.0-.607*x-.24)/(6.396+.031*row);
+      const reach=p==='show'?0:t.reach;
+      const x=1.48-.66*reach;
+      const zoom=(6.0-.607*x-.24)/(6.396+.031*row)+.11*reach;
       body.position.x+=moved*(x-set.x);
       body.position.y+=moved*(.29+.015*Math.sin(s.clock*3.13))+.191*Math.sin(Math.PI*moved);
       body.position.z+=moved*(-3.3+(3.3-row*1.1)*zoom-set.z);
@@ -155,9 +163,10 @@ export function trials({world}:Stage){
     }
     if(z>.001&&i===7&&p!=='leave') {
       const na=things.Na.body;
-      const row=p==='pair'?0:t.row;
+      const row=p==='pair'?t.row*(1-ease(0,.89,a)):t.row;
       const set=things.Na.at;
-      na.position.x+=z*(.38-set.x);
+      const reach=p==='show'?0:t.reach;
+      na.position.x+=z*(.38-set.x-.34*reach);
       na.position.y+=z*(.22+.023*Math.sin(s.clock*3.55))+.152*Math.sin(Math.PI*z);
       const ratio=5.58/(6.396+.031*row);
       na.position.z+=z*(-3.3+(3.3-row*1.1)*ratio-set.z);
@@ -209,7 +218,10 @@ export function trials({world}:Stage){
     splints.Al.rotation.y=0;
     const tryNow=p==='try';
     if(!tryNow&&p!=='show')return;
-    const pick=tryNow?t.reach:t.reach+(1-t.reach)*ease(0,.55,a);
+    // Keep a tap and a full drag in sync with the first spark of each
+    // material. Magnesium ignites sooner than sulphur.
+    const contact=g==='Mg'?.22:g==='S'?.33:g==='Cl'?.31:g==='C'?.32:.55;
+    const pick=tryNow?t.reach:t.reach+(1-t.reach)*ease(0,contact,a);
     const offset=tryNow?t.cross:0;
     if(g==='Li'||g==='Na'){
       if((tryNow||a<.72)&&z<.01){

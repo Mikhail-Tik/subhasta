@@ -46,7 +46,7 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
   function columns(y:number):Point[]{
     return targets.slice(1).map(([x,t],i)=>{
       const [u,b]=lower[i];
-      const f=Math.min(1,Math.max(0,(y-t)/(b-t)));
+      const f=b===t?0:Math.min(1,Math.max(0,(y-t)/(b-t)));
       return [x+(u-x)*f,t+(b-t)*f];
     });
   }
@@ -76,10 +76,8 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     const h=root.clientHeight,w=root.clientWidth;
     const e=FIRST[s.index],na=s.index===7;
     const filled=occupied(s.order,s.index);
-    const scale=Math.min(w/1350,h/720);
     const centers=FIRST.slice(0,7).map(e=>project(stage.world.things[e.sign].at));
     const x=centers[0][0]+(centers[6][0]-centers[0][0])*t.row/6;
-    const y=(na?.665:.744)*h;
     const source:Point=project(stage.world.things[s.sign].body.position);
     targets=[source,...centers];
     lower=na?centers:lab.home.slice(7).map(project);
@@ -106,18 +104,10 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     write(token.children[1] as HTMLElement,'');
     hide(old,pick<0||!na);hide(fresh,pick<0||!na);
     if(na&&pick>=0){
-      const [a,b]=centers[pick],mid=.483*h;
-      const lines=(n:number,top:boolean)=>{
-        let path='';
-        for(let j=0;j<n;j++){
-          const dx=(j-(n-1)*.5)*Math.max(scale*9,4);
-          const X=top?a:x,Y=top?b+h*.04:y-h*.091;
-          path+=`M${X+dx} ${Y} Q${X+dx} ${mid} ${(a+x)/2+dx} ${mid+(top?-1:1)*h*(s.sinceError<1.65?.057:.009)}`;
-        }
-        return path;
-      };
-      old.setAttribute('d',lines(na?1:FIRST[pick].atomicity,true));
-      fresh.setAttribute('d',lines(na?1:e.atomicity,false));
+      const [a,b]=centers[pick],mid=(b+source[1])/2;
+      const split=(s.sinceError<1.65?.035:.007)*h;
+      old.setAttribute('d',`M${a} ${b+.034*h} Q${a} ${mid} ${(a+x)/2} ${mid-split}`);
+      fresh.setAttribute('d',`M${x} ${source[1]} Q${x} ${mid} ${(a+x)/2} ${mid+split}`);
       old.classList.toggle('mp-faint',s.sinceError<1.65);
     }
     hide(track,true);hide(hint,started||s.sinceError<3);
@@ -147,7 +137,6 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     const sign=e.hydride?1:-1;
     const off=i>=8?.088:.153;
     proof.style.opacity=String(p==='predict'?1:ease(start,start+.34,a));
-    proof.classList.toggle('mp-blue',e.hydride);
     proof.classList.toggle('mp-gold',!e.hydride);
     for(let k=0;k<proof.children.length;k++)hide(proof.children[k],k>=e.atomicity);
     place(proof,[x+sign*(off+.009*react)*w,(i>=8?.742:.627)*h]);
@@ -169,6 +158,13 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
         const here=g.body.position.clone().add(v(0,.106,.04));
         if(!g.body.visible||here.y>1.07)here.copy(g.at);
         targets=[project(here)];
+        if(p==='leave'){
+          const next=s.order[s.order.indexOf(i)+1];
+          if(next!==undefined){
+            const incoming=stage.world.things[FIRST[next].sign].body;
+            if(incoming.visible)targets.push(project(here.copy(incoming.position).add(v(0,.10,.02))));
+          }
+        }
         if(p==='show'&&(i===0||i===7))targets.push(project(v(.02,.06,.1)));
         if(p==='pair')targets.push(project(stage.world.things[FIRST[i-7].sign].at));
         hide(hint,true);hide(track,true);

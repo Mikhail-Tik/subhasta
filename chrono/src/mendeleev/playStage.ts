@@ -27,6 +27,7 @@ export async function playStage(root: HTMLElement, signal: AbortSignal, changed:
   const wait=document.createElement('span');
   wait.className='mp-busy';wait.textContent='Готовим следующую пробу…';
   wait.hidden=true;root.append(wait);
+  let frames=0;
   let pendingSize = false, shaderError = '';
   const started = performance.now();
   root.prepend(canvas);
@@ -47,7 +48,11 @@ export async function playStage(root: HTMLElement, signal: AbortSignal, changed:
     root.prepend(paper);
     canvas.style.opacity = '0';
     root.dataset.sketch = 'yes';
-    disposeGL();
+    try{disposeGL()}catch(error){
+      // A lost driver can reject disposal as well as drawing.
+      console.warn('Освобождение контекста',error);
+      renderer=room=view=calm=undefined;
+    }
     resize();
   }
   function resize() {
@@ -63,6 +68,31 @@ export async function playStage(root: HTMLElement, signal: AbortSignal, changed:
       renderer.setDrawingBufferSize(w, h, calm.ratio(w, h));
       view.resize(canvas.width, canvas.height);
       room.tall.value = canvas.height;
+    }
+  }
+  async function prepare(){
+    if(!view||!renderer||!room)return;
+    const gl=renderer.getContext();
+    const loss=()=>new Error('Потеря контекста');
+    if(gl.isContextLost())throw loss();
+    // A lost context may never finish KHR_parallel_shader_compile.
+    let fail!:()=>void;
+    const interrupted=new Promise<never>((_,reject)=>{
+      fail=()=>reject(loss());
+      canvas.addEventListener('webglcontextlost',fail);
+      signal.addEventListener('abort',fail);
+    });
+    try{
+      await Promise.race([view.prepare(room.scene),interrupted]);
+      if(shaderError||!renderer||gl.isContextLost())throw new Error(shaderError||loss().message);
+      // Includes materials that first appeared in the second load.
+      for(const item of renderer.info.programs??[]){
+        const program=item.program as WebGLProgram;
+        if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program)||'Ошибка программы');
+      }
+    }finally{
+      canvas.removeEventListener('webglcontextlost',fail);
+      signal.removeEventListener('abort',fail);
     }
   }
   try {
@@ -89,13 +119,7 @@ export async function playStage(root: HTMLElement, signal: AbortSignal, changed:
     signal.throwIfAborted();
     calm = new Calm(gl, { resize, pixels: CALM_PIXELS_4X, signal });
     resize();
-    await view.prepare(room.scene);
-    // LINK_STATUS once, after parallel compilation. Three also checks programs first used later, e.g. shadows.
-    for (const p of renderer.info.programs ?? []) {
-      const program = p.program as WebGLProgram;
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) || 'Ошибка программы');
-    }
-    if (shaderError || gl.isContextLost()) throw new Error(shaderError || 'Потеря контекста');
+    await prepare();
   } catch (error) {
     if (signal.aborted) { disposeGL(); canvas.remove(); throw error; }
     fallback(error);
@@ -114,8 +138,7 @@ export async function playStage(root: HTMLElement, signal: AbortSignal, changed:
       if(!room||!renderer||!view||disposed||signal.aborted)return;
       if(more.length){
         room.complete(more);
-        await view.prepare(room.scene);
-        if(shaderError)throw new Error(shaderError);
+        await prepare();
       }
       pending=undefined;loading=false;
       if(!wait.hidden&&!signal.aborted){wait.hidden=true;changed()}
@@ -132,7 +155,6 @@ export async function playStage(root: HTMLElement, signal: AbortSignal, changed:
   }, { signal });
   canvas.addEventListener('webglcontextlost', () => {
     if (disposed || paper) return;
-    pending=undefined;loading=false;wait.hidden=true;
     fallback('Потеря контекста');
     if (!document.hidden && paper) sketch(paper, camera, world, shot, shot?.clock ?? 0);
   }, { signal });
@@ -158,6 +180,7 @@ export async function playStage(root: HTMLElement, signal: AbortSignal, changed:
     wake() { stopped = false; calm?.wake(); },
     draw(time: number, look: Look, lid = 0) {
       if (disposed || document.hidden) return;
+      frames++;
       camera.position.set(look.x, look.y, look.z);
       camera.rotation.set(look.pitch, look.yaw, look.roll, 'YXZ');
       camera.fov = look.fov;
@@ -180,7 +203,7 @@ export async function playStage(root: HTMLElement, signal: AbortSignal, changed:
       if (paper) sketch(paper, camera, world, shot, time);
     },
     stats: () => ({
-      ...renderer?.info.render, waiting:!!pending, width: canvas.width, height: canvas.height,
+      ...renderer?.info.render, frames, waiting:!!pending, width: canvas.width, height: canvas.height,
       programs: renderer?.info.programs?.length, prepared, spare: calm?.spare, sketch: !!paper,
     }),
     dispose() {

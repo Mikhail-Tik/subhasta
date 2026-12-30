@@ -36,7 +36,7 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
   }
   function put(k:number){
     if(k<0){miss();return}
-    s.hover=k;t.row=k;
+    s.hover=k;
     if(testPlace(s.order,s.index,k)!=='match'){miss(k);return}
     cancel();c.commit();
   }
@@ -61,7 +61,7 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
       if(!down&&!inside(x,y)(a)&&(y<.22*h()||y>.88*h()))return;
       t.reach=clamp((.64-x/w())/.214,-.18,1);
       started=t.reach>.115;
-      if(t.reach>.87&&s.age>.25&&Math.abs(x-a[0])<.135*w()&&(!down||down.hit)){
+      if(t.reach>.87&&Math.abs(x-a[0])<.135*w()&&(!down||down.hit)){
         c.commit();cancel();
       }
       return;
@@ -78,6 +78,7 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
       if(down?.hit){
         const at=c.columns(y);
         t.row=clamp((x-at[0][0])*6/(at[6][0]-at[0][0]),0,6);
+        t.reach=clamp((down.y-y)/(.179*h()),-.18,1);
         started=down.moved;
         if(started)s.sinceError=99;
       }
@@ -130,11 +131,20 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
       dx=clamp(dx+direction*.32,-1,1);
     }
   }
+  function direction(horizontal:boolean){
+    if(s.phase==='catch'&&horizontal)return -1;
+    if(s.phase==='try'){
+      const [a,b]=c.targets();
+      const axis=horizontal?0:1;
+      return a&&b&&b[axis]<a[axis]?-1:1;
+    }
+    return 1;
+  }
   canvas.addEventListener('wheel',e=>{
     if(c.frozen()||e.ctrlKey||e.metaKey)return;
     e.preventDefault();c.access();
     const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY);
-    const sign=horizontal&&(s.phase==='catch'||s.sign==='Na'&&s.phase==='try')?-1:1;
+    const sign=direction(horizontal);
     wheel+=(horizontal?e.deltaX:e.deltaY)*(e.deltaMode===1?14:1)*sign;
     if(Math.abs(wheel)>=32){nudge(Math.sign(wheel));wheel=0}
   },{passive:false,signal});
@@ -152,9 +162,8 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
       return;
     }
     const left=code==='ArrowLeft'||code==='KeyA',right=code==='ArrowRight'||code==='KeyD';
-    const turn=s.phase==='catch'||s.phase==='try'&&s.sign!=='Li';
-    const sign=left||right?(left?-1:1)*(turn?-1:1):code==='ArrowUp'||code==='KeyW'?-1:1;
-    nudge(sign);
+    const dir=left||code==='ArrowUp'||code==='KeyW'?-1:1;
+    nudge(dir*direction(left||right));
   },{signal});
   addEventListener('keyup',e=>{if(e.code.startsWith('Shift'))fast=false},{signal});
   addEventListener('blur',()=>{fast=false;cancel()},{signal});
@@ -171,11 +180,15 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
         started=take>.04;
         if(choices(s.phase)){
           const dest=rowOf(FIRST[s.index]);
-          t.row=3+(dest-3)*take;if(take>.7)s.hover=dest;
+          t.row=3+(dest-3)*take;t.reach=take;if(take>.7)s.hover=dest;
         }else t.reach=take;
       }else if(!keys&&!down){
         if(s.phase==='try'){t.reach*=1-u;t.cross*=1-u}
-        if(choices(s.phase)&&s.sinceError>1.1)t.row+=u*(3-t.row);
+        if(choices(s.phase)){
+          const reject=s.error>=0&&s.sinceError<.7;
+          t.row+=u*((reject?s.error:3)-t.row);
+          t.reach+=u*((reject?.34:0)-t.reach);
+        }
       }
       return {px,py};
     }
