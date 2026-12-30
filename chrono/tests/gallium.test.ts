@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest';
+import { angle, apex, contrast, incidence, indexOfGlass, lines, melting, refract, violet, warmth, wavelength } from '../src/gallium/physics';
+
+describe('SCI-4 · спектроскоп', () => {
+  it('NIST Strong Lines, Air. Пересчёт из ангстремов без округления перед призмой', () => {
+    const air = {
+      gallium: [4172.042, 4032.984], zinc: [4680.1359, 4722.1569, 4810.5321, 6362.3458],
+      copper: [5105.54, 5153.24, 5218.20, 5700.24, 5782.13], sodium: [5889.950, 5895.924],
+    };
+    for (const key of Object.keys(air) as (keyof typeof air)[]) {
+      expect(lines[key]).toHaveLength(air[key].length);
+      lines[key].forEach(([nm], i) => expect(nm * 10).toBeCloseTo(air[key][i]!, 6));
+    }
+  });
+  it('два преломления, шкала нелинейна, поворот обратим', () => {
+    expect(apex).toBeCloseTo(Math.PI / 3);
+    expect(indexOfGlass(587.56)).toBeCloseTo(1.72828, 4);
+    for (const nm of [390, 403, violet, 530, 635, 690]) {
+      const { inside, exit } = refract(nm);
+      expect(Math.sin(incidence) / Math.sin(inside)).toBeCloseTo(indexOfGlass(nm), 8);
+      expect(Math.sin(exit) / Math.sin(apex - inside)).toBeCloseTo(indexOfGlass(nm), 8);
+      expect(wavelength(angle(nm))).toBeCloseTo(nm, 3);
+    }
+    expect(refract(530).exit).toBeCloseTo(incidence, 8);
+    expect(angle(430) - angle(420)).toBeGreaterThan(angle(630) - angle(620));
+  });
+  it('в рассеянном свете слабый след проявляется при наведении, узкой щели и адаптации', () => {
+    expect(contrast(417, .12, 4)).toBeGreaterThan(.99);
+    for (const x of [contrast(481, .12, 5), contrast(417, 1, 5), contrast(417, .1, 0)]) expect(x).toBe(0);
+  });
+});
+
+describe('SCI-4 · ладонь', () => {
+  it('сначала нагрев, затем фазовый переход, затем жидкий металл нагревается дальше', () => {
+    expect(warmth(0)).toEqual({ degrees: 21, liquid: 0 });
+    expect(warmth(1).degrees).toBeLessThan(melting);
+    expect(warmth(5).degrees).toBeCloseTo(melting);
+    expect(warmth(5).liquid).toBeGreaterThan(0);
+    expect(warmth(5).liquid).toBeLessThan(1);
+    expect(warmth(12).liquid).toBe(1);
+    expect(warmth(12).degrees).toBeGreaterThan(melting);
+    expect(warmth(12).degrees).toBeLessThan(33);
+    expect(warmth(5, 35).liquid).toBeGreaterThan(warmth(5).liquid);
+    expect(warmth(100, 29.7).liquid).toBe(0);
+  });
+});
