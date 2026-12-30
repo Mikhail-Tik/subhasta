@@ -14,6 +14,7 @@
    «Описание Отечественной войны 1812 года» А. И. Михайловского-Данилевского (ч. 2, 1840, с. 285—290 — созыв, состав, спор и решение совета;
    с. 374—375 — донесение Кутузова Александру I) и «Записки» А. П. Ермолова (ч. 1, 1865, с. 210—211 — час созыва и состав совета). */
 
+import { campaignCoats } from './soldiers-1812';
 import type { FabricPart, RoomScene, SkylineItem, Sourced, V2 } from '../../../types/sandbox';
 import type { Provenance } from '../../../types/chronoglobe';
 import { moscowFrom } from './moscow-view-1812';
@@ -254,13 +255,15 @@ export const fili1812: RoomScene = {
     { id: 'seni', name: 'Сени', kind: 'interior', bounds: [X0 + 0.4, X1 - 0.4, SZ + 0.4, Z0 - 0.35], ceiling: CEIL - 0.05,
       blocks: [[-2.95, -0.25, SZ, -11.0], [2.55, 3.25, -11.35, -10.65]],
       /* U-19 (25 Dec): the entry a step towards the middle of the room, so that a turn of the head does not stop at a wall an arm away (the repeat walk, shots/investor-walk/after/) */
-      eye: [0.7, 1.7, -9.8], aim: [-0.95, 1.3, -8.0], fov: 62,
+      /* Z-9. Допущение. В створе открытой двери виден совет, чуть левее печи. */
+      eye: [-1.32, 1.7, -10], aim: [-0.16, 1.02, -4.2], fov: 62,
       doors: [{ to: 'izba', at: [-0.95, -8.6], label: 'В избу' }, { to: 'street', at: [3.3, -9.7], label: 'На крыльцо, на улицу' }] },
     { id: 'street', name: 'Улица деревни Фили', kind: 'street', bounds: [-60, 60, -36, 40], ceiling: 60,
       blocks: [[X0 - 0.3, X1 + 0.3, SZ - 0.3, Z1 + 0.3],
         ...HOUSES.map((h): [number, number, number, number] => [h.x - 3.8, h.x + 3.8, h.z - 4.3, h.z + 4.3]),
         ...OUT.map((o): [number, number, number, number] => { const [hw, hd] = o.turn === 90 ? [o.d / 2, o.w / 2] : [o.w / 2, o.d / 2]; return [o.x - hw - 0.3, o.x + hw + 0.3, o.z - hd - 0.3, o.z + hd + 0.3]; })],
-      eye: [10.5, 1.7, 8.5], aim: [0.5, 2.3, -2.5], fov: 58,
+      /* Вход виден с улицы, часовой остаётся сбоку. Точка осмотра — допущение. */
+      eye: [12, 1.7, -12.9], aim: [3.95, 1.38, -9.74], fov: 58,
       doors: [{ to: 'seni', at: [4.6, -9.7], label: 'На крыльцо — в избу' }] },
   ],
   fabric: {
@@ -573,7 +576,7 @@ export const fili1812: RoomScene = {
       note: ours('Дорога от деревни к Поклонной горе.', 'Направление — по положению горы в километре к юго-юго-западу (координаты исследовательской базы, не сверены); путь — допущение.') },
   ],
   smoke: [[-2.45, 5.5, -6.6]],
-  people: [
+  people: campaignCoats([
     { id: 'kutuzov', space: 'izba', dress: 'general-1812', pose: 'sit', at: [chair.x, chair.z], turn: chairTurn, height: 1.7,
       note: ours('Кутузов в кресле у печи. Барклай говорил первым, потом Кутузов велел высказаться всем, «начиная с младшего в чине».', PEOPLE + 'Кутузов — без эполет и с шарфом через плечо, как его описал К. Ф. Толь (см. «Облик +»). Порядок речей — А. П. Ермолов, Записки, ч. 1 (1865), с. 211 (по изданию; цитата в современной орфографии). Кресло у печи — так на картине Кившенко, которая следует роману Толстого; где Кутузов сидел, документы не говорят.', at('tretyakov-kivshenko', 'запись ГТГ, инв. 1777'), at('ermolov-1865', 'ч. 1, с. 211', 'V'), UNIFORM()) },
     { id: 'bennigsen', space: 'izba', dress: 'general-1812', pose: 'talk', at: [0.6, -3.1], turn: facing([0.6, -3.1], [chair.x, chair.z]), height: 1.76,
@@ -603,13 +606,14 @@ export const fili1812: RoomScene = {
       note: once('Кайсаров стоит у кресла главнокомандующего: его тоже созвали на совет.',
         'Михайловский-Данилевский (ч. 2, 1840, с. 285, по снимку страницы): в пятом часу Кутузов велел созвать «Беннигсена, Барклая де Толли, Дохтурова, Уварова, графа Остермана, Раевского, Коновницына, Ермолова, Кайсарова и Толя». Журнал военных действий на 1 сентября и «Записки» Ермолова (ч. 1, с. 211) Кайсарова не называют. Его место у кресла — наше. Лицо — фигура эпохи, не портрет: записи его облика ещё нет.',
         at('md-1840', 'ч. 2, с. 285', 'V'), at('ermolov-1865', 'ч. 1, с. 211', 'V'), at('bezotosny', 'с. 140')) },
-    { id: 'sentry', space: 'street', dress: 'grenadier-1812', pose: 'stand', at: [5.95, -8.1], turn: facing([5.95, -8.1], [12, 2]), height: 1.76,
+    { id: 'sentry', space: 'street', dress: 'grenadier-1812', pose: 'stand', at: [5.95, -8.1], turn: facing([5.95, -8.1], [12, 2]), height: 1.65,
       note: ours('Часовой у крыльца главной квартиры.', GRENADIER + 'Кто стоял у избы 1 сентября, источники не говорят.', ...SOLDIER()) },
-    { id: 'patrol', space: 'street', dress: 'grenadier-1812', pose: 'walk', at: [-30, 9.1], path: [[-30, 9.1], [30, 9.3]], height: 1.72,
+    { id: 'patrol', space: 'street', dress: 'grenadier-1812', pose: 'walk', at: [-30, 9.1], path: [[-30, 9.1], [30, 9.3]], height: 1.68,
       note: ours('Гренадер идёт по улице, ружьё на плече.', GRENADIER + 'Войска стояли на позиции перед Москвой; кто шёл через Фили в тот вечер, не известно.', ...SOLDIER()) },
-    { id: 'pair-1', space: 'street', dress: 'grenadier-1812', pose: 'talk', at: [3.4, 4.9], turn: facing([3.4, 4.9], [4.37, 4.4]), height: 1.7,
+    /* Z-9. Возраст — допущение по Целорунго, табл. 54 (data/research/armies-1812, § 1). */
+    { id: 'pair-1', space: 'street', dress: 'grenadier-1812', pose: 'talk', at: [3.4, 4.9], turn: facing([3.4, 4.9], [4.37, 4.4]), height: 1.59, years: 41,
       note: ours('Двое гренадеров перед избой гадают, будет ли бой у Москвы.', GRENADIER + 'Сцена и разговор наши.', ...SOLDIER()) },
-    { id: 'pair-2', space: 'street', dress: 'grenadier-1812', pose: 'stand', at: [3.85, 4.1], turn: facing([3.85, 4.1], [3.92, 5.2]), height: 1.75,
+    { id: 'pair-2', space: 'street', dress: 'grenadier-1812', pose: 'stand', at: [3.85, 4.1], turn: facing([3.85, 4.1], [3.92, 5.2]), height: 1.74, years: 22,
       note: ours('Гренадер слушает товарища и поглядывает на окна избы, где идёт совет.', GRENADIER + 'Сцена наша.', ...SOLDIER()) },
     /* L-71: three men off duty at the nearest fire of the bivouac: their muskets stand stacked beside them */
     { id: 'camp-1', space: 'street', dress: 'grenadier-1812', pose: 'sit', at: [CAMP[0] - 0.45, CAMP[1] + 1.88], turn: -8, height: 1.71, wears: { kit: 'off', hat: 'forage' },
@@ -622,7 +626,7 @@ export const fili1812: RoomScene = {
         { act: 'mend', for: 24, note: ours('Чинит рукав при свете огня.', RESTING, ...PACK()) },
         { act: 'listen', with: 'camp-1', for: 12, note: ours('Слушает товарища.', RESTING, ...PACK()) }],
       note: ours('Солдат чинит одежду у огня.', RESTING, ...PACK()) },
-    { id: 'camp-3', space: 'street', dress: 'grenadier-1812', pose: 'stand', at: [CAMP[0] - 1.9, CAMP[1] - 0.2], turn: facing([CAMP[0] - 1.9, CAMP[1] - 0.2], CAMP), height: 1.78, wears: { kit: 'off' },
+    { id: 'camp-3', space: 'street', dress: 'grenadier-1812', pose: 'stand', at: [CAMP[0] - 1.9, CAMP[1] - 0.2], turn: facing([CAMP[0] - 1.9, CAMP[1] - 0.2], CAMP), height: 1.73, wears: { kit: 'off' },
       does: [
         { act: 'look-out', at: [0, 0], for: 14, goal: 'Там, в избе, решают, быть ли сражению.', note: ours('Смотрит на избу, где собрались генералы.', RESTING, ...PACK()) },
         { act: 'warm', at: CAMP, for: 14, note: ours('Греет руки.', RESTING, ...PACK()) }],
@@ -632,7 +636,7 @@ export const fili1812: RoomScene = {
         at('panorama-history', 'история музея'), at('bezotosny', 'с. 141')) },
     { id: 'woman', space: 'street', dress: 'rus-woman', pose: 'walk', holds: 'buckets', at: [-12, 12.9], path: [[-12, 12.9], [1.5, 6.6], [8.2, 2.4]], palette: [0x8a3a2a, 0xe2d8c0, 0xd8cfb8], height: 1.6,
       note: ours('Женщина несёт воду от колодца.', 'Фигура эпохи, не портрет. «К 1812 году семья Михаила Фролова была самой большой в деревне» — так говорит музейное занятие; сама сцена — допущение.', at('panorama-class', 'занятие «Всякий дом хозяином держится»')) },
-  ],
+  ]),
   weather: { cover: 0.15, wind: { k: 0.2 },
     note: ours('Ясный тихий вечер.', 'Лабом записал ясный день 2 (14) сентября, назавтра; о самом вечере 1 (13) сентября прочитанные очевидцы молчат.') },
   gaps: [
