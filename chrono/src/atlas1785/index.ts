@@ -6,6 +6,7 @@ import { plate, level } from './plate';
 import { sound } from './sound';
 import { bend, clamp, desk, ease, eye, flight, flightMs, framing, H, homeView, mix, peaks, read, ridge, riverDistance, selo, source, unit, W, type View } from './route';
 import './atlas.css';
+import { seeing, projected } from './seeing';
 
 const title='Царское Село · август 1785 года';
 const role='Вы — студент Географического департамента Академии наук. Встреча с Екатериной II — реконструкция.';
@@ -37,6 +38,7 @@ ${role}
 <div class="geo-loading">Разворачиваем карту…</div>`;
 
 export async function openAtlas(host: HTMLElement) {
+  if(new URLSearchParams(location.search).get('list')!=='1')return (await import('./wall')).openWall(host);
   host.classList.add('geo'); host.innerHTML=controls;
   const el=(s:string)=>host.querySelector<HTMLElement>(s)!;
   const canvas=host.querySelector('canvas')!;
@@ -56,6 +58,20 @@ export async function openAtlas(host: HTMLElement) {
   let glide: { from:View; start:number; travel:number }|null=null;
   let entered=false, following=false, near=false, hold=0, first=0, hideAt=0;
   let text='', touchAt=0;
+  const see=seeing(host,()=>{
+    const pin=(text:string,v:T.Vector3)=>({text,point:()=>projected(v,camera)});
+    if(down>0)return {title:'У Волги',lines:[
+      pin('Здесь вода идёт по руслу.',new T.Vector3(bend[0],.00045,bend[1]-.0015)),
+      pin('Лес поднимается над песком.',new T.Vector3(bend[0]+.0022,.0008,bend[1]-.004))],
+      tryIt:'Потяните вбок, чтобы осмотреть берег.',why:'Вода занимает низину. Этот пейзаж придуман по линиям листа.',source:'Оттиск 1776 года, верхняя Волга. Долина — реконструкция.'};
+    return {title:'За столом студента',lines:[
+      pin('Остриё будит печать.',tip.value),
+      pin('Здесь Царское Село.',new T.Vector3(selo[0],0,selo[1])),
+      pin('Белый след оставила ладонь.',new T.Vector3(.49,0,.206))],
+      tryIt:'Задержите указку над водой или горами.',why:'Штрихи показывают форму земли. По их высоте здесь нельзя измерить гору.',
+      source:'Трускот и Шмидт, 1776, G7000 1776 .T7. След и встреча — реконструкция. В письме № 143, с. 358, есть только побелка.'};
+  });
+  const back=document.createElement('a');back.className='geo-return';back.textContent='К настенной карте';back.href=location.pathname+'#karta-1785';guide.append(back);
   function size(){
     const atHome=!down && !towards && !glide && Math.abs(to.yaw-homeView(aspect).yaw)<.001 &&
       Math.abs(to.distance-homeView(aspect).distance)<.001;
@@ -134,13 +150,14 @@ export async function openAtlas(host: HTMLElement) {
   let drag=0, turn=false;
   canvas.oncontextmenu=e=>e.preventDefault();
   canvas.onpointerdown=e=>{
+    if(see.shown())return;
     enter();menu(false);canvas.setPointerCapture(e.pointerId);
     fingers.set(e.pointerId,new T.Vector2(e.clientX,e.clientY));
     drag=fingers.size>1?10:0;turn=e.button===2||e.shiftKey;
     if(!turn)point(e.clientX,e.clientY);
   };
   canvas.onpointermove=e=>{
-    if(!guide.hidden)return;
+    if(!guide.hidden||see.shown())return;
     const p=fingers.get(e.pointerId), x=e.clientX,y=e.clientY;
     if(!p) {if(e.pointerType==='mouse')point(x,y);return;}
     const dx=x-p.x,dy=y-p.y;
@@ -160,6 +177,7 @@ export async function openAtlas(host: HTMLElement) {
   canvas.onpointercancel=e=>{fingers.delete(e.pointerId);following=false;};
   canvas.onpointerup=e=>{
     fingers.delete(e.pointerId);
+    if(see.shown())return;
     if(!turn && drag<7) {
       if(down>0||towards){towards=false;return;}
       const p=locate(e.clientX,e.clientY);
@@ -169,7 +187,7 @@ export async function openAtlas(host: HTMLElement) {
     }
   };
   canvas.onpointerleave=()=>{if(!fingers.size)following=false;};
-  canvas.onwheel=e=>{e.preventDefault();enter();zoom(Math.exp(clamp(e.deltaY*.0014,-1,1)),locate(e.clientX,e.clientY));};
+  canvas.onwheel=e=>{e.preventDefault();if(see.shown())return;enter();zoom(Math.exp(clamp(e.deltaY*.0014,-1,1)),locate(e.clientX,e.clientY));};
   window.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.metaKey||e.altKey)return;
     if(e.key==='Escape'){if(guide.hidden)action('home');else menu(false);return;}
@@ -197,6 +215,7 @@ export async function openAtlas(host: HTMLElement) {
     }
   }
   function tick(ms:number){
+    if(see.shown()){last=ms;see.draw();requestAnimationFrame(tick);return;}
     const dt=last?Math.max(0,(ms-last)/1000):0;last=ms;time+=dt;
     const alpha=1-Math.exp(-dt*4.2);
     if(!towards && !down) {
@@ -244,6 +263,7 @@ export async function openAtlas(host: HTMLElement) {
     else if(following && hold>.28 && near) say(zoomed?'Волга · нажмите на воду, чтобы спуститься':'Волга · нажмите, чтобы приблизить',4);
     else if(following && hold>.28 && Math.hypot(contact.x-selo[0],contact.z-selo[1])<.005) say('Здесь мы. Царское Село.',3);
     else say('',0);
+    see.draw();
     renderer.render(scene,camera);
     if(!first){el('.geo-loading').hidden=true;first=ms;}
     canvas.dataset.calls=String(renderer.info.render.calls);

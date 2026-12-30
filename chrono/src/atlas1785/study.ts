@@ -130,6 +130,7 @@ export function study(p:T.Object3D){
  const fill=new T.DirectionalLight(0xe6efff,.44);fill.position.set(.7,.01,2);p.add(fill);
  painting(p,finishWall(),1.79,1.438,.084,0,-.092);
  const w=bench(p);
+ w.box(0,.64,-.119,4.7,3.5,.015,0x435347);
  for(const y of [.395,-.395]){
    const s=Math.sign(y);
    w.rod([-.768,y-.025*s,.001],[.768,y-.025*s,.001],.017,walnut,.017,44);

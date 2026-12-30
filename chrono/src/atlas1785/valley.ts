@@ -97,18 +97,35 @@ void main(){
   gl_FragColor=vec4(printColour(c),cover());
 }`;
 
-export function valley(scene:T.Scene,clock:T.IUniform<number>){
+// A second, dry arm of the valley curls round an old bar. Distances here
+// are invented for the demonstration and are not survey data.
+function shoal(x:number,z:number){
+  const point=Math.exp(-(((z+88)/41)**2))*(x>channel(z)?10:0);
+  const lake=Math.abs(Math.hypot((x+58+.2*z)/47,(z+135)/70)-1)*44-5.9;
+  const old=Math.max(lake,x+32);
+  const d=bank(x,z)+point+.65*Math.sin(z*.15+x*.22)+1.5*Math.cos(z*.089-x*.11);
+  if(old<2)return old*.24;
+  const bed=d<0?d*.23:(1-Math.exp(-d/37))*5.1+.35*Math.sin(x*.31+z*.24)*ease(d/12);
+  return Math.min(old*.24,bed+ease((d-21)/80)*altitude(x,z));
+}
+const track=(x:number,z:number)=>Math.abs(x-(23+(-z-32)*.63+5*Math.sin(z*.149)));
+export function valley(scene:T.Scene,clock:T.IUniform<number>,wild=false){
   const group=new T.Group();
   group.position.set(bend[0],water,bend[1]);group.scale.setScalar(.0001);scene.add(group);
   const appear={value:0}, rng=random(717);
-  const geo=new T.PlaneGeometry(1,1,170,250), p=geo.getAttribute('position');
+  const geo=new T.PlaneGeometry(1,1,wild?280:170,wild?410:250), p=geo.getAttribute('position');
   for(let i=0;i<p.count;i++){
     const a=p.getX(i)*2, b=p.getY(i)*2;
     const z=-b*(240+Math.abs(b)*(b<0?280:840));
     const x=channel(z)+a*(68+a*a*670);
-    p.setXYZ(i,x,altitude(x,z),z);
+    p.setXYZ(i,x,wild?shoal(x,z):altitude(x,z),z);
   }
-  const sand=new T.Mesh(geo,new T.ShaderMaterial({uniforms:{appear},vertexShader:vertex,fragmentShader:ground,transparent:true}));
+  const sand=new T.Mesh(geo,new T.ShaderMaterial({uniforms:{appear},vertexShader:vertex,fragmentShader:wild?ground.replace('gl_FragColor=vec4(printColour(c)*',`
+  float road=abs(here.x-(23.+(-here.z-32.)*.63+5.*sin(here.z*.149)));
+  float track=(1.-smoothstep(1.92,2.53,road))*(1.-smoothstep(-35.,-26.,here.z));
+  c=mix(c,vec3(.83,.685,.436)*(.9+.11*fleck),track*.95);
+  c*=1.-track*.24*(1.-smoothstep(.1,.42,abs(road-1.14)));
+  gl_FragColor=vec4(printColour(c)*`):ground,transparent:true}));
   sand.renderOrder=6; group.add(sand);
   const values=Uint8Array.from({length:64*64},()=>rng()*256);
   const chop=new T.DataTexture(values,64,64,T.RedFormat);
@@ -129,6 +146,7 @@ export function valley(scene:T.Scene,clock:T.IUniform<number>){
       c+=vec3(.65,.45,.28)*exp(-beam*7.)+.33*(1.-smoothstep(.025,.028,beam));
       gl_FragColor=vec4(c,smoothstep(.63,.99,appear));
     }`}));
+  if(wild)sky.material.depthTest=true;
   sky.renderOrder=5; group.add(sky);
 
   const count=4450;
@@ -156,10 +174,33 @@ export function valley(scene:T.Scene,clock:T.IUniform<number>){
     const z=145-rng()*(i<700?265:850), s=rng()>.5?1:-1;
     const gap=(i%5===0?1:6)+Math.pow(rng(),2)*(i<700?66:355);
     const x=channel(z)+s*(width(z)+gap);
-    const h=(gap<6?1.5:6.2)*(.64+rng()*1.95);
-    trees.setMatrixAt(i,matrix.makeScale(h*(gap<6?1.4:.58+rng()*.59),h,h).setPosition(x,altitude(x,z)-.24,z));
+    let h=(gap<6?1.5:6.2)*(.64+rng()*1.95);
+    if(wild){
+       const clearing=Math.sin(.065*x+.046*z)*Math.cos(.025*x-.072*z);
+       h*=.71+.27*Math.cos(.078*z)+.17*Math.sin(x*.22)+.28*rng();
+       if(clearing>.381||shoal(x,z)<1.34||gap<6+rng()*13||track(x,z)<5.5||Math.hypot(x-45,z+64)<21)h=0;
+    }
+    trees.setMatrixAt(i,matrix.makeScale(h*(gap<6?1.4:.58+rng()*.59),h,h).setPosition(x,(wild?shoal(x,z):altitude(x,z))-.24,z));
   }
   trees.renderOrder=8;group.add(trees);
+  if(wild){
+    // Varied silhouettes and crown colour while the map is seen from above.
+    const crowns=new T.InstancedMesh(new T.IcosahedronGeometry(1,0),
+      new T.MeshLambertMaterial({transparent:true,flatShading:true,depthWrite:false}),count);
+    const base=new T.Matrix4();
+    for(let j=0;j<count;j++){
+      trees.getMatrixAt(j,base);const v=base.elements,h=v[5],w=v[0];
+      const x=v[12],z=v[14];
+      const clr=new T.Color([0x88944b,0x52713d,0x526334,0x2f5137,0x3a582b,0x879156,0x525532][j%7]);
+      crowns.setColorAt(j,clr);
+      crowns.setMatrixAt(j,matrix.makeScale(w*.32,h*(j%4<2?.35:.22),w*.34).setPosition(x,v[13]+h*.58,z));
+    }
+    crowns.renderOrder=7;group.add(crowns);
+    crowns.onBeforeRender=(_r,_s,c)=>{crowns.material.opacity=ease((c.position.y-.002)/.009)*ease(appear.value/.48);};
+    for(const m of [sand.material,lake.material,trees.material]){
+      m.fragmentShader=m.fragmentShader.replace('(1.-appear)*.88','1.-smoothstep(.42,.93,appear)').replace('*.065*line','*.065*line');
+    }
+  }
   return (k:number)=>{
     group.visible=k>0;
     appear.value=k;

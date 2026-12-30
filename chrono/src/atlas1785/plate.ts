@@ -11,7 +11,7 @@ export function random(seed: number) {
 export function surface(w: number, h: number) {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
-  return c.getContext('2d')!;
+  return c.getContext('2d',{willReadFrequently:true})!;
 }
 
 // A dry, broken print: gaps between the pads, white lime caught in the creases.

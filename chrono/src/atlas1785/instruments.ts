@@ -200,7 +200,7 @@ export async function globe(p:T.Group){
    }
    knot.position.fromArray(xyz(point)).multiplyScalar(globeRadius+.004);
    thread.geometry.dispose();
-   thread.geometry=new T.TubeGeometry(new T.CatmullRomCurve3(verts),96,.00147,6,false);
+   thread.geometry=new T.TubeGeometry(new T.CatmullRomCurve3(verts),96,.00205,8,false);
  }
  tie(half);thread.visible=knot.visible=false;
  return {g,sphere,thread,knot,tie,pose};

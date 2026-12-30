@@ -23,3 +23,31 @@
 .geo::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 49% 47%,transparent 52%,#1a070436 93%,#13070062)}
 .geo .geo-tools{transition:opacity .6s}
 .geo .geo-tools.sleep:not(:hover):not(:focus-within){opacity:0}
+
+.geo.reading .geo-tools,.geo.reading .geo-hint,.geo.reading .wall-nav,.geo.reading .wall-pin,.geo.reading .wall-hint,.geo.reading .wall-dock,.geo.reading .geo-caption{visibility:hidden}
+.geo.reading .geo-see{pointer-events:auto}
+.geo:has(.geo-sheet:not([hidden])) .geo-see{visibility:hidden}
+.geo .geo-see{position:absolute;inset:0;pointer-events:none;z-index:8;font:500 clamp(15px,1.95vh,25px)/1.4 var(--sans)}
+.geo .geo-see svg{position:absolute;width:100%;height:100%;filter:drop-shadow(0 1px 2px #170d07)}
+.geo .geo-see svg[hidden]{display:none}
+.geo .geo-see .leader{stroke:#ffe5a2;stroke-width:1.6;fill:none}
+.geo .geo-see section,.geo .geo-see button{pointer-events:auto}
+.geo .geo-see .see-toggle{position:absolute;left:1.6vw;bottom:2.2vh;font-size:1em;background:#241b11b8;border-color:#f3dc9c59;color:#fff5da;border-radius:1.4em;padding:.55em 1em}
+.geo .geo-see section{position:absolute;top:13%;right:2%;max-height:79%;width:min(30vw,25em);padding:1em 1.3em;background:#201b15f7;border:1px solid #be9760;overflow:auto;touch-action:pan-y;box-shadow:0 6px 27px #180b0275;color:#fff6e4;border-radius:9px;box-sizing:border-box}
+.geo .geo-see section.left{left:2%;right:auto}
+.geo .geo-see section button{float:right;font-size:1.4em;background:none;padding:.1em .3em;border:0}
+.geo .geo-see small,.geo .geo-see summary{color:#ecc790}
+.geo .geo-see summary{cursor:pointer}
+.geo .geo-see h3{font:600 1.75em/1.08 var(--serif);margin:.16em 0 .45em}
+.geo .geo-see p{margin:.45em 0}
+.geo .geo-see b{font-weight:600;display:block;margin:.65em 0;color:#ffe7b2}
+.geo .geo-see details{margin-top:.45em}
+@media(min-width:645px){
+ .geo .geo-see section.lower{top:auto;bottom:2%;left:50%;right:auto;transform:translateX(-50%);max-height:60%}
+}
+@media(max-width:644px){
+ .geo .geo-see section,.geo .geo-see section.left{width:96%;top:auto;bottom:2%;max-height:46%;left:2%;right:2%;padding:.76em 1em}
+ .geo .geo-see .see-toggle{font-size:13px;bottom:2.4vh}
+ .geo .geo-see p,.geo .geo-see b{margin:.24em 0}
+ .geo .geo-tools button{font-size:13px}
+}
