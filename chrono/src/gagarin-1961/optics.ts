@@ -19,11 +19,13 @@ export function optics(renderer:T.WebGLRenderer, still:T.Scene, live:T.Scene, ca
     vertexShader:QUAD_VERT,
     fragmentShader: /* glsl */ `
       uniform sampler2D plate, z;
+      uniform float dim;
       uniform vec4 shaft;uniform mat4 world;
       varying vec2 vUv;
       void main() {
         gl_FragDepth=texture2D(z,vUv).r;
         gl_FragColor=texture2D(plate,vUv);
+        gl_FragColor.rgb*=mix(vec3(1.),vec3(.088,.126,.184),dim);
         if(shaft.y>0.){
           vec4 p=world*vec4(vUv*2.-1.,gl_FragDepth*2.-1.,1.);
           float d=dot(p.xyz/p.w,vec3(1.,.53,-.13))-(683.-shaft.x*1330.);
@@ -33,7 +35,7 @@ export function optics(renderer:T.WebGLRenderer, still:T.Scene, live:T.Scene, ca
         }
         #include <colorspace_fragment>
       }`,
-    uniforms:{shaft,world,plate:{value:contact.texture}, z:{value:solid.depthTexture}},
+    uniforms:{dim:{value:0},shaft,world,plate:{value:contact.texture}, z:{value:solid.depthTexture}},
   }));
   cache.frustumCulled=false;
   cache.renderOrder=-10;
@@ -58,6 +60,7 @@ export function optics(renderer:T.WebGLRenderer, still:T.Scene, live:T.Scene, ca
     },
     draw(seconds:number,float=true,r?:ChairState) {
       if(r){
+        cache.material.uniforms.dim.value=r.dim??0;
         shaft.value.set(r.pass,r.beam,r.chatter,r.recoil);
         world.value.multiplyMatrices(camera.matrixWorld,camera.projectionMatrixInverse);
         mote.recoil.value=r.recoil;

@@ -26,6 +26,10 @@ export function description(id:number){
   let detail='Гагарин проверил исходное положение тумблеров. Действие с этим конкретным переключателем не подтверждено. Изменения в учебном пульте не вмешиваются в автоматику.';
   let ref=source(113,440);
   if(id===2){detail='Быков напомнил об изменении положения при разделении. На старте выбраны телеграф и «Заря». Исполнение команды в эту секунду не установлено.';ref=source(113,441);}
+  if(id===5){
+    detail='Свет для телевидения мешал видеть звёзды. Гагарин сам выключил его в тени и упоминает рабочий свет. Положение тумблера, яркость и скорость привыкания глаз — реконструкция.';
+    ref=source(113,452)+' · '+source(128,489)+' · '+source(127,'480–481');
+  }
   if(id===12){detail='В 08:56 Каманин попросил дать полную громкость. Гагарин подтвердил изменение.';ref=source(113,445);}
   if(id===13||id===14)detail='Пилот сообщил исходные установки. Для осмотра можно повернуть головку. Шкала возвращается к программе. Самостоятельная перестановка в этот момент не установлена.';
   if(id===15||id===16){detail='В 07:50 Гагарин подтвердил проверку обеих кнопок. При подъёме нажатие передаёт ответ. Двигатели включает наземная команда. Какая кнопка была нажата при отрыве, неизвестно.';ref=source(113,'441, 446')+' · '+source(308,730);}
@@ -77,6 +81,7 @@ export function controls(legacy=false){
     key.until=now+key.travel;key.from=v;key.to=spring(id)?1:+(v<.5);
     pressed=now;last=id;
     sound(id,97+id*18+key.travel*220);
+    if(!legacy&&id===5)return key.to?'Свет для телевидения':'Рабочий свет';
     if(id<=8)return responses[id]+(key.to?' · включено':' · выключено');
     if(id<=11)return responses[id];
     if(id===12)return key.to?'Полная громкость':'Тихий приём';
@@ -324,7 +329,7 @@ export function controls(legacy=false){
     const scale=calm?.21:1;
     const roll=T.MathUtils.lerp(86-.155*p.t,0,ease(p.s,266,279));
     const extra=wave(p.s,299,320,335,367)*.35+wave(p.s,371,408,418,437)*.53;
-    return {natural:!legacy,time:p.s,seconds,calm,objects:[value(24),value(25),value(26)],dark,
+    return {dim:legacy?0:(1-value(5))*(.28+.72*dark),natural:!legacy,time:p.s,seconds,calm,objects:[value(24),value(25),value(26)],dark,
       chatter:p.chatter*scale,flex:p.flex*scale,recoil:p.recoil*scale,pass:p.pass,beam:p.beam*(calm?.48:1),lat:p.lat,lng:p.lng,temp:p.temp,km:p.h,dip:p.dip,shake:p.shock,
       load:p.burden,light:p.cover,free:ease(p.s,259,264),gap:p.gap,released:p.t>=release,right:value(17),scope:value(18),
       filter:value(19)>.5,roll:roll*Math.PI/180+(.06*Math.sin(p.s*.56)+.16*p.free)*(1-ease(p.s,268,284))+extra,head:gaze(p.s,sight)};
@@ -348,7 +353,7 @@ export function controls(legacy=false){
     return camera=>{
       entry.position.x=-246+242*ease(rig.state.time,23.12,24.86);
       entry.visible=rig.state.time>=22&&rig.state.time<24.9&&!rig.eye;
-      light.position.copy(camera.position);light.intensity=rig.eye?113000:0;
+      light.position.copy(camera.position);light.intensity=rig.eye?113000*(1-.92*(rig.state.dim??0)):0;
       if(!rig.eye?.mirror)glint.material=original;
       cabin.draw(renderer,camera,rig.eye,glint);
     };

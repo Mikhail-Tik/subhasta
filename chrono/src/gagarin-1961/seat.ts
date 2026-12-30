@@ -123,7 +123,7 @@ function notebook(root:T.Group,live:T.Scene,f:ReturnType<typeof finishes>,rig?:C
 // All six sights and the original short showing keep their own timing.
 export type ChairState={
   time:number, seconds:number, lat:number, lng:number, temp:number|null, km:number, dip:number,
-  natural?:boolean,shake:number, load:number, light:number, free:number, gap:number, released:boolean,
+  dim?:number,natural?:boolean,shake:number, load:number, light:number, free:number, gap:number, released:boolean,
   recoil:number, chatter:number, flex:number, beam:number, pass:number, objects:number[], dark:number, calm:boolean,
   right:number, scope:number, filter:boolean, roll:number, head:number[],
 };
@@ -211,7 +211,7 @@ function instrumentsAndPorts(still:T.Scene,live:T.Scene,sky:Sky,rig?:ChairRig){
       cover.visible=(rig.eye?.back??0)<.995;
       cover.position.x=(rig.eye?.back??0)*221;
       sky.material.uniforms.lean.value=Number(!!rig.eye);
-      sky.material.uniforms.glare.value=1-.67*r.dark;
+      sky.material.uniforms.glare.value=1-.67*r.dark-1.64*(r.dim??0);
       hands.visible=!rig.eye?.free;
       hatch.position.set(744*r.gap,0,-45*r.gap);
       panel(r.seconds,r.released?117:90+r.time*.08,r.chatter,r);
@@ -313,7 +313,7 @@ export function fromChair(renderer:T.WebGLRenderer,sky:Sky,rig?:ChairRig){
       const r=rig.state;
       transition.visible=black.visible=false;
       if(r.light>0)sky.draw(r.seconds,0,r.roll,r,2);
-      key.intensity=(1.53+1.76*r.light+.49*r.gap)*(1-.68*r.dark);
+      key.intensity=(1.53+1.76*r.light+.49*r.gap)*(1-.68*r.dark)*(1-.88*(r.dim??0));
       room?.(camera);
       glass.draw(r.time-257,r.free>0||Math.abs(r.recoil)>.01,r);
       return pt;

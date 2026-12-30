@@ -222,7 +222,8 @@ vec3 knownStar(vec3 ray){
   float angular=max(length(dFdx(ray)),length(dFdy(ray)))*325.949;
   float m=6.-k.z/32.;
   float alpha=smoothstep(0.,1.5,5.3-1.17*glare-m);
-  float flux=clamp(exp2((1.8-m)*.83),.13,3.);
+  float adapt=smoothstep(.0,1.22,-glare);
+  float flux=clamp(exp2((1.8-m)*.83),.13,3.)*(1.+2.6*adapt);
   float width=max(.109,angular)*(.47+.11*flux);
   float d=dot(offset,offset)/(width*width);
   return mix(vec3(1.,.8,.59),vec3(.83,.92,1.),k.w/255.)*alpha*flux*(exp(-.92*d)+.032*exp(-.095*d));
@@ -301,24 +302,33 @@ void main(){
     }
     // Intersect a second sphere at the reconstructed cloud height. At this
     // grazing angle even a few km separate the bright crest from its shadow.
-    float r = 1.+4./6371.;
+    float heightKm=modern>.5?mix(2.3,7.8,smoothstep(-.39,.4,grain(xy*.0043+31.))):4.;
+    float r = 1.+heightKm/6371.;
     vec3 upper = (cam + ray * (-b - sqrt(max(0.,b*b-dot(cam,cam)+r*r)))) / r;
     vec2 high = 6371.*vec2(dot(upper,ex), dot(upper,ny));
     float c = cloud(high,cover);
-    float shade = cloud(xy+light*(orbitMode>1.5?5./max(.19,dot(normal,sun)):6.),cover);
+    float shade = cloud(xy+light*(orbitMode>1.5?(modern>.5?heightKm:5.)/max(.19,dot(normal,sun)):6.),cover);
     float crest = clamp((c - cloud(high+light*2.6,cover))*.85, -.45,.38);
     float detail = grain(high*.12)*.23 + grain(high*.38)*.16 + grain(high*.85)*.13 + grain(high*2.8)*.18;
     float cirrus = smoothstep(.23,.53, grain(xy*vec2(.016,.07))*.58 + grain(xy*vec2(.07,.26))*.24 + .22*cover);
     if(orbitMode>1.5){
       crest=clamp(2.1*(c-cloud(high+light*6.,cover)),-.36,.26);
       detail=.059*grain(high*.19)+.068*grain(high*.052)+.09*grain(high*.014);
-      c*=.94+.09*grain(high*.026);
-      cirrus*=.48;
+      c*=.91+.11*grain(high*.026);
+      // High veil, independently projected at 10.5 km above the lower deck.
+      float rc=1.+10.5/6371.;
+      vec3 tip=(cam+ray*(-b-sqrt(max(0.,b*b-dot(cam,cam)+rc*rc))))/rc;
+      vec2 upperXY=6371.*vec2(dot(tip,ex),dot(tip,ny));
+      vec2 shear=vec2(.003,.014);
+      float strands=grain(upperXY*shear)*.54+.28*grain(upperXY*shear*4.7);
+      cirrus=smoothstep(.04,.41,strands+.21*cover)*.63;
+      shade=min(1.,shade+.12*smoothstep(.03,.36,grain((xy+light*10.5/max(.19,dot(normal,sun)))*shear)+.19*cover));
     }
     float irradiance = smoothstep(-.1,.68,dot(normal,sun));
     vec3 top = mix(vec3(.17,.32,.56),vec3(1.,.997,.94),.34 + c*.48 + crest + detail);
     col = pow(ground,vec3(1.22)) * (1. - .68*shade) * vec3(.51,.65,.84);
-    col *= .88 + .28*grain(xy*.31)+.23*grain(xy*.7);
+    col *= modern>.5?.95+.07*grain(xy*.019):.88 + .28*grain(xy*.31)+.23*grain(xy*.7);
+    if(modern>.5)col+=sea*vec3(.001,.041,.112)*(.84+.34*grain(xy*.005))*(1.-.67*shade);
     // ETOPO1 height and directional slope. Preserve the dark taiga between
     // snowy ridges. NE centre lines are intentionally wider than a pixel.
     float ridge = (bed.g-.502)*2.;
@@ -329,13 +339,22 @@ void main(){
     float frostLine=cold+ridge*1.18;
     if(modern>.5){
       float catchment=grain(xy*.018)+.56*grain(xy*.042+vec2(23.,57.));
-      frostLine=.156+.70*cold+.26*catchment+ridge*(.54+.24*catchment);
+      // Keep the measured bed, but blend snow by watershed, not by
+      // the sign of each ETOPO gradient. Fir forest fills low ground.
+      float basin=grain(xy*.0034+vec2(-57.,42.))+.47*catchment;
+      float altitude=bed.r+.10*basin;
+      frostLine=.06+.76*smoothstep(.034,.57,altitude)+.13*catchment+
+        .12*ridge*smoothstep(.14,.56,bed.r)+.041*grain(xy*.093);
     }
     vec3 snow = mix(vec3(.09,.135,.165),vec3(.93,.96,.99),clamp(frostLine,0.,1.));
     vec2 dx=vec2(.00037,.00083);
     float lena=max(max(texture2D(relief,tile+dx*vec2(1,0)).b,texture2D(relief,tile-dx*vec2(1,0)).b),
                    max(texture2D(relief,tile+dx*vec2(0,1)).b,texture2D(relief,tile-dx*vec2(0,1)).b));
-    vec3 valley=mix(snow,vec3(.90,1.02,1.13),smoothstep(.035,.52,max(bed.b,lena*.59)));
+    if(modern>.5){
+      vec3 fir=mix(vec3(.014,.063,.055),vec3(.078,.165,.124),smoothstep(-.32,.32,grain(xy*.014+62.)));
+      snow=mix(fir,vec3(.86,.928,1.),smoothstep(-.03,.97,frostLine));
+    }
+    vec3 valley=mix(snow,modern>.5?vec3(.60,1.07,1.36):vec3(.90,1.02,1.13),smoothstep(.035,.52,max(bed.b,lena*.59)));
     col = mix(col,(valley*.9+ground*.13)*(.99-.69*shade)*vec3(.88,.94,1.),land);
     if(orbitMode>1.5&&land<.5&&sea<.42&&ll.y>43.){
       // Sub-atlas relief is an illustration, locked to Earth in km. The
@@ -346,6 +365,11 @@ void main(){
       vec3 steppe=mix(vec3(.113,.094,.065),vec3(.42,.37,.24),smoothstep(-.17,.17,mound));
       steppe=mix(steppe,vec3(.04,.09,.12),1.-smoothstep(.005,.024,cut));
       steppe+=slope*.19;
+      if(modern>.5){
+        float basin=grain(xy*.013)+.45*grain(xy*.03);
+        mound=.52*basin+.18*grain(xy*.075);
+        steppe=mix(vec3(.036,.091,.057),vec3(.28,.24,.139),smoothstep(-.27,.36,basin));
+      }
       float frost=smoothstep(51.,63.,ll.y);
       steppe=mix(steppe,vec3(.55,.64,.71),frost*smoothstep(-.13,.14,mound));
       col=mix(col,steppe*(.74+.28*irradiance)*(1.-.64*shade),scope>.5&&radius<.63?.79:.36);

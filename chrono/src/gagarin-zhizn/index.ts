@@ -38,7 +38,7 @@ export async function life(host:HTMLElement){
       <button id="stage">Блок Е</button>
       <button data-height="-2.8">Сопла</button><button data-height="14">Баки</button><button data-height="31.6">Обтекатель</button>
       <button id="explore">Осмотреться</button><button id="home">В кресло</button>
-      <button id="course">По ходу полёта</button><button id="mirror">Зеркало</button>
+      <button id="lamp" hidden>Убавить свет · L</button><button id="course">По ходу полёта</button><button id="mirror">Зеркало</button>
       <button data-port="0">Справа</button><button data-port="1">Взор</button><button data-port="2">Люк</button>
     </div>
     <div class="once" hidden></div>
@@ -48,7 +48,8 @@ export async function life(host:HTMLElement){
     <article hidden aria-label="Приборы"></article><aside hidden role="dialog"></aside>
     <div class="card"><small>12 апреля 1961 · Тюра-Там</small><h1>Из кресла<br>«Востока»</h1>
       <p>Три главы · 8 минут</p><p>Ведите взгляд мышью или пальцем. Прикоснитесь к приборам. Когда услышите гул и увидите «Подъем!», ответьте клавишей связи.</p>
-      <button id="begin" disabled>Готовим кабину…</button></div>`;
+      <button id="begin" disabled>Готовим кабину…</button>
+      <p><a style="color:inherit" href="?view=short#gagarin-1961">Показ за четыре минуты</a></p></div>`;
   host.append(root);
   const get=<E extends HTMLElement=HTMLButtonElement>(q:string)=>root.querySelector<E>(q)!;
   const renderer=new T.WebGLRenderer({antialias:true});
@@ -75,7 +76,7 @@ export async function life(host:HTMLElement){
   const peak={triangles:0,calls:0};
   let exterior:ReturnType<typeof orbitView>|undefined;
   const prepareExterior=()=>exterior??=orbitView(renderer,sky,outside);
-  let modeKey='';
+  let modeKey='',starHint=false;
   const full=()=>{if(!ctx){ctx=new AudioContext();sound=foley(ctx,false,bank);}void ctx.resume();};
   function explain(title:string,body:string,links:string) {
     if(modal.hidden)returnToRun=running;
@@ -129,6 +130,18 @@ export async function life(host:HTMLElement){
     // Looking through a closed pane is an optical aid only. Keep the
     // actual shutter setting, including when the user returns with H.
     if(travel?.eye&&!pad)f.right=1;
+    const lamp=get('#lamp');
+    lamp.hidden=legacy||s<seatAt||!!out;
+    const low=deck.value(5)<.5;
+    if(lamp.getAttribute('aria-pressed')!==String(low)){
+      lamp.textContent=low?'Вернуть свет · L':'Убавить свет · L';
+      lamp.setAttribute('aria-pressed',String(low));
+    }
+    if(!legacy&&running&&!out&&!low&&!starHint&&f.dark>.82){
+      notice.textContent='Чтобы увидеть звёзды, убавьте свет · L';
+      notice.hidden=false;starHint=true;
+      window.setTimeout(()=>notice.hidden=true,4200);
+    }
     const key=[legacy,started,s>=seatAt,pad,available,!!eye,!!eye?.free,!!out,!!directed,!!showHull,around.active,out?.block,out?.turn===1].join('.');
     if(modeKey!==key){
       modeKey=key;
@@ -249,6 +262,7 @@ export async function life(host:HTMLElement){
       observe.rear=!observe.rear;
       detail('Окно люка','В учебном осмотре можно отвести шторку. Из кресла пилот не мог дотянуться до окна. '+source(128,487));wake();return;
     }
+    if(id===5)notice.hidden=true;
     const transmit=id===15||id===16;
     const answer=waiting&&transmit;
     if(transmit&&s>=136.2&&s<contact)armed=true;
@@ -338,6 +352,7 @@ export async function life(host:HTMLElement){
     }else{resetLook();observe.reset();}
     around.begin(s<contact,s>=seatAt);wake();reveal();
   };
+  get('#lamp').onclick=()=>{if(!get('#lamp').hidden)activate(5);};
   cut.onclick=()=>{
     if(cut.hidden||!around.view?.out)return;
     info.hidden=true;
@@ -407,6 +422,7 @@ export async function life(host:HTMLElement){
     if(!modal.hidden){if(e.code==='Escape'||e.code==='Space'){e.preventDefault();hide();}return;}
     if(e.code==='Space'){e.preventDefault();play();return;}
     if(!started)return;
+    if(!legacy&&e.code==='KeyL'){get('#lamp').click();return;}
     if(!legacy&&e.code==='KeyX'){exit.click();return;}
     if(!legacy&&around.active){
       if(e.code==='KeyH'){home.click();return;}

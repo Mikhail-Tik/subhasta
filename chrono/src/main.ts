@@ -2367,7 +2367,7 @@ function start(ix: EraIndex, core: EraCore, era: string, rivers: RiverData): voi
 
 /* `#bench`: the test bench of the soldiers' engine, in place of the film */
 const host = document.getElementById('chrono');
-if (host && location.hash === '#gagarin-1961') {
+if (host && /^#gagarin(-1961)?$/.test(location.hash)) {
   void import('./gagarin-1961').then(({ cabin }) => cabin(host)).catch((error: unknown) => {
     console.error(error);
     host.textContent = 'Кабина не загрузилась. Обновите страницу.';
