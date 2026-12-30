@@ -412,6 +412,17 @@ export const tarutino1812: RoomScene = {
         at('glinka-1990', 'с. 84')),
       action: { verb: 'Разрезать арбуз', done: 'Арбуз с тарутинского рынка', states: 2 },
     },
+    /* Z-10. The regulation and the working model are the same as at Fili (B-47).
+       The place is a reconstruction, off the line walked towards the fire. */
+    {
+      id: 'ranets', name: 'Солдатский ранец', shape: 'fili-ranets', space: 'bivouac',
+      at: [-33.62, 0, 28.42], turn: -112, lenses: ['society', 'history'], feel: 'cloth',
+      caption: yes('Две рубахи, портянки, двенадцать кремней и сухари на три дня. Что ещё брал солдат в поход?',
+        at('viskovatov-10', 'с. 211')),
+      detail: ours('В ранце полагалось нести и фуражную шапку, щётки и ваксу. Ранец у этого костра — реконструкция.',
+        'Укладка по положению 1808 года. Кто и где оставил ранец, неизвестно.', at('viskovatov-10', 'с. 210–211')),
+      action: { verb: 'Развязать ранец', done: 'Ранец развязан', states: 2 },
+    },
     {
       id: 'chair', name: 'Вольтерово кресло', shape: 'tar-chair', space: 'bivouac', at: [CHAIR.x, 0, CHAIR.z], turn: -76, lenses: ['society', 'art'], feel: 'wood',
       caption: once('«На биваках у казаков сгорают диваны, вольтеровы кресла, шифоньерки…» — запишет Ф. Н. Глинка под Тарутином.',
