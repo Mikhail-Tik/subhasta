@@ -1,4 +1,4 @@
-import type { FabricPart, Figure } from '../../types/sandbox';
+import type { FabricPart, Figure, RoomScene } from '../../types/sandbox';
 
 // Existing saved rooms and the two stills keep their exact entrance.
 // An unadorned link to the yard begins on the road.
@@ -39,4 +39,12 @@ export function mountedFigure(who:Figure,yard=false):Figure {
     evidence:'reconstruction',
     basis:'Как гонец ехал на этом перегоне, неизвестно. Один верховой конь — реконструкция. Пушкин упоминает курьерскую тройку в повести 1830 года о другой станции.',
   }};
+}
+
+export function warrant(scene:RoomScene):RoomScene {
+  if(scene.id!=='torzhok-1812')return scene;
+  return {...scene,items:scene.items.map(p=>p.id!=='podorozhnaya'||!p.detail?p:{...p,
+    detail:{...p.detail,evidence:'reconstruction',text:'В кибитку одному седоку — две лошади. Курьеру можно дать до трёх. Верховой путь — реконструкция.',
+      basis:'Реконструкция. «Почтовый дорожник», 2-е тиснение, 1829, с. 440–441. Указы 1797 и 1808 годов. Число лошадей этого гонца неизвестно. '+p.detail.text},
+  })};
 }

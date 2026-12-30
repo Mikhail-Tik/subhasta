@@ -1,3 +1,4 @@
+import { distance } from './distance';
 import { team } from './team';
 import { boarding, reinsman } from './boarding';
 import { barrel } from './brass';
@@ -127,6 +128,8 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
   }
   const faces=trip?portraits(root):null;
   scene.add(root);
+  const detail=trip?distance(root):null;
+  const cold=new T.Color(0x8cbaff);
   const finish = after ? dusk(!!trip) : null;
   return {
     finish, trip, town,
@@ -174,8 +177,22 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
         meet(t,clock,eye,trip.speaking,focus,reaction,outside.visible,post&&t>64);
         faces?.(clock,voice,outside.visible);
         move(waiting?70:t,clock,pat,camera,third);
-        straps.mesh.visible=!post||t<=64;
+        straps.mesh.visible=t<=64||!post&&t>=67.69;
         if(waiting)board?.(t,clock,camera,third,entry);
+        if(cart&&t<64){
+          const hand=rider.mesh.getObjectByName('handL');
+          if(hand&&t>35&&t<48.5){
+            if(cart.bag.parent!==hand){
+              const skin=(rider.mesh.getObjectByName('Face') as T.SkinnedMesh).skeleton;
+              const bind=skin.boneInverses[skin.bones.indexOf(hand as T.Bone)];
+              hand.add(cart.bag);
+              cart.bag.position.set(.203,.552,.015).applyMatrix4(bind);
+              cart.bag.quaternion.setFromRotationMatrix(bind);
+              cart.bag.rotateY(-1.54);
+            }
+            cart.bag.visible=rider.mesh.visible;
+          }else if(cart.bag.parent!==cart.frame)cart.frame.add(cart.bag);
+        }else if(cart&&cart.bag.parent!==cart.frame)cart.frame.add(cart.bag);
         if(cart?.frame.visible)cart.hitch(horse.mesh.material.uniforms.neck.value,horse.mesh.matrixWorld,post);
         if(mist&&outside.visible) {
           mist.position.set(0,1.44,-1.376).applyMatrix4(horse.mesh.material.uniforms.neck.value).applyMatrix4(horse.mesh.matrixWorld);
@@ -188,12 +205,14 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
           pos.set(pos.x+offset.x,pos.y+offset.bob,pos.z+offset.z);
           if(third<.07)rider.mesh.visible=false;
         }
+        detail?.(camera.position);
         const enter=ease(48.67,54.81,section);
         office?.(section,clock,camera.position,town.lamps,t,reaction);
         town.front.visible=section<52.8;
         ambient.intensity=.84+.51*(1-ease(4,12,t))-.085*enter+.69*(ease(64.27,65.87,t)-ease(66.98,69,t));
         const night=ease(96,114,t);
         ambient.intensity*=1-.36*night;
+        ambient.color.set(0xc6d4eb).lerp(cold,.83*(ease(65.22,66.92,t)-ease(68.14,70,t)));
         ambient.groundColor.set(0x967861);
         sun.intensity=1.5-1.42*enter-.91*night;
         return;

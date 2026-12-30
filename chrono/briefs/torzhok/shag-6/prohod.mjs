@@ -63,6 +63,10 @@ try{
       if(i===frames.length)return;
       const clock=frames[i], t=clock<=31?clock:clock<=42?31:clock<=75?clock-11:clock<=95?64:clock-31;
       const d=canvas.dataset;
+      // The same lateral lean as a turn with the mouse. Look back once
+      // after crossing the bridge, then follow the street into the dusk.
+      const fade=u=>u<=0?0:u>=1?1:u*u*(3-2*u);
+      d.pan=String(-3.035*(fade((clock-129.31)/2.68)-fade((clock-133.64)/2.71)));
       d.seek=String(t);d.clock=String(clock);d.pat='40.85';
       try{
         for(const [when,selector,check] of set)if(clock===when&&acted!==i){acted=i;press(selector,check);}

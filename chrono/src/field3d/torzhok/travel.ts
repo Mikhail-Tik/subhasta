@@ -64,8 +64,9 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   let back:boolean|undefined, returning=false, shift=0, az=0, el=0, dragging=false, x=0, y=0, delta=0;
   let page=0, handover=0, free=0, eyeView=0;
   const begin=()=>{
-    if(played>=end)return;
+    if(played>=end){returnStep=true;return;}
     if(played===fork)walk.clear();
+    returnStep=false;
     if(stroll.active&&!stroll.porch){stroll.resume();return;}
     hint.hidden=true;
     started=true;
@@ -90,11 +91,11 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
     }
     if(e.target instanceof HTMLElement && e.target.closest(step?'input,textarea,[contenteditable]':'button,input,textarea,[contenteditable]'))return;
     if(e.repeat||e.altKey||e.metaKey||e.ctrlKey||reading||host.querySelector('.rm-sheet:not([hidden])'))return;
-    if(e.code==='Backspace'&&played>fork&&played<fork+6){
+    if(e.code==='Backspace'&&played>fork){
       e.preventDefault();e.stopImmediatePropagation();
       returnStep=true;running=false;walk.clear();return;
     }
-    if(step&&played===fork&&!taking){
+    if(step&&played===fork&&!taking&&!running){
       e.preventDefault();e.stopImmediatePropagation();
       walk.add(step);return;
     }
@@ -150,7 +151,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
     const at=canvas.getBoundingClientRect();
     const u=(e.clientX-at.left)/at.width;
     if(!running&&played>=29.6&&played<34.4&&u>.51&&stroking<0){stroke();return;}
-    if(played<end&&!speaker)begin();
+    if(played<=end&&!speaker)begin();
   },life);
   document.addEventListener('visibilitychange',reset,life);
   signal.addEventListener('abort',()=>{hint.remove();line.remove();style.remove();delete host.dataset.road;delete canvas.dataset.walk;},{once:true});
@@ -203,7 +204,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
         stroking=Number(canvas.dataset.pat??30.94);
       }else if(returnStep){
         played=Math.max(fork,played-elapsed*1.46);
-        if(played===fork){returnStep=false;entry.x=.099;entry.z=-4.03;way='post';}
+        if(played===fork){returnStep=false;back=undefined;returning=true;}
       }else if(played===fork&&!running&&walk.size){
         const dir=(a:string,b:string)=>Number(walk.has(a))-Number(walk.has(b));
         const dx=dir('left','right'),dz=dir('forward','back');
@@ -279,7 +280,8 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
         camera.rotation.x+=(-.134-camera.rotation.x)*back;
       }
       if(played===fork&&!taking)camera.position.y=1.612+.108*(ease(-3.43,-3.72,entry.z)+ease(-3.73,-4.01,entry.z)+ease(-4.01,-4.32,entry.z));
-      camera.rotation.y+=az;
+      const demo=taking?Number(canvas.dataset.pan??0):0;
+      camera.rotation.y+=az+demo;
       camera.rotation.x=T.MathUtils.clamp(camera.rotation.x+el,-1.39,1.39);
       if(handover>.0001) {
         camera.fov-=18*handover;
@@ -296,10 +298,10 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
       }
       if(t>80&&way==='post'){
         // Lean out past the edge of the hood as the viewer turns around.
-        const side=az>=0?1:-1;
-        const lean=ease(80,82.74,t)*ease(.52,2.04,Math.acos(Math.cos(az)))*(1-eyeView);
+        const side=az+demo>=0?1:-1;
+        const lean=ease(80,82.74,t)*ease(.52,2.04,Math.acos(Math.cos(az+demo)))*(1-eyeView);
         camera.position.x+=lean*(side*.899+.374);
-        camera.position.z+=.39*lean;
+        camera.position.z+=.236*lean;
         camera.position.y+=.112*lean;
       }
       if(played>=duration&&focus+paper>.0001) {
@@ -340,7 +342,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
         line.style.left=picking?T.MathUtils.clamp(anchor.x,canvas.clientWidth*.29,canvas.clientWidth*.71)+'px':'50%';
         line.style.top=picking?T.MathUtils.clamp(anchor.y+canvas.clientHeight*.24,canvas.clientHeight*.61,canvas.clientHeight*.84)+'px':'85%';
         const msg=call?'Готовы, ваше благородие?<br><small>Ямщик · реконструкция</small>':
-          picking?'Подойдите к кибитке или к коню<br><small>Шагайте клавишами WASD или нажмите на них</small>':
+          picking?'Подойдите к кибитке или к коню<br><small>WASD или щелчок · вернуться — Backspace</small>':
           way==='post'?'По подорожной — две лошади · реконструкция<br><small>«Почтовый дорожник», с. 440–441</small>':
           'Верхом · реконструкция';
         if(line.innerHTML!==msg)line.innerHTML=msg;

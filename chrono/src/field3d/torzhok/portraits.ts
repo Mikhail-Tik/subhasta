@@ -98,9 +98,10 @@ export function headGeometry(role: Part, index: number) {
     const u=139*x+66*z+1.36*Math.sin(25*y+6*z);
     const fold=Math.cos(u)+.43*Math.sin(1.92*u-19*y);
     const under=1-T.MathUtils.smoothstep(y,1.442,1.55);
-    const shade=.73+.132*fold-.068*under;
-    const pleat=.0039*fold+.0011*Math.sin(104*z+11*y);
-    p.setXYZ(k,x+pleat*n.getX(k),y+pleat*n.getY(k),z+pleat*n.getZ(k)-.032*under*(1-T.MathUtils.smoothstep(z,-.074,.022)));
+    const shade=.66+.17*fold-.093*under+.053*Math.cos(35*y+146*z);
+    const loose=.35+.65*T.MathUtils.smoothstep(Math.abs(x),.012,.086);
+    const pleat=loose*(.0061*fold+.0014*Math.sin(104*z+11*y))+.0028*Math.sin(68*y+51*x);
+    p.setXYZ(k,x+pleat*n.getX(k),y+pleat*n.getY(k)-.008*T.MathUtils.smoothstep(y,1.607,1.702),z+pleat*n.getZ(k)-.032*under*(1-T.MathUtils.smoothstep(z,-.074,.022)));
     color.setXYZ(k,color.getX(k)*shade,color.getY(k)*shade*.67,color.getZ(k)*shade*.39);
   }
   for(const src of parts)src.dispose();
@@ -130,10 +131,10 @@ function gazeOf(g:T.BufferGeometry){
   }};
 }
 
-function surface(expression:T.Vector2,gaze:T.Vector3,chestFromHead:T.Matrix4) {
+function surface(expression:T.Vector2,gaze:T.Vector3,chestFromHead:T.Matrix4,role:number) {
   const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.86,side:T.DoubleSide,envMapIntensity:.3});
   mat.onBeforeCompile=s=>{
-    Object.assign(s.uniforms,skinUniforms(),{expression:{value:expression},gaze:{value:gaze},chestFromHead:{value:chestFromHead}});
+    Object.assign(s.uniforms,skinUniforms(),{outsideAge:{value:role===0?1:role===1?.79:0},expression:{value:expression},gaze:{value:gaze},chestFromHead:{value:chestFromHead}});
     s.vertexShader=s.vertexShader
       .replace('#include <common>','#include <common>\n'+CLOTH_VERTEX.pars+'\n'+SKIN_VERTEX.pars+
         '\nuniform mat4 chestFromHead; attribute float aFig; attribute vec3 aSkin; uniform vec2 expression; uniform vec3 gaze;')
@@ -170,8 +171,29 @@ function surface(expression:T.Vector2,gaze:T.Vector3,chestFromHead:T.Matrix4) {
           transformed.z+=expression.y*aSkin.z;
         }`);
     s.fragmentShader=s.fragmentShader
-      .replace('#include <common>','#include <common>\n'+clothPars(true)+'\n'+SKIN_FRAGMENT.pars)
-      .replace('#include <color_fragment>','#include <color_fragment>\n'+clothColor(true,9)+'\nif(diffuseColor.a<.49)discard;\n'+SKIN_FRAGMENT.color)
+      .replace('#include <common>','#include <common>\n'+clothPars(true)+'\n'+SKIN_FRAGMENT.pars+'\nuniform float outsideAge;')
+      .replace('#include <color_fragment>','#include <color_fragment>\n'+clothColor(true,9)+'\nif(diffuseColor.a<.49)discard;\n'+SKIN_FRAGMENT.color+`
+        // Cold on the cheekbones, short whiskers below the mouth. Bind
+        // this wash to the common skin coordinates so it follows the head.
+        if(outsideAge>.01 && skW>.01){
+          vec2 cheek=vec2(abs(vRest.x),vRest.y-1.585);
+          float weight=skW*smoothstep(.028,.084,-vRest.z);
+          vec2 dx=(cheek-vec2(.042,-.031))*vec2(28.,38.);
+          float red=exp(-dot(dx,dx))+.58*exp(-dot(cheek*vec2(93.,32.),cheek*vec2(93.,32.)));
+          float creases=textureGrad(uSkinTone,vSkinUv,skDx,skDy).a;
+          float line=max(0.,.5-creases)*.791;
+          vec2 a=cheek-vec2(.046,.001);
+          float crow=smoothstep(-.008,.009,a.x)*(1.-smoothstep(.016,.033,length(a)));
+          float arc=sin(936.*a.y+28.*atan(2.*a.y,a.x+.023)+6.*sin(73.*a.x));
+          float crease=crow*pow(max(0.,arc),6.)*(1.-smoothstep(.001,.005,length(skDx)*.05));
+          float chin=smoothstep(.042,.071,-cheek.y+cheek.x*.37)*(1.-smoothstep(.094,.122,-cheek.y));
+          vec2 grain=textureGrad(uSkinBump,vSkinUv*1.37,skDx,skDy).xy-.5;
+          float stubble=chin*(.19+min(.4,3.3*length(grain)));
+          diffuseColor.rgb*=mix(vec3(1.),vec3(.966,.91,.838)+red*vec3(.11,-.082,-.058)
+            -stubble*vec3(.96,.77,.523)-min(.43,line+.31*crease)*outsideAge,weight);
+        }
+        if(outsideAge>.01&&vCloth.x>.5&&vCloth.x<1.5)diffuseColor.rgb*=vec3(.76,.67,.62);
+        `)
       .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+CLOTH_ROUGH+'\n'+SKIN_FRAGMENT.rough)
       .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\n'+CLOTH_METAL)
       .replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>
@@ -181,7 +203,7 @@ function surface(expression:T.Vector2,gaze:T.Vector3,chestFromHead:T.Matrix4) {
           normal=-normal;
           diffuseColor.rgb*=1.56;
         }`)
-      .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+clothNormal(true)+'\n'+SKIN_FRAGMENT.normal)
+      .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n'+clothNormal(true)+'\n'+SKIN_FRAGMENT.normal.replace('skG * 3.5','skG * (3.5+outsideAge*2.1)').replace('uSkinK.y * skW','uSkinK.y * (1.+.31*outsideAge) * skW'))
       .replace('#include <lights_fragment_end>','#include <lights_fragment_end>\n'+CLOTH_EDGE)
       .replace('#include <opaque_fragment>',`
         vec3 nw=inverseTransformDirection(normal,viewMatrix);
@@ -274,7 +296,7 @@ export function portraits(root:T.Group) {
     const expression=new T.Vector2();
     const eyes=gazeOf(g);
     const chestFromHead=new T.Matrix4();
-    const mesh=new T.Mesh(g,surface(expression,eyes.gaze,chestFromHead));
+    const mesh=new T.Mesh(g,surface(expression,eyes.gaze,chestFromHead,i));
     // The shared figure looks down -Z. G-1 looks down +Z. Set the rigid
     // bind transform once and let the actual neck carry it on every step.
     const size=i===3?1.125:1.089;
@@ -303,9 +325,37 @@ export function portraits(root:T.Group) {
           knot.line(path,fold?.007:.009,fold===1?0x967851:0xc2a57c,22);
         }
       }
+      // The edge is rolled toward the forehead. A few ends of hair
+      // escape the fold by the left ear, inside the actual scarf.
+      for(let j=0;j<5;j++){
+        const points:Point[]=[];
+        for(let k=-18;k<=18;k++){
+          const a=k/18;
+          points.push([.084*a,1.669-.057*a*a+.002*j+.0038*Math.sin(a*6+j*.36),
+            .139-.049*a*a-.002*j+.0043*Math.cos(11*a)]);
+        }
+        knot.line(points,j===0?.004:.0027,[0x824a32,0xb47649,0xebbd7a,0xb67d4e,0xa25634][j],42);
+      }
+      for(let j=0;j<29;j++){
+        const k=j/29;
+        knot.line([[-.029-.026*k,1.666,.132],[-.052-.011*k,1.645-.012*k,.127],
+          [-.061-.006*k,1.627-.016*k,.119],[-.065-.009*k,1.606-.024*k,.112+.004*Math.cos(j)],
+          [-.069-.01*k,1.588-.035*k,.103+.005*Math.sin(.56*j)]],.00063,j%3?0x633f28:0x93664b,12);
+      }
+      for(const side of [-1,1]){
+        const wing=new T.PlaneGeometry(1,1,16,17),w=wing.attributes.position;
+        for(let j=0;j<=17;j++)for(let k=0;k<=16;k++){
+          const a=k/16-.5,f=j/17;
+          const x=.016+side*(.079*f+.044*a*(.61+f));
+          w.setXYZ(j*17+k,x,1.474-f*(.103+.024*side+.026*a),.146+.038*f+.011*Math.cos(a*14+f*4));
+        }
+        wing.computeVertexNormals();knot.add(wing,0xbd8651);
+      }
+      // A small offset lets the knot lie on the chemise when she bends.
       const bow=knot.finish(bone,undefined,false);
-      bow.matrixAutoUpdate=false;
+      bow.material.side=T.DoubleSide;bow.matrixAutoUpdate=false;
       bow.matrix.copy(bind);
+      bow.matrix.multiply(new T.Matrix4().makeTranslation(0,.017,.008));
     }
     if(role.scale)man.scale.setScalar(role.scale);
     man.scale.x*=role.width;

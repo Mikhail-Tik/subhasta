@@ -57,6 +57,9 @@ export function hearth(root:T.Group,wife:Walker) {
   const handle=new T.Vector3(-.15,.088,0);
   return (t:number,c:number,eye:T.Vector3,n:Reaction)=>{
     const r=wife.man, enter=ease(53.51,58.84,t);
+    const makeWay=ease(42.19,45.67,t)-ease(51.43,53.227,t);
+    const aside=ease(43.85,46.57,t)-ease(52.05,53.44,t);
+    const notice=ease(42.36,44.28,t)-ease(46.16,48.61,t);
     const walk=ease(53.52,54.1,t)-ease(58.1,58.96,t);
     const heard=ease(.19,1.43,n.answer), grief=ease(.15,.94,n.battle);
     const pour=ease(59.93,61.34,t)-ease(63.15,63.82,t);
@@ -67,12 +70,17 @@ export function hearth(root:T.Group,wife:Walker) {
     r.position.set(track(t,[[19,.69],[45,.794],[53.49,.794],[54.95,.097],[56.19,.027],[57.39,-.83],[58.94,-1.667],[63,-1.684],[64,-1.715],[65,-1.839],[66,-1.91]]),
       .333+.034*walk*Math.abs(Math.sin(step)),track(t,[[18,-4.932],[24,-4.584],[46,-4.836],[53.68,-4.836],[55,-5.29],[56.51,-6.329],[58.72,-6.688],[63,-6.682],[64,-6.684],[66,-6.675]]));
     r.rotation.y=track(t,[[51,-.39],[54,-2.05],[55.57,-3.13],[57.69,-1.81],[59.13,-3.39],[63.91,-3.45],[65,-3.756]])-.439*heard;
-    const lean=.104+.017*Math.sin(c*1.85)+.132*carry+.123*grief;
-    stride(wife,step,.73*walk);
+    r.position.x+=.082*aside;
+    r.position.z-=.294*makeWay;
+    r.rotation.y-=.723*makeWay+.313*aside;
+    const lean=.104+.088*notice+.017*Math.sin(c*1.85)+.132*carry+.123*grief;
+    stride(wife,step,.73*walk+.283*(ease(42.51,43.34,t)-ease(45.35,46.57,t)));
     wife.turn('spine',lean*.62,-.093,.029);
     wife.turn('chest',lean*.38,.083*heard);
     v.copy(eye).lerp(w.set(-1.39,1.14,-7.18),carry).lerp(w.set(-2.27,1.795,-7.5),grief*.59);
-    follow(wife,v,lean,walk*.62+.12,c,1.641);
+    v.y-=.772*notice;
+    v.lerp(w.set(.25,1.31,-6.26),ease(48.88,50.41,t)-ease(52.54,53.46,t));
+    follow(wife,v,lean,walk*.62+.072,c,1.641);
     const wring=.049*Math.sin(c*2.75);
     wife.turn('upperR',-.22,0,-.14);wife.turn('armR',-1.28,.26);
     wife.turn('upperL',-.25,0,.18);wife.turn('armL',-1.26,-.34);
@@ -84,6 +92,14 @@ export function hearth(root:T.Group,wife:Walker) {
     goal.lerp(r.localToWorld(w.set(-.049,1.182+.08*grief,.219)),heard);
     reach(wife,'R',goal,1);
     reach(wife,'L',r.localToWorld(v.set(.174-.15*foldUp,1.09-wring+.147*foldUp,.197)),1);
+    // Close her hand around the edge beside the hinge. Leave her other
+    // hand free to gather the towel while the dispatch bag passes.
+    const holdDoor=ease(42.74,44.18,t)-ease(51.76,53.19,t);
+    if(holdDoor){
+      wife.turn('handL',.108,-.091,-.463*holdDoor);
+      pad(w.set(.566,1.633+.081*aside,-5.132),holdDoor,.27+.46*makeWay);
+      reach(wife,'R',r.localToWorld(v.set(-.133,1.064+.207*makeWay,.206)),holdDoor);
+    }
     pot.visible=china.visible=t>=53.92&&t<66;
     // Handle to her right, thumb over the ear. The second hand crosses
     // later. Tilt around the lip, keeping the stream over the same bowl.
@@ -96,11 +112,12 @@ export function hearth(root:T.Group,wife:Walker) {
     pad(pot.localToWorld(hold.set(-.008,.176,-.018)),lid,.56-.103*lid);
     left(v,.206,.718,.012);
     right(w,-.206,.718,.012);
-    cloth.position.lerpVectors(w,v,.5);
+    cloth.position.lerpVectors(w,v,.5-.493*holdDoor);
+    cloth.position.z+=.041*holdDoor;
     cloth.quaternion.copy(r.quaternion);
     cloth.rotation.z+=.16*Math.sin(c*2.71)*(1-enter);
     cloth.position.z+=.042*(1-enter);
-    cloth.scale.x=1-.58*enter;cloth.visible=t<56.3;
+    cloth.scale.x=1-.58*enter-.489*holdDoor;cloth.visible=t<56.3;
     // Retrieve the folded letter after setting the pot down.
     const letterOut=ease(.95,1.78,n.desk);
     fold.visible=letterOut>0;

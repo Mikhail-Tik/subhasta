@@ -41,6 +41,11 @@ export function approach(root:T.Group, assets:Wardrobe) {
       // Neither end of the roof should appear to hang in the air.
       for(const k of [-1,1])board.box([x+2.86*s,h*.51,z+k*2.83],[5.42,h, .183],dye());
       board.box([x+2.84*s,h*.524,z],[5.48,h*.98,5.62],dye());
+      // Seat the high side of the lean-to on a lifted log wall.
+      for(const k of [-1,1]){
+        for(let j=0;j<9;j++)board.box([x+s*(2.876+.29*j),h+.058+.163*j,z+2.763*k],[5.52-.59*j,.18,.156],0x594333);
+      }
+      board.box([x+5.49*s,h+.751,z],[.168,1.561,5.597],0x483529);
       const a=x-.15*s;
       for(let j=0;j<3;j++){
         board.box([a,1.94,z+j-1],[.074,1.11,.87],0x39261c);

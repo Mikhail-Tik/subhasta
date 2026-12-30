@@ -227,6 +227,9 @@ export function chamber(root:T.Group,assets:Wardrobe,air:Air,scene:T.Scene,maste
     lamps[3].position.set(-4.86,2.93,1.65).lerp(point.set(-.76,1.49,-10.55),k);
     lamps[3].intensity=3.08-1.70*k;
     lamps[3].color.set(0xb2c7e5).lerp(emberColor,k);
+    const draught=ease(65.53,66.97,out)-ease(68.44,70.13,out);
+    lamps[3].position.lerp(point.set(.06,1.978,-5.418),draught);
+    lamps[3].intensity+=draught*1.71;
     lamps[4].position.set(-.51,1.86,-2.33).lerp(point.set(-2.61,2.023,-6.06),k);
     lamps[4].intensity=3.75-1.88*k;
   };
@@ -255,10 +258,31 @@ function engravings(parent:T.Group){
     g.fillStyle='#e1c892';g.fillRect(9,9,238,184);
     g.strokeStyle='#724a2c';g.strokeRect(14,14,228,174);
     if(plates[j]){
-      const plate=plates[j], h=222*plate.naturalHeight/plate.naturalWidth;
-      g.drawImage(plate,17,(202-h)/2,222,h);
-      g.globalCompositeOperation='multiply';
-      g.fillStyle='#f1d8ad';g.fillRect(17,(202-h)/2,222,h);
+      const plate=plates[j], h=204*plate.naturalHeight/plate.naturalWidth;
+      // Keep the four museum impressions in sequence. Compress their tonal
+      // range into brown ink and paper, with a second family of fine cuts
+      // only where the original has heavy shadow.
+      g.fillStyle='#edd39b';g.fillRect(12,11,232,180);
+      const top=Math.round(90-h/2);
+      g.drawImage(plate,26,top,204,h);
+      const pixels=g.getImageData(j*512+52,top*2,408,Math.round(2*h));
+      const image=pixels.data;
+      for(let k=0;k<image.length;k+=4){
+        const x=(k/4)%408,y=Math.floor(k/1632);
+        const tone=(image[k]+2*image[k+1]+image[k+2])/1020;
+        const hatch=.105*Math.sin(.73*x+1.149*y)+.072*Math.sin(.884*x-.873*y);
+        const ink=T.MathUtils.clamp((.779-tone+hatch)*2.36,.006,1);
+        image[k]=239-169*ink;image[k+1]=214-168*ink;image[k+2]=162-133*ink;
+      }
+      g.putImageData(pixels,j*512+52,top*2);
+      g.strokeStyle='#9c7645';g.lineWidth=.8;g.strokeRect(24,top-2,208,h+4);
+      g.strokeStyle='#684129';g.strokeRect(17,16,222,169);
+      g.font='italic 12px Georgia,serif';g.textAlign='center';g.fillStyle='#60341e';
+      g.fillText(['I.','II.','III.','IV.'][j],128,177);
+      for(let i=0;i<166;i++){
+        g.fillStyle='rgba(118,75,29,.09)';g.beginPath();
+        g.arc(10+237*rand(),10+181*rand(),rand()**3*1.93,0,2*Math.PI);g.fill();
+      }
       g.restore();
       continue;
     }
@@ -295,7 +319,7 @@ function engravings(parent:T.Group){
     for(const y of [161,170])for(let k=0;k<25;k++)g.fillRect(j*256+43+k*7,y,3+rand()*3,1+rand()*3);
   }
   const tex=new T.CanvasTexture(sheet);tex.colorSpace=T.SRGBColorSpace;
-  const mat=new T.MeshStandardMaterial({map:tex,roughness:.92});
+  const mat=new T.MeshStandardMaterial({map:tex,roughness:.92,emissiveMap:tex,emissive:new T.Color(.213,.161,.099)});
   for(let i=0;i<4;i++){
     const g=new T.PlaneGeometry(.292,.223);
     const u=g.attributes.uv;

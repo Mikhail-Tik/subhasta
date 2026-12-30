@@ -10,7 +10,7 @@
    map for metal and glass, the sky of the hour, shafts of sun with dust from the windows, the fire's and the candles' light,
    people of the time at work (people.ts), the far mountains (atmosphere.ts). Budget: ≤ 115 draws, DPR ≤ 1.5. */
 
-import { entrance, mountedFigure, section, threshold } from '../torzhok/review';
+import { entrance, mountedFigure, section, threshold, warrant } from '../torzhok/review';
 import { linked } from '../shared/linked';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -639,7 +639,7 @@ function build(parent: HTMLElement, renderer: THREE.WebGLRenderer, given: RoomSc
     ui.showFigure(who, heedOf(who), null);
     dirty = true;
   };
-  const ui = roomUi(host, data, signal, {
+  const ui = roomUi(host, mounted?warrant(data):data, signal, {
     figure: (who) => showWho(who),
     lens: (l) => commit({ ...state, lens: l }),
     horizon: (h) => commit({ ...state, horizon: h }),

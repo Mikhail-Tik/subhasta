@@ -77,7 +77,7 @@ export function reinsman(cart:Cart,r:Walker){
 // Bind the extra poses to the original rider. The officer has already
 // assumed the saddle pose when stage() finishes, so read the bind matrices
 // instead of treating that pose as the standing rest position.
-function bindRider(body:T.Object3D){
+export function bindRider(body:T.Object3D){
   const rig=skeleton(body);
   const skin=(body.getObjectByName('Face') as T.SkinnedMesh).skeleton;
   const local=new T.Quaternion(),rest=new T.Quaternion(),q=new T.Quaternion(),e=new T.Euler();

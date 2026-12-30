@@ -1,3 +1,4 @@
+import { bindRider } from './boarding';
 import { loadSaddle, mounting } from './mounting';
 import { reach } from './reach';
 import * as T from 'three';
@@ -42,6 +43,7 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
   const bind=skin.skeleton.boneInverses[skin.skeleton.bones.indexOf(guide)];
   const clasp=new T.Matrix4();
   const rig=skeleton(rider.mesh), ghost=new T.Vector3();
+  const bracing=bindRider(rider.mesh);
   const body=rider.mesh, mountUp=mounting(rig,body);
   const inverse=new T.Matrix4(), q=new T.Quaternion(), v=new T.Vector3();
   // Tilt a limb in the current character plane, keeping the export's bone rolls.
@@ -77,6 +79,17 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
     camera.updateProjectionMatrix();
     // Only the moving eye continues through the hall. The next pose is
     // determined by the route, including on the very first frame outside.
+    const rest=ease(65.22,65.91,t)-ease(67.15,67.69,t);
+    horse.mesh.visible=rest===0||pair.visible;
+    if(rest>0){
+      // Only the officer enters the hall. Open his gloved hand on the
+      // jamb, brace, slide along the post, then let the fingers go last.
+      horse.mesh.visible=t>66;
+      pair.visible=true;
+      camera.rotation.y+=.124*rest;camera.rotation.x-=.138*rest;
+      camera.position.x+=.034*rest;
+      camera.position.z-=.091*rest;
+    }
     if(!pair.visible)return;
     // Solve in horse space, as in the approved still.
     pair.position.set(0,0,0);
@@ -134,10 +147,28 @@ export function riding(pair:T.Group, horse:ReturnType<typeof mount>, rider:Retur
     horse.mesh.updateWorldMatrix(true,false);
     reach(rig,'L',v.set(-3.32,1.493+.052*Math.cos(wave*1.8),1.67+.104*Math.sin(wave*1.8)),pat);
     // In first person the courier's torso is below the eye, never in its path.
+    if(rest>0){
+      const brace=ease(65.3,66.05,t)-ease(67.17,67.62,t);
+      const slide=ease(66.27,67.1,t);
+      const touch=ease(65.84,66.34,t)-ease(67.24,67.63,t);
+      body.position.copy(v.set(.11,.33,camera.position.z-.143).applyMatrix4(inverse));
+      body.quaternion.copy(pair.quaternion).invert();
+      bracing.turn('spine',.053+.042*rest,-.102*rest);
+      bracing.turn('chest',.071,-.256*rest);
+      bracing.turn('upperL',-.25-.972*brace,0,.167);
+      bracing.turn('armL',-.311-.419*brace,-.081);
+      bracing.turn('handL',-.24-.436*touch,-.039,.084);
+      for(let i=2;i<=5;i++){
+        bracing.turn('d'+i+'1L',.042*(3.5-i),0,-.16+.071*touch);
+        bracing.turn('d'+i+'2L',0,0,-.21+.115*touch);
+        bracing.turn('d'+i+'3L',0,0,-.111+.057*touch);
+      }
+      reach(bracing,'L',v.set(.519-.116*slide,1.598+.036*touch-.151*slide,-6.414+.298*slide),brace);
+    }
     ghost.copy(camera.position).applyMatrix4(inverse);
     // At a walk the shoulder has already left the frustum when the eye
     // comes level with the collar. Keep the cheek outside the near plane.
     const pastShoulder = over > (fresh?.284:walking > 0 ? .16 : .067);
-    body.visible=fresh?(pastShoulder||t>77.2&&Math.abs(look-yaw)<.78):t<49 && (pastShoulder || t<28 || (pat>.02 && ghost.distanceTo(body.position)<1.75));
+    body.visible=fresh?rest>0||(pastShoulder||t>77.2&&Math.abs(look-yaw)<.78):t<49 && (pastShoulder || t<28 || (pat>.02 && ghost.distanceTo(body.position)<1.75));
   };
 }
