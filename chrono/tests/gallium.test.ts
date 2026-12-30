@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import sheet from '../briefs/himiya-gallij/shag-1/list.json';
 import { angle, apex, contrast, incidence, indexOfGlass, lines, melting, refract, violet, warmth, wavelength } from '../src/gallium/physics';
 
 describe('SCI-4 · спектроскоп', () => {
@@ -42,5 +43,21 @@ describe('SCI-4 · ладонь', () => {
     expect(warmth(12).degrees).toBeLessThan(33);
     expect(warmth(5, 35).liquid).toBeGreaterThan(warmth(5).liquid);
     expect(warmth(100, 29.7).liquid).toBe(0);
+  });
+});
+
+describe('SCI-4 · лист для передачи в раздел «Химия»', () => {
+  it('доля по формуле и школьным атомным массам, до десятых процента', () => {
+    expect(sheet.formula).toBe('Ga2O3');
+    expect(sheet.given).toEqual({ Ga: 70, O: 16 });
+    const ga = 2 * sheet.given.Ga, total = ga + 3 * sheet.given.O;
+    expect(sheet.answer).toBe(Math.round(1000 * ga / total) / 10);
+    expect(sheet.unit).toBe('%');
+  });
+  it('для Ga, Z = 31, конфигурация [Ar] 3d¹⁰ 4s² 4p¹ (RSC, Fact box)', () => {
+    const shells = [2, 8, 18, 3];
+    expect(shells.reduce((a, b) => a + b)).toBe(31);
+    const outer = shells[shells.length - 1]!;
+    expect(sheet.table).toEqual({ period: shells.length, group: 10 + outer, outer });
   });
 });
