@@ -3,20 +3,26 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {createServer} from 'node:http';
-import {createReadStream,statSync,writeFileSync,mkdirSync} from 'node:fs';
+import {createReadStream,readFileSync,statSync,writeFileSync,mkdirSync} from 'node:fs';
 import {extname,join,resolve,sep} from 'node:path';
 import {chromium} from 'playwright';
 const {DIR,CHRONO_DOCS,MESA,CHROME_PATH,TIMES,SIZE,PROFILE}=process.env;
 const docs=resolve(CHRONO_DOCS??'../docs'),dir=resolve(DIR??'briefs/gagarin-spusk/shag-1');
 mkdirSync(dir,{recursive:true});
 const flag=name=>process.argv.includes('--'+name);
+// Serve the same manifest and index throughout the capture, including
+// periodic version checks. A concurrent pack must not change the take.
+const edition=new Map(['index.html','build.json'].map(name=>['/chrono/'+name,readFileSync(join(docs,'chrono',name))]));
 const server=createServer((req,res)=>{
   if(req.url==='/favicon.ico')return res.writeHead(204).end();
-  const file=resolve(docs,'.'+new URL(req.url,'http://localhost').pathname);
+  const path=new URL(req.url,'http://localhost').pathname;
+  const file=resolve(docs,'.'+path);
   if(!file.startsWith(docs+sep)||!statSync(file,{throwIfNoEntry:false})?.isFile())return res.writeHead(404).end();
   const mime={'.js':'application/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.jpg':'image/jpeg','.mp3':'audio/mpeg'};
   res.setHeader('Content-Type',mime[extname(file)]??'application/octet-stream');
-  createReadStream(file).pipe(res);
+  const pinned=edition.get(path);
+  if(pinned)res.end(pinned);
+  else createReadStream(file).pipe(res);
 }).listen(0,'127.0.0.1');
 await once(server,'listening');
 const origin='http://127.0.0.1:'+server.address().port;
@@ -46,6 +52,7 @@ try{
   assert.equal(await page.evaluate(()=>window.__life.hasTape),true);
   const shot=async()=>await page.screenshot({type:'jpeg',quality:94});
   const draw=async(s,demo=true)=>page.evaluate(({s,demo})=>{
+    if(document.querySelector('.cg-newbuild'))throw Error('Build changed');
     const t=performance.now();window.__life.sample(s,demo);
     return {ms:performance.now()-t,...window.__life.frame};
   },{s,demo});
@@ -107,7 +114,8 @@ try{
     const enc=spawn('ffmpeg',['-y','-hide_banner','-loglevel','error','-f','image2pipe','-framerate','30','-vcodec','mjpeg','-i','-',
       '-ss','12','-i',join(docs,'audio/foley/spusk/spusk.mp3'),'-t','106','-map','0:v','-map','1:a',
       '-pix_fmt','yuv420p','-c:v','libx264','-threads','2','-preset','medium','-crf','17','-maxrate','2770k','-bufsize','4M',
-      '-c:a','aac','-b:a','160k','-movflags','+faststart',file],{stdio:['pipe','ignore','inherit']});
+      '-af','volume=0.3dB,aresample=192000,alimiter=limit=0.72:attack=3:release=55:level=0:latency=1,aresample=48000',
+      '-c:a','aac','-b:a','256k','-movflags','+faststart',file],{stdio:['pipe','ignore','inherit']});
     const completion=once(enc,'close');
     for(let i=0;i<106*30;i++){
       const s=i/30,r=await draw(s);samples.push(r.ms);
