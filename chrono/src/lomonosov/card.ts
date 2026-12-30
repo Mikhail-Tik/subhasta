@@ -90,7 +90,8 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
   const style = document.createElement('style');
   style.textContent = `
     .lm { position:absolute; inset:0; pointer-events:none; color:#fff6e2; font-family:'Cormorant Garamond',Georgia,serif; font-weight:600; text-shadow:0 1px 3px #0b0806,0 0 14px #0b0806cc; user-select:none; -webkit-user-select:none }
-    .lm::before { content:''; position:absolute; inset:auto 0 0; height:25vh; background:linear-gradient(#0b080600,#0b080699 55%,#0b0806d9) }
+    .lm::before { content:''; position:absolute; inset:auto 0 0; height:25vh; background:linear-gradient(#0b080600,#0b080699 55%,#0b0806d9); transition:opacity 1s }
+    .lm-bare::before { opacity:0 }
     .lm button { font:inherit; color:inherit; background:none; border:0; padding:.4em .6em; cursor:pointer; pointer-events:auto; text-shadow:inherit }
     .lm button:focus-visible { outline:1px solid #e8c98a; outline-offset:2px }
     .lm-foot { position:absolute; left:0; right:0; bottom:max(1.5vh,env(safe-area-inset-bottom)); display:flex; flex-direction:column; align-items:center; gap:.9vh }
@@ -172,7 +173,7 @@ export function card(host: HTMLElement, signal: AbortSignal, act: CardActs, sums
     /** the line that leads; facts called up by the viewer stand over it until they are turned through */
     say(s: string): void { if (s === story) return; story = s; if (fact < 0) show(s); },
     /** what the table says is said at the table: across the room only what one looks at there speaks (`told`) */
-    afar(away: boolean, told: boolean): void { foot.classList.toggle('lm-afar', away); foot.classList.toggle('lm-mute', away && !told && fact < 0); },
+    afar(away: boolean, told: boolean): void { foot.classList.toggle('lm-afar', away); foot.classList.toggle('lm-mute', away && !told && fact < 0); box.classList.toggle('lm-bare', away && !told && fact < 0); },
     left: (at: [number, number] | null, small = '', big = '') => set(left, at, at ? `<small>${small}</small>${big}` : ''),
     right: (at: [number, number] | null, small = '', big = '') => set(right, at, at ? `<small>${small}</small>${big}` : ''),
     pot: (at: [number, number] | null, small = '', big = '') => { if (performance.now() < opening) at = null; set(pot, at, at ? `<small>${small}</small>${big}` : ''); },
