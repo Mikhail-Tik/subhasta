@@ -72,6 +72,7 @@ export async function mendeleev(host:HTMLElement){
   }
   function paint(dt=0,previewing=false){
     if(held&&!previewing||document.hidden||signal.aborted)return;
+    if(!stage.ready(s.index))return;
     score.tick(0);
     const {px,py}=input.step(dt,score.duration());
     const {film,phase}=s;
@@ -91,6 +92,7 @@ export async function mendeleev(host:HTMLElement){
     if(held||document.hidden||signal.aborted||ended)return;
     const speed=input.fast()?2:1;
     const elapsed=input.studying()?0:Math.max(0,dt);
+    if(!stage.ready(s.index))return;
     const before=s.phase;
     if(waiting(before)&&idle+elapsed>22&&!s.auto&&!input.dragging()){
       const until=Math.max(0,22-idle);

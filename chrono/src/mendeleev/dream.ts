@@ -73,26 +73,32 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
 
   /* the portions, one body each */
   const things: Record<string, { at: T.Vector3; body: T.Group; skin: Finish[]; r: number; deep: number; slab?: { m: T.Object3D; low: number; far: number }; with?: T.Object3D }> = {};
-  FIRST.forEach((e, i) => {
-    const body = new T.Group(), skin: Finish[] = [], at = placeOf(e.sign); let r = .15;
-    let slab: { m: T.Object3D; low: number; far: number } | undefined;
-    for (const p of all.filter((q) => q.item === e.sign)) {
-      // The boron surface is an open mound. Volume to the base plane before
-      // scaling, from the oriented triangles of things.bin, is 14.8760293 cm³.
-      if(p.item==='B'){
-        const scale=Math.cbrt(12/14.8760293);
-        p.geometry.scale(scale,scale,scale);
-      }
-      if (p.item === 'C') graphite(p);
-      const m = portion(p.kind === 'wax' ? (e.sign === 'P' ? .22 : .7) : p.kind === 'crystal' ? 1.35 : 0, p.kind === 'crystal' ? .15 : e.sign === 'Li' || e.sign === 'Na' ? .55 : 1, e.sign === 'Li' || e.sign === 'Na'), x = new T.Mesh(p.geometry, m);
-      x.castShadow = true; x.receiveShadow = e.sign !== 'Li' && e.sign !== 'Na'; skin.push(m);      // soft lumps of few corners would lie in their own shade
-       p.geometry.computeBoundingBox(); const b = p.geometry.boundingBox!;
-      if (p.kind === 'slab') { const h = new T.Group(); x.position.set(0, -b.min.y, -b.max.z); h.position.set(0, b.min.y, b.max.z); h.add(x); body.add(h); slab = { m: h, low: b.min.y, far: b.max.z }; continue; }
-      body.add(x); r = Math.max(b.max.x - b.min.x, b.max.z - b.min.z) / 2;
-    }
-    body.position.copy(at); body.rotation.y = rnd(i + 70) * 6.28;
-    scene.add(body); things[e.sign] = { at, body, skin, r, deep: .25 + .75 * dense(e.sign), slab };
+  FIRST.forEach((e,i)=>{
+    const body=new T.Group(),at=placeOf(e.sign);
+    body.position.copy(at);body.rotation.y=rnd(i+70)*6.28;
+    scene.add(body);
+    things[e.sign]={at,body,skin:[],r:.15,deep:.25+.75*dense(e.sign)};
   });
+  function addPortions(batch:Portion[]){
+    for(const e of FIRST){
+      const g=things[e.sign],{body,skin}=g;
+      for (const p of batch.filter((q) => q.item === e.sign)) {
+        // The boron surface is an open mound. Volume to the base plane before
+        // scaling, from the oriented triangles of things.bin, is 14.8760293 cm³.
+        if(p.item==='B'){
+          const scale=Math.cbrt(12/14.8760293);
+          p.geometry.scale(scale,scale,scale);
+        }
+        if (p.item === 'C') graphite(p);
+        const m = portion(p.kind === 'wax' ? (e.sign === 'P' ? .22 : .7) : p.kind === 'crystal' ? 1.35 : 0, p.kind === 'crystal' ? .15 : e.sign === 'Li' || e.sign === 'Na' ? .55 : 1, e.sign === 'Li' || e.sign === 'Na'), x = new T.Mesh(p.geometry, m);
+        x.castShadow = true; x.receiveShadow = e.sign !== 'Li' && e.sign !== 'Na'; skin.push(m);      // soft lumps of few corners would lie in their own shade
+        p.geometry.computeBoundingBox(); const b = p.geometry.boundingBox!;
+        if (p.kind === 'slab') { const h = new T.Group(); x.position.set(0, -b.min.y, -b.max.z); h.position.set(0, b.min.y, b.max.z); h.add(x); body.add(h); g.slab = { m: h, low: b.min.y, far: b.max.z }; continue; }
+        body.add(x); g.r = Math.max(b.max.x - b.min.x, b.max.z - b.min.z) / 2;
+      }
+    }
+  }
+  addPortions(all);
   things.Li!.body.rotation.y = .20; things.Na!.body.rotation.y = -.16; things.Al!.body.rotation.y = .5; things.Mg!.body.rotation.y = -.5; things.F!.body.rotation.y = .9; things.C!.body.rotation.y = .4;
 
   /* glass: three gases in bottles, the jar of the phosphorus, a pane by the spar */
@@ -114,7 +120,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   /* crumbs that go to work: of lithium and of sodium on the water, charcoal, a pinch of beryllium, the ribbon, sulphur */
   const metal = (rough: number, c: number): T.MeshStandardMaterial => new T.MeshStandardMaterial({ color: c, metalness: 1, roughness: rough });
   const chip = new T.Mesh(new T.DodecahedronGeometry(.034, 0).scale(1.14, .76, 1), metal(.55, 0xd3cabb)), ball = new T.Mesh(new T.SphereGeometry(.032, 32, 20), metal(.08, 0xf2eee6)); chip.material.emissive.setRGB(.068,.065,.06);chip.castShadow = ball.castShadow = true; scene.add(chip, ball);
-  const emberPart = all.find((p) => p.item === 'ember')!, emberSkin = portion(0), ember = new T.Mesh(emberPart.geometry, emberSkin); ember.position.set(things.C!.at.x + .22, .004, things.C!.at.z + .10); ember.castShadow = true; scene.add(ember);
+  const emberPart = all.find((p) => p.item === 'ember'), emberSkin = portion(0), ember = new T.Mesh(emberPart?.geometry??new T.BufferGeometry(), emberSkin); ember.position.set(things.C!.at.x + .22, .004, things.C!.at.z + .10); ember.castShadow = true; scene.add(ember);
   const bark = new T.MeshStandardMaterial({ color: 0x9a6f43, roughness: .85 }), burnt = new T.MeshStandardMaterial({ color: 0x14100d, roughness: .95 });
   const splint = (x: number, z: number, turn: number): T.Group => { const g = new T.Group(), a = new T.Mesh(new T.BoxGeometry(.016, .62, .026), bark), b = new T.Mesh(new T.BoxGeometry(.015, .09, .024), burnt); a.position.y = .31; b.position.y = .655; a.castShadow = b.castShadow = true; g.add(a, b); g.position.set(x, 0, z); g.rotation.set(0, turn, -.55); scene.add(g); return g; };
   const splints = { Al: splint(things.Al!.at.x - .33, things.Al!.at.z + .10, 0), N: splint(things.N!.at.x - .33 * K, things.N!.at.z + .05, 0), O: splint(things.O!.at.x - .33 * K, things.O!.at.z + .05, 0) };
@@ -205,6 +211,11 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   };
   return {
     scene, cloth, things, tall, desk, chip, ball, pond, fires, splints, own, guest, ember,
+    complete(batch:Portion[]){
+      addPortions(batch);
+      const coal=batch.find(p=>p.item==='ember');
+      if(coal){ember.geometry.dispose();ember.geometry=coal.geometry}
+    },
     /** the night at a moment, `t` seconds from its first look; answers how the ground shakes the one who stands on it */
     step(t: number, shot?:ActionView): number {
       const age = (i: number): number => shot ? i === shot.index ? shot.age : i < shot.index ? 15 + (shot.index - i) * 6 : -30 : t - COMES[FIRST[i]!.sign]!;

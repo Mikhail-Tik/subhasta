@@ -4,7 +4,7 @@ import { dream, type ActionView } from './dream';
 import { paperDesk, sketch } from './guardSketch';
 import type { Look } from './hours';
 import { lens } from './lens';
-import { portions } from './load';
+import { opening } from './load';
 import handUrl from './hand.bin?url&no-inline';
 import skinUrl from './hand-skin.webp?url&no-inline';
 import normalUrl from './hand-normal.webp?url&no-inline';
@@ -22,6 +22,11 @@ export async function playStage(root: HTMLElement, signal: AbortSignal, changed:
   let room: Awaited<ReturnType<typeof dream>> | undefined;
   let paper: HTMLCanvasElement | undefined, shot: ActionView | undefined;
   let stopped = false, disposed = false, accepted = false, due = 0, last = 0;
+  let pending:Awaited<ReturnType<typeof opening>>|undefined;
+  let loading=false;
+  const wait=document.createElement('span');
+  wait.className='mp-busy';wait.textContent='Готовим следующую пробу…';
+  wait.hidden=true;root.append(wait);
   let pendingSize = false, shaderError = '';
   const started = performance.now();
   root.prepend(canvas);
@@ -35,6 +40,7 @@ export async function playStage(root: HTMLElement, signal: AbortSignal, changed:
   }
   function fallback(reason: unknown) {
     if (disposed || paper) return;
+    pending=undefined;loading=false;wait.hidden=true;
     console.warn('Сон Менделеева. Упрощённый рисунок.', reason);
     paper = document.createElement('canvas');
     Object.assign(paper.style, { position: 'absolute', inset: '0', width: '100%', height: '100%', pointerEvents: 'none' });
@@ -78,7 +84,7 @@ export async function playStage(root: HTMLElement, signal: AbortSignal, changed:
       link.href = href; document.head.append(link);
       return link;
     });
-    try { room = await dream(renderer, await portions(signal), true); }
+    try { pending=await opening(signal);room=await dream(renderer,pending.first,true); }
     finally { for (const link of links) link.remove(); }
     signal.throwIfAborted();
     calm = new Calm(gl, { resize, pixels: CALM_PIXELS_4X, signal });
@@ -100,6 +106,23 @@ export async function playStage(root: HTMLElement, signal: AbortSignal, changed:
     get raw() { return room; },
     step(t: number, frame?: ActionView) { shot = frame; return scene.step(t, frame); },
   };
+  function restOfTable(){
+    if(!pending||loading||disposed||!room)return;
+    const batch=pending;
+    loading=true;
+    void batch.later().then(async more=>{
+      if(!room||!renderer||!view||disposed||signal.aborted)return;
+      if(more.length){
+        room.complete(more);
+        await view.prepare(room.scene);
+        if(shaderError)throw new Error(shaderError);
+      }
+      pending=undefined;loading=false;
+      if(!wait.hidden&&!signal.aborted){wait.hidden=true;changed()}
+    }).catch(error=>{
+      if(!signal.aborted&&!disposed){fallback(error);changed()}
+    });
+  }
   const prepared = Math.round(performance.now() - started);
   addEventListener('resize', () => {
     pendingSize = true;
@@ -109,6 +132,7 @@ export async function playStage(root: HTMLElement, signal: AbortSignal, changed:
   }, { signal });
   canvas.addEventListener('webglcontextlost', () => {
     if (disposed || paper) return;
+    pending=undefined;loading=false;wait.hidden=true;
     fallback('Потеря контекста');
     if (!document.hidden && paper) sketch(paper, camera, world, shot, shot?.clock ?? 0);
   }, { signal });
@@ -126,6 +150,10 @@ export async function playStage(root: HTMLElement, signal: AbortSignal, changed:
   }
   return {
     canvas, camera, world, resize, begin,
+    ready(index:number){
+      wait.hidden=!pending||index===0;
+      return wait.hidden;
+    },
     rest() { stopped = true; last = due = 0; calm?.rest(); },
     wake() { stopped = false; calm?.wake(); },
     draw(time: number, look: Look, lid = 0) {
@@ -145,13 +173,14 @@ export async function playStage(root: HTMLElement, signal: AbortSignal, changed:
           view.draw(room.scene, calm.spare);
           if (shaderError) throw new Error(shaderError);
           if (accepted) calm.end();
+          restOfTable();
         } catch (error) { fallback(error); }
       }
       accepted = false;
       if (paper) sketch(paper, camera, world, shot, time);
     },
     stats: () => ({
-      ...renderer?.info.render, width: canvas.width, height: canvas.height,
+      ...renderer?.info.render, waiting:!!pending, width: canvas.width, height: canvas.height,
       programs: renderer?.info.programs?.length, prepared, spare: calm?.spare, sketch: !!paper,
     }),
     dispose() {

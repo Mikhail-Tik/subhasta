@@ -93,3 +93,22 @@ it('two holes appear only on the evidence of AsH₃, either can be filled or emp
     }
   }
 });
+
+it('the hand can be ready before the later meshes arrive, and truncation fails explicitly',async()=>{
+  const {opening,firstBytes}=await import('../src/mendeleev/load');
+  const {readFileSync}=await import('node:fs');
+  const bytes=readFileSync('src/mendeleev/things.bin');
+  let deliver!:()=>void;
+  const stream=new ReadableStream<Uint8Array>({
+    start(c){c.enqueue(bytes.subarray(0,firstBytes));deliver=()=>{c.enqueue(bytes.subarray(firstBytes));c.close()}}
+  });
+  const openingBatch=await opening(undefined,async()=>new Response(stream));
+  expect(openingBatch.first.map(p=>p.item)).toEqual(['Li','Li','Na','Na']);
+  expect(firstBytes).toBeLessThan(bytes.length/5);
+  deliver();
+  const after=await openingBatch.later();
+  expect(after.map(v=>v.item)).toEqual(['Be','B','C','ember','F','Mg','Al','Si','P','S']);
+  expect(after.every(p=>p.geometry.index!.count>0)).toBe(true);
+  const broken=await opening(undefined,async()=>new Response(Uint8Array.from(bytes.subarray(0,firstBytes+10)).buffer));
+  await expect(broken.later()).rejects.toThrow('Повреждён');
+});
