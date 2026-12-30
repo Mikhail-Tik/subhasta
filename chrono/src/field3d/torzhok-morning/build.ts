@@ -15,13 +15,15 @@ export type Touch = (x: number, y: number, z: number, out: V) => void;
 /** The cast as a face of the body's own (living/person.ts `own`): where each point of the skin goes for a man of this shape. */
 /** how much the skin is smoothed at a point of the head, 0…1 (a child has no folds; an old man's cheeks are soft) */
 export type Soften = (x: number, y: number, z: number) => number;
-export function ownFace(body: Body, shape: Shape, cast: Cast, touch?: Touch, soften?: Soften, passes = 6): OwnFace {
+/** `neck`: between which heights under the eyes the cast gives way to the body's own neck (a child's chin is higher, and the skin under
+    it must be the cast's too) */
+export function ownFace(body: Body, shape: Shape, cast: Cast, touch?: Touch, soften?: Soften, passes = 6, neck: [number, number] = [0.165, 0.118]): OwnFace {
   const by = mixOf(body, shape), p = body.parts.skin!, P = shaped(p, by), J = jointsOf(body, by), i = body.index, E: V = [0, (J[i.eyeL!]![1] + J[i.eyeR!]![1]) / 2, (J[i.eyeL!]![2] + J[i.eyeR!]![2]) / 2];
   if (cast.q.length !== 3 * 4164) throw new Error('torzhok-morning: the cast is not in the lay of the heads');
   const d = new Float32Array(3 * p.n), out: V = [0, 0, 0], headBones = new Set(['head', 'jaw', 'eyeL', 'eyeR', 'lidL', 'lidR', 'bagL', 'bagR', 'nk2'].map((n) => i[n]!));
   for (let v = 0; v < p.n; v++) {
     const f = p.face![v]!, o = 3 * v;
-    if (f !== 65535) { const k = smooth(E[1] - 0.165, E[1] - 0.118, P[o + 1]!), q = [-cast.q[3 * f]!, cast.q[3 * f + 1]!, -cast.q[3 * f + 2]!]; for (let c = 0; c < 3; c++) d[o + c] = k * (E[c]! + q[c]! - P[o + c]!); }
+    if (f !== 65535) { const k = smooth(E[1] - neck[0], E[1] - neck[1], P[o + 1]!), q = [-cast.q[3 * f]!, cast.q[3 * f + 1]!, -cast.q[3 * f + 2]!]; for (let c = 0; c < 3; c++) d[o + c] = k * (E[c]! + q[c]! - P[o + c]!); }
     if (touch && headBones.has(p.bone[4 * v]!)) { out[0] = out[1] = out[2] = 0; touch(P[o]! + d[o]! - E[0], P[o + 1]! + d[o + 1]! - E[1], P[o + 2]! + d[o + 2]! - E[2], out); d[o] += out[0]; d[o + 1] += out[1]; d[o + 2] += out[2]; }
   }
   if (soften) {
