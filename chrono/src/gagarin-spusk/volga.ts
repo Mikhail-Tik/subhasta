@@ -71,19 +71,19 @@ export function floodplain(scene:T.Scene,assets:Wardrobe){
     }`,
   }),new T.PlaneGeometry(120000,120000).rotateX(-Math.PI/2),0,0,0);
   plain.renderOrder=-2;
-  const patch=new T.Scene(),local=ploughland(patch,assets);
+  const patch=new T.Scene(),local=ploughland(patch,assets,true);
   const foreground=group(scene);foreground.add(...patch.children);
   // Two distant scale silhouettes. They remain well beyond the encounter.
   const rand=randomSequence(117);
   for(let i=0;i<2;i++){
     const x=8+i*1.4,z=-78-i*1.4,scale=i?.68:1;
-    const person=group(foreground,x,level(x,z),z);
+    const person=group(foreground);
     const coat=new T.MeshStandardMaterial({color:i?0x76543f:0x45342d});
     const wrap=new T.MeshStandardMaterial({color:i?0xb7a28a:0xd6c2a4});
     part(person,coat,new T.CylinderGeometry(.18,.32,1.07,10),0,.84,0);
     part(person,wrap,new T.SphereGeometry(.173,10,8),0,1.51,0);
     for(const k of [-1,1])box(person,coat,.126*k,.21,0,.13,.42,.15);
-    person.rotation.y=rand();person.scale.setScalar(scale);batch(person);
+    batch(person);person.position.set(x,level(x,z),z);person.rotation.y=rand();person.scale.setScalar(scale);
   }
   const fog=scene.fog;
   return (eye:T.Vector3,spill:number)=>{

@@ -21,7 +21,8 @@ function layer(root:T.Group,index:number){
         float x=8.6*u*u;
         float a=acos(clamp(1.-x/1.35,0.,1.));
         float radius=(1.23+.044*depth)*sin(a)+.19*max(0.,x-1.35);
-        float wave=.047*sin(7.*theta+6.4*x-time*8.5)+.026*sin(17.*theta-4.2*x+9.5*time);
+        float wave=.016*sin(7.*theta+3.4*x-time*7.5+sin(x*9.3-8.4*time))
+          +.013*sin(17.*theta-2.2*x+9.5*time)+.018*cos(6.*theta-x*.83+time*.92+depth);
         radius+=wave*min(x,3.)*amount;
         local=vec3(x,cos(theta),sin(theta));
         vec3 p=vec3(x-1.29-depth*.035,radius*local.y,radius*local.z);
@@ -38,16 +39,16 @@ function layer(root:T.Group,index:number){
       }
       void main(){
         float x=local.x;
-        vec2 p=vec2(.84*x-3.96*time,14.*local.y+9.*local.z+depth*5.);
+        vec2 p=vec2(1.07*x-3.96*time,22.*local.y+18.*local.z+depth*5.);
         p.y+=1.28*f(p*.52+time*.44);
         float noise=.54*f(p)+.29*f(2.43*p)+.17*f(p*6.5);
         float cut=smoothstep(-.32,.27,noise+.16-x*.123);
         float line=pow(max(0.,rim),2.7);
         float hot=exp(-x*1.27);
-        float flux=(.19+1.6*line+1.13*hot)*cut*(.28+noise);
+        float flux=(.093+.94*line+1.13*hot)*cut*(.23+noise*noise*1.23);
         vec3 c=mix(vec3(1.,.062,.006),vec3(1.,.36,.052),noise*noise+hot*.57);
         c+=vec3(.67,.79,1.)*(line*hot+.48*pow(noise,7.));
-        gl_FragColor=vec4(c,amount*flux*(.62-depth*.11)*(1.-smoothstep(4.2,8.4,x)));
+        gl_FragColor=vec4(c,amount*flux*(.57-depth*.115)*(1.-smoothstep(4.2,8.4,x)));
       }`,
   });
   const mesh=part(root,gas,new T.PlaneGeometry(2,2,128,92),0,0,0);
@@ -76,7 +77,7 @@ export function ablating(sky:Sky){
     const settle=ease(s,28,41);
     ball.rotation.set(.14*Math.cos(s*1.86),.49+q.rocking*.39,
       Math.PI*(.5+.84*(1-settle))+.24*Math.sin(s*2.06));
-    plasma.intensity=.64+heat*(21.3+.6*Math.sin(27*s));
+    plasma.intensity=.64+heat*(15.8+.6*Math.sin(27*s));
     for(const wind of layers)wind(s,heat);
     const angle=look.yaw-.42+.31*settle,elevation=look.pitch+.09;
     const dist=(6.7-1.48*settle)/look.zoom;

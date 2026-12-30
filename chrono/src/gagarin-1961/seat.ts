@@ -203,6 +203,15 @@ function instrumentsAndPorts(still:T.Scene,live:T.Scene,sky:Sky,rig?:ChairRig){
     cable(rigid,f.blue,14,[[k*660,170,-767],[k*680,-312,-720],[k*390,-630,-724],[k*210,-712,-581]]);
     box(rigid,f.black,k*378,-406,-447,94,198,337,39);
   }
+  // The service bridge is present only at the pad. Keep the same aperture
+  // when the cover is fired in the air.
+  if(rig?.stopwatch){
+    rim.remove(grille);
+    batch(grille);
+    // The batch contains the grille's own local transform, not the rim.
+    grille.position.set(0,0,0);grille.rotation.z=0;
+    const bridge=group(live);bridge.position.copy(rim.position);bridge.quaternion.copy(rim.quaternion);bridge.add(grille);
+  }
   batch(rigid);
   for(const m of [...rigid.children])if(m instanceof T.Mesh){
     if(m.material.transparent||m.material.isShaderMaterial)live.add(m);
@@ -218,6 +227,7 @@ function instrumentsAndPorts(still:T.Scene,live:T.Scene,sky:Sky,rig?:ChairRig){
       hands.visible=!rig.eye?.free;
       hatch.position.set(744*r.gap,0,-45*r.gap);
       const q=r.descent;
+      grille.visible=!q;
       panel(r.seconds,q?(q.s<12?180+Math.max(0,q.time)/11:q.s<28?185+(q.s-12)*.55:194+(q.s-28)*.38):r.released?117:90+r.time*.08,r.chatter,r);
       move(r.time,r.load,0,0,r);
       flex?.(r);

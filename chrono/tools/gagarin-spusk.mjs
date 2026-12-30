@@ -1,0 +1,124 @@
+// Run after pack. Capture real 30 Hz scene samples and the same recording as the browser.
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {createServer} from 'node:http';
+import {createReadStream,statSync,writeFileSync,mkdirSync} from 'node:fs';
+import {extname,join,resolve,sep} from 'node:path';
+import {chromium} from 'playwright';
+const {DIR,CHRONO_DOCS,MESA,CHROME_PATH,TIMES,SIZE,PROFILE}=process.env;
+const docs=resolve(CHRONO_DOCS??'../docs'),dir=resolve(DIR??'briefs/gagarin-spusk/shag-1');
+mkdirSync(dir,{recursive:true});
+const flag=name=>process.argv.includes('--'+name);
+const server=createServer((req,res)=>{
+  if(req.url==='/favicon.ico')return res.writeHead(204).end();
+  const file=resolve(docs,'.'+new URL(req.url,'http://localhost').pathname);
+  if(!file.startsWith(docs+sep)||!statSync(file,{throwIfNoEntry:false})?.isFile())return res.writeHead(404).end();
+  const mime={'.js':'application/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.jpg':'image/jpeg','.mp3':'audio/mpeg'};
+  res.setHeader('Content-Type',mime[extname(file)]??'application/octet-stream');
+  createReadStream(file).pipe(res);
+}).listen(0,'127.0.0.1');
+await once(server,'listening');
+const origin='http://127.0.0.1:'+server.address().port;
+const browser=await chromium.launch({executablePath:CHROME_PATH,args:['--enable-webgl','--ignore-gpu-blocklist','--no-sandbox',
+  ...(MESA?['--disable-vulkan','--disable-software-rasterizer','--use-gl=angle','--use-angle=gl-egl']:['--enable-unsafe-swiftshader'])]});
+try{
+  const width=flag('film')?1280:+(SIZE??1920),height=width*9/16;
+  const page=await browser.newPage({viewport:{width,height}});
+  page.setDefaultTimeout(270000);
+  const errors=[];
+  const err=x=>{errors.push(x);console.error(x.slice(0,1200));};
+  page.on('pageerror',e=>err(String(e)));
+  page.on('console',m=>{if(m.type()==='error')err(m.text());});
+  page.on('response',r=>{if(r.status()>=400)err(r.url());});
+  await page.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+  await page.addInitScript(()=>{
+    const request=window.requestAnimationFrame.bind(window),costs=new Map();
+    window.costs=costs;
+    window.requestAnimationFrame=cb=>request(t=>{
+      const start=performance.now();
+      try{cb(t);}finally{if(window.watch)costs.set(t,(costs.get(t)??0)+performance.now()-start);}
+    });
+  });
+  console.log(new Date().toISOString(),'loading');
+  await page.goto(origin+'/chrono/index.html?view=spusk#gagarin');
+  await page.waitForFunction(()=>window.__life);
+  assert.equal(await page.evaluate(()=>window.__life.hasTape),true);
+  const shot=async()=>await page.screenshot({type:'jpeg',quality:94});
+  const draw=async(s,demo=true)=>page.evaluate(({s,demo})=>{
+    const t=performance.now();window.__life.sample(s,demo);
+    return {ms:performance.now()-t,...window.__life.frame};
+  },{s,demo});
+  const stats=arr=>{const a=arr.toSorted((x,y)=>x-y),f=p=>+a[Math.round((a.length-1)*p)].toFixed(2);return {n:a.length,p50:f(.5),p95:f(.95),max:f(1)};};
+  console.log(new Date().toISOString(),'ready');
+  const samples=[];
+  if(flag('input')){
+    await page.click('#begin');
+    await page.keyboard.press('Space');
+    await page.waitForFunction(()=>!window.__life.running);
+    await page.keyboard.press('t');
+    await page.locator('[data-at="510"]').click();
+    assert.equal(await page.evaluate(()=>window.__life.time),510);
+    await page.keyboard.press('x');
+    await page.waitForFunction(()=>document.querySelector('#thermal').textContent.includes('кресло'));
+    await page.keyboard.press('x');
+    await page.waitForFunction(()=>document.querySelector('#thermal').textContent.includes('Наружу'));
+    await page.keyboard.press('t');
+    await page.keyboard.press('i');
+    await page.evaluate(()=>window.__life.seek(562));
+    await page.mouse.move(470,422);await page.mouse.down();await page.mouse.move(900,208);await page.mouse.up();
+    await page.keyboard.press('h');await page.keyboard.press('q');
+    await page.waitForFunction(()=>!document.querySelector('#life aside').hidden);
+    await page.keyboard.press('Escape');
+    await page.evaluate(()=>window.__life.seek(480));
+    await page.keyboard.press('i');
+    await page.waitForFunction(()=>document.querySelector('#life article:not([hidden])'));
+    await page.evaluate(()=>window.__life.seek(521.5));
+    await page.waitForFunction(()=>document.querySelector('#life article:not([hidden])').innerText.includes('9,1'));
+    writeFileSync(join(dir,'instruments.jpg'),await shot());
+    await page.keyboard.press('i');
+  }
+  if(flag('motion')){
+    await page.evaluate(()=>window.watch=true);
+    await page.click('#begin');
+    await page.waitForFunction(()=>window.__life.time>=586,null,{timeout:250000,polling:340});
+  }
+  if(TIMES)for(const key of TIMES.trim().split(/\s+/)){
+    const s=+key.replace('i',''),info=await draw(s,!key.endsWith('i'));
+    const jpeg=await shot();samples.push(info.ms);
+    writeFileSync(join(dir,key+'.jpg'),jpeg);
+    console.log(new Date().toISOString(),s,info);
+  }
+  if(flag('film')){
+    const file=join(dir,'spusk.mp4');
+    const enc=spawn('ffmpeg',['-y','-hide_banner','-loglevel','error','-f','image2pipe','-framerate','30','-vcodec','mjpeg','-i','-',
+      '-ss','12','-i',join(docs,'audio/foley/spusk/spusk.mp3'),'-t','106','-map','0:v','-map','1:a',
+      '-pix_fmt','yuv420p','-c:v','libx264','-threads','2','-preset','medium','-crf','17','-maxrate','2770k','-bufsize','4M',
+      '-c:a','aac','-b:a','160k','-movflags','+faststart',file],{stdio:['pipe','ignore','inherit']});
+    const completion=once(enc,'close');
+    for(let i=0;i<106*30;i++){
+      const s=i/30,r=await draw(s);samples.push(r.ms);
+      const jpeg=await shot();
+      if(!enc.stdin.write(jpeg))await once(enc.stdin,'drain');
+      if(i%60===0)console.log(new Date().toISOString(),s,r,jpeg.length);
+      assert.ok(r.calls>0&&r.triangles>0&&r.calls<=200&&r.triangles<=3000000,JSON.stringify(r));
+      assert.deepEqual(errors,[]);
+    }
+    enc.stdin.end();assert.equal((await completion)[0],0);assert.ok(statSync(file).size<=45000000);
+  }
+  const peak=await page.evaluate(()=>window.__life.peak);
+  const results={width,height,peak,errors};
+  if(samples.length)results.submission=stats(samples);
+  if(flag('motion')){
+    const pairs=await page.evaluate(()=>[...window.costs]);
+    results.code=stats(pairs.map(p=>p[1]));
+    results.gap=stats(pairs.slice(1).map(([t],i)=>t-pairs[i][0]));
+  }
+  console.log(results);
+  if(PROFILE)writeFileSync(join(dir,PROFILE+'.json'),JSON.stringify(results,null,2)+'\n');
+  assert.deepEqual(errors,[]);
+  assert.ok(peak.calls>0&&peak.calls<=200&&peak.triangles>0&&peak.triangles<=3000000);
+  if(flag('motion'))assert.ok(results.code.p95<=16.7,'live p95 > 16.7 ms');
+}finally{
+  await browser.close();server.close();
+}

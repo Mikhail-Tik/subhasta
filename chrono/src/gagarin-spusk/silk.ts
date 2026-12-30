@@ -36,9 +36,10 @@ export function parachute(scene:T.Scene,reserve:boolean){
   }),geo,0,0,0);
   sail.frustumCulled=false;
   const lineGeo=new T.BufferGeometry();
-  const vertex=new T.BufferAttribute(new Float32Array(count*6),3);
+  const segments=9;
+  const vertex=new T.BufferAttribute(new Float32Array(count*segments*6),3);
   lineGeo.setAttribute('position',vertex);
-  const cords=new T.LineSegments(lineGeo,new T.LineBasicMaterial({color:0xede2c2}));
+  const cords=new T.LineSegments(lineGeo,new T.LineBasicMaterial({color:0xede2c2,transparent:true,opacity:.72}));
   cords.frustumCulled=false;root.add(cords);
   const radius=reserve?3.42:4.41,rope=reserve?6:9,sign=reserve?1:-1;
   const ct=Array.from({length:cols+1},(_,i)=>[Math.cos(tau*i/cols),Math.sin(tau*i/cols),Math.sin(Math.PI*(i%6)/6)]);
@@ -60,7 +61,7 @@ export function parachute(scene:T.Scene,reserve:boolean){
     const base=1.13+dy*pull;
     const tilt=sign*.047*Math.sin(s*1.28);
     const midX=x+sign*.26+dx*base,midZ=z+tilt*base;
-    const dist=reserve?8.2:10.5;
+    const dist=reserve?5.5:7.5;
     const stream=reserve?(1-open)*pull:0;
     for(let j=0;j<=rows;j++){
       const {r,y:top,v}=sweep[j];
@@ -72,15 +73,26 @@ export function parachute(scene:T.Scene,reserve:boolean){
         const airX=midX+X*up+Y*dx+stream*(1.8+.28*gust-.28*v);
         const airY=y+up*base+Y*up-X*dx-stream*(base-1+3.9*v);
         const airZ=midZ+Z-stream*(2.7-v);
-        const landX=x+sign*4.7+X+.27*gust,landZ=z-dist+.68*Z+.48*Math.sin(X+s*1.6);
-        const landY=lay?level(landX,landZ)+.14+.17*bill+.14*gust+.92*top*(.58+.42*Math.cos(X*2.2+s*1.45)):0;
+        const landX=x+sign*4.27+X+.27*gust,landZ=z-dist+.61*Z+.48*Math.sin(X+s*1.6);
+        const landY=lay?level(landX,landZ)+.073+.13*bill+.16*gust+.73*top*(.58+.42*Math.cos(X*2.2+s*1.45)):0;
         const a=airX+lay*(landX-airX),b=airZ+lay*(landZ-airZ);
         const fall=airY+lay*(landY-airY);
         points.setXYZ(j*(cols+1)+i,a,fall,b);
         if(j===rows&&i<cols&&i%6===0){
-          const k=i/3;
-          vertex.setXYZ(k,x+(ca>0?.31:-.31),y+.86-lay*1.92,z-.09+sa*.04);
-          vertex.setXYZ(k+1,a,fall,b);
+          const k=i/3*segments;
+          const release=ease(s,94.07,95.78);
+          const ax=x+(ca>0?.31:-.31)+release*sign*.43,az=z-.09+sa*.04-.42*release;
+          const ay=y+.86-release*2.44;
+          for(let seg=0;seg<=segments;seg++){
+            const u=seg/segments;
+            const px=ax+(a-ax)*u+lay*.19*Math.sin(u*13.+i)*Math.sin(u*Math.PI);
+            const pz=az+(b-az)*u;
+            const under=release?level(px,pz)+.042:0;
+            const py=ay+(fall-ay)*u;
+            const Y=release?Math.max(under,py-4.9*release*u*(1.-u)):py;
+            if(seg>0)vertex.setXYZ(k+seg*2-1,px,Y,pz);
+            if(seg<segments)vertex.setXYZ(k+seg*2,px,Y,pz);
+          }
         }
       }
     }

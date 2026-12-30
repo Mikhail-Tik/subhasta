@@ -99,12 +99,13 @@ function fingers(knuckles:T.Group) {
   return {moving,pose(){for(const j of joints)j.updateMatrix();}};
 }
 
-export function gloves(parent:T.Group,f:Finishes,extended=false,combine=false) {
+export function gloves(parent:T.Group,f:Finishes,extended=false,combine=false,release?:(outer:T.Group,lining:T.Group)=>void) {
   const cloth=fabric(0xcecab0),guard=fabric(0xa4a495),thread=enamel(0xb4ae97),suit=fabric(0xff5510);
   const {steel,black,blue,copper}=f;
   function hand(side:number,x:number,y:number,z:number,turn:number,tilt:number) {
     const pivot=group(parent,x,y,z);
-    const g=new T.Group();
+    const wrist=new T.Group();
+    let g=wrist;
     pivot.rotation.order='ZXY';
     pivot.rotation.set(tilt,-side*.24,turn);
     const sleeve:Section[]=extended?[[side*18,-593,131,97,81],[side*15,-401,80,88,76],[side*6,-257,34,75,72]]:[];
@@ -119,6 +120,8 @@ export function gloves(parent:T.Group,f:Finishes,extended=false,combine=false) {
     box(g,blue,0,-19,50,32,23,8,3);
     box(g,steel,0,-20,54,21,11,4,1);
     for(const k of [-1,1])f.screw(g,k*6,-20,57,1.7,.1);
+    const separate=release&&side>0;
+    if(separate){batch(wrist);g=new T.Group();}
     const palm=shell(g,cloth,[[0,-9,0,43,41],[0,5,0,45,38],[0,23,0,46,33],
       [0,49,1,51,29],[0,69,0,52,26],[0,84,-1,49,22],[0,94,-1,42,12],[0,99,-4,30,.1]],5,side);
     // Wrapped wrist seam and the three raised darts along the back.
@@ -166,7 +169,29 @@ export function gloves(parent:T.Group,f:Finishes,extended=false,combine=false) {
     cable(thumb,guard,1.15,Array.from({length:16},(_,i)=>skin(1.35,.05+i*.061,.1)));
     batch(g);
     const bundle=combine?fingers(knuckles):undefined;
-    pivot.add(g,bundle?.moving??knuckles);
+    if(separate&&release){
+      // Separate only at the wrist. The textured lining follows the same
+      // joint matrices as the pressure glove while the hand slides out.
+      const outer=new T.Group(),lining=new T.Group();
+      outer.add(g,bundle?.moving??knuckles);
+      const knit=fabric(0x95a6b3),trim=fabric(0x70808c);
+      for(const m of g.children)if(m instanceof T.Mesh){
+        const copy=m.clone();copy.material=m.material===cloth?knit:trim;lining.add(copy);
+      }
+      if(bundle){
+        const digits=bundle.moving.clone();
+        digits.traverse(m=>{
+          if(!(m instanceof T.Mesh))return;
+          const mat=m.material.clone();
+          mat.onBeforeCompile=m.material.onBeforeCompile;
+          mat.color.setHex(0x95a6b3);
+          m.material=mat;
+        });
+        lining.add(digits);
+      }
+      lining.scale.set(.87,.91,.84);
+      pivot.add(wrist,outer,lining);release(outer,lining);
+    }else pivot.add(g,bundle?.moving??knuckles);
     return (t:number,load:number,reach:number,apart:number,r?:ChairState)=>{
       const drift=Math.sin(t*.79+side)+.24*Math.sin(t*2.21);
       const float=r?r.free:T.MathUtils.smoothstep(t,116,122)*(1-T.MathUtils.smoothstep(t,178,182));

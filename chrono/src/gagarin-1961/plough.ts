@@ -13,7 +13,7 @@ export function level(x:number,z:number) {
 }
 const row=(x:number,z:number)=>z*9.67+x*2.01+.63*Math.sin(.41*x+.18*z)+1.18*Math.sin(.24*z+.11*x)
   +.76*Math.sin(z*1.3+x*.49)+.55*Math.cos(x*.97+z*.67);
-export function ploughland(scene:T.Scene,assets:Wardrobe){
+export function ploughland(scene:T.Scene,assets:Wardrobe,descent=false){
   const rand=randomSequence(302);
   const shade={value:new T.Vector2()};
   const soil=new T.MeshStandardMaterial({map:assets.maps.earth,roughness:.97,side:T.DoubleSide});
@@ -63,6 +63,8 @@ export function ploughland(scene:T.Scene,assets:Wardrobe){
       float contact=clothShadow.x*(1.-smoothstep(4.2,7.65,length(p-vec2(-15.9,-25.))))+
         clothShadow.y*(2.-smoothstep(2.,5.4,length((p-vec2(5.16,-14.44))*vec2(1.,1.32)))-
                           smoothstep(1.5,3.7,length((p-vec2(14.35,-10.8))*vec2(1.,1.35))));
+      ${descent?`contact=clothShadow.y*(2.-smoothstep(2.4,4.66,length((p-vec2(-.47,-16.5))*vec2(1.,1.55)))-
+                          smoothstep(1.83,3.8,length((p-vec2(8.07,-14.5))*vec2(1.,1.54))));`:''}
       diffuseColor.rgb=mix(loam*(1.-.5*contact),vec3(.118,.23,.29)*(.78+.36*g+.17*grain),water);
     `);
   };
@@ -88,7 +90,7 @@ export function ploughland(scene:T.Scene,assets:Wardrobe){
     new T.MeshStandardMaterial({roughness:.97}),4900);
   const obj=new T.Object3D(),colour=new T.Color();
   for(let i=0;i<clods.count;i++){
-    const x=rand()*27-11,z=rand()*31-6,r=(.004+rand()**2*.048);
+    const x=rand()*27-11,z=rand()*31-(descent?25:6),r=(.004+rand()**2*.048);
     obj.position.set(x,level(x,z)+.042*Math.sin(row(x,z))-.021,z);
     obj.rotation.set(rand(),rand()*tau,rand());obj.scale.set(r*1.4,r*.59,r*.81);
     obj.updateMatrix();clods.setMatrixAt(i,obj.matrix);
@@ -98,7 +100,7 @@ export function ploughland(scene:T.Scene,assets:Wardrobe){
   const straw=new T.InstancedMesh(new T.ConeGeometry(.006,1,3), new T.MeshStandardMaterial({roughness:.9}),15300);
   for(let i=0;i<straw.count;i++){
     const near=i>6600;
-    const x=near?rand()*8-.43:rand()*40-15,z=near?17.9+rand()*7.2:rand()*44-19;
+    const x=near?rand()*8-.43:rand()*40-15,z=near?(descent?-15.3:17.9)+rand()*7.2:rand()*44-19;
     const banks=sm(Math.abs(x-4.1),.68,2.84);
     const h=.021+(near?.057+.31*banks:.25)*rand()**2;
     obj.position.set(x,level(x,z)+.042*Math.sin(row(x,z))+.28*h,z);

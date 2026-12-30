@@ -50,8 +50,8 @@ export async function life(host:HTMLElement){
     <input type="range" min="0" max="${length}" step=".05" aria-label="Время пути"><time></time></div>
     <button class="gate" hidden></button><button class="info" hidden></button>
     <article hidden aria-label="Приборы"></article><aside hidden role="dialog"></aside>
-    <div class="card"><small>12 апреля 1961 · Тюра-Там</small><h1>Из кресла<br>«Востока»</h1>
-      <p>${lastLeg?(skip?'От торможения до первых шагов · 1 мин 58 с':'До первых шагов · 9 мин 46 с'):'Три главы · 8 минут'}</p><p>Ведите взгляд мышью или пальцем. ${skip?'Нажмите I для показаний или X при входе в атмосферу.':'Прикоснитесь к приборам. Когда услышите гул и увидите «Подъем!», ответьте клавишей связи.'}</p>
+    <div class="card"><small>12 апреля 1961 · ${skip?'перед торможением':'Тюра-Там'}</small><h1>${skip?'Спуск':'Из кресла'}<br>«Востока»</h1>
+      <p>${lastLeg?(skip?'Из кресла до первых шагов · реконструкция · 1 мин 58 с':'До первых шагов · 9 мин 46 с'):'Три главы · 8 минут'}</p><p>Ведите взгляд мышью или пальцем. ${skip?'Нажмите I для показаний или X при входе в атмосферу.':'Прикоснитесь к приборам. Когда услышите гул и увидите «Подъем!», ответьте клавишей связи.'}</p>
       <button id="begin" disabled>Готовим кабину…</button>
       <p><a style="color:inherit" href="?view=short#gagarin-1961">Показ за четыре минуты</a></p></div>`;
   host.append(root);
@@ -420,6 +420,13 @@ export async function life(host:HTMLElement){
   // Scissor only the hidden screen, leaving the offscreen maps intact.
   renderer.setScissor(0,0,1,1);
   renderer.setScissorTest(true);
+  if(down){
+    for(const sample of [37,63,89,99.6]){
+      down.view(sample,0,true,true,true);
+      await new Promise(requestAnimationFrame);
+    }
+    down.leave();
+  }
   // Bake the fixed shadow map while looking out, before the close view
   // that also draws every switch and both gloves.
   for(const t of [266,364,183,174,111,28,22,...(legacy?[]:[23.45,281,282]),20.55,12,10,7,0]){

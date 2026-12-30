@@ -31,8 +31,8 @@ export function stopwatch(live:T.Scene,hands:T.Group){
     }
     c.strokeStyle='#836a4d';c.beginPath();c.arc(0,0,139,0,tau);c.stroke();
   });
-  disc(base,enamel(0xffffff,0,.63,dial),0,0,1,28.9,1,96);
-  const needle=group(base,0,0,3);
+  disc(base,enamel(0xffffff,0,.63,dial),0,0,2.2,28.9,1,96);
+  const needle=group(base,0,0,4);
   box(needle,enamel(0x9e2716),0,9,0,.66,36,.6);
   disc(base,dark,0,0,4,2.1,2,20);
   base.visible=false;
@@ -44,14 +44,14 @@ export function stopwatch(live:T.Scene,hands:T.Group){
     if(!q)return;
     const s=q.s,rise=wave(s,-7.9,-3.8,12.6,16.9);
     const rest=1-ease(s,51,55);
-    knee.position.lerp(target.set(-137,-320+5*Math.sin(.77*s),-536),rest*.66);
+    knee.position.lerp(target.set(-298,-368+5*Math.sin(.77*s),-504),rest*.96);
     hand.position.lerp(target.set(151,-307,-535),rest*.75);
     hand.position.lerp(target.set(66,-174,-477),rise);
     hand.position.y+=7*Math.sin(s*1.67)+q.jolt*21;
     hand.rotation.x=T.MathUtils.lerp(hand.rotation.x,-.18,rise);
     hand.rotation.z=T.MathUtils.lerp(hand.rotation.z,.33,rise);
     hand.rotation.y=T.MathUtils.lerp(hand.rotation.y,-.24,rise);
-    base.position.copy(hand.position).add(target.set(-42,96,43));
+    base.position.copy(hand.position).add(target.set(-42,96,53));
     base.rotation.set(-.21,-.14,.07+.014*Math.sin(s*.83));
     needle.rotation.z=-tau*Math.min(40,Math.max(0,q.time-3.7))/60;
   };
@@ -61,8 +61,8 @@ const cues=[
   [-12,...aims[13]],[-9,27,-151,-802,51],[-6,-239,-486,-920,27],
   [-3,22,-93,-512,31],[2,22,-78,-501,30],[4.8,-239,-490,-920,20],
   [7,-239,-490,-920,22],[9.4,24,-68,-501,21],[12.15,24,-68,-501,23],
-  [13.6,-239,-490,-920,21],[22,-239,-490,-920,17],
-  [23.8,-212,31,-883,23],[27.9,-207,26,-887,28],
+  [13.6,-239,-490,-920,21],[21.6,-239,-490,-920,17],[24.1,-239,-490,-920,21],
+  [26.4,-212,31,-883,23],[27.9,-207,26,-887,28],
   [29.5,-142,-84,-883,36],[32,-240,-488,-923,24],
   [35,-240,-488,-923,19],[38,34,-155,-818,53],[43,43,-138,-810,42],
   [46,438,42,-998,24],[48,438,42,-998,21],[51,11,-98,-854,57],
