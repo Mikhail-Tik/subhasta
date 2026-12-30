@@ -1,3 +1,4 @@
+import { errands } from './passing';
 import { stationNotes } from './guide';
 import { shed } from './shed';
 import { nape } from './folds';
@@ -73,6 +74,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
   const mare=after?waiting(outside,assets,air):null;
   const lead=live?led(outside,assets,air):null;
   const cart=live?team(outside,assets,air):null;
+  const street=live?errands(outside,assets,air):null;
   const horse = mount(air, assets), rider = officer(courier, assets), straps = reins();
   const bit = horse.pose(sceneTime, ride);
   const grip = rider.pose(sceneTime, horse.mesh, ride, 1, true);
@@ -174,6 +176,7 @@ export function stage(scene: T.Scene, sky: T.Object3D, ambient: T.HemisphereLigh
           }
         }
         if(outside.visible){
+          street?.(t,clock,post,trip.crossing);
           mare?.(clock,t);
           dog?.(t,clock);
           shadow?.(waiting?70:t);

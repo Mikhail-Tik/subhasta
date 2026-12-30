@@ -12,7 +12,7 @@ import { collar, kibitka, satchel, splashes } from './kibitka';
 import { ease, mix } from './route';
 import { roadHeight, progressOf } from './postroad';
 
-function draught(assets:Wardrobe,air:Air,shaft:boolean){
+export function draught(assets:Wardrobe,air:Air,shaft:boolean){
   const h=mount(air,{...assets,horse:clone(assets.horse) as T.Group});
   const r=new Ride([]),root=new T.Group();
   const g=h.mesh.geometry,k=g.attributes.kind,indices=g.index!;
@@ -53,14 +53,14 @@ function draught(assets:Wardrobe,air:Air,shaft:boolean){
 
 // The two ends of each line follow different skeletons. Sample parabolas
 // in wagon space so the sag does not change when the driver turns.
-function leather(frame:T.Group,count=8) {
+export function leather(frame:T.Group,count=8,width=count===8?.009:.014) {
   const n=18;
   const mesh=new T.InstancedMesh(new T.CylinderGeometry(1,1,1,5,1,true),new T.MeshStandardMaterial({color:0x52321b,roughness:.94}),n*count);
   mesh.frustumCulled=false;frame.add(mesh);
   const old=new T.Vector3(),v=old.clone(),delta=v.clone(),m=new T.Matrix4();
   const axis=new T.Vector3(0,1,0),rot=new T.Quaternion(),size=v.clone();
   const set=(j:number,from:T.Vector3,to:T.Vector3,sag:number,spread=0)=>{
-    const w=count===8?.009:.014;
+    const w=width;
     old.copy(from);
     for(let i=0;i<n;i++){
       const f=(i+1)/n,h=4*f*(1-f);

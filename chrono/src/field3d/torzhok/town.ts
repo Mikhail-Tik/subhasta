@@ -1,3 +1,4 @@
+import { frontage } from './frontage';
 import * as T from 'three';
 import { dice } from '../courier/air';
 import { person } from '../courier/portrait';
@@ -8,6 +9,7 @@ import { Batch, type Point } from './work';
 // the service gate. Glushkov, plate facing p. 116, not a surveyed skyline.
 export function town(root: T.Group, assets: Wardrobe, hour:{value:number}) {
   const rnd = dice(484), stone = new Batch(), lights = new Batch();
+  const lane=frontage(assets,hour);
   const pale = 0xe5d8b9, tin = 0x475851, dark = 0x40342a, gold = 0xd6ae5c;
   const domes = (x: number, y: number, z: number, r: number, h: number, c: number)=> {
     const points = [[0, 0], [.88, 0], [.99, .17], [1, .34], [.90, .51], [.68, .66], [.31, .81], [.095, .94], [.04, 1], [0, 1]];
@@ -55,13 +57,14 @@ export function town(root: T.Group, assets: Wardrobe, hour:{value:number}) {
       stone.box([x, y+h+.86, z+s*1.51], [w+.49, .26, 3.72], r, [s*.584, 0, 0]);
       stone.box([x+s*(w*.5-.12), y+h*.5, z+2.5], [.23, h, .12], pale);
     }
+    if(z>36&&z<100&&Math.abs(x)<=12)lane.face(x,z,w,h);
     const brownTrim = 0x876c53;
     // Close the gables on the return view and put windows on the
     // street side. The lane faces south, the western row faces east.
     if(z>0){
       for(const side of [-1,1]){
         for(let j=0;j<8;j++)stone.box([x+side*w*.499,y+h+.102+j*.204,z],[.111,.209,5.21-j*.63],c);
-        if(x< -17&&side===1||z>36&&Math.abs(x)<11&&side*x<0){
+        if(x< -17&&side===1||z>36&&Math.abs(x)<=12&&side*x<0){
           for(let j=0;j<3;j++){
             const a=x+.5*w*side;
             stone.box([a,y+h-1.39,z+j*1.42-1.45],[.18,1.46,1.12],brownTrim);
@@ -167,6 +170,7 @@ export function town(root: T.Group, assets: Wardrobe, hour:{value:number}) {
     house(x-1,0,65+6*rnd(),9,5+rnd()*3);
     house(-27.4-i*.21,0,3+i*5,6.86,3.54+1.37*Math.cos(i*1.7));
   }
+  church(3.38,0,102,.59,true);
   church(14,0,77,.81,false);
   church(20,0,74,.72,true);
   for(let i=0;i<6;i++){
@@ -175,6 +179,7 @@ export function town(root: T.Group, assets: Wardrobe, hour:{value:number}) {
   }
   for(const [x,z,w,h] of [[-9.23,55.72,7.37,3.23],[9.187,58.19,7.44,3.77],[-11,74,9,4.12],
       [-16,86,8,3.16],[16.5,92,8.112,3.86],[3.92,123,8.236,3.121],[-7,138,6.6,3.85]])house(x,0,z,w,h);
+  for(const [x,z,h] of [[-10.43,61.27,3.956],[9.54,64.72,3.1],[-10.9,67.6,3.626],[10.78,84.4,4.85],[-11.06,91.75,3.88],[9.43,90.24,3.881]])house(x,0,z,7.64,h);
   stone.box([0,-.157,46],[24,.29,24],0x644330);
   stone.finish(root, new T.MeshLambertMaterial({ vertexColors:true, color:0xa6a393 }), false);
   const panes=lights.finish(root,new T.MeshBasicMaterial({vertexColors:true}),false);
@@ -189,8 +194,14 @@ export function town(root: T.Group, assets: Wardrobe, hour:{value:number}) {
     s.uniforms.hour=hour;
     s.vertexShader='uniform float hour;attribute float after;\n'+s.vertexShader.replace('#include <color_vertex>',`
       #include <color_vertex>
-      vColor.rgb=mix(vColor.rgb*.87,vec3(1.048,.498,.124),smoothstep(after,after+.71,hour));`);
+      vec3 lamp=vec3(1.048,.498,.124);
+      if(position.z>36.){
+        float light=.53+.161*sin(after)+.17*sin(position.x*2.+position.z*.74)+.023*sin(hour*13.+position.z);
+        lamp*=light*vec3(1.3,.93,.67);
+      }
+      vColor.rgb=mix(vColor.rgb*.87,lamp,smoothstep(after,after+.71,hour));`);
   };
+  lane.raise(root);
   trees(root);
 }
 

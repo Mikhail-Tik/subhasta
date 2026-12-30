@@ -40,7 +40,7 @@ export function lamplight(r: Body, grey = false) {
 
 // Fold the actual bound garment, in bind coordinates, before bending the
 // elbows. Tight inside creases die away on the stretched outside of the arm.
-export function tailor(r: Body, frock: boolean) {
+export function tailor(r: Body, frock: boolean, lapels=true) {
   const coat = r.man.getObjectByName('Coat') as T.SkinnedMesh<T.BufferGeometry,T.MeshStandardMaterial>;
   coat.geometry=coat.geometry.clone();
   const {position:p,color:c,panel}=coat.geometry.attributes;
@@ -62,6 +62,7 @@ export function tailor(r: Body, frock: boolean) {
     c.setXYZ(i,Math.min(1,c.getX(i)*shade),Math.min(1,c.getY(i)*shade),Math.min(1,c.getZ(i)*shade));
   }
   coat.geometry.computeVertexNormals();
+  if(!lapels)return coat;
   const neck=new Batch(), tone=frock?0x3d5640:0x314463;
   for (const s of [-1,1]) {
     neck.line([[s*.093,1.459,.054],[s*.066,1.439,.112],[s*.021,1.37,.131],[s*.012,1.294,.146]],.011,tone);

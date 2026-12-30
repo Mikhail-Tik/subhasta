@@ -156,7 +156,7 @@ export function approach(root:T.Group, assets:Wardrobe) {
         board.box([x+.04,y+.025*lane(),z+1.228],[.086,.213,2.722],dye(),[lane()*.051,.013-.054*Math.sin(z*.067),.023*lane()]);
       }
       for(let j=0;j<5;j++){
-        const a=x+.57*lane()*s-.634*s;
+        const a=x+.57*lane()*s-.456*s;
         const spot:[number,number,number]=[a,.016,z+lane()*2.48];
         earth.add(new T.SphereGeometry(1,5,4).scale(.446,.082+.14*lane(),.584+.46*lane()),lane()>.42?0x645630:0x3f3b2c,spot);
       }
@@ -194,6 +194,27 @@ export function approach(root:T.Group, assets:Wardrobe) {
       float pool=(1.-smoothstep(.64,1.68,dot(ditch,ditch)+w*.93));
       float farWet=smoothstep(35.,44.,uv.y)*(.138+.173*trackDepth+.53*pool);
       outgoingLight=mix(outgoingLight*(1.-.34*trackDepth),vec3(.164,.168,.162)+ray,farWet);
+      if(uv.y>36. && abs(path)<4.81 && road.y<.07){
+        float slant=path+.092*sin(uv.y*2.13)+.21*sin(uv.y*1.47)+.441*(w-.21);
+        float rut=1.-smoothstep(.013,.164,abs(abs(slant+1.97)-.718));
+        float reach=uv.y+.22*sin(uv.y*5.4+4.23*path)+.69*w;
+        vec2 hollow=vec2((slant+1.3)*.79,(reach-45.81)*.51);
+        vec2 deep=vec2((slant+1.64)*.84,(reach-53.79)*.49);
+        vec2 narrow=vec2((slant-1.25)*.82,(reach-59.02)*.951);
+        vec2 longPool=vec2((slant+.97)*.941,(reach-65.72)*.455);
+        vec2 ford=vec2((slant+1.23)*.587,(reach-74.16)*.539);
+        float dip=min(min(dot(hollow,hollow),dot(deep,deep)),min(dot(ford,ford),min(dot(narrow,narrow),dot(longPool,longPool))));
+        float gloss=1.-smoothstep(.78,1.32,dip+2.1*w);
+        float rp=sin(uv.y*23.6+path*1.915+w)*.047+sin(uv.y*10.22-path)*.019;
+        float lampZ=path<0.?min(abs(reach-52.83),abs(reach-63.88)):min(abs(reach-37.84),abs(reach-58.44));
+        float glow=exp(-.34*lampZ*lampZ);
+        float strip=abs(abs(path)+.16*sin(reach*14.+3.*w)-2.044);
+        vec3 mirror=mix(vec3(.027,.026,.033),vec3(.43,.453,.457)+rp,1.-smoothstep(.57,2.3,abs(slant)+.11*sin(reach*6.)));
+        mirror+=glow*vec3(1.193,.455,.085)*exp(-26.*strip*strip)*(1.+rp*6.);
+        outgoingLight*=1.-.216*rut;
+        outgoingLight=mix(outgoingLight,mirror,gloss*.815);
+        outgoingLight+=vec3(.228,.069,.011)*glow*smoothstep(.37,3.22,abs(slant))*(1.264-w);
+      }
       outgoingLight+=vec3(.29,.089,.009)*exp(-dot((uv-vec2(-2.56,28.13))*vec2(.981,1.61),(uv-vec2(-2.56,28.13))*vec2(.981,1.61)));
       #include <opaque_fragment>`);
   };

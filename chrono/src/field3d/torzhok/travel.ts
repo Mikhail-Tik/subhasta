@@ -1,3 +1,4 @@
+import { question } from './call';
 import { fieldNotes } from './look';
 import { News, speech } from './news';
 import type { Asked } from '../../story/courier/station';
@@ -66,6 +67,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   let running=false, started=false, played=0, clock=0, previous=-1, stroking=-1, autoStop=true;
   let back:boolean|undefined, returning=false, shift=0, az=0, el=0, dragging=false, x=0, y=0, delta=0;
   let page=0, handover=0, free=0, eyeView=0;
+  const passerby=question(host,signal,()=>roadTime(played),()=>canvas.focus({preventScroll:true}));
   const notes=fieldNotes(canvas,signal,on=>{
     reset();
     track?.freeze(on);
@@ -92,6 +94,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   hint.addEventListener('click',begin,life);
   function key(e:KeyboardEvent){
     if(notes.key(e))return;
+    if(!returnStep&&passerby.key(e)){e.preventDefault();e.stopImmediatePropagation();return;}
     const step=arrows[e.code];
     if(e.key==='Escape'&&host.querySelector('.rm-sheet[data-figure]:not([hidden])')){
       e.preventDefault();e.stopImmediatePropagation();
@@ -167,7 +170,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
   document.addEventListener('visibilitychange',reset,life);
   signal.addEventListener('abort',()=>{hint.remove();line.remove();style.remove();delete host.dataset.road;delete canvas.dataset.walk;},{once:true});
   return {
-    key,notes,
+    key,notes,crossing:passerby.state,
     select(action:typeof select,leave:()=>void){select=action;release=leave;},
     sources(){
       // F-45 nests the editions under the biography. Open both levels
@@ -258,6 +261,7 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
       track?.update(played,running,reaction.pause,reaction.grief,reaction.call,way==='horse');
       const pat=stroking<0?0:ease(0,.8,clock-stroking)*(1-ease(2.4,3.37,clock-stroking));
       const t=roadTime(played),post=way==='post';
+      passerby.paint(returnStep?0:t);
       const over=post&&t>69.68?byPost(t):sight(t).over;
       if(returning){
         az*=Math.exp(-3*elapsed);
@@ -353,11 +357,11 @@ export function travel(canvas:HTMLCanvasElement, signal:AbortSignal) {
       line.hidden=!call&&!picking&&!label;
       if(!line.hidden){
         const anchor=way==='post'?wagon:white;
-        line.style.left=picking?T.MathUtils.clamp(anchor.x,canvas.clientWidth*.29,canvas.clientWidth*.71)+'px':'50%';
+        line.style.left=label&&canvas.clientWidth>=1120?'27%':picking?T.MathUtils.clamp(anchor.x,canvas.clientWidth*.29,canvas.clientWidth*.71)+'px':'50%';
         line.style.top=picking?T.MathUtils.clamp(anchor.y+canvas.clientHeight*.24,canvas.clientHeight*.61,canvas.clientHeight*.84)+'px':'85%';
         const msg=call?'Готовы, ваше благородие?<br><small>Ямщик · реконструкция</small>':
           picking?'Подойдите к кибитке или к коню<br><small>WASD или щелчок · вернуться — Backspace</small>':
-          way==='post'?'По подорожной — две лошади · реконструкция<br><small>«Почтовый дорожник», с. 440–441</small>':
+          way==='post'?'В кибитку — пара · реконструкция<br><small>«Почтовый дорожник», с. 440–441</small>':
           'Верхом · реконструкция';
         if(line.innerHTML!==msg)line.innerHTML=msg;
       }

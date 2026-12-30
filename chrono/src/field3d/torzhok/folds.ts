@@ -104,9 +104,9 @@ export function whiskers(g:T.BufferGeometry) {
     const base=1-T.MathUtils.smoothstep(y,1.438,1.508);
     const side=T.MathUtils.smoothstep(Math.abs(x),.023,.061);
     const tip=Math.max(0,1.495-y);
-    const fall=tip*(.6-.26*side);
+    const fall=tip*(.84-.428*side);
     const shadow=.54+.19*curl+.08*side;
-    p.setXYZ(i,x*(1+.25*base),y+fall+.0049*curl*base+.011*side,z+.017*base+.002*curl);
+    p.setXYZ(i,x*(1+.16*base),y+fall+.0037*curl*base+.011*side,z+.017*base+.002*curl);
     c.setXYZ(i,c.getX(i)*shadow,c.getY(i)*shadow*.85,c.getZ(i)*shadow*.81);
   }
 }
@@ -115,13 +115,18 @@ export function whiskers(g:T.BufferGeometry) {
 // is still P-17. Match the map of the jaw in the driver's skull frame.
 export function chin(bone:T.Object3D,bind:T.Matrix4){
   const b=new Batch();
-  for(let j=0;j<144;j++){
-    const a=(j/143-.5)*2.83,c=Math.cos(a),x=.077*Math.sin(a);
+  panel(b,11,48,(u,v)=>{
+    const a=(u-.5)*2.51,c=Math.cos(a),x=.074*Math.sin(a);
+    return [x*(1-.147*v),1.604-.055*c-(.018+.022*c)*v+.0015*Math.sin(62*u+v),
+      .069+.087*c-.014*v*v+.0024*Math.sin(74*u+v)];
+  },0x49321e);
+  for(let j=0;j<159;j++){
+    const a=(j/158-.5)*2.83,c=Math.cos(a),x=.077*Math.sin(a);
     const z=.069+.089*c+.002*Math.sin(5*j);
     const y=1.61-.058*c+.003*Math.cos(2.9*j);
-    const h=.023+.011*c+.004*Math.sin(19*j);
+    const h=.025+.018*c+.005*Math.sin(19*j);
     b.line([[x,y,z-.003],[x*1.035,y-.014,z+.004],[x*.91+.003,y-.68*h,z+.007],
-      [x*.777+.005*Math.sin(j),y-h,z+.003*Math.sin(3*j)]],.00084+.00029*Math.sin(j*3.5),
+      [x*.86+.005*Math.sin(j),y-h,z-.009+.003*Math.sin(3*j)]],.00084+.00029*Math.sin(j*3.5),
       [0x614632,0x714e35,0x543923,0x815637,0x60412a][j%5],5);
   }
   pin(b,bone,bind);

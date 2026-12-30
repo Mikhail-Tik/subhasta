@@ -154,7 +154,7 @@ export function neighbours(root:T.Group,assets:Wardrobe,shared:T.Group){
 }
 
 // The dog checks at the hoofbeats, then slips out between the rail and the gate.
-export function yardDog(root:T.Group){
+export function yardDog(root:T.Group,street=false){
   const body=new Batch(), head=new Batch(), tail=new Batch(), dog=new T.Group();
   const brown=0x885233,dark=0x302019;
   body.oval([0,.467,0],[.127,.158,.33],brown);
@@ -180,13 +180,20 @@ export function yardDog(root:T.Group){
   });
   root.add(dog);
   return (t:number,c:number)=>{
-    const run=1-ease(10.2,11.83,t);
+    const run=street?ease(105.4,106.4,t)*(1-ease(111.87,113.39,t)):1-ease(10.2,11.83,t);
     dog.position.set(track(t,[[0,1.84],[3.6,.87],[6,-.764],[7,-1.053],[11.9,-4.89],[18,-6.417]]),.014+.101*(ease(.88,1.32,t)-ease(4.11,4.49,t))+.045*run*Math.abs(Math.sin(c*7)),track(t,[[0,28.36],[3.1,21.54],[5,16.32],[7,11.729],[12,8.15],[18,7.8]]));
     dog.rotation.y=-3+.354*ease(.51,4.13,t)+.24*ease(7,8.21,t)+.59*ease(12,14,t);
+    if(street){
+      dog.position.set(track(t,[[96,-3.72],[105.83,-3.703],[106.82,-3.981],[108.6,-4.552],[110,-4.957],[113.1,-4.893]]),
+        .019+.051*run*Math.abs(Math.sin(c*7)),track(t,[[96,58.8],[105.75,58.8],[107,60.69],[110,68.74],[113.43,75.41]]));
+      dog.rotation.y=1.981*(1-ease(105.86,107,t))-.34*run-1.05*ease(112.1,113.51,t);
+    }
     face.position.set(0,.709+.016*Math.sin(3*c),.359);
     face.rotation.set(-.18+.139*Math.sin(5.17*c),.37*Math.sin(c),.113*Math.cos(2*c));
+    if(street)face.rotation.y+=.82*(ease(104,105.14,t)-ease(106.62,107.5,t));
     brush.rotation.y=.456*Math.sin(9*c);
     paws.forEach((o,i)=>{o.rotation.x=(i===0||i===3?1:-1)*.714*Math.sin(c*7)*run;});
+    return dog.position;
   };
 }
 

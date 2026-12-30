@@ -346,3 +346,31 @@ describe('G-7 · Что я вижу',()=>{
     }
   });
 });
+
+import { Crossing } from '../src/field3d/torzhok/call';
+
+describe('G-7 · За воротами',()=>{
+  it('одна весть, ответ только у прохожего и новый выбор после возврата',()=>{
+    const event=new Crossing();
+    expect(event.choose('answer',101.6)).toBe(false);
+    expect(event.update(102.44)).toBe(true);
+    expect(event.choose('answer',105.2)).toBe(true);
+    expect(event.choose('quiet',105.21)).toBe(false);
+    expect(event.update(112)).toBe(false);
+    expect(event.reply).toBe('answer');
+    expect(event.when).toBe(105.2);
+    event.update(70);
+    expect(event.reply).toBeUndefined();
+    expect(event.update(103.2)).toBe(true);
+    expect(event.choose('quiet',103.23)).toBe(true);
+    expect(event.reply).toBe('quiet');
+  });
+  it('молчание не даёт соседу ответа гонца',()=>{
+    const event=new Crossing();
+    expect(event.update(107.769)).toBe(true);
+    expect(event.choose('answer',107.78)).toBe(false);
+    expect(event.reply).toBe('quiet');
+    expect(event.update(113)).toBe(false);
+    expect(event.when).toBe(107.78);
+  });
+});

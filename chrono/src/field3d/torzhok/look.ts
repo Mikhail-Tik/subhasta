@@ -35,6 +35,7 @@ export function fieldNotes(canvas:HTMLCanvasElement,signal:AbortSignal,freeze:(o
     .way-handle,.way-notes{position:absolute;font:500 clamp(16px,1.28vw,28px)/1.29 var(--sans);color:#fff1d9;z-index:115}
     .way-handle{right:2.4%;bottom:3%;pointer-events:none;border:1px solid #ffe0ae70;border-radius:18px;background:#191611de;padding:.42em .87em;cursor:pointer;opacity:0;transition:opacity .23s}
     .way-handle:focus-visible,.way-handle:hover,.way-handle[data-here]{opacity:1;pointer-events:auto}
+    [data-road]:has(.way-prompt:not([hidden]),.rm-talk:not([hidden]),.rm-desk:not([hidden])) .way-handle{bottom:auto;top:2.65%}
     .way-notes{inset:0;background:linear-gradient(#090e14bd,transparent 21%,transparent 76%,#0d0c0a91);text-shadow:0 1px 4px #080501;overflow:hidden}
     .way-notes[hidden],.way-handle[hidden]{display:none}
     .way-notes>header{position:absolute;top:3%;left:3%;max-width:81%;display:grid;gap:.22em}
