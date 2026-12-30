@@ -89,6 +89,34 @@ class Batch {
 
 function manor(b:Batch,rand:()=>number) {
   // Light rubble courses, ashlar quoins, slate pitched roofs, mullions. Front to the garden.
+  // Three dormers, stacks at the gables, door left of centre: Stukeley, reproduced by
+  // Keesing (1998), p. 386, fig. 7. The sketch is later than the scene. Sizes conjectural.
+  function casement(x:number,y:number,z:number,n:number,h:number) {
+    const width=n*.49+.13;
+    b.box(x,y,z,width,h,.17,0xe8d0a9);
+    for(let j=0;j<n;j++){
+      const u=x+(j-(n-1)/2)*.49;
+      b.box(u,y+.06,z+.10,.397,h-.12,.06,0x392f30);
+      const rows=Math.round(h*3.65);
+      for(let col=-1;col<=1;col++)for(let k=0;k<rows;k++){
+        const dh=(h-.16)/rows;
+        b.box(u+.12*col,y+.08+dh*k,z+.134,.109,dh-.014,.008,0x665753,.82+.13*Math.sin(k*57+j*8+col));
+      }
+    }
+    b.box(x,y-.065,z+.035,width+.13,.1,.32,0xeac894);
+    b.box(x,y+h,z+.035,width+.17,.09,.37,0xf6dbab);
+  }
+  function dormer(x:number,z:number){
+    b.box(x,6.04,z-.83,1.68,1.14,1.66,0xc7996b);
+    casement(x,6.22,z,3,.86);
+    const crest=new V(x,7.79,z+.16);
+    for(const side of [-1,1]){
+      const eave=new V(x+side*1.06,7.14,z+.16);
+      b.face(eave,crest,add(crest,0,0,-2.8),add(eave,0,0,-2.8),tint(0x77665d,side<0?.62:1.2));
+      b.face(add(eave,0,0,-.17),add(crest,0,0,-.17),new V(x,7.12,z-.01),add(eave,0,0,-.17),tint(0xffdfaf));
+      b.twig(eave,crest,.063,.055,0xe7cda0);
+    }
+  }
   function wing(x:number,z:number,w:number,d:number,front:boolean) {
     const near=z+d/2, left=x-w/2, right=x+w/2;
     b.box(x,-.05,z,w,5.85,d,0xb69467);
@@ -134,6 +162,20 @@ function manor(b:Batch,rand:()=>number) {
       }
     }
     if(front){
+      for(const dx of [-4.18,0,4.18])dormer(x+dx,near-.49);
+      casement(x,3.8,near+.12,3,1.54);
+      casement(x+.94,.96,near+.12,3,1.56);
+      casement(x+5.94,1.28,near+.09,1,.92);
+      for(const side of [-1,1]){
+        const cx=x+side*(w/2-.56);
+        for(const dz of [-.27,.27]){
+          b.box(cx,9.67,z+dz,.68,.36,.46,0xba946c);
+          b.box(cx,10,z+dz,.77,.105,.53,0xe4c297);
+        }
+        const ridge=new V(x+side*w/2,8.28,z);
+        for(const dz of [-1,1])b.twig(ridge,new V(ridge.x,5.87,z+dz*(d/2+.22)),.105,.1,0xf3d9ac);
+      }
+      x-=1.04;
       b.box(x,0,near+.05,1.76,2.47,.26,0xffe3ae);
       b.box(x,0,near+.2,1.29,2.24,.06,0x301b12);
       for(let j=0;j<8;j++)b.box(x-.55+j*.156,0,near+.24,.15,2.2,.04,0x68432a,.8+rand()*.23);
