@@ -138,6 +138,8 @@ interface Over { way: number; form: number; off: number; v: number; came: number
 interface Track { start: { x: number; z: number; at: Stand; lay: number }[]; lay: number[]; ways: Way[][] }
 
 const SCHEME_BATTALIONS: Record<BattleUnit['level'], number> = { army: 24, corps: 16, division: 8, detachment: 4, brigade: 4, regiment: 2, battery: 0 };
+/** L-132 (ours): how far the third row of squadrons and the fourth stand behind the one before, m: a squadron can wheel out */
+const ROW_BEHIND = 90;
 const SCHEME_SQUADRONS: Record<BattleUnit['level'], number> = { army: 32, corps: 24, division: 16, detachment: 8, brigade: 8, regiment: 4, battery: 0 };
 /* L-111, ours: three battalions of four fire by files and the fourth by volleys; a puff of smoke of every platoon each PUFF s; less than FILES_LEAST s of it is not begun, and it is
    over FILES_AFTER s before the battalion leaves its place */
@@ -147,6 +149,8 @@ const PUFF = 4, FILES_LEAST = 45, FILES_AFTER = 28, byFiles = (p: Part): boolean
    first-line battalion, a shot every 35–50 s; a horse turns to a new direction in 20 s */
 /** how near a brook's edge a part may stand, metres (ours) */
 const BROOK = 0.5;
+/** L-132 (ours): a brook of less than a metre and a half does not stop a squadron at the gallop: half the breadth of the narrowest that does, m */
+const LEAPT = 0.75;
 /* L-80: how far from the standing enemy an attack stops, the most a unit is held back from its point, and how far its battalions may
    part for it, m (ours) */
 /* L-118, ours: how long a battalion takes to go to its posts among the houses and back into its ranks, s; how far a skirmisher goes to a shelter, m */
@@ -569,14 +573,16 @@ export class Army {
   /** n battalions (squadrons) of `men` in two lines, eight toises apart along the front, `depth` between the lines; a company
    *  of skirmishers from each first-line battalion where `skirmish` */
   private lines(a: ArmyUnit, n: number, men: number, kind: 'foot' | 'horse', depth: number, looks: readonly Look[], skirmish = false, up: readonly (Post & { gaps: readonly Crenel[]; down: WayDown | null })[] = []): void {
-    const n1 = Math.ceil(n / 2), n2 = n - n1 - up.length;
+    /* L-132: a great body of horse stands regiment behind regiment, not in two lines a kilometre wide (Roth, p. 79 n. 54: «in geöffneter Regiments-Colonne»; p. 85, 93) */
+    const rows = kind === 'horse' && n > 8 ? (n < 12 ? 3 : 4) : 2;
+    const n1 = Math.ceil(n / rows), n2 = n - n1 - up.length;
     const ranks = kind === 'foot' ? 3 : 2, fs = kind === 'foot' ? 0.62 : 1.0;
     for (let k = 0; k < n; k++) {
-      const first = k < n1, post = k < n1 + n2 ? undefined : up[k - n1 - n2]!, inLine = first ? n1 : post ? n - n1 : n2, at = first ? k : k - n1;
+      const first = k < n1, post = k < n1 + n2 ? undefined : up[k - n1 - n2]!, row_ = rows > 2 ? Math.floor(k / n1) : first ? 0 : 1, inLine = rows > 2 ? Math.min(n1, n - row_ * n1) : first ? n1 : post ? n - n1 : n2, at = rows > 2 ? k - row_ * n1 : first ? k : k - n1;
       const sk = skirmish && first ? Math.round(men * SKIRMISH_SHARE) : 0, own = men - sk;
       const front = Math.ceil(own / ranks) * fs;
       const gap = kind === 'foot' ? front + BATTALION_INTERVAL : a.u.arm === 'cossacks' ? 85 : 75;
-      const ox = (at - (inLine - 1) / 2) * gap, oz = first ? 0 : depth;
+      const ox = (at - (inLine - 1) / 2) * gap, oz = first ? 0 : depth + (row_ - 1) * ROW_BEHIND;
       const { palette, head, cuirass, lance, cut, wears, loose } = looks[Math.min(looks.length - 1, Math.floor(((at + 0.5) / inLine) * looks.length))]!;   // each kind in its own squadrons, side by side in both lines
       const spec: Omit<UnitSpec, 'id' | 'name'> = kind === 'foot'
         ? { kind: 'foot', men: own, files: Math.ceil(own / 3), ranks: 3, fileSpacing: 0.62, rankSpacing: 0.66, columnFiles: Math.max(12, Math.ceil(own / 9)), headgear: head, palette, ...(lance ? { pike: true } : {}), stride: DRILL.pace, officers: 6 * Math.max(1, Math.min(6, Math.round(own / COMPANY))), cut }
@@ -1431,11 +1437,11 @@ export class Army {
   }
   /* no brook, water or wall on the way of a front `hx` wide to either side, `far` m ahead or behind */
   private open(l: { x: number; z: number; yaw: number }, far: number, hx: number): boolean {
-    const s = Math.sin(l.yaw), c = Math.cos(l.yaw), brooks = this.g.brooks, n = Math.ceil(Math.abs(far) / 12);
+    const s = Math.sin(l.yaw), c = Math.cos(l.yaw), brooks = this.g.brooks as { near(x: number, z: number, least?: number): number } | null, n = Math.ceil(Math.abs(far) / 12);
     for (let u = -hx; u <= hx; u += hx / 3) {
       const at = (v: number): { x: number; z: number } => ({ x: l.x + c * u + s * v, z: l.z + s * u - c * v });
       if (this.g.roads?.walled(at(0), at(far))) return false;
-      for (let k = 1; k <= n; k++) { const q = at((far * k) / n); if ((brooks && brooks.near(q.x, q.z) < BROOK + 1) || (this.g.river && this.g.waterAt(q.x, q.z) > EDGE * 0.6)) return false; }
+      for (let k = 1; k <= n; k++) { const q = at((far * k) / n); if ((brooks && brooks.near(q.x, q.z, LEAPT) < BROOK + 1) || (this.g.river && this.g.waterAt(q.x, q.z) > EDGE * 0.6)) return false; }
     }
     return true;
   }

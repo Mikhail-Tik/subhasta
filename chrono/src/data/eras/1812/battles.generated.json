@@ -1616,22 +1616,806 @@
       "timeLabel": "утро"
      },
      {
-      "time": "16:00",
+      "time": "08:00",
       "coord": {
-       "lat": 55.518611,
-       "lng": 35.825
+       "lat": 55.507655,
+       "lng": 35.820722
       },
       "state": "attacking",
-      "placed": "поставлено по описанию: «кавалерия Мюрата захватывает Курганную высоту (по БРЭ)»; опорная точка — «Батарея Раевского (Курганная батарея, Большой редут)» (по плану Неелова 1839 г., ±68 м)",
+      "placed": "по плану при книге Рота (1855), знак II. A. 1–2; план приведён к полю по восьми опорным точкам, ±130 м",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 29, прим. 21; с. 162: «zur Unterstützung von Ney und Davoust gegen den General Duca verwendet»",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "около 08:00"
+     },
+     {
+      "time": "10:45",
+      "coord": {
+       "lat": 55.508553,
+       "lng": 35.83024
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак III. A. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: у левого крыла каре гвардии, где нет дворов",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 31, прим. 24: каре гвардейских полков Измайловского и Литовского",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 10:45"
+     },
+     {
+      "time": "12:00",
+      "coord": {
+       "lat": 55.508553,
+       "lng": 35.83024
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак III. A. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: у левого крыла каре гвардии, где нет дворов",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 31, прим. 24: «nach wiederholten und selbst umringenden Angriffen mit Verlust abziehen»",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 12:00"
+     },
+     {
+      "time": "12:20",
+      "coord": {
+       "lat": 55.510081,
+       "lng": 35.823577
+      },
+      "state": "deployed",
+      "placed": "по словам источника: возле Нея и Даву; точка — между флешами и ручьём, допущение",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 30–31, прим. 22: до двух часов пополудни «das heftigste Feuer von 2 Russischen Batterieen»; с. 31: «blieb … in der Nähe von Ney und Davoust»",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 12:20"
+     },
+     {
+      "time": "18:00",
+      "coord": {
+       "lat": 55.508733,
+       "lng": 35.834047
+      },
+      "state": "attacking",
+      "placed": "по словам источника: за ручьём, выше деревни; точка — допущение",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 30–31, прим. 22: «am Abend um 6 Uhr mit dieser Kavallerie noch eine Attake»",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 18:00"
+     }
+    ],
+    "commander": "И. Мюрат",
+    "note": "Генерал Монбрён (2-й кавалерийский корпус) убит около 14:30; Огюст Коленкур повёл кирасир Ватье и карабинеров Дефранса на Большой редут около 15:00 (оба часа — по Ж. Бенуа). По 18-му бюллетеню, Монбрёна убило ядром, а сменивший его Коленкур через час, отличившись в атаке, тоже убит ядром."
+   },
+   {
+    "id": "fr-4-cav-lorge",
+    "side": "coalition",
+    "name": "Кирасиры Лоржа (4-й кавалерийский корпус)",
+    "level": "division",
+    "arm": "cavalry",
+    "positions": [
+     {
+      "time": "05:30",
+      "coord": {
+       "lat": 55.504421,
+       "lng": 35.802954
+      },
+      "state": "reserve",
+      "placed": "по плану при книге Рота (1855), знак C. 2; план приведён к полю по восьми опорным точкам, ±130 м",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 163: «auf dem Rendezvous. Die Division Rozniecky 1., Lorge 2.»",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "рассвет"
+     },
+     {
+      "time": "09:00",
+      "coord": {
+       "lat": 55.510152,
+       "lng": 35.809918
+      },
+      "state": "deployed",
+      "placed": "по плану при книге Рота (1855), знак II. C. 2; план приведён к полю по восьми опорным точкам, ±130 м",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 27, 163: «der Bewegung von Davoust … auf dem linken Flügel langsam gefolgt war»",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "около 09:00"
+     },
+     {
+      "time": "10:00",
+      "coord": {
+       "lat": 55.512497,
+       "lng": 35.819135
+      },
+      "state": "deployed",
+      "placed": "по плану при книге Рота (1855), знак III. C. 2; план приведён к полю по восьми опорным точкам, ±130 м",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 45–46, 163: «durch eine Niederung (den ausgetrockneten Kamenka-Bach) durchgegangen»",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "около 10:00"
+     },
+     {
+      "time": "10:45",
+      "coord": {
+       "lat": 55.514842,
+       "lng": 35.825957
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак s. q. r.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: к северу от деревни, где нет дворов",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 49, 164: «Drei Russische Bataillone, die bei Semenofskoy von den Königlich Sächsischen Regimentern attakirt wurden»",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 10:45"
+     },
+     {
+      "time": "11:10",
+      "coord": {
+       "lat": 55.514842,
+       "lng": 35.825957
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак s. q. r.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: к северу от деревни, где нет дворов",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 49, 60: вслед за саксонцами на третье каре пошла вестфальская бригада",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 11:10"
+     },
+     {
+      "time": "11:18",
+      "coord": {
+       "lat": 55.515291,
+       "lng": 35.829764
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак t. 1–2, IV. C. 2. z.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: к северу от деревни, где нет дворов",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 58–60, 164: «Russische Dragoner, die vom Regiment v. Zastrow zurückgedrängt wurden»; резервная конница «prallte jetzt an die wenig geordnete Linie»",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 11:18"
+     },
+     {
+      "time": "12:05",
+      "coord": {
+       "lat": 55.515291,
+       "lng": 35.829764
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак IV. C. 2. z.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: к северу от деревни, где нет дворов",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 60–61",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 12:05"
+     },
+     {
+      "time": "12:20",
+      "coord": {
+       "lat": 55.515111,
+       "lng": 35.824053
+      },
+      "state": "deployed",
+      "placed": "по словам источника: 100–150 шагов за гребень высоты; точка — допущение",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 76: «(etwa 100 bis 150 Schritt) bis hinter den Kamm der Anhöhe»; с. 74: «nichts Erhebliches unternommen»",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 12:20"
+     },
+     {
+      "time": "14:30",
+      "coord": {
+       "lat": 55.514869,
+       "lng": 35.821007
+      },
+      "state": "deployed",
+      "placed": "по плану при книге Рота (1855), знак V. C. 2; план приведён к полю по восьми опорным точкам, ±130 м",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 76, 164: «mehrere Bewegungen stets im Schritt links seitwärts»",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "около 14:30"
+     },
+     {
+      "time": "15:15",
+      "coord": {
+       "lat": 55.516279,
+       "lng": 35.824212
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак VI. C. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: правее укрепления",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 84, 93–94: «Die feindliche Infanterie bestand … aus drei Quarrées (w. w. w.)»; с. 95: пехота ложилась на землю",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 15:15"
+     },
+     {
+      "time": "15:50",
+      "coord": {
+       "lat": 55.516279,
+       "lng": 35.824212
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак VI. C. 2, VII. C. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: правее укрепления",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 94, 98: пехота стреляла «höchstens auf 20 Schritte»",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 15:50"
+     },
+     {
+      "time": "17:15",
+      "coord": {
+       "lat": 55.516279,
+       "lng": 35.824212
+      },
+      "state": "deployed",
+      "placed": "по плану при книге Рота (1855), знак IX. C. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: на этой стороне оврага",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "план, знак IX. C. 2",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 17:15"
+     }
+    ],
+    "commander": "Лорж; саксонская бригада Тильмана",
+    "note": "Саксонские полки Гар дю Кор и Застрова, польский кирасирский и два вестфальских (Рот, с. 163). Полк в день боя — около 350 лошадей (с. 27)."
+   },
+   {
+    "id": "fr-4-cav-rozniecki",
+    "side": "coalition",
+    "name": "Польские уланы Рожнецкого (4-й кавалерийский корпус)",
+    "level": "division",
+    "arm": "cavalry",
+    "positions": [
+     {
+      "time": "05:30",
+      "coord": {
+       "lat": 55.505409,
+       "lng": 35.801368
+      },
+      "state": "reserve",
+      "placed": "по плану при книге Рота (1855), знак C. 1; план приведён к полю по восьми опорным точкам, ±130 м",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 163: «auf dem Rendezvous. Die Division Rozniecky 1., Lorge 2.»",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "рассвет"
+     },
+     {
+      "time": "09:00",
+      "coord": {
+       "lat": 55.509443,
+       "lng": 35.811854
+      },
+      "state": "deployed",
+      "placed": "по плану при книге Рота (1855), знак II. C. 1; план приведён к полю по восьми опорным точкам, ±130 м",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 27, 163: «der Bewegung von Davoust … auf dem linken Flügel langsam gefolgt war»",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "около 09:00"
+     },
+     {
+      "time": "11:20",
+      "coord": {
+       "lat": 55.517087,
+       "lng": 35.825957
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак II. n. n.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: левее кирасир Лоржа, на открытом поле",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 61: «führten die an der Tête befindlichen Ulanen-Regimenter sofort einige Attaken auf Infanterie aus»",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 11:20"
+     },
+     {
+      "time": "12:00",
+      "coord": {
+       "lat": 55.517087,
+       "lng": 35.825957
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак II. n. n.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: левее кирасир Лоржа, на открытом поле",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 61: «daß die Ulanen ziemlich weit auf dem Plateau vordrangen»",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 12:00"
+     },
+     {
+      "time": "12:20",
+      "coord": {
+       "lat": 55.514105,
+       "lng": 35.824942
+      },
+      "state": "deployed",
+      "placed": "по плану при книге Рота (1855), знак V. C. 1; план приведён к полю по восьми опорным точкам, ±130 м",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 79, прим. 54; с. 164: «am Nachmittage zwischen 12–2 Uhr zur Deckung der Artillerie»; с. 74: «fortwährend dem Geschützfeuer ausgesetzt»",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "около 12:20"
+     },
+     {
+      "time": "15:45",
+      "coord": {
+       "lat": 55.514105,
+       "lng": 35.824942
+      },
+      "state": "deployed",
+      "placed": "по плану при книге Рота (1855), знак V. C. 1; план приведён к полю по восьми опорным точкам, ±130 м",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 102, прим. 73: Латур-Мобур начал атаку с левого крыла, уланы оставались резервом",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "около 15:45"
+     },
+     {
+      "time": "16:15",
+      "coord": {
+       "lat": 55.51547,
+       "lng": 35.831827
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак R. R.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: к северу от деревни",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 102: «gegen Russische Kavallerie, die mit abwechselndem Glück bis an die Artillerie heranprallte»",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 16:15"
+     },
+     {
+      "time": "17:15",
+      "coord": {
+       "lat": 55.51547,
+       "lng": 35.831827
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак R. R.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: к северу от деревни",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 102, прим. 72: атаки улан отражали русскую конницу",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 17:15"
+     },
+     {
+      "time": "18:00",
+      "coord": {
+       "lat": 55.51547,
+       "lng": 35.831827
+      },
+      "state": "deployed",
+      "placed": "по словам источника: на том же месте; точка — допущение",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 102, прим. 72: батареи корпуса стояли возле дивизии и стреляли",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 18:00"
+     }
+    ],
+    "commander": "А. Рожнецкий"
+   },
+   {
+    "id": "fr-2-cav-wathier",
+    "side": "coalition",
+    "name": "Кирасиры Ватье (2-й кавалерийский корпус)",
+    "level": "division",
+    "arm": "cavalry",
+    "positions": [
+     {
+      "time": "05:30",
+      "coord": {
+       "lat": 55.50638,
+       "lng": 35.804128
+      },
+      "state": "reserve",
+      "placed": "по плану при книге Рота (1855), знак B; план приведён к полю по восьми опорным точкам, ±130 м",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 162: «Das II. Kavallerie-Corps (Montbrun) auf dem Rendezvous»",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "рассвет"
+     },
+     {
+      "time": "12:00",
+      "coord": {
+       "lat": 55.515255,
+       "lng": 35.812631
+      },
+      "state": "deployed",
+      "placed": "по плану при книге Рота (1855), знак II. B. 2; план приведён к полю по восьми опорным точкам, ±130 м",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 74, 162: «2. Wathier»",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "около 12:00"
+     },
+     {
+      "time": "15:00",
+      "coord": {
+       "lat": 55.515255,
+       "lng": 35.812631
+      },
+      "state": "deployed",
+      "placed": "по плану при книге Рота (1855), знак II. B. 2; план приведён к полю по восьми опорным точкам, ±130 м",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 162: «2. Wathier»; с. 74",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "около 15:00"
+     },
+     {
+      "time": "15:20",
+      "coord": {
+       "lat": 55.52086,
+       "lng": 35.822308
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак III. B. 2; план приведён к полю по восьми опорным точкам, ±130 м",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 162: «Die Division Wathier, oder der Angriff von Caulincourt auf die Rajefsky-Schanze»",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "около 15:20"
+     },
+     {
+      "time": "16:00",
+      "coord": {
+       "lat": 55.520591,
+       "lng": 35.824529
+      },
+      "state": "attacking",
+      "placed": "высота — по плану Неелова 1839 г., ±68 м; конница поставлена левее укрепления, допущение",
       "provenance": {
        "sourceId": "bolshaya-rossiiskaya-entsikl-2fb8d1",
        "citationDetail": "статья «Бородинское сражение 1812»: «В 16 часов французы … захватили Курганную высоту»",
        "certainty": "S"
       }
+     },
+     {
+      "time": "17:15",
+      "coord": {
+       "lat": 55.520591,
+       "lng": 35.824529
+      },
+      "state": "attacking",
+      "placed": "высота — по плану Неелова 1839 г., ±68 м; конница поставлена левее укрепления, допущение",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 102: «mußte in dieser Zeit noch ins Gefecht gekommen sein»",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 17:15"
+     },
+     {
+      "time": "18:00",
+      "coord": {
+       "lat": 55.520591,
+       "lng": 35.824529
+      },
+      "state": "deployed",
+      "placed": "по плану при книге Рота (1855), знак IV. B. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: на этой стороне оврага",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 162: «nach der Eroberung der Rajefsky-Schanze am Ende der Schlacht»; с. 102",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 18:00"
      }
     ],
-    "commander": "И. Мюрат",
-    "note": "Генерал Монбрён (2-й кавалерийский корпус) убит около 14:30; Огюст Коленкур повёл кирасир Ватье и карабинеров Дефранса на Большой редут около 15:00 (оба часа — по Ж. Бенуа). По 18-му бюллетеню, Монбрёна убило ядром, а сменивший его Коленкур через час, отличившись в атаке, тоже убит ядром."
+    "commander": "Ватье; атаку вёл О. Коленкур",
+    "note": "2-й кавалерийский корпус Монбрёна: 15 полков, из них 6 кирасирских (Рот, с. 27)."
+   },
+   {
+    "id": "fr-2-cav-defrance",
+    "side": "coalition",
+    "name": "Карабинеры и кирасиры Дефранса (2-й кавалерийский корпус)",
+    "level": "division",
+    "arm": "cavalry",
+    "positions": [
+     {
+      "time": "05:30",
+      "coord": {
+       "lat": 55.507476,
+       "lng": 35.805492
+      },
+      "state": "reserve",
+      "placed": "по плану при книге Рота (1855), знак B; план приведён к полю по восьми опорным точкам, ±130 м",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 162: «Das II. Kavallerie-Corps (Montbrun) auf dem Rendezvous»",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "рассвет"
+     },
+     {
+      "time": "12:00",
+      "coord": {
+       "lat": 55.514572,
+       "lng": 35.815867
+      },
+      "state": "deployed",
+      "placed": "по плану при книге Рота (1855), знак II. B. 3; план приведён к полю по восьми опорным точкам, ±130 м",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 74, 162: «3. Defrance»",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "около 12:00"
+     },
+     {
+      "time": "15:15",
+      "coord": {
+       "lat": 55.514572,
+       "lng": 35.815867
+      },
+      "state": "deployed",
+      "placed": "по плану при книге Рота (1855), знак II. B. 3; план приведён к полю по восьми опорным точкам, ±130 м",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 162: «3. Defrance»",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "около 15:15"
+     },
+     {
+      "time": "16:05",
+      "coord": {
+       "lat": 55.518615,
+       "lng": 35.830557
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак III. B. 3; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: на этом берегу Горицкого оврага",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 95: «von der Russischen Kavallerie (nach ihrer Attake auf die Infanterie) zurückgetrieben worden»; с. 162",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 16:05"
+     },
+     {
+      "time": "17:15",
+      "coord": {
+       "lat": 55.518615,
+       "lng": 35.830557
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак III. B. 3; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: на этом берегу Горицкого оврага",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 95, 162",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 17:15"
+     },
+     {
+      "time": "18:00",
+      "coord": {
+       "lat": 55.518615,
+       "lng": 35.830557
+      },
+      "state": "deployed",
+      "placed": "по плану при книге Рота (1855), знак IV. B. 3; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: на этом берегу Горицкого оврага",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 162: «am Ende der Schlacht»",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "около 18:00"
+     }
+    ],
+    "commander": "Дефранс",
+    "note": "2-й кавалерийский корпус Монбрёна: 15 полков, из них 6 кирасирских (Рот, с. 27)."
+   },
+   {
+    "id": "fr-2-cav-sebastiani",
+    "side": "coalition",
+    "name": "Гусары и конно-егеря Себастиани (2-й кавалерийский корпус)",
+    "level": "division",
+    "arm": "cavalry",
+    "positions": [
+     {
+      "time": "05:30",
+      "coord": {
+       "lat": 55.506937,
+       "lng": 35.802795
+      },
+      "state": "reserve",
+      "placed": "по плану при книге Рота (1855), знак B; план приведён к полю по восьми опорным точкам, ±130 м",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 162: «Das II. Kavallerie-Corps (Montbrun) auf dem Rendezvous»",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "рассвет"
+     },
+     {
+      "time": "12:00",
+      "coord": {
+       "lat": 55.516351,
+       "lng": 35.812028
+      },
+      "state": "deployed",
+      "placed": "по плану при книге Рота (1855), знак II. B. 1; план приведён к полю по восьми опорным точкам, ±130 м",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 162: «Die Division Sebastiani»; с. 74",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "около 12:00"
+     }
+    ],
+    "commander": "О. Себастиани",
+    "note": "Что делала эта дивизия после полудня, Рот не говорит."
+   },
+   {
+    "id": "fr-3-cav-grouchy",
+    "side": "coalition",
+    "name": "Драгуны Лауссе и конно-егеря Домманже (3-й кавалерийский корпус)",
+    "level": "division",
+    "arm": "cavalry",
+    "positions": [
+     {
+      "time": "10:00",
+      "coord": {
+       "lat": 55.520501,
+       "lng": 35.810648
+      },
+      "state": "deployed",
+      "placed": "по плану при книге Рота (1855), знак F. 1, F. 2; план приведён к полю по восьми опорным точкам, ±130 м",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 33, прим. 25; с. 163: «wie sie vor dem 2. Angriff auf die Rajefsky-Schanze aufgestellt waren»",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "около 10:00"
+     },
+     {
+      "time": "15:30",
+      "coord": {
+       "lat": 55.520501,
+       "lng": 35.810648
+      },
+      "state": "deployed",
+      "placed": "по плану при книге Рота (1855), знак F. 1, F. 2; план приведён к полю по восьми опорным точкам, ±130 м",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 163",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "около 15:30"
+     },
+     {
+      "time": "16:30",
+      "coord": {
+       "lat": 55.522747,
+       "lng": 35.821039
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак II. F. 1, II. F. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: на этой стороне оврага",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 82, 163: «bei den Angriffen, die der General Grouchy nach der Eroberung der Rajefsky-Schanze ausführte»",
+       "certainty": "V"
+      },
+      "evidence": "mentioned",
+      "timeLabel": "около 16:30"
+     },
+     {
+      "time": "17:15",
+      "coord": {
+       "lat": 55.522747,
+       "lng": 35.821039
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак III. F. 1, III. F. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: на этой стороне оврага",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 82, 163: «Die Richtung, in der die Attaken ausgeführt wurden»",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 17:15"
+     },
+     {
+      "time": "18:00",
+      "coord": {
+       "lat": 55.522747,
+       "lng": 35.821039
+      },
+      "state": "deployed",
+      "placed": "по смыслу слов источника; точка — допущение",
+      "provenance": {
+       "sourceId": "ludwig-freiherr-roth-von-sch-e5fe79",
+       "citationDetail": "с. 82, 163",
+       "certainty": "V"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 18:00"
+     }
+    ],
+    "commander": "Э. Груши"
    },
    {
     "id": "fr-guard",
@@ -1711,7 +2495,8 @@
      }
     ],
     "commander": "Д. П. Неверовский",
-    "unitId": "ru-27div"
+    "unitId": "ru-27div",
+    "note": "Дата и обстоятельства ранения Неверовского в прочитанных участках не найдены."
    },
    {
     "id": "ru-art-fleche-north",
@@ -2050,17 +2835,32 @@
      {
       "time": "16:15",
       "coord": {
-       "lat": 55.519968,
-       "lng": 35.82738
+       "lat": 55.522298,
+       "lng": 35.829288
       },
       "state": "attacking",
-      "placed": "поставлено по описанию: «корпус подошёл, и изюмские гусары, польские уланы, за ними псковские драгуны пошли на кирасир Ватье и карабинеров Дефранса»; опорная точка — «Батарея Раевского (Курганная батарея, Большой…",
+      "placed": "по плану при книге Рота (1855), знак IV. B. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: против кирасир Ватье",
       "provenance": {
        "sourceId": "t-vo-i-d-sytina-red-k-i-veli-8d0348",
-       "citationDetail": "статья «Бородино», с. 19–31: «Тем временем прибыл II кав. к-с. Изюмск. гус. и Польск. ул. пп. с ген. Панчулидзевым 2-м тотчас же атаковали кирасир Ватье и карабинер Дефранса»; «Псковский драг. п. полк. Засса… отошел в порядке»; час — следом за падением батареи",
+       "citationDetail": "статья «Бородино», с. 19–31: «Тем временем прибыл II кав. к-с. Изюмск. гус. и Польск. ул. пп. с ген. Панчулидзевым 2-м тотчас же атаковали кирасир Ватье и карабинер Дефранса»; «Псковский драг. п. полк. Засса… отошел в порядке»; час — следом за падением батареи (план: Рот фон Шрекенштейн, 1855, с. 162)",
        "certainty": "S"
       },
       "timeLabel": "около 16:15"
+     },
+     {
+      "time": "17:15",
+      "coord": {
+       "lat": 55.522298,
+       "lng": 35.829288
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак IV. B. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: против кирасир Ватье",
+      "provenance": {
+       "sourceId": "t-vo-i-d-sytina-red-k-i-veli-8d0348",
+       "citationDetail": "статья «Бородино», с. 19–31: «Тем временем прибыл II кав. к-с. Изюмск. гус. и Польск. ул. пп. с ген. Панчулидзевым 2-м тотчас же атаковали кирасир Ватье и карабинер Дефранса»; «Псковский драг. п. полк. Засса… отошел в порядке»; час — следом за падением батареи (план: Рот фон Шрекенштейн, 1855, с. 162)",
+       "certainty": "S"
+      },
+      "timeLabel": "около 17:15"
      },
      {
       "time": "18:00",
@@ -2204,19 +3004,50 @@
       "timeLabel": "около 11:30"
      },
      {
-      "time": "16:30",
+      "time": "16:05",
       "coord": {
-       "lat": 55.516802,
-       "lng": 35.82738
+       "lat": 55.517716,
+       "lng": 35.846421
       },
-      "state": "attacking",
-      "placed": "поставлено по описанию: «корпус подошёл к кургану: атаки следовали за атаками»; опорная точка — «Батарея Раевского (Курганная батарея, Большой редут)» (по плану Неелова 1839 г., ±68 м); смещение +0.1 км к востоку, -0.2…",
+      "state": "reserve",
+      "placed": "на пути от леса за Семёновской к кургану; точка — допущение",
       "provenance": {
        "sourceId": "t-vo-i-d-sytina-red-k-i-veli-8d0348",
-       "citationDetail": "статья «Бородино», с. 19–31: «Между тем, прибыл III кав. к-с (5 полков из 6). В окр-стях кургана началась кав-рийская сеча: атаки следовали за атаками с перемен. успехом»; час — следом за 2-м кавалерийским корпусом",
+       "citationDetail": "статья «Бородино», с. 19–31: «Между тем, прибыл III кав. к-с (5 полков из 6). В окр-стях кургана началась кав-рийская сеча: атаки следовали за атаками с перемен. успехом»; час — следом за 2-м кавалерийским корпусом (план: Рот фон Шрекенштейн, 1855, с. 102)",
        "certainty": "S"
       },
-      "timeLabel": "около 16:30"
+      "evidence": "reconstruction",
+      "timeLabel": "около 16:05"
+     },
+     {
+      "time": "16:25",
+      "coord": {
+       "lat": 55.516099,
+       "lng": 35.834841
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак R. R.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: против улан Рожнецкого",
+      "provenance": {
+       "sourceId": "t-vo-i-d-sytina-red-k-i-veli-8d0348",
+       "citationDetail": "статья «Бородино», с. 19–31: «Между тем, прибыл III кав. к-с (5 полков из 6). В окр-стях кургана началась кав-рийская сеча: атаки следовали за атаками с перемен. успехом»; час — следом за 2-м кавалерийским корпусом (план: Рот фон Шрекенштейн, 1855, с. 102)",
+       "certainty": "S"
+      },
+      "timeLabel": "около 16:25"
+     },
+     {
+      "time": "17:15",
+      "coord": {
+       "lat": 55.516099,
+       "lng": 35.834841
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак R. R.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: против улан Рожнецкого",
+      "provenance": {
+       "sourceId": "t-vo-i-d-sytina-red-k-i-veli-8d0348",
+       "citationDetail": "статья «Бородино», с. 19–31: «Между тем, прибыл III кав. к-с (5 полков из 6). В окр-стях кургана началась кав-рийская сеча: атаки следовали за атаками с перемен. успехом»; час — следом за 2-м кавалерийским корпусом (план: Рот фон Шрекенштейн, 1855, с. 102)",
+       "certainty": "S"
+      },
+      "timeLabel": "около 17:15"
      },
      {
       "time": "18:00",
@@ -2260,24 +3091,41 @@
       "timeLabel": "рассвет"
      },
      {
-      "time": "10:45",
+      "time": "11:18",
       "coord": {
-       "lat": 55.513002,
-       "lng": 35.83427
+       "lat": 55.51556,
+       "lng": 35.834999
       },
       "state": "attacking",
-      "placed": "поставлено по описанию: «драгуны встретили саксонских кирасир у Семёновской»; опорная точка — «Семёновское» (рис. 90 разбора 2023 г., ±80 м); смещение +0.2 км к востоку, +0.1 км к северу — по смыслу слов описания",
+      "placed": "по плану при книге Рота (1855), знак t. 1, t. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: к северу от деревни, где нет дворов",
       "provenance": {
        "sourceId": "t-vo-i-d-sytina-red-k-i-veli-8d0348",
-       "citationDetail": "статья «Бородино», с. 19–31: «Драгуны у Сиверса (IV к-са) также не могли удержать саксонцев»; час — в бою за Семёновское (Земцов и Попов: 10:00–10:30 и полчаса спустя)",
+       "citationDetail": "статья «Бородино», с. 19–31: «Драгуны у Сиверса (IV к-са) также не могли удержать саксонцев»; час — в бою за Семёновское (Земцов и Попов: 10:00–10:30 и полчаса спустя) (план: Рот фон Шрекенштейн, 1855, с. 164)",
        "certainty": "S"
       },
-      "timeLabel": "около 10:45"
+      "evidence": "reconstruction",
+      "timeLabel": "около 11:18"
      },
      {
-      "time": "11:00",
+      "time": "11:32",
       "coord": {
-       "lat": 55.518428,
+       "lat": 55.51556,
+       "lng": 35.834999
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак t. 1, t. 2; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: к северу от деревни, где нет дворов",
+      "provenance": {
+       "sourceId": "t-vo-i-d-sytina-red-k-i-veli-8d0348",
+       "citationDetail": "статья «Бородино», с. 19–31: «Драгуны у Сиверса (IV к-са) также не могли удержать саксонцев»; час — в бою за Семёновское (Земцов и Попов: 10:00–10:30 и полчаса спустя) (план: Рот фон Шрекенштейн, 1855, с. 164)",
+       "certainty": "S"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 11:32"
+     },
+     {
+      "time": "11:45",
+      "coord": {
+       "lat": 55.518426,
        "lng": 35.846961
       },
       "state": "withdrawing",
@@ -2287,7 +3135,7 @@
        "citationDetail": "статья «Бородино», с. 19–31: «Расстроенные же части VII к-са были отведены за конницу IV кав. к-са»; место — по смыслу слов; час — потери Семёновской в пакете (полчаса после начала атаки, Земцов и Попов)",
        "certainty": "S"
       },
-      "timeLabel": "около 11:00"
+      "timeLabel": "около 11:45"
      }
     ],
     "commander": "К. К. Сиверс",
@@ -2316,22 +3164,39 @@
       "timeLabel": "рассвет"
      },
      {
-      "time": "11:00",
+      "time": "11:46",
       "coord": {
-       "lat": 55.511374,
-       "lng": 35.840933
+       "lat": 55.51556,
+       "lng": 35.834999
       },
       "state": "attacking",
-      "placed": "поставлено по описанию: «ударили на саксонских латников у Семёновской»; опорная точка — «Семёновское» (рис. 90 разбора 2023 г., ±80 м); смещение +0.6 км к востоку, -0.0 км к северу — по смыслу слов описания",
+      "placed": "по плану при книге Рота (1855), знак T. T.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: к северу от деревни, где нет дворов",
       "provenance": {
        "sourceId": "t-vo-i-d-sytina-red-k-i-veli-8d0348",
-       "citationDetail": "статья «Бородино», с. 19–31: «ген. Бороздин 2-й с кирасирами Его и Её Вел. и астраханцами… ударил на саксонских латников»; час — в бою за Семёновское",
+       "citationDetail": "статья «Бородино», с. 19–31: «ген. Бороздин 2-й с кирасирами Его и Её Вел. и астраханцами… ударил на саксонских латников»; час — в бою за Семёновское (план: Рот фон Шрекенштейн, 1855, с. 164)",
        "certainty": "S"
       },
-      "timeLabel": "около 11:00"
+      "evidence": "reconstruction",
+      "timeLabel": "около 11:46"
      },
      {
-      "time": "12:00",
+      "time": "12:05",
+      "coord": {
+       "lat": 55.51556,
+       "lng": 35.834999
+      },
+      "state": "attacking",
+      "placed": "по плану при книге Рота (1855), знак T. T.; план приведён к полю по восьми опорным точкам, ±130 м; место атаки на нашем поле — допущение: к северу от деревни, где нет дворов",
+      "provenance": {
+       "sourceId": "t-vo-i-d-sytina-red-k-i-veli-8d0348",
+       "citationDetail": "статья «Бородино», с. 19–31: «ген. Бороздин 2-й с кирасирами Его и Её Вел. и астраханцами… ударил на саксонских латников»; час — в бою за Семёновское (план: Рот фон Шрекенштейн, 1855, с. 164)",
+       "certainty": "S"
+      },
+      "evidence": "reconstruction",
+      "timeLabel": "около 12:05"
+     },
+     {
+      "time": "12:25",
       "coord": {
        "lat": 55.511374,
        "lng": 35.85521
@@ -2344,7 +3209,7 @@
        "certainty": "S"
       },
       "evidence": "reconstruction",
-      "timeLabel": "около 12:00"
+      "timeLabel": "около 12:25"
      },
      {
       "time": "18:00",
