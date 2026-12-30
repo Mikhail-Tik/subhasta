@@ -1,7 +1,7 @@
 """tools/austerlitz/record.py — draws the lying man's sky with the page's own shaders, without a browser: OpenGL ES 3.0 shaders in Mesa's software renderer.
 Every frame is drawn whole, whatever it costs, and the film goes at its true pace; this says nothing about the pace on a graphics card.
 python3 record.py <dump folder> <out: .mp4 or folder of png> [width height] [fps]      (moderngl, numpy, Pillow, ffmpeg)
-The book's lines: AU_FONT names the font's file, AU_WEIGHT its weight, AU_TRACK, if another font is tried, how much its letters are let out (ems), AU_LEAD and AU_SIZE a share of the usual leading and size."""
+The book's lines are set by src/ui/bookface.ts, as on the page; AU_FONT names the font's file, AU_WEIGHT its weight, AU_TRACK, if another font is tried, how much its letters are let out (ems), AU_LEAD and AU_SIZE a share of the usual leading and size."""
 import json, os, subprocess, sys, time
 from pathlib import Path
 import moderngl, numpy as np
@@ -25,7 +25,7 @@ buf = gl.buffer((src / 'near.bin').read_bytes()); near = gl.vertex_array(near_p,
 def letters(rows, em=120):
     """the rows of a line, white on black, with air round them; and their size in ems"""
     air, lead = plan['words']['air'], plan['words']['leading']; f = ImageFont.truetype(os.environ['AU_FONT'], em)
-    try: f.set_variation_by_axes([float(os.environ.get('AU_WEIGHT', 600)) if a['name'] in (b'Weight', 'Weight') else a['default'] for a in f.get_variation_axes()])
+    try: f.set_variation_by_axes([float(os.environ.get('AU_WEIGHT', plan['words']['weight'])) if a['name'] in (b'Weight', 'Weight') else a['default'] for a in f.get_variation_axes()])
     except OSError: pass
     track = float(os.environ.get('AU_TRACK', plan['words']['track'])) * em; long = lambda r: f.getlength(r) + track * len(r); lead *= float(os.environ.get('AU_LEAD', 1))
     w = int(max(long(r) for r, _, _ in rows) + 2 * air * em); h = int((len(rows) * lead + 2 * air) * em); im = Image.new('L', (w, h)); d = ImageDraw.Draw(im)

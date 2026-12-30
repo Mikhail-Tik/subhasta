@@ -2,6 +2,7 @@
    the same himself; it goes when something stirs, with a blink, or behind a cloud. It stands in the sky at the height of the far clouds, and the near ones go over it.
    The words are Tolstoy's letter by letter, as printed: Л. Н. Толстой, Собрание сочинений в 20 томах, т. 4, М., 1961 (that edition prints «е» for «ё»); read on the scans of
    pages 380 and 394. A cut is marked with an ellipsis, nothing is retold. The author died in 1910: the text is free. */
+import { FACE } from '../ui/bookface';
 import { clamp, look, smooth, type Look, type V3 } from './look';
 
 export interface Line {
@@ -32,9 +33,9 @@ export function said(t: number, day: number, open: number, shut: number): { line
 /** the marks that hang outside the row, before it and after it, so that the words themselves stand in the middle */
 export const hang = (row: string): [string, string] => [/^…/.exec(row)?.[0] ?? '', /[,.…!?]$/.exec(row)?.[0] ?? ''];
 /** ems: from row to row, the air round the words, what is let in between the letters: a white letter on the light needs more room than a black one on paper */
-export const LEADING = 1.30, AIR = 1.5, TRACK = 0.012;
+export const LEADING = FACE.leading, AIR = 1.5, TRACK = FACE.track;
 export function set(text: string, aspect: number): { rows: string[]; em: number } {
-  const tall = aspect < 1, em = tall ? 0.108 * aspect : Math.min(0.081, 0.072 * aspect), most = tall ? 17 : 27;
+  const tall = aspect < 1, em = FACE.size * (tall ? 0.108 * aspect : Math.min(0.081, 0.072 * aspect)), most = tall ? 17 : 27;
   const words = text.split(' '), n = Math.ceil(text.length / most); let best: string[] = [text], cost = Infinity;
   /* the rows as even as can be, better cut at a comma; a little word does not stay alone at the end of a row */
   const cut = (i: number, left: number, rows: string[]): void => {

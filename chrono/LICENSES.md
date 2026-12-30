@@ -11,6 +11,7 @@
 | Cormorant Garamond (через `@fontsource/cormorant-garamond`) | 5.3.0 | SIL OFL 1.1 | авторство и лицензия — в самих файлах шрифта; файлы WOFF2 и текст `cormorant-garamond-OFL.txt` лежат рядом со страницей (`assets/`); копия — `licenses/` |
 | Manrope (через `@fontsource-variable/manrope`) | 5.3.0 | SIL OFL 1.1 | то же; `assets/manrope-OFL.txt` |
 | JetBrains Mono (через `@fontsource-variable/jetbrains-mono`) | 5.3.0 | SIL OFL 1.1 | то же; `assets/jetbrains-mono-OFL.txt` |
+| Old Standard TT (Алексей Крюков, 2011) | 3.000 | SIL OFL 1.1 | запасной книжный шрифт строк (`src/ui/bookface.ts`), в страницу попадёт, если его выберут; знаки сокращены до русских и латинских; `src/ui/bookface/old-standard-OFL.txt` |
 
 Рядом со страницей лежат только кириллические и латинские начертания, которые она использует; браузер читает файл начертания,
 когда экрану нужен его знак (`unicode-range`). Наружу страница не обращается.
