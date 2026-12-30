@@ -185,6 +185,28 @@
   Осталось: на телефоне соляной спирт у края, из раздела голова повёрнута к склянкам (`walk.look(-.17, -.13)`), по адресу `#stol-himika` ещё нет.
 - лист для «Стекла цвета моря»: done, принят координатором. (CuOH)₂CO₃ = 2CuO + CO₂↑ + H₂O (`reactions.json` B24, лист `sea-glass`); на листе сказано, что цвет дают ионы Cu²⁺ и школьного уравнения для этого нет.
 
+### SCI-4 P1 Галлий, металл, который предсказали · шаг 1
+- status: claimed
+- owner: Codex · 2026-12-30 UTC · branch: `codex/himiya-gallij`
+- files: `chrono/src/gallium/**`, `chrono/tests/gallium.test.ts`, `chrono/briefs/himiya-gallij/**`, `chrono/src/main.ts` (только строка входа `#gallij`)
+- accept: источники и страницы, искра у прибора, поиск фиолетовой линии и таяние на ладони, два кадра 1920×1080 и запись со звуком 40–60 с. Остановиться до слияния.
+- **полосе SCI:** строку меню и лист передаю в отчёте. Общие файлы предметов, Ломоносова и Менделеева остаются у владельцев.
+
+### SCI-5 P1 Галлий · шаг 2. От радуги к подписи элемента, проверка прогноза
+- status: claimed
+- owner: Codex · 2026-12-30 UTC · branch: `codex/himiya-gallij`
+- files: `chrono/src/gallium/**`, `chrono/tests/gallium.test.ts`, `chrono/briefs/himiya-gallij/**`
+- accept: управляемая щель, наложение спектров, печатный прогноз, весы, ладонь, формула своей рукой и лист. Источники, вопросы с проверкой, идеи и одна рабочая проба, три кадра и запись. Сдача в ветке без слияния.
+- **полосе SCI:** подключение листа к общей тетради опишу в отчёте. Маршрут остаётся `#gallij`.
+
+### SCI-6 P1 Эталон «Галлий» · проверка на Mac
+- status: claimed
+- owner: Codex · 2026-12-30 UTC · branch: `codex/himiya-gallij`
+- files: `chrono/src/gallium/**`, `chrono/tests/gallium.test.ts`, `chrono/briefs/himiya-gallij/etalon/**`
+- **Для claude/dva-vhoda** · один вход `/chrono/#gallij`. Модуль `src/gallium/index.ts`, экспорт `gallium(host)`. Возврат на первый экран по Esc и «Выйти». Вход на полном сайте через ту же метку из SCI-4.
+- **Для claude/mac-proverka** · подключаю ваш `field3d/shared/calm.ts` с пределом 2 500 000 пикселей и учитываю смену окончания модели кисти в сборке. Нужен этот модуль в main.
+- Условия приёмки · четыре шага, остановка при паузе, проход без нажатий и с трекпадом, защита камеры, хронология по первоисточникам. Принимает Михаил после прохода на Mac в Safari.
+
 ## Полоса MEN — Менделеев, 1869: карточки, сон, пустые места
 Владелец: поток Claude «Менделеев». Файлы: `chrono/src/mendeleev/**`, `chrono/tools/mendeleev/**`, `chrono/tests/mendeleev*.test.ts`, `data/research/mendeleev/**`,
 `chrono/src/data/eras/timemachine/mendeleev-1869.ts`. Замысел: `/mnt/project-files/briefs/mendeleev-son.md`, `mendeleev.md`.
@@ -2132,7 +2154,7 @@
 - branch: `codex-opus/L-132-horse-day`
 - found: codex-opus · 2026-12-30 UTC (обзор поля по часам)
 - evidence: расчёт поля целиком (`tests/fielded.ts`): за весь день Бородина в бой вступает одна пара эскадронов, две сшибки, в 16:21 и 16:26. Из четырёх корпусов резервной конницы Мюрата на поле один, он стоит за флешами на месте с 7:00 до 15:50; корпусов Монбрена, Груши и Латур-Мобура нет. Ни один батальон за день не строит каре. Источник, участник этих атак: L. Roth von Schreckenstein, Die Kavallerie in der Schlacht an der Moskwa, Münster 1855, скан Баварской библиотеки bsb11960246: около 8 часов кирасиры Дуки прорываются между Даву и Неем, их отбрасывает дивизия Брюйера (с. 29); около 10 часов Нансути бьёт на каре Измайловского и Литовского полков (с. 31); между 10½ и 11½ саксонские и вестфальские кирасиры Латур-Мобура атакуют каре у Семёновской и рубятся с русской конницей (с. 46–60); с 12 до 15 часов конница стоит под ядрами (с. 68–74); около 15 часов атака на батарею Раевского (с. 83–93).
-- files: `data/research/v40/raw/battles.json` (Бородино: конница обеих сторон), `tools/gen_depth_1812.py` (если понадобится), сгенерированные `chrono/src/data/eras/1812/{battles,depth.sources}.generated.json`, `chrono/src/field3d/{army,crowd,drill}.ts`, новый `chrono/src/field3d/shared/square.ts`, `chrono/src/core/battle.ts` (если понадобится), `chrono/tests/{horse-bouts,borodino-centre,borodino-withdrawal}.test.ts`, новые `chrono/tests/{square,horse-day}.test.ts`, `audit/2026-12-*/l132-*`
+- files: `data/research/v40/raw/battles.json` (Бородино: конница обеих сторон), `tools/gen_depth_1812.py` (если понадобится), сгенерированные `chrono/src/data/eras/1812/{battles,depth.sources}.generated.json`, `chrono/src/field3d/{army,crowd,drill}.ts`, новый `chrono/src/field3d/shared/square.ts`, `chrono/src/field3d/{brook,shared/colours}.ts`, `data/research/v98/roth_1855.json` (выписки из книги с листами), `chrono/src/core/battle.ts` (если понадобится), `chrono/tests/{horse-bouts,borodino-centre,borodino-withdrawal}.test.ts`, новые `chrono/tests/{square,horse-day}.test.ts`, `chrono/src/field3d/crossing.ts` (ровный поворот колонны), `chrono/src/field3d/shared/plates.ts` (драгун в покрое кирасира без кирасы), `chrono/tests/plates.test.ts`, `data/research/v72/screen_ru.json` (экранные подписи едут за своими частями), `audit/2026-12-*/l132-*`
 - accept: корпуса конницы стоят и атакуют в часы и в местах источника, у каждой записи страница; пехота, на которую идёт конница в открытом поле, строит каре, конница обтекает его и уходит; между 12 и 15 часами конница стоит под ядрами, а не рубится; число и порядок отдельных атак — реконструкция, справка это говорит; никто не прыгает и не едет сквозь людей; бюджет кадра прежний.
 
 ### L-102 P2 Поля 1812: у пехотинца вблизи нет усов
@@ -8379,8 +8401,25 @@
 
 ## Полоса G — Гонец
 
-### G-3 P1 Торжок · встреча на почтовом дворе, 28 августа (9 сентября) 1812 года
+### G-8 P1 Торжок · утро 16 (28) августа 1812 года: Гришка видит Кутузова
 - status: claimed
+- owner: Claude Fable · 2026-12-30 UTC
+- branch: `fable/torzhok-kutuzov` от main; в main не сливать, сцену принимает координатор.
+- files: `chrono/src/field3d/torzhok-morning/**`, `chrono/tests/torzhok-morning.test.ts`, `chrono/briefs/torzhok-morning/**`, `chrono/tools/torzhok-morning/**`, своя запись в `BOARD.md`. Файлы `chrono/src/field3d/torzhok/**` (G-7) не меняются, только импортируются. Тело — копия нужного из `claude/H-52-living-body` (`field3d/living`), голова Кутузова — из `claude/P-20-likeness`; обе ветки не меняются.
+- Вход `#ground-torzhok-1812-morning`. Шаг 1: Гришка (12 лет, отдельный модуль) и Кутузов в окне дорожной кареты, утренний свет, 10 с с фразами 3 и 4; запись и листы кадров в `chrono/briefs/torzhok-morning/shag-1`, затем остановка до приёмки. Шаг 2: вся сцена 60–75 с. Шаг 3: живые голоса (шесть ключей, без синтеза речи).
+- Источник: Михайловский-Данилевский, «Описание Отечественной войны в 1812 году», 1840, ч. 2, с. 174–175. Гришка, его слова и вопрос Кутузова — реконструкция.
+- нужные правки в общих файлах (вход по адресу, подключение) будут записаны здесь отдельными строками, сам общий файл до приёмки не трогаю.
+
+### G-7 P1 Торжок · живая улица за воротами, шаг 7
+- status: claimed
+- owner: Codex Торжок · 2026-12-30 UTC
+- branch: `codex/torzhok-7` от main, до просмотра автора не сливать.
+- files: `chrono/src/field3d/torzhok/**`, `chrono/tests/torzhok.test.ts`, `chrono/briefs/torzhok/shag-7/**`, своя запись в `BOARD.md`.
+- Одежда и утварь, улица, вопрос прохожего, пауза «Что я вижу». Общие тела, головы, рассказ Fable и карточки остаются у их авторов.
+
+### G-3 P1 Торжок · встреча на почтовом дворе, 28 августа (9 сентября) 1812 года
+- status: done
+- 30 дек 2026. Автор принял шаги 1–6. [№51](https://github.com/Mikhail-Tik/subhasta/pull/51) слит обычным слиянием `c014c9e5`, публикация `cd75bc94`. С main `d2f0f462` прошли tsc, 22 из 22 тестов станции, pack и вход с началом движения. Повторил на файлах публикации в Chromium, 2 052 084 треугольника и 152 вызова при входе. [Pages](https://github.com/Mikhail-Tik/subhasta/actions/runs/52693281556) успешно, на самом сайте подтверждён только экран пароля. Старые замечания D-77 и ходьба в Москве остаются открыты.
 - owner: Codex Торжок · 2026-12-28 UTC
 - branch: `codex/torzhok` от `origin/codex-fable/F-45-torzhok` (8f8efda0), только эта ветка по поручению автора.
 - files: `BOARD.md`, `chrono/briefs/torzhok/**`, `chrono/src/field3d/torzhok/**`, `chrono/src/field3d/room/index.ts` (подключение), `chrono/tests/torzhok.test.ts`. Модели G-1 из `chrono/src/field3d/courier/` заимствуются без правок.
@@ -8590,6 +8629,7 @@
 - files: новые `chrono/src/ui/bivouac.ts`, `chrono/src/ui/styles/bivouac.css`, `chrono/tests/bivouac*.test.ts`, `chrono/briefs/polish-1812-e/`, `chrono/briefs/polish-journal.md`.
 - files (30 дек, свободны на 106879e6): `chrono/src/field3d/room/nature.ts` и `chrono/src/field3d/room/streets.ts`. Только группировка костров и деревьев Тарутина по участкам. Две сосны бивака добавляли в кадр и 140 сосен на дальнем краю поля. На чистом main при переходе к биваку 3 222 738 треугольников, все 251 костёр попадают в проход теней.
 - Просьба полосе V и владельцу `field3d/room/sound.ts`. У бивака Тарутина по кнопке «Звук» ткань пока даёт `burst(900, 0.35, 0.14)`, фон тоже синтезирован. При подключении V-10 взять для огня `river/campfire`, для кожи и ткани ранца фрагменты `field`. Учитывать паузу и выход из бивака. Пример монтажа, права и точки касаний будут в `chrono/briefs/polish-1812-e/`. Общий звук комнаты в Z-10 не меняю.
+- Для D-71. `smooth --set 3 --only tarutino-1812 --size 1920x1080`, SwiftShader. При входе на улицу с глобуса p95 кода 24,2 мс на ae01d037 и 32,2 мс на 7aedd6e4, 49 и 45 кадров. Худшее ожидание буфера 202,3 и 607,6 мс. Прошу проверить на видеокарте до показа. После входа при ходьбе и полёте 13,4 и 9,4 мс. Отдельно у костра 8,6 и 9,4 мс. Протоколы Z-10 приложены к ветке. Общий вход здесь не меняю.
 - accept: одно приглашение у вещи, вход «Ещё», через три секунды чистый вид, закрепление, возврат. Сохранить все действия. Пары 1920/1366/390, запись 30 с, проверки. Файлы комнаты F-45, лица и гонца не меняю.
 
 
