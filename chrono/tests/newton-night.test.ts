@@ -140,3 +140,19 @@ it('можно самому задержать вид на дуге, пока д
   for(let i=0;i<75;i++)tick(u,1/60,()=>{});
   expect(wide(u)).toBe(0);
 });
+
+it('справка следует за перемоткой от станции к окну, за ошибкой и новой попыткой',()=>{
+  const u=initial();
+  revisit(u,6);seek(u,3);
+  expect(lesson(u).lines.join(' ')).toContain('батареи');
+  seek(u,duration(u)-.35);
+  expect(lesson(u).lines.join(' ')).toContain('внутри станции');
+  seek(u,5);
+  expect(lesson(u).lines.join(' ')).toContain('батареи');
+  revisit(u,7);hold(u);u.power=.4;letGo(u);seek(u,1.7);
+  expect(lesson(u).lines.join(' ')).toContain('уходит');
+  seek(u,3.2);
+  expect(lesson(u).lines.join(' ')).toContain('ловит');
+  hold(u);letGo(u);seek(u,3.2);
+  expect(lesson(u).lines.join(' ')).toContain('остаётся');
+});

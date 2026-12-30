@@ -24,6 +24,8 @@ export const initial=()=>({
 });
 export type State=ReturnType<typeof initial>;
 export const waiting=(u:State)=>u.stage==='aim'||u.stage==='turn'||u.stage==='cabin'||u.stage==='lost'||u.stage==='miss'||u.stage==='cargo';
+// At this point the last solar panels leave the upper edge of the window.
+export const approaching=(u:State)=>u.stage==='station'&&u.age<stationTime-1.95;
 export const gardenToss=(u:State)=>toss(u.turn,u.power,u.side);
 export const riseDuration=(u:State)=>u.high?0:liftTime;
 // Keep the impact or last measured escape point in view, then bring

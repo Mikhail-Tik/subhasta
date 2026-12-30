@@ -6,7 +6,7 @@ import { grip } from './grip';
 import { prepare } from './motor';
 import { course } from './course';
 import { home, pitch, swing, toss, ground } from './path';
-import { type State, gardenToss, riseDuration, wide } from './journey';
+import { type State, approaching, gardenToss, riseDuration, wide } from './journey';
 import { climb, nightRay, type Skyway, skyway } from './skyway';
 import type { relief } from './relief';
 
@@ -177,7 +177,11 @@ export function stage(r:T.WebGLRenderer){
       r.clearDepth();r.render(front,lens);
     }
     const p=fruit.visible?fruit.position.clone().project(fruit.parent===front?lens:cam):null;
-    const pin=night&&sky?sky.luna.moon.position.clone().project(cam):p??sky?.marker(u);
+    let pin=night&&sky?sky.luna.moon.position.clone().project(cam):p??sky?.marker(u);
+    if(approaching(u))pin=sky?.marker(u);
+    // In the brief gap between the arrays and the returning hand, point
+    // to the Earth seen through the window.
+    if(stage==='station'&&(!pin||Math.abs(pin.y)>1.04))pin=new T.Vector3(0,-.18,0);
     const wind=local?.44*(1-mix(5,2700,height))*(1-night*.57)*(1-(stage==='end'?1:night*mix(5.5,9,age))):0;
     return {x:pin?.x??0,y:pin?.y??0,wind,height};
   }
