@@ -103,7 +103,7 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
     cancel();
     if(!a)return;
     if(choices(s.phase)){
-      if(!moved&&inside(x,y)(a)&&y>.54*h()){started=true;return}
+      if(!moved&&Math.abs(x-a[0])<.071*w()&&Math.abs(y-a[1])<.063*h()){started=true;return}
       put(row(x,y,moved));return;
     }
     if(s.phase==='catch'){

@@ -146,10 +146,10 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     const react=s.sinceError<.85?Math.sin(21*s.sinceError)*(1-s.sinceError/.85):0;
     const sign=e.hydride?1:-1;
     const off=i>=8?.088:.153;
-    const q=p==='predict'?1:ease(start,start+.73,a);
+    proof.style.opacity=String(p==='predict'?1:ease(start,start+.34,a));
     proof.classList.toggle('mp-blue',e.hydride);
     proof.classList.toggle('mp-gold',!e.hydride);
-    for(let k=0;k<proof.children.length;k++)hide(proof.children[k],k>=Math.ceil(e.atomicity*q));
+    for(let k=0;k<proof.children.length;k++)hide(proof.children[k],k>=e.atomicity);
     place(proof,[x+sign*(off+.009*react)*w,(i>=8?.742:.627)*h]);
   }
   return {

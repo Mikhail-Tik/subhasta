@@ -30,8 +30,7 @@ export function across(s:Beat){
   if(i>=7&&p==='show')return ease(i===7?5.62:showing[i]-1.22,showing[i],a);
   if(i===7&&p==='pair')return 1-ease(.06,2.02,a);
   if(i>=8&&p==='pair')return 1;
-  if(i===7&&p==='leave')return ease(0,journey(i),a);
-  if(i>7&&p==='leave')return last(s)?1-ease(0,journey(i),a):1;
+  if(i>7&&p==='leave')return 1-ease(0,journey(i),a);
   return 0;
 }
 

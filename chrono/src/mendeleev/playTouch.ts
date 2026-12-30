@@ -2,7 +2,8 @@ import * as T from 'three';
 import { FIRST } from './elements';
 import { ease, smooth } from './hours';
 import { bench, testing } from './puzzle';
-import { across, type Beat } from './playScore';
+import { trialEnds } from './sketchTargets';
+import { across, impact, journey, showing, type Beat } from './playScore';
 import type { Stage } from './playStage';
 
 export interface Touch {
@@ -59,40 +60,48 @@ export function trials({world}:Stage){
     guest.position.copy(p).y+=.093;
     guest.intensity=.82*u;guest.color.setRGB(1,.44,.13);
   };
-  function target(g:string){
-    const p=things[g].at;
-    if(g==='Li'||g==='Na'){
-      const side=g==='Li'?1:-1;
-      start.set(p.x+.221*side,.149,p.z+.255);
-      end.set(.02,.06,.10);
-    }else if(g==='C'){
-      end.set(p.x+.22,.056,p.z+.1);
-      start.copy(end).add(direction.set(.245,.315,0));
-    }else if(g==='N'||g==='O'){
-      start.set(p.x+.197,.514,p.z);
-      end.set(p.x,.394,p.z);
-    }else if(g==='F'){
-      start.set(p.x+.54,.44,p.z+.12);
-      end.set(p.x+.233,.157,p.z+.13);
-    }else if(g==='Mg'||g==='S'){
-      end.set(p.x-(g==='Mg'?.241:.30),g==='Mg'?.232:.052,p.z+.108);
-      start.copy(end).add(direction.set(-.32,.29,0));
-    }else if(g==='P'){
-      start.set(4.53,.566,-9.36);
-      end.set(4.62,.403,-9.36);
-    }else if(g==='Cl'){
-      start.set(p.x+.135,.594,p.z);
-      end.set(p.x,.326,p.z);
-    }else if(g==='Si'||g==='Al'){
-      start.set(p.x,.259,p.z);
-      end.set(p.x-(g==='Si'?.38:.10),g==='Si'?.33:.535,p.z+.08);
+  // Bring the next specimen into the same view before the current one
+  // leaves it. The vertical drop ends at the existing impact/sound cue.
+  function arriving(s:Beat){
+    const {phase:p,age:a,index:i}=s;
+    const next=s.order[s.order.indexOf(i)+1];
+    const height=(n:number)=>n===7?.87:.68;
+    if(p==='come'&&s.sample<0&&i!==4&&i!==5&&i!==13){
+      const body=things[s.sign].body;
+      body.visible=true;
+      const y=height(i)*(1-(a/impact(i))**2);
+      body.position.y=y+(i===11?.05:-.012);
     }
+    if(next===undefined)return;
+    const preview=p==='show'&&i<=5&&a>showing[i]-.68;
+    if(!preview&&p!=='leave')return;
+    const {body,at}=things[FIRST[next].sign];
+    const f=preview?0:ease(0,journey(i),a);
+    body.visible=true;
+    body.position.copy(at);
+    if(next>7){
+      const [x,z]=bench(next);
+      body.position.set(x,0,z);
+      if(next===11&&world.raw){
+        const jar=world.raw.raw.still;
+        jar.position.copy(body.position);
+        jar.visible=true;
+      }
+    }
+    if(next===4||next===5||next===13){
+      body.position.y=-.012;
+      return;
+    }
+    if(next===7)body.position.z-=5.05*(1-f);
+    body.position.y=(next===11?.05:-.012)+height(next)+
+      (preview?1.19*(1-ease(showing[i]-.68,showing[i],a)):0)+
+      .094*Math.sin(f*Math.PI);
   }
   function respond(s:Beat,t:Touch){
     const {index:i,phase:p,age:a,sign:g}=s;
     active=false;
     if(knob)knob.visible=false;
-    target(g);
+    trialEnds(g,things[g].at,start,end);
     const raw=world.raw;
     const z=across(s);
     if(raw && z>.065){
@@ -112,6 +121,7 @@ export function trials({world}:Stage){
       const glass=raw.things.F.with?.children[0];
       if(glass)glass.position.set(.27,.125,.13);
     }
+    arriving(s);
     if(i>7&&(p==='show'||p==='predict'||p==='pair')){
       const moved=p==='pair'?1-ease(0,.44,a):z;
       const row=p==='pair'?i-7:t.row;
@@ -119,7 +129,7 @@ export function trials({world}:Stage){
       const x=1.48;
       const zoom=(6.0-.607*x-.24)/(6.396+.031*row);
       body.position.x+=moved*(x-set.x);
-      body.position.y+=moved*(.29+.015*Math.sin(s.clock*3.13));
+      body.position.y+=moved*(.29+.015*Math.sin(s.clock*3.13))+.191*Math.sin(Math.PI*moved);
       body.position.z+=moved*(-3.3+(3.3-row*1.1)*zoom-set.z);
       if(raw){
         const {still,fill,rag,earths,amber,crumb}=raw.raw;
@@ -143,12 +153,12 @@ export function trials({world}:Stage){
         active=true;
       }
     }
-    if(z>.001&&i===7) {
+    if(z>.001&&i===7&&p!=='leave') {
       const na=things.Na.body;
       const row=p==='pair'?0:t.row;
       const set=things.Na.at;
       na.position.x+=z*(.38-set.x);
-      na.position.y+=z*(.22+.023*Math.sin(s.clock*3.55));
+      na.position.y+=z*(.22+.023*Math.sin(s.clock*3.55))+.152*Math.sin(Math.PI*z);
       const ratio=5.58/(6.396+.031*row);
       na.position.z+=z*(-3.3+(3.3-row*1.1)*ratio-set.z);
       na.rotation.y=-.16+z*1.73;

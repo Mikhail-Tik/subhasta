@@ -64,6 +64,15 @@ export function playView(s:Beat,aspect:number,shake:number,px=0,py=0):Look{
       if(i===7)v=blend(v,observe(i),ease(3,5.34,a));
     }
   }
+  if(p==='leave'&&i>=7&&!last(s)){
+    const next=right(s.order[s.order.indexOf(i)+1]);
+    if(i===7){
+      const u=ease(0,journey(i),a);
+      v=blend(v,next,u);
+      v.y+=.31*Math.sin(u*Math.PI);
+      v.pitch-=.093*Math.sin(u*Math.PI);
+    }else v=next;
+  }
   if(p==='leave'&&(i<7||last(s))){
     const u=ease(0,journey(i),a);
     v=blend(v,last(s)?{...LOOKS.at(-1)!,y:5.26,pitch:-.706,fov:48,focus:8.3}:i===6?right(7):observe(i+1),u);
