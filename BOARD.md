@@ -8769,3 +8769,10 @@
 - accept: источники и права, утро за столом, живая гравюра с Волгой и горами, обратимый спуск, кадр 1920×1080 и запись со звуком 40–60 с.
 - просьба координатору при приёмке — совместить строку входа с соседними входами и добавить строку меню из отчёта. Общие модули и меню полоса не правит.
 - просьба владельцу реестра прав · 2026-12-30 UTC. Включить [запись листа Трускота и Шмидта](chrono/briefs/geografiya-karta/truscott.json) в `items` файла `data/research/rights/textures.json` и пересобрать реестр через `python3 -I tools/rights_registry.py`. У `chrono/tests/rights-registry.test.ts:34` сейчас ровно один пропуск — `chrono/src/atlas1785/truscott.webp`. [Сверка](chrono/briefs/geografiya-karta/istochniki.md). Проверка при приёмке — `cd chrono && npx vitest run tests/rights-registry.test.ts`. В GEO-1 общие файлы реестра не менялись.
+
+### GEO-2 P1 Край карты, 1785 · карта на стене и стол географа
+- status: claimed
+- owner: Codex · 2026-12-30 UTC
+- branch: `codex/geografiya-karta`, шаг 2 от `ae01d037` и GEO-1. До решения автора всё остаётся в ветке.
+- files: полоса GEO и её строки BOARD.md. По разрешению координатора одна запись Трускота в `data/research/rights/textures.json` и её штатная генерация в `registry.json` и `REGISTRY.md` той же папки. Строка входа GEO-1 остаётся без изменений.
+- accept: настенная карта и кабинет, рабочие лупа, циркуль и глобус, водораздел, шлюз и вопрос о береге, проверка источников и расчётов, идеи опытов, кадры и запись. Без мест 5–6.
