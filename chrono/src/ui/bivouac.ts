@@ -174,7 +174,11 @@ function camp(room: HTMLElement, rail: HTMLElement, fold: (open: boolean) => voi
       sheet.scrollTop = 0;
     }
     close.before(read);
-    size(room.dataset.hand === 'true' || !!sheet.querySelector('.rm-act[aria-pressed=true]'));
+    const open = !!sheet.querySelector('.rm-act[aria-pressed=true]');
+    if (open && room.dataset.hand !== 'true' && matchMedia('(pointer:coarse)').matches) {
+      sheet.querySelector('.rm-steps')!.before(node('p', 'bv-fit', 'Сведите пальцы, чтобы увидеть всю укладку.'));
+    }
+    size(room.dataset.hand === 'true' || open);
   }
   const sheetChange = new MutationObserver(card);
   sheetChange.observe(sheet, { childList: true, attributes: true, attributeFilter: ['hidden'] });
@@ -202,7 +206,7 @@ function camp(room: HTMLElement, rail: HTMLElement, fold: (open: boolean) => voi
     landing.disconnect(); sheetChange.disconnect();
     window.clearTimeout(timer);
     dismiss(); showPanel(false); fold(false);
-    sheet.classList.remove('bv-short'); sheet.querySelector('.bv-read')?.remove();
+    sheet.classList.remove('bv-short'); sheet.querySelector('.bv-read')?.remove(); sheet.querySelector('.bv-fit')?.remove();
     rail.classList.remove('bv-folded');
     room.classList.remove('bv', 'bv-awake', 'bv-pinned');
     panel.remove(); place.remove(); edge.remove(); css.remove();

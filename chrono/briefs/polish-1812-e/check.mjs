@@ -89,7 +89,27 @@ async function check(width, height) {
     await wait('.rm-act[aria-pressed=true]');
     await step(24);
     await capture('open');
+    if (touch) {
+      assert(await shown('.bv-fit'));
+      // Two real touch points on the canvas. The viewer chooses the distance.
+      const cdp = await page.context().newCDPSession(page);
+      const pinch = (type, dx) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: dx ?
+        [{ x: 195 - dx, y: 356, id: 1 }, { x: 195 + dx, y: 356, id: 2 }] : [] });
+      await pinch('touchStart', 136);
+      for (let dx = 126; dx >= 56; dx -= 10) {
+        await pinch('touchMove', dx);
+        await step();
+      }
+      await pinch('touchEnd', 0);
+      await cdp.detach();
+      await step(15);
+      await capture('laid');
+      await tap('.bv-read');
+      assert(await shown('.rm-act[aria-pressed=true]'));
+      await tap('.bv-read');
+    }
     await tap('.rm-sheet .rm-x');
+    await step(17);
     await wait(at('bivouac'));
     await page.clock.fastForward(3100);
     assert(!await shown('.bv-more'));

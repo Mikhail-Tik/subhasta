@@ -120,12 +120,17 @@
 .bv .rm-sheet .rm-steps .rm-act[aria-pressed=true] { color:#100e08 }
 .bv .rm-sheet :is(.rm-list,.rm-day,.rm-day dt,.rm-src-mark,.rm-day dd,.rm-ours,.rm-sheet-head + .rm-kick) { font-size:16px; letter-spacing:normal }
 .bv .rm-sheet .rm-more summary { min-height:44px; padding-block:10px }
-.bv .bv-read { display:none }
+.bv :is(.bv-read,.bv-fit) { display:none }
 @media(max-width:959px) {
   .bv .rm-sheet:has(.bv-read) { max-height:48% }
   .bv .rm-sheet.bv-short:has(.bv-read) { max-height:clamp(168px,24%,222px) }
   .bv .bv-read { display:block; min-height:44px; padding:0 6px; margin-left:auto; font:500 16px var(--sans,system-ui);
     border:none; background:none; color:var(--bv-light); cursor:pointer }
+  .bv .rm-sheet.bv-short .bv-fit {
+    display:block; font:500 16px/1.4 var(--sans,system-ui); color:var(--bv-light); margin:4px 0;
+  }
+  .bv .rm-sheet.bv-short:has(.bv-fit) { max-height:31% }
+  .bv .rm-sheet.bv-short .bv-fit ~ * { display:none }
   .bv .rm-sheet-head { gap:6px }
   .bv .rm-sheet-head h2 { font-size:22px }
   .bv :is(summary,button) { -webkit-tap-highlight-color:rgba(255,219,151,.12) }
