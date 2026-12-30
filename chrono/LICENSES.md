@@ -62,6 +62,8 @@
   общественное достояние. Раскраска по тексту книги (с. 42–44) наша; сборка — `chrono/tools/austerlitz/emblem.py`.
 - **Дальние люди у пушек и ход головы бегущего** (`src/austerlitz/field/men.{webp,json}`, `tools/austerlitz/men.py`): движение из CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu,
   при поддержке NSF EIA-0196217; брать и менять можно свободно), файлы 02_03, 09_01, 09_03, 09_06, 16_35, 18_04, 19_04, 35_17 в виде BVH (B. Hahne); тело полосы H (MakeHuman, CC0).
+- **Рука князя, батальон вдали и пара с банником** (`src/austerlitz/field/{flesh.bin,hands.webp,hands-n.webp}`, `tools/austerlitz/flesh.mjs`): тело и кожа рук полосы H (MakeHuman, Skins 02, CC0); движение из CMU Graphics Lab
+  Motion Capture Database, файлы 02_03, 09_01, 09_03, 09_06, 16_35, 18_04, 19_04, 35_17. Крой 1805 года, шапка, ремни, ружьё и банник наши.
 
 ## Только для сборки и проверки (в страницу не попадают)
 

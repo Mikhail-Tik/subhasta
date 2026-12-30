@@ -5,8 +5,8 @@ import { COURSE } from './run';
 export const THING_FLOATS = 12;
 type P = [number, number, number];
 const cross = (a: P, b: P): P => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = (a: P): P => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
-const WOOD = [0.115, 0.066, 0.036, 0.10], IRON = [0.13, 0.13, 0.135, 0.55], BRASS = [0.46, 0.31, 0.11, 0.75], GREEN = [0.075, 0.105, 0.062, 0.10], BLACK = [0.018, 0.017, 0.017, 0.14], HIDE = [0.15, 0.095, 0.055, 0.05], WHITE = [0.47, 0.45, 0.40, 0.03], RED = [0.30, 0.045, 0.035, 0.02];
-export const GUNS: readonly (readonly [ahead: number, right: number, turned: number])[] = [[52, -12.5, 0.10], [55, -3.8, -0.07], [53.5, 5.4, 0.06], [58, 14.5, 0.62]];
+const WOOD = [0.115, 0.066, 0.036, 0.10], IRON = [0.105, 0.10, 0.10, 0.35], BRASS = [0.46, 0.31, 0.11, 0.75], GREEN = [0.058, 0.076, 0.047, 0.08], BLACK = [0.018, 0.017, 0.017, 0.14], HIDE = [0.15, 0.095, 0.055, 0.05], WHITE = [0.47, 0.45, 0.40, 0.03], RED = [0.30, 0.045, 0.035, 0.02];
+export const GUNS: readonly (readonly [ahead: number, right: number, turned: number])[] = [[44, -9.8, 0.10], [46.5, -3.6, -0.07], [45, 4.0, 0.10], [49.5, 12, 0.62]];
 /** where a thing lies: metres before him as he begins, and to his right */
 export const place = (ahead: number, right: number): [number, number] => [Math.cos(COURSE) * ahead - Math.sin(COURSE) * right, Math.sin(COURSE) * ahead + Math.cos(COURSE) * right];
 export function things(): { data: Float32Array<ArrayBuffer>; count: number } {
@@ -21,7 +21,8 @@ export function things(): { data: Float32Array<ArrayBuffer>; count: number } {
     const z = unit([to[0] - from[0], to[1] - from[1], to[2] - from[2]]), x = unit(cross(z, Math.abs(z[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0])), y = cross(z, x);
     const n = (j: number): P => { const a = (j / S) * 2 * Math.PI, c = Math.cos(a), s = Math.sin(a) * flat; return [x[0] * c + y[0] * s, x[1] * c + y[1] * s, x[2] * c + y[2] * s]; };
     const p = (i: number, j: number): P => { const [u, r] = rings[i]!, m = n(j); return [from[0] + (to[0] - from[0]) * u + m[0] * r, from[1] + (to[1] - from[1]) * u + m[1] * r, from[2] + (to[2] - from[2]) * u + m[2] * r]; };
-    for (let i = 0; i + 1 < rings.length; i++) for (let j = 0; j < S; j++) { tri(p(i, j), p(i + 1, j), p(i + 1, j + 1), dye, [n(j), n(j), n(j + 1)]); tri(p(i, j), p(i + 1, j + 1), p(i, j + 1), dye, [n(j), n(j + 1), n(j + 1)]); }
+    const long = Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]);
+    for (let i = 0; i + 1 < rings.length; i++) { /* a flank that narrows looks along the body too */ const k = (rings[i]![1] - rings[i + 1]![1]) / Math.max(1e-4, (rings[i + 1]![0] - rings[i]![0]) * long), m = (j: number): P => { const r = n(j); return unit([r[0] + z[0] * k, r[1] + z[1] * k, r[2] + z[2] * k]); }; for (let j = 0; j < S; j++) { tri(p(i, j), p(i + 1, j), p(i + 1, j + 1), dye, [m(j), m(j), m(j + 1)]); tri(p(i, j), p(i + 1, j + 1), p(i, j + 1), dye, [m(j), m(j + 1), m(j + 1)]); } }
     for (const e of [0, rings.length - 1]) for (let j = 1; j < S - 1; j++) tri(p(e, 0), p(e, j), p(e, j + 1), dye);
   };
   const box = (c: P, h: P, dye: readonly number[]): void => { const v = (i: number): P => [c[0] + (i & 1 ? h[0] : -h[0]), c[1] + (i & 2 ? h[1] : -h[1]), c[2] + (i & 4 ? h[2] : -h[2])]; for (const [a, b, d, e] of [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]] as const) quad(v(a), v(b), v(d), v(e), dye); };

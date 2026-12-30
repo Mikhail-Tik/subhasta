@@ -94,3 +94,27 @@
   https://archive.org/details/Red_Library_Foley_Props_5  «R27-32-Heavy Cloth Fluttering or Torch.flac»
   CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
   звучит как: знамя шумит (замена)
+
+много мужчин протяжно кричат; слова не «ура»
+  звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_CROWDS  «REACTION/CRWDReac_Large group of men cheer clap and whistle;_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: батальон кричит (замена)
+
+толпа мужчин кричит под открытым небом; слова не «ура»
+  звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_CROWDS  «ANGRY/CRWDAngr_Lynching crowd of cowboys yelling_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: батальон кричит (замена)
+
+несколько мужчин кричат, подбадривая; слова не «ура»
+  звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/SSE_Library_CROWDS  «CHEERING/CRWDCheer_Small group men cheering; encouraging_CS_USC.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: первые голоса (замена)
+
+мужчины идут со снаряжением
+  звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)
+  https://archive.org/details/Red_Library_Footsteps_4  «R24-02-Men Moving Forward with Equipment.flac»
+  CC0 1.0  https://creativecommons.org/publicdomain/zero/1.0/
+  звучит как: снаряжение бегущих

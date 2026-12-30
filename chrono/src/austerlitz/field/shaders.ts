@@ -88,6 +88,16 @@ float behind(vec3 v, float wide_, float least, float turn) {
   return 1. - s / 14.;
 }
 `;
+/** the shade of the men about him, from a wider map of the same kind */
+const THEIRS = /* glsl */ `
+uniform sampler2D dark2; uniform vec4 cast2;
+float theirs(vec3 v, float least, float turn) {
+  vec2 m = (vec2(dot(v, castX), dot(v, castY)) - cast2.xy) * cast2.zw; if (max(abs(m.x), abs(m.y)) > .99) return 1.;
+  float z = dot(v, sun), s = 0.;
+  for (int i = 0; i < 10; i++) { float r = sqrt((float(i) + .5) / 10.) * .055, a = turn + 2.39996 * float(i); s += step(z + least, textureLod(dark2, (m + r * vec2(cos(a), sin(a)) * cast2.zw) * .5 + .5, 0.).r); }
+  return 1. - s / 10.;
+}
+`;
 const TURN = /* glsl */ `
 #define TURN (6.283 * fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(.0671, .00584)))))
 `;
@@ -98,7 +108,8 @@ vec3 shone(vec3 dye, vec3 n, float open, float lit) { return dye * (sunlight * v
 export const LAND_FS = /* glsl */ `#version 300 es
 precision highp float; precision highp int;
 in vec3 place; in float flat_; layout(location = 0) out vec4 seen;
-${TOLD}${LAND}${SOIL}${LIGHT}${SHADE}${TURN}
+${TOLD}${LAND}${SOIL}${LIGHT}${SHADE}${THEIRS}${TURN}
+uniform vec2 feet[16];   /* where the nearest men stand */
 void main() {
   vec2 p = place.xz; float far = distance(place, eye), fine = 1. - smoothstep(12., 45., far), e = max(.0035, far * .0011);
   float w = smoothstep(40., 5., far);
@@ -118,8 +129,9 @@ void main() {
   dye = mix(dye, away, smoothstep(25., 160., far));
   /* rime that the sun has not reached yet */
   float rime = smoothstep(.62, .95, 1. - dot(n, sun) * 2.2) * smoothstep(.45, .7, m.g) * .30 * smoothstep(4., 20., far); dye = mix(dye, vec3(.52, .55, .58), rime);
-  float lit = smoothstep(-.02, .10, dot(vec3(-big.x, 1., -big.y), sun)) * under(p) * behind(place - eye, .006 * min(far, 30.) + .02, .2, TURN);
-  vec3 c = shone(dye, n, mix(.55, 1., hollow), lit);
+  float lit = smoothstep(-.02, .10, dot(vec3(-big.x, 1., -big.y), sun)) * under(p) * behind(place - eye, .006 * min(far, 30.) + .02, .2, TURN) * theirs(place - eye, .25, TURN);
+  float roofed = 1.; if (far < 40.) for (int i = 0; i < 16; i++) { vec2 d = p - feet[i]; roofed *= 1. - .55 * exp(-dot(d, d) * 5.) - .16 * exp(-dot(d, d) * .9); }
+  vec3 c = shone(dye, n, mix(.55, 1., hollow) * roofed, lit);
   /* water in the footprints: the sky in it */
   vec3 v = normalize(place - eye); float wet = max(s.g * smoothstep(.63, .84, m.r), .8 * foot.y) * (1. - mat_) * smoothstep(60., 10., far), fr = pow(1. - max(-v.y, 0.), 5.);
   c = mix(c, mix(rim, zenith, .5) * .9, wet * (.05 + .8 * fr)); c += (rim * .45) * (1. - mat_) * .16 * fr * hollow * w;
@@ -130,7 +142,7 @@ export const GRASS_VS = /* glsl */ `#version 300 es
 precision highp float; precision highp int;
 layout(location = 0) in vec2 blade;      /* up along it, across */
 layout(location = 1) in vec4 root;       /* north, east within the patch; two hashes */
-${TOLD}${LAND}${SOIL}${SHADE}
+${TOLD}${LAND}${SOIL}${SHADE}${THEIRS}
 uniform vec2 lens; uniform float tall, patch_, inner; uniform vec3 wind;
 out vec3 dye; out vec3 bent; out float dist_; out float up_; out float lit_;
 void main() {
@@ -149,14 +161,14 @@ void main() {
   vec3 side = normalize(cross(along, v)); q += side * blade.y * w; v = q - eye; z = dot(v, ahead);
   bent = normalize(cross(side, along)); if (dot(bent, v) > 0.) bent = -bent;
   dye = mix(vec3(.150, .112, .066), vec3(.40, .335, .215), clamp(h3 * .6 + .9 * (textureLod(tile, o / 6.1 + .2, 0.).g - .35), 0., 1.)); dye = mix(dye, vec3(.165, .155, .078), .7 * smoothstep(.55, .72, textureLod(tile, o / 11. + .5, 0.).r)); dye *= mix(.38, 1.05, u) * mix(1., .62, t0); dye = mix(dye, vec3(.20, .165, .10) * mix(.6, 1., u), 1. - min(1., width / w));
-  dist_ = log2(length(v)); up_ = u; lit_ = under(o) * (far < 34. ? behind(q - eye, .006 * far + .02, .2, 6.28 * h3) : 1.);
+  dist_ = log2(length(v)); up_ = u; lit_ = under(o) * (far < 34. ? behind(q - eye, .006 * far + .02, .2, 6.28 * h3) * theirs(q - eye, .25, 6.28 * h3) : 1.);
   gl_Position = vec4(dot(v, right) / wide.x, dot(v, up) / wide.y, (z * (lens.y + lens.x) - 2. * lens.x * lens.y) / (lens.y - lens.x), z);
 }`;
 export const GRASS_FS = /* glsl */ `#version 300 es
 precision highp float; precision highp int;
 in vec3 dye; in vec3 bent; in float dist_; in float up_; in float lit_; layout(location = 0) out vec4 seen;
 ${TOLD}${LIGHT}
-void main() { vec3 n = normalize(bent + vec3(0., .8, 0.)); float through = max(-dot(bent, sun), 0.); seen = vec4(min(vec3(1.2), shone(dye, n, .35 + .65 * up_, (.25 + .75 * up_) * lit_) + dye * sunlight * through * 1.6 * up_ * lit_), dist_); }`;
+void main() { /* a blade thinner than a point is told from beside itself: what is told there is kept within bounds */ vec3 dye = clamp(dye, 0., .42); float up_ = clamp(up_, 0., 1.), lit_ = clamp(lit_, 0., 1.); vec3 n = normalize(bent + vec3(0., .8, 0.)); float through = max(-dot(bent, sun), 0.); seen = vec4(min(vec3(1.2), shone(dye, n, .35 + .65 * up_, (.25 + .75 * up_) * lit_) + dye * sunlight * through * 1.6 * up_ * lit_), dist_); }`;
 
 /** Far people: lit pictures of living men's movement (tools/austerlitz/men.py), each a whole man on the ground where run.ts puts him. */
 export const MEN_VS = /* glsl */ `#version 300 es
@@ -291,6 +303,132 @@ void main() {
   seen = vec4(c * leafy, leafy);
 }`;
 
+/** Living men (flesh.ts): a dressed body, each bone laid where the recording has it, mixed between two of its pictures. The clothes are told by the place on the body as it stands at rest. */
+const LIMBS = /* glsl */ `
+layout(location = 0) in vec4 rest; layout(location = 1) in vec4 face; layout(location = 2) in vec4 bone; layout(location = 3) in vec4 hang; layout(location = 4) in float kind; layout(location = 8) in vec2 sheet_;
+uniform highp sampler2D limbs;   /* a row for a picture, three points for a bone */
+void moved(float r0, float r1, float k, vec3 q, out vec3 p, out vec3 n) {
+  vec4 a = vec4(0.), b = vec4(0.), c = vec4(0.); ivec2 r = ivec2(int(r0 + .5), int(r1 + .5));
+  for (int i = 0; i < 4; i++) { float w = hang[i]; if (w <= 0.) continue; int x = 3 * int(bone[i] + .5);
+    a += w * mix(texelFetch(limbs, ivec2(x, r.x), 0), texelFetch(limbs, ivec2(x, r.y), 0), k); b += w * mix(texelFetch(limbs, ivec2(x + 1, r.x), 0), texelFetch(limbs, ivec2(x + 1, r.y), 0), k); c += w * mix(texelFetch(limbs, ivec2(x + 2, r.x), 0), texelFetch(limbs, ivec2(x + 2, r.y), 0), k); }
+  vec4 o = vec4(q, 1.); p = vec3(dot(a, o), dot(b, o), dot(c, o)); n = vec3(dot(a.xyz, face.xyz), dot(b.xyz, face.xyz), dot(c.xyz, face.xyz));
+}
+`;
+const THEM = /* glsl */ `
+layout(location = 5) in vec4 man; layout(location = 6) in vec4 play; layout(location = 7) in vec4 look;
+uniform float cap;
+void there(out vec3 v, out vec3 n, out vec3 q) {
+  q = rest.xyz * (32767. / 16000.); vec3 p, m, r = q; if (cap > .5 && look.z != 0.) { float s = sin(look.z), c = cos(look.z); r -= vec3(0., 1.70, .03); r = vec3(c * r.x - s * r.y, s * r.x + c * r.y, r.z) + vec3(0., 1.705, .03); }
+  moved(play.x, play.y, play.z, r, p, m); p *= man.w; p.xz *= 1.; vec2 f = vec2(cos(man.z), sin(man.z)), l = vec2(f.y, -f.x);
+  vec2 g = man.xy + l * p.x + f * p.z; v = vec3(g.x, lie(man.xy) + rough(man.xy, 0.) - .02 + p.y, g.y) - eye; n = vec3(l.x * m.x + f.x * m.z, m.y, l.y * m.x + f.y * m.z);
+}
+`;
+/** what a man wears, by the place on him: cloth and leather, buttons, whiskers. x left, y up, z before him */
+const DRESS = /* glsl */ `
+in vec3 v; in vec3 n; in vec3 q; in vec4 its; in float kind_;
+/* what is not there: a soldier's coat of 1805 ends at the waist before and has two short tails behind */
+bool gone_() { if (kind_ > .5) return false; float low = .985 - q.y; return low > 0. && (q.z > -.035 - .10 * low || q.y < .60 || abs(q.x) < .012 + .05 * low); }
+vec3 noise3(vec3 p) { return vec3(texture(tile, p.xy).g, texture(tile, p.yz + .3).g, texture(tile, p.zx + .6).g) - .5; }
+vec3 dressed(inout vec3 m, inout float gloss, vec3 e) {
+  float own = its.x, who = its.y, grain = texture(tile, q.xy * 2.3 + own + q.z).g, big = texture(tile, q.xy * .7 + own * 3. + q.z * .4).r; gloss = .03; vec3 c;
+  m = normalize(m + .10 * noise3(q * 3.1 + own));
+  float arm = clamp(dot(q - vec3(sign(q.x) * .355, 1.208, .019), vec3(sign(q.x) * -.133, -.126, .188) * vec3(-1., 1., 1.)) / .0689, -1., 2.);   /* elbow 0, wrist 1 */
+  if (kind_ < .5) {
+    vec3 cloth = who < .5 ? vec3(.026, .044, .031) : who < 1.5 ? vec3(.030, .046, .034) : who < 2.5 ? vec3(.024, .034, .078) : vec3(.026, .046, .034), trim = who < .5 ? vec3(.42, .33, .17) : who < 1.5 ? vec3(.016) : who < 2.5 ? vec3(.30, .035, .03) : vec3(.24, .03, .028);
+    c = cloth * (.8 + .5 * grain) * (.85 + .4 * own); c = mix(c, vec3(.10, .078, .055), .30 * smoothstep(.45, .8, big) * smoothstep(1.3, .7, q.y)); m = normalize(m + .16 * noise3(q * 11.));
+    float inner = smoothstep(.20, .17, abs(q.x)), front = step(.02, q.z) * inner;
+    if (q.y > 1.462 && abs(q.x) < .15) c = trim * (.8 + .4 * grain);
+    if (arm > .62 && abs(q.x) > .3) { float edge = smoothstep(.66, .67, arm); c = who > 2.5 ? c * mix(1., .5, smoothstep(.012, .0, abs(arm - .668))) + trim * .55 * smoothstep(.0045, .0025, abs(arm - .678)) : mix(c, trim * (.8 + .4 * grain), edge); m = normalize(m + vec3(0., .4, 0.) * exp(-pow((arm - .668) / .010, 2.))); }
+    if (who > 1.5 && who < 2.5 && front > .5 && abs(q.x) < .085) c = vec3(.40, .38, .33) * (.85 + .3 * grain);
+    /* two rows of brass buttons */
+    if (front > .5 && q.y > 1.0 && q.y < 1.42) { float y = (fract(q.y / .066) - .5) * .066, x = abs(q.x) - .058 - .05 * (q.y - 1.); float b = smoothstep(.0105, .0085, length(vec2(x, y))); c = mix(c, vec3(.55, .38, .14), b); gloss = max(gloss, .8 * b); c *= 1. - .4 * smoothstep(.015, .010, length(vec2(x, y + .003))) * (1. - b); }
+    if (who < 2.5) {
+      /* the pouch belt over the left shoulder, the sword's belt about the waist */
+      float d = abs(dot(q.xy - vec2(.135, 1.46), normalize(vec2(.49, -.305)))), w = abs(q.y - 1.005); if (who > .5 && who < 1.5) d = 1.;
+      float s = max(smoothstep(.033, .030, d) * inner, smoothstep(.026, .023, w) * step(abs(q.x), .23)); c = mix(c * (1. - .35 * smoothstep(.045, .033, d) * inner), vec3(.44, .42, .37) * (.82 + .3 * grain) * (1. - .3 * smoothstep(.5, .8, big)), s);
+    }
+    if (q.y < .985 && dot(m, e) > 0. && abs(q.x) > .15) c = mix(c, trim, .0);
+  } else if (kind_ < 1.5) { c = (who < 1.5 && who > .5 ? vec3(.20, .195, .185) : vec3(.36, .345, .305)) * (.8 + .4 * grain); c = mix(c, vec3(.13, .10, .07), clamp(.25 + .75 * smoothstep(.75, .35, q.y + .3 * (big - .5)), 0., .8)); m = normalize(m + .25 * noise3(q * 5.)); }
+  else if (kind_ < 2.5) { c = mix(vec3(.018, .016, .015), vec3(.12, .09, .062), smoothstep(.34, .02, q.y + .25 * (big - .5)) * .85); gloss = .12; }
+  else if (kind_ < 3.5) {
+    c = mix(vec3(.40, .235, .165), vec3(.33, .175, .115), fract(own * 5.3)) * (.9 + .2 * grain); vec3 hair = its.w > .5 ? vec3(.27, .085, .022) : mix(vec3(.045, .028, .018), vec3(.20, .135, .070), fract(own * 11.7) * fract(own * 3.1));
+    if (q.y > 1.45) {
+      /* red with frost and running; the eyes; whiskers down to the ear's lobe, a moustache on the older ones, two days' beard */
+      c = mix(c, vec3(.44, .15, .11), .55 * exp(-dot((vec3(abs(q.x), q.yz) - vec3(.042, 1.602, .118)) / vec3(.026, .022, .05), (vec3(abs(q.x), q.yz) - vec3(.042, 1.602, .118)) / vec3(.026, .022, .05))) + .45 * exp(-pow(length((q - vec3(0., 1.604, .168)) / vec3(.018, .02, .03)), 2.)));
+      vec2 i = vec2(abs(q.x) - .0295, q.y - 1.640); float ball = smoothstep(1., .8, length(i / vec2(.0135, .0062))) * step(.10, q.z); c = mix(c, vec3(.46, .43, .40), ball); c = mix(c, vec3(.03, .025, .02), smoothstep(.0062, .0048, length(i)) * step(.10, q.z)); c *= 1. - .45 * smoothstep(1.5, 1., length((i - vec2(0., .001)) / vec2(.0165, .0105))) * (1. - ball) * step(.10, q.z);
+      float brow = smoothstep(1., .6, length((i - vec2(.002, .0165 - .10 * abs(i.x))) / vec2(.021, .0042))) * step(.10, q.z), jaw_ = smoothstep(1.585, 1.555, q.y) * smoothstep(.0, .05, q.z), lip = smoothstep(1., .7, length((q.xy - vec2(0., 1.5625)) / vec2(.024, .0062))) * step(.12, q.z);
+      float scalp = max(smoothstep(.030, .012, q.z) * smoothstep(1.565, 1.585, q.y), max(smoothstep(1.685, 1.695, q.y), smoothstep(1.575, 1.59, q.y) * smoothstep(.052, .044, q.z) * step(.055, abs(q.x)))) * (1. - smoothstep(.008, .0, abs(q.z - .012)) * 0.);
+      float tache = step(.45, fract(own * 9.1)) * smoothstep(1., .75, length((vec2(abs(q.x), q.y) - vec2(.016, 1.578 - .25 * max(abs(q.x) - .01, 0.))) / vec2(.024, .0068))) * step(.12, q.z);
+      c = mix(c, hair, .20 * jaw_); c = mix(c, vec3(.34, .12, .10), .5 * lip); c = mix(c, hair * (.7 + .6 * texture(tile, vec2(q.x * 9., q.z * 9. + q.y)).g), max(max(brow * .8, tache * .85), scalp)); gloss = mix(.10, .03, scalp);
+    } else c = mix(c, vec3(.42, .17, .13), .35 * smoothstep(1.06, .99, q.y));
+    c *= mix(1., .55 + .3 * grain, .35 * smoothstep(.35, .8, big));
+  }
+  else if (kind_ < 4.5) { c = vec3(.017, .016, .016) * (.8 + .6 * grain); gloss = .10; } else if (kind_ < 5.5) { c = (its.y > .5 && its.y < 1.5 ? vec3(.30, .215, .125) : vec3(.115, .062, .032)) * (.7 + .7 * texture(tile, vec2(q.z * 1.1, q.x * 6.)).g); gloss = .20; } else if (kind_ < 6.5) { c = vec3(.20, .20, .205) * (.7 + .5 * grain); gloss = .75; }
+  else if (kind_ < 7.5) { c = vec3(.42, .39, .33) * (.75 + .4 * grain); } else if (kind_ < 8.5) { c = vec3(.46, .31, .11); gloss = .7; } else if (kind_ < 9.5) { c = its.w > .5 ? vec3(.24, .075, .02) : vec3(.040, .028, .020); gloss = .05; } else { c = vec3(.30, .045, .035); }
+  return c;
+}
+vec3 around(vec3 m) { return mix(vec3(.085, .070, .046), zenith * .55 + rim * .62, smoothstep(-.35, .55, m.y)); }
+/* how much of the sky a place on him sees: under the arms, between the legs, below the cap */
+float open_() { float a = 1.; a *= mix(.55, 1., smoothstep(.10, .30, abs(q.x) + abs(q.z) + max(0., q.y - 1.05) * 3.)); a *= 1. - .45 * smoothstep(1.52, 1.47, q.y) * smoothstep(1.42, 1.47, q.y) * step(2.5, kind_); a *= 1. - .30 * smoothstep(1.66, 1.70, q.y) * step(2.5, kind_) * step(kind_, 3.5); a *= 1. - .3 * smoothstep(.98, .90, q.y) * step(.5, kind_) * step(kind_, 1.5) * smoothstep(.80, .92, q.y); return a; }
+vec3 lit_flesh(vec3 m0, float sunned, vec3 e) {
+  vec3 m = normalize(m0); if (dot(m, e) < -.15) m = -m; float gloss; vec3 g = m, dye = dressed(m, gloss, e); float a = open_(), on = max(dot(m, sun), 0.) * sunned; vec3 S = sunlight * vec3(2.9, 2.55, 2.1), h = normalize(sun + e);
+  bool skin = kind_ > 2.5 && kind_ < 3.5; vec3 c = dye * (S * (skin ? mix(vec3(on), vec3(max(dot(m, sun) * .8 + .2, 0.) * sunned), vec3(.7, .25, .12)) : vec3(on)) + around(m) * a);
+  float rough_ = gloss > .5 ? 60. : gloss > .08 ? 18. : 6.; vec3 tint = gloss > .5 ? dye * 2.2 : vec3(1.);
+  c += tint * gloss * (S * on * pow(max(dot(m, h), 0.), rough_) * (gloss > .5 ? 1.6 : .5) + around(reflect(-e, m)) * a * (gloss > .5 ? .8 : .10 + .5 * pow(1. - max(dot(m, e), 0.), 4.)));
+  /* the nap of the cloth takes the light at its edge */
+  if (kind_ < 1.5) c += dye * around(m) * a * 1.1 * pow(1. - max(dot(m, e), 0.), 3.); return c;
+}
+`;
+export const FLESH_VS = /* glsl */ `#version 300 es
+precision highp float; precision highp int;
+${TOLD}${LAND}${SOIL}${LIMBS}${THEM}
+uniform vec2 lens; out vec3 v; out vec3 n; out vec3 q; out vec4 its; out float kind_; out float over;
+void main() { there(v, n, q); its = vec4(play.w, look.x, look.y, look.w); kind_ = kind; over = under(man.xy); float z = dot(v, ahead); gl_Position = vec4(dot(v, right) / wide.x, dot(v, up) / wide.y, (z * (lens.y + lens.x) - 2. * lens.x * lens.y) / (lens.y - lens.x), z); }`;
+export const FLESH_FS = /* glsl */ `#version 300 es
+precision highp float; precision highp int;
+layout(location = 0) out vec4 seen; in float over;
+${TOLD}${SHADE}${THEIRS}${TURN}${DRESS}
+void main() { if (gone_()) discard; vec3 e = -normalize(v); seen = vec4(lit_flesh(n, over * theirs(v, .035, TURN) * behind(v, .03, .1, TURN), e), log2(length(v))); }`;
+export const FLESH_DARK_VS = /* glsl */ `#version 300 es
+precision highp float; precision highp int;
+${TOLD}${LAND}${SOIL}${LIMBS}${THEM}
+uniform vec3 castX, castY; uniform vec4 cast2; out float deep; out vec3 q; out float kind_;
+void main() { vec3 v, n; there(v, n, q); kind_ = kind; deep = dot(v, sun); gl_Position = vec4((vec2(dot(v, castX), dot(v, castY)) - cast2.xy) * cast2.zw, -deep / 120., 1.); }`;
+export const FLESH_DARK_FS = /* glsl */ `#version 300 es
+precision highp float; precision highp int;
+in float deep; in vec3 q; in float kind_; layout(location = 0) out vec4 seen;
+void main() { if (kind_ < .5) { float low = .985 - q.y; if (low > 0. && (q.z > -.035 - .10 * low || q.y < .60)) discard; } seen = vec4(deep, 1., 0., 1.); }`;
+/** himself: the same body, told in his own axes from the eye */
+export const MINE_VS = /* glsl */ `#version 300 es
+precision highp float; precision highp int;
+${TOLD}${HOLD}${LIMBS}
+uniform vec2 lens2; uniform vec3 own; out vec2 uv_; out vec3 v; out vec3 n; out vec3 q; out vec4 its; out float kind_;
+void main() { uv_ = sheet_; vec3 p, m; q = rest.xyz * (32767. / 16000.); moved(own.x, own.y, own.z, q, p, m); v = fromHis(vec3(-p.x, p.y, p.z) - nod); n = fromHis(vec3(-m.x, m.y, m.z)); its = vec4(.4, 3., 1., 0.); kind_ = kind; float z = dot(v, ahead); gl_Position = vec4(dot(v, right) / wide.x, dot(v, up) / wide.y, (z * (lens2.y + lens2.x) - 2. * lens2.x * lens2.y) / (lens2.y - lens2.x), z); }`;
+export const MINE_FS = /* glsl */ `#version 300 es
+precision highp float; precision highp int;
+layout(location = 0) out vec4 seen;
+${TOLD}${SHADE}${TURN}${DRESS}
+in vec2 uv_; uniform sampler2D hand, handN;
+/* a turn of the surface told by a picture, without its axes: they are found from what lies beside the point */
+vec3 bent(vec3 m, vec2 u, vec2 d) { vec3 px = dFdx(v), py = dFdy(v); vec2 ux = dFdx(u), uy = dFdy(u); vec3 a = cross(py, m), b = cross(m, px), T = a * ux.x + b * uy.x, B = a * ux.y + b * uy.y; float s = inversesqrt(max(max(dot(T, T), dot(B, B)), 1e-20)); return normalize(m + (T * d.x + B * d.y) * s); }
+void main() {
+  if (gone_()) discard; vec3 e = -normalize(v), m = normalize(n); if (dot(m, e) < 0.) m = -m; float lit = behind(v, .006, .02, TURN); vec3 S = sunlight * vec3(2.9, 2.55, 2.1), h = normalize(sun + e);
+  if (kind_ > 2.5 && kind_ < 3.5) {
+    /* his own hand, bare and cold: the lines and the freckles of a living one (field3d/living/hands.webp), knuckles and finger-ends red with the frost, clay from the staff in the folds */
+    vec3 t = pow(texture(hand, uv_).rgb * 2., vec3(2.4)), g = texture(handN, uv_).xyz * 2. - 1.; m = bent(m, uv_, g.xy * 2.0);
+    float clay = smoothstep(.52, .80, texture(tile, uv_ * 5.).r * .6 + .5 * (1. - g.z)); vec3 dye = vec3(.335, .215, .165) * t; dye = mix(dye, vec3(.36, .165, .13) * t, .28); dye = mix(dye, vec3(.10, .072, .050), .42 * clay);
+    float d = dot(m, sun), on = max(d, 0.) * lit; vec3 soft = vec3(max(d * .78 + .22, 0.), max(d * .90 + .10, 0.), max(d * .95 + .05, 0.)) * lit;
+    vec3 c = dye * (S * soft + around(m) * .92) + (S * on * pow(max(dot(m, h), 0.), 14.) * .13 + around(reflect(-e, m)) * (.02 + .16 * pow(1. - max(dot(m, e), 0.), 5.))) * (1. - .7 * clay); seen = vec4(c, 1.); return;
+  }
+  float cloth = step(kind_, .5), near2 = smoothstep(.0007, .0003, length(fwidth(q))); vec3 w = q * 2600.;   /* the twill of fine cloth, told only close by */
+  vec3 a = vec3(sin(w.x + w.y), sin(w.y + w.z), sin(w.z + w.x)); vec3 c = lit_flesh(normalize(m + cloth * near2 * .10 * a), lit, e); c *= 1. + cloth * near2 * .10 * a.x; seen = vec4(c, 1.);
+}`;
+export const MINE_DARK_VS = /* glsl */ `#version 300 es
+precision highp float; precision highp int;
+uniform vec3 sun; ${HOLD}${LIMBS}
+uniform vec3 castX, castY, own; uniform vec4 cast_; out float deep; out vec3 q; out float kind_;
+void main() { vec3 p, m; q = rest.xyz * (32767. / 16000.); moved(own.x, own.y, own.z, q, p, m); vec3 v = fromHis(vec3(-p.x, p.y, p.z) - nod); kind_ = kind; deep = dot(v, sun); gl_Position = vec4((vec2(dot(v, castX), dot(v, castY)) - cast_.xy) * cast_.zw, -deep / 40., 1.); }`;
+
 /** The fog in the hollows, at half the size: rgb its light, a what is still seen through it. */
 export const FOG_FS = /* glsl */ `#version 300 es
 precision highp float; precision highp int;
@@ -328,7 +466,7 @@ void main() {
     for (int i = 0; i < 26; i++) {
       vec3 p = eye + ray * (s0 + (float(i) + start) * len); float over = p.y - lie(p.xz); if (over < -.5 || over > smoke.w * 5.) continue;
       vec2 q = p.xz + vec2(.9, -.5) * time; float where = textureLod(tile, q / 340. + .13, 1.).r, a = textureLod(tile, vec2(q.x + .4 * p.y, q.y) / 61. + vec2(0., .012 * time), 1.).g, b = textureLod(tile, vec2(q.y - .5 * p.y, q.x) / 19. - vec2(.02 * time, 0.), 1.).g, off = (length(p.xz - eye.xz) - smoke.y) / smoke.z;
-      float tall_ = smoke.w * (.5 + 2.2 * a), d = smoke.x * smoothstep(.30, .56, where) * smoothstep(tall_, tall_ * .25, over + 2.2 * (b - .5)) * (.35 + 1.3 * b) * exp(-off * off); if (d <= 0.) continue;
+      float tall_ = smoke.w * (.5 + 2.2 * a), held_ = smoothstep(.24, .74, where + .10 * (a - .5)), d = smoke.x * (.05 + held_ * held_ * 1.6) * smoothstep(tall_, tall_ * .25, over + 2.2 * (b - .5)) * (.35 + 1.3 * b) * exp(-off * off); if (d <= 0.) continue;
       vec3 c = sunlight * under(p.xz) * (.62 + .5 * smoothstep(0., tall_, over)) * 1.05 + mix(zenith * .6 + rim * .62, dusk, .25) * mix(.6, 1., smoothstep(0., tall_, over));
       float cut = exp(-d * len); puffs += through * (1. - cut) * c; through *= cut;
     }
@@ -342,7 +480,7 @@ export const WHOLE_FS = /* glsl */ `#version 300 es
 precision highp float; precision highp int;
 in vec2 uv; out vec4 seen;
 ${SKY}
-uniform sampler2D heaps, land, mists, held; uniform vec2 grain; uniform vec4 fog; uniform float sharp; uniform vec3 eye;
+uniform sampler2D heaps, land, mists, held; uniform vec2 grain; uniform vec4 fog; uniform float sharp; uniform vec3 eye, steam;   /* his breath in the cold: how long out (0 … 1), how thick, its own number */
 ${BEYOND}
 ${LIDS}
 /* the pattern of the steps' beginnings is even over any nine neighbours: they are taken together */
@@ -357,6 +495,8 @@ void main() {
   else { float thick = fog.w * exp(-max(0., eye.y + ray.y * far * .5) / 180.); vec3 cut = exp(-far * thick * vec3(.85, 1., 1.22)); c = g.rgb * cut + air * (1. - cut); }
   vec4 m = before(mists, uv, g.a); c = c * m.a + m.rgb;
   vec4 f = texture(held, uv); c = c * (1. - f.a) + f.rgb;
+  if (steam.y > 0.) { float a = steam.x; vec2 o = s * vec2(wide.x / wide.y, 1.) - vec2(.10 * (steam.z - .5) - .30 * a, -1.12 + .62 * sqrt(a)); float r = .22 + .85 * a, w = textureLod(tile, o * .16 / (.6 + a) + steam.z + vec2(0., -.10 * a), 1.).g * .6 + textureLod(tile, o * .43 / (.6 + a) + steam.z * 3. - vec2(0., .2 * a), 1.).r * .4;
+    float d = steam.y * exp(-dot(o, o) / (r * r) * 1.6) * smoothstep(.22, .70, w + .10) * smoothstep(0., .10, a) * pow(1. - a, 1.4); c = mix(c, rim * .92 + sunlight * .30, d * .46); }
   c *= 1. - .12 * dot(s, s) * .5; float shut = shutAt(s); if (shut > 0.) c = mix(c, vec3(.02, .015, .013), shut);
   c *= 1.12; c = c / (1. + .22 * dot(c, vec3(.2126, .7152, .0722))); c = pow(clamp(c, 0., 1.), vec3(1. / 2.2));
   float n = fract(52.9829189 * fract(dot(gl_FragCoord.xy + 5.588238 * floor(mod(sharp * 60., 64.)), vec2(.06711056, .00583715)))); seen = vec4(c + (n - .5) / 200., 1.);

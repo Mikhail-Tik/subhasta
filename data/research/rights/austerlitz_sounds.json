@@ -168,6 +168,54 @@
    "used": [
     "знамя шумит"
    ]
+  },
+  {
+   "file": "large.flac",
+   "item": "https://archive.org/details/SSE_Library_CROWDS",
+   "name": "REACTION/CRWDReac_Large group of men cheer clap and whistle;_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "много мужчин протяжно кричат; слова не «ура»",
+   "thing": false,
+   "used": [
+    "батальон кричит"
+   ]
+  },
+  {
+   "file": "cowb.flac",
+   "item": "https://archive.org/details/SSE_Library_CROWDS",
+   "name": "ANGRY/CRWDAngr_Lynching crowd of cowboys yelling_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "толпа мужчин кричит под открытым небом; слова не «ура»",
+   "thing": false,
+   "used": [
+    "батальон кричит"
+   ]
+  },
+  {
+   "file": "cheer.flac",
+   "item": "https://archive.org/details/SSE_Library_CROWDS",
+   "name": "CHEERING/CRWDCheer_Small group men cheering; encouraging_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "несколько мужчин кричат, подбадривая; слова не «ура»",
+   "thing": false,
+   "used": [
+    "первые голоса"
+   ]
+  },
+  {
+   "file": "equip.flac",
+   "item": "https://archive.org/details/Red_Library_Footsteps_4",
+   "name": "R24-02-Men Moving Forward with Equipment.flac",
+   "by": "звуковой архив USC (Sunset Editorial), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "мужчины идут со снаряжением",
+   "thing": true,
+   "used": [
+    "снаряжение бегущих"
+   ]
   }
  ]
 }

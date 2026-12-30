@@ -38,12 +38,28 @@ ground = gl.vertex_array(land_p, [(gl.buffer(read('net').tobytes()), '2f', 'at')
 r = read('roots'); grass = gl.vertex_array(grass_p, [(gl.buffer(read('blade').tobytes()), '2f', 'blade'), (gl.buffer(r.tobytes()), '4f/i', 'root')])
 thing_p, men_p = prog('THING_VS', 'THING_FS'), prog('MEN_VS', 'MEN_FS'); th = read('things'); FOLK = read('folk').reshape(len(plan['frames']), -1); folk_b = gl.buffer(reserve=FOLK.shape[1] * 4, dynamic=True)
 laid = gl.vertex_array(thing_p, [(gl.buffer(th.tobytes()), '3f 3f 4f 2f', 'spot', 'face', 'paint', 'stand')]); folk_v = gl.vertex_array(men_p, [(gl.buffer(np.array([-1, 0, 1, 0, -1, 1, 1, 1], 'f4').tobytes()), '2f', 'corner'), (folk_b, '4f 3f/i', 'man', 'more')])
-TEX = {'men': men, 'tile': tile, 'soil': soil, 'near_': near_, 'wide_': wide_, 'heaps': heaps, 'mists': mists, 'land': land, 'held': held, 'dark': dark, 'eagle': eagle, 'leaf': leaf, 'band': band}
+# living men: one dressed body, drawn for everyone who wears that part of the dress
+F = plan['flesh']; limbs = gl.texture((F['bones'] * 3, F['rows']), 4, read('flesh_told').tobytes(), dtype='f4'); limbs.filter = (moderngl.NEAREST, moderngl.NEAREST)
+flesh_p, fdark_p, mine_p, mdark_p = prog('FLESH_VS', 'FLESH_FS'), prog('FLESH_DARK_VS', 'FLESH_DARK_FS'), prog('MINE_VS', 'MINE_FS'), prog('MINE_DARK_VS', 'FLESH_DARK_FS')
+npos = np.c_[read('flesh_pos', 'i2').reshape(-1, 3), np.zeros(len(read('flesh_kind', 'u1')), 'i2')].astype('f4') / 32767.; body = gl.buffer(np.c_[npos, read('flesh_nor', 'i1').reshape(-1, 4) / 127., read('flesh_bone', 'u1').reshape(-1, 4), read('flesh_weight', 'u1').reshape(-1, 4) / 255., read('flesh_kind', 'u1'), read('flesh_uv', 'u2').reshape(-1, 2) / 65535.].astype('f4').tobytes())
+PEOPLE = read('people').reshape(-1, 12); crowd_b = gl.buffer(reserve=48 * 128, dynamic=True); order = gl.buffer(read('flesh_index', 'u4').tobytes()); B5 = ('rest', 4), ('face', 4), ('bone', 4), ('hang', 4), ('kind', 1), ('sheet_', 2); I3 = ('man', 4), ('play', 4), ('look', 4)
+def hung(p, inst):
+    a = [(body, ' '.join(f'{n}f' if k in p else f'{4 * n}x' for k, n in B5), *[k for k, _ in B5 if k in p])]; return gl.vertex_array(p, a + ([(crowd_b, ' '.join(f'{n}f' if k in p else f'{4 * n}x' for k, n in I3) + '/i', *[k for k, _ in I3 if k in p])] if inst else []), order)
+flesh_v, fdark_v, mine_v, mdark_v = hung(flesh_p, 1), hung(fdark_p, 1), hung(mine_p, 0), hung(mdark_p, 0)
+def everyone(p, v, u, f, only=None):
+    tell(p, u)
+    for n, (a, c) in f['crowd'].items():
+        if not c or (only and n not in only): continue
+        crowd_b.write(PEOPLE[a // 12:a // 12 + c].tobytes()); 
+        if 'cap' in p: p['cap'].value = float(n == 'cap')
+        v.render(moderngl.TRIANGLES, vertices=F['sets'][n][1], first=F['sets'][n][0], instances=c)
+dark2 = gl.texture((3072, 1024), 4, dtype='f2'); dark2.filter = (moderngl.NEAREST, moderngl.NEAREST); dark2.repeat_x = dark2.repeat_y = False; dark2_f = gl.framebuffer([dark2], gl.depth_renderbuffer((3072, 1024)))
+TEX = {'hand': picture('hands.webp'), 'handN': picture('hands-n.webp'), 'limbs': limbs, 'dark2': dark2, 'men': men, 'tile': tile, 'soil': soil, 'near_': near_, 'wide_': wide_, 'heaps': heaps, 'mists': mists, 'land': land, 'held': held, 'dark': dark, 'eagle': eagle, 'leaf': leaf, 'band': band}
 def tell(p, u):
     i = 0
     for k in p:
         if k in TEX: TEX[k].use(i); p[k].value = i; i += 1
-        elif k in u: p[k].value = tuple(u[k]) if isinstance(u[k], list) else u[k]
+        elif k in u: p[k].value = [tuple(x) for x in u[k]] if isinstance(u[k], list) and isinstance(u[k][0], list) else tuple(u[k]) if isinstance(u[k], list) else u[k]
 film = out.endswith('.mp4')
 if film:
     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-', '-vf', 'vflip,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
@@ -53,10 +69,11 @@ t0 = time.time()
 for i, f in enumerate(plan['frames']):
     u = {**f, 'nearAt': plan['nearAt'], 'wideAt': plan['wideAt'], 'staffAxis': [f['bodyRight'][k] * f['staffDown'][0] + (f['staffDown'][1] if k == 1 else 0) + f['bodyAhead'][k] * f['staffDown'][2] for k in range(3)], 'lens': plan['lens'], 'lens2': plan['lens2'], 'patch_': plan['patch'], 'tall': float(H), 'sheet': plan['sheet'], 'grain': [1 / hw, 1 / hh]}
     cloth.write(cloths.read(one_)); ends.write(cloths.read(two_)); folk_b.write(FOLK[i].tobytes()); gl.disable(moderngl.BLEND); gl.enable(moderngl.DEPTH_TEST)
-    dark_f.use(); dark_f.clear(-1e3, 0, 0, 1, depth=1.); tell(dark_p, {**u, 'silk': 1.}); silk_d.render(); tell(dark_p, {**u, 'silk': 0.}); pole_d.render()
-    gl.enable(moderngl.BLEND); gl.blend_func = moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA; own.use(); own.clear(0, 0, 0, 0, depth=1.); tell(held_p, {**u, 'silk': 1.}); silk_v.render(); tell(held_p, {**u, 'silk': 0.}); pole_v.render(); tell(held_p, {**u, 'silk': 2.}); ends_v.render(); gl.copy_framebuffer(held_f, own)
+    dark_f.use(); dark_f.clear(-1e3, 0, 0, 1, depth=1.); tell(dark_p, {**u, 'silk': 1.}); silk_d.render(); tell(dark_p, {**u, 'silk': 0.}); pole_d.render(); tell(mdark_p, u); [mdark_v.render(moderngl.TRIANGLES, vertices=F['sets'][n][1], first=F['sets'][n][0]) for n in ('own', 'crown', 'hat')]
+    dark2_f.use(); dark2_f.clear(-1e3, 0, 0, 1, depth=1.); everyone(fdark_p, fdark_v, u, f)
+    gl.enable(moderngl.BLEND); gl.blend_func = moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA; own.use(); own.clear(0, 0, 0, 0, depth=1.); tell(held_p, {**u, 'silk': 1.}); silk_v.render(); tell(held_p, {**u, 'silk': 0.}); pole_v.render(); tell(mine_p, u); mine_v.render(moderngl.TRIANGLES, vertices=F['sets']['own'][1], first=F['sets']['own'][0]); tell(held_p, {**u, 'silk': 2.}); ends_v.render(); gl.copy_framebuffer(held_f, own)
     gl.disable(moderngl.DEPTH_TEST | moderngl.BLEND); heap_f.use(); tell(heap_p, u); full(heap_p)
-    many.use(); many.clear(0, 0, 0, 15.6, depth=1.); gl.enable(moderngl.DEPTH_TEST); tell(land_p, u); ground.render(); tell(thing_p, u); laid.render(); tell(men_p, u); folk_v.render(moderngl.TRIANGLE_STRIP, instances=plan['folks'])
+    many.use(); many.clear(0, 0, 0, 15.6, depth=1.); gl.enable(moderngl.DEPTH_TEST); tell(land_p, u); ground.render(); tell(thing_p, u); laid.render(); everyone(flesh_p, flesh_v, u, f); tell(men_p, u); folk_v.render(moderngl.TRIANGLE_STRIP, instances=plan['folks'])
     for size, inner in ((plan['patch'], 0.), (plan['patch'] * 5., plan['patch'] * .8)): tell(grass_p, {**u, 'patch_': size, 'inner': inner}); grass.render(moderngl.TRIANGLE_STRIP, instances=len(r) // 4)
     gl.copy_framebuffer(one, many); gl.disable(moderngl.DEPTH_TEST)
     mist_f.use(); tell(fog_p, u); full(fog_p); pf.use(); tell(whole_p, u); full(whole_p)
