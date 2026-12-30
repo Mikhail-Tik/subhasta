@@ -88,7 +88,7 @@ describe('the figure each man is given', () => {
     crowd.set(row, { x: 0, z: 0, yaw: 0, form: 'open', gait: 'halt', odometer: 0, alive: 1 });
     const last = slotOf('open', 239, seedOf(row, 239), 240, g), eye = new THREE.PerspectiveCamera(); eye.position.set(last.x + 5, 1.7, last.z);
     crowd.update(eye, 0);
-    expect(last.x).toBeGreaterThan(800);           /* the unit's own point is far beyond the flat figures' distance */
+    expect(last.x).toBeGreaterThan(150);           /* the unit's own point is far beyond the distance of the near figures, 95 m (L-128: an open order is no wider than 190 m of foot) */
     expect(crowd.drawn.hero).toBeGreaterThan(0);
     crowd.set(row, { x: 0, z: 0, yaw: 0, form: 'line', formTo: 'open', blend: 0.9, toX: 0, toZ: 0, gait: 'halt', odometer: 0, alive: 1 });
     crowd.update(eye, 0);
