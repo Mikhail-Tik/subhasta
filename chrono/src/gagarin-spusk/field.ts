@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {batch,box,cable,disc,enamel,finishes,group,part,ring} from '../gagarin-1961/workshop';
+import {batch,box,cable,disc,enamel,finishes,group,ring} from '../gagarin-1961/workshop';
 import {rod,steel,type Look} from '../gagarin-1961/outdoors';
 import {level} from '../gagarin-1961/plough';
 import {gloves} from '../gagarin-1961/gloves';
