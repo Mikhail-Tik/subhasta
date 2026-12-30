@@ -9028,3 +9028,10 @@
 - 30 декабря · **готово к проверке на Mac**. Версия `7cf33d5f`, запись `5a22f56f`. [Урок одним файлом](chrono/briefs/fizika-nyuton/etalon/urok.html) · [Путь от сада до Луны, 3 мин 02 с](chrono/briefs/fizika-nyuton/etalon/brosai.mp4) · [Действия новичка](chrono/briefs/fizika-nyuton/etalon/novichok.html) · [Лист учителя](chrono/briefs/fizika-nyuton/etalon/uchitel.pdf) · [Умение, источники и замеры](chrono/briefs/fizika-nyuton/etalon/README.md).
 - Подобрать замах, поймать яблоко с другой стороны Земли и на МКС без подсказки оставить его рядом с ладонью. Можно промахнуться и вернуться к любому моменту полёта. В сборке ветки вход `/chrono/?all#nyuton`, проверка `/chrono/#proverka`.
 - [Проверки](chrono/briefs/fizika-nyuton/etalon/proverki.md) · типы, 40 тестов сцены, три проверки прав, pack и вход под замком прошли. Четыре сбоя в полном Vitest, все четыре прошли отдельно без смены порогов. В walk 19 из 21 (D-81 и D-77). У smooth код 0 на программной графике. Жду слова Михаила после пробы на Mac, в main не вливаю.
+
+### PHY-4 P1 Бросай · ночной шаг
+- status: claimed
+- owner: Codex · 2026-12-30 UTC
+- branch: `codex/fizika-nyuton`
+- files: `chrono/src/newton/**`, `chrono/tests/newton*.test.ts`, `chrono/briefs/fizika-nyuton/noch/**`
+- Продолжение PHY-3 с проходом `5a22f56f` и его сдачей `08a7589c`. Полёт у яблока, ловля, обратная задача на МКС, сад и Луна. Без новых мест, только своя ветка до проверки Михаилом.
