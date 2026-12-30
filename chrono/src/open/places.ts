@@ -38,7 +38,7 @@ const gallium = import.meta.glob<{ gallium: (host: HTMLElement) => Promise<unkno
 export const PLACES: readonly Place[] = [
   {
     id: 'gonets', hash: 'courier', name: 'Гонец', when: 'Бородино, 27 августа 1812', you: 'Ты везёшь весть государю',
-    go: 'В дорогу', wait: 'Седлаем коня', picture: gonets, focus: '52% 50%',
+    go: 'В дорогу', wait: 'Седлаем коня', picture: gonets, focus: '45% 50%',
     open: () => import('../field3d/courier').then((m) => m.startCourier),
   },
   {

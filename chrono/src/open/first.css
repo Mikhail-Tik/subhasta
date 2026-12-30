@@ -5,7 +5,7 @@
 .op-door[data-place=gonets]{background:linear-gradient(#c9a99b,#6b5749 45%,#33271f)}
 .op-door[data-place=gallij]{background:radial-gradient(#b06a45,#3b1e12)}
 .op-door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .4s}
-.op-door::after{content:'';position:absolute;inset:0;background:linear-gradient(#1a0f0759,transparent 22%,transparent 38%,#1a0f07a6 72%,#1a0f07e6);transition:opacity .5s}
+.op-door::after{content:'';position:absolute;inset:0;background:linear-gradient(#1a0f074d,transparent 20%),radial-gradient(ellipse 92% 78% at 0 100%,#1a0f07eb,#1a0f07b8 45%,transparent);transition:opacity .5s}
 .op-words{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:clamp(26px,8vh,110px);display:flex;flex-direction:column;align-items:flex-start;transition:opacity .3s}
 .op-words small{font:500 clamp(14px,1.2vw,28px)/1.3 var(--sans);color:#ffe0b0}
 .op-words b{margin:.1em 0 .12em -.04em;font:500 clamp(54px,7.4vw,170px)/.95 var(--serif)}
@@ -31,6 +31,7 @@ a.op-door:focus-visible i{outline:3px solid #fff;outline-offset:4px}
 /* телефон и любой высокий экран: один вход над другим */
 @media (max-aspect-ratio:1/1){
   .op{flex-direction:column}
+  .op-door[data-place=gallij] img{top:-25%;height:125%}   /* капля выше слов */
   .op-words,.op-door em{bottom:clamp(18px,3.4vh,60px)}
   .op-words b{font-size:clamp(46px,12.5vw,150px)}
   .op-words span{font-size:clamp(17px,4.4vw,40px)}

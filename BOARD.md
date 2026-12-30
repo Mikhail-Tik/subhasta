@@ -32,7 +32,7 @@
 ### V-1 P0 Два входа на первом экране, остальное спрятано одним списком
 - status: claimed · на ветке, ждёт просмотра координатора и автора; в `main` не сливать без их слова
 - owner: Claude, поток «Два входа» · 2026-12-30 UTC · branch: `claude/dva-vhoda`
-- files: `chrono/src/open/**`, `chrono/tests/open-places.test.ts`, `chrono/index.html`, `chrono/tools/pack.mjs` (что просится заранее),
+- files: `chrono/src/open/**`, `chrono/tests/open-places.test.ts`, `chrono/tools/shots-doors.mjs`, `chrono/index.html`, `chrono/tools/pack.mjs` (что просится заранее),
   адрес `?all` в `chrono/tools/{demo-walk,smooth,measure,showcase-walk,shots-people,shots-timemachine,gagarin-1961,zhizn-check,vostok-flight}.mjs`,
   `chrono/src/ui/room.ts` (одна строка: адрес не теряет `?all`), две строки реестра прав
 - что: посетитель видит Гонца и Галлий и больше ничего. Список открытых мест один: `chrono/src/open/places.ts`; вернуть место = одна строка.
