@@ -29,7 +29,7 @@ function elbow(hand:T.Object3D,side:number){
     const fabric=mesh.material=mesh.material.clone();
     fabric.onBeforeCompile=(shader:T.WebGLProgramParametersWithUniforms)=>{
       Object.assign(shader.uniforms,{joint:{value:pivot},axis:{value:axis},bend:{value:bend},stretch});
-      shader.vertexShader='uniform mat3 bend;uniform vec3 joint,axis;uniform float stretch;\\n'+shader.vertexShader
+      shader.vertexShader='uniform mat3 bend;uniform vec3 joint,axis;uniform float stretch;\n'+shader.vertexShader
         .replace('#include <beginnormal_vertex>',`#include <beginnormal_vertex>
           float fold=smoothstep(186.,343.,-position.y);
           objectNormal=normalize(mix(objectNormal,bend*objectNormal,fold));`)
