@@ -1368,11 +1368,11 @@ export class Army {
       near.push(...round.sort((p, q) => p.d - q.d).slice(0, 3));
       if (foot && clear > RIDE.short + 45) near.push({ e: foot, d: clear, yaw: l.yaw });
       if (!near.length) continue;
-      const line = horse.filter((q) => q.a === l.a && q.i === l.i), turn = ((l.at * 5 + Math.floor(hash11(this.index.get(l.a)! * 3.3 + l.i * 1.7) * line.length)) % line.length) / line.length;
+      const fits = new Map<string, boolean>(), line = horse.filter((q) => q.a === l.a && q.i === l.i), turn = ((l.at * 5 + Math.floor(hash11(this.index.get(l.a)! * 3.3 + l.i * 1.7) * line.length)) % line.length) / line.length;
       for (let n = 0, at = l.from + 40 + turn * RIDE.again; at < l.to; n++, at += RIDE.again * (0.8 + 0.4 * hash11(l.part.seed * 5.3 + n * 0.37))) {
         const h = (k: number): number => hash11(l.part.seed * 4.1 + n * 0.61 + k + l.from * 1.3e-3);
         tries: for (const { e, d, yaw, past } of near) for (const back of e.part.kind === 'horse' ? [RIDE.behind, 50] : [RIDE.behind]) {
-          if (past) { let me: Ride | null = null; for (let w = 0; !me && w < RIDE.again * 0.8; w += 75) me = this.atSquare(l, at + w, e, d, yaw, all, h, (r) => r.to < l.to - 20 && idle(l.part, r.at - 40, r.to + 30), ground); if (me) { taken.get(l.part)!.push([me.at, me.to]); (this.fights.get(l.part) ?? this.fights.set(l.part, []).get(l.part)!).push(me); break tries; } continue; }
+          if (past) { let me: Ride | null = null; const rides = new Map<string, Ride>(); for (let w = 0; !me && w < RIDE.again * 0.8; w += 75) me = this.atSquare(l, at + w, e, d, yaw, all, h, (r) => r.to < l.to - 20 && idle(l.part, r.at - 40, r.to + 30), ground, fits, rides); if (me) { taken.get(l.part)!.push([me.at, me.to]); (this.fights.get(l.part) ?? this.fights.set(l.part, []).get(l.part)!).push(me); break tries; } continue; }
           const on = e.part.kind === 'horse', clash = on ? Math.round(320 + 180 * h(0.7)) / 10 : 0, wins = ((this.fights.get(l.part)?.length ?? 0) + (hash11(l.part.seed * 4.1 + 0.3) < 0.5 ? 1 : 0)) % 2 === 0;   // «с переменным успехом»: by turns
           /* who attacks rides the longer way; the two halt on both sides of one point, `gap` from it each */
           const all_ = d - 2 * MIX.gap, mine = on ? Math.max(12, all_ * (0.5 + 0.12 * h(0.9))) : Math.min(d - RIDE.short, this.toChain(l, d, at) - RIDE.chain), theirs = all_ - mine;
@@ -1408,19 +1408,24 @@ export class Army {
     if (this.standing.near(b, lo, hi).some((t) => touch(b, t) && !touch(t, own)) || !ground.free(b, lo, hi, 0, e.part) || !this.open(e, -2 * half - 1, half + 1) || !this.clear(e, -2 * half - 1, 0, half + 1)) return null;
     return { from, to, b };
   }
-  private atSquare(l: Holds, at: number, e: Holds, d: number, yaw: number, all: readonly Holds[], h: (k: number) => number, may: (r: Ride) => boolean, ground: Taking): Ride | null {
+  private atSquare(l: Holds, at: number, e: Holds, d: number, yaw: number, all: readonly Holds[], h: (k: number) => number, may: (r: Ride) => boolean, ground: Taking, fits: Map<string, boolean>, rides: Map<string, Ride>): Ride | null {
     /* (a square they come at aslant shows them a corner) */
     const half = this.halfOf(e.part), r = half * (Math.abs(Math.cos(yaw - e.yaw)) + Math.abs(Math.sin(yaw - e.yaw))) + PAST.clear, s = Math.sin(yaw), c = Math.cos(yaw), past = h(0.33) < AT_SQUARE.past;
     for (const [beyond, back_] of (past ? PAST.beyond : [-half - AT_SQUARE.short]).flatMap((b) => [[b, 50 + 30 * h(0.51)], [b, 0]] as const)) {
-      const me = this.rideFor(l, at, yaw, d + beyond, 0, false, 0, back_, { d, r }); if (!may(me)) return null;
+      /* (the same ride at another hour) */
+      const is = `${beyond}:${back_}`, one_ = rides.get(is) ?? rides.set(is, this.rideFor(l, at, yaw, d + beyond, 0, false, 0, back_, { d, r })).get(is)!, me = { ...one_, at, halt: at + one_.halt - one_.at, to: at + one_.to - one_.at }; if (!may(me)) return null;
+      /* the way is free but for the two themselves, and for the chains of those who have taken theirs in */
+      const wide = Math.max(l.part.front / 2 + 5, r + 20), lane = groundBlock(l.x + (s * (d + beyond + 14)) / 2, l.z - (c * (d + beyond + 14)) / 2, yaw, wide, (d + beyond + 14) / 2), rear = groundBlock(l.x - (Math.sin(l.yaw) * me.behind) / 2, l.z + (Math.cos(l.yaw) * me.behind) / 2, l.yaw, l.part.front / 2 + 4, me.behind / 2);
+      const own = [l, e].map((q) => groundBlock(q.x, q.z, q.yaw, 1, 0.3)), shut = (b: Block): boolean => this.standing.near(b, me.at, me.to).some((t) => touch(b, t) && !own.some((o) => touch(t, o)));
+      /* what never changes about that ground is looked at once; the hour of it comes last, it costs the most */
+      const key = `${e.part.row}:${e.i}:${beyond}:${me.behind}`; let fit = fits.get(key);
+      if (fit === undefined) fits.set(key, (fit = this.open({ x: l.x, z: l.z, yaw }, d + beyond + 14, wide) && this.open(l, -me.behind, l.part.front / 2 + 4) && this.clear({ x: l.x, z: l.z, yaw }, 0, d + beyond + 14, wide) && this.clear(l, -me.behind, 0, l.part.front / 2 + 4)));
+      if (!fit) continue;
+      if (shut(lane) || shut(rear) || !ground.free(lane, me.at, me.to, 0, e.part) || !ground.free(rear, me.at, me.to, 0)) continue;
       /* when they are so far from their place, on the way out and on the way back */
       const when = (gone: number, home: boolean): number => { for (let t = home ? me.halt : me.at; t < (home ? me.to : me.halt); t += 0.5) { const q = this.rodeOut(me, t - me.at); if (home ? q <= gone : q >= gone) return t; } return home ? me.to : me.halt; };
       const back = when(d - r - 110, true), from = me.at - SQUARE.form, to = back + SQUARE.calm + SQUARE.form, down: [number, number] = [when(d - r - 170, false), back];
       const its = this.canSquare(e, from, to, ground); if (!its) return null;
-      /* the way is free but for the two themselves, and for the chains of those who have taken theirs in */
-      const wide = Math.max(l.part.front / 2 + 5, r + 20), lane = groundBlock(l.x + (s * (d + beyond + 14)) / 2, l.z - (c * (d + beyond + 14)) / 2, yaw, wide, (d + beyond + 14) / 2), rear = groundBlock(l.x - (Math.sin(l.yaw) * me.behind) / 2, l.z + (Math.cos(l.yaw) * me.behind) / 2, l.yaw, l.part.front / 2 + 4, me.behind / 2);
-      const own = [l, e].map((q) => groundBlock(q.x, q.z, q.yaw, 1, 0.3)), shut = (b: Block): boolean => this.standing.near(b, me.at, me.to).some((t) => touch(b, t) && !own.some((o) => touch(t, o)));
-      if (shut(lane) || shut(rear) || !ground.free(lane, me.at, me.to, 0, e.part) || !ground.free(rear, me.at, me.to, 0) || !this.open({ x: l.x, z: l.z, yaw }, d + beyond + 14, wide) || !this.open(l, -me.behind, l.part.front / 2 + 4) || !this.clear({ x: l.x, z: l.z, yaw }, 0, d + beyond + 14, wide) || !this.clear(l, -me.behind, 0, l.part.front / 2 + 4)) continue;
       /* the battalions beside it in the line form too, each a little later than the last */
       const form: { e: Holds; it: { from: number; to: number; b: Block } }[] = [{ e, it: its }];
       for (const q of all) if (q !== e && q.a === e.a && q.i === e.i && q.part.kind === 'foot' && Math.hypot(q.x - e.x, q.z - e.z) < AT_SQUARE.beside) { const w = 9 * hash11(q.part.seed * 7.9), it = this.canSquare(q, from + w, to + w, ground); if (it) form.push({ e: q, it }); }
@@ -1667,7 +1672,7 @@ export class Army {
     const crush = (row: Row, gate: Omit<Gate, 't' | 'closing'> | null, cut: Through): number => {
       const [x0, x1, z0, z1] = row.box, c = Math.cos(row.yaw), s = Math.sin(row.yaw), big = blockOf(row, [x0 - 30, x1 + 30, z0 - 30, z1 + 30]), its = going.near(big, cut.from, cut.to) as (Block & { from: number; to: number; own: Goer })[], form: Formation = row.dense ? 'column' : 'line', lines = { ...row.part.spec, crewPerGun: 8 };
       let n = 0;
-      for (let x = x0 + 0.5; x < x1; x += 1.2) for (let z = z0 + 0.5; z < z1; z += 1.2) {
+      for (let x = x0 + 0.5; x < x1; x += 1.8) for (let z = z0 + 0.5; z < z1; z += 1.8) {
         const q = gate && gateOf({ ...gate, t: 999, closing: false }, form, row.part.men, lines, x, z, 0.5, row.horse), u = x + (q?.x ?? 0), v = z + (q?.z ?? 0), X = row.x + c * u - s * v, Z = row.z + s * u + c * v;
         for (const b of its) { const dx = X - b.x, dz = Z - b.z; if (Math.abs(dx * b.c + dz * b.s) < b.hx && Math.abs(-dx * b.s + dz * b.c) < b.hz) n += Math.min(b.to, cut.to) - Math.max(b.from, cut.from); }
       }
@@ -1679,7 +1684,7 @@ export class Army {
       const plan = (cut: Through, row: Row, by: readonly Goer[]): { open: number; shut: number; gate: Opening } | null => {
         /* L-132: nor do they step out of one column's way into another's: of the ways to open, the one that leaves fewest under anybody's feet, and none that helps nobody */
         const clear = (b: Block): boolean => rows.free(b, Math.max(row.from, cut.from - 40), Math.min(row.to, cut.to + 40), 0.2, row), apart = (b: Block): boolean => clear(b) && !going.near(b, cut.from, cut.to).some((t) => touch(b, t) && !by.includes((t as Block & { own: Goer }).own));
-        const shut0 = crush(row, null, cut), ways = [openFor(cut, row, apart), openFor(cut, row, clear)].flatMap((q) => (q ? [{ ...q, n: crush(row, q.gate, cut) }] : [])).sort((p, q) => p.n - q.n), way = ways[0] && ways[0].n < shut0 * 0.7 ? ways[0] : null;
+        const strict = openFor(cut, row, apart), loose = openFor(cut, row, clear), ways = [strict, ...(strict && loose && strict.gate.split === loose.gate.split && strict.gate.mode === loose.gate.mode ? [] : [loose])].flatMap((q) => (q ? [{ ...q, n: crush(row, q.gate, cut) }] : [])).sort((p, q) => p.n - q.n), way = ways[0] && ways[0].n < crush(row, null, cut) * 0.7 ? ways[0] : null;
         if (!way) return null;
         const need = GATE.late + way.far / (row.horse ? GATE.horse : GATE.foot) + 1, open = Math.max(row.from, cut.from - need), shut = Math.min(row.to, Math.max(cut.to, open + need) + need);
         return shut - open < need * 1.6 || strikes.some((e) => e.at - 20 < shut && e.at + e.out + CLASH + BACK_FOR + 20 > open) ? null : { open, shut, gate: way.gate };
