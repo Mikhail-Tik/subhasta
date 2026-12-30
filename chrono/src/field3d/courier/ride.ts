@@ -71,6 +71,9 @@ export class Ride {
   yaw = origin.yaw;
   speed = 0;
   urgency = 1;
+  care = 1;
+  listen = 0;
+  delivery = 0;
   turn = 0;
   gait = 0;
   cycle = 0;
@@ -155,7 +158,7 @@ export class Ride {
     const resistance = this.surface === 'grass' ? .114 : this.surface === 'wood' ? .28 : .012;
     const rate = 1 - far * (resistance + this.exertion * .086);
     const limit = Math.sqrt(Math.max(0, 9 * (town - this.x))) + (Math.sin(this.yaw) > -.1 ? 6 : 0);
-    this.speed = approach(this.speed, Math.min(limit, pace[target] * rate * (target===3 ? this.urgency : 1)), (target === 0 ? 7.8 : 4.6) * tick);
+    this.speed = approach(this.speed, Math.min(limit, pace[target] * rate * (target===3 ? this.urgency : target===1 ? this.care : 1)), (target === 0 ? 7.8 : 4.6) * tick);
     this.turn = steer * 1.52 / (1 + .14 * this.speed);
     const angle = this.yaw + this.turn * tick;
     if (angle===this.yaw || this.clear(this.x, this.z, angle)) this.yaw = angle;
@@ -178,7 +181,7 @@ export class Ride {
     const moving = this.speed > .001 || this.turn !== 0;
     const mode = this.speed > 4.12 ? 3 : this.speed > 2.15 ? 2 : moving ? 1 : 0;
     const stepRate = 1 + far * (this.surface === 'wood' ? .08 : this.surface === 'grass' ? -.046 : -.017 - .055 * this.exertion);
-    const hz = frequency[mode] * stepRate * (1 + .82 * Math.max(0,this.speed / pace[3] - 1));
+    const hz = frequency[mode] * stepRate * (mode===1?.33+.67*this.care:1) * (1 + .82 * Math.max(0,this.speed / pace[3] - 1));
     this.cycle += hz * tick;
     this.blend = approach(this.blend, moving ? 1 : 0, tick * 4.2);
     const phase = this.cycle * tau;

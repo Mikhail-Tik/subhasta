@@ -303,7 +303,7 @@ export function mount(u: Air, assets: Wardrobe) {
     turn.set(-.026 + .054 * Math.sin(.84 * t) + .033 * Math.sin(t * 1.93), -.082 - .057 * Math.sin(t * .78), .013 * Math.sin(1.81 * t));
     if (ride) {
       turn.x = .45 * turn.x + ride.hands * 1.56 - ride.pitch * .38 - ride.exertion * (.167 + .037 * Math.sin(ride.breath * 1.78));
-      turn.y = .35 * turn.y + ride.turn * .138 - ride.thirst*.255;
+      turn.y = .35 * turn.y + ride.turn * .138 - ride.thirst*.255-.249*ride.listen;
       const w=ride.water;
       turn.x-=.187*ride.thirst;
       turn.x+=(-.607-turn.x+.018*Math.sin(ride.breath*4.3)*w.contact)*w.drink;
@@ -472,6 +472,8 @@ const coatShader = /* glsl */ `
       vec3 fur=mix(c,vec3(dot(c,vec3(.31,.53,.16))),.153)*vec3(.72,.84,.82);
       float roots=smoothstep(1.41,1.72,rest.y)*smoothstep(-1.09,-.9,rest.z)*(1.-smoothstep(.018,.074,abs(rest.x)));
       fur*=1.-.54*roots;
+      float chest=(1.-smoothstep(1.17,1.58,rest.y))*smoothstep(-1.04,-.76,rest.z);
+      fur*=mix(vec3(1.),vec3(.65,.846,.67),chest);
       vec3 fill=vec3(.29,.319,.36)+max(0.,n.y)*vec3(.24,.306,.442)
         +vec3(.56,.406,.236)*smoothstep(-.39,.94,dot(sky,n))
         +amber*.42*max(0.,dot(fire,n));

@@ -21,6 +21,7 @@ import { camp, courier } from './camp';
 import { card } from './card';
 import { message } from './message';
 import { controls } from './controls';
+import { dispatch } from './dispatch';
 import { Guide } from './guide';
 import { mount } from './horse';
 import { land, wood } from './land';
@@ -103,7 +104,7 @@ export async function startCourier(host: HTMLElement) {
   const journey = new Journey(course());
   let guide = new Guide(journey);
   await breathe();
-  const folk = roadfolk(scene, camera, u);
+  const folk = roadfolk(scene, camera, u), letter=dispatch(scene);
   const water=watering(scene,camera,u),handle=new T.Vector3();
   const roadView=new T.Frustum(),projection=new T.Matrix4();
   let riding = false, observer: Mark | undefined;
@@ -122,7 +123,7 @@ export async function startCourier(host: HTMLElement) {
     const bit = horse.pose(s, ride);
     if (observer) frame(observer);
     else if (riding) optics.focus(journey.frame(camera, horse.mesh), journey.side ? .38 : .026 + .15 * journey.back);
-    const grip = man.pose(s, horse.mesh, ride, journey.progress, !observer && journey.eyes, watch.lift, handleAt(journey,bit,handle),watch.spin,watch.nod);
+    const grip = man.pose(s, horse.mesh, ride, journey.progress, !observer && journey.eyes, watch.lift, handleAt(journey,bit,handle),watch.spin,watch.nod,ride?.delivery ? letter.reach(ride):undefined);
     const range = site.update(journey, grip.right, s,warm);
     if (range) optics.focus(range, .119-.113*watch.iris);
     const nearWater=water(journey,grip.right,bit,s,warm);
@@ -153,6 +154,7 @@ export async function startCourier(host: HTMLElement) {
     leather.update(bit, grip.right, s, grip.left, grip.split, grip.reverse);
     mist.update(bit, s+(ride ? ride.breath-ride.elapsed : 0),ride?.water.drink);
     folk.update(journey,s);
+    letter.show(ride?.delivery??0,grip.right,folk.palm,warm);
     atFire(s, ride?.columnTime, false, ride?.reactions, ride?.passage.motion,ride?.queue);
   }
   const cue=new T.Vector3();

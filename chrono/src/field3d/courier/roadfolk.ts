@@ -1,7 +1,8 @@
 import * as T from 'three';
 import { buildPeople, type OutOfDoors } from '../room/people';
 import { soldierOf } from '../room/peoples';
-import { BONES, type Bones, hang, layOut, led, qmul, turnX, turnY, type Arm, type V3 } from '../room/skeleton';
+import { expression, blink } from './glances';
+import { KIND, BONES, type Bones, hang, layOut, led, qmul, turnX, turnY, type Arm, type V3 } from '../room/skeleton';
 import { TO_CAP } from '../room/greetings';
 import type { Act, Figure } from '../../types/sandbox';
 import { type Air, atmosphere } from './air';
@@ -9,18 +10,20 @@ import { surfaceHeight } from './land';
 import { centre, ease, well } from './way';
 import { wheelTravel, type Meeting } from './crossings';
 import type { Journey } from './journey';
+import { receiving } from './scenery';
 import { roadProps } from './roadprops';
 
 const note:Figure['note']={text:'Встречный на большой дороге', evidence:'reconstruction', provenance:[],
   basis:'Утро 27 августа. Движение войск и обозов засвидетельствовано. Отдельные люди и жесты — реконструкция.'};
 const spaces=new Set<string>();
+const up=new T.Vector3(0,1,0);
 type Spec = {
   id:string; meeting:Meeting|'water'|'town'; x:number; side:number; turn:number; act:Act;
   age?:number; hat?:'bare'|'forage'; lift?:number; sitting?:boolean; officer?:boolean;
 };
 const people:Spec[]=[
   {id:'path',meeting:'aside',x:63,side:3.05,turn:53,act:'wait'},
-  {id:'old',meeting:'prayer',x:211,side:3.84,turn:47,act:'wait',age:46},
+  {id:'old',meeting:'prayer',x:211,side:3.84,turn:47,act:'wait',age:57},
   {id:'nearest',meeting:'friends',x:280,side:3.57,turn:-79,act:'carry',hat:'forage'},
   {id:'other',meeting:'friends',x:280,side:4.55,turn:-79,act:'carry',hat:'bare'},
   {id:'sleep',meeting:'drummer',x:367.03,side:4.59,turn:57,act:'doze',lift:.61,sitting:true,hat:'bare',age:19},
@@ -81,10 +84,14 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
     case 'prayer': {
       // Step clear, acknowledge the approaching rider, then uncover.
       // When he draws level, the gaze leaves the hand and follows him.
-      const reach=wave(2.69,10.56,t),off=wave(3.36,9.84,t);
+      const reach=wave(2.69,11.56,t),off=wave(3.36,10.84,t);
+      const stoop=.128+.045*Math.sin(1.92*t)+.053*wave(1.17,4.23,t);
+      b.q[1]=qmul(turnX(-stoop),b.q[1]);
+      b.t[2][2]-=.393*stoop;b.t[2][1]-=.021-.009*Math.sin(t*1.82);
       lead(1,aim([.245,.91+.027*Math.cos(2.7*t),-.074],.37),reach);
-      const lift=4*off*(1-off), follow=wave(5.65,9.32,t);
+      const lift=4*off*(1-off), follow=wave(4.97,10.32,t);
       glance(.69*wave(.36,3.68,t)+follow);
+      b.q[2]=qmul(turnX(.195*follow),b.q[2]);
       b.q[1]=qmul(turnY(-.32*follow+.18*wave(1.04,3.8,t)),b.q[1]);
       b.q[2]=qmul(turnX(-.231*wave(4.31,6.15,t)-.12*wave(7.57,8.91,t)),b.q[2]);
       lead(-1,TO_CAP.right!,reach);
@@ -159,7 +166,12 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
       b.q[1]=qmul(turnX(-bend),b.q[1]);
       b.t[2][2]-=.42*bend;
       b.t[2][1]-=.064*bend;
-      b.q[2]=qmul(turnY(.48*listen-.31*reply),b.q[2]);
+      const away=h.water.returned>=0?ease(2.68,4.64,since):0;
+      const sway=.047*Math.sin(2.07*t)+.069*pull;
+      b.q[2]=qmul(turnY(.48*listen-.31*reply-.78*away),b.q[2]);
+      b.q[1]=qmul(turnY(sway-.31*ease(3.41,5.1,since)*away),b.q[1]);
+      b.t[2][0]+=.016*Math.sin(2.13*t)-.044*away;
+      b.t[2][1]+=.007*Math.cos(3.14*t);
       for (const hand of [-1,1] as const) {
         const twist=Math.sin(3.6*tie+.93*hand)*wave(2.5,5.62,tie);
         const at:V3=[.054+.115*pull+.027*twist,1.036+.069*pull-.031*hand+.034*twist,-.335+.063*pull];
@@ -176,10 +188,12 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
       const brace=.29+.94*effort-.28*wave(6.92,9.51,t);
       const bow=.32*brace+.3*slip;
       const heave=.019*effort*Math.sin(8.3*t+again);
-      const turn=wave(5.96,8.76,t);
-      b.q[1]=qmul(turnY(turn*(near?.118:.63)),qmul(turnX(-bow),b.q[1]));
-      b.q[2]=qmul(turnY((near?.88:1.08)*turn+.31*wave(.64,2.98,t)),
-        qmul(turnX(-.39*slip+laugh*(.19+.13*Math.sin(t*12.8))),b.q[2]));
+      const turn=near?wave(4.51,7.84,t):wave(5.32,9.34,t);
+      glance(turn*(near?.94:.83));
+      b.q[2]=qmul(turnX((near?.32:.25)*turn),b.q[2]);
+      b.q[1]=qmul(turnY(turn*(near?.49:.62)),qmul(turnX(-bow),b.q[1]));
+      b.q[2]=qmul(turnY((near?.57:.48)*turn+.31*wave(.64,2.98,t)),
+        qmul(turnX(-.39*slip+laugh*(.054+.043*Math.sin(t*12.8))),b.q[2]));
       b.t[2][2]-=.441*bow;
       b.t[2][1]-=.172*bow+heave+.021*laugh*Math.sin(t*12.8);
       if(near){
@@ -214,11 +228,21 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
         if(worn)glance(.5*watch);
       }
       if(p.id==='helping'){
-        const bend=.193+.121*Math.sin(t*1.41);
+        const arrive=ease(1022,1027,h.x);
+        const take=wave(1.98,5.48,h.delivery), keep=ease(4.17,5.41,h.delivery);
+        const bend=(.193+.121*Math.sin(t*1.41))*(1-arrive)+.034*arrive;
+        b.q[2]=qmul(turnX(arrive*(.57-.57*keep)+.104*take),b.q[2]);
+        b.q[1]=qmul(turnY(.18*take),b.q[1]);
         b.q[1]=qmul(turnX(-bend),b.q[1]);b.q[2]=qmul(turnX(-.39),b.q[2]);
         b.t[2][2]-=.418*bend;
         lead(-1,aim([.111,1.173+.17*bend,-.529],.61));
         lead(1,aim([.176,1.068+.07*bend,-.412],.49));
+        lead(1,aim([.24,.884+.072*Math.sin(3*t),-.13]),arrive);
+        const grip=ease(3.21,3.83,h.delivery);
+        lead(-1,hang({at:[.156,1.08+.04*Math.sin(t*2),-.197],free:true,curl:.31}),arrive);
+        lead(-1,hang({at:[.116,1.593,-.476],palm:[.2,1,0],fingers:[.04,.32,-1],free:true,curl:.07+.57*grip}),take);
+        lead(-1,hang({at:[.091,1.16+.02*Math.sin(2*t),-.23],palm:[.04,1,0],fingers:[.2,.07,-1],free:true,curl:.5}),keep);
+        lead(1,aim([.076,1.245,-.29],.41),keep);
       }
       if(p.id==='turning')glance(.71*watch);
       if(p.id==='arrival'){
@@ -234,16 +258,17 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array) {
 export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
   const field:OutOfDoors={uniforms:u, heightAt:()=>0,pars:atmosphere,
     main:`float k=.72+.105*n.y+.24*max(0.,dot(n,sun()));
-      vec3 velvet=mix(base*.88,pow(max(outgoingLight,vec3(.001)),vec3(.455)),.53);
+      vec3 velvet=mix(base*.81,pow(max(outgoingLight,vec3(.001)),vec3(.455)),.66);
       float edge=pow(1.-abs(clamp(dot(n,normalize(cameraPosition-w)),-1.,1.)),3.);
       velvet+=vec3(.43,.233,.078)*edge*smoothstep(-.2,.69,dot(n,sun()));
       paint(air(velvet*k,w));`};
-  const props=roadProps(scene,u);
+  const props=roadProps(scene,u), palm=new T.Vector3(), hand=new T.Quaternion();
   const view=new T.Frustum(),projection=new T.Matrix4(),bound=new T.Sphere();
   const actors=people.map(p=>{
     const f=figure(p), s=f.height!/1.7;
     const human=buildPeople([f],{year:1812,field})!;
     human.fineNow();
+    const gaze=expression(human.mesh,p.id,s);
     if (p.meeting==='water') {
       // On the local dress only. Keep the shared face, kerchief and
       // moving sleeves. Pale linen shows at the sleeves and apron.
@@ -268,6 +293,10 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
     mat.onBeforeCompile=(shader,renderer)=>{
       bind(shader,renderer);
       rows=shader.uniforms.uBones.value.image.data;
+      shader.uniforms.glance=gaze;
+      const eye='if (kind == '+KIND.lid+') { p.y = mix(';
+      shader.vertexShader='uniform vec2 glance;\n'+shader.vertexShader.replace(eye,
+        'if (kind == '+KIND.lid+') { p.xy+=skin.y*glance; p.z-=skin.y*.00039; p.y = mix(');
     };
     scene.add(mesh);
     // Frustum culling and the distance gate happen before skinning.
@@ -290,7 +319,10 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
       const edge=p.meeting==='prayer';
       const offset=p.meeting==='aside'?1.59*ease(.88,2.87,t):edge?-1.08*(1-ease(.81,2.41,t)):0;
       const dx=p.meeting==='friends'?5.4*ease(.2,10.2,t):p.meeting==='push'?wheelTravel(t)*(p.id==='nearWheel'?.79:.93):0;
-      const xx=p.x+dx, z=centre(xx)+p.side+offset;
+      const coming=p.id==='helping'?ease(1023,1038.5,r.x):0;
+      const xx=p.x+dx+coming*(receiving[0]-p.x);
+      const z=centre(xx)+p.side+offset+(p.id==='helping'?(receiving[1]-p.side)*ease(1021,1027,r.x):0);
+      if(p.id==='helping')mesh.rotation.y=1.33*ease(0,.16,coming)*(1-ease(.74,1,coming))-.045*coming;
       mesh.position.set(xx,surfaceHeight(xx,z)+(p.lift??0),z);
       bound.center.copy(mesh.position);bound.center.y+=1.06;bound.radius=1.61;
       if(!warm&&!view.intersectsSphere(bound)){
@@ -321,6 +353,35 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
       }
       bones.curl[0]=rows[12*BONES+2];bones.curl[1]=rows[12*BONES+3];
       posture(p,s,bones,t,j,rows);
+      const nearWheel=p.id==='nearWheel';
+      const gazeAt=p.id==='old'?wave(4.52,9.92,t):nearWheel?wave(4.1,7.16,t)
+        :p.id==='farWheel'?wave(4.87,8.91,t):p.id==='helping'?wave(.01,4.04,r.delivery):0;
+      if(p.id==='old'||p.meeting==='push'||p.id==='helping'){
+        const beat=p.id==='old'?3.85:nearWheel?4.22:p.id==='helping'?2.87:3.33;
+        rows[12*BONES]=blink(t,beat);
+        gaze.value.set(.0017*Math.sin(t*.84+p.x)-.00143*gazeAt,-.0012+.00342*gazeAt);
+      }
+      if(p.meeting==='water'){
+        const since=r.elapsed-r.water.returned;
+        const lookUp=r.water.served&&r.water.returned>=0?wave(.73,4.35,since):0;
+        rows[12*BONES]=blink(t,1.37);
+        gaze.value.set(.00094*Math.sin(t*2.1)+.0025*wave(2.21,5.14,since),-.00165+.0031*lookUp);
+      }
+      if(p.id==='helping'){
+        const f=coming*4.56;
+        for(const i of [9,12]){
+          const a=2*Math.PI*f+(i===9?0:Math.PI);
+          const k=ease(0,.12,coming)*(1-ease(.84,1,coming));
+          bones.t[i+2][2]-=.225*Math.sin(a)*k;
+          bones.t[i+2][1]+=.102*Math.max(0,Math.cos(a))*k;
+          bones.t[i+1][2]-=.117*Math.sin(a)*k;
+        }
+        hand.fromArray(bones.q[5]);
+        palm.set(0,-.105*s,0).applyQuaternion(hand);
+        const v=bones.t[5];
+        palm.x+=v[0];palm.y+=v[1];palm.z+=v[2];
+        palm.applyAxisAngle(up,T.MathUtils.degToRad(p.turn)).applyMatrix4(mesh.matrixWorld);
+      }
       if (p.meeting==='water')props.tie(mesh.position,bones,p.turn);
       if(p.meeting==='push'){
         for(const i of [9,12]){
@@ -361,6 +422,7 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
     }};
   });
   return {
+    palm,
     update(j:Journey,t:number,warm=false) {
       props.update(j,t,warm);
       view.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));

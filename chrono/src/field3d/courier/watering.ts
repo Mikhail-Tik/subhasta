@@ -112,8 +112,16 @@ function surface(u:Air) {
         float f=.16+.793*pow(max(0.,1.-abs(dot(N,ray))),3.);
         float glint=pow(max(0.,dot(sun(),mirror)),53.);
         vec3 sky=overcast(mirror);
-        vec3 c=mix(vec3(.111,.142,.109),sky,f)+vec3(.7,.54,.36)*glint+.09*wave;
-        gl_FragColor=vec4(pow(max(vec3(.001),c),vec3(2.2)),clamp(.49+.46*f+.21*wave,.4,.94));
+        // Darken toward the wet sides. Break the bright strip of sky
+        // into small moving slivers at the lip of the bucket.
+        float bankSide=smoothstep(.124,.166,r)*(1.-smoothstep(.174,.243,r));
+        float depth=.51+.39*n(pos.xz*6.4+vec2(.1*time,.04*time));
+        vec3 bottom=mix(vec3(.102,.136,.114),vec3(.031,.056,.05),depth);
+        float ribbon=exp(-abs(mirror.y-.627+.097*ripple.y+.06*wave)*28.);
+        vec3 c=mix(bottom,sky,.073+.847*f)+vec3(.7,.54,.36)*glint+.071*wave;
+        c+=ribbon*vec3(.282,.276,.216)*(.66+.65*ripple.x);
+        c*=1.-.58*bankSide;
+        gl_FragColor=vec4(pow(max(vec3(.001),c),vec3(2.2)),clamp(.61+.46*f+.21*wave,.43,.94));
         #include <colorspace_fragment>
       }`});
   return {material,centre,level};

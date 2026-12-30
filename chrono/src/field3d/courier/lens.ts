@@ -105,9 +105,13 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
         const root = scene.children[i];
         if (root.visible) root.updateMatrixWorld();
       }
-      target.texture.generateMipmaps = settings.spare.value < 1.999 || settings.scope.value > 0;
+      // Allocate the full texture even on a resize at the lowest tier.
+      // Suppress only the per-frame mip update when no level is sampled.
       renderer.info.reset();
-      renderer.setRenderTarget(target); renderer.render(scene, camera);
+      target.texture.generateMipmaps = true;
+      renderer.setRenderTarget(target);
+      target.texture.generateMipmaps = settings.spare.value < 1.999 || settings.scope.value > 0;
+      renderer.render(scene, camera);
       renderer.setRenderTarget(null); renderer.render(quad, camera);
     }
   };

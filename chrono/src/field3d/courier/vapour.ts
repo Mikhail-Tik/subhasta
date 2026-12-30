@@ -21,9 +21,9 @@ export function exhale(u: Air) {
         float side=float(gl_InstanceID%2)*2.-1.;
         float emission=float(gl_InstanceID/2)*.083;
         seed=float(gl_InstanceID)*.524;
-        age=mod(respiration-.51-emission,3.52);
+        age=mod(respiration-.51-emission,3.53);
         float pulse=smoothstep(-.14,.21,emission)*(1.-smoothstep(.74,1.37,emission));
-        density=(1.-.91*quiet)*pulse*(1.-smoothstep(.14,1.44,age));
+        density=(1.-.96*quiet)*pulse*(1.-smoothstep(.14,1.44,age));
         float jet=1.-exp(-3.1*age);
         vec3 centre=vec3(side*(.053+.205*jet)+.198*age*age,
           1.441-.152*jet+.37*age*age,-1.463-.43*jet-.085*age);
@@ -41,7 +41,7 @@ export function exhale(u: Air) {
         vec2 p=v*(1.4+age)+vec2(seed-age,seed*.57+age*1.63);
         float mist=billow(p);
         float edge=1.-smoothstep(.03,1.,length(v)+.48-mist);
-        float a=edge*mix(.22,.053,smoothstep(.03,.68,age))*density;
+        float a=edge*mix(.145,.031,smoothstep(.03,.68,age))*density;
         float backlit=dawn(normalize(pos-cameraPosition))*smoothstep(5.,68.,cameraPosition.x);
         vec3 colour=mix(vec3(.55,.61,.69),vec3(1.,.812,.491),backlit);
         gl_FragColor=vec4(colour,(1.+.91*backlit)*a*smoothstep(.22,.69,mist));
@@ -50,5 +50,5 @@ export function exhale(u: Air) {
   });
   const mesh = new T.Mesh(geometry, material);
   mesh.frustumCulled = mesh.matrixAutoUpdate = false;
-  return { mesh, update(bit: T.Matrix4, clock = u.time.value, drink=0) { quiet.value=drink; respiration.value = clock; mesh.matrix.copy(bit); mesh.matrixWorldNeedsUpdate = true } };
+  return { mesh, update(bit: T.Matrix4, clock = u.time.value, drink=0) { quiet.value=drink+(1-drink)*.49*u.day.value; respiration.value = clock; mesh.matrix.copy(bit); mesh.matrixWorldNeedsUpdate = true } };
 }

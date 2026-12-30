@@ -61,7 +61,11 @@ export class Guide {
   paceBy(dir:number){
     if(!this.started){this.begin();return}
     if(this.here)return;
-    if(this.journey.standing){this.journey.changeSeat();this.off=false;return}
+    if(this.journey.standing){
+      if(this.atWater)this.act();
+      else if(!this.journey.watch.holding){this.journey.changeSeat();this.off=false}
+      return;
+    }
     this.desired=Math.max(1,Math.min(3,this.desired+dir));
     this.adjusting=1.65;
     this.stop=false;
@@ -137,10 +141,10 @@ export class Guide {
       const dx=close-x;
       const side=(close===211?3.84:close===455?3.64:close===778.65?4.19:3.58)-roadOffset(x,j.ride.z);
       const bearing=Math.atan2(side-.19*dx,dx-.235)+.17;
-      const b=ease(21,7,dx)*(1-ease(-.45,close===455?-5.6:-7.6,dx));
-      yaw-=clamp(bearing,1.19)*b;
-      pitch+=(Math.atan2(.838,Math.hypot(side-.19*dx,dx-.22))-.281)*b;
-      attention=close===550?.2*b:.48*b;
+      const b=ease(19,6,dx)*(1-ease(1.65,-1.45,dx));
+      yaw-=clamp(bearing,.802)*b;
+      pitch+=clamp(Math.atan2(.838,Math.hypot(side-.19*dx,dx-.22))-.281,.134)*b;
+      attention=close===550?.13*b:.35*b;
     }
     if(x>459&&x<474){
       const b=windowAt(x,459,474,6);
@@ -149,8 +153,8 @@ export class Guide {
     }
     if(this.here){
       const reach=windowAt(this.here,.22,7.95,2.05);
-      yaw-=1.66*reach;
-      pitch+=.58*reach;
+      yaw-=2.18*reach;
+      pitch+=.585*reach+.126*windowAt(this.here,1,5.2,1.47);
     }
     if(this.custom>0){
       this.custom=Math.max(0,this.custom-tick);
@@ -164,6 +168,7 @@ export class Guide {
     j.tilt+=clamp((pitch-j.tilt)*.078,tick*.94);
     this.attention+=(attention-this.attention)*.041;
     j.framing=this.attention;
+    j.ride.listen+=(Math.min(1,this.attention*3)-j.ride.listen)*.024;
   }
   private water() {
     const j=this.journey,w=j.ride.water;
@@ -172,7 +177,7 @@ export class Guide {
     if(j.standing){
       if (!w.holding && !w.served && this.waiting>4.88)j.act();
       else if (w.state==='full'&&w.age>2.15 || w.offered&&w.age>7.21)j.act();
-      else if(w.served&&!w.holding&&j.ride.elapsed-w.returned>4.88){this.movingOff=true;this.off=false;j.changeSeat()}
+      else if(w.served&&!w.holding&&j.ride.elapsed-w.returned>6.33){this.movingOff=true;this.off=false;j.changeSeat()}
     }
     return 0;
   }
@@ -188,7 +193,7 @@ export class Guide {
     const face=faces.find(m=>x>m-26&&x<m+11)??0;
     const extra=gaps.find(m=>x>m-23&&x<m+12)??0;
     this.gaze(x,face || (extra===550?550:0));
-    if(x>=finish||this.here){this.here+=tick;return drive(0)}
+    if(x>=finish||this.here){this.here+=tick;r.delivery=this.here;return drive(0)}
     if(!this.movingOff && (this.waiting||x+r.speed**2/15.6>=637.66))return drive(this.water());
     if(this.summit && this.summit<21){
       this.summit+=tick;
@@ -196,6 +201,9 @@ export class Guide {
       if(!j.watch.taken&&this.summit>7)this.summit=21;
       return drive(0);
     }
+    // A refused dismount (no patch of ground to stand on) must not
+    // leave the reins locked while the rider is still in the saddle.
+    if(this.off&&j.inSaddle&&j.noRoom)this.off=false;
     if(this.stop||this.off||!j.inSaddle||j.watch.holding)return drive(0);
     const manual=+this.pressed('KeyA','ArrowLeft')- +this.pressed('KeyD','ArrowRight');
     this.turn+=clamp(manual-this.turn,tick*3.7);
@@ -217,6 +225,7 @@ export class Guide {
     let pace=x<9||x>610&&x<661||onHill&&x>107&&x<155||x>1030?Math.min(2,speed):speed;
     if((face && x>face-10&&x<face+6)||(extra && x>extra-8&&x<extra+4))pace=Math.min(2,pace);
     if((face && x>face-2.6&&x<face+2.7)||x>1037)pace=1;
+    r.care=face ? 1-.49*windowAt(x,face-3.18,face+.28,1.12) : 1;
     const clear=windowAt(x,25,995,24)*(1-windowAt(x,416,498,23))*(1-windowAt(x,560,689,22));
     const open=windowAt(x,228,426,20)+windowAt(x,682,765,14)+windowAt(x,801,965,18);
     r.urgency=1+(this.hurry?.55:.32+.16*open)*clear*(face||onHill?0:extra?.43:1);

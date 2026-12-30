@@ -152,10 +152,12 @@ export function officer(f: Figure, assets: Wardrobe) {
       raised = false;
     }
   }
-  function pose(t: number, horse: T.Mesh, ride?: Ride, progress = 0, eyes = false, take = 0, handle?:T.Vector3, spin=0, nod=0) {
+  function pose(t: number, horse: T.Mesh, ride?: Ride, progress = 0, eyes = false, take = 0, handle?:T.Vector3, spin=0, nod=0, packet?:T.Vector3) {
     position(ride, horse, progress, eyes);
     const water=ride?.water;
     const dip=water?.reaching??0;
+    const pass=ride?.delivery??0;
+    const offer=smooth((pass-.78)/1.16)*(1-smooth((pass-4.1)/1.64));
     if (water && dip && ride) {
       const reach=water.lift;
       landing.set(rest.x-.15,0,rest.z-.56);
@@ -190,14 +192,15 @@ export function officer(f: Figure, assets: Wardrobe) {
     turn('upperR', -.684 - .021 * bias + w * .062 - lean + hands + 1.31*dip - reach - take*.376, .01+take*(-.31), -.056 - .009 * w + .068*dip);
     turn('armR', -1.13 - .041 * breath - .272 * w + .62 * hands + 1.24 * reach - .237*take + .037*dip, .11 + .262 * w + take*(-.27+spin*.47)+.18*dip);
     turn('handR', .11 - .13 * w + .47*nod*take, .067 + .106 * w + dip*.63*(water?.spin??0), -.014 - .092 * w+.42*spin*take);
-    const close=1-.37*take+.038*dip;
+    const close=1-.37*take+.038*dip-.22*offer;
+    if (offer && packet) placeArm(packet,()=>palm.right(close),offer);
     if (dip && handle) placeArm(handle,()=>palm.right(close),dip);
     turn('upperL', .14 + split * (-.766 - lean + hands - .65 * reach), .25 * (1 - split), .13 - split * .063);
     turn('armL', -.49 + split * (-.912 - .034 * breath + .76 * hands + .78 * reach), .13 - split * .5);
     turn('handL', -.11 + .083 * split, -.17 * split, .101 * split);
     const right=palm.right(close);
     palm.hold(right,take);
-    return { right, left: poseLeft(Math.max(dip,take,split)), split: split*(1-take), reverse: take>0 || dip>0 };
+    return { right, left: poseLeft(Math.max(dip,take,split)), split: split*(1-take)*(1-offer), reverse: take>0 || dip>0 || offer>0 };
   }
   return { mesh, pose };
 }

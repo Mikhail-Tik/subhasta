@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { textAt } from '../src/field3d/courier/message';
 import { Guide } from '../src/field3d/courier/guide';
 import { Journey } from '../src/field3d/courier/journey';
 import { course } from '../src/field3d/courier/course';
@@ -33,6 +34,24 @@ describe('G-13 · the reins',()=>{
     };
     expect(run(30)).toEqual(run(60));
   },20000);
+  it('allows a reader time to act on each picture, including the second mounting',()=>{
+    const g=guide(),j=g.journey,r=j.ride;
+    const seen:string[]=[];
+    let last='',delay=0;
+    for(let i=0;i<8400&&!g.ended;i++){
+      g.advance(1/30);
+      const {sign}=textAt(g,j.watch.line(r));
+      if(sign!==last) {
+        expect(delay).toBe(0);
+        if(sign){seen.push(sign);delay=23}
+        last=sign;
+      }
+      if(delay&&!--delay){g.down('KeyE');g.up('KeyE')}
+    }
+    expect(seen).toEqual(['В седло','От Бородина.','Спешиться','Зачерпнуть','Напоить','Вернуть','В седло']);
+    expect(r.water.served).toBe(true);
+    expect(r.delivery).toBeGreaterThanOrEqual(18);
+  });
   it('treats arrows and WASD alike, lets go of the gaze and honours Shift',()=>{
     const race=(a:string,b:string,hurry=false)=>{
       const g=guide();

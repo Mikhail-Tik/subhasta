@@ -1,0 +1,47 @@
+import * as T from 'three';
+import { Kit } from '../room/props';
+import type { Grip } from './glove';
+import { ease } from './way';
+import { surfaceHeight } from './land';
+import type { Ride } from './ride';
+
+// A folded dispatch, not a facsimile. Neither a coat of arms, a signature
+// nor a route is invented. The same paper changes hands at the last cart.
+export function dispatch(scene:T.Scene){
+  const b=new Kit();
+  for(let i=0;i<5;i++)b.box(.222-i*.0008,.00156,.157, i%2?0xc3a778:0xd2bf99,[.00065*i,i*.00158-.0031,0],[0,.004*i,0]);
+  const edge=0x917953, cord=0x826136;
+  for(const side of [-1,1]){
+    b.rod([side*.11,.0046,-.078],[.004,.0046,.026],.0017,edge);
+    b.rod([side*.11,.0046,.078],[side*.061,.0046,.009],.0012,edge);
+    b.rod([-.112,side*.0057,.009],[.113,side*.0057,.009],.0024,cord);
+    b.rod([.005,side*.0057,-.08],[.005,side*.0057,.08],.0026,cord);
+    b.rod([side*.112,.0057,.009],[side*.112,-.0057,.009],.0024,cord);
+    b.rod([.005,.0057,side*.08],[.005,-.0057,side*.08],.0026,cord);
+  }
+  b.cyl(.018,.017,.004,0x792815,[.005,.008,.009],[0,.26,0],17);
+  b.ring(.013,.0016,0x9c3c23,[.005,.010,.009],[Math.PI/2,0,0]);
+  const paper=new T.Mesh(b.done(),new T.MeshStandardMaterial({vertexColors:true,roughness:.87}));
+  paper.name='Донесение';
+  paper.frustumCulled=false;
+  scene.add(paper);
+  const mark=new T.Vector3(),other=new T.Vector3(),edgeAt=new T.Vector3();
+  function reach(r:Ride) {
+    const k=ease(1.7,3.4,r.delivery);
+    return mark.set(r.x+.42-.327*k,surfaceHeight(r.x,r.z)+1.41+.232*k,r.z+.182+.196*k);
+  }
+  return {
+    reach,
+    show(t:number,grip:Grip,receiver:T.Vector3,warm:boolean) {
+      paper.visible=warm||t>.64;
+      if(!paper.visible)return;
+      const k=ease(3.39,3.91,t), depart=ease(4.02,6.31,t);
+      paper.rotation.set(.338-.54*depart,-.25*depart,-.05-.13*depart);
+      edgeAt.set(.064*(1-depart),0,.066).applyQuaternion(paper.quaternion);
+      paper.position.copy(grip.palm).add(edgeAt)
+        .lerp(other.copy(receiver).sub(edgeAt),k);
+      paper.position.y+=.009;
+      paper.scale.setScalar(ease(.64,1.06,t));
+    }
+  };
+}

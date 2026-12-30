@@ -43,7 +43,10 @@ export function shelter(camera:PerspectiveCamera,r:Ride){
   avoid(nearby(x),2.44);
   avoid(procession(r.columnTime,r.x,r.passage.motion),3.24);
   if(r.x>580)avoid(r.queue.discs,3.22);
-  const y=Math.max(eye.y,floor,surfaceHeight(r.x,r.z)+3.16*smooth((2.14-reach)/.97));
+  // The walking view at the well is already close. Only a boom forced
+  // in by an obstacle needs to pass over the rider.
+  const overHorse=smooth((length-reach)/.46)*smooth((2.14-reach)/.97);
+  const y=Math.max(eye.y,floor,surfaceHeight(r.x,r.z)+3.16*overHorse);
   if(y===eye.y&&reach===length)return;
   camera.getWorldDirection(aim).multiplyScalar(length).add(eye);
   eye.set(x,y,z);

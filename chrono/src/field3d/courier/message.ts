@@ -22,7 +22,7 @@ export function textAt(g:Guide,detail:string) {
     if(g.showingHint)sign='В седло';
     words=g.elapsed<5.1?'Вы гонец. У вас пакет Кутузова.':'Донесение ждёт государь. Ваш путь лежит к Можайску.';
   } else if(t) {
-    words=t<3.8?'Можайск. Передайте пакет дальше.':t<8?'Пакет передан.':
+    words=t<3.8?'Можайск. Здесь пакет примут у вас.':t<8?'Пакет передан.':
       t<13?'Теперь государь узнает о решении Кутузова.':'Армия отходит за Можайск.';
   } else if(j.noRoom) words='Здесь тесно. Чуть дальше будет место.';
   else if(detail.startsWith('«')) words=detail;
@@ -127,8 +127,8 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
     if(txt.sign){
       set(label,txt.sign);
       const action=g.atWater||g.ahead;
-      sign.style.left=(g.showingHint?29:action?x:50)+'%';
-      sign.style.top=(g.showingHint?63:action?Math.min(81,y):81)+'%';
+      sign.style.left=(g.showingHint?23:action?x:50)+'%';
+      sign.style.top=(g.showingHint?55:action?Math.min(81,y):81)+'%';
     }
   };
 }

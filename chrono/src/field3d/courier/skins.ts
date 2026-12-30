@@ -211,6 +211,7 @@ function surface(maps: Wardrobe['maps'], fabric: Fabric[], seed: number) {
           if(wear.y>9.){
             float stress=1.-smoothstep(.0,.025,abs(vRest.y-.778));
             float creases=sin(409.*vRest.y+51.*vRest.z+1.6*sin(83.*vRest.z));
+            diffuseColor.rgb*=vec3(.67,.857,.902);
             diffuseColor.rgb*=.93+stress*(.12*creases-.22*pow(max(.0,-creases),4.));
           }
           float grime=(1.-smoothstep(.34,1.22,vRest.y))*.74+.26;
