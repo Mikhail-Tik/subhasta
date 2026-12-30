@@ -8612,6 +8612,7 @@
 
 ### G-13 P1 Эталон · одна дорога от рассвета до передачи пакета
 - status: claimed
+- 30 декабря, готово к проверке на Mac. [Оба проезда, шесть пар, урок и результаты](chrono/briefs/astra-g2/etalon/README.md). Код `bbbe6c83`. В двух последних кругах без существенных замечаний. Остались перекрытие у ведра, закрытие справки при финише и проверка на настоящей машине. Тесты и шесть smooth прошли, оба превышения walk совпадают с чистым `418bdc6b`, G-11 и G-12. В main не сливал.
 - owner: Codex Astra · 30 декабря 2026
 - branch: `codex/astra-g2` после `2701c0b1`. До проверки на Mac код эталона остаётся в ветке.
 - files: `chrono/src/field3d/courier/**`, `chrono/tests/courier*.test.ts`, `chrono/briefs/astra-g2/etalon/**`, `chrono/briefs/astra-journal.md`, `BOARD.md`. Подключаю общий Calm из D-80 без правок общих файлов.
