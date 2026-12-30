@@ -74,6 +74,9 @@ try {
     assert.equal((await tick(0)).age, 1.7);
     if (i >= 7) for (const a of [.4, .8, 1.4]) await measure(i, 'pair', a);
   }
+  // At the end of the last reaction the camera sees both the full layout
+  // and the specimen coming up in the hand. The peak precedes the pairing.
+  for (let k = 47; k < 84; k++) await measure(last, 'show', k / 30);
   // Sample the last transfer and the retreat of the writing hand at film speed.
   for (let k = 0; k < 53; k++) await measure(last, 'pair', k / 30);
   for (let k = 0; k < 36; k++) await measure(last, 'leave', k / 30);
