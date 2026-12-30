@@ -13,8 +13,10 @@ import { SURFACE_GLSL } from './shared/surfaces';
 
 /** half the water's breadth by the brook's class (log2 of the land it drains, × 0.4 km²), metres */
 export const halfOf = (cls: number): number => 0.35 * 1.38 ** cls;
-/** the bank beyond the water on either side, metres */
-const bankOf = (half: number): number => 1.6 + half * 0.9;
+/** the bank beyond the water on either side, metres: the most it may be (the shader makes it narrower by places, each side in its own) */
+const BANK = 2, BANK_BY = 1.15, bankOf = (half: number): number => BANK + half * BANK_BY;
+/** how high the sheet lies over the ground, metres, and the least of it where the land folds between two points of a course */
+const OVER = 0.12, LEAST = 0.03;
 
 const hash = (i: number, j: number): number => { const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return s - Math.floor(s); };
 const noise = (x: number, z: number): number => {
@@ -177,7 +179,7 @@ export class BrookWindow {
 export function brookGeometry(g: Pick<Ground, 'heightAt' | 'waterAt'>, brooks: Brook[]): THREE.BufferGeometry {
   const pos: number[] = [], off: number[] = [], across: number[] = [], idx: number[] = [];
   for (const b of brooks) {
-    const p = b.pts, n = p.length, base = pos.length / 3;
+    const p = b.pts, n = p.length, base = pos.length / 3, land = new Float32Array(n * 5);
     /* the way still to go to the mouth, metres */
     const togo = new Array<number>(n).fill(0);
     for (let k = n - 2; k >= 0; k--) togo[k] = togo[k + 1]! + Math.hypot(p[k + 1]!.x - p[k]!.x, p[k + 1]!.z - p[k]!.z);
@@ -189,12 +191,26 @@ export function brookGeometry(g: Pick<Ground, 'heightAt' | 'waterAt'>, brooks: B
       const level = Math.min(...[-1, 0, 1].map((s) => g.heightAt(v.x + nx * half * s, v.z + nz * half * s)));
       [-wide, -half, 0, half, wide].forEach((d, q) => {
         const x = v.x + nx * d, z = v.z + nz * d, h = g.heightAt(x, z);
-        pos.push(x, (q === 0 || q === 4 ? h : Math.max(level, h - 0.1)) + 0.12, z);
+        land[k * 5 + q] = h;
+        pos.push(x, (q === 0 || q === 4 ? h : Math.max(level, h - 0.1)) + OVER, z);
         off.push(nx * Math.sign(d), nz * Math.sign(d)); across.push(d / half, half, shore);
       });
       /* where a town's river lies (field3d/river.ts), that river is the water */
       if (k && g.waterAt(v.x, v.z) < 0.4) for (let q = 0; q < 4; q++) { const o = base + (k - 1) * 5 + q; idx.push(o, o + 1, o + 5, o + 1, o + 6, o + 5); }
     }
+    /* L-130: the points lie some eight metres apart, and the land may fold between two of them: it stood through the water as a wedge of stubble. There the sheet is raised over the
+       fold: the water as one, for it lies level, and either bank by itself */
+    const rise = new Float32Array(n * 3), part = (q: number): number => (q === 0 ? 0 : q === 4 ? 2 : 1);
+    /* along a line from point to point: is the land there one plane? its middle tells; only where it is not, look closer */
+    const clear = (k: number, q: number, l: number, r: number): void => {
+      const i = (base + k * 5 + q) * 3, j = (base + l * 5 + r) * 3, at = (c: number, t: number): number => pos[i + c]! + (pos[j + c]! - pos[i + c]!) * t;
+      if (g.heightAt(at(0, 0.5), at(2, 0.5)) - (land[k * 5 + q]! + land[l * 5 + r]!) / 2 < 0.004) return;
+      let d = 0;
+      for (let t = 0.1; t < 0.95; t += 0.1) d = Math.max(d, g.heightAt(at(0, t), at(2, t)) + LEAST - at(1, t));
+      if (d > 0) for (const o of [k * 3 + part(q), l * 3 + part(r)]) rise[o] = Math.max(rise[o]!, d);
+    };
+    for (let k = 1; k < n; k++) for (let q = 0; q < 5; q++) { clear(k - 1, q, k, q); if (q < 4) clear(k - 1, q + 1, k, q); }
+    for (let k = 0; k < n; k++) for (let q = 0; q < 5; q++) pos[(base + k * 5 + q) * 3 + 1]! += rise[k * 3 + part(q)]!;
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -231,17 +247,25 @@ export function brookMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
         vec2 p = vW.xz; float d = length(vW - uEye), fine = 1. - smoothstep(.1, .8, length(fwidth(p)));
         /* metres out from the water's edge (below 0: water), the edge itself uneven */
         float ragged = (surfNoise(p * .9) - .5) * min(1.1, vHalf * .9) + (surfNoise(p * 3.7) - .5) * .35 * fine;
-        float out_ = (abs(vX) - 1.) * vHalf + ragged * (1. - vFar);
+        /* L-130: no brook is a hose: here it narrows, there a bank gives way, each side in its own place; pools and shallows by turns. Ours, a reconstruction */
+        float side = smoothstep(-.35, .35, vX), near_ = 1. - vFar;
+        float pinch = mix(surfNoise(p * .052 + 31.), surfNoise(p * .052 + 77.), side) * .75 + mix(surfNoise(p * .17 + 5.), surfNoise(p * .17 + 53.), side) * .25;
+        ragged += (smoothstep(.3, .75, pinch) * .62 - .06) * vHalf;
+        float out_ = (abs(vX) - 1.) * vHalf + ragged * near_;
         float lit = 1.;
         if (uShadeOn > .5) { vec2 s = vec2(textureSize(uShade, 0)); lit = texture(uShade, ((p - uHRect.xy) / uHRect.zw + .5) / s).r; }
         lit *= sunShadow(vW + vec3(0., .15, 0.));
-        vec3 light = mix(uGround, uSky, .75) * .85 + uSunColour * max(uSun.y, 0.) * lit * .9;
+        /* the same light the land beside it has (ground.ts: the eye adapts to a low sun): the bank was twice as dark as the field all morning */
+        vec3 light = uSky * .85 + uSunColour * (min(max(uSun.y, 0.) / .08, 1.) * lit * .55);
         /* the bank: wet earth at the water, sedge over it, the meadow's own green at the far edge */
-        float bank = 1.6 + vHalf * .9, up = clamp(out_ / bank, 0., 1.);
-        float sedge = smoothstep(.35, .62, surfNoise(p * 1.7) * .6 + surfNoise(p * 6.1) * .4);
+        float wide = mix(surfNoise(p * .037 + 11.), surfNoise(p * .037 + 90.), side) * .7 + mix(surfNoise(p * .21 + 3.), surfNoise(p * .21 + 41.), side) * .3;
+        float bank = (${BANK.toFixed(2)} + vHalf * ${BANK_BY.toFixed(2)}) * mix(.3, 1., smoothstep(.25, .72, wide)), up = clamp(out_ / bank, 0., 1.);
+        /* the sedge stands in clumps, and where the herd goes down to drink there is none: trodden clay */
+        float bare = smoothstep(.56, .74, mix(surfNoise(p * .071 + 23.), surfNoise(p * .071 + 64.), side));
+        float sedge = smoothstep(.35, .62, surfNoise(p * 1.7) * .6 + surfNoise(p * 6.1) * .4) * (1. - .85 * bare);
         vec3 mud = vec3(.27, .22, .15) * (.8 + .4 * surfNoise(p * 2.3));
-        vec3 green = mix(vec3(.24, .33, .14), vec3(.36, .42, .19), surfNoise(p * .6 + 4.)) * (.8 + .4 * sedge);
-        vec3 shore = mix(mud, green, smoothstep(.04, .4, up + (sedge - .5) * .3)) * light;
+        vec3 green = mix(vec3(.29, .37, .17), vec3(.43, .47, .24), surfNoise(p * .6 + 4.)) * (.82 + .3 * sedge);
+        vec3 shore = mix(mud * (1. + .35 * bare), green, smoothstep(.04, .4, up + (sedge - .5) * .3 - .35 * bare)) * light;
         float shoreA = (1. - smoothstep(.45, 1., up + (surfNoise(p * .8 + 9.) - .5) * .5)) * .9 * (1. - vFar) * vShore;
         /* the water: a slow brook, the sky's mirror; its bed shows where one looks straight down into the shallows */
         vec3 v = normalize(uEye - vW);
@@ -252,9 +276,9 @@ export function brookMaterial(shared: Record<string, THREE.IUniform>): THREE.Sha
         /* a low glance meets the other bank in the mirror: its sedge and bushes, broken by the ripples */
         float reeds = smoothstep(.0, .19, abs(ray.y) - .05 + (surfNoise(p * vec2(.31, .37)) - .5) * .13 + (slope.x + slope.y) * .5);
         sky = mix(green * light * .42, sky, mix(max(reeds, .12), 1., smoothstep(200., 900., d)));
-        float deep = smoothstep(0., .9, -out_ / max(.5, vHalf));
-        vec3 bed = mix(vec3(.33, .28, .19) * (.75 + .5 * surfNoise(p * 4.3)), vec3(.10, .13, .10), deep) * light;
-        vec3 water = mix(bed, sky, clamp(waterFresnel(dot(n, v)) + .1 + .25 * vFar, 0., 1.));
+        float deep = smoothstep(0., .9, -out_ / max(.5, vHalf)) * mix(.3, 1., smoothstep(.34, .6, surfNoise(p * .083 + 47.) * .7 + surfNoise(p * .31 + 9.) * .3));
+        vec3 bed = mix(vec3(.31, .26, .17) * (.7 + .6 * surfNoise(p * 4.3)), vec3(.065, .085, .06), deep) * light;
+        vec3 water = mix(bed, sky, clamp(waterFresnel(dot(n, v)) + .14 + .12 * deep + .25 * vFar, 0., 1.));
         water += uSunColour * waterGlint(clamp(dot(ray, uSun), 0., 1.)) * lit * smoothstep(-.01, .05, uSun.y) * .6;
         float edge = max(.06, fwidth(out_));
         float wet = 1. - smoothstep(-edge, edge, out_);
