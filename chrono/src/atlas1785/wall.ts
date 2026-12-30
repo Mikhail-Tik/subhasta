@@ -88,6 +88,10 @@ export async function openWall(host:HTMLElement){
    cam.aspect=aspect;
    renderer.setPixelRatio(Math.min(devicePixelRatio,1.6));
    renderer.setSize(host.clientWidth,host.clientHeight,false);
+   // Changing the drawing buffer clears it, even while the clock is paused.
+   if(host.classList.contains('reading')){
+     cam.updateProjectionMatrix();renderer.render(scene,cam);return;
+   }
    if(!down){Object.assign(target,focus(mode));Object.assign(eye,target);anim=undefined;}
  }
  resize();window.addEventListener('resize',resize);
@@ -261,6 +265,14 @@ export async function openWall(host:HTMLElement){
     };
  }
  const see=seeing(host,()=>{
+   if((mode==='lock'||mode==='valley')&&down<.6){
+      const note=page('river',picked,anchor);
+      const mark=()=>down?projected(new V(bend[0],0,bend[1]),cam):anchor(atLock?'summit':'bend')();
+      return {...note,title:'От карты к воде',lines:[
+        {text:atLock?'Здесь путь через Вышний Волочёк.':'Здесь изгиб Волги.',point:mark},
+        {text:'Штрихи перейдут в берега.',point:()=>[.49,.39]}
+      ],tryIt:'Закройте вкладку, чтобы продолжить спуск.',why:'Рельеф и высоты условны. Берега внизу — реконструкция.'};
+   }
    if(mode==='home'&&eye.d<1.16||mode==='lens'&&anchor('selo')().slice(0,2).some(v=>v<0||v>1)){
       const note=page('lens',picked,anchor);
       return {...note,title:'Вблизи листа',lines:[

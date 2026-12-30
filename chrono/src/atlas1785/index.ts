@@ -64,8 +64,26 @@ export async function openAtlas(host: HTMLElement) {
       pin('Здесь вода идёт по руслу.',new T.Vector3(bend[0],.00045,bend[1]-.0015)),
       pin('Лес поднимается над песком.',new T.Vector3(bend[0]+.0022,.0008,bend[1]-.004))],
       tryIt:'Потяните вбок, чтобы осмотреть берег.',why:'Вода занимает низину. Этот пейзаж придуман по линиям листа.',source:'Оттиск 1776 года, верхняя Волга. Долина — реконструкция.'};
+    const nearby=(p:number[])=>view.distance<.53&&Math.hypot(view.x-p[0],view.z-p[1])<view.distance*.21;
+    const print='Трускот и Шмидт, 1776, G7000 1776 .T7, лист 1.';
+    if(nearby(peaks))return {title:'Горы на бумаге',lines:[
+      pin('Здесь штрихи показывают горы.',new T.Vector3(peaks[0],0,peaks[1])),
+      pin('Остриё поднимает бумагу.',tip.value)],
+      tryIt:'Задержите указку и отведите её.',why:'Штрихи отмечают хребет. Высоту гор мы придумали.',source:print};
+    if(nearby(bend))return {title:'Верхняя Волга',lines:[
+      pin('Здесь Волга делает поворот.',new T.Vector3(bend[0],0,bend[1])),
+      pin('Указка отмечает место.',tip.value)],
+      tryIt:'Коснитесь воды, чтобы спуститься.',why:'Изгиб русла называют излучиной. Вид с берега — реконструкция.',source:print};
+    if(nearby(selo))return {title:'Царское Село',lines:[
+      pin('Sarskoe Sjelo — Царское Село.',new T.Vector3(selo[0],0,selo[1])),
+      pin('Здесь конец указки.',tip.value)],
+      tryIt:'Приблизьте буквы колесом или щипком.',why:'Лист напечатан с гравированной доски. Вблизи видны отдельные штрихи.',source:print};
+    if(zoomed)return {title:'Оттиск вблизи',lines:[
+      pin('Линии на бумаге — следы печати.',new T.Vector3(view.x,0,view.z)),
+      pin('Здесь конец указки.',tip.value)],
+      tryIt:'Потяните лист, чтобы рассмотреть соседние места.',why:'Линии на бумаге сохраняют форму штрихов гравёра.',source:print};
     return {title:'За столом студента',lines:[
-      pin('Остриё будит печать.',tip.value),
+      pin('Здесь конец указки.',tip.value),
       pin('Здесь Царское Село.',new T.Vector3(selo[0],0,selo[1])),
       pin('Белый след оставила ладонь.',new T.Vector3(.49,0,.206))],
       tryIt:'Задержите указку над водой или горами.',why:'Штрихи показывают форму земли. По их высоте здесь нельзя измерить гору.',
@@ -73,13 +91,14 @@ export async function openAtlas(host: HTMLElement) {
   });
   const back=document.createElement('a');back.className='geo-return';back.textContent='К настенной карте';back.href=location.pathname+'#karta-1785';guide.append(back);
   function size(){
-    const atHome=!down && !towards && !glide && Math.abs(to.yaw-homeView(aspect).yaw)<.001 &&
+    const atHome=!see.shown() && !down && !towards && !glide && Math.abs(to.yaw-homeView(aspect).yaw)<.001 &&
       Math.abs(to.distance-homeView(aspect).distance)<.001;
     aspect=host.clientWidth/host.clientHeight;
     if(atHome) { Object.assign(to,homeView(aspect)); Object.assign(view,to); }
     camera.aspect=aspect; camera.updateProjectionMatrix();
     renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));
     renderer.setSize(host.clientWidth,host.clientHeight,false);
+    if(see.shown())renderer.render(scene,camera);
   }
   size(); window.addEventListener('resize',size);
   function locate(x:number,y:number) {
@@ -127,7 +146,7 @@ export async function openAtlas(host: HTMLElement) {
       if(towards){if(glide){Object.assign(to,view);glide=null;}glance=0;contact.set(bend[0],0,bend[1]);}
     }
   }
-  host.querySelectorAll<HTMLButtonElement>('button').forEach(b=>b.onclick=()=>action(b.dataset.go!));
+  host.querySelectorAll<HTMLButtonElement>('button[data-go]').forEach(b=>b.onclick=()=>action(b.dataset.go!));
   function zoom(factor:number,anchor:T.Vector3|null) {
     if(down>0){towards=false;return;}
     glide=null;
