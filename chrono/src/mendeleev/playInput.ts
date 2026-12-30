@@ -1,0 +1,173 @@
+import { choices, first, trial, waiting, type Beat } from './playScore';
+import type { Point } from './playHint';
+import { touch, type Touch } from './playTouch';
+import { FIRST } from './elements';
+import { rowOf } from './order';
+import { ease } from './hours';
+
+interface Controller {
+  signal:AbortSignal;
+  targets:()=>Point[];
+  frozen:()=>boolean;
+  access:()=>void;
+  commit:()=>void;
+  replay:(n:number,p:string)=>void;
+}
+const clamp=(x:number,min=0,max=1)=>Math.max(min,Math.min(max,x));
+type Down={x:number;y:number;hit:boolean;moved:boolean};
+export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
+  const {signal}=c;
+  let down:Down|null=null;
+  let fast=false,started=false,keys=false,wheel=0;
+  let dx=0,dy=0,px=0,py=0;
+  const w=()=>canvas.clientWidth,h=()=>canvas.clientHeight;
+  function cancel(){
+    down=null;started=keys=false;wheel=0;
+  }
+  function reset(){
+    cancel();Object.assign(t,touch());px=py=dx=dy=0;
+  }
+  const inside=(x:number,y:number)=>([u,v]:Point)=>Math.hypot((x-u)/w(),(y-v)/h()*.7)<.103;
+  function miss(row=-2){
+    s.error=row;s.sinceError=0;started=false;keys=false;
+  }
+  function put(k:number){
+    if(k<0){miss();return}
+    s.hover=k;t.row=k;
+    if(rowOf(FIRST[s.index])!==k){miss(k);return}
+    cancel();c.commit();
+  }
+  function row(x:number,y:number,drag=false){
+    const slots=c.targets().slice(1);
+    if(slots.length!==7||x<.01*w()||x>.99*w()||y<h()*.096||y>h()*(drag?.83:.76))return -1;
+    return slots.reduce((j,p,k)=>Math.abs(p[0]-x)<Math.abs(slots[j][0]-x)?k:j,0);
+  }
+  function point(e:PointerEvent){
+    const x=e.clientX,y=e.clientY;
+    const [a,b]=c.targets();
+    if(!a)return;
+    dx=(x/w()-.5)*2;dy=(y/h()-.5)*2;
+    if(down&&Math.hypot(x-down.x,y-down.y)>8)down.moved=true;
+    if(s.phase==='catch'){
+      if(!down&&!inside(x,y)(a)&&(y<.22*h()||y>.88*h()))return;
+      t.reach=clamp((.64-x/w())/.214,-.18,1);
+      started=t.reach>.115;
+      if(t.reach>.87&&s.age>.25&&Math.abs(x-a[0])<.135*w()&&(!down||down.hit)){
+        c.commit();cancel();
+      }
+      return;
+    }
+    if(s.phase==='try'&&down?.hit&&b){
+      const u=b[0]-a[0],v=b[1]-a[1],d=Math.max(1,u*u+v*v);
+      t.reach=clamp(((x-a[0])*u+(y-a[1])*v)/d,-.4,1);
+      t.cross=clamp(((y-a[1])*u-(x-a[0])*v)/d,-1,1);
+      started=t.reach>.095;
+    }
+    if(choices(s.phase)){
+      const k=row(x,y,!!down);
+      s.hover=k;keys=false;
+      if(down?.hit){
+        const at=c.targets();
+        t.row=clamp((x-at[1][0])*6/(at[7][0]-at[1][0]),0,6);
+        started=down.moved;
+        if(started)s.sinceError=99;
+      }
+    }
+  }
+  canvas.addEventListener('pointerdown',e=>{
+    if(c.frozen()||!e.isPrimary||e.button!==0)return;
+    c.access();
+    const x=e.clientX,y=e.clientY;
+    const hit=c.targets().some(inside(x,y))||(s.phase==='catch'&&x>.48*w()&&x<.88*w()&&y>.32*h()&&y<.83*h());
+    down={x,y,hit,moved:false};
+    if(!canvas.hasPointerCapture(e.pointerId)&&e.isTrusted)canvas.setPointerCapture(e.pointerId);
+  },{signal});
+  canvas.addEventListener('pointermove',e=>{
+    if(c.frozen()||!e.isPrimary)return;
+    c.access();point(e);
+  },{signal});
+  canvas.addEventListener('pointerup',e=>{
+    if(c.frozen()||!e.isPrimary||!down)return;
+    c.access();
+    const x=e.clientX,y=e.clientY,[a,b]=c.targets();
+    const {moved,hit}=down;
+    cancel();
+    if(!a)return;
+    if(choices(s.phase)){
+      if(!moved&&inside(x,y)(a)&&y>.54*h()){started=true;return}
+      put(row(x,y,moved));return;
+    }
+    if(s.phase==='catch'){
+      if(hit&&!moved||inside(x,y)(a)||(hit&&t.reach>.78))c.commit();
+      else miss();
+    }else if(s.phase==='try'){
+      if(hit&&(!moved||inside(x,y)(b)||(t.reach>.72&&Math.abs(t.cross)<.6)))c.commit();
+      else miss();
+    }else if(hit&&s.age>.65&&(s.phase==='show'||s.phase==='pair')){
+      c.replay(s.index,s.phase==='pair'&&s.index===7?'place':trial(s.index)?'try':first(s.index));
+    }
+  },{signal});
+  canvas.addEventListener('pointercancel',cancel,{signal});
+  function nudge(direction:number){
+    if(choices(s.phase)){
+      const current=s.hover>=0?s.hover:Math.round(t.row);
+      s.hover=clamp(current+direction,0,6);t.row=s.hover;
+      s.sinceError=99;started=keys=true;
+    }else if(s.phase==='try'||s.phase==='catch'){
+      t.reach=clamp(t.reach+direction*.27,-.28,1);
+      started=t.reach>.09;keys=true;
+      if(t.reach>.96){cancel();c.commit()}
+    }else{
+      dx=clamp(dx+direction*.32,-1,1);
+    }
+  }
+  canvas.addEventListener('wheel',e=>{
+    if(c.frozen()||e.ctrlKey||e.metaKey)return;
+    e.preventDefault();c.access();
+    const horizontal=Math.abs(e.deltaX)>Math.abs(e.deltaY);
+    const sign=horizontal&&(s.phase==='catch'||s.sign==='Na'&&s.phase==='try')?-1:1;
+    wheel+=(horizontal?e.deltaX:e.deltaY)*(e.deltaMode===1?14:1)*sign;
+    if(Math.abs(wheel)>=32){nudge(Math.sign(wheel));wheel=0}
+  },{passive:false,signal});
+  addEventListener('keydown',e=>{
+    if(c.frozen()||e.metaKey||e.altKey||e.ctrlKey||(e.target as HTMLElement)?.closest?.('.ml-ui,.ml-final,.mp-bar,dialog,input,textarea'))return;
+    const {code}=e;
+    if(code.startsWith('Shift')){fast=true;c.access();return}
+    if(!['Space','Enter','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyA','KeyS','KeyW','KeyD'].includes(code))return;
+    e.preventDefault();c.access();
+    if(code==='Space'||code==='Enter'){
+      if(e.repeat)return;
+      if(choices(s.phase))put(s.hover>=0?s.hover:Math.round(t.row));
+      else if(waiting(s.phase)){cancel();c.commit()}
+      else if(s.phase==='show'&&s.age>1.5)c.replay(s.index,trial(s.index)?'try':first(s.index));
+      return;
+    }
+    const left=code==='ArrowLeft'||code==='KeyA',right=code==='ArrowRight'||code==='KeyD';
+    const turn=s.phase==='catch'||s.phase==='try'&&s.sign!=='Li';
+    const sign=left||right?(left?-1:1)*(turn?-1:1):code==='ArrowUp'||code==='KeyW'?-1:1;
+    nudge(sign);
+  },{signal});
+  addEventListener('keyup',e=>{if(e.code.startsWith('Shift'))fast=false},{signal});
+  addEventListener('blur',()=>{fast=false;cancel()},{signal});
+  return {
+    reset,cancel,rest(){fast=false;down=null},
+    fast:()=>fast,started:()=>started,
+    dragging:()=>!!down,
+    step(dt:number,duration:number){
+      const u=1-Math.exp(-dt*13);
+      px+=u*(dx-px);py+=u*(dy-py);
+      if(s.auto&&waiting(s.phase)){
+        const take=ease(duration-1.52,duration-.08,s.age);
+        started=take>.04;
+        if(choices(s.phase)){
+          const dest=rowOf(FIRST[s.index]);
+          t.row=3+(dest-3)*take;if(take>.7)s.hover=dest;
+        }else t.reach=take;
+      }else if(!keys&&!down){
+        if(s.phase==='try'){t.reach*=1-u;t.cross*=1-u}
+        if(choices(s.phase)&&s.sinceError>1.1)t.row+=u*(3-t.row);
+      }
+      return {px,py};
+    }
+  };
+}

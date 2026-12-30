@@ -1,3 +1,4 @@
+import { graphite } from './playGraphite';
 import { playWater } from './playWater';
 import * as T from 'three';
 import sleeperPic from './sleeper.webp?url&no-inline';
@@ -12,7 +13,7 @@ import { strokes } from './signs';
 
 /* dream.ts — the cloth of the desk under the feet of one a card tall. The unit is ten centimetres. The lightest stand nearest; kin stand in
    a row, the weights go away from the viewer, towards the lamp and towards the one who sleeps. Where each stands is told by order.ts. */
-export interface ActionView { index:number; age:number; clock:number; chalk:number; link:number; bare?:boolean }
+export interface ActionView { index:number; age:number; clock:number; chalk:number; link:number; bare?:boolean; across?:number; reach?:number; cross?:number; row?:number }
 const STEP = { x: 1.24, z: 1.10 };
 const LAMP = new T.Vector3(4.7, 2.45, -9.0);
 const POND = new T.Vector3(.02, 0, .10), WET = .36;
@@ -33,17 +34,28 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   const scene = new T.Scene();
   scene.background = new T.Color(.0065, .0060, .0075); scene.fog = new T.FogExp2(new T.Color(.0080, .0070, .0078), .044);
   /* what bright things mirror: a warm lamp ahead, a tall blue window behind the eye, a dark room between */
-  {
+  let environment:T.WebGLRenderTarget|undefined;
+  if(renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float')){
     const r = new T.Scene(), box = (x: number, y: number, z: number, w: number, h: number, c: [number, number, number]): void => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(...c), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); r.add(m); };
     r.background = new T.Color(.020, .017, .020);
     box(5.0, 2.9, -9.5, 3.0, 1.6, [26, 14, 5.2]); box(5.0, 1.0, -9.5, .9, 1.2, [9, 4.2, 1.4]); box(0, 7, -11, 30, 8, [.34, .19, .095]);
     for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) box(-4.2 + i * 3.1, 3.2 + j * 3.3, 11, 2.7, 2.9, [.66, .84, 1.16]);
     box(0, -2, 0, 40, 40, [.016, .030, .020]);
-    const g = new T.PMREMGenerator(renderer); scene.environment = g.fromScene(r, .015).texture; g.dispose();
+    const g = new T.PMREMGenerator(renderer);
+    try{
+      environment = g.fromScene(r, 0, .1, 100, {size:64});
+      scene.environment = environment.texture;
+    }finally{
+      g.dispose();
+      for(const m of r.children as T.Mesh<T.PlaneGeometry,T.MeshBasicMaterial>[]){
+        m.geometry.dispose();m.material.dispose();
+      }
+    }
   }
   const lamp = new T.SpotLight(new T.Color(1, .60, .275), 820, 0, 1.0, .6, 2);
-  lamp.position.copy(LAMP); lamp.target.position.set(-.3, 0, -1.6); lamp.castShadow = true; lamp.shadow.mapSize.set(plain ? 2048 : 4096, plain ? 2048 : 4096); lamp.shadow.camera.near = 4; lamp.shadow.camera.far = 22; lamp.shadow.bias = -.00008; lamp.shadow.normalBias = .010; lamp.shadow.radius = 5;
+  lamp.position.copy(LAMP); lamp.target.position.set(-.3, 0, -1.6); lamp.castShadow = true; lamp.shadow.mapSize.set(plain ? 1024 : 2048, plain ? 1024 : 2048); lamp.shadow.camera.near = 4; lamp.shadow.camera.far = 22; lamp.shadow.bias = -.00008; lamp.shadow.normalBias = .010; lamp.shadow.radius = 5;
   LIT.lamp.value.copy(LAMP); LIT.glow.value.setRGB(1, .60, .275).multiplyScalar(820 / Math.PI);
+  if(!environment)scene.add(new T.HemisphereLight(0xd3e0fa,0x918366,.75));
   const window_ = new T.DirectionalLight(new T.Color(.40, .60, 1), .30); window_.position.set(-2.2, 6, 9);
   const own = new T.PointLight(new T.Color(1, 1, 1), 0, 0, 2);                 // what burns lights its neighbours
   /* under its shade a lamp lights its own foot and the cloth about it */
@@ -65,7 +77,8 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
     const body = new T.Group(), skin: Finish[] = [], at = placeOf(e.sign); let r = .15;
     let slab: { m: T.Object3D; low: number; far: number } | undefined;
     for (const p of all.filter((q) => q.item === e.sign)) {
-      const m = portion(p.kind === 'wax' ? (e.sign === 'P' ? .22 : .7) : p.kind === 'crystal' ? 1.35 : 0, p.kind === 'crystal' ? .15 : e.sign === 'Li' || e.sign === 'Na' ? .55 : 1), x = new T.Mesh(p.geometry, m);
+      if (p.item === 'C') graphite(p);
+      const m = portion(p.kind === 'wax' ? (e.sign === 'P' ? .22 : .7) : p.kind === 'crystal' ? 1.35 : 0, p.kind === 'crystal' ? .15 : e.sign === 'Li' || e.sign === 'Na' ? .55 : 1, e.sign === 'Li' || e.sign === 'Na'), x = new T.Mesh(p.geometry, m);
       x.castShadow = true; x.receiveShadow = e.sign !== 'Li' && e.sign !== 'Na'; skin.push(m);      // soft lumps of few corners would lie in their own shade
        p.geometry.computeBoundingBox(); const b = p.geometry.boundingBox!;
       if (p.kind === 'slab') { const h = new T.Group(); x.position.set(0, -b.min.y, -b.max.z); h.position.set(0, b.min.y, b.max.z); h.add(x); body.add(h); slab = { m: h, low: b.min.y, far: b.max.z }; continue; }
@@ -94,7 +107,7 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   const { pond, drops, bubbles } = playWater(scene,POND,WET);
   /* crumbs that go to work: of lithium and of sodium on the water, charcoal, a pinch of beryllium, the ribbon, sulphur */
   const metal = (rough: number, c: number): T.MeshStandardMaterial => new T.MeshStandardMaterial({ color: c, metalness: 1, roughness: rough });
-  const chip = new T.Mesh(new T.IcosahedronGeometry(.044, 1).scale(1.4, .8, 1), metal(.55, 0x9b958b)), ball = new T.Mesh(new T.SphereGeometry(.032, 32, 20), metal(.08, 0xf2eee6)); chip.castShadow = ball.castShadow = true; scene.add(chip, ball);
+  const chip = new T.Mesh(new T.DodecahedronGeometry(.034, 0).scale(1.14, .76, 1), metal(.55, 0x9b958b)), ball = new T.Mesh(new T.SphereGeometry(.032, 32, 20), metal(.08, 0xf2eee6)); chip.castShadow = ball.castShadow = true; scene.add(chip, ball);
   const emberPart = all.find((p) => p.item === 'ember')!, emberSkin = portion(0), ember = new T.Mesh(emberPart.geometry, emberSkin); ember.position.set(things.C!.at.x + .22, .004, things.C!.at.z + .10); ember.castShadow = true; scene.add(ember);
   const bark = new T.MeshStandardMaterial({ color: 0x9a6f43, roughness: .85 }), burnt = new T.MeshStandardMaterial({ color: 0x14100d, roughness: .95 });
   const splint = (x: number, z: number, turn: number): T.Group => { const g = new T.Group(), a = new T.Mesh(new T.BoxGeometry(.016, .62, .026), bark), b = new T.Mesh(new T.BoxGeometry(.015, .09, .024), burnt); a.position.y = .31; b.position.y = .655; a.castShadow = b.castShadow = true; g.add(a, b); g.position.set(x, 0, z); g.rotation.set(0, turn, -.55); scene.add(g); return g; };
@@ -170,13 +183,13 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
     const d = Math.max(0, (t - (COMES.Na! - .34)) / .34); if (d > 0) out.set(home.x, 1.2 * (1 - d * d), home.z); return out;
   };
   return {
-    scene, cloth, things, tall, desk, chip, ball, pond, fires, splints,
+    scene, cloth, things, tall, desk, chip, ball, pond, fires, splints, own, guest, ember,
     /** the night at a moment, `t` seconds from its first look; answers how the ground shakes the one who stands on it */
     step(t: number, shot?:ActionView): number {
       const age = (i: number): number => shot ? i === shot.index ? shot.age : i < shot.index ? 15 + (shot.index - i) * 6 : -30 : t - COMES[FIRST[i]!.sign]!;
       const A = (g: string): number => age(FIRST.findIndex(e => e.sign === g));
       LIT.time.value = shot?.clock ?? t; const asleep = t > NIGHT.shut + .28; desk.step(t); lamp.shadow.normalBias = asleep ? .010 : .045; lamp.shadow.bias = asleep ? -.00008 : -.0004;
-      const br = Math.sin(LIT.time.value * 1.35); breathing.value = shot ? 0 : br; cloth.uniforms.breath.value = asleep ? .35 + .5 * Math.max(0, br) : 0;
+      const br = Math.sin(LIT.time.value * 1.35); breathing.value = 0; cloth.uniforms.breath.value = asleep ? .35 + .5 * Math.max(0, br) : 0;
       cloth.uniforms.grow.value = asleep ? .22 + .78 * ease(NIGHT.opens - .2, NIGHT.stands - .4, t) : .10;
       he.visible = snow.visible = pond.visible = asleep && !shot?.bare; cloth.uniforms.pond.value.z = asleep ? WET : .0005;
       /* the lamp sinks for those who are seen only in the dark */
@@ -184,15 +197,16 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       still.visible = asleep && (!shot || shot.index >= 11); fill.visible = rag.visible = asleep && (!shot || shot.index >= 13);
       let jolt = 0, near = 99, by = 'Li'; const w = cloth.uniforms.wrote.value;
       FIRST.forEach((e, i) => {
-        const g = things[e.sign]!, a = age(i), gas = e.volume === null && e.sign !== 'F', from = e.sign === 'Na' ? DOUBT.from - COMES.Na! : -FALL;
+        const g = things[e.sign]!, a = age(i), gas = e.volume === null && e.sign !== 'F', from = !shot && e.sign === 'Na' ? DOUBT.from - COMES.Na! : -FALL;
         g.body.visible = gas ? asleep && (!shot || shot.index >= i) : a > from; if (g.with) g.with.visible = a > .15;
-        if (e.sign === 'Na' && a < 0) { sodium(t, g.body.position); g.body.rotation.set(.35 * Math.sin(t * 1.9) * Math.min(1, -a), -.16 + a * 1.1 * smooth(0, 1, -a), .25 * Math.sin(t * 1.3) * Math.min(1, -a)); }
-        else { const f = gas ? 0 : Math.max(0, -a / FALL); g.body.position.set(g.at.x, -.012 + 3.9 * (1 - (1 - f) ** 2), g.at.z);
+        if (!shot && e.sign === 'Na' && a < 0) { sodium(t, g.body.position); g.body.rotation.set(.35 * Math.sin(t * 1.9) * Math.min(1, -a), -.16 + a * 1.1 * smooth(0, 1, -a), .25 * Math.sin(t * 1.3) * Math.min(1, -a)); }
+        else { const f = gas ? 0 : Math.min(1,Math.max(0, -a / FALL)); g.body.position.set(g.at.x, -.012 + 3.9 * (1 - (1 - f) ** 2), g.at.z);
           /* the dense ones spring back from the wool, and rock before they lie */
+          if(shot && e.sign!=="Li")g.body.rotation.x=g.body.rotation.z=0;
           const up = ({ Al: .17, Si: .10, S: .07, F: .06, Mg: .06 } as Record<string, number>)[e.sign] ?? 0; if (up && a > 0) { const T1 = .30, T2 = .17, u = a < T1 ? a / T1 : a < T1 + T2 ? (a - T1) / T2 : 0; g.body.position.y += (a < T1 ? up : up * .22) * 4 * u * (1 - u); g.body.rotation.z = up * 1.5 * Math.sin(a * 13) * Math.exp(-a * 4.2); g.body.rotation.x = up * Math.sin(a * 10 + 1) * Math.exp(-a * 4.2); }
-          if (e.sign === 'P') { g.body.position.y = .05 + 3.9 * (1 - (1 - f) ** 2) + (a > 0 ? .035 * Math.exp(-a * 2.4) * Math.sin(a * 9) : 0); g.body.rotation.z = .05 * Math.sin(a * 7) * Math.exp(-Math.max(0, a) * 2); } if (e.sign === 'Na') g.body.rotation.set(0, -.16, 0); }
-        const hit = gas || e.sign === 'P' ? (asleep ? 1 : 0) : a < 0 ? 0 : Math.min(1, a / .07) * (1 + .30 * burst(.05, .04, .16, a)); const open_ = g.slab ? smooth(.4, .75, a) : 0; cloth.dent(i, { x: g.at.x, z: g.at.z + .13 * open_, r: g.r * 1.02 + .12 * open_, deep: Math.min(1, g.deep * hit) });
-        if (a >= 0) { if (a < near) { near = a; by = e.sign; } jolt += (gas ? 0 : e.sign === 'P' ? .25 : dense(e.sign)) * Math.exp(-a / .16) * Math.sin(a * 42) * .020; }
+          if (e.sign === 'P') { g.body.position.y = .05 + 3.9 * (1 - (1 - f) ** 2) + (a > 0 ? .035 * Math.exp(-a * 2.4) * Math.sin(a * 9) : 0); g.body.rotation.z = .05 * Math.sin(a * 7) * Math.exp(-Math.max(0, a) * 2); } if (e.sign === 'Na') g.body.rotation.set(0, -.16, 0); if(shot && e.sign==='Li')g.body.rotation.set(0,.20,0); }
+        const hit = gas || e.sign === 'P' ? (asleep ? 1 : 0) : a < 0 ? 0 : Math.min(1, a / .07) * (1 + .30 * burst(.05, .04, .16, a)); const open_ = g.slab ? smooth(.4, .75, a) : 0; cloth.dent(i, { x: g.at.x, z: g.at.z + .13 * open_, r: g.r * 1.02 + .12 * open_, deep: shot&&shot.index<i?0:Math.min(1, g.deep * hit) });
+        if (a >= 0) { if (!gas && a < near) { near = a; by = e.sign; } jolt += (gas ? 0 : e.sign === 'P' ? .25 : dense(e.sign)) * Math.exp(-a / .16) * Math.sin(a * 42) * .020; }
         const say = SAY[e.sign]!; w[i] = a < say ? -1 : 1.05 * smooth(0, 1, (a - say) / .75);
         if (spot(e.sign).column) w[14 + spot(e.sign).row] = a < say + .55 ? -1 : 1.05 * smooth(0, 1, (a - say - .55) / (e.sign === 'Na' ? .7 : .4));
         if (shot && i === shot.index) {
@@ -201,12 +215,13 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
         }
         if (g.slab) { const k = Math.min(1, Math.max(0, (a - .34) / .44)); g.slab.m.rotation.x = 1.43 * k * k * (1 - .10 * Math.sin(k * Math.PI)) + (k >= 1 ? -.07 * Math.abs(Math.sin((a - .78) * 13)) * Math.exp(-(a - .78) * 6) : 0); g.slab.m.position.set(0, g.slab.low + .030 * k, g.slab.far + .02 * k); for (const s of g.skin) s.own.dull.value = (e.sign === 'Li' ? .66 : .62) * smooth(1.2, e.sign === 'Li' ? 8.5 : 6, a); }
       });
+      if(near>=90)cloth.uniforms.shock.value.set(0,0,99,0);
       if (near < 90) cloth.uniforms.shock.value.set(things[by]!.at.x, things[by]!.at.z, near, things[by]!.deep);
       /* a crumb leaps from each fresh cut into the water. Lithium keeps by its bank and hisses; sodium runs, a ball, and its wake with it */
       const li = A('Li'), na = A('Na'), leap = (a: number, from: T.Vector3, to: T.Vector3, out: T.Vector3): void => { const k = Math.min(1, Math.max(0, a / .42)); out.lerpVectors(from, to, k); out.y += .42 * 4 * k * (1 - k); };
-      chip.visible = li > 1.05 && (!shot || li < 6); v.set(POND.x - .17 + .012 * Math.sin(t * 2.1), .066, POND.z + .06 + .010 * Math.cos(t * 1.7)); leap(li - 1.05, over.set(things.Li!.at.x + .05, .10, things.Li!.at.z + .18), v, chip.position); chip.rotation.set(0, t * .3, 0); chip.scale.setScalar(1 - .45 * smooth(2, 24, li));
+      chip.visible = li > 1.05 && (!shot || li < 6); v.set(POND.x - .17 + .012 * Math.sin(t * 2.1), .066, POND.z + .06 + .010 * Math.cos(t * 1.7)); leap(li - 1.05, over.set(things.Li!.at.x + .05, .10, things.Li!.at.z + .18), v, chip.position); chip.rotation.set(.28, t*.28, -.16); chip.scale.setScalar(1 - .92 * smooth(2, 6.1, li));
       const run = (s: number, out: T.Vector3): T.Vector3 => { const a = s * 2.6 + .9 * Math.sin(s * 1.9), q = .20 + .035 * Math.sin(s * 3.3); return out.set(POND.x + .055 + Math.cos(a) * q * .82, .078, POND.z + Math.sin(a) * q * .8); };
-      ball.visible = na > 1.05 && (!shot || na < 6); run(t, v); leap(na - 1.05, over.set(things.Na!.at.x - .06, .12, things.Na!.at.z + .18), v, ball.position); ball.scale.setScalar(1.12 - .35 * smooth(1.5, 9, na));
+      ball.visible = na > 1.05 && (!shot || na < 6); run(t, v); leap(na - 1.05, over.set(things.Na!.at.x - .06, .12, things.Na!.at.z + .18), v, ball.position); ball.scale.setScalar(1.06 - .99 * smooth(1.5, 5.55, na));
       const wetA = smooth(1.42, 1.7, li) * Number(chip.visible), wetB = smooth(1.42, 1.7, na) * Number(ball.visible);
       drops.value[0]!.set(chip.position.x, chip.position.z, (.10 + .30 * burst(1.45, .03, .5, li)) * wetA, 22); drops.value[1]!.set(ball.position.x, ball.position.z, (.20 + .30 * burst(1.45, .03, .5, na)) * wetB, 34);
       for (let i = 0; i < mist.count; i++) { const own_ = i % 5 < 2, u = (t * (.55 + .3 * rnd(i)) + rnd(i + 3)) % 1; if (own_) v.copy(chip.position); else run(t - u * .55, v);
@@ -219,8 +234,8 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       const be = burst(.45, .07, .22, A('Be')), mg = smooth(.30, .42, A('Mg')) * (1 - smooth(1.25, 1.55, A('Mg'))) * (.85 + .15 * Math.sin(t * 31) * Math.sin(t * 47)); fires.Be.u.power.value = be; fires.Mg.u.power.value = mg; fires.Be.mesh.visible = be > .01; fires.Mg.mesh.visible = mg > .01;
       earths[0]!.visible = A('Be') > -.05; earths[0]!.scale.setScalar(.35 + .65 * smooth(.4, .8, A('Be'))); (earths[0]!.material as T.MeshStandardMaterial).color.setHex(0x77766f).lerp(over_.setHex(0xe9e8e2), smooth(.42, .7, A('Be'))); earths[1]!.visible = A('Mg') > .5; earths[1]!.scale.setScalar(.2 + .8 * smooth(.5, 1.5, A('Mg')));
       const lit = be > mg ? earths[0]! : earths[1]!; flash.position.copy(lit.position).setY(.34); flash.intensity = 26 * Math.max(be, mg);
-      emberSkin.own.hot.value = .60 * smooth(.2, 1, A('C')); ember.visible = A('C') > 0;
-      { const red = ease(.75, 1.35, A('Si')) * (1 - ease(1.7, 3.6, A('Si'))); things.Si!.skin.forEach((s) => { s.own.hot.value = .60 * red; }); if (A('Si') > 0) emberSkin.own.hot.value = .60 + .32 * red; ember.scale.setScalar(1 - .45 * smooth(0, 3.2, A('Si'))); guest.intensity = 0; if (red > .01) { guest.position.copy(things.Si!.at).setY(.36); guest.color.setRGB(1, .22, .05); guest.intensity = 1.1 * red; } } 
+      emberSkin.own.hot.value = .73 * smooth(.2, 1, A('C')); ember.visible = A('C') > 0;
+      { const red = ease(.75, 1.35, A('Si')) * (1 - ease(1.7, 3.6, A('Si'))); things.Si!.skin.forEach((s) => { s.own.hot.value = .60 * red; }); if (A('Si') > 0) emberSkin.own.hot.value = .60 + .32 * red; ember.scale.setScalar(1 - .45 * smooth(0, 3.2, A(shot?'C':'Si'))); guest.intensity = 0; if (red > .01) { guest.position.copy(things.Si!.at).setY(.36); guest.color.setRGB(1, .22, .05); guest.intensity = 1.1 * red; } }
       /* the water sinks, and where the air touches it, it shines: greenish, cold, uneven */
       const pa = A('P'), wl = .37 + (pa > 0 ? .012 * Math.sin(pa * 15) * Math.exp(-pa * 2) : 0) - .27 * ease(1.05, 2.5, pa), ph = smooth(1.2, 2.2, pa) * (1 - .55 * smooth(3.4, 5, pa)); level.position.y = wl; deep.scale.y = Math.max(.01, wl - .03);
       things.P!.skin.forEach((s) => { s.own.over.value = wl * 1.02; s.own.self.value.setRGB(.13 * ph, .50 * ph, .21 * ph).multiplyScalar(.85 + .15 * Math.sin(t * 3.1) * Math.sin(t * 1.7)); });
@@ -258,6 +273,6 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       }
       return jolt;
     },
-    dispose(): void { desk.dispose(); cloth.dispose(); scene.environment?.dispose(); pic.dispose(); scene.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose(); for (const x of [m.material ?? []].flat()) (x as T.Material).dispose(); }); },
+    dispose(): void { desk.dispose(); cloth.dispose(); environment?.dispose(); lamp.shadow.dispose(); pic.dispose(); scene.traverse((o) => { const m = o as T.Mesh; m.geometry?.dispose();m.customDepthMaterial?.dispose(); for (const x of [m.material ?? []].flat()) (x as T.Material).dispose(); }); },
   };
 }

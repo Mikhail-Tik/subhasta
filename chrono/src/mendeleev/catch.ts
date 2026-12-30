@@ -43,11 +43,11 @@ export function catcher({world}:Stage) {
       arm.set(wrist,turn,'rest','loose',close*(1-letGo),shoulder,out,t);
       lump.visible=true;
       if(a<contact) {
-        const down=smooth(0,1.45,t);
+        const down=waiting?smooth(0,1.75,s.age):1;
         const f=Math.max(0,a/contact);
-        lump.position.set(-.38,.94-.20*down+.025*Math.sin(t*2.53),.195);
+        lump.position.set(-.38,.845-.143*down+.021*Math.sin(t*2.53),.195);
         lump.position.lerp(palm,f*f);
-        lump.rotation.set(.27*Math.sin(t*1.7)*(1-f),.2+.72*t*(1-f),-.21*(1-f));
+        lump.rotation.set(.27*Math.sin(t*1.7)*(1-f),.2+(.74*Math.sin(.83*t)+.24*Math.sin(t*2.21))*(1-f),-.21*(1-f));
       } else if (a<drop) {
         const u=ease(1.49,2.42,a);
         const low=ease(1.59,1.98,a);

@@ -16,3 +16,26 @@
 .mp-act .mp-hint{position:absolute;width:max-content;max-width:80vw;transform:translate(-50%,-50%);padding:.4em .95em;border-radius:2em;color:#ffe1a8;background:#170f0599;box-shadow:0 0 22px #170f0544;font-size:1.18em;font-weight:500}
 @media(max-aspect-ratio:1/1){.mp .mp-act .mp-date{top:3%;font-size:.85em}.mp .mp-legend{font-size:.98em}.mp .mp-hint{font-size:1.02em}}
 
+
+.mp .mp-token,.mp .mp-slot,.mp .mp-hint{position:absolute;left:0;top:0;white-space:nowrap}
+.mp .mp-rack{position:absolute;inset:0;background:linear-gradient(180deg,#09080066,transparent 36%,transparent 58%,#16140766 81%,#120e078c)}
+.mp .mp-slot,.mp .mp-token{text-shadow:0 1px 3px #120e06,0 0 7px #150f08,0 0 18px #0a0909;color:#f6ecd5;line-height:1.12}
+.mp-slot span,.mp-token span{font:600 clamp(19px,min(3vw,5.7vh),72px)/1 'Cormorant Garamond',Georgia,serif}
+.mp-slot small,.mp-token small{display:block;margin-top:.23em;font:600 clamp(13px,min(1.5vw,2.65vh),34px)/1.14 Manrope,system-ui,sans-serif;color:#f9e9c3}
+.mp .mp-picked{color:#ffe5a8}
+.mp .mp-picked span{font-size:clamp(24px,min(4.15vw,7.1vh),84px);text-shadow:0 2px 7px #180f00,0 0 14px #ffba61}
+.mp .mp-tried span{color:#f9c793}
+.mp .mp-token{font-weight:600;color:#ffe3a6}
+.mp-token span{font-size:clamp(23px,min(3.55vw,6.3vh),84px)}
+.mp .mp-match,.mp .mp-glint{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#ffde9d;stroke-width:clamp(2px,.23vw,4.5px);stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 2px 6px #120e06)}
+.mp .mp-match .mp-faint{stroke:#e7d2a6;stroke-dasharray:2 7}
+.mp .mp-glint{stroke:#fffbd4;filter:drop-shadow(0 0 .24em #ffcb71) drop-shadow(0 0 .65em #ffc551)}
+.mp .mp-track{z-index:1}
+.mp .mp-hint{z-index:1}
+.mp .mp-date{z-index:1}
+@media(max-aspect-ratio:1/1){
+  .mp .mp-slot small{font-size:clamp(11px,2.6vw,17px)}
+  .mp[data-phase=place] .mp-slot small{display:none}
+  .mp .mp-track .mp-icon{stroke-width:1.1}
+  .mp .mp-hint{white-space:normal;text-wrap:balance}
+}

@@ -1,4 +1,6 @@
-import { sequence, type Beat } from './playScore';
+import { playInput } from './playInput';
+import { touch, trials } from './playTouch';
+import { sequence, across, first, type Beat } from './playScore';
 import { playView } from './playView';
 import { catcher } from './catch';
 import { hints } from './playHint';
@@ -26,14 +28,21 @@ export async function mendeleev(host:HTMLElement){
   host.replaceChildren(root);
   const capture=new URLSearchParams(location.search).has('capture');
   const score=sequence(),{s}=score;
-  let held=false,fast=false,ended=false,last=0,raf=0,idle=0,initialized=false;
-  let progress=0,started=false,down:null|{x:number;y:number}=null;
-  const stage=await playStage(root,signal,()=>{if(initialized)paint()});
-  const hand=catcher(stage);
-  const ui=hints(root,stage,hand);
-  const book=lesson(root,{signal,hold,restart,targets:ui.targets,fast:()=>fast,back,seek,
-    prelude(){back(0,'prelude')}
+  let held=false,ended=false,last=0,raf=0,idle=0,initialized=false;
+  const stage=await playStage(root,signal,()=>{
+    if(!initialized||document.hidden||signal.aborted)return;
+    if(held)ui.draw(s,t,input.started());
+    else if(capture||ended)paint();
   });
+  const hand=catcher(stage);
+  const lab=trials(stage),t=touch();
+  const ui=hints(root,stage,hand,lab);
+  const frozen=()=>held||document.hidden||ended||signal.aborted;
+  const input=playInput(stage.canvas,s,t,{signal,targets:ui.targets,frozen,access,commit,replay:back});
+  const controls={signal,hold,restart,targets:ui.targets,fast:input.fast,back,seek,access,
+    prelude(){back(0,'prelude')}
+  };
+  const book=lesson(root,controls);
   function wake(){
     if(held||signal.aborted||document.hidden||ended)return;
     stage.wake();
@@ -43,24 +52,34 @@ export async function mendeleev(host:HTMLElement){
     held=on;
     if(raf)cancelAnimationFrame(raf);
     raf=0;last=0;
-    if(on||document.hidden){stage.rest();down=null;fast=false}
-    else wake();
+    if(on||document.hidden){stage.rest();input.rest()}
+    else{access();if(capture&&!ended)paint()}
+
   }
   function restart(){back(0)}
-  function back(n:number,p?:string){seek(n,p??(n===0?'catch':n>=8?'predict':'come'),0)}
+  function back(n:number,p?:string){seek(n,p??first(n),0)}
   function seek(n:number,p:string,a:number){
-    ended=false;idle=progress=0;started=false;s.auto=false;
+    ended=false;idle=0;input.reset();s.auto=false;
     score.seek(n,p,a);
-    if(initialized){paint();wake()}
+    if(initialized&&!frozen()){if(capture)paint();wake()}
   }
-  function paint(){
+  function paint(dt=0){
+    if(held||document.hidden||signal.aborted)return;
     score.tick(0);
+    const {px,py}=input.step(dt,score.duration());
     const {film,phase}=s;
     const {world}=stage;
-    const shake=world.step(film,phase==='prelude'?undefined:{index:phase==='desk'?-1:s.index,age:s.sample,clock:s.clock,chalk:s.ink,link:s.line,bare:phase==='desk'});
-    hand.step(s,progress);
-    stage.draw(s.clock,playView(s,stage.camera.aspect,shake),phase==='prelude'?lids(film):0);
-    ui.draw(s,started);
+    const shake=world.step(film,phase==='prelude'?undefined:{index:phase==='desk'?-1:s.index,age:s.sample,clock:s.clock,chalk:s.ink,link:s.line,bare:phase==='desk',across:across(s),...t});
+    hand.step(s,t.reach);
+    lab.respond(s,t);
+    const look=playView(s,stage.camera.aspect,shake);
+    if(phase!=='desk'&&phase!=='prelude'){
+      const strength=(1-across(s))*(phase==='catch'||phase==='try'?.009:.032);
+      look.yaw-=strength*px;
+      look.pitch-=strength*.63*py;
+    }
+    stage.draw(s.clock,look,phase==='prelude'?lids(film):0);
+    ui.draw(s,t,input.started());
     root.dataset.phase=phase;root.dataset.sign=s.sign;
     book.step({...s});
     if(phase==='desk'&&!ended){ended=true;stage.rest();ui.layer.hidden=true;book.end()}
@@ -69,70 +88,33 @@ export async function mendeleev(host:HTMLElement){
   function tick(dt:number){
     if(held||document.hidden||signal.aborted||ended)return;
     idle+=dt;
-    if(idle>22&&!s.auto){score.automate();started=false;down=null}
+    if(idle>22&&!s.auto&&!input.dragging()){score.automate();input.cancel()}
     const before=s.phase;
-    score.tick(Math.max(0,dt)*(fast?2:1));
-    if(before!==s.phase){started=false;down=null}
-    paint();
+    score.tick(Math.max(0,dt)*(input.fast()?2:1));
+    if(before!==s.phase)changed();
+    paint(dt);
   }
   function frame(now:number){
     raf=0;
     if(held||signal.aborted||document.hidden||ended)return;
     if(stage.begin(now)!==null){
-      const delta=last?Math.max(0,(now-last)/1000):0;
+      const delta=last?Math.min(.12,Math.max(0,(now-last)/1000)):0;
       last=now;tick(delta);
     }
     wake();
   }
-  function interact(){idle=0;s.auto=false;wake()}
-  function action(){
-    if(['catch','try','place','predict'].includes(s.phase))score.advance(true);
-    else if((s.phase==='show'||s.phase==='pair')&&s.age>2.6)score.advance(true);
-    started=false;
+  function access(){
+    idle=0;s.auto=false;wake();
+  }
+  function changed(){
+    input.cancel();
+    if(s.phase!=='land'&&s.phase!=='show')Object.assign(t,touch());
+    if(s.phase==='pair'&&s.index===7)t.row=0;
+  }
+  function commit(){
+    score.advance(true);changed();
     if(capture)paint();
   }
-  const frozen=()=>held||document.hidden||ended||signal.aborted;
-  const world=stage.canvas;
-  world.addEventListener('pointerdown',e=>{
-    if(frozen()||!e.isPrimary)return;
-    interact();
-    down={x:e.clientX,y:e.clientY};
-    if(world.hasPointerCapture(e.pointerId)===false&&e.isTrusted)world.setPointerCapture(e.pointerId);
-  },{signal});
-  world.addEventListener('pointermove',e=>{
-    if(frozen())return;
-    interact();
-    if(s.phase==='catch'){
-      const x=e.clientX/root.clientWidth;
-      progress=Math.max(0,Math.min(1,(.64-x)/.25));
-      if(progress>.10)started=true;
-      if(progress>.86&&s.age>.32)action();
-      else if(capture)paint();
-    }else if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>15)started=true;
-  },{signal});
-  world.addEventListener('pointerup',e=>{
-    if(frozen()||!e.isPrimary||!down)return;
-    interact();down=null;action();
-  },{signal});
-  world.addEventListener('pointercancel',()=>{down=null;started=false},{signal});
-  world.addEventListener('wheel',e=>{
-    if(frozen())return;
-    e.preventDefault();interact();
-    if(s.phase==='catch'){
-      progress=Math.max(0,Math.min(1,progress+Math.abs(e.deltaX+e.deltaY)*.006));
-      if(progress>.12)started=true;
-      if(progress>.86)action();
-    }
-  },{passive:false,signal});
-  addEventListener('keydown',e=>{
-    if(frozen()||e.metaKey||e.altKey||e.ctrlKey||(e.target as HTMLElement)?.closest?.('.ml-ui,.ml-final,.mp-bar,dialog,input,textarea'))return;
-    const {code}=e;
-    if(code.startsWith('Shift')){fast=true;return}
-    if(!['Space','Enter','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyA','KeyS','KeyW','KeyD'].includes(code))return;
-    e.preventDefault();interact();
-    if(!e.repeat)action();
-  },{signal});
-  addEventListener('keyup',e=>{if(e.code.startsWith('Shift'))fast=false},{signal});
   document.addEventListener('visibilitychange',()=>hold(held),{signal});
   if(capture)window.__menPlay={state:()=>({...s}),tick,targets:ui.targets,hold,restart,seek,stats:stage.stats};
   initialized=true;

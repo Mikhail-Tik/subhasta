@@ -1,29 +1,47 @@
 import { LOOKS, ease, lookAt, type Look } from './hours';
-import type { Beat } from './playScore';
+import { across, journey, type Beat } from './playScore';
 
 const first:Look={x:-.17,y:.545,z:2.33,yaw:.03,pitch:-.078,roll:0,fov:42,focus:2.20,soft:.65,t:0};
 const table:Look={x:0,y:3.8,z:1.12,yaw:0,pitch:-1.28,roll:0,fov:42,focus:3.94,soft:1.9,t:0};
 const close:Look={x:-.12,y:.95,z:1.68,yaw:.109,pitch:-.457,roll:0,fov:38,focus:1.85,soft:.50,t:0};
 const water:Look={x:-.074,y:.77,z:1.28,yaw:.072,pitch:-.54,roll:0,fov:38,focus:1.36,soft:.41,t:0};
 const sign:Look={x:-.13,y:1.14,z:1.9,yaw:.107,pitch:-.428,roll:0,fov:40,focus:2.17,soft:.52,t:0};
-const angles: (keyof Look)[]=['x','y','z','yaw','pitch','roll','fov','focus','soft'];
+const over:Look={x:3.7,y:4.45,z:-3.3,yaw:Math.PI/2,pitch:-.875,roll:0,fov:42.5,focus:5.95,soft:.15,t:0};
+const angles:(keyof Look)[]=['x','y','z','yaw','pitch','roll','fov','focus','soft'];
 const blend=(a:Look,b:Look,u:number):Look=>{
   const l={...a};
   for(const k of angles)l[k]+=u*(b[k]-l[k]);
   return l;
 };
+/** As we turn, keep the point in view on the cloth. A straight line between
+ * the two camera positions would lose both the specimen and the family. */
+const sweep=(a:Look,b:Look,k:number):Look=>{
+  const l=blend(a,b,k);
+  const front=(u:Look)=>Math.max(0,u.y/Math.tan(-u.pitch));
+  l.x+=front(l)*Math.sin(l.yaw)-(1-k)*front(a)*Math.sin(a.yaw)-k*front(b)*Math.sin(b.yaw);
+  l.z+=front(l)*Math.cos(l.yaw)-(1-k)*front(a)*Math.cos(a.yaw)-k*front(b)*Math.cos(b.yaw);
+  return l;
+};
 function observe(i:number){
   if(i===0)return {...sign};
-  if(i===7)return {...sign,x:0,yaw:0,fov:42,z:2.2};
   const row=i%7;
-  const pair=i>=7;
-  const z=1.89-row*1.10+(pair?.13*row:0);
-  return { ...sign, y:pair?1.13+.016*row:.94, z, pitch:pair?-.385:-.345, yaw:pair?0:.21, x:pair?0:-.37-row*.05, fov:pair?42:39.5,focus:z+row*1.10+.21};
+  if(i>=7){
+    const z=2.34+row*.12;
+    return { ...sign, y:1.285+.052*row, z:z-row*1.10, pitch:-.435, yaw:0, x:0,fov:42,focus:z+.23 };
+  }
+  const gas=i===4||i===5;
+  return {...sign,x:-.36-row*.05,y:gas?.78:.94,z:1.86-row*1.1,pitch:gas?-.252:-.37,yaw:.194,fov:gas?42:39,focus:2.04};
 }
+const right=(i:number):Look=>{
+  if(i===7)return {...close,x:.12,yaw:-.109};
+  const row=i%7;
+  return {...sign,x:.29+row*.05,y:.93,z:1.83-row*1.10,pitch:i===13?-.32:-.39,yaw:-.20,fov:41,focus:2.00};
+};
+
 export function playView(s:Beat,aspect:number,shake:number):Look{
   const {index:i,age:a,phase:p}=s;
   let v=observe(i);
-  if(p==='prelude')return lookAt(a,{...LOOKS[0]});
+  if(p==='prelude')return lookAt(s.film,{...LOOKS[0]});
   if(p==='desk')return {...table};
   if(i===0){
     if(p==='catch')v={...first};
@@ -33,15 +51,34 @@ export function playView(s:Beat,aspect:number,shake:number):Look{
       v=blend(close,water,ease(.07,1.35,a));
       v=blend(v,sign,ease(2.4,4.92,a));
     }
+  }else if(i>=7){
+    const at=right(i);
+    if(p==='come'||p==='try')v=at;
+    if(p==='show'){
+      const w=i===7?{...water,x:.126,yaw:-.054}:at;
+      v=blend(at,w,ease(.05,1.24,a));
+      v=blend(v,observe(i),ease(i===7?3:1.65,i===7?5.34:4.22,a));
+    }
   }
-  if(p==='leave'){
-    v=blend(v, i===13?{...LOOKS.at(-1)!}:observe(i+1),ease(0,i===13?3.6:1.45,a));
+  if(p==='leave'&&(i<7||i===13)){
+    const u=ease(0,journey(i),a);
+    v=blend(v,i===13?{...LOOKS.at(-1)!}:i===6?right(7):observe(i+1),u);
+    if(i===6||i===13){v.y+=.72*Math.sin(u*Math.PI);v.pitch-=.14*Math.sin(u*Math.PI)}
   }
+  const top=across(s);
+  if(top>0)v=sweep(v,over,top);
   v.y+=.007*Math.sin(s.clock*1.46)+shake;
   v.pitch+=shake*.35;
-  if(aspect<1.38){
-    v.fov+=Math.min(1,(1.38-aspect)/.9)*26;
-    if(aspect<.83){v.z+=Math.min(1,(.83-aspect)/.35)*.44;v.pitch*=.86;}
+  if(aspect<1.55){
+    const need=i>=7||top>.5?1.60:1.32;
+    v.fov=2*Math.atan(Math.tan(v.fov*Math.PI/360)*Math.max(1,Math.min(1.88,need/aspect)))*180/Math.PI;
+    if(aspect<need/1.88){
+      const d=(need/aspect/1.88-1)*v.focus;
+      v.z+=d*Math.cos(v.yaw)*Math.cos(v.pitch);
+      v.x+=d*Math.sin(v.yaw)*Math.cos(v.pitch);
+      v.y-=d*Math.sin(v.pitch);
+      v.focus+=d;
+    }
   }
   return v;
 }
