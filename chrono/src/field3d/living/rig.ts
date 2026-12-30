@@ -49,7 +49,7 @@ export class Rig {
       /* ---- the leg: the ankle on its spot ---- */
       const o = s === 'L' ? 0 : 4, th = i['thigh' + s]!, sh = i['shin' + s]!, ft = i['foot' + s]!, to = i['toe' + s]!, lift = pose.feet[o + 1]!, goal: V = [pose.feet[o]! * this.size, J[ft]![1] + lift, pose.feet[o + 2]! * this.size];
       set(th, at('thigh' + s)); set(sh, at('shin' + s)); set(ft, at('foot' + s));
-      this.two(th, sh, ft, goal, 1);
+      this.two(th, sh, ft, goal, 1, times(rot(W[th]!, [0, 0, 1]), 0.12)); /* (a knee nearly straight still knows which way it bends) */
       const flat = about([0, 1, 0], pose.feet[o + 3]!), free = smooth(0.004, 0.035, lift); if (ask.feet) { set(ft, ask.feet[s]); set(to, mix(ask.feet[s], flat, 0.4)); } else { set(ft, mix(flat, at('foot' + s), free)); set(to, mix(flat, at('toe' + s), 0.6 * free)); }
       /* ---- the arm ---- */
       const cl = i['clav' + s]!, so = i['shou' + s]!, ar = i['arm' + s]!, fo = i['fore' + s]!, ha = i['hand' + s]!, led = ask.led[s];

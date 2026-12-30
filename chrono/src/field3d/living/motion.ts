@@ -26,3 +26,5 @@ export const isLeg = (b: string): boolean => /^(thigh|shin|foot|toe)/.test(b);
 export const isTrunk = (b: string): boolean => /^sp/.test(b);
 export const isHead = (b: string): boolean => /^(nk|head)/.test(b);
 export { ID };
+/** how one bone is turned in the room at second t of a piece, all that is over it counted in */
+export function turnOf(m: Motion, name: string, t: number, bone: string): Q { const p = at(m, name, Math.max(0, t)); let b = m.bones.indexOf(bone), q: Q = p.loc[b]!; while ((b = m.parents[b]!) >= 0) q = mul(p.loc[b]!, q); return q; }
