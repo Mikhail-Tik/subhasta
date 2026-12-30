@@ -98,7 +98,7 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
       slot.classList.toggle('mp-picked',pick===i);
       slot.classList.toggle('mp-tried',s.sinceError<1.65&&s.error===i);
     }
-    const at:Point=na?[source[0],source[1]+h*.113]:[source[0],h*.826];
+    const at:Point=na?[source[0],source[1]+h*.113]:[source[0],h*.853];
     place(token,at);
     write(token.children[0] as HTMLElement,symbol(e));
     write(token.children[1] as HTMLElement,'');
@@ -139,7 +139,7 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     proof.style.opacity=String(p==='predict'?1:ease(start,start+.34,a));
     proof.classList.toggle('mp-gold',!e.hydride);
     for(let k=0;k<proof.children.length;k++)hide(proof.children[k],k>=e.atomicity);
-    place(proof,[x+sign*(off+.009*react)*w,(i>=8?.742:.627)*h]);
+    place(proof,[x+sign*(off+.009*react)*w,(i>=8?.776:.627)*h]);
   }
   return {
     layer, project,columns,targets:()=>targets,

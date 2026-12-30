@@ -103,7 +103,9 @@ export function nightHands({world}:Stage) {
       base.x+=1.52*leave;
       base.y+=.28*leave;
       base.z+=.33*leave;
-      support(s,.61,over,(.63+.12*Math.sin(2.9*t))*(1-leave));
+      const tilt=Math.sin(2.9*t);
+      const sodium=s.index===7;
+      support(s,sodium?.61:.54,over,(sodium?.63+.12*tilt:.77+.08*tilt)*(1-leave));
       return true;
     }
     if(p!=='try'&&p!=='show')return false;

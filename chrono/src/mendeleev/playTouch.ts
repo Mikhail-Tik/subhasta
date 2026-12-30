@@ -134,7 +134,8 @@ export function trials({world}:Stage){
       const row=p==='pair'?t.row+((i-7)-t.row)*ease(0,.30,a):t.row;
       const body=things[g].body,set=things[g].at;
       const reach=p==='show'?0:t.reach;
-      const x=1.48-.66*reach;
+      // Keep the empty middle seat visible above the fingertips at rest.
+      const x=1.63-.81*reach;
       const zoom=(6.0-.607*x-.24)/(6.396+.031*row)+.11*reach;
       body.position.x+=moved*(x-set.x);
       body.position.y+=moved*(.29+.015*Math.sin(s.clock*3.13))+.191*Math.sin(Math.PI*moved);
