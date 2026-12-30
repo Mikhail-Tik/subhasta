@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { sources } from '../src/field3d/courier/card';
 import { textAt } from '../src/field3d/courier/message';
 import { Guide } from '../src/field3d/courier/guide';
 import { Journey } from '../src/field3d/courier/journey';
@@ -8,6 +9,13 @@ import { town } from '../src/field3d/courier/way';
 const guide=()=>new Guide(new Journey(course()));
 
 describe('G-13 · the reins',()=>{
+  it('can open the historical notes after delivery without getting the old prompt',()=>{
+    const notes=sources.join(' ');
+    expect(notes).toContain('Русские войска всё утро отходили назад');
+    expect(notes).toContain('с. 269');
+    expect(notes).toContain('донесение государю');
+    expect(notes).not.toMatch(/Пакет у вас|У предмета X|Shift и колесо/);
+  });
   it('rides the whole way unattended, on the same ticks at 30 and 60 Hz',()=>{
     const run=(hz:number)=>{
       const g=guide(),j=g.journey,r=j.ride;
@@ -51,6 +59,33 @@ describe('G-13 · the reins',()=>{
     expect(seen).toEqual(['В седло','От Бородина.','Спешиться','Зачерпнуть','Напоить','Вернуть','В седло','Передать пакет']);
     expect(r.water.served).toBe(true);
     expect(r.delivery).toBeGreaterThanOrEqual(18);
+  });
+  it('leaves three seconds to read each action even with no input and finishes the selected reply',()=>{
+    const g=guide(),j=g.journey,w=j.ride.water;
+    const prompts:string[]=[],woman=new Set<string>();
+    let prompt='',since=0;
+    for(let n=1;n<=8400&&!g.ended;n++){
+      g.advance(1/30);
+      const {sign,words}=textAt(g,j.watch.line(j.ride));
+      if(w.returned>=0 && g.atWater && words)woman.add(words);
+      if(sign===prompt)continue;
+      if(prompt){
+        expect(n-since,prompt).toBeGreaterThanOrEqual(90);
+        prompts.push(prompt);
+      }
+      prompt=sign; since=n;
+    }
+    expect(g.ended).toBe(true);
+    expect(prompts).toEqual(['В седло','От Бородина.','Спешиться','Зачерпнуть','Напоить','Вернуть','В седло','Передать пакет']);
+    expect([...woman]).toEqual(['«К вечеру уйду. В лес, к своим.»']);
+    // If the rider returned the bucket just before the waiting threshold,
+    // the first line must not turn into a different one in mid-sentence.
+    w.here=true;w.arrived=10;w.returned=35;
+    j.ride.elapsed=36.5;
+    const first=w.line(j.ride,true);
+    expect(first).toContain('Ведро');
+    j.ride.elapsed=39;
+    expect(w.line(j.ride,true)).toBe(first);
   });
   it('releases once on E, ignores a second press and confirms after contact',()=>{
     const run=(presses:number)=>{

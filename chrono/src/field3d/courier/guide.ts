@@ -8,6 +8,9 @@ const angle=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a));
 const faces=[211,455,778.65];
 const gaps=[63,281,367,550,924,1005];
 const finish=town-.046;
+// Start the reading time when the prompt can actually be used. Slowing
+// the horse and getting down should not eat the time to choose an action.
+const readTime=3.36;
 
 // The guide only holds the reins. The horse goes through the same 120 Hz
 // contact solver as a hand-steered ride. No setting a position from a path,
@@ -17,6 +20,7 @@ export class Guide {
   private time=0;
   private ticks=0;
   private waiting=0;
+  private readyFor=0;
   private recover=0;
   private here=0;
   private accepted=false;
@@ -196,11 +200,17 @@ export class Guide {
     const j=this.journey,w=j.ride.water;
     this.stop=false;
     this.waiting+=tick;
-    if(j.inSaddle && !this.off && this.waiting>1.5){this.off=true;j.changeSeat()}
+    const ready=!w.holding&&!w.served&&j.ride.speed<.01&&
+      (j.inSaddle&&!this.off||j.standing);
+    this.readyFor=ready?this.readyFor+tick:0;
+    if(this.readyFor>=readTime){
+      this.readyFor=0;
+      if(j.inSaddle){this.off=true;j.changeSeat()}
+      else j.act();
+    }
     if(j.standing){
-      if (!w.holding && !w.served && this.waiting>4.88)j.act();
-      else if (w.state==='full'&&w.age>3.85 || w.offered&&w.age>7.21)j.act();
-      else if(w.served&&!w.holding&&j.ride.elapsed-w.returned>7.46){this.movingOff=true;this.off=false;j.changeSeat()}
+      if (w.state==='full'&&w.age>3.85 || w.offered&&w.age>6+readTime)j.act();
+      else if(w.served&&!w.holding&&j.ride.elapsed-w.returned>5.76+readTime){this.movingOff=true;this.off=false;j.changeSeat()}
     }
     return 0;
   }
@@ -222,7 +232,7 @@ export class Guide {
       // Only the gesture slows down. The horse breathes, traffic passes
       // and both men look up. A tap releases the seal into the open hand.
       if(this.here>=2.99)this.accepted=true;
-      const rate=this.accepted?1:1-.84*ease(1.92,2.68,this.here);
+      const rate=this.accepted?1:1-.89*ease(1.92,2.68,this.here);
       this.reachRate+=clamp(rate-this.reachRate,tick*4.8);
       this.here+=tick*this.reachRate;
       r.delivery=this.here;

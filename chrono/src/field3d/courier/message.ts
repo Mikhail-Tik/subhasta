@@ -1,5 +1,5 @@
 import './passage.css';
-import { lines } from './card';
+import { dawn, sources } from './card';
 import { choices, reply, witness } from './crossings';
 import { well, lookout } from './way';
 import type { Guide } from './guide';
@@ -71,8 +71,8 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
   const date=element<HTMLButtonElement>('.cg-date'), value=element('span'), back=element<HTMLButtonElement>('.cg-back');
   const words=element('.cg-words'), sign=element<HTMLButtonElement>('.cg-sign'), label=element('.cg-sign span');
   const sheet=element('.cg-sheet'), note=element('article > p'), info=element('article section'), title=element('h2');
-  const more=element('details:last-child'),[resume,again,leave]=layer.querySelectorAll<HTMLButtonElement>('footer button');
-  for(const line of ['У Можайска дороги сходились в одну. Ермолов, «Записки», с. 196–197.',...lines.slice(3)]){
+  const more=element<HTMLDetailsElement>('details:last-child'),[resume,again,leave]=layer.querySelectorAll<HTMLButtonElement>('footer button');
+  for(const line of sources){
     const p=document.createElement('p');
     p.textContent=line;more.append(p);
   }
@@ -87,11 +87,18 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
     note.textContent=read ? j.ride.x>1015 ?
       '«Я взял намерение отступить» — из рапорта Кутузова от 27 августа. Богданович, т. 2, 1859, с. 230. Кому вручили пакет, мы не знаем. Передача в Можайске — реконструкция.'
       : j.ride.water.here ? well.find.source : j.ride.encounters.nearQuestion ? witness
-      : g.ahead ? lookout.find.source : 'На рассвете Кутузов продиктовал донесение государю.'
+      : g.ahead ? lookout.find.source : dawn
       :g.ended?'Пакет передан.':value.textContent;
     resume.hidden=g.ended;
     hold(on);
-    if(on) (g.ended?again:resume).focus({preventScroll:true});
+    if(on){
+      // A source opened earlier must never scroll the current note off screen.
+      if(read){
+        info.querySelectorAll('details').forEach(detail=>{detail.open=false});
+        element('article').scrollTop=0;
+      }
+      (g.ended?again:resume).focus({preventScroll:true});
+    }
     else {date.blur();resume.blur()}
   }
   function exit(){
