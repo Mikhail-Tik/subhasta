@@ -50,6 +50,11 @@ vec4 both(vec3 P, float forward) {
   float a, b; vec4 A = slide(mapCut, viewCut, rectCut, P, a), B = slide(mapDish, viewDish, rectDish, P, b);
   a = hasCut * (1. - forward) * (a + .0005) + .00001 * hasCut; b = hasDish * forward * (b + .0005) + .00001 * hasDish;
   return (A * a + B * b) / max(a + b, 1e-7);
+}
+/* a card is empty where its painting ends */
+vec4 card(vec3 P, float forward) {
+  float a, b; vec4 A = slide(mapCut, viewCut, rectCut, P, a), B = slide(mapDish, viewDish, rectDish, P, b);
+  return A * step(.001, a) * hasCut * (1. - forward) + B * step(.001, b) * hasDish * forward;
 }`;
 
 export interface Set3 { group: T.Group; slides: Record<string, { cut: Slide; dish: Slide }>; mirror: Slide; airCut: T.Texture; airDish: T.Texture; uniforms: (key: string) => Record<string, T.IUniform>; paint: T.ShaderMaterial[] }
@@ -73,7 +78,7 @@ export async function plates(way: Way, shared: Record<string, T.IUniform>, signa
   };
   const paint: T.ShaderMaterial[] = [];
   const surface = (key: string, fragment: string, more: Record<string, T.IUniform> = {}, extra: T.ShaderMaterialParameters = {}): T.ShaderMaterial => {
-    const m = new T.ShaderMaterial({ vertexShader, fragmentShader: `${LIGHT}\nvarying vec3 P;\n${SLIDE}\n${fragment}`, uniforms: { ...uniforms(key), ...more }, depthWrite: false, depthTest: false, ...extra });
+    const m = new T.ShaderMaterial({ vertexShader, fragmentShader: `${LIGHT}\nvarying vec3 P;\n${SLIDE}\n${fragment}`, uniforms: { ...uniforms(key), ...more }, depthWrite: false, depthTest: false, transparent: true, blending: T.NoBlending, ...extra });
     paint.push(m); return m;
   };
   const group = new T.Group();
@@ -81,35 +86,44 @@ export async function plates(way: Way, shared: Record<string, T.IUniform>, signa
 
   /* the far room, the table, the tile with the shadows of what lies on it */
   const ground = surface('back', /* glsl */ `
-uniform float forward, flick; uniform vec4 balls[4]; uniform vec4 flats[4];
-/* soft shade of a round thing on the table, from one point of light */
-float shade(vec3 P, vec3 L, vec4 b, vec3 squash) {
-  if (b.w <= 0.) return 1.;
-  vec3 c = (b.xyz - P) / squash, d = unit((L - P) / squash); float t = dot(c, d);
-  if (t < 0.) return 1.;
-  float m = length(c - d * t), soft = .0012 + t * .045;
-  return smoothstep(b.w - soft, b.w + soft, m);
+uniform float forward, flick; uniform vec4 disc, discFlat, rodA[4], rodB[4];
+/* soft shade from one point of light: of a round flat thing, and of a stick between two ends */
+float shade(vec3 P, vec3 L) {
+  if (disc.w <= 0.) return 1.;
+  vec3 c = (disc.xyz - P) / discFlat.xyz, d = unit((L - P) / discFlat.xyz); float t = max(0., dot(c, d));
+  float m = length(c - d * t), soft = .06 + t * .035;
+  return smoothstep(1. - soft, 1. + soft, m);
+}
+float shade(vec3 P, vec3 L, vec4 A, vec4 B, out float near) {
+  near = 1e3; if (A.w <= 0.) return 1.;
+  vec3 u = L - P, v = B.xyz - A.xyz, w = P - A.xyz;
+  near = length(w - v * clamp(dot(w, v) / dot(v, v), 0., 1.)) - A.w;
+  float a = dot(u, u), b = dot(u, v), c = dot(v, v), d = dot(u, w), e = dot(v, w), D = max(a * c - b * b, 1e-12);
+  float s = clamp((b * e - c * d) / D, 0., 1.), t = clamp((b * s + e) / c, 0., 1.); s = clamp((b * t - d) / a, 0., 1.);
+  float m = length(w + u * s - v * t), r = mix(A.w, B.w, t), soft = .00022 + s * length(u) * .030;
+  return smoothstep(r - soft, r + soft, m);
 }
 void main() {
-  vec3 c = both(P, forward).rgb; float lamp = 1., near = 1.;
+  vec3 c = both(P, forward).rgb; float n, lamp = shade(P, FLAME), side = shade(P, CANDLE), dark = 1.;
   for (int i = 0; i < 4; i++) {
-    lamp *= shade(P, FLAME, balls[i], flats[i].xyz); near *= mix(1., shade(P, CANDLE, balls[i], flats[i].xyz), .55);
-    if (balls[i].w > 0.) { vec3 d = (balls[i].xyz - P) / flats[i].xyz; float r = length(d) / balls[i].w; near *= 1. - .62 * exp(-1.9 * max(0., r - .95)); }
+    lamp *= shade(P, FLAME, rodA[i], rodB[i], n); side *= shade(P, CANDLE, rodA[i], rodB[i], n);
+    if (rodA[i].w > 0.) dark *= 1. - .60 * exp(-max(n, 0.) / (rodA[i].w * .42));
   }
-  c *= mix(.30, 1., lamp) * near * mix(1., flick, .55);
+  if (disc.w > 0.) dark *= 1. - .60 * exp(-2.6 * max(0., length((disc.xyz - P) / discFlat.xyz) - 1.));
+  c *= mix(vec3(.30, .33, .40), vec3(1.), lamp) * mix(.62, 1., side) * dark * mix(1., flick, .55);
   gl_FragColor = vec4(c, 1.);
-}`, { balls: shared.balls!, flats: shared.flats! });
+}`, { disc: shared.disc!, discFlat: shared.discFlat!, rodA: shared.rodA!, rodB: shared.rodB! });
   const flat = new T.PlaneGeometry(1.9, 1.24); flat.translate(0, .02, 0); add(flat, ground, 1);
   const wall = new T.PlaneGeometry(4, 2.4).rotateX(Math.PI / 2); wall.translate(0, .652, 1.2); add(wall, ground, 0);
   const near = new T.PlaneGeometry(4, 1).rotateX(Math.PI / 2); near.translate(0, -.6, -.5); add(near, ground, 0);
   const tile = new T.BoxGeometry(TILE.w, TILE.d, TILE.top); tile.translate(0, 0, TILE.top / 2);
-  const t = add(tile, ground, 2); t.position.set(TILE.x, TILE.y, 0); t.rotation.z = TILE.turn;
+  const t = add(tile, Object.assign(ground.clone(), { uniforms: ground.uniforms, stencilWrite: true, stencilRef: 1, stencilZPass: T.ReplaceStencilOp }), 2); t.position.set(TILE.x, TILE.y, 0); t.rotation.z = TILE.turn;
 
   /* turned things stand as flat cards through their axis, facing the seat */
   const card = (key: 'lamp' | 'jar', x: number, y: number, w: number, h: number, order: number, more = ''): void => {
     const g = new T.PlaneGeometry(w, h, 1, 1).rotateX(Math.PI / 2); g.translate(0, 0, h / 2 - .004);
     const o = add(g, surface(key, /* glsl */ `uniform float forward, flick, time;
-void main() { vec3 Q = P; ${more} vec4 c = both(Q, forward); gl_FragColor = vec4(c.rgb * mix(1., flick, .7), c.a); }`, {}, { transparent: true, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor }), order);
+void main() { vec3 Q = P; ${more} vec4 c = card(Q, forward); gl_FragColor = vec4(c.rgb * mix(1., flick, .7), c.a); }`, {}, { transparent: true, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor }), order);
     o.position.set(x, y, 0); o.userData.face = true;
   };
   card('lamp', .138, .245, .16, .42, 4, /* glsl */ `

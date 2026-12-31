@@ -23,7 +23,8 @@ vec3 airAt(vec3 d, float lod) {
 vec3 mirrorOf(vec3 r, float rough) {
   float spread = max(length(dFdx(r)), length(dFdy(r))) * 163.;
   float lod = max(log2(max(spread, 1e-4)), rough <= .001 ? 0. : log2(max(1., rough * rough * 420.)));
-  return airAt(r, clamp(lod, 0., 7.));
+  /* a window seen in metal is bright, not blinding: the eye has got used to it */
+  vec3 c = airAt(r, clamp(lod, 0., 7.)); return c / (1. + .42 * max(0., max(c.r, max(c.g, c.b)) - .7));
 }
 float ggx(float nh, float a) { float d = nh * nh * (a * a - 1.) + 1.; return a * a / (PI * d * d); }
 vec3 lampOn(vec3 P) { vec3 l = FLAME - P; return vec3(1., .60, .27) * .055 * flick / (dot(l, l) + .0006); }

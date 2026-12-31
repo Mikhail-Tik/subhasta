@@ -21,8 +21,8 @@ EYE_P, AT_P = (-.078, -.262, .146), (.010, -.020, .100)
 # the seat over the tile, where the piece is cut; the way from it to the dish is one step forward
 CUT, CUT_AT = (-.016, -.272, .092), (-.010, -.160, .0165)
 CUT_P, CUT_AT_P = (-.040, -.300, .112), (-.010, -.160, .0220)
-VIEWS = dict(l=dict(dish=(EYE, AT, 34), cut=(CUT, CUT_AT, 32), aspect=2.08, over=1.12, px=1230),
-             p=dict(dish=(EYE_P, AT_P, 46), cut=(CUT_P, CUT_AT_P, 44), aspect=.78, over=1.08, px=1540))
+VIEWS = dict(l=dict(dish=(EYE, AT, 34 * 1.12, 2.08, 1240), cut=(CUT, (-.007, -.100, .0265), 50, 1.36, 2100)),
+             p=dict(dish=(EYE_P, AT_P, 46 * 1.08, .78, 1540), cut=(CUT_P, (-.010, -.120, .0400), 58, .80, 1900)))
 SODIUM = Vector((-.004, -.030, .083))
 
 
@@ -382,7 +382,17 @@ def back():
 
 
 def tile():
-    white = mat('porcelain', 0xe9e4d8, .12, coat=.6, cr=.03)
+    white = mat('porcelain', 0xd9d8d0, .16, coat=.8, cr=.03)
+    n, l = white.node_tree.nodes, white.node_tree.links; p = n['Principled BSDF']
+    tc = n.new('ShaderNodeTexCoord'); wob = n.new('ShaderNodeTexNoise'); wob.inputs['Scale'].default_value = 60
+    add = n.new('ShaderNodeVectorMath'); add.operation = 'MULTIPLY_ADD'; add.inputs[1].default_value = (.012, .012, .012)
+    vo = n.new('ShaderNodeTexVoronoi'); vo.feature = 'DISTANCE_TO_EDGE'; vo.inputs['Scale'].default_value = 210
+    l.new(tc.outputs['Object'], wob.inputs['Vector']); l.new(wob.outputs['Color'], add.inputs[0]); l.new(tc.outputs['Object'], add.inputs[2]); l.new(add.outputs[0], vo.inputs['Vector'])
+    line = n.new('ShaderNodeMapRange'); line.inputs['From Max'].default_value = .016; line.inputs['To Min'].default_value = .55; l.new(vo.outputs['Distance'], line.inputs['Value'])
+    st = n.new('ShaderNodeTexNoise'); st.inputs['Scale'].default_value = 26; st.inputs['Detail'].default_value = 8; l.new(tc.outputs['Object'], st.inputs['Vector'])
+    ramp = n.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].position = .42; ramp.color_ramp.elements[0].color = lin(0xb9ab8e); ramp.color_ramp.elements[1].position = .62; ramp.color_ramp.elements[1].color = lin(0xd9d8d0)
+    l.new(st.outputs['Fac'], ramp.inputs[0]); mx = n.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs['A'].default_value = lin(0x9c8c70)
+    l.new(line.outputs[0], mx.inputs['Factor']); l.new(ramp.outputs[0], mx.inputs['B']); l.new(mx.outputs['Result'], p.inputs['Base Color'])
     o = box('tile', (.118, .074, .006), (-.012, -.165, .0031), white, -.05, .0018, 'tile')
     return o
 
@@ -403,7 +413,8 @@ def light():
     o = bpy.data.objects.new('candle', c); C.scene.collection.objects.link(o); o.location = (.52, -.55, .52)
     o.rotation_euler = (Vector((0, 0, .06)) - o.location).to_track_quat('-Z', 'Y').to_euler()
     room = mat('room', 0x4a3a31, .9)
-    box('ceiling', (4, 4, .02), (0, -.4, 2.0), room, bevel=0, group='window'); box('behind', (4, .02, 3), (0, -2.3, .6), room, bevel=0, group='window')
+    plaster = mat('plaster', 0xcfc2ac, .9, emit=0xd8c4a6, power=.16)
+    box('ceiling', (4, 4, .02), (0, -.4, 1.7), plaster, bevel=0, group='window'); box('behind', (4, .02, 3), (0, -2.3, .6), room, bevel=0, group='window')
     box('right', (.02, 4, 3), (1.7, -.4, .6), room, bevel=0, group='window'); box('left', (.02, 4, 3), (-2.1, -.4, .6), room, bevel=0, group='window')
 
 
@@ -497,23 +508,23 @@ def plates(out, only, scale, spp):
     book = {}
     for way, v in VIEWS.items():
         for name in ('dish', 'cut'):
-            eye, at, fov = v[name]
-            half = math.tan(math.radians(fov / 2)) * v['over']
-            size = (int(v['px'] * v['aspect'] * scale) // 2 * 2, int(v['px'] * scale) // 2 * 2)
+            eye, at, fov, aspect, px = v[name]
+            half = math.tan(math.radians(fov / 2))
+            size = (int(px * aspect * scale) // 2 * 2, int(px * scale) // 2 * 2)
             cam = camera(eye, at, math.degrees(2 * math.atan(half)))
             C.scene.render.resolution_x, C.scene.render.resolution_y = size
             jobs = [('back', ('set', 'back', 'tile'), None), ('lamp', ('lamp',), 'lamp'), ('jar', ('jar',), 'jar'), ('dish', ('dish',), 'dish')]
             for job, groups, crop in jobs:
                 key = '%s-%s-%s' % (way, name, job)
-                border = bounds(crop, cam, v['aspect']) if crop else None
-                book[key] = dict(eye=eye, at=at, half=half, aspect=v['aspect'], rect=border or (0, 0, 1, 1))
+                border = bounds(crop, cam, aspect) if crop else None
+                book[key] = dict(eye=eye, at=at, half=half, aspect=aspect, rect=border or (0, 0, 1, 1))
                 if (only and key not in only) or (border and (border[2] - border[0] < .02 or border[3] - border[1] < .02)):
                     continue
                 seen(groups); shoot('%s/%s.exr' % (out, key), size, spp if job != 'back' else int(spp * .75), bool(crop), border)
             if name == 'dish':
                 key = '%s-mirror' % way; m = 2 * DISH['water']
                 low = camera((eye[0], eye[1], m - eye[2]), (at[0], at[1], m - at[2]), math.degrees(2 * math.atan(half)))
-                book[key] = dict(eye=tuple(low.location), at=(at[0], at[1], m - at[2]), half=half, aspect=v['aspect'], rect=(0, 0, 1, 1))
+                book[key] = dict(eye=tuple(low.location), at=(at[0], at[1], m - at[2]), half=half, aspect=aspect, rect=(0, 0, 1, 1))
                 if not only or key in only:
                     seen(('back', 'lamp', 'jar', 'ring')); shoot('%s/%s.exr' % (out, key), size, spp)
     for name, at in (('dish', SODIUM), ('cut', Vector((-.012, -.165, .024)))):
@@ -553,7 +564,7 @@ if __name__ == '__main__':
         size = tuple(int(x) for x in opt('--size', '390x844' if p else '1440x810').split('x'))
         engine(size, int(opt('--spp', 96)))
         if '--cut' in a:
-            camera(*VIEWS['p' if p else 'l']['cut'])
+            camera(*VIEWS['p' if p else 'l']['cut'][:3])
         elif p:
             camera(EYE_P, AT_P, 46)
         else:
