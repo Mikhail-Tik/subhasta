@@ -7,7 +7,7 @@ import type { Asked, Grip, Led, Pose } from '../../field3d/living/rig';
 import walksUrl from './walks.bin?url';
 
 /* Those on the bridge walk as recorded men walked (tools/duel/walks.mjs): the feet stand where theirs stood, and the way they go is the way
-   those went. Nobody here comes nearer to the eye than six metres. */
+   those went. Nobody here comes nearer to the eye than four metres and a half. */
 const X: V = [1, 0, 0], Y: V = [0, 1, 0], Z: V = [0, 0, 1], wrap = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a));
 const EASY: Grip = { f: [.2, .28, .34, .38], tip: .55, thumb: [.35, .25], apart: .3 }, REST: Grip = { f: [.62, .70, .76, .82], tip: .75, thumb: [.6, .4], apart: .05 }, HALF: Grip = { f: [.48, .56, .62, .68], tip: .65, thumb: [.5, .35], apart: .1 };
 /** a piece of a walk that is gone over and over: from the same foot on the snow to the same */
@@ -18,12 +18,13 @@ export interface Told { who: Gentleman; gait: Gait; /** where he sets out and wh
 export class Passer {
   readonly dressed: Dressed; readonly group: T.Group;
   /** where his hips are, in the scene; how he goes: 0 walks, 1 is stopping, 2 stands */
-  readonly here = new T.Vector3(); state: 0 | 1 | 2 = 0;
+  readonly here = new T.Vector3(); /** where his breath comes from; his soles: where, how high over the snow, how turned */ readonly mouth = new T.Vector3(); readonly soles = [new T.Vector4(), new T.Vector4()]; state: 0 | 1 | 2 = 0;
   /** where he looks, when something calls him, and how much */
-  readonly sees = new T.Vector3(); heed = 0; private care = 0; private eyes = 0;
-  private t: number; private base: V = [0, 0, 0]; private was: { base: V; t: number; k: number } | null = null; private stood = 0; private age = 0; private turn = 0; private readonly sling: T.Mesh | null = null;
+  readonly sees = new T.Vector3(); heed = 0; private called = 0; private care = 0; private eyes = 0;
+  private t: number; private base: V = [0, 0, 0]; private was: { base: V; t: number; k: number } | null = null; private stood = 0; private age = 0; private turn = 0; private readonly sling: T.Mesh | null = null; /** the face, the gloves: near at hand they are drawn whole while the coat is not */ private readonly fine: [T.Mesh, T.BufferGeometry, T.BufferGeometry[]][] = [];
   constructor(readonly told: Told, body: Awaited<ReturnType<typeof load1837>>, private readonly walks: Motion, private readonly floor: (x: number, z: number) => number) {
     this.dressed = gentleman(body.body, body.motion, told.who); this.group = this.dressed.person.man.group; this.group.userData.boned = true; this.group.name = `on foot ${told.who.looks.id}`; this.t = ROUND[told.gait][0];
+    { const m = this.dressed.person.man; m.look(0); const whole = m.meshes.map((o) => o.geometry); m.look(1); const mid = m.meshes.map((o) => o.geometry); m.look(2); const far = m.meshes.map((o) => o.geometry); for (const n of ['skin', 'gloves']) { const c = body.body.parts[n]?.lods[0]?.length, i = whole.findIndex((g) => g.index?.count === c); if (i >= 0) this.fine.push([m.meshes[i]!, whole[i]!, [whole[i]!, mid[i]!, far[i]!]]); } m.look(1); }
     if (told.sling) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(3 * 144), 3)); g.setIndex([[0, 10, 9], [90, 9, 3], [117, 9, 3]].flatMap(([o, r, c]) => Array.from({ length: (r! - 1) * (c! - 1) }, (_, k) => { const y = Math.floor(k / (c! - 1)), x = k % (c! - 1), b = o! + y * c! + x; return [b, b + 1, b + c!, b + 1, b + c! + 1, b + c!]; }).flat())); this.sling = new T.Mesh(g, new T.MeshStandardMaterial({ color: 0x0b0a0d, roughness: 1, side: T.DoubleSide })); this.sling.frustumCulled = false; this.group.add(this.sling); }
   }
   /** the recorded pose at a second, turned so that it goes straight on */
@@ -53,12 +54,17 @@ export class Passer {
       const end = 2.80; p = Passer.shift(this.read('halt', Math.min(end, this.stood)), this.base);
       if (this.was) { this.was.t += dt * tempo; this.was.k -= dt / .30; if (this.was.k > 0) p = Passer.blend(p, Passer.shift(this.read('start', this.was.t), this.was.base), smooth(0, 1, this.was.k)); else this.was = null; }
       /* he stands, and lives: the recorded wait of another man in his trunk, his head and his arm */
-      const k = smooth(end - .7, end + .6, this.stood); if (k > 0) { const w = at(rig.motion, 'oldWait', 2.7 + (time * .9) % 9), w0 = at(rig.motion, 'oldWait', 2.7), names = rig.motion.bones; p = { ...p, at: plus(p.at, [k * (.030 * Math.sin(time * .83 + .7 * Math.sin(time * .31)) + .008 * wander(id, 1, time, 2.4)), -.006 * k * Math.abs(Math.sin(time * .83)), k * (.012 * wander(id, 2, time, 1.9) - .010)]), loc: p.loc.map((q0, i) => { const n = names[i]!, side = .030 * k * Math.sin(time * .83 - .25 + .7 * Math.sin(time * .31)), q = i === 0 ? mul(q0, about(Z, side)) : n === 'sp2' ? mul(q0, about(Z, -1.5 * side)) : q0,  s = (isTrunk(n) || isArm(n) ? .8 : isHead(n) ? .4 : 0) * k; if (!s) return q; const u = w0.loc[i]!, v = w.loc[i]!, d = mul([-u[0], -u[1], -u[2], u[3]] as Q, v); return mix(q, mul(q, d), s); }) }; }
+      const k = smooth(end - .7, end + .6, this.stood); if (k > 0) {
+        /* the weight goes over to one leg, stays there, goes over to the other: never at the same beat. When a foot is free it steps on the spot, for it is cold */
+        const T0 = time * .62 + .8 * Math.sin(time * .23 + 1), lean1 = Math.tanh(2.1 * Math.sin(T0)), going = Math.cos(T0), w = at(rig.motion, 'oldWait', 2.7 + (time * .9) % 9), w0 = at(rig.motion, 'oldWait', 2.7), names = rig.motion.bones, feet = [...p.feet];
+        for (const n of [0, 1]) { const free = n ? lean1 : -lean1, u = clamp((Math.abs(going) < .62 ? 1 : 0) * smooth(.62, .95, free), 0, 1), up = u * Math.max(0, 1 - Math.abs(going) / .62); feet[n * 4 + 1]! += k * .030 * up * up * (3 - 2 * up); feet[n * 4 + 2]! += k * .026 * Math.sin(Math.floor(T0 / Math.PI) * 2.3 + n) * smooth(-.5, .8, going * (n ? 1 : -1)); }
+        const side = .048 * k * lean1, down = -.010 * k * (1 - lean1 * lean1); p = { ...p, feet, at: plus(p.at, [side + .008 * k * wander(id, 1, time, 2.4), down, k * (.014 * wander(id, 2, time, 1.9) - .010)]), loc: p.loc.map((q0, i) => { const n = names[i]!, tip = .062 * k * lean1, q = i === 0 ? mul(q0, about(Z, tip)) : n === 'sp2' ? mul(q0, about(Z, -1.35 * tip)) : n === 'nk1' ? mul(q0, about(Z, -.25 * tip)) : q0, s = (isTrunk(n) || isArm(n) ? .85 : isHead(n) ? .4 : 0) * k; if (!s) return q; const u = w0.loc[i]!, v = w.loc[i]!, d = mul([-u[0], -u[1], -u[2], u[3]] as Q, v); return mix(q, mul(q, d), s); }) }; }
     }
     const G = this.group, c = Math.cos(yaw), s = Math.sin(yaw), x = p.at[0] * rig.size, z = p.at[2] * rig.size; this.here.set(from[0] + x * c + z * s, 0, from[1] - x * s + z * c); const y = this.floor(this.here.x, this.here.z); this.here.y = y + 1;
-    G.visible = seen(this.here); if (!G.visible) return; const far = eye.distanceTo(this.here); man.look(far < 11 ? 1 : 2);
+    G.visible = seen(this.here); if (!G.visible) return; const far = eye.distanceTo(this.here); man.look(far < 14 ? 1 : 2); for (const [o, fine, plain] of this.fine) o.geometry = far < 10 ? fine : plain[Math.min(man.view, plain.length - 1)]!;
     G.position.set(from[0], y - .02, from[1]); G.rotation.set(0, yaw, 0);
     /* he hears: the eyes go first, then the head, then the breast; and he turns his whole self a little when he has stopped */
+    /* the wind and the snow make him frown; a friend's voice lifts the brows, and then he is glad */ { const f = this.dressed.person.mood.uFeel.value, wonder = this.care * Math.max(0, 1 - this.called / 1.6); if (this.heed) this.called += dt; const glad = this.told.sling ? this.care * smooth(.6, 2.2, this.called) * (.36 + .10 * Math.sin(time * .7)) : 0; f.set(glad, this.told.sling ? .10 : .16, .24 + .5 * wonder, 0); }
     this.eyes += (this.heed - this.eyes) * (1 - Math.exp(-dt * 11)); this.care += (this.heed - this.care) * (1 - Math.exp(-dt * 4.2));
     const to = Math.atan2(this.sees.x - this.here.x, this.sees.z - this.here.z), off = clamp(wrap(to - yaw), -1.5, 1.5), up = Math.atan2(this.sees.y - this.here.y - .65, Math.hypot(this.sees.x - this.here.x, this.sees.z - this.here.z)); { const f = rot(rig.W[rig.i.head!]!, Z), now = Math.atan2(f[0], f[2]); this.turn += (clamp(this.turn + wrap(off - now), -1.6, 1.6) * this.care - this.turn) * (1 - Math.exp(-dt * 5)); } /* (until his face, as the record holds it, looks there) */
     const h = this.turn, idle = (1 - this.care) * (.16 * wander(id, 7, time, 2.6) + .05), blink = Math.max(0, 1 - Math.abs((time * .29 + .3) % 1 - .5) / .025), br = Math.sin(time * 1.9) * .6;
@@ -66,6 +72,7 @@ export class Passer {
       face: { lids: (this.told.sling ? .0 : .15) + .8 * blink, squint: this.told.sling ? .04 : .25, brow: .1 + .25 * this.care, jaw: this.told.sling ? .02 : .06, eyes: [clamp(off * this.eyes - h, -.5, .5), 0] } };
     if (this.told.sling) { rig.solve(p, ask); const q = rig.W[rig.i.sp4!]!, nk = rig.X[rig.i.nk1!]!, led: Led = { at: plus(nk, rot(q, [-.015, -.335, .205])), turn: rig.hold('L', unit(rot(q, [-.93, .20, .12])), unit(rot(q, [.05, .12, -1]))), k: 1, low: 1 }; ask.led.L = led; ask.grip.L = REST; ask.grip.R = HALF; }
     rig.solve(p, ask);
+    { const m = rig.X[rig.i.head!]!, f = rot(rig.W[rig.i.head!]!, [0, .02, .13]), put = (v: V, o: T.Vector3): T.Vector3 => o.set(from[0] + v[0] * c + v[2] * s, y - .02 + v[1], from[1] - v[0] * s + v[2] * c); put(plus(m, f), this.mouth); (['L', 'R'] as const).forEach((d, n) => { const a = rig.X[rig.i[`foot${d}`]!]!, w = put(plus(a, [Math.sin(p.feet[n * 4 + 3]!) * .07, 0, Math.cos(p.feet[n * 4 + 3]!) * .07]), new T.Vector3()); this.soles[n]!.set(w.x, Math.max(0, a[1] - .10), w.z, p.feet[n * 4 + 3]!); }); }
     const { uThigh, uKnee } = this.dressed.person.thighs, long = this.group.userData.long as boolean; (['L', 'R'] as const).forEach((d, n) => { const A = rig.X[rig.i[`thigh${d}`]!]!, B = rig.X[rig.i[`shin${d}`]!]!; uThigh.value[n]!.set(A[0], A[1], A[2], long ? .128 : .110); uKnee.value[n]!.set(B[0], B[1], B[2], long ? .135 : .100); });
     this.dressed.wear(dt); if (this.sling) this.lay(this.sling);
   }

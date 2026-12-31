@@ -123,6 +123,25 @@ for s_ in (-1, 1):                                                              
 V, F = thin(V, F, .75)
 add('driver', 'broadcloth', V, F, out_=np.array([0, .02, .35]))
 V, F = fallen('skirt', 3, .5)
+e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])                        # the hem: the reckoning left it in teeth, but a hem is sewn double and hangs in a long wave
+u, c = np.unique(np.sort(e, 1), axis=0, return_counts=True)
+rim = u[c == 1]
+rim = rim[(V[rim, 2].max(1) < .10)]
+hem = np.zeros(len(V), bool)
+hem[rim.ravel()] = True
+H = V.copy()
+for _ in range(70):
+    A, n_ = np.zeros_like(V), np.zeros(len(V))
+    np.add.at(A, rim[:, 0], H[rim[:, 1]]), np.add.at(A, rim[:, 1], H[rim[:, 0]])
+    np.add.at(n_, rim.ravel(), 1)
+    H = np.where((n_ > 1)[:, None], H * .5 + .5 * A / np.maximum(n_, 1)[:, None], H)
+D = H - V                                                                            # what the hem gives, the cloth above it gives too, less and less
+deg = np.bincount(u.ravel(), minlength=len(V))[:, None]
+for _ in range(60):
+    A = np.zeros_like(V)
+    np.add.at(A, u[:, 0], D[u[:, 1]]), np.add.at(A, u[:, 1], D[u[:, 0]])
+    D = np.where(hem[:, None], D, .985 * A / np.maximum(deg, 1))
+V = V + D
 add('driver', 'broadcloth', V, F, out_=np.array([0, .0, -.5]))
 # the sash: a long piece of wool wound four times, each turn a little across the last
 t = np.linspace(0, tau * 4.15, 330)
