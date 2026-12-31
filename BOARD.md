@@ -8799,6 +8799,16 @@
 - status: open
 - note: живая сцена этих рывков уже не имеет, вес упал до 1,27 млн (предел 1,3). Но `etalon/doroga.mp4` в ветке прежняя, с пятью
   рывками: переснять. Запись `urok-konec` не приходит. Холодная загрузка 14,1 МБ, из них 10,3 МБ конница одним файлом (`cavalry-*.gz`).
+- 31 декабря: взято в ветку `claude/gonets-palec` (Z-14). Запись о конце приходит, загрузка до первого кадра 7,1 МБ. `doroga.mp4` не переснята.
+
+### Z-14 P1 «Гонец» пальцем на телефоне
+- status: in-review
+- owner: Claude · поток «Научить Гонца слушаться пальца» · 2026-12-31 UTC
+- branch: `claude/gonets-palec` (от `codex/astra-g2` `01132d5` и `main` `3198f87`). В `main` не вливать, пока не посмотрит координатор.
+- files: `chrono/src/field3d/courier/**` (новые `touch.ts`, `konec.ts`, `cavalry.ts`, `pocket.ts`, `riders.gz`, `maps.gz`),
+  `chrono/tools/courier-pack.py`, `chrono/tools/courier-light.mjs`, `chrono/tests/courier-touch.test.ts`, `chrono/src/klass/{scenes,lessons}.ts` (по строке)
+- accept: вся дорога проходится касаниями на 390x844 и 844x390, нигде нельзя застрять, в конце одна запись `urok-konec`.
+- note: как управлять и что откуда грузится: `chrono/briefs/astra-g2/palec/README.md`.
 
 ### Z-13 P1 «Галлий» (main, `418bdc6`): находки приёмки
 - status: open
