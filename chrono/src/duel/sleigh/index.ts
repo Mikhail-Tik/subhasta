@@ -106,7 +106,7 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
   const say = (a: string, b = '', on = true): void => { if (words.textContent !== a) words.textContent = a; if (whence.textContent !== b) whence.textContent = b; text.style.opacity = on ? '1' : '0'; };
 
   const narrow = (): boolean => innerWidth < innerHeight, look = { yaw: 0, pitch: -.045 }, want = { ...look }, pace = { value: 0 }, keys = new Set<string>(), way = { x: 0, y: 0, yaw: 0, pitch: 0, roll: 0 }, head = new T.Vector3(), sway = new T.Vector3(), glance = new T.Vector3(), turned = new T.Vector3(), lean = { x: 0, vx: 0, z: 0, vz: 0 };
-  let hold: { x: number; y: number; far: number; at: number } | null = null, raf = 0, last = 0, shown = false, now = 0, gone = 0, speed = 3.0, breathAt = -1, calledAt = -1, tries = 0, seenAt = -1, blownAt = -9, stillAt = -1, beat = 0, grind = 0, reins = 0, near1 = 1, wide = FOV, edge = 0;
+  let hold: { x: number; y: number; far: number; at: number } | null = null, raf = 0, last = 0, shown = false, now = 0, gone = 0, speed = 3.0, breathAt = -1, calledAt = -1, tries = 0, seenAt = -1, blownAt = -9, stillAt = -1, beat = 0, grind = 0, reins = 0, near1 = 1, rest = 0, wide = FOV, edge = 0;
   const M = new T.Matrix4(), A = new T.Matrix4(), B = new T.Matrix4(), E = new T.Euler(0, 0, 0, 'YXZ'), eye = new T.Vector3(), box = new T.Frustum(), ball = new T.Sphere(new T.Vector3(), 1.25);
   const limit = (): void => { want.yaw = Math.max(-2.7, Math.min(2.7, want.yaw)); want.pitch = Math.max(-1.05, Math.min(.85, want.pitch)); };
   /* a mouse is followed by the eyes of itself; a finger draws the picture after it */
@@ -142,7 +142,10 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
   const live = (dt: number): void => {
     now += dt; time.value = now; lens.time.value = now; gust.value = .85 + .30 * Math.sin(now * .37 + 1.1) * Math.sin(now * .83) + .20 * Math.sin(now * .19 + 2); busy.tick(dt);
     /* the driver: he keeps a trot, slackens where his passenger bids him, and stops when he has called */
-    const near = Math.max(0, gap() - (calledAt >= 0 ? 7.0 : 7.6)), aim = Math.min(3.35 * (1 + .55 * pace.value), Math.sqrt(2 * .95 * near));
+    if (calledAt >= 0 && !rest && danzas.state === 2 && now - calledAt > .5) {                          /* the rods of the bridge hang every 97 cm between them: the sleigh stops where none of them crosses his face */
+      let best = -1; const D0 = danzas.here, dx = D0.x - eye.x, f = (3.96 - eye.x) / dx; for (let g = Math.min(7.7, gap()); g >= Math.min(6.4, gap()); g -= .05) { const zc = D0.z + (1 - f) * Math.sqrt(Math.max(0, g * g - dx * dx)), u = (((-zc - 1.19) / .967) % 1 + 1) % 1, clear = Math.min(u, 1 - u, .34) - .02 * Math.abs(g - 7); if (clear > best) { best = clear; rest = g; } }
+    }
+    const near = Math.max(0, gap() - (calledAt >= 0 ? rest || 7.0 : 7.6)), aim = Math.min(3.35 * (1 + .55 * pace.value), Math.sqrt(2 * .95 * near));
     speed += Math.max(-1.7 * dt, Math.min(.9 * dt, aim - speed)); if (speed < .03 && near < .3) speed = 0; gone += speed * dt; if (speed === 0 && stillAt < 0) stillAt = now;
     const z = START - gone, x = track(z), yaw = Math.atan2(track(z + .6) - track(z - .6), 1.2), hi = floor(x, z - 1.4), lo = floor(x, z + 1.4), rough = .35 + .65 * Math.min(1, speed / 3), k1 = 1 - Math.exp(-dt * 7);
     way.x = x; way.y += ((hi + lo) / 2 - .05 - way.y) * k1; way.yaw = yaw; way.pitch += (Math.atan2(hi - lo, 2.8) - way.pitch) * k1; way.roll += ((floor(x + .42, z) - floor(x - .42, z)) * .5 - way.roll) * k1;
