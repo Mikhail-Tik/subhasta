@@ -1,4 +1,4 @@
-/* tools/duel/ride.mjs — DP-3: the street of the duel made lighter for one who rides through it: fewer triangles, cut in pieces that can be left
+/* tools/duel/ride.mjs — DP-4: the street of the duel made lighter for one who rides through it: fewer triangles, cut in pieces that can be left
    out when they are not looked at. meshoptimizer (MIT) is taken from a folder outside the project, it is no dependency of ours:
      cd <folder with node_modules/meshoptimizer> && node <repo>/chrono/tools/duel/ride.mjs <repo>  (copy the script there: imports are looked for beside it) */
 import fs from 'fs'; import zlib from 'zlib'; import { MeshoptSimplifier as S } from 'meshoptimizer';

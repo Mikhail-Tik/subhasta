@@ -1,4 +1,4 @@
-/* tools/duel/walks.mjs — DP-3: how those on the chain bridge walk and stop, out of the same recordings of living men and by the same hand as the
+/* tools/duel/walks.mjs — DP-4: how those on the chain bridge walk and stop, out of the same recordings of living men and by the same hand as the
    living body's own (tools/living/motion.mjs, which is read here and not changed): only the pieces are others.
      node tools/duel/walks.mjs <folder with .bvh files> <folder with MakeHuman's files>  →  src/duel/sleigh/walks.bin */
 import { readFileSync, writeFileSync, rmSync } from 'node:fs';
