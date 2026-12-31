@@ -84,7 +84,7 @@ const gentle = (id: string, seed: number, high: number, more: Partial<Gentleman[
 /** Danzas: a sapper's lieutenant-colonel, his left arm in a sling; what he had on that day nobody wrote down */
 const OFFICER: Gentleman = { ...DANZAS, hat: 'forage', suit: { ...DANZAS.suit, color: 0x565a50, collar: 0x23302a }, looks: { ...DANZAS.looks, beard: .5, shaven: 'moustache' } };
 export const TOLD: Told[] = [
-  { who: OFFICER, gait: 'start', from: [4.62, -17.4], yaw: 0, tempo: 1, sling: true },
+  { who: OFFICER, gait: 'start', from: [4.62, -19.8], yaw: 0, tempo: 1, sling: true },
   { who: gentle('clerk', 31, 1.68, { color: 0x4a3b2c, collar: 0x241a12, trousers: 0x2b2a2c }, { shape: { thin: .3 }, hair: 0x6a4a30, skin: 0xdab296, shaven: 'whiskers', old: .1 }), gait: 'brisk', from: [-4.62, 1.5], yaw: Math.PI, tempo: 1.04 },
   { who: gentle('merchant', 47, 1.71, { color: 0x23262e, collar: 0x15110e, trousers: 0x1f1d1c }, { shape: { fat: .5 }, hair: 0x7d766c, tips: 0xa39c90, skin: 0xd9a88c, shaven: 'whiskers', old: .5 }), gait: 'stroll', from: [-4.72, -47], yaw: 0, tempo: .93, mirror: true },
 ];

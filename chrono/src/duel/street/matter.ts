@@ -115,13 +115,13 @@ export function matter(f: Files, shade: Shade, time: T.IUniform<number>) {
         if (K == 0) { vec3 q2 = R * 21.; float s0 = tri(q2, w).a, s1 = tri(q2 + t1 * .02, w).a, s2 = tri(q2 + t2 * .02, w).a; n = normalize(n - (t1 * (s1 - s0) + t2 * (s2 - s0)) * .55 * fine); }
       }
       float nl = dot(n, sun), s = sunlit(P, normalize(N)) * smoothstep(-.02, .06, dot(normalize(N) * (gl_FrontFacing ? 1. : sign(dot(N, v))), sun) + (K == 0 || K == 8 || K == 6 ? .02 : 0.));
-      vec3 sky1 = L * top, back = sky1 * (.86 + .28 * (h.r - .2) * near);
+      vec3 sky1 = L * top; if (K == 10) sky1 = max(sky1, vec3(.19, .25, .34) * (.6 + .4 * n.y)); vec3 back = sky1 * (.86 + .28 * (h.r - .2) * near);
       vec3 lightIn = back + beam * max(nl, 0.) * s;
       if (K == 8) lightIn = back + beam * (max(nl, 0.) * .7 + .18) * s;                               /* hair lets the sun through */
       vec3 col = c * lightIn * (1. - metal * .45);
       vec3 hv = normalize(v + sun), r = reflect(-v, n); float nv = max(dot(n, v), .02), fres = pow(1. - nv, 5.);
       vec3 F = max(vec3(f0), metal * (1. + deep * a)); F += (max(vec3(1. - rough), F) - F) * fres * (K == 5 || K == 6 || K == 0 ? .25 : 1.);
-      float open = clamp(dot(sky1, vec3(.33)) / .30, 0., 1.);                                       /* what sees no sky mirrors none */
+      float open = clamp(dot(sky1, vec3(.33)) / .30, 0., 1.);                                       /* what sees no sky mirrors none */ if (K == 1) { open = max(open, .30); col += vec3(.0065, .0085, .0115) * (.6 + .8 * h.r); }
       vec3 env = heaven(normalize(vec3(r.x, max(r.y, -.02), r.z)), 1. + rough * 7.); if (K == 1 || K == 2) env = mix(env, vec3(dot(env, vec3(.3, .55, .15))) * vec3(1.05, 1., .92), .55) * (K == 1 ? .55 : 1.); if (K == 10 || K == 9) env *= .4; if (K == 7) env *= .5; if (K == 8) env *= .3;
       col += F * env * open * (r.y < 0. ? .8 : 1.);
       col += F * ggx(max(dot(n, hv), 0.), max(rough * rough, .02)) * beam * max(nl, 0.) * s * .8;
