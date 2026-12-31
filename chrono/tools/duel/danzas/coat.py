@@ -3,7 +3,7 @@
 import numpy as np
 
 SECT = 36
-TOP, WAIST, HEM = 1.47, 0.98, 0.34
+TOP, WAIST, HEM = 1.445, 0.98, 0.34
 CHAINS = 10
 KNEE = 0.66   # где юбка шинели ломается, когда он сидит
 
@@ -71,7 +71,7 @@ def dress(body, sling):
     for s in 'LR':
         a, b, c = body.head[ix(f'upperarm01.{s}')], body.head[ix(f'lowerarm01.{s}')], body.head[ix(f'wrist.{s}')]
         rr = []
-        for p, q, r0, r1, t0 in ((a, b, 0.078, 0.066, 0.12), (b, c, 0.066, 0.052, 0.0)):
+        for p, q, r0, r1, t0 in ((a, b, 0.076, 0.066, 0.36), (b, c, 0.066, 0.052, 0.0)):
             d = (q - p) / np.linalg.norm(q - p); e1 = np.cross(d, [0, 0, 1.0]); e1 /= np.linalg.norm(e1); e2 = np.cross(d, e1)
             for t in np.linspace(t0, 1.0, 7)[: (6 if t0 else 7)]:
                 o = p + (q - p) * t; rad = r0 + (r1 - r0) * t
@@ -84,19 +84,18 @@ def dress(body, sling):
     # пелерина: один конус, висит на плечах и груди; руки ходят под ней. Веса меняются плавно, ткань не рвётся.
     neck = np.array([0.0, torso[np.abs(torso[:, 1] - 1.50) < 0.02][:, 2].mean()])
     ang = np.arange(SECT) / SECT * 2 * np.pi
-    CH = 1.215                                             # низ пелерины: предплечье на перевязи видно под ней
+    CH = 1.24                                              # низ пелерины: предплечье на перевязи видно под ней
     rings = []; U = np.linspace(0, 1, 12)
     for u in U:
         y = 1.505 + (CH - 1.505) * u
-        hw = 0.082 + 0.25 * u ** 0.55; d = np.where(np.cos(ang) > 0, 0.082 + 0.135 * u ** 0.8, 0.082 + 0.125 * u ** 0.8)
+        hw = 0.088 + 0.235 * u ** 0.42; d = np.where(np.cos(ang) > 0, 0.088 + 0.14 * u ** 0.7, 0.088 + 0.13 * u ** 0.7)
         r = 1 / np.sqrt((np.sin(ang) / hw) ** 2 + (np.cos(ang) / d) ** 2)
-        if u > 0.05: r = np.maximum(r, outline(torso[np.abs(torso[:, 0]) < 0.215], y, 0.035, neck, 0.05) * min(1, u * 4))
         rings.append(ring(neck, y, r))
     last = np.linalg.norm((rings[-1] - [neck[0], CH, neck[1]])[:, [0, 2]], axis=1)
     rings.append(ring(neck, CH + 0.004, last - 0.014))     # подгиб
     pv, pf = grid(rings)
     u_of = np.repeat(np.append(U, 1.0), SECT); side = np.abs(np.sin(np.tile(ang, len(rings)))) ** 2
-    arm_w = 0.30 * u_of * side
+    arm_w = 0.16 * u_of * side
     left = np.tile(np.sin(ang), len(rings)) > 0
     si = np.zeros((len(pv), 4), int); sw = np.zeros((len(pv), 4))
     si[:, 0] = ix('spine01'); si[:, 1] = ix('spine02'); si[:, 2] = np.where(left, ix('upperarm01.L'), ix('upperarm01.R'))
@@ -105,7 +104,7 @@ def dress(body, sling):
 
     # стоячий воротник: ровное кольцо на шинели
     col = lambda y, k: ring(neck + [0, 0.004], y, 1 / np.sqrt((np.sin(ang) / (0.066 * k)) ** 2 + (np.cos(ang) / (0.074 * k)) ** 2))
-    kv, kf = grid([col(1.49, 1.06), col(1.538, 1.0), col(1.538, 0.94), col(1.495, 0.96)])
+    kv, kf = grid([col(1.485, 1.2), col(1.538, 1.0), col(1.538, 0.94), col(1.495, 0.96)])
     parts.append((kv, kf[:, ::-1], COLLAR, 'spine01'))
 
     # фуражка: околыш, кант, тулья, козырёк. Сидит на голове, козырёк короткий и не закрывает глаз.
@@ -167,7 +166,58 @@ def smooth_weights(si, sw, faces, nbones, rounds=28):
     return top, tw / tw.sum(1, keepdims=True)
 
 
-def paint_hair(body, col, hair=(52, 40, 30)):
+def face(body, col, hair=(46, 36, 28)):
+    """Лицо без портрета: реконструкция. Тени впадин, усталость у глаз, мороз на носу и щеках, тень щетины;
+    волосы, виски и брови — отдельным слоем над кожей. Возвращает цвет кожи и части (вершины, треугольники, цвет)."""
+    ix = body.ix; v = body.v; f = body.f; head = np.isin(body.si[:, 0], [ix('head'), ix('orbicularis03.L'), ix('orbicularis03.R')])
+    fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])
+    nrm = np.zeros_like(v)
+    for k in range(3): np.add.at(nrm, f[:, k], fn)
+    nrm /= np.linalg.norm(nrm, axis=1, keepdims=True) + 1e-12
+    e = np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); e = np.concatenate([e, e[:, ::-1]])
+    acc = np.zeros_like(v); np.add.at(acc, e[:, 0], v[e[:, 1]]); deg = np.bincount(e[:, 0], minlength=len(v))[:, None].clip(1)
+    cav = np.sum((acc / deg - v) * nrm, 1)
+    for _ in range(2):
+        a2 = np.zeros(len(v)); np.add.at(a2, e[:, 0], cav[e[:, 1]]); cav = 0.5 * cav + 0.5 * a2 / deg[:, 0]
+    c = np.clip(cav / 0.0009, -1, 1)
+    rng = np.random.default_rng(1837)
+    eye = body.head[ix('eye.L')]; ax = np.abs(v[:, 0]); dy = v[:, 1] - eye[1]; dz = v[:, 2] - eye[2]
+    g = lambda cx, cy, sx, sy: np.exp(-((ax - cx) / sx) ** 2 - ((dy - cy) / sy) ** 2)
+    front = np.clip((dz + 0.05) / 0.03, 0, 1)
+    skin = col.copy()
+    def tint(w, to): 
+        w = (w * head)[:, None]; skin[:] = skin * (1 - w) + np.array(to, float) * w
+    tint(0.30 * np.maximum(c, 0), (120, 78, 70))                    # впадины темнее и теплее
+    skin[head] *= (1 + 0.05 * np.maximum(-c[head], 0))[:, None]
+    tint(0.42 * g(0.031, -0.015, 0.016, 0.007) * front, (146, 112, 122))   # усталость под глазами
+    tint(0.22 * g(0.031, 0.010, 0.017, 0.007) * front, (150, 110, 100))    # верхнее веко и глазница
+    tint(0.34 * np.exp(-(ax / 0.014) ** 2 - ((dy + 0.036) / 0.012) ** 2) * np.clip((dz - 0.01) / 0.01, 0, 1), (196, 112, 104))   # нос на морозе
+    tint(0.24 * g(0.052, -0.045, 0.02, 0.018) * front, (198, 120, 112))   # щёки
+    tint(0.3 * (ax > 0.074) * (dz < -0.06), (200, 122, 114))               # уши
+    jaw = np.clip((-0.052 - dy) / 0.012, 0, 1) * np.clip((dy + 0.135) / 0.02, 0, 1) * np.clip((dz + 0.085) / 0.03, 0, 1)
+    lips = (ax < 0.027) & (dy > -0.079) & (dy < -0.064) & (dz > -0.012)
+    tint(0.26 * jaw * ~lips, (112, 108, 112))                              # тень щетины
+    tint(0.4 * lips, (150, 88, 84))
+    skin[head] *= (1 + 0.035 * rng.standard_normal(head.sum()))[:, None]
+    # волосы и брови: слой над кожей
+    zc = body.head[ix('head')][2] + 0.035
+    back = (dy > -0.085 + 0.9 * np.maximum(0, v[:, 2] - zc + 0.01)) & (v[:, 2] < zc + 0.045) & (dy > -0.09)
+    scalp = dy > 0.058
+    side = (ax > 0.060) & (v[:, 2] < zc + 0.058) & (v[:, 2] > zc - 0.0) & (dy > -0.082) & (dy < 0.06)
+    ear = (ax > 0.078) & (v[:, 2] < zc + 0.02) & (dy < 0.02)
+    hm = head & (back | scalp | side) & ~ear
+    brow = head & (ax > 0.012) & (ax < 0.055) & (dy > 0.0165 + 0.06 * (ax - 0.03) ** 2 / 0.03) & (dy < 0.0245) & (dz > -0.03)
+    parts = []
+    for mask, lift, jit, tone in ((hm, 0.007, 0.004, 1.0), (brow, 0.0015, 0.001, 1.25)):
+        fm = f[mask[f].all(1)]
+        used = np.unique(fm); re = -np.ones(len(v), int); re[used] = np.arange(len(used))
+        hv = v[used] + nrm[used] * (lift + jit * rng.random(len(used)))[:, None]
+        hc = np.array(hair) * tone * (1 + 0.18 * rng.standard_normal(len(used)))[:, None]
+        parts.append((hv, re[fm], hc.clip(0, 255)))
+    return skin, parts
+
+
+def paint_hair_old(body, col, hair=(52, 40, 30)):
     """Волосы, виски и брови цветом по коже: коротко стриженный офицер под фуражкой. Реконструкция, не портрет."""
     ix = body.ix; v = body.v; head = body.si[:, 0] == ix('head')
     eye = body.head[ix('eye.L')]; top = v[:, 1].max()

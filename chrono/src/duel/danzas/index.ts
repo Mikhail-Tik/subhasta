@@ -22,6 +22,10 @@ export interface Danzas {
   readonly triangles: number;
   /** Поставить кадр секунды t. Вне отрезка держит край. */
   set(t: number): void;
+  /** Крен саней, радианы: сани качнулись, когда он ступил и когда сел. Сцена кладёт его на свои сани. */
+  sway(t: number): number;
+  /** Высоты и точки саней, под которые запечено движение: пол, верх сиденья, край передка под правой рукой. */
+  readonly sleigh: { floor: number; seatTop: number; grip: THREE.Vector3 };
   /** Середина головы в осях группы в секунду t: сцене для взгляда камеры. */
   head(t: number, out: THREE.Vector3): THREE.Vector3;
   dispose(): void;
@@ -33,6 +37,12 @@ interface Head {
   fps: number;
   view: [number, number, number];
   seat: [number, number, number];
+  floor: number;
+  seatTop: number;
+  grip: [number, number, number];
+  mouth: [number, number, number];
+  stepIn: number;
+  seated: number;
   pos: [number, number];
   index: [number, number];
   color: [number, number];
@@ -101,8 +111,74 @@ export async function createDanzas(url: string = new URL('./danzas.dat', import.
     return [i, Math.min(i + 1, last), f - i];
   };
 
+  // Пар дыхания: четыре выдоха, последний — когда уселся. Каждая точка — функция t.
+  const breaths = [0.7, 2.9, 4.7, head.seated + 0.75];
+  const PER = 8;
+  const LIFE = 1.7;
+  const total = breaths.length * PER;
+  const vaporGeometry = new THREE.BufferGeometry();
+  const vaporPlace = new Float32Array(total * 3);
+  const vaporLook = new Float32Array(total * 2);
+  vaporGeometry.setAttribute('position', new THREE.BufferAttribute(vaporPlace, 3));
+  vaporGeometry.setAttribute('look', new THREE.BufferAttribute(vaporLook, 2));
+  const vaporMaterial = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    uniforms: { tint: { value: new THREE.Color(0xf3f6fb) }, scale: { value: 600 } },
+    vertexShader: `attribute vec2 look; varying float fade; uniform float scale;
+      void main() { fade = look.y; vec4 p = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * p;
+        gl_PointSize = look.x * scale / max(0.05, -p.z); }`,
+    fragmentShader: `varying float fade; uniform vec3 tint;
+      void main() { float r = length(gl_PointCoord - 0.5) * 2.0; float a = fade * smoothstep(1.0, 0.1, r); if (a < 0.003) discard; gl_FragColor = vec4(tint, a); }`,
+  });
+  const vapor = new THREE.Points(vaporGeometry, vaporMaterial);
+  vapor.frustumCulled = false;
+  vapor.name = 'пар';
+  group.add(vapor);
+  const mouthOffset = new THREE.Vector3(...head.mouth);
+  const mouth = new THREE.Vector3();
+  const blow = new THREE.Vector3();
+  const mouthAt = (t: number): void => {
+    const [i, j, u] = span(t);
+    const p = (i * count + headBone) * 3;
+    const q = (j * count + headBone) * 3;
+    const m = (i * count + headBone) * 4;
+    a.set((quat[m] ?? 0) * QUAT, (quat[m + 1] ?? 0) * QUAT, (quat[m + 2] ?? 0) * QUAT, (quat[m + 3] ?? 32767) * QUAT);
+    blow.set(0, -0.25, 1).normalize().applyQuaternion(a);
+    mouth.copy(mouthOffset).add(new THREE.Vector3(0, 0, 0.03)).applyQuaternion(a);
+    mouth.x += ((place[p] ?? 0) * (1 - u) + (place[q] ?? 0) * u) * PLACE;
+    mouth.y += ((place[p + 1] ?? 0) * (1 - u) + (place[q + 1] ?? 0) * u) * PLACE;
+    mouth.z += ((place[p + 2] ?? 0) * (1 - u) + (place[q + 2] ?? 0) * u) * PLACE;
+  };
+  const noise = (k: number): number => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x) - 0.5; };
+  const setVapor = (t: number): void => {
+    for (let b = 0; b < breaths.length; b++) {
+      const strong = b === breaths.length - 1 ? 1.5 : 1;
+      for (let k = 0; k < PER; k++) {
+        const n = b * PER + k;
+        const born = (breaths[b] ?? 0) + k * 0.055 * strong;
+        const age = (t - born) / (LIFE * strong);
+        if (age <= 0 || age >= 1) { vaporLook[n * 2 + 1] = 0; vaporLook[n * 2] = 0; continue; }
+        mouthAt(born);
+        const reach = 0.3 * strong * Math.pow(age, 0.55);
+        vaporPlace[n * 3] = mouth.x + blow.x * reach + noise(n) * 0.09 * age;
+        vaporPlace[n * 3 + 1] = mouth.y + blow.y * reach + 0.1 * age * age + noise(n + 50) * 0.06 * age;
+        vaporPlace[n * 3 + 2] = mouth.z + blow.z * reach + noise(n + 99) * 0.09 * age;
+        vaporLook[n * 2] = 0.05 + 0.3 * strong * Math.pow(age, 0.7);
+        vaporLook[n * 2 + 1] = 0.2 * strong * Math.min(1, age * 9) * (1 - age) * (1 - age);
+      }
+    }
+    vaporGeometry.attributes['position']!.needsUpdate = true;
+    vaporGeometry.attributes['look']!.needsUpdate = true;
+  };
+  const env = (tau: number): number => (tau <= 0 ? 0 : (1 - Math.exp(-tau / 0.08)) * (0.45 + 0.55 * Math.exp(-tau / 0.5) * Math.cos(2 * Math.PI * 1.7 * tau)));
+
   return {
     group,
+    sleigh: { floor: head.floor, seatTop: head.seatTop, grip: new THREE.Vector3(...head.grip) },
+    sway(t) {
+      return -(0.02 * env(t - head.stepIn) + 0.028 * env(t - head.seated + 0.12));
+    },
     duration,
     view: new THREE.Vector3(...head.view),
     triangles: head.index[1] / 3,
@@ -124,6 +200,7 @@ export async function createDanzas(url: string = new URL('./danzas.dat', import.
         b.set((quat[n] ?? 0) * QUAT, (quat[n + 1] ?? 0) * QUAT, (quat[n + 2] ?? 0) * QUAT, (quat[n + 3] ?? 32767) * QUAT);
         bone.quaternion.copy(a).slerp(b, u).normalize();
       }
+      setVapor(Math.min(Math.max(t, 0), duration));
     },
     head(t, out) {
       const [i, j, u] = span(t);
@@ -139,6 +216,8 @@ export async function createDanzas(url: string = new URL('./danzas.dat', import.
       geometry.dispose();
       material.dispose();
       skeleton.dispose();
+      vaporGeometry.dispose();
+      vaporMaterial.dispose();
     },
   };
 }
