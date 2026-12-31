@@ -8804,9 +8804,9 @@
   рывками: переснять. Запись `urok-konec` не приходит. Холодная загрузка 14,1 МБ, из них 10,3 МБ конница одним файлом (`cavalry-*.gz`).
 
 ### Z-13 P1 «Галлий» (main, `418bdc6`): находки приёмки
-- status: review
+- status: done
 - owner: Claude · 2026-12-31 UTC
-- branch: claude/gallij-plavno (в main не слита, выкладку решает Михаил)
+- branch: claude/gallij-plavno (слита в main, `ef9534dc`; слово Михаила 31 декабря: «да, это оно»)
 - files: `chrono/src/gallium/**`, `chrono/tests/gallium.test.ts`
 - done: взгляд сам идёт между столом, окуляром, листами и ладонью (`flight.ts`), чёрной склейки и мелькнувшего стола нет, `urok-konec` приходит
   один раз на ладони (`ending.ts`). Телефон 390x844 и 844x390 пройден касаниями. `npm run urok -- gallij`: годится. Кадры: briefs/gallij-plavno.
