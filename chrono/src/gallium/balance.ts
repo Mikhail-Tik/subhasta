@@ -57,10 +57,10 @@ export function balance(root:HTMLElement,act:Actions){
       value.textContent='Прогноз Менделеева · 5,9 г/см³';
       button.disabled=!chosen;
       range.oninput=range.onchange=()=>{
-        guess=Number(range.value)/10;chosen=true;button.disabled=false;root.dataset.chosen='yes';
+        guess=Number(range.value)/10;chosen=true;if(mine!==undefined)mine=guess;button.disabled=false;root.dataset.chosen='yes';
         value.textContent='Моя метка — '+format(guess)+' г/см³';
       };
-      range.onpointerdown=()=>act.play('click');
+      range.onpointerdown=()=>{mine=guess;act.play('click');};
       range.onpointerup=()=>range.dispatchEvent(new Event('input'));
     } else if(id==='lens'){
       title.textContent='Что внутри?';
@@ -91,6 +91,7 @@ export function balance(root:HTMLElement,act:Actions){
     if(id!=='pick')act.play(measured?'glass':weighed?'weight':id==='lens'?'move':id==='join'?'pans':'click');
   }
   button.onclick=()=>{if(state==='secondWater')act.next();else show(next[state]);};
+  let mine:number|undefined;
   const reset=()=>{chosen=false;guess=5;delete root.dataset.chosen;show('pick');};
   item('.ga-retry').onclick=reset;
   show('pick');
@@ -138,5 +139,6 @@ export function balance(root:HTMLElement,act:Actions){
     for(const part of copy)part.querySelectorAll('b,span,div,p,small,br').forEach(el=>el.after(' '));
     return copy.map(x=>x.textContent?.trim()).join(' ');
   }
-  return {advance,reset,update,record};
+  /** The density the visitor marked by hand, never the one the show set by itself. */
+  return {advance,reset,update,record,own:()=>mine};
 }

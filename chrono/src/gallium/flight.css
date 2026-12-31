@@ -1,0 +1,18 @@
+/* The gaze travels between the places. Words wait until it has arrived. */
+.ga .ga-shade,.ga[data-view] .ga-shade{background:radial-gradient(ellipse 68% 74% at 50% 47%,transparent 42%,#0704084d 81%,#050406ca),linear-gradient(#030305d9,transparent 24%,transparent 71%,#040407df)}
+.ga .ga-shade.ga-shade-eye,.ga[data-view] .ga-shade.ga-shade-eye{background:linear-gradient(#040407dc,transparent 20%,transparent 76%,#040407e0);opacity:0}
+.ga .ga-shade.ga-shade-lab,.ga[data-view] .ga-shade.ga-shade-lab{background:linear-gradient(#050304cc,transparent 14%,transparent 85%,#090504ce);opacity:0}
+.ga canvas.ga-eye{will-change:transform}
+.ga-lab>section>*{translate:var(--slide,0) var(--rise,0)}
+.ga :is(.ga-message,.ga-choices,.ga-scale,.ga-negative,.ga-tip,.ga-intro,.ga-temp){transition:opacity .38s ease-out}
+.ga[data-fly] :is(.ga-message,.ga-choices,.ga-scale,.ga-negative,.ga-tip,.ga-intro,.ga-temp){opacity:0;pointer-events:none;transition:none}
+.ga[data-fly] .ga-ui::before{opacity:0}
+/* While the post is becoming the page it lies over the notes and is no longer pressed. */
+.ga .ga-post{background:none}
+.ga-post::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(at 20% 32%,#ffebb650,transparent 77%);transition:opacity .8s}
+.ga-post.ga-gone{pointer-events:none}
+.ga-post.ga-gone::before{opacity:0}
+.ga-post.ga-gone *{pointer-events:none!important}
+.ga-cup{position:absolute;translate:-50% -50%;border-radius:50%;pointer-events:none;background:
+ radial-gradient(circle closest-side,#04050a 0,#05060b 57%,#0b0d15 80%,#13141a 87%,#323543 88.6%,#06060a 90%,transparent 90.4%),
+ conic-gradient(from 66deg,#140e0c,#5c4531,#34221b,#0a0707,#2c1e16,#5a4329,#362119,#140e0b,#4a321d,#7d6440,#402719,#140e0c)}
