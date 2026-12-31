@@ -49,7 +49,7 @@ export class Guide {
   private hand=0;
   private bit=0;
   private onReins=false;
-  private lane=0;
+  private lane=Infinity;
   private checked=0;
   private camp?:number;
   private wedged=0;
@@ -384,9 +384,12 @@ export class Guide {
     // A gap in the file is an invitation, a cart or a tree is not. Choose
     // the widest lane that stays open and drift to it, reins still in hand.
     this.trim=Math.max(this.trim,-1.34);
-    if(onHill||yardRun||Math.abs(this.trim*wide)<.05)this.lane=this.trim;
-    else if(++this.checked%5===0||Math.abs(this.lane)>Math.abs(this.trim))this.lane=this.open(this.trim*wide)/wide;
-    if(Math.abs(this.trim)>Math.abs(this.lane))this.trim+=clamp(this.lane-this.trim,tick*6);
+    if(onHill||yardRun||Math.abs(this.trim*wide)<.05)this.lane=Infinity;
+    else if(++this.checked%5===0){
+      const wish=this.trim*wide, found=this.open(wish);
+      this.lane=found===wish?Infinity:Math.abs(found/wide);
+    }
+    this.trim+=clamp(clamp(this.trim,this.lane)-this.trim,tick*6);
     // The horse collects a dozen metres before a close meeting. The
     // planks, yard and crowded street never take the galloping stride.
     const crowd=extra===63&&x>49&&x<65||!!face&&x>face-12&&x<face+5;
