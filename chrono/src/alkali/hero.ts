@@ -44,43 +44,56 @@ uniform float age, oil, melt;
 void main() {
   vec3 v = toEye(), n = unit(N), f0, matter; float rough, wet = 1.;
   float px = length(fwidth(O));
+  float silver = 0.;
   if (F > .5) {
-    /* the cut: strokes of the edge from top to bottom, a slow swell where the hand hesitated */
+    /* the cut, as in films of the real metal: warm silver drawn out by the edge, in bands where the hand slowed, torn at the foot */
     float y = O.y * 1000., z = O.z * 1000.;
-    float fine = noise(vec3(y * 21. + .35 * sin(z * .8), z * .22, 3.)) - .5, mid = noise(vec3(y * 5.5 + .2 * z, z * .10, 8.)) - .5, wide = noise(vec3(y * .55, z * .50, 5.)) - .5, step1 = noise(vec3(y * .15, z * 2.1, 9.)) - .5;
     float keep = 1. - smoothstep(.00002, .00009, px);
+    float fine = noise(vec3(y * 17. + .3 * sin(z * .8), z * .20, 3.)) - .5, mid = noise(vec3(y * 3.6 + .2 * z, z * .10, 8.)) - .5, wide = noise(vec3(y * .55, z * .50, 5.)) - .5;
+    /* a band ends in teeth: the metal clung to the steel and let go */
+    float teeth = z + .8 * noise(vec3(y * 1.3, 2., 1.)) + .35 * noise(vec3(y * 6., 5., 1.)), swing = teeth * 1.15 + 1.6 * noise(vec3(y * .4, 1., 1.)), band = smoothstep(-.9, .35, sin(swing));
     vec3 side = unit(cross(n, vec3(0., 0., 1.)) + 1e-5), up = cross(side, n);
-    /* no blade is stiff: the cut is a shallow bowl, and the whole window bends in it */
     vec2 bowl = vec2(O.y / ${STICK.wide}, O.z / ${STICK.high});
-    n = unit(n + side * (bowl.x * .20 + .05 * bowl.y) - up * (bowl.y * .17 + .03 * sin(bowl.x * 4.)));
-    n = unit(n + side * (fine * .07 * keep + mid * .048 + wide * .05) + up * (wide * .04 + step1 * .030));
-    float rim = max(0., 1. - length(vec2(O.y / ${STICK.wide}, O.z / ${STICK.high})));
-    /* the air eats the shine: from the edge and from chance spots, first with a breath of colour */
-    float spots = heap(vec3(O.yz * 900., 2.)) * 1.06, fall = age * 1.7 - spots * 1.1 - .55 * smoothstep(0., .22, rim) - .10;
-    float dull = smoothstep(0., .85, fall), film = smoothstep(-.12, .22, fall) * (1. - smoothstep(.3, .9, fall));
-    float grit = heap(vec3(O.yz * 5200., 1.)) - .47;
-    n = unit(n + (side * grit + up * (heap(vec3(O.zy * 5200., 4.)) - .47)) * dull * .55);
-    f0 = mix(vec3(.965, .955, .945), vec3(.40, .405, .42), dull); f0 *= mix(vec3(1.), vec3(1.02, .90, .97), film * .7);
-    matter = vec3(.36, .355, .35) * dull * (.8 + .5 * grit); rough = mix(.10, .50, dull) + .05 * (mid + fine * keep);
-    /* the burr the edge leaves along the foot of the cut */
-    float lip = smoothstep(.09 + .10 * spots, .0, rim); rough += lip * .16; wet = 0.;
+    n = unit(n + side * (bowl.x * .24 + .05 * bowl.y) - up * (bowl.y * .22 + .03 * sin(bowl.x * 4.)));
+    n = unit(n + side * (fine * .13 * keep + mid * .09 + wide * .08) + up * (wide * .08 + (band - .5) * .13));
+    float rim = max(0., 1. - length(bowl));
+    /* the air takes the shine: from the edge and from chance spots, a breath of mauve first, then a dull white skin */
+    float spots = heap(vec3(O.yz * 620., 2.)) * 1.06, fall = age * 1.7 - spots * .9 - .55 * smoothstep(0., .30, rim) - .10;
+    float dull = smoothstep(0., .95, fall), film = smoothstep(-.20, .25, fall) * (1. - smoothstep(.35, 1., fall));
+    float soft = heap(vec3(O.yz * 2600., 1.)) - .47;
+    f0 = mix(vec3(.90, .945, .985), vec3(.30, .295, .30), dull) * mix(vec3(1.), vec3(.93, .82, .86), film * .75);
+    matter = mix(vec3(0.), vec3(.60, .565, .55) * (.92 + .35 * soft), dull); rough = mix(.13 + .07 * band, .56, dull) + .05 * (mid + fine * keep);
+    float lip = smoothstep(.10 + .10 * spots, .0, rim) * (1. - dull); n = unit(n + side * lip * (noise(vec3(y * 2.2, z * .7, 6.)) - .5) * .8 - up * lip * .25); rough += lip * .05; wet = 0.; silver = 1. - .75 * dull;
   } else {
+    /* the old skin: smooth as wax, cream where it is thin and ochre where it is thick, the metal showing mauve where it was rubbed */
     vec3 q = O * 1000.;
-    float a = heap(q * .42 + 3.), b = heap(q * 1.25), c = heap(q * 4.6), keep = 1. - smoothstep(.00004, .00020, px);
-    const float e = .05;
-    vec3 g = vec3(heap((q + vec3(e, 0., 0.)) * 1.25), heap((q + vec3(0., e, 0.)) * 1.25), heap((q + vec3(0., 0., e)) * 1.25)) - b;
-    vec3 k = vec3(noise(q * 9. + vec3(.3, 0., 0.)), noise(q * 9. + vec3(0., .3, 0.)), noise(q * 9. + vec3(0., 0., .3))) - noise(q * 9.);
-    /* a white crust over grey metal, cracked where the stick was pressed, rubbed bright on the shoulders */
-    float crack = (1. - smoothstep(.0, .022, abs(a - .46))) * smoothstep(.42, .55, b), rub = smoothstep(.56, .66, a + .10 * c + .06 * max(n.z, 0.));
-    vec3 lean = g / e * .42 + k * .11 * keep; lean -= n * dot(lean, n);
-    vec3 m = unit(n - lean);
-    matter = mix(vec3(.40, .395, .385), vec3(.78, .77, .74), smoothstep(.38, .60, b)) * (1. - .60 * crack) * (.80 + .40 * c);
-    matter = mix(matter, vec3(.09), rub * .75); f0 = mix(vec3(.10), vec3(.74, .73, .72), rub); rough = mix(.46, .24, rub);
-    n = m;
+    float a = heap(q * .20 + 3.), b = heap(q * .55 + 1.), c = heap(q * 2.2), keep = 1. - smoothstep(.00004, .00020, px);
+    const float e = .12;
+    vec3 g = vec3(heap((q + vec3(e, 0., 0.)) * .55 + 1.), heap((q + vec3(0., e, 0.)) * .55 + 1.), heap((q + vec3(0., 0., e)) * .55 + 1.)) - b;
+    vec3 k = vec3(noise(q * 5. + vec3(.3, 0., 0.)), noise(q * 5. + vec3(0., .3, 0.)), noise(q * 5. + vec3(0., 0., .3))) - noise(q * 5.);
+    vec3 lean = g / e * .13 + k * .018 * keep; lean -= n * dot(lean, n);
+    float low = smoothstep(.35, -.75, n.z), thick = clamp(.02 + 1.9 * (a - .44) + .62 * low, 0., 1.);
+    float thin = smoothstep(.52, .60, heap(q * vec3(.34, .5, .5) + 9.) + .05 * c) * smoothstep(-.1, .5, n.z) * (.55 + .45 * smoothstep(.40, .56, c));
+    matter = mix(vec3(.84, .80, .70), vec3(.72, .525, .26), thick) * (.93 + .16 * c);
+    matter = mix(matter, vec3(.40, .345, .335), thin * .72);
+    /* light goes a little way into it and comes out warm */
+    matter *= mix(vec3(1.), vec3(1.03, 1.0, .93), .5);
+    f0 = mix(vec3(.05), vec3(.30, .27, .27), thin); rough = mix(.46, .36, thin);
+    n = unit(n - lean);
   }
   if (melt > 0.) { float k = smoothstep(.05, .8, melt); n = unit(mix(n, unit(N), k)); f0 = mix(f0, vec3(.955, .945, .93), k); rough = mix(rough, .055, k); matter *= 1. - k; wet *= 1. - smoothstep(0., .3, melt); if (over < .5 && P.z < level - .0002) discard; }
   float open = openTo(n);
   vec3 col = shine(P, n, v, f0, rough, matter, open);
+  /* soft metal scatters wide about its mirror: turned from the window it is still silver, never black */
+  if (silver > 0.) {
+    vec3 h0 = unit(unit(FLAME - P) + v), h1 = unit(unit(CANDLE - P) + v), r = reflect(-v, n);
+    vec3 glow = lampOn(P) * (.10 * max(dot(n, unit(FLAME - P)), 0.) + .16 * pow(max(dot(n, h0), 0.), 10.)) + candleOn(P) * (.12 * max(dot(n, unit(CANDLE - P)), 0.) + .18 * pow(max(dot(n, h1), 0.), 8.));
+    /* where the window itself stands in it, it needs no help */
+    glow *= 1. - .75 * smoothstep(.10, .45, dot(col, vec3(.33))); float dim = 1. - .8 * smoothstep(.08, .40, dot(col, vec3(.33)));
+    col += f0 * silver * open * (glow * vec3(.80, .98, 1.22) + dim * .50 * airAt(r, 4.6) + dim * .16 * airAt(unit(r + vec3(-.6, -.5, .3)), 6.));
+  }
+  /* wax: the shade does not go quite dark */
+  if (F < .5) col += matter * matter * .10 * (lampOn(P) + candleOn(P)) * open * (1. - smoothstep(0., .3, melt));
   /* a skin of the oil it was kept under */
   if (wet > 0. && oil > 0.) { float oily = oil * wet;
     vec3 s = unit(mix(unit(N), n, .22)); float f = .035 + .965 * pow(1. - max(dot(s, v), 0.), 5.);

@@ -41,7 +41,7 @@ function solid(x0: number, x1: number, end0: (y: number, z: number) => number, s
   for (let i = 0; i < n.count; i += A + 1) { const x = n.getX(i) + n.getX(i + A), y = n.getY(i) + n.getY(i + A), z = n.getZ(i) + n.getZ(i + A), l = Math.hypot(x, y, z) || 1; n.setXYZ(i, x / l, y / l, z / l); n.setXYZ(i + A, x / l, y / l, z / l); }
   return g;
 }
-const dent = (y: number, z: number): number => .00034 * (1 + wave(y * 700, z * 700, .4)) * (1 - (y * y + z * z) / .00003);
+const dent = (y: number, z: number): number => .00030 * (1 + .6 * wave(y * 380, z * 380, .4)) * (1 - (y * y + z * z) / .00003);
 export const stick = (): T.BufferGeometry => solid(0, STICK.long, dent, 60, 0);
 export const slice = (): T.BufferGeometry => solid(-STICK.slice, 0, dent, 22, 1);
 

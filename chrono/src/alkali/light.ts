@@ -38,7 +38,9 @@ vec3 shine(vec3 P, vec3 n, vec3 v, vec3 f0, float rough, vec3 matter, float open
   /* behind the viewer a candle warms the wall: metal turned that way is gold, not black */
   vec3 wall = vec3(1., .50, .18) * (.50 * exp(-6.5 * (1. - dot(r, unit(CANDLE - P)))) + .006) + vec3(.004, .005, .007) + vec3(.020, .022, .028) * smoothstep(.12, .85, r.z);
   vec3 c = (mirrorOf(r, rough) + wall * (.93 + .07 * flick)) * F * mix(1., open, .75);
-  vec3 soft = airAt(n, 6.) * .9 + airAt(unit(n + vec3(0., 0., .6)), 6.6) * .25;
+  /* dull matter gathers light from half the room: no hard line where the window ends */
+  vec3 t1 = unit(cross(n, vec3(.31, .17, .93)) + 1e-4), t2 = cross(n, t1);
+  vec3 soft = airAt(n, 6.2) * .30 + (airAt(unit(n + t1 * .95), 6.4) + airAt(unit(n - t1 * .95), 6.4) + airAt(unit(n + t2 * .95), 6.4) + airAt(unit(n - t2 * .95), 6.4)) * .165 + airAt(unit(n + vec3(0., 0., .6)), 6.6) * .19;
   c += matter * soft * open;
   vec3 p[2]; p[0] = FLAME; p[1] = CANDLE;
   for (int i = 0; i < 2; i++) {

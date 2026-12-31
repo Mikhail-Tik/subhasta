@@ -44,10 +44,12 @@ export function seat(camera: T.PerspectiveCamera, way: Way, forward: number, asp
   /* the water comes nearer while the ball runs, and the eyes go after the ball */
   const wide = way === 'l' ? .046 : .030, gx = Math.max(-wide, Math.min(wide, m.gaze[0] * .8)), gy = Math.max(-.004, Math.min(.050, m.gaze[1] * .8));
   at.lerp(V(.004 + gx, .012 + gy, DISH.water + .015), .92 * m.near); eye.lerp(V(eye.x * .8 + gx * .25, eye.y + .040 + gy * .25, eye.z + .002), m.near);
+  /* and nearer to the fresh cut, to see it shine and go dull */
+  const close = ease(m.tip) * (1 - ease(forward * 2.2)); at.lerp(V(-.005, -.170, .0130), .75 * close); eye.lerp(at, .08 * close);
   const from = eye.clone().sub(at), breath = .0016;
   from.applyAxisAngle(Z, m.yaw + breath * Math.sin(m.time * .61)); const side = V().crossVectors(from, Z).normalize(); from.applyAxisAngle(side, m.pitch + breath * .7 * Math.sin(m.time * .83 + 1));
   camera.up.copy(Z); camera.position.copy(at).add(from); camera.lookAt(at);
-  let half = Math.tan(T.MathUtils.degToRad(mix(cut.fov, dish.fov, forward) / 2)) * (1 - (way === 'l' ? .36 : .22) * m.near);
+  let half = Math.tan(T.MathUtils.degToRad(mix(cut.fov, dish.fov, forward) / 2)) * (1 - (way === 'l' ? .36 : .22) * m.near) * (1 - .20 * close);
   if (way === 'p') half = Math.min(half, .345 / aspect);
   camera.fov = T.MathUtils.radToDeg(2 * Math.atan(half)); camera.aspect = aspect; camera.near = .008; camera.far = 6; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
 }
