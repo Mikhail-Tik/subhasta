@@ -1,7 +1,7 @@
 """Тело: основа MakeHuman HM08 (CC0), скелет default и веса. Всё в метрах, пол на нуле."""
 import json, numpy as np
 
-KEEP = ['root', 'spine05', 'spine04', 'spine03', 'spine02', 'spine01', 'neck01', 'neck02', 'neck03', 'head', 'eye.L', 'eye.R']
+KEEP = ['root', 'spine05', 'spine04', 'spine03', 'spine02', 'spine01', 'neck01', 'neck02', 'neck03', 'head', 'eye.L', 'eye.R', 'orbicularis03.L', 'orbicularis03.R']
 for s in 'LR':
     KEEP += [f'{n}.{s}' for n in ('clavicle', 'upperarm01', 'lowerarm01', 'wrist', 'upperleg01', 'lowerleg01', 'foot', 'toe1-1')]
 
@@ -29,6 +29,8 @@ class Body:
         sk = json.load(open(f'{d}/default.mhskel'))
         J = {k: V[v].mean(0) for k, v in sk['joints'].items()}
         mh = sk['bones']
+        raw = {b: np.array(l) for b, l in json.load(open(f'{d}/default_weights.mhw'))['weights'].items()}
+        self._curl(V, J, mh, raw)
         up = {}
         for b in mh:
             k = b
@@ -38,13 +40,13 @@ class Body:
         self.names = KEEP
         self.head = np.array([J[mh[b]['head']] for b in KEEP])
         self.tail = np.array([J[mh[b]['tail']] for b in KEEP])
+        for sd in 'LR': self.head[KEEP.index(f'orbicularis03.{sd}')] = self.head[KEEP.index(f'eye.{sd}')]   # веко вращается вокруг середины глаза
         self.parent = []
         for b in KEEP:
             p = mh[b]['parent']
             self.parent.append(up[p] if p else -1)
         W = np.zeros((len(V), len(KEEP)))
-        for b, lst in json.load(open(f'{d}/default_weights.mhw'))['weights'].items():
-            a = np.array(lst)
+        for b, a in raw.items():
             if len(a): np.add.at(W[:, up[b]], a[:, 0].astype(int), a[:, 1])
         remap = -np.ones(len(V), int); remap[used] = np.arange(len(used))
         self.v = V[used]; self.f = remap[F]
@@ -52,6 +54,35 @@ class Body:
         top = np.argsort(-W, 1)[:, :4]
         tw = np.take_along_axis(W, top, 1); tw /= tw.sum(1, keepdims=True)
         self.si, self.sw = top, tw
+
+    @staticmethod
+    def _curl(V, J, mh, raw, angles=(0.32, 0.5, 0.38)):
+        """Расслабленная кисть: пальцы чуть согнуты уже в позе покоя (у основы они прямые и растопырены)."""
+        kids = {}
+        for b, v in mh.items(): kids.setdefault(v['parent'], []).append(b)
+        def below(b):
+            out = [b]
+            for k in kids.get(b, []): out += below(k)
+            return out
+        def turn(axis, ang):
+            axis = axis / np.linalg.norm(axis); K = np.array([[0, -axis[2], axis[1]], [axis[2], 0, -axis[0]], [-axis[1], axis[0], 0]])
+            return np.eye(3) + np.sin(ang) * K + (1 - np.cos(ang)) * K @ K
+        for s in 'LR':
+            base = J[mh[f'finger2-1.{s}']['head']]
+            n = np.cross(J[mh[f'finger2-1.{s}']['tail']] - base, J[mh[f'finger5-1.{s}']['head']] - base)
+            n = n / np.linalg.norm(n) * np.sign(n @ (J[mh[f'finger1-3.{s}']['tail']] - base))
+            for f in (2, 3, 4, 5):
+                for k, ang in enumerate(angles):
+                    b = f'finger{f}-{k + 1}.{s}'; h = J[mh[b]['head']].copy()
+                    R = turn(np.cross(J[mh[b]['tail']] - h, n), ang * (0.85 + 0.1 * (f - 2)))
+                    w = np.zeros(len(V))
+                    for c in below(b):
+                        if c in raw and len(raw[c]): np.add.at(w, raw[c][:, 0].astype(int), raw[c][:, 1])
+                    V += w[:, None] * ((V - h) @ R.T + h - V)
+                    for c in below(b):
+                        for end in ('head', 'tail'):
+                            if c == b and end == 'head': continue
+                            key = mh[c][end]; J[key] = (J[key] - h) @ R.T + h
 
     def ix(self, n): return self.names.index(n)
 

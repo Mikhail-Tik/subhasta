@@ -10,7 +10,7 @@ LIMB = {
     'foot': ('{S}Foot', '{S}ToeBase', 'toe1-1'), 'toe1-1': ('{S}ToeBase', None, None),
 }
 AXIS = {'root': 'Hips', 'spine05': 'LowerBack', 'spine04': ('LowerBack', 'Spine'), 'spine03': 'Spine', 'spine02': ('Spine', 'Spine1'),
-        'spine01': 'Spine1', 'neck01': 'Neck', 'neck02': 'Neck1', 'neck03': ('Neck1', 'Head'), 'head': 'Head', 'eye.L': 'Head', 'eye.R': 'Head'}
+        'spine01': 'Spine1', 'neck01': 'Neck', 'neck02': 'Neck1', 'neck03': ('Neck1', 'Head'), 'head': 'Head', 'eye.L': 'Head', 'eye.R': 'Head', 'orbicularis03.L': 'Head', 'orbicularis03.R': 'Head'}
 
 
 def retarget(bvh, body, Wc):

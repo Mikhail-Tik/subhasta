@@ -54,7 +54,7 @@ spine = ['spine05', 'spine04', 'spine03', 'spine02', 'spine01']
 above = [b for b in body.names if b.startswith(('neck', 'head', 'eye', 'clavicle', 'upperarm', 'lowerarm', 'wrist'))]
 u = W[:, ix('spine02')] @ UP
 tilt = np.arccos(np.clip(u[:, 1], -1, 1))
-LIM = np.radians(34)
+LIM = np.radians(22)
 soft = LIM * np.tanh(tilt / LIM)
 back = ramp(seated - 0.15, seated + 0.75)
 goal = soft * (1 - back) + np.radians(-7) * back          # в конце — на спинку
@@ -78,7 +78,7 @@ if np.sign(delta[c0]) != np.sign(turn): delta[: int(1.0 * FPS)] = np.abs(delta[:
 want = chest + np.clip(delta, -np.radians(62), np.radians(62))
 look = roty(want) @ axis_angle(np.broadcast_to([1.0, 0, 0], (n, 3)), -np.clip(pitch, -0.5, 0.45) * 0.8)
 # смотрит на зрителя от оклика до саней; садясь, смотрит, куда ставит ногу и руку; усевшись — снова на него
-g = ramp(CALL + 0.07, CALL + 0.42) * (1 - ramp(5.55, 5.95)) + 0.9 * ramp(seated - 0.25, seated + 0.4)
+g = ramp(CALL + 0.07, CALL + 0.42) * (1 - 0.6 * ramp(5.6, 6.0)) + 0.55 * ramp(seated - 0.85, seated - 0.3)
 from rot import slerp, q2m
 for name, share in (('head', 1.0), ('eye.L', 1.0), ('eye.R', 1.0), ('neck03', 0.75), ('neck02', 0.5), ('neck01', 0.28)):
     W[:, ix(name)] = q2m(slerp(m2q(W[:, ix(name)]), m2q(look), (g * share)[:, None]))
@@ -90,12 +90,12 @@ for name in body.names:
 # 4. Левая рука на перевязи: прижата к груди и идёт вместе с ней.
 C = W[:, ix('spine02')]
 r = lambda a: body.head[ix(a)]
-du = np.array([0.27, -0.93, 0.20]); df = np.array([-0.86, 0.06, 0.50])
+du = np.array([0.25, -0.93, 0.27]); df = np.array([-0.80, 0.07, 0.60])
 W[:, ix('clavicle.L')] = C @ axis_angle([0, 0, 1.0], np.array(0.10))
 W[:, ix('upperarm01.L')] = C @ between(r('lowerarm01.L') - r('upperarm01.L'), du)
 fore = between(r('wrist.L') - r('lowerarm01.L'), df)
 W[:, ix('lowerarm01.L')] = C @ fore
-W[:, ix('wrist.L')] = C @ axis_angle(df, np.array(-0.5)) @ fore
+W[:, ix('wrist.L')] = C @ axis_angle(df, np.array(-0.35)) @ axis_angle([0, 1.0, 0], np.array(-0.25)) @ fore   # кисть висит в платке
 
 # 5. Опоры стоп. Стопа стоит там, где поставлена; опоры в санях подняты на высоту пола.
 P = body.fk(W, root)
@@ -184,7 +184,7 @@ for sname in ('eye.L', 'eye.R'):
     side = roty(np.sign(turn) * np.radians(27) * np.ones(n))
     q = slerp(m2q(np.broadcast_to(np.eye(3), (n, 3, 3))), m2q(full), part[:, None])
     R_eye = np.where(behind[:, None, None], side, q2m(q))
-    live = ramp(CALL, CALL + 0.08) * (1 - ramp(5.5, 5.8)) + ramp(seated - 0.3, seated)
+    live = ramp(CALL, CALL + 0.08) * (1 - ramp(5.5, 5.8)) + ramp(seated - 0.95, seated - 0.7)
     W[:, e] = q2m(slerp(m2q(H), m2q(R_eye @ H), np.clip(live, 0, 1)[:, None]))
 
 # 7. Юбка шинели: цепочки из двух звеньев. Тяжёлое сукно догоняет тело, огибает ноги и сиденье и оседает.
@@ -258,27 +258,19 @@ def nearest(v, pool):
     return out
 # предплечье на перевязи в осях груди: пелерина и борт шинели его огибают
 sh, el, wr = body.head[ix('upperarm01.L')], body.head[ix('lowerarm01.L')], body.head[ix('wrist.L')]
-E = sh + np.linalg.norm(el - sh) * du / np.linalg.norm(du); Wp = E + (np.linalg.norm(wr - el) + 0.10) * df / np.linalg.norm(df)
-def bulge(v, rad):
-    for A, B in ((E, Wp), (sh, E)):
-        d = B - A; u = np.clip(((v - A) @ d) / (d @ d), 0, 1); c = A + u[:, None] * d
-        off = v - c; off[:, 1] *= 0.6; dist = np.linalg.norm(off, axis=1); m = (dist < rad) & (v[:, 2] > -0.02)
-        push = np.zeros_like(v); push[:, 2] = 1; push[:, 0] = 0.35
-        v[m] += push[m] / np.linalg.norm(push[m], axis=1, keepdims=True) * (rad - dist[m, None]) * 1.1
-    return v
-for pv, pf, pc, how in dress(body):
-    if how == 'coat':
+E = sh + np.linalg.norm(el - sh) * du / np.linalg.norm(du); Wp = E + np.linalg.norm(wr - el) * df / np.linalg.norm(df)
+for pv, pf, pc, how in dress(body, (E, Wp)):
+    if isinstance(how, tuple):
+        si, sw = how
+    elif how == 'coat':
         up = pv[:, 1] >= WAIST - 1e-6
         nn = nearest(pv, torso); si = body.si[nn].copy(); sw = body.sw[nn].copy()
         ki, kw = skirt_weights(pv, nb); si[~up] = ki[~up]; sw[~up] = kw[~up]
-        pv = bulge(pv.copy(), 0.085)
     elif how == 'near':
-        cape = pv[:, 1].max() > 1.45
         nn = nearest(pv, np.ones(len(body.v), bool)); si = body.si[nn]; sw = body.sw[nn]
-        if cape: pv = bulge(pv.copy(), 0.105)
     else:
         si = np.zeros((len(pv), 4), int); si[:, 0] = ix(how); sw = np.zeros((len(pv), 4)); sw[:, 0] = 1
-    if how in ('coat', 'near'): si, sw = smooth_weights(si, sw, pf, nb + CHAINS * 2)
+    if isinstance(how, str) and how in ('coat', 'near'): si, sw = smooth_weights(si, sw, pf, nb + CHAINS * 2)
     MV.append(pv); MF.append(pf + count); MC.append(np.broadcast_to(np.array(pc, float), (len(pv), 3)) if np.ndim(pc) == 1 else pc); MI.append(si); MWt.append(sw)
     count += len(pv)
 # глазные яблоки: белок, радужка, зрачок

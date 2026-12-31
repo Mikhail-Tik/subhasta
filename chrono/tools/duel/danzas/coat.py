@@ -42,7 +42,7 @@ def ring(centre, y, r):
     return np.stack([centre[0] + r * np.sin(a), np.full(SECT, y), centre[1] + r * np.cos(a)], 1)
 
 
-def dress(body):
+def dress(body, sling):
     """Возвращает части одежды: [(вершины, треугольники, цвет, чем привязаны)] и опорные точки юбки."""
     ix = body.ix; v = body.v
     main = body.si[:, 0]
@@ -81,40 +81,58 @@ def dress(body):
         cu = rr[-1].mean(0) + (rr[-1] - rr[-1].mean(0)) * 0.7
         uv, uf = grid([rr[-1], cu]); parts.append((uv, uf if s == 'L' else uf[:, ::-1], (60, 62, 66), 'near'))
 
-    # пелерина: от ворота до локтей, поверх плеч и перевязи
-    rings = []
-    neck = np.array([0.0, -0.015])
-    for k, y in enumerate(np.linspace(1.505, 1.13, 11)):
-        u = k / 10
-        wide = outline(v, y, 0.03, neck, 0.03)
-        cone = 0.085 + 0.36 * u ** 0.8
-        r = np.minimum(np.maximum(wide, 0.085 + 0.16 * u), cone) if k else np.full(SECT, 0.085)
-        a = np.arange(SECT) / SECT * 2 * np.pi
-        r = r + 0.035 * u * np.abs(np.sin(a)) ** 2      # над плечами и рукой пелерина лежит свободнее
+    # пелерина: один конус, висит на плечах и груди; руки ходят под ней. Веса меняются плавно, ткань не рвётся.
+    neck = np.array([0.0, torso[np.abs(torso[:, 1] - 1.50) < 0.02][:, 2].mean()])
+    ang = np.arange(SECT) / SECT * 2 * np.pi
+    CH = 1.215                                             # низ пелерины: предплечье на перевязи видно под ней
+    rings = []; U = np.linspace(0, 1, 12)
+    for u in U:
+        y = 1.505 + (CH - 1.505) * u
+        hw = 0.082 + 0.25 * u ** 0.55; d = np.where(np.cos(ang) > 0, 0.082 + 0.135 * u ** 0.8, 0.082 + 0.125 * u ** 0.8)
+        r = 1 / np.sqrt((np.sin(ang) / hw) ** 2 + (np.cos(ang) / d) ** 2)
+        if u > 0.05: r = np.maximum(r, outline(torso[np.abs(torso[:, 0]) < 0.215], y, 0.035, neck, 0.05) * min(1, u * 4))
         rings.append(ring(neck, y, r))
-    pv, pf = grid(rings); parts.append((pv, pf, CAPE, 'near'))
-    inner = ring(neck, 1.13, np.linalg.norm((rings[-1] - [0, 1.13, neck[1]])[:, [0, 2]], axis=1) - 0.012)
-    iv, i_f = grid([rings[-1], inner]); parts.append((iv, i_f[:, ::-1], (60, 62, 66), 'near'))
+    last = np.linalg.norm((rings[-1] - [neck[0], CH, neck[1]])[:, [0, 2]], axis=1)
+    rings.append(ring(neck, CH + 0.004, last - 0.014))     # подгиб
+    pv, pf = grid(rings)
+    u_of = np.repeat(np.append(U, 1.0), SECT); side = np.abs(np.sin(np.tile(ang, len(rings)))) ** 2
+    arm_w = 0.30 * u_of * side
+    left = np.tile(np.sin(ang), len(rings)) > 0
+    si = np.zeros((len(pv), 4), int); sw = np.zeros((len(pv), 4))
+    si[:, 0] = ix('spine01'); si[:, 1] = ix('spine02'); si[:, 2] = np.where(left, ix('upperarm01.L'), ix('upperarm01.R'))
+    sw[:, 0] = 0.6 * (1 - arm_w); sw[:, 1] = 0.4 * (1 - arm_w); sw[:, 2] = arm_w
+    parts.append((pv, pf, CAPE, (si, sw)))
 
-    # стоячий воротник
-    r = outline(v, 1.52, 0.025, neck, 0.012)
-    kv, kf = grid([ring(neck, 1.495, r + 0.012), ring(neck, 1.535, r + 0.004), ring(neck, 1.535, r - 0.004), ring(neck, 1.50, r - 0.004)])
-    parts.append((kv, kf[:, ::-1], COLLAR, 'neck01'))
+    # стоячий воротник: ровное кольцо на шинели
+    col = lambda y, k: ring(neck + [0, 0.004], y, 1 / np.sqrt((np.sin(ang) / (0.066 * k)) ** 2 + (np.cos(ang) / (0.074 * k)) ** 2))
+    kv, kf = grid([col(1.49, 1.06), col(1.538, 1.0), col(1.538, 0.94), col(1.495, 0.96)])
+    parts.append((kv, kf[:, ::-1], COLLAR, 'spine01'))
 
-    # фуражка: околыш, тулья, козырёк
+    # фуражка: околыш, кант, тулья, козырёк. Сидит на голове, козырёк короткий и не закрывает глаз.
     hc = np.array([0.0, body.head[ix('head')][2] + 0.035]); top = v[:, 1].max()
-    yb = top - 0.10
-    r = outline(v, yb, 0.02, hc, 0.006)
-    for rr, c in (([ring(hc, yb, r), ring(hc, yb + 0.04, r + 0.002)], BAND), ([ring(hc, yb + 0.04, r + 0.003), ring(hc, yb + 0.046, r + 0.005)], PIPING),
-                  ([ring(hc, yb + 0.046, r + 0.005), ring(hc, yb + 0.082, r + 0.02), ring(hc, yb + 0.09, r + 0.012), ring(hc, yb + 0.093, r * 0.55), ring(hc, yb + 0.093, r * 0.02)], CAP)):
+    yb = top - 0.082
+    r = outline(v[v[:, 1] > yb - 0.01], yb + 0.02, 0.03, hc, 0.004)
+    for rr, c in (([ring(hc, yb, r), ring(hc, yb + 0.036, r + 0.001)], BAND), ([ring(hc, yb + 0.036, r + 0.002), ring(hc, yb + 0.041, r + 0.003)], PIPING),
+                  ([ring(hc, yb + 0.041, r + 0.003), ring(hc, top + 0.004, r + 0.013), ring(hc, top + 0.011, r + 0.006), ring(hc, top + 0.013, r * 0.55), ring(hc, top + 0.013, r * 0.02)], CAP)):
         fv, ff = grid(rr); parts.append((fv, ff[:, ::-1], c, 'head'))
-    a = np.linspace(-0.85, 0.85, 13)
+    a = np.linspace(-0.8, 0.8, 13)
     rf = np.interp(a, np.arange(-SECT, SECT) / SECT * 2 * np.pi, np.tile(r, 2))
-    edge = lambda add, y: np.stack([hc[0] + (rf + add) * np.sin(a), np.full(13, y) - 0.4 * add, hc[1] + (rf + add) * np.cos(a)], 1)
-    vv, vf = grid([edge(0.0, yb + 0.006), edge(0.05 * np.cos(a / 0.85 * np.pi / 2) ** 0.7, yb + 0.006)], close=False)
+    edge = lambda add, y: np.stack([hc[0] + (rf + add) * np.sin(a), np.full(13, y) - 0.22 * add, hc[1] + (rf + add) * np.cos(a)], 1)
+    vv, vf = grid([edge(0.0, yb + 0.012), edge(0.034 * np.cos(a / 0.8 * np.pi / 2) ** 0.7, yb + 0.012)], close=False)
     parts.append((vv, vf, (14, 14, 15), 'head'))
 
-    # перевязь: чёрный платок от шеи к предплечью; рука прижата к груди, поэтому платок привязан к груди целиком
+    # перевязь: чёрный платок держит предплечье от локтя до пясти, концы уходят под пелерину к шее
+    E, Wr = sling
+    d = (Wr - E) / np.linalg.norm(Wr - E); e1 = np.cross(d, [0, 1.0, 0]); e1 /= np.linalg.norm(e1); e2 = np.cross(d, e1)
+    rr = []
+    for t, rad in ((-0.04, 0.060), (0.0, 0.074), (0.3, 0.072), (0.7, 0.066), (1.0, 0.060), (1.22, 0.052), (1.3, 0.04)):
+        o = E + (Wr - E) * t; c16 = np.arange(16) / 16 * 2 * np.pi
+        rr.append(o + rad * (np.cos(c16)[:, None] * e1 + np.sin(c16)[:, None] * e2 * (1.0 + 0.12 * (np.sin(c16) < 0)[:, None])))
+    sv, sf = grid(rr); parts.append((sv, sf, SLING, 'spine02')); parts.append((sv.copy(), sf[:, ::-1], SLING, 'spine02'))
+    for t, to in ((1.05, np.array([-0.075, CH + 0.03, neck[1] + 0.135])), (0.05, np.array([0.17, CH + 0.03, neck[1] + 0.10]))):
+        o = E + (Wr - E) * t + [0, 0.06, 0.0]; w2 = d * 0.035
+        strip = [np.stack([o + (to - o) * k - w2, o + (to - o) * k + w2]) + [0, 0, 0.012 * np.sin(np.pi * k)] for k in np.linspace(0, 1, 5)]
+        tv, tf = grid(strip, close=False); parts.append((tv, tf, SLING, 'spine02'))
     return parts
 
 
