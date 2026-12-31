@@ -6,6 +6,7 @@ import { approx, decimal } from './estimate';
 import { empty, type Layout } from './placement';
 import type { TableMove } from './cards';
 import type { Stage } from './playStage';
+import { upright } from './playView';
 
 // All distances on the paper plane are in tenths of a metre. The transparent DOM
 // controls keep keyboard, touch, accessibility and WebGL loss on the same sheet.
@@ -104,6 +105,8 @@ function carry(m:T.Object3D){
 }
 
 export const dawn=4.8;
+/** Until here the dream is still seen, and nothing lies on the desk yet. */
+export const waking=1.05;
 export function writingDesk(stage:Stage){
   const room=stage.world.raw;
   const group=new T.Group();
@@ -133,7 +136,8 @@ export function writingDesk(stage:Stage){
   // knuckle. The writer rolls his wrist with the slant of the pencil.
   const shaft=v(.54,.80,-.26).normalize(),roll=new T.Quaternion(),twist=new T.Quaternion();
   const lastAt=v(0,0,0),lastTurn=new T.Quaternion();
-  const start={...LOOKS.at(-1)!,y:5.26,pitch:-.706,fov:48,focus:8.3};
+  const usual:Look={...LOOKS.at(-1)!,y:5.26,pitch:-.706,fov:48,focus:8.3};
+  let start=usual,dreaming=false;
   type Page=typeof pages[number];
   type Use='rest'|'write'|'wait';
   let snapshot:TableMove|undefined,prior:Layout|undefined,clock=0,age=0,settle=0;
@@ -156,17 +160,21 @@ export function writingDesk(stage:Stage){
     tick(dt,ease(dawn-.54,dawn,age));
     const table:Look={x:0,y:distance,z:z0,yaw:0,pitch:-Math.PI*.5,roll:0,t:0,
       fov:Math.atan(h*r/(2*distance))*360/Math.PI,focus:distance,soft:.058};
-    const face:Look={x:-.12,y:1.24,z:.86,yaw:.052,pitch:.048,roll:.003,t:0,fov:32,focus:13.45,soft:.31};
+    const tall=upright(w/h);
+    const face:Look={x:-.12,y:1.24,z:.86,yaw:.052+.055*tall,pitch:.048+.06*tall,roll:.003,t:0,fov:32+4*tall,focus:13.45,soft:.31};
     const look={...table};
-    const see=ease(0,1.05,age),down=ease(2.57,dawn,age);
+    const see=ease(0,waking,age),down=ease(2.57,dawn,age);
     nod+=((mouse?mouse[0]/w-.5:0)-nod)*(1-Math.exp(-dt*8));
     face.yaw-=nod*.075;
     for(const k of Object.keys(look) as (keyof Look)[])look[k]=T.MathUtils.lerp(T.MathUtils.lerp(start[k],face[k],see),table[k],down);
     look.y+=.79*Math.sin(Math.PI*down);look.z+=2.58*Math.sin(Math.PI*down);
     if(room&&area.parentElement?.dataset.sketch!=='yes'){
-      group.visible=true;
-      room.writingKit.position.set(-1.5,0,-.24);
-      room.rise(Math.max(0,Math.min(1,(age-.68)/1.91)));
+      // The nap of the cloth settles as he stops being one a card tall.
+      const awake=!dreaming||age>=waking;
+      group.visible=awake;
+      if(awake)room.writingKit.position.set(-1.5,0,-.24);
+      if(dreaming)room.cloth.uniforms.grow.value=T.MathUtils.lerp(1,.12,see);
+      room.rise(Math.max(0,Math.min(1,(age-.68)/1.91)),dreaming?see:1);
       const t=clock,br=Math.sin(t*1.58+.18*Math.sin(.41*t)),sway=Math.sin(t*1.03);
       // On a narrow screen there is room below the row for the wrists.
       const side=w*r*.5,narrow=ease(3.95,2.96,side);
@@ -305,7 +313,7 @@ export function writingDesk(stage:Stage){
         back.set(.75,0,.66).applyQuaternion(m.quaternion);
         holds(edge.multiplyScalar(1/scale),up,back,right,turn);
       }else{
-        right.set(Math.min(4.99,(side-.38)/scale)+.08*sway+.17*nod,.37+.023*br,-.48+.065*br+1.31*narrow);
+        right.set(Math.min(4.99,(side-.38-.55*narrow)/scale)+.08*sway+.17*nod,.37+.023*br,-.48+.065*br+1.31*narrow);
         facing(up.set(-.12,-.99,.04),back.set(-.08+.06*sway,-.12,-.93),turn);
       }
       if(k<1){
@@ -313,11 +321,11 @@ export function writingDesk(stage:Stage){
         turn.slerp(lastTurn,1-k);
         curl=T.MathUtils.lerp(oldCurl,curl,k);pinch=T.MathUtils.lerp(oldPinch,pinch,k);
       }
-      shoulder.copy(right).add(edge.set(2.58-3.8*curl+1.82*narrow,1.23+.025*br,4.3-1.52*narrow));
+      shoulder.copy(right).add(edge.set(2.58-3.8*curl+1.32*narrow,1.23+.025*br,4.3));
       hand.set(right,turn,'hold','rest',curl,shoulder,elbow,t,pinch>0?.024:undefined,pinch);
-      leftAt.set(Math.min(4.73,(side-.35)/scale)+.059*sway,.35+.019*br,-.64+.052*br+1.49*narrow);
+      leftAt.set(Math.min(4.73,(side-.35-.55*narrow)/scale)+.059*sway,.35+.019*br,-.64+.052*br+1.49*narrow);
       facing(up.set(-.12+.025*br,-.99,0),back.set(-.26+.046*sway,-.14,-.93),mirror);
-      leftShoulder.set(3.58,1.77+.08*br,3.96);
+      leftShoulder.set(T.MathUtils.lerp(3.58,leftAt.x+.5,narrow),1.77+.08*br,3.96+1.6*narrow);
       left.set(leftAt,mirror,'rest','loose',.27+.17*Math.sin(t*1.41),leftShoulder,elbow,t+.45);
       prior=state;
     }
@@ -329,7 +337,8 @@ export function writingDesk(stage:Stage){
     // Only the real room has a flame and breathing to keep alive at rest.
     get active(){return !!snapshot&&(age<dawn||settle>0||!!stage.world.raw)},
     scrub(a:number){age=a},
-    start(){
+    start(from?:Look){
+      start=from??usual;dreaming=!!from;
       age=clock=nod=motion=0;pen='rest';stroke=1;
       laid=held=prior=grip=undefined;
       path.begin(0,0);for(const page of pages)page.move.begin(0,0);

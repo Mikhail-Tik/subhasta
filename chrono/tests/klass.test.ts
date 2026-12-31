@@ -8,6 +8,7 @@ import { nb } from '../src/klass/html';
 import { byId, isLesson, LESSONS, PROGRAMME } from '../src/klass/lessons';
 import { arrange, type Move, moved, packMoves, readMoves, unpackMoves } from '../src/klass/order';
 import { readSaved } from '../src/klass/store';
+import { questions } from '../src/gallium/questions';
 import { onShelf, SCENES, sceneOf } from '../src/klass/scenes';
 import { klassAt } from '../src/open/places';
 
@@ -22,7 +23,7 @@ describe('уроки', () => {
     expect(LESSONS.every((x) => /^4\d{3}$/.test(x.code) && x.n >= 1 && x.n <= 12)).toBe(true);
     expect(PROGRAMME.map((x) => x.q)).toEqual([...PROGRAMME.map((x) => x.q)].sort());
   });
-  it('законченный урок: пять заданий с подсказкой и разбором, две контрольные, лист на 40 минут', () => {
+  it('законченный урок: пять заданий с подсказкой и разбором; есть бумаги — две контрольные и лист на 40 минут', () => {
     for (const x of LESSONS) {
       expect(x.tasks, x.id).toHaveLength(5);
       for (const k of x.tasks) {
@@ -30,18 +31,19 @@ describe('уроки', () => {
         expect(k.hint && k.why, k.q).toBeTruthy();
         if (k.o) expect(k.o[k.r!], k.q).toBeTruthy(); else expect(k.a![0]).toBeLessThanOrEqual(k.a![1]);
       }
-      expect(x.control).toHaveLength(2);
-      const times = x.sheet.plan.map(([a]) => a.split('–').map(Number));
+      if (!x.paper) continue;
+      expect(x.paper.control).toHaveLength(2);
+      const times = x.paper.sheet.plan.map(([a]) => a.split('–').map(Number));
       expect(times[0]![0]).toBe(0);
       expect(times.at(-1)![1]).toBe(40);
       times.slice(1).forEach((v, i) => expect(v[0]).toBe(times[i]![1]));
-      expect(x.sheet.sources.length).toBeGreaterThan(3);
-      expect(x.sheet.plan.some(([, b]) => b.includes(x.code))).toBe(true);
+      expect(x.paper.sheet.sources.length).toBeGreaterThan(3);
+      expect(x.paper.sheet.plan.some(([, b]) => b.includes(x.code))).toBe(true);
     }
   });
   it('картинкой в каталоге стоит только урок, у которого есть сцена', () => {
     const cards = PROGRAMME.filter((x) => onShelf(x));
-    expect(cards.map((x) => x.id)).toEqual(['gonets', 'element']);
+    expect(cards.map((x) => x.id)).toEqual(['gallij', 'gonets', 'element']);
     for (const x of cards) expect(sceneOf(x), x.id).toBeDefined();
     /* убрали сцену — картинка ушла, остались ли у урока задания, не важно */
     for (const x of LESSONS) expect(onShelf(x, { ...SCENES, [x.id]: undefined }), x.id).toBe(false);
@@ -49,6 +51,11 @@ describe('уроки', () => {
     const page = readFileSync(join(__dirname, '..', 'src', 'klass', 'index.ts'), 'utf8');
     expect(page.match(/class="kl-card"/g)).toHaveLength(1);
     expect(page).toContain('here.filter((x) => onShelf(x))');
+  });
+  it('«Галлий»: вопросы и подсказки урока слово в слово из сцены, ответы те же', () => {
+    const own = LESSONS.find((x) => x.id === 'gallij')!.tasks, from = (['oxide', 'hand', 'mass', 'period', 'outer'] as const).map((k) => questions[k]!);
+    expect(own.map((k) => [k.q, k.hint])).toEqual(from.map((k) => [k.ask, k.common]));
+    own.forEach((k, i) => { expect(inside(from[i]!.answer(), k.a!), k.q).toBe(true); expect(k.why).toContain(from[i]!.explain.split('. ').at(-1)!); });
   });
   it('числа заданий пересчитаны', () => {
     const g = LESSONS.find((x) => x.id === 'gonets')!.tasks, e = LESSONS.find((x) => x.id === 'element')!.tasks;
@@ -72,10 +79,11 @@ describe('коды', () => {
     for (const bad of ['4812-31-8', '4812-30-9', '4813-31-9', '4812-32-0', '4812-331', '', '9999-1-7']) expect(readResult(bad), bad).toBeUndefined();
   });
   it('подготовка к контрольной узнаёт свои уроки по коду', () => {
-    expect(prepCode(LESSONS)).toBe('5003');
+    expect(prepCode(LESSONS)).toBe('5007');
+    expect(workAt('5007')!.tasks).toHaveLength(15);
     expect(workAt('5003')!.tasks).toHaveLength(10);
     expect(workAt('5002')!.tasks.every((k) => k.from.id === 'element')).toBe(true);
-    for (const no of ['5000', '5004', '9999', '1234', '481']) expect(workAt(no), no).toBeUndefined();
+    for (const no of ['5000', '5008', '9999', '1234', '481']) expect(workAt(no), no).toBeUndefined();
     expect(readResult(resultCode('5003', 1023))!.bits).toBe(1023);
   });
   it('число пишут и через запятую; пустое и слова не ответ', () => {
@@ -143,7 +151,7 @@ describe('страница', () => {
   it('не тянет ни прежнюю страницу, ни движок, ни сеть', () => {
     const dir = join(__dirname, '..', 'src', 'klass'), text = readdirSync(dir).filter((f) => f.endsWith('.ts')).map((f) => readFileSync(join(dir, f), 'utf8')).join('\n');
     const taken = new Set([...text.matchAll(/(?:from |import |import\()['"]([^'"]+)['"]/g)].map((x) => x[1]!).filter((p) => !p.startsWith('./')));
-    expect([...taken].sort()).toEqual(['../brand', '../open/gonets.webp', '../open/places']);
+    expect([...taken].sort()).toEqual(['../brand', '../open/gallij.webp', '../open/gonets.webp', '../open/places']);
     /* сцена читается только по нажатию: отложенный glob, а не import */
     expect(text).toContain("import.meta.glob<{ mendeleev: Open }>('../mendeleev/index.ts')");
     expect(text).not.toMatch(/eager/);

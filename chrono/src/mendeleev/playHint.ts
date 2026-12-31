@@ -92,8 +92,10 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     icon.setAttribute('transform',`translate(${x+(X-x)*u} ${y+(Y-y)*u}) scale(${z})`);
     hint.classList.remove('mp-key');
     write(hint,label);
+    const half=hint.offsetWidth/2+10;
+    const inside=(u:number)=>Math.max(half,Math.min(w-half,u));
     const bottle=label.includes('лучинку')||label.includes('ткань');
-    place(hint,bottle&&w>h?[w*.292,b+.05*h]:[Math.max(.23*w,Math.min(.77*w,(x+a)/2)),Math.min(.756*h,Math.max(y,b)+r+44*z)]);
+    place(hint,bottle&&w>h?[w*.292,b+.05*h]:[inside(Math.max(.23*w,Math.min(.77*w,(x+a)/2))),Math.min(.756*h,Math.max(y,b)+r+44*z)]);
   }
   function family(s:Beat,t:Touch,started:boolean){
     const h=root.clientHeight,w=root.clientWidth;
@@ -144,7 +146,7 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
     if(!started&&s.sinceError>=5){
       hint.classList.add('mp-key');
       write(hint,na?'Кто ещё шипел на воде?\nПеретащи натрий к паре.':'Золотая черта — атом хлора.\nГолубая — атом водорода.');
-      place(hint,[w*.788,h*.858]);
+      place(hint,[Math.min(w*.788,w-hint.offsetWidth/2-8),h*.858]);
     }
   }
   // One count from the handbook, unlocked by the observation. The
@@ -171,7 +173,9 @@ export function hints(root:HTMLElement,stage:Stage,hand:ReturnType<typeof catche
 
     proof.classList.toggle('mp-gold',!e.hydride);
     for(let k=0;k<proof.children.length;k++)hide(proof.children[k],k>=e.atomicity);
-    place(proof,[x+sign*(off+.009*react)*w,(i>=8?.826+.03*rise:.627)*h]);
+    // The notches stand clear of the letters, however large these are.
+    const clear=i>=8?Math.max(off*w,(Math.max(value.offsetWidth,token.offsetWidth)+proof.offsetWidth)/2+7):off*w;
+    place(proof,[x+sign*(clear+.009*react*w),(i>=8?.826+.03*rise:.627)*h]);
   }
   return {
     layer, project,columns,targets:()=>targets,

@@ -34,6 +34,8 @@ export function placeOf(word, list) {
     const folder = (m[4].match(/import\('[^']*?([\w-]+)'\)/) ?? [])[1] ?? (list.match(new RegExp(`const ${(m[4].match(/^(\w+) &&/) ?? [])[1]} = [^\\n]*?/([\\w-]+)/index\\.ts`)) ?? [])[1] ?? m[2];
     return { id: m[1], hash: m[2], name: m[3], folder, open: true };
   }
+  /* уроки раздела «8 класс», которых нет среди открытых мест. Их проход пальцем и клавишей: tools/urok/acts/<урок>.json */
+  if (word === 'element') return { id: 'element', hash: 'mendeleev-son', name: 'Поймай элемент', folder: 'mendeleev', open: false };
   return { id: word, hash: word, name: word, folder: word, open: false };
 }
 

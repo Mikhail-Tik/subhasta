@@ -148,7 +148,7 @@ export async function klass(host: HTMLElement): Promise<void> {
       ['Сколько идёт', `Сцена ${x.minutes}. Потом, по желанию, ${count(x.tasks.length, 'задание', 'задания', 'заданий')}`], ['Состояние сегодня', x.state]];
     const scene = sceneOf(x), hero = `<img class="kl-hero" src="${x.picture}" alt="${esc(x.alt)}">`, live = playable(scene);
     m.innerHTML = `${back(S.q)}${live ? `<a href="${to(`scena-${x.id}`)}" tabindex="-1" aria-hidden="true">${hero}</a>` : hero}<div class="kl-two"><div class="kl-stack"><p class="dim">${x.subject}</p><h1>${t(x.title)}</h1><p class="kl-lead">${t(x.you)}</p>
-      ${live ? '' : `<p>${scene ? ON_DESK : x.state}</p>`}<div class="kl-acts">${live ? `<a class="kl-btn kl-main" href="${to(`scena-${x.id}`)}">Начать</a>` : ''}<button data-give>Задать классу</button><a class="kl-btn" href="${to(`list-${x.id}`)}">Лист учителя</a></div><div data-given></div></div>
+      ${live ? '' : `<p>${scene ? ON_DESK : x.state}</p>`}<div class="kl-acts">${live ? `<a class="kl-btn kl-main" href="${to(`scena-${x.id}`)}">Начать</a>` : ''}<button data-give>Задать классу</button>${x.paper ? `<a class="kl-btn" href="${to(`list-${x.id}`)}">Лист учителя</a>` : ''}</div><div data-given></div></div>
       <dl>${facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${t(b)}</dd></div>`).join('')}</dl></div>`;
     on('[data-give]', () => give($('[data-given]'), x.code, `Урок «${x.title}»`));
   }
@@ -289,10 +289,10 @@ export async function klass(host: HTMLElement): Promise<void> {
   }
 
   /* ── лист учителя и листок ученику, оба для печати ── */
-  function sheet(x: Lesson, pupil: boolean): void {
-    const s = x.sheet, right = (k: number): string => { const a = x.tasks[k]!; return a.o ? a.o[a.r!]! : a.a![0] === a.a![1] ? String(a.a![0]) : `${a.a![0]}–${a.a![1]}`; };
+  function sheet(x: Lesson, paper: NonNullable<Lesson['paper']>, pupil: boolean): void {
+    const s = paper.sheet, right = (k: number): string => { const a = x.tasks[k]!; return a.o ? a.o[a.r!]! : a.a![0] === a.a![1] ? String(a.a![0]) : `${a.a![0]}–${a.a![1]}`; };
     const tasks = x.tasks.map((a, k) => `<li><p>${t(a.q)}</p>${a.o ? `<p class="${pupil ? '' : 'dim small'}">${a.o.map((o, j) => `${'АБВГ'[j]}) ${t(o)}`).join('; ')}</p>` : ''}${pupil ? '<p class="kl-write"></p>' : `<p class="small"><b>${t(right(k))}.</b> ${t(a.why)}</p>`}</li>`).join('');
-    const control = x.control.map((c) => `<li><p>${pupil ? '' : `<b>${t(c.title)}.</b> `}${t(c.q)}</p>${c.parts.length ? `<ol>${c.parts.map((p) => `<li>${t(p)}</li>`).join('')}</ol>` : ''}${pupil ? '<p class="kl-write"></p>' : `<p class="small"><b>Ответ:</b> ${t(c.answer)} ${t(c.score)}</p>`}</li>`).join('');
+    const control = paper.control.map((c) => `<li><p>${pupil ? '' : `<b>${t(c.title)}.</b> `}${t(c.q)}</p>${c.parts.length ? `<ol>${c.parts.map((p) => `<li>${t(p)}</li>`).join('')}</ol>` : ''}${pupil ? '<p class="kl-write"></p>' : `<p class="small"><b>Ответ:</b> ${t(c.answer)} ${t(c.score)}</p>`}</li>`).join('');
     const part = (h: string, body: string): string => `<section><h2>${h}</h2>${body}</section>`;
     const head = `<a class="kl-back" href="${to(`urok-${x.id}`)}">← ${t(x.title)}</a><div class="kl-line"><h1>${t(x.title)}</h1><span class="kl-acts kl-noprint"><button data-print>Распечатать</button><a class="kl-btn" href="${to(pupil ? `list-${x.id}` : `zadaniya-${x.id}`)}">${pupil ? 'Лист учителя' : 'Листок ученику'}</a></span></div>`;
     m.innerHTML = `<div class="kl-sheet">${head}${pupil
@@ -317,8 +317,8 @@ export async function klass(host: HTMLElement): Promise<void> {
     else if (w) { tab = 'kod'; play(w, true); }
     else if (kind === 'scena' && x && onShelf(x) && playable(sceneOf(x))) play(workAt(x.code)!, false);
     else if (kind === 'scena' && x) { history.replaceState(null, '', to(`urok-${x.id}`)); lesson(x); }
-    else if (kind === 'list' && x && isLesson(x)) sheet(x, false);
-    else if (kind === 'zadaniya' && x && isLesson(x)) sheet(x, true);
+    else if (kind === 'list' && x && isLesson(x) && x.paper) sheet(x, x.paper, false);
+    else if (kind === 'zadaniya' && x && isLesson(x) && x.paper) sheet(x, x.paper, true);
     else if (p === 'uchitel') { tab = 'uchitel'; teacher(); }
     else if (p === 'kod') { tab = 'kod'; door(); }
     else {

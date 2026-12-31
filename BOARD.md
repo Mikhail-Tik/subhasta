@@ -57,8 +57,23 @@
   `chrono/tools/mendeleev/**`, `chrono/tests/mendeleev*.test.ts`, данные и права, строка в `main.ts`, `gallium/index.ts`, `proverka/index.ts`, `foley.ts`
 - владельцу `codex/mendeleev`: сцену продолжай в своей ветке, здесь её файлы не правлены. На телефоне 390x844 замечено: на виде сверху у руки
   виден срез рукава, крайние натрий и хлор уходят за край, перед карточками один резкий кадр, нижняя треть экрана пустая. Событие `urok-konec`
-  сцена не шлёт, оболочка узнаёт конец по `.ml-final[data-now=light]`: не меняй имя, не сказав.
+  сцена не шлёт, оболочка узнаёт конец по `.ml-final[data-now=light]`: не меняй имя, не сказав. (Закрыто в KLASS-3.)
 - ждёт: проверку на iPhone и Mac автора; «Гонец» пальцем и его `urok-konec`.
+
+### KLASS-3 P0 «Поймай элемент» на телефоне стоя: рука, ряд, пробуждение, первый жест
+- status: done · 31 дек 2026, STATE v408 · спрятано за `?all#8-klass`
+- owner: Claude, поток «8 класс» · 2026-12-31 UTC · branch: `claude/mendeleev-telefon`
+- files: `chrono/src/mendeleev/{hand,nightHands,playTouch,playView,playHint,playInput,playStage,dream,writingDesk,cards,index}.ts`, `chrono/src/klass/stage.ts`,
+  `chrono/tests/mendeleev-phone.test.ts`, `chrono/tools/urok.mjs`, `chrono/tools/urok/acts/element.json`
+- владельцу `codex/mendeleev`: с этого дня файлы сцены новее в `main`. Начинай 6 января от свежего `main`, а не от своей ветки.
+- ждёт: проверку на iPhone и Mac автора.
+
+### KLASS-4 P0 «Галлий» первым уроком в «8 классе»
+- status: done · 31 дек 2026, STATE v410 · спрятано за `?all#8-klass`
+- owner: Claude, поток «8 класс» · 2026-12-31 UTC · branch: `claude/8-klass-gallij`
+- files: `chrono/src/klass/{lessons,scenes,stage,index}.ts`, `chrono/tests/klass.test.ts`
+- владельцу «Галлия»: вопросы урока сверяются тестом с `gallium/questions.ts` (`oxide`, `hand`, `mass`, `period`, `outer`): меняешь слова там, поменяй и в `klass/lessons.ts`.
+- ждёт: проверку на iPhone и Mac автора; листа учителя у «Галлия» пока нет.
 
 ## Полоса LAB — Лаборатория: великие опыты своими руками
 Владелец: поток Claude «Ломоносов». Файлы: `chrono/src/lomonosov/**`, `chrono/tools/lomonosov/**`, `chrono/tests/lomonosov.test.ts`,
@@ -8813,7 +8828,12 @@
 - плохо: на настоящем iPhone не проверено; влево поворот короткий, там колонна; у встреч, моста, колодца и в городе руль слабый; если не трогать экран, дорога длится 4:35.
 
 ### Z-13 P1 «Галлий» (main, `418bdc6`): находки приёмки
-- status: open
+- status: done
+- owner: Claude · 2026-12-31 UTC
+- branch: claude/gallij-plavno (слита в main, `ef9534dc`; слово Михаила 31 декабря: «да, это оно»)
+- files: `chrono/src/gallium/**`, `chrono/tests/gallium.test.ts`
+- done: взгляд сам идёт между столом, окуляром, листами и ладонью (`flight.ts`), чёрной склейки и мелькнувшего стола нет, `urok-konec` приходит
+  один раз на ладони (`ending.ts`). Телефон 390x844 и 844x390 пройден касаниями. `npm run urok -- gallij`: годится. Кадры: briefs/gallij-plavno.
 - note: живой проход 1:42 сам доходит до конца. Четыре смены вида за один кадр: 0:12,5, 0:21,2, 0:26,7 (картинка разом гаснет в чёрное и потом
   проявляется: `cover` в `gallium/index.ts` закрывает кадр сразу) и 1:27,3 (почта → записи). В записи `himiya-gallij/etalon/gallij.mp4` на 1:32,0
   перед ладонью на один кадр мелькает прежний стол. Запись `urok-konec` не приходит. Вес лёгкий: 0,14 млн треугольников, 4,2 МБ.

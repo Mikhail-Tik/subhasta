@@ -19,12 +19,12 @@ export const first=(i:number):Phase=>i===0?'catch':'come';
 export const impact=(i:number)=>i===0?2.44:i===7?.92:i>=8?.36:i<3?.30:.46;
 export const still=(i:number)=>i===0||i===7?.91:i===4||i===5?-.09:i===3?.11:i===6?.22:i===12?.42:i===13?.38:.08;
 export const writing=(i:number)=>i===0||i===7?3.35:i>=8?1.52:i===4||i===5?3.96:i<3?.32:i===6?2.43:1.67;
-export const linking=(i:number)=>i===7?2.13:.94;
+export const linking=(i:number)=>i===7?2.13:1.15;
 export const span=(i:number)=>i===7?.94:.52;
 export const showing=[6.7,1.86,1.86,5.9,5.45,5.65,5.45,7.9,3.05,2.78,2.78,3.64,3.52,3.75];
 export const taking=(s:Beat)=>s.phase==='show'&&s.index>=7&&s.age>showing[s.index]-1.37;
 export const journey=(i:number)=>i===6?1.75:i>=7?1.2:i===0?1.18:.8;
-export const exposure=(i:number)=>i===7?7.05:1.77;
+export const exposure=(i:number)=>i===7?7.05:2.12;
 export function last(s:Beat){return s.index===s.order.at(-1)}
 /** Looking across all seven families, as opposed to looking into one. */
 export function across(s:Beat){
