@@ -28,9 +28,9 @@ export interface Moment {
   /** the slice melts into a ball, 0..1; the ball */
   melt: number; ball: { x: number; y: number; r: number; heat: number } | null;
   /** the camera: 0 over the tile, 1 over the dish; nearer to the water; the viewer's own turn of the head */
-  look: number; near: number; yaw: number; pitch: number; time: number;
+  look: number; near: number; gaze: [number, number]; yaw: number; pitch: number; time: number;
 }
-export const rest = (): Moment => ({ cut: 0, knife: 0, tip: 0, reach: 0, hold: 1, away: 0, carry: 0, fall: 0, aim: 0, age: 0, pieceAge: 0, afloat: 0, float: [0, 0], bead: 0, beadFall: 0, melt: 0, ball: null, look: 0, near: 0, yaw: 0, pitch: 0, time: 0 });
+export const rest = (): Moment => ({ cut: 0, knife: 0, tip: 0, reach: 0, hold: 1, away: 0, carry: 0, fall: 0, aim: 0, age: 0, pieceAge: 0, afloat: 0, float: [0, 0], bead: 0, beadFall: 0, melt: 0, ball: null, look: 0, near: 0, gaze: [0, 0], yaw: 0, pitch: 0, time: 0 });
 
 const V = (x = 0, y = 0, z = 0): T.Vector3 => new T.Vector3(x, y, z);
 export const ease = (x: number): number => { const a = Math.min(1, Math.max(0, x)); return a * a * a * (a * (a * 6 - 15) + 10); };
@@ -41,12 +41,13 @@ const Z = V(0, 0, 1), basis = (g: T.Vector3, t: T.Vector3): T.Quaternion => { co
 export function seat(camera: T.PerspectiveCamera, way: Way, forward: number, aspect: number, m: Moment): void {
   const { cut, dish } = SEATS[way], L = (a: readonly number[], b: readonly number[]): T.Vector3 => V(...(a as [number, number, number])).lerp(V(...(b as [number, number, number])), forward);
   const eye = L(cut.eye, dish.eye), at = L(cut.at, dish.at); eye.z += .012 * Math.sin(Math.PI * forward);
-  /* the water comes nearer while the ball runs */
-  at.lerp(V(.008, .010, .062), .80 * m.near); eye.lerp(V(eye.x * .8, eye.y + .034, eye.z + .006), m.near);
+  /* the water comes nearer while the ball runs, and the eyes go after the ball */
+  const wide = way === 'l' ? .046 : .030, gx = Math.max(-wide, Math.min(wide, m.gaze[0] * .8)), gy = Math.max(-.004, Math.min(.050, m.gaze[1] * .8));
+  at.lerp(V(.004 + gx, .012 + gy, DISH.water + .015), .92 * m.near); eye.lerp(V(eye.x * .8 + gx * .25, eye.y + .040 + gy * .25, eye.z + .002), m.near);
   const from = eye.clone().sub(at), breath = .0016;
   from.applyAxisAngle(Z, m.yaw + breath * Math.sin(m.time * .61)); const side = V().crossVectors(from, Z).normalize(); from.applyAxisAngle(side, m.pitch + breath * .7 * Math.sin(m.time * .83 + 1));
   camera.up.copy(Z); camera.position.copy(at).add(from); camera.lookAt(at);
-  let half = Math.tan(T.MathUtils.degToRad(mix(cut.fov, dish.fov, forward) / 2)) * (1 - .19 * m.near);
+  let half = Math.tan(T.MathUtils.degToRad(mix(cut.fov, dish.fov, forward) / 2)) * (1 - (way === 'l' ? .36 : .22) * m.near);
   if (way === 'p') half = Math.min(half, .345 / aspect);
   camera.fov = T.MathUtils.radToDeg(2 * Math.atan(half)); camera.aspect = aspect; camera.near = .008; camera.far = 6; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
 }

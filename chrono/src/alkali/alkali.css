@@ -13,7 +13,7 @@
 .al header svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.6;display:block}
 .al-tools button{display:flex;align-items:center;gap:.5em;min-height:2.6em}
 .al-stop{min-width:2.6em;min-height:2.6em;display:grid;place-items:center}
-.al-say{position:absolute;left:0;right:0;bottom:9.2vh;text-align:center;font:500 1.72em/1.2 var(--serif);color:#f6e8cd;text-shadow:0 1px 3px #000,0 0 22px #000c;pointer-events:none;opacity:0;transition:opacity .5s ease}
+.al-say{position:absolute;left:0;right:calc(var(--pad) + .2em);bottom:9.6vh;text-align:right;font:500 1.72em/1.2 var(--serif);color:#f6e8cd;text-shadow:0 1px 3px #000,0 0 22px #000c;pointer-events:none;opacity:0;transition:opacity .5s ease}
 .al-say.is-on{opacity:1}
 .al-say svg{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.45em;fill:none;stroke:#e9c48a;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .al-say svg .go{animation:al-go 1.7s ease-in-out infinite}
@@ -31,7 +31,7 @@
   .al header{top:max(2.2vh,env(safe-area-inset-top));font-size:.9em}
   .al-tools .al-word{display:none}
   .al header>div:first-child{gap:.5em}.al-tools{gap:.7em!important}.al-tools button{min-width:2.6em;justify-content:center}
-  .al-say{font-size:1.55em;bottom:12vh;padding:0 6vw}
+  .al-say{font-size:1.55em;right:0;bottom:12vh;padding:0 6vw;text-align:center}
   .al-note{bottom:max(3.4vh,env(safe-area-inset-bottom));padding:0 9vw;font-size:.8em;line-height:1.35}
 }
 @media (max-height:480px){.al{--u:13px}.al header{top:2.5vh}.al-say{bottom:14vh;font-size:1.5em}}

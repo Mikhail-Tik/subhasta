@@ -19,6 +19,8 @@ export class Score {
   want = 0; lower = 0; across = 0;
   /** how loud the metal is, 0..1; how many times it has been done */
   heat = 0; rounds = 0;
+  /** how far to the sides the eyes can follow: a standing phone sees less of the dish */
+  wide = SHORE;
   private held = false; private spin = 1.1; private vx = 0; private vy = 0; private fallen = 0; private turn = 0; private last = 0;
   private seed = 1869;
   private rnd(): number { return ((this.seed = (Math.imul(this.seed, 1664525) + 1013904223) >>> 0) / 4294967296); }
@@ -45,6 +47,8 @@ export class Score {
     const m = this.m; m.time += dt; this.since += dt; this.idle += dt; const s = this.since;
     if (m.cut >= 1) m.age += dt / 13; if (m.cut >= 1) m.pieceAge += dt / 13;
     m.near = near(m.near, this.phase === 'run' || this.phase === 'calm' ? 1 : this.phase === 'fall' ? .6 : this.phase === 'over' ? .45 * this.lower : 0, dt, 1.5);
+    /* the eyes follow what floats: lazily when it is before them, quickly when it is about to leave */
+    { const b = m.ball, tx = b ? b.x + this.vx * .22 : m.afloat > 0 ? m.float[0] : 0, ty = b ? b.y + this.vy * .22 : m.afloat > 0 ? m.float[1] : 0, dx = tx - m.gaze[0], dy = ty - m.gaze[1], k = Math.min(1, dt * (1.1 + 90 * Math.max(0, Math.hypot(dx, dy) - .014))); m.gaze[0] += dx * k; m.gaze[1] += dy * k; }
     switch (this.phase) {
       case 'cut': {
         if (m.away > 0 || m.knife > 0) { m.away = Math.max(0, m.away - dt / .9); m.knife = Math.max(0, m.knife - dt / 1.1); if (m.knife > .04) { this.want = 0; break; } m.knife = 0; }
@@ -100,6 +104,8 @@ export class Score {
           this.spin += (this.rnd() - .5) * 26 * h + (1.3 + 1.1 * Math.sin(m.time * .9)) * h; const push = .30 + .34 * this.rnd() * this.heat, r = Math.hypot(b.x, b.y) || 1e-4, [gx, gy] = w.pool.slope(b.x, b.y);
           this.vx += (Math.cos(this.spin) * push - gx * 1.9 - this.vx * 2.5) * h; this.vy += (Math.sin(this.spin) * push - gy * 1.9 - this.vy * 2.5) * h;
           const wall = Math.max(0, r - (SHORE - .016)); this.vx -= b.x / r * wall * 190 * h; this.vy -= b.y / r * wall * 190 * h;
+          /* not under the near wall, where the eyes can't go */
+          this.vy += Math.max(0, -.016 - b.y) * 110 * h; this.vx -= Math.sign(b.x) * Math.max(0, Math.abs(b.x) - this.wide + .014) * 130 * h;
           b.x += this.vx * h; b.y += this.vy * h; const q = Math.hypot(b.x, b.y); if (q > SHORE) { const nx = b.x / q, ny = b.y / q, v = this.vx * nx + this.vy * ny; b.x = nx * SHORE; b.y = ny * SHORE; if (v > 0) { this.vx -= 1.6 * v * nx; this.vy -= 1.6 * v * ny; } }
         }
         const v = Math.hypot(this.vx, this.vy); w.pool.push(b.x, b.y, -(.00005 + .0022 * v) * (dt * 60) * (.3 + this.rnd()), b.r * 1.2); w.pool.mark(b.x, b.y, dt * 9, b.r * 1.5);
@@ -108,7 +114,7 @@ export class Score {
       }
       case 'calm': if (s > 4.2) {
         /* the tile is out of sight now: the stick is turned to a grey end, the tools lie aside */
-        const { time, near: n } = m; Object.assign(m, rest(), { time, near: n, look: 1, away: 1, knife: 1 }); this.want = this.lower = this.across = this.last = 0; this.rounds++; this.go('back');
+        const { time, near: n, gaze } = m; Object.assign(m, rest(), { time, near: n, gaze, look: 1, away: 1, knife: 1 }); this.want = this.lower = this.across = this.last = 0; this.rounds++; this.go('back');
       } break;
       case 'back': m.look = 1 - clamp(s / 2.2); if (s >= 2.2) { m.look = 0; this.idle = 0; this.go('cut'); } break;
     }

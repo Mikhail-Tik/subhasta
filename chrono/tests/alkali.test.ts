@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { PerspectiveCamera, Vector3 } from 'three';
+import { DISH } from '../src/alkali/plates';
+import { seat } from '../src/alkali/pose';
 import { N, Pool } from '../src/alkali/pool';
 import { R0, RUN, Score, SHORE, type World } from '../src/alkali/score';
 
@@ -42,4 +45,13 @@ describe('what the page takes', () => {
     for (const f of readdirSync(dir)) expect((readFileSync(dir + f) as unknown as Uint8Array).length, f).toBeLessThan(1_000_000);
   });
   it('says plainly what is a reconstruction and that it is not for home', () => { const t = readFileSync('src/alkali/index.ts', 'utf8'); expect(t).toContain('Реконструкция опыта'); expect(t).toContain('Дома не повторяют'); });
+});
+
+describe('взгляд за шариком', () => {
+  for (const [way, aspect, wide] of [['l', 16 / 9, SHORE], ['l', 844 / 390, SHORE], ['p', 390 / 844, .044]] as const)
+    it(`шарик не выходит из кадра: ${way}, ${aspect.toFixed(2)}`, () => {
+      const s = new Score(), w = world(), cam = new PerspectiveCamera(), v = new Vector3(); s.wide = wide; let far = 0, seen = 0;
+      live(s, w, 90, () => { const b = s.m.ball; if (!b || s.phase !== 'run') return; seat(cam, way, 1, aspect, s.m); v.set(b.x, b.y, DISH.water).project(cam); seen++; far = Math.max(far, Math.abs(v.x), Math.abs(v.y)); });
+      expect(seen).toBeGreaterThan(600); expect(far).toBeLessThan(.98);
+    }, 30000);
 });

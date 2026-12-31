@@ -1,6 +1,6 @@
 import { DISH } from './plates';
 import { rest, type Moment } from './pose';
-import { Score, type Phase, type World } from './score';
+import { Score, SHORE, type Phase, type World } from './score';
 import { sound } from './sound';
 import { stage, type Stage } from './stage';
 import * as T from 'three';
@@ -61,9 +61,10 @@ export async function alkali(host: HTMLElement): Promise<void> {
   c.addEventListener('pointermove', (e) => { if (!e.isPrimary) return; const h = root.clientHeight; if (e.pointerId === down) score.move((e.clientX - px) / h, (e.clientY - py) / h); px = e.clientX; py = e.clientY; if (score.phase === 'run' || score.phase === 'calm') onWater(e); }, on);
   const up = (e: PointerEvent): void => { if (e.pointerId !== down) return; down = -1; wet = null; root.classList.remove('is-held'); score.release(); };
   c.addEventListener('pointerup', up, on); c.addEventListener('pointercancel', up, on); c.addEventListener('contextmenu', (e) => e.preventDefault(), on);
-  let key = false;
-  addEventListener('keydown', (e) => { if (menu.open || why.open) return; if (e.key === 'Escape') { stop(true); menu.showModal(); } if (e.code === 'Space' || e.code === 'ArrowDown') { if (e.target instanceof HTMLButtonElement) return; e.preventDefault(); key = true; if (!ears.on && !muted) hear(true); } }, on);
-  addEventListener('keyup', (e) => { if (e.code === 'Space' || e.code === 'ArrowDown') key = false; }, on);
+  /* a key held works as long as it is held; a key tapped does the whole step */
+  let key = false, since = 0, tapped = '';
+  addEventListener('keydown', (e) => { if (menu.open || why.open) return; if (e.key === 'Escape') { stop(true); menu.showModal(); } if (e.code === 'Space' || e.code === 'ArrowDown') { if (e.target instanceof HTMLButtonElement) return; e.preventDefault(); if (!key) since = e.timeStamp; key = true; if (!ears.on && !muted) hear(true); } }, on);
+  addEventListener('keyup', (e) => { if (!key || e.code !== 'Space' && e.code !== 'ArrowDown') return; key = false; if (e.timeStamp - since < 350) tapped = score.phase; }, on);
   document.addEventListener('visibilitychange', () => { if (!menu.open && !why.open) ears.pause(document.hidden); }, on);
 
   function words(): void {
@@ -71,7 +72,7 @@ export async function alkali(host: HTMLElement): Promise<void> {
     if (text === told) return; told = text; say.classList.toggle('is-on', !!line); if (line) say.innerHTML = line[0] + line[1];
   }
   function tick(dt: number): void {
-    lived += dt; if (key) score.press(dt);
+    lived += dt; score.wide = root.clientWidth < root.clientHeight ? .044 : SHORE; if (tapped !== score.phase) tapped = ''; if (key || tapped) score.press(dt);
     /* long pictures are lived through in short steps, or the ball would jump */
     const n = Math.max(1, Math.ceil(dt * 90)); for (let i = 0; i < n; i++) score.step(dt / n, world);
     room.pool.step(dt); room.foam.step(dt, (x, y) => room.pool.height(x, y));
