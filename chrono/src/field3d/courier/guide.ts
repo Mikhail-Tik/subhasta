@@ -1,8 +1,11 @@
 import { type Journey } from './journey';
 import { mountTime, tick } from './ride';
-import { bearing, centre, ease, roadOffset, spur, town, yard } from './way';
+import { centre, ease, roadOffset, spur, town, yard } from './way';
 
 const clamp=(x:number,limit:number)=>Math.max(-limit,Math.min(x,limit));
+// How far he slides across the road in the next moment. Aiming with it in
+// mind, he arrives in a lane and stays there instead of swinging past.
+const drift=(yaw:number,speed:number)=>-.16*speed*(Math.cos(yaw)+.19*Math.sin(yaw));
 const windowAt=(x:number,a:number,b:number,blend:number)=>ease(a,a+blend,x)*(1-ease(b-blend,b,x));
 const angle=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a));
 const faces=[211,455,778.65];
@@ -49,7 +52,9 @@ export class Guide {
   private hand=0;
   private bit=0;
   private onReins=false;
-  private lane=Infinity;
+  private lane=0;
+  private found?:number;
+  private pull=false;
   private checked=0;
   private camp?:number;
   private wedged=0;
@@ -281,18 +286,29 @@ export class Guide {
     }
     return 0;
   }
-  // The lane nearest to the wish that no trunk, cart or person crosses.
-  private open(wish:number){
-    const r=this.journey.ride,now=roadOffset(r.x,r.z)-2.03,far=6+1.35*r.speed;
-    for(const k of [1,.78,.56,.34,.12]){
-      let ok=true;
-      for(let l=1.4;ok&&l<far;l+=1.4){
-        const d=now+(wish*k-now)*Math.min(1,l/(2.2+.42*r.speed)), x=r.x+l;
-        ok=r.clear(x,centre(x)+2.03+d,bearing);
-      }
-      if(ok)return wish*k;
+  // Ride the next second and a half in the head, with the same reins, and
+  // see whether a trunk, a cart or a person is met on the way.
+  private meets(lane:number,room:number){
+    const r=this.journey.ride,v=r.speed,dt=.09;
+    let x=r.x,z=r.z,yaw=r.yaw,bit=this.bit;
+    for(let t=dt;t<1.65;t+=dt){
+      const aim=-Math.atan2(3.65,z+drift(yaw,v)-centre(x+3.65)-2.03-lane);
+      bit+=clamp(clamp(6.5*angle(aim-yaw),1)-bit,8*dt);
+      yaw+=bit*1.52/(1+.14*v)*dt;
+      const sx=Math.sin(yaw),cz=Math.cos(yaw);
+      x-=sx*v*dt;z-=cz*v*dt;
+      // By then a cart has rolled on. Look where it is now and will be.
+      const side=t<.3?.03:room,ahead=x-.83*t;
+      if(!r.clear(x+side*cz,z-side*sx,yaw)||!r.clear(x-side*cz,z+side*sx,yaw)||!r.clear(ahead,z+.19*.83*t,yaw))return true;
     }
-    return 0;
+    return false;
+  }
+  // The lane nearest to the wish that stays open. None at all: pull up.
+  private open(wish:number,left:number):number|undefined{
+    const now=roadOffset(this.journey.ride.x,this.journey.ride.z)-2.03;
+    for(const room of [.24,.07])
+      for(const lane of [wish,wish*.78,wish*.56,wish*.34,0,now,now*.7,now+.7,now-.7,now+1.5,now-1.5])
+        if(lane>left-.36&&!this.meets(lane,room))return lane;
   }
   // If the horse is asked to go and stands all the same, he backs his
   // quarters towards the road a hand's breadth at a time until it is free.
@@ -306,10 +322,10 @@ export class Guide {
   }
   private reins(){
     const j=this.journey,r=j.ride,x=r.x;
-    const drive=(pace:number,steer=0)=>{
+    const drive=(pace:number,steer=0,going=pace)=>{
       // A hand takes up the rein, it does not snatch it.
       this.bit=pace||steer?this.bit+clamp(steer-this.bit,tick*8):0;
-      j.target=pace;j.advance(tick,this.bit);this.free(pace);
+      j.target=pace;j.advance(tick,this.bit);this.free(going);
     };
     const manual=clamp(+this.pressed('KeyA','ArrowLeft')- +this.pressed('KeyD','ArrowRight')+this.finger,1);
     this.turn+=clamp(manual-this.turn,tick*3.7);
@@ -383,13 +399,22 @@ export class Guide {
     if(!manual||wide<.1)this.trim*=1-tick*1.72;
     // A gap in the file is an invitation, a cart or a tree is not. Choose
     // the widest lane that stays open and drift to it, reins still in hand.
-    this.trim=Math.max(this.trim,-1.34);
-    if(onHill||yardRun||Math.abs(this.trim*wide)<.05)this.lane=Infinity;
+    // The column holds the left half. At a walk it makes room, at a gallop
+    // it has no time to, so the faster he goes the sooner that side ends.
+    const left=-1.34+.94*ease(5,8.2,r.speed);
+    this.trim=Math.max(this.trim,left);
+    const wish=this.trim*wide, off=roadOffset(x,r.z)-2.03;
+    if(onHill||yardRun||Math.abs(wish)<.05&&Math.abs(off)<.3&&Math.abs(this.lane)<.3){this.lane=wish;this.pull=false}
     else if(++this.checked%5===0){
-      const wish=this.trim*wide, found=this.open(wish);
-      this.lane=found===wish?Infinity:Math.abs(found/wide);
+      const found=this.open(wish,left);
+      this.pull=found===undefined;
+      this.found=found??off;
+      // The wish itself does not run on while the way is barred.
+      if(wide>.1&&Math.abs(this.found)<Math.abs(wish)-.05&&this.found*wish>=0)this.trim=this.found/wide;
     }
-    this.trim+=clamp(clamp(this.trim,this.lane)-this.trim,tick*6);
+    if(!onHill&&!yardRun&&(Math.abs(wish)>=.05||Math.abs(off)>=.3||Math.abs(this.lane)>=.3))
+      this.lane+=clamp((this.found??wish)-this.lane,tick*6);
+    else this.found=undefined;
     // The horse collects a dozen metres before a close meeting. The
     // planks, yard and crowded street never take the galloping stride.
     const crowd=extra===63&&x>49&&x<65||!!face&&x>face-12&&x<face+5;
@@ -398,6 +423,7 @@ export class Guide {
     const narrow=onHill||x<8||crowd||stream||village||x>970||x>534&&x<554;
     let pace=narrow ? Math.min(2,this.pace) : this.pace;
     if((face&&x>face-2.28&&x<face+2.38)||x>1037)pace=1;
+    if(this.pull)pace=r.speed>4?0:1;
     r.care=face ? 1-.44*windowAt(x,face-3.18,face+.28,1.12) : 1;
     const open=windowAt(x,226,436,21)+windowAt(x,681,764,17)+windowAt(x,799,971,15);
     r.urgency=1.81+.18*open;
@@ -406,13 +432,14 @@ export class Guide {
     const ahead=3.65;
     const next=x+ahead;
     const d=onHill ? spur(next) : yardRun ? yard(next) : 2.03;
-    const target=d+wide*this.trim;
-    const steer=clamp(6.5*angle(-Math.atan2(ahead,r.z-centre(next)-target)-r.yaw),1);
+    const target=d+(onHill||yardRun?wide*this.trim:this.lane);
+    const settle=onHill||yardRun ? 0 : drift(r.yaw,r.speed);
+    const steer=clamp(6.5*angle(-Math.atan2(ahead,r.z+settle-centre(next)-target)-r.yaw),1);
     if(this.recover>0 || r.blocked){
       this.trim=0;this.recover-=tick;
       const yaw=-Math.atan2(ahead,r.z-centre(next)-d);
       const a=angle(yaw-r.yaw);
-      return drive(Math.abs(a)>.27?0:1,clamp(12*a,1));
+      return drive(Math.abs(a)>.27?0:1,clamp(12*a,1),1);
     }
     drive(pace,steer);
   }
