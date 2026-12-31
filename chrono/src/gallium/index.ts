@@ -282,12 +282,15 @@ export async function gallium(host:HTMLElement) {
   }
   // The way of the gaze from the last place to this one, 0..1. Whatever is left
   // behind keeps its last picture until the gaze is gone from it.
-  let previous:View='desk',took=0,setOut=0,eyed=0,papered=0,wasEyed=0,wasPapered=0,handed=false;
+  let previous:View='desk',took=0,setOut=0,eyed=0,papered=0,wasEyed=0,wasPapered=0,laid=0,wasLaid=0,handed=false;
+  let waiting:View|undefined;
   let blink:{to:View;at:number}|undefined,opened=-1;
   const way=()=>took?clamp((clock-setOut)/took):1;
   const sheets=['article','balance','pen'].map(id=>select('.ga-'+id));
   const shades=[select('.ga-shade'),select('.ga-shade-eye'),select('.ga-shade-lab')];
   function go(id:View){
+    // Papers in motion come to rest before the next ones are moved.
+    if(way()<1&&placeOf(view)==='table'&&placeOf(previous)==='table'){waiting=id;return;}
     if(!initialized||blink||!blinks(view,id)){if(!blink)enter(id);return;}
     wake();alarm.reset();touch();blink={to:id,at:clock};
   }
@@ -297,7 +300,7 @@ export async function gallium(host:HTMLElement) {
       const flying=way()<1;
       room.leave(placeOf(view),clock,heading,pitch,zoom,flying);
       if(view==='palm')handed=true;else if(placeOf(view)!=='table'||!flying)handed=false;
-      previous=view;took=cut?0:span(view,id);setOut=clock;wasEyed=eyed;wasPapered=papered;
+      previous=view;took=cut?0:span(view,id);setOut=clock;wasEyed=eyed;wasPapered=papered;wasLaid=laid;
     }
     touch();audio.play(id==='palm'?'sleeve':id==='article'||id==='pen'?'page':'move');
     if(clean)clutter(false);
@@ -478,6 +481,8 @@ export async function gallium(host:HTMLElement) {
     const scope=place==='eye',among=place==='table'&&placeOf(previous)==='table';
     canvas.hidden=!flying&&place!=='desk'&&place!=='palm'||among&&wasPapered===1;
     if(!flying){
+      took=0;
+      if(waiting){const id=waiting;waiting=undefined;queueMicrotask(()=>go(id));}
       glass.hidden=!scope;
       cup.hidden=true;glass.style.cssText=canvas.style.opacity='';
     }else{
@@ -497,18 +502,24 @@ export async function gallium(host:HTMLElement) {
       }
       canvas.style.opacity=String(1-ease((ring.size-.5)/.5)*ring.facing*+(scope||wasEyed>0));
     }
-    lab.hidden=papered<=0;lab.style.opacity=papered<1?String(papered):'';
+    lab.hidden=papered<=0&&laid<=0&&!(flying&&place==='table');
+    lab.style.setProperty('--wood',String(papered));
     const active=sheets[['article','balance','pen'].indexOf(place==='table'?view:previous)];
     const old=among&&flying?sheets[['article','balance','pen'].indexOf(previous)]:undefined;
     const side=!old||sheets.indexOf(active)>sheets.indexOf(old)?1:-1;
+    // Things do not dissolve. Papers are laid down from the near edge after the
+    // eyepiece, and stay to the right of the palm when the gaze moves to it.
+    const off=laid=place==='table'?wasLaid+(1-wasLaid)*(1-(1-clamp((t-.3)/.7))**3):wasLaid*(1-clamp(t/.62)**2);
+    const beside=place==='palm'||previous==='palm'?1:0;
     for(const el of sheets){
       el.hidden=el!==active&&el!==old;
       if(el.hidden)continue;
       const u=ease(t),on=el===active;
-      el.style.opacity=!old?'':String(on?ease((t-.12)/.7):1-ease(t/.7));
-      el.style.setProperty('--slide',!old?'0vw':side*(on?1-u:-u)*34+'vw');
-      el.style.setProperty('--rise',old?'0vh':(1-papered)*9+'vh');
-      el.style.pointerEvents=on&&papered>.6?'':'none';
+      el.style.zIndex=el===old?'1':'';
+      el.style.setProperty('--own',!old?'1':String(on?u:1-u));
+      el.style.setProperty('--slide',(old?side*(on?1-u:-u):beside*(1-off))*104+'vw');
+      el.style.setProperty('--rise',old?'0vh':(1-beside)*(1-off)*96+'vh');
+      el.style.pointerEvents=on&&off>.9?'':'none';
     }
     const dim=Math.max(eyed,papered);
     [1-dim,eyed,papered].forEach((o,i)=>{shades[i].style.opacity=String(o);});

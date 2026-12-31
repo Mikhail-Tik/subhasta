@@ -7,12 +7,22 @@
 .ga :is(.ga-message,.ga-choices,.ga-scale,.ga-negative,.ga-tip,.ga-intro,.ga-temp){transition:opacity .38s ease-out}
 .ga[data-fly] :is(.ga-message,.ga-choices,.ga-scale,.ga-negative,.ga-tip,.ga-intro,.ga-temp){opacity:0;pointer-events:none;transition:none}
 .ga[data-fly] .ga-ui::before{opacity:0}
-/* While the post is becoming the page it lies over the notes and is no longer pressed. */
+/* The table itself comes and goes gently, the things on it only move. */
+.ga .ga-lab,.ga .ga-balance{background:none}
+.ga-lab::before,.ga-balance::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:var(--wood,1)}
+.ga-lab::before{background:
+  radial-gradient(ellipse at 33% 34%,#fcab6044,transparent 64%),
+  radial-gradient(ellipse at 50% 46%,#17070200 38%,#0b0706de 98%),
+  repeating-linear-gradient(177deg,#09040522,#d3966030 1px,#14040215 1.9px,#10050026 3.5px),
+  repeating-linear-gradient(1deg,#4c291e 0,#351e16 11%,#26150e 11.4%,#523020 11.6%,#4c291e 23%)}
+.ga-balance::before{opacity:calc(var(--wood,1)*var(--own,1));background:radial-gradient(ellipse at 23% 46%,#ac70342b,#120c09aa 56%,transparent),linear-gradient(#1d1210c4 0%,#1d1210cd 62%,#10070440 63%,transparent 66%)}
+/* While the post is becoming the page it lies over it and is no longer pressed. */
 .ga .ga-post{background:none}
-.ga-post::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(at 20% 32%,#ffebb650,transparent 77%);transition:opacity .8s}
-.ga-post.ga-gone{pointer-events:none}
-.ga-post.ga-gone::before{opacity:0}
-.ga-post.ga-gone *{pointer-events:none!important}
+.ga-post::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(at 20% 32%,#ffebb650,transparent 77%);opacity:calc(var(--wood,1)*var(--own,1));transition:opacity .8s}
+.ga[data-fly] .ga-post::before{transition:none}
+.ga-post.ga-gone{z-index:2}
+.ga .ga-post.ga-gone::before{opacity:0}
+.ga-post.ga-gone,.ga-post.ga-gone *{pointer-events:none!important}
 .ga-cup{position:absolute;translate:-50% -50%;border-radius:50%;pointer-events:none;background:
  radial-gradient(circle closest-side,#04050a 0,#05060b 57%,#0b0d15 80%,#13141a 87%,#323543 88.6%,#06060a 90%,transparent 90.4%),
  conic-gradient(from 66deg,#140e0c,#5c4531,#34221b,#0a0707,#2c1e16,#5a4329,#362119,#140e0b,#4a321d,#7d6440,#402719,#140e0c)}

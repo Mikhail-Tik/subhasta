@@ -12,7 +12,7 @@ export const placeOf=(view:View):Place=>view==='desk'||view==='eye'||view==='pal
 export function span(from:View,to:View){
   const a=placeOf(from),b=placeOf(to);
   if(from===to)return 0;
-  if(a===b)return .95;
+  if(a===b)return 1.15;
   return a==='eye'||b==='eye'?1.9:1.6;
 }
 /** The hand on the desk and the hand with the metal are two different moments.

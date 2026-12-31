@@ -62,7 +62,7 @@ export function article(root:HTMLElement,act:Actions) {
     };
     run(cover,[{transform:from(0,0,1,1,cover)},{transform:from(dx,dy,sx,sy,cover)}]);
     run(page,[{transform:from(-dx,-dy,1/sx,1/sy,page)},{transform:from(0,0,1,1,page)}]);
-    run(cover,[{opacity:1},{opacity:1,offset:.12},{opacity:0,offset:.72},{opacity:0}],{duration:1150});
+    run(cover,[{opacity:1},{opacity:1,offset:.22},{opacity:0,offset:.6},{opacity:0}],{duration:1150});
     for(const el of post.querySelectorAll<HTMLElement>('.ga-dawn,.ga-instruction'))run(el,[{opacity:1},{opacity:0}],{duration:380});
     const upright=root.clientWidth<root.clientHeight;
     run(papers.querySelector<HTMLElement>('.ga-record')!,[{translate:upright?'8% 130%':'125% 9%',rotate:'7deg'},{translate:'0 0',rotate:'0deg'}],
