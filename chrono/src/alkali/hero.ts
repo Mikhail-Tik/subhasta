@@ -121,7 +121,7 @@ void main() {
   /* a lens of oil: in, across and out again; the room stands in it on its head */
   vec3 a = refract(-v, n, 1. / 1.45), m = unit(n - 2. * dot(n, a) * a), b = refract(a, m, 1.45); if (dot(b, b) < .1) b = reflect(a, m);
   float way = -dot(n, a);
-  vec3 c = mirrorOf(b, .05) * pow(vec3(.93, .80, .52), vec3(1.6 * way)) * (1. - f) + mirrorOf(reflect(-v, n), .02) * f;
+  vec3 c = mirrorOf(b, .05) * pow(vec3(.90, .66, .28), vec3(1.9 * way)) * (1. - f) + mirrorOf(reflect(-v, n), .02) * f;
   vec3 l = unit(FLAME - P);
   c += vec3(.085, .046, .013) * way * flick;
   c += lampOn(P) * (.05 * min(ggx(max(dot(n, unit(l + v)), 0.), .008), 900.) + vec3(1., .72, .34) * (1.6 * pow(max(dot(unit(b), l), 0.), 26.) + .16 * pow(max(dot(unit(b), l), 0.), 3.)));

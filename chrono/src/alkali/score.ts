@@ -43,8 +43,8 @@ export class Score {
 
   step(dt: number, w: World): void {
     const m = this.m; m.time += dt; this.since += dt; this.idle += dt; const s = this.since;
-    if (m.cut >= 1) m.age += dt / 11; if (m.cut >= 1) m.pieceAge += dt / 11;
-    m.near = near(m.near, this.phase === 'run' || this.phase === 'calm' ? 1 : this.phase === 'fall' ? .5 : 0, dt, 1.5);
+    if (m.cut >= 1) m.age += dt / 13; if (m.cut >= 1) m.pieceAge += dt / 13;
+    m.near = near(m.near, this.phase === 'run' || this.phase === 'calm' ? 1 : this.phase === 'fall' ? .6 : this.phase === 'over' ? .45 * this.lower : 0, dt, 1.5);
     switch (this.phase) {
       case 'cut': {
         if (m.away > 0 || m.knife > 0) { m.away = Math.max(0, m.away - dt / .9); m.knife = Math.max(0, m.knife - dt / 1.1); if (m.knife > .04) { this.want = 0; break; } m.knife = 0; }
@@ -81,7 +81,7 @@ export class Score {
         m.hold = 1 - ease((s - .10) / .12); if (s > .30) m.away = clamp((s - .30) / .8);
         if (s > .17 && m.afloat <= 0) {
           this.fallen = m.fall <= 0 ? .02 : this.fallen + 9.8 * dt; m.fall += this.fallen * dt;
-          if (m.fall > .0112) { m.float = [-.012 + m.aim, -.040]; m.afloat = .001; w.pool.push(m.float[0], m.float[1], -.0030, .0066); w.cue('drop2', 1); this.vx = .02; this.vy = .045; }
+          if (m.fall > .0112) { m.float = [-.012 + m.aim, -.018]; m.afloat = .001; w.pool.push(m.float[0], m.float[1], -.0030, .0066); w.cue('drop2', 1); this.vx = .02; this.vy = .045; }
         }
         if (m.afloat > 0) {
           const t = m.afloat = Math.min(1, m.afloat + dt / .22); m.melt = clamp(m.melt + dt / .75 * t); this.heat = near(this.heat, .8, dt, 3);
@@ -114,6 +114,6 @@ export class Score {
     }
   }
   private x(): number { return -.012 + this.m.aim; }
-  private y(): number { return -.110 + .07 * (this.m.carry - 1); }
+  private y(): number { return -.125 + .107 * ease(this.m.carry - 1); }
   private height(): number { return .046 * (1 - ease(this.m.carry - 1)) + .009; }
 }

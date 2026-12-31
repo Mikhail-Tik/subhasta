@@ -59,7 +59,7 @@ function holding(way: Way): T.Vector3 {
   return hands[way] = V(hold[0], hold[1], .5).unproject(c).sub(c.position).normalize().multiplyScalar(hold[2]).add(c.position);
 }
 /** the cut looks at the windows behind the left shoulder, and the jaws come from the upper left */
-const FACE = V(-.33, -.925, .17).normalize(), BACK = V(-.62, .30, .72), DOWN = V(-.80, .52, .20), OVER = V(-.012, -.040, DISH.water + .0125), LIE = 1.44;
+const FACE = V(-.33, -.925, .17).normalize(), BACK = V(-.62, .30, .72), DOWN = V(-.80, .52, .20), OVER = V(-.012, -.018, DISH.water + .0125), LIE = 1.44;
 
 export function place(h: Hero, way: Way, m: Moment, shared: Record<string, T.IUniform>): void {
   const at = V(), q = new T.Quaternion(), stickTurn = new T.Quaternion().setFromAxisAngle(Z, TURN);
