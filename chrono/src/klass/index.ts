@@ -14,7 +14,7 @@ import { load, save } from './store';
 
 const QUARTERS: readonly Quarter[] = [1, 2, 3, 4];
 const ALL = 'Все';
-const S = { q: 4 as Quarter, subject: ALL as string, edit: false, shared: undefined as Move[] | undefined, undo: [] as Move[][], open: '' };
+const S = { q: 4 as Quarter, subject: ALL as string, edit: false, shared: undefined as Move[] | undefined, undo: [] as { moves: Move[]; q: Quarter }[], open: '' };
 
 export async function klass(host: HTMLElement): Promise<void> {
   document.title = `8 класс — ${PRODUCT_NAME}`;
@@ -28,7 +28,7 @@ export async function klass(host: HTMLElement): Promise<void> {
   const m = page.querySelector('main')!;
   const $ = <T extends HTMLElement>(q: string): T => m.querySelector<T>(q)!;
   const on = (q: string, f: (e: HTMLElement) => void): void => { for (const e of m.querySelectorAll<HTMLElement>(q)) e.addEventListener('click', () => f(e)); };
-  const enter = (q: string, f: () => void): void => $(q).addEventListener('keydown', (e) => { if (e.key === 'Enter') f(); });
+  const enter = (q: string, f: () => void): void => $(q).addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); f(); } });   // иначе тот же Enter нажмёт кнопку, на которую перешёл фокус
   const say = (q: string, text: string): void => { const e = m.querySelector<HTMLElement>(q); if (e) e.textContent = text; };
   const address = (path: string): string => location.href.split('#')[0] + to(path);
   const keep = (): void => { if (!save(saved)) say('[data-note]', 'Браузер не сохраняет данные. После закрытия вкладки они пропадут.'); };
@@ -62,7 +62,7 @@ export async function klass(host: HTMLElement): Promise<void> {
     on('[data-s]', (e) => { S.subject = e.dataset.s!; S.open = ''; home(); $(`[data-s="${S.subject}"]`).focus({ preventScroll: true }); });
     on('[data-edit]', () => { S.edit = !S.edit; S.open = ''; home(); $('[data-edit]').focus({ preventScroll: true }); });
     on('[data-drop]', () => { S.shared = undefined; home(); });
-    on('[data-take]', () => { S.undo.push(saved.moves); saved.moves = S.shared!; S.shared = undefined; S.edit = true; keep(); home(); });
+    on('[data-take]', () => { S.undo.push({ moves: saved.moves, q: S.q }); saved.moves = S.shared!; S.shared = undefined; S.edit = true; keep(); home(); });
     if (edit) editing(here);
   }
 
@@ -87,11 +87,12 @@ export async function klass(host: HTMLElement): Promise<void> {
   const panel = (x: Lesson | Plan): string => `<div class="kl-panel"><label><span class="dim small">Четверть</span><select data-pq>${QUARTERS.map((n) => `<option value="${n}" ${n === S.q ? 'selected' : ''}>${n}-я</option>`).join('')}</select></label>
     <label class="kl-wide"><span class="dim small">Место</span><select data-pa>${places(S.q, x.id)}</select></label><button class="kl-small kl-main" data-put>Поставить</button><button class="kl-small" data-hide>Скрыть</button></div>`;
 
-  function change(next: Move[], text: string, focus = ''): void {
+  function change(next: Move[], text: string, focus = '', q = S.q): void {
     const was = new Map([...m.querySelectorAll<HTMLElement>('[data-row]')].map((r) => [r.dataset.row, r.getBoundingClientRect().top]));
-    S.undo.push(saved.moves);
+    S.undo.push({ moves: saved.moves, q: S.q });
     if (S.undo.length > 50) S.undo.shift();
     saved.moves = next;
+    S.q = q;
     S.open = '';
     home();
     keep();
@@ -110,16 +111,18 @@ export async function klass(host: HTMLElement): Promise<void> {
   const put = (id: string, q: Quarter, after: string | undefined): void => {
     const x = find(id), next = moved(base, saved.moves, { id, q, ...(after !== undefined && { after }) });
     if (JSON.stringify(arrange(base, next)) === JSON.stringify(order())) { S.open = ''; home(); return; }
-    S.q = q;
-    change(next, `«${x.title}» теперь в ${q}-й четверти.`, `[data-move="${id}"]`);
+    change(next, q === S.q ? 'Порядок изменён.' : `«${x.title}» теперь в ${q}-й четверти.`, `[data-move="${id}"]`, q);
   };
   function editing(here: readonly (Lesson | Plan)[]): void {
     dragRows($('.kl-list'), $('.kl-quarters'), (id, d) => put(id, S.q, d.after), (id, q) => { if (q !== S.q) put(id, q as Quarter, undefined); });
     on('[data-move]', (e) => { S.open = S.open === e.dataset.move ? '' : e.dataset.move!; home(); $(S.open ? '[data-pq]' : `[data-move="${e.dataset.move}"]`).focus({ preventScroll: true }); });
-    on('[data-undo]', () => { saved.moves = S.undo.pop()!; S.open = ''; home(); keep(); say('[data-note]', 'Отменено.'); });
+    on('[data-undo]', () => { const was = S.undo.pop()!; saved.moves = was.moves; S.q = was.q; S.open = ''; home(); keep(); say('[data-note]', 'Отменено.'); });
     on('[data-reset]', () => change([], 'Порядок снова как в программе.', '[data-undo]'));
     on('[data-share]', () => void copy(address(`poryadok-${packMoves(saved.moves)}`), $('[data-note]')));
-    on('[data-back]', (e) => { const id = e.dataset.back!, q = base.find((s) => s.id === id)!.q; S.q = q; change(moved(base, saved.moves, { id, q }), `«${find(id).title}» снова в ${q}-й четверти.`); });
+    on('[data-back]', (e) => {
+      const id = e.dataset.back!, next = saved.moves.filter((v) => !(v.id === id && v.hide)), q = arrange(base, next).slots.find((v) => v.id === id)!.q;
+      change(next, `«${find(id).title}» снова в ${q}-й четверти.`, `[data-move="${id}"]`, q);
+    });
     const x = here.find((l) => l.id === S.open);
     if (!x) return;
     const q = $<HTMLSelectElement>('[data-pq]'), a = $<HTMLSelectElement>('[data-pa]');
