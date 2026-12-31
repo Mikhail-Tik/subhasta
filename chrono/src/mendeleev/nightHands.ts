@@ -3,10 +3,11 @@ import { facing, holds } from './hand';
 import { ease, smooth } from './hours';
 import { across, linking, showing, span, taking, writing, type Beat } from './playScore';
 import type { Stage } from './playStage';
+import { upright } from './playView';
 
 /** Poses are solved from the actual tool on every frame, including a scrub
  * backwards. The positions are in the cloth frame. Only IK uses arm units. */
-export function nightHands({world}:Stage) {
+export function nightHands({world,camera}:Stage) {
   const room=world.raw;
   if(!room)return ()=>false;
   const {cloth,scene,desk,things}=room;
@@ -37,7 +38,7 @@ export function nightHands({world}:Stage) {
       shoulder.set(2.73,.18,4.59).add(wrist);
       elbow.set(.84,-.19,-.51);
     } else {
-      shoulder.set(3.84+1.11*over,1.77,.66+1.7*(1-over)).add(wrist);
+      shoulder.set(3.84+1.11*over,1.77,.66+1.7*(1-over)-1.15*over*upright(camera.aspect)).add(wrist);
       elbow.set(.86,.08,-.36-over);
     }
     arm.set(wrist,q,'rest','loose',close,shoulder,elbow,t,spread);
@@ -110,7 +111,7 @@ export function nightHands({world}:Stage) {
       const tilt=Math.sin(2.9*t);
       const sodium=s.index===7;
       const ribbon=g==='Mg';
-      support(s,sodium?.61:ribbon?.71:.54,over,(sodium?.63+.12*tilt:ribbon?.13:.77+.08*tilt)*(1-leave));
+      support(s,(sodium?.61:ribbon?.71:.54)*(1+.38*over*upright(camera.aspect)),over,(sodium?.63+.12*tilt:ribbon?.13:.77+.08*tilt)*(1-leave));
       return true;
     }
     if(p!=='try'&&p!=='show')return false;

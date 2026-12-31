@@ -16,6 +16,33 @@ const q0 = new T.Quaternion(), q1 = new T.Quaternion(), v0 = new T.Vector3(), v1
 const NOISE = `float hh(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float hn(vec2 p) { vec2 i = floor(p), f = p - i; f = f * f * (3. - 2. * f); return mix(mix(hh(i), hh(i + vec2(1,0)), f.x), mix(hh(i + vec2(0,1)), hh(i + vec2(1,1)), f.x), f.y); }`;
 
+/** The sleeve was modelled as far as the middle of the upper arm and is open there. From above, and on a tall screen, that cut
+ * came into the picture. The open edge is drawn out along the arm, so the sleeve always leaves by the edge of the frame. */
+const BEYOND = Array.from({ length: 20 }, (_, i) => .052 * (i + 1));
+export function longer(g: T.BufferGeometry): T.BufferGeometry {
+  const at = g.attributes.position as T.BufferAttribute, to = g.attributes.normal as T.BufferAttribute, index = Array.from(g.index!.array);
+  const edges = new Map<number, [number, number]>();
+  for (let i = 0; i < index.length; i += 3) for (let j = 0; j < 3; j++) {
+    const a = index[i + j]!, b = index[i + (j + 1) % 3]!, k = Math.min(a, b) * 65536 + Math.max(a, b);
+    if (at.getY(a) < .43 || at.getY(b) < .43) continue;
+    if (edges.has(k)) edges.delete(k); else edges.set(k, [a, b]);
+  }
+  const rim = [...new Set([...edges.values()].flat())], place = new Map(rim.map((v, i) => [v, i]));
+  const position = Array.from(at.array), normal = Array.from(to.array), n = at.count;
+  for (const y of BEYOND) for (const v of rim) {
+    /* it goes on creasing as the cloth does below the elbow */
+    const turn = Math.atan2(at.getX(v), at.getZ(v)), wide = 1 + .045 * Math.min(1, y * 9) * (Math.sin(y * 47 + turn * 2) + .6 * Math.sin(y * 83 - turn * 3 + 1));
+    position.push(at.getX(v) * wide, at.getY(v) + y, at.getZ(v) * wide);
+    const out = Math.hypot(at.getX(v), at.getZ(v)), rise = -.32 * Math.min(1, y * 9) * Math.cos(y * 47 + turn * 2);
+    normal.push(at.getX(v) / out, rise, at.getZ(v) / out);
+  }
+  const ring = (v: number, k: number): number => k ? n + (k - 1) * rim.length + place.get(v)! : v;
+  for (let k = 0; k < BEYOND.length; k++) for (const [a, b] of edges.values()) index.push(ring(b, k), ring(a, k), ring(a, k + 1), ring(b, k), ring(a, k + 1), ring(b, k + 1));
+  g.setAttribute('position', new T.Float32BufferAttribute(position, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(normal, 3));
+  g.setIndex(index);
+  return g;
+}
+
 export async function hands(scene: T.Scene) {
   const [r, skin, bump] = await Promise.all([fetch(bin).then((x) => { if (!x.ok || x.headers.get('content-type')?.includes('text/html')) throw new Error(bin); return x.arrayBuffer(); }), new T.TextureLoader().loadAsync(skinPic), new T.TextureLoader().loadAsync(normalPic)]);
   // Packed arrays, with no file header. Reject a fallback page or a truncated mesh.
@@ -36,7 +63,7 @@ export async function hands(scene: T.Scene) {
     if (p.uv) { g.setAttribute('uv', new T.BufferAttribute(f('uv'), 2)); g.setAttribute('skinIndex', new T.BufferAttribute(new Uint8Array(r, p.joint![0], p.joint![1]), 4)); g.setAttribute('skinWeight', new T.BufferAttribute(new Uint8Array(r, p.weight![0], p.weight![1]), 4, true)); }
     return g;
   };
-  const G = { hand: part('hand'), sleeve: part('sleeve'), cuff: part('cuff') };
+  const G = { hand: part('hand'), sleeve: longer(part('sleeve')), cuff: part('cuff') };
   const contact = { value: new T.Vector4(0, 0, 0, 0) };
   const flesh = new T.MeshPhysicalMaterial({ map: skin, normalMap: bump, normalScale: new T.Vector2(.84, .84), color: 0xf4f1f1, roughness: .61, sheen: .12, sheenRoughness: .64, sheenColor: new T.Color(0x956a57) });
   /* the light goes a little way into it and comes out red */
