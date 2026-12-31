@@ -310,7 +310,7 @@
 - **полосам эпохи и городов:** мост, набережная с тумбами, дома, фонарный столб и городские сани строятся формулами в `tools/duel/street/` (`bridge.py`, `town.py`, `sleigh.py`), можно брать для Петербурга 1824–1907 годов.
 
 ### DP-4 P1 Роль Пушкина, начало: двадцать секунд из саней (адрес `#duel-pushkin`)
-- status: claimed, шаг 1 на приёмке у координатора
+- status: claimed, шаг 1а (кадр рядом с «Галлием» и шесть секунд) на приёмке у координатора
 - owner: Claude, поток «Дуэль» · 2026-12-31 UTC · branch: `claude/duel-pushkin` (в `main` не сливать до приёмки)
 - files: `chrono/src/duel/sleigh/**`, `chrono/tools/duel/{ride,walks}.mjs`; в `duel/street/` только добавлены входы (`files(…, web)`, `passers(…, some)`, `airs(…, ride)`, рысь коня `gait.x = 3`, тень для тех, кто на костях)
 - accept: сценарий `/mnt/project-files/briefs/duel-tri-roli-scenarij.md`, роль Пушкина, место 1; запись 20 секунд со звуком, 16 кадров Данзаса, кадры с телефона, самый тяжёлый кадр.
