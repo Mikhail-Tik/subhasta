@@ -28,7 +28,22 @@ def quads(n, k, closed):
     return np.stack([a, b, b + n, a, b + n, a + n], -1).reshape(-1, 3)
 
 
-def fallen(name, turns=8):
+def thin(V, F, keep):
+    """the folds need their points, the plain cloth between them does not"""
+    if keep >= 1:
+        return V, F
+    me = bpy.data.meshes.new('t')
+    me.from_pydata(V.tolist(), [], F.tolist())
+    o = bpy.data.objects.new('t', me)
+    bpy.context.collection.objects.link(o)
+    m = o.modifiers.new('d', 'DECIMATE')
+    m.ratio = keep
+    d = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    d.calc_loop_triangles()
+    return np.array([v.co[:] for v in d.vertices]), np.array([t.vertices[:] for t in d.loop_triangles])
+
+
+def fallen(name, turns=8, keep=1.):
     z = np.load(f'{work}/{name}.npz', allow_pickle=True)
     V, F = z['v'].copy(), []
     for f in z['f']:
@@ -43,7 +58,7 @@ def fallen(name, turns=8):
         A = np.zeros_like(V)
         np.add.at(A, u[:, 0], V[u[:, 1]]), np.add.at(A, u[:, 1], V[u[:, 0]])
         V = np.where(edge[:, None], V, V + (.55 if i % 2 == 0 else -.565) * (A / np.maximum(deg, 1) - V))
-    return V, F
+    return thin(V, F, keep)
 
 
 def normals(V, F):
@@ -63,6 +78,8 @@ def add(who, stuff, V, F, uv=None, out_=None, free=None):
     N = normals(V, F)
     if out_ is not None and np.mean((N * (V - out_)).sum(1)) < 0:
         F, N = F[:, ::-1], -N
+    if free is not None:                                                             # no hair, no skin to carry it
+        F = F[np.asarray(free)[F].max(1) > .03]
     parts.append(dict(who=who, stuff=stuff, V=V, F=F, N=N, uv=np.zeros((len(V), 2)) if uv is None else uv, free=np.ones(len(V)) if free is None else free))
 
 
@@ -88,8 +105,24 @@ def tube(who, stuff, P, r, n=18, closed=False, seed=0, flat=1., lump=.12, up=(0,
 
 # ---------------- the driver ----------------
 V, F = fallen('top', 4)
+th = np.arctan2(V[:, 0], V[:, 1])                                                    # where the sash draws it in, folds run up from it; they die on the shoulders
+rad_ = np.stack([np.sin(th), np.cos(th), 0 * th], 1)
+gath = .0105 * wave(th, 61, 22, 7) + .0045 * np.sin(th * 27 + 2 * np.sin(th * 3))
+V = V + rad_ * (gath * np.exp(-np.maximum(V[:, 2] - .175, 0) / (.125 + .05 * np.sin(th * 5 + 1))) * sm(.150, .172, V[:, 2]) * (np.abs(V[:, 0]) < .235))[:, None]
+for s_ in (-1, 1):                                                                   # and where the sleeve bends it folds across, more on the inner side; at the shoulder it drags to the arm
+    e_ = np.array([s_ * .318, .085 + (0 if s_ < 0 else -.02), .285 + (0 if s_ < 0 else .012)])
+    a_ = V - np.array([s_ * .215, .025, .525])
+    ax = e_ - np.array([s_ * .215, .025, .525])
+    ln = np.linalg.norm(ax)
+    al = (a_ @ ax) / ln
+    ro = a_ - al[:, None] * ax / ln
+    rd = np.linalg.norm(ro, axis=1)
+    on = sm(.155, .115, rd) * sm(-.02, .06, al) * sm(ln + .11, ln + .02, al) * (np.abs(V[:, 0]) > .19)
+    ph_ = np.arctan2(ro[:, 1], ro[:, 0] * s_)
+    V = V + (ro / np.maximum(rd, 1e-6)[:, None]) * (on * .0085 * np.sin(al * 78 + 1.6 * np.sin(ph_ + s_) + 1.1 * np.sin(al * 31 + s_)) * (.55 + .45 * np.sin(ph_ * 2 + s_ + al * 9)))[:, None]
+V, F = thin(V, F, .75)
 add('driver', 'broadcloth', V, F, out_=np.array([0, .02, .35]))
-V, F = fallen('skirt', 3)
+V, F = fallen('skirt', 3, .5)
 add('driver', 'broadcloth', V, F, out_=np.array([0, .0, -.5]))
 # the sash: a long piece of wool wound four times, each turn a little across the last
 t = np.linspace(0, tau * 4.15, 330)
@@ -166,7 +199,8 @@ for s_, y, z in ((-1, .375, .245), (1, .355, .257)):
 
 # ---------------- himself ----------------
 X0 = .09
-V, F = fallen('coat', 6)
+V, F = fallen('coat', 6, .6)
+F = F[~((V[F][:, :, 1].mean(1) > -.24) & (V[F][:, :, 2].mean(1) < .84))]                         # under the sleigh's cloth nothing of it is seen
 add('lap', 'coat', V, F, out_=np.array([X0, -.35, .85]))
 V, F = fallen('sleeve', 5)
 half = len(V) // 2
@@ -179,10 +213,10 @@ for i in (0, 1):
     tube('lap', 'bear', c + (ring - c) * 1.0, .026, 14, True, seed=i * 3 + 1, lump=.12, up=(v.reshape(-1, 44, 3)[-1].mean(0) - v.reshape(-1, 44, 3)[-6].mean(0)))
 V, F = fallen('rug', 6)
 n = 100
-add('lap', 'rug', V, F, out_=np.array([X0, .0, .2]))
 G = V.reshape(-1, n, 3)
+add('lap', 'rug', *thin(V, F, .5), out_=np.array([X0, .0, .2]))
 for e, seed in ((G[4:, 1], 41), (G[4:, -2], 43), (G[-2], 47)):
-    e = e + [0, 0, .006]
+    e = e[::2] + [0, 0, .006]
     for _ in range(4):
         e[1:-1] = (e[:-2] + e[2:] + 2 * e[1:-1]) / 4
     tube('lap', 'wolf', e, .024 + .004 * np.sin(np.linspace(0, 19, len(e))), 14, seed=seed, lump=.12)
@@ -200,13 +234,87 @@ for _ in range(5):
     line[1:-1] = (line[:-2] + line[2:] + 2 * line[1:-1]) / 4
 tube('lap', 'bear', line, .034, 14, seed=2, lump=.12, up=(0, 1, 0))
 
+# ---------------- the straps that lie on the horse ----------------
+D = json.load(open(f'{out}/way.json'))
+B = gzip.open(f'{out}/way.bin').read()
+h = [x for x in D['parts'] if x['name'] == 'horse'][0]
+q = np.frombuffer(B, 'u2', h['n'] * 4, h['position']).reshape(-1, 4)
+HV = (q[:, :3] / 65535 * h['size'] + h['min'])[:, [0, 2, 1]] * [1, -1, 1]
+HF = np.frombuffer(B, 'u4' if h['wide'] else 'u2', h['count'], h['index']).reshape(-1, 3)
+HF = HF[(q[:, 3] == 7)[HF[:, 0]]]
+hide = BVHTree.FromPolygons([Vector(x) for x in HV], [tuple(x) for x in HF.tolist()])
+HX = 1.585                                                                          # his middle; -z of the page is +y here
+
+
+def strap(way, wide, off=.006, thick=.005, step=.018):
+    """a band laid along points near him and pressed to his coat"""
+    P = Pc(np.arange(len(way)), np.array(way, float))(np.linspace(0, len(way) - 1, 200))
+    L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+    m = max(6, int(L[-1] / step))
+    P = np.stack([np.interp(np.linspace(0, L[-1], m), L, P[:, i]) for i in range(3)], 1)
+    on = [hide.find_nearest(Vector(p)) for p in P]
+    N = np.array([o[1][:] for o in on])
+    P2 = np.array([o[0][:] for o in on])
+    N *= np.sign(((P - P2) * N).sum(1) + 1e-9)[:, None]
+    for _ in range(6):
+        P2[1:-1] = (P2[:-2] + P2[2:] + 2 * P2[1:-1]) / 4
+        N[1:-1] = (N[:-2] + N[2:] + 2 * N[1:-1]) / 4
+    N /= np.linalg.norm(N, axis=1)[:, None]
+    P2 = P2 + N * off
+    band(P2, N, wide, thick)
+    return P2, N
+
+
+def band(P, N, wide, thick, stuff='tack'):
+    T = np.gradient(P, axis=0)
+    T /= np.linalg.norm(T, axis=1)[:, None]
+    S_ = np.cross(T, N)
+    S_ /= np.linalg.norm(S_, axis=1)[:, None]
+    sec = [(-.5, 0), (-.46, .8), (-.36, 1), (0, 1.12), (.36, 1), (.46, .8), (.5, 0), (0, -.3)]
+    ring = np.stack([P + S_ * (a * wide) + N * (b * thick) for a, b in sec + sec[:1]], 1)
+    L = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))])
+    uv = np.stack([np.repeat(L[:, None], 9, 1), np.repeat((np.array([s[0] for s in sec + sec[:1]]) * wide)[None], len(P), 0)], -1)
+    add('horse', stuff, ring.reshape(-1, 3), quads(9, len(P), False), uv.reshape(-1, 2), np.repeat(P[:, None], 9, 1).reshape(-1, 3))
+
+
+def buckle(p, n, r_=.021):
+    a = np.linspace(0, tau, 21)[:-1]
+    x = np.cross(n, [0, 0, 1.])
+    x /= np.linalg.norm(x)
+    tube('horse', 'brass', p + n * .009 + np.cos(a)[:, None] * x * r_ + np.sin(a)[:, None] * np.cross(x, n) * r_, .0038, 7, True, lump=0, up=n)
+
+
+w = np.radians(np.linspace(-118, 118, 9))                                            # the breeching: round his quarters, a hand under the tail
+P, N = strap([(HX + .42 * math.sin(a), -5.72 - .60 * math.cos(a), 1.075 + .03 * math.cos(a)) for a in w], .046)
+strap([(HX + .42 * math.sin(a), -5.72 - .60 * math.cos(a), 1.075 + .03 * math.cos(a)) for a in w[1:-1]], .024, .0125, .004)
+strap([(HX, y, 1.75) for y in (-5.36, -5.6, -5.8, -6.0)], .030)
+for e in (-1, 1):
+    a, m = strap([(HX, -5.93, 1.75), (HX + e * .16, -5.95, 1.62), (HX + e * .34, -6.0, 1.35), (HX + e * .36, -6.02, 1.10)], .027, .009)
+    buckle(a[-6], m[-6]), buckle(a[2], m[2], .016)
+    a, m = strap([(HX, -5.62, 1.75), (HX + e * .18, -5.62, 1.6), (HX + e * .40, -5.62, 1.35), (HX + e * .42, -5.62, 1.09)], .024, .009)
+    buckle(a[-4], m[-4])
+    g_ = P[1] if e < 0 else P[-2]                                                   # from the breeching to the shaft
+    tug = np.linspace(0, 1, 9)[:, None] * (np.array([HX + .012 + e * .325, -5.12, 1.095]) - g_) + g_
+    band(tug, np.repeat(np.array([[e, 0, .2]]) / 1.02, 9, 0), .034, .006)
+    # the reins: from the ring of the pad over his croup to the driver's hands
+    a_, b_ = np.array([HX + .012 + e * .10, -5.28, 1.535]), np.array([1.652 + e * .105, -7.09, .800])
+    k = np.linspace(0, 1, 40)[:, None]
+    line = np.stack([Pc([0, .42, .56, 1], [a_[0], HX + .012 + e * .125, HX + .02 + e * .13, b_[0]])(k[:, 0]), a_[1] + (b_[1] - a_[1]) * k[:, 0], Pc([0, .2, .42, .56, .8, 1], [a_[2], 1.555, 1.50, 1.40, 1.04, b_[2]])(k[:, 0])], 1)
+    for i in range(len(line)):                                                      # it lies on his croup and does not go through it
+        down = hide.ray_cast(Vector((line[i, 0], line[i, 1], 2.2)), Vector((0, 0, -1)))[0]
+        if down is not None and down.z > 1.15:
+            line[i, 2] = max(line[i, 2], down.z + .012)
+    for _ in range(3):
+        line[1:-1] = (line[:-2] + line[2:] + 2 * line[1:-1]) / 4
+    band(line, np.repeat(np.array([[.15 * e, 0, 1.]]), 40, 0), .021, .0035)
+
 # ---- how much of the sky each point sees, among the others of its company
 dirs = []
 g = math.pi * (3 - math.sqrt(5))
 for i in range(40):
     r_ = math.sqrt((i + .5) / 40)
     dirs.append((r_ * math.cos(i * g), r_ * math.sin(i * g), math.sqrt(1 - r_ * r_)))
-for who in (('driver', 'head'), ('lap',)):
+for who in (('driver', 'head'), ('lap',), ('horse',)):
     P = [p for p in parts if p['who'] in who]
     Vs, Fs, b = [], [], 0
     for p in P:
@@ -214,6 +322,8 @@ for who in (('driver', 'head'), ('lap',)):
         b += len(p['V'])
     if who[0] == 'driver':
         Vs.append(np.array([(-.31, -.15, -.002), (.31, -.15, -.002), (.31, .19, -.002), (-.31, .19, -.002)])), Fs.append(np.array([(0, 1, 2), (0, 2, 3)]) + b)
+    if who[0] == 'horse':
+        Vs.append(HV), Fs.append(HF + b)
     tr = BVHTree.FromPolygons([Vector(x) for x in np.concatenate(Vs)], [tuple(x) for x in np.concatenate(Fs).tolist()])
     for p in P:
         N, V = p['N'], p['V']

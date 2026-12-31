@@ -32,6 +32,36 @@ function bare(g: T.BufferGeometry): void {
   for (let i = 0; i < ix.count; i += 3) { const v = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; if (v.some((x) => k.getX(x) === 6 && p.getZ(x) < 8.44 && p.getZ(x) > 7.4 && p.getY(x) > .2)) continue; keep.push(...v); }
   g.setIndex(keep);
 }
+/** the horse's straps that hung beside him and his old reins: near.ts has them lie on him */
+function unstrap(g: T.BufferGeometry): void {
+  const p = g.getAttribute('position'), k = g.getAttribute('kind'), ix = g.index!, on = new Map<string, number>(), up: number[] = [], find = (a: number): number => { while (up[a] !== a) a = up[a] = up[up[a]!]!; return a; }, id = new Int32Array(p.count);
+  for (let i = 0; i < p.count; i++) { const s = `${Math.round(p.getX(i) * 5e3)},${Math.round(p.getY(i) * 5e3)},${Math.round(p.getZ(i) * 5e3)}`; let a = on.get(s); if (a === undefined) { a = up.length; up.push(a); on.set(s, a); } id[i] = a; }
+  for (let i = 0; i < ix.count; i += 3) { if (k.getX(ix.getX(i)) !== 9) continue; const a = find(id[ix.getX(i)]!); up[find(id[ix.getX(i + 1)]!)] = a; up[find(id[ix.getX(i + 2)]!)] = a; }
+  const far = new Map<number, number>(); for (let i = 0; i < p.count; i++) if (k.getX(i) === 9) { const a = find(id[i]!); far.set(a, Math.max(far.get(a) ?? -9, p.getZ(i))); }
+  const keep: number[] = []; for (let i = 0; i < ix.count; i += 3) { const a = ix.getX(i); if (k.getX(a) === 9 && far.get(find(id[a]!))! > 5.7) continue; keep.push(a, ix.getX(i + 1), ix.getX(i + 2)); } g.setIndex(keep);
+  /* where the old straps lay the baked light kept their shadows: his coat is lit evenly again */
+  const l = g.getAttribute('lit') as T.BufferAttribute, nb = new Map<number, Set<number>>(), skin = (i: number): boolean => k.getX(i) === 7 && p.getZ(i) > 5.05; for (let i = 0; i < ix.count; i += 3) { const v = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; if (!v.every(skin)) continue; for (const a of v) { const s = nb.get(id[a]!) ?? new Set<number>(); nb.set(id[a]!, s); for (const b of v) if (b !== a) s.add(id[b]!); } }
+  const at = new Map<number, number[]>(); for (let i = 0; i < p.count; i++) if (nb.has(id[i]!)) at.set(id[i]!, [l.getX(i), l.getY(i), l.getZ(i)]);
+  for (let turn = 0; turn < 26; turn++) { const was = new Map(at); for (const [i, s] of nb) { const o = [0, 0, 0]; let w = 0; for (const j of s) { const q = was.get(j)!, h = q[0]! + q[1]! + q[2]!, e = h * h * h; w += e; for (let c = 0; c < 3; c++) o[c]! += q[c]! * e; } const me = was.get(i)!; if (w > 0) at.set(i, me.map((x, c) => x * .4 + .6 * o[c]! / w)); } }
+  for (let i = 0; i < p.count; i++) { const q = at.get(id[i]!); if (q) l.setXYZ(i, q[0]!, q[1]!, q[2]!); }
+}
+
+/** where the square meets the bridge the far, coarse snow lay over the near, fine snow like a tarpaulin, and the quay's granite stood through both */
+function mend(parts: { name: string; geometry: T.BufferGeometry }[]): T.BufferGeometry {
+  for (const { name, geometry: g } of parts) if (name === 'land') {
+    const p = g.getAttribute('position') as T.BufferAttribute, k = g.getAttribute('kind'), ix = g.index!, keep: number[] = [];
+    for (let i = 0; i < p.count; i++) if (k.getX(i) === 3 && Math.abs(p.getX(i)) < 4.6 && p.getZ(i) > -1.6 && p.getZ(i) < 1 && p.getY(i) > -.09) p.setY(i, -.09);
+    for (let i = 0; i < ix.count; i += 3) { const v = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)], x = v.reduce((a, b) => a + p.getX(b), 0) / 3, z = v.reduce((a, b) => a + p.getZ(b), 0) / 3; if (k.getX(v[0]!) === 0 && ((Math.abs(x) < 4.1 && z > -1.0 && z < 5.6) || v.some((c) => Math.abs(p.getX(c)) < 3.9 && p.getZ(c) > -.9 && p.getZ(c) < 5.3))) continue; keep.push(...v); }
+    g.setIndex(keep);
+  }
+  const W = 150, L = 46, pos: number[] = [], kind: number[] = [], tint: number[] = [], lit: number[] = [], ix: number[] = [], n1 = (x: number, z: number): number => Math.sin(x * 5.1 + 1.3 * Math.sin(z * 3.7 + x)) * .5 + Math.sin(x * 11.7 + z * 6.3 + 2 * Math.sin(x * 2.9)) * .3 + Math.sin(z * 17.3 - x * 8.1) * .2;
+  for (let j = 0; j <= L; j++) for (let i = 0; i <= W; i++) {
+    const x = -4.12 + 8.24 * i / W, z = -2.35 + 2.3 * j / L, t = Math.max(0, Math.min(1, (-.25 - z) / 1.9)), e = Math.min(j, L - j) / 5, up = Math.min(1, e), r = Math.abs(x - 1.98), rut = -.020 * Math.exp(-Math.pow((r - .37) / .045, 2)) - .012 * Math.exp(-Math.pow((r - .02) / .20, 2)) + .008 * Math.exp(-Math.pow((r - .47) / .05, 2));
+    pos.push(x, .012 + .118 * t * t * (3 - 2 * t) + (.022 + .011 * n1(x, z) + rut) * up - .05 * (1 - up), z); kind.push(0); tint.push(.955, .965, .985, 1); lit.push(.425, .525, .670, 1); if (i && j) { const a = j * (W + 1) + i; ix.push(a - W - 2, a - 1, a - W - 1, a - 1, a, a - W - 1); }
+  }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(ix); g.computeVertexNormals(); const n = g.getAttribute('normal'), f = new Float32Array(n.count * 4); for (let i = 0; i < n.count; i++) f.set([n.getX(i), n.getY(i), n.getZ(i), 0], i * 4); g.deleteAttribute('normal');
+  g.setAttribute('facing', new T.BufferAttribute(f, 4)); g.setAttribute('kind', new T.Float32BufferAttribute(kind, 1)); g.setAttribute('tint', new T.Float32BufferAttribute(tint, 4)); g.setAttribute('lit', new T.Float32BufferAttribute(lit, 4)); return g;
+}
 
 export async function sleigh(host: HTMLElement): Promise<Ride> {
   const q = new URLSearchParams(location.search), slow = q.has('still') || q.has('walk'), off = new AbortController(), signal = off.signal, touch = matchMedia('(pointer: coarse)').matches;
@@ -49,11 +79,12 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
   scene.add(dome(m.uniforms));
   /* those who live on bones are lit by the same sun and sky */
   const beam = new T.DirectionalLight(new T.Color(1, .80, .58), 4.6); beam.position.copy(sun).multiplyScalar(50); scene.add(beam, new T.HemisphereLight(new T.Color(.40, .56, .92), new T.Color(.52, .58, .70), 1.5));
+  { const o = new T.Mesh(mend(f.parts), m.solid); o.name = 'ground'; solids.add(o); scene.add(o); }
   for (const p of f.parts) {
     if (p.name.startsWith('go-') || p.name === 'driver' || p.name === 'pushkin') continue; if (p.name === 'sleigh') bare(p.geometry); const o = new T.Mesh(p.geometry, p.name === 'glass' ? m.glass : p.name === 'horse' ? m.going(trot) : m.solid); o.name = p.name; if (p.name === 'glass') o.renderOrder = 10;
     if (RIDING.has(p.name)) { o.matrixAutoUpdate = false; o.frustumCulled = false; riding.set(p.name, o); if (p.name === 'horse') o.userData.depth = shade.depth(time, MOVED, trot); } else if (p.name !== 'glass') solids.add(o); scene.add(o);
   }
-  { const h = riding.get('horse')!, o = new T.Mesh(tail(h.geometry), m.going(trot)); o.name = 'tail'; RIDING.add('tail'); o.matrixAutoUpdate = false; o.frustumCulled = false; o.userData.depth = h.userData.depth; riding.set('tail', o); scene.add(o); }
+  { const h = riding.get('horse')!; unstrap(h.geometry); const o = new T.Mesh(tail(h.geometry), m.going(trot)); o.name = 'tail'; RIDING.add('tail'); o.matrixAutoUpdate = false; o.frustumCulled = false; o.userData.depth = h.userData.depth; riding.set('tail', o); scene.add(o); }
   /* he does not see his own head, but the snow does */
   const own = [new T.SphereGeometry(.125, 16, 12), new T.CylinderGeometry(.125, .118, .19, 20).translate(0, .15, 0), new T.CylinderGeometry(.175, .175, .012, 24).translate(0, .065, 0)].map((g) => { const n = g.getAttribute('position').count; g.setAttribute('facing', new T.BufferAttribute(new Float32Array(n * 4), 4)); const o = new T.Mesh(g.translate(1.66, 1.45, 8.82), shade.material); o.matrixAutoUpdate = false; o.visible = false; scene.add(o); return o; });
   const busy = passers(f.parts, shade, time, m.going, (w) => w.way.every(([x, z]) => Math.abs(x) > 18 || z < -50)), about = new Set<T.Object3D>(busy.meshes); scene.add(...busy.meshes, ...busy.under);
@@ -67,14 +98,14 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
 
   const air = rideEar(signal, slow), text = document.createElement('p'), words = document.createElement('span'), whence = document.createElement('small'); text.setAttribute('role', 'status'); text.append(words, whence);
   /* over chains and house fronts thin letters are lost: a soft dusk lies behind them, and what is under it runs together */
-  const veil = document.createElement('span'), fade = 'radial-gradient(closest-side, #000 45%, transparent 100%)'; veil.setAttribute('aria-hidden', 'true'); text.prepend(veil); Object.assign(veil.style, { position: 'absolute', inset: '-3.6rem -1.5rem -3.4rem -5rem', zIndex: '-1', background: 'rgba(20,34,58,.46)', backdropFilter: 'blur(9px)', maskImage: fade }); veil.style.setProperty('-webkit-backdrop-filter', 'blur(9px)'); veil.style.setProperty('-webkit-mask-image', fade);
+  const veil = document.createElement('span'), fade = 'radial-gradient(closest-side, #000 45%, transparent 100%)'; veil.setAttribute('aria-hidden', 'true'); text.prepend(veil); Object.assign(veil.style, { position: 'absolute', inset: '-3.6rem -4rem -3.4rem -4rem', zIndex: '-1', background: 'rgba(20,34,58,.46)', backdropFilter: 'blur(9px)', maskImage: fade }); veil.style.setProperty('-webkit-backdrop-filter', 'blur(9px)'); veil.style.setProperty('-webkit-mask-image', fade);
   Object.assign(text.style, { position: 'fixed', left: 'max(4.5vw, 1.25rem)', top: 'max(7vh, 1.6rem)', margin: '0', maxWidth: 'min(24ch, calc(100vw - 2.5rem))', textWrap: 'balance', font: '500 clamp(1.45rem, 2.7vw, 3.1rem)/1.16 "Cormorant Garamond", "PT Serif", Georgia, serif', color: '#fffdf8', textShadow: '0 0 2px rgba(14,30,58,.6), 0 1px 10px rgba(14,30,58,.6), 0 0 42px rgba(14,30,58,.8)', opacity: '0', isolation: 'isolate', transition: slow ? '' : 'opacity .7s ease', pointerEvents: 'none' });
-  Object.assign(whence.style, { display: 'block', marginTop: '.55em', font: '500 clamp(.95rem, 1.1vw, 1.25rem)/1.3 "Cormorant Garamond", "PT Serif", Georgia, serif', opacity: '.92', maxWidth: '32ch', textWrap: 'balance' });
+  Object.assign(whence.style, { display: 'block', marginTop: '.55em', font: '500 clamp(1.05rem, 1.45vw, 1.75rem)/1.3 "Cormorant Garamond", "PT Serif", Georgia, serif', opacity: '.92', maxWidth: '30ch', textWrap: 'balance' });
   const hail = document.createElement('button'); hail.type = 'button'; hail.textContent = 'Окликнуть Данзаса';
   Object.assign(hail.style, { position: 'fixed', left: '50%', bottom: 'max(5vh, calc(env(safe-area-inset-bottom) + 1.1rem))', transform: 'translateX(-50%)', minHeight: '3.1rem', padding: '.7rem 1.6rem', border: '1px solid rgba(255,253,248,.55)', borderRadius: '2rem', background: 'rgba(18,30,52,.58)', color: '#fffdf8', font: '500 clamp(1.1rem, 1.35vw, 1.45rem)/1.1 "Cormorant Garamond", "PT Serif", Georgia, serif', cursor: 'pointer', opacity: '0', transition: slow ? '' : 'opacity .5s ease, background .2s', whiteSpace: 'nowrap', touchAction: 'manipulation' });
   const say = (a: string, b = '', on = true): void => { if (words.textContent !== a) words.textContent = a; if (whence.textContent !== b) whence.textContent = b; text.style.opacity = on ? '1' : '0'; };
 
-  const narrow = (): boolean => innerWidth < innerHeight, look = { yaw: 0, pitch: -.045 }, want = { ...look }, pace = { value: 0 }, keys = new Set<string>(), way = { x: 0, y: 0, yaw: 0, pitch: 0, roll: 0 }, head = new T.Vector3(), sway = new T.Vector3(), turned = new T.Vector3(), lean = { x: 0, vx: 0, z: 0, vz: 0 };
+  const narrow = (): boolean => innerWidth < innerHeight, look = { yaw: 0, pitch: -.045 }, want = { ...look }, pace = { value: 0 }, keys = new Set<string>(), way = { x: 0, y: 0, yaw: 0, pitch: 0, roll: 0 }, head = new T.Vector3(), sway = new T.Vector3(), glance = new T.Vector3(), turned = new T.Vector3(), lean = { x: 0, vx: 0, z: 0, vz: 0 };
   let hold: { x: number; y: number; far: number; at: number } | null = null, raf = 0, last = 0, shown = false, now = 0, gone = 0, speed = 3.0, breathAt = -1, calledAt = -1, tries = 0, seenAt = -1, blownAt = -9, stillAt = -1, beat = 0, grind = 0, reins = 0, near1 = 1, wide = FOV, edge = 0;
   const M = new T.Matrix4(), A = new T.Matrix4(), B = new T.Matrix4(), E = new T.Euler(0, 0, 0, 'YXZ'), eye = new T.Vector3(), box = new T.Frustum(), ball = new T.Sphere(new T.Vector3(), 1.25);
   const limit = (): void => { want.yaw = Math.max(-2.7, Math.min(2.7, want.yaw)); want.pitch = Math.max(-1.05, Math.min(.85, want.pitch)); };
@@ -100,6 +131,7 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
 
   const calm = new Calm(renderer.getContext() as WebGL2RenderingContext, { resize: () => size(), signal, pixels: CALM_PIXELS_4X });
   const size = (): void => {
+    /* on a wide screen the words stand in the open sky to the right of the arch and the bow; on a narrow one above everything */ const broad = innerWidth > innerHeight * 1.2; Object.assign(text.style, broad ? { left: 'auto', right: 'max(4.5vw, 1.25rem)', width: 'min(21ch, 40vw)' } : { left: 'max(4.5vw, 1.25rem)', right: 'auto', width: 'auto' });
     const r = slow ? 1 : calm.ratio(), w = innerWidth, h = innerHeight; renderer.setPixelRatio(r); renderer.setSize(w, h, false); camera.aspect = w / h; wide = w / h >= 1.3 ? FOV : Math.min(78, 2 * Math.atan(Math.tan(FOV * D / 2) * 1.3 / (w / h)) / D); camera.fov = 2 * Math.atan(Math.tan(wide * D / 2) * near1) / D; camera.updateProjectionMatrix(); lens.resize(Math.round(w * r), Math.round(h * r));
     ((grains.material as T.ShaderMaterial).uniforms.tall!).value = ((thrown.material as T.ShaderMaterial).uniforms.tall!).value = h * r;
   };
@@ -126,13 +158,15 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
     const hard1 = Math.min(1, Math.max(0, speed - aim) * .9 + (speed > .2 && calledAt >= 0 ? .35 : 0)); reins += (hard1 - reins) * (1 - Math.exp(-dt * 5));
     const heard = calledAt >= 0 && now - calledAt < 2.6 ? Math.sin(Math.min(1, (now - calledAt) / 2.6) * Math.PI) : 0, still = Math.sin(now * .31) * Math.sin(now * .83 + 1), nod = Math.sin(trot.y * 2 + .6) * st;
     sway.set(.035 + .05 * Math.sin(gone * 2.3 + .8) * rough + .010 * nod - .10 * reins, .05 * still - .10 * heard, tilt * 1.5 + .012 * still); turned.set(.03 - .35 * (sway.x - .035) + .02 * nod, .16 * still - .42 * heard, -.6 * sway.z);
-    close.tick(M, sway, turned);
+    for (const o of worn) if (o.name.startsWith('lap')) o.visible = look.pitch < -.12 || Math.abs(look.yaw) > 1.2;
+    close.tick(M, riding.get('horse')!.matrix, sway, turned);
     /* he himself: the body gives late, the head keeps the horizon */
     const push = -tilt * 9 + (yaw - 0) * speed * .3, fore = (aim - speed) * -.03; lean.vx += ((push * .03 - lean.x) * 40 - 7 * lean.vx) * dt; lean.x += lean.vx * dt; lean.vz += ((fore - lean.z) * 34 - 8 * lean.vz) * dt; lean.z += lean.vz * dt;
     head.copy(SEAT).applyMatrix4(M); head.x += lean.x; head.z += Math.max(-.06, Math.min(.06, lean.z)); head.y += .5 * bob * rough; const side = Math.sin(look.yaw) * -.10; eye.set(head.x + side * Math.cos(yaw), head.y, head.z - side * Math.sin(yaw));
     camera.position.copy(eye); camera.rotation.set(look.pitch + way.pitch * .55 + nose * .5 + .0016 * Math.sin(now * .9), look.yaw + yaw * .8 + .002 * Math.sin(now * .61), (way.roll + tilt) * .45); { const to = calledAt >= 0 && speed < .6 ? .80 : 1, was = near1; near1 += (to - near1) * (1 - Math.exp(-dt * .9)); if (Math.abs(near1 - was) > 1e-5) { camera.fov = 2 * Math.atan(Math.tan(wide * D / 2) * near1) / D; camera.updateProjectionMatrix(); } } /* (he looks closer at a friend, not turned: only as one narrows one's eyes) */ camera.updateMatrixWorld(); carry.value.copy(camera.matrixWorld); box.setFromProjectionMatrix(A.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     ride.value.set(x - HUB.x, way.y, z - HUB.z, speed);
-    for (const p of men) { p.sees.copy(eye); p.tick(dt, eye, (h) => { ball.center.copy(h); return box.intersectsSphere(ball); }); }
+    /* he looks at him who called, then down at the sleigh and the horse, and back */ { const t = calledAt >= 0 ? now - calledAt - 4.2 : -1, k = t > 0 ? Math.pow(Math.max(0, Math.sin(t * .95)), 3) : 0; danzas.sees.copy(eye); glance.set(-.3 * k, -.75 * k, -2.4 * k); }
+    for (const p of men) { p.sees.copy(eye); if (p === danzas) p.sees.add(glance); p.tick(dt, eye, (h) => { ball.center.copy(h); return box.intersectsSphere(ball); }); }
     /* uncalled, he comes to the rail and looks at the river: one can always still call */
     if (calledAt < 0 && gap() < 13) danzas.stop();
     if (seenAt < 0 && gap() < 30 && upon(danzas) < .13) seenAt = now;

@@ -53,7 +53,7 @@ export class Passer {
       const end = 2.80; p = Passer.shift(this.read('halt', Math.min(end, this.stood)), this.base);
       if (this.was) { this.was.t += dt * tempo; this.was.k -= dt / .30; if (this.was.k > 0) p = Passer.blend(p, Passer.shift(this.read('start', this.was.t), this.was.base), smooth(0, 1, this.was.k)); else this.was = null; }
       /* he stands, and lives: the recorded wait of another man in his trunk, his head and his arm */
-      const k = smooth(end - .7, end + .6, this.stood); if (k > 0) { const w = at(rig.motion, 'oldWait', 2.7 + (time * .9) % 9), w0 = at(rig.motion, 'oldWait', 2.7), names = rig.motion.bones; p = { ...p, at: plus(p.at, [.010 * k * wander(id, 1, time, 2.4), 0, .006 * k * wander(id, 2, time, 1.9)]), loc: p.loc.map((q, i) => { const n = names[i]!, s = (isTrunk(n) || isArm(n) ? .8 : isHead(n) ? .4 : 0) * k; if (!s) return q; const u = w0.loc[i]!, v = w.loc[i]!, d = mul([-u[0], -u[1], -u[2], u[3]] as Q, v); return mix(q, mul(q, d), s); }) }; }
+      const k = smooth(end - .7, end + .6, this.stood); if (k > 0) { const w = at(rig.motion, 'oldWait', 2.7 + (time * .9) % 9), w0 = at(rig.motion, 'oldWait', 2.7), names = rig.motion.bones; p = { ...p, at: plus(p.at, [k * (.030 * Math.sin(time * .83 + .7 * Math.sin(time * .31)) + .008 * wander(id, 1, time, 2.4)), -.006 * k * Math.abs(Math.sin(time * .83)), k * (.012 * wander(id, 2, time, 1.9) - .010)]), loc: p.loc.map((q0, i) => { const n = names[i]!, side = .030 * k * Math.sin(time * .83 - .25 + .7 * Math.sin(time * .31)), q = i === 0 ? mul(q0, about(Z, side)) : n === 'sp2' ? mul(q0, about(Z, -1.5 * side)) : q0,  s = (isTrunk(n) || isArm(n) ? .8 : isHead(n) ? .4 : 0) * k; if (!s) return q; const u = w0.loc[i]!, v = w.loc[i]!, d = mul([-u[0], -u[1], -u[2], u[3]] as Q, v); return mix(q, mul(q, d), s); }) }; }
     }
     const G = this.group, c = Math.cos(yaw), s = Math.sin(yaw), x = p.at[0] * rig.size, z = p.at[2] * rig.size; this.here.set(from[0] + x * c + z * s, 0, from[1] - x * s + z * c); const y = this.floor(this.here.x, this.here.z); this.here.y = y + 1;
     G.visible = seen(this.here); if (!G.visible) return; const far = eye.distanceTo(this.here); man.look(far < 11 ? 1 : 2);
@@ -82,7 +82,7 @@ const gentle = (id: string, seed: number, high: number, more: Partial<Gentleman[
 /** Danzas: a sapper's lieutenant-colonel, his left arm in a sling; what he had on that day nobody wrote down */
 const OFFICER: Gentleman = { ...DANZAS, hat: 'forage', suit: { ...DANZAS.suit, color: 0x565a50, collar: 0x23302a }, looks: { ...DANZAS.looks, beard: .5, shaven: 'moustache' } };
 export const TOLD: Told[] = [
-  { who: OFFICER, gait: 'start', from: [4.66, -36], yaw: 0, tempo: 1, sling: true },
+  { who: OFFICER, gait: 'start', from: [4.62, -17.4], yaw: 0, tempo: 1, sling: true },
   { who: gentle('clerk', 31, 1.68, { color: 0x4a3b2c, collar: 0x241a12, trousers: 0x2b2a2c }, { shape: { thin: .3 }, hair: 0x6a4a30, skin: 0xdab296, shaven: 'whiskers', old: .1 }), gait: 'brisk', from: [-4.62, 1.5], yaw: Math.PI, tempo: 1.04 },
   { who: gentle('merchant', 47, 1.71, { color: 0x23262e, collar: 0x15110e, trousers: 0x1f1d1c }, { shape: { fat: .5 }, hair: 0x7d766c, tips: 0xa39c90, skin: 0xd9a88c, shaven: 'whiskers', old: .5 }), gait: 'stroll', from: [-4.72, -47], yaw: 0, tempo: .93, mirror: true },
 ];

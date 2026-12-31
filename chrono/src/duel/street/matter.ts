@@ -122,7 +122,7 @@ export function matter(f: Files, shade: Shade, time: T.IUniform<number>) {
       vec3 hv = normalize(v + sun), r = reflect(-v, n); float nv = max(dot(n, v), .02), fres = pow(1. - nv, 5.);
       vec3 F = max(vec3(f0), metal * (1. + deep * a)); F += (max(vec3(1. - rough), F) - F) * fres * (K == 5 || K == 6 || K == 0 ? .25 : 1.);
       float open = clamp(dot(sky1, vec3(.33)) / .30, 0., 1.);                                       /* what sees no sky mirrors none */
-      vec3 env = heaven(normalize(vec3(r.x, max(r.y, -.02), r.z)), 1. + rough * 7.); if (K == 1 || K == 2) env = mix(env, vec3(dot(env, vec3(.3, .55, .15))) * vec3(1.05, 1., .92), .55) * (K == 1 ? .55 : 1.); if (K == 10 || K == 9) env *= .4; if (K == 7) env *= .5;
+      vec3 env = heaven(normalize(vec3(r.x, max(r.y, -.02), r.z)), 1. + rough * 7.); if (K == 1 || K == 2) env = mix(env, vec3(dot(env, vec3(.3, .55, .15))) * vec3(1.05, 1., .92), .55) * (K == 1 ? .55 : 1.); if (K == 10 || K == 9) env *= .4; if (K == 7) env *= .5; if (K == 8) env *= .3;
       col += F * env * open * (r.y < 0. ? .8 : 1.);
       col += F * ggx(max(dot(n, hv), 0.), max(rough * rough, .02)) * beam * max(nl, 0.) * s * .8;
       if (K == 0 && far < 16.) {                                                                     /* a few crystals face the sun as he moves */
