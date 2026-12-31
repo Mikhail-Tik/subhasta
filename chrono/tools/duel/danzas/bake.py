@@ -14,7 +14,7 @@ FLOOR = 0.20                          # пол саней над снегом
 EDGE = 0.62                           # левый край саней по X: что ближе — уже в санях
 CALL = 0.15                           # секунда оклика
 
-body = Body(MH, [('caucasian-male-young', 1.0)])
+body = Body(MH, [('caucasian-male-young', 0.8), ('caucasian-male-old', 0.2)], groups=('body', 'helper-l-eye', 'helper-r-eye'))   # 36 лет
 ix = body.ix
 hip = body.head[ix('upperleg01.L')][1] - body.head[ix('foot.L')][1]
 
@@ -143,7 +143,10 @@ for side, fi in feet.items():
     fwd = np.einsum('nij,j->ni', W[:, 0], [0.22 if side == 'L' else -0.22, 0.25, 1.0])
     kn = P[:, ix(f'lowerleg01.{side}')] - P[:, ix(f'upperleg01.{side}')]
     sit = ramp(seated - 0.55, seated + 0.25)
-    leg_ik(body, W, P, side, P[:, fi].copy(), sit, hint=kn * (1 - sit[:, None]) + fwd * 0.45 * sit[:, None])
+    tuck = ramp(seated - 0.1, seated + 0.6)
+    place = root + np.einsum('nij,j->ni', roty(yaw_of(W[:, 0])), [0.13 if side == 'L' else -0.13, 0, 0.40]); place[:, 1] = P[:, fi, 1] + 0.03 * np.sin(np.pi * tuck)
+    goal = P[:, fi] * (1 - tuck[:, None]) + place * tuck[:, None]
+    leg_ik(body, W, P, side, goal, np.maximum(sit, tuck), hint=kn * (1 - sit[:, None]) + fwd * 0.45 * sit[:, None])
 P = body.fk(W, root)
 for side, fi in feet.items():
     slide = [np.linalg.norm(np.diff(P[i:j, fi][:, [0, 2]], axis=0), axis=1).sum() for i, j, _ in plan[side]]
@@ -168,16 +171,143 @@ dist = np.linalg.norm((P[:, ix('head')] - VIEW)[:, [0, 2]], axis=1)
 print('до зрителя, м, по секундам:', dist[::FPS].round(2).tolist())
 print('ближе трёх метров, с:', round(float((dist < 3).sum() / FPS), 2), '· таз сидя, м:', round(float(root[-1, 1]), 2))
 
-# 6. Запись в один файл: заголовок JSON, за ним числа.
+# 6. Глаза: уходят к зрителю раньше головы и дальше неё, пока шея не довернула.
+from rot import slerp, q2m
+for sname in ('eye.L', 'eye.R'):
+    e = ix(sname); H = W[:, ix('head')]
+    fwd = H @ np.array([0, 0, 1.0])
+    to = VIEW - P[:, e]; to /= np.linalg.norm(to, axis=1, keepdims=True)
+    full = between(fwd, to)
+    ang = np.arccos(np.clip(np.sum(fwd * to, 1), -1, 1))
+    part = np.minimum(1, np.radians(27) / np.maximum(ang, 1e-6))
+    behind = ang > np.radians(150)                      # зритель за спиной: глаза идут в сторону будущего поворота
+    side = roty(np.sign(turn) * np.radians(27) * np.ones(n))
+    q = slerp(m2q(np.broadcast_to(np.eye(3), (n, 3, 3))), m2q(full), part[:, None])
+    R_eye = np.where(behind[:, None, None], side, q2m(q))
+    live = ramp(CALL, CALL + 0.08) * (1 - ramp(5.5, 5.8)) + ramp(seated - 0.3, seated)
+    W[:, e] = q2m(slerp(m2q(H), m2q(R_eye @ H), np.clip(live, 0, 1)[:, None]))
+
+# 7. Юбка шинели: цепочки из двух звеньев. Тяжёлое сукно догоняет тело, огибает ноги и сиденье и оседает.
+from coat import dress, skirt_rest, skirt_weights, smooth_weights, paint_hair, CHAINS, WAIST, SKIN, TROUSERS, BOOT, GLOVE
+rest = skirt_rest(body)                                  # (CHAINS, 3, 3)
+Wr = W[:, 0]; r0 = body.head[0]
+pivot = root[:, None, :] + np.einsum('nij,kj->nki', Wr, rest[:, 0] - r0)
+home = lambda i, j: root[i] + (rest[:, j] - r0) @ Wr[i].T
+L1 = np.linalg.norm(rest[:, 1] - rest[:, 0], axis=1); L2 = np.linalg.norm(rest[:, 2] - rest[:, 1], axis=1)
+ringd = [np.linalg.norm(rest[:, j] - np.roll(rest[:, j], -1, 0), axis=1) for j in (1, 2)]
+caps = [(ix(f'upperleg01.{s}'), ix(f'lowerleg01.{s}'), 0.115) for s in 'LR'] + [(ix(f'lowerleg01.{s}'), ix(f'foot.{s}'), 0.085) for s in 'LR']
+seat_top = root[-1, 1] - 0.10
+def collide(p, i):
+    for a, b, rad in caps:
+        A, B = P[i, a], P[i, b]; d = B - A
+        u = np.clip(((p - A) @ d) / (d @ d), 0, 1); c = A + u[:, None] * d
+        off = p - c; dist = np.linalg.norm(off, axis=1); m = dist < rad
+        p[m] = c[m] + off[m] / np.maximum(dist[m, None], 1e-6) * rad
+    p[:, 1] = np.maximum(p[:, 1], 0.03)
+    if sec[i] > seated - 0.5:                            # в санях: сиденье и спинка
+        m = p[:, 2] < root[-1, 2] + 0.30
+        p[m, 1] = np.maximum(p[m, 1], seat_top + 0.02)
+        p[:, 2] = np.maximum(p[:, 2], root[-1, 2] - 0.26)
+    return p
+SUB = 4; h = 1 / FPS / SUB
+p1 = home(0, 1).copy(); p2 = home(0, 2).copy(); q1, q2 = p1.copy(), p2.copy()
+S1 = np.zeros((n, CHAINS, 3)); S2 = np.zeros((n, CHAINS, 3))
+for i in list(np.zeros(90, int)) + list(range(n)):      # сначала дать ткани повиснуть
+    for _ in range(SUB):
+        for p, q, j in ((p1, q1, 1), (p2, q2, 2)):
+            vel = (p - q) * 0.965; q[:] = p
+            p += vel + np.array([0, -9.8, 0]) * h * h
+            p += (home(i, j) - p) * (0.035 if j == 1 else 0.012)   # крой держит колокол
+        for _ in range(5):
+            d = p1 - pivot[i]; p1[:] = pivot[i] + d / np.linalg.norm(d, axis=1, keepdims=True) * L1[:, None]
+            d = p2 - p1; p2[:] = p1 + d / np.linalg.norm(d, axis=1, keepdims=True) * L2[:, None]
+            for p, rd in ((p1, ringd[0]), (p2, ringd[1])):
+                d = np.roll(p, -1, 0) - p; l = np.linalg.norm(d, axis=1, keepdims=True)
+                want = np.clip(l, rd[:, None] * 0.55, rd[:, None] * 1.04)
+                c = d * (1 - want / l) * 0.5; p += c; p -= np.roll(c, 1, 0)
+            collide(p1, i); collide(p2, i)
+    S1[i], S2[i] = p1, p2
+down = rest[:, 1] - rest[:, 0], rest[:, 2] - rest[:, 1]
+nb = len(body.names)
+names = list(body.names); Wall = [W]; Pall = [P]
+SW = np.zeros((n, CHAINS * 2, 3, 3)); SP = np.zeros((n, CHAINS * 2, 3)); srest = np.zeros((CHAINS * 2, 3))
+for k in range(CHAINS):
+    SW[:, 2 * k] = between(np.einsum('nij,j->ni', Wr, down[0][k]), S1[:, k] - pivot[:, k]) @ Wr
+    SW[:, 2 * k + 1] = between(np.einsum('nij,j->ni', Wr, down[1][k]), S2[:, k] - S1[:, k]) @ Wr
+    SP[:, 2 * k] = pivot[:, k]; SP[:, 2 * k + 1] = S1[:, k]
+    srest[2 * k] = rest[k, 0]; srest[2 * k + 1] = rest[k, 1]
+    names += [f'skirt{k}.a', f'skirt{k}.b']
+W = np.concatenate([W, SW], 1); P = np.concatenate([P, SP], 1); bone_rest = np.concatenate([body.head, srest])
+
+# 8. Одежда и то, что из-под неё видно. Тело под шинелью не рисуется.
+main = body.si[:, 0]
+hidden = np.isin(main, [ix(b) for b in body.names if b.startswith(('spine', 'clavicle', 'upperarm', 'lowerarm'))])
+eyev = np.isin(main, [ix('eye.L'), ix('eye.R')])
+keep = ~(hidden[body.f].all(1) | eyev[body.f].any(1))
+col = np.tile(np.array(SKIN, float), (len(body.v), 1))
+for b, c in (('root', TROUSERS), ('upperleg01', TROUSERS), ('lowerleg01', TROUSERS), ('foot', BOOT), ('toe1-1', BOOT), ('wrist', GLOVE)):
+    col[np.isin(main, [i for i, nme in enumerate(body.names) if nme.split('.')[0] == b])] = c
+col = paint_hair(body, col)
+MV, MF, MC, MI, MWt = [body.v], [body.f[keep]], [col], [body.si], [body.sw]
+count = len(body.v)
+torso = ~np.isin(main, [ix(f'{b}.{s2}') for b in ('upperarm01', 'lowerarm01', 'wrist') for s2 in 'LR'])
+def nearest(v, pool):
+    idx = np.where(pool)[0]; out = np.zeros(len(v), int)
+    for a0 in range(0, len(v), 500):
+        d = ((v[a0:a0 + 500, None, :] - body.v[None, idx, :]) ** 2).sum(-1); out[a0:a0 + 500] = idx[d.argmin(1)]
+    return out
+# предплечье на перевязи в осях груди: пелерина и борт шинели его огибают
+sh, el, wr = body.head[ix('upperarm01.L')], body.head[ix('lowerarm01.L')], body.head[ix('wrist.L')]
+E = sh + np.linalg.norm(el - sh) * du / np.linalg.norm(du); Wp = E + (np.linalg.norm(wr - el) + 0.10) * df / np.linalg.norm(df)
+def bulge(v, rad):
+    for A, B in ((E, Wp), (sh, E)):
+        d = B - A; u = np.clip(((v - A) @ d) / (d @ d), 0, 1); c = A + u[:, None] * d
+        off = v - c; off[:, 1] *= 0.6; dist = np.linalg.norm(off, axis=1); m = (dist < rad) & (v[:, 2] > -0.02)
+        push = np.zeros_like(v); push[:, 2] = 1; push[:, 0] = 0.35
+        v[m] += push[m] / np.linalg.norm(push[m], axis=1, keepdims=True) * (rad - dist[m, None]) * 1.1
+    return v
+for pv, pf, pc, how in dress(body):
+    if how == 'coat':
+        up = pv[:, 1] >= WAIST - 1e-6
+        nn = nearest(pv, torso); si = body.si[nn].copy(); sw = body.sw[nn].copy()
+        ki, kw = skirt_weights(pv, nb); si[~up] = ki[~up]; sw[~up] = kw[~up]
+        pv = bulge(pv.copy(), 0.085)
+    elif how == 'near':
+        cape = pv[:, 1].max() > 1.45
+        nn = nearest(pv, np.ones(len(body.v), bool)); si = body.si[nn]; sw = body.sw[nn]
+        if cape: pv = bulge(pv.copy(), 0.105)
+    else:
+        si = np.zeros((len(pv), 4), int); si[:, 0] = ix(how); sw = np.zeros((len(pv), 4)); sw[:, 0] = 1
+    if how in ('coat', 'near'): si, sw = smooth_weights(si, sw, pf, nb + CHAINS * 2)
+    MV.append(pv); MF.append(pf + count); MC.append(np.broadcast_to(np.array(pc, float), (len(pv), 3)) if np.ndim(pc) == 1 else pc); MI.append(si); MWt.append(sw)
+    count += len(pv)
+# глазные яблоки: белок, радужка, зрачок
+for sname in ('eye.L', 'eye.R'):
+    e = ix(sname); c = body.head[e]; rad = np.linalg.norm(body.v[main == e] - c, axis=1).max()
+    th = np.concatenate([[0, 0.09, 0.17, 0.19, 0.42, 0.46, 0.5, 0.56], np.linspace(0.7, 2.2, 8)])
+    rings = [c + rad * np.stack([np.sin(t) * np.cos(np.arange(20) / 20 * 2 * np.pi), np.sin(t) * np.sin(np.arange(20) / 20 * 2 * np.pi), np.cos(t) * np.ones(20)], 1) for t in th]
+    ev = np.concatenate(rings); ef = []
+    for i in range(len(th) - 1):
+        for j in range(20):
+            a0, b0 = i * 20 + j, i * 20 + (j + 1) % 20; ef += [[a0, b0, a0 + 20], [b0, b0 + 20, a0 + 20]]
+    ec = np.repeat(np.array([(8, 8, 9), (8, 8, 9), (10, 9, 9), (78, 62, 46), (92, 76, 58), (52, 42, 34), (214, 208, 200), (226, 222, 216)] + [(228, 224, 220)] * 8, float), 20, 0)
+    si = np.zeros((len(ev), 4), int); si[:, 0] = e; sw = np.zeros((len(ev), 4)); sw[:, 0] = 1
+    MV.append(ev); MF.append(np.array(ef) + count); MC.append(ec); MI.append(si); MWt.append(sw); count += len(ev)
+MV = np.concatenate(MV); MF = np.concatenate(MF); MC = np.concatenate(MC); MI = np.concatenate(MI); MWt = np.concatenate(MWt)
+used = np.unique(MF); remap = -np.ones(len(MV), int); remap[used] = np.arange(len(used))
+MV, MC, MI, MWt, MF = MV[used], MC[used], MI[used], MWt[used], remap[MF]
+print('вершин:', len(MV), 'треугольников:', len(MF), 'костей:', len(names))
+
+# 9. Запись в один файл: заголовок JSON, за ним числа.
 blobs = []; off = 0
-meta = {'bones': body.names, 'parent': body.parent, 'frames': n, 'fps': FPS, 'view': VIEW.tolist(), 'seat': SEAT.tolist(), 'floor': FLOOR, 'call': CALL}
+meta = {'stepIn': t1 / FPS, 'seated': seated, 'bones': names, 'frames': n, 'fps': FPS, 'view': VIEW.tolist(), 'seat': SEAT.tolist(), 'floor': FLOOR, 'call': CALL}
 def put(name, arr):
     global off
     b = arr.tobytes(); pad = (-len(b)) % 4
     meta[name] = [off, arr.size]; blobs.append(b + b'\0' * pad); off += len(b) + pad
-put('pos', body.v.astype('<f4')); put('index', body.f.astype('<u2'))
-put('skinIndex', body.si.astype('u1')); put('skinWeight', np.round(body.sw * 255).astype('u1'))
-put('rest', body.head.astype('<f4'))
+put('pos', MV.astype('<f4')); put('index', MF.astype('<u2')); put('color', np.round(MC).astype('u1'))
+put('skinIndex', MI.astype('u1')); put('skinWeight', np.round(MWt / MWt.sum(1, keepdims=True) * 255).astype('u1'))
+put('rest', bone_rest.astype('<f4'))
 q = m2q(W)
 for b in range(q.shape[1]):  # без перескока знака между кадрами
     for i in range(1, n):

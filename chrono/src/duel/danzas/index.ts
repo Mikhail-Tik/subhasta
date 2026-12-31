@@ -29,13 +29,13 @@ export interface Danzas {
 
 interface Head {
   bones: string[];
-  parent: number[];
   frames: number;
   fps: number;
   view: [number, number, number];
   seat: [number, number, number];
   pos: [number, number];
   index: [number, number];
+  color: [number, number];
   skinIndex: [number, number];
   skinWeight: [number, number];
   rest: [number, number];
@@ -62,9 +62,10 @@ export async function createDanzas(url: string = new URL('./danzas.dat', import.
   geometry.setIndex(new THREE.BufferAttribute(new Uint16Array(file, base + head.index[0], head.index[1]), 1));
   geometry.setAttribute('skinIndex', new THREE.BufferAttribute(new Uint8Array(file, base + head.skinIndex[0], head.skinIndex[1]), 4));
   geometry.setAttribute('skinWeight', new THREE.BufferAttribute(new Uint8Array(file, base + head.skinWeight[0], head.skinWeight[1]), 4, true));
+  geometry.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(file, base + head.color[0], head.color[1]), 3, true));
   geometry.computeVertexNormals();
 
-  const material = new THREE.MeshStandardMaterial({ color: 0x8c8c8c, roughness: 0.82, metalness: 0 });
+  const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, metalness: 0, side: THREE.DoubleSide });
   const mesh = new THREE.SkinnedMesh(geometry, material);
   mesh.frustumCulled = false;
   mesh.castShadow = true;
