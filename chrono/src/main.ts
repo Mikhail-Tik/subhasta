@@ -2381,6 +2381,12 @@ if (host && /^#gagarin(-1961)?$/.test(location.hash)) {
 } else if (host && location.hash === '#mendeleev-son') {
   /* «Менделеев, 1869»: the dream of the table (board MEN-1) */
   import('./mendeleev').then((m) => m.mendeleev(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Сон не открылся. Обновите страницу.'; });
+} else if (host && location.hash === '#duel') {
+  /* «Дуэль Пушкина, глазами Данзаса» (board DP-1): a place of its own, read only when it is asked for */
+  import('./duel').then((m) => m.duel(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Место дуэли не открылось. Обновите страницу.'; });
+} else if (host && location.hash === '#duel-ulica') {
+  /* the same day, a quarter to one: the chain bridge, where Pushkin calls to him out of the sleigh (board DP-2) */
+  import('./duel/street').then((m) => m.street(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Улица не открылась. Обновите страницу.'; });
 } else if (host) {
   /* the cartridge: its core first — the film is drawn from it — and its shelves when something asks for them, files beside the page */
   const era = window.__CHRONO_ERA && ERAS.eras[window.__CHRONO_ERA] ? window.__CHRONO_ERA : ERAS.default;

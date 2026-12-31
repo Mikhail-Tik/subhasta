@@ -1,0 +1,502 @@
+{
+ "checked": "2026-12-29",
+ "sounds": [
+  {
+   "file": "airhiss.flac",
+   "item": "https://archive.org/details/SSE_Library_WATER",
+   "name": "WATRStm_Steam or air hissing_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "шипение пара или воздуха",
+   "used": [
+    "hiss"
+   ]
+  },
+  {
+   "file": "br1.flac",
+   "item": "https://archive.org/details/Red_Library_Voices_Men_1",
+   "name": "R15-52-Man Breathing In and Out.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "мужчина вдыхает и выдыхает",
+   "used": [
+    "breath-in",
+    "breath-out"
+   ]
+  },
+  {
+   "file": "cloth2.flac",
+   "item": "https://archive.org/details/Red_Library_Foley_Props_3",
+   "name": "R26-10-Shaking Heavy Cloth.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "встряхивают тяжёлую ткань",
+   "used": [
+    "cloth",
+    "rustle"
+   ]
+  },
+  {
+   "file": "door_hut.src",
+   "item": "https://archive.org/details/aporee_46305_52604",
+   "name": "thehutatwatertower.wav",
+   "by": "alas23/sala, Утена, Литва, 18 сентября 2019",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "двери старой деревянной хибары хлопают на ветру",
+   "used": [
+    "door-hut"
+   ]
+  },
+  {
+   "file": "fi_dusk.src",
+   "item": "https://archive.org/details/aporee_51228_58465",
+   "name": "20201004RolleyLakePark.mp3",
+   "by": "speltier, Роллей-Лейк, Канада, 3 октября 2020",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "костёр в сумерках",
+   "used": [
+    "campfire-2"
+   ]
+  },
+  {
+   "file": "fi_lit.src",
+   "item": "https://archive.org/details/aporee_43670_49721",
+   "name": "smallfireplace.wav",
+   "by": "alas23/sala, Литва, 12 апреля 2019",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "маленький костёр, вокруг птицы",
+   "used": [
+    "spark"
+   ]
+  },
+  {
+   "file": "fi_marley.src",
+   "item": "https://archive.org/details/aporee_40321_46050",
+   "name": "marleylagoonfire.mp3",
+   "by": "Jeremy Hegge, Роял-парк, Новый Южный Уэльс, 26 мая 2018",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "небольшой костёр под деревьями",
+   "used": [
+    "campfire",
+    "spark"
+   ]
+  },
+  {
+   "file": "flint.flac",
+   "item": "https://archive.org/details/SSE_Library_GUNS",
+   "name": "GUNAntq_Flintlock fire_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "выстрел из кремнёвого ружья",
+   "used": [
+    "shot"
+   ]
+  },
+  {
+   "file": "gate_marsh.src",
+   "item": "https://archive.org/details/aporee_55554_63501",
+   "name": "14921611Westwoodmarshgatecreakstrongwindsedit.mp3",
+   "by": "Peter Cusack, Уэствудское болото, Англия, 29 января 2022",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "деревянная калитка скрипит на ветру",
+   "used": [
+    "gate-creak"
+   ]
+  },
+  {
+   "file": "glassbreak.flac",
+   "item": "https://archive.org/details/SSE_Library_GLASS",
+   "name": "GLASCrsh_Small glass breaks_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "мелкое стекло бьётся и сыплется",
+   "used": [
+    "crack",
+    "grains"
+   ]
+  },
+  {
+   "file": "glasslab.flac",
+   "item": "https://archive.org/details/aporee_70353_82019",
+   "name": null,
+   "by": "collettivocromocinque, мастерская стекла Элизы Бонифачо, Куорнье",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "работа в мастерской стекла",
+   "used": [
+    "glass"
+   ]
+  },
+  {
+   "file": "lap_lake.src",
+   "item": "https://archive.org/details/aporee_55366_63266",
+   "name": "20220105LacdeButgenbachPCMD100Wide.wav",
+   "by": "Flavien Gillié, озеро Бютгенбах, 5 января 2022",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "мелкая волна у берега озера",
+   "used": [
+    "shore"
+   ]
+  },
+  {
+   "file": "lap_vltava.src",
+   "item": "https://archive.org/details/aporee_56670_64826",
+   "name": "15371423Vlatavalandingstageedit.mp3",
+   "by": "Peter Cusack, Прага, 7 апреля 2022",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "рябь Влтавы у причала",
+   "used": [
+    "ripple"
+   ]
+  },
+  {
+   "file": "mattress.src",
+   "item": "https://archive.org/details/aporee_64564_74510",
+   "name": "pumper.mp3",
+   "by": "maciej janasik, Барселона, 14 июня 2024",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "насосом надувают матрас",
+   "used": [
+    "bellows"
+   ]
+  },
+  {
+   "file": "metalstone.wav",
+   "item": "https://archive.org/details/SSE_Library_METAL",
+   "name": "METLCrsh_Heavy metal objets crashing on stone floor;_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "тяжёлый металл на каменном полу",
+   "used": [
+    "tongs-down"
+   ]
+  },
+  {
+   "file": "miscmetal.wav",
+   "item": "https://archive.org/details/SSE_Library_METAL",
+   "name": "METLImpt_Misc metal hitting metal; good tone; bad_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "металл о металл",
+   "used": [
+    "grip"
+   ]
+  },
+  {
+   "file": "musket.flac",
+   "item": "https://archive.org/details/SSE_Library_GUNS",
+   "name": "GUNAntq_Musket shots_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "выстрелы из мушкета",
+   "used": [
+    "shot"
+   ]
+  },
+  {
+   "file": "pen.flac",
+   "item": "https://archive.org/details/Red_Library_Foley_Props_1",
+   "name": "R09-64-Pen or Tape Scratches.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "царапанье пера",
+   "used": [
+    "scratch"
+   ]
+  },
+  {
+   "file": "pour1.flac",
+   "item": "https://archive.org/details/Red_Library_Water_2",
+   "name": "R29-25-Pouring Water into Bottles.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "воду льют в бутыли",
+   "used": [
+    "pour",
+    "pour-2"
+   ]
+  },
+  {
+   "file": "roar.flac",
+   "item": "https://archive.org/details/SSE_Library_FIRE",
+   "name": "FIREBurn_Fire burning with rumble; without crackle_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "ровный гул огня",
+   "used": [
+    "draught"
+   ]
+  },
+  {
+   "file": "slide.flac",
+   "item": "https://archive.org/details/SSE_Library_METAL",
+   "name": "METLFric_Sliding metal scrapes_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "металл скользит",
+   "used": [
+    "scrape"
+   ]
+  },
+  {
+   "file": "sn_alaska.src",
+   "item": "https://archive.org/details/aporee_70982_82777",
+   "name": "STE07820260219224727.flac",
+   "by": "isaiahbowenkarlyn, водохранилище Кабин-Крик, Аляска, 18 февраля 2026",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "шаги по снегу на льду",
+   "used": [
+    "snow"
+   ]
+  },
+  {
+   "file": "sortcups.src",
+   "item": "https://archive.org/details/aporee_66902_77410",
+   "name": "cupsror.mp3",
+   "by": "maciej janasik, Познань, 21 января 2025",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "на кухне разбирают кружки",
+   "used": [
+    "pot-stone"
+   ]
+  },
+  {
+   "file": "sow/110_steel_hot-to-water_4bar.wav",
+   "item": "https://archive.org/details/sow-blacksmith-ed1",
+   "name": "misc/steel/110_steel_hot-to-water_4bar.wav",
+   "by": "Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "раскалённое железо опускают в воду",
+   "used": [
+    "quench"
+   ]
+  },
+  {
+   "file": "sow/16_lokomo-a-100kg_1-red-glow4_4bar.wav",
+   "item": "https://archive.org/details/sow-blacksmith-ed1",
+   "name": "anvil/16_lokomo-a-100kg_1-red-glow4_4bar.wav",
+   "by": "Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "молот по раскалённому железу на наковальне, красный жар",
+   "used": [
+    "anvil"
+   ]
+  },
+  {
+   "file": "sow/17_lokomo-a-100kg_1-yellow-glow4_4bar.wav",
+   "item": "https://archive.org/details/sow-blacksmith-ed1",
+   "name": "anvil/17_lokomo-a-100kg_1-yellow-glow4_4bar.wav",
+   "by": "Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "молот по раскалённому железу на наковальне, жёлтый жар",
+   "used": [
+    "anvil"
+   ]
+  },
+  {
+   "file": "sow/18_lokomo-a-100kg_1-white-glow4_4bar.wav",
+   "item": "https://archive.org/details/sow-blacksmith-ed1",
+   "name": "anvil/18_lokomo-a-100kg_1-white-glow4_4bar.wav",
+   "by": "Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "молот по раскалённому железу на наковальне, белый жар",
+   "used": [
+    "anvil"
+   ]
+  },
+  {
+   "file": "sow/55_forge_1-adding-coal_1bar.wav",
+   "item": "https://archive.org/details/sow-blacksmith-ed1",
+   "name": "forge/55_forge_1-adding-coal_1bar.wav",
+   "by": "Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "в горн подсыпают уголь",
+   "used": [
+    "coal-add",
+    "pot-coals"
+   ]
+  },
+  {
+   "file": "sow/58_forge_1-coal-burning_8bar.wav",
+   "item": "https://archive.org/details/sow-blacksmith-ed1",
+   "name": "forge/58_forge_1-coal-burning_8bar.wav",
+   "by": "Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "уголь горит в кузнечном горне",
+   "used": [
+    "coal",
+    "coals",
+    "coals-near",
+    "forge"
+   ]
+  },
+  {
+   "file": "sow/60_forge_coal-burning-fan-close_4bar.wav",
+   "item": "https://archive.org/details/sow-blacksmith-ed1",
+   "name": "forge/60_forge_coal-burning-fan-close_4bar.wav",
+   "by": "Ээро Юли-Ваккури и Йессе Сипола (Ore.e Refineries), кузница Сиполы под Турку, 2017",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "уголь горит в кузнечном горне под дутьём, вблизи",
+   "used": [
+    "coal"
+   ]
+  },
+  {
+   "file": "tools_stone.flac",
+   "item": "https://archive.org/details/Red_Library_Tools",
+   "name": "R26-21-Metal Hand Tools on Stone.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "железный инструмент по камню",
+   "used": [
+    "tongs-down",
+    "tongs-up"
+   ]
+  },
+  {
+   "file": "u_barrel.flac",
+   "item": "https://archive.org/details/SSE_Library_WOOD",
+   "name": "IMPACT/WOODImpt_Wooden barrel drop; several_CS_USC.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "роняют деревянную бочку",
+   "used": [
+    "bucket"
+   ]
+  },
+  {
+   "file": "u_doors.flac",
+   "item": "https://archive.org/details/GOLD_TAPE_31_Doors",
+   "name": "G31-08-Wooden Door Sounds.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "деревянная дверь",
+   "used": [
+    "door-shut"
+   ]
+  },
+  {
+   "file": "u_hardware.flac",
+   "item": "https://archive.org/details/Red_Library_Doors",
+   "name": "R30-22-Wood Door Hardware Variety.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "ручка, щеколда, стук в деревянную дверь",
+   "used": [
+    "knock",
+    "latch"
+   ]
+  },
+  {
+   "file": "u_heavy.flac",
+   "item": "https://archive.org/details/Red_Library_Water_2",
+   "name": "R27-12-Heavy Splashing in Water.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "сильный плеск в воде",
+   "used": [
+    "splashing"
+   ]
+  },
+  {
+   "file": "u_mud.flac",
+   "item": "https://archive.org/details/Red_Library_Animals_Horses_4",
+   "name": "R23-63-Horses in Mud.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "лошади идут по грязи",
+   "used": [
+    "hooves-mud"
+   ]
+  },
+  {
+   "file": "u_mudstep.flac",
+   "item": "https://archive.org/details/Red_Library_Footsteps_4",
+   "name": "R25-21-Muddy Footsteps with Bridle Rattles.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "шаги по грязи, брякает узда",
+   "used": [
+    "mud-bridle"
+   ]
+  },
+  {
+   "file": "u_outbreath.flac",
+   "item": "https://archive.org/details/Red_Library_Voices_Men_1",
+   "name": "R15-33-Man Out of Breath.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "мужчина запыхался",
+   "used": [
+    "gasp"
+   ]
+  },
+  {
+   "file": "u_pourtub.flac",
+   "item": "https://archive.org/details/Red_Library_Water_2",
+   "name": "R27-10-Water Pours into Tub.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "воду льют в чан",
+   "used": [
+    "bucket-pour"
+   ]
+  },
+  {
+   "file": "u_pulley.flac",
+   "item": "https://archive.org/details/GOLD_TAPE_27_Creaks",
+   "name": "G27-04-Wood Pulley Creak.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "скрипит деревянный блок",
+   "used": [
+    "windlass"
+   ]
+  },
+  {
+   "file": "u_tub.flac",
+   "item": "https://archive.org/details/Red_Library_Water_2",
+   "name": "R27-11-Water Splash Into and Out of Tub..flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "человека окунают в чан и поднимают из воды",
+   "used": [
+    "drip",
+    "plunge",
+    "rise"
+   ]
+  },
+  {
+   "file": "u_wbreath.flac",
+   "item": "https://archive.org/details/Red_Library_Voices_Women",
+   "name": "R15-55-Woman Breathing.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "женщина дышит",
+   "used": [
+    "breath-woman"
+   ]
+  },
+  {
+   "file": "u_wood2.flac",
+   "item": "https://archive.org/details/GOLD_TAPE_38_Horses",
+   "name": "G38-05-Horse Walks on Wood Floor.flac",
+   "by": "звуковой архив USC (Sunset Editorial, Red Library), оцифровка Крейга Смита (Craig Smith)",
+   "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "what": "лошадь идёт по доскам",
+   "used": [
+    "hoof-boards"
+   ]
+  },
+  {
+   "file": "wi_blizz.src",
+   "item": "https://archive.org/details/aporee_59354_68115",
+   "name": "blizzardplane.flac",
+   "by": "alas23/sala, Грибеляй, Литва, 4 марта 2023",
+   "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "what": "метель",
+   "used": [
+    "wind"
+   ]
+  }
+ ]
+}

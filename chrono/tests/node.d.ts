@@ -20,6 +20,7 @@ declare module 'node:child_process' {
   export function execFileSync(file: string, args?: string[], options?: { stdio?: 'pipe'; env?: Record<string, string | undefined> }): Uint8Array;
 }
 declare module 'node:zlib' {
+  export function gunzipSync(data: Uint8Array): Uint8Array;
   export function gzipSync(data: string | Uint8Array): Uint8Array;
 }
 declare module 'node:os' {

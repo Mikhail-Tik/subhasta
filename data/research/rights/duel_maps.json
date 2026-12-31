@@ -1,0 +1,116 @@
+{
+ "asof": "2026-12-29",
+ "what": "Карты сцены «Дуэль Пушкина» (chrono/src/duel). Это не чужие изображения: их считают программы проекта. Портретов среди них нет: маска 1837 года и гравюра Райта служили только образцом для лица и на сайте не показаны.",
+ "items": [
+  {
+   "key": "far",
+   "file": "chrono/src/duel/far.webp",
+   "title": "Дуэль Пушкина: деревья для дальнего леса",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/duel, Blender)",
+   "used": "chrono/src/duel (ChronoGlobe, дуэль Пушкина)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "light-bare",
+   "file": "chrono/src/duel/light-bare.webp",
+   "title": "Дуэль Пушкина: свет на снегу до первого шага",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/duel, Blender)",
+   "used": "chrono/src/duel (ChronoGlobe, дуэль Пушкина)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "light-dantes",
+   "file": "chrono/src/duel/light-dantes.webp",
+   "title": "Дуэль Пушкина: свет на Дантесе",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/duel, Blender). Outside parts, all CC0 1.0: MakeHuman HM08 and Skins 02 (MargaretToigo), cloth relief from Poly Haven",
+   "used": "chrono/src/duel (ChronoGlobe, дуэль Пушкина)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "light-darchiac",
+   "file": "chrono/src/duel/light-darchiac.webp",
+   "title": "Дуэль Пушкина: свет на виконте д'Аршиаке",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/duel, Blender). Outside parts, all CC0 1.0: MakeHuman HM08 and Skins 02 (MargaretToigo), cloth relief from Poly Haven",
+   "used": "chrono/src/duel (ChronoGlobe, дуэль Пушкина)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "light-greatcoat",
+   "file": "chrono/src/duel/light-greatcoat.webp",
+   "title": "Дуэль Пушкина: свет на шинели Данзаса",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/duel, Blender)",
+   "used": "chrono/src/duel (ChronoGlobe, дуэль Пушкина)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "light-laid",
+   "file": "chrono/src/duel/light-laid.webp",
+   "title": "Дуэль Пушкина: свет на снегу вокруг брошенной шинели",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/duel, Blender)",
+   "used": "chrono/src/duel (ChronoGlobe, дуэль Пушкина)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "light-pushkin",
+   "file": "chrono/src/duel/light-pushkin.webp",
+   "title": "Дуэль Пушкина: свет на Пушкине",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/duel, Blender). Outside parts, all CC0 1.0: MakeHuman HM08 and Skins 02 (MargaretToigo), cloth relief from Poly Haven",
+   "used": "chrono/src/duel (ChronoGlobe, дуэль Пушкина)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "light-second",
+   "file": "chrono/src/duel/light-second.webp",
+   "title": "Дуэль Пушкина: свет на второй шинели",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/duel, Blender)",
+   "used": "chrono/src/duel (ChronoGlobe, дуэль Пушкина)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "light-way",
+   "file": "chrono/src/duel/light-way.webp",
+   "title": "Дуэль Пушкина: свет на снегу, когда тропа готова",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/duel, Blender)",
+   "used": "chrono/src/duel (ChronoGlobe, дуэль Пушкина)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "needles",
+   "file": "chrono/src/duel/needles.webp",
+   "title": "Дуэль Пушкина: еловая лапа",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/duel, Blender)",
+   "used": "chrono/src/duel (ChronoGlobe, дуэль Пушкина)",
+   "read": "2026-12-29"
+  },
+  {
+   "key": "street-sky",
+   "file": "chrono/src/duel/street/sky.webp",
+   "title": "Небо над Цепным мостом 27 января 1837 года, первый час дня: синева посчитана Blender по высоте солнца, облака нарисованы программой",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/duel, Blender)",
+   "used": "chrono/src/duel (ChronoGlobe, дуэль Пушкина)",
+   "read": "2026-12-29"
+  }
+ ]
+}
