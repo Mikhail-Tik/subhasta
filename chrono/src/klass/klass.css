@@ -41,7 +41,8 @@ html.kl-still{overflow:hidden}
 .kl-quarters{display:flex;flex-wrap:wrap;gap:8px}
 .kl .kl-quarters button{min-height:48px;padding:0 20px;border-color:transparent;background:var(--soft)}
 .kl .kl-quarters button[aria-pressed=true]{background:var(--hot);color:var(--bg)}
-.kl .kl-quarters [data-over]{outline:3px solid var(--hot);outline-offset:3px}
+.kl .kl-quarters [data-over]{outline:3px solid var(--hot);outline-offset:3px;background:var(--bg)}
+.kl .kl-quarters [data-over][aria-pressed=true]{outline:none;background:var(--hot)}
 .kl-subjects{display:flex;flex-wrap:wrap;gap:4px 22px}
 .kl .kl-subjects button,.kl .kl-quiet{min-height:44px;padding:0;border:0;border-radius:0;color:var(--dim);font-weight:450}
 .kl .kl-subjects button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px var(--hot)}
@@ -62,8 +63,9 @@ html.kl-still{overflow:hidden}
 .kl-list li:last-child{border-bottom:1px solid var(--line)}
 .kl-what{flex:1 1 0;display:grid}
 .kl-what b{font-weight:600}
-.kl-grip{flex:none;width:44px;height:44px;margin-left:-12px;touch-action:none;cursor:grab;background:radial-gradient(circle,var(--dim) 2px,#0000 2.6px) 50% 50%/9px 9px content-box no-repeat;padding:9px 13px;background-repeat:repeat}
+.kl-grip{flex:none;width:44px;height:44px;margin-left:-13px;padding:8.5px 13px;touch-action:none;cursor:grab;background:radial-gradient(circle,var(--dim) 2px,#0000 2.6px) 0 0/9px 9px content-box content-box}
 .kl-list li[data-drag]{z-index:3;border-color:transparent;border-radius:12px;box-shadow:0 0 0 1.5px var(--ink);cursor:grabbing;pointer-events:none}
+.kl-list li[data-away]{opacity:.3}   /* над четвертями строка прозрачна: видно, куда она ляжет */
 .kl-list li[data-mark]::after{content:'';position:absolute;left:0;right:0;height:4px;border-radius:2px;background:var(--hot)}
 .kl-list li[data-mark=top]::after{top:-2px}
 .kl-list li[data-mark=bottom]::after{bottom:-2px}
@@ -114,7 +116,7 @@ html.kl-still{overflow:hidden}
 .kl-sheet .kl-lead{margin-top:18px}
 .kl-sheet section,.kl .kl-sheet section+section{margin-top:40px}
 .kl-sheet h2{margin-bottom:12px;font-size:26px}
-.kl-sheet p+p{margin-top:8px}
+.kl-sheet p+p,.kl-sheet p+ol,.kl-sheet ol+p{margin-top:8px}
 .kl-sheet ol,.kl-sheet ul{margin:0;padding-left:1.4em}
 .kl-sheet li+li{margin-top:14px}
 .kl-sheet li li+li,.kl-sheet ul li+li{margin-top:4px}
@@ -135,6 +137,8 @@ html.kl-still{overflow:hidden}
   .kl-hero{aspect-ratio:16/10}
   .kl-stack .kl-acts,.kl-box .kl-acts{width:100%}
   .kl-stack .kl-acts>*,.kl-box .kl-acts>*{flex:1 1 100%}
+  .kl-editor .kl-acts{gap:8px}
+  .kl-editor .kl-acts .kl-small{padding:4px 11px}
   .kl .kl-quarters button{flex:1 1 calc(50% - 8px);padding:0 8px}
 }
 @media print{
@@ -144,7 +148,9 @@ html.kl-still{overflow:hidden}
   .kl main{padding:0;max-width:none}
   .kl h1{font-size:28px}.kl .kl-lead{font-size:15px}.kl .small{font-size:11.5px}.kl-sheet h2{font-size:16px;margin-bottom:6px}
   .kl-sheet section,.kl .kl-sheet section+section{margin-top:18px}
-  .kl-sheet{max-width:none}
+  .kl-sheet,.kl .kl-sheet p{max-width:none}
+  .kl-write{height:34px}
+  .kl-sheet li+li{margin-top:9px}
   .kl-sheet li,.kl-sheet tr{break-inside:avoid}
   .kl-sheet h2{break-after:avoid}
   .kl-sheet th,.kl-sheet td{padding:5px 0}

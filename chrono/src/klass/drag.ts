@@ -14,6 +14,7 @@ export function dragRows(list: HTMLElement, quarters: HTMLElement, onRow: (id: s
       row.style.transform = `translate(${x - x0}px,${y - y0 + scrollY - top0}px)`;
       clear();
       after = undefined;
+      row.toggleAttribute('data-away', y < quarters.getBoundingClientRect().bottom + row.offsetHeight / 2);
       quarter = [...quarters.querySelectorAll<HTMLElement>('[data-q]')].find((b) => { const r = b.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }) ?? null;
       if (quarter) { quarter.dataset.over = ''; return; }
       const others = rows().filter((r) => r !== row), box = list.getBoundingClientRect();
@@ -43,6 +44,7 @@ export function dragRows(list: HTMLElement, quarters: HTMLElement, onRow: (id: s
       const q = quarter, a = after;
       clear();
       delete row.dataset.drag;
+      row.removeAttribute('data-away');
       row.style.transform = '';
       if (!on || !keep) return;
       if (q) onQuarter(id, +q.dataset.q!); else if (a !== undefined) onRow(id, { after: a });
