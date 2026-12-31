@@ -4,7 +4,7 @@ import type { Cut } from './audio';
 export interface Actions {play:(cut:Cut)=>void; next:()=>void}
 export function article(root:HTMLElement,act:Actions) {
   const fixed=new Set<number>();
-  let selected=-1;
+  let selected=-1,wrong=0;
   const order=[2,0,3,1];
   root.innerHTML=`<div class="ga-post">
     <div class="ga-dawn">Ночь позади. В сентябре Академия печатает сообщение о галлии.</div>
@@ -40,10 +40,40 @@ export function article(root:HTMLElement,act:Actions) {
   const message=root.querySelector<HTMLElement>('.ga-pair')!;
   const post=root.querySelector<HTMLElement>('.ga-post')!;
   const papers=root.querySelector<HTMLElement>('.ga-papers')!;
-  post.querySelector('button')!.onclick=()=>{
-    post.hidden=true;papers.hidden=message.hidden=false;root.dataset.stage='compare';
+  // The issue from the post is the same sheet that lies down on the left. It
+  // moves there while its cover turns into the printed page, and the notebook
+  // is pushed in beside it. Both sheets follow one path, so no edge jumps.
+  let moves:Animation[]=[];
+  const settle=()=>{for(const a of moves)a.cancel();moves=[];};
+  function open(){
+    if(root.dataset.stage==='compare')return;
+    settle();
+    const cover=post.querySelector<HTMLElement>('.ga-leaf')!,page=papers.querySelector<HTMLElement>('.ga-print')!;
+    papers.hidden=message.hidden=false;root.dataset.stage='compare';
     act.play('page');reset();
-  };
+    const w=(el:HTMLElement)=>el.offsetWidth,h=(el:HTMLElement)=>el.offsetHeight;
+    const a=cover.getBoundingClientRect(),b=page.getBoundingClientRect();
+    const dx=b.x+b.width/2-a.x-a.width/2,dy=b.y+b.height/2-a.y-a.height/2;
+    const base=(el:HTMLElement)=>getComputedStyle(el).transform;
+    const sx=w(page)/w(cover),sy=h(page)/h(cover),timing={duration:1150,easing:'cubic-bezier(.45,.05,.25,1)'};
+    const from=(x:number,y:number,u:number,v:number,el:HTMLElement)=>`translate(${x}px,${y}px) ${base(el)} scale(${u},${v})`;
+    const run=(el:HTMLElement,frames:Keyframe[],options:KeyframeAnimationOptions=timing)=>{
+      const m=el.animate(frames,{fill:'both',...options});moves.push(m);return m;
+    };
+    run(cover,[{transform:from(0,0,1,1,cover)},{transform:from(dx,dy,sx,sy,cover)}]);
+    run(page,[{transform:from(-dx,-dy,1/sx,1/sy,page)},{transform:from(0,0,1,1,page)}]);
+    run(cover,[{opacity:1},{opacity:1,offset:.12},{opacity:0,offset:.72},{opacity:0}],{duration:1150});
+    for(const el of post.querySelectorAll<HTMLElement>('.ga-dawn,.ga-instruction'))run(el,[{opacity:1},{opacity:0}],{duration:380});
+    const upright=root.clientWidth<root.clientHeight;
+    run(papers.querySelector<HTMLElement>('.ga-record')!,[{translate:upright?'8% 130%':'125% 9%',rotate:'7deg'},{translate:'0 0',rotate:'0deg'}],
+      {duration:1000,delay:260,easing:'cubic-bezier(.2,.7,.2,1)'});
+    run(papers.querySelector<HTMLElement>('.ga-pencil')!,[{opacity:0},{opacity:1}],{duration:420,delay:900});
+    run(message,[{opacity:0},{opacity:1}],{duration:420,delay:820});
+    post.classList.add('ga-gone');
+    moves[0].onfinish=()=>{post.hidden=true;};
+    Promise.all(moves.map(m=>m.finished)).then(settle,()=>{});
+  }
+  post.querySelector('button')!.onclick=open;
   const notes=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-right]'));
   const print=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-left]'));
   const cell=root.querySelector<HTMLElement>('.ga-cell b')!;
@@ -72,6 +102,7 @@ export function article(root:HTMLElement,act:Actions) {
     if(!fixed.size&&order[from]!==0){message.textContent='Сначала сравни атомные массы';return;}
     const n=order[from];
     if(n!==to){
+      wrong++;
       message.textContent=evidence[to].theory+' и '+evidence[n].value+' — о разных свойствах';
       selected=from;render();return;
     }
@@ -116,12 +147,14 @@ export function article(root:HTMLElement,act:Actions) {
     print[i].onclick=()=>{if(fixed.size===4)return;if(selected>=0)place(selected,i);else message.textContent='Сначала возьми запись о галлии';};
   });
   function mail(){
+    settle();post.classList.remove('ga-gone');
     root.dataset.stage='post';post.hidden=false;papers.hidden=message.hidden=true;
     reset();
   }
   mail();
-  return {mail,advance(){
-    if(!post.hidden){post.querySelector('button')!.click();return;}
+  return {mail,misses:()=>wrong,advance(){
+    if(root.dataset.stage==='post'){open();return;}
+    if(!post.hidden)return;
     if(fixed.size===4){act.next();return;}
     place(order.indexOf(fixed.size),fixed.size);
   }};
