@@ -124,7 +124,7 @@ for s in 'LR':
 
 # hair: it grows where hair grows on this very head, is combed back and falls with the weight of the way he lies
 hm = bpy.data.materials.new('hair'); hm.use_nodes = True; t = hm.node_tree; h = t.nodes.new('ShaderNodeBsdfHairPrincipled'); h.parametrization = 'COLOR'
-h.inputs['Color'].default_value = srgb(0x2b2420); h.inputs['Roughness'].default_value = .32; h.inputs['Radial Roughness'].default_value = .5
+h.inputs['Color'].default_value = tuple(x + (y - x) * lift for x, y in zip(srgb(0x2b2420), srgb(0x43352a))); h.inputs['Roughness'].default_value = .32; h.inputs['Radial Roughness'].default_value = .5
 [setattr(x, 'default_value', .20) for x in h.inputs if x.name == 'Random Color']
 t.links.new(h.outputs[0], next(n for n in t.nodes if n.type == 'OUTPUT_MATERIAL').inputs[0])
 d = bpy.context.evaluated_depsgraph_get(); d.update()
@@ -161,16 +161,25 @@ for up, lie, n in verts:
     x, y, z = up.x, up.y, up.z                         # the standing head: the face looks along −y, 1.409 the neck, 1.744 the crown
     hair = z > 1.665 + .030 * max(0, -y / .10) or (y > -.045 and z > 1.560 and (z > 1.60 + .5 * max(0, -y)))
     beard = y < -.052 and 1.475 < z < 1.565 and not (z > 1.542 and abs(x) < .012)
-    if not (hair or beard) or any((lie - q).length < (.0066 if hair else .008) for q in seen): continue
+    # the face is seen once he lifts it: a moustache, brows and a fuller beard then, in soft shadow. No portrait is followed
+    lip = pose >= 0 and y < -.07 and 1.553 < z < 1.574 and abs(x) < .034
+    brow = pose >= 0 and y < -.05 and .012 < abs(x) < .046 and abs(z - (1.6435 - .12 * max(0, abs(x) - .03))) < .0045
+    if brow or lip:
+        if any((lie - q).length < .003 for q in seen): continue
+        seen.append(lie.copy()); side = 1 if x > 0 else -1
+        way = turnH @ (Vector((side, .25, .10)) if brow else Vector((side * (.4 + abs(x) * 25), -.25, -.9)))
+        lock(lie, n, way.normalized(), .013 if brow else .026, .0016 if brow else .0024, 12 if brow else 20, 0 if brow else .1, .001)
+        continue
+    if not (hair or beard) or any((lie - q).length < ((.0066 if hair else .008) if pose < 0 or hair else .0055) for q in seen): continue
     seen.append(lie.copy()); made += 1; dark.append(lie.copy())
     back = turnH @ Vector((.25 * (1 if x > .01 else -1), .85, -.35)) if hair else turnH @ Vector((x * 3, -.35, -1))
-    lock(lie, n, back.normalized(), (.062 + .045 * R.random() + .03 * (y < -.03)) if hair else (.05 + .045 * R.random()), .0044, (46 if hair else 30) if pose<0 else (10 if hair else 9), .20, .013 if hair else .008)
+    lock(lie, n, back.normalized(), (.062 + .045 * R.random() + .03 * (y < -.03)) if hair else ((.05 + .045 * R.random()) if pose < 0 else .06 + .05 * R.random()), .0044, (46 if hair else 30) if pose<0 else (26 if hair else 24), .20, .013 if hair else .008)
 ca = face.color_attributes.new('scalp', 'FLOAT_COLOR', 'POINT')          # under the hair the skin is in its shade
 hair_roots=np.array([q[:] for q in dark])
 for v in face.vertices:
     k = (min((v.co - q).length for q in dark) if pose<0 else math.sqrt(np.min(np.sum((hair_roots-v.co[:])**2,axis=1)))); a = max(0, min(1, (k - .008) / .012)); ca.data[v.index].color = tuple(x * y for x, y in zip(srgb(0x231a15), (1 - a,) * 4)) if a <= 0 else tuple(x * (1 - a) + y * a for x, y in zip(srgb(0x231a15), srgb(0xb98a6e)))
 t = face.materials[0].node_tree; g = t.nodes.new('ShaderNodeVertexColor'); g.layer_name = 'scalp'; t.links.new(g.outputs[0], t.nodes['Principled BSDF'].inputs['Base Color'])
-cu = bpy.data.curves.new('hair', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .00006 if pose<0 else .00018; cu.bevel_resolution = 0
+cu = bpy.data.curves.new('hair', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .00006 if pose<0 else .00011; cu.bevel_resolution = 0
 for s in strands:
     sp = cu.splines.new('POLY'); sp.points.add(len(s) - 1); sp.points.foreach_set('co', [c for p in s for c in (p.x, p.y, p.z, 1)]); sp.points.foreach_set('radius', [1.1 - .7 * i / len(s) for i in range(len(s))])
 ho = bpy.data.objects.new('hair', cu); sc.collection.objects.link(ho); cu.materials.append(hm); print('locks', made, 'strands', len(strands))
@@ -186,11 +195,15 @@ def light(kind, at_, power, colour, size=.1, aim_=(0, D + .15, .1)):
     o = bpy.data.objects.new(kind, l); o.location = at_; o.rotation_euler = (Vector(aim_) - Vector(at_)).to_track_quat('-Z', 'Y').to_euler(); sc.collection.objects.link(o)
 light('POINT', (.50, .70, .27+.22*lift), 9.0-2.2*lift, (1., .62, .34), .035)
 light('AREA', (-.2, -1.0, 1.1), 7.0, (.36, .52, 1.), 1.2)
+if pose >= 0:
+    # as he lifts his head, the lamp reaches his face by way of the papers before him: soft, warm, from below and from its own side
+    light('AREA', (.36, .16, .16), 3.6 * lift, (1., .66, .40), .34, tuple(H + Vector((0, -.04, .06))))
+    light('POINT', (.42, .42, .42), 2.2 * lift, (1., .62, .34), .05)
 light('AREA', (.3, 1.9, .9), 6.0, (1., .60, .32), .8)
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.012, .010, .012, 1)
 c = bpy.data.cameras.new('c'); cam = bpy.data.objects.new('c', c); sc.collection.objects.link(cam); sc.camera = cam
 cam.location = (0, -.20*lift, .15+.04*shoulder); cam.rotation_euler = (Vector((0, D + .2, .165+.098*lift+.016*shoulder)) - cam.location).to_track_quat('-Z', 'Y').to_euler(); c.angle = math.radians(56)
-sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = False if pose>=0 else True; sc.render.film_transparent = True
+sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = SPP; sc.cycles.use_denoising = True; sc.render.film_transparent = True
 sc.render.resolution_x, sc.render.resolution_y = WIDE, WIDE // 2; sc.view_settings.view_transform = 'Standard'
 sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'; sc.render.filepath = f'{W}/sleeper.png' if pose<0 else f'{W}/rise{pose:02}.png'
 bpy.ops.render.render(write_still=True)
