@@ -13,7 +13,7 @@ export const stride=()=>within(Math.min(innerWidth,innerHeight)*.12,40,76);
 export function fingers(canvas:HTMLCanvasElement, get:()=>Guide, signal:AbortSignal,
     tap:(x:number,y:number)=>void, horizon:()=>number, sign?:HTMLElement) {
   const down=new Map<number,Finger>();
-  let hold=0, spread=0;
+  let hold=0, spread=0, pressed=-1e4;
   const touch=(e:PointerEvent)=>e.pointerType==='touch'||e.pointerType==='pen';
   const still=()=>{clearTimeout(hold);hold=0;get().up('MouseRun')};
   const reins=(g:Guide)=>g.started&&g.journey.inSaddle&&!g.ending&&!g.journey.watch.holding;
@@ -28,7 +28,7 @@ export function fingers(canvas:HTMLCanvasElement, get:()=>Guide, signal:AbortSig
   for(const name of ['gesturestart','gesturechange'])
     document.addEventListener(name,e=>e.preventDefault(),{signal,passive:false});
   // The one button lies under the same thumb. A stroke that begins on it
-  // is still a stroke, a plain touch stays the button's own click.
+  // is still a stroke, a plain touch presses the button.
   const start=(e:PointerEvent)=>{
     if(!touch(e))return;
     // The first finger on the glass: whatever was still held is not.
@@ -98,9 +98,14 @@ export function fingers(canvas:HTMLCanvasElement, get:()=>Guide, signal:AbortSig
     const g=get();
     if(f.role==='rein'){still();g.loose()}
     if(![...down.values()].some(a=>a.role==='gaze'))g.gazing=false;
-    if(e.type==='pointerup'&&e.currentTarget===canvas&&!spread&&f.moved<9&&e.timeStamp-f.from<420)tap(e.clientX,e.clientY);
+    if(e.type==='pointerup'&&!spread&&f.moved<9&&e.timeStamp-f.from<420){
+      if(e.currentTarget===sign){pressed=e.timeStamp;sign!.click()}
+      else tap(e.clientX,e.clientY);
+    }
     if(!down.size)spread=0;
   };
+  // The browser's own click after such a touch would press it twice.
+  sign?.addEventListener('click',e=>{if(e.isTrusted&&e.timeStamp-pressed<700)e.stopImmediatePropagation()},{signal,capture:true});
   for(const item of sign?[canvas,sign]:[canvas]){
     item.addEventListener('pointerdown',start,{signal});
     item.addEventListener('pointermove',move,{signal});
