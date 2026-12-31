@@ -20,8 +20,8 @@ export function textAt(g:Guide,detail:string) {
   const place=x<13?'Бородино':g.atWater?'Колодец':g.ahead?'Пригорок':x>1015?'Можайск':x>=442&&x<472?'Мост':'Из Бородина';
   const when=place+'  ·  27 августа 1812';
   const spent=Math.floor(g.arrivalSeconds/60)+' мин '+g.arrivalSeconds%60+' с';
-  const where=g.touch&&g.elapsed>=10 ? place+(t?'  ·  в пути '+spent:'  ·  до Можайска '+(100-n)+' %') : g.elapsed<10 ? entry : t ? when+'  ·  в пути '+spent
-    : when+'  ·  пройдено '+n+' %  ·  до Можайска '+(100-n)+' %';
+  const where=g.touch&&g.elapsed>=10 ? place+(t?'  ·  в пути '+spent:'  ·  пройдено '+n+' % пути') : g.elapsed<10 ? entry : t ? when+'  ·  в пути '+spent
+    : when+'  ·  пройдено '+n+' % пути';
   let sign='', words='';
   if(g.elapsed<10){
     if(g.showingHint)sign='В седло';
@@ -86,6 +86,7 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
       <footer><button>Продолжить</button><button>Сначала</button><button>Выйти</button></footer>
     </article></div>`;
   const element=<N extends HTMLElement>(css:string)=>layer.querySelector<N>(css)!;
+  let fitted='', half=0;
   const date=element<HTMLButtonElement>('.cg-date'), value=element('span'), back=element<HTMLButtonElement>('.cg-back');
   const words=element('.cg-words'), sign=element<HTMLButtonElement>('.cg-sign'), label=element('.cg-sign span');
   const key=element('kbd');
@@ -199,7 +200,11 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
       const action=g.atWater||g.ahead;
       const mount=g.atWater&&txt.sign==='В седло';
       const bucket=g.atWater&&['Напоить','Вернуть','Зачерпнуть'].includes(txt.sign);
-      sign.style.left=(g.offering?34:txt.sign===reply?77:bucket?72:mount?42:g.showingHint?23:action?x:50)+'%';
+      // A long answer on a narrow telephone moves in from the edge.
+      const fit=label.textContent+' '+innerWidth;
+      if(fit!==fitted){fitted=fit;half=50*sign.offsetWidth/innerWidth+2.5}
+      const at=g.offering?34:txt.sign===reply?77:bucket?72:mount?42:g.showingHint?23:action?x:50;
+      sign.style.left=Math.max(half,Math.min(100-half,at))+'%';
       sign.style.top=(g.offering?73:txt.sign===reply?76:bucket?78:mount?52:g.showingHint?55:action?Math.min(81,y):81)+'%';
     }
   };

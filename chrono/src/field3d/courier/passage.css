@@ -41,9 +41,13 @@
 .cg-road article footer{display:flex;gap:1em;flex-wrap:wrap;position:sticky;bottom:0;
  background:#191a1a;padding:.7em 0 1.1em;margin-top:.3em;box-shadow:0 -.42em .52em -.17em #191a1a}
 body:has(.cg-road .cg-sheet:not([hidden])) .op-home{visibility:hidden}
+/* «На главную» и строка места — одна строка: тот же шрифт, верх и поля */
+body:has(.cg-road) .op-home{top:2vh;right:2.2vw;padding:.4em;font:500 clamp(17px,1.4vw,40px)/1.3 Georgia,serif;color:#f8ebd0;opacity:1;white-space:nowrap}
+.cg-road .cg-date{max-width:calc(100vw - 4.4vw - 7.6em)}
+.cg-road .cg-date i{margin-block:-.2em;vertical-align:baseline}
 @media (max-width:830px) {
   .cg-road{--label:clamp(13px,2.05vw,17px);--caption:clamp(16px,3vw,23px)}
-  .cg-road .cg-date{max-width:74vw}
+  body:has(.cg-road) .op-home{font-size:clamp(13px,2.05vw,17px)}
   .cg-road article{padding:1em 1em 0}
   .cg-road .cg-words{white-space:normal;width:93vw;padding:.6em 1em}
 }
@@ -59,7 +63,8 @@ body:has(.cg-road .cg-sheet:not([hidden])) .op-home{visibility:hidden}
 .cg-sign{touch-action:none}
 .cg-touch .cg-sign kbd,.cg-touch .cg-sign svg{display:none}
 .cg-road.cg-touch .cg-sign{min-height:52px;padding:.5em 1.15em;font-size:clamp(18px,2.4vmax,24px)}
-.cg-road.cg-touch .cg-date{padding:.7em .5em;top:max(.4vh,env(safe-area-inset-top));left:max(1vw,env(safe-area-inset-left))}
+.cg-road.cg-touch .cg-date{padding:.95em .5em;top:max(.4vh,env(safe-area-inset-top));left:max(1vw,env(safe-area-inset-left))}
+body:has(.cg-touch) .op-home{padding:.95em .5em;top:max(.4vh,env(safe-area-inset-top));right:max(1vw,env(safe-area-inset-right))}
 .cg-road.cg-lesson .cg-date{left:calc(62px + env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));min-height:44px}
 .cg-road.cg-touch .cg-words{bottom:max(3.4vh,env(safe-area-inset-bottom));top:auto;transform:translate(-50%,0)}
 .cg-stroke{position:absolute;left:50%;top:64%;width:0;height:0;pointer-events:none}

@@ -133,7 +133,10 @@ export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Recor
     return (t: number, view: T.Frustum, warm: boolean, reactions?: Reactions) => {
       // Switch on projected stature. At a 70° riding lens the same man
       // occupies less than half his height at the 34° standing mark.
-      const range = Math.min(6.65, 1.55 * height * camera.projectionMatrix.elements[5]
+      // An upright screen spreads its lens over twice as many rows, so he
+      // stands as tall in the hand as on a wide one: count the narrow side.
+      const lens = camera.projectionMatrix.elements;
+      const range = Math.min(6.65, 1.55 * height * Math.max(lens[5], lens[0])
         + (reactions?.people[id].value ?? 0) * 3.4);
       const reach = job === 'call' ? 5.62 : range;
       const close = warm || camera.position.distanceToSquared(man.position) < reach * reach;

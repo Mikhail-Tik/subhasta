@@ -163,6 +163,12 @@ export function land(u: Air, maps: Wardrobe['maps']) {
         float r2=min(dot(d,d),dot(e,e));
         c+=vec3(.697,.282,.058)*(.73+.53*h)/(1.+1.91*r2)*(1.-smoothstep(6.,20.,r2));
         c*=1.-.82*shadow(p,vec2(-5.14,-12.55),vec2(.46,.39))-.76*shadow(p,vec2(3.95,-12.94),vec2(.52,.48));
+        // Three men on their feet about the lower fires. Dark under the
+        // soles, and a long soft shade on the side away from the flames.
+        c*=1.-.8*shadow(p,vec2(7.52,-14.81),vec2(.4,.34))-.77*shadow(p,vec2(5.48,-10.58),vec2(.38,.35));
+        c*=1.-.77*shadow(p,vec2(3.08,-9.3),vec2(.38,.34));
+        c*=1.-.46*segment(p,vec2(7.6,-14.84),vec2(9.35,-15.5),.2);
+        c*=1.-.3*segment(p,vec2(5.48,-10.5),vec2(5.53,-8.8),.2);
       }
       c*=1.-.73*shadow(p,vec2(2.,-2.6),vec2(.55,.45))-.8*shadow(p,vec2(3.85,-2.15),vec2(.41,.3));
       c*=1.-.74*shadow(p,vec2(1.91,.57),vec2(.25,.34))-.36*shadow(p,vec2(1.88,.94),vec2(.2,.17));
