@@ -313,7 +313,7 @@ export function writingDesk(stage:Stage){
         back.set(.75,0,.66).applyQuaternion(m.quaternion);
         holds(edge.multiplyScalar(1/scale),up,back,right,turn);
       }else{
-        right.set(Math.min(4.99,(side-.38-.86*narrow)/scale)+.08*sway+.17*nod,.37+.023*br,-.48+.065*br+1.31*narrow);
+        right.set(Math.min(4.99,(side-.38-.55*narrow)/scale)+.08*sway+.17*nod,.37+.023*br,-.48+.065*br+1.31*narrow);
         facing(up.set(-.12,-.99,.04),back.set(-.08+.06*sway,-.12,-.93),turn);
       }
       if(k<1){
@@ -323,7 +323,7 @@ export function writingDesk(stage:Stage){
       }
       shoulder.copy(right).add(edge.set(2.58-3.8*curl+1.32*narrow,1.23+.025*br,4.3));
       hand.set(right,turn,'hold','rest',curl,shoulder,elbow,t,pinch>0?.024:undefined,pinch);
-      leftAt.set(Math.min(4.73,(side-.35-.86*narrow)/scale)+.059*sway,.35+.019*br,-.64+.052*br+1.49*narrow);
+      leftAt.set(Math.min(4.73,(side-.35-.55*narrow)/scale)+.059*sway,.35+.019*br,-.64+.052*br+1.49*narrow);
       facing(up.set(-.12+.025*br,-.99,0),back.set(-.26+.046*sway,-.14,-.93),mirror);
       leftShoulder.set(T.MathUtils.lerp(3.58,leftAt.x+.5,narrow),1.77+.08*br,3.96+1.6*narrow);
       left.set(leftAt,mirror,'rest','loose',.27+.17*Math.sin(t*1.41),leftShoulder,elbow,t+.45);

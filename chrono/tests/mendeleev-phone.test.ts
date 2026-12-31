@@ -36,11 +36,11 @@ it('the open end of the sleeve goes on far beyond the arm, with no gap',()=>{
   expect(tube.boundingBox!.max.y).toBeGreaterThan(1.4);
   const index=Array.from(tube.index!.array),edges=new Map<string,number>();
   for(let i=0;i<index.length;i+=3)for(let j=0;j<3;j++){
-    const at=[index[i+j]!,index[i+(j+1)%3]!].map(v=>[0,1,2].map(k=>tube.attributes.position!.array[v*3+k]!.toFixed(4)).join()).sort().join('|');
+    const at=[index[i+j]!,index[i+(j+1)%3]!].map(v=>[0,1,2].map(k=>Math.round(1e4*tube.attributes.position!.array[v*3+k]!)+0).join()).sort().join('|');
     edges.set(at,(edges.get(at)??0)+1);
   }
   const open=[...edges].filter(([,n])=>n===1).map(([k])=>Number(k.split(',')[1]));
-  expect(open.every(y=>y<.01||y>1.4)).toBe(true);
+  expect(open.every(y=>y<100||y>14000)).toBe(true);
 });
 
 it('whatever a child does first with a finger, the metal is caught',()=>{
