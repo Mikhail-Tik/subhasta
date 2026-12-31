@@ -98,6 +98,7 @@ export class Guide {
     this.finger=clamp(steer,1);
     if(Math.abs(steer)>.3)this.steered=true;
   }
+  go(){this.stop=false}
   loose(){this.finger=0;this.onReins=false}
   // A touch needs no aim. Whatever the picture offers at this moment is
   // what the hand does; on a halted horse the saddle itself lets him down.

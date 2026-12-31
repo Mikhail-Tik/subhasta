@@ -143,7 +143,8 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
   resume.onclick=()=>freeze(false);
   again.onclick=endAgain.onclick=()=>{reset();freeze(false)};
   date.onclick=flip;
-  sign.onclick=()=>{get().act();sign.blur()};
+  // «В дорогу» means just that, also where the telescope is at hand.
+  sign.onclick=()=>{const g=get();if(label.textContent==='В дорогу')g.go();else g.act();sign.blur()};
   sheet.addEventListener('click',e=>{if(e.target===sheet)freeze(false)});
   addEventListener('keydown',e=>{
     if(e.code==='KeyI'||e.key==='Escape'){
