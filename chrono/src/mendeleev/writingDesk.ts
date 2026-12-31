@@ -161,7 +161,7 @@ export function writingDesk(stage:Stage){
     const table:Look={x:0,y:distance,z:z0,yaw:0,pitch:-Math.PI*.5,roll:0,t:0,
       fov:Math.atan(h*r/(2*distance))*360/Math.PI,focus:distance,soft:.058};
     const tall=upright(w/h);
-    const face:Look={x:-.12,y:1.24,z:.86,yaw:.052+.055*tall,pitch:.048+.012*tall,roll:.003,t:0,fov:32+4*tall,focus:13.45,soft:.31};
+    const face:Look={x:-.12,y:1.24,z:.86,yaw:.052+.055*tall,pitch:.048+.06*tall,roll:.003,t:0,fov:32+4*tall,focus:13.45,soft:.31};
     const look={...table};
     const see=ease(0,waking,age),down=ease(2.57,dawn,age);
     nod+=((mouse?mouse[0]/w-.5:0)-nod)*(1-Math.exp(-dt*8));

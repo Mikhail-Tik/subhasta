@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v408 (31 Dec 2026) · ChronoGlobe, KLASS-3 · «Поймай элемент» held upright on a phone, hidden**. From here the files of `chrono/src/mendeleev` are newer in `main` than on `codex/mendeleev`.
+  The sleeve is drawn out along the arm, so its open end never shows. Below an aspect of 1.05 the table comes nearer, the empty foreground drops out and the substances seen from above are larger; all seven pairs fit at 390x664, 390x844, 360x640 and 412x915 (test).
+  The way to the cards starts from the very last look of the dream: the substances and their chalk go into the cloth, the sleeper lifts his head, and only then do the cards lie on the desk. Palms at the end keep their sleeves.
+  The hand beckons by itself; any first tap or drag catches the metal (test). The scene sends `urok-konec` once. `npm run urok -- element` passes: no jumps, 0.50 M triangles at most, 8.8 MB, one record.
+  Checks: @T@. Not checked: a real iPhone and a real Mac. Nothing removed.
 - **v407 (31 Dec 2026) · ChronoGlobe, KLASS-2 · the scene comes first in «8 класс», hidden**. The author on 31 Dec: tasks are secondary, the scene is the point. «Начать» now opens the scene full screen at once; at its end two equal ways, «К заданиям» and «Закрыть урок». Tasks follow by themselves only with a teacher's code.
   The Mendeleev scene is brought from `codex/mendeleev` (`4a547af9`) without a change to its files (now also `/chrono/?all#mendeleev-son`); `chrono/src/klass/{scenes,stage}.ts` add what surrounds it: a cross that is always there, sound on the first lift of a finger on iPhone, no pinch, the end read from the last cards.
   A lesson without a scene is never a picture in the catalogue (test). «Гонец» needs a keyboard, so a phone says «Пока на компьютере».

@@ -28,6 +28,10 @@ export function nightHands({world,camera}:Stage) {
   scene.add(chalk);
   const vertical=new T.Vector3(0,1,0);
 
+  // An upright frame reaches further down the cloth. The hand still has to
+  // leave by its edge and never vanish in the open.
+  const beyond=()=>3.3*upright(camera.aspect);
+
   // The elbow comes from the near-right edge. At the wide view, the
   // camera is looking down the columns, from the +X side of the cloth.
   function finish(scale:number,over:number,t:number,close:number,spread?:number) {
@@ -64,15 +68,15 @@ export function nightHands({world,camera}:Stage) {
     const start=pair?linking(i):writing(i);
     const elapsed=s.age-start;
     const duration=pair?span(i):.93;
-    if(elapsed<-.31 || elapsed>duration+.34) return false;
+    if(elapsed<-.36 || elapsed>duration+.42) return false;
     const progress=pair?s.line:s.ink;
     if(!cloth.chalkTip(n,progress,base))return false;
     const over=across(s);
-    const away=1-ease(-.31,0,elapsed)+ease(duration-.06,duration+.34,elapsed);
-    base.x+=away*(1.58+over*1.45);
+    const away=1-ease(-.36,0,elapsed)+ease(duration-.06,duration+.42,elapsed);
+    base.x+=away*(1.58+over*(1.45+beyond()));
     base.z+=away*(1.23-1.44*over);
     base.y+=.50*away;
-    const scale=.214+over*.336;
+    const scale=.214+over*(.336+.12*upright(camera.aspect));
     axis.set(.39+.06*Math.sin(progress*8.3),1,.64-1.09*over).normalize();
     chalk.position.copy(base);
     chalk.quaternion.setFromUnitVectors(vertical,axis);
@@ -102,10 +106,10 @@ export function nightHands({world,camera}:Stage) {
       const over=across(s);
       // As the sample comes to rest, the fingers relax and slip clear of it.
       const alreadyHeld=g==='Al'||g==='Si';
-      const leave=p==='pair'?(g==='Na'?ease(.95,1.24,a):ease(.355,.61,a)):
+      const leave=p==='pair'?(g==='Na'?ease(.95,1.24,a):ease(.355,.78,a)):
         !alreadyHeld&&taking(s)?1-ease(-.41,0,a-(showing[s.index]-.96)):0;
       if(alreadyHeld)base.y+=(g==='Al'?.03:.052)*(1-over);
-      base.x+=(1.72+1.46*over)*leave;
+      base.x+=(1.72+(1.46+beyond())*over)*leave;
       base.y+=.28*leave;
       base.z+=.33*leave;
       const tilt=Math.sin(2.9*t);

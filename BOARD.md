@@ -57,8 +57,16 @@
   `chrono/tools/mendeleev/**`, `chrono/tests/mendeleev*.test.ts`, данные и права, строка в `main.ts`, `gallium/index.ts`, `proverka/index.ts`, `foley.ts`
 - владельцу `codex/mendeleev`: сцену продолжай в своей ветке, здесь её файлы не правлены. На телефоне 390x844 замечено: на виде сверху у руки
   виден срез рукава, крайние натрий и хлор уходят за край, перед карточками один резкий кадр, нижняя треть экрана пустая. Событие `urok-konec`
-  сцена не шлёт, оболочка узнаёт конец по `.ml-final[data-now=light]`: не меняй имя, не сказав.
+  сцена не шлёт, оболочка узнаёт конец по `.ml-final[data-now=light]`: не меняй имя, не сказав. (Закрыто в KLASS-3.)
 - ждёт: проверку на iPhone и Mac автора; «Гонец» пальцем и его `urok-konec`.
+
+### KLASS-3 P0 «Поймай элемент» на телефоне стоя: рука, ряд, пробуждение, первый жест
+- status: done · 31 дек 2026, STATE v408 · спрятано за `?all#8-klass`
+- owner: Claude, поток «8 класс» · 2026-12-31 UTC · branch: `claude/mendeleev-telefon`
+- files: `chrono/src/mendeleev/{hand,nightHands,playTouch,playView,playHint,playInput,playStage,dream,writingDesk,cards,index}.ts`, `chrono/src/klass/stage.ts`,
+  `chrono/tests/mendeleev-phone.test.ts`, `chrono/tools/urok.mjs`, `chrono/tools/urok/acts/element.json`
+- владельцу `codex/mendeleev`: с этого дня файлы сцены новее в `main`. Начинай 6 января от свежего `main`, а не от своей ветки.
+- ждёт: проверку на iPhone и Mac автора.
 
 ## Полоса LAB — Лаборатория: великие опыты своими руками
 Владелец: поток Claude «Ломоносов». Файлы: `chrono/src/lomonosov/**`, `chrono/tools/lomonosov/**`, `chrono/tests/lomonosov.test.ts`,

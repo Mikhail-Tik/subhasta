@@ -26,13 +26,13 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
   const {signal}=c;
   let down:Down|null=null;
   let fast=false,started=false,keys=false,wheel=0;
-  let dx=0,dy=0,px=0,py=0,quiet=0;
+  let dx=0,dy=0,px=0,py=0,led=false;
   const w=()=>canvas.clientWidth,h=()=>canvas.clientHeight;
   function cancel(){
     down=null;started=keys=false;wheel=0;
   }
   function reset(){
-    cancel();Object.assign(t,touch());px=py=dx=dy=0;
+    cancel();led=false;Object.assign(t,touch());px=py=dx=dy=0;
   }
   const inside=(x:number,y:number)=>([u,v]:Point)=>Math.hypot((x-u)/w(),(y-v)/h()*.7)<.103;
   function miss(row=-2){
@@ -51,7 +51,6 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
   }
   function point(e:PointerEvent){
     const x=e.clientX,y=e.clientY;
-    quiet=0;
     const [a,b]=c.targets();
     if(!a)return;
     dx=(x/w()-.5)*2;dy=(y/h()-.5)*2;
@@ -67,7 +66,8 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
       // Under a finger the palm goes as far as the finger does, wherever that
       // was put down. The mouse leads it by its place on the screen.
       t.reach=clamp(down&&b?Math.max(down.reach+along(x-down.x,y-down.y,b,a),down.hit?(.64-x/w())/.214:-1):(.64-x/w())/.214,-.18,1);
-      started=t.reach>.115;
+      // A mouse that has taken the palm keeps it. A lifted finger gives it back.
+      led=!down;started=t.reach>.115;
       if(down?down.moved&&(down.metal||t.reach>.87):t.reach>.87&&Math.abs(x-a[0])<.135*w()){
         c.commit();cancel();
       }
@@ -183,7 +183,7 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
     studying:()=>!!down?.hit&&(s.phase==='show'||s.phase==='pair'),
     step(dt:number,duration:number){
       const u=1-Math.exp(-dt*13);
-      quiet+=dt;px+=u*(dx-px);py+=u*(dy-py);
+      px+=u*(dx-px);py+=u*(dy-py);
       if(s.auto&&waiting(s.phase)){
         const take=ease(duration-1.52,duration-.08,s.age);
         started=take>.04;
@@ -196,7 +196,7 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
         // be taken along, with no word to read.
         const lure=.23*Math.max(0,Math.sin((s.age-.5)*2.1))**2*Number(s.age>.5);
         if(s.phase==='try'){t.reach+=u*(lure-t.reach);t.cross*=1-u}
-        if(s.phase==='catch'&&quiet>.5&&t.reach<.25){t.reach+=.35*u*(lure-t.reach);started=false}
+        if(s.phase==='catch'&&!led){t.reach+=.6*u*(1.35*lure-t.reach);started=false}
         if(choices(s.phase)){
           const reject=s.error>=0?1-ease(.37,1.06,s.sinceError):0;
           t.row+=u*(3+(s.error-3)*reject-t.row);
