@@ -125,16 +125,27 @@ html.kl-still{overflow:hidden}
 .kl-sheet th{width:86px;font-weight:600;white-space:nowrap}
 .kl-write{height:64px;border-bottom:1px solid var(--dim);max-width:none!important}
 
-.kl-scene{position:fixed;inset:0;z-index:30;background:#140d0b}
-.kl-scene iframe{width:100%;height:100%;border:0;display:block}
-.kl .kl-scene button{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;min-height:46px;padding:4px 18px;border:0;background:#140d0bcc;color:#fff3dd;font-size:16px}
+.kl-scene{position:fixed;inset:0;z-index:30;overflow:hidden;background:#120e09;color:#fff1d3;font:500 17px/1.4 Manrope,var(--sans);touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:#0000}
+.kl-host{position:absolute;inset:0}
+.kl-host>p{position:absolute;inset:0;display:grid;place-content:center;margin:0;font:500 clamp(28px,4.5vw,74px)/1.2 'Cormorant Garamond',Georgia,serif;text-align:center}
+.kl-host iframe{width:100%;height:100%;border:0;display:block}
+.kl-x{position:absolute;z-index:3;top:max(12px,env(safe-area-inset-top));left:12px;width:44px;height:44px;min-height:0;padding:10px;border:0;border-radius:50%;background:#161007b8;color:#fff0d3;cursor:pointer;box-shadow:inset 0 0 0 1px #ffeacc40}
+.kl-x svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.kl-end{position:absolute;z-index:3;left:0;right:0;bottom:max(3.2vh,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:0 16px}
+.kl-end p{flex:1 0 100%;margin:0;text-align:center}
+:is(.kl-x,.kl-end button):focus-visible{outline:3px solid #ffdb86;outline-offset:3px}
+.kl-end button{flex:0 1 220px;min-height:50px;padding:6px 18px;border:0;border-radius:12px;font:600 17px/1.2 Manrope,var(--sans);cursor:pointer;background:#ffe3aa;color:#2c2116}
+/* .kl-scene стоит рядом с .kl, а не внутри: правила страницы не должны трогать сцену */
+/* «Поймай элемент» внутри урока: дата уступает место крестику, последние кнопки сцены заменены дорогами урока */
+.kl-scene :is(.mp-date,.mf-date){left:70px!important;top:20px!important}
+.kl-scene .ml-final[data-now=light] .mf-buttons{display:none}
 
 @media (max-width:760px){
   .kl nav{width:100%;justify-content:space-between;gap:12px}
   .kl-two{grid-template-columns:minmax(0,1fr)}
   .kl-row{grid-template-columns:minmax(0,1fr) auto}
   .kl-row span:nth-child(2){grid-column:1/-1;grid-row:2}
-  .kl-hero{aspect-ratio:16/10}
+  .kl-hero{aspect-ratio:2/1;margin-bottom:20px}
   .kl-stack .kl-acts,.kl-box .kl-acts{width:100%}
   .kl-stack .kl-acts>*,.kl-box .kl-acts>*{flex:1 1 100%}
   .kl-editor .kl-acts{gap:8px}
@@ -155,3 +166,5 @@ html.kl-still{overflow:hidden}
   .kl-sheet h2{break-after:avoid}
   .kl-sheet th,.kl-sheet td{padding:5px 0}
 }
+/* подсказка про клавиши на телефоне лишняя */
+@media (hover:none) and (pointer:coarse){.kl-scene .ml-keys{display:none}}

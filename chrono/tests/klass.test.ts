@@ -8,6 +8,7 @@ import { nb } from '../src/klass/html';
 import { byId, isLesson, LESSONS, PROGRAMME } from '../src/klass/lessons';
 import { arrange, type Move, moved, packMoves, readMoves, unpackMoves } from '../src/klass/order';
 import { readSaved } from '../src/klass/store';
+import { onShelf, SCENES, sceneOf } from '../src/klass/scenes';
 import { klassAt } from '../src/open/places';
 
 const base = PROGRAMME.map(({ id, q }) => ({ id, q }));
@@ -37,6 +38,17 @@ describe('уроки', () => {
       expect(x.sheet.sources.length).toBeGreaterThan(3);
       expect(x.sheet.plan.some(([, b]) => b.includes(x.code))).toBe(true);
     }
+  });
+  it('картинкой в каталоге стоит только урок, у которого есть сцена', () => {
+    const cards = PROGRAMME.filter((x) => onShelf(x));
+    expect(cards.map((x) => x.id)).toEqual(['gonets', 'element']);
+    for (const x of cards) expect(sceneOf(x), x.id).toBeDefined();
+    /* убрали сцену — картинка ушла, остались ли у урока задания, не важно */
+    for (const x of LESSONS) expect(onShelf(x, { ...SCENES, [x.id]: undefined }), x.id).toBe(false);
+    expect(LESSONS.every((x) => !onShelf(x, {}))).toBe(true);
+    const page = readFileSync(join(__dirname, '..', 'src', 'klass', 'index.ts'), 'utf8');
+    expect(page.match(/class="kl-card"/g)).toHaveLength(1);
+    expect(page).toContain('here.filter((x) => onShelf(x))');
   });
   it('числа заданий пересчитаны', () => {
     const g = LESSONS.find((x) => x.id === 'gonets')!.tasks, e = LESSONS.find((x) => x.id === 'element')!.tasks;
@@ -118,6 +130,12 @@ describe('порядок учителя', () => {
 });
 
 describe('страница', () => {
+  it('сцена открывается сразу, а крестик и сама сцена не зависят друг от друга', () => {
+    const dir = join(__dirname, '..', 'src', 'klass'), page = readFileSync(join(dir, 'index.ts'), 'utf8'), st = readFileSync(join(dir, 'stage.ts'), 'utf8');
+    expect(page).toContain('href="${to(`scena-${x.id}`)}">Начать</a>');
+    expect(page).toContain("{ label: 'К заданиям', go: tasks }, { label: 'Закрыть урок', go: home }");
+    expect(st.indexOf('document.body.append(box)')).toBeLessThan(st.indexOf('scene.open()'));   // крестик стоит до загрузки сцены
+  });
   it('адрес узнаётся, соседние адреса нет', () => {
     expect(['#8-klass', '#8-klass/kod'].every(klassAt)).toBe(true);
     expect(['', '#8-klassy', '#ground-borodino'].some(klassAt)).toBe(false);
@@ -126,6 +144,9 @@ describe('страница', () => {
     const dir = join(__dirname, '..', 'src', 'klass'), text = readdirSync(dir).filter((f) => f.endsWith('.ts')).map((f) => readFileSync(join(dir, f), 'utf8')).join('\n');
     const taken = new Set([...text.matchAll(/(?:from |import |import\()['"]([^'"]+)['"]/g)].map((x) => x[1]!).filter((p) => !p.startsWith('./')));
     expect([...taken].sort()).toEqual(['../brand', '../open/gonets.webp', '../open/places']);
+    /* сцена читается только по нажатию: отложенный glob, а не import */
+    expect(text).toContain("import.meta.glob<{ mendeleev: Open }>('../mendeleev/index.ts')");
+    expect(text).not.toMatch(/eager/);
     expect(text).not.toMatch(/fetch\(|XMLHttpRequest|https?:\/\/|setInterval/);
   });
   it('короткие слова и числа не отрываются', () => {

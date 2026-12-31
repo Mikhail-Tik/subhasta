@@ -50,6 +50,16 @@
   открывается рамкой по кнопке «Начать». Сцена в конце шлёт своей рамке событие `urok-konec`, вид записи — `chrono/src/klass/README.md`.
 - ждёт: проверку на Mac автора и его «да» на показ; сцену `mendeleev` в `open/places.ts`; событие `urok-konec` от сцен.
 
+### KLASS-2 P0 Сцена прежде заданий: Менделеев в уроке «Поймай элемент», «Начать» сразу открывает сцену
+- status: done · 31 дек 2026, STATE v407 · спрятано за `?all#8-klass`; просьба автора 31 дек («Задания это самое душное и вторичное»)
+- owner: Claude, поток «8 класс» · 2026-12-31 UTC · branch: `claude/8-klass`
+- files: `chrono/src/klass/**`, `chrono/tests/klass.test.ts`; без изменений взяты из `codex/mendeleev` (4a547af9): `chrono/src/mendeleev/**`,
+  `chrono/tools/mendeleev/**`, `chrono/tests/mendeleev*.test.ts`, данные и права, строка в `main.ts`, `gallium/index.ts`, `proverka/index.ts`, `foley.ts`
+- владельцу `codex/mendeleev`: сцену продолжай в своей ветке, здесь её файлы не правлены. На телефоне 390x844 замечено: на виде сверху у руки
+  виден срез рукава, крайние натрий и хлор уходят за край, перед карточками один резкий кадр, нижняя треть экрана пустая. Событие `urok-konec`
+  сцена не шлёт, оболочка узнаёт конец по `.ml-final[data-now=light]`: не меняй имя, не сказав.
+- ждёт: проверку на iPhone и Mac автора; «Гонец» пальцем и его `urok-konec`.
+
 ## Полоса LAB — Лаборатория: великие опыты своими руками
 Владелец: поток Claude «Ломоносов». Файлы: `chrono/src/lomonosov/**`, `chrono/tools/lomonosov/**`, `chrono/tests/lomonosov.test.ts`,
 `data/research/rights/lomonosov_maps.json`. Замысел: `/mnt/project-files/briefs/lomonosov-himiya.md`, `laboratoriya.md`.

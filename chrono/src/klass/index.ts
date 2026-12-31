@@ -1,19 +1,23 @@
 /* klass/index.ts — «8 класс»: класс, четверть, предмет, урок. Обычная страница из текста и картинок: ни WebGL, ни покадрового цикла.
-   Глобус, лента и фильм отсюда не загружаются; сцена урока открывается рамкой, только когда ученик нажал «Начать», и уходит целиком.
-   Виды по адресу: каталог, `urok-<id>`, `delo-<код>`, `list-<id>`, `zadaniya-<id>`, `uchitel`, `kod`, `poryadok-<правки>`. */
+   Глобус, лента и фильм отсюда не загружаются; сцена урока открывается, только когда ученик нажал «Начать», и уходит целиком (stage.ts).
+   Виды по адресу: каталог, `urok-<id>`, `scena-<id>` (сцена), `delo-<код>` (сцена и задания по коду учителя), `list-<id>`, `zadaniya-<id>`, `uchitel`, `kod`, `poryadok-<правки>`. */
 import './klass.css';
 import { PRODUCT_NAME } from '../brand';
-import { KLASS, klassAt, PLACES } from '../open/places';
+import { KLASS, klassAt } from '../open/places';
 import { klassPath, to } from './address';
-import { inside, prepCode, readEnd, readMessage, readNumber, readResult, resultCode, type SceneEnd, type Work, workAt } from './codes';
+import { inside, prepCode, readNumber, readResult, resultCode, type SceneEnd, type Work, workAt } from './codes';
 import { dragRows } from './drag';
 import { count, esc, t } from './html';
 import { byId, isLesson, LESSONS, type Lesson, type Plan, PROGRAMME, type Quarter, SUBJECTS } from './lessons';
 import { arrange, type Move, moved, type Order, packMoves, unpackMoves } from './order';
+import { onShelf, playable, sceneOf } from './scenes';
+import { stage } from './stage';
 import { load, save } from './store';
 
 const QUARTERS: readonly Quarter[] = [1, 2, 3, 4];
 const ALL = 'Все';
+/** Честная строка вместо сцены, которой нельзя править пальцем. */
+const ON_DESK = 'Пока на компьютере';
 const S = { q: 4 as Quarter, subject: ALL as string, edit: false, shared: undefined as Move[] | undefined, undo: [] as { moves: Move[]; q: Quarter }[], open: '' };
 
 export async function klass(host: HTMLElement): Promise<void> {
@@ -32,7 +36,7 @@ export async function klass(host: HTMLElement): Promise<void> {
   const say = (q: string, text: string): void => { const e = m.querySelector<HTMLElement>(q); if (e) e.textContent = text; };
   const address = (path: string): string => location.href.split('#')[0] + to(path);
   const keep = (): void => { if (!save(saved)) say('[data-note]', 'Браузер не сохраняет данные. После закрытия вкладки они пропадут.'); };
-  let leave = (): void => {};
+  let leave = (): void => {};   // убрать открытую сцену
 
   async function copy(text: string, note: HTMLElement): Promise<void> {
     try { await navigator.clipboard.writeText(text); note.textContent = 'Скопировано.'; }
@@ -47,10 +51,10 @@ export async function klass(host: HTMLElement): Promise<void> {
   function home(): void {
     const { slots, hidden } = order(), edit = S.edit && !S.shared;
     const here = slots.filter((s) => s.q === S.q).map((s) => find(s.id)).filter((x) => S.subject === ALL || x.subject === S.subject);
-    const ready = here.filter(isLesson), later = here.filter((x): x is Plan => !isLesson(x));
+    const ready = here.filter((x) => onShelf(x)), later = here.filter((x) => !onShelf(x));
     const pills = QUARTERS.map((n) => `<button data-q="${n}" aria-pressed="${n === S.q}">${n}-я четверть</button>`).join('');
     const tabs = [ALL, ...SUBJECTS].map((s) => `<button data-s="${s}" aria-pressed="${s === S.subject}">${s}</button>`).join('');
-    const cards = ready.map((x) => `<a class="kl-card" href="${to(`urok-${x.id}`)}"><img src="${x.picture}" alt="${esc(x.alt)}"><h3>${t(x.title)}</h3><p class="dim small">${x.subject}. ${t(x.you)}</p></a>`).join('');
+    const cards = ready.map((x) => `<a class="kl-card" href="${to(`urok-${x.id}`)}"><img src="${x.picture}" alt="${esc(x.alt)}"><h3>${t(x.title)}</h3><p class="dim small">${x.subject}. ${t(x.you)}</p>${playable(sceneOf(x)) ? '' : `<p class="small">${ON_DESK}</p>`}</a>`).join('');
     const rows = later.map((x) => `<a class="kl-row" href="${to(`urok-${x.id}`)}"><span class="dim">${x.subject}</span><span>${t(x.title)}</span><span class="dim small">${x.state}</span></a>`).join('');
     const list = edit ? editor(here, hidden)
       : `${cards ? `<div class="kl-cards">${cards}</div>` : ''}${rows ? `<div class="kl-plan"><h2>${cards ? 'Позже в этой четверти' : 'Эту четверть соберём позже'}</h2>${rows}</div>` : ''}`;
@@ -70,7 +74,7 @@ export async function klass(host: HTMLElement): Promise<void> {
   function editor(here: readonly (Lesson | Plan)[], hidden: readonly string[]): string {
     const row = (x: Lesson | Plan): string => {
       const open = S.open === x.id;
-      return `<li data-row="${x.id}"><span class="kl-grip" aria-hidden="true"></span><span class="kl-what"><b>${t(x.title)}</b><span class="dim small">${x.subject}${isLesson(x) ? '' : `. ${x.state}`}</span></span>
+      return `<li data-row="${x.id}"><span class="kl-grip" aria-hidden="true"></span><span class="kl-what"><b>${t(x.title)}</b><span class="dim small">${x.subject}${onShelf(x) ? '' : `. ${x.state}`}</span></span>
         <button class="kl-small" data-move="${x.id}" aria-expanded="${open}">Перенести</button>${open ? panel(x) : ''}</li>`;
     };
     return `<div class="kl-editor"><div class="kl-line"><p class="dim">Перетащите урок в списке или на другую четверть.</p><span class="kl-acts">
@@ -132,7 +136,6 @@ export async function klass(host: HTMLElement): Promise<void> {
   }
 
   /* ── урок ── */
-  const sceneOf = (x: Lesson): string | undefined => PLACES.find((p) => p.hash === x.scene && p.open)?.hash;
   const back = (q: Quarter): string => `<a class="kl-back" href="${KLASS}">← 8 класс, ${q}-я четверть</a>`;
   function lesson(x: Lesson | Plan): void {
     S.q = order().slots.find((s) => s.id === x.id)?.q ?? x.q;
@@ -141,9 +144,10 @@ export async function klass(host: HTMLElement): Promise<void> {
       return;
     }
     const facts: [string, string][] = [['Одна мысль', x.goal], ['После урока ученик умеет', x.can], ['Место в программе', x.place],
-      ['Сколько идёт', `Сюжет ${x.minutes} и ${count(x.tasks.length, 'задание', 'задания', 'заданий')}`], ['Состояние сегодня', x.state]];
-    m.innerHTML = `${back(S.q)}<img class="kl-hero" src="${x.picture}" alt="${esc(x.alt)}"><div class="kl-two"><div class="kl-stack"><p class="dim">${x.subject}</p><h1>${t(x.title)}</h1><p class="kl-lead">${t(x.you)}</p>
-      <div class="kl-acts"><a class="kl-btn kl-main" href="${to(`delo-${x.code}`)}">Начать</a><button data-give>Задать классу</button><a class="kl-btn" href="${to(`list-${x.id}`)}">Лист учителя</a></div><div data-given></div></div>
+      ['Сколько идёт', `Сцена ${x.minutes}. Потом, по желанию, ${count(x.tasks.length, 'задание', 'задания', 'заданий')}`], ['Состояние сегодня', x.state]];
+    const scene = sceneOf(x), hero = `<img class="kl-hero" src="${x.picture}" alt="${esc(x.alt)}">`, live = playable(scene);
+    m.innerHTML = `${back(S.q)}${live ? `<a href="${to(`scena-${x.id}`)}" tabindex="-1" aria-hidden="true">${hero}</a>` : hero}<div class="kl-two"><div class="kl-stack"><p class="dim">${x.subject}</p><h1>${t(x.title)}</h1><p class="kl-lead">${t(x.you)}</p>
+      ${live ? '' : `<p>${scene ? ON_DESK : x.state}</p>`}<div class="kl-acts">${live ? `<a class="kl-btn kl-main" href="${to(`scena-${x.id}`)}">Начать</a>` : ''}<button data-give>Задать классу</button><a class="kl-btn" href="${to(`list-${x.id}`)}">Лист учителя</a></div><div data-given></div></div>
       <dl>${facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${t(b)}</dd></div>`).join('')}</dl></div>`;
     on('[data-give]', () => give($('[data-given]'), x.code, `Урок «${x.title}»`));
   }
@@ -163,55 +167,28 @@ export async function klass(host: HTMLElement): Promise<void> {
   };
   const remember = (x?: { code: string; i: number; bits: number }): void => { try { if (x) sessionStorage.setItem(RUN, JSON.stringify(x)); else sessionStorage.removeItem(RUN); } catch { /* вкладка не хранит: начнём сначала */ } };
 
-  function play(w: Work): void {
-    const x = w.lesson, scene = x && sceneOf(x), n = w.tasks.length, was = recall(w.code, n);
+  /** `code` — работу дал учитель: после сцены идут задания. Без кода задания по желанию. */
+  function play(w: Work, code: boolean): void {
+    const x = w.lesson, scene = x && sceneOf(x), n = w.tasks.length, was = code ? recall(w.code, n) : undefined;
+    const up = x ? `<a class="kl-back" href="${to(`urok-${x.id}`)}">← ${t(x.title)}</a>` : '';
     let i = was?.i ?? 0, bits = was?.bits ?? 0, end: SceneEnd | undefined;
     const intro = (): void => {
-      const lead = x ? t(x.you) : t('Задания по пройденным урокам, без новых тем.');
-      m.innerHTML = `${x ? `<img class="kl-hero" src="${x.picture}" alt="${esc(x.alt)}">` : ''}<div class="kl-stack"><h1>${t(w.title)}</h1><p class="kl-lead">${lead}</p>
-        <button class="kl-main" data-go>${scene || !x ? 'Начать' : 'К заданиям'}</button>${x && !scene ? '<p class="dim small">Сцена ещё в работе, пока начинаем с заданий.</p>' : ''}</div>`;
-      on('[data-go]', () => (scene ? show(scene, x) : step()));
+      m.innerHTML = `<div class="kl-stack"><h1>${t(w.title)}</h1><p class="kl-lead">${t(x ? x.you : 'Задания по пройденным урокам, без новых тем.')}</p>
+        ${x ? `<p>${scene ? 'Сцена пока на компьютере, здесь задания.' : 'Сцены ещё нет, здесь задания.'}</p>` : ''}<button class="kl-main" data-go>${x ? 'К заданиям' : 'Начать'}</button></div>`;
+      on('[data-go]', step);
     };
-    /* Сцена живёт в рамке и отдаёт одно событие `urok-konec`. Задания открываются и без него: по кнопке, в любую минуту. */
-    const show = (hash: string, l: Lesson): void => {
-      const box = document.createElement('div'), frame = document.createElement('iframe'), go = document.createElement('button');
-      box.className = 'kl-scene';
-      frame.title = l.title;
-      frame.src = `${location.pathname}#${hash}`;
-      frame.allow = 'autoplay; fullscreen';
-      go.textContent = 'К заданиям';
-      let gone = false;
-      leave = () => {
-        if (gone) return;
-        gone = true;
-        removeEventListener('message', heard);
-        frame.dispatchEvent(new Event('release'));
-        box.remove();
-        document.documentElement.classList.remove('kl-still');
-        leave = () => {};
-      };
-      const done = (): void => { if (!gone) { leave(); step(); } };
-      /* сцена говорит о конце любым из трёх путей: событие своего окна, событие рамки или postMessage; первый и закрывает сцену */
-      const ended = (e: Event): void => { const r = readEnd((e as CustomEvent).detail, l.id); if (r && !gone) { end = r; done(); } };
-      const heard = (e: MessageEvent): void => {
-        const r = e.source === frame.contentWindow && e.origin === location.origin ? readMessage(e.data, l.id) : undefined;
-        if (r && !gone) { end = r; done(); }
-      };
-      addEventListener('message', heard);
-      frame.addEventListener('urok-konec', ended);
-      frame.addEventListener('load', () => { frame.contentWindow?.addEventListener('urok-konec', ended); frame.contentWindow?.focus(); });
-      go.addEventListener('click', done);
-      box.append(frame, go);
-      page.append(box);
-      document.documentElement.classList.add('kl-still');
+    const show = (): void => {
+      const tasks = (r?: SceneEnd): void => { end = r; step(); }, home = (): void => { location.hash = to(`urok-${x!.id}`); };
+      m.innerHTML = '';
+      leave = stage(x!, scene!, code ? tasks : home, code ? [{ label: 'К заданиям', go: tasks }] : [{ label: 'К заданиям', go: tasks }, { label: 'Закрыть урок', go: home }]);
     };
     const step = (): void => {
       if (i >= n) { finish(); return; }
-      remember({ code: w.code, i, bits });
+      if (code) remember({ code: w.code, i, bits });
       const { task, from } = w.tasks[i]!, echo = i === 0 && end && from.echo?.(end.data);
       let tries = 0, pick = -1;
       const note = from.note && (i === 0 || w.tasks[i - 1]!.from !== from) ? from.note : '';
-      m.innerHTML = `<div class="kl-stack kl-task">${echo ? `<p class="kl-lead">${t(echo)}</p>` : ''}<p class="dim">${x ? '' : `${t(from.title)}. `}Задание ${i + 1} из ${n}</p><h2>${t(task.q)}</h2>${note ? `<p class="dim small">${t(note)}</p>` : ''}
+      m.innerHTML = `${up}<div class="kl-stack kl-task">${echo ? `<p class="kl-lead">${t(echo)}</p>` : ''}<p class="dim">${x ? '' : `${t(from.title)}. `}Задание ${i + 1} из ${n}</p><h2>${t(task.q)}</h2>${note ? `<p class="dim small">${t(note)}</p>` : ''}
         ${task.o ? `<div class="kl-opt" role="group" aria-label="Ответы">${task.o.map((o, k) => `<button data-o="${k}" aria-pressed="false">${t(o)}</button>`).join('')}</div>`
         : '<label class="kl-num"><span class="dim small">Твой ответ, число</span><input data-a inputmode="decimal" autocomplete="off" maxlength="12"></label>'}
         <button class="kl-main" data-check>Проверить</button><div data-say role="status"></div><div data-next></div></div>`;
@@ -234,7 +211,7 @@ export async function klass(host: HTMLElement): Promise<void> {
         if (task.o) m.querySelector(`[data-o="${task.r}"]`)!.setAttribute('data-right', '');
         line(ok ? 'kl-good' : '', `${ok ? 'Верно.' : task.o ? 'Верный ответ отмечен.' : 'Не так.'} ${task.why}`);
         i++;
-        remember({ code: w.code, i, bits });
+        if (code) remember({ code: w.code, i, bits });
         $('[data-next]').innerHTML = `<button class="kl-main">${i < n ? 'Дальше' : 'Закончить'}</button>`;
         const next = $('[data-next] button');
         next.addEventListener('click', step);
@@ -248,14 +225,15 @@ export async function klass(host: HTMLElement): Promise<void> {
     };
     const finish = (): void => {
       const code = resultCode(w.code, bits), right = w.tasks.filter((_, k) => Math.floor(bits / 2 ** k) % 2).length;
-      remember();
-      m.innerHTML = `<div class="kl-stack"><h1>Готово</h1><p class="kl-lead">Верно ${right} из ${n}.</p><div class="kl-box"><p>Отдай этот код учителю</p><div class="kl-code kl-long">${code}</div>
+      if (code) remember();
+      m.innerHTML = `${up}<div class="kl-stack"><h1>Готово</h1><p class="kl-lead">Верно ${right} из ${n}.</p><div class="kl-box"><p>Отдай этот код учителю</p><div class="kl-code kl-long">${code}</div>
         <div class="kl-acts"><button data-copy>Скопировать</button></div><p class="small dim" data-note role="status">В нём только ответы, без имени.</p></div><button data-again>Пройти ещё раз</button></div>`;
       on('[data-copy]', () => void copy(code, $('[data-note]')));
-      on('[data-again]', () => { i = bits = 0; end = undefined; intro(); });
+      on('[data-again]', () => { i = bits = 0; end = undefined; begin(); });
       scrollTo(0, 0);
     };
-    if (was) step(); else intro();
+    const begin = (): void => { if (playable(scene)) show(); else intro(); };
+    if (was) step(); else begin();
   }
 
   /* ── ввести код ── */
@@ -335,7 +313,9 @@ export async function klass(host: HTMLElement): Promise<void> {
     const x = byId(rest), w = kind === 'delo' ? workAt(rest) : undefined;
     let tab = 'home';
     if (kind === 'urok' && x) lesson(x);
-    else if (w) { tab = 'kod'; play(w); }
+    else if (w) { tab = 'kod'; play(w, true); }
+    else if (kind === 'scena' && x && onShelf(x) && playable(sceneOf(x))) play(workAt(x.code)!, false);
+    else if (kind === 'scena' && x) { history.replaceState(null, '', to(`urok-${x.id}`)); lesson(x); }
     else if (kind === 'list' && x && isLesson(x)) sheet(x, false);
     else if (kind === 'zadaniya' && x && isLesson(x)) sheet(x, true);
     else if (p === 'uchitel') { tab = 'uchitel'; teacher(); }

@@ -1,5 +1,5 @@
 /* klass/lessons.ts — уроки «8 класса». Новый урок = одна запись здесь; страница, код, лист учителя и печать берут всё из неё.
-   Законченный урок (`Lesson`) стоит в каталоге картинкой. Задуманный (`Plan`) — строкой «Позже», без картинки.
+   Законченный урок (`Lesson`) стоит в каталоге картинкой, если есть его сцена (scenes.ts). Задуманный (`Plan`) — строкой «Позже», без картинки.
    Тексты и числа двух первых уроков проверены в briefs/8-klass/uroki; разбивка тем по четвертям наша. */
 import gonets from '../open/gonets.webp';
 import element from './element.webp';
@@ -24,8 +24,6 @@ export interface Lesson extends Entry {
   /** код для класса, четыре цифры на 4; не меняется, даже когда учитель перенёс урок */
   code: string;
   place: string; can: string; you: string; picture: string; alt: string; state: string; minutes: string;
-  /** адрес сцены в списке открытых мест (open/places.ts). Нет такого места — урок идёт с заданий, место под сцену ждёт. */
-  scene: string;
   /** одна строка о том, что ученик сделал в сцене, из записи `urok-konec` */
   echo?: (data: Readonly<Record<string, unknown>>) => string;
   note?: string;
@@ -35,7 +33,7 @@ export interface Lesson extends Entry {
 const num = (v: unknown): number | undefined => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : undefined);
 
 const GONETS: Lesson = {
-  id: 'gonets', n: 1, code: '4812', q: 4, subject: 'История', title: 'Гонец', scene: 'courier', picture: gonets,
+  id: 'gonets', n: 1, code: '4812', q: 4, subject: 'История', title: 'Гонец', picture: gonets,
   alt: 'Дорога на рассвете, по ней идёт колонна солдат', place: 'Уроки 94–95. Отечественная война 1812 года',
   you: 'Ты гонец. Везёшь царю донесение о Бородине.', goal: 'Весть в 1812 году едет со скоростью лошади.',
   can: 'Посчитать, когда дойдёт весть, и сказать, чего царь ещё не знает.', minutes: '3–4 минуты', state: 'Проверяем сцену',
@@ -91,10 +89,10 @@ const GONETS: Lesson = {
 };
 
 const ELEMENT: Lesson = {
-  id: 'element', n: 2, code: '4869', q: 4, subject: 'Химия', title: 'Поймай элемент', scene: 'mendeleev', picture: element,
+  id: 'element', n: 2, code: '4869', q: 4, subject: 'Химия', title: 'Поймай элемент', picture: element,
   alt: 'Стол с зелёным сукном, лампа и образцы веществ', place: 'Урок 52 или 57. Периодический закон',
   you: 'Ты Менделеев во сне. Это легенда, но элементы настоящие.', goal: 'Свойства повторяются, поэтому неизвестное можно предсказать.',
-  can: 'Оценить массу элемента и формулу его оксида по соседям.', minutes: '3–4 минуты', state: 'Сцена дорабатывается',
+  can: 'Оценить массу элемента и формулу его оксида по соседям.', minutes: '3–4 минуты', state: 'Сцену ещё доводим',
   echo: (d) => { const m = num(d.massa); return m ? `Ты назвал массу ${String(Math.round(m * 10) / 10).replace('.', ',')}.` : ''; },
   tasks: [
     { q: 'Литий и натрий бурно реагируют с водой. Какой элемент поведёт себя так же?', o: ['Хлор', 'Калий', 'Углерод'], r: 1, hint: 'Ищи в той же группе, под натрием.',

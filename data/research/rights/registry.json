@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 404,
-  "open": 404,
+  "pictures": 408,
+  "open": 408,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
-  "at_least_2000px": 149,
-  "original_at_least_2000px": 227
+  "at_least_2000px": 150,
+  "original_at_least_2000px": 228
  },
  "pictures": [
   {
@@ -521,6 +521,70 @@
    "w": 820,
    "h": 1188,
    "kb": 79,
+   "status": "open"
+  },
+  {
+   "key": "dream-hand-normal",
+   "file": "chrono/src/mendeleev/hand-normal.webp",
+   "used": [
+    "chrono/src/mendeleev (ChronoGlobe, Менделеев, сон о таблице)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/mendeleev, Blender). The only outside part is the human body and its skin: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Сон о таблице: рельеф кожи рук",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 494,
+   "h": 768,
+   "kb": 39,
+   "status": "open"
+  },
+  {
+   "key": "dream-hand-skin",
+   "file": "chrono/src/mendeleev/hand-skin.webp",
+   "used": [
+    "chrono/src/mendeleev (ChronoGlobe, Менделеев, сон о таблице)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/mendeleev, Blender). The only outside part is the human body and its skin: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Сон о таблице: цвет кожи рук",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 494,
+   "h": 768,
+   "kb": 28,
+   "status": "open"
+  },
+  {
+   "key": "dream-rise",
+   "file": "chrono/src/mendeleev/rise.webp",
+   "used": [
+    "chrono/src/mendeleev (ChronoGlobe, Менделеев, сон о таблице)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/mendeleev, Blender). The only outside part is the human body and its skin: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Сон о таблице. Пробуждение химика за столом, 30 положений",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 2640,
+   "h": 1584,
+   "kb": 814,
+   "status": "open"
+  },
+  {
+   "key": "dream-sleeper",
+   "file": "chrono/src/mendeleev/sleeper.webp",
+   "used": [
+    "chrono/src/mendeleev (ChronoGlobe, Менделеев, сон о таблице)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/mendeleev, Blender). The only outside part is the human body and its skin: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "title": "Сон о таблице: спящий за столом, лица не видно",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 1200,
+   "h": 600,
+   "kb": 53,
    "status": "open"
   },
   {

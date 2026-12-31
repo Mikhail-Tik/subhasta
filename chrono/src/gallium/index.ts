@@ -210,13 +210,18 @@ export async function gallium(host:HTMLElement) {
       '3 из 4. Сверь свойства и проверь плотность. Затем согреем металл рукой.',
       '4 из 4. Проверь, хватит ли тепла руки. После опыта можно решить задачу.'][step()];
   }
+  // Only the door from the cards carries a prediction. Keep the eyepiece clear.
+  const forecast=new URLSearchParams(location.search).get('prognoz')?.replace(',','.');
+  const prediction=forecast && /^\d{2}(?:\.\d{1,4})?$/.test(forecast) && +forecast>65.2 && +forecast<75
+    ? '  ·  Твой прогноз '+forecast.replace('.',',') : '';
   function stamp(){
     const date=view==='pen'?'Тетрадь  ·  Сегодня':
       view==='article'?(page.dataset.stage==='post'?'Почта  ·  Ноябрьский выпуск 1875':'Франция  ·  1 мая 1876'):
       view==='balance'?(['join','cooled','secondAir','secondWater'].includes(scale.dataset.stage!)?'Франция  ·  18 сентября 1876':'Франция  ·  1 мая 1876'):
       view==='palm'?'Франция  ·  1876  ·  Реконструкция':
       step()===2&&Number.isFinite(repeat)?'Франция  ·  Ночь на 28 августа 1875':'Франция  ·  27 августа 1875';
-    const label=select('time');if(label.textContent!==date)label.textContent=date;
+    const label=select('time'), text=date+(view==='desk'||view==='pen'?prediction:'');
+    if(label.textContent!==text)label.textContent=text;
   }
   function labels() {
     root.dataset.view=view;root.dataset.gesture='';

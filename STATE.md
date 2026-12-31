@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v407 (31 Dec 2026) · ChronoGlobe, KLASS-2 · the scene comes first in «8 класс», hidden**. The author on 31 Dec: tasks are secondary, the scene is the point. «Начать» now opens the scene full screen at once; at its end two equal ways, «К заданиям» and «Закрыть урок». Tasks follow by themselves only with a teacher's code.
+  The Mendeleev scene is brought from `codex/mendeleev` (`4a547af9`) without a change to its files (now also `/chrono/?all#mendeleev-son`); `chrono/src/klass/{scenes,stage}.ts` add what surrounds it: a cross that is always there, sound on the first lift of a finger on iPhone, no pinch, the end read from the last cards.
+  A lesson without a scene is never a picture in the catalogue (test). «Гонец» needs a keyboard, so a phone says «Пока на компьютере».
+  Checks: TypeScript, @TESTS@, pack, the whole scene walked by touch at 390x844 and 390x664 in a headless browser with software drawing; walk 1/6–6/6 @WALK@.
+  Not checked: a real iPhone and a real Mac, so nothing is known about smoothness and heat. Known in portrait: the cut sleeve in the view from above, sodium and chlorine at the very edge, one hard frame before the cards. Nothing removed.
 - **v406 (31 Dec 2026) · ChronoGlobe, KLASS-1 · «8 класс» for the teacher, hidden**. Code up to `99071a7f`, docs `fea99687`. By the author's word of 31 Dec the catalogue class → quarter → subject → lesson is on the site at `/chrono/?all#8-klass`;
   the first screen has no link to it and reads nothing of it. `chrono/src/klass` ([README](chrono/src/klass/README.md)): two whole lessons, «Гонец» and «Поймай элемент» (five tasks, control questions, a 40-minute teacher's sheet, print), a class code, result codes
   without names or a server, the teacher's own order of lessons (drag, «Перенести», undo, a link for the class). The globe, the film and their data are not asked for on this page; the courier's scene opens in a frame, Mendeleev's waits for its entry in `open/places.ts`.
