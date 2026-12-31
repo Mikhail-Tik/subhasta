@@ -5,8 +5,8 @@ import type { Hero } from './hero';
 
 /* Where everything is at a given moment of the work. The score (score.ts) says how far each thing has gone; this puts it there. */
 export const SEATS = {
-  l: { cut: { eye: [-.016, -.272, .092], at: [-.007, -.158, .0215], fov: 26 }, dish: { eye: [-.012, -.212, .130], at: [.026, 0, .0885], fov: 34 }, hold: [-.16, -.13, .084] },
-  p: { cut: { eye: [-.040, -.300, .112], at: [-.010, -.160, .0230], fov: 34 }, dish: { eye: [-.078, -.262, .146], at: [.010, -.020, .100], fov: 46 }, hold: [-.16, -.12, .100] },
+  l: { cut: { eye: [-.016, -.272, .092], at: [-.007, -.158, .0215], fov: 26 }, dish: { eye: [-.012, -.212, .130], at: [.026, 0, .0885], fov: 34 }, hold: [-.15, -.12, .073] },
+  p: { cut: { eye: [-.040, -.300, .112], at: [-.010, -.160, .0230], fov: 34 }, dish: { eye: [-.078, -.262, .146], at: [.010, -.020, .100], fov: 46 }, hold: [-.14, -.12, .086] },
 } as const;
 export interface Moment {
   /** how far the edge has gone down through the stick, 0..1; how the knife stands off before and after */
@@ -59,7 +59,7 @@ function holding(way: Way): T.Vector3 {
   return hands[way] = V(hold[0], hold[1], .5).unproject(c).sub(c.position).normalize().multiplyScalar(hold[2]).add(c.position);
 }
 /** the cut looks at the windows behind the left shoulder, and the jaws come from the upper left */
-const FACE = V(-.43, -.875, .19).normalize(), BACK = V(-.62, .30, .72), DOWN = V(-.80, .52, .20), OVER = V(-.012, -.040, DISH.water + .0125), LIE = 1.44;
+const FACE = V(-.33, -.925, .17).normalize(), BACK = V(-.62, .30, .72), DOWN = V(-.80, .52, .20), OVER = V(-.012, -.040, DISH.water + .0125), LIE = 1.44;
 
 export function place(h: Hero, way: Way, m: Moment, shared: Record<string, T.IUniform>): void {
   const at = V(), q = new T.Quaternion(), stickTurn = new T.Quaternion().setFromAxisAngle(Z, TURN);

@@ -23,7 +23,7 @@ vec3 look(vec3 c) {
 }
 float h(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 void main() {
-  vec3 c = texture2D(map, u).rgb + texture2D(near, u).rgb * .10 + texture2D(wide, u).rgb * .13;
+  vec3 c = texture2D(map, u).rgb + texture2D(near, u).rgb * .10 + texture2D(wide, u).rgb * .24;
   vec2 q = (u - .5) * vec2(min(aspect, 1.3), 1.); c *= 1.38 * (1. - .34 * smoothstep(.36, .92, length(q)));
   c = look(c); float g = h(gl_FragCoord.xy + seed * 61.) + h(gl_FragCoord.xy + seed * 61. + 17.) - 1.;
   c += g * (.0085 * (1. - .6 * c.g) + .002);

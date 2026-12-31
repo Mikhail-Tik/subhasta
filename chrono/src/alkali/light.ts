@@ -6,7 +6,8 @@ export const CANDLE = [.52, -.55, .52] as const;
 export const LIGHT = /* glsl */ `
 const float PI = 3.14159265;
 const vec3 FLAME = vec3(${FLAME.join(',')}), CANDLE = vec3(${CANDLE.join(',')});
-vec3 undo(vec3 c) { return c * c * c * 12.; }
+/* the brightest places keep their colour: a flame is yellow, not white */
+vec3 undo(vec3 c) { c = c * c * c * 12.; float k = max(c.r, max(c.g, c.b)); return k > 2.2 ? c * (2.2 + .16 * (k - 2.2)) / k : c; }
 vec3 unit(vec3 a) { return a * inversesqrt(max(dot(a, a), 1e-20)); }
 float sq(float x) { return x * x; }`;
 
@@ -24,7 +25,7 @@ vec3 mirrorOf(vec3 r, float rough) {
   float spread = max(length(dFdx(r)), length(dFdy(r))) * 230.;
   float lod = max(log2(max(spread, 1e-4)), rough <= .001 ? 0. : log2(max(1., rough * rough * 420.)));
   /* a window seen in metal is bright, not blinding: the eye has got used to it */
-  vec3 c = airAt(r, clamp(lod, 0., 7.)); return c / (1. + .42 * max(0., max(c.r, max(c.g, c.b)) - .7));
+  vec3 c = airAt(r, clamp(lod, 0., 7.)); return c / (1. + .55 * max(0., max(c.r, max(c.g, c.b)) - .35));
 }
 float ggx(float nh, float a) { float d = nh * nh * (a * a - 1.) + 1.; return a * a / (PI * d * d); }
 vec3 lampOn(vec3 P) { vec3 l = FLAME - P; return vec3(1., .60, .27) * .055 * flick / (dot(l, l) + .0006); }
@@ -34,7 +35,9 @@ vec3 shine(vec3 P, vec3 n, vec3 v, vec3 f0, float rough, vec3 matter, float open
   float nv = max(dot(n, v), .001), a = max(rough * rough, .0025);
   vec3 r = reflect(-v, n);
   vec3 F = f0 + (max(vec3(1. - rough), f0) - f0) * pow(1. - nv, 5.);
-  vec3 c = (mirrorOf(r, rough) + vec3(.050, .036, .027)) * F * mix(1., open, .75);
+  /* behind the viewer a candle warms the wall: metal turned that way is gold, not black */
+  vec3 wall = vec3(1., .50, .18) * (.50 * exp(-6.5 * (1. - dot(r, unit(CANDLE - P)))) + .006) + vec3(.004, .005, .007);
+  vec3 c = (mirrorOf(r, rough) + wall * (.93 + .07 * flick)) * F * mix(1., open, .75);
   vec3 soft = airAt(n, 6.) * .9 + airAt(unit(n + vec3(0., 0., .6)), 6.6) * .25;
   c += matter * soft * open;
   vec3 p[2]; p[0] = FLAME; p[1] = CANDLE;

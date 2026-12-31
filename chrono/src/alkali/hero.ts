@@ -53,15 +53,15 @@ void main() {
     /* no blade is stiff: the cut is a shallow bowl, and the whole window bends in it */
     vec2 bowl = vec2(O.y / ${STICK.wide}, O.z / ${STICK.high});
     n = unit(n + side * (bowl.x * .20 + .05 * bowl.y) - up * (bowl.y * .17 + .03 * sin(bowl.x * 4.)));
-    n = unit(n + side * (fine * .11 * keep + mid * .085 + wide * .05) + up * (wide * .04 + step1 * .030));
+    n = unit(n + side * (fine * .07 * keep + mid * .048 + wide * .05) + up * (wide * .04 + step1 * .030));
     float rim = max(0., 1. - length(vec2(O.y / ${STICK.wide}, O.z / ${STICK.high})));
     /* the air eats the shine: from the edge and from chance spots, first with a breath of colour */
-    float spots = heap(vec3(O.yz * 900., 2.)) * 1.06, fall = age * 1.5 - spots * .95 - .50 * smoothstep(0., .20, rim) - .06;
+    float spots = heap(vec3(O.yz * 900., 2.)) * 1.06, fall = age * 1.7 - spots * 1.1 - .55 * smoothstep(0., .22, rim) - .10;
     float dull = smoothstep(0., .85, fall), film = smoothstep(-.12, .22, fall) * (1. - smoothstep(.3, .9, fall));
     float grit = heap(vec3(O.yz * 5200., 1.)) - .47;
     n = unit(n + (side * grit + up * (heap(vec3(O.zy * 5200., 4.)) - .47)) * dull * .55);
     f0 = mix(vec3(.965, .955, .945), vec3(.40, .405, .42), dull); f0 *= mix(vec3(1.), vec3(1.02, .90, .97), film * .7);
-    matter = vec3(.36, .355, .35) * dull * (.8 + .5 * grit); rough = mix(.165, .50, dull) + .05 * (mid + fine * keep);
+    matter = vec3(.36, .355, .35) * dull * (.8 + .5 * grit); rough = mix(.10, .50, dull) + .05 * (mid + fine * keep);
     /* the burr the edge leaves along the foot of the cut */
     float lip = smoothstep(.09 + .10 * spots, .0, rim); rough += lip * .16; wet = 0.;
   } else {
@@ -123,6 +123,7 @@ void main() {
   float way = -dot(n, a);
   vec3 c = mirrorOf(b, .05) * pow(vec3(.93, .80, .52), vec3(1.6 * way)) * (1. - f) + mirrorOf(reflect(-v, n), .02) * f;
   vec3 l = unit(FLAME - P);
+  c += vec3(.085, .046, .013) * way * flick;
   c += lampOn(P) * (.05 * min(ggx(max(dot(n, unit(l + v)), 0.), .008), 900.) + vec3(1., .72, .34) * (1.6 * pow(max(dot(unit(b), l), 0.), 26.) + .16 * pow(max(dot(unit(b), l), 0.), 3.)));
   c += candleOn(P) * .05 * ggx(max(dot(n, unit(unit(CANDLE - P) + v)), 0.), .02);
   gl_FragColor = seen(min(c, vec3(14.)), v);
@@ -157,7 +158,7 @@ export function hero(shared: Record<string, T.IUniform>) {
     o.renderOrder = 30; r.renderOrder = 20; o.frustumCulled = r.frustumCulled = false; parent.add(o); r.matrixAutoUpdate = false; r.matrixWorldAutoUpdate = false; glaze.add(r); o.userData.twin = r;
     return o;
   }
-  const steel = { tint: { value: new T.Color(.60, .60, .605) }, rough: { value: .27 }, brushed: { value: 1 }, wood: { value: 0 } };
+  const steel = { tint: { value: new T.Color(.47, .47, .48) }, rough: { value: .27 }, brushed: { value: 1 }, wood: { value: 0 } };
   /* what has to be alike on both sides of the cut */
   const cut = { bite: { value: 1 }, dent: { value: 0 }, age: { value: 0 }, oil: { value: 1 } };
   const rod = thing(stick(), METAL, { ...cut, ground: level }, own);
