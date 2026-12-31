@@ -9,7 +9,7 @@ import walksUrl from './walks.bin?url';
 /* Those on the bridge walk as recorded men walked (tools/duel/walks.mjs): the feet stand where theirs stood, and the way they go is the way
    those went. Nobody here comes nearer to the eye than six metres. */
 const X: V = [1, 0, 0], Y: V = [0, 1, 0], Z: V = [0, 0, 1], wrap = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a));
-const EASY: Grip = { f: [.2, .28, .34, .38], tip: .55, thumb: [.35, .25], apart: .3 }, REST: Grip = { f: [.3, .34, .38, .42], tip: .5, thumb: [.5, .3], apart: .1 };
+const EASY: Grip = { f: [.2, .28, .34, .38], tip: .55, thumb: [.35, .25], apart: .3 }, REST: Grip = { f: [.62, .70, .76, .82], tip: .75, thumb: [.6, .4], apart: .05 }, HALF: Grip = { f: [.48, .56, .62, .68], tip: .65, thumb: [.5, .35], apart: .1 };
 /** a piece of a walk that is gone over and over: from the same foot on the snow to the same */
 const ROUND = { start: [2.90, 3.94], stroll: [.30, 1.42], brisk: [.72, 1.82] } as const;
 type Gait = keyof typeof ROUND;
@@ -24,7 +24,7 @@ export class Passer {
   private t: number; private base: V = [0, 0, 0]; private was: { base: V; t: number; k: number } | null = null; private stood = 0; private age = 0; private turn = 0; private readonly sling: T.Mesh | null = null;
   constructor(readonly told: Told, body: Awaited<ReturnType<typeof load1837>>, private readonly walks: Motion, private readonly floor: (x: number, z: number) => number) {
     this.dressed = gentleman(body.body, body.motion, told.who); this.group = this.dressed.person.man.group; this.group.userData.boned = true; this.group.name = `on foot ${told.who.looks.id}`; this.t = ROUND[told.gait][0];
-    if (told.sling) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(3 * 14), 3)); g.setIndex([0, 1, 2, 1, 3, 2, 4, 5, 6, 5, 7, 6, 8, 9, 10, 9, 11, 10, 10, 11, 12, 11, 13, 12]); this.sling = new T.Mesh(g, new T.MeshStandardMaterial({ color: 0x0d0c0f, roughness: .7, side: T.DoubleSide })); this.sling.frustumCulled = false; this.group.add(this.sling); }
+    if (told.sling) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(3 * 144), 3)); g.setIndex([[0, 10, 9], [90, 9, 3], [117, 9, 3]].flatMap(([o, r, c]) => Array.from({ length: (r! - 1) * (c! - 1) }, (_, k) => { const y = Math.floor(k / (c! - 1)), x = k % (c! - 1), b = o! + y * c! + x; return [b, b + 1, b + c!, b + 1, b + c! + 1, b + c!]; }).flat())); this.sling = new T.Mesh(g, new T.MeshStandardMaterial({ color: 0x0b0a0d, roughness: 1, side: T.DoubleSide })); this.sling.frustumCulled = false; this.group.add(this.sling); }
   }
   /** the recorded pose at a second, turned so that it goes straight on */
   private read(clip: string, t: number): Pose {
@@ -63,19 +63,21 @@ export class Passer {
     const to = Math.atan2(this.sees.x - this.here.x, this.sees.z - this.here.z), off = clamp(wrap(to - yaw), -1.5, 1.5), up = Math.atan2(this.sees.y - this.here.y - .65, Math.hypot(this.sees.x - this.here.x, this.sees.z - this.here.z)); { const f = rot(rig.W[rig.i.head!]!, Z), now = Math.atan2(f[0], f[2]); this.turn += (clamp(this.turn + wrap(off - now), -1.6, 1.6) * this.care - this.turn) * (1 - Math.exp(-dt * 5)); } /* (until his face, as the record holds it, looks there) */
     const h = this.turn, idle = (1 - this.care) * (.16 * wander(id, 7, time, 2.6) + .05), blink = Math.max(0, 1 - Math.abs((time * .29 + .3) % 1 - .5) / .025), br = Math.sin(time * 1.9) * .6;
     const ask: Asked = { led: {}, grip: { L: EASY, R: EASY }, breath: br, add: { sp2: about(Y, .10 * h), sp4: about(Y, .16 * h), nk1: about(Y, .18 * h + .3 * idle), head: mul(about(Y, .42 * h + .5 * idle), about(X, -.5 * up * this.care + .03 * wander(id, 9, time, 1.4))) },
-      face: { lids: .15 + .8 * blink, squint: .25, brow: .1 + .25 * this.care, jaw: .06, eyes: [clamp(off * this.eyes - h, -.5, .5), 0] } };
-    if (this.told.sling) { rig.solve(p, ask); const q = rig.W[rig.i.sp4!]!, nk = rig.X[rig.i.nk1!]!, led: Led = { at: plus(nk, rot(q, [-.015, -.335, .205])), turn: rig.hold('L', unit(rot(q, [-.93, .20, .12])), unit(rot(q, [.05, .12, -1]))), k: 1, low: 1 }; ask.led.L = led; ask.grip.L = REST; }
+      face: { lids: (this.told.sling ? .0 : .15) + .8 * blink, squint: this.told.sling ? .04 : .25, brow: .1 + .25 * this.care, jaw: this.told.sling ? .02 : .06, eyes: [clamp(off * this.eyes - h, -.5, .5), 0] } };
+    if (this.told.sling) { rig.solve(p, ask); const q = rig.W[rig.i.sp4!]!, nk = rig.X[rig.i.nk1!]!, led: Led = { at: plus(nk, rot(q, [-.015, -.335, .205])), turn: rig.hold('L', unit(rot(q, [-.93, .20, .12])), unit(rot(q, [.05, .12, -1]))), k: 1, low: 1 }; ask.led.L = led; ask.grip.L = REST; ask.grip.R = HALF; }
     rig.solve(p, ask);
     const { uThigh, uKnee } = this.dressed.person.thighs, long = this.group.userData.long as boolean; (['L', 'R'] as const).forEach((d, n) => { const A = rig.X[rig.i[`thigh${d}`]!]!, B = rig.X[rig.i[`shin${d}`]!]!; uThigh.value[n]!.set(A[0], A[1], A[2], long ? .128 : .110); uKnee.value[n]!.set(B[0], B[1], B[2], long ? .135 : .100); });
     this.dressed.wear(dt); if (this.sling) this.lay(this.sling);
   }
-  /** a black kerchief: round the neck, down over the breast, under the forearm */
+  /** a black kerchief folded to a corner: the forearm lies in it from the knuckles to the elbow, its two ends go up over the breast and are lost under the collar */
   private lay(m: T.Mesh): void {
-    const { rig } = this.dressed.person.man, q = rig.W[rig.i.sp4!]!, nk = rig.X[rig.i.nk1!]!, el = rig.X[rig.i.foreL!]!, ha = rig.X[rig.i.handL!]!, on = (v: V): V => plus(nk, rot(q, v)), a = m.geometry.getAttribute('position') as T.BufferAttribute;
-    const down: V = rot(q, [0, -1, 0]), out: V = rot(q, [0, 0, 1]), W = plus(lerp(ha, el, -.02), out, .062), E = plus(lerp(ha, el, .72), out, .068), top = .045, low = .085;
-    const P: V[] = [on([-.105, .035, .075]), on([-.065, .045, .10]), plus(plus(W, down, -top), rot(q, [-.02, 0, 0])), plus(plus(W, down, -top), rot(q, [.05, 0, 0])), on([.075, .045, .10]), on([.115, .035, .07]), plus(plus(E, down, -top), rot(q, [-.05, 0, 0])), plus(plus(E, down, -top), rot(q, [.02, 0, 0])),
-      plus(W, down, -top), plus(E, down, -top), plus(plus(W, down, .02), out, .012), plus(plus(E, down, .02), out, .016), plus(plus(W, down, low), out, -.035), plus(plus(E, down, low + .02), out, -.035)];
-    P.forEach((v, i) => a.setXYZ(i, ...v)); a.needsUpdate = true; m.geometry.computeVertexNormals();
+    const { rig } = this.dressed.person.man, q = rig.W[rig.i.sp4!]!, nk = rig.X[rig.i.nk1!]!, el = rig.X[rig.i.foreL!]!, ha = rig.X[rig.i.handL!]!, on = (v: V): V => plus(nk, rot(q, v)), a = m.geometry.getAttribute('position') as T.BufferAttribute; let n = 0; const put = (v: V): void => { a.setXYZ(n++, ...v); };
+    const ax = unit([el[0] - ha[0], el[1] - ha[1], el[2] - ha[2]]), long = Math.hypot(el[0] - ha[0], el[1] - ha[1], el[2] - ha[2]), out0: V = rot(q, [0, 0, 1]), k = out0[0] * ax[0] + out0[1] * ax[1] + out0[2] * ax[2], out = unit([out0[0] - ax[0] * k, out0[1] - ax[1] * k, out0[2] - ax[2] * k]), up: V = [ax[1] * out[2] - ax[2] * out[1], ax[2] * out[0] - ax[0] * out[2], ax[0] * out[1] - ax[1] * out[0]], s = up[1] < 0 ? -1 : 1;
+    const cradle = (u: number, w: number): V => { const f = -1.25 + w * 3.8, r = (.060 + .030 * u) * (1 + .10 * Math.sin(u * 9 + w * 5)), c = plus(ha, ax, long * (-.17 + 1.19 * u)), hang = Math.max(0, Math.sin(f)) * (.012 + .055 * u); return plus(plus(plus(c, out, Math.cos(f) * r), up, -s * (Math.sin(f) * r + hang)), up, 0); };
+    for (let i = 0; i < 10; i++) for (let j = 0; j < 9; j++) put(cradle(i / 9, j / 8));
+    const band = (from: V, to: V, half: number, belly: number): void => { const d = unit([to[0] - from[0], to[1] - from[1], to[2] - from[2]]), wide: V = [(d[1] * out0[2] - d[2] * out0[1]) * half, (d[2] * out0[0] - d[0] * out0[2]) * half, (d[0] * out0[1] - d[1] * out0[0]) * half]; for (let i = 0; i < 9; i++) { const e = i / 8, c = plus(lerp(from, to, e), out0, belly * Math.sin(e * Math.PI)), w = (1 - .45 * e); for (let j = 0; j < 3; j++) put(plus(plus(c, wide, (j - 1) * w), out0, j === 1 ? .006 : 0)); } };
+    band(plus(cradle(.10, 0), up, -s * .015), on([-.055, .030, .095]), .040, .036); band(plus(cradle(.80, 0), up, -s * .015), on([.075, .020, .085]), .046, .044);
+    a.needsUpdate = true; m.geometry.computeVertexNormals();
   }
 }
 const gentle = (id: string, seed: number, high: number, more: Partial<Gentleman['suit']>, looks: Partial<Gentleman['looks']>): Gentleman => { const { own: _, ...rest } = DARCHIAC.looks; return { high, hat: 'top', suit: { ...DARCHIAC.suit, coat: 'greatcoat', ...more }, looks: { ...rest, id, seed, ...looks } }; };
