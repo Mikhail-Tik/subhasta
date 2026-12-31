@@ -16,7 +16,7 @@ export function judge({ id, live, film }) {
   const parts = [], add = (name, bad, notes = [], pictures = []) => parts.push({ name, bad: bad.filter(Boolean), notes: notes.filter(Boolean), pictures });
   const leaps = (name, found, cuts, extra) => {
     const { red, allowed, small } = sort(found, cuts);
-    add(name, red.length ? [`${red.length} ${red.length === 1 ? 'место' : 'мест'}, где картинка меняется за один кадр: ${red.map((j) => clock(j.t)).join(', ')}`] : [],
+    add(name, red.length ? [`картинка меняется за один кадр, мест ${red.length}: ${red.map((j) => clock(j.t)).join(', ')}`] : [],
       [allowed.length && `объявленные склейки: ${allowed.map((j) => `${clock(j.t)} ${j.what}`).join(', ')}`,
         small.length && `мелкие смены (надпись, лист, вещь), не считаются: ${small.map((j) => clock(j.t)).join(', ')}`, ...extra],
       red.map((j) => ({ src: j.picture, text: `${clock(j.t)} · ${times(j.times)} · сменилось ${Math.round(100 * j.area)} % кадра` })));

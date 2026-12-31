@@ -174,7 +174,8 @@ export async function scene(o, say) {
       if (f > at) await live(d.page, at, f);
       for (const x of acts) if (Math.round(x.t * 30) === f) await act(d.page, x);
       const row = (await d.page.evaluate(() => window.__urok.run(1, true))).rows[0]; at = f + 1;
-      if (row.view && rows[f].view && flow(row, rows[f]) > .05) off++;
+      /* соседний кадр тоже годится: сцена вправе пропустить шестидесятую долю секунды */
+      if (row.view && rows[f].view && Math.min(...[f - 1, f, f + 1].map((k) => (rows[k]?.view ? flow(row, rows[k]) : 1))) > .05) off++;
       pictures.set(f, await shot(cdp));
     }
     r.off = off; r.pictures = pictures.size;

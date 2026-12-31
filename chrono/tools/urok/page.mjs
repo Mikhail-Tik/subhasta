@@ -13,7 +13,7 @@ export function pagePart({ ready }) {
   Math.random = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   performance.now = now; Date.now = () => zero + now();
   /* место открыто: дальше время идёт только шагами */
-  const opened = () => { if (step) return true; if (!window.__urok.wait || !(window.__chrono?.stage || document.querySelector(ready))) return false; at = R.now(); window.__urok.readyAt = at; step = true; seed = 1812; return true; };
+  const opened = () => { if (step) return true; if (!window.__urok.wait || !(window.__chrono?.stage || document.querySelector(ready))) return false; at = Math.ceil(R.now() / 100) * 100; window.__urok.readyAt = at; step = true; seed = 1812; return true; };
   window.requestAnimationFrame = (cb) => { const id = ids++; raf.set(id, cb); if (!step) R.raf((t) => { if (opened()) return; const f = raf.get(id); raf.delete(id); f?.(t); }); return id; };
   window.cancelAnimationFrame = (id) => { raf.delete(id); };
   const later = (cb, ms, args, every) => {
