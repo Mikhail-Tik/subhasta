@@ -41,11 +41,14 @@ export async function stage(root: HTMLElement, signal: AbortSignal, fixed = 0) {
   resize(); addEventListener('resize', resize, { signal });
   root.append(renderer.domElement);
 
+  /** part of the picture that a card covers: the rest of it shows the thing, 0..1 of the way */
+  let aside = 0;
   function draw(m: Moment, flick: number): void {
     const here = ways[way]!; for (const k of Object.values(ways)) k!.set.group.visible = k === here;
     const forward = ease(m.look);
     shared.forward!.value = forward; shared.flick!.value = flick; shared.time!.value = m.time;
     seat(camera, way, forward, root.clientWidth / root.clientHeight, m);
+    if (aside > 0) { const k = ease(aside), a = camera.aspect; camera.setViewOffset(a, 1, way === 'l' ? .20 * a * k : 0, way === 'p' ? (.335 - .02 * forward) * k : 0, a, 1); camera.updateProjectionMatrix(); } else if (camera.view) camera.clearViewOffset();
     place(things, way, m, shared);
     things.reflect();
     here.pool.upload();
@@ -61,9 +64,11 @@ export async function stage(root: HTMLElement, signal: AbortSignal, fixed = 0) {
   draw({ ...rest(), cut: 1, tip: 1, knife: .5, carry: 1, look: 1, bead: .8, ball: { x: 0, y: 0, r: .0039, heat: 1 } }, 1); foam.clear(); foam.step(0, () => 0);
   draw(rest(), 1);
   return {
-    canvas: renderer.domElement, camera, draw, foam, renderer,
+    canvas: renderer.domElement, camera,
+    /** where the metal is now */
+    metal: (v: T.Vector3): T.Vector3 => (things.ball.visible ? things.ball : things.piece).getWorldPosition(v), draw, foam, renderer,
     get pool() { return ways[way]!.pool.pool; },
-    get way() { return way; },
+    get way() { return way; }, set aside(k: number) { aside = k; }, get aside() { return aside; },
     begin: (now: number): number | null => (calm ? calm.begin(now) : 1 / 60), end: (): void => calm?.end(), rest: (): void => calm?.rest(), wake: (): void => calm?.wake(),
     dispose(): void {
       calm?.dispose(); look.dispose();
