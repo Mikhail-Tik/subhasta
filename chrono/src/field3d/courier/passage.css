@@ -77,10 +77,14 @@ body:has(.cg-road .cg-sheet:not([hidden])) .op-home{visibility:hidden}
   background:#191a1ae8;border:1px solid #e9c68f61;text-shadow:none;animation:cg-end .9s ease both}
 .cg-road .cg-end p{margin:.2em 0 .9em}
 .cg-road .cg-end button{min-height:48px;padding:.5em 1.3em;background:#ffe3aa;color:#2c2116;border-radius:2em}
+/* внутри урока: под карточкой две кнопки урока, своя не нужна */
+.cg-road.cg-lesson .cg-end{bottom:calc(max(3.2vh,env(safe-area-inset-bottom)) + 74px);padding-bottom:.3em}
+.cg-lesson .cg-end button{display:none}
 @keyframes cg-end{from{opacity:0;transform:translate(-50%,14px)}}
 .cg-road:has(.cg-end:not([hidden])) .cg-words{bottom:max(2vh,env(safe-area-inset-bottom))}
 @media (max-height:480px){
   .cg-stroke{top:55%}
-  .cg-road .cg-end{bottom:15vh;width:min(38em,80vw);padding:.7em 1.2em .8em}
+  .cg-road:not(.cg-lesson) .cg-end{bottom:15vh}
+  .cg-road .cg-end{width:min(38em,80vw);padding:.7em 1.2em .8em}
   .cg-road .cg-end p{margin:.1em 0 .6em}
 }

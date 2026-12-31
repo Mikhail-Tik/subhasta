@@ -56,6 +56,7 @@ export class Guide {
   touch=false;
   gazing=false;
   steered=false;
+  private shown=0;
   overran=false;
   constructor(readonly journey:Journey) {}
   get elapsed(){return this.time}
@@ -71,7 +72,7 @@ export class Guide {
   }
   get turnHint(){
     const x=this.journey.ride.x;
-    return this.touch&&this.journey.inSaddle&&!this.runHint&&!this.steered&&!this.stop&&!this.here&&x>13&&x<205;
+    return this.touch&&this.journey.inSaddle&&!this.runHint&&!this.steered&&!this.stop&&!this.here&&!this.journey.third&&x>13&&this.shown<8;
   }
   get showingHint(){return !this.seenHint&&this.time<4.15}
   get ahead(){return this.hill && this.journey.ride.x<146}
@@ -218,7 +219,7 @@ export class Guide {
     if(this.pressed('KeyQ','KeyF')) this.look(this.held.has('KeyQ')?-3:3,0);
     let yaw=.19*windowAt(x,5,44,12)+.28*windowAt(x,101,164,24)
       +.23*windowAt(x,398,434,15)+.16*windowAt(x,470,511,18)
-      -.52*windowAt(x,595,663,18)+.26*windowAt(x,814,855,17)
+      -(.52+.46*j.wide)*windowAt(x,595,663,18)+.26*windowAt(x,814,855,17)
       +.16*windowAt(x,954,981,13)-.18*windowAt(x,1014,1037,9)+.26*ease(1033,1040,x);
     let pitch=.065*windowAt(x,3,43,13)-.09*windowAt(x,87,163,21)
       -.088*windowAt(x,325,365,18)-.06*windowAt(x,714,752,17)-.16*ease(1020,1040,x);
@@ -314,6 +315,7 @@ export class Guide {
     this.turn+=clamp(manual-this.turn,tick*3.7);
     this.hand=Math.max(0,Math.min(1,this.hand+(this.onReins?tick*2.6:-tick*.71)));
     if(r.breathingOut>0)this.overran=true;
+    if(this.turnHint)this.shown+=tick;
     const i=this.ticks++;
     // The rider may already be looking around on the way out of camp.
     if(i<1163 && j.inSaddle && (this.custom||j.look||j.tilt))this.gaze(x,0);

@@ -19,7 +19,8 @@ export function textAt(g:Guide,detail:string) {
   const n=g.progress, t=g.ending, x=r.x;
   const place=x<13?'Бородино':g.atWater?'Колодец':g.ahead?'Пригорок':x>1015?'Можайск':x>=442&&x<472?'Мост':'Из Бородина';
   const when=place+'  ·  27 августа 1812';
-  const where=g.touch&&!t&&g.elapsed>=10 ? place+'  ·  до Можайска '+(100-n)+' %' : g.elapsed<10 ? entry : t ? when+'  ·  в пути '+Math.floor(g.arrivalSeconds/60)+' мин '+g.arrivalSeconds%60+' с'
+  const spent=Math.floor(g.arrivalSeconds/60)+' мин '+g.arrivalSeconds%60+' с';
+  const where=g.touch&&g.elapsed>=10 ? place+(t?'  ·  в пути '+spent:'  ·  до Можайска '+(100-n)+' %') : g.elapsed<10 ? entry : t ? when+'  ·  в пути '+spent
     : when+'  ·  пройдено '+n+' %  ·  до Можайска '+(100-n)+' %';
   let sign='', words='';
   if(g.elapsed<10){
@@ -42,6 +43,7 @@ export function textAt(g:Guide,detail:string) {
   } else if(j.watch.observing)sign='Вернуть';
   else if(g.ahead && !g.leavingHill && acts.has(detail)) sign=detail;
   else if(g.stopped)sign='В дорогу';
+  else if(r.breathingOut>0)words='Конь выбился из сил. Дай ему отдышаться шагом.';
   else if(g.change)words=gaits[g.pace];
   return {where,words,sign};
 }
@@ -176,8 +178,10 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
       stroke.classList.toggle('cg-aside',!g.runHint);
       set(strokeWord,g.runHint?'Вверх: галоп':'Вбок: поворот');
     }
-    end.hidden=!g.ended||lesson;
-    if(g.ended&&!lesson)set(endWords,farewell(g));
+    // The lesson puts its own two buttons under the last picture.
+    end.hidden=!g.ended;
+    if(g.ended&&lesson)words.hidden=true;
+    if(g.ended)set(endWords,farewell(g));
     const run=g.runHint&&!txt.sign&&!byFinger;
     sign.hidden=!txt.sign&&!run;
     // Let the hold pass to the reins, even on top of the picture.
