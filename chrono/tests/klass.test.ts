@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { inside, prepCode, readEnd, readNumber, readResult, resultCode, workAt } from '../src/klass/codes';
+import { inside, prepCode, readEnd, readMessage, readNumber, readResult, resultCode, workAt } from '../src/klass/codes';
 import { nb } from '../src/klass/html';
 import { byId, isLesson, LESSONS, PROGRAMME } from '../src/klass/lessons';
 import { arrange, type Move, moved, packMoves, readMoves, unpackMoves } from '../src/klass/order';
@@ -76,6 +76,9 @@ describe('коды', () => {
     expect(isLesson(l) && l.echo!({ put_min: 1500 })).toBe('Твоя дорога заняла 1 сутки 1 час.');
     expect(isLesson(l) && l.echo!({ put_min: 'x' })).toBe('');
     expect([readEnd(null, 'gonets'), readEnd({ v: 2, id: 'gonets' }, 'gonets'), readEnd({ v: 1, id: 'element' }, 'gonets')]).toEqual([undefined, undefined, undefined]);
+    const own = { v: 1, id: 'gonets', done: false, sec: 9 };
+    expect(readMessage(own, 'gonets')).toEqual(readMessage({ type: 'urok-konec', detail: own }, 'gonets'));
+    expect([readMessage('x', 'gonets'), readMessage(undefined, 'gonets'), readMessage({ type: 'drugoe', detail: own }, 'gonets')]).toEqual([undefined, undefined, undefined]);
   });
 });
 

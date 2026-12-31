@@ -37,3 +37,8 @@ export function readEnd(x: unknown, id: string): SceneEnd | undefined {
   if (r?.v !== 1 || r.id !== id) return undefined;
   return { done: r.done === true, sec: typeof r.sec === 'number' ? r.sec : 0, data: r.data && typeof r.data === 'object' ? (r.data as Record<string, unknown>) : {} };
 }
+/** Та же запись через postMessage: сама или в конверте `{ type: 'urok-konec', detail }`. */
+export function readMessage(x: unknown, id: string): SceneEnd | undefined {
+  const m = x as { type?: unknown; detail?: unknown } | null;
+  return m && typeof m === 'object' && m.type === 'urok-konec' ? readEnd(m.detail, id) : readEnd(x, id);
+}
