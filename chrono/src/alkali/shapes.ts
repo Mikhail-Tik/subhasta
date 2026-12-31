@@ -71,9 +71,9 @@ export function bar(path: T.Vector3[], w: (t: number) => number, h: (t: number) 
 const V = (x = 0, y = 0, z = 0): T.Vector3 => new T.Vector3(x, y, z);
 /** One arm of the tweezers: the bite at the origin, the length along +z, the inside towards −x. */
 export function arm(): T.BufferGeometry[] {
-  const L = .118, path: T.Vector3[] = [];
+  const L = .150, path: T.Vector3[] = [];
   for (let i = 0; i <= 64; i++) { const t = i / 64; path.push(V(.0004 + .0030 * Math.sin(Math.PI * Math.min(1, t * 1.05)) ** 1.2 * (t < .52 ? 1 : 1), 0, L * t - .0022)); }
-  const body = bar(path, (t) => .00075 + .0031 * Math.min(1, t / .40) ** 1.2, (t) => .00036 + .00040 * Math.min(1, t / .16), V(0, 1, 0), 3.2, 24);
+  const body = bar(path, (t) => .00075 + .0031 * Math.min(1, t / .32) ** 1.2, (t) => .00036 + .00040 * Math.min(1, t / .13), V(0, 1, 0), 3.2, 24);
   const ribs: T.BufferGeometry[] = [];
   for (let k = 0; k < 9; k++) { const z = -.0018 + .00052 * k; ribs.push(bar([V(.00002, -.0006, z), V(.00002, .0006, z)], () => .00013, () => .00012, V(0, 0, 1), 2, 8)); }
   /* the grip: a field of cross grooves where the fingers lie */

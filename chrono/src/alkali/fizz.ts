@@ -3,7 +3,7 @@ import { AIR, LIGHT, NOISE } from './light';
 import { DISH } from './plates';
 
 /* What the metal gives off: a rim of small bubbles on the water, and thin steam that the lamp shines through. */
-const BUBBLES = 420, PUFFS = 90;
+const BUBBLES = 560, PUFFS = 90;
 export function fizz(shared: Record<string, T.IUniform>) {
   const group = new T.Group();
   const cloud = (n: number, order: number, vertexShader: string, fragmentShader: string): { p: Float32Array; k: Float32Array; o: T.Points } => {
@@ -37,7 +37,7 @@ void main() {
   vec2 q = gl_PointCoord * 2. - 1.; float r = dot(q, q); if (r > 1. || K.y <= 0.) discard;
   float n = heap(vec3(q * 1.5 + K.z * 13., time * .55 + K.z * 7.)), a = K.y * exp(-3.2 * r) * smoothstep(.22, .74, n) * (1. - r);
   vec3 l = FLAME - P, v = unit(P - cameraPosition); float through = .35 + 1.9 * pow(max(dot(v, unit(l)), 0.), 7.);
-  vec3 c = vec3(1., .66, .36) * flick * .0021 * through / (dot(l, l) + .004) + vec3(.030, .036, .050);
+  vec3 c = vec3(1., .66, .36) * flick * .0021 * through / (dot(l, l) + .004) + vec3(.040, .040, .046);
   gl_FragColor = vec4(c * a, a * .55);
 }`);
   interface Bit { x: number; y: number; z: number; r: number; age: number; life: number; vx: number; vy: number; seed: number }
@@ -48,14 +48,14 @@ void main() {
     group,
     /** a ball of radius R at (x, y) going (vx, vy), as lively as `heat` */
     feed(dt: number, x: number, y: number, vx: number, vy: number, R: number, heat: number): void {
-      owed += dt * 260 * heat; owedPuff += dt * 34 * heat;
-      while (owed > 1) { owed--; if (bits.length >= BUBBLES) bits.shift(); const a = rnd() * 6.283, k = R * (.86 + .28 * rnd() ** 2); bits.push({ x: x + Math.cos(a) * k, y: y + Math.sin(a) * k, z: 0, r: .00016 + .00052 * rnd() ** 3, age: 0, life: .25 + 1.5 * rnd() ** 2, vx: vx * .22 + Math.cos(a) * .010, vy: vy * .22 + Math.sin(a) * .010, seed: rnd() }); }
+      owed += dt * 340 * heat; owedPuff += dt * 42 * heat;
+      while (owed > 1) { owed--; if (bits.length >= BUBBLES) bits.shift(); const a = rnd() * 6.283, k = R * (.80 + .42 * rnd() ** 2); bits.push({ x: x + Math.cos(a) * k, y: y + Math.sin(a) * k, z: 0, r: .00018 + .00072 * rnd() ** 2.4, age: 0, life: .25 + 1.5 * rnd() ** 2, vx: vx * .22 + Math.cos(a) * .010, vy: vy * .22 + Math.sin(a) * .010, seed: rnd() }); }
       while (owedPuff > 1) { owedPuff--; if (puffs.length >= PUFFS) puffs.shift(); puffs.push({ x: x + (rnd() - .5) * R, y: y + (rnd() - .5) * R, z: DISH.water + R * 1.1, r: .0035 + .002 * rnd(), age: 0, life: 1.3 + .9 * rnd(), vx: vx * .16, vy: vy * .16, seed: rnd() }); }
     },
     step(dt: number, height: (x: number, y: number) => number): void {
       for (const set of [bits, puffs]) for (let i = set.length - 1; i >= 0; i--) { const b = set[i]!; b.age += dt; if (b.age > b.life) { set.splice(i, 1); continue; } b.x += b.vx * dt; b.y += b.vy * dt; const f = Math.exp(-dt * (set === bits ? 5 : 1.2)); b.vx *= f; b.vy *= f; }
       for (let i = 0; i < BUBBLES; i++) { const b = bits[i]; foam.k[3 * i + 1] = 0; if (!b) continue; const R = b.r; foam.p.set([b.x, b.y, DISH.water + height(b.x, b.y) + R * .45], 3 * i); foam.k.set([2 * R * Math.min(1, .4 + b.age * 6), Math.min(1, (b.life - b.age) * 12), b.seed], 3 * i); }
-      for (let i = 0; i < PUFFS; i++) { const b = puffs[i]; steam.k[3 * i + 1] = 0; if (!b) continue; const t = b.age / b.life; b.z += dt * .030; b.x += dt * .006 * Math.sin(b.age * 3 + b.seed * 9); steam.p.set([b.x, b.y, b.z], 3 * i); steam.k.set([(b.r + .017 * t ** .8) * 2, .62 * Math.min(1, b.age * 7) * (1 - t) ** 1.5, b.seed], 3 * i); }
+      for (let i = 0; i < PUFFS; i++) { const b = puffs[i]; steam.k[3 * i + 1] = 0; if (!b) continue; const t = b.age / b.life; b.z += dt * .030; b.x += dt * .006 * Math.sin(b.age * 3 + b.seed * 9); steam.p.set([b.x, b.y, b.z], 3 * i); steam.k.set([(b.r + .017 * t ** .8) * 2, .95 * Math.min(1, b.age * 7) * (1 - t) ** 1.5, b.seed], 3 * i); }
       for (const c of [foam, steam]) { c.o.geometry.getAttribute('position').needsUpdate = true; c.o.geometry.getAttribute('kind').needsUpdate = true; }
     },
     clear(): void { bits.length = puffs.length = 0; },

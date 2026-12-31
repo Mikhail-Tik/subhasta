@@ -49,8 +49,8 @@ export class Pool {
       for (let j = 1; j < N - 1; j++) for (let c = j * N + 1, e = j * N + N - 1; c < e; c++) {
         if (!wet[c]) continue;
         const q = h[c]!, l = wet[c - 1] ? h[c - 1]! : q, r = wet[c + 1] ? h[c + 1]! : q, u = wet[c - N] ? h[c - N]! : q, d = wet[c + N] ? h[c + N]! : q;
-        /* the wall gives the wave back; a little thickness takes the shortest ones first */
-        v[c] = (v[c]! + k * (l + r + u + d - 4 * q)) * .9962;
+        /* the wall gives the wave back, and the water tires of it soon: a dish of standing waves is not a dish of water */
+        v[c] = (v[c]! + k * (l + r + u + d - 4 * q)) * .9915;
       }
       for (let c = N; c < N * (N - 1); c++) if (wet[c]) { h[c] = (h[c]! + v[c]! * s) * .9994; const a = Math.abs(h[c]!); if (a > most) most = a; }
       this.stirred = most;

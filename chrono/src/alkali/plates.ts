@@ -54,6 +54,8 @@ vec4 both(vec3 P, float forward) {
 /* a card is empty where its painting ends */
 vec4 card(vec3 P, float forward) {
   float a, b; vec4 A = slide(mapCut, viewCut, rectCut, P, a), B = slide(mapDish, viewDish, rectDish, P, b);
+  /* what the packer leaves under full clearness is nobody's colour */
+  A.rgb *= smoothstep(0., .08, A.a); B.rgb *= smoothstep(0., .08, B.a);
   return A * step(.001, a) * hasCut * (1. - forward) + B * step(.001, b) * hasDish * forward;
 }`;
 

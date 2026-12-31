@@ -42,11 +42,11 @@ export function seat(camera: T.PerspectiveCamera, way: Way, forward: number, asp
   const { cut, dish } = SEATS[way], L = (a: readonly number[], b: readonly number[]): T.Vector3 => V(...(a as [number, number, number])).lerp(V(...(b as [number, number, number])), forward);
   const eye = L(cut.eye, dish.eye), at = L(cut.at, dish.at); eye.z += .012 * Math.sin(Math.PI * forward);
   /* the water comes nearer while the ball runs */
-  at.lerp(V(.004, -.012, .048), .55 * m.near); eye.lerp(V(eye.x * .9, eye.y + .012, eye.z + .012), m.near);
+  at.lerp(V(.008, .010, .062), .80 * m.near); eye.lerp(V(eye.x * .8, eye.y + .034, eye.z + .006), m.near);
   const from = eye.clone().sub(at), breath = .0016;
   from.applyAxisAngle(Z, m.yaw + breath * Math.sin(m.time * .61)); const side = V().crossVectors(from, Z).normalize(); from.applyAxisAngle(side, m.pitch + breath * .7 * Math.sin(m.time * .83 + 1));
   camera.up.copy(Z); camera.position.copy(at).add(from); camera.lookAt(at);
-  let half = Math.tan(T.MathUtils.degToRad(mix(cut.fov, dish.fov, forward) / 2)) * (1 - .13 * m.near);
+  let half = Math.tan(T.MathUtils.degToRad(mix(cut.fov, dish.fov, forward) / 2)) * (1 - .19 * m.near);
   if (way === 'p') half = Math.min(half, .345 / aspect);
   camera.fov = T.MathUtils.radToDeg(2 * Math.atan(half)); camera.aspect = aspect; camera.near = .008; camera.far = 6; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
 }
@@ -59,7 +59,7 @@ function holding(way: Way): T.Vector3 {
   return hands[way] = V(hold[0], hold[1], .5).unproject(c).sub(c.position).normalize().multiplyScalar(hold[2]).add(c.position);
 }
 /** the cut looks at the windows behind the left shoulder, and the jaws come from the upper left */
-const FACE = V(-.30, -.92, .16).normalize(), BACK = V(-.62, .30, .72), DOWN = V(-.80, .52, .20), OVER = V(-.012, -.040, DISH.water + .0125), LIE = 1.44;
+const FACE = V(-.43, -.875, .19).normalize(), BACK = V(-.62, .30, .72), DOWN = V(-.80, .52, .20), OVER = V(-.012, -.040, DISH.water + .0125), LIE = 1.44;
 
 export function place(h: Hero, way: Way, m: Moment, shared: Record<string, T.IUniform>): void {
   const at = V(), q = new T.Quaternion(), stickTurn = new T.Quaternion().setFromAxisAngle(Z, TURN);
@@ -81,7 +81,7 @@ export function place(h: Hero, way: Way, m: Moment, shared: Record<string, T.IUn
 
   const k1 = ease(m.carry), k2 = ease(m.carry - 1), hand = holding(way);
   /* one grip for the whole way: a tip on the mirror, a tip behind it. Axes: x out of the cut, z along the tweezers */
-  const lies0 = basis(V(1, 0, 0).applyQuaternion(down), DOWN), hold1 = basis(FACE, BACK), hold2 = basis(V(-.30, -.55, .78).normalize(), V(-.60, .52, .60));
+  const lies0 = basis(V(1, 0, 0).applyQuaternion(down), DOWN), hold1 = basis(FACE, BACK), hold2 = basis(V(-.30, -.62, .72).normalize(), V(-.66, .02, .75));
   const jawTurn = lies0.clone().slerp(hold1, k1).slerp(hold2, k2);
   const centre = centre0.clone().lerp(hand, k1); centre.z += .020 * Math.sin(Math.PI * k1) * (1 - k1 * .5); centre.lerp(V(OVER.x + m.aim, OVER.y, OVER.z), k2); centre.x += m.aim * .35 * (1 - k2) * k1; centre.z += .012 * Math.sin(Math.PI * k2);
   const held = jawTurn.clone().multiply(lies0.clone().invert()).multiply(down), along = V(0, 0, 1).applyQuaternion(jawTurn);
@@ -94,7 +94,7 @@ export function place(h: Hero, way: Way, m: Moment, shared: Record<string, T.IUn
   const r = ease(m.reach), stickGrip = V(.0165, 0, .0004).applyQuaternion(stickTurn).add(CENTRE), b = V(0, -1, 0).applyQuaternion(stickTurn), first = basis(b, V(-.36, .42, .83));
   const jaw = m.carry > 0 || m.fall > 0 ? centre.clone() : stickGrip.clone().lerp(centre0, r); if (m.carry <= 0) jaw.z += .012 * Math.sin(Math.PI * r) ** 1.2;
   jaw.addScaledVector(along, STICK.wide * .56 * (m.carry > 0 ? 1 : r));
-  h.jaws.position.copy(jaw).addScaledVector(along, m.away * .16);
+  h.jaws.position.copy(jaw).addScaledVector(along, m.away * .20);
   h.jaws.quaternion.copy(first.slerp(jawTurn, m.carry > 0 ? 1 : r));
   h.jaws.visible = m.away < 1;
   const wide = mix(2 * STICK.wide * .985, STICK.slice, m.carry > 0 ? 1 : r); h.grip(wide + (1 - m.hold) * .0042);

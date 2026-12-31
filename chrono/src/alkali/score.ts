@@ -101,7 +101,7 @@ export class Score {
           const wall = Math.max(0, r - (SHORE - .016)); this.vx -= b.x / r * wall * 190 * h; this.vy -= b.y / r * wall * 190 * h;
           b.x += this.vx * h; b.y += this.vy * h; const q = Math.hypot(b.x, b.y); if (q > SHORE) { const nx = b.x / q, ny = b.y / q, v = this.vx * nx + this.vy * ny; b.x = nx * SHORE; b.y = ny * SHORE; if (v > 0) { this.vx -= 1.6 * v * nx; this.vy -= 1.6 * v * ny; } }
         }
-        const v = Math.hypot(this.vx, this.vy); w.pool.push(b.x, b.y, -(.00006 + .0011 * v) * (dt * 60) * (.6 + .5 * this.rnd()), b.r * 1.25); w.pool.mark(b.x, b.y, dt * 9, b.r * 1.5);
+        const v = Math.hypot(this.vx, this.vy); w.pool.push(b.x, b.y, -(.00005 + .0022 * v) * (dt * 60) * (.3 + this.rnd()), b.r * 1.2); w.pool.mark(b.x, b.y, dt * 9, b.r * 1.5);
         w.feed(dt, b.x, b.y, this.vx, this.vy, b.r, this.heat);
         break;
       }

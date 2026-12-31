@@ -53,17 +53,17 @@ void main() {
     /* no blade is stiff: the cut is a shallow bowl, and the whole window bends in it */
     vec2 bowl = vec2(O.y / ${STICK.wide}, O.z / ${STICK.high});
     n = unit(n + side * (bowl.x * .20 + .05 * bowl.y) - up * (bowl.y * .17 + .03 * sin(bowl.x * 4.)));
-    n = unit(n + side * (fine * .060 * keep + mid * .050 + wide * .05) + up * (wide * .04 + step1 * .030));
+    n = unit(n + side * (fine * .11 * keep + mid * .085 + wide * .05) + up * (wide * .04 + step1 * .030));
     float rim = max(0., 1. - length(vec2(O.y / ${STICK.wide}, O.z / ${STICK.high})));
     /* the air eats the shine: from the edge and from chance spots, first with a breath of colour */
-    float spots = heap(vec3(O.yz * 900., 2.)) * 1.06, fall = age * 1.5 - spots * .95 - .55 * smoothstep(0., .34, rim) + .02;
+    float spots = heap(vec3(O.yz * 900., 2.)) * 1.06, fall = age * 1.5 - spots * .95 - .50 * smoothstep(0., .20, rim) - .06;
     float dull = smoothstep(0., .85, fall), film = smoothstep(-.12, .22, fall) * (1. - smoothstep(.3, .9, fall));
     float grit = heap(vec3(O.yz * 5200., 1.)) - .47;
     n = unit(n + (side * grit + up * (heap(vec3(O.zy * 5200., 4.)) - .47)) * dull * .55);
     f0 = mix(vec3(.965, .955, .945), vec3(.40, .405, .42), dull); f0 *= mix(vec3(1.), vec3(1.02, .90, .97), film * .7);
-    matter = vec3(.36, .355, .35) * dull * (.8 + .5 * grit); rough = mix(.10, .50, dull);
+    matter = vec3(.36, .355, .35) * dull * (.8 + .5 * grit); rough = mix(.165, .50, dull) + .05 * (mid + fine * keep);
     /* the burr the edge leaves along the foot of the cut */
-    float lip = smoothstep(.10, .0, rim); n = unit(n + up * lip * .16 * sign(O.z)); rough += lip * .22; wet = 0.;
+    float lip = smoothstep(.09 + .10 * spots, .0, rim); rough += lip * .16; wet = 0.;
   } else {
     vec3 q = O * 1000.;
     float a = heap(q * .42 + 3.), b = heap(q * 1.25), c = heap(q * 4.6), keep = 1. - smoothstep(.00004, .00020, px);
@@ -74,7 +74,7 @@ void main() {
     float crack = (1. - smoothstep(.0, .022, abs(a - .46))) * smoothstep(.42, .55, b), rub = smoothstep(.56, .66, a + .10 * c + .06 * max(n.z, 0.));
     vec3 lean = g / e * .42 + k * .11 * keep; lean -= n * dot(lean, n);
     vec3 m = unit(n - lean);
-    matter = mix(vec3(.33, .325, .315), vec3(.66, .65, .62), smoothstep(.38, .60, b)) * (1. - .60 * crack) * (.80 + .40 * c);
+    matter = mix(vec3(.40, .395, .385), vec3(.78, .77, .74), smoothstep(.38, .60, b)) * (1. - .60 * crack) * (.80 + .40 * c);
     matter = mix(matter, vec3(.09), rub * .75); f0 = mix(vec3(.10), vec3(.74, .73, .72), rub); rough = mix(.46, .24, rub);
     n = m;
   }
@@ -181,7 +181,7 @@ export function hero(shared: Record<string, T.IUniform>) {
   return {
     own, glaze, materials, rod, piece, jaws, legs, knife, bead, beads, ball, cut, lean, melt, pieceGround, pieceAge, heat, level,
     /** open the tweezers to this gap at the bite; the arms turn about their far end */
-    grip(gap: number): void { for (const { pivot, s } of legs) { const L = .1158, a = Math.asin(Math.min(.9, gap / 2 / L)); pivot.position.set(0, 0, L); pivot.children[0]!.position.set(0, 0, -L); pivot.rotation.y = -s * a; } },
+    grip(gap: number): void { for (const { pivot, s } of legs) { const L = .1478, a = Math.asin(Math.min(.9, gap / 2 / L)); pivot.position.set(0, 0, L); pivot.children[0]!.position.set(0, 0, -L); pivot.rotation.y = -s * a; } },
     reflect(): void {
       own.updateMatrixWorld(true);
       own.traverse((o) => { const r = o.userData.twin as T.Mesh | undefined; if (r) { r.matrix.copy(o.matrixWorld); r.matrixWorld.copy(o.matrixWorld); let on = true; for (let p: T.Object3D | null = o; p && p !== own.parent; p = p.parent) on &&= p.visible; r.visible = on; } });
