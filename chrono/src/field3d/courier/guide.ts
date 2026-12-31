@@ -289,12 +289,13 @@ export class Guide {
   // Ride the next second and a half in the head, with the same reins, and
   // see whether a trunk, a cart or a person is met on the way.
   private meets(lane:number,room:number){
-    const r=this.journey.ride,v=r.speed,dt=.09;
-    let x=r.x,z=r.z,yaw=r.yaw,bit=this.bit;
+    const r=this.journey.ride,dt=.09,top=Math.max(r.speed,this.pace===3?10.6:6.5);
+    let x=r.x,z=r.z,yaw=r.yaw,bit=this.bit,v=r.speed;
     for(let t=dt;t<1.65;t+=dt){
       const aim=-Math.atan2(3.65,z+drift(yaw,v)-centre(x+3.65)-2.03-lane);
       bit+=clamp(clamp(6.5*angle(aim-yaw),1)-bit,8*dt);
       yaw+=bit*1.52/(1+.14*v)*dt;
+      if(x>8)v=Math.min(top,v+4.6*dt);
       const sx=Math.sin(yaw),cz=Math.cos(yaw);
       x-=sx*v*dt;z-=cz*v*dt;
       // By then a cart has rolled on. Look where it is now and will be.
@@ -391,7 +392,7 @@ export class Guide {
       this.summit=tick;return drive(0);
     }
     const yardRun=x>=587&&x<667;
-    const window=windowAt(x,10,972,18)*(1-windowAt(x,568,684,18))
+    const window=ease(3,14,x)*(1-ease(954,972,x))*(1-windowAt(x,568,684,18))
       *(1-windowAt(x,417,509,24))*(1-windowAt(x,183,235,16));
     let wide=onHill?0:window*(1-windowAt(x,742,820,19));
     for(const site of gaps)wide*=1-windowAt(x,site-21,site+8,12);
