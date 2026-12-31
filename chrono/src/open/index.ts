@@ -7,7 +7,7 @@ import '../ui/styles/fonts.css';
 import '../ui/styles/film.css';
 import './first.css';
 import { PRODUCT_NAME } from '../brand';
-import { type Place, placeAt, PLACES, serviceAt, underCheck, wantsAll } from './places';
+import { klassAt, type Place, placeAt, PLACES, serviceAt, underCheck, wantsAll } from './places';
 
 const door = (p: Place): string => {
   const words = `<img src="${p.picture}" alt="" style="object-position:${p.focus}" decoding="async">
@@ -64,8 +64,12 @@ async function enter(host: HTMLElement, page: HTMLElement, p: Place): Promise<vo
 }
 
 const host = document.getElementById('chrono'), service = serviceAt(location.hash);
-if (host && (wantsAll(location.search) || underCheck(window))) {
+if (host && wantsAll(location.search) && klassAt(location.hash)) {
+  /* «8 класс», пока только по служебному адресу `?all#8-klass`: своя страница, глобус и фильм ради неё не загружаются */
+  void import('../klass').then((m) => m.klass(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Страница не открылась. Обновите её.'; });
+} else if (host && (wantsAll(location.search) || underCheck(window))) {
   void import('../main').catch((e: unknown) => { console.error(e); host.textContent = 'Страница не загрузилась. Проверьте соединение и обновите её.'; });
+  window.addEventListener('hashchange', () => { if (wantsAll(location.search) && klassAt(location.hash)) location.reload(); });
 } else if (host && service) {
   void service().then((open) => open(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Страница не открылась. Обновите её.'; });
   window.addEventListener('hashchange', () => location.reload());

@@ -1,8 +1,8 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 403,
-  "open": 403,
+  "pictures": 404,
+  "open": 404,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
@@ -524,6 +524,22 @@
    "status": "open"
   },
   {
+   "key": "element",
+   "file": "chrono/src/klass/element.webp",
+   "used": [
+    "chrono/src/klass (ChronoGlobe, 8 класс)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: a frame of the Mendeleev scene (branch codex/mendeleev) drawn by ChronoGlobe",
+   "title": "«8 класс», урок «Поймай элемент»: стол Менделеева под зелёным сукном",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 1200,
+   "h": 600,
+   "kb": 65,
+   "status": "open"
+  },
+  {
    "key": "fumeur",
    "file": "chrono/src/data/eras/timemachine/prechistenka/fumeur.webp",
    "used": [
@@ -555,7 +571,7 @@
    "use": "chronoglobe",
    "w": 1920,
    "h": 800,
-   "kb": 22,
+   "kb": 14,
    "status": "open"
   },
   {
@@ -571,7 +587,7 @@
    "use": "chronoglobe",
    "w": 1200,
    "h": 540,
-   "kb": 66,
+   "kb": 60,
    "status": "open"
   },
   {
