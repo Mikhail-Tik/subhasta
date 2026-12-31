@@ -22,7 +22,7 @@ html.kl-still{overflow:hidden}
 .kl .dim{color:var(--dim)}.kl .small{font-size:16px}
 .kl-lead{font-size:22px;line-height:1.4}
 .kl button,.kl input,.kl select{font:inherit;color:inherit}
-.kl button,.kl-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 26px;border:1.5px solid var(--ink);border-radius:12px;background:none;font-weight:600;text-decoration:none;cursor:pointer;touch-action:manipulation}
+.kl button,.kl-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 26px;border:1.5px solid var(--ink);border-radius:12px;background:none;font-weight:600;text-align:center;text-decoration:none;cursor:pointer;touch-action:manipulation}
 .kl .kl-main{background:var(--ink);color:var(--bg)}
 .kl .kl-small{min-height:44px;padding:4px 16px;border-color:var(--line);font-size:16px}
 .kl .kl-small.kl-main{border-color:var(--ink)}
