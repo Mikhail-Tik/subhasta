@@ -255,6 +255,13 @@
 - files: `chrono/src/gallium/**`, `chrono/tests/gallium.test.ts`, сборка `docs/chrono/**` при выпуске
 - accept: отдельный PR по поручению автора. Обращение на «ты», подписи крупнее, ровные грани твёрдого металла, переход к `#mendeleev-son` при наличии сцены. Цветные линии и звук сохранить.
 
+### SCI-9 P1 Натрий и вода · «Поймай элемент» на уровне «Галлия»
+- status: на приёмке, не в `main` · начато 31 дек 2026 06:40 UTC
+- owner: Claude · branch: `claude/shchelochnye`
+- files: `chrono/src/alkali/**`, `chrono/tools/alkali/**`, `chrono/tests/alkali.test.ts`, `data/research/rights/alkali_plates.json`; по строке в `chrono/src/main.ts`, `chrono/tools/urok.mjs`, `tools/rights_registry.py`
+- Адрес `?all#shchelochnye`, с первого экрана входа нет. Старая сцена `src/mendeleev` не тронута.
+- accept: нож режет натрий рукой, срез тускнеет, шарик бегает по воде от настоящей волны; кадр рядом с «Галлием» принимает Михаил. Литий, калий и рубидий только сценарием (`src/alkali/scenariy.md`).
+
 ## Полоса MEN — Менделеев, 1869: карточки, сон, пустые места
 Владелец: поток Claude «Менделеев». Файлы: `chrono/src/mendeleev/**`, `chrono/tools/mendeleev/**`, `chrono/tests/mendeleev*.test.ts`, `data/research/mendeleev/**`,
 `chrono/src/data/eras/timemachine/mendeleev-1869.ts`. Замысел: `/mnt/project-files/briefs/mendeleev-son.md`, `mendeleev.md`.

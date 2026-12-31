@@ -30,6 +30,7 @@
   .al{--u:clamp(14px,3.7vw,22px);--pad:4.6vw}
   .al header{top:max(2.2vh,env(safe-area-inset-top));font-size:.9em}
   .al-tools .al-word{display:none}
+  .al header>div:first-child{gap:.5em}.al-tools{gap:.7em!important}.al-tools button{min-width:2.6em;justify-content:center}
   .al-say{font-size:1.55em;bottom:12vh;padding:0 6vw}
   .al-note{bottom:max(3.4vh,env(safe-area-inset-bottom));padding:0 9vw;font-size:.8em;line-height:1.35}
 }

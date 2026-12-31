@@ -3,6 +3,7 @@ Metres, z up, y away from the viewer, the dish at the origin. The page raises th
    python3 room.py still OUT.png [--p] [--spp 96] [--size 1440x810]     the whole picture, for the eye
    python3 room.py plates OUT                                          what the page takes: see plates()"""
 import math
+import os
 import random
 import sys
 import bpy
@@ -242,7 +243,7 @@ def label(text, sub, file, size=(520, 300), one=False):
         d.point((a, b), tuple(max(0, min(255, c + k)) for c in (214, 198, 158)))
     for o, w in ((10, 5), (22, 2)):
         d.rectangle((o, o, size[0] - o, size[1] - o), outline=(70, 45, 30), width=w)
-    F = '/home/claude/subhasta/chrono/node_modules/@fontsource/cormorant-garamond/files/'
+    F = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../node_modules/@fontsource/cormorant-garamond/files/')
     import io
     from fontTools.ttLib import TTFont
     def font(px, it=False):
