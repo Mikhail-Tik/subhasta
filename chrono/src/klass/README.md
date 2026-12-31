@@ -9,12 +9,15 @@
 
 ## Сцена
 Поле `scene` — адрес места из `open/places.ts` (сейчас `courier`; `mendeleev` ждёт своей ветки). Нет такого места в списке — урок идёт
-с заданий. Сцена открывается рамкой и в конце один раз шлёт ей событие:
+с заданий. Сцена открывается рамкой и в самом конце один раз отдаёт запись, как сказано в заданиях чатов:
 
 ```ts
-window.frameElement?.dispatchEvent(new CustomEvent('urok-konec', { detail:
-  { v: 1, id: 'gonets', done: true, sec: 214, data: { put_min: 4320, poil: true, zagnal: false } } }));
+const record = { v: 1, id: 'gonets', done: true, sec: 214, data: { put_min: 4320, poil: true, zagnal: false } };
+window.dispatchEvent(new CustomEvent('urok-konec', { detail: record }));
+if (parent !== window) parent.postMessage({ type: 'urok-konec', detail: record }, location.origin);
 ```
+
+Хватит и одного из двух путей; второй раз та же запись не считается. Чужой `id` или чужой адрес не принимаются.
 
 `sec` — сколько секунд играл человек; `put_min` — время в пути внутри рассказа; `massa` (урок `element`) — число, которое назвал ученик.
 Ушёл раньше: `done: false`. Без события ученик переходит кнопкой «К заданиям». Когда рамка уходит, ей приходит `release`:

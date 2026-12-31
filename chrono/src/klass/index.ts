@@ -5,7 +5,7 @@ import './klass.css';
 import { PRODUCT_NAME } from '../brand';
 import { KLASS, klassAt, PLACES } from '../open/places';
 import { klassPath, to } from './address';
-import { inside, prepCode, readEnd, readNumber, readResult, resultCode, type SceneEnd, type Work, workAt } from './codes';
+import { inside, prepCode, readEnd, readMessage, readNumber, readResult, resultCode, type SceneEnd, type Work, workAt } from './codes';
 import { dragRows } from './drag';
 import { count, esc, t } from './html';
 import { byId, isLesson, LESSONS, type Lesson, type Plan, PROGRAMME, type Quarter, SUBJECTS } from './lessons';
@@ -184,14 +184,22 @@ export async function klass(host: HTMLElement): Promise<void> {
       leave = () => {
         if (gone) return;
         gone = true;
+        removeEventListener('message', heard);
         frame.dispatchEvent(new Event('release'));
         box.remove();
         document.documentElement.classList.remove('kl-still');
         leave = () => {};
       };
       const done = (): void => { if (!gone) { leave(); step(); } };
-      frame.addEventListener('urok-konec', (e) => { end = readEnd((e as CustomEvent).detail, l.id); done(); });
-      frame.addEventListener('load', () => frame.contentWindow?.focus());
+      /* сцена говорит о конце любым из трёх путей: событие своего окна, событие рамки или postMessage; первый и закрывает сцену */
+      const ended = (e: Event): void => { const r = readEnd((e as CustomEvent).detail, l.id); if (r && !gone) { end = r; done(); } };
+      const heard = (e: MessageEvent): void => {
+        const r = e.source === frame.contentWindow && e.origin === location.origin ? readMessage(e.data, l.id) : undefined;
+        if (r && !gone) { end = r; done(); }
+      };
+      addEventListener('message', heard);
+      frame.addEventListener('urok-konec', ended);
+      frame.addEventListener('load', () => { frame.contentWindow?.addEventListener('urok-konec', ended); frame.contentWindow?.focus(); });
       go.addEventListener('click', done);
       box.append(frame, go);
       page.append(box);
