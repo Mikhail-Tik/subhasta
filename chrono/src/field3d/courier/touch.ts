@@ -63,6 +63,8 @@ export function fingers(canvas:HTMLCanvasElement, get:()=>Guide, signal:AbortSig
       if(!f.turning&&Math.abs(across)>range*.2&&Math.abs(across)>.75*Math.abs(up))f.turning=true;
       if(Math.abs(across)>range)f.ax=f.x-Math.sign(across)*range;
       const u=within(across/range,-1,1);
+      // A slow pull down never begins with a gallop.
+      if(up<-9)g.up('MouseRun');
       g.rein(f.turning?-Math.sign(u)*Math.max(0,Math.abs(u)-.12)/.88:0);
       if(Math.abs(up)>step){
         if(up<0)g.up('MouseRun');
