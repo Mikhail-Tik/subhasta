@@ -4,9 +4,17 @@ import type { Files } from './load';
 
 /** how the horse lives: 1 goes with its head, -1 with its tail, in place of a skeleton; its pivot is where the neck leaves the breast */
 export const MOVED = /* glsl */ `
-  uniform vec3 gait;                                                      /* x: 0 a thing of the place, 1 one who walks, 2 a bird; y: his step in radians; z: how wide. Legs apart are not so high as legs together: he comes down with each step, or he would hang over the snow */
+  uniform vec3 gait;                                                      /* x: 0 a thing of the place, 1 one who walks, 2 a bird, 3 the horse that trots before the sleigh; y: his step in radians; z: how wide. Legs apart are not so high as legs together: he comes down with each step, or he would hang over the snow */
+  void bent(inout vec3 p, float y, float z, float a, float k) { a *= k; float c = cos(a), s = sin(a), u = p.y - y, v = p.z - z; p.y = y + u * c - v * s; p.z = z + v * c + u * s; }
+  vec3 trot(vec3 p, float w) {                                            /* the legs go by twos crosswise; the knee folds as the leg comes forward */
+    bool fore = p.z < 5.45, left = p.x < (fore ? 1.535 : 1.585); float f = gait.y + (fore == left ? 0. : 3.14159), z = fore ? (left ? 4.90 : 4.81) : (left ? 5.97 : 6.15);
+    float leg = abs(w) > .004 ? 0. : smoothstep(1.02, .74, p.y) * (1. - smoothstep(.17, .32, abs(p.z - z)) * smoothstep(.55, .72, p.y)), up = max(0., cos(f)) * gait.z;
+    float knee = fore ? .47 : .60; bent(p, knee, fore ? z : z + .10, fore ? -1.25 * up : -.75 * up, leg * smoothstep(knee + .08, knee - .08, p.y));
+    bent(p, .98, z, gait.z * .40 * sin(f) + (fore ? .10 : .22) * up, leg); p.y += .020 * gait.z * cos(2. * gait.y + .6); return p;
+  }
   vec3 moved(vec3 p, float w) {
-    if (gait.x > .5) {
+    if (gait.x > 2.5) p = trot(p, w);
+    else if (gait.x > .5) {
       if (gait.x < 1.5) { float f = gait.y + (w > 0. ? 0. : 3.14159), a = gait.z * sin(f) * abs(w); vec2 q = p.zy - vec2(0., .88); q = mat2(cos(a), -sin(a), sin(a), cos(a)) * q; if (abs(w) > .004) { p.z = q.x; p.y = q.y + .88 + .22 * gait.z * max(0., cos(f)) * abs(w); } p.y -= .86 * (1. - cos(gait.z * sin(gait.y))); p.x += .012 * sin(gait.y) * step(.02, gait.z); return p; }
       float a = gait.z * sin(gait.y) * abs(w); p.y += sin(a) * abs(p.x); p.x *= mix(1., cos(a), abs(w)); return p;
     }

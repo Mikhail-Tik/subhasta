@@ -1,0 +1,153 @@
+import * as T from 'three';
+import { Calm, CALM_PIXELS_4X } from '../../field3d/shared/calm';
+import { footing } from '../street/ground';
+import { Shade } from '../street/light';
+import { files } from '../street/load';
+import { dome, matter, MOVED } from '../street/matter';
+import { passers } from '../street/passers';
+import { picture } from '../street/picture';
+import { airs, dust } from '../street/weather';
+import { clods } from './clods';
+import { Driver, Passer, sapper, TOLD, wardrobe } from './people';
+import { rideEar } from './sound';
+import bin from './way.bin?url&no-inline';
+import json from './way.json?url&no-inline';
+
+/* «Дуэль Пушкина»: роль Пушкина, начало, `#duel-pushkin`. 27 января 1837 года, первый час дня: он едет в санях к Цепному мосту, находит
+   Данзаса и окликает его. Сценарий: briefs/duel-tri-roli-scenarij.md. The street is lane DP-2's own (duel/street), in a lighter cut (tools/duel/ride.mjs).
+   What he does himself: he looks, he calls, he bids the driver go faster or slower. Nobody comes nearer to the eye than six metres. */
+export interface Ride { scene: T.Scene; camera: T.PerspectiveCamera; look: { yaw: number; pitch: number }; pace: { value: number }; danzas(): T.Vector3; readonly state: { now: number; z: number; speed: number; gap: number; called: number; seen: number }; call(): void; frame(dt: number): void; /** time goes on and nothing is drawn */ step(dt: number): void; seek(t: number): void; redraw(): void; leave(): void; score(from: number, to: number): Promise<ArrayBuffer>; info(): T.WebGLInfo['render'] }
+declare global { interface Window { __ride?: Ride } }
+
+const FOV = 58, D = Math.PI / 180, START = 25, SEAT = new T.Vector3(1.86, 1.53, 8.62), HUB = new T.Vector3(1.66, 0, 7), SKEW = .055;
+const FIND = 'Где-то здесь Данзас. Левая рука у него на перевязи.', PLACE = 'Цепной мост, 27\u00a0января 1837\u00a0года, первый час дня. Вы\u00a0Пушкин';
+const WORDS = ['Данзас, я ехал к тебе, садись со мной в сани', 'и поедем во французское посольство, где ты будешь свидетелем одного разговора.'];
+const WHENCE = 'Пушкин. Записал А.\u00a0Аммосов со\u00a0слов Данзаса, 1863 (изд.\u00a01985, с.\u00a0370)';
+
+export async function sleigh(host: HTMLElement): Promise<Ride> {
+  const q = new URLSearchParams(location.search), slow = q.has('still') || q.has('walk'), off = new AbortController(), signal = off.signal, touch = matchMedia('(pointer: coarse)').matches;
+  const renderer = new T.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }), canvas = renderer.domElement; renderer.toneMapping = T.NoToneMapping; renderer.info.autoReset = false;
+  Object.assign(canvas.style, { position: 'fixed', inset: '0', width: '100%', height: '100%', background: '#8fa6bd', touchAction: 'none', outline: 'none', opacity: '0', transition: slow ? '' : 'opacity 1.6s ease', cursor: 'grab' });
+  canvas.tabIndex = 0; canvas.setAttribute('role', 'img'); host.style.background = '#8fa6bd';
+  canvas.setAttribute('aria-label', 'Реконструкция. 27 января 1837 года, первый час дня. Вы, Пушкин, едете в извозчичьих санях к Цепному мосту через Фонтанку. Впереди спина кучера, конь, мост; по мосту навстречу идёт Данзас, левая рука у него на перевязи. Осматривайтесь мышью или пальцем. Кнопка «Окликнуть» или пробел: позвать Данзаса. Стрелки вверх и вниз: ехать быстрее или тише.');
+  const bar = document.createElement('div'); Object.assign(bar.style, { position: 'fixed', left: '50%', top: '62%', width: '9rem', height: '1px', transform: 'translateX(-50%)', background: 'rgba(255,255,255,.25)' });
+  const fill = bar.appendChild(document.createElement('div')); Object.assign(fill.style, { width: '0', height: '100%', background: 'rgba(255,255,255,.85)', transition: 'width .4s' }); host.append(bar);
+  const [f, clothes] = await Promise.all([files((s) => { fill.style.width = `${s * 100}%`; }, { bin, json }), wardrobe()]);
+
+  const scene = new T.Scene(), camera = new T.PerspectiveCamera(FOV, 16 / 9, .08, 1400), lens = picture(renderer), time = { value: 0 }, gust = { value: 1 }, sun = new T.Vector3(...(f.place.sun as [number, number, number]));
+  camera.rotation.order = 'YXZ'; lens.bright.value = 1.2;
+  const shade = new Shade(sun, time, MOVED), m = matter(f, shade, time), RIDING = new Set(['horse', 'sleigh', 'pushkin']), riding = new Map<string, T.Mesh>(), solids = new Set<T.Object3D>(), trot = new T.Vector3(3, 0, 0);
+  scene.add(dome(m.uniforms));
+  /* those who live on bones are lit by the same sun and sky */
+  const beam = new T.DirectionalLight(new T.Color(1, .80, .58), 4.6); beam.position.copy(sun).multiplyScalar(50); scene.add(beam, new T.HemisphereLight(new T.Color(.40, .56, .92), new T.Color(.52, .58, .70), 1.5));
+  for (const p of f.parts) {
+    if (p.name.startsWith('go-') || p.name === 'driver') continue; const o = new T.Mesh(p.geometry, p.name === 'glass' ? m.glass : p.name === 'horse' ? m.going(trot) : m.solid); o.name = p.name; if (p.name === 'glass') o.renderOrder = 10;
+    if (RIDING.has(p.name)) { o.matrixAutoUpdate = false; o.frustumCulled = false; riding.set(p.name, o); if (p.name === 'horse') o.userData.depth = shade.depth(time, MOVED, trot); } else if (p.name !== 'glass') solids.add(o); scene.add(o);
+  }
+  /* he does not see his own head, but the snow does */
+  const own = [new T.SphereGeometry(.125, 16, 12), new T.CylinderGeometry(.125, .118, .19, 20).translate(0, .15, 0), new T.CylinderGeometry(.175, .175, .012, 24).translate(0, .065, 0)].map((g) => { const n = g.getAttribute('position').count; g.setAttribute('facing', new T.BufferAttribute(new Float32Array(n * 4), 4)); const o = new T.Mesh(g.translate(1.66, 1.45, 8.82), shade.material); o.matrixAutoUpdate = false; o.visible = false; scene.add(o); return o; });
+  const busy = passers(f.parts, shade, time, m.going, (w) => w.way.every(([x, z]) => Math.abs(x) > 18 || z < -50)), about = new Set<T.Object3D>(busy.meshes); scene.add(...busy.meshes, ...busy.under);
+  const floor = footing(f), men = TOLD.map((t) => new Passer(t, clothes.body, clothes.walks, floor)), danzas = men[0]!, coachman = new Driver(clothes.body); sapper(danzas); scene.add(coachman.group); for (const p of men) { scene.add(p.group); about.add(p.group); }
+  const u = { ...m.uniforms, gust }, how = { value: new T.Vector3(9, 1.2, 0) }, carry = { value: new T.Matrix4() }, ride = { value: new T.Vector4() }, roof = (x: number, y: number, z: number): number[] => [x, z, -y];
+  scene.add(airs(u, [{ at: [1.36, 1.42, 3.36], out: [.10, -1.], beat: 1.25, off: .4, size: 1.35 }, { at: [1.72, 1.20, 7.32], out: [.35, -.9], beat: 3.1, off: 1.9 }],
+    [roof(-31, 66, 9.6), roof(-52, 65.5, 9.7), roof(-73, 66, 9.6), roof(20, 64, 14.6), roof(29.5, 64.4, 14.8), roof(45, 64, 10), roof(74, 64, 14.8), roof(-27, 92, 9.7), roof(-27, 124, 9.8), roof(-96, 65, 14.5), roof(108, 65, 14.5)], how, carry, ride));
+  const grains = dust(u), thrown = clods(u, trot, ride); scene.add(grains, thrown);
+  shade.draw(renderer, scene, 'near', (o) => solids.has(o)); shade.draw(renderer, scene, 'far', (o) => solids.has(o) && o.name !== 'ground');
+
+  const air = rideEar(signal, slow), text = document.createElement('p'), words = document.createElement('span'), whence = document.createElement('small'); text.setAttribute('role', 'status'); text.append(words, whence);
+  /* over chains and house fronts thin letters are lost: a soft dusk lies behind them, and what is under it runs together */
+  const veil = document.createElement('span'), fade = 'radial-gradient(closest-side, #000 45%, transparent 100%)'; veil.setAttribute('aria-hidden', 'true'); text.prepend(veil); Object.assign(veil.style, { position: 'absolute', inset: '-3.6rem -1.5rem -3.4rem -5rem', zIndex: '-1', background: 'rgba(20,34,58,.46)', backdropFilter: 'blur(9px)', maskImage: fade }); veil.style.setProperty('-webkit-backdrop-filter', 'blur(9px)'); veil.style.setProperty('-webkit-mask-image', fade);
+  Object.assign(text.style, { position: 'fixed', left: 'max(4.5vw, 1.25rem)', top: 'max(7vh, 1.6rem)', margin: '0', maxWidth: 'min(24ch, calc(100vw - 2.5rem))', textWrap: 'balance', font: '500 clamp(1.45rem, 2.7vw, 3.1rem)/1.16 "Cormorant Garamond", "PT Serif", Georgia, serif', color: '#fffdf8', textShadow: '0 0 2px rgba(14,30,58,.6), 0 1px 10px rgba(14,30,58,.6), 0 0 42px rgba(14,30,58,.8)', opacity: '0', isolation: 'isolate', transition: slow ? '' : 'opacity .7s ease', pointerEvents: 'none' });
+  Object.assign(whence.style, { display: 'block', marginTop: '.55em', font: '500 clamp(.95rem, 1.1vw, 1.25rem)/1.3 "Cormorant Garamond", "PT Serif", Georgia, serif', opacity: '.92', maxWidth: '32ch', textWrap: 'balance' });
+  const hail = document.createElement('button'); hail.type = 'button'; hail.textContent = 'Окликнуть Данзаса';
+  Object.assign(hail.style, { position: 'fixed', left: '50%', bottom: 'max(5vh, calc(env(safe-area-inset-bottom) + 1.1rem))', transform: 'translateX(-50%)', minHeight: '3.1rem', padding: '.7rem 1.6rem', border: '1px solid rgba(255,253,248,.55)', borderRadius: '2rem', background: 'rgba(18,30,52,.58)', color: '#fffdf8', font: '500 clamp(1.1rem, 1.35vw, 1.45rem)/1.1 "Cormorant Garamond", "PT Serif", Georgia, serif', cursor: 'pointer', opacity: '0', transition: slow ? '' : 'opacity .5s ease, background .2s', whiteSpace: 'nowrap', touchAction: 'manipulation' });
+  const say = (a: string, b = '', on = true): void => { if (words.textContent !== a) words.textContent = a; if (whence.textContent !== b) whence.textContent = b; text.style.opacity = on ? '1' : '0'; };
+
+  const narrow = (): boolean => innerWidth < innerHeight, look = { yaw: 0, pitch: -.045 }, want = { ...look }, pace = { value: 0 }, keys = new Set<string>(), way = { x: 0, y: 0, yaw: 0, pitch: 0, roll: 0 }, head = new T.Vector3(), lean = { x: 0, vx: 0, z: 0, vz: 0 };
+  let hold: { x: number; y: number; far: number; at: number } | null = null, raf = 0, last = 0, shown = false, now = 0, gone = 0, speed = 3.0, breathAt = -1, calledAt = -1, tries = 0, seenAt = -1, blownAt = -9, stillAt = -1, beat = 0, grind = 0, reins = 0, edge = 0;
+  const M = new T.Matrix4(), A = new T.Matrix4(), B = new T.Matrix4(), E = new T.Euler(0, 0, 0, 'YXZ'), eye = new T.Vector3(), box = new T.Frustum(), ball = new T.Sphere(new T.Vector3(), 1.25);
+  const limit = (): void => { want.yaw = Math.max(-2.7, Math.min(2.7, want.yaw)); want.pitch = Math.max(-1.05, Math.min(.85, want.pitch)); };
+  /* a mouse is followed by the eyes of itself; a finger draws the picture after it */
+  canvas.addEventListener('pointerdown', (e) => { hold = { x: e.clientX, y: e.clientY, far: 0, at: performance.now() }; canvas.setPointerCapture(e.pointerId); canvas.focus({ preventScroll: true }); }, { signal });
+  canvas.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'mouse' && !hold) { const x = e.clientX / innerWidth * 2 - 1, y = e.clientY / innerHeight * 2 - 1; want.yaw = -x * Math.min(1.15, .55 + .5 * Math.abs(x)); want.pitch = -.045 - y * .42; edge = Math.abs(x) > .93 ? -Math.sign(x) : 0; limit(); return; }
+    if (!hold) return; const k = camera.fov * D / innerHeight * 1.25; want.yaw += (e.clientX - hold.x) * k; want.pitch += (e.clientY - hold.y) * k; hold.far += Math.hypot(e.clientX - hold.x, e.clientY - hold.y); hold.x = e.clientX; hold.y = e.clientY; limit();
+  }, { signal });
+  for (const n of ['pointerup', 'pointercancel'] as const) canvas.addEventListener(n, () => { if (n === 'pointerup' && hold && hold.far < 8 && performance.now() - hold.at < 350) tap(); hold = null; }, { signal });
+  canvas.addEventListener('pointerleave', () => { edge = 0; }, { signal });
+  addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (e.code === 'Space' || e.code === 'Enter') { if (e.target !== hail) { e.preventDefault(); if (!e.repeat) call(); } return; } if (/^(Arrow|Key[WASD]$)/.test(e.code)) { keys.add(e.code); e.preventDefault(); } }, { signal });
+  addEventListener('keyup', (e) => { keys.delete(e.code); }, { signal }); addEventListener('blur', () => { keys.clear(); hold = null; }, { signal }); hail.addEventListener('click', () => call(), { signal });
+
+  const gap = (): number => danzas.here.distanceTo(eye), upon = (p: Passer): number => { const v = p.here.clone().setY(p.here.y + .5).sub(eye), g = new T.Vector3(0, 0, -1).applyQuaternion(camera.quaternion); return v.angleTo(g); };
+  /** he calls: near enough Danzas hears, wherever Pushkin looks; farther off the wind has it */
+  function call(): void {
+    if (calledAt >= 0 && now - calledAt < 60) return; tries++; breathAt = now; air.hear({ t: now, pack: 'duel', kind: 'breath-out', loud: .5, pan: 0, rate: 1.25 });
+    if (gap() < 27) { calledAt = now; for (const p of men) { p.sees.copy(eye); } danzas.heed = 1; danzas.stop(); } else blownAt = now;
+  }
+  /** a tap on somebody is a call too; on empty snow it is nothing */
+  function tap(): void { if (men.some((p) => upon(p) < .09)) call(); }
+
+  const calm = new Calm(renderer.getContext() as WebGL2RenderingContext, { resize: () => size(), signal, pixels: CALM_PIXELS_4X });
+  const size = (): void => {
+    const r = slow ? 1 : calm.ratio(), w = innerWidth, h = innerHeight; renderer.setPixelRatio(r); renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h >= 1.3 ? FOV : Math.min(78, 2 * Math.atan(Math.tan(FOV * D / 2) * 1.3 / (w / h)) / D); camera.updateProjectionMatrix(); lens.resize(Math.round(w * r), Math.round(h * r));
+    ((grains.material as T.ShaderMaterial).uniforms.tall!).value = ((thrown.material as T.ShaderMaterial).uniforms.tall!).value = h * r;
+  };
+  size();
+
+  /** where the way lies for the middle of the sleigh, and how high */
+  const track = (z: number): number => { const k = Math.min(1, Math.max(0, (z - 3) / 16)); return 1.98 + k * k * (3 - 2 * k) * (.55 * Math.sin(z * .11) - .15); };
+  const live = (dt: number): void => {
+    now += dt; time.value = now; lens.time.value = now; gust.value = .85 + .30 * Math.sin(now * .37 + 1.1) * Math.sin(now * .83) + .20 * Math.sin(now * .19 + 2); busy.tick(dt);
+    /* the driver: he keeps a trot, slackens where his passenger bids him, and stops when he has called */
+    const near = Math.max(0, gap() - (calledAt >= 0 ? 7.0 : 7.6)), aim = Math.min(3.35 * (1 + .55 * pace.value), Math.sqrt(2 * .95 * near));
+    speed += Math.max(-1.7 * dt, Math.min(.9 * dt, aim - speed)); if (speed < .03 && near < .3) speed = 0; gone += speed * dt; if (speed === 0 && stillAt < 0) stillAt = now;
+    const z = START - gone, x = track(z), yaw = Math.atan2(track(z + .6) - track(z - .6), 1.2), hi = floor(x, z - 1.4), lo = floor(x, z + 1.4), rough = .35 + .65 * Math.min(1, speed / 3), k1 = 1 - Math.exp(-dt * 7);
+    way.x = x; way.y += ((hi + lo) / 2 - .05 - way.y) * k1; way.yaw = yaw; way.pitch += (Math.atan2(hi - lo, 2.8) - way.pitch) * k1; way.roll += ((floor(x + .42, z) - floor(x - .42, z)) * .5 - way.roll) * k1;
+    const bob = .010 * Math.sin(gone * 2.3) + .006 * Math.sin(gone * 5.9 + 1), tilt = (.013 * Math.sin(gone * 1.7 + .5) + .007 * Math.sin(gone * 4.3)) * rough, nose = (.010 * Math.sin(gone * 2.1 + 2) + .004 * Math.sin(now * 5.2)) * rough;
+    E.set(way.pitch + nose, yaw - SKEW, way.roll + tilt); M.makeTranslation(x, way.y + bob * rough, z).multiply(A.makeRotationFromEuler(E)).multiply(B.makeTranslation(-HUB.x, 0, -HUB.z));
+    const put = (n: string, a: T.Matrix4): void => { const o = riding.get(n)!; o.matrix.copy(a); o.matrixWorld.copy(a); o.matrixWorldNeedsUpdate = true; };
+    put('sleigh', M); put('pushkin', M); for (const o of own) { o.matrix.copy(M); o.matrixWorldNeedsUpdate = true; }
+    /* the horse: his steps are as long as his way */
+    const st = Math.min(1, speed / 2.6), stride = .9 + 1.35 * st; trot.y += speed * dt / stride * Math.PI * 2; trot.z += (st - trot.z) * (1 - Math.exp(-dt * 4)); E.set(way.pitch * .8, yaw - SKEW + .012 * Math.sin(now * .8), .010 * Math.sin(trot.y) * st);
+    put('horse', A.makeTranslation(x, way.y, z).multiply(B.makeRotationFromEuler(E)).multiply(new T.Matrix4().makeTranslation(-HUB.x, 0, -HUB.z)));
+    /* the driver gives with every bump, and leans back on the reins when he holds */
+    const hard1 = Math.min(1, Math.max(0, speed - aim) * .9 + (speed > .2 && calledAt >= 0 ? .35 : 0)); reins += (hard1 - reins) * (1 - Math.exp(-dt * 5));
+    coachman.tick(dt, A.copy(M).multiply(B.makeTranslation(1.62, -Driver.DEEP, 7.40)), [.05 * Math.sin(gone * 2.3 + .8) * rough, tilt * 1.7], reins, Math.sin(trot.y) * st, calledAt >= 0 && now - calledAt < 2.6 ? -.5 * Math.sin(Math.min(1, (now - calledAt) / 2.6) * Math.PI) : 0);
+    /* he himself: the body gives late, the head keeps the horizon */
+    const push = -tilt * 9 + (yaw - 0) * speed * .3, fore = (aim - speed) * -.03; lean.vx += ((push * .03 - lean.x) * 40 - 7 * lean.vx) * dt; lean.x += lean.vx * dt; lean.vz += ((fore - lean.z) * 34 - 8 * lean.vz) * dt; lean.z += lean.vz * dt;
+    head.copy(SEAT).applyMatrix4(M); head.x += lean.x; head.z += Math.max(-.06, Math.min(.06, lean.z)); head.y += .5 * bob * rough; const side = Math.sin(look.yaw) * -.10; eye.set(head.x + side * Math.cos(yaw), head.y, head.z - side * Math.sin(yaw));
+    camera.position.copy(eye); camera.rotation.set(look.pitch + way.pitch * .55 + nose * .5 + .0016 * Math.sin(now * .9), look.yaw + yaw * .8 + .002 * Math.sin(now * .61), (way.roll + tilt) * .45); camera.updateMatrixWorld(); carry.value.copy(camera.matrixWorld); box.setFromProjectionMatrix(A.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+    ride.value.set(x - HUB.x, way.y, z - HUB.z, speed);
+    for (const p of men) { p.sees.copy(eye); p.tick(dt, eye, (h) => { ball.center.copy(h); return box.intersectsSphere(ball); }); }
+    /* uncalled, he comes to the rail and looks at the river: one can always still call */
+    if (calledAt < 0 && gap() < 13) danzas.stop();
+    if (seenAt < 0 && gap() < 30 && upon(danzas) < .13) seenAt = now;
+    /* ---- heard ---- */
+    const four = Math.floor(trot.y / (Math.PI / 2)); if (four !== beat) { beat = four; if (speed > .3) { const r = Math.sin(four * 91.7) * .5 + .5, deck = z < 1 && z > -45, hard = Math.min(1, .35 + speed / 4), two = four % 2 ? .55 : 1; air.hear({ t: now, pack: 'duel', kind: 'snow', loud: .34 * hard * two, pan: four % 4 < 2 ? -.16 : .16, rate: .74 + .10 * r, low: 5200 }); if (deck) air.hear({ t: now, pack: 'station', kind: 'hoof-boards', loud: .30 * hard * two, pan: 0, rate: .86 + .10 * r, low: 2600 }); if (four % 4 === 0 && r > .35) air.hear({ t: now + .05, pack: 'station', kind: 'mud-bridle', loud: .07, pan: 0, rate: 1.25 + .1 * r }); } }
+    if (speed > .15 && now - grind > .085) { grind = now; const r = Math.sin(now * 917) * .5 + .5; air.hear({ t: now, pack: 'duel', kind: 'snow', loud: .11 * Math.min(1, speed / 3) * (.7 + .5 * r), pan: r > .5 ? -.45 : .45, rate: 1.05 + .3 * r, low: 6500, long: .24 }); }
+    const every = 3.3; if (now - breathAt > every) { breathAt = now; air.hear({ t: now, pack: 'duel', kind: 'breath-out', loud: .045, pan: 0, rate: 1 }); }
+    how.value.set(now - breathAt, 1.2, .85 * Math.min(1, (every - (now - breathAt)) / .5) * (calledAt >= 0 && now - calledAt < 1.5 ? 1.8 : 1)); air.follow(now, (.10 + .13 * gust.value) * (1 + .15 * speed / 3), -.35 * Math.cos(look.yaw - .6));
+    /* ---- said ---- */
+    if (calledAt >= 0) { const t = now - calledAt; if (t < 2.4) say('Данзас!', 'Оклик: реконструкция'); else { const s = stillAt >= 0 ? now - Math.max(stillAt, calledAt + 2.6) : -1; if (s < .2) say(words.textContent ?? '', whence.textContent ?? '', false); else say(WORDS[s < 5.2 ? 0 : 1]!, WHENCE, !(s > 4.8 && s < 5.3) && s < 12); } }
+    else if (now - blownAt < 3.2) say('Ветер унёс. Подъезжай поближе.', '');
+    else if (now < 1.2) say(FIND, PLACE, false); else say(FIND, PLACE, now < 8.5 || (gap() < 12 && speed < .2));
+    const ready = calledAt < 0 && now > 1.6; hail.style.opacity = ready ? (gap() < 27 ? '1' : '.72') : '0'; hail.style.pointerEvents = ready ? '' : 'none'; hail.tabIndex = ready ? 0 : -1;
+  };
+  const draw = (): void => { renderer.info.reset(); shade.draw(renderer, scene, 'passing', (o) => about.has(o)); shade.about(new T.Vector3(way.x, 0, START - gone), sun); shade.draw(renderer, scene, 'moving', (o) => RIDING.has(o.name) || o === coachman.group || (own as T.Object3D[]).includes(o)); lens.draw(scene, camera); };
+  const show = (): void => { draw(); if (!shown) { shown = true; bar.remove(); canvas.style.opacity = '1'; host.dataset.ready = 'true'; } };
+  const frame = (dt: number): void => {
+    const on = (...a: string[]): number => (a.some((k) => keys.has(k)) ? 1 : 0); if (!slow) { pace.value += (on('ArrowUp', 'KeyW') - on('ArrowDown', 'KeyS') * 1.35 - pace.value) * (1 - Math.exp(-dt * 3)); want.yaw += ((on('ArrowLeft', 'KeyA') - on('ArrowRight', 'KeyD')) * 1.5 + edge * 1.1) * dt; limit(); }
+    const k = 1 - Math.exp(-dt * (hold ? 14 : 6)); look.yaw += (want.yaw - look.yaw) * k; look.pitch += (want.pitch - look.pitch) * k; live(dt); show();
+  };
+  const loop = (t: number): void => { raf = requestAnimationFrame(loop); const dt = calm.begin(t); if (dt === null) return; frame(dt); calm.end(); };
+  want.yaw = look.yaw = narrow() ? -.10 : -.06; host.append(canvas, text, hail);
+  const view: Ride = {
+    scene, camera, look: want, pace, danzas: () => danzas.here, call, frame, step(dt) { const k = 1 - Math.exp(-dt * 6); look.yaw += (want.yaw - look.yaw) * k; look.pitch += (want.pitch - look.pitch) * k; live(dt); }, redraw: draw, score: (a, b) => air.score(a, b), info: () => renderer.info.render,
+    get state() { return { now, z: START - gone, speed, gap: gap(), called: calledAt, seen: seenAt }; },
+    seek(t) { Object.assign(look, want); while (now < t - 1e-6) live(Math.min(1 / 30, t - now)); live(0); show(); },
+    leave() { cancelAnimationFrame(raf); off.abort(); air.stop(); calm.dispose(); scene.traverse((o) => { if (o instanceof T.Mesh || o instanceof T.Points) { o.geometry.dispose(); for (const k of [o.material].flat() as T.Material[]) k.dispose(); } }); f.sky.dispose(); m.noise.dispose(); shade.dispose(); lens.dispose(); renderer.dispose(); canvas.remove(); text.remove(); hail.remove(); delete host.dataset.ready; delete window.__ride; },
+  };
+  void touch; void last; void tries; window.__ride = view;
+  if (slow) view.seek(q.has('still') ? Number(q.get('still')) || 1.2 : 1 / 30); else { addEventListener('resize', size, { signal }); frame(0); raf = requestAnimationFrame(loop); }
+  return view;
+}

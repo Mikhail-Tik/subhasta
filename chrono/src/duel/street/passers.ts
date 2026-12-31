@@ -4,7 +4,7 @@ import type { Shade } from './light';
 import type { Part } from './load';
 
 /** where each has business: a way over the snow [x, z], how fast (0: he stands at his work), where on it he is when the viewer comes */
-interface Way { part: string; way: [number, number][]; pace: number; from: number; tall?: number; work?: number; ice?: boolean }
+export interface Way { part: string; way: [number, number][]; pace: number; from: number; tall?: number; work?: number; ice?: boolean }
 const WAYS: Way[] = [
   { part: 'go-hawker', way: [[-24, -47.4], [-6.8, -46.6], [6.6, -46.5], [90, -47.2]], pace: 1.15, from: 50 },
   { part: 'go-clerk', way: [[4.65, -120], [4.65, -44.4], [4.62, -30], [4.62, -17], [4.65, -44.4], [4.65, -120]], pace: 1.55, from: 86 },
@@ -28,14 +28,14 @@ const SIT: [number, number, number, number][] = [[-3.1, 6.70, -.05, .8], [-2.78,
 
 const DECK = (z: number): number => { const q = (-z - 21.5) / 21.5; return Math.abs(q) < 1 ? .62 * (1 - q * q) + .044 : .05; };
 
-export function passers(parts: Part[], shade: Shade, time: T.IUniform<number>, going: (g: T.Vector3) => T.ShaderMaterial): { meshes: T.Mesh[]; under: T.Mesh[]; tick(dt: number): void } {
+export function passers(parts: Part[], shade: Shade, time: T.IUniform<number>, going: (g: T.Vector3) => T.ShaderMaterial, some: (w: Way) => boolean = () => true): { meshes: T.Mesh[]; under: T.Mesh[]; tick(dt: number): void } {
   const get = (n: string): T.BufferGeometry | undefined => parts.find((p) => p.name === n)?.geometry, meshes: T.Mesh[] = [], ticks: ((dt: number) => void)[] = [];
   const mesh = (part: string, gait: T.Vector3): T.Mesh | null => {
     const g = get(part); if (!g) return null; const o = new T.Mesh(g, going(gait)); o.name = part; o.userData.depth = shade.depth(time, MOVED, gait); o.rotation.order = 'YXZ'; meshes.push(o); return o;
   };
   /* what the open sky does not reach under him: a soft dark on the snow about his feet, without which he hangs over it */
   const dark = new T.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, vertexShader: 'varying vec2 v; void main() { v = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 v; void main() { float r = length(v); gl_FragColor = vec4(.02, .03, .06, .84 * pow(max(0., 1. - r * r), 1.7)); }' }), disc = new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), under: T.Mesh[] = [];
-  WAYS.forEach((w, i) => {
+  WAYS.forEach((w, i) => { if (!some(w)) return;
     const walks = w.part !== 'go-cab', gait = new T.Vector3(1, i * 1.7, 0), o = mesh(w.part, gait); if (!o) return;
     const P = w.way.map(([x, z]) => new T.Vector2(x, z)), L = P.slice(1).map((p, k) => p.distanceTo(P[k]!)), all = L.reduce((a, b) => a + b, 0); let s = w.from, yaw = NaN, t = i * 2.3, slow = 1;
     const foot = new T.Mesh(disc, dark); foot.name = 'under'; foot.renderOrder = 1; foot.scale.set(walks ? .98 : 1.6, 1, walks ? 1.25 : 4.8); under.push(foot);

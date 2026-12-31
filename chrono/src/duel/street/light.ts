@@ -1,5 +1,6 @@
 import * as T from 'three';
 
+const BONED = new T.MeshBasicMaterial({ side: T.DoubleSide });
 /** what the sun does not reach: two still pictures from the sun's place (the near place fine, both banks coarse) and a small one, drawn anew
  *  each frame, of all that moves. Axes: u along the river of light's width, v up; the sun is 14 degrees over the roofs, so a shadow is four times the height. */
 export class Shade {
@@ -20,10 +21,12 @@ export class Shade {
     this.uniforms = { nearD: { value: this.near.depthTexture }, farD: { value: this.far.depthTexture }, moveD: { value: this.moving.depthTexture }, passD: { value: this.passing.depthTexture }, passM: { value: m(this.cams.passing) }, nearM: { value: m(this.cams.near) }, farM: { value: m(this.cams.far) }, moveM: { value: m(this.cams.moving) } };
   }
   draw(renderer: T.WebGLRenderer, scene: T.Scene, which: 'near' | 'far' | 'moving' | 'passing', show: (o: T.Object3D) => boolean): void {
+    /* (one who hangs on bones casts his shadow by three's own depth, which knows them) */
+    const boned: [T.Mesh, T.Material | T.Material[]][] = [];
     const kept = scene.children.map((o) => o.visible), was = renderer.getRenderTarget();
-    scene.children.forEach((o) => { o.visible = o instanceof T.Mesh && show(o); });
-    const own = new Map<T.Mesh, T.Material>(); for (const o of scene.children) if (o.visible) { own.set(o as T.Mesh, (o as T.Mesh).material as T.Material); (o as T.Mesh).material = (o.userData.depth as T.Material | undefined) ?? this.material; }
-    renderer.setRenderTarget(this[which]); renderer.clear(); renderer.render(scene, this.cams[which]); for (const [o, k] of own) o.material = k;
+    scene.children.forEach((o) => { o.visible = (o instanceof T.Mesh || o.userData.boned === true) && show(o); if (o.visible && o.userData.boned) o.traverse((q) => { if (q instanceof T.Mesh) { boned.push([q, q.material as T.Material]); q.material = BONED; } }); });
+    const own = new Map<T.Mesh, T.Material>(); for (const o of scene.children) if (o.visible && o instanceof T.Mesh) { own.set(o as T.Mesh, (o as T.Mesh).material as T.Material); (o as T.Mesh).material = (o.userData.depth as T.Material | undefined) ?? this.material; }
+    renderer.setRenderTarget(this[which]); renderer.clear(); renderer.render(scene, this.cams[which]); for (const [o, k] of own) o.material = k; for (const [o, k] of boned) o.material = k;
     renderer.setRenderTarget(was); scene.children.forEach((o, i) => { o.visible = kept[i]!; });
   }
   /** follow him: the small picture lies about where he is */

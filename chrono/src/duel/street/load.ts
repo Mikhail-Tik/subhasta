@@ -26,10 +26,11 @@ function shape(p: Raw, b: ArrayBuffer): Part {
   return { name: p.name, geometry: g };
 }
 
-export async function files(done?: (share: number) => void) {
+/** `web`: the same place in another cut (duel/sleigh rides through a lighter one) */
+export async function files(done?: (share: number) => void, web = { bin, json }) {
   let n = 0;
   const tick = <X>(x: X): X => { done?.(++n / 3); return x; }, get = async (u: string): Promise<Response> => { const r = await fetch(u); if (!r.ok) throw new Error(u); return r; };
-  const [place, bytes, sky] = await Promise.all([get(json).then((r) => r.json() as Promise<Place>).then(tick), get(bin).then(unpack).then(tick), new T.TextureLoader().loadAsync(skyUrl).then(tick)]);
+  const [place, bytes, sky] = await Promise.all([get(web.json).then((r) => r.json() as Promise<Place>).then(tick), get(web.bin).then(unpack).then(tick), new T.TextureLoader().loadAsync(skyUrl).then(tick)]);
   sky.wrapS = T.RepeatWrapping; sky.minFilter = T.LinearMipmapLinearFilter; sky.generateMipmaps = true; sky.colorSpace = T.NoColorSpace;
   return { place, sky, parts: place.parts.map((p) => shape(p, bytes)) };
 }

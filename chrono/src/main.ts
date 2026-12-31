@@ -2384,6 +2384,9 @@ if (host && /^#gagarin(-1961)?$/.test(location.hash)) {
 } else if (host && location.hash === '#duel') {
   /* «Дуэль Пушкина, глазами Данзаса» (board DP-1): a place of its own, read only when it is asked for */
   import('./duel').then((m) => m.duel(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Место дуэли не открылось. Обновите страницу.'; });
+} else if (host && location.hash === '#duel-pushkin') {
+  /* the same noon out of the sleigh: he who plays is Pushkin (board DP-3) */
+  import('./duel/sleigh').then((m) => m.sleigh(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Сани не подали. Обновите страницу.'; });
 } else if (host && location.hash === '#duel-ulica') {
   /* the same day, a quarter to one: the chain bridge, where Pushkin calls to him out of the sleigh (board DP-2) */
   import('./duel/street').then((m) => m.street(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Улица не открылась. Обновите страницу.'; });

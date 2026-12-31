@@ -7,20 +7,20 @@ type U = Record<string, T.IUniform>;
 const NOISE = 'float hh(vec2 p) { return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } float nn(vec2 p) { vec2 i = floor(p), f = fract(p); f *= f * (3. - 2. * f); return mix(mix(hh(i), hh(i + vec2(1., 0.)), f.x), mix(hh(i + vec2(0., 1.)), hh(i + 1.), f.x), f.y); }';
 
 /** soft puffs that face the eye. at: whence and which of the row (0…1); own: beat, offset, way out; big: size, speed, how long it lives, how thick */
-function puffs(u: U, rows: { at: number[]; own: number[]; big: number[]; count: number }[], mine: T.IUniform<T.Vector3>, carry: T.IUniform<T.Matrix4>): T.Mesh {
+function puffs(u: U, rows: { at: number[]; own: number[]; big: number[]; count: number }[], mine: T.IUniform<T.Vector3>, carry: T.IUniform<T.Matrix4>, ride: T.IUniform<T.Vector4> = { value: new T.Vector4() }): T.Mesh {
   const g = new T.InstancedBufferGeometry(), at: number[] = [], own: number[] = [], big: number[] = [];
   for (const r of rows) for (let i = 0; i < r.count; i++) { at.push(...r.at, i / r.count); own.push(...r.own); big.push(...r.big); }
   g.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
   g.setAttribute('at', new T.InstancedBufferAttribute(new Float32Array(at), 4)); g.setAttribute('own', new T.InstancedBufferAttribute(new Float32Array(own), 4)); g.setAttribute('big', new T.InstancedBufferAttribute(new Float32Array(big), 4));
   g.instanceCount = at.length / 4;
   const m = new T.Mesh(g, new T.ShaderMaterial({
-    transparent: true, depthWrite: false, uniforms: { time: u.time!, gust: u.gust!, sky: u.sky!, skyTop: u.skyTop!, sun: u.sun!, beam: u.beam!, how: mine, carry },
+    transparent: true, depthWrite: false, uniforms: { time: u.time!, gust: u.gust!, sky: u.sky!, skyTop: u.skyTop!, sun: u.sun!, beam: u.beam!, how: mine, carry, ride },
     vertexShader: /* glsl */ `
-      attribute vec4 at, own, big; uniform float time, gust; uniform vec3 how; uniform mat4 carry; varying vec2 q; varying float vA, vS; varying vec3 vP;
+      attribute vec4 at, own, big; uniform float time, gust; uniform vec3 how; uniform vec4 ride; uniform mat4 carry; varying vec2 q; varying float vA, vS; varying vec3 vP;
       void main() {
         bool me = own.x < 0.; bool smoke = big.z > 6.;
         float t = me ? how.x - at.w * how.y * .8 : smoke ? mod(time + own.y + at.w * big.z, big.z) : mod(time + own.y - at.w * 1.1, own.x), life = t / big.z, turn = sin(at.w * 91.) * .5;
-        vec3 from = at.xyz, way = vec3(own.z, smoke ? .55 : -.25, own.w); if (me) { from = (carry * vec4(from, 1.)).xyz; way = mat3(carry) * vec3(0., -.25, -1.); }
+        vec3 from = at.xyz, way = vec3(own.z, smoke ? .55 : -.25, own.w); if (me) { from = (carry * vec4(from, 1.)).xyz; way = mat3(carry) * vec3(0., -.25, -1.); } else if (!smoke) from += ride.xyz + vec3(0., 0., ride.w * t); /* (they go on, and leave it behind) */
         vec3 p = from + way * big.y * (smoke ? (1. - exp(-t * .5)) * 2.4 : (.26 + .16 * sin(at.w * 57.)) * (1. - exp(-t * 3.2)));
         float w = smoke ? t * .85 + t * t * .06 : t * t * .30 + t * .10; p.xz += vec2(${WIND.x}, ${WIND.y}) * gust * w * (smoke ? 1. : 1.2);
         p.y += t * (smoke ? .16 : .05) + turn * .13 * t; p.x += sin(at.w * 143.) * .10 * t; p.z += cos(at.w * 77.) * .08 * t;
@@ -39,12 +39,12 @@ function puffs(u: U, rows: { at: number[]; own: number[]; big: number[]; count: 
 }
 
 /** breath of him, of the horse and of those in the sleigh; smoke of the houses across the river */
-export function airs(u: U, breathing: { at: number[]; out: number[]; beat: number; off: number; size?: number }[], chimneys: number[][], mine: T.IUniform<T.Vector3>, carry: T.IUniform<T.Matrix4>): T.Mesh {
+export function airs(u: U, breathing: { at: number[]; out: number[]; beat: number; off: number; size?: number }[], chimneys: number[][], mine: T.IUniform<T.Vector3>, carry: T.IUniform<T.Matrix4>, ride?: T.IUniform<T.Vector4>): T.Mesh {
   return puffs(u, [
     ...breathing.map((b) => ({ at: b.at, own: [b.beat, b.off, b.out[0]!, b.out[1]!], big: [.10 * (b.size ?? 1), b.size ?? 1, 1.4, .045], count: 22 })),
     ...chimneys.map((c, i) => ({ at: c, own: [1, i * 3.7, 0, 0], big: [1.35 + .35 * Math.sin(i * 5), 1, 17 + 3 * Math.sin(i * 2.3), .62 + .2 * Math.sin(i * 7.1)], count: 40 })),
     { at: [0, -.085, -.10], own: [-1, 0, 0, 0], big: [.10, 1, 1.15, .045], count: 26 },
-  ], mine, carry);
+  ], mine, carry, ride);
 }
 
 /** dry snow that the wind takes off the roofs, the rail and the crust; it shows where the sun strikes it */
