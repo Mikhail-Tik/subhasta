@@ -51,7 +51,8 @@ export async function klass(host: HTMLElement): Promise<void> {
   function home(): void {
     const { slots, hidden } = order(), edit = S.edit && !S.shared;
     const here = slots.filter((s) => s.q === S.q).map((s) => find(s.id)).filter((x) => S.subject === ALL || x.subject === S.subject);
-    const ready = here.filter((x) => onShelf(x)), later = here.filter((x) => !onShelf(x));
+    /* на телефоне первым стоит то, что на нём открывается */
+    const ready = here.filter((x) => onShelf(x)).sort((a, b) => +playable(sceneOf(b)) - +playable(sceneOf(a))), later = here.filter((x) => !onShelf(x));
     const pills = QUARTERS.map((n) => `<button data-q="${n}" aria-pressed="${n === S.q}">${n}-я четверть</button>`).join('');
     const tabs = [ALL, ...SUBJECTS].map((s) => `<button data-s="${s}" aria-pressed="${s === S.subject}">${s}</button>`).join('');
     const cards = ready.map((x) => `<a class="kl-card" href="${to(`urok-${x.id}`)}"><img src="${x.picture}" alt="${esc(x.alt)}"><h3>${t(x.title)}</h3><p class="dim small">${x.subject}. ${t(x.you)}</p>${playable(sceneOf(x)) ? '' : `<p class="small">${ON_DESK}</p>`}</a>`).join('');

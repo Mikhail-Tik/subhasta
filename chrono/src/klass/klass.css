@@ -134,13 +134,14 @@ html.kl-still{overflow:hidden}
 .kl-end{position:absolute;z-index:3;left:0;right:0;bottom:max(3.2vh,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:0 16px}
 .kl-end p{flex:1 0 100%;margin:0;text-align:center}
 :is(.kl-x,.kl-end button):focus-visible{outline:3px solid #ffdb86;outline-offset:3px}
-.kl-end button{flex:0 1 220px;min-height:50px;padding:6px 18px;border:0;border-radius:12px;font:600 17px/1.2 Manrope,var(--sans);cursor:pointer;background:#ffe3aa;color:#2c2116}
+.kl-end button{flex:0 1 220px;min-width:0;min-height:50px;padding:6px 10px;border:0;border-radius:12px;font:600 17px/1.2 Manrope,var(--sans);cursor:pointer;background:#ffe3aa;color:#2c2116}
 /* .kl-scene стоит рядом с .kl, а не внутри: правила страницы не должны трогать сцену */
 /* «Поймай элемент» внутри урока: дата уступает место крестику, последние кнопки сцены заменены дорогами урока */
 .kl-scene :is(.mp-date,.mf-date){left:70px!important;top:20px!important}
 .kl-scene .ml-final[data-now=light] .mf-buttons{display:none}
 
 @media (max-width:760px){
+  .kl-end button{flex:1 1 0}
   .kl nav{width:100%;justify-content:space-between;gap:12px}
   .kl-two{grid-template-columns:minmax(0,1fr)}
   .kl-row{grid-template-columns:minmax(0,1fr) auto}
