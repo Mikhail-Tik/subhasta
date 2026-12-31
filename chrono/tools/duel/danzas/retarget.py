@@ -34,15 +34,17 @@ def retarget(bvh, body, Wc):
     return out
 
 
-def leg_ik(body, W, P, side, target, weight):
-    """Нога в точку: target (n, 3) — место голеностопа, weight (n,) — доля. Меняет W на месте."""
-    t, s, f = (body.ix(f'{k}.{side}') for k in ('upperleg01', 'lowerleg01', 'foot'))
+def leg_ik(body, W, P, side, target, weight, chain=('upperleg01', 'lowerleg01', 'foot'), hint=None):
+    """Нога (или рука) в точку: target (n, 3) — место голеностопа или запястья, weight (n,) — доля. Меняет W на месте.
+    hint (n, 3) — куда смотрит колено или локоть; без него сгиб остаётся в плоскости записи."""
+    t, s, f = (body.ix(f'{k}.{side}') for k in chain)
     h, k, a = P[:, t], P[:, s], P[:, f]
     goal = a + (target - a) * weight[:, None]
     l1 = np.linalg.norm(k - h, axis=1); l2 = np.linalg.norm(a - k, axis=1)
     v = goal - h; d = np.linalg.norm(v, axis=1)
     d2 = np.clip(d, np.abs(l1 - l2) + 1e-3, (l1 + l2) * 0.999); vn = v / d[:, None]
-    bend = (k - h) - vn * np.sum((k - h) * vn, 1, keepdims=True)
+    bend = (k - h) if hint is None else hint
+    bend = bend - vn * np.sum(bend * vn, 1, keepdims=True)
     bend /= np.linalg.norm(bend, axis=1, keepdims=True) + 1e-9
     x = (l1 ** 2 - l2 ** 2 + d2 ** 2) / (2 * d2); y = np.sqrt(np.maximum(l1 ** 2 - x ** 2, 0))
     k2 = h + vn * x[:, None] + bend * y[:, None]; a2 = h + vn * d2[:, None]

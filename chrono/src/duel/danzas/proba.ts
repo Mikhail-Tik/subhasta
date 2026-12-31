@@ -58,8 +58,8 @@ function draw(t: number): void {
   for (let k = 0; k < 8; k++) aim.add(danzas.head(t - k * 0.07, one));
   aim.multiplyScalar(1 / 8);
   if (query.has('side')) {
-    camera.position.set(aim.x * 0.5 + 1.2, 1.3, 6.5);
-    camera.lookAt(aim.x * 0.5 + 1.2, 0.95, 0);
+    camera.position.set(aim.x + 0.4, 1.15, aim.z + 4.4);
+    camera.lookAt(aim.x, 0.95, aim.z);
   } else {
     camera.position.copy(danzas.view);
     camera.lookAt(aim.x, aim.y - 0.12, aim.z);
