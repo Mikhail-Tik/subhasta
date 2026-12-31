@@ -258,8 +258,9 @@
 ### SCI-9 P1 Натрий и вода · «Поймай элемент» на уровне «Галлия»
 - status: на приёмке, не в `main` · начато 31 дек 2026 06:40 UTC, сдано 08:50 UTC · `npm run urok` годится, vitest весь зелёный (четыре долгих теста войск прошли отдельно от общей нагрузки)
 - owner: Claude · branch: `claude/shchelochnye`
-- files: `chrono/src/alkali/**`, `chrono/tools/alkali/**`, `chrono/tests/alkali.test.ts`, `data/research/rights/alkali_plates.json`; по строке в `chrono/src/main.ts`, `chrono/tools/urok.mjs`, `tools/rights_registry.py`
+- files: `chrono/src/alkali/**`, `chrono/tools/alkali/**`, `chrono/tests/alkali.test.ts`, `chrono/src/znat/**`, `chrono/tests/znat.test.ts`, `data/research/rights/alkali_plates.json`; по строке в `chrono/src/main.ts`, `chrono/tools/urok.mjs`, `tools/rights_registry.py`
 - Адрес `?all#shchelochnye`, с первого экрана входа нет. Старая сцена `src/mendeleev` не тронута.
+- шаг 2 (31 дек): срез серебряный, корка мягкая, сверено по съёмкам; карточка вещи в два слоя `chrono/src/znat` общая для уроков, данные отдельно от сцены
 - accept: нож режет натрий рукой, срез тускнеет, шарик бегает по воде от настоящей волны; кадр рядом с «Галлием» принимает Михаил. Литий, калий и рубидий только сценарием (`src/alkali/scenariy.md`).
 
 ## Полоса MEN — Менделеев, 1869: карточки, сон, пустые места

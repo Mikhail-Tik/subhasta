@@ -48,7 +48,7 @@ export async function stage(root: HTMLElement, signal: AbortSignal, fixed = 0) {
     const forward = ease(m.look);
     shared.forward!.value = forward; shared.flick!.value = flick; shared.time!.value = m.time;
     seat(camera, way, forward, root.clientWidth / root.clientHeight, m);
-    if (aside > 0) { const k = ease(aside), a = camera.aspect; camera.setViewOffset(a, 1, way === 'l' ? .20 * a * k : 0, way === 'p' ? (.335 - .02 * forward) * k : 0, a, 1); camera.updateProjectionMatrix(); } else if (camera.view) camera.clearViewOffset();
+    if (aside > 0) { const k = ease(aside), a = camera.aspect; camera.setViewOffset(a, 1, way === 'l' ? .20 * a * k : 0, way === 'p' ? (.335 + .07 * forward) * k : 0, a, 1); camera.updateProjectionMatrix(); } else if (camera.view) camera.clearViewOffset();
     place(things, way, m, shared);
     things.reflect();
     here.pool.upload();
