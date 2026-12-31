@@ -68,6 +68,13 @@
 - владельцу `codex/mendeleev`: с этого дня файлы сцены новее в `main`. Начинай 6 января от свежего `main`, а не от своей ветки.
 - ждёт: проверку на iPhone и Mac автора.
 
+### KLASS-4 P0 «Галлий» первым уроком в «8 классе»
+- status: done · 31 дек 2026, STATE v410 · спрятано за `?all#8-klass`
+- owner: Claude, поток «8 класс» · 2026-12-31 UTC · branch: `claude/8-klass-gallij`
+- files: `chrono/src/klass/{lessons,scenes,stage,index}.ts`, `chrono/tests/klass.test.ts`
+- владельцу «Галлия»: вопросы урока сверяются тестом с `gallium/questions.ts` (`oxide`, `hand`, `mass`, `period`, `outer`): меняешь слова там, поменяй и в `klass/lessons.ts`.
+- ждёт: проверку на iPhone и Mac автора; листа учителя у «Галлия» пока нет.
+
 ## Полоса LAB — Лаборатория: великие опыты своими руками
 Владелец: поток Claude «Ломоносов». Файлы: `chrono/src/lomonosov/**`, `chrono/tools/lomonosov/**`, `chrono/tests/lomonosov.test.ts`,
 `data/research/rights/lomonosov_maps.json`. Замысел: `/mnt/project-files/briefs/lomonosov-himiya.md`, `laboratoriya.md`.
@@ -8812,7 +8819,12 @@
   рывками: переснять. Запись `urok-konec` не приходит. Холодная загрузка 14,1 МБ, из них 10,3 МБ конница одним файлом (`cavalry-*.gz`).
 
 ### Z-13 P1 «Галлий» (main, `418bdc6`): находки приёмки
-- status: open
+- status: done
+- owner: Claude · 2026-12-31 UTC
+- branch: claude/gallij-plavno (слита в main, `ef9534dc`; слово Михаила 31 декабря: «да, это оно»)
+- files: `chrono/src/gallium/**`, `chrono/tests/gallium.test.ts`
+- done: взгляд сам идёт между столом, окуляром, листами и ладонью (`flight.ts`), чёрной склейки и мелькнувшего стола нет, `urok-konec` приходит
+  один раз на ладони (`ending.ts`). Телефон 390x844 и 844x390 пройден касаниями. `npm run urok -- gallij`: годится. Кадры: briefs/gallij-plavno.
 - note: живой проход 1:42 сам доходит до конца. Четыре смены вида за один кадр: 0:12,5, 0:21,2, 0:26,7 (картинка разом гаснет в чёрное и потом
   проявляется: `cover` в `gallium/index.ts` закрывает кадр сразу) и 1:27,3 (почта → записи). В записи `himiya-gallij/etalon/gallij.mp4` на 1:32,0
   перед ладонью на один кадр мелькает прежний стол. Запись `urok-konec` не приходит. Вес лёгкий: 0,14 млн треугольников, 4,2 МБ.

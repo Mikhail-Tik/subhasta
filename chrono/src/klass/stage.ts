@@ -43,10 +43,19 @@ export function stage(x: Lesson, scene: Scene, close: (end?: SceneEnd) => void, 
     frame.src = `${location.pathname}#${scene.hash}`;
     frame.allow = 'autoplay; fullscreen';
     /* сцена говорит о конце любым из трёх путей: событие своего окна, событие рамки или postMessage */
-    const ended = (e: Event): void => { const r = readEnd((e as CustomEvent).detail, x.id); if (r) finish(r); };
-    addEventListener('message', (e) => { const r = e.source === frame.contentWindow && e.origin === location.origin ? readMessage(e.data, x.id) : undefined; if (r) finish(r); }, { signal });
+    /* `done: false` — ученик нажал в сцене «Выйти»: рамка закрывается, как от крестика */
+    const over = (r: SceneEnd | undefined): void => { if (r?.done) finish(r); else if (r) out(close); };
+    const ended = (e: Event): void => { over(readEnd((e as CustomEvent).detail, x.id)); };
+    addEventListener('message', (e) => { if (e.source === frame.contentWindow && e.origin === location.origin) over(readMessage(e.data, x.id)); }, { signal });
+    const dress = (): void => {
+      const d = frame.contentDocument;
+      if (!d || !scene.css) return;
+      const s = d.createElement('style');
+      s.textContent = scene.css;
+      d.body.append(s);
+    };
     frame.addEventListener('urok-konec', ended);
-    frame.addEventListener('load', () => { frame.contentWindow?.addEventListener('urok-konec', ended); frame.contentWindow?.focus(); });
+    frame.addEventListener('load', () => { frame.contentWindow?.addEventListener('urok-konec', ended); frame.contentWindow?.focus(); dress(); });
     drop = () => { frame.dispatchEvent(new Event('release')); };
     host.replaceChildren(frame);
     return leave;

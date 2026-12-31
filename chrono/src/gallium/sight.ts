@@ -12,7 +12,7 @@ export function sight(palm:boolean,yaw:number,pitch:number,aspect:number,zoom:nu
   const stop=limits(palm,yaw,pitch);
   const elevation=stop.pitch+(palm?.788+.012*Math.sin(time*.97):.36+.004*Math.sin(time*.84));
   const distance=palm?.274:.928;
-  const focal=palm?26-clamp(zoom)*11:31-clamp(zoom)*8;
-  const fit=clamp(aspect/(palm?1.43:1.57),.095,1);
+  const focal=palm?28-clamp(zoom)*13:31-clamp(zoom)*8;
+  const fit=clamp(aspect/(palm?1.52:1.57),.095,1);
   return {yaw:stop.yaw,elevation,distance,fov:360/Math.PI*Math.atan(Math.tan(Math.PI*focal/360)/fit)};
 }
