@@ -598,6 +598,8 @@ export async function gallium(host:HTMLElement) {
     const finish=age>=11.25&&(heat.liquid>=1||handTemp<29.8);
     if(finish&&finale.hidden){
       end.send(true);
+      // The lesson shell lays its own buttons along the lower edge.
+      if(parent!==window||root.closest('.kl-scene'))root.classList.add('ga-shell');
       finale.hidden=false;
       finale.querySelector('p')!.textContent=heat.liquid===1?
         'По свету узнали галлий. По месту в таблице предсказали его свойства.':

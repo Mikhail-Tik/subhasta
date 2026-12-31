@@ -103,7 +103,10 @@ export function lessonField(c:CanvasRenderingContext2D,w:number,h:number,slit:nu
     const breadth=(2+slit*slit*117)*unit,whole=.9*span+2*breadth;
     c.save();c.globalCompositeOperation='lighter';
     c.drawImage(rainbow(breadth/whole),left-breadth,-height*.5,whole,height);
-    c.globalAlpha=slit*.17;c.fillStyle='#dfd1c7';c.fillRect(left,-height*.5,.9*span,height);
+    // The scattered light fades with the field instead of ending in a hard edge.
+    const haze=c.createLinearGradient(left-breadth,0,left-breadth+whole,0),soft=Math.min(.49,2*breadth/whole);
+    haze.addColorStop(0,'#dfd1c700');haze.addColorStop(soft,'#dfd1c7');haze.addColorStop(1-soft,'#dfd1c7');haze.addColorStop(1,'#dfd1c700');
+    c.globalAlpha=slit*.17;c.fillStyle=haze;c.fillRect(left-breadth,-height*.5,whole,height);
     c.restore();
   } else project(mode.lesson==='salt'?'sodium':'zinc',left,0,height,.9*span);
   const g=c.createLinearGradient(0,-height*.5,0,height*.5);

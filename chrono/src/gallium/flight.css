@@ -55,3 +55,5 @@
 /* The light hand is lost on light paper, there it is drawn in ink. */
 .ga .ga-article[data-pairs="0"] .ga-today::after{width:3.1em;height:2.1em;filter:drop-shadow(0 1px 1px #5b3a1a55);
  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 61 39' xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%237a3d12' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 19h24M10 12l-8 7 8 7'/%3E%3Cpath d='M34 32c-10-10-6-11-4-10l5 3V8c0-4 5-4 5 0v11-3q3-3 6 1 4-2 6 2c4-1 5 1 5 5l-2 10c-1 3-17 3-21-2z' fill='%23fff3da'/%3E%3C/svg%3E")}
+.ga.ga-shell[data-view=palm] .ga-finale{bottom:calc(3.2vh + 66px)}
+.ga.ga-shell[data-view=palm] footer{visibility:hidden}
