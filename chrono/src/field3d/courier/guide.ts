@@ -93,6 +93,19 @@ export class Guide {
     if(Math.abs(steer)>.3)this.steered=true;
   }
   loose(){this.finger=0;this.onReins=false}
+  // A touch needs no aim. Whatever the picture offers at this moment is
+  // what the hand does; on a halted horse the saddle itself lets him down.
+  touched(low:boolean){
+    this.touch=true;
+    const j=this.journey,r=j.ride;
+    if(j.watch.holding){j.watch.eye();return}
+    if(this.stop&&j.inSaddle&&!this.atWater&&!this.summit){
+      this.stop=false;
+      if(low){this.off=true;j.changeSeat()}
+      return;
+    }
+    if(!this.started||this.here||j.standing||this.atWater||r.encounters.asking||j.watch.source&&r.x<180&&!r.speed)this.act();
+  }
   // One stroke of the finger is one gait. The reins stay where they were
   // left, so nobody has to press on the glass for three minutes.
   urge(dir:number){
@@ -215,6 +228,7 @@ export class Guide {
       const side=(close===63?3.05:close===211?3.84:close===455?3.64:close===778.65?4.19:3.58)-roadOffset(x,j.ride.z);
       const bearing=Math.atan2(side-.19*dx,dx-.235)+(close===63?.39:.17);
       const b=ease(19,6,dx)*(1-ease(.97,-1.97,dx));
+      yaw+=(close===63?.39:.17)*.8*j.wide*b;
       yaw-=clamp(bearing,close===63?1.17:1.135)*b;
       pitch+=clamp(Math.atan2(.838,Math.hypot(side-.19*dx,dx-.22))-.205,.218)*b;
       attention=close===550?.13*b:close===63?.31*b:.43*b;
@@ -359,11 +373,11 @@ export class Guide {
       this.summit=tick;return drive(0);
     }
     const yardRun=x>=587&&x<667;
-    const window=windowAt(x,10,1000,16)*(1-windowAt(x,568,684,18))
+    const window=windowAt(x,10,972,18)*(1-windowAt(x,568,684,18))
       *(1-windowAt(x,417,509,24))*(1-windowAt(x,183,235,16));
     let wide=onHill?0:window*(1-windowAt(x,742,820,19));
-    for(const site of gaps)wide*=1-windowAt(x,site-38,site+24,19);
-    this.trim=clamp(this.trim-this.turn*3.46*tick,5.2);
+    for(const site of gaps)wide*=1-windowAt(x,site-21,site+8,12);
+    this.trim=clamp(this.trim-this.turn*3.46*tick,6.4);
     if(!manual||wide<.1)this.trim*=1-tick*1.72;
     // A gap in the file is an invitation, a cart or a tree is not. Choose
     // the widest lane that stays open and drift to it, reins still in hand.

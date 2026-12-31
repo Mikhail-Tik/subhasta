@@ -24,7 +24,9 @@ export function controls(canvas: HTMLCanvasElement, get:()=>Guide, reset:()=>voi
   },{capture:true,signal});
   canvas.addEventListener('contextmenu',e=>e.preventDefault());
   let x=0,y=0,moved=0;
+  // A finger has its own reins (touch.ts). Everything here is the mouse.
   canvas.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch'||e.pointerType==='pen')return;
     canvas.setPointerCapture(e.pointerId);
     x=e.clientX;y=e.clientY;moved=0;
     if(e.button===2)get().journey.inspect=true;
@@ -37,12 +39,15 @@ export function controls(canvas: HTMLCanvasElement, get:()=>Guide, reset:()=>voi
       },235);
   });
   canvas.addEventListener('pointerup',e=>{
+    if(e.pointerType==='touch'||e.pointerType==='pen')return;
     releaseRun();
     if(e.button===0&&moved<6&&canvas.hasPointerCapture(e.pointerId))tap(e.clientX,e.clientY);
   });
-  canvas.addEventListener('lostpointercapture',()=>{releaseRun();get().journey.inspect=false});
+  canvas.addEventListener('lostpointercapture',e=>{
+    if(e.pointerType==='touch'||e.pointerType==='pen')return;
+    releaseRun();get().journey.inspect=false});
   canvas.addEventListener('pointermove',e=>{
-    if(!canvas.hasPointerCapture(e.pointerId))return;
+    if(e.pointerType==='touch'||e.pointerType==='pen'||!canvas.hasPointerCapture(e.pointerId))return;
     moved+=Math.hypot(e.clientX-x,e.clientY-y);
     if(moved>=6&&timer)releaseRun();
     if(moved>=6)get().look(e.clientX-x,e.clientY-y);
@@ -53,5 +58,5 @@ export function controls(canvas: HTMLCanvasElement, get:()=>Guide, reset:()=>voi
     const step=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;
     get().wheel(e.deltaX*step,e.deltaY*step,e.shiftKey);
   },{passive:false});
-  canvas.addEventListener('dblclick',()=>get().look(0,0,true));
+  canvas.addEventListener('dblclick',()=>{if(!get().touch)get().look(0,0,true)});
 }

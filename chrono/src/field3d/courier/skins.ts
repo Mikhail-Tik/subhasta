@@ -1,44 +1,58 @@
-import { modelBytes } from './cadence';
+import { inflate, unfold } from './cavalry';
 import * as T from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
-import models from './cavalry.gz?url&no-inline';
+import riders from './riders.gz?url&no-inline';
+import full from './maps.gz?url&no-inline';
 
-// A single request on entering the road. The GLB header already carries
-// the full byte length of each scene. See courier-road.test.ts for the
-// lossless round trip and exact packing order of the three source files.
-async function unpack(loader: GLTFLoader) {
-  const response = await fetch(models);
-  if (!response.ok || !response.body) throw new Error('Не удалось загрузить модели гонца');
-  const data = await modelBytes(await response.arrayBuffer());
-  const header = new DataView(data);
-  const loads = [];
-  for (let at = 0; at < data.byteLength;) {
-    const size = header.getUint32(at + 8, true);
-    if (header.getUint32(at, true) !== 0x46546c67 || size < 20 || at + size > data.byteLength)
-      throw new Error('Повреждена модель гонца');
-    loads.push(loader.parseAsync(data.slice(at, at + size), ''));
-    at += size;
-  }
-  return Promise.all(loads);
+// One request before the first frame: the three models and the fabrics at
+// half their side. The full fabrics are fetched once the scene is on the
+// screen, and only where the screen is large enough to tell them apart.
+async function pack(url: string) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('Не удалось загрузить модели гонца');
+  return unfold(await inflate(await response.arrayBuffer()));
+}
+
+async function picture(bytes: Uint8Array<ArrayBuffer>) {
+  const image = new Image(), url = URL.createObjectURL(new Blob([bytes], { type: 'image/webp' }));
+  image.src = url;
+  await image.decode();
+  URL.revokeObjectURL(url);
+  return image;
 }
 
 // Decode local assets once, before the first visible pose.
 export async function wardrobe() {
   const maps: Record<string, T.Texture> = {};
   const loader = new GLTFLoader();
-  const [horse, man, rear] = await unpack(loader);
-  // The three binary glTFs are local. Keep all twenty maps in the hero
-  // model, including the ones shared with the terrain and the saddle.
-  const textures: T.Texture[] = await man.parser.getDependencies('texture');
-  for (const map of textures) {
-    map.wrapS = map.wrapT = T.RepeatWrapping;
-    map.anisotropy = 2;
-    if (['aksel', 'light', 'beard'].includes(map.name)) map.colorSpace = T.SRGBColorSpace;
-    maps[map.name] = map;
-  }
+  const { models, maps: fabrics } = await pack(riders);
+  const [[horse, man, rear]] = await Promise.all([
+    Promise.all(models.map(m => loader.parseAsync(m, ''))),
+    Promise.all(fabrics.map(async ({ name, bytes }) => {
+      const map = maps[name] = new T.Texture(await picture(bytes));
+      map.name = name;
+      map.flipY = false;
+      map.wrapS = map.wrapT = T.RepeatWrapping;
+      map.anisotropy = 2;
+      if (['aksel', 'light', 'beard'].includes(name)) map.colorSpace = T.SRGBColorSpace;
+      map.needsUpdate = true;
+    })),
+  ]);
   return { maps, horse: horse.scene, person: (near: boolean) => clone(near ? man.scene : rear.scene) };
+}
+
+// Swap in one fabric per call to `next`, so no single frame pays for all.
+export async function sharpen(maps: Record<string, T.Texture>, next: () => Promise<boolean>) {
+  for (const { name, bytes } of (await pack(full)).maps) {
+    const image = await picture(bytes);
+    if (!await next()) return;
+    // The storage of a texture has a fixed size. Give it up first.
+    maps[name].dispose();
+    maps[name].image = image;
+    maps[name].needsUpdate = true;
+  }
 }
 export type Wardrobe = Awaited<ReturnType<typeof wardrobe>>;
 

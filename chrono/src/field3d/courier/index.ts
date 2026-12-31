@@ -13,7 +13,7 @@ import { isVisit, visit } from './visits';
 import { Journey, isGait } from './journey';
 import { mountTime, smooth } from './ride';
 import { course } from './course';
-import { wardrobe } from './skins';
+import { sharpen, wardrobe } from './skins';
 import * as T from 'three';
 import { morning, sky } from './air';
 import { boughs } from './boughs';
@@ -21,6 +21,8 @@ import { camp, courier } from './camp';
 import { card } from './card';
 import { message } from './message';
 import { controls } from './controls';
+import { fingers } from './touch';
+import { konec } from './konec';
 import { dispatch } from './dispatch';
 import { Guide } from './guide';
 import { mount } from './horse';
@@ -83,7 +85,9 @@ export async function startCourier(host: HTMLElement) {
     optics.resize(width, height);
   }
   function frame(view: Mark) {
-    const [x, y, z, a, b, c, f] = marks[view] ?? marks.main;
+    const wide = view === 'main' ? ease(.95, .5, camera.aspect) : 0;
+    let [x, y, z, a, b, c, f] = marks[view] ?? marks.main;
+    a -= .47 * wide; f += 24 * wide;
     camera.position.set(x, y, z);
     camera.lookAt(a, b, c);
     camera.fov = f;
@@ -228,10 +232,12 @@ export async function startCourier(host: HTMLElement) {
   let story: ReturnType<typeof message> | undefined;
   const guided=!gait && !params.has('free');
   let frozen=false, released=false;
+  const told=konec();
   function advance(dt:number) {
     guide.advance(dt);
     riding=guide.started;
     seconds=2+guide.elapsed;
+    if(guide.ended)told(guide,true);
   }
   function hold(pause:boolean) {
     frozen=pause;
@@ -270,9 +276,10 @@ export async function startCourier(host: HTMLElement) {
     }
   }
   host.appendChild(renderer.domElement);
+  host.dataset.ready='true';
 
   if (guided) {
-    story=message(host,()=>guide,hold,restart);
+    story=message(host,()=>guide,hold,restart,()=>told(guide,false));
     story('',50,52);
     controls(renderer.domElement,()=>guide,restart,life.signal,(x,y)=>{
       if(!guide.offering&&!guide.showingHint&&!guide.atWater)return;
@@ -293,6 +300,10 @@ export async function startCourier(host: HTMLElement) {
         cue.project(camera);
         if(cue.z>=-1&&cue.z<=1&&Math.hypot(dx-cue.x*innerWidth*.5,dy+cue.y*innerHeight*.5)<.134*innerHeight)guide.act();
       }
+    });
+    fingers(renderer.domElement,()=>guide,life.signal,(_,y)=>guide.touched(y>innerHeight*.66),()=>{
+      cue.set(0,0,-1).applyQuaternion(camera.quaternion).setY(0).normalize().multiplyScalar(90).add(camera.position).project(camera);
+      return innerHeight*T.MathUtils.clamp(.5-.5*cue.y,.17,.4);
     });
   } else {
     // Keep the free field and the original named observation points.
@@ -348,6 +359,7 @@ export async function startCourier(host: HTMLElement) {
   });
   const frameElement = window.frameElement;
   frameElement?.addEventListener('release', () => {
+    if(guided&&!guide.ended)told(guide,false);
     released=true;
     renderer.setAnimationLoop(null);
     audio.dispose();
@@ -382,4 +394,14 @@ export async function startCourier(host: HTMLElement) {
     if(guide.ended)queueMicrotask(()=>{audio.suspend(true);schedule()});
   }
   schedule();
+  // A telephone draws the whole scene within a thousand points. It keeps
+  // the lighter fabrics, and the memory they would have taken.
+  const pocket=matchMedia('(hover:none) and (pointer:coarse)').matches && Math.min(screen.width,screen.height)<600;
+  if(!pocket && !params.has('light')) {
+    let idle=0;
+    void sharpen(assets.maps,()=>new Promise(done=>{
+      const wait=()=>released?done(false):++idle%4?requestAnimationFrame(wait):done(true);
+      requestAnimationFrame(wait);
+    })).catch(e=>console.warn('Гонец · полные ткани',e));
+  }
 }

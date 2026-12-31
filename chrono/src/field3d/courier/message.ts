@@ -19,7 +19,7 @@ export function textAt(g:Guide,detail:string) {
   const n=g.progress, t=g.ending, x=r.x;
   const place=x<13?'Бородино':g.atWater?'Колодец':g.ahead?'Пригорок':x>1015?'Можайск':x>=442&&x<472?'Мост':'Из Бородина';
   const when=place+'  ·  27 августа 1812';
-  const where=g.elapsed<10 ? entry : t ? when+'  ·  в пути '+Math.floor(g.arrivalSeconds/60)+' мин '+g.arrivalSeconds%60+' с'
+  const where=g.touch&&!t&&g.elapsed>=10 ? place+'  ·  до Можайска '+(100-n)+' %' : g.elapsed<10 ? entry : t ? when+'  ·  в пути '+Math.floor(g.arrivalSeconds/60)+' мин '+g.arrivalSeconds%60+' с'
     : when+'  ·  пройдено '+n+' %  ·  до Можайска '+(100-n)+' %';
   let sign='', words='';
   if(g.elapsed<10){
@@ -46,7 +46,14 @@ export function textAt(g:Guide,detail:string) {
   return {where,words,sign};
 }
 
-export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>void, reset:()=>void) {
+// 30 August: Bogdanovich, vol. 2, 1859, p. 229–230 (same edition as above).
+export function farewell(g:Guide){
+  const water=g.journey.ride.water.served;
+  return 'Ты довёз его до Можайска. Дальше его повезут другие. В Петербурге донесение прочли 30 августа, через трое суток. '+
+    (g.overran?water?'Коня ты загнал, но напоил.':'Коня ты загнал и не напоил.':water?'Коня ты напоил и сберёг.':'Конь доехал без воды.');
+}
+
+export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>void, reset:()=>void, leaving:()=>void=()=>{}) {
   const layer=document.createElement('section');
   layer.className='cg-road';
   const frame=window.frameElement;
@@ -58,15 +65,21 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
     <button class="cg-sign"><svg viewBox="0 0 20 30" aria-hidden="true">
       <rect x="1" y="1" width="18" height="28" rx="9" fill="none" stroke="currentColor" stroke-width="1.7"/>
       <path d="M3 13V10Q3 4 9 3V13Z" fill="currentColor"/></svg><span></span><kbd>E</kbd></button>
+    <div class="cg-stroke" hidden aria-hidden="true"><i></i><b></b></div>
+    <div class="cg-end" hidden><h2>Пакет передан</h2><p></p><button>Проехать ещё раз</button></div>
     <div class="cg-sheet" hidden><article role="dialog" aria-modal="true" aria-label="Дорога гонца">
       <h2></h2><p></p><section>
       <p class="cg-report"></p><p class="cg-source"></p><p>${reconstruction}</p>
-      <details><summary>Езда и взгляд</summary>
+      <details><summary>Езда и взгляд</summary><div class="cg-by-finger">
+        <p>Веди пальцем по дороге. Вверх прибавишь ходу, вниз сдержишь коня, вбок повернёшь. Конь сам держится дороги, когда палец отпущен. Прижми и держи, и он пойдёт галопом, пока держишь.</p>
+        <p>Второй палец или палец по небу поворачивает голову. Сведи два пальца, и увидишь себя со стороны. Разведи, и вернёшься в седло.</p>
+        <p>Колодец, ведро, трубу и встречных трогай прямо на картинке. Остановил коня: коснись седла внизу, чтобы спешиться, или картинки выше, чтобы ехать дальше. Спросят, откуда ты: коснись, чтобы ответить, или веди вверх и кричи «С пакетом. Пусти!»</p>
+      </div><div class="cg-by-key">
         <p>Конь держит дорогу. Нажми на рисунок или E, чтобы сделать то, что показано. E в пути — спешиться. Пробел — стой или ехать дальше.</p>
         <p>Веди мышь с нажатой кнопкой или проведи двумя пальцами по трекпаду. C — прямо. V — вид сзади. Правая кнопка — всмотреться.</p>
         <p>Стрелки или WASD — ход и поворот. Держи левую кнопку или Shift для галопа. Отпусти, чтобы сбавить ход. 1, 2, 3 — шаг, рысь, галоп. Вправо перед пригорком — к трубе.</p>
         <p>X — действие или ответ. Z — «С пакетом. Пусти!» Колесо у трубы — резкость, с Shift — увеличение. R — сначала.</p>
-      </details>
+      </div></details>
       <details><summary>Источники и допущения</summary></details></section>
       <footer><button>Продолжить</button><button>Сначала</button><button>Выйти</button></footer>
     </article></div>`;
@@ -82,7 +95,13 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
     p.textContent=line;more.append(p);
     if(line===retreat||line===quote)p.className='cg-excerpt';
   }
-  back.hidden=!home;back.textContent=home?'Esc · '+home:'';
+  // Inside a lesson the frame around the scene has a cross of its own.
+  const lesson=!!frame&&!home;
+  layer.classList.toggle('cg-lesson',lesson);
+  const coarse=matchMedia('(hover:none) and (pointer:coarse)');
+  const stroke=element('.cg-stroke'), strokeWord=element('.cg-stroke b');
+  const end=element('.cg-end'), endWords=element('.cg-end p'), endAgain=element<HTMLButtonElement>('.cg-end button');
+  back.hidden=!home;back.textContent=home?(coarse.matches?'':'Esc · ')+home:'';
   let reading=false;
   function freeze(on:boolean,read=false){
     reading=read;
@@ -112,13 +131,15 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
   }
   function exit(){
     hold(true);
+    leaving();
+    if(lesson)return;
     if(home) frame?.dispatchEvent(new Event('return'));
     else location.assign(location.pathname+location.search);
   }
   const flip=()=>freeze(!!sheet.hidden||!reading,!!sheet.hidden||!reading);
   back.onclick=leave.onclick=exit;
   resume.onclick=()=>freeze(false);
-  again.onclick=()=>{reset();freeze(false)};
+  again.onclick=endAgain.onclick=()=>{reset();freeze(false)};
   date.onclick=flip;
   sign.onclick=()=>{get().act();sign.blur()};
   sheet.addEventListener('click',e=>{if(e.target===sheet)freeze(false)});
@@ -144,7 +165,18 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
     set(value,txt.where);
     words.hidden=!txt.words;
     set(words,txt.words);
-    const run=g.runHint&&!txt.sign;
+    // The way a finger moves is shown by a finger, over the horse's neck.
+    const byFinger=g.touch||coarse.matches;
+    layer.classList.toggle('cg-touch',byFinger);
+    const show=!txt.sign&&byFinger&&(g.runHint||g.turnHint);
+    stroke.hidden=!show;
+    if(show){
+      stroke.classList.toggle('cg-aside',!g.runHint);
+      set(strokeWord,g.runHint?'Вверх: галоп':'Вбок: поворот');
+    }
+    end.hidden=!g.ended||lesson;
+    if(g.ended&&!lesson)set(endWords,farewell(g));
+    const run=g.runHint&&!txt.sign&&!byFinger;
     sign.hidden=!txt.sign&&!run;
     // Let the hold pass to the reins, even on top of the picture.
     sign.classList.toggle('cg-run',run);
