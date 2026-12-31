@@ -8,8 +8,10 @@ import { passers } from '../street/passers';
 import { picture } from '../street/picture';
 import { airs, dust } from '../street/weather';
 import { clods } from './clods';
-import { Driver, Passer, sapper, TOLD, wardrobe } from './people';
+import { meshesOf, near } from './near';
+import { Passer, sapper, TOLD, wardrobe } from './people';
 import { rideEar } from './sound';
+import { tail } from './tail';
 import bin from './way.bin?url&no-inline';
 import json from './way.json?url&no-inline';
 
@@ -24,6 +26,13 @@ const FIND = 'Где-то здесь Данзас. Левая рука у нег
 const WORDS = ['Данзас, я ехал к тебе, садись со мной в сани', 'и поедем во французское посольство, где ты будешь свидетелем одного разговора.'];
 const WHENCE = 'Пушкин. Записал А.\u00a0Аммосов со\u00a0слов Данзаса, 1863 (изд.\u00a01985, с.\u00a0370)';
 
+/** the sleigh's old rug and its trimming go: near.ts has better */
+function bare(g: T.BufferGeometry): void {
+  const p = g.getAttribute('position'), k = g.getAttribute('kind'), ix = g.index!, keep: number[] = [];
+  for (let i = 0; i < ix.count; i += 3) { const v = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; if (v.some((x) => k.getX(x) === 6 && p.getZ(x) < 8.44 && p.getZ(x) > 7.4 && p.getY(x) > .2)) continue; keep.push(...v); }
+  g.setIndex(keep);
+}
+
 export async function sleigh(host: HTMLElement): Promise<Ride> {
   const q = new URLSearchParams(location.search), slow = q.has('still') || q.has('walk'), off = new AbortController(), signal = off.signal, touch = matchMedia('(pointer: coarse)').matches;
   const renderer = new T.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }), canvas = renderer.domElement; renderer.toneMapping = T.NoToneMapping; renderer.info.autoReset = false;
@@ -36,18 +45,20 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
 
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(FOV, 16 / 9, .08, 1400), lens = picture(renderer), time = { value: 0 }, gust = { value: 1 }, sun = new T.Vector3(...(f.place.sun as [number, number, number]));
   camera.rotation.order = 'YXZ'; lens.bright.value = 1.2;
-  const shade = new Shade(sun, time, MOVED), m = matter(f, shade, time), RIDING = new Set(['horse', 'sleigh', 'pushkin']), riding = new Map<string, T.Mesh>(), solids = new Set<T.Object3D>(), trot = new T.Vector3(3, 0, 0);
+  const shade = new Shade(sun, time, MOVED), m = matter(f, shade, time), RIDING = new Set(['horse', 'sleigh']), riding = new Map<string, T.Mesh>(), solids = new Set<T.Object3D>(), trot = new T.Vector3(3, 0, 0);
   scene.add(dome(m.uniforms));
   /* those who live on bones are lit by the same sun and sky */
   const beam = new T.DirectionalLight(new T.Color(1, .80, .58), 4.6); beam.position.copy(sun).multiplyScalar(50); scene.add(beam, new T.HemisphereLight(new T.Color(.40, .56, .92), new T.Color(.52, .58, .70), 1.5));
   for (const p of f.parts) {
-    if (p.name.startsWith('go-') || p.name === 'driver') continue; const o = new T.Mesh(p.geometry, p.name === 'glass' ? m.glass : p.name === 'horse' ? m.going(trot) : m.solid); o.name = p.name; if (p.name === 'glass') o.renderOrder = 10;
+    if (p.name.startsWith('go-') || p.name === 'driver' || p.name === 'pushkin') continue; if (p.name === 'sleigh') bare(p.geometry); const o = new T.Mesh(p.geometry, p.name === 'glass' ? m.glass : p.name === 'horse' ? m.going(trot) : m.solid); o.name = p.name; if (p.name === 'glass') o.renderOrder = 10;
     if (RIDING.has(p.name)) { o.matrixAutoUpdate = false; o.frustumCulled = false; riding.set(p.name, o); if (p.name === 'horse') o.userData.depth = shade.depth(time, MOVED, trot); } else if (p.name !== 'glass') solids.add(o); scene.add(o);
   }
+  { const h = riding.get('horse')!, o = new T.Mesh(tail(h.geometry), m.going(trot)); o.name = 'tail'; RIDING.add('tail'); o.matrixAutoUpdate = false; o.frustumCulled = false; o.userData.depth = h.userData.depth; riding.set('tail', o); scene.add(o); }
   /* he does not see his own head, but the snow does */
   const own = [new T.SphereGeometry(.125, 16, 12), new T.CylinderGeometry(.125, .118, .19, 20).translate(0, .15, 0), new T.CylinderGeometry(.175, .175, .012, 24).translate(0, .065, 0)].map((g) => { const n = g.getAttribute('position').count; g.setAttribute('facing', new T.BufferAttribute(new Float32Array(n * 4), 4)); const o = new T.Mesh(g.translate(1.66, 1.45, 8.82), shade.material); o.matrixAutoUpdate = false; o.visible = false; scene.add(o); return o; });
   const busy = passers(f.parts, shade, time, m.going, (w) => w.way.every(([x, z]) => Math.abs(x) > 18 || z < -50)), about = new Set<T.Object3D>(busy.meshes); scene.add(...busy.meshes, ...busy.under);
-  const floor = footing(f), men = TOLD.map((t) => new Passer(t, clothes.body, clothes.walks, floor)), danzas = men[0]!, coachman = new Driver(clothes.body); sapper(danzas); scene.add(coachman.group); for (const p of men) { scene.add(p.group); about.add(p.group); }
+  const floor = footing(f), men = TOLD.map((t) => new Passer(t, clothes.body, clothes.walks, floor)), danzas = men[0]!; sapper(danzas); for (const p of men) { scene.add(p.group); about.add(p.group); }
+  const close = await near(m.uniforms), worn = meshesOf(close); for (const o of worn) { if (!o.userData.noShadow) RIDING.add(o.name); scene.add(o); }
   const u = { ...m.uniforms, gust }, how = { value: new T.Vector3(9, 1.2, 0) }, carry = { value: new T.Matrix4() }, ride = { value: new T.Vector4() }, roof = (x: number, y: number, z: number): number[] => [x, z, -y];
   scene.add(airs(u, [{ at: [1.36, 1.42, 3.36], out: [.10, -1.], beat: 1.25, off: .4, size: 1.35 }, { at: [1.72, 1.20, 7.32], out: [.35, -.9], beat: 3.1, off: 1.9 }],
     [roof(-31, 66, 9.6), roof(-52, 65.5, 9.7), roof(-73, 66, 9.6), roof(20, 64, 14.6), roof(29.5, 64.4, 14.8), roof(45, 64, 10), roof(74, 64, 14.8), roof(-27, 92, 9.7), roof(-27, 124, 9.8), roof(-96, 65, 14.5), roof(108, 65, 14.5)], how, carry, ride));
@@ -63,7 +74,7 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
   Object.assign(hail.style, { position: 'fixed', left: '50%', bottom: 'max(5vh, calc(env(safe-area-inset-bottom) + 1.1rem))', transform: 'translateX(-50%)', minHeight: '3.1rem', padding: '.7rem 1.6rem', border: '1px solid rgba(255,253,248,.55)', borderRadius: '2rem', background: 'rgba(18,30,52,.58)', color: '#fffdf8', font: '500 clamp(1.1rem, 1.35vw, 1.45rem)/1.1 "Cormorant Garamond", "PT Serif", Georgia, serif', cursor: 'pointer', opacity: '0', transition: slow ? '' : 'opacity .5s ease, background .2s', whiteSpace: 'nowrap', touchAction: 'manipulation' });
   const say = (a: string, b = '', on = true): void => { if (words.textContent !== a) words.textContent = a; if (whence.textContent !== b) whence.textContent = b; text.style.opacity = on ? '1' : '0'; };
 
-  const narrow = (): boolean => innerWidth < innerHeight, look = { yaw: 0, pitch: -.045 }, want = { ...look }, pace = { value: 0 }, keys = new Set<string>(), way = { x: 0, y: 0, yaw: 0, pitch: 0, roll: 0 }, head = new T.Vector3(), lean = { x: 0, vx: 0, z: 0, vz: 0 };
+  const narrow = (): boolean => innerWidth < innerHeight, look = { yaw: 0, pitch: -.045 }, want = { ...look }, pace = { value: 0 }, keys = new Set<string>(), way = { x: 0, y: 0, yaw: 0, pitch: 0, roll: 0 }, head = new T.Vector3(), sway = new T.Vector3(), turned = new T.Vector3(), lean = { x: 0, vx: 0, z: 0, vz: 0 };
   let hold: { x: number; y: number; far: number; at: number } | null = null, raf = 0, last = 0, shown = false, now = 0, gone = 0, speed = 3.0, breathAt = -1, calledAt = -1, tries = 0, seenAt = -1, blownAt = -9, stillAt = -1, beat = 0, grind = 0, reins = 0, near1 = 1, wide = FOV, edge = 0;
   const M = new T.Matrix4(), A = new T.Matrix4(), B = new T.Matrix4(), E = new T.Euler(0, 0, 0, 'YXZ'), eye = new T.Vector3(), box = new T.Frustum(), ball = new T.Sphere(new T.Vector3(), 1.25);
   const limit = (): void => { want.yaw = Math.max(-2.7, Math.min(2.7, want.yaw)); want.pitch = Math.max(-1.05, Math.min(.85, want.pitch)); };
@@ -106,13 +117,16 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
     const bob = .010 * Math.sin(gone * 2.3) + .006 * Math.sin(gone * 5.9 + 1), tilt = (.013 * Math.sin(gone * 1.7 + .5) + .007 * Math.sin(gone * 4.3)) * rough, nose = (.010 * Math.sin(gone * 2.1 + 2) + .004 * Math.sin(now * 5.2)) * rough;
     E.set(way.pitch + nose, yaw - SKEW, way.roll + tilt); M.makeTranslation(x, way.y + bob * rough, z).multiply(A.makeRotationFromEuler(E)).multiply(B.makeTranslation(-HUB.x, 0, -HUB.z));
     const put = (n: string, a: T.Matrix4): void => { const o = riding.get(n)!; o.matrix.copy(a); o.matrixWorld.copy(a); o.matrixWorldNeedsUpdate = true; };
-    put('sleigh', M); put('pushkin', M); for (const o of own) { o.matrix.copy(M); o.matrixWorldNeedsUpdate = true; }
+    put('sleigh', M); for (const o of own) { o.matrix.copy(M); o.matrixWorldNeedsUpdate = true; }
     /* the horse: his steps are as long as his way */
     const st = Math.min(1, speed / 2.6), stride = .9 + 1.35 * st; trot.y += speed * dt / stride * Math.PI * 2; trot.z += (st - trot.z) * (1 - Math.exp(-dt * 4)); E.set(way.pitch * .8, yaw - SKEW + .012 * Math.sin(now * .8), .010 * Math.sin(trot.y) * st);
     put('horse', A.makeTranslation(x, way.y, z).multiply(B.makeRotationFromEuler(E)).multiply(new T.Matrix4().makeTranslation(-HUB.x, 0, -HUB.z)));
+    put('tail', A);
     /* the driver gives with every bump, and leans back on the reins when he holds */
     const hard1 = Math.min(1, Math.max(0, speed - aim) * .9 + (speed > .2 && calledAt >= 0 ? .35 : 0)); reins += (hard1 - reins) * (1 - Math.exp(-dt * 5));
-    coachman.tick(dt, A.copy(M).multiply(B.makeTranslation(1.62, -Driver.DEEP, 7.40)), [.05 * Math.sin(gone * 2.3 + .8) * rough, tilt * 1.7], reins, Math.sin(trot.y) * st, calledAt >= 0 && now - calledAt < 2.6 ? -.5 * Math.sin(Math.min(1, (now - calledAt) / 2.6) * Math.PI) : 0);
+    const heard = calledAt >= 0 && now - calledAt < 2.6 ? Math.sin(Math.min(1, (now - calledAt) / 2.6) * Math.PI) : 0, still = Math.sin(now * .31) * Math.sin(now * .83 + 1), nod = Math.sin(trot.y * 2 + .6) * st;
+    sway.set(.035 + .05 * Math.sin(gone * 2.3 + .8) * rough + .010 * nod - .10 * reins, .05 * still - .10 * heard, tilt * 1.5 + .012 * still); turned.set(.03 - .35 * (sway.x - .035) + .02 * nod, .16 * still - .42 * heard, -.6 * sway.z);
+    close.tick(M, sway, turned);
     /* he himself: the body gives late, the head keeps the horizon */
     const push = -tilt * 9 + (yaw - 0) * speed * .3, fore = (aim - speed) * -.03; lean.vx += ((push * .03 - lean.x) * 40 - 7 * lean.vx) * dt; lean.x += lean.vx * dt; lean.vz += ((fore - lean.z) * 34 - 8 * lean.vz) * dt; lean.z += lean.vz * dt;
     head.copy(SEAT).applyMatrix4(M); head.x += lean.x; head.z += Math.max(-.06, Math.min(.06, lean.z)); head.y += .5 * bob * rough; const side = Math.sin(look.yaw) * -.10; eye.set(head.x + side * Math.cos(yaw), head.y, head.z - side * Math.sin(yaw));
@@ -133,7 +147,7 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
     else if (now < 1.2) say(FIND, PLACE, false); else say(FIND, PLACE, now < 8.5 || (gap() < 12 && speed < .2));
     const ready = calledAt < 0 && now > 1.6; hail.style.opacity = ready ? (gap() < 27 ? '1' : '.72') : '0'; hail.style.pointerEvents = ready ? '' : 'none'; hail.tabIndex = ready ? 0 : -1;
   };
-  const draw = (): void => { renderer.info.reset(); shade.draw(renderer, scene, 'passing', (o) => about.has(o)); shade.about(new T.Vector3(way.x, 0, START - gone), sun); shade.draw(renderer, scene, 'moving', (o) => RIDING.has(o.name) || o === coachman.group || (own as T.Object3D[]).includes(o)); lens.draw(scene, camera); };
+  const draw = (): void => { renderer.info.reset(); shade.draw(renderer, scene, 'passing', (o) => about.has(o)); shade.about(new T.Vector3(way.x, 0, START - gone), sun); shade.draw(renderer, scene, 'moving', (o) => RIDING.has(o.name) || (own as T.Object3D[]).includes(o)); lens.draw(scene, camera); };
   const show = (): void => { draw(); if (!shown) { shown = true; bar.remove(); canvas.style.opacity = '1'; host.dataset.ready = 'true'; } };
   const frame = (dt: number): void => {
     const on = (...a: string[]): number => (a.some((k) => keys.has(k)) ? 1 : 0); if (!slow) { pace.value += (on('ArrowUp', 'KeyW') - on('ArrowDown', 'KeyS') * 1.35 - pace.value) * (1 - Math.exp(-dt * 3)); want.yaw += ((on('ArrowLeft', 'KeyA') - on('ArrowRight', 'KeyD')) * 1.5 + edge * 1.1) * dt; limit(); }
@@ -145,7 +159,7 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
     scene, camera, look: want, pace, danzas: () => danzas.here, call, frame, step(dt) { const k = 1 - Math.exp(-dt * 6); look.yaw += (want.yaw - look.yaw) * k; look.pitch += (want.pitch - look.pitch) * k; live(dt); }, redraw: draw, score: (a, b) => air.score(a, b), info: () => renderer.info.render,
     get state() { return { now, z: START - gone, speed, gap: gap(), called: calledAt, seen: seenAt }; },
     seek(t) { Object.assign(look, want); while (now < t - 1e-6) live(Math.min(1 / 30, t - now)); live(0); show(); },
-    leave() { cancelAnimationFrame(raf); off.abort(); air.stop(); calm.dispose(); scene.traverse((o) => { if (o instanceof T.Mesh || o instanceof T.Points) { o.geometry.dispose(); for (const k of [o.material].flat() as T.Material[]) k.dispose(); } }); f.sky.dispose(); m.noise.dispose(); shade.dispose(); lens.dispose(); renderer.dispose(); canvas.remove(); text.remove(); hail.remove(); delete host.dataset.ready; delete window.__ride; },
+    leave() { cancelAnimationFrame(raf); off.abort(); air.stop(); calm.dispose(); scene.traverse((o) => { if (o instanceof T.Mesh || o instanceof T.Points) { o.geometry.dispose(); for (const k of [o.material].flat() as T.Material[]) k.dispose(); } }); f.sky.dispose(); m.noise.dispose(); close.dispose(); shade.dispose(); lens.dispose(); renderer.dispose(); canvas.remove(); text.remove(); hail.remove(); delete host.dataset.ready; delete window.__ride; },
   };
   void touch; void last; void tries; window.__ride = view;
   if (slow) view.seek(q.has('still') ? Number(q.get('still')) || 1.2 : 1 / 30); else { addEventListener('resize', size, { signal }); frame(0); raf = requestAnimationFrame(loop); }
