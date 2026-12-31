@@ -68,6 +68,13 @@
 - владельцу `codex/mendeleev`: с этого дня файлы сцены новее в `main`. Начинай 6 января от свежего `main`, а не от своей ветки.
 - ждёт: проверку на iPhone и Mac автора.
 
+### KLASS-4 P0 «Галлий» первым уроком в «8 классе»
+- status: done · 31 дек 2026, STATE v410 · спрятано за `?all#8-klass`
+- owner: Claude, поток «8 класс» · 2026-12-31 UTC · branch: `claude/8-klass-gallij`
+- files: `chrono/src/klass/{lessons,scenes,stage,index}.ts`, `chrono/tests/klass.test.ts`
+- владельцу «Галлия»: вопросы урока сверяются тестом с `gallium/questions.ts` (`oxide`, `hand`, `mass`, `period`, `outer`): меняешь слова там, поменяй и в `klass/lessons.ts`.
+- ждёт: проверку на iPhone и Mac автора; листа учителя у «Галлия» пока нет.
+
 ## Полоса LAB — Лаборатория: великие опыты своими руками
 Владелец: поток Claude «Ломоносов». Файлы: `chrono/src/lomonosov/**`, `chrono/tools/lomonosov/**`, `chrono/tests/lomonosov.test.ts`,
 `data/research/rights/lomonosov_maps.json`. Замысел: `/mnt/project-files/briefs/lomonosov-himiya.md`, `laboratoriya.md`.
