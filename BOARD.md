@@ -39,6 +39,17 @@
   Прежняя страница цела и открывается по `?all`, например `?all#ground-borodino`. `main.ts` и сцены не тронуты, планка «только наращиваем» не менялась.
 - ждёт: `codex/himiya-gallij` в `main` (папка `chrono/src/gallium`); до тех пор вход «Галлий» показывает «Скоро», потом открывается сам.
 
+## Полоса KLASS — «8 класс» для учителя
+
+### KLASS-1 P0 Каталог «8 класс → четверть → предмет → урок», два урока целиком, порядок учителя
+- status: claimed
+- owner: Claude, поток «8 класс» · 2026-12-31 UTC · branch: `claude/8-klass` (заявка лежит в ветке: в `main` автор пока просил ничего не вливать)
+- files: `chrono/src/klass/**`, `chrono/tests/klass.test.ts`, `chrono/src/open/{index,places}.ts` (одно ветвление и адрес раздела),
+  `chrono/tools/pack.mjs` (что просится заранее), `chrono/tools/shots-klass.mjs`, одна строка реестра прав
+- что: `?all#8-klass`. Первый экран посетителя не меняется. Глобус, лента, фильм и сцены вместе с разделом не загружаются; сцена урока
+  открывается рамкой по кнопке «Начать». Сцена в конце шлёт своей рамке событие `urok-konec`, вид записи — `chrono/src/klass/README.md`.
+- ждёт: проверку на Mac автора и его «да» на показ.
+
 ## Полоса LAB — Лаборатория: великие опыты своими руками
 Владелец: поток Claude «Ломоносов». Файлы: `chrono/src/lomonosov/**`, `chrono/tools/lomonosov/**`, `chrono/tests/lomonosov.test.ts`,
 `data/research/rights/lomonosov_maps.json`. Замысел: `/mnt/project-files/briefs/lomonosov-himiya.md`, `laboratoriya.md`.

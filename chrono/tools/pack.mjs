@@ -126,16 +126,18 @@ const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 /* Посетитель видит первый экран из двух входов (src/open): ни эпоха, ни реки, ни глобус ему не нужны и не запрашиваются. Всё, что ниже,
    просит и показывает заранее только полный вид, `?all` (src/open/places.ts wantsAll). */
 const ALL = `new URLSearchParams(location.search).has('all')`;
-const early = (tex) => `<script>if(${ALL}){var ask=function(h,a){var l=document.createElement('link');l.rel='preload';l.as=a;l.crossOrigin='anonymous';l.href=h;document.head.appendChild(l)};`
+/* раздел «8 класс» (`?all#8-klass`) — страница без глобуса и фильма: заранее ради неё ничего не просим */
+const KLASS = `/^#8-klass(\\/|$)/.test(location.hash)`;
+const early = (tex) => `<script>if(${ALL}&&!${KLASS}){var ask=function(h,a){var l=document.createElement('link');l.rel='preload';l.as=a;l.crossOrigin='anonymous';l.href=h;document.head.appendChild(l)};`
   + (firstCore ? `ask(${JSON.stringify(`era/${firstEra}/${firstCore}`)},'fetch');` : '') + (rivers ? `ask(${JSON.stringify(`world/${rivers}`)},'fetch');` : '')
   /* the globe's picture only when the page opens on the globe: an address straight into a place at 1:1 (#ground-…) draws no globe.
      Asked as the globe will read it (globe/earth.ts load): a fetch where the browser decodes pictures off the page's thread, an
      image where it does not — a preload of the other kind is not used, and the picture came twice (D-43) */
   + `if(!/^#ground-/.test(location.hash))ask(${JSON.stringify(`${tex}globe/0.jpg`)},typeof createImageBitmap==='function'?'fetch':'image')}`
-  + `else document.documentElement.className='cg-doors'</script>`;
+  + `else document.documentElement.className=${KLASS}?'cg-doors cg-klass':'cg-doors'</script>`;
 const boot = `<div class="cg-load cg-boot" aria-hidden="true" style="position:fixed;inset:0;z-index:1;display:grid;place-items:center;background:#07090D;color:#F2ECE1">`
   + `<div class="cg-load-in"><div class="cg-kick">${esc(PRODUCT)}</div><div class="cg-load-name">${esc(eraTitle)}</div><div class="cg-load-bar"><i></i></div>`
-  + `<p>Загрузка</p></div></div>\n<style>#chrono:not(:empty)~.cg-boot,.cg-doors .cg-boot{display:none!important}.cg-doors,.cg-doors body{background:#140d0b}</style>`;
+  + `<p>Загрузка</p></div></div>\n<style>#chrono:not(:empty)~.cg-boot,.cg-doors .cg-boot{display:none!important}.cg-doors,.cg-doors body{background:#140d0b}.cg-klass,.cg-klass body{color-scheme:light dark;background:light-dark(#fff,#111214)}</style>`;
 const body = (tex, audio) => `<div id="chrono"></div>\n${boot}\n<script>window.__CHRONO_TEX=${JSON.stringify(tex)};window.__CHRONO_AUDIO=${JSON.stringify(audio)};try{var cgEra=new URLSearchParams(location.search).get('era');if(cgEra)window.__CHRONO_ERA=cgEra}catch(e){}</script>\n<script type="module" src="assets/${entry}"></script>`;
 
 /* the website */
