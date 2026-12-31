@@ -91,6 +91,8 @@ void main() {
     /* where the window itself stands in it, it needs no help */
     glow *= 1. - .75 * smoothstep(.10, .45, dot(col, vec3(.33))); float dim = 1. - .8 * smoothstep(.08, .40, dot(col, vec3(.33)));
     col += f0 * silver * open * (glow * vec3(.80, .98, 1.22) + dim * .50 * airAt(r, 4.6) + dim * .16 * airAt(unit(r + vec3(-.6, -.5, .3)), 6.));
+    /* a mirror is known by its darks beside its lights: fresh metal has both, a dull skin has neither */
+    float lum = dot(col, vec3(.30, .50, .20)); col *= mix(1., mix(1., clamp(pow(lum / .34, 1.1), .52, 1.9), smoothstep(.10, .20, lum)), silver);
   }
   /* wax: the shade does not go quite dark */
   if (F < .5) col += matter * matter * .10 * (lampOn(P) + candleOn(P)) * open * (1. - smoothstep(0., .3, melt));
