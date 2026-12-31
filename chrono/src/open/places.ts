@@ -62,6 +62,11 @@ export function underCheck(w: Window): boolean {
 /** `?all`: старый полный вид, для нас. */
 export const wantsAll = (search: string): boolean => new URLSearchParams(search).has('all');
 
+/** Раздел «8 класс»: `?all#8-klass` и всё, что под ним. Пока он не открыт на сайте, вход только вместе с `?all`; его страница
+    (src/klass) встаёт вместо прежней, поэтому ни глобус, ни фильм, ни их данные ради неё не загружаются. */
+export const KLASS = '#8-klass';
+export const klassAt = (hash: string): boolean => hash === KLASS || hash.startsWith(`${KLASS}/`);
+
 /** Место по адресу (`#courier`), если оно открыто посетителю и уже есть в сборке. */
 export const placeAt = (hash: string, places: readonly Place[] = PLACES): Place | undefined =>
   places.find((p) => p.open && `#${p.hash}` === hash);
