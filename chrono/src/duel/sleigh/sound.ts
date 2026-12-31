@@ -17,7 +17,7 @@ async function load(ctx: BaseAudioContext): Promise<Loaded> {
 /** the loud end is held gently, and nothing goes over the edge */
 function way(ctx: BaseAudioContext): AudioNode {
   const g = ctx.createGain(), lid = ctx.createDynamicsCompressor(), top = ctx.createWaveShaper(), curve = new Float32Array(4097);
-  g.gain.value = 2.4; lid.threshold.value = -14; lid.knee.value = 10; lid.ratio.value = 6; lid.attack.value = .003; lid.release.value = .18;
+  g.gain.value = 3.1; lid.threshold.value = -14; lid.knee.value = 10; lid.ratio.value = 6; lid.attack.value = .003; lid.release.value = .18;
   for (let i = 0; i < curve.length; i++) { const v = i / 2048 - 1, m = Math.abs(v); curve[i] = m < .5 ? v : Math.sign(v) * (.5 + .33 * Math.tanh((m - .5) / .33)); }
   top.curve = curve; g.connect(lid).connect(top).connect(ctx.destination); return g;
 }

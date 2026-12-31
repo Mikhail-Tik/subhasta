@@ -64,7 +64,7 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
   const say = (a: string, b = '', on = true): void => { if (words.textContent !== a) words.textContent = a; if (whence.textContent !== b) whence.textContent = b; text.style.opacity = on ? '1' : '0'; };
 
   const narrow = (): boolean => innerWidth < innerHeight, look = { yaw: 0, pitch: -.045 }, want = { ...look }, pace = { value: 0 }, keys = new Set<string>(), way = { x: 0, y: 0, yaw: 0, pitch: 0, roll: 0 }, head = new T.Vector3(), lean = { x: 0, vx: 0, z: 0, vz: 0 };
-  let hold: { x: number; y: number; far: number; at: number } | null = null, raf = 0, last = 0, shown = false, now = 0, gone = 0, speed = 3.0, breathAt = -1, calledAt = -1, tries = 0, seenAt = -1, blownAt = -9, stillAt = -1, beat = 0, grind = 0, reins = 0, edge = 0;
+  let hold: { x: number; y: number; far: number; at: number } | null = null, raf = 0, last = 0, shown = false, now = 0, gone = 0, speed = 3.0, breathAt = -1, calledAt = -1, tries = 0, seenAt = -1, blownAt = -9, stillAt = -1, beat = 0, grind = 0, reins = 0, near1 = 1, wide = FOV, edge = 0;
   const M = new T.Matrix4(), A = new T.Matrix4(), B = new T.Matrix4(), E = new T.Euler(0, 0, 0, 'YXZ'), eye = new T.Vector3(), box = new T.Frustum(), ball = new T.Sphere(new T.Vector3(), 1.25);
   const limit = (): void => { want.yaw = Math.max(-2.7, Math.min(2.7, want.yaw)); want.pitch = Math.max(-1.05, Math.min(.85, want.pitch)); };
   /* a mouse is followed by the eyes of itself; a finger draws the picture after it */
@@ -89,7 +89,7 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
 
   const calm = new Calm(renderer.getContext() as WebGL2RenderingContext, { resize: () => size(), signal, pixels: CALM_PIXELS_4X });
   const size = (): void => {
-    const r = slow ? 1 : calm.ratio(), w = innerWidth, h = innerHeight; renderer.setPixelRatio(r); renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w / h >= 1.3 ? FOV : Math.min(78, 2 * Math.atan(Math.tan(FOV * D / 2) * 1.3 / (w / h)) / D); camera.updateProjectionMatrix(); lens.resize(Math.round(w * r), Math.round(h * r));
+    const r = slow ? 1 : calm.ratio(), w = innerWidth, h = innerHeight; renderer.setPixelRatio(r); renderer.setSize(w, h, false); camera.aspect = w / h; wide = w / h >= 1.3 ? FOV : Math.min(78, 2 * Math.atan(Math.tan(FOV * D / 2) * 1.3 / (w / h)) / D); camera.fov = 2 * Math.atan(Math.tan(wide * D / 2) * near1) / D; camera.updateProjectionMatrix(); lens.resize(Math.round(w * r), Math.round(h * r));
     ((grains.material as T.ShaderMaterial).uniforms.tall!).value = ((thrown.material as T.ShaderMaterial).uniforms.tall!).value = h * r;
   };
   size();
@@ -116,17 +116,17 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
     /* he himself: the body gives late, the head keeps the horizon */
     const push = -tilt * 9 + (yaw - 0) * speed * .3, fore = (aim - speed) * -.03; lean.vx += ((push * .03 - lean.x) * 40 - 7 * lean.vx) * dt; lean.x += lean.vx * dt; lean.vz += ((fore - lean.z) * 34 - 8 * lean.vz) * dt; lean.z += lean.vz * dt;
     head.copy(SEAT).applyMatrix4(M); head.x += lean.x; head.z += Math.max(-.06, Math.min(.06, lean.z)); head.y += .5 * bob * rough; const side = Math.sin(look.yaw) * -.10; eye.set(head.x + side * Math.cos(yaw), head.y, head.z - side * Math.sin(yaw));
-    camera.position.copy(eye); camera.rotation.set(look.pitch + way.pitch * .55 + nose * .5 + .0016 * Math.sin(now * .9), look.yaw + yaw * .8 + .002 * Math.sin(now * .61), (way.roll + tilt) * .45); camera.updateMatrixWorld(); carry.value.copy(camera.matrixWorld); box.setFromProjectionMatrix(A.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+    camera.position.copy(eye); camera.rotation.set(look.pitch + way.pitch * .55 + nose * .5 + .0016 * Math.sin(now * .9), look.yaw + yaw * .8 + .002 * Math.sin(now * .61), (way.roll + tilt) * .45); { const to = calledAt >= 0 && speed < .6 ? .80 : 1, was = near1; near1 += (to - near1) * (1 - Math.exp(-dt * .9)); if (Math.abs(near1 - was) > 1e-5) { camera.fov = 2 * Math.atan(Math.tan(wide * D / 2) * near1) / D; camera.updateProjectionMatrix(); } } /* (he looks closer at a friend, not turned: only as one narrows one's eyes) */ camera.updateMatrixWorld(); carry.value.copy(camera.matrixWorld); box.setFromProjectionMatrix(A.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     ride.value.set(x - HUB.x, way.y, z - HUB.z, speed);
     for (const p of men) { p.sees.copy(eye); p.tick(dt, eye, (h) => { ball.center.copy(h); return box.intersectsSphere(ball); }); }
     /* uncalled, he comes to the rail and looks at the river: one can always still call */
     if (calledAt < 0 && gap() < 13) danzas.stop();
     if (seenAt < 0 && gap() < 30 && upon(danzas) < .13) seenAt = now;
     /* ---- heard ---- */
-    const four = Math.floor(trot.y / (Math.PI / 2)); if (four !== beat) { beat = four; if (speed > .3) { const r = Math.sin(four * 91.7) * .5 + .5, deck = z < 1 && z > -45, hard = Math.min(1, .35 + speed / 4), two = four % 2 ? .55 : 1; air.hear({ t: now, pack: 'duel', kind: 'snow', loud: .34 * hard * two, pan: four % 4 < 2 ? -.16 : .16, rate: .74 + .10 * r, low: 5200 }); if (deck) air.hear({ t: now, pack: 'station', kind: 'hoof-boards', loud: .30 * hard * two, pan: 0, rate: .86 + .10 * r, low: 2600 }); if (four % 4 === 0 && r > .35) air.hear({ t: now + .05, pack: 'station', kind: 'mud-bridle', loud: .07, pan: 0, rate: 1.25 + .1 * r }); } }
+    const four = Math.floor(trot.y / (Math.PI / 2)); if (four !== beat) { beat = four; if (speed > .3) { const r = Math.sin(four * 91.7) * .5 + .5, deck = z < 1 && z > -45, hard = Math.min(1, .35 + speed / 4), two = four % 2 ? .55 : 1; air.hear({ t: now, pack: 'duel', kind: 'snow', loud: .46 * hard * two, pan: four % 4 < 2 ? -.16 : .16, rate: .74 + .10 * r, low: 5200 }); if (deck) air.hear({ t: now, pack: 'station', kind: 'hoof-boards', loud: .38 * hard * two, pan: 0, rate: .86 + .10 * r, low: 2600 }); if (four % 4 === 0 && r > .35) air.hear({ t: now + .05, pack: 'station', kind: 'mud-bridle', loud: .07, pan: 0, rate: 1.25 + .1 * r }); } }
     if (speed > .15 && now - grind > .085) { grind = now; const r = Math.sin(now * 917) * .5 + .5; air.hear({ t: now, pack: 'duel', kind: 'snow', loud: .11 * Math.min(1, speed / 3) * (.7 + .5 * r), pan: r > .5 ? -.45 : .45, rate: 1.05 + .3 * r, low: 6500, long: .24 }); }
     const every = 3.3; if (now - breathAt > every) { breathAt = now; air.hear({ t: now, pack: 'duel', kind: 'breath-out', loud: .045, pan: 0, rate: 1 }); }
-    how.value.set(now - breathAt, 1.2, .85 * Math.min(1, (every - (now - breathAt)) / .5) * (calledAt >= 0 && now - calledAt < 1.5 ? 1.8 : 1)); air.follow(now, (.10 + .13 * gust.value) * (1 + .15 * speed / 3), -.35 * Math.cos(look.yaw - .6));
+    how.value.set(now - breathAt, 1.2, .5 * Math.min(1, (every - (now - breathAt)) / .5) * (calledAt >= 0 && now - calledAt < 1.5 ? 2 : 1)); air.follow(now, (.07 + .10 * gust.value) * (1.35 - .2 * Math.min(1, speed / 3)), -.35 * Math.cos(look.yaw - .6));
     /* ---- said ---- */
     if (calledAt >= 0) { const t = now - calledAt; if (t < 2.4) say('Данзас!', 'Оклик: реконструкция'); else { const s = stillAt >= 0 ? now - Math.max(stillAt, calledAt + 2.6) : -1; if (s < .2) say(words.textContent ?? '', whence.textContent ?? '', false); else say(WORDS[s < 5.2 ? 0 : 1]!, WHENCE, !(s > 4.8 && s < 5.3) && s < 12); } }
     else if (now - blownAt < 3.2) say('Ветер унёс. Подъезжай поближе.', '');

@@ -1,6 +1,6 @@
 import * as T from 'three';
 import { load1837, readMotion, type Motion } from '../../field3d/living/data';
-import { DANZAS, DARCHIAC, gentleman, type Dressed, type Gentleman } from '../../field3d/living/gentlemen';
+import { DANZAS, DARCHIAC, gentleman, SKYLIT, type Dressed, type Gentleman } from '../../field3d/living/gentlemen';
 import { at, isArm, isHead, isTrunk } from '../../field3d/living/motion';
 import { about, clamp, ID, lerp, mix, mul, plus, rot, smooth, unit, wander, type Q, type V } from '../../field3d/living/q';
 import type { Asked, Grip, Led, Pose } from '../../field3d/living/rig';
@@ -92,9 +92,11 @@ export class Driver {
   constructor(body: Awaited<ReturnType<typeof load1837>>) {
     this.dressed = gentleman(body.body, body.motion, gentle('driver', 71, 1.72, { color: 0x18233a, collar: 0x18233a, trousers: 0x1c1c20, gloves: 0x4a3524, buttons: 0x121a28 }, { shape: { strong: .5, fat: .25 }, hair: 0x4b3524, tips: 0x7a5a3a, skin: 0xc98f70, shaven: 'whiskers', old: .4 }));
     this.group = new T.Group(); this.group.name = 'driver'; this.group.userData.boned = true; this.group.matrixAutoUpdate = false; const g = this.dressed.person.man.group; g.rotation.y = Math.PI; this.group.add(g); this.dressed.person.man.look(1);
+    for (const m of this.dressed.person.man.meshes) if (['cape', 'trousers37', 'boots', 'greatButtons', 'stock'].some((n) => m.geometry.getAttribute('position').count === body.body.parts[n]?.n)) m.visible = false;                                  /* a gentleman's cape is not for him */
     /* a coachman's hat is lower than a gentleman's and wider in the crown */
     const h = this.dressed.hat; if (h) { for (const o of h.children) o.scale.set(1.04, .66, 1.04); (((h.children[0] as T.Mesh).material) as T.MeshPhysicalMaterial).setValues({ color: 0x17120f, roughness: .95, sheen: .25 }); }
     this.sash = new T.Mesh(new T.CylinderGeometry(.158, .166, .07, 32, 3, true).scale(1, 1, .84), new T.MeshStandardMaterial({ color: 0x6e1c16, roughness: .95, side: T.DoubleSide })); g.add(this.sash);
+    /* the coat under the belt, down to the box */ this.sash.add(new T.Mesh(new T.CylinderGeometry(.160, .215, .22, 32, 1, true).scale(1, 1, .86).translate(0, -.115, 0), new T.MeshStandardMaterial({ color: 0x18233a, roughness: .97, side: T.DoubleSide })));
   }
   /** `give`: how the sleigh throws him, forward and to the side; `hold`: how hard he draws the reins, 0…1; `nod`: the horse's step */
   tick(dt: number, seat: T.Matrix4, give: [number, number], hold: number, nod: number, look: number): void {
@@ -102,7 +104,7 @@ export class Driver {
     /* (of the recorded unrest only what it adds to its own beginning, and his hips stay on the box) */ const w: Pose = { ...w0, loc: w0.loc.map((q, i) => (i === 0 ? about(X, .02) : i < 7 ? mix(ID, mul([-q[0], -q[1], -q[2], q[3]], w1.loc[i]!), .7) : q)) };
     const p: Pose = { ...w, at: [0, w.at[1], 0], feet: [.10, 0, 0, .1, -.10, 0, 0, -.1] }, turn = .16 * wander(id, 4, t, 2.3) + look;
     const ask: Asked = { led: {}, grip: { L: { f: [.8, .85, .9, .9], tip: .8, thumb: [.7, .5], apart: .1 }, R: { f: [.8, .85, .9, .9], tip: .8, thumb: [.7, .5], apart: .1 } }, breath: Math.sin(t * 1.7) * .7, face: { lids: .2, squint: .3, brow: .1, jaw: .05, eyes: [0, 0] },
-      add: { sp1: mul(about(X, .10 + .5 * give[0] - back), about(Z, .5 * give[1])), sp2: mul(about(X, .06 + .3 * give[0] - .5 * back), about(Z, .3 * give[1])), sp4: about(X, .05), nk1: about(X, -.06), head: mul(about(Y, turn), mul(about(X, -.10 - .4 * give[0] + .02 * wander(id, 5, t, .9)), about(Z, -.8 * give[1]))) } };
+      add: { sp1: mul(about(X, .10 + .5 * give[0] - back), about(Z, .5 * give[1])), sp2: mul(about(X, .06 + .3 * give[0] - .5 * back), about(Z, .3 * give[1])), sp4: about(X, .05), nk1: about(X, -.06), head: mul(about(Y, turn), mul(about(X, -.10 - .4 * give[0] + .02 * wander(id, 5, t, .9)), about(Z, -.35 * give[1]))) } };
     rig.solve(p, ask); const q = rig.W[rig.i.sp4!]!, nk = rig.X[rig.i.nk1!]!;
     for (const [s, g] of [['L', 1], ['R', -1]] as const) ask.led[s] = { at: plus(nk, rot(q, [g * .085, -.37 + .05 * hold + .008 * nod * g, .33 - .13 * hold + .012 * nod])), turn: rig.hold(s, unit(rot(q, [-.35 * g, -.15, .9])), unit(rot(q, [-g, -.1, -.1]))), k: 1, low: .6 };
     rig.solve(p, ask); this.dressed.wear(0); const b = rig.X[rig.i.sp1!]!; this.sash.position.set(b[0], b[1] - .005, b[2] + .004); this.group.matrix.copy(seat); this.group.matrixWorldNeedsUpdate = true;
@@ -110,7 +112,7 @@ export class Driver {
   /** from the hips to the ground: how deep he sinks */
   static readonly DEEP = .30;
 }
-export async function wardrobe(): Promise<{ body: Awaited<ReturnType<typeof load1837>>; walks: Motion }> { const [body, walks] = await Promise.all([load1837(), fetch(walksUrl).then((r) => r.arrayBuffer()).then(readMotion)]); return { body, walks }; }
+export async function wardrobe(): Promise<{ body: Awaited<ReturnType<typeof load1837>>; walks: Motion }> { SKYLIT.value = .002; /* (hardly any of that dusk's own light: only that flesh is not drawn under a coat) */ const [body, walks] = await Promise.all([load1837(), fetch(walksUrl).then((r) => r.arrayBuffer()).then(readMotion)]); return { body, walks }; }
 /** an engineer's forage cap: dark green, the band black */
 export function sapper(p: Passer): void { const h = p.dressed.hat; h?.children.forEach((o, i) => { const m = (o as T.Mesh).material as T.MeshStandardMaterial; m.color.set([0x0e0d10, 0x1d2a22, 0x0c0b0b][i] ?? 0x0c0b0b); }); }
 export { ID, Z };
