@@ -305,7 +305,7 @@ export async function startCourier(host: HTMLElement) {
     fingers(renderer.domElement,()=>guide,life.signal,(_,y)=>guide.touched(y>innerHeight*.66),()=>{
       cue.set(0,0,-1).applyQuaternion(camera.quaternion).setY(0).normalize().multiplyScalar(90).add(camera.position).project(camera);
       return innerHeight*T.MathUtils.clamp(.5-.5*cue.y,.17,.4);
-    });
+    },document.querySelector<HTMLElement>('.cg-sign')??undefined);
   } else {
     // Keep the free field and the original named observation points.
     journey.bind(renderer.domElement, () => {

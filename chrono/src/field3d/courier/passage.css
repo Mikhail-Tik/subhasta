@@ -56,6 +56,7 @@ body:has(.cg-road .cg-sheet:not([hidden])) .op-home{visibility:hidden}
 .cg-road{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 .cg-road .cg-by-finger,.cg-touch .cg-by-key{display:none}
 .cg-touch .cg-by-finger{display:block}
+.cg-sign{touch-action:none}
 .cg-touch .cg-sign kbd,.cg-touch .cg-sign svg{display:none}
 .cg-road.cg-touch .cg-sign{min-height:52px;padding:.5em 1.15em;font-size:clamp(18px,2.4vmax,24px)}
 .cg-road.cg-touch .cg-date{padding:.7em .5em;top:max(.4vh,env(safe-area-inset-top));left:max(1vw,env(safe-area-inset-left))}

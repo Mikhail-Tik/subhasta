@@ -11,7 +11,7 @@ const within=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v));
 export const reach=()=>within(Math.min(innerWidth,innerHeight)*.2,58,120);
 export const stride=()=>within(Math.min(innerWidth,innerHeight)*.12,40,76);
 export function fingers(canvas:HTMLCanvasElement, get:()=>Guide, signal:AbortSignal,
-    tap:(x:number,y:number)=>void, horizon:()=>number) {
+    tap:(x:number,y:number)=>void, horizon:()=>number, sign?:HTMLElement) {
   const down=new Map<number,Finger>();
   let hold=0, spread=0;
   const touch=(e:PointerEvent)=>e.pointerType==='touch'||e.pointerType==='pen';
@@ -27,9 +27,13 @@ export function fingers(canvas:HTMLCanvasElement, get:()=>Guide, signal:AbortSig
   // Safari enlarges the page under a pinch even with touch-action off.
   for(const name of ['gesturestart','gesturechange'])
     document.addEventListener(name,e=>e.preventDefault(),{signal,passive:false});
-  canvas.addEventListener('pointerdown',e=>{
+  // The one button lies under the same thumb. A stroke that begins on it
+  // is still a stroke, a plain touch stays the button's own click.
+  const start=(e:PointerEvent)=>{
     if(!touch(e))return;
-    canvas.setPointerCapture(e.pointerId);
+    // The first finger on the glass: whatever was still held is not.
+    if(e.isPrimary&&down.size)let_go();
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     const g=get(),first=[...down.values()][0];
     const f:Finger={role:!first&&reins(g)&&e.clientY>horizon()?'rein':'gaze',
       x:e.clientX,y:e.clientY,ax:e.clientX,ay:e.clientY,from:e.timeStamp,moved:0,turning:false};
@@ -47,8 +51,8 @@ export function fingers(canvas:HTMLCanvasElement, get:()=>Guide, signal:AbortSig
       hold=0;
       if(get()===g&&f.moved<9&&down.get(e.pointerId)===f&&reins(g))g.down('MouseRun');
     },260);
-  },{signal});
-  canvas.addEventListener('pointermove',e=>{
+  };
+  const move=(e:PointerEvent)=>{
     const f=down.get(e.pointerId);
     if(!f)return;
     const g=get(),dx=e.clientX-f.x,dy=e.clientY-f.y;
@@ -84,9 +88,9 @@ export function fingers(canvas:HTMLCanvasElement, get:()=>Guide, signal:AbortSig
     }
     // Take hold of the picture itself. Only a thing in the hand turns
     // along with the finger.
-    const j=g.journey, sign=j.ride.water.holding||j.watch.holding&&!j.watch.observing?1:-1;
-    g.look(sign*dx,sign*dy);
-  },{signal});
+    const j=g.journey, side=j.ride.water.holding||j.watch.holding&&!j.watch.observing?1:-1;
+    g.look(side*dx,side*dy);
+  };
   const end=(e:PointerEvent)=>{
     const f=down.get(e.pointerId);
     if(!f)return;
@@ -94,8 +98,12 @@ export function fingers(canvas:HTMLCanvasElement, get:()=>Guide, signal:AbortSig
     const g=get();
     if(f.role==='rein'){still();g.loose()}
     if(![...down.values()].some(a=>a.role==='gaze'))g.gazing=false;
-    if(e.type==='pointerup'&&!spread&&f.moved<9&&e.timeStamp-f.from<420)tap(e.clientX,e.clientY);
+    if(e.type==='pointerup'&&e.currentTarget===canvas&&!spread&&f.moved<9&&e.timeStamp-f.from<420)tap(e.clientX,e.clientY);
     if(!down.size)spread=0;
   };
-  for(const name of ['pointerup','pointercancel','lostpointercapture'] as const)canvas.addEventListener(name,end,{signal});
+  for(const item of sign?[canvas,sign]:[canvas]){
+    item.addEventListener('pointerdown',start,{signal});
+    item.addEventListener('pointermove',move,{signal});
+    for(const name of ['pointerup','pointercancel','lostpointercapture'] as const)item.addEventListener(name,end,{signal});
+  }
 }
