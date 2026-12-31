@@ -216,7 +216,8 @@ export function laboratory(scene: T.Scene) {
   });
   const shade = new T.MeshBasicMaterial({map:shadowMap,transparent:true,depthWrite:false});
   const shadow = (x:number,z:number,w:number,d:number) => add(new T.PlaneGeometry(w,d).rotateX(-PI/2),shade,V(x,.0006,z));
-  box(0,-.025,0,1.64,.05,1.04,wood);
+  // The near edge lies under the observer, so an upright page has no void below.
+  box(0,-.025,.2,1.64,.05,1.44,wood);
   box(0,.53,-.78,2.6,1.8,.07,book);
   const rnd = random(741);
   function bottle(x: number, y: number,z: number, scale: number) {

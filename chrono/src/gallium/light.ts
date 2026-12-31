@@ -25,13 +25,43 @@ export interface OpticalState {
 }
 export const opticalState=():OpticalState=>({lesson:'lamp',unknown:'zinc',offset:0,stencil:0,choice:-1});
 
+const shades:[number,number,number,number][]=([[392,0x422195],[404,0x7038eb],[418,0x953eff],[442,0x3947ff],[471,0x008bff],
+  [491,0x04f4e7],[523,0x58ef55],[558,0xcce82a],[583,0xffda21],[616,0xff7521],[650,0xea290d],[670,0x8b120a]] as const)
+  .map(([nm,hex])=>[clamp(position(nm)),hex>>16,hex>>8&255,hex&255]);
+let strip:HTMLCanvasElement|undefined,drawnFor=-1;
+/** The continuous field, averaged over the width of the slit in numbers. Laying
+ * dozens of dithered gradients on each other leaves a visible grid instead. */
+function rainbow(margin:number){
+  const n=768;
+  if(!strip){strip=document.createElement('canvas');strip.width=n;strip.height=1;}
+  if(Math.abs(margin-drawnFor)<1e-4)return strip;
+  drawnFor=margin;
+  const run=new Float32Array(3*(n+1)),inner=1-2*margin;
+  for(let x=0;x<n;x++){
+    const p=((x+.5)/n-margin)/inner;
+    const i=p<0||p>1?-1:Math.max(1,shades.findIndex(([at])=>at>=p));
+    for(let k=0;k<3;k++){
+      let v=0;
+      if(i>0){const u=shades[i-1],w=shades[i];v=u[k+1]+(w[k+1]-u[k+1])*(p-u[0])/Math.max(1e-6,w[0]-u[0]);}
+      run[3*(x+1)+k]=run[3*x+k]+v;
+    }
+  }
+  const g=strip.getContext('2d')!,image=g.createImageData(n,1),half=Math.max(.5,margin*n);
+  for(let x=0;x<n;x++){
+    const a=Math.max(0,Math.round(x+.5-half)),b=Math.min(n,Math.round(x+.5+half));
+    for(let k=0;k<3;k++)image.data[4*x+k]=1.03*(run[3*b+k]-run[3*a+k])/(2*half);
+    image.data[4*x+3]=255;
+  }
+  g.putImageData(image,0,0);return strip;
+}
+
 export function lessonField(c:CanvasRenderingContext2D,w:number,h:number,slit:number,mode:OpticalState){
   const upright=w<h, span=Math.min(w*.78,h*1.42), unit=span/1000;
   const height=Math.min(h*.34,span*.47);
   const size=Math.max(14,Math.min(w/18,h*.041));
   const width=aperture(slit)*unit;
   const name=(text:string,x:number,y:number)=>{
-    c.fillStyle='#eddec0';c.font='500 '+size+'px "Manrope", sans-serif';c.textAlign='center';c.fillText(text,x,y);
+    c.fillStyle='#eddec0';c.font='500 '+(upright&&mode.lesson==='match'?size*.76:size)+'px "Manrope", sans-serif';c.textAlign='center';c.fillText(text,x,y);
   };
   const bright=(x:number,y:number,l:number,ink:string,alpha:number)=>{
     c.save();c.globalCompositeOperation='lighter';
@@ -70,17 +100,9 @@ export function lessonField(c:CanvasRenderingContext2D,w:number,h:number,slit:nu
   if(mode.lesson==='lamp'){
     // One continuous field. Integrate neighbouring slit images, so the edges
     // broaden and different colours overlap as the jaws are separated.
-    const rainbow=c.createLinearGradient(left,0,left+span*.9,0);
-    const stops:[number,string][]=[[392,'#422195'],[404,'#7038eb'],[418,'#953eff'],[442,'#3947ff'],[471,'#008bff'],
-      [491,'#04f4e7'],[523,'#58ef55'],[558,'#cce82a'],[583,'#ffda21'],[616,'#ff7521'],[650,'#ea290d'],[670,'#8b120a']];
-    for(const [n,color] of stops)rainbow.addColorStop(clamp(position(n)),color);
-    c.save();
-    c.globalCompositeOperation='lighter';c.fillStyle=rainbow;
-    const breadth=(2+slit*slit*117)*unit;
-    for(let i=-24;i<=24;i++){
-      c.save();c.translate(i*breadth/24,0);c.globalAlpha=.021;
-      c.fillRect(left,-height*.5,.9*span,height);c.restore();
-    }
+    const breadth=(2+slit*slit*117)*unit,whole=.9*span+2*breadth;
+    c.save();c.globalCompositeOperation='lighter';
+    c.drawImage(rainbow(breadth/whole),left-breadth,-height*.5,whole,height);
     c.globalAlpha=slit*.17;c.fillStyle='#dfd1c7';c.fillRect(left,-height*.5,.9*span,height);
     c.restore();
   } else project(mode.lesson==='salt'?'sodium':'zinc',left,0,height,.9*span);

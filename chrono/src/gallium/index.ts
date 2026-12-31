@@ -128,10 +128,10 @@ export async function gallium(host:HTMLElement) {
   let heading=0, pitch=0, zoom=0, targetZoom=0;
   let started=false, muted=false, clean=false, breath=0;
   const ratio=()=>root.clientWidth/root.clientHeight;
-  let width=0,height=0,dirty=true;
+  let width=0,height=0,dirty=true,stale=false;
   function resize(){
     const w=Math.max(1,root.clientWidth),h=Math.max(1,root.clientHeight);
-    if(dirty)room.resize();
+    if(dirty){room.resize();stale=true;}
     if(view==='eye'){
       const scale=calmRatio(w,h,devicePixelRatio,CALM_PIXELS_4X);
       const x=Math.floor(w*scale),y=Math.floor(h*scale);
@@ -479,12 +479,19 @@ export async function gallium(host:HTMLElement) {
     const t=way(),place=placeOf(view),flying=t<1;
     eyed=presence(wasEyed,+(place==='eye'),t);papered=presence(wasPapered,+(place==='table'),t);
     const scope=place==='eye',among=place==='table'&&placeOf(previous)==='table';
-    canvas.hidden=!flying&&place!=='desk'&&place!=='palm'||among&&wasPapered===1;
+    // An upright page is taller than the ring. The desk stays behind it, out of focus.
+    const tall=ratio()<1;
+    canvas.hidden=!flying&&place!=='desk'&&place!=='palm'&&!(scope&&tall)||among&&wasPapered===1;
     if(!flying){
       took=0;
       if(waiting){const id=waiting;waiting=undefined;queueMicrotask(()=>go(id));}
       glass.hidden=!scope;
-      cup.hidden=true;glass.style.cssText=canvas.style.opacity='';
+      cup.hidden=true;glass.style.cssText=canvas.style.opacity=canvas.style.filter='';
+      if(scope&&tall){
+        const {radius,cy}=room.iris();
+        glass.style.clipPath='circle('+radius*1.11+'px at 50% '+cy+'px)';
+        canvas.style.opacity='.5';canvas.style.filter='blur(7px)';
+      }
     }else{
       const ring=room.iris(),seen=ring.facing*ease((ring.size-.09)/.22);
       cup.hidden=glass.hidden=!(scope||wasEyed>0)||seen<=0;
@@ -500,7 +507,9 @@ export async function gallium(host:HTMLElement) {
         cup.style.left=ring.x+'px';cup.style.top=ring.y+'px';
         cup.style.opacity=glass.style.opacity=String(seen);
       }
-      canvas.style.opacity=String(1-ease((ring.size-.5)/.5)*ring.facing*+(scope||wasEyed>0));
+      const close=ease((ring.size-.5)/.5)*ring.facing*+(scope||wasEyed>0);
+      canvas.style.opacity=String(1-close*(tall?.5:1));
+      canvas.style.filter=tall&&close>0?'blur('+7*close+'px)':'';
     }
     lab.hidden=papered<=0&&laid<=0&&!(flying&&place==='table');
     lab.style.setProperty('--wood',String(papered));
@@ -703,7 +712,7 @@ export async function gallium(host:HTMLElement) {
     raf=0;
     if(frozen())return;
     if(now+.15<drawn){wake();return;}
-    const gl=view==='desk'||view==='palm'||way()<1;
+    const gl=view==='desk'||view==='palm'||way()<1||dirty&&view==='eye';
     if(dirty)resize();
     if(gl&&!room.begin(now)){wake();return;}
     const before=clock,dt=Math.max(0,(now-last)/1000);
@@ -719,7 +728,7 @@ export async function gallium(host:HTMLElement) {
     let moving=flying||!!blink||opened>=0&&clock-opened<.43||age<.43;
     if(view==='desk'){desk(age,before);moving=true;}
     else if(view==='eye'){
-      resize();if(flying)instrument(age);observe();
+      resize();if(flying||stale)instrument(age);observe();
       moving ||= optic.lesson==='search'||(optic.lesson==='salt'&&clock-selected<3.1);
     }
     else if(view==='palm'){palm(age);moving=!!finale.hidden||age<13||Math.abs(zoom-targetZoom)>.001;}
@@ -730,6 +739,7 @@ export async function gallium(host:HTMLElement) {
       else if(flying)instrument(age);
       if(view==='balance')moving=weigh.update(clock)||moving;
     }
+    stale=false;
     show();
     if(first){
       first=false;end.start();
