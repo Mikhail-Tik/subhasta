@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v406 (31 Dec 2026) · ChronoGlobe, KLASS-1 · «8 класс» for the teacher, hidden**. Code up to `99071a7f`, docs `fea99687`. By the author's word of 31 Dec the catalogue class → quarter → subject → lesson is on the site at `/chrono/?all#8-klass`;
+  the first screen has no link to it and reads nothing of it. `chrono/src/klass` ([README](chrono/src/klass/README.md)): two whole lessons, «Гонец» and «Поймай элемент» (five tasks, control questions, a 40-minute teacher's sheet, print), a class code, result codes
+  without names or a server, the teacher's own order of lessons (drag, «Перенести», undo, a link for the class). The globe, the film and their data are not asked for on this page; the courier's scene opens in a frame, Mendeleev's waits for its entry in `open/places.ts`.
+  Checks: TypeScript, 3,822 tests (one skipped), pack, a headless browser at 1440 and 390 px over the packed site; walk 1/6–6/6: every step passes but the known first-load budget of the full view (D-81, 3,623 KB, was 3,622).
+  Not checked: a real Mac. No scene sends `urok-konec` yet. Nothing removed.
 - **v405 (30 Dec 2026) · ChronoGlobe, SCI-7 · Gallium**. [PR #57](https://github.com/Mikhail-Tik/subhasta/pull/57) (`257db4c4`), rebuilt site `4015382b`.
   In `chrono/src/gallium` the solid has smoother edges and reflections. Larger instrument and paper text, consistent informal address. The coloured spectrum, recordings and melting experiment are intact. The final link appears when the Mendeleev scene is packaged with it. That scene stays on `codex/mendeleev`.
   TypeScript, Gallium tests and pack passed. Vitest passed 3,788 on the first run, six skipped. The four failures passed on separate runs with the original limits. The full walk exceeded the first-load budget (D-81) and timed out in the lab, lesson and courier. All three interactions passed separately. Smooth exited 0, with code p95 over 16.7 ms on 10 of 12 routes in software.
