@@ -7,7 +7,7 @@ import { PLACES } from '../open/places';
 import type { Lesson, Plan } from './lessons';
 
 type Open = (host: HTMLElement) => Promise<{ leave(): void }>;
-export type Scene = { touch: boolean } & ({ hash: string } | { open: () => Promise<Open> });
+export type Scene = { touch: boolean } & ({ hash: string; /** что уступает крестику и дорогам урока внутри рамки */ css?: string } | { open: () => Promise<Open> });
 
 const mendeleev = import.meta.glob<{ mendeleev: Open }>('../mendeleev/index.ts')['../mendeleev/index.ts'];
 const place = (hash: string): string | undefined => PLACES.find((p) => p.hash === hash && p.open)?.hash;
@@ -15,7 +15,7 @@ const courier = place('courier'), gallij = place('gallij');
 
 /** `touch: false` — сценой нельзя управлять пальцем: на телефоне она не открывается. */
 export const SCENES: Readonly<Record<string, Scene | undefined>> = {
-  gallij: gallij ? { touch: true, hash: gallij } : undefined,
+  gallij: gallij ? { touch: true, hash: gallij, css: '.ga header{left:max(var(--pad),70px)}.ga .ga-dream{display:none}' } : undefined,
   gonets: courier ? { touch: false, hash: courier } : undefined,
   element: mendeleev && { touch: true, open: () => mendeleev().then((m) => m.mendeleev) },
 };

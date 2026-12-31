@@ -47,8 +47,15 @@ export function stage(x: Lesson, scene: Scene, close: (end?: SceneEnd) => void, 
     const over = (r: SceneEnd | undefined): void => { if (r?.done) finish(r); else if (r) out(close); };
     const ended = (e: Event): void => { over(readEnd((e as CustomEvent).detail, x.id)); };
     addEventListener('message', (e) => { if (e.source === frame.contentWindow && e.origin === location.origin) over(readMessage(e.data, x.id)); }, { signal });
+    const dress = (): void => {
+      const d = frame.contentDocument;
+      if (!d || !scene.css) return;
+      const s = d.createElement('style');
+      s.textContent = scene.css;
+      d.body.append(s);
+    };
     frame.addEventListener('urok-konec', ended);
-    frame.addEventListener('load', () => { frame.contentWindow?.addEventListener('urok-konec', ended); frame.contentWindow?.focus(); });
+    frame.addEventListener('load', () => { frame.contentWindow?.addEventListener('urok-konec', ended); frame.contentWindow?.focus(); dress(); });
     drop = () => { frame.dispatchEvent(new Event('release')); };
     host.replaceChildren(frame);
     return leave;
