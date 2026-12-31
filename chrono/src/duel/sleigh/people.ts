@@ -96,7 +96,10 @@ export class Driver {
     /* a coachman's hat is lower than a gentleman's and wider in the crown */
     const h = this.dressed.hat; if (h) { for (const o of h.children) o.scale.set(1.04, .66, 1.04); (((h.children[0] as T.Mesh).material) as T.MeshPhysicalMaterial).setValues({ color: 0x17120f, roughness: .95, sheen: .25 }); }
     this.sash = new T.Mesh(new T.CylinderGeometry(.158, .166, .07, 32, 3, true).scale(1, 1, .84), new T.MeshStandardMaterial({ color: 0x6e1c16, roughness: .95, side: T.DoubleSide })); g.add(this.sash);
-    /* the coat under the belt, down to the box */ this.sash.add(new T.Mesh(new T.CylinderGeometry(.160, .215, .22, 32, 1, true).scale(1, 1, .86).translate(0, -.115, 0), new T.MeshStandardMaterial({ color: 0x18233a, roughness: .97, side: T.DoubleSide })));
+/* the coat under the belt spreads over the box in folds; above it, it goes on up under the breast of the coat, so that from over his shoulder nothing is hollow */
+    const skirt = new T.LatheGeometry([[.05, .075], [.120, .062], [.142, .036], [.146, .0], [.156, -.036], [.186, -.052], [.228, -.066], [.268, -.092], [.290, -.130], [.296, -.24]].map(([x, y]) => new T.Vector2(x, y)), 72), at = skirt.getAttribute('position') as T.BufferAttribute;
+    for (let i = 0; i < at.count; i++) { const x = at.getX(i), y = at.getY(i), z = at.getZ(i), a = Math.atan2(z, x), low = Math.min(1, Math.max(0, (-.037 - y) / .06)), k = 1 + low * (.045 * Math.sin(a * 7 + .6 + 1.3 * Math.sin(a * 2)) + .030 * Math.sin(a * 12 + 2.1)); at.setXYZ(i, x * k, y + low * .012 * Math.sin(a * 9 + 1.7 * Math.sin(a * 3)), z * k * (.84 + .04 * low)); }
+    skirt.computeVertexNormals(); this.sash.add(new T.Mesh(skirt, new T.MeshStandardMaterial({ color: 0x18233a, roughness: .97, side: T.DoubleSide })));
   }
   /** `give`: how the sleigh throws him, forward and to the side; `hold`: how hard he draws the reins, 0…1; `nod`: the horse's step */
   tick(dt: number, seat: T.Matrix4, give: [number, number], hold: number, nod: number, look: number): void {
