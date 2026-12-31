@@ -21,7 +21,7 @@ vec3 airAt(vec3 d, float lod) {
 }
 /* a polished thing: the widest footprint of the pixel or of the roughness decides the level */
 vec3 mirrorOf(vec3 r, float rough) {
-  float spread = max(length(dFdx(r)), length(dFdy(r))) * 163.;
+  float spread = max(length(dFdx(r)), length(dFdy(r))) * 230.;
   float lod = max(log2(max(spread, 1e-4)), rough <= .001 ? 0. : log2(max(1., rough * rough * 420.)));
   /* a window seen in metal is bright, not blinding: the eye has got used to it */
   vec3 c = airAt(r, clamp(lod, 0., 7.)); return c / (1. + .42 * max(0., max(c.r, max(c.g, c.b)) - .7));
@@ -34,7 +34,7 @@ vec3 shine(vec3 P, vec3 n, vec3 v, vec3 f0, float rough, vec3 matter, float open
   float nv = max(dot(n, v), .001), a = max(rough * rough, .0025);
   vec3 r = reflect(-v, n);
   vec3 F = f0 + (max(vec3(1. - rough), f0) - f0) * pow(1. - nv, 5.);
-  vec3 c = mirrorOf(r, rough) * F * mix(1., open, .75);
+  vec3 c = (mirrorOf(r, rough) + vec3(.050, .036, .027)) * F * mix(1., open, .75);
   vec3 soft = airAt(n, 6.) * .9 + airAt(unit(n + vec3(0., 0., .6)), 6.6) * .25;
   c += matter * soft * open;
   vec3 p[2]; p[0] = FLAME; p[1] = CANDLE;

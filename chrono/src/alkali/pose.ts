@@ -14,11 +14,15 @@ export interface Moment {
   /** the slice falls on its back, 0..1 */
   tip: number;
   /** the tweezers: from the stick to the slice, 0..1; how firmly they hold it, 0..1 */
-  reach: number; hold: number;
+  reach: number; hold: number; away: number;
   /** the slice's way: 0 on the tile, 1 before the eyes over the dish, 2 low over the water; let go: metres of fall */
   carry: number; fall: number;
+  /** where over the water the tweezers are led, metres from the middle */
+  aim: number;
   /** seconds the cut faces have been in the air */
   age: number; pieceAge: number;
+  /** lying on the water, 0..1, and where */
+  afloat: number; float: [number, number];
   /** the bead of oil under the slice, 0..1, and its own fall in metres */
   bead: number; beadFall: number;
   /** the slice melts into a ball, 0..1; the ball */
@@ -26,7 +30,7 @@ export interface Moment {
   /** the camera: nearer to the water; the viewer's own turn of the head */
   near: number; yaw: number; pitch: number; time: number;
 }
-export const rest = (): Moment => ({ cut: 0, knife: 0, tip: 0, reach: 0, hold: 1, carry: 0, fall: 0, age: 0, pieceAge: 0, bead: 0, beadFall: 0, melt: 0, ball: null, near: 0, yaw: 0, pitch: 0, time: 0 });
+export const rest = (): Moment => ({ cut: 0, knife: 0, tip: 0, reach: 0, hold: 1, away: 0, carry: 0, fall: 0, aim: 0, age: 0, pieceAge: 0, afloat: 0, float: [0, 0], bead: 0, beadFall: 0, melt: 0, ball: null, near: 0, yaw: 0, pitch: 0, time: 0 });
 
 const V = (x = 0, y = 0, z = 0): T.Vector3 => new T.Vector3(x, y, z);
 export const ease = (x: number): number => { const a = Math.min(1, Math.max(0, x)); return a * a * a * (a * (a * 6 - 15) + 10); };
@@ -55,7 +59,7 @@ function holding(way: Way): T.Vector3 {
   return hands[way] = V(hold[0], hold[1], .5).unproject(c).sub(c.position).normalize().multiplyScalar(hold[2]).add(c.position);
 }
 /** the cut looks at the windows behind the left shoulder, and the jaws come from the upper left */
-const FACE = V(-.36, -.90, .20).normalize(), BACK = V(-.62, .30, .72), DOWN = V(-.80, .52, .20), OVER = V(-.012, -.040, DISH.water + .0105), LIE = 1.44;
+const FACE = V(-.30, -.92, .16).normalize(), BACK = V(-.62, .30, .72), DOWN = V(-.80, .52, .20), OVER = V(-.012, -.040, DISH.water + .0125), LIE = 1.44;
 
 export function place(h: Hero, way: Way, m: Moment, shared: Record<string, T.IUniform>): void {
   const at = V(), q = new T.Quaternion(), stickTurn = new T.Quaternion().setFromAxisAngle(Z, TURN);
@@ -79,9 +83,10 @@ export function place(h: Hero, way: Way, m: Moment, shared: Record<string, T.IUn
   /* one grip for the whole way: a tip on the mirror, a tip behind it. Axes: x out of the cut, z along the tweezers */
   const lies0 = basis(V(1, 0, 0).applyQuaternion(down), DOWN), hold1 = basis(FACE, BACK), hold2 = basis(V(-.30, -.55, .78).normalize(), V(-.60, .52, .60));
   const jawTurn = lies0.clone().slerp(hold1, k1).slerp(hold2, k2);
-  const centre = centre0.clone().lerp(hand, k1); centre.z += .020 * Math.sin(Math.PI * k1) * (1 - k1 * .5); centre.lerp(OVER, k2); centre.z += .012 * Math.sin(Math.PI * k2);
+  const centre = centre0.clone().lerp(hand, k1); centre.z += .020 * Math.sin(Math.PI * k1) * (1 - k1 * .5); centre.lerp(V(OVER.x + m.aim, OVER.y, OVER.z), k2); centre.x += m.aim * .35 * (1 - k2) * k1; centre.z += .012 * Math.sin(Math.PI * k2);
   const held = jawTurn.clone().multiply(lies0.clone().invert()).multiply(down), along = V(0, 0, 1).applyQuaternion(jawTurn);
-  if (m.carry > 0 || m.fall > 0) { at.copy(core).applyQuaternion(held).negate().add(centre); at.z -= m.fall; q.copy(held); } else { at.copy(on); q.copy(onTurn); }
+  if (m.carry > 0 || m.fall > 0) { at.copy(core).applyQuaternion(held).negate().add(centre); at.z -= m.fall; q.copy(held);
+    if (m.afloat > 0) { const flat2 = V(1, 0, 0).applyQuaternion(held), up = new T.Quaternion().setFromUnitVectors(flat2, V(.08 * Math.sin(m.time * 9), .10, 1).normalize()).multiply(held); q.slerp(up, ease(m.afloat)); at.copy(core).applyQuaternion(q).negate().add(V(m.float[0], m.float[1], DISH.water + mix(.0006, .0024, m.melt))); } } else { at.copy(on); q.copy(onTurn); }
   h.piece.position.copy(at); h.piece.quaternion.copy(q); h.piece.visible = m.melt < 1;
   h.piece.scale.setScalar(1); h.pieceGround.value = m.carry > .02 ? -1 : TILE.top;
 
@@ -89,9 +94,9 @@ export function place(h: Hero, way: Way, m: Moment, shared: Record<string, T.IUn
   const r = ease(m.reach), stickGrip = V(.0165, 0, .0004).applyQuaternion(stickTurn).add(CENTRE), b = V(0, -1, 0).applyQuaternion(stickTurn), first = basis(b, V(-.36, .42, .83));
   const jaw = m.carry > 0 || m.fall > 0 ? centre.clone() : stickGrip.clone().lerp(centre0, r); if (m.carry <= 0) jaw.z += .012 * Math.sin(Math.PI * r) ** 1.2;
   jaw.addScaledVector(along, STICK.wide * .56 * (m.carry > 0 ? 1 : r));
-  h.jaws.position.copy(jaw).addScaledVector(along, m.fall > 0 ? Math.min(.09, m.fall * 2.2 + Math.max(0, m.melt) * .07) : 0);
+  h.jaws.position.copy(jaw).addScaledVector(along, m.away * .16);
   h.jaws.quaternion.copy(first.slerp(jawTurn, m.carry > 0 ? 1 : r));
-  h.jaws.visible = !(m.ball && m.melt >= 1);
+  h.jaws.visible = m.away < 1;
   const wide = mix(2 * STICK.wide * .985, STICK.slice, m.carry > 0 ? 1 : r); h.grip(wide + (1 - m.hold) * .0042);
 
   /* the knife comes down across the stick, drawing a little as it goes */
@@ -103,14 +108,15 @@ export function place(h: Hero, way: Way, m: Moment, shared: Record<string, T.IUn
   h.knife.position.copy(kp); h.knife.quaternion.copy(kq);
 
   /* a bead of oil gathers at the lowest place of the slice */
-  h.bead.visible = m.bead > .02 && m.beadFall < .3 && m.melt <= 0;
+  h.bead.visible = m.bead > .02 && m.afloat <= 0;
   if (h.bead.visible) {
     let lowest = V(0, 0, 9); for (let i = 0; i < 48; i++) { const a = i / 48 * 2 * Math.PI, p = V(-STICK.slice * .5, Math.cos(a) * STICK.wide, Math.sin(a) * STICK.high).applyQuaternion(q).add(at); if (p.z < lowest.z) lowest = p; }
     const s0 = .00125 * m.bead ** .4, long = 1 + .45 * m.bead * (m.beadFall > 0 ? .2 : 1);
     h.bead.position.copy(lowest); h.bead.position.z -= s0 * long * .72 + m.beadFall; h.bead.scale.set(s0 * .86, s0 * .86, s0 * long);
   }
+  h.melt.value = m.melt; for (const b2 of h.beads) b2.visible = m.afloat <= 0;
   h.ball.visible = !!m.ball;
-  if (m.ball) { const { x, y, r: R, heat } = m.ball; h.ball.position.set(x, y, DISH.water + R * .62); h.ball.scale.set(R * 1.04, R * 1.04, R * .92); h.heat.value = heat; }
+  if (m.ball) { const { x, y, r: R, heat } = m.ball; h.ball.position.set(x, y, DISH.water + R * .615); h.ball.scale.set(R * 1.04, R * 1.04, R * .92); h.heat.value = heat; }
   h.level.value = m.carry > .5 || m.fall > 0 ? DISH.water : TILE.top;
 
   /* what throws a shade on the tile */
