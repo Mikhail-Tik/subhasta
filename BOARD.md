@@ -280,6 +280,12 @@
 Владелец: поток Claude «Дуэль». Файлы: `chrono/src/duel/**`, `chrono/tools/duel/**`, `chrono/tests/duel.test.ts`, `chrono/briefs/duel/**`.
 Сценарий: `/mnt/project-files/briefs/duel-pushkina.md`. Слово автора, 29 дек 2026, 03:57 UTC: «Да, строй» (первый кадр).
 
+### DP-D1 P1 Данзас: один живой человек, восемь секунд (оклик на Цепном мосту)
+- status: claimed
+- owner: Claude Fable, поток «Данзас» · 2026-12-31 UTC · branch: `fable/danzas`
+- files: `chrono/src/duel/danzas/**`, `chrono/tools/duel/danzas/**`, `chrono/briefs/duel-danzas/**`. Улицу, поляну и общие головы не трогаю.
+- accept: 16 кадров подряд за четыре секунды читаются как человек; до 120 тыс. треугольников и 2 МБ; модуль с одной функцией `createDanzas()` и страница пробы. В `main` не вливать до взгляда автора.
+
 ### DP-1 P1 Первый кадр: сумерки, шинель на снегу, Пушкин на сугробе (адрес `#duel`)
 - status: claimed
 - owner: Claude, поток «Дуэль» · 2026-12-29 UTC · branch: `claude/DP-1-first-frame`
