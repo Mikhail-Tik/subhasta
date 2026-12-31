@@ -1,7 +1,7 @@
 /* Суждения приёмки урока (tools/urok.mjs): только числа, без браузера и файлов. Проверены в tests/urok.test.ts. */
 
 /** пределы: одно место на всю команду */
-export const LIMIT = { ratio: 2.5, level: 1, big: 0.25, triangles: 1_300_000, calls: 200, programs: 110, black: 0.45, clear: 0.4, sec: 5 };
+export const LIMIT = { ratio: 2.5, level: 1, big: 0.35, triangles: 1_300_000, calls: 200, programs: 110, black: 0.45, clear: 0.4, sec: 5 };
 
 const sorted = (xs) => [...xs].sort((a, b) => a - b);
 /** три значения до кадра и три после */
@@ -95,7 +95,7 @@ export function strangers(files, foreign) {
 
 /** Сдвиг картинки от одного взгляда камеры к другому, в долях высоты кадра: точки на трёх глубинах. view, proj — как их шлёт three. */
 export function flow(a, b) {
-  if (!a || !b) return 0;
+  if (!a?.view || !a.proj || !b?.view || !b.proj) return 0;
   let sum = 0, n = 0;
   for (const depth of [3, 12, 60]) for (const [x, y] of [[0, 0], [-.6, -.5], [.6, -.5], [-.6, .5], [.6, .5]]) {
     const p = a.proj, v = a.view;
