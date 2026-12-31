@@ -15,7 +15,7 @@ const courier = place('courier'), gallij = place('gallij');
 
 /** `touch: false` — сценой нельзя управлять пальцем: на телефоне она не открывается. */
 export const SCENES: Readonly<Record<string, Scene | undefined>> = {
-  gallij: gallij ? { touch: true, hash: gallij, css: '.ga header{left:max(var(--pad),70px)}.ga .ga-dream{display:none}' } : undefined,
+  gallij: gallij ? { touch: true, hash: gallij, css: '.ga header{left:max(var(--pad),70px)}.ga .ga-dream{display:none!important}' } : undefined,
   gonets: courier ? { touch: false, hash: courier } : undefined,
   element: mendeleev && { touch: true, open: () => mendeleev().then((m) => m.mendeleev) },
 };
