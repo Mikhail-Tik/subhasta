@@ -64,7 +64,7 @@ export async function startCourier(host: HTMLElement) {
   const cadence = new Cadence(), life = new AbortController();
   const calm = new Calm(renderer.getContext() as WebGL2RenderingContext, { resize, pixels:maxPixels, signal:life.signal });
   const canvas=renderer.domElement;
-  canvas.style.cssText='display:block;position:fixed;left:0;bottom:0;width:100vw;height:100vh;transform-origin:left bottom;touch-action:none';
+  canvas.style.cssText='display:block;position:fixed;left:0;bottom:0;width:100%;height:100%;transform-origin:left bottom;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none';
   const breathe = () => new Promise<void>(ok=>setTimeout(ok,0));
   function resize() {
     const ratio = calm.ratio(), width = Math.max(1,Math.floor(innerWidth*ratio));

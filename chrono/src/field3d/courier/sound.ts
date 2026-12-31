@@ -26,7 +26,8 @@ export function sound() {
       await resume;
     } else if (ctx.state==='suspended') await ctx.resume();
   }
-  addEventListener('pointerdown', unlock);
+  // An iPhone lets sound out only when the finger is lifted.
+  for(const name of ['pointerdown','pointerup','touchend'])addEventListener(name, unlock);
   addEventListener('keydown', unlock);
   return {
     suspend(value:boolean) {
@@ -36,7 +37,7 @@ export function sound() {
     },
     reset() { if (mix) mix = new RoadSound(heard,tape) },
     dispose() {
-      removeEventListener('pointerdown',unlock);
+      for(const name of ['pointerdown','pointerup','touchend'])removeEventListener(name,unlock);
       removeEventListener('keydown',unlock);
       void ctx?.close();
     },
