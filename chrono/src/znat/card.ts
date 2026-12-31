@@ -17,7 +17,7 @@ export const cellOf = (t: Thing): string => (t.cell ? `<span class="zn-cell"><i>
 
 export function card(root: HTMLElement, act: { open?: () => void; close?: () => void } = {}) {
   const box = el('<aside class="zn" role="dialog" aria-label="Что нужно знать" hidden></aside>'); root.append(box);
-  let now: Thing | undefined, from: HTMLElement | undefined, shown = false, timer = 0;
+  let now: Thing | undefined, from: HTMLElement | undefined, shown = false;
   const source = (t: Thing, k: string): string => `<a class="zn-src" href="${t.sources[k]!.url}" target="_blank" rel="noopener">${t.sources[k]!.name}</a>`;
   const head = (t: Thing, back: boolean): string => `<div class="zn-head">${back ? `<button class="zn-back" aria-label="Назад, нужно знать">${BACK}</button>` : cellOf(t)}<div><h2 tabindex="-1">${back ? 'Узнать больше' : t.name}</h2><p>${back ? t.name : t.kind}</p></div><button class="zn-x" aria-label="Закрыть, назад к опыту">${X}</button></div>`;
 
@@ -45,7 +45,7 @@ export function card(root: HTMLElement, act: { open?: () => void; close?: () => 
   function ready(): void { box.querySelector<HTMLElement>('.zn-x')!.onclick = hide; box.querySelector<HTMLElement>('h2')!.focus({ preventScroll: true }); }
   function hide(): void {
     if (!shown) return; shown = false; box.classList.remove('is-on'); act.close?.(); from?.focus({ preventScroll: true });
-    timer = window.setTimeout(() => { box.hidden = true; box.innerHTML = ''; }, 420);
+    void Promise.allSettled(box.getAnimations().map((a) => a.finished)).then(() => { if (!shown) { box.hidden = true; box.innerHTML = ''; } });
   }
   const key = (e: KeyboardEvent): void => { if (shown && e.key === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); if (box.dataset.layer === 'more' && now) must(now); else hide(); } };
   addEventListener('keydown', key, true);
@@ -53,9 +53,9 @@ export function card(root: HTMLElement, act: { open?: () => void; close?: () => 
     box,
     get shown() { return shown; },
     get side(): 'down' | 'right' { return root.clientWidth < root.clientHeight ? 'down' : 'right'; },
-    show(t: Thing, by?: HTMLElement): void { clearTimeout(timer); now = t; from = by; const was = shown; shown = true; box.hidden = false; must(t); void box.offsetWidth; box.classList.add('is-on'); if (!was) act.open?.(); },
+    show(t: Thing, by?: HTMLElement): void { now = t; from = by; const was = shown; shown = true; box.hidden = false; must(t); void box.offsetWidth; box.classList.add('is-on'); if (!was) act.open?.(); },
     more(): void { if (now && shown) more(now); },
     hide,
-    dispose(): void { clearTimeout(timer); removeEventListener('keydown', key, true); box.remove(); },
+    dispose(): void { removeEventListener('keydown', key, true); box.remove(); },
   };
 }
