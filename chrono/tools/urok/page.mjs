@@ -13,7 +13,7 @@ export function pagePart({ ready }) {
   Math.random = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   performance.now = now; Date.now = () => zero + now();
   /* место открыто: дальше время идёт только шагами */
-  const opened = () => { if (step) return true; if (!window.__urok.wait || !(window.__chrono?.stage || document.querySelector(ready))) return false; at = R.now(); window.__urok.readyAt = at; step = true; return true; };
+  const opened = () => { if (step) return true; if (!window.__urok.wait || !(window.__chrono?.stage || document.querySelector(ready))) return false; at = R.now(); window.__urok.readyAt = at; step = true; seed = 1812; return true; };
   window.requestAnimationFrame = (cb) => { const id = ids++; raf.set(id, cb); if (!step) R.raf((t) => { if (opened()) return; const f = raf.get(id); raf.delete(id); f?.(t); }); return id; };
   window.cancelAnimationFrame = (id) => { raf.delete(id); };
   const later = (cb, ms, args, every) => {
@@ -59,6 +59,8 @@ export function pagePart({ ready }) {
     wrap('drawArrays', function (was, a) { if (drawn(a[0], a[2], 1)) was.apply(this, a); });
     wrap('drawElementsInstanced', function (was, a) { if (drawn(a[0], a[1], a[4])) was.apply(this, a); });
     wrap('drawArraysInstanced', function (was, a) { if (drawn(a[0], a[2], a[3])) was.apply(this, a); });
+    /* без рисования холст не трогается вовсе: иначе очистка без рисунка показала бы чёрный кадр, которого у сцены нет */
+    for (const m of ['clear', 'blitFramebuffer', 'clearBufferfv']) wrap(m, function (was, a) { if (!mute) was.apply(this, a); });
     /* пока время идёт шагами, картинка всегда «уже готова»: сцена не ждёт видеокарту, которой нет */
     wrap('getSyncParameter', function (was, a) { return step ? 0x9119 : was.apply(this, a); });
     wrap('clientWaitSync', function (was, a) { return step ? 0x911A : was.apply(this, a); });
