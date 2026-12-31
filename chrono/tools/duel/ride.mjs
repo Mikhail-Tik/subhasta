@@ -5,11 +5,11 @@ import fs from 'fs'; import zlib from 'zlib'; import { MeshoptSimplifier as S } 
 await S.ready; const R = process.argv[2], D = R + '/chrono/src/duel/street/', O = R + '/chrono/src/duel/sleigh/';
 const J = JSON.parse(fs.readFileSync(D + 'street.json')), B = zlib.gunzipSync(fs.readFileSync(D + 'street.bin')), ab = B.buffer.slice(B.byteOffset, B.byteOffset + B.length);
 // share of triangles kept, greatest error, metres (or in what a point's colour and light are worth of it), size of a piece in metres (0: whole)
-const WAY = { bridge: [.25, .012, 16], glass: [1, 0, 0], town: [.12, .10, 60], driver: [0, 0, 0], land: [.18, .03, 40], ground: [.22, .012, 12], horse: [.17, .008, 0], quay: [.2, .02, 60], pushkin: [.15, .012, 0], sleigh: [.7, .004, 0], trees: [.28, .05, 40], me: [0, 0, 0] };
+const WAY = { bridge: [.25, .012, 16], glass: [1, 0, 0], town: [.095, .12, 60], driver: [0, 0, 0], land: [.18, .03, 40], ground: [.22, .012, 12], horse: [.17, .008, 0], quay: [.2, .02, 60], pushkin: [.15, .012, 0], sleigh: [.7, .004, 0], trees: [.20, .06, 40], me: [0, 0, 0] };
 const out = [], parts = []; let at = 0; const put = (b) => { const o = at; out.push(b); at += b.length; const p = (4 - at % 4) % 4; if (p) { out.push(Buffer.alloc(p)); at += p; } return o; };
 let tris = 0;
 for (const p of J.parts) {
-  const [share, err, cell] = WAY[p.name] ?? (p.name.startsWith('go-') ? [1, 0, 0] : [1, 0, 0]); if (!share) continue;
+  const [share, err, cell] = WAY[p.name] ?? (p.name === 'go-cab' ? [.16, .012, 0] : p.name.startsWith('go-') && p.count > 12000 ? [.45, .008, 0] : [1, 0, 0]); if (!share) continue;
   const q = new Uint16Array(ab, p.position, p.n * 4), f = new Uint8Array(ab, p.normal, p.n * 4), c = new Uint8Array(ab, p.colour, p.n * 4), l = new Uint8Array(ab, p.light, p.n * 4), ix = Uint32Array.from(p.wide ? new Uint32Array(ab, p.index, p.count) : new Uint16Array(ab, p.index, p.count));
   const pos = new Float32Array(p.n * 3), at2 = new Float32Array(p.n * 9), fs8 = new Int8Array(ab, p.normal, p.n * 4); for (let i = 0; i < p.n; i++) { for (let k = 0; k < 3; k++) { pos[i * 3 + k] = p.min[k] + q[i * 4 + k] / 65535 * p.size[k]; at2[i * 9 + k] = fs8[i * 4 + k] / 127; at2[i * 9 + 3 + k] = c[i * 4 + k] / 255; at2[i * 9 + 6 + k] = l[i * 4 + k] / 255; } }
   if (p.name === 'driver') for (let i = 0; i < p.n; i++) { /* the collar is turned up over his nape, and there is hair under the hat */

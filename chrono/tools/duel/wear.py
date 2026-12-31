@@ -211,7 +211,7 @@ for i in (0, 1):
     ring = v.reshape(-1, 44, 3)[-3]
     c = ring.mean(0)
     tube('lap', 'bear', c + (ring - c) * 1.0, .026, 14, True, seed=i * 3 + 1, lump=.12, up=(v.reshape(-1, 44, 3)[-1].mean(0) - v.reshape(-1, 44, 3)[-6].mean(0)))
-V, F = fallen('rug', 6)
+V, F = fallen('rug', 3)
 n = 100
 G = V.reshape(-1, n, 3)
 add('lap', 'rug', *thin(V, F, .5), out_=np.array([X0, .0, .2]))

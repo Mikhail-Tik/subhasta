@@ -14,11 +14,11 @@ interface Part { who: 'driver' | 'head' | 'lap' | 'horse'; stuff: Stuff; n: numb
 /** colour at the root and at the tip, how long, how much curl, how wide a tuft, metres */
 const FURS: Partial<Record<Stuff, { root: number; tip: number; long: number; curl: number; tuft: number; lie: number }>> = {
   wool: { root: 0x9a8566, tip: 0xe6d9bf, long: .017, curl: 1, tuft: .0062, lie: .25 }, fox: { root: 0x2e1a10, tip: 0x9a5f34, long: .030, curl: .15, tuft: .0042, lie: .55 },
-  bear: { root: 0x1c110b, tip: 0x6b4631, long: .034, curl: .25, tuft: .0050, lie: .55 }, wolf: { root: 0x5a5046, tip: 0xd8ccb8, long: .026, curl: .12, tuft: .0042, lie: .6 },
+  bear: { root: 0x1a100a, tip: 0x553624, long: .034, curl: .25, tuft: .0050, lie: .55 }, wolf: { root: 0x5a5046, tip: 0xd8ccb8, long: .026, curl: .12, tuft: .0042, lie: .6 },
   beard: { root: 0x3a2417, tip: 0xc9b8a4, long: .040, curl: .5, tuft: .0048, lie: .8 }, hair: { root: 0x2a190f, tip: 0x5c3c25, long: .018, curl: .1, tuft: .0034, lie: 1 },
 };
 const CLOTHS: Partial<Record<Stuff, number>> = { broadcloth: 1, coat: 2, rug: 3, sash: 4, velvet: 5, leather: 6, skin: 7, tack: 10, brass: 11 };
-const SHELLS = 13;
+const SHELLS = 11;
 
 export interface Near { readonly group: T.Group; /** `seat`: the sleigh, from where it was built; `lean`: forward, twist, to the side; `head`: the same of the head alone */ tick(seat: T.Matrix4, horse: T.Matrix4, lean: T.Vector3, head: T.Vector3): void; dispose(): void }
 
@@ -48,7 +48,7 @@ export async function near(uniforms: Record<string, T.IUniform>): Promise<Near> 
       vec3 c = vec3(.02), fuzz = vec3(.04); float rough = .9, f0 = .02, bump = .5, nap = 1., snowy = 1.; float k = kind;
       if (k < 1.5) { c = vec3(.0125, .0185, .0360); fuzz = vec3(.070, .088, .130); }
       else if (k < 2.5) { c = vec3(.0260, .0200, .0175); fuzz = vec3(.085, .070, .064); snowy = .25; }
-      else if (k < 3.5) { c = vec3(.085, .125, .092); fuzz = vec3(.14, .18, .14); snowy = .22; }
+      else if (k < 3.5) { c = vec3(.046, .062, .040); fuzz = vec3(.10, .12, .085); snowy = .16; bump = .8; }
       else if (k < 4.5) { c = vec3(.160, .0140, .0110); fuzz = vec3(.22, .05, .04); snowy = .0; bump = .3; }
       else if (k < 5.5) { c = vec3(.0300, .0045, .0060); fuzz = vec3(.30, .045, .05); nap = 2.; bump = .22; snowy = 1.25; }
       else if (k > 10.5) { c = vec3(.20, .115, .035); fuzz = vec3(0.); rough = .42; f0 = .45; bump = .05; snowy = 0.; }
@@ -83,7 +83,7 @@ export async function near(uniforms: Record<string, T.IUniform>): Promise<Near> 
     }` });
   const fur = (stuff: Stuff, who: string): T.ShaderMaterial => { const f = FURS[stuff]!; return new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ...uniforms, beam: { value: SUNLIGHT }, lean, turn, isHead: { value: who === 'head' ? 1 : 0 }, isLap: { value: who === 'lap' || who === 'horse' ? 1 : 0 }, root: { value: new T.Color(f.root) }, tip: { value: new T.Color(f.tip) }, how: { value: new T.Vector4(f.long, f.curl, f.tuft, f.lie) } },
     vertexShader: `${VARY} ${BENT} uniform vec4 how; uniform float time; varying float H; void main() { H = (float(gl_InstanceID) + .5) / float(${SHELLS}); R = position; U = uv; W = sky4.xy; vec3 p = position, n = facing.xyz; M = n; bend(p, n); N = mat3(modelMatrix) * n; P = (modelMatrix * vec4(p, 1.)).xyz; vec3 wind = vec3(.35, -1., .55 + .25 * sin(time * 5.1 + p.x * 40.) * sin(time * 1.7)); wind -= N * dot(wind, N); P += (N * H + wind * how.w * H * H * .55) * how.x * W.y; gl_Position = projectionMatrix * viewMatrix * vec4(P, 1.); }`,
-    fragmentShader: /* glsl */ `${FRAG} uniform vec3 root, tip; uniform vec4 how; varying float H;
+    fragmentShader: /* glsl */ `${FRAG} uniform float isLap; uniform vec3 root, tip; uniform vec4 how; varying float H;
     vec2 rnd(vec2 p) { return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }
     void main() {
       if (W.y < .04) discard; vec3 n = normalize(N), v = normalize(cameraPosition - P);
@@ -99,7 +99,7 @@ export async function near(uniforms: Record<string, T.IUniform>): Promise<Near> 
       vec3 c = mix(root, tip, smoothstep(.15, 1., H) * (.65 + .5 * tone)) * (.75 + .5 * lum.g);
       vec3 col = c * (dome(n) * W.x * 1.05 * deep + beam * (max(dot(n, sun) * .8 + .2, 0.) * deep) * s);
       col += tip * beam * s * pow(max(dot(-v, sun) * .5 + .5, 0.), 3.) * H * H * .22 + tip * pow(1. - nv, 2.5) * H * dome(n) * .28 * W.x;     /* the low sun comes through the tips */
-      float white = smoothstep(.60, .78, texture2D(noise, U * 23.).a * .6 + lum.b * .3 + n.y * .30) * smoothstep(.45, .9, H) * smoothstep(.0, .5, n.y) * .8; col = mix(col, vec3(.84, .88, .94) * (dome(n) * W.x + beam * (max(dot(n, sun), 0.) + .1) * s), white);
+      float white = smoothstep(.60, .78, texture2D(noise, U * 23.).a * .6 + lum.b * .3 + n.y * .30) * smoothstep(.45, .9, H) * smoothstep(.0, .5, n.y) * mix(.8, .25, isLap); col = mix(col, vec3(.84, .88, .94) * (dome(n) * W.x + beam * (max(dot(n, sun), 0.) + .1) * s), white);
       gl_FragColor = vec4(col, a * mix(1., .72, H));
     }` }); };
   const shadow = (who: string): T.ShaderMaterial => new T.ShaderMaterial({ side: T.DoubleSide, uniforms: { lean, turn, isHead: { value: who === 'head' ? 1 : 0 }, isLap: { value: who === 'lap' || who === 'horse' ? 1 : 0 } }, vertexShader: `attribute vec4 facing; ${BENT} void main() { vec3 p = position, n = facing.xyz; bend(p, n); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); }`, fragmentShader: 'void main() { gl_FragColor = vec4(1.); }' });
@@ -110,7 +110,7 @@ export async function near(uniforms: Record<string, T.IUniform>): Promise<Near> 
     const uv = new Float32Array(p.n * 2), u0 = new Int16Array(raw, p.uv, p.n * 2); for (let i = 0; i < uv.length; i++) uv[i] = u0[i]! / 10000;
     g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('facing', new T.BufferAttribute(new Int8Array(raw, p.normal, p.n * 4), 4, true)); g.setAttribute('sky4', new T.BufferAttribute(new Uint8Array(raw, p.sky, p.n * 4), 4, true)); g.setAttribute('uv', new T.BufferAttribute(uv, 2)); g.setIndex(new T.BufferAttribute(new Uint16Array(raw, p.index, p.count), 1)); g.instanceCount = 1;
     const f = FURS[p.stuff], bodies = f && p.stuff !== 'beard' && p.stuff !== 'hair' ? [cloth(p.stuff === 'wool' ? 8 : 9, p.who)] : [];
-    const mats = f ? [...bodies, fur(p.stuff, p.who)] : [cloth(CLOTHS[p.stuff] ?? 1, p.who)];
+    const mats = f ? [...bodies, ...(p.stuff === 'wool' && p.n < 1200 ? [] /* the cuffs of his mittens are before him: from behind nobody sees them */ : [fur(p.stuff, p.who)])] : [cloth(CLOTHS[p.stuff] ?? 1, p.who)];
     for (const m of mats) {
       m.uniforms.modelTurn = modelTurn; if (!m.transparent) m.fragmentShader = m.fragmentShader.replace('uniform float kind;', 'uniform float kind; uniform mat4 modelTurn;'); else m.uniforms.root = m.uniforms.root!;
       const shells = m.transparent, geo = shells ? g.clone() : g; if (shells) (geo as T.InstancedBufferGeometry).instanceCount = SHELLS; const o = new T.Mesh(geo, m); o.frustumCulled = false; o.matrixAutoUpdate = false; o.name = `${p.who}-${p.stuff}`; o.userData.who = p.who; if (shells) { o.renderOrder = 5; o.userData.noShadow = true; } else o.userData.depth = shadow(p.who);

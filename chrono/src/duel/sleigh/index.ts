@@ -22,7 +22,7 @@ export interface Ride { scene: T.Scene; camera: T.PerspectiveCamera; look: { yaw
 declare global { interface Window { __ride?: Ride } }
 
 const FOV = 58, D = Math.PI / 180, START = 25, SEAT = new T.Vector3(1.86, 1.53, 8.62), HUB = new T.Vector3(1.66, 0, 7), SKEW = .055;
-const FIND = 'Где-то здесь Данзас. Левая рука у него на перевязи.', PLACE = 'Цепной мост, 27\u00a0января 1837\u00a0года, первый час дня. Вы\u00a0Пушкин';
+const FIND = 'Где-то здесь Данзас. Левая рука у\u00a0него на\u00a0перевязи.', PLACE = 'Цепной мост, 27\u00a0января 1837\u00a0года, первый час дня. Вы\u00a0Пушкин';
 const WORDS = ['Данзас, я ехал к тебе, садись со мной в сани', 'и поедем во французское посольство, где ты будешь свидетелем одного разговора.'];
 const WHENCE = 'Пушкин. Записал А.\u00a0Аммосов со\u00a0слов Данзаса, 1863 (изд.\u00a01985, с.\u00a0370)';
 
@@ -48,15 +48,15 @@ function unstrap(g: T.BufferGeometry): void {
 
 /** where the square meets the bridge the far, coarse snow lay over the near, fine snow like a tarpaulin, and the quay's granite stood through both */
 function mend(parts: { name: string; geometry: T.BufferGeometry }[]): T.BufferGeometry {
-  for (const { name, geometry: g } of parts) if (name === 'land') {
+  for (const { name, geometry: g } of parts) if (name === 'ground') { const p = g.getAttribute('position'), ix = g.index!, keep: number[] = [], in1 = (i: number): boolean => Math.abs(p.getX(i)) < 4.0 && p.getZ(i) < 1.25; for (let i = 0; i < ix.count; i += 3) { const v = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; if (!v.every(in1)) keep.push(...v); } g.setIndex(keep); } else if (name === 'land') {
     const p = g.getAttribute('position') as T.BufferAttribute, k = g.getAttribute('kind'), ix = g.index!, keep: number[] = [];
     for (let i = 0; i < p.count; i++) if (k.getX(i) === 3 && Math.abs(p.getX(i)) < 4.6 && p.getZ(i) > -1.6 && p.getZ(i) < 1 && p.getY(i) > -.09) p.setY(i, -.09);
     for (let i = 0; i < ix.count; i += 3) { const v = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)], x = v.reduce((a, b) => a + p.getX(b), 0) / 3, z = v.reduce((a, b) => a + p.getZ(b), 0) / 3; if (k.getX(v[0]!) === 0 && ((Math.abs(x) < 4.1 && z > -1.0 && z < 5.6) || v.some((c) => Math.abs(p.getX(c)) < 3.9 && p.getZ(c) > -.9 && p.getZ(c) < 5.3))) continue; keep.push(...v); }
     g.setIndex(keep);
   }
-  const W = 150, L = 46, pos: number[] = [], kind: number[] = [], tint: number[] = [], lit: number[] = [], ix: number[] = [], n1 = (x: number, z: number): number => Math.sin(x * 5.1 + 1.3 * Math.sin(z * 3.7 + x)) * .5 + Math.sin(x * 11.7 + z * 6.3 + 2 * Math.sin(x * 2.9)) * .3 + Math.sin(z * 17.3 - x * 8.1) * .2;
+  const W = 150, L = 74, pos: number[] = [], kind: number[] = [], tint: number[] = [], lit: number[] = [], ix: number[] = [], n1 = (x: number, z: number): number => Math.sin(x * 5.1 + 1.3 * Math.sin(z * 3.7 + x)) * .5 + Math.sin(x * 11.7 + z * 6.3 + 2 * Math.sin(x * 2.9)) * .3 + Math.sin(z * 17.3 - x * 8.1) * .2;
   for (let j = 0; j <= L; j++) for (let i = 0; i <= W; i++) {
-    const x = -4.12 + 8.24 * i / W, z = -2.35 + 2.3 * j / L, t = Math.max(0, Math.min(1, (-.25 - z) / 1.9)), e = Math.min(j, L - j) / 5, up = Math.min(1, e), r = Math.abs(x - 1.98), rut = -.020 * Math.exp(-Math.pow((r - .37) / .045, 2)) - .012 * Math.exp(-Math.pow((r - .02) / .20, 2)) + .008 * Math.exp(-Math.pow((r - .47) / .05, 2));
+    const x = -4.12 + 8.24 * i / W, z = -2.35 + 3.9 * j / L, t = Math.max(0, Math.min(1, (-.25 - z) / 1.9)), up = Math.min(1, j / 5) * (1 - Math.max(0, Math.min(1, (z - .95) / .55))), r = Math.abs(x - 1.98), rut = -.020 * Math.exp(-Math.pow((r - .37) / .045, 2)) - .012 * Math.exp(-Math.pow((r - .02) / .20, 2)) + .008 * Math.exp(-Math.pow((r - .47) / .05, 2));
     pos.push(x, .012 + .118 * t * t * (3 - 2 * t) + (.022 + .011 * n1(x, z) + rut) * up - .05 * (1 - up), z); kind.push(0); tint.push(.955, .965, .985, 1); lit.push(.425, .525, .670, 1); if (i && j) { const a = j * (W + 1) + i; ix.push(a - W - 2, a - 1, a - W - 1, a - 1, a, a - W - 1); }
   }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(ix); g.computeVertexNormals(); const n = g.getAttribute('normal'), f = new Float32Array(n.count * 4); for (let i = 0; i < n.count; i++) f.set([n.getX(i), n.getY(i), n.getZ(i), 0], i * 4); g.deleteAttribute('normal');
@@ -131,7 +131,7 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
 
   const calm = new Calm(renderer.getContext() as WebGL2RenderingContext, { resize: () => size(), signal, pixels: CALM_PIXELS_4X });
   const size = (): void => {
-    /* on a wide screen the words stand in the open sky to the right of the arch and the bow; on a narrow one above everything */ const broad = innerWidth > innerHeight * 1.2; Object.assign(text.style, broad ? { left: 'auto', right: 'max(4.5vw, 1.25rem)', width: 'min(21ch, 40vw)' } : { left: 'max(4.5vw, 1.25rem)', right: 'auto', width: 'auto' });
+    /* on a wide screen the words stand in the open sky to the right of the arch and the bow; on a narrow one above everything */ const broad = innerWidth > innerHeight * 1.2; Object.assign(text.style, broad ? { left: 'auto', right: 'max(4.5vw, 1.25rem)', width: 'min(23ch, 42vw)' } : { left: 'max(4.5vw, 1.25rem)', right: 'auto', width: 'auto' });
     const r = slow ? 1 : calm.ratio(), w = innerWidth, h = innerHeight; renderer.setPixelRatio(r); renderer.setSize(w, h, false); camera.aspect = w / h; wide = w / h >= 1.3 ? FOV : Math.min(78, 2 * Math.atan(Math.tan(FOV * D / 2) * 1.3 / (w / h)) / D); camera.fov = 2 * Math.atan(Math.tan(wide * D / 2) * near1) / D; camera.updateProjectionMatrix(); lens.resize(Math.round(w * r), Math.round(h * r));
     ((grains.material as T.ShaderMaterial).uniforms.tall!).value = ((thrown.material as T.ShaderMaterial).uniforms.tall!).value = h * r;
   };
@@ -181,7 +181,8 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
     else if (now < 1.2) say(FIND, PLACE, false); else say(FIND, PLACE, now < 8.5 || (gap() < 12 && speed < .2));
     const ready = calledAt < 0 && now > 1.6; hail.style.opacity = ready ? (gap() < 27 ? '1' : '.72') : '0'; hail.style.pointerEvents = ready ? '' : 'none'; hail.tabIndex = ready ? 0 : -1;
   };
-  const draw = (): void => { renderer.info.reset(); shade.draw(renderer, scene, 'passing', (o) => about.has(o)); shade.about(new T.Vector3(way.x, 0, START - gone), sun); shade.draw(renderer, scene, 'moving', (o) => RIDING.has(o.name) || (own as T.Object3D[]).includes(o)); lens.draw(scene, camera); };
+  /** (a shadow of somebody across the river nobody can tell from none) */ const where = new T.Vector3(), near2 = (o: T.Object3D): boolean => { const p = men.find((q) => q.group === o); if (p) return p.here.distanceToSquared(eye) < 700; where.setFromMatrixPosition(o.matrixWorld); return where.lengthSq() < 1e-6 || where.distanceToSquared(eye) < 700; };
+  const draw = (): void => { renderer.info.reset(); shade.draw(renderer, scene, 'passing', (o) => about.has(o) && near2(o)); shade.about(new T.Vector3(way.x, 0, START - gone), sun); shade.draw(renderer, scene, 'moving', (o) => RIDING.has(o.name) || (own as T.Object3D[]).includes(o)); lens.draw(scene, camera); };
   const show = (): void => { draw(); if (!shown) { shown = true; bar.remove(); canvas.style.opacity = '1'; host.dataset.ready = 'true'; } };
   const frame = (dt: number): void => {
     const on = (...a: string[]): number => (a.some((k) => keys.has(k)) ? 1 : 0); if (!slow) { pace.value += (on('ArrowUp', 'KeyW') - on('ArrowDown', 'KeyS') * 1.35 - pace.value) * (1 - Math.exp(-dt * 3)); want.yaw += ((on('ArrowLeft', 'KeyA') - on('ArrowRight', 'KeyD')) * 1.5 + edge * 1.1) * dt; limit(); }
