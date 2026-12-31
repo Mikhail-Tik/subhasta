@@ -267,10 +267,10 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
   };
   return {
     scene, cloth, things, tall, desk, writingKit, chip, ball, pond, fires, splints, own, guest, ember, rag, ribbon, raw:{still,deep,level,fill,rag,earths,amber,crumb,splinters,green,thread},
-    rise(f:number){
+    rise(f:number,woken=1){
       he.visible=true;
       // The lower margin of the atlas sits below the cloth, not the wrists.
-      he.position.y=-.105;
+      he.position.y=-.62+.515*woken;
       const frame=T.MathUtils.clamp(f*29,0,29);
       const k=Math.floor(frame), next=Math.min(k+1,29);
       mixPose.value=frame-k;
@@ -283,6 +283,21 @@ export async function dream(renderer: T.WebGLRenderer, all: Portion[], plain: bo
       addPortions(batch);
       const coal=batch.find(p=>p.item==='ember');
       if(coal){ember.geometry.dispose();ember.geometry=coal.geometry}
+    },
+    /** The dream goes as he wakes: each substance shrinks into the cloth and
+     * its chalk with it. `k` is what is left of them, 1 to 0. */
+    fade(k:number){
+      for(const e of FIRST){
+        const {body,with:beside}=things[e.sign];
+        body.scale.multiplyScalar(Math.max(.0001,k));
+        beside?.scale.setScalar(Math.max(.0001,k));
+      }
+      for(const o of [still,fill,rag,...earths,amber,crumb,splinters,ember,pond])o.scale.multiplyScalar(Math.max(.0001,k));
+      cloth.uniforms.lettering.value*=k;
+      if(k===1)return;
+      const wrote=cloth.uniforms.wrote.value;
+      for(let i=0;i<wrote.length;i++)wrote[i]=Math.min(wrote[i],1.3*k-.22);
+      FIRST.forEach((e,i)=>{const g=things[e.sign];cloth.dent(i,{x:g.at.x,z:g.at.z,r:g.r*1.02,deep:g.deep*k})});
     },
     /** the night at a moment, `t` seconds from its first look; answers how the ground shakes the one who stands on it */
     step(t: number, shot?:ActionView): number {
