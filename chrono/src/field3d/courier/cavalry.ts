@@ -3,7 +3,7 @@ import { openBytes } from './cadence';
 // The compact twin of bay.glb, camp.glb and march.glb. Written by
 // tools/courier-pack.py: see there for the steps and the byte order.
 type Accessor={count:number; type:string; componentType:number; bufferView:number; byteOffset?:number};
-type Head={models:{gltf:{accessors:Accessor[]}&Record<string,unknown>; views:[planes:number,step:number][]}[]; maps:[string,number][]};
+type Head={models:{gltf:{accessors:Accessor[]}&Record<string,unknown>; views:[planes:number,step:number][]}[]; light:[string,number][][]; maps:[string,number][]};
 const width:Record<string,number>={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16};
 const arrays={5121:Uint8Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array} as const;
 
@@ -48,12 +48,24 @@ export function unfold(b:Uint8Array) {
     });
     return glb(gltf,data);
   });
+  // Fewer faces over the very same vertices, by the name of the mesh.
+  const light=head.light.map(list=>new Map(list.map(([name,count])=>{
+    const out=new Uint32Array(count);
+    let last=0;
+    for(let k=0;k<count;k++){
+      const z=b[at+k]|b[at+count+k]<<8|b[at+2*count+k]<<16;
+      last+=(z>>>1)^-(z&1);
+      out[k]=last;
+    }
+    at+=3*count;
+    return [name,out];
+  })));
   const maps=head.maps.map(([name,length])=>{
     const bytes=b.slice(at,at+length);at+=length;
     return {name,bytes};
   });
   if(at!==b.length)throw new Error('Повреждена модель гонца');
-  return {models,maps};
+  return {models,light,maps};
 }
 
 // Hand the loader an ordinary binary glTF, so everything after it, the

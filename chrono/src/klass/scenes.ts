@@ -13,7 +13,7 @@ const courier = PLACES.find((p) => p.hash === 'courier' && p.open);
 
 /** `touch: false` — сценой нельзя управлять пальцем: на телефоне она не открывается. */
 export const SCENES: Readonly<Record<string, Scene | undefined>> = {
-  gonets: courier && { touch: false, hash: courier.hash },
+  gonets: courier && { touch: true, hash: courier.hash },
   element: mendeleev && { touch: true, open: () => mendeleev().then((m) => m.mendeleev) },
 };
 export const sceneOf = (x: { id: string }, scenes = SCENES): Scene | undefined => (Object.hasOwn(scenes, x.id) ? scenes[x.id] : undefined);

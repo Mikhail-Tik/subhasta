@@ -161,7 +161,9 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
   host.append(layer);
   const set=(el:HTMLElement,s:string)=>{if(el.textContent!==s)el.textContent=s};
   return (detail:string,x:number,y:number)=>{
-    const g=get(), txt=textAt(g,detail);
+    const g=get();
+    if(coarse.matches)g.touch=true;
+    const txt=textAt(g,detail);
     set(value,txt.where);
     words.hidden=!txt.words;
     set(words,txt.words);

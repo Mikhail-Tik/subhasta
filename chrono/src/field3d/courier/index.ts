@@ -21,6 +21,7 @@ import { camp, courier } from './camp';
 import { card } from './card';
 import { message } from './message';
 import { controls } from './controls';
+import { pocket } from './pocket';
 import { fingers } from './touch';
 import { konec } from './konec';
 import { dispatch } from './dispatch';
@@ -394,10 +395,8 @@ export async function startCourier(host: HTMLElement) {
     if(guide.ended)queueMicrotask(()=>{audio.suspend(true);schedule()});
   }
   schedule();
-  // A telephone draws the whole scene within a thousand points. It keeps
-  // the lighter fabrics, and the memory they would have taken.
-  const pocket=matchMedia('(hover:none) and (pointer:coarse)').matches && Math.min(screen.width,screen.height)<600;
-  if(!pocket && !params.has('light')) {
+  // A telephone keeps the lighter fabrics, and the memory they save.
+  if(!pocket) {
     let idle=0;
     void sharpen(assets.maps,()=>new Promise(done=>{
       const wait=()=>released?done(false):++idle%4?requestAnimationFrame(wait):done(true);

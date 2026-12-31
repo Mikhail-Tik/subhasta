@@ -6,7 +6,7 @@ riders.gz  три модели и ткани в половину стороны:
 maps.gz    ткани в полный размер, байт в байт из camp.glb. Сцена берёт их после первого кадра и только на большом экране.
 Место вершины округлено до 1/16384 м, наклон до 1/511, ткань до 1/8192, вес и цвет до байта. Порядок вершин и треугольников
 не меняется: на нём стоят швы и отбор кусков. Читает cavalry.ts, сверяет tests/courier-touch.test.ts."""
-import gzip, io, json, struct
+import gzip, io, json, struct, subprocess
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -50,6 +50,17 @@ def model(name, body):
     j['materials'] = [{'name': m.get('name', '')} for m in j.get('materials', [])]
     return {'gltf': j, 'views': views}
 
+def light(name, share, error, body):
+    # the same vertices under fewer faces: telephones take these instead
+    text = subprocess.run(['node', str(HERE.parents[2] / 'tools/courier-light.mjs'), str(HERE / name), str(share), str(error)],
+        stdout=subprocess.PIPE, check=True, cwd=HERE.parents[2]).stdout
+    out = []
+    for mesh, index in json.loads(text).items():
+        z = zigzag(np.array(index, np.int64).reshape(-1, 1))[:, 0]
+        for q in range(3): body.append(z.astype('<u4').view(np.uint8).reshape(-1, 4)[:, q].tobytes())
+        out.append([mesh, len(index)])
+    return out
+
 def pictures():
     data = (HERE / 'camp.glb').read_bytes()
     size = struct.unpack_from('<I', data, 12)[0]
@@ -71,8 +82,9 @@ def write(name, head, body):
 
 body = []
 head = {'models': [model(n, body) for n in ('bay.glb', 'camp.glb', 'march.glb')]}
+head['light'] = [light('bay.glb', .3, .0022, body), light('camp.glb', .3, .0011, body), []]
 small = [(n, half(b)) for n, b in pictures()]
 head['maps'] = [[n, len(b)] for n, b in small]
 write('riders.gz', head, body + [b for _, b in small])
 full = list(pictures())
-write('maps.gz', {'models': [], 'maps': [[n, len(b)] for n, b in full]}, [b for _, b in full])
+write('maps.gz', {'models': [], 'light': [], 'maps': [[n, len(b)] for n, b in full]}, [b for _, b in full])

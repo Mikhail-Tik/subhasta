@@ -1,3 +1,4 @@
+import { pocket } from './pocket';
 import { inflate, unfold } from './cavalry';
 import * as T from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -27,7 +28,7 @@ async function picture(bytes: Uint8Array<ArrayBuffer>) {
 export async function wardrobe() {
   const maps: Record<string, T.Texture> = {};
   const loader = new GLTFLoader();
-  const { models, maps: fabrics } = await pack(riders);
+  const { models, light, maps: fabrics } = await pack(riders);
   const [[horse, man, rear]] = await Promise.all([
     Promise.all(models.map(m => loader.parseAsync(m, ''))),
     Promise.all(fabrics.map(async ({ name, bytes }) => {
@@ -40,6 +41,10 @@ export async function wardrobe() {
       map.needsUpdate = true;
     })),
   ]);
+  if (pocket) [horse, man].forEach(({ scene }, i) => scene.traverse(o => {
+    const faces = light[i].get(o.name);
+    if (faces && o instanceof T.Mesh) o.geometry.setIndex(new T.BufferAttribute(faces, 1));
+  }));
   return { maps, horse: horse.scene, person: (near: boolean) => clone(near ? man.scene : rear.scene) };
 }
 

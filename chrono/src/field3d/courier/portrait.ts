@@ -1,3 +1,4 @@
+import { pocket } from './pocket';
 import * as T from 'three';
 import { Carving, HIDE, MANE, METAL } from './carving';
 import { surfaceHeight } from './land';
@@ -112,7 +113,7 @@ export function shako() {
 }
 
 export function person(assets: Wardrobe, id: number, hat: Hat, coat: number, trousers: number) {
-  const near = id <= 3 || id === 8, officer = id === 8, face = officer ? 'light' : ['aksel', 'light', 'beard'][id % 3];
+  const near = id <= 3 && !pocket || id === 8, officer = id === 8, face = officer ? 'light' : ['aksel', 'light', 'beard'][id % 3];
   const man = assets.person(near), rig = skeleton(man), { attach } = rig;
   const colours: Record<string, Fabric> = {
     Face: [id === 4 ? 0xe3b68e : 0xffeaea, face, 1, .78], Hands: officer ? [0x945e36, 'hide', 14, .28] : [0xf1dacc, face, 1, .93],

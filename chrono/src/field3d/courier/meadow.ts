@@ -1,3 +1,4 @@
+import { pocket } from './pocket';
 import * as T from 'three';
 import { atmosphere, dice, type Air } from './air';
 import { rise } from './land';
@@ -135,7 +136,7 @@ export function meadow(u: Air) {
   return Object.assign(mesh,{select(view:T.Frustum,eye:T.Vector3){
     let changed=false;
     for(const region of regions){
-      const level=!view.intersectsBox(region.box)?-1:region.box.distanceToPoint(eye)<3.18?1:0;
+      const level=!view.intersectsBox(region.box)?-1:region.box.distanceToPoint(eye)<(pocket?1.2:3.18)?1:0;
       if(level!==region.level){region.level=level;changed=true}
     }
     if(changed){
