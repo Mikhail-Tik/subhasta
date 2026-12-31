@@ -19,6 +19,15 @@
 - Срез темнеет быстрее, чем на самом деле. Опыт в тот самый день Менделееву не приписан: на экране стоит «Реконструкция опыта».
 - Количеств и рецепта нет. Строка «Дома не повторяют» видна всё время.
 
+## Как выглядит настоящий натрий
+Смотрели для сверки, в сцену ничего из этих съёмок не взято:
+
+- [Sodium metal is soft and squishy](https://archive.org/details/youtube-bej9ECbaKuw), NileRed, 2021: корка гладкая, как воск, кремовая, снизу охристая; где её стёрли, проступает серо-лиловый металл; срез широкий, серебристый с тёплым оттенком, полосами от ножа.
+- [Alkali Metals Reacting with Water](https://archive.org/details/youtube-jI__JY7pqOM), Scott Milam, 2015: край ломтика яркий, рваный; рядом литий и калий.
+- [periodictable.com](https://periodictable.com/Elements/011/index.html): «In air they turn white in seconds». [Chem LibreTexts](https://chem.libretexts.org/Ancillary_Materials/Demos_Techniques_and_Experiments/Chemical_Safety/Reagent_Specific_Hazards/Sodium): от яркого металла к матово-белому.
+
+Срез в сцене белеет примерно за девять секунд. В сухой комнате бывает медленнее, во влажной быстрее.
+
 ## Звук
 Только настоящие записи, склеены `tools/alkali/reel.py`. Все из библиотек USC, Крейг Смит, CC0 1.0:
 
