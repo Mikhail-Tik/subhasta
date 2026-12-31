@@ -43,10 +43,11 @@ export class Score {
 
   step(dt: number, w: World): void {
     const m = this.m; m.time += dt; this.since += dt; this.idle += dt; const s = this.since;
-    if (this.rounds || m.cut >= 1) m.age += dt / 11; if (m.cut >= 1) m.pieceAge += dt / 11;
+    if (m.cut >= 1) m.age += dt / 11; if (m.cut >= 1) m.pieceAge += dt / 11;
     m.near = near(m.near, this.phase === 'run' || this.phase === 'calm' ? 1 : this.phase === 'fall' ? .5 : 0, dt, 1.5);
     switch (this.phase) {
       case 'cut': {
+        if (m.away > 0 || m.knife > 0) { m.away = Math.max(0, m.away - dt / .9); m.knife = Math.max(0, m.knife - dt / 1.1); if (m.knife > .04) { this.want = 0; break; } m.knife = 0; }
         /* left alone it shows itself, slowly, and gives the knife back at the first touch */
         if (!this.held && this.idle > 4.5) this.want = clamp(this.want + dt * .24);
         const was = m.cut; if (this.want > 0) { const pull = this.want - m.cut; m.cut += clamp(pull * 7, 0, .95) * dt * (1.15 - .35 * m.cut); }
@@ -65,7 +66,7 @@ export class Score {
         break;
       }
       case 'ready': if (this.idle > 2.6 && s > 1.2) this.go('lift'); break;
-      case 'lift': m.carry = clamp(s / 2.0); m.bead = ease((s - .9) / 1.8); if (s >= 2.0) { this.lower = 0; this.across = 0; this.go('over'); } break;
+      case 'lift': m.carry = m.look = clamp(s / 2.0); m.bead = ease((s - .9) / 1.8); if (s >= 2.0) { this.lower = 0; this.across = 0; this.go('over'); } break;
       case 'over': {
         m.bead = Math.min(1, m.bead + dt * .5);
         if (!this.held && this.idle > 3.2) { this.lower = clamp(this.lower + dt * .55); if (this.lower >= 1) this.let(); }
@@ -105,8 +106,11 @@ export class Score {
         w.feed(dt, b.x, b.y, this.vx, this.vy, b.r, this.heat);
         break;
       }
-      case 'calm': if (s > 4.2) this.go('back'); break;
-      case 'back': m.carry = 1 - ease(s / 2.2); m.fall = 1; if (s >= 2.2) { const { time, age } = m; Object.assign(m, rest(), { time, age: Math.min(age, 1.1) }); this.want = this.lower = this.across = this.last = 0; this.rounds++; this.idle = 0; this.go('cut'); } break;
+      case 'calm': if (s > 4.2) {
+        /* the tile is out of sight now: the stick is turned to a grey end, the tools lie aside */
+        const { time, near: n } = m; Object.assign(m, rest(), { time, near: n, look: 1, away: 1, knife: 1 }); this.want = this.lower = this.across = this.last = 0; this.rounds++; this.go('back');
+      } break;
+      case 'back': m.look = 1 - clamp(s / 2.2); if (s >= 2.2) { m.look = 0; this.idle = 0; this.go('cut'); } break;
     }
   }
   private x(): number { return -.012 + this.m.aim; }

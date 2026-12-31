@@ -43,7 +43,7 @@ export async function stage(root: HTMLElement, signal: AbortSignal, fixed = 0) {
 
   function draw(m: Moment, flick: number): void {
     const here = ways[way]!; for (const k of Object.values(ways)) k!.set.group.visible = k === here;
-    const forward = ease(m.carry);
+    const forward = ease(m.look);
     shared.forward!.value = forward; shared.flick!.value = flick; shared.time!.value = m.time;
     seat(camera, way, forward, root.clientWidth / root.clientHeight, m);
     place(things, way, m, shared);
@@ -58,7 +58,7 @@ export async function stage(root: HTMLElement, signal: AbortSignal, fixed = 0) {
   /* every program the work will ask for is made now, behind the curtain: the ball must not stop the picture to be born */
   renderer.setRenderTarget(look.main); await renderer.compileAsync(scene, camera); renderer.setRenderTarget(null);
   foam.feed(.05, 0, 0, 0, 0, .004, 1); foam.step(0, () => 0);
-  draw({ ...rest(), cut: 1, tip: 1, knife: .5, carry: 1, bead: .8, ball: { x: 0, y: 0, r: .0039, heat: 1 } }, 1); foam.clear(); foam.step(0, () => 0);
+  draw({ ...rest(), cut: 1, tip: 1, knife: .5, carry: 1, look: 1, bead: .8, ball: { x: 0, y: 0, r: .0039, heat: 1 } }, 1); foam.clear(); foam.step(0, () => 0);
   draw(rest(), 1);
   return {
     canvas: renderer.domElement, camera, draw, foam, renderer,

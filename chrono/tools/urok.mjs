@@ -36,6 +36,7 @@ export function placeOf(word, list) {
   }
   /* уроки раздела «8 класс», которых нет среди открытых мест. Их проход пальцем и клавишей: tools/urok/acts/<урок>.json */
   if (word === 'element') return { id: 'element', hash: 'mendeleev-son', name: 'Поймай элемент', folder: 'mendeleev', open: false };
+  if (word === 'shchelochnye') return { id: 'shchelochnye', hash: 'shchelochnye', name: 'Натрий и вода', folder: 'alkali', open: false };
   return { id: word, hash: word, name: word, folder: word, open: false };
 }
 

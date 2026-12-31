@@ -27,10 +27,10 @@ export interface Moment {
   bead: number; beadFall: number;
   /** the slice melts into a ball, 0..1; the ball */
   melt: number; ball: { x: number; y: number; r: number; heat: number } | null;
-  /** the camera: nearer to the water; the viewer's own turn of the head */
-  near: number; yaw: number; pitch: number; time: number;
+  /** the camera: 0 over the tile, 1 over the dish; nearer to the water; the viewer's own turn of the head */
+  look: number; near: number; yaw: number; pitch: number; time: number;
 }
-export const rest = (): Moment => ({ cut: 0, knife: 0, tip: 0, reach: 0, hold: 1, away: 0, carry: 0, fall: 0, aim: 0, age: 0, pieceAge: 0, afloat: 0, float: [0, 0], bead: 0, beadFall: 0, melt: 0, ball: null, near: 0, yaw: 0, pitch: 0, time: 0 });
+export const rest = (): Moment => ({ cut: 0, knife: 0, tip: 0, reach: 0, hold: 1, away: 0, carry: 0, fall: 0, aim: 0, age: 0, pieceAge: 0, afloat: 0, float: [0, 0], bead: 0, beadFall: 0, melt: 0, ball: null, look: 0, near: 0, yaw: 0, pitch: 0, time: 0 });
 
 const V = (x = 0, y = 0, z = 0): T.Vector3 => new T.Vector3(x, y, z);
 export const ease = (x: number): number => { const a = Math.min(1, Math.max(0, x)); return a * a * a * (a * (a * 6 - 15) + 10); };

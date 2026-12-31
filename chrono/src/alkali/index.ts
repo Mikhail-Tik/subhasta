@@ -51,7 +51,7 @@ export async function alkali(host: HTMLElement): Promise<void> {
   const ray = new T.Raycaster(), plane = new T.Plane(new T.Vector3(0, 0, 1), -DISH.water), hit = new T.Vector3();
   let down = -1, px = 0, py = 0, wet: { x: number; y: number; t: number } | null = null;
   const onWater = (e: { clientX: number; clientY: number; timeStamp: number }): void => {
-    if (score.m.carry < .9) return; ray.setFromCamera(new T.Vector2(e.clientX / root.clientWidth * 2 - 1, 1 - e.clientY / root.clientHeight * 2), room.camera);
+    if (score.m.look < .9) return; ray.setFromCamera(new T.Vector2(e.clientX / root.clientWidth * 2 - 1, 1 - e.clientY / root.clientHeight * 2), room.camera);
     if (!ray.ray.intersectPlane(plane, hit) || Math.hypot(hit.x, hit.y) > DISH.r - DISH.wall - .002) { wet = null; return; }
     const dt = wet ? Math.max(.004, (e.timeStamp - wet.t) / 1000) : 1; if (wet && Math.hypot(hit.x - wet.x, hit.y - wet.y) < .0012) return;
     score.touch(hit.x, hit.y, wet ? (hit.x - wet.x) / dt : 0, wet ? (hit.y - wet.y) / dt : 0, world); wet = { x: hit.x, y: hit.y, t: e.timeStamp };
