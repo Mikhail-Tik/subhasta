@@ -47,8 +47,8 @@ void main() {
   return {
     group,
     /** a ball of radius R at (x, y) going (vx, vy), as lively as `heat` */
-    feed(dt: number, x: number, y: number, vx: number, vy: number, R: number, heat: number): void {
-      owed += dt * 340 * heat; owedPuff += dt * 42 * heat;
+    feed(dt: number, x: number, y: number, vx: number, vy: number, R: number, heat: number, steamy = heat): void {
+      owed += dt * 340 * heat; owedPuff += dt * 42 * steamy;
       while (owed > 1) { owed--; if (bits.length >= BUBBLES) bits.shift(); const a = rnd() * 6.283, k = R * (.80 + .42 * rnd() ** 2); bits.push({ x: x + Math.cos(a) * k, y: y + Math.sin(a) * k, z: 0, r: .00018 + .00072 * rnd() ** 2.4, age: 0, life: .25 + 1.5 * rnd() ** 2, vx: vx * .22 + Math.cos(a) * .010, vy: vy * .22 + Math.sin(a) * .010, seed: rnd() }); }
       while (owedPuff > 1) { owedPuff--; if (puffs.length >= PUFFS) puffs.shift(); puffs.push({ x: x + (rnd() - .5) * R, y: y + (rnd() - .5) * R, z: DISH.water + R * 1.1, r: .0035 + .002 * rnd(), age: 0, life: 1.3 + .9 * rnd(), vx: vx * .16, vy: vy * .16, seed: rnd() }); }
     },

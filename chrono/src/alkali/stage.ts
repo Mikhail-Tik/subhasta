@@ -2,13 +2,14 @@ import * as T from 'three';
 import { CALM_PIXELS_4X, Calm } from '../field3d/shared/calm';
 import { film } from './film';
 import { hero } from './hero';
+import type { Metal } from './metal';
 import { plates, unfold, type Set3, type Way } from './plates';
 import { ease, place, rest, seat, type Moment } from './pose';
 import { water } from './water';
 import { fizz } from './fizz';
 
 /** the canvas and all that is drawn on it */
-export async function stage(root: HTMLElement, signal: AbortSignal, fixed = 0) {
+export async function stage(root: HTMLElement, signal: AbortSignal, metal: Metal, fixed = 0) {
   const renderer = new T.WebGLRenderer({ antialias: false, alpha: false, stencil: false, powerPreference: 'high-performance' });
   renderer.outputColorSpace = T.LinearSRGBColorSpace; renderer.autoClear = false; renderer.info.autoReset = false; renderer.setClearColor(0x000000, 1);
   renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); root.dataset.drawing = 'lost'; }, { signal });
@@ -18,13 +19,13 @@ export async function stage(root: HTMLElement, signal: AbortSignal, fixed = 0) {
     disc: { value: new T.Vector4() }, discFlat: { value: new T.Vector4(1, 1, 1, 0) }, rodA: { value: Array.from({ length: 4 }, () => new T.Vector4()) }, rodB: { value: Array.from({ length: 4 }, () => new T.Vector4()) },
   };
   const wayOf = (): Way => (root.clientWidth < root.clientHeight ? 'p' : 'l');
-  const look = await film(renderer, signal), things = hero(shared), foam = fizz(shared);
+  const look = await film(renderer, signal), things = hero(shared, metal.look), foam = fizz(shared);
   scene.add(things.own, things.glaze, foam.group);
   const ways: Partial<Record<Way, { set: Set3; pool: ReturnType<typeof water> }>> = {};
   let way = wayOf();
   async function open(w: Way): Promise<void> {
     if (ways[w]) return;
-    const set = await plates(w, shared, signal);
+    const set = await plates(w, shared, signal, metal.pictures);
     if (!shared.airCut!.value) {
       const [a, b] = [unfold(renderer, set.airCut), unfold(renderer, set.airDish)]; shared.airCut!.value = a.texture; shared.airDish!.value = b.texture;
     }

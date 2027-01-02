@@ -1,13 +1,14 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { AIR, LIGHT, NOISE } from './light';
+import type { Look } from './metal';
 import { arm, blade, haft, slice, stick, STICK } from './shapes';
 
 /* What moves, in the light of the painted room. Every solid is drawn twice: itself, and upside down in the glaze or the water
    under it, faintly, where the stencil says there is something to mirror it. */
 const vertexShader = /* glsl */ `
 attribute float fresh;
-uniform float level, over, bite, lean, dent, melt;
+uniform float level, over, bite, lean, dent, melt, eaten;
 varying vec3 P, N, O, M; varying float F;
 void main() {
   vec3 p = position, n = normal;
@@ -24,6 +25,8 @@ void main() {
     vec3 c = p - vec3(-.0020, 0., 0.), d = c * inversesqrt(max(dot(c, c), 1e-12)); vec3 b = vec3(d.x * .92, d.y * 1.04, d.z * 1.04) * .0039;
     float k = smoothstep(0., 1., melt); p = vec3(-.0020, 0., 0.) + mix(c, b, k); n = normalize(mix(n, d, min(1., k * 1.5)) + 1e-6);
   }
+  /* the water eats it from all sides, here faster and there slower */
+  if (eaten > 0.) p -= normal * eaten * .0011 * (1. + sin(p.y * 1900. + p.z * 900.) * sin(p.z * 2300. - p.x * 1500. + 1.));
   O = position; F = fresh; M = normal;
   vec4 w = modelMatrix * vec4(p, 1.); P = w.xyz; N = mat3(modelMatrix) * n;
   if (over > .5) w.z = 2. * level - w.z;
@@ -40,7 +43,7 @@ vec4 seen(vec3 c, vec3 v) { if (over < .5) return vec4(c, 1.); if (P.z < level) 
 float openTo(vec3 n) { return mix(1., .30 + .70 * smoothstep(0., .0060, P.z - ground + .0012 + .003 * max(n.z, 0.)), step(0., ground)); }`;
 
 const METAL = /* glsl */ `${HEAD}
-uniform float age, oil, melt;
+uniform float age, oil, melt, wade, washed, drawn, rubbed; uniform vec2 skinRough; uniform vec3 thinC, thickC, bareC, thinF, bareF, breathC, dullC, dullF;
 uniform vec4 rodA[4], rodB[4];
 /* two mirrors face to face: the slice lies on its back at the foot of the stick, and in it stands the stick's own bright cut,
    with the window in that. rgb: what comes from there, a: whether the look gets there at all */
@@ -70,8 +73,8 @@ void main() {
     float spots = heap(vec3(O.yz * 620., 2.)) * 1.06, fall = age * 1.7 - spots * .9 - .55 * smoothstep(0., .30, rim) - .10;
     float dull = smoothstep(0., .95, fall), film = smoothstep(-.20, .25, fall) * (1. - smoothstep(.35, 1., fall));
     float soft = heap(vec3(O.yz * 2600., 1.)) - .47;
-    f0 = mix(vec3(.90, .945, .985), vec3(.30, .295, .30), dull) * mix(vec3(1.), vec3(.93, .82, .86), film * .75);
-    matter = mix(vec3(0.), vec3(.60, .565, .55) * (.92 + .35 * soft), dull); rough = mix(.13 + .07 * band, .56, dull) + .05 * (mid + fine * keep);
+    f0 = mix(vec3(.90, .945, .985), dullF, dull) * mix(vec3(1.), breathC, film * .75);
+    matter = mix(vec3(0.), dullC * (.92 + .35 * soft), dull); rough = mix(.13 + .07 * band, .56, dull) + .05 * (mid + fine * keep);
     float lip = smoothstep(.10 + .10 * spots, .0, rim) * (1. - dull); n = unit(n + side * lip * (noise(vec3(y * 2.2, z * .7, 6.)) - .5) * .8 - up * lip * .25); rough += lip * .05; wet = 0.; silver = 1. - .75 * dull;
   } else {
     /* the old skin: smooth as wax, cream where it is thin and ochre where it is thick, the metal showing mauve where it was rubbed */
@@ -82,15 +85,26 @@ void main() {
     vec3 k = vec3(noise(q * 5. + vec3(.3, 0., 0.)), noise(q * 5. + vec3(0., .3, 0.)), noise(q * 5. + vec3(0., 0., .3))) - noise(q * 5.);
     vec3 lean = g / e * .13 + k * .018 * keep; lean -= n * dot(lean, n);
     float low = smoothstep(.35, -.75, n.z), thick = clamp(.02 + 1.9 * (a - .44) + .62 * low, 0., 1.);
-    float thin = smoothstep(.52, .60, heap(q * vec3(.34, .5, .5) + 9.) + .05 * c) * smoothstep(-.1, .5, n.z) * (.55 + .45 * smoothstep(.40, .56, c));
-    matter = mix(vec3(.84, .80, .70), vec3(.72, .525, .26), thick) * (.93 + .16 * c);
-    matter = mix(matter, vec3(.40, .345, .335), thin * .72);
+    float thin = smoothstep(.52, .60, heap(q * vec3(.34, .5, .5) + 9.) + .05 * c) * smoothstep(-.1, .5, n.z) * (.55 + .45 * smoothstep(.40, .56, c)) * rubbed;
+    /* drawn through a die: fine lines along the stick */
+    if (drawn > 0.) { float side1 = drawn * (1. - smoothstep(.45, .85, abs(M.x))), d1 = noise(vec3(q.x * .22, q.yz * 11.)) - .5, d2 = noise(vec3(q.x * .09 + 4., q.yz * 3.1)) - .5; lean += side1 * cross(n, vec3(1., 0., 0.)) * (d1 * .15 * keep + d2 * .035); thin = clamp(thin + side1 * .8 * smoothstep(.24, .36, noise(vec3(q.x * .5 + 9., q.yz * 7.)) - .45 + d1 * .3) * keep, 0., 1.); }
+    matter = mix(thinC, thickC, thick) * (.93 + .16 * c);
+    matter = mix(matter, bareC, thin * .72);
     /* light goes a little way into it and comes out warm */
     matter *= mix(vec3(1.), vec3(1.03, 1.0, .93), .5);
-    f0 = mix(vec3(.05), vec3(.30, .27, .27), thin); rough = mix(.46, .36, thin);
+    f0 = mix(thinF, bareF, thin); rough = mix(skinRough.x, skinRough.y, thin);
     n = unit(n - lean);
   }
+  /* on the water the old skin comes off in patches and the metal under it is silver, pitted, alive with small bubbles */
+  if (wade > 0.) {
+    vec3 q = O * 1000.; float pits = heap(q * .85 + 5.) + .18 * heap(q * 4.), fresh1 = F > .5 ? 1. : smoothstep(-.05, .13, washed * 1.35 - .15 - pits);
+    vec3 dent1 = vec3(noise(q * 2.4), noise(q * 2.4 + 9.), noise(q * 2.4 + 23.)) - .5; dent1 -= n * dot(dent1, n);
+    f0 = mix(f0, vec3(.88, .90, .92), fresh1 * wade); rough = mix(rough, .24, fresh1 * wade); silver = max(silver, fresh1 * wade); n = unit(n + dent1 * .50 * fresh1 * wade);
+    float beads = smoothstep(.60, .78, noise(vec3(q.xy * 5.5, q.z * 5.5 - time * 3.))) * (.5 + .5 * noise(q * 2. + time * 1.3));
+    matter = mix(matter, vec3(.05) + vec3(.62, .64, .66) * beads, fresh1 * wade); wet *= 1. - fresh1 * wade;
+  }
   if (melt > 0.) { float k = smoothstep(.05, .8, melt); n = unit(mix(n, unit(N), k)); f0 = mix(f0, vec3(.955, .945, .93), k); rough = mix(rough, .055, k); matter *= 1. - k; wet *= 1. - smoothstep(0., .3, melt); if (over < .5 && P.z < level - .0002) discard; }
+  if (wade > .5 && over < .5 && P.z < level - .0002) discard;
   float open = openTo(n);
   vec3 col = shine(P, n, v, f0, rough, matter, open);
   /* soft metal scatters wide about its mirror: turned from the window it is still silver, never black */
@@ -167,14 +181,14 @@ void main() {
 }`;
 
 export type Hero = ReturnType<typeof hero>;
-export function hero(shared: Record<string, T.IUniform>) {
+export function hero(shared: Record<string, T.IUniform>, k: Look) {
   const own = new T.Group(), glaze = new T.Group();
   const level = { value: .0061 };
   const materials: T.ShaderMaterial[] = [];
   /** a solid and its reflection, one motion for both */
   function thing(g: T.BufferGeometry, fragmentShader: string, more: Record<string, T.IUniform>, parent: T.Object3D): T.Mesh {
     if (!g.getAttribute('fresh')) g.setAttribute('fresh', new T.BufferAttribute(new Float32Array(g.getAttribute('position').count), 1));
-    const base: Record<string, T.IUniform> = { bite: { value: 1 }, lean: { value: 0 }, dent: { value: 0 }, melt: { value: 0 }, ground: { value: -1 }, ...shared, level, ...more };
+    const base: Record<string, T.IUniform> = { bite: { value: 1 }, lean: { value: 0 }, dent: { value: 0 }, melt: { value: 0 }, eaten: { value: 0 }, wade: { value: 0 }, washed: { value: 0 }, ground: { value: -1 }, ...shared, level, ...more };
     const make = (over: number): T.ShaderMaterial => {
       const m = new T.ShaderMaterial({ vertexShader, fragmentShader, uniforms: { ...base, over: { value: over } }, side: over ? T.BackSide : T.FrontSide, transparent: true, blending: over ? T.NormalBlending : T.NoBlending, stencilWrite: !!over, stencilRef: 1, stencilFunc: over ? T.LessEqualStencilFunc : T.AlwaysStencilFunc });
       materials.push(m); return m;
@@ -186,9 +200,11 @@ export function hero(shared: Record<string, T.IUniform>) {
   const steel = { tint: { value: new T.Color(.47, .47, .48) }, rough: { value: .27 }, brushed: { value: 1 }, wood: { value: 0 } };
   /* what has to be alike on both sides of the cut */
   const cut = { bite: { value: 1 }, dent: { value: 0 }, age: { value: 0 }, oil: { value: 1 } };
-  const rod = thing(stick(), METAL, { ...cut, ground: level }, own);
-  const melt = { value: 0 }, lean = { value: 0 }, pieceGround = { value: -1 }, pieceAge = { value: 0 };
-  const piece = thing(slice(), METAL, { ...cut, age: pieceAge, lean, melt, ground: pieceGround }, own);
+  const C = (c: readonly [number, number, number]): T.IUniform => ({ value: new T.Vector3(...c) });
+  const skin = { thinC: C(k.thin), thickC: C(k.thick), bareC: C(k.bare), thinF: C(k.thinMirror), bareF: C(k.bareMirror), breathC: C(k.breath), dullC: C(k.dull), dullF: C(k.dullMirror), skinRough: { value: new T.Vector2(...k.rough) }, drawn: { value: k.drawn }, rubbed: { value: k.rubbed } };
+  const rod = thing(stick(k), METAL, { ...cut, ...skin, ground: level }, own);
+  const melt = { value: 0 }, lean = { value: 0 }, pieceGround = { value: -1 }, pieceAge = { value: 0 }, eaten = { value: 0 }, wade = { value: 0 }, washed = { value: 0 };
+  const piece = thing(slice(k), METAL, { ...cut, ...skin, eaten, wade, washed, age: pieceAge, lean, melt, ground: pieceGround }, own);
   const jaws = new T.Group(); own.add(jaws);
   const legs = [1, -1].map((s) => { const a = new T.Group(); a.rotation.z = s > 0 ? 0 : Math.PI; const pivot = new T.Group(); pivot.add(a); jaws.add(pivot); thing(mergeGeometries(arm().map((g) => { const k = g.toNonIndexed(); return k; }))!, TOOL, steel, a); return { pivot, a, s }; });
   const knife = new T.Group(); own.add(knife);
@@ -205,7 +221,7 @@ export function hero(shared: Record<string, T.IUniform>) {
     s.position.set(x, Math.cos(a) * STICK.wide * 1.0, Math.sin(a) * STICK.high * 1.0); s.scale.set(r * 1.15, r, r); beads.push(s);
   }
   return {
-    own, glaze, materials, rod, piece, jaws, legs, knife, bead, beads, ball, cut, lean, melt, pieceGround, pieceAge, heat, level,
+    own, glaze, materials, rod, piece, jaws, legs, knife, bead, beads, ball, cut, lean, melt, pieceGround, pieceAge, eaten, wade, washed, heat, level,
     /** open the tweezers to this gap at the bite; the arms turn about their far end */
     grip(gap: number): void { for (const { pivot, s } of legs) { const L = .1478, a = Math.asin(Math.min(.9, gap / 2 / L)); pivot.position.set(0, 0, L); pivot.children[0]!.position.set(0, 0, -L); pivot.rotation.y = -s * a; } },
     reflect(): void {

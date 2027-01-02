@@ -3,6 +3,8 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { PerspectiveCamera, Vector3 } from 'three';
 import { DISH } from '../src/alkali/plates';
 import { seat } from '../src/alkali/pose';
+import { METALS } from '../src/alkali';
+import { litiy } from '../src/alkali/litiy';
 import { N, Pool } from '../src/alkali/pool';
 import { R0, RUN, Score, SHORE, type World } from '../src/alkali/score';
 
@@ -42,7 +44,7 @@ describe('what the page takes', () => {
   it('has every painting, none over a megabyte', () => {
     const book = JSON.parse(readFileSync(dir + 'plates.json', 'utf8')) as Record<string, { size: number[] }>;
     for (const k of Object.keys(book)) expect(existsSync(dir + k + '.webp'), k).toBe(true);
-    for (const f of readdirSync(dir)) expect((readFileSync(dir + f) as unknown as Uint8Array).length, f).toBeLessThan(1_000_000);
+    for (const f of readdirSync(dir, { recursive: true }) as string[]) if (/\.\w+$/.test(f)) expect((readFileSync(dir + f) as unknown as Uint8Array).length, f).toBeLessThan(1_000_000);
   });
   it('says plainly what is a reconstruction and that it is not for home', () => { const t = readFileSync('src/alkali/index.ts', 'utf8'); expect(t).toContain('Реконструкция опыта'); expect(t).toContain('Дома не повторяй'); });
 });
@@ -54,4 +56,22 @@ describe('взгляд за шариком', () => {
       live(s, w, 90, () => { const b = s.m.ball; if (!b || s.phase !== 'run') return; seat(cam, way, 1, aspect, s.m); v.set(b.x, b.y, DISH.water).project(cam); seen++; far = Math.max(far, Math.abs(v.x), Math.abs(v.y)); });
       expect(seen).toBeGreaterThan(600); expect(far).toBeLessThan(.98);
     }, 30000);
+});
+
+describe('each metal is a part of its own', () => {
+  it('has a name, an address, a card and a jar, and nothing common knows of it', () => {
+    for (const [at, m] of Object.entries(METALS)) { expect(m.id).toBe(at); expect(m.name).toBe(m.thing.name); expect(m.why.text.join(' ')).toContain(m.thing.must.formula!.text); if (m.pictures) expect(existsSync(`${__dirname}/../src/alkali/plates/${m.pictures}`)).toBe(true); }
+    for (const f of ['score', 'pose', 'hero', 'pool', 'stage', 'plates', 'fizz', 'sound']) expect(readFileSync(`${__dirname}/../src/alkali/${f}.ts`, 'utf8'), f).not.toMatch(/litiy|lithium/i);
+  });
+  it('lithium: a tight knife, a slow tarnish, no ball, a quiet way over the water and nothing left of it', () => {
+    const soft = new Score(), hard = new Score(litiy.temper), a = world(), b = world(); for (const [s, w] of [[soft, a], [hard, b]] as const) { s.grab(); s.move(0, .4); live(s, w, 1.1); }
+    expect(hard.m.cut).toBeLessThan(soft.m.cut * .75);
+    const s = new Score(litiy.temper), cues: string[] = [], w = world(cues); let was: [number, number] | null = null, most = 0, turned = 0;
+    live(s, w, 45, () => { expect(s.m.ball).toBeNull(); expect(s.m.melt).toBe(0); if (s.phase !== 'run') return; const [x, y] = s.m.float; expect(Math.hypot(x, y)).toBeLessThanOrEqual(SHORE + 1e-9); if (was) most = Math.max(most, Math.hypot(x - was[0], y - was[1])); was = [x, y]; turned = Math.max(turned, Math.abs(s.m.turn)); });
+    expect(was).not.toBeNull(); expect(most).toBeLessThan(.0016); expect(turned).toBeGreaterThan(.1); expect(cues).not.toContain('pop'); expect(s.rounds).toBeGreaterThan(0);
+  });
+  it('lithium: the finger catches it up and it shies', () => {
+    const s = new Score(litiy.temper), w = world(); s.want = 1; let i = 0; while (s.phase !== 'run' && i++ < 3000) { s.step(1 / 60, w); w.pool.step(1 / 60); }
+    const [x, y] = s.m.float; s.touch(x + .01, y, -.3, 0, w); live(s, w, .5); expect(s.m.float[0]).toBeLessThan(x);
+  });
 });

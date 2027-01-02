@@ -1,3 +1,4 @@
+import type { Temper } from './metal';
 import type { Pool } from './pool';
 import { ease, rest, type Moment } from './pose';
 
@@ -5,10 +6,11 @@ import { ease, rest, type Moment } from './pose';
    it where the pointer is, it tells the page what to draw and which sounds have just begun. */
 export type Cue = 'cut' | 'tile' | 'click' | 'glass' | 'drop' | 'drop2' | 'pop';
 export type Phase = 'cut' | 'free' | 'ready' | 'lift' | 'over' | 'fall' | 'run' | 'calm' | 'back';
-export interface World { pool: Pool; feed(dt: number, x: number, y: number, vx: number, vy: number, r: number, heat: number): void; cue(c: Cue, loud?: number): void }
+export interface World { pool: Pool; feed(dt: number, x: number, y: number, vx: number, vy: number, r: number, heat: number, steam?: number): void; cue(c: Cue, loud?: number): void }
 const near = (a: number, b: number, dt: number, rate: number): number => b + (a - b) * Math.exp(-dt * rate);
 const clamp = (x: number, a = 0, b = 1): number => Math.min(b, Math.max(a, x));
-export const RUN = 11, R0 = .0039, SHORE = .0835;
+export const SODIUM: Temper = { knife: 1, sticks: 0, air: 8.5, melts: true, secs: 11, push: [.30, .34], drag: 2.5, loud: [.55, .45], rides: .0006, close: 0 };
+export const RUN = SODIUM.secs, R0 = .0039, SHORE = .0835;
 
 export class Score {
   readonly m: Moment = rest();
@@ -22,7 +24,9 @@ export class Score {
   /** how far to the sides the eyes can follow: a standing phone sees less of the dish */
   wide = SHORE;
   private held = false; private spin = 1.1; private vx = 0; private vy = 0; private fallen = 0; private turn = 0; private last = 0;
+  private whirl = 0;
   private seed = 1869;
+  constructor(readonly temper: Temper = SODIUM) { this.m.rides = temper.rides; this.m.close = temper.close; }
   private rnd(): number { return ((this.seed = (Math.imul(this.seed, 1664525) + 1013904223) >>> 0) / 4294967296); }
   private go(p: Phase): void { this.phase = p; this.since = 0; }
 
@@ -30,22 +34,22 @@ export class Score {
   /** the hand moves by this share of the screen's height; right is positive, down is positive */
   move(dx: number, dy: number): void {
     this.idle = 0; if (!this.held) return;
-    if (this.phase === 'cut') this.want = clamp(this.want + dy * 3.1);
+    if (this.phase === 'cut') this.want = clamp(this.want + dy * 3.1 * Math.sqrt(this.temper.knife));
     if (this.phase === 'over') { this.lower = clamp(this.lower + dy * 3.2); this.across = clamp(this.across + dx * .16, -.045, .045); }
   }
   release(): void { this.held = false; this.idle = 0; if (this.phase === 'over' && this.lower > .72) this.let(); }
   /** a key does what the hand does */
-  press(dt: number): void { this.idle = 0; if (this.phase === 'cut') this.want = clamp(this.want + dt * .55); if (this.phase === 'ready') this.go('lift'); if (this.phase === 'over') { this.lower = clamp(this.lower + dt * .8); if (this.lower >= 1) this.let(); } }
+  press(dt: number): void { this.idle = 0; if (this.phase === 'cut') this.want = clamp(this.want + dt * .55 * this.temper.knife); if (this.phase === 'ready') this.go('lift'); if (this.phase === 'over') { this.lower = clamp(this.lower + dt * .8); if (this.lower >= 1) this.let(); } }
   private let(): void { this.go('fall'); }
   /** a finger on the water */
   touch(x: number, y: number, vx: number, vy: number, w: World): void {
     this.idle = 0; const fast = Math.min(.5, Math.hypot(vx, vy)); w.pool.push(x, y, -(.00012 + .0010 * fast), .0058);
-    const b = this.m.ball; if (!b) return; const dx = b.x - x, dy = b.y - y, d = Math.hypot(dx, dy) || 1e-3, k = Math.exp(-((d / .022) ** 2)) * (.05 + fast * .55); this.vx += dx / d * k; this.vy += dy / d * k;
+    const f = this.m.float, b = this.m.ball ?? (this.phase === 'run' ? { x: f[0], y: f[1] } : null); if (!b) return; const dx = b.x - x, dy = b.y - y, d = Math.hypot(dx, dy) || 1e-3, k = Math.exp(-((d / .022) ** 2)) * (.05 + fast * .55); this.vx += dx / d * k; this.vy += dy / d * k; this.whirl += (dx * vy - dy * vx) / d * k * 60;
   }
 
   step(dt: number, w: World): void {
     const m = this.m; m.time += dt; this.since += dt; this.idle += dt; const s = this.since;
-    if (m.cut >= 1) m.age += dt / 8.5; if (m.cut >= 1) m.pieceAge += dt / 8.5;
+    if (m.cut >= 1) { m.age += dt / this.temper.air; m.pieceAge += dt / this.temper.air; }
     m.near = near(m.near, this.phase === 'run' || this.phase === 'calm' ? 1 : this.phase === 'fall' ? .6 : this.phase === 'over' ? .45 * this.lower : 0, dt, 1.5);
     /* the eyes follow what floats: lazily when it is before them, quickly when it is about to leave */
     { const b = m.ball, tx = b ? b.x + this.vx * .22 : m.afloat > 0 ? m.float[0] : 0, ty = b ? b.y + this.vy * .22 : m.afloat > 0 ? m.float[1] : 0, dx = tx - m.gaze[0], dy = ty - m.gaze[1], k = Math.min(1, dt * (1.1 + 90 * Math.max(0, Math.hypot(dx, dy) - .014))); m.gaze[0] += dx * k; m.gaze[1] += dy * k; }
@@ -53,9 +57,11 @@ export class Score {
       case 'cut': {
         if (m.away > 0 || m.knife > 0) { m.away = Math.max(0, m.away - dt / .9); m.knife = Math.max(0, m.knife - dt / 1.1); if (m.knife > .04) { this.want = 0; break; } m.knife = 0; }
         /* left alone it shows itself, slowly, and gives the knife back at the first touch */
-        if (!this.held && this.idle > 4.5) this.want = clamp(this.want + dt * .24);
-        const was = m.cut; if (this.want > 0) { const pull = this.want - m.cut; m.cut += clamp(pull * 7, 0, .95) * dt * (1.15 - .35 * m.cut); }
-        if (this.want > .93 && m.cut > .93) m.cut += dt * .9;
+        if (!this.held && this.idle > 4.5) this.want = clamp(this.want + dt * .24 * Math.sqrt(this.temper.knife));
+        /* a harder metal holds the edge, lets it go and holds it again */
+        const was = m.cut, hold = this.temper.knife * (1 - this.temper.sticks * .55 * Math.max(0, Math.sin(m.cut * 31 + 1)) ** 2);
+        if (this.want > 0) { const pull = this.want - m.cut; m.cut += clamp(pull * 7, 0, .95) * dt * (1.15 - .35 * m.cut) * hold; }
+        if (this.want > .93 && m.cut > .93) m.cut += dt * .9 * this.temper.knife;
         if (was < .02 && m.cut >= .02) w.cue('cut');
         if (m.cut >= 1) { m.cut = 1; w.cue('tile', .6); m.pieceAge = 0; m.age = 0; this.turn = 1.6; this.fallen = 0; this.go('free'); }
         break;
@@ -88,14 +94,21 @@ export class Score {
           if (m.fall > .0112) { m.float = [-.012 + m.aim, -.018]; m.afloat = .001; w.pool.push(m.float[0], m.float[1], -.0030, .0066); w.cue('drop2', 1); this.vx = .02; this.vy = .045; }
         }
         if (m.afloat > 0) {
-          const t = m.afloat = Math.min(1, m.afloat + dt / .22); m.melt = clamp(m.melt + dt / .75 * t); this.heat = near(this.heat, .8, dt, 3);
+          const t = m.afloat = Math.min(1, m.afloat + dt / .22);
+          if (!this.temper.melts) { this.heat = near(this.heat, this.temper.loud[0], dt, 2); this.swim(dt, w); if (t >= 1 && s > .9) { this.whirl = .5; this.go('run'); } break; }
+          m.melt = clamp(m.melt + dt / .75 * t); this.heat = near(this.heat, .8, dt, 3);
           m.float[0] += this.vx * dt * .5; m.float[1] += this.vy * dt * .5; w.pool.push(m.float[0], m.float[1], -.00010 * (1 + this.rnd()), .0050); w.feed(dt, m.float[0], m.float[1], this.vx, this.vy, R0 * 1.1, this.heat);
           if (m.melt >= 1) { m.ball = { x: m.float[0], y: m.float[1], r: R0, heat: 1 }; this.spin = 1.4; this.go('run'); }
         }
         break;
       }
       case 'run': {
-        const b = m.ball!, left = 1 - s / RUN; if (m.away < 1) m.away = clamp(m.away + dt / .8);
+        if (m.away < 1) m.away = clamp(m.away + dt / .8);
+        if (!this.temper.melts) {
+          const [mid, swing] = this.temper.loud, rest = 1 - s / this.temper.secs; m.left = Math.cbrt(clamp(rest * 1.02)); this.heat = near(this.heat, (mid + swing * Math.sin(m.time * 1.7)) * (.45 + .55 * m.left), dt, 3);
+          this.swim(dt, w); if (rest <= 0) { m.left = 0; this.heat = 0; this.go('calm'); } break;
+        }
+        const b = m.ball!, left = 1 - s / this.temper.secs;
         if (left <= 0) { m.ball = null; this.heat = 0; w.pool.push(b.x, b.y, -.0016, .0046); w.cue('pop', .7); this.go('calm'); break; }
         b.r = R0 * Math.cbrt(clamp(left * 1.05)); this.heat = near(this.heat, .55 + .45 * Math.sin(m.time * 2.3) ** 2, dt, 3); b.heat = this.heat;
         /* the gas pushes it from one side and then another; the walls and the water's slope turn it */
@@ -114,10 +127,23 @@ export class Score {
       }
       case 'calm': if (s > 4.2) {
         /* the tile is out of sight now: the stick is turned to a grey end, the tools lie aside */
-        const { time, near: n, gaze } = m; Object.assign(m, rest(), { time, near: n, gaze, look: 1, away: 1, knife: 1 }); this.want = this.lower = this.across = this.last = 0; this.rounds++; this.go('back');
+        const { time, near: n, gaze } = m; Object.assign(m, rest(), { rides: this.temper.rides, close: this.temper.close, time, near: n, gaze, look: 1, away: 1, knife: 1 }); this.want = this.lower = this.across = this.last = 0; this.rounds++; this.go('back');
       } break;
       case 'back': m.look = 1 - clamp(s / 2.2); if (s >= 2.2) { m.look = 0; this.idle = 0; this.go('cut'); } break;
     }
+  }
+  /** the slice that has not melted: the gas under it nudges it about and turns it, slowly enough for a finger to catch it up */
+  private swim(dt: number, w: World): void {
+    const m = this.m, [least, chance] = this.temper.push, n = 2, h = dt / n, f = m.float;
+    for (let i = 0; i < n; i++) {
+      this.spin += (this.rnd() - .5) * 22 * h + .9 * Math.sin(m.time * .7) * h; const push = least + chance * this.rnd(), [gx, gy] = w.pool.slope(f[0], f[1]), r = Math.hypot(f[0], f[1]) || 1e-4, wall = Math.max(0, r - (SHORE - .018)), k = this.temper.drag;
+      this.vx += (Math.cos(this.spin) * push - f[0] * 1.5 - gx * 1.2 - this.vx * k - f[0] / r * wall * 90 - Math.sign(f[0]) * Math.max(0, Math.abs(f[0]) - this.wide + .016) * 60) * h;
+      this.vy += (Math.sin(this.spin) * push - (f[1] - .010) * 1.9 - gy * 1.2 - this.vy * k - f[1] / r * wall * 90 + Math.max(0, -.016 - f[1]) * 50) * h;
+      this.whirl += ((this.rnd() - .5) * 6 - (this.whirl - .25 * Math.sin(m.time * .5)) * 1.1) * h;
+      f[0] += this.vx * h; f[1] += this.vy * h; m.turn += this.whirl * h; const q = Math.hypot(f[0], f[1]); if (q > SHORE) { f[0] *= SHORE / q; f[1] *= SHORE / q; this.vx *= -.3; this.vy *= -.3; }
+    }
+    const R = .0047 * m.left; w.pool.push(f[0], f[1], -.00006 * (dt * 60) * (.2 + this.rnd()) * (.4 + this.heat), R * 1.25); w.pool.mark(f[0], f[1], dt * 3.5, R * 1.6);
+    w.feed(dt, f[0], f[1], this.vx, this.vy, R * 1.06, this.heat * 2.6, this.heat * .55);
   }
   private x(): number { return -.012 + this.m.aim; }
   private y(): number { return -.125 + .107 * ease(this.m.carry - 1); }
