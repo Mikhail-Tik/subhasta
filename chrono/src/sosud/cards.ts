@@ -38,7 +38,8 @@ float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f)
 `;
 export const TAKE = /* glsl */ `
 uniform mat4 seat; varying vec3 Q;
-vec3 undo(vec3 c) { return c * c * c * 12.; }
+/* 9,1 вместо 12: плёнка «Натрия» светлее Blender, с этим множителем страница и снимок одного тона */
+vec3 undo(vec3 c) { return c * c * c * 9.1; }
 vec2 at(vec4 rect) { vec4 q = seat * vec4(Q, 1.); return (q.xy / q.w * .5 + .5 - rect.xy) / (rect.zw - rect.xy); }
 /* свет вещи уже умножен на её плотность: блик на стекле прозрачен и всё же светит */
 vec4 card(sampler2D m, vec2 u) { vec4 c = texture2D(m, u); vec2 e = step(vec2(0.), u) * step(u, vec2(1.)); return vec4(undo(c.rgb) * smoothstep(0., .02, c.a), c.a) * e.x * e.y; }

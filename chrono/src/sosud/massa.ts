@@ -7,7 +7,7 @@ export const massa: Thing = {
     figures: [
       { value: '0,20', unit: 'г меди', means: 'Столько стружки было в сосуде', src: 'nashe' },
       { value: '0,05', unit: 'г кислорода', means: 'Медь взяла его из воздуха внутри', src: 'nashe' },
-      { value: '0,25', unit: 'г оксида', means: 'Ровно сумма: 0,20 + 0,05', src: 'nashe' },
+      { value: '0,25', unit: 'г оксида', means: 'Ровно сумма: 0,20\u00a0+\u00a00,05', src: 'nashe' },
       { value: '0', unit: 'г разницы', means: 'Пока стекло цело, стрелка стоит', src: 'otchet' },
     ],
     formula: { text: '2Cu + O₂ = 2CuO', means: 'Коснись Cu или O: они отзовутся в сосуде.', src: 'cuo' },

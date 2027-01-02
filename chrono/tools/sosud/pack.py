@@ -12,8 +12,10 @@ def read(f):
 none = read(src + '/dark-none.exr')[..., :3] if os.path.exists(src + '/dark-none.exr') else None
 for f in sorted(glob.glob(src + '/*.exr')):
     key = os.path.basename(f)[:-4]; e = json.load(open(f[:-4] + '.json'))
-    if key == 'dark-none': continue
+    if key in ('dark-none', 'window'): continue
     a = read(f); h, w = a.shape[:2]
+    if key == 'back' and os.path.exists(src + '/window.exr'):        # the pane with him in it, drawn again by itself
+        p = read(src + '/window.exr'); r = json.load(open(src + '/window.json'))['rect']; y = round((1 - r[3]) * h); x = round(r[0] * w); a[y:y + p.shape[0], x:x + p.shape[1]] = p[:h - y, :w - x]
     if key.startswith('dark'):                 # how much of the light is left when the arm is there
         k = np.clip((a[..., :3].mean(-1) + .004) / ((none if none is not None else a[..., :3]).mean(-1) + .004), 0, 1); Image.fromarray((k * 255 + .5).astype(np.uint8)).save(f'{to}/{key}.webp', quality=80, method=6)
     else:

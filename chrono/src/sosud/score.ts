@@ -73,7 +73,7 @@ export class Score {
     if (p === 'crack' && s.press > .97) { this.vessel.crack(); this.cue('tick'); this.cue('hiss'); this.go('enter'); }
     if (p === 'enter') { this.vessel.flow(1 - Math.exp(-dt / 1.5)); if (this.since > SECONDS.enter) { this.vessel.flow(1); this.go('end'); } }
     /* рука видна, пока держит крючок */
-    const want = p === 'hang' || p === 'carry' || p === 'burn' || p === 'guess' || p === 'back' ? 1 : 0; this.hand += (want - this.hand) * (1 - Math.exp(-dt * (want ? 7 : 5)));
+    const want = p === 'hang' || p === 'carry' || p === 'burn' || p === 'back' ? 1 : 0; this.hand += (want - this.hand) * (1 - Math.exp(-dt * (want ? 7 : 5)));
   }
   /** сколько шипит в трещине, 0..1 */
   get hiss(): number { return this.phase === 'enter' ? clamp((1 - this.vessel.pressure) / .14) : 0; }

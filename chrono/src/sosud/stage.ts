@@ -24,7 +24,7 @@ export const globeAt = (s: Score, to = new T.Vector3()): T.Vector3 => (s.phase =
 type Look = [T.Vector3, number, T.Vector3, number];
 const L = (x: number, y: number, z: number, f: number, px = x, py = y, pz = z, pf = f): Look => [new T.Vector3(x, y, z), f, new T.Vector3(px, py, pz), pf];
 export const LOOKS = {
-  self: L(.02, .74, .33, 31, .005, .74, .345, 42), seal: L(STAND.x + .020, STAND.y, STAND.z + WORLD.tip - .020, 13, STAND.x + .012, STAND.y, STAND.z + WORLD.tip - .030, 19), hang: L(.165, .10, .212, 34, .150, .10, .205, 43),
+  self: L(.02, .74, .33, 31, .004, .74, .365, 36), seal: L(STAND.x - .006, STAND.y, STAND.z + WORLD.tip - .020, 13, STAND.x + .012, STAND.y, STAND.z + WORLD.tip - .030, 19), hang: L(.165, .10, .212, 34, .150, .10, .205, 43),
   fire: L(-.085, 0, .185, 35, -.165, 0, .165, 43), arc: L(PIVOT.x, PIVOT.y, PIVOT.z - .188, 17, PIVOT.x, PIVOT.y, PIVOT.z - .180, 24), crack: L(.155, .10, .235, 29, .150, .10, .215, 39),
 } satisfies Record<string, Look>;
 
@@ -39,13 +39,13 @@ export async function stage(root: HTMLElement, signal: AbortSignal, fixed = 0) {
   const add = <M extends T.Object3D>(o: M): M => { scene.add(o); return o; }, blank = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); blank.needsUpdate = true;
 
   /* комната: свечи и угли горят каждый по-своему, тень руки идёт за рукой */
-  const far = v(WORLD.at), room = add(new T.Mesh(quad([0, 0, 1, 1], far), new T.ShaderMaterial({ vertexShader: VERTEX, depthTest: false, depthWrite: false, uniforms: { seat: { value: VIEW }, back: { value: map.back }, fire: { value: map.fire }, corner: { value: map.corner }, rf: { value: new T.Vector4(...entry('fire').rect) }, rc: { value: new T.Vector4(...entry('corner').rect) },
+  const far = v(WORLD.at), room = add(new T.Mesh(quad([0, 0, 1, 1], far, .35), new T.ShaderMaterial({ vertexShader: VERTEX, depthTest: false, depthWrite: false, uniforms: { seat: { value: VIEW }, back: { value: map.back }, fire: { value: map.fire }, corner: { value: map.corner }, rf: { value: new T.Vector4(...entry('fire').rect) }, rc: { value: new T.Vector4(...entry('corner').rect) },
     near: { value: 0 }, wick: { value: 1 }, glow: { value: 1 }, time: { value: 0 }, darkA: { value: blank }, darkB: { value: blank }, dk: { value: 0 }, arm: { value: 0 } }, fragmentShader: /* glsl */ `${TAKE} uniform sampler2D back, fire, corner, darkA, darkB; uniform vec4 rf, rc; uniform float near, wick, glow, time, dk, arm;
-void main() { vec2 u = at(vec4(0., 0., 1., 1.)), f = at(rf), k = at(rc); vec3 c = undo(texture2D(back, u).rgb);
+void main() { vec2 uu = at(vec4(0., 0., 1., 1.)), u = clamp(uu, .001, .999), f = at(rf), k = at(rc); vec3 c = undo(texture2D(back, u).rgb);
   vec2 e = smoothstep(vec2(0.), vec2(.05), k) * smoothstep(vec2(0.), vec2(.05), 1. - k); if (near > 0.) c = mix(c, undo(texture2D(corner, k).rgb), e.x * e.y * near);
   vec2 g = smoothstep(vec2(0.), vec2(.06), f) * smoothstep(vec2(0.), vec2(.06), 1. - f); float ee = (f.x < .06 ? 1. : g.x) * (f.y < .06 ? 1. : g.y); vec3 w = undo(texture2D(fire, clamp(f, .001, .999)).rgb) * ee;
   float breath = .86 + .28 * noise(f * vec2(26., 22.) + vec2(time * .22, -time * .35)) ; w *= mix(1., breath, smoothstep(.05, .5, max(w.r, w.g)));
-  float d = mix(1., mix(texture2D(darkA, u).r, texture2D(darkB, u).r, dk), arm); gl_FragColor = vec4((c * wick + w * glow) * d, 1.); }` }))); room.renderOrder = 0; room.frustumCulled = false; room.geometry.computeBoundingSphere();
+  float d = mix(1., mix(texture2D(darkA, u).r, texture2D(darkB, u).r, dk), arm); gl_FragColor = vec4((c * wick + w * glow) * d * exp(-14. * length(uu - u)), 1.); }` }))); room.renderOrder = 0; room.frustumCulled = false; room.geometry.computeBoundingSphere();
 
   const pan = add(card('pan', map.pan!, PIVOT, 20)), beam = add(card('beam', map.beam!, PIVOT, 30)), hook = add(card('hook', map.hook!, v(WORLD.hook), 40));
   const hung = add(card('flask-hang-0', map['flask-hang-0']!, HUNG, 50, map['flask-hang-1'], true)), coal = add(card('flask-coal-0', map['flask-coal-0']!, v(WORLD.heated), 51, map['flask-coal-1'], true));
@@ -56,7 +56,7 @@ void main() { vec2 u = at(vec4(0., 0., 1., 1.)), f = at(rf), k = at(rc); vec3 c 
   /* пламя низкой свечи: само стоит, а трубка кладёт его на бок остриём к стеклу */
   const flame = add(new T.Mesh(new T.PlaneGeometry(.19, .11).rotateX(Math.PI / 2), new T.ShaderMaterial({ ...OVER, blendDst: T.OneFactor, side: T.DoubleSide, uniforms: { time: { value: 0 }, blow: { value: 0 }, power: { value: 1 } }, vertexShader: 'varying vec2 P; void main() { P = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: /* glsl */ `${NOISE} varying vec2 P; uniform float time, blow, power;
 float tear(vec2 p, float len, float w, float rise) { float t = p.x / len; if (t < 0. || t > 1.) return 0.; float r = w * pow(t * 3.2, rise) * pow(1. - t, .75) * 1.25; return 1. - smoothstep(r * .45, r * 1.1, abs(p.y)); }
-void main() { vec3 c = vec3(0.); float n = noise(vec2(time * 3.1, P.y * 60.)) - .5, up = 1. - blow;
+void main() { vec3 c = vec3(0.); float n = noise(vec2(time * 3.1, P.y * 60.)) - .5, up = pow(1. - blow, 4.);
   vec2 a = vec2(P.y + .0125, P.x - .0006 + .0016 * n * max(0., P.y * 40.)); float t = clamp(a.x / .037, 0., 1.);
   c += tear(a, .037, .0058, .6) * mix(mix(vec3(.10, .16, .5), vec3(1., .46, .13), smoothstep(0., .22, t)), vec3(1., .40, .09), t) * 7.5 * up;
   vec2 b = vec2(.014 - P.x, P.y + .0008 - .0012 * sin(time * 31.) * max(0., -P.x * 9.)); float q = b.x / .100, f = .9 + .2 * noise(vec2(b.x * 300. + time * 46., time * 9.));
@@ -77,19 +77,21 @@ void main() { vec3 c = vec3(0.); float n = noise(vec2(time * 3.1, P.y * 60.)) - 
   if (!fixed) calm = new Calm(renderer.getContext() as WebGL2RenderingContext, { resize, pixels: CALM_PIXELS_4X, signal });
   resize(); addEventListener('resize', resize, { signal }); root.append(renderer.domElement);
 
+  let aside = 0; const M = new T.Matrix4(), M2 = new T.Matrix4(), rot = new T.Matrix4(), ring = new T.Vector3(), g = new T.Vector3(), end = new T.Vector3(), side = new T.Vector3(), call = { metal: 0, oxygen: 0 };
   /* взгляд идёт за делом: к цели тянет пружина, а сама цель едет вместе с сосудом */
   const eye = { at: new T.Vector3(), atV: new T.Vector3(), fov: 30, fovV: 0, born: false }, want = { at: new T.Vector3(), fov: 30 }, tmp = new T.Vector3(), tmp2 = new T.Vector3();
   const pick = (k: keyof typeof LOOKS, w = 1): void => { const p = root.clientWidth < root.clientHeight ? 2 : 0, [a, f] = [LOOKS[k][p] as T.Vector3, LOOKS[k][p + 1] as number]; tmp2.copy(a).sub(EYE).normalize(); if (w >= 1) { want.at.copy(tmp2); want.fov = f; } else { want.at.lerp(tmp2, w); want.fov += (f - want.fov) * w; } };
+  /** в дороге взгляд держит и сосуд */
+  const along = (k: number): void => { want.at.lerp(tmp2.copy(ring).addScaledVector(RING, -.45).sub(EYE).normalize(), k); };
   function gaze(s: Score, dt: number): void {
     const w = s.seen.way, p = s.phase;
-    if (p === 'self') pick('self'); else if (p === 'seal') pick('seal'); else if (p === 'hang') { pick('seal'); pick('hang', ease(w * 1.7)); } else if (p === 'even' || p === 'same') pick('hang');
-    else if (p === 'carry' || p === 'back') { pick('hang'); pick('fire', ease(w * 1.25)); } else if (p === 'burn') { pick('fire'); want.fov *= 1 - .24 * ease(s.since / 2.2); want.at.lerp(tmp2.copy(v(WORLD.heated)).setZ(WORLD.heated[2] + .02).sub(EYE).normalize(), .8 * ease(s.since / 2.2)); } else if (p === 'guess') pick('arc'); else pick(p === 'crack' ? 'crack' : 'hang');
+    if (p === 'self') pick('self'); else if (p === 'seal') pick('seal'); else if (p === 'hang') { pick('seal'); pick('hang', ease(w * 1.5)); along(.30); } else if (p === 'even' || p === 'same') pick('hang');
+    else if (p === 'carry' || p === 'back') { pick('hang'); pick('fire', ease((w - .12) / .80)); along(.42 * Math.sin(Math.PI * clamp(w))); } else if (p === 'burn') { pick('fire'); want.fov *= 1 - .24 * ease(s.since / 2.2); want.at.lerp(tmp2.copy(v(WORLD.heated)).setZ(WORLD.heated[2] + .02).sub(EYE).normalize(), .8 * ease(s.since / 2.2)); } else if (p === 'guess') pick('arc'); else pick(p === 'crack' ? 'crack' : 'hang');
     if (!eye.born) { eye.at.copy(want.at); eye.fov = want.fov; eye.born = true; }
     const K = p === 'seal' && s.since < 3 ? 2.1 : 3.4, n = Math.max(1, Math.ceil(dt * 120)), d = dt / n;
     for (let i = 0; i < n; i++) { tmp.copy(want.at).sub(eye.at).multiplyScalar(K * K).addScaledVector(eye.atV, -2 * K); eye.atV.addScaledVector(tmp, d); eye.at.addScaledVector(eye.atV, d); eye.fovV += ((want.fov - eye.fov) * K * K - 2 * K * eye.fovV) * d; eye.fov += eye.fovV * d; }
   }
 
-  let aside = 0; const M = new T.Matrix4(), M2 = new T.Matrix4(), rot = new T.Matrix4(), ring = new T.Vector3(), g = new T.Vector3(), end = new T.Vector3(), side = new T.Vector3(), call = { metal: 0, oxygen: 0 };
   const set = (o: T.Object3D, m: T.Matrix4): void => { o.matrix.copy(m); o.matrixWorldNeedsUpdate = true; }, shift = (o: T.Object3D, d: T.Vector3): void => set(o, M2.makeTranslation(d.x, d.y, d.z));
   /** вещь висит на кольце: сдвинуть её кольцо из `from` в `to` и качнуть вокруг него */
   const hang = (o: T.Object3D, from: T.Vector3, to: T.Vector3, a: number): void => { M.makeTranslation(to.x, to.y, to.z); M.multiply(rot.makeRotationZ(turn(from) - turn(to))); M.multiply(rot.makeRotationY(a)); M.multiply(M2.makeTranslation(-from.x, -from.y, -from.z)); set(o, M); };
@@ -112,17 +114,17 @@ void main() { vec3 c = vec3(0.); float n = noise(vec2(time * 3.1, P.y * 60.)) - 
     const sealing = p === 'self' || p === 'seal', carried = !s.hung && !sealing, first = p === 'hang';
     /* шар */
     if (carried) globeAt(s, g); else if (sealing) g.copy(STAND); else g.copy(HUNG).add(end); ring.copy(g).add(RING);
-    const lift = carried ? ease(s.hand * 1.2) : 1, near = first ? 0 : carried ? ease((way - .55) / .45) : 0, left = first ? 1 - ease((way - .1) / .6) : 0, sw = s.hung ? s.swing * .35 : s.swing;
+    const lift = carried ? ease(s.hand * 1.2) : 1, kept = p === 'guess' || p === 'back' ? lift : 1, near = first ? 0 : carried ? ease((way - .55) / .45) : 0, left = first ? 1 - ease((way - .1) / .6) : 0, sw = s.hung ? s.swing * .35 : s.swing;
     const look3 = (o: Mesh, from: T.Vector3, show: number): void => { o.visible = show > .003; if (!o.visible) return; hang(o, tmp2.copy(from).add(RING), ring, sw); const u = o.material.uniforms; u.show!.value = show; u.mix_!.value = s.burnt; u.metal!.value = call.metal; u.light!.value = 1; };
-    look3(hung, HUNG, sealing ? 0 : (1 - near) * (1 - left)); look3(coal, v(WORLD.heated), near); look3(stood, STAND, first ? left * lift : 0);
+    look3(hung, HUNG, sealing ? 0 : (1 - near) * (1 - left) * kept); look3(coal, v(WORLD.heated), near * kept); look3(stood, STAND, first ? left * lift : 0);
     const i = Math.min(SEAL - 2, Math.floor(s.seen.pull * (SEAL - 1))), tu = tail.material.uniforms; tail.visible = body.visible = sealing || first && lift < 1; tu.A!.value = map[`seal-${two(i)}`]; tu.B!.value = map[`seal-${two(i + 1)}`]; tu.mix_!.value = sealing ? s.seen.pull * (SEAL - 1) - i : 1; tu.show!.value = body.material.uniforms.show!.value = sealing ? 1 : 1 - lift;
     tu.light!.value = 1; /* до огня стекло холодное: первые кадры ещё не светятся */
     /* пинцеты */
     const up = .028 * Math.max(0, s.seen.pull - .18) ** 1.3, come = sealing ? ease((s.since - (p === 'seal' ? .5 : 99)) / 1.2) : 1 - ease(s.since / .8); grip.visible = (p === 'seal' || first) && come > .004; grip.material.uniforms.show!.value = Math.min(1, come * 3); shift(grip, tmp.set(.09 * (1 - come), -.03 * (1 - come), up + .10 * (1 - come)));
     const q = p === 'crack' ? ease(s.since / 1.2) : p === 'enter' ? 1 - ease((s.since - .35) / 1.1) : 0, d = 1 - s.seen.press; nip.visible = q > .004; nip.material.uniforms.show!.value = Math.min(1, q * 2); shift(nip, tmp.set(.030 * d + .08 * (1 - q), -.012 * d, .020 * d + .09 * (1 - q)).add(end));
     /* рука: два ближних снимка из пути, каждый поставлен туда, где сосуд сейчас */
-    const w = first ? 'A' : 'B', n = FRAMES[w] - 1, x = clamp(way) * n, j = Math.min(n - 1, Math.floor(x)), f = ease((x - j - .25) / .5), out = 1 - s.hand;
-    for (const k of ['A', 'B'] as const) hands[k].forEach((o, m) => { const on = s.hand > .01 && k === w && (m === j && f < 1 || m === j + 1 && f > 0); o.visible = on; if (!on) return; side.copy(g).sub(v(entry(`hand-${k}${m}`).at!)); side.x += .34 * out * out; side.y -= .12 * out; side.z -= .10 * out; shift(o, side); o.material.uniforms.show!.value = m === j ? 1 : f; });
+    const w = first ? 'A' : 'B', n = FRAMES[w] - 1, x = clamp(way) * n, j = Math.min(n - 1, Math.floor(x)), f = ease((x - j - .38) / .24), out = 1 - s.hand;
+    for (const k of ['A', 'B'] as const) hands[k].forEach((o, m) => { const on = s.hand > .01 && k === w && (m === j && f < 1 || m === j + 1 && f > 0); o.visible = on; if (!on) return; side.copy(ring); side.x += .34 * out * out; side.y -= .12 * out; side.z -= .10 * out; hang(o, tmp2.copy(v(entry(`hand-${k}${m}`).at!)).add(RING), side, 0); o.material.uniforms.show!.value = m === j ? 1 : f; });
     const ru = room.material.uniforms; ru.darkA!.value = map[`dark-${w}${j}`]; ru.darkB!.value = map[`dark-${w}${j + 1}`]; ru.dk!.value = f; ru.arm!.value = ease(s.hand); ru.near!.value = sealing ? 1 : first ? 1 - ease(way * 2.2) : 0; ru.wick!.value = wick; ru.glow!.value = glow; ru.time!.value = t;
     const fu = flame.material.uniforms; fu.time!.value = t; fu.blow!.value = s.blow; fu.power!.value = wick;
     const su = sparks.material.uniforms; su.time!.value = t; su.size!.value = h / (2 * Math.tan(camera.fov * Math.PI / 360)); su.power!.value = p === 'burn' ? .95 : .35;

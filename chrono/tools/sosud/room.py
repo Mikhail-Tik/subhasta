@@ -339,15 +339,16 @@ def himself():
     for o in new: bpy.data.objects.remove(o)
     white, iris = Nodes('eyewhite', Roughness=.15), Nodes('iris', Roughness=.1); white.b.inputs['Base Color'].default_value = srgb(0xd8cfc4); iris.b.inputs['Base Color'].default_value = srgb(0x2a1a10); brow = earthy('brow', 0x3a2616, 0x4a3220, 0x5a3f2a, 90, .9, .001)
     for s in (-1, 1):
-        for r, y, m in ((.0118, 0, white.m), (.0060, -.0066, iris.m)): q = lathe('he-eye', [(r * math.sin(a), -r * math.cos(a)) for a in [math.pi * i / 16 for i in range(17)]], m, (s * .0345, -.1235 + y, 1.6255), seg=32, kind='he'); keep_.append(q)
+        for r, y, m in ((.0118, 0, white.m), (.0078, -.0058, iris.m)): q = lathe('he-eye', [(r * math.sin(a), -r * math.cos(a)) for a in [math.pi * i / 16 for i in range(17)]], m, (s * .0345, -.1235 + y, 1.6255), seg=32, kind='he'); keep_.append(q)
         q = tube('he-brow', [(s * .014, -.158, 1.6435), (s * .030, -.155, 1.6485), (s * .050, -.141, 1.6435)], .0032, brow, 'he', 8, 6, lambda t: 1.1 - .7 * t, .5); keep_.append(q)
     wig = Nodes('wig', Roughness=.75); wv = wig.n('TexWave', {'Vector': wig.pos(), 'Scale': 70, 'Distortion': 4., 'Detail': 3}, bands_direction='Z'); wig.colour(wig.ramp(wv.outputs[1], (.2, 0x9a958c), (.7, 0xe8e4da))); wig.bump(wv.outputs[1], .002, .8)
     # the head of hair: a shell round the skull, open at the face, combed back from the brow
     cap = lathe('he-wig', [(.0, .128), (.030, .126), (.060, .113), (.083, .088), (.096, .052), (.100, .015), (.099, -.03), (.094, -.075), (.080, -.105)], wig.m, kind='he', seg=72, sub=1)
-    bm = bmesh.new(); bm.from_mesh(cap.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y < -.030 - 1.1 * max(0, v.co.z - .030) and v.co.z < .088], context='VERTS'); bm.to_mesh(cap.data); bm.free(); rough(cap, .006, .03, 2.); modifier(cap, 'SOLIDIFY', thickness=.010, offset=1.); solid(cap); cap.data.transform(Matrix.Translation((0, -.030, 1.622)) @ Matrix.Diagonal((.93, 1.16, 1, 1))); keep_.append(cap)
+    bm = bmesh.new(); bm.from_mesh(cap.data); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y < -.030 - 1.1 * max(0, v.co.z - .030) and v.co.z < .070 or v.co.z < -.035 and v.co.y < .045], context='VERTS'); bm.to_mesh(cap.data); bm.free(); rough(cap, .006, .03, 2.); modifier(cap, 'SOLIDIFY', thickness=.010, offset=1.); solid(cap); cap.data.transform(Matrix.Translation((0, -.030, 1.622)) @ Matrix.Diagonal((.93, 1.16, 1, 1))); keep_.append(cap)
     for s in (-1, 1):
         for i, z in enumerate((1.630, 1.600, 1.570)): r = lathe('he-curl', rounded([(0, -.042), (.018, -.042), (.021, -.03), (.021, .03), (.018, .042), (0, .042)]), wig.m, (s * (.116 + .003 * i), -.030 + .004 * i, z - .006 * i), (84, 0, s * 10), 32, wear=.002, kind='he'); keep_.append(r)
     st = mesh('he-stock', [(.066 * math.cos(a) * (1 + .1 * q), .062 * math.sin(a) * (1 + .1 * q) - .018, 1.470 + .016 * q) for q in range(4) for a in [math.tau * i / 40 for i in range(40)]], [(q * 40 + i, q * 40 + (i + 1) % 40, q * 40 + 40 + (i + 1) % 40, q * 40 + 40 + i) for q in range(3) for i in range(40)], linen, 'he'); keep_.append(st)
+    C.view_layer.update()
     M = Matrix.Translation(EYE + Vector((0, -.02, 0))) @ Matrix.Rotation(math.pi, 4, 'Z') @ Matrix.Translation(-eye)
     for o in keep_: o.matrix_world = M @ o.matrix_world; o.visible_camera = False; o.visible_shadow = False; o.visible_diffuse = False; o.visible_transmission = False
 
@@ -356,7 +357,7 @@ def lights():
     w = bpy.data.worlds.new('w'); C.scene.world = w; w.use_nodes = True; bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = (.030, .040, .062, 1); bg.inputs[1].default_value = .06
     a = bpy.data.lights.new('sidelight', 'AREA'); a.energy = 8.; a.size = .5; a.color = (.52, .66, 1.); o = bpy.data.objects.new('sidelight', a); link(o, 'candlelight'); o.location = (-1.0, -.35, .95); o.rotation_euler = (Vector((0, 0, .15)) - o.location).to_track_quat('-Z', 'Y').to_euler()
     b_ = bpy.data.lights.new('second', 'AREA'); b_.energy = 16.; b_.size = .16; b_.color = (1., .60, .28); o = bpy.data.objects.new('second', b_); link(o, 'candlelight'); o.location = (.74, -.52, .62); o.rotation_euler = (Vector((.0, 0, .12)) - o.location).to_track_quat('-Z', 'Y').to_euler()
-    L = bpy.data.lights.new('onhim', 'AREA'); L.energy = 9.; L.size = .25; L.color = (1., .66, .36); o = bpy.data.objects.new('onhim', L); link(o, 'candlelight'); o.location = (.50, .12, .42); o.rotation_euler = (EYE - o.location).to_track_quat('-Z', 'Y').to_euler()
+    L = bpy.data.lights.new('onhim', 'AREA'); L.energy = 20.; L.size = .25; L.color = (1., .66, .36); o = bpy.data.objects.new('onhim', L); link(o, 'candlelight'); o.location = (.50, .12, .42); o.rotation_euler = (EYE - o.location).to_track_quat('-Z', 'Y').to_euler()
     hc = bpy.data.collections.get('he') or bpy.data.collections.new('he'); hc.name in C.scene.collection.children or C.scene.collection.children.link(hc); o.light_linking.receiver_collection = hc; o.visible_camera = o.visible_glossy = o.visible_transmission = False
     f = bpy.data.lights.new('bed', 'AREA'); f.energy = .8; f.shape = 'DISK'; f.size = .15; f.color = (1., .40, .10); o = bpy.data.objects.new('bed', f); link(o, 'fire'); o.location = COALS + Vector((0, 0, .004)); o.rotation_euler = (math.pi, 0, 0); o.visible_camera = False; o.visible_glossy = False; o.visible_transmission = False
 
@@ -512,6 +513,7 @@ def plates(out, jobs, scale, spp):
                 seen(('hand',)); key = 'hand-%s%d' % (job[1], i); shoot(out, key, cam, int(spp * .6), scale * .66, bounds('hand', cam), True, at=list(g), t=t)
                 # what the arm takes from the table's light, small and soft
                 seen(still); shoot(out, 'dark-%s%d' % (job[1], i), cam, 24, .11, None, at=list(g), t=t)
+        if job == 'window': only_light('candle'); seen(still); shoot(out, 'window', cam, spp, scale, [.36, .62, .56, .93])
         if job == 'plain': seen(still); shoot(out, 'dark-none', cam, 24, .11)
 
 
