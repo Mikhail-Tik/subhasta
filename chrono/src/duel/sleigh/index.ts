@@ -118,7 +118,7 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
   const u = { ...m.uniforms, gust }, how = { value: new T.Vector3(9, 1.2, 0) }, carry = { value: new T.Matrix4() }, ride = { value: new T.Vector4() }, roof = (x: number, y: number, z: number): number[] => [x, z, -y];
   scene.add(airs(u, [{ at: [1.36, 1.42, 3.36], out: [.10, -1.], beat: 1.25, off: .4, size: 1.35 }, { at: [1.72, 1.20, 7.32], out: [.35, -.9], beat: 3.1, off: 1.9 }],
     [roof(-31, 66, 9.6), roof(-52, 65.5, 9.7), roof(-73, 66, 9.6), roof(20, 64, 14.6), roof(29.5, 64.4, 14.8), roof(45, 64, 10), roof(74, 64, 14.8), roof(-27, 92, 9.7), roof(-27, 124, 9.8), roof(-96, 65, 14.5), roof(108, 65, 14.5)], how, carry, ride));
-  const his = { value: new T.Vector4() }, none = { value: new T.Vector3(9, 1.2, 0) }; scene.add(airs(u, [{ at: [0, 0, 0], out: [.12, .95], beat: 2.7, off: .8, size: 1.25 }], [], none, carry, his));
+  const his = { value: new T.Vector4() }, none = { value: new T.Vector3(9, 1.2, 0) }; scene.add(airs(u, [{ at: [0, 0, 0], out: [.30, .95], beat: 3.1, off: .8, size: .72 }], [], none, carry, his));
   const grains = dust(u), thrown = clods(u, trot, ride); scene.add(grains, thrown);
   shade.draw(renderer, scene, 'near', (o) => solids.has(o)); shade.draw(renderer, scene, 'far', (o) => solids.has(o) && o.name !== 'ground');
 
@@ -173,9 +173,11 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
     now += dt; time.value = now; lens.time.value = now; gust.value = .85 + .30 * Math.sin(now * .37 + 1.1) * Math.sin(now * .83) + .20 * Math.sin(now * .19 + 2); busy.tick(dt);
     /* the driver: he keeps a trot, slackens where his passenger bids him, and stops when he has called */
     if (calledAt >= 0 && danzas.state === 2 && !rest) {                                                  /* the rods of the bridge hang every 97 cm between them. The sleigh stops, and he sets his last steps a little longer or shorter, so that his face is in the middle between two */
-      let best = 9; const zf = danzas.end, f = (3.96 - 2.11) / (4.64 - 2.11); for (let g = 5.3; g <= 6.5; g += .05) { const u = (((-(zf + (1 - f) * Math.sqrt(g * g - 6.8)) - 1.19) / .967) % 1 + 1) % 1, d = (u - .5) * .967, cost = Math.abs(d) + .12 * Math.abs(g - 5.6); if (cost < best) { best = cost; rest = g; danzas.more = d; } }
+      /* (and so that after his step towards the sleigh it is between two again, and he is not nearer than five metres) */
+      let best = 9; const zf = danzas.end, [sx, sz] = Passer.STEP, rod = 3.96, at = 2.11, x1 = 4.64, f1 = (rod - at) / (x1 - at), f2 = (rod - at) / (x1 + sx - at), off = (z1: number): number => ((((-z1 - 1.19) / .967) % 1 + 1) % 1 - .5) * .967;
+      for (let g = 5.6; g <= 6.7; g += .05) { const far = Math.sqrt(g * g - 6.8), a = off(zf + (1 - f1) * far); let b = off(zf + sz + (1 - f2) * (far - sz)); if (b - a > .4835) b -= .967; if (a - b > .4835) b += .967; const m = (a + b) / 2, cost = .6 * Math.abs(m) + Math.abs(a - b) / 2 + .12 * Math.abs(g - 5.8); if (cost < best) { best = cost; rest = g; danzas.more = m; } }
     }
-    const near = Math.max(0, gap() - (calledAt >= 0 ? rest || 5.7 : 6.4)), aim = Math.min(3.35 * (1 + .55 * pace.value), Math.sqrt(2 * .95 * near));
+    const near = Math.max(0, gap() - (calledAt >= 0 ? rest || 5.8 : 6.4)), aim = Math.min(3.35 * (1 + .55 * pace.value), Math.sqrt(2 * .95 * near));
     speed += Math.max(-1.7 * dt, Math.min(.9 * dt, aim - speed)); if (speed < .03 && near < .06) speed = 0; gone += speed * dt; if (speed === 0 && stillAt < 0) stillAt = now;
     const z = START - gone, x = track(z), yaw = Math.atan2(track(z + .6) - track(z - .6), 1.2), hi = floor(x, z - 1.4), lo = floor(x, z + 1.4), rough = .35 + .65 * Math.min(1, speed / 3), k1 = 1 - Math.exp(-dt * 7);
     way.x = x; way.y += ((hi + lo) / 2 - .05 - way.y) * k1; way.yaw = yaw; way.pitch += (Math.atan2(hi - lo, 2.8) - way.pitch) * k1; way.roll += ((floor(x + .42, z) - floor(x - .42, z)) * .5 - way.roll) * k1;

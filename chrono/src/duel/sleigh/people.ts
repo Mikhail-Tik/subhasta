@@ -41,6 +41,7 @@ export class Passer {
   stop(): void { if (!this.state) this.state = 1; }
   /** once he is stopping: where his hips will be when he stands, along his way (z, he walks along it); and by how much longer or shorter his last three steps are */
   get end(): number { return this.told.from[1] + (this.base[2] + this.read('halt', 2.80).at[2]) * this.dressed.person.man.rig.size; } more = 0;
+  /** Danzas's step towards the sleigh: to the side, along the bridge, metres; how far he turns to it */ static readonly STEP: [number, number, number] = [-.22, .42, -.36];
   tick(dt: number, eye: T.Vector3, seen: (p: T.Vector3) => boolean): void {
     const { gait, tempo, from, yaw } = this.told, [a, b] = ROUND[gait], man = this.dressed.person.man, rig = man.rig; this.age += dt;
     let p: Pose; const time = this.age, id = this.told.who.looks.id;
@@ -62,11 +63,19 @@ export class Passer {
       }
       if (this.was) { this.was.t += dt * tempo; this.was.k -= dt / .30; if (this.was.k > 0) p = Passer.blend(p, Passer.shift(this.read('start', this.was.t), this.was.base), smooth(0, 1, this.was.k)); else this.was = null; }
       /* he stands, and lives: the recorded wait of another man in his trunk, his head and his arm */
+      const s1 = this.stood - end - .55, busy = this.told.sling ? smooth(-.25, .05, s1) * (1 - smooth(1.75, 2.3, s1)) : 0;
       const k = smooth(end - .7, end + .6, this.stood); if (k > 0) {
         /* the weight goes over to one leg, stays there, goes over to the other: never at the same beat. When a foot is free it steps on the spot, for it is cold */
         const T0 = time * .62 + .8 * Math.sin(time * .23 + 1), lean1 = Math.tanh(2.1 * Math.sin(T0)), going = Math.cos(T0), w = at(rig.motion, 'oldWait', 2.7 + (time * .9) % 9), w0 = at(rig.motion, 'oldWait', 2.7), names = rig.motion.bones, feet = [...p.feet];
-        for (const n of [0, 1]) { const free = n ? lean1 : -lean1, u = clamp((Math.abs(going) < .62 ? 1 : 0) * smooth(.62, .95, free), 0, 1), up = u * Math.max(0, 1 - Math.abs(going) / .62); feet[n * 4 + 1]! += k * .030 * up * up * (3 - 2 * up); feet[n * 4 + 2]! += k * .026 * Math.sin(Math.floor(T0 / Math.PI) * 2.3 + n) * smooth(-.5, .8, going * (n ? 1 : -1)); }
-        const side = .048 * k * lean1, down = -.010 * k * (1 - lean1 * lean1); p = { ...p, feet, at: plus(p.at, [side + .008 * k * wander(id, 1, time, 2.4), down, k * (.014 * wander(id, 2, time, 1.9) - .010)]), loc: p.loc.map((q0, i) => { const n = names[i]!, tip = .062 * k * lean1, q = i === 0 ? mul(q0, about(Z, tip)) : n === 'sp2' ? mul(q0, about(Z, -1.35 * tip)) : n === 'nk1' ? mul(q0, about(Z, -.25 * tip)) : q0, s = (isTrunk(n) || isArm(n) ? .85 : isHead(n) ? .4 : 0) * k; if (!s) return q; const u = w0.loc[i]!, v = w.loc[i]!, d = mul([-u[0], -u[1], -u[2], u[3]] as Q, v); return mix(q, mul(q, d), s); }) }; }
+        for (const n of [0, 1]) { const free = n ? lean1 : -lean1, u = (1 - busy) * clamp((Math.abs(going) < .62 ? 1 : 0) * smooth(.62, .95, free), 0, 1), up = u * Math.max(0, 1 - Math.abs(going) / .62); feet[n * 4 + 1]! += k * .030 * up * up * (3 - 2 * up); feet[n * 4 + 2]! += k * (1 - busy) * .026 * Math.sin(Math.floor(T0 / Math.PI) * 2.3 + n) * smooth(-.5, .8, going * (n ? 1 : -1)); }
+        const side = .048 * k * (1 - busy) * lean1, down = -.010 * k * (1 - lean1 * lean1); p = { ...p, feet, at: plus(p.at, [side + .008 * k * wander(id, 1, time, 2.4), down, k * (.014 * wander(id, 2, time, 1.9) - .010)]), loc: p.loc.map((q0, i) => { const n = names[i]!, tip = .062 * k * (1 - busy) * lean1, q = i === 0 ? mul(q0, about(Z, tip)) : n === 'sp2' ? mul(q0, about(Z, -1.35 * tip)) : n === 'nk1' ? mul(q0, about(Z, -.25 * tip)) : q0, s = (isTrunk(n) || isArm(n) ? .85 : isHead(n) ? .4 : 0) * k; if (!s) return q; const u = w0.loc[i]!, v = w.loc[i]!, d = mul([-u[0], -u[1], -u[2], u[3]] as Q, v); return mix(q, mul(q, d), s); }) }; }
+      /* he has known him: the weight goes over to the left leg, the right foot goes towards the sleigh, the whole man after it, and the left foot comes up */
+      if (this.told.sling && s1 > -.1) {
+        const d = 1 / rig.size, [X1, Z1, T1] = Passer.STEP, far = (a: number, b: number): number => smooth(a, b, s1), R = far(.30, .82), L = far(1.02, 1.52), up = (a: number, b: number): number => { const u = clamp((s1 - a) / (b - a), 0, 1); return Math.sin(Math.PI * u) ** 1.4; }, body = .18 * far(.12, .5) + .82 * far(.34, 1.22), feet = [...p.feet];
+        feet[4]! += X1 * d * R; feet[6]! += Z1 * d * R; feet[5]! += .075 * up(.28, .84); feet[7]! += T1 * 1.1 * R; feet[0]! += X1 * d * L; feet[2]! += Z1 * d * L; feet[1]! += .060 * up(1.0, 1.54); feet[3]! += T1 * .8 * L;
+        const on1 = far(0, .30) * (1 - far(.66, 1.05)), on2 = far(.72, 1.1) * (1 - far(1.5, 1.95)), turn1 = T1 * (.15 * far(.1, .4) + .85 * far(.3, 1.25)), bow = .045 * far(.1, .5) * (1 - far(.9, 1.6));
+        p = { ...p, feet, at: plus(p.at, [X1 * d * body + .050 * on1 - .030 * on2, -.006 * up(.62, 1.1) - .004 * on1, Z1 * d * body + .012 * on1]), loc: p.loc.map((q0, i) => (i === 0 ? mul(about(Y, turn1), mul(q0, mul(about(X, bow), about(Z, .035 * on1 - .03 * on2)))) : q0)) };
+      }
     }
     const G = this.group, c = Math.cos(yaw), s = Math.sin(yaw), x = p.at[0] * rig.size, z = p.at[2] * rig.size; this.here.set(from[0] + x * c + z * s, 0, from[1] - x * s + z * c); const y = this.floor(this.here.x, this.here.z); this.here.y = y + 1;
     G.visible = seen(this.here); if (!G.visible) return; const far = eye.distanceTo(this.here); man.look(far < 14 ? 1 : 2); for (const [o, fine, plain] of this.fine) o.geometry = far < 10 ? fine : plain[Math.min(man.view, plain.length - 1)]!;
