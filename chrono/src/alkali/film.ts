@@ -1,9 +1,10 @@
 import * as T from 'three';
+import { refraction } from './screen';
 import lutUrl from './plates/lut.webp?url&no-inline';
 
 /* The last look: a little light spilt round the brightest places, then Blender's own film curve from a table, then the paper's grain. */
 const vertexShader = 'varying vec2 u; void main() { u = uv; gl_Position = vec4(position.xy, 0., 1.); }';
-export async function film(renderer: T.WebGLRenderer, signal: AbortSignal) {
+export async function film(renderer: T.WebGLRenderer, signal: AbortSignal, drops?: T.Vector4) {
   const r = await fetch(lutUrl, { signal }), lut = new T.Texture(await createImageBitmap(await r.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }) as unknown as HTMLImageElement);
   lut.flipY = false; lut.minFilter = lut.magFilter = T.LinearFilter; lut.generateMipmaps = false; lut.needsUpdate = true;
   const main = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, samples: 4, stencilBuffer: true, depthBuffer: true });
@@ -21,14 +22,16 @@ vec3 look(vec3 c) {
   float b = floor(c.b), f = c.b - b; vec2 p = vec2((c.r + .5) / 1089., (c.g + .5) / 33.);
   return mix(texture2D(lut, p + vec2(b * 33. / 1089., 0.)).rgb, texture2D(lut, p + vec2(min(b + 1., 32.) * 33. / 1089., 0.)).rgb, f);
 }
+${drops ? refraction : ''}
 float h(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 void main() {
   vec3 c = texture2D(map, u).rgb + texture2D(near, u).rgb * .10 + texture2D(wide, u).rgb * .24;
   vec2 q = (u - .5) * vec2(min(aspect, 1.3), 1.); c *= 1.38 * (1. - .34 * smoothstep(.36, .92, length(q)));
+  ${drops ? 'c = throughScreen(c);' : ''}
   c = look(c); float g = h(gl_FragCoord.xy + seed * 61.) + h(gl_FragCoord.xy + seed * 61. + 17.) - 1.;
   c += g * (.0085 * (1. - .6 * c.g) + .002);
   gl_FragColor = vec4(c, 1.);
-}`, { map: { value: main.texture }, near: { value: small[0]!.texture }, wide: { value: small[2]!.texture }, lut: { value: lut }, seed: { value: 0 }, aspect: { value: 1 } });
+}`, { drops: { value: drops }, map: { value: main.texture }, near: { value: small[0]!.texture }, wide: { value: small[2]!.texture }, lut: { value: lut }, seed: { value: 0 }, aspect: { value: 1 } });
   const run = (m: T.ShaderMaterial, to: T.WebGLRenderTarget | null): void => { quad.material = m; renderer.setRenderTarget(to); renderer.render(scene, camera); };
   return {
     main,

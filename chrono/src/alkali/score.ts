@@ -157,9 +157,28 @@ export class Score {
         const b = m.ball!, left = 1 - s / this.temper.secs;
         if (this.temper.fire) this.flame = ease(left / .055) * (.87 + .09 * Math.cos(s * 15) + .04 * Math.sin(s * 33));
         if (left <= 0) {
+          const burst = this.temper.fire?.burst;
           if (this.temper.fire) m.float = [b.x, b.y];
-          m.ball = null; this.heat = 0; w.pool.push(b.x, b.y, -.0016, .0046); w.cue('pop', .7); this.go('calm'); break; }
+          if (burst) {
+            for (const dx of [-1, 0, 1]) w.feed(.047, b.x + .002 * dx, b.y, dx * .08, .02, .005, .02, 1.3);
+          }
+          m.ball = null; this.heat = 0; this.flame = 0;
+          w.pool.push(b.x, b.y, burst ? -.0038 : -.0016, burst ? .0062 : .0046);
+          w.cue('pop', burst ? 1 : .7); this.go('calm'); break;
+        }
         b.r = R0 * Math.cbrt(clamp(left * 1.05)); this.heat = near(this.heat, this.temper.loud[0] + this.temper.loud[1] * Math.sin(m.time * 2.3) ** 2, dt, 3); b.heat = this.heat;
+        if (this.temper.fire?.burst && this.temper.secs - s < .32) {
+          // Gas thrust dies away first. The bead comes to rest before the last pocket ignites.
+          const glide = ease((this.temper.secs - s - .105) / .215);
+          this.vx *= Math.exp(-24 * dt * (1 - glide));
+          this.vy *= Math.exp(-24 * dt * (1 - glide));
+          b.x += this.vx * glide * dt; b.y += this.vy * glide * dt;
+          b.r = Math.max(b.r, .00115);
+          this.flame = .16 + .66 * glide;
+          this.heat *= .22 + .78 * glide;
+          w.feed(dt, b.x, b.y, this.vx, this.vy, b.r, this.heat);
+          break;
+        }
         /* the gas pushes it from one side and then another; the walls and the water's slope turn it */
         const n = 3, h = dt / n;
         for (let i = 0; i < n; i++) {
@@ -174,7 +193,9 @@ export class Score {
         w.feed(dt, b.x, b.y, this.vx, this.vy, b.r, this.heat);
         break;
       }
-      case 'calm': if (s > 4.2) {
+      case 'calm': if (this.temper.fire?.burst && s < .29) {
+        w.feed(dt, m.float[0], m.float[1], .032, 0, .003, 0, .62 * (1 - s / .29));
+      } else if (s > 4.2) {
         /* the tile is out of sight now: the stick is turned to a grey end, the tools lie aside */
         const { time, near: n, gaze } = m; Object.assign(m, rest(), { rides: this.temper.rides, close: this.temper.close, time, near: n, gaze, look: 1, away: 1, knife: 1 }); this.want = this.lower = this.across = this.last = 0; this.rounds++; this.go('back');
       } break;

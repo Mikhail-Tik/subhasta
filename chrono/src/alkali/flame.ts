@@ -1,4 +1,6 @@
 import * as T from 'three';
+import { flash, sparks, crest } from './burst';
+import { screen } from './screen';
 import { LIGHT, NOISE } from './light';
 import { DISH } from './plates';
 import type { Stage } from './stage';
@@ -60,15 +62,16 @@ void main() {
 
 /* Boost the light already carried by the Blender plates in linear space,
  * preserving the grain, shadows and the tiny highlights of the blown rim. */
-const spill = /* glsl */ `
+const spill = (tint: readonly number[]) => /* glsl */ `
 uniform vec4 source, pulse;
-const vec3 lilac = vec3(.74,.22,1.);
+const vec3 lilac = vec3(${tint.map(x => x.toFixed(4)).join(',')});
+${crest}
 vec3 litRoom(vec3 base, vec3 p) {
   vec3 d = source.xyz + vec3(0.,0.,.012) - p;
   float fall = .013 / (.005 + dot(d,d));
   float y = dot(base, vec3(.48,.44,.08));
   vec3 bounce = vec3(.64,.19,1.) * (base.r * .48 + vec3(.13,.31,.93) * y);
-  return base + source.w * fall * bounce * .63;
+  return base + source.w * fall * bounce * .63 + finale.y * vec3(.82,.5,.32) * fall * (y + .032);
 }
 vec3 litGlass(vec3 base, vec3 p) {
   vec3 d = source.xyz + vec3(0.,0.,.012) - p;
@@ -92,13 +95,16 @@ vec2 capillary(vec2 x, vec2 offset, float k, float phase) {
   return p/r * cos(arg) * exp(-r*42.) * smoothstep(.0027,.005,r);
 }
 vec2 surfaceSlope(vec2 p) {
-  return source.w * (.29 * capillary(p, vec2(0.), 1210., .4)
+  return recoil(p) + source.w * (.29 * capillary(p, vec2(0.), 1210., .4)
     + .16 * capillary(p, vec2(.009,.003), 980., 2.8)
     + .095 * capillary(p, vec2(.024,.014), 1350., 5.2));
 }
 vec3 litWater(vec3 base, vec3 p, vec3 ray, float ripple) {
   vec3 d = source.xyz - p;
   float radius = length(d.xy);
+  vec2 front = recoil(p.xy);
+  base += vec3(.75,.54,.36) * (2.1 * dot(front,front) + .54 * max(front.y,0.));
+  base += vec3(1.,.72,.43) * finale.y * exp(-radius * 100.) * 2.6;
   float fall = .00035 / (.00012 + radius * radius);
   vec3 along = ray * max(0., dot(d + vec3(0.,0.,.011),ray)) - d;
   float dist = length(vec3(along.xy, (along.z - .011) * .48));
@@ -142,16 +148,15 @@ export function flameEffects(root: HTMLElement, metal: Metal) {
   const source = new T.Vector4(0, 0, DISH.water, 0);
   // Time, relative flame size, selected reagent, radius of the contact.
   const pulse = new T.Vector4(0, 1, 0, .004);
-  const mesh = flame(source, pulse);
+  const mesh = new T.Group(), plume = flame(source, pulse);
+  const finale = new T.Vector2(-1, 0);
+  const shower = fire.burst ? sparks(source, finale) : undefined;
+  mesh.add(plume);
+  if (shower) mesh.add(shower);
   root.classList.add('al-k');
-  root.insertAdjacentHTML('beforeend', `
-    <div class="k-screen" aria-hidden="true"><i></i><b></b></div>
-    <i class="k-spark"></i><div class="k-label" role="status"></div>`);
-  const screen = root.querySelector<HTMLElement>('.k-screen')!;
-  const drop = screen.querySelector('b')!;
-  const spark = root.querySelector<HTMLElement>('.k-spark')!;
-  const label = root.querySelector<HTMLElement>('.k-label')!;
-  const point = new T.Vector3();
+  const shield = fire.screen ? screen(root) : undefined;
+  const label = document.createElement('div');
+  label.className = 'k-label'; label.setAttribute('role', 'status'); root.append(label);
   const sample: Moment = { ...rest(), look: 1, knife: 1, cut: 1, tip: 1, away: 1, carry: 2, afloat: 1,
     melt: 1, time: 2.6, near: .68, ball: { x: .009, y: .022, r: .004, heat: 0 } };
   let term: Term | undefined;
@@ -168,29 +173,23 @@ export function flameEffects(root: HTMLElement, metal: Metal) {
     const x = m.ball?.x ?? m.float[0], y = m.ball?.y ?? m.float[1];
     // At extinction, time rounding can leave a subnormal opacity (~1e-40).
     // Chromium can paint the full inset shadow white for this last frame.
-    const power = example || score.flame < 1e-6 ? 0 : score.flame;
+    const t = !example && fire.burst && score.phase === 'calm' ? score.since : -1;
+    const end = t < 0 && score.phase === 'run' && !example && fire.burst ? score.since - score.temper.secs : t;
+    const flare = flash(end);
+    finale.set(t, flare);
+    const power = Math.max(example || score.flame < 1e-6 ? 0 : score.flame, 1.14 * flare);
+    if (shower) shower.visible = t >= 0 && t < .32;
     source.set(x, y, DISH.water, power);
     pulse.x = m.time;
     pulse.w = m.ball?.r ?? .004;
     pulse.y = (.6 + .4 * Math.min(1, pulse.w / .0038)) * (.55 + .45 * power) * (1 + .064 * Math.sin(17 * m.time));
-    mesh.visible = power > 0;
-    mesh.scale.setScalar(pulse.y);
-    mesh.position.set(x - .008 * pulse.y, y, source.z + .02 * pulse.y);
-    screen.style.transform = `translateY(${(score.shield - 1) * 85}%)`;
-    screen.style.opacity = String(score.phase === 'over' ? Math.min(1, score.since * 5) : score.shield);
-    const t = score.phase === 'calm' ? score.since : -1;
-    screen.style.setProperty('--gleam', String(power * .12));
-    drop.style.opacity = String(t > .12 ? Math.min(1, (t - .12) * 18) : 0);
-    drop.style.transform = `translateY(${t * t * 1.8}px)`;
+    pulse.y = Math.max(pulse.y, 1.48 * Math.sqrt(flare));
+    plume.visible = power > 0;
+    plume.scale.setScalar(pulse.y);
+    plume.position.set(x - .008 * pulse.y, y, source.z + .02 * pulse.y);
+    shield?.update(room, score, power, t);
     label.classList.toggle('is-example', example);
-    room.draw(m, flick * (1 - .62 * power));
-    spark.hidden = t < 0 || t > .24;
-    if (!spark.hidden) {
-      point.set(x + .096 * t, y - .14 * t, DISH.water + .49 * t - 1.86 * t * t).project(room.camera);
-      spark.style.left = (point.x + 1) * 50 + '%';
-      spark.style.top = (1 - point.y) * 50 + '%';
-      spark.style.opacity = String(1 - t / .24);
-    }
+    room.draw(m, flick * (1 - .62 * power + .63 * flare));
   }
-  return { light: { mesh, source, pulse, spill: spill.replace('vec3(.74,.22,1.)', 'vec3(' + fire.tint.map(x => x.toFixed(4)).join(',') + ')') }, formula, show };
+  return { light: { mesh, source, pulse, finale, drops: shield?.drops, spill: spill(fire.tint) }, formula, show };
 }

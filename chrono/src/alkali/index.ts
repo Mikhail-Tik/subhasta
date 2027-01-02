@@ -97,7 +97,7 @@ export async function alkali(host: HTMLElement, address = 'shchelochnye'): Promi
 
   const action = () => metal.temper.fire?.screen && score.phase === 'over' && score.shield < 1 ? 'shield' : score.phase;
   function words(): void {
-    const line = score.phase === 'cut' && score.m.cut > .6 || score.phase === 'run' && (score.since < 1.2 || score.since > 7) ? undefined : SAY[score.phase], text = line ? metal.say?.[action()] ?? line[1] : '';
+    const line = score.phase === 'cut' && score.m.cut > .6 || score.phase === 'run' && (score.since < 1.2 || score.since > (metal.temper.fire?.burst ? metal.temper.secs - .65 : 7)) ? undefined : SAY[score.phase], text = line ? metal.say?.[action()] ?? line[1] : '';
     if (text === told) return; told = text; say.classList.toggle('is-on', !!line); if (line) say.innerHTML = line[0] + text;
   }
   function tick(dt: number): void {

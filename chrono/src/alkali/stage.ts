@@ -9,7 +9,7 @@ import { water } from './water';
 import { fizz } from './fizz';
 
 /** the canvas and all that is drawn on it */
-export async function stage(root: HTMLElement, signal: AbortSignal, metal: Metal, fixed = 0, light?: { mesh: T.Mesh; source: T.Vector4; pulse: T.Vector4; spill: string }) {
+export async function stage(root: HTMLElement, signal: AbortSignal, metal: Metal, fixed = 0, light?: { mesh: T.Object3D; finale: T.Vector2; drops?: T.Vector4; source: T.Vector4; pulse: T.Vector4; spill: string }) {
   const renderer = new T.WebGLRenderer({ antialias: false, alpha: false, stencil: false, powerPreference: 'high-performance' });
   renderer.outputColorSpace = T.LinearSRGBColorSpace; renderer.autoClear = false; renderer.info.autoReset = false; renderer.setClearColor(0x000000, 1);
   renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); root.dataset.drawing = 'lost'; }, { signal });
@@ -18,9 +18,9 @@ export async function stage(root: HTMLElement, signal: AbortSignal, metal: Metal
     forward: { value: 0 }, flick: { value: 1 }, time: { value: 0 }, airCut: { value: null }, airDish: { value: null },
     disc: { value: new T.Vector4() }, discFlat: { value: new T.Vector4(1, 1, 1, 0) }, rodA: { value: Array.from({ length: 4 }, () => new T.Vector4()) }, rodB: { value: Array.from({ length: 4 }, () => new T.Vector4()) },
   };
-  if (light) { scene.add(light.mesh); shared.source = { value: light.source }; shared.pulse = { value: light.pulse }; }
+  if (light) { scene.add(light.mesh); shared.finale = { value: light.finale }; shared.source = { value: light.source }; shared.pulse = { value: light.pulse }; }
   const wayOf = (): Way => (root.clientWidth < root.clientHeight ? 'p' : 'l');
-  const look = await film(renderer, signal), things = hero(shared, metal.look, light?.spill), foam = fizz(shared);
+  const look = await film(renderer, signal, light?.drops), things = hero(shared, metal.look, light?.spill), foam = fizz(shared);
   scene.add(things.own, things.glaze, foam.group);
   const ways: Partial<Record<Way, { set: Set3; pool: ReturnType<typeof water> }>> = {};
   let way = wayOf();

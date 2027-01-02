@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { PerspectiveCamera, Vector3 } from 'three';
+import { flash } from '../src/alkali/burst';
 import { DISH } from '../src/alkali/plates';
 import { seat } from '../src/alkali/pose';
 import { METALS } from '../src/alkali';
@@ -99,6 +100,23 @@ describe('калий на том же столе', () => {
     live(s, w, 6.1); expect(s.flame).toBe(0); expect(s.phase).toBe('calm');
     expect(cues.filter((c) => c === 'pop')).toHaveLength(1);
     dry(s, w, 6.6); expect(s.shield).toBe(0); expect(s.phase).toBe('cut');
+  });
+  it('перед хлопком шарик замирает, после остаётся одно световое пятно и расходится волна', () => {
+    const s = new Score(POTASSIUM), cues: string[] = [], w = world(cues);
+    above(s, w); drag(s, .35); drag(s, .35);
+    let hold: number[] | undefined;
+    live(s, w, 6.8, () => {
+      if (s.phase !== 'run' || s.since < POTASSIUM.secs - .09) return;
+      const { x, y } = s.m.ball!;
+      if (!hold) hold = [x, y];
+      expect([x, y]).toEqual(hold);
+    });
+    expect(hold).toBeDefined(); expect(s.m.float).toEqual(hold);
+    expect(w.pool.stirred).toBeGreaterThan(0);
+    expect(cues.filter(c => c === 'pop')).toHaveLength(1);
+    const samples = Array.from({ length: 140 }, (_, i) => flash((i-40)/120));
+    expect(samples.filter((x, i) => x > .5 && samples[i-1]! <= .5)).toHaveLength(1);
+    expect(samples.at(-1)).toBe(0);
   });
   it('температура плавления и плотность независимо влияют на время плавления', () => {
     const melted = (metal: typeof POTASSIUM): number => {
