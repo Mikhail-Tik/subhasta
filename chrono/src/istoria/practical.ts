@@ -16,7 +16,7 @@ const info:Record<string,[Exhibit,string,string,string]>={
  gazette:['press','Пропавшая строка','Петербург · август 1812 года','Все даты по старому стилю. Цитата приведена по изданию Богдановича. О пропуске в «Северной почте» от 31 августа, № 70, судим по его сообщению. Экземпляр газеты здесь не воспроизводится.'],
  council:['letter','Две рукописи','Россия · 1820-е годы','РВИО, «Декабристы» и «Муравьёв Никита Михайлович». У проектов были разные редакции. На листах переданы идеи, без имитации подлинного текста.'],
 };
-const su=(n:number)=>String(n).replace('.5','½')+' су';
+const su=(n:number)=>(n===.5?'½':String(n).replace('.5','½'))+' су';
 export const money=(paid:number,loaves:number,reduced=false)=>paid-loaves*(reduced?13.5:14.5);
 const counters=(labels:string[],values:number[],max:number)=>labels.map((t,i)=>`<div class="hi-counter"><span>${esc(t)}</span>
  <button class="hi-round" data-sub="${i}" aria-label="Меньше · ${esc(t)}" ${values[i]<=0?'disabled':''}>${icon('minus')}</button><strong>${values[i]}</strong>

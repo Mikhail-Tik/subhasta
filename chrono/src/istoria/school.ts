@@ -1,3 +1,5 @@
+import {seminar} from './data/seminar';
+import {tickets} from './editor';
 import './school.css';
 import { clean, shuffle } from './record';
 import { activities, type Room } from './routes';
@@ -71,7 +73,7 @@ function board(s:Story){
 const textSkill={sequence:'Восстановить ход событий и обосновать переход между ними.',find:'Выбрать свидетельство для каждого вывода и указать пределы доказательства.',match:'Связать понятия с признаками и объяснить две связи.'};
 export function teacher(ctx:Room,s:Story){
  const {host,standalone}=ctx;
- const n=s.n,extra=activities(n);
+ const n=s.n,extra=activities(n),extension=seminar[n];
  const plan=[
  ['0–4','Первая версия',s.intro+' Попросите записать догадку до показа вариантов.'],
  ['4–12','Проверка контекста','Обозначьте на карте и на линии времени место действия. '+s.at+'. Подберите в учебнике параграф по теме «'+syllabus(n).title+'». Обсудите, что можно узнать по модели «'+instrument[s.exhibit].name+'».'],
@@ -82,12 +84,16 @@ export function teacher(ctx:Room,s:Story){
  host.innerHTML=`<div class="hi-list hi-school">
  <div class="hi-eye">Учителю · ${topic(n)} · 40 минут</div><h1>${esc(s.title)}</h1>
  <div class="hi-actions"><button data-subject>${icon('search')} Урок ${n} из 102 · Сменить</button>
- <button data-board class="hi-btn">На доску ${icon('expand')}</button>${link(n,'Пройти урок')}</div>
+ <button data-board class="hi-btn">На доску ${icon('expand')}</button>${link('team/'+n,'Две команды','hi-small')}${link(n,'Пройти урок')}</div>
  <div class="hi-double"><section>
  <h2>${esc(syllabus(n).title)}</h2><p>${textSkill[s.mode]}</p>
  ${plan.map(([time,t,p])=>`<div class="hi-timing"><b>${time} <span>мин</span></b><div><h3>${t}</h3><p>${esc(p)}</p></div></div>`).join('')}
  <h3>Если нужно помочь</h3><p>${esc(s.hint)}</p>
- <h3>Усложнение</h3><p>${esc(s.bridge||'Каким новым источником можно проверить полученный вывод? Предложите два варианта и назовите их ограничения.')}</p>
+ ${extension?`<h2>${esc(extension.title)}</h2>
+ <div class="hi-eye">Углубление · вместо обсуждения или домой</div><p>${esc(extension.ask)}</p>
+ <details><summary>Ориентиры ответа</summary><p>${esc(extension.guide)}</p><small>${esc(extension.ref)}</small></details>
+ <button class="hi-small" data-print-more>Распечатать для обсуждения</button><br><br>`:''}
+ <h3>Связать с другой темой</h3><p>${esc(s.bridge||'Каким новым источником можно проверить полученный вывод? Предложите два варианта и назовите их ограничения.')}</p>
  ${s.link?link(s.link,s.link+' · '+item(s.link)!.title):''}
  </section><aside>
  <h2>Для класса</h2><p>Один экран на всех или работа в парах. Для печати достаточно чёрно-белого принтера. Ключ выводится отдельно.</p>
@@ -111,36 +117,49 @@ export function teacher(ctx:Room,s:Story){
  bind(host,'[data-copy]',el=>copyText(standalone?`Откройте «История · 8 класс» → «Уроки». Введите в поиск ${n} · «${s.title}». ${s.task} ${s.discuss}`:location.href.split('#')[0]+path(n),el));
  bind(host,'[data-print]',()=>printSheet(paper(s,false)));
  bind(host,'[data-key]',()=>printSheet(paper(s,true)));
+ if(extension)bind(host,'[data-print-more]',()=>printSheet(`<header>История · 8 класс · урок ${n} · обсуждение</header>
+  <h1>${esc(extension.title)}</h1><p>${esc(extension.ask)}</p><h2>Первый довод</h2>${blank(4)}
+  <h2>Пример или свидетельство</h2>${blank(4)}<h2>Возражение</h2>${blank(4)}<h2>Уточнённый вывод</h2>${blank(4)}
+  <footer>${esc(extension.ref)}</footer>`));
  bind(host,'[data-board]',()=>board(s));
 }
 
-const fields=[
+const localFields=[
  ['Что за вещь и где она хранится','Местный памятник, предмет, карта или запись XVIII — первой четверти XIX века. Где это можно проверить?'],
  ['Паспорт источника','Укажи название, автора, дату и место создания, музей и номер или издание и страницу. Отметь пробелы.'],
  ['Две наблюдаемые детали','Опиши, что видишь. Какую деталь легко пропустить?'],
  ['Связь с событием курса','Сопоставь с другим источником или учебником. В чём они сходятся или расходятся?'],
  ['Подпись для посетителей','В трёх предложениях объясни, о чём говорит вещь. Отдельно отметь предположение и его границы.'],
 ];
-export function project({host,save,book}:Room,n:number){
+const biography=[
+ ['Человек и эпоха','Укажи имя, годы жизни и должность или занятие. Отметь одно важное обстоятельство его времени.'],
+ ['Два источника','Укажи авторов, даты, название и страницу или музейный номер. Объясни, почему один свидетель мог не согласиться с другим.'],
+ ['Решение и его последствия','Назови один выбор, возможную альтернативу и последствия для двух разных групп.'],
+ ['Версия и возражение','Сопоставь два суждения о человеке. Приведи довод за каждое. С чем не согласен ты?'],
+ ['Твой портрет в трёх предложениях','Назови поступок, подкрепи свою оценку фактом и укажи, чего нам пока не хватает для уверенности.'],
+];
+export function project({host,save,book}:Room,n:number,person=false){
+ const fields=person?biography:localFields,field=person?'portrait':'project';
+ const title=person?'Исторический портрет':'Музей моего края';
  const s=item(n)!;
  host.innerHTML=`<div class="hi-list hi-school hi-project">${back(n,'К уроку '+n)}
- <div class="hi-eye">Музей моего края · общий черновик</div><h1>Вещь из твоего региона</h1>
- <p>Представь, что в музей заглянул класс из другого города. Что стоит показать гостям? Выбери один экспонат. Если есть только поздняя копия, укажи дату копии отдельно.</p>
+ <div class="hi-eye">${title} · общий черновик</div><h1>${person?'Человек и его выбор':'Вещь из твоего региона'}</h1>
+ <p>${person?'Выбери деятеля XVIII или начала XIX века. Покажи его современникам и сегодняшнему зрителю. В чём их оценки могут разойтись?':'Представь, что в музей заглянул класс из другого города. Что стоит показать гостям? Выбери один экспонат. Если есть только поздняя копия, укажи дату копии отдельно.'}</p>
  <p class="hi-dim">Тема для поиска · ${esc(syllabus(n).title)}. ${esc(s.discuss)}</p>
- <p>Не записывай личные данные. Черновик один на все уроки в этом браузере. На общем устройстве его увидит следующий ученик.</p>
- ${fields.map(([h,t],i)=>`<label><b>${i+1}. ${h}</b><small>${t}</small><textarea rows="3" maxlength="650" data-note="${i}">${esc(book.project[i])}</textarea></label>`).join('')}
- <div class="hi-actions"><button data-label class="hi-btn">Показать подпись</button><button data-copy>Скопировать</button><button data-project-print>Распечатать</button></div><p role="status"></p>
+ <p>Не записывай личные данные. Черновик этого проекта один на все уроки в этом браузере. На общем устройстве его увидит следующий ученик.</p>
+ ${fields.map(([h,t],i)=>`<label><b>${i+1}. ${h}</b><small>${t}</small><textarea rows="3" maxlength="650" data-note="${i}">${esc(book[field][i])}</textarea></label>`).join('')}
+ <div class="hi-actions"><button data-label class="hi-btn">Показать результат</button><button data-copy>Скопировать</button><button data-project-print>Распечатать</button></div><p role="status"></p>
  ${link('journal','В тетрадь')}</div>`;
- const state=()=>get(host,'[role=status]').textContent='Заполнено полей · '+book.project.filter(x=>x.trim()).length+' из 5';
- const value=(i:number)=>book.project[i]?.trim()||'';
+ const state=()=>get(host,'[role=status]').textContent='Заполнено полей · '+book[field].filter(x=>x.trim()).length+' из 5';
+ const value=(i:number)=>book[field][i]?.trim()||'';
  const written=()=>fields.map(([h],i)=>h+'\n'+value(i)).join('\n\n');
  host.querySelectorAll<HTMLTextAreaElement>('[data-note]').forEach(area=>area.oninput=()=>{
-  book.project=fields.map((_,i)=>get<HTMLTextAreaElement>(host,'[data-note="'+i+'"]').value.slice(0,650));save();state();
+  book[field]=fields.map((_,i)=>get<HTMLTextAreaElement>(host,'[data-note="'+i+'"]').value.slice(0,650));save();state();
  });
  state();
- bind(host,'[data-label]',()=>sheet('Музейная подпись',`<h3>${esc(value(0)||'Название экспоната')}</h3><p>${esc(value(4)||'Напиши подпись в последнем поле.')}</p><small>${esc(value(1)||'Добавь паспорт источника.')}</small><hr><p>Проверь, можно ли по описанию найти вещь, узнаёт ли посетитель конкретную деталь и различает ли он факт и догадку.</p>`));
+ bind(host,'[data-label]',()=>sheet(title,`<h3>${esc(value(0)||(person?'Имя героя':'Название экспоната'))}</h3><p>${esc(value(4)||'Напиши вывод в последнем поле.')}</p><small>${esc(value(1)||'Добавь сведения об источниках.')}</small><hr><p>Проверь, можно ли найти источник по описанию. Различает ли читатель факт и твою оценку?</p>`));
  bind(host,'[data-copy]',el=>copyText(written(),el));
- bind(host,'[data-project-print]',()=>printSheet('<header>История · 8 класс · Музей моего края</header>'+fields.map(([h,t],i)=>`<h2>${h}</h2>${value(i)?'<p>'+esc(value(i))+'</p>':'<p>'+t+'</p>'+blank()}`).join('')));
+ bind(host,'[data-project-print]',()=>printSheet('<header>История · 8 класс · '+title+'</header>'+fields.map(([h,t],i)=>`<h2>${h}</h2>${value(i)?'<p>'+esc(value(i))+'</p>':'<p>'+t+'</p>'+blank()}`).join('')));
 }
 export function journal(ctx:Room){
  const {host,save,book}=ctx,count=tally(ctx);
@@ -162,15 +181,17 @@ export function journal(ctx:Room){
  [book.labs.includes('time'),'Хронист','time','Сопоставь события'],
  [book.labs.filter(k=>k.startsWith('doc-')).length===6,'Архивист','works','Изучи шесть источников'],
  ] as const).map(([won,t,u,h])=>`<a href="${path(u)}" class="${won?'hi-won':''}">${icon(won?'medal':'compass')}<span>${t}<small>${won?'Получено':h}</small></span></a>`).join('')}</div>
+ ${link('edit','Музей · '+book.labels.length+' из '+tickets.length+' подписей')}
  <h2>Вспомнить</h2><p>${difficult.length?'В этих сюжетах пригодилась помощь или были ошибки. Можно проверить себя ещё раз.':'Для тренировки соберём до пяти коротких вопросов из разных сюжетов.'}</p>
  ${difficult.slice(0,5).map(s=>'<p>'+link(s.n,s.title)+'</p>').join('')}
  ${link('review','Начать повторение','hi-btn')}
  <h2>Музей моего края</h2>${link('project/90',book.project.some(Boolean)?'Продолжить черновик':'Составить подпись')}
+ <h2>Исторический портрет</h2>${link('portrait/100',book.portrait.some(Boolean)?'Продолжить портрет':'Написать портрет')}
  </aside></div>
- <div class="hi-storage"><p>Отметки, повторы и черновик хранятся в этом браузере, если доступна его память. На общем устройстве это общая тетрадь. Здесь нет оценок и отправки учителю.</p>
+ <div class="hi-storage"><p>Отметки, повторы и черновики хранятся в этом браузере, если доступна его память. На общем устройстве это общая тетрадь. Здесь нет оценок и отправки учителю.</p>
  <button class="hi-small" data-clear>Очистить тетрадь</button></div></div>`;
  bind(host,'[data-clear]',()=>{
-   const d=sheet('Начать заново?','<p>Исчезнут все отметки этого курса и черновик о своём крае в этом браузере. Отменить очистку нельзя.</p><div class="hi-actions"><button data-stop>Оставить</button><button class="hi-btn" data-ok>Очистить</button></div>');
+   const d=sheet('Начать заново?','<p>Исчезнут все отметки этого курса и оба черновика в этом браузере. Отменить очистку нельзя.</p><div class="hi-actions"><button data-stop>Оставить</button><button class="hi-btn" data-ok>Очистить</button></div>');
    bind(d,'[data-stop]',()=>d.close());
    bind(d,'[data-ok]',()=>{d.close();Object.assign(book,clean());save();clearRounds();journal(ctx);host.scrollTop=0});
  });

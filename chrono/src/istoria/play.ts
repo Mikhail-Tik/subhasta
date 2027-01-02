@@ -1,3 +1,4 @@
+import {seminar} from './data/seminar';
 import { block,instrument,syllabus,topic,item,isNumber } from './year';
 import type { Story } from './model';
 import { cabinet,display } from './museum';
@@ -58,6 +59,7 @@ export function lesson(ctx:Room,s:Story,repeat=false){
     <h2 tabindex="-1">Что удалось выяснить</h2><p>${esc(s.end)}</p>
     <blockquote>${esc(s.discuss)}</blockquote>
     <details><summary>Почему так</summary>${s.moves.map(([a,b,c])=>`<p><b>${esc(a)} · ${esc(b)}</b><br>${esc(c)}</p>`).join('')}</details>
+    ${seminar[n]?`<details><summary>Вопрос для исследования · ${esc(seminar[n].title)}</summary><p>${esc(seminar[n].ask)}</p><small>${esc(seminar[n].ref)}</small></details>`:''}
     ${direct?`<p class="hi-next-note">${esc(s.bridge)}</p>${link(direct.n,direct.title,'hi-btn')}`:''}
     <div class="hi-row">${isNumber(next)&&next!==direct?.n?link(next,'Урок '+next):''}${n===102?link('journal','Итоги года'):''}
     <button data-retry>${icon('rotate')} Ещё раз</button>${link('teacher/'+n,'Учителю')}</div></div>`;

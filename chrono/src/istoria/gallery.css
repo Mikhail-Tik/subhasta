@@ -1,0 +1,12 @@
+.hi-editor>.hi-eye{margin-top:1.4em}
+.hi-editor>p{max-width:48em;color:var(--dim)}
+.hi-filters{display:flex;gap:.55em;flex-wrap:wrap;padding:1em 0}
+.hi-filters button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#613c2269}
+.hi-exhibits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4vw;margin-top:1em}
+.hi-exhibits a{display:flex;align-items:center;justify-content:space-between;padding:1.3em 0;border-top:1px solid var(--hair);gap:.6em}
+.hi-exhibits a:hover,.hi-exhibits a small,.hi-exhibits a svg,.hi-reporter .hi-pairs b{color:var(--gold)}
+.hi-exhibits a b{display:block;font:600 clamp(24px,2vw,38px)/1.2 var(--ht);margin-top:.18em}
+.hi-reporter .hi-pairs{margin:1em 0}
+.hi-reporter .hi-paper h2{margin-bottom:0}
+.hi-reporter .hi-game .hi-row{margin-bottom:1.6em}
+@media(max-width:760px){.hi-exhibits{display:block}.hi-filters button{font-size:14px}.hi-reporter .hi-stage .hi-show:not(.hi-open){height:clamp(170px,22vh,290px)}}

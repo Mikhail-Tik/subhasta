@@ -113,3 +113,49 @@ describe('Тетрадь и моделирование',()=>{
   }
  });
 });
+
+import { tickets,forLesson } from '../src/istoria/editor';
+import { seminar } from '../src/istoria/data/seminar';
+import { flight } from '../src/istoria/team';
+describe('Музейные подписи, семинары и классы',()=>{
+ it('52 отдельных проверки, у каждой три варианта, достижимая тема и обоснование',()=>{
+  expect(tickets).toHaveLength(52);
+  expect(new Set(tickets.map(t=>t.id)).size).toBe(tickets.length);
+  for(const t of tickets){
+   expect(item(t.n)).toBeDefined();
+   expect(new Set(t.versions).size).toBe(3);
+   expect(t.why.length).toBeGreaterThan(25);
+   expect(t.ref.length).toBeGreaterThan(18);
+   expect(forLesson(t.n)).toContain(t);
+   expect(activities(t.n).map(a=>a.url)).toContain('edit/'+t.id);
+  }
+  const b=clean();b.labels=tickets.map(t=>t.id);b.portrait=['Александр I'];
+  expect(read(JSON.stringify(b))).toEqual(b);
+  expect(read('{"labels":["desk-0","<b>"]}').labels).toEqual([]);
+ });
+ it('углубление доступно через основной поиск, везде есть помощь для учителя',()=>{
+  expect(Object.keys(seminar)).toHaveLength(32);
+  for(const [k,v] of Object.entries(seminar)){
+   expect(item(+k)).toBeDefined();
+   expect(v.ask.length).toBeGreaterThan(30);
+   expect(v.guide.length).toBeGreaterThan(30);
+   expect(v.ref.length).toBeGreaterThan(16);
+  }
+  expect(search(cases,'Версаль').length).toBeGreaterThan(0);
+  expect(search(cases,'Шесть вёрст').map(c=>c.n)).toContain(95);
+ });
+ it('в игре по уроку проверяются все три решения, в игре по разделу темы различаются',()=>{
+  for(const n of [1,38,95,102]){
+   const play=flight(n,'lesson',52);
+   expect(play.map(t=>t.move)).toEqual([0,1,2]);
+   expect(play.every(t=>t.s.n===n)).toBe(true);
+  }
+  for(let i=0;i<blocks.length;i++){
+   const {from,to}=blocks[i];
+   const plan=flight(95,'chapter-'+i,101);
+   expect(new Set(plan.map(t=>t.s.n)).size).toBe(6);
+   expect(plan.every(t=>t.s.n>=from&&t.s.n<=to&&t.order.includes(t.move))).toBe(true);
+  }
+  for(let i=0;i<chains.length;i++)expect(flight(95,'path-'+i,43).map(t=>t.s.n)).toEqual(chains[i].steps);
+ });
+});

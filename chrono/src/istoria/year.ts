@@ -1,3 +1,5 @@
+import { forLesson } from './editor';
+import { seminar } from './data/seminar';
 import plan from './data/plan.json';
 import { world } from './data/world';
 import { peter } from './data/peter';
@@ -43,9 +45,10 @@ export const instrument:Record<Exhibit,{name:string;scenes:string[];look:string;
 };
 export const normalize=(text:string)=>text.toLocaleLowerCase('ru').replaceAll('ё','е').replace(/[«».,:;()?!—–\-]/g,' ').replace(/\s+/g,' ').trim();
 export function search(list:Story[],input:string){
- const terms=normalize(input).split(' ');
+ if(!input.trim())return list;
+ const terms=normalize(input.replace(/^\s*№\s*/, '')).split(' ');
  return list.filter(c=>{
-  const data=normalize([c.title,c.at,syllabus(c.n).title,c.intro,c.end,c.discuss,c.task,c.moves.flat().join(' '),instrument[c.exhibit].name].join(' '));
+  const data=normalize([c.title,c.at,syllabus(c.n).title,c.intro,c.end,c.discuss,c.task,c.moves.flat().join(' '),instrument[c.exhibit].name,seminar[c.n]?.title,seminar[c.n]?.ask,seminar[c.n]?.guide,...forLesson(c.n).map(t=>t.title+' '+t.at+' '+t.scene+' '+t.versions[0]+' '+t.why)].join(' '));
   return terms.every(t=>t===String(c.n)||(!/^\d{1,3}$/.test(t)&&data.includes(t)));
  });
 }

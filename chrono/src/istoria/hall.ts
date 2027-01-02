@@ -1,3 +1,4 @@
+import {tickets} from './editor';
 import {blocks,block,item,cases,search,syllabus,instrument,chains} from './year';
 import type { Exhibit, Story } from './model';
 import { cabinet,display,poster } from './museum';
@@ -94,8 +95,12 @@ export function works({host,book}:Room){
  ${card('work/gazette/95','Сверить две версии','Урок 95 · Типография','press',book.labs.includes('gazette'))}</div>
  <h2>Попробовать руками</h2><div class="hi-cases">${Object.entries(labs).filter(([id])=>id!=='gazette').map(([id,l])=>card('work/'+id+'/'+l.n,l.name,'Урок '+l.n,item(l.n)!.exhibit,book.labs.includes(id))).join('')}</div>
  <h2>Разобрать подлинный текст</h2><div class="hi-cases">${Object.entries(documents).map(([n,t])=>card('source/'+n,t,'Урок '+n,item(+n)!.exhibit,book.labs.includes('doc-'+n))).join('')}</div>
+ <h2>Подготовить выставку</h2>
+ <div class="hi-cases">${card('edit','Неверная этикетка',book.labels.length+' из '+tickets.length+' подписей','press',book.labels.length===tickets.length)}
+ ${card('portrait/100','Исторический портрет','Составить биографию','letter',book.portrait.filter(x=>x.trim()).length===5)}
+ ${card('time','В одно время','Россия и мир · 12 совпадений','compass',book.labs.includes('time'))}</div>
+ <h2>Всем классом</h2>${link('team/94','Две команды · выбрать тему','hi-btn')}
  <h2>Пройти по теме</h2><div class="hi-paths">${chains.map(c=>`<details><summary>${esc(c.title)}</summary><p>${esc(c.detail)}</p><div class="hi-step-links">${c.steps.map(i=>link(i,i+' · '+item(i)!.title)).join('')}</div></details>`).join('')}</div>
- <h2>Сравнить эпохи</h2>${link('time','В одно время · Россия и мир','hi-btn')}
  <h2>Исследовать свой край</h2>${link('project/90','Составить музейную подпись','hi-btn')}
  <h2>Коллекция в 3D</h2><div class="hi-cases">${Object.entries(instrument).map(([k,info])=>card('see/'+k,info.name,'Реконструкция',k as Exhibit,false)).join('')}</div></div>`;
 }

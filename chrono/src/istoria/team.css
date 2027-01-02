@@ -1,0 +1,26 @@
+.hi-classroom{min-height:100%;background:radial-gradient(ellipse at 90% 18%,#67452c63,transparent 53%)}
+.hi-deskplay{max-width:76em;margin:0 auto;padding:3vh var(--side) 10vh;font-size:clamp(17px,1.48vw,34px)}
+.hi-deskplay>p{max-width:45em}
+.hi-deskplay label,.hi-deskplay legend,.hi-deskplay .hi-scout{color:var(--gold)}
+.hi-deskplay select{color:var(--light);background:#291b14;display:block;width:min(100%,34em);margin-top:.5em;font:inherit;border:1px solid var(--hair);border-radius:4px;padding:.6em}
+.hi-deskplay .hi-eye{font-size:.83em}
+.hi-twosides{display:grid;grid-template-columns:1.5fr 1fr;gap:6vw}
+.hi-deskplay h2{font-size:2.4em}.hi-deskplay h3{font-size:1.5em}
+.hi-twosides ol{padding:0;list-style:none}
+.hi-twosides li,.hi-vote{display:flex;align-items:baseline;gap:1em;padding:.64em 0;border-top:1px solid var(--hair)}
+.hi-twosides li b{color:var(--gold)}
+.hi-live{display:flex;gap:1.2em;max-width:36em}
+.hi-live>div{display:flex;flex-direction:column;border-block:1px solid var(--hair);color:var(--gold);flex:1;align-items:center;padding:.65em 0}
+.hi-live b{font:600 2.5em/1.25 var(--hf);font-variant-numeric:tabular-nums}
+.hi-live>div+div{color:#b5dfd7}
+.hi-twosides fieldset{margin:1em 0;border:0;padding:0;display:flex;gap:.6em;min-width:0}
+.hi-twosides fieldset button{border:1px solid var(--hair);border-radius:4px;padding:.33em .6em;margin-top:.36em;min-height:48px;font-size:1.2em;text-align:center;flex:1}
+.hi-twosides :is(fieldset,aside) button[aria-pressed=true]{color:#281708;background:var(--gold)}
+.hi-twosides fieldset:nth-of-type(2) button[aria-pressed=true]{background:#b5dfd7}
+.hi-twosides aside .hi-small,.hi-twosides aside .hi-btn{width:100%;margin:.35em 0}
+.hi-twosides aside p,.hi-twosides aside .hi-vote{font-size:.91em}
+.hi-twosides details{overflow-wrap:anywhere}
+.hi-twosides summary{cursor:pointer;color:var(--gold)}
+@media(max-width:780px){.hi-twosides{display:block}.hi-deskplay h2{font-size:1.85em}}
+
+.hi-app .hi-twosides aside button.hi-small[aria-pressed=true]:hover{color:#281708}

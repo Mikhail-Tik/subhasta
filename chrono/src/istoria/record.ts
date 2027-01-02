@@ -1,8 +1,9 @@
+import {ticket} from './editor';
 import { isNumber } from './year';
 export interface Mark { step:number; misses:number; helped:boolean; done:boolean; first:boolean; round:number }
-export interface RecordBook { tasks:Record<number,Mark>; last:number; labs:string[]; road:boolean; map:boolean; project:string[]; recalled:number[] }
+export interface RecordBook { tasks:Record<number,Mark>; last:number; labels:string[]; portrait:string[]; labs:string[]; road:boolean; map:boolean; project:string[]; recalled:number[] }
 export const empty=():Mark=>({step:0,misses:0,helped:false,done:false,first:false,round:0});
-export const clean=():RecordBook=>({tasks:{},last:0,labs:[],road:false,map:false,project:[],recalled:[]});
+export const clean=():RecordBook=>({tasks:{},last:0,labels:[],portrait:[],labs:[],road:false,map:false,project:[],recalled:[]});
 const good=(v:unknown,max=10000):number=>typeof v==='number'&&Number.isInteger(v)&&v>=0&&v<=max?v:0;
 const storageKey='chrono.istoria.8.v1';
 export function read(raw:string|null):RecordBook{
@@ -13,8 +14,9 @@ export function read(raw:string|null):RecordBook{
   if(!s||typeof s!=='object')return b;
   b.last=good(s.last,102);
   b.road=s.road===true;b.map=s.map===true;
-  if(Array.isArray(s.project))b.project=s.project.slice(0,5).map((x:unknown)=>typeof x==='string'?x.slice(0,650):'');
-  if(Array.isArray(s.labs))b.labs=[...new Set<string>(s.labs.filter((v:unknown)=>typeof v==='string'&&/^(?:[a-z-]{1,24}|doc-(?:5|13|17|18|26|32))$/.test(v)).slice(0,32))];
+  for(const field of ['project','portrait'] as const)if(Array.isArray(s[field]))b[field]=s[field].slice(0,5).map((x:unknown)=>typeof x==='string'?x.slice(0,650):'');
+  if(Array.isArray(s.labels))b.labels=[...new Set<string>(s.labels.filter((v:unknown)=>typeof v==='string'&&ticket(v)))];
+  if(Array.isArray(s.labs))b.labs=[...new Set<string>(s.labs.filter((v:unknown)=>typeof v==='string'&&/^(?:yards|engine|coast|school|taxes|gazette|france|bread|council|time|doc-(?:5|13|17|18|26|32))$/.test(v)))];
   if(Array.isArray(s.recalled))b.recalled=[...new Set<number>(s.recalled.filter(isNumber))];
   for(const [k,m] of Object.entries(s.tasks??{}) as [string,Partial<Mark>][]){
     if(!isNumber(+k)||!m||typeof m!=='object')continue;

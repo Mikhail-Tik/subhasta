@@ -1,3 +1,4 @@
+import {forLesson} from './editor';
 import type { RecordBook } from './record';
 import { link } from './ui';
 
@@ -25,6 +26,8 @@ export function activities(n:number){
  const side:Record<number,string>={4:'bread',8:'bread',16:'bread',40:'yards',44:'coast',52:'school',60:'school',89:'school',67:'taxes',70:'taxes',74:'coast',75:'coast',76:'coast',87:'school',97:'council',99:'council',102:'gazette'};
  for(const [id,x] of Object.entries(labs))if(n===x.n||side[n]===id)add('work/'+id+'/'+n,x.name);
  if(documents[n])add('source/'+n,documents[n]);
+ for(const t of forLesson(n))add('edit/'+t.id,'Этикетка · '+t.title);
+ if([9,19,23,38,57,63,78,87,91,98,100].includes(n))add('portrait/'+n,'Исторический портрет');
  if([65,80,88,90,94,101,102].includes(n))add('project/'+n,'История моего края');
  return branch;
 }
