@@ -274,7 +274,7 @@ def instrument(live=False):
     ring('Zero mark',(x+16.15,y+29.56,42.86),2,.48,ink,seg=32)
     for i in range(16):
         box('Multiplier',(x,y,34+i*.33),(9,53,.42),brown,.25,-.39)
-    for z in [36.8,49.5]:
+    for z in ([36.8] if live else [36.8,49.5]):
         for side,m in [(1,red),(-1,blue)]:
             a=.50+(pi if side==-1 else 0)
             p=[(-2.4,-2,0),(2.4,-2,0),(2.05,31,0),(0,48,0),(-2.05,31,0),(0,4,1)]
@@ -284,6 +284,10 @@ def instrument(live=False):
     cylinder('Stem',(x,y,40),1.6,10,brass,.42,36)
     cylinder('Cap',(x,y,50),3.8,2.4,gold,.9,36)
     cylinder('Silk',(x,y,52),.13,31,cotton,0,8)
+    if live:
+        from optics import bell
+        bell(x,y)
+        return
     shade=lathe('Bell jar',(x,y,37),[(57,0),(56.5,35),(56,39),(54,42),(51,44),(47,45),(44,45),(.01,45),
                (.01,44.8),(44,43.8),(51,42.8),(53,41),(54.8,39),(55.3,35),(55.8,0),(57,0)],glass,128)
     shade.visible_shadow=False
