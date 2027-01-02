@@ -115,10 +115,10 @@ void main() {
     /* where the window itself stands in it, it needs no help */
     glow *= 1. - .75 * smoothstep(.10, .45, dot(col, vec3(.33))); float dim = 1. - .8 * smoothstep(.08, .40, dot(col, vec3(.33)));
     col += f0 * silver * open * (glow * vec3(.80, .98, 1.22) + dim * .50 * airAt(r, 4.6) + dim * .16 * airAt(unit(r + vec3(-.6, -.5, .3)), 6.));
+    if (wade > 0.) col += f0 * wade * open * (.46 * airAt(unit(n + vec3(-.45, -1., .25)), 4.4) + .05 * candleOn(P) * max(dot(n, unit(CANDLE - P)), 0.));
     /* a mirror is known by its darks beside its lights: fresh metal has both, a dull skin has neither */
     float lum = dot(col, vec3(.30, .50, .20)); col *= mix(1., mix(1., clamp(pow(lum / .34, 1.1), .52, 1.9), smoothstep(.10, .20, lum)), silver);
   }
-  if (wade > 0. && silver > 0.) col += f0 * silver * wade * open * (.55 * airAt(unit(n + vec3(-.45, -1., .25)), 5.) + .05 * candleOn(P) * max(dot(n, unit(CANDLE - P)), 0.));
   if (silver > 0. && ground >= 0. && N.z > .5) { vec3 back = unit(rodB[0].xyz - rodA[0].xyz); vec4 o = otherCut(reflect(-v, unit(mix(n, unit(N), .45) + back * .10))); col += o.rgb * o.a * f0 * f0 * silver * smoothstep(.5, .9, N.z); }
   /* wax: the shade does not go quite dark */
   if (F < .5) col += matter * matter * .10 * (lampOn(P) + candleOn(P)) * open * (1. - smoothstep(0., .3, melt));

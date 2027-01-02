@@ -44,7 +44,7 @@ export class Score {
   /** a finger on the water */
   touch(x: number, y: number, vx: number, vy: number, w: World): void {
     this.idle = 0; const fast = Math.min(.5, Math.hypot(vx, vy)); w.pool.push(x, y, -(.00012 + .0010 * fast), .0058);
-    const f = this.m.float, b = this.m.ball ?? (this.phase === 'run' ? { x: f[0], y: f[1] } : null); if (!b) return; const dx = b.x - x, dy = b.y - y, d = Math.hypot(dx, dy) || 1e-3, k = Math.exp(-((d / .022) ** 2)) * (.05 + fast * .55); this.vx += dx / d * k; this.vy += dy / d * k; this.whirl += (dx * vy - dy * vx) / d * k * 60;
+    const f = this.m.float, b = this.m.ball ?? (this.phase === 'run' ? { x: f[0], y: f[1] } : null); if (!b) return; const dx = b.x - x, dy = b.y - y, d = Math.hypot(dx, dy) || 1e-3, k = Math.exp(-((d / .022) ** 2)) * (.05 + fast * .55) * (this.m.ball ? 1 : .42); this.vx += dx / d * k; this.vy += dy / d * k; this.whirl += (dx * vy - dy * vx) / d * k * 60;
   }
 
   step(dt: number, w: World): void {
