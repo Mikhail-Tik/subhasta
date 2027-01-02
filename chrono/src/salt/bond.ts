@@ -40,6 +40,7 @@ export class Bond {
   private note='';
   private noteTime=0;
   private pauseGrowth=0;
+  private turned=false;
   private send:(cue:'click'|'glass')=>void;
   constructor(send:(cue:'click'|'glass')=>void=()=>{}){ this.send=send; }
   get count(){return this.filled.length-2;}
@@ -74,7 +75,7 @@ export class Bond {
   }
   get acceptor(){return this.donor.negate();}
   shell(s:Sign,i:number){
-    return [.578,.852,1.174][i]!*blend(1,s===1?.78:1.09,this.transfer);
+    return [.578,.852,1.174][i]!*blend(1,s===1?.78:(i===0?1.21:1.09),this.transfer);
   }
   get vacancy(){
     const v=this.donor.normalize();
@@ -174,7 +175,7 @@ export class Bond {
       }
       case 'rotate':
         this.rotation.setFromEuler(new Euler(-delta.y*.65,delta.x*.65,0)).multiply(this.prior);
-        if(this.phase==='grow')this.pauseGrowth=1.05;
+        if(this.phase==='grow'){this.pauseGrowth=1.05;this.turned=true;}
     }
   }
   up(p:Vector2,cancel=false){
@@ -260,7 +261,7 @@ export class Bond {
       if(this.gap===1&&this.time>=1.95)this.phaseTo('add');
     }
     if(this.phase==='grow'&&!this.hold&&this.pauseGrowth<=0){
-      if(this.time<1.2)this.rotation.slerpQuaternions(this.prior,viewSix,ramp(0,1.2,this.time));
+      if(this.time<1.2&&!this.turned)this.rotation.slerpQuaternions(this.prior,viewSix,ramp(0,1.2,this.time));
       else if(this.time>2.1)this.rotation.slerp(rest,1-Math.exp(-dt*2.1));
       if(this.time>6.12)this.phaseTo('return');
     }

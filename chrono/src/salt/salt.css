@@ -72,3 +72,31 @@
 
 .salt .s-scale{position:absolute;left:4.2%;top:12%;color:#fff1dd;text-shadow:0 1px 6px #0d0805,0 0 14px #0d0805;opacity:0;pointer-events:none}
 .salt.magnified .s-scale{opacity:1}
+
+.salt.in-model nav,.salt.reading :is(.s-points,.s-guide,.s-repeat){visibility:hidden}
+.salt .s-points{pointer-events:none;position:absolute;left:50%;top:50%;z-index:1}
+.salt .s-points span{position:absolute;white-space:nowrap;font:600 1em/1 var(--serif);color:#fff2d8;text-shadow:0 1px 3px #000,0 1px 8px #000b}
+.salt .s-guide{position:absolute;top:11.2%;left:4%;right:4%;margin:0;pointer-events:none;text-align:center;font:600 clamp(20px,3.7vh,42px)/1.05 var(--serif);text-shadow:0 1px 8px #000}
+.salt[data-phase=grow] .s-guide{top:auto;bottom:10%;font-size:clamp(18px,3.3vh,34px)}
+.salt .s-bond,.salt .s-repeat{color:#ffdc9f;text-decoration:underline;text-underline-offset:.27em;text-decoration-color:#ffda9380;cursor:pointer}
+.salt .s-repeat{position:absolute;bottom:12%;right:4%;padding:.6em;background:#140d09c9;border:0;font:inherit}
+.salt.in-model .s-guide,.salt.in-model header{z-index:2}
+.salt.in-model .s-caption{letter-spacing:.06em}
+.salt.in-model.reading .s-caption{visibility:visible}
+.salt[data-phase=grow] .s-guide::after{content:'Поверни решётку';position:fixed;left:4%;bottom:12%;color:#efcb94;font:500 clamp(13px,1.15vw,19px)/1.4 var(--sans)}
+.salt.in-model footer{font-size:clamp(12px,1.92vh,17px)}
+.salt.in-model canvas{touch-action:none}
+.salt.in-model .s-restart span{display:none}
+@media(max-aspect-ratio:1/1){
+  .salt .s-guide{top:9%;font-size:clamp(21px,6vw,32px)}
+  .salt .s-repeat{bottom:23%}
+  .salt.in-model.reading .s-caption{position:absolute;top:7vh;left:6vw}
+  .salt[data-phase=grow] .s-guide::after{position:static;display:block;margin-top:1em}
+  .salt.after-model .s-caption{max-width:7em}
+  .salt[data-phase=add] .s-guide{top:14%}
+  .salt[data-phase=grow] .s-guide{bottom:19%;font-size:clamp(19px,6vw,27px)}
+}
+@media(max-height:480px) and (min-aspect-ratio:1/1){
+  .salt .s-guide{top:10%}
+  .salt[data-phase=grow] .s-guide{left:3%;max-width:23%;text-align:left;bottom:21%}
+}

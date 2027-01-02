@@ -1,5 +1,8 @@
 import * as T from 'three';
 import { LIGHT,AIR,NOISE } from '../alkali/light';
+import { Bond,rest } from './bond';
+import { ramp } from './reaction';
+import { shells } from './shells';
 import { at, axes, indexOf, radius, signAt, sites, type Sign } from './lattice';
 
 const vertex=/* glsl */`
@@ -20,6 +23,7 @@ const vertex=/* glsl */`
     gl_Position=projectionMatrix*viewMatrix*a;
   }`;
 const fragment=LIGHT+AIR+NOISE+/* glsl */`
+  uniform float reveal;
   varying vec3 P,N,grain,blockA,blockB;
   varying float q,seed;
   varying vec3 axisX,axisY;
@@ -90,19 +94,20 @@ const fragment=LIGHT+AIR+NOISE+/* glsl */`
     c+=vec3(.28,.41,.51)*window*(1.-mask);
     c+=edge*(.36+.64*clear)*(lamp*max(0.,diffuse+.3)*.73+vec3(.036,.047,.067));
     c*=ao*(.56+.56*smoothstep(-2.,1.,P.y))*mix(1.,.63,smoothstep(.2,2.7,-P.z));
-    gl_FragColor=vec4(c,1.);
+    gl_FragColor=vec4(c,reveal);
   }`;
 
-export const repose=new T.Quaternion().setFromEuler(new T.Euler(.39,-.55,-.045));
+
 export function mineral(shared:Record<string,T.IUniform>){
   const scene=new T.Scene();
   const camera=new T.OrthographicCamera(-6,6,3.9,-3.9,.1,85);
   camera.position.z=26;
+  const reveal={value:1};
   const bg=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
-    depthTest:false,depthWrite:false,
+    depthTest:false,depthWrite:false,transparent:true,uniforms:{reveal},
     vertexShader:`varying vec2 uv0; void main(){uv0=position.xy;gl_Position=vec4(uv0,0.,1.);}`,
     fragmentShader:NOISE+`
-      varying vec2 uv0;
+      varying vec2 uv0; uniform float reveal;
       void main(){
         vec2 p=uv0;
         float rim=exp(-length((p-vec2(.26,.26))*vec2(2.9,1.79)));
@@ -114,7 +119,7 @@ export function mineral(shared:Record<string,T.IUniform>){
         float foot=exp(-length((p-vec2(.075,-.73))*vec2(13.,49.)));
         c+=vec3(.016,.022,.019)*exp(-length((p-vec2(.10,-.77))*vec2(9.,21.)));
         c*=1.+.12*(noise(vec3(p.x*7.,p.y*234.,1.))-.5);
-        gl_FragColor=vec4(c*(1.-.70*shadow)*(1.-.91*foot),1.);
+        gl_FragColor=vec4(c*(1.-.70*shadow)*(1.-.91*foot),reveal);
       }`
   }));
   bg.frustumCulled=false; bg.renderOrder=-50; scene.add(bg);
@@ -123,7 +128,7 @@ export function mineral(shared:Record<string,T.IUniform>){
   const pos=new T.InstancedBufferAttribute(new Float32Array(210),3);
   const neg=new T.InstancedBufferAttribute(new Float32Array(210),3);
   geom.setAttribute('charge',signs); geom.setAttribute('litSide',pos); geom.setAttribute('darkSide',neg);
-  const cloud=new T.InstancedMesh(geom,new T.ShaderMaterial({uniforms:shared,vertexShader:vertex,fragmentShader:fragment}),70);
+  const cloud=new T.InstancedMesh(geom,new T.ShaderMaterial({transparent:true,uniforms:{...shared,reveal},vertexShader:vertex,fragmentShader:fragment}),70);
   cloud.frustumCulled=false;
   scene.add(cloud);
   const matrix=new T.Matrix4();
@@ -138,16 +143,47 @@ export function mineral(shared:Record<string,T.IUniform>){
     cloud.count=count;
     for(const attr of [signs,pos,neg,cloud.instanceMatrix])attr.needsUpdate=true;
   }
-  function still(aspect:number){
-    const h=Math.max(3.9,3.5/aspect);
-    camera.left=-h*aspect;camera.right=h*aspect;camera.top=h;camera.bottom=-h;
+  const showShells=shells(scene);
+  function update(b:Bond,alignment:T.Quaternion,grainSpan:number,shift:number,preview=0){
+    const fade=b.phase==='return'?ramp(0,1.66,b.time):0;
+    const h=b.half+(grainSpan-b.half)*fade;
+    const dx=b.portrait?0:shift*.46*h*b.aspect, dy=b.portrait?-shift*.64*h:0;
+    camera.left=-h*b.aspect+dx; camera.right=h*b.aspect+dx;
+    camera.top=h+dy;camera.bottom=-h+dy;
     camera.updateProjectionMatrix();
-    cloud.quaternion.copy(repose);
-    sites.forEach((p,i)=>{
-      const s=signAt(p);
-      ball(i,p[0]-.5,p[1]-.5,p[2]-.5,radius(s),s,axes.map(d=>Number(indexOf(at(p,d))>=0)));
-    });
-    present(sites.length);
+    reveal.value=b.reveal*(1-preview);
+    showShells(b,1-preview);
+    cloud.quaternion.identity();
+    if(b.atoms){
+      const t=b.transfer;
+      const p=b.donor;
+      ball(0,p.x,p.y,0,.466*(1-t)+radius(1)*t,1);
+      ball(1,-p.x,-p.y,0,.442*(1-t)+radius(-1)*t,-1);
+      present(2);
+    } else {
+      cloud.quaternion.copy(b.rotation).slerp(alignment,fade);
+      let count=0;
+      const sizes=sites.map((_,i)=>b.size(i));
+      sites.forEach((p,i)=>{
+        const size=sizes[i]!;
+        if(size<.001)return;
+        const s=signAt(p),v=b.local(i);
+        const contacts=axes.map(d=>(sizes[indexOf(at(p,d))]??0)*(1-b.spread));
+        ball(count++,v.x,v.y,v.z,radius(s)*size,s,contacts);
+      });
+      if(b.phase==='add'){
+        const v=b.moving;
+        const z=1.67*ramp(0,.5,v.distanceTo(b.target));
+        const u=new T.Vector3(v.x,v.y,z).applyQuaternion(b.rotation.clone().invert());
+        ball(count++,u.x,u.y,u.z,radius(b.charge),b.charge);
+      }
+      present(count);
+    }
   }
-  return {scene,camera,still};
+  function still(aspect:number){
+    const b=new Bond();
+    b.phase='grow';b.time=6;b.rotation.copy(rest);b.resize(aspect,1);
+    update(b,rest,4,0);
+  }
+  return {scene,camera,still,update};
 }

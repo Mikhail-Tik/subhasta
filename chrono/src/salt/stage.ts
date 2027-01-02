@@ -8,7 +8,8 @@ import flashUrl from './flash.webp?url&no-inline';
 import { density, field } from './vapour';
 import { mineral } from './mineral';
 import { crystals } from './crystals';
-import { focusPoint } from './deposit';
+import type { Bond } from './bond';
+import { focusPoint,specimen } from './deposit';
 import { Bench, pose, salt, ramp, type Pose } from './reaction';
 import { spoon } from './spoon';
 
@@ -79,7 +80,7 @@ export async function stage(root:HTMLElement, signal:AbortSignal, fixed=0) {
   }, { signal });
   renderer.domElement.addEventListener('webglcontextrestored', () => {
     delete root.dataset.drawing;
-    draw();
+    draw(current,aside,previous);
   }, { signal });
   renderer.outputColorSpace=T.LinearSRGBColorSpace;
   renderer.autoClear=false;
@@ -108,6 +109,8 @@ export async function stage(root:HTMLElement, signal:AbortSignal, fixed=0) {
   }
   layer(table,false);
   const model=mineral(shared);
+  const align=camera.quaternion.clone().invert().multiply(new T.Quaternion().setFromRotationMatrix(new T.Matrix4().setFromMatrix3(specimen.box.rotation)));
+  model.still(1.6);
   const tool=spoon(shared);
   const pile = crystals(shared);
   scene.add(tool.holder,pile);
@@ -155,7 +158,12 @@ export async function stage(root:HTMLElement, signal:AbortSignal, fixed=0) {
     renderer.setDrawingBufferSize(w,h,fixed || calm!.ratio(w,h));
     look.size(renderer.domElement.width,renderer.domElement.height);
   }
-  function draw(m: Pose=current, shift=aside) {
+  let previous:Bond|undefined;
+  function draw(m: Pose=current, shift=aside, bond?:Bond) {
+    previous=bond;
+    bond?.resize(w,h);
+    const inside=bond?.inside;
+    const dive=bond?.phase==='enter'?bond.intro:0;
     current=m; aside=shift;
     const u=shared;
     const t=m.time;
@@ -183,7 +191,7 @@ export async function stage(root:HTMLElement, signal:AbortSignal, fixed=0) {
     camera.aspect=w/h;
     const portrait=w<h;
     const half=Math.max(.222,.177/camera.aspect);
-    const mag=Math.pow(portrait?39:29,m.zoom)+1.35*m.drop;
+    const mag=Math.pow(portrait?39:29,m.zoom)*(1+dive*dive*5)+1.35*m.drop;
     camera.fov=T.MathUtils.radToDeg(2*Math.atan(half/mag));
     camera.updateProjectionMatrix();
     screen.copy(focusPoint).project(camera);
@@ -198,11 +206,17 @@ export async function stage(root:HTMLElement, signal:AbortSignal, fixed=0) {
     camera.setViewOffset(w,h,w*dx,h*dy,w,h);
     camera.updateProjectionMatrix();
     u.rays.value.extractRotation(camera.matrixWorld).multiply(camera.projectionMatrixInverse);
-    root.classList.toggle("magnified", m.zoom>.22);
+    root.classList.toggle("magnified", m.zoom>.22 && !inside);
     renderer.info.reset();
     renderer.setRenderTarget(look.main);
     renderer.clear();
-    renderer.render(scene,camera);
+    if(!inside || bond.reveal<1 || m.pulse>0)renderer.render(scene,camera);
+    if(inside && bond.reveal>0) {
+      const depth=-screen.copy(focusPoint).applyMatrix4(camera.matrixWorldInverse).z;
+      model.update(bond,align,4*half*depth/(mag*specimen.side),shift,m.pulse);
+      renderer.clearDepth();
+      renderer.render(model.scene,model.camera);
+    }
     look.develop(shared.time.value*60%97,calm?.spare??0);
   }
   if(!fixed) calm=new Calm(renderer.getContext() as WebGL2RenderingContext,{resize,pixels:CALM_PIXELS_4X,signal});
@@ -210,8 +224,9 @@ export async function stage(root:HTMLElement, signal:AbortSignal, fixed=0) {
   root.prepend(renderer.domElement);
   renderer.setRenderTarget(look.main);
   await renderer.compileAsync(scene,camera);
+  await renderer.compileAsync(model.scene,model.camera);
   draw();
-  addEventListener('resize',()=>{resize();draw();},{signal});
+  addEventListener('resize',()=>{resize();draw(current,aside,previous);},{signal});
   signal.addEventListener('abort', () => {
     calm?.dispose();
     look.dispose();
