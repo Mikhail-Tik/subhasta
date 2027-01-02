@@ -50,6 +50,14 @@
   открывается рамкой по кнопке «Начать». Сцена в конце шлёт своей рамке событие `urok-konec`, вид записи — `chrono/src/klass/README.md`.
 - ждёт: проверку на Mac автора и его «да» на показ; сцену `mendeleev` в `open/places.ts`; событие `urok-konec` от сцен.
 
+### KLASS-5 P0 Сетка связей: таблица элементов как вход в химию и дороги между предметами
+- status: claimed · 2 янв 2027 · ветка готова к взгляду координатора, в `main` не влита; на Mac и iPhone не смотрели
+- owner: Claude, поток «Сетка» · 2027-01-02 UTC · branch: `claude/setka` (от `claude/shchelochnye` d3ffa93)
+- files: `chrono/src/setka/**`, `chrono/tests/setka.test.ts`, `chrono/tools/setka/**`, `chrono/src/open/{index,places}.ts` (одно ветвление и адрес),
+  `chrono/tools/pack.mjs` (что просится заранее), `data/research/rights/setka_plates.json` и две строки `tools/rights_registry.py`, раздел в `chrono/LICENSES.md`
+- что: `?all#setka`. Таблица → семья → вещь → сцена и назад тем же путём; от вещи не больше пяти дорог, у каждой причина и источник. Данные `uzly.json`
+  готовит поток «Карта». Первый экран и «8 класс» не тронуты. Новая готовая сцена: одна строка в `setka/door.ts`, и её клетка становится живой.
+
 ### KLASS-2 P0 Сцена прежде заданий: Менделеев в уроке «Поймай элемент», «Начать» сразу открывает сцену
 - status: done · 31 дек 2026, STATE v407 · спрятано за `?all#8-klass`; просьба автора 31 дек («Задания это самое душное и вторичное»)
 - owner: Claude, поток «8 класс» · 2026-12-31 UTC · branch: `claude/8-klass`

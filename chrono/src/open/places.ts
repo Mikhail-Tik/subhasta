@@ -67,6 +67,9 @@ export const wantsAll = (search: string): boolean => new URLSearchParams(search)
 export const KLASS = '#8-klass';
 export const klassAt = (hash: string): boolean => hash === KLASS || hash.startsWith(`${KLASS}/`);
 
+/** «Сетка»: таблица элементов и связи «8 класса» (src/setka). Вход только вместе с `?all`, как и у раздела. */
+export const setkaAt = (hash: string): boolean => hash === '#setka' || hash.startsWith('#setka/');
+
 /** Место по адресу (`#courier`), если оно открыто посетителю и уже есть в сборке. */
 export const placeAt = (hash: string, places: readonly Place[] = PLACES): Place | undefined =>
   places.find((p) => p.open && `#${p.hash}` === hash);

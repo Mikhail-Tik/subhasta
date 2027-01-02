@@ -1,0 +1,56 @@
+{
+ "asof": "2027-01-02",
+ "what": "Картины ящика с таблицей элементов для «Сетки» (chrono/src/setka): просчитаны один раз программой проекта chrono/tools/setka/case.py. Чужих картин и моделей нет.",
+ "items": [
+  {
+   "key": "setka-l-dark",
+   "file": "chrono/src/setka/plates/l-dark.webp",
+   "title": "Сетка: таблица элементов в ящике, лёжа, тёмная",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/setka, Blender Cycles; every shape, the wood and the letters are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/setka (ChronoGlobe, 8 класс, сетка связей)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "setka-l-lit",
+   "file": "chrono/src/setka/plates/l-lit.webp",
+   "title": "Сетка: таблица элементов в ящике, лёжа, зажжённая",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/setka, Blender Cycles; every shape, the wood and the letters are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/setka (ChronoGlobe, 8 класс, сетка связей)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "setka-p-dark",
+   "file": "chrono/src/setka/plates/p-dark.webp",
+   "title": "Сетка: таблица элементов в ящике, стоя, тёмная",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/setka, Blender Cycles; every shape, the wood and the letters are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/setka (ChronoGlobe, 8 класс, сетка связей)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "setka-p-lit",
+   "file": "chrono/src/setka/plates/p-lit.webp",
+   "title": "Сетка: таблица элементов в ящике, стоя, зажжённая",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/setka, Blender Cycles; every shape, the wood and the letters are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/setka (ChronoGlobe, 8 класс, сетка связей)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "setka-tile",
+   "file": "chrono/src/setka/plates/tile.webp",
+   "title": "Сетка: таблица элементов в ящике, пустая клетка",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/setka, Blender Cycles; every shape, the wood and the letters are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/setka (ChronoGlobe, 8 класс, сетка связей)",
+   "read": "2027-01-02"
+  }
+ ]
+}

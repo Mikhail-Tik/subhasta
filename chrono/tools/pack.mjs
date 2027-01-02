@@ -128,7 +128,9 @@ const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 const ALL = `new URLSearchParams(location.search).has('all')`;
 /* раздел «8 класс» (`?all#8-klass`) — страница без глобуса и фильма: заранее ради неё ничего не просим */
 const KLASS = `/^#8-klass(\\/|$)/.test(location.hash)`;
-const early = (tex) => `<script>if(${ALL}&&!${KLASS}){var ask=function(h,a){var l=document.createElement('link');l.rel='preload';l.as=a;l.crossOrigin='anonymous';l.href=h;document.head.appendChild(l)};`
+/* «Сетка» (`?all#setka`): то же, но страница тёмная с первого мига */
+const SETKA = `/^#setka(\\/|$)/.test(location.hash)`;
+const early = (tex) => `<script>if(${ALL}&&!${KLASS}&&!${SETKA}){var ask=function(h,a){var l=document.createElement('link');l.rel='preload';l.as=a;l.crossOrigin='anonymous';l.href=h;document.head.appendChild(l)};`
   + (firstCore ? `ask(${JSON.stringify(`era/${firstEra}/${firstCore}`)},'fetch');` : '') + (rivers ? `ask(${JSON.stringify(`world/${rivers}`)},'fetch');` : '')
   /* the globe's picture only when the page opens on the globe: an address straight into a place at 1:1 (#ground-…) draws no globe.
      Asked as the globe will read it (globe/earth.ts load): a fetch where the browser decodes pictures off the page's thread, an
