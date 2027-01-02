@@ -72,15 +72,19 @@ vec4 cloud(vec3 ray) {
       vec3 flow=vec3(swirl(uvw*.72),swirl(uvw*.61+13.),swirl(uvw*.64-7.));
       vec3 warp=uvw+flow*1.4;
       float n=turbulence(warp);
-      float width=.004+.015*rise;
-      vec2 plume=d.xy+width*(flow.xy*1.75+vec2(.22*sin(h*155.-time*3.),.0));
-      float dist=length(plume);
-      float top=1.-smoothstep(.033,.061,h+.018*n);
-      float r=.007*(1.-rise)+n*.006;
-      float tongue=1.-smoothstep(r*.17,max(.001,r+.0017),dist);
-      float skirt=abs(length(plume+vec2(.003*sin(h*431.+time),.0))-(.009-.009*rise+.005*n));
-      fire=heat*top*smoothstep(.001,.006,h)*(tongue+.39*exp(-skirt*1160.)*(1.-rise));
-      fire+=heat*.09*exp(-dot(d,d)*28500.);
+      // A broad hot pool, its edge torn by rising gas. The wisps above
+      // have a longer, separate path. They do not trace the flame.
+      vec3 gasFlow=d*96.-vec3(.41,-.22,3.82)*time;
+      float eddy=swirl(gasFlow*.94+flow*.41);
+      float split=swirl(gasFlow*2.14+vec3(3.,12.,8.));
+      float taper=smoothstep(.005,.035,h);
+      vec2 heart=d.xy+(.0024+.009*taper)*flow.xy;
+      float r=max(.001,.0118*(1.-.88*taper)+.005*eddy+.003*split);
+      float core=1.-smoothstep(r*.18,r,length(heart*vec2(.92,1.12)));
+      float tipHeight=.021+.016*n+.014*eddy+.008*split;
+      float torn=1.-smoothstep(tipHeight-.006,tipHeight+.006,h);
+      fire=heat*torn*smoothstep(.001,.005,h)*core*(.74+.41*eddy);
+      fire+=heat*.09*exp(-dot(d,d)*24500.);
       // Salt forms streaks in the cooler shear layer around the flame.
       float f=turbulence(warp*1.7+flow.yzx);
       float skin=length(d.xy+flow.xy*.028+vec2(-.011,.0)*rise)-.01-.014*rise+.016*n;
