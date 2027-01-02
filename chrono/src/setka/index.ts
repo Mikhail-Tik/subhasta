@@ -83,6 +83,9 @@ export async function setka(host: HTMLElement): Promise<void> {
   /** где клетка стоит сейчас на экране, вместе со сдвигом комнаты */
   const spot = (c: Cell): Box => { const r = lits.get(c.sign)!.getBoundingClientRect(), k = seats[way].side; return { x: r.left + r.width * (1 - k) / 2, y: r.top + r.height * (1 - k) / 2, w: r.width * k }; };
 
+  /** где она будет стоять, когда комната вернётся на место: посреди переезда её нынешнее место неверно */
+  const nest = (c: Cell): Box => { const s = PLATES[way], k = s.side, w = s.dx * size.w; return { x: size.x + (s.x + (c.col - .5) * s.dx) * size.w + w * (1 - k) / 2, y: size.y + (s.y + (c.row - .5) * s.dy) * size.h + w * (1 - k) / 2, w: w * k }; };
+
   /* ── таблица ── */
   let told = '';
   function light(sign: string | undefined): void {
@@ -154,7 +157,7 @@ export async function setka(host: HTMLElement): Promise<void> {
       /* клетки возвращаются в ящик */
       for (const [id, from] of was) {
         const n = node(id), c = n?.cell && cellBy(n.cell.sign); if (!c || !lits.get(c.sign)!.classList.contains('is-on')) continue;
-        const to = spot(c), box = document.createElement('div'); box.className = 'st-air'; box.innerHTML = tile(n!); box.style.cssText = `left:${to.x}px;top:${to.y}px;width:${to.w}px`; root.append(box); air.push(box);
+        const to = nest(c), box = document.createElement('div'); box.className = 'st-air'; box.innerHTML = tile(n!); box.style.cssText = `left:${to.x}px;top:${to.y}px;width:${to.w}px`; root.append(box); air.push(box);
         fly(box, from, to); void box.animate([{ opacity: 1 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: 760, fill: 'forwards' }).finished.then(() => box.remove()).catch(() => {});
       }
     }

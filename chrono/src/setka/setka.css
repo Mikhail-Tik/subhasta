@@ -11,8 +11,10 @@
 
 /* ── комната и ящик ── */
 .st-room{position:absolute;transition:transform .7s var(--ease);transform-origin:50% 50%}
+/* правый край мягкий: он виден, пока комната едет */
+.st[data-way=l] .st-room::before{content:'';position:absolute;z-index:1;inset:0 -1px 0 auto;width:14%;pointer-events:none;background:linear-gradient(90deg,#120b0800,#120b0866 60%,#120b08)}
 /* экран шире картины: края уходят в темноту */
-.st.is-wide .st-room::before{content:'';position:absolute;z-index:1;inset:0 -1px;pointer-events:none;background:linear-gradient(90deg,#120b08,#120b0800 10%,#120b0800 90%,#120b08)}
+.st.is-wide .st-room::before{content:'';position:absolute;z-index:1;inset:0 -1px!important;width:auto!important;pointer-events:none;background:linear-gradient(90deg,#120b08,#120b0800 10%,#120b0800 90%,#120b08)}
 .st-dark{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}
 .st[data-ready] .st-dark{opacity:1}
 .st-glow{position:absolute;pointer-events:none;opacity:0;transition:opacity .6s .3s}.st[data-ready] .st-glow{opacity:1}
@@ -91,6 +93,7 @@
 .st[data-way=p] .st-door{width:calc(100% + 2.700em);margin:-58px -1.35em 0;height:29vh;min-height:170px}
 .st[data-way=p] .st-door::after{content:'';position:absolute;inset:0;background:linear-gradient(#0c070599,#0c070500 30%,#0c070500 62%,#0c0705)}
 .st[data-way=p] .st-door+.st-who{margin-top:1em}
+.st[data-way=p] .st-sub{border:0;padding:0;font-size:.8em}
 /* ── лёжа: ящик отходит влево, страница справа ── */
 .st[data-way=l] .st-say{left:calc(var(--edge) + 2.1em);right:max(1.6vw,env(safe-area-inset-right));top:50%;transform:translateY(-50%);max-width:24em}
 .st[data-way=l]:not([data-view=table]) .st-room{transform:translateX(-22vw) scale(1.04)}
