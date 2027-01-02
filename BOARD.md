@@ -8526,7 +8526,8 @@
 ## Полоса G — Гонец
 
 ### G-14 P1 Гонец · вид дороги при выезде из лагеря
-- status: claimed
+- status: blocked
+- note: после трёх проб остановился на части А. Код `f62c1dae`, [кадры и сравнение](chrono/briefs/gonets-vid/shag-1/README.md). Кадр уступает образцу по материалам и силуэтам. Дальше по решению Михаила.
 - owner: Codex · 2027-01-02 UTC
 - branch: codex/gonets-vid · по указанию Михаила только в свою ветку
 - files: `chrono/src/field3d/courier/**`, `chrono/src/znat/kon.ts`, `chrono/tests/courier-vid.test.ts`, `chrono/tools/courier-vid.mjs`, `chrono/briefs/gonets-vid/shag-1/**`.
