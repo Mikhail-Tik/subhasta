@@ -43,6 +43,17 @@ describe('карточки вещей', () => {
     }
     expect(kaliy.more.some((c) => c.to?.id === natriy.id && c.to.hash === 'shchelochnye')).toBe(true);
   });
+  it('связи калия показаны в главах, каждая с пояснением и своим источником', () => {
+    const shown = kaliy.more.flatMap((c) => c.to ? [c.to] : []);
+    expect(shown).toEqual(kaliy.near);
+    expect(shown.map((n) => [n.id, n.hash])).toEqual([
+      ['natriy', 'shchelochnye'], ['gallij', 'gallij'], ['devi-1807', undefined], ['nervnyy-impuls', undefined],
+    ]);
+    for (const n of shown) {
+      expect(n.why.trim(), n.name).toMatch(/^[^\r\n]{1,40}$/);
+      expect(kaliy.sources[n.src ?? '']?.url, n.name).toMatch(/^https:\/\//);
+    }
+  });
   it('формула уравнена', () => {
     const atoms = (side: string): Record<string, number> => { const r: Record<string, number> = {}; for (const part of side.split('+')) { const m = part.trim().match(/^(\d*)(.*)$/)!, k = Number(m[1] || 1); for (const [, e, n] of m[2]!.matchAll(/([A-Z][a-z]?)([₀-₉]*)/g)) r[e!] = (r[e!] ?? 0) + k * (n ? '₀₁₂₃₄₅₆₇₈₉'.indexOf(n) : 1); } return r; };
     for (const t of ALL) if (t.must.formula) { const [a, b] = t.must.formula.text.replace(/[↑↓]/g, '').split('='); expect(atoms(a!)).toEqual(atoms(b!)); }

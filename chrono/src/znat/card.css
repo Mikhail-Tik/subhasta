@@ -51,6 +51,12 @@
 .zn .is-own{color:var(--hot)}
 .zn-to{display:flex;align-items:center;gap:.7em;margin-top:.9em;padding:.7em .9em;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none}
 .zn-to span{font:600 1.3em/1 var(--serif);color:var(--hot)}.zn-to svg{margin-left:auto;flex:none}
+.zn-near{margin-top:1em;padding-left:.8em;border-left:2px solid var(--line)}
+.zn-near :is(.zn-to,p){display:block;position:relative;margin:0;padding:0;border:0}
+.zn-near .zn-to{padding-right:1.7em;min-height:44px}
+.zn-near .zn-to svg{position:absolute;right:0;top:calc(50% - .7em);color:var(--hot)}
+.zn-near span{display:block;margin-bottom:.22em;font:600 1.3em/1.1 var(--serif)}
+.zn-near .zn-src{display:inline-block;padding-block:.4em;color:var(--dim)}
 .zn-atom{width:min(100%,12.5em)!important;height:auto!important;margin:.6em auto 1em;color:var(--dim)}
 .zn-atom .zn-orbit{fill:none;stroke:var(--dim);stroke-width:.5;opacity:.6}.zn-atom circle{fill:var(--dim);stroke:none}.zn-atom .zn-core{fill:var(--ink)}
 .zn-atom .is-last circle:not(.zn-orbit){fill:var(--hot)}

@@ -47,15 +47,21 @@ export function card(root: HTMLElement, act: { open?: () => void; close?: () => 
     const src = box.querySelector<HTMLElement>('.zn-from')!; src.onclick = () => src.setAttribute('aria-pressed', String(box.classList.toggle('has-src')));
     ready();
   }
-  function door(to: Chapter['to']): string {
-    if (!to?.hash) return '';
-    // У натрия и калия общий адрес после #. Смена запроса загружает стол заново.
-    const sodium = to.id === 'natriy';
-    return `<a class="zn-to" href="${location.pathname}${sodium ? '?all' : location.search}#${to.hash}"${sodium ? '' : ' target="_blank" rel="noopener"'}><span>${to.name}</span>${to.why}${ON}</a>`;
+  function door(t: Thing, to: Chapter['to']): string {
+    if (!to) return '';
+    const text = `<span>${to.name}</span>${to.why}`;
+    let item = `<p>${text}</p>`;
+    if (to.hash) {
+      // При переходе из калия убираем его параметр. У натрия и калия общий адрес после #.
+      const search = t.id === 'kaliy' ? '?all' : location.search;
+      const target = to.id === 'natriy' ? '' : ' target="_blank" rel="noopener"';
+      item = `<a class="zn-to" href="${location.pathname}${search}#${to.hash}"${target}>${text}${ON}</a>`;
+    }
+    return to.src ? `<div class="zn-near">${item}${source(t, to.src)}</div>` : item;
   }
   const chapter = (t: Thing, c: Chapter): string => `<section><h3>${c.title}</h3><p>${c.text}</p>${c.table ? `<table><thead><tr>${c.table.head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${c.table.rows.map((r, i) => `<tr${i === c.table!.own ? ' class="is-own"' : ''}>${r.map((x, j) => (j ? `<td>${x}</td>` : `<th scope="row">${x}</th>`)).join('')}</tr>`).join('')}</tbody></table>` : ''}
-      ${door(c.to)}
-      <p class="zn-srcs">${[...new Set([...(c.table ? [c.table.src] : []), ...c.src])].map((k) => source(t, k)).join('')}</p></section>`;
+      ${door(t, c.to)}
+      <p class="zn-srcs">${[...new Set([...(c.table ? [c.table.src] : []), ...c.src])].filter((k) => k !== c.to?.src).map((k) => source(t, k)).join('')}</p></section>`;
   function more(t: Thing): void {
     box.dataset.layer = 'more'; box.classList.remove('has-src');
     box.innerHTML = `${head(t, true)}<div class="zn-body" tabindex="0">${t.cell ? atom(t.cell.shells) : ''}${t.more.map((c) => chapter(t, c)).join('')}</div>`;
