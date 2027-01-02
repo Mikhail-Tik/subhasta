@@ -1,6 +1,6 @@
 /* «Сетка»: тёмный покой, одна лампа, дерево и латунь. Цвета те же, что у карточки вещи (znat/card.css). */
 .st{--zn-paper:#17110e;--ink:#f7ecd9;--dim:#c9b596;--hot:#ffcf83;--line:#ffdda826;--night:#120b08;--ease:cubic-bezier(.3,.05,.15,1);
-  position:fixed;inset:0;overflow:hidden;background:var(--night);color:var(--ink);font:500 clamp(15px,min(1.32vw,2.2vh),24px)/1.4 var(--sans);word-spacing:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  position:fixed;inset:0;overflow:hidden;overflow:clip;background:var(--night);color:var(--ink);font:500 clamp(15px,min(1.32vw,2.2vh),24px)/1.4 var(--sans);word-spacing:0;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .st *{box-sizing:border-box}
 .st :is(p,h1,h2,h3,ol,ul){margin:0;padding:0}.st :is(ol,ul){list-style:none}
 .st button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;text-align:left}
@@ -99,7 +99,7 @@
 
 /* ── стоя: телефон ── */
 .st[data-way=p]{font-size:clamp(14px,3.95vw,18px)}
-.st[data-way=p] .st-room::after{content:'';position:absolute;inset:auto 0 -45vh;height:calc(45vh + 15%);background:linear-gradient(#120b0800,#120b08 24%)}
+.st[data-way=p] .st-room::after{content:'';pointer-events:none;position:absolute;inset:auto 0 -45vh;height:calc(45vh + 15%);background:linear-gradient(#120b0800,#120b08 24%)}
 .st[data-way=p] .st-say{inset:auto max(1.35em,env(safe-area-inset-right)) max(1.3em,env(safe-area-inset-bottom)) 1.35em;height:12.6em;display:flex;flex-direction:column}.st[data-way=p] .st-say .st-go{margin-top:auto;padding-top:.6em}
 .st[data-way=p]:not([data-view=table]) .st-dusk{opacity:.95}.st[data-way=p]:not([data-view=table]) .st-room{transform:scale(1.12)}
 .st[data-way=p] .st-page{inset:0;padding:max(58px,calc(env(safe-area-inset-top) + 50px)) 1.35em max(1em,env(safe-area-inset-bottom))}

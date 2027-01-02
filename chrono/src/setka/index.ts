@@ -64,11 +64,12 @@ export async function setka(host: HTMLElement): Promise<void> {
     const s = PLATES[way], [x0, y0, x1, y1] = s.case as [number, number, number, number], ratio = s.aspect;
     let h: number, x: number, y: number;
     if (way === 'p') {
-      const top = Math.max(150, H * .2), foot = parseFloat(getComputedStyle(root).fontSize) * 14.2;
+      const top = Math.max(150, H * .2), em = parseFloat(getComputedStyle(root).fontSize), foot = em * 14.2;
       const w = Math.min(W * .965 / (x1 - x0), (H - top - foot) / (y1 - y0) * ratio); h = w / ratio;
       x = W / 2 - (x0 + x1) / 2 * w; y = top + (H - top - foot - (y1 - y0) * h) / 2 - y0 * h;
-      if (y > 0) y = 0;
-    } else { h = Math.min(Math.max(H, W / ratio), H * 1.25); x = W / 2 - h * ratio / 2; y = (H - h) * .5; }
+      /* нижний ярус не заходит под слова */
+      y -= Math.max(0, y + s.low * h - (H - em * 14.5)); if (y > 0) y = 0;
+    } else { h = Math.min(Math.max(H, W / ratio), H * 1.25, H * .97 / (s.low - y0)); x = W / 2 - h * ratio / 2; y = Math.min((H - h) * .5, H * .985 - s.low * h); }
     root.classList.toggle('is-wide', h * ratio < W - 1); root.style.setProperty('--edge', `${x + x1 * h * ratio}px`);
     size = { w: h * ratio, h, x, y };
     for (const [k, v] of Object.entries({ left: x, top: y, width: size.w, height: h })) room.style.setProperty(k, `${v}px`);
@@ -100,9 +101,10 @@ export async function setka(host: HTMLElement): Promise<void> {
     for (const [s, e] of lits) { e.classList.toggle('is-on', on.has(s)); e.classList.toggle('is-own', s === sign); }
     if (!c) { if (told !== '-') { told = '-'; say.innerHTML = `<p class="st-call">${nb('Проведи по таблице: вспыхнет вся семья.')}</p><p>${nb('Ярче всех литий, натрий и галлий: за ними уже стоит опыт.')}</p>`; } return; }
     if (told === c.sign) return; told = c.sign;
+    const t = TIER.find((x) => x.after === c.sign); if (t) { say.innerHTML = `<h2>${c.name}</h2><p>${nb(`За ним в ряду ещё четырнадцать: ${t.kin}. Они лежат в нижнем ярусе.`)}</p><div class="st-go"><button class="st-main" data-tier>Нижний ярус${ON}</button></div>`; return; }
     const n = nodeOf(c.sign), g = (n && groupOf(n)) ?? (c.main ? node(`gr${c.group}`) : node('grb'));
     say.innerHTML = `<h2>${n && !groupOf(n) ? n.name : g?.name ?? c.name}</h2><p>${nb((n && !groupOf(n) ? n.one : g?.one) ?? '')}</p>
-      <div class="st-go">${TIER.some((t) => t.after === c.sign) ? `<button class="st-main" data-tier>Ещё четырнадцать${ON}</button>` : n ? `<button class="st-main" data-thing="${n.id}">${n.name}${ON}</button>` : `<span class="st-only">${c.name}, № ${c.number}</span>`}${g && members(g).length && (!n || groupOf(n)) ? `<button class="st-soft" data-family="${g.id}">${c.main ? 'Вся семья' : 'Побочные'}</button>` : ''}</div>`;
+      <div class="st-go">${n ? `<button class="st-main" data-thing="${n.id}">${n.name}${ON}</button>` : `<span class="st-only">${c.name}, № ${c.number}</span>`}${g && members(g).length && (!n || groupOf(n)) ? `<button class="st-soft" data-family="${g.id}">${c.main ? 'Вся семья' : 'Побочные'}</button>` : ''}</div>`;
   }
 
   /* ── страницы ── */
@@ -169,8 +171,8 @@ export async function setka(host: HTMLElement): Promise<void> {
       if (!old) page.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
       let k = 0;
       for (const e of page.querySelectorAll<HTMLElement>('[data-tile]')) { const from = was.get(e.dataset.tile!), r = e.getBoundingClientRect(); if (from) fly(e, from, { x: r.left, y: r.top, w: r.width }, 28 * k++); else e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 220, fill: 'backwards' }); }
-      /* ящики выезжают с того места, где стояла рейка с ручками */
-      const r0 = low.getBoundingClientRect(); for (const [i, e] of [...page.querySelectorAll<HTMLElement>('.st-tray')].entries()) { const r = e.getBoundingClientRect(); e.animate([{ opacity: 0, transform: `translate(${r0.left - r.left}px,${r0.top - r.top}px) scale(${r0.width / r.width},${r0.height / r.height})` }, { opacity: 1, offset: .25 }, { opacity: 1, transform: 'none' }], { duration: 680, delay: 70 * i, easing: EASE, fill: 'backwards' }); }
+      /* ящики выезжают: стоя — с того места, где стояла рейка с ручками, лёжа — из-за края страницы */
+      const r0 = low.getBoundingClientRect(), side = way === 'l'; for (const [i, e] of [...page.querySelectorAll<HTMLElement>('.st-tray')].entries()) { const r = e.getBoundingClientRect(); e.animate([{ opacity: 0, transform: side ? 'translateX(-9%)' : `translate(${r0.left - r.left}px,${r0.top - r.top}px) scale(${r0.width / r.width},${r0.height / r.height})` }, { opacity: 1, offset: side ? .6 : .25 }, { opacity: 1, transform: 'none' }], { duration: 680, delay: 70 * i, easing: EASE, fill: 'backwards' }); }
       let j = 0; for (const e of page.querySelectorAll<HTMLElement>('.st-head,.st-word,.st-num,.st-atom,.st-told,.st-who>div,.st-one,.st-go,.st-door,h3,.st-sub,.st-down,.st-rest,.st-roads button>svg,.st-src')) e.animate([{ opacity: 0, transform: `translateY(${homeward ? -8 : 10}px)` }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 170 + 18 * j++, easing: EASE, fill: 'backwards' });
     } else {
       /* клетки возвращаются в ящик */
