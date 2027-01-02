@@ -8527,7 +8527,7 @@
 
 ### G-14 P1 Гонец · вид дороги при выезде из лагеря
 - status: claimed
-- note: после трёх проб остановился на части А. Код `f62c1dae`, [кадры и сравнение](chrono/briefs/gonets-vid/shag-1/README.md). Кадр уступает образцу по материалам и силуэтам. По заданию Михаила [шаг 1б от 21f572ff](chrono/briefs/gonets-vid/shag-1b/README.md) на просмотре. Галоп со звуком, карточка и пять сравнений в своей ветке. Обе проверки urok прошли. Дистанция восемь метров выдержана только для пешего строя. Михаил дал шаг 1в от 520bae7e. Один кадр выезда в Cycles и в браузере, рядом со старым видом. Без анимации и слияния.
+- note: после трёх проб остановился на части А. Код `f62c1dae`, [кадры и сравнение](chrono/briefs/gonets-vid/shag-1/README.md). Кадр уступает образцу по материалам и силуэтам. По заданию Михаила [шаг 1б от 21f572ff](chrono/briefs/gonets-vid/shag-1b/README.md) на просмотре. Галоп со звуком, карточка и пять сравнений в своей ветке. Обе проверки urok прошли. Дистанция восемь метров выдержана только для пешего строя. [Шаг 1в от 520bae7e](chrono/briefs/gonets-vid/shag-1v/README.md) на просмотре. Код `297a0ab6`. Кадр Cycles и страница близки, сама цель пока читается как игра. Один вид весит 2,15 МБ, в кадре 427 212 треугольников. Остановился до решения Михаила. Без анимации и слияния.
 - owner: Codex · 2027-01-02 UTC
 - branch: codex/gonets-vid · по указанию Михаила только в свою ветку
 - files: `chrono/src/field3d/courier/**`, `chrono/src/znat/kon.ts`, одна запись в списке карточек `chrono/tests/znat.test.ts`, `chrono/tests/courier-vid.test.ts`, `chrono/tools/courier-vid.mjs`, `chrono/briefs/gonets-vid/shag-1/**`, `chrono/briefs/gonets-vid/shag-1b/**`, `chrono/briefs/gonets-vid/shag-1v/**`, `chrono/tools/courier-vid/**`.
