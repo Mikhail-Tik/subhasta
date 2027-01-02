@@ -21,6 +21,8 @@ const RING = '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="1
 const SAY: Partial<Record<Phase, [string, string]>> = { cut: [DOWN, 'Веди нож вниз'], ready: ['', 'Возьми ломтик'], over: [DOWN, 'Опусти его в воду'], run: [RING, 'Тронь воду пальцем'] };
 
 export async function alkali(host: HTMLElement, address = 'shchelochnye'): Promise<void> {
+  /* из карточки калия на своей странице уходят к натрию: меняется только адрес после # */
+  addEventListener('hashchange', () => location.reload());
   const query = new URLSearchParams(location.search);
   // Keep the address of the first review recording as an alias.
   const metal = METALS[address === 'shchelochnye' && query.has('kalij') ? 'kalij' : address] ?? natriy, { thing } = metal;

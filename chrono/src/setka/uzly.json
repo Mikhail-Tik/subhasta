@@ -274,7 +274,6 @@
    "one": "Сосед натрия снизу: вспыхивает на воде сиреневым.",
    "scene": "kalij",
    "src": "rsc trend",
-   "budet": true,
    "cell": {
     "sign": "K",
     "number": 19

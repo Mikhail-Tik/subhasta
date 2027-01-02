@@ -1,7 +1,7 @@
 /* klass/scenes.ts — сцены уроков. Урок стоит в каталоге картинкой, только если его сцена есть в этой сборке; иначе он строка «Позже».
    Сцены не переделываются здесь: раздел только открывает их во весь экран, ставит крестик и ловит конец.
 
-   Своей страницы у «Поймай элемент» нет: он встаёт прямо в раздел и умеет уйти (`leave`). «Гонец», «Галлий», «Натрий» и «Литий» открываются
+   Своей страницы у «Поймай элемент» нет: он встаёт прямо в раздел и умеет уйти (`leave`). «Гонец», «Галлий», «Натрий», «Литий» и «Калий» открываются
    в рамке своим адресом и уходят вместе с ней. */
 import { PLACES } from '../open/places';
 import type { Lesson, Plan } from './lessons';
@@ -20,6 +20,7 @@ export const SCENES: Readonly<Record<string, Scene | undefined>> = {
   /* сцена живёт своим адресом, на первом экране её нет (main.ts) */
   shchelochnye: { touch: true, hash: 'shchelochnye', all: true, css: '.al header{left:max(var(--pad),70px)}.al.is-over .al-note{display:none}' },
   litiy: { touch: true, hash: 'litiy', all: true, css: '.al header{left:max(var(--pad),70px)}.al.is-over .al-note{display:none}' },
+  kalij: { touch: true, hash: 'kalij', all: true, css: '.al header{left:max(var(--pad),70px)}.al.is-over .al-note{display:none}' },
   element: mendeleev && { touch: true, open: () => mendeleev().then((m) => m.mendeleev) },
 };
 export const sceneOf = (x: { id: string }, scenes = SCENES): Scene | undefined => (Object.hasOwn(scenes, x.id) ? scenes[x.id] : undefined);

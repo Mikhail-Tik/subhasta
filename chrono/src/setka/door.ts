@@ -1,5 +1,6 @@
 /* setka/door.ts — вход в сцену из сетки и обратно. Картинка вещи раскрывается на весь экран и держит его, пока сцена в рамке не нарисовала
    первый кадр; уходя, сцена тает, и картинка садится на своё место. Сами сцены отсюда не правятся: их адреса и платье те же, что в «8 классе». */
+import kalij from '../klass/kalij.webp';
 import litiy from '../klass/litiy.webp';
 import natriy from '../klass/natriy.webp';
 import gallij from '../open/gallij.webp';
@@ -12,6 +13,7 @@ export interface Door { picture: string; focus: string; go: string }
 export const DOORS: Readonly<Record<string, Door>> = {
   shchelochnye: { picture: natriy, focus: '46% 50%', go: 'К опыту' },
   litiy: { picture: litiy, focus: '36% 62%', go: 'К опыту' },
+  kalij: { picture: kalij, focus: '50% 55%', go: 'К опыту' },
   gallij: { picture: gallij, focus: '50% 50%', go: 'К опыту' },
   gonets: { picture: gonets, focus: '52% 50%', go: 'В дорогу' },
 };

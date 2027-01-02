@@ -57,7 +57,8 @@ export function card(root: HTMLElement, act: { open?: () => void; close?: () => 
     if (to.hash) {
       // При переходе из калия убираем его параметр. У натрия и калия общий адрес после #.
       const search = t.id === 'kaliy' ? '?all' : location.search;
-      const target = to.id === 'natriy' ? '' : ' target="_blank" rel="noopener"';
+      /* в рамке урока новая вкладка: чужая сцена не займёт место опыта */
+      const target = to.id === 'natriy' && parent === window ? '' : ' target="_blank" rel="noopener"';
       item = `<a class="zn-to" href="${location.pathname}${search}#${to.hash}"${target}>${text}${ON}</a>`;
     }
     return to.src ? `<div class="zn-near">${item}${source(t, to.src)}</div>` : item;

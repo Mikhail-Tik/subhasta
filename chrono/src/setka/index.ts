@@ -5,6 +5,7 @@
 import './setka.css';
 import '../ui/styles/fonts.css';
 import { card } from '../znat/card';
+import { kaliy } from '../znat/kaliy';
 import { litiy } from '../znat/litiy';
 import { natriy } from '../znat/natriy';
 import type { Thing } from '../znat/thing';
@@ -21,7 +22,7 @@ import pDark from './plates/p-dark.webp';
 import pLit from './plates/p-lit.webp';
 import tray from './plates/tray.webp';
 
-const CARDS: Readonly<Record<string, Thing>> = { natriy, litij: litiy };
+const CARDS: Readonly<Record<string, Thing>> = { natriy, litij: litiy, kalij: kaliy };
 const PLATES = { l: { ...seats.l, dark: lDark, lit: lLit }, p: { ...seats.p, dark: pDark, lit: pLit } };
 type View = { at: 'table'; sign?: string } | { at: 'family'; id: string; own?: string } | { at: 'thing'; id: string } | { at: 'tier'; own?: string };
 type Box = { x: number; y: number; w: number };
@@ -99,7 +100,7 @@ export async function setka(host: HTMLElement): Promise<void> {
     const c = sign ? cellBy(sign) : undefined, on = new Set(c ? kin(c).map((x) => x.sign) : []);
     root.classList.toggle('has-family', on.size > 0);
     for (const [s, e] of lits) { e.classList.toggle('is-on', on.has(s)); e.classList.toggle('is-own', s === sign); }
-    if (!c) { if (told !== '-') { told = '-'; say.innerHTML = `<p class="st-call">${nb('Проведи по таблице: вспыхнет вся семья.')}</p><p>${nb('Ярче всех литий, натрий и галлий: за ними уже стоит опыт.')}</p>`; } return; }
+    if (!c) { if (told !== '-') { told = '-'; say.innerHTML = `<p class="st-call">${nb('Проведи по таблице: вспыхнет вся семья.')}</p><p>${nb('Ярче всех литий, натрий, калий и галлий: за ними уже стоит опыт.')}</p>`; } return; }
     if (told === c.sign) return; told = c.sign;
     const t = TIER.find((x) => x.after === c.sign); if (t) { say.innerHTML = `<h2>${c.name}</h2><p>${nb(`За ним в ряду ещё четырнадцать: ${t.kin}. Они лежат в нижнем ярусе.`)}</p><div class="st-go"><button class="st-main" data-tier>Нижний ярус${ON}</button></div>`; return; }
     const n = nodeOf(c.sign), g = (n && groupOf(n)) ?? (c.main ? node(`gr${c.group}`) : node('grb'));
