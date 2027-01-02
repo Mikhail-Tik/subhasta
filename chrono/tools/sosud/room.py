@@ -30,6 +30,9 @@ HOOK = PILLAR + Vector((-ARM, 0, BEAM - .004))
 HUNG = HOOK - Vector((0, 0, TIP + .026))     # the globe's middle when it hangs
 HEATED = COALS + Vector((.006, -.012, GLOBE + .004))
 
+STAND = Vector((.368, -.035, .0955))         # the globe's middle on its ring of straw; the tip is melted there
+JET = STAND + Vector((.080, .0, TIP - .002)) # the flame of the low candle, blown sideways on to the tip
+
 # ------------------------------------------------------------------ finishes
 def wooden():
     k = Nodes('table', Roughness=.34); tc = k.n('TexCoord'); mp = k.n('Mapping', {'Vector': tc.outputs['Object'], 'Scale': (1 / .48, 1 / .24, 1), 'Location': (.5, .5, 0)}).outputs[0]
@@ -109,12 +112,13 @@ def brazier():
             rough(o, s * .05, s * .35, R3.random() * 30)
 
 
-def candle(at, h, kind='still'):
+def candle(at, h, kind='still', flame=True):
     lathe('stick', rounded([(0, 0), (.046, 0), (.049, .003), (.047, .008), (.036, .012), (.014, .017), (.010, .024), (.016, .032), (.016, .037), (.009, .044), (.008, .070), (.013, .078), (.013, .083), (.0105, .088), (.0135, .096), (.0135, .104), (.0118, .105), (.0115, .098)]), brassold, at, seg=96)
     c = lathe('candle', rounded([(0, .098), (.0108, .098), (.0108, .104 + h * .5), (.0104, .100 + h), (.0094, .103 + h), (.0070, .1005 + h), (.004, .0995 + h), (0, .0995 + h)]), wax, at, seg=96, wear=.0005)
-    for a, l in ((.4, .035), (2.2, .018), (4.2, .05)):
+    for a, l in ():
         p = [Vector(at) + Vector((.0106 * math.cos(a + .05 * i), .0106 * math.sin(a + .05 * i), .1015 + h - l * i / 4)) for i in range(5)]; tube('drip', p, .0021, wax, taper=lambda t: .7 + .5 * t ** 2)
     f0 = Vector(at) + Vector((0, 0, .100 + h)); tube('wick', [f0, f0 + Vector((.0006, 0, .006)), f0 + Vector((.0022, 0, .010))], .0008, char, res=6)
+    if not flame: return f0
     k = Nodes('flame'); tc = k.n('TexCoord'); z = k.n('SeparateXYZ', {0: tc.outputs['Generated']}).outputs[2]
     e = k.ramp(z, (0., 0x1a2348), (.12, 0xb35a18), (.3, 0xffb45c), (.7, 0xffa848), (1., 0xff6a10)); k.t.links.new(e, k.b.inputs['Emission Color'])
     lp = k.n('LightPath'); s = k.n('MapRange', {'Value': k.n('Math', {0: lp.outputs['Is Camera Ray'], 1: lp.outputs['Is Transmission Ray']}, operation='MAXIMUM').outputs[0], 'To Min': 2400., 'To Max': 10.}); k.t.links.new(s.outputs[0], k.b.inputs['Emission Strength'])
@@ -126,6 +130,15 @@ def candle(at, h, kind='still'):
         for i in range(N): q = (i + 1) % N; ff.append((jj * N + i, jj * N + q, (jj + 1) * N + q, (jj + 1) * N + i))
     o = mesh('flame', v, ff, k.m, 'candlelight'); o.location = f0 + Vector((.0008, 0, .003)); o.visible_shadow = False
     return o.location
+
+
+def seal_corner():
+    """where the tip is closed: a low candle, a brass blowpipe to drive its flame, a straw ring under the globe"""
+    at = Vector((JET.x, JET.y, 0)); h = JET.z - .100 - .012; candle(at, h, flame=False)
+    straw = earthy('straw', 0x5a4220, 0x94713a, 0xc09a58, 60, .8, .0012)
+    for i in range(4): tube('ring', [(STAND.x + (.026 + .0008 * math.sin(5 * a + i)) * math.cos(a), STAND.y + (.026 + .0008 * math.cos(4 * a)) * math.sin(a), .006 + .0125 * i + .001 * math.sin(3 * a)) for a in [math.tau * k / 24 for k in range(25)]], .0078, straw, steps=3, res=14)
+    tube('pipe', [JET + Vector((.0125, 0, -.0005)), JET + Vector((.030, -.001, 0)), JET + Vector((.046, -.006, .001)), JET + Vector((.054, -.022, .004)), JET + Vector((.040, -.075, .016)), JET + Vector((.0, -.190, .046)), JET + Vector((-.10, -.36, .09))], .0026, brass, taper=lambda t: .36 + .64 * min(1, t * 7))
+    k = Nodes('jetlight'); k.b.inputs['Emission Color'].default_value = (1., .52, .20, 1); k.b.inputs['Emission Strength'].default_value = 900.; o = lathe('jetbody', [(.0024 * math.sin(a), -.0024 * math.cos(a)) for a in [math.pi * i / 10 for i in range(11)]], k.m, JET + Vector((-.006, 0, .004)), seg=16, kind='candlelight'); o.visible_camera = o.visible_shadow = o.visible_glossy = o.visible_transmission = False
 
 
 def balance():
@@ -201,13 +214,13 @@ def flask_profile(tip='shut'):
 
 def copper(burnt):
     k = Nodes('copper-' + ('black' if burnt else 'bright'), Metallic=0. if burnt else .82, Roughness=.55 if burnt else .34)
-    if burnt: a = k.noise(k.pos(), 260, 6, .6); k.colour(k.ramp(a, (.35, 0x0c0b0c), (.6, 0x232022), (.75, 0x3d3534))); k.bump(a, .0002, .6)
+    if burnt: a = k.noise(k.pos(), 260, 6, .6); k.colour(k.ramp(a, (.35, 0x2b292c), (.6, 0x4a474b), (.75, 0x6a5f5e))); k.bump(a, .0002, .6)
     else: a = k.noise(k.pos(), 120, 4, .6); k.colour(k.ramp(a, (.3, 0xf08a55), (.7, 0xffb58a))); k.bump(k.noise(k.pos((1, 1, 8)), 500, 2, .5), .00004, .4)
     return k.m
 
 
-def flask(at, burnt=False, tip='shut', kind='flask', turn_=(0, 0, 0)):
-    out, inn = flask_profile(tip); parts = [lathe('glass', out, clear, seg=160, kind=kind)]
+def flask(at, burnt=False, tip='shut', kind='flask', folded=False, drawn=None):
+    out, inn = drawn or flask_profile(tip); parts = [lathe('glass', out, clear, seg=160, kind=kind)]
     if inn: parts.append(lathe('glassin', inn, clear, seg=160, kind=kind)); parts[-1].data.flip_normals()
     for o in parts: rough(o, .0006, .05, 3.)
     # the metal: one long shaving from the lathe, coiled at the bottom
@@ -222,9 +235,10 @@ def flask(at, burnt=False, tip='shut', kind='flask', turn_=(0, 0, 0)):
     # a loop of brass wire round the neck, over the tip, to hang it by
     zc = GLOBE + NECK * .80; zt = TIP + .020
     ring = [Vector((.0072 * math.cos(a), .0072 * math.sin(a), zc + .0006 * a / 6)) for a in [math.tau * i / 16 for i in range(33)]]; parts.append(tube('wire', ring, .00062, brass, kind, 6, 3))
-    for s in (-1, 1): parts.append(tube('bail', [Vector((s * .0072, 0, zc)), Vector((s * .0092, 0, zc + .012)), Vector((s * .0085, 0, zc + .030)), Vector((s * .0042, 0, zt - .009)), Vector((0, 0, zt - .004))], .00062, brass, kind, 6, 8))
-    parts.append(tube('ring', [Vector((.0036 * math.sin(a), 0, zt - .0005 - .0036 * math.cos(a))) for a in [math.tau * i / 12 for i in range(13)]], .00062, brass, kind, 6, 4))
-    M = Matrix.Translation(at) @ Quaternion(Vector(turn_).normalized() if any(turn_) else (0, 0, 1), Vector(turn_).length).to_matrix().to_4x4()
+    fold = (lambda q: Vector((q.x, -(q.z - zc) * .94 - .001, zc - (q.z - zc) * .30))) if folded else (lambda q: q)
+    for s in (-1, 1): parts.append(tube('bail', [fold(q) for q in (Vector((s * .0072, 0, zc)), Vector((s * .0092, 0, zc + .012)), Vector((s * .0085, 0, zc + .030)), Vector((s * .0042, 0, zt - .009)), Vector((0, 0, zt - .004)))], .00062, brass, kind, 6, 8))
+    parts.append(tube('ring', [fold(Vector((.0036 * math.sin(a), 0, zt - .0005 - .0036 * math.cos(a)))) for a in [math.tau * i / 12 for i in range(13)]], .00062, brass, kind, 6, 4))
+    M = Matrix.Translation(at)
     for o in parts: o.matrix_world = M @ o.matrix_world
     return parts
 
@@ -348,7 +362,7 @@ def lights():
 
 
 def room():
-    table(); brazier(); candle((.415, .235, 0), .105); balance(); frame = window(); shelf(frame); journal(); lights(); himself()
+    table(); brazier(); candle((.415, .235, 0), .105); balance(); seal_corner(); frame = window(); shelf(frame); journal(); lights(); himself()
 
 
 def engine(size, spp):
@@ -379,14 +393,138 @@ def carried(at, burnt, name='rod'):
     flask(at, burnt); p, u = rod(at + Vector((0, 0, RING))); return hand(name, p, u, THUMB)
 
 
+def drawn(p):
+    """the tail of the neck in the fire, p from an open straw to a closed bead; above the break the stub goes up with the tweezers"""
+    (out, inn) = flask_profile('shut'); base = [q for q in out if q[1] <= GLOBE + NECK + .0001]; n0 = GLOBE + NECK; zm = TIP - .002; w = .0011; n = 60; lift = .020 * max(0, p - .18) ** 1.3 * 1.4
+    pinch = min(1, max(0, (p - .12) / .58)) ** .8; r0 = lambda z: .0062 - .0036 * (1 - (1 - min(1, (z - n0) / .018)) ** 2.2)
+    def rad(z): q = (z - zm) / (.0048 + .006 * p); return r0(z) * (1 - .97 * pinch * math.exp(-q * q)) * (1 - .35 * p * max(0, min(1, (z - n0) / .02)))
+    if p < .72:
+        zs = [n0 + (zm + .018 - n0) * i / n for i in range(n + 1)]; st = lambda z: z + lift * max(0, min(1, (z - zm + .004) / .010)) ** 1.5
+        o = base + [(rad(z), st(z)) for z in zs[1:]]; i_ = [(max(.00015, rad(z) * (.80 - .55 * pinch * math.exp(-((z - zm) / .006) ** 2))), st(z)) for z in zs[1:]]; ins = [q for q in inn if q[1] <= n0 and q[0] > 0]
+        return ((o + i_[::-1] + [q for q in ins if q[1] < n0 - .0005]), None), None
+    t = (p - .72) / .28; stub = [(.0003, zm + .008 + lift * .6), (.0010, zm + .0105 + lift * .8)] + [(r0(z) * .66, z + lift) for z in [zm + .008 + .010 * i / 8 for i in range(1, 9)]]
+    return (out, inn), stub
+
+
+def hot(p):
+    """glass that gives light where the flame holds it"""
+    m = clear.copy(); m.name = 'hotglass'; k = m.node_tree.nodes; l = m.node_tree.links; b = k['Principled BSDF']; tc = k.new('ShaderNodeTexCoord'); z = k.new('ShaderNodeSeparateXYZ'); l.new(tc.outputs['Object'], z.inputs[0])
+    r = k.new('ShaderNodeMapRange'); r.inputs['From Min'].default_value = 0; r.inputs['From Max'].default_value = .011; r.inputs['To Min'].default_value = 1; r.inputs['To Max'].default_value = 0; a = k.new('ShaderNodeMath'); a.operation = 'SUBTRACT'; a.inputs[1].default_value = TIP - .002 + .004 * p; l.new(z.outputs[2], a.inputs[0]); q = k.new('ShaderNodeMath'); q.operation = 'ABSOLUTE'; l.new(a.outputs[0], q.inputs[0]); l.new(q.outputs[0], r.inputs['Value'])
+    c = k.new('ShaderNodeValToRGB'); e = c.color_ramp.elements; e[0].color = (0, 0, 0, 1); e[1].color = (1., .34, .035, 1); x = e.new(.45); x.color = (.22, .018, .001, 1); l.new(r.outputs[0], c.inputs[0]); l.new(c.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 4.5 * min(1, p / .15) * (1 - .55 * max(0, p - .75) / .25); return m
+
+
+def tweezers(tip, up=Vector((.62, -.30, .72)), kind='tweezers', gap=.0019):
+    ax = up.normalized(); side = ax.cross(Vector((0, 1, 0))).normalized()
+    for s in (-1, 1):
+        pts = [tip + ax * (.118 * t - .004) + side * s * ((gap + .0068 * math.sin(math.pi * min(1, t * 1.05)) ** .8) * (1 - max(0, (t - .62) / .38) ** 1.6) + .0005) for t in [i / 14 for i in range(15)]]
+        tube('arm', pts, .0036, steel, kind, 14, 4, lambda t: .42 + .58 * min(1, t / .4), .22)
+
+
+PATHS = {}
+
+
+def spline(pts, t):
+    n = len(pts) - 1; x = t * n; i = min(int(x), n - 1); u = x - i; P = [Vector(p) for p in pts]; a, b, c, d = P[max(i - 1, 0)], P[i], P[i + 1], P[min(i + 2, n)]
+    return .5 * ((2 * b) + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u ** 3)
+
+
+# the globe's middle along the two ways: from the straw ring to the balance, from the balance into the coals
+WAY_A = [STAND, STAND + Vector((-.03, .03, .075)), HUNG + Vector((.055, -.035, .050)), HUNG + Vector((.006, -.004, .018)), HUNG]
+WAY_B = [HUNG, HUNG + Vector((-.012, -.012, .020)), Vector((-.085, .035, HUNG.z + .012)), HEATED + Vector((.022, .012, .062)), HEATED]
+PLATE = dict(at=EYE + Vector((math.sin(math.radians(1.)) * math.cos(math.radians(-15)), math.cos(math.radians(1.)) * math.cos(math.radians(-15)), math.sin(math.radians(-15)))), half=.590, aspect=1.60, px=2540)
+
+
+def seen(names):
+    for c in bpy.data.collections:
+        for o in c.objects:
+            if c.name != 'he' and o.name.split('.')[0] not in ('sidelight', 'second', 'onhim', 'bed', 'jetbody'): o.visible_camera = c.name in names
+
+
+def only_light(which):
+    for m in bpy.data.materials:
+        if m.name.startswith('ember'): m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 4.2 if which != 'candle' else 0
+    for o in bpy.data.objects:
+        n = o.name.split('.')[0]
+        if n == 'bed': o.hide_render = which == 'candle'
+        if n in ('sidelight', 'second', 'onhim', 'jetbody', 'flame'): o.hide_render = which == 'fire'
+    C.scene.world.node_tree.nodes['Background'].inputs[1].default_value = 0 if which == 'fire' else .06
+
+
+def bounds(group, cam):
+    from bpy_extras.object_utils import world_to_camera_view
+    C.view_layer.update(); xs, ys = [], []
+    for o in bpy.data.collections[group].objects:
+        vs = o.data.vertices; step = max(1, len(vs) // 400)
+        for i in range(0, len(vs), step):
+            p = world_to_camera_view(C.scene, cam, o.matrix_world @ vs[i].co)
+            if p.z > .05: xs.append(p.x); ys.append(p.y)
+    f = lambda v: max(0., min(1., v)); return [f(min(xs) - .004), f(min(ys) - .004), f(max(xs) + .004), f(max(ys) + .004)]
+
+
+BOOK = {}
+
+
+def shoot(out, key, cam, spp, k=1., rect=None, alpha=False, **more):
+    s = C.scene; px = PLATE['px'] * k; size = (int(px * PLATE['aspect']) // 2 * 2, int(px) // 2 * 2); engine(size, spp); s.render.film_transparent = alpha; s.cycles.film_transparent_glass = alpha; s.cycles.film_transparent_roughness = .1
+    s.render.image_settings.file_format = 'OPEN_EXR'; s.render.image_settings.color_mode = 'RGBA'; s.render.image_settings.color_depth = '16'; s.render.use_border = s.render.use_crop_to_border = bool(rect)
+    if rect: s.render.border_min_x, s.render.border_min_y, s.render.border_max_x, s.render.border_max_y = rect
+    BOOK[key] = dict(rect=rect or [0, 0, 1, 1], **more); s.render.filepath = '%s/%s.exr' % (out, key); bpy.ops.render.render(write_still=True); json.dump(BOOK[key], open('%s/%s.json' % (out, key), 'w')); print('shot', key, flush=True)
+
+
+def clear_out(*names):
+    for n in names:
+        c = bpy.data.collections.get(n)
+        for o in list(c.objects) if c else []: bpy.data.objects.remove(o)
+
+
+def plates(out, jobs, scale, spp):
+    os.makedirs(out, exist_ok=True); room(); cam = camera(PLATE['at'], math.degrees(2 * math.atan(PLATE['half']))); cam.data.clip_start = .05; engine((1600, 1000), spp)      # bounds() asks the picture's shape
+    json.dump(dict(eye=list(EYE), at=list(PLATE['at']), half=PLATE['half'], aspect=PLATE['aspect'], stand=list(STAND), hung=list(HUNG), heated=list(HEATED), ring=RING, tip=TIP, globe=GLOBE, pillar=list(PILLAR), beam=BEAM, arm=ARM, hook=list(HOOK), jet=list(JET), coals=list(COALS), wayA=[list(p) for p in WAY_A], wayB=[list(p) for p in WAY_B]), open(out + '/_world.json', 'w'))
+    still = ('still', 'candlelight', 'fire')
+    for job in jobs:
+        clear_out('flask', 'hand', 'rod', 'beam', 'pan', 'hook', 'tweezers'); only_light(None)
+        if job == 'back': only_light('candle'); seen(still); shoot(out, 'back', cam, spp, scale)
+        if job == 'fire': only_light('fire'); seen(still); shoot(out, 'fire', cam, spp, scale * .7, [0, 0, .66, .80])
+        if job == 'corner': only_light(None); seen(still); flask(STAND, folded=True); seen(still); shoot(out, 'corner', cam, spp, scale * 2.2, [.755, .325, .99, .585])
+        if job == 'beam': beam(); counter(); hook(); flask(HUNG); seen(('beam',)); shoot(out, 'beam', cam, spp, scale * 1.2, bounds('beam', cam), True); seen(('pan',)); shoot(out, 'pan', cam, spp, scale * 1.2, bounds('pan', cam), True); seen(('hook',)); shoot(out, 'hook', cam, spp, scale * 1.2, bounds('hook', cam), True)
+        if job == 'flask':
+            for where, at, kinds in (('hang', HUNG, (0, 1)), ('coal', HEATED, (0, 1)), ('stand', STAND, (0,))):
+                for burnt in kinds:
+                    clear_out('flask'); flask(at, bool(burnt)); seen(('flask',)); shoot(out, 'flask-%s-%d' % (where, burnt), cam, spp, scale * 1.35, bounds('flask', cam), True, at=list(at))
+        if job.startswith('seal'):
+            only = [int(x) for x in job[4:].split('+')] if len(job) > 4 else range(15)
+            for i in only:
+                p = i / 14; clear_out('flask', 'tweezers', 'stub'); d, stub = drawn(p); parts = flask(STAND, folded=True, drawn=d); m = hot(p)
+                for o in parts:
+                    if o.name.startswith('glass'): o.data.materials.clear(); o.data.materials.append(m)
+                if stub: q = lathe('stub', stub, m, STAND, seg=48, kind='flask')
+                seen(('flask',)); shoot(out, 'seal-%02d' % i, cam, spp, scale * 2.6, [.838, .42, .886, .56], True, p=p)
+                if i == 0: shoot(out, 'sealbody', cam, spp, scale * 1.5, [.795, .215, .90, .42], True)
+        if job == 'tweezers':
+            for n, at in (('seal', STAND + Vector((0, 0, TIP + .0125))), ('crack', HUNG + Vector((0, 0, TIP - .003)))):
+                clear_out('tweezers', 'flask'); flask(at - Vector((0, 0, TIP)), folded=n == 'seal'); tweezers(at); seen(('tweezers',)); shoot(out, 'tweezers-' + n, cam, spp, scale * (2.2 if n == 'seal' else 1.5), bounds('tweezers', cam), True, at=list(at))
+        if job[:3] in ('wA-', 'wB-'):
+            n = dict(A=6, B=9)[job[1]]; only = [int(x) for x in job[3:].split('+')] if len(job) > 3 else range(n)
+            for i in only:
+                t = i / (n - 1); g = spline(WAY_A if job[1] == 'A' else WAY_B, t); clear_out('hand', 'rod', 'flask'); only_light(None); carried(g, False)
+                for c in ('rod',):
+                    for o in list(bpy.data.collections[c].objects): link(o, 'hand')
+                seen(('hand',)); key = 'hand-%s%d' % (job[1], i); shoot(out, key, cam, int(spp * .6), scale * .66, bounds('hand', cam), True, at=list(g), t=t)
+                # what the arm takes from the table's light, small and soft
+                seen(still); shoot(out, 'dark-%s%d' % (job[1], i), cam, 24, .11, None, at=list(g), t=t)
+        if job == 'plain': seen(still); shoot(out, 'dark-none', cam, 24, .11)
+
+
 if __name__ == '__main__':
     what = sys.argv[1]
+    if what == 'plates': plates(sys.argv[2], opt('--only', 'back').split(','), float(opt('--scale', 1)), int(opt('--spp', 64)))
     if what == 'still':
         room(); beam(); counter(); hook(); where = opt('--at', 'fire')
         if where in ('fire', 'self'): carried(HEATED + Vector((0, 0, float(opt('--lift', .012)))), False)
+        elif where == 'seal': d, st = drawn(float(opt('--p', .4))); pp = flask(STAND, folded=True, drawn=d); mm = hot(float(opt('--p', .4))); [(o.data.materials.clear(), o.data.materials.append(mm)) for o in pp if o.name.startswith('glass')]; tweezers(STAND + Vector((0, 0, TIP + .0125)))
         else: flask(HUNG, True)
         size = tuple(int(x) for x in opt('--size', '1440x810').split('x')); engine(size, int(opt('--spp', 48)))
-        look = dict(self=Vector((.01, .74, .375)), fire=Vector((-.10, .0, .165)), hang=Vector((.17, .10, .205)))[where]
+        look = dict(seal=STAND + Vector((.022, 0, TIP - .022)), self=Vector((.01, .74, .375)), fire=Vector((-.10, .0, .165)), hang=Vector((.17, .10, .205)))[where]
         if '--he' in sys.argv:
             for o in bpy.data.collections['he'].objects: o.visible_camera = o.visible_diffuse = o.visible_shadow = True
             EYE = Vector((.25, .35, .42)); look = Vector((.01, -.52, .36))
