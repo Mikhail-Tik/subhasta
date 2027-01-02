@@ -13,7 +13,7 @@ if not html.is_file() or not school.is_dir() or destination.exists():
     raise SystemExit('Нужны автономный HTML, папка печати и новое имя архива.')
 if (notes/'coverage.md').read_bytes()!=(school/'coverage.md').read_bytes():
     raise ValueError('Навигатор по урокам отличается от версии в печати.')
-for file,count in [('student.pdf',102),('teacher.pdf',102),('seminars.pdf',18)]:
+for file,count in [('student.pdf',102),('teacher.pdf',102),('seminars.pdf',20)]:
     if len(PdfReader(school/file).pages)!=count:
         raise ValueError(file)
 source=html.read_text()
