@@ -1,7 +1,7 @@
 import './pouch.css';
 import type { Wardrobe } from './skins';
 import type { Guide } from './guide';
-import { route,position } from './waybill';
+import { route,position,roadPlace } from './waybill';
 import { REAL } from '../../story/courier/report';
 import { newspaper,reception } from './card';
 
@@ -35,6 +35,7 @@ export function pouch(host:HTMLElement,canvas:HTMLCanvasElement,maps:Wardrobe['m
     <section class="cp-route" hidden>
       <button class="cp-return">‹ К сумке</button>
       <h2>Путь до Можайска</h2>
+      <small class="cp-current"></small>
       <p class="cp-next"></p>
       <nav aria-label="Места в пути"></nav>
       <p class="cp-place"></p>
@@ -51,7 +52,7 @@ export function pouch(host:HTMLElement,canvas:HTMLCanvasElement,maps:Wardrobe['m
       <details>
         <summary>Что пропустили при печати</summary>
         <blockquote>«…я взял намерение отступить 6 верст, что будет за Можайском»</blockquote>
-        <small>М. И. Кутузов. Рапорт Александру I. В издании М. И. Богдановича, т. 2, 1859, с. 230.</small>
+        <small>М. И. Кутузов. Рапорт Александру I. В издании М. И. Богдановича, т. 2, 1859, с. 230.</small>
         <p>У Богдановича указано шесть вёрст, у Михайловского-Данилевского — десять (ч. 2, 1840, с. 254). Обе цифры относятся к замыслу Кутузова. Длину пути гонца до города по ним определить нельзя.</p>
         <p class="cp-reception"></p>
         <p class="cp-press"></p>
@@ -62,7 +63,15 @@ export function pouch(host:HTMLElement,canvas:HTMLCanvasElement,maps:Wardrobe['m
   const view=pick<HTMLCanvasElement>('canvas'),main=pick<HTMLButtonElement>('.cp-main'),body=pick('.cp-body');
   const story=pick('.cp-route'),way=pick('nav'),turnBack=pick('.cp-return'),action=pick('.cp-way');
   const report=pick('.cp-report');
-  pick('.cp-date').textContent=REAL.by;
+  const comparison=pick<HTMLDetailsElement>('.cp-report details');
+  comparison.ontoggle=()=>{
+    if(!panel.open||report.hidden)return;
+    if(!comparison.open){report.scrollTop=0;return}
+    const title=pick('.cp-report summary');
+    if(title.getBoundingClientRect().bottom+96>report.getBoundingClientRect().bottom)
+      title.scrollIntoView({block:'start'});
+  };
+  pick('.cp-date').textContent=REAL.by.replace('Александру I','Александру I');
   pick('.cp-extract').textContent='«'+REAL.text+'…»';
   pick('.cp-reception').textContent=reception;
   pick('.cp-press').textContent=newspaper;
@@ -106,7 +115,7 @@ export function pouch(host:HTMLElement,canvas:HTMLCanvasElement,maps:Wardrobe['m
     const title=pick('h2'),copy=pick('.cp-copy');
     title.textContent=delivered?'Пакет передан':target===2?'Донесение':'Сумка гонца';
     copy.textContent=delivered?'«…я взял намерение отступить…» — из рапорта Кутузова государю. М. И. Богданович, т. 2, 1859, с. 230.':
-      target===2?'Печать цела. Кутузов адресовал рапорт Александру I. У въезда в Можайск тебя ждёт человек, который отправит пакет дальше.':
+      target===2?'Печать цела. Кутузов адресовал рапорт Александру I. У въезда в Можайск тебя ждёт человек, который отправит пакет дальше.':
       'Довези пакет Кутузова до Можайска. Присмотрись к колонне по дороге. Куда идут войска?';
     main.textContent=delivered?'Рапорт и газета':target===2?'Убрать пакет':'Достать пакет';
     view.parentElement!.querySelector('span')!.textContent=failed?'Осмотр в 3D недоступен':'Потяни, чтобы повернуть';
@@ -122,7 +131,7 @@ export function pouch(host:HTMLElement,canvas:HTMLCanvasElement,maps:Wardrobe['m
   function flip(){
     if(delivered){
       body.hidden=true;report.hidden=false;report.scrollTop=0;
-      pick<HTMLDetailsElement>('.cp-report details').open=false;
+      comparison.open=false;
       pick('.cp-report button').focus({preventScroll:true});
       return;
     }
@@ -167,7 +176,7 @@ export function pouch(host:HTMLElement,canvas:HTMLCanvasElement,maps:Wardrobe['m
   action.onclick=()=>{
     const {near,next}=position(guide());
     pick('.cp-next').textContent=next;
-    Array.from(way.children).forEach((b,i)=>b.classList.toggle('cp-here',i===near));
+    pick('.cp-current').textContent='Сейчас · '+roadPlace(guide());
     place(near);body.hidden=true;story.hidden=false;
     story.scrollTop=0;turnBack.focus({preventScroll:true});
   };

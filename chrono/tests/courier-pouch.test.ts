@@ -1,6 +1,6 @@
 import { describe,it,expect } from 'vitest';
 import * as T from 'three';
-import { position,route } from '../src/field3d/courier/waybill';
+import { position,roadPlace,route } from '../src/field3d/courier/waybill';
 import { Guide } from '../src/field3d/courier/guide';
 import { Journey } from '../src/field3d/courier/journey';
 import { course } from '../src/field3d/courier/course';
@@ -12,12 +12,14 @@ describe('Сумка и дорога',()=>{
   it('узнаёт место и меняет поручение только после вручения',()=>{
     const g=new Guide(new Journey(course()));
     expect(position(g).next).toContain('правее');
+    expect(roadPlace(g)).toBe('Под Бородином');
     const stops=new Set<number>();
     for(let i=0;i<3300&&!g.ended;i++){
       g.advance(.1);
       const {near,next}=position(g);
       expect(route[near].source).toContain('с. ');
       stops.add(near);
+      if(near===1&&!g.ahead)expect(roadPlace(g)).not.toBe('Пригорок');
       if(g.offering)expect(next).not.toContain('Пакет передан');
     }
     expect(g.ended).toBe(true);

@@ -6,7 +6,7 @@
   --caption:clamp(23px,2.03vw,60px);
   position:fixed;inset:0;z-index:8;pointer-events:none;
   font:500 var(--label)/1.3 Georgia,serif;color:var(--sand);text-shadow:var(--shadow);
-  background:linear-gradient(#0d111778,transparent 13%);
+  background:linear-gradient(#0d1117bc,transparent max(14%,88px));
 }
 .cg-road [hidden]{display:none!important}
 .cg-road button,.cg-road a{
@@ -43,7 +43,9 @@
 body:has(.cg-road .cg-sheet:not([hidden])) .op-home{visibility:hidden}
 /* «На главную» и строка места — одна строка: тот же шрифт, верх и поля */
 body:has(.cg-road) .op-home{top:2vh;right:2.2vw;padding:.4em;font:500 clamp(17px,1.4vw,40px)/1.3 Georgia,serif;color:#f8ebd0;opacity:1;white-space:nowrap}
-.cg-road .cg-date{max-width:calc(100vw - 4.4vw - 7.6em)}
+.cg-road .cg-date{max-width:calc(100vw - 4.4vw - 7.6em);display:inline-flex;align-items:center;min-height:44px}
+.cg-road .cg-date span{text-wrap:balance}
+.cg-road .cg-date i{flex:none}
 .cg-road .cg-date i{margin-block:-.2em;vertical-align:baseline}
 @media (max-width:830px) {
   .cg-road{--label:clamp(13px,2.05vw,17px);--caption:clamp(16px,3vw,23px)}

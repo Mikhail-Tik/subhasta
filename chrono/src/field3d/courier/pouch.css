@@ -41,7 +41,12 @@ button.cg-bag:hover{background:#392619de}
 .cg-pouch .cp-return{padding:0;min-height:44px;color:var(--ochre)}
 .cg-pouch nav{display:flex;flex-wrap:wrap;gap:.18em .7em;padding:.7em 0;border-block:1px solid #d6ae6e66}
 .cg-pouch nav button{font-size:.96em;color:var(--note);padding:.45em .1em;min-height:44px}
-.cg-pouch nav .cp-here::before{content:'◆';color:var(--ochre);margin-right:.46em;font-size:.7em}
+.cg-pouch .cp-current{color:var(--ochre);font-weight:650}
+@media(max-width:440px){
+  .cg-pouch nav{display:grid;grid-template-columns:repeat(6,1fr);column-gap:.2em}
+  .cg-pouch nav button{grid-column:span 2;text-align:center}
+  .cg-pouch nav button:nth-child(n+4){grid-column:span 3}
+}
 .cg-pouch nav button[aria-pressed=true]{color:#ffe2a2;text-decoration:underline;text-underline-offset:.42em}
 .cg-pouch .cp-source{margin-bottom:1.4em}
 @media(max-width:800px),(max-height:500px){

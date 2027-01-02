@@ -20,6 +20,10 @@ export const route = [
     note:'У города дороги сходились. На крутом спуске приходилось замедлять ход. Встречный у первых домов и передача ему пакета — реконструкция.',
     source:'А. П. Ермолов, Записки, 1991, с. 196–197.' },
 ];
+export function roadPlace(g:Guide){
+  const x=g.journey.ride.x;
+  return x<13?'Под Бородином':g.atWater?'Колодец':g.ahead?'Пригорок':x>1015?'Можайск':x>=970?'Спуск к городу':x>=442&&x<472?'Мост':'К Можайску';
+}
 export function position(g:Guide){
   const x=g.journey.ride.x;
   const near=g.atWater?3:route.reduce((i,place,k)=>x>=place.point?k:i,0);

@@ -2,6 +2,7 @@ import './passage.css';
 import { dawn, retreat, sources, reception, newspaper } from './card';
 import { choices, reply, witness } from './crossings';
 import { well, lookout } from './way';
+import { roadPlace } from './waybill';
 import type { Guide } from './guide';
 
 const gaits=['Стой','Шаг','Рысь','Галоп'];
@@ -16,8 +17,8 @@ const acts=new Set(['Спешиться','В седло','Напоить','За�
 
 export function textAt(g:Guide,detail:string) {
   const j=g.journey, r=j.ride, w=r.water;
-  const n=g.progress, t=g.ending, x=r.x;
-  const place=x<13?'Под Бородином':g.atWater?'Колодец':g.ahead?'Пригорок':x>1015?'Можайск':x>=970?'Спуск к городу':x>=442&&x<472?'Мост':'К Можайску';
+  const n=g.progress, t=g.ending;
+  const place=roadPlace(g);
   const when=place+'  ·  27 августа 1812';
   const spent=Math.floor(g.arrivalSeconds/60)+' мин '+g.arrivalSeconds%60+' с';
   const where=g.touch&&g.elapsed>=10 ? place+(t?'  ·  в пути '+spent:'  ·  пройдено '+n+' % пути') : g.elapsed<10 ? entry : t ? when+'  ·  в пути '+spent
