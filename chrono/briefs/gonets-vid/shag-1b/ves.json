@@ -1,0 +1,131 @@
+[
+  {
+    "width": 1280,
+    "bad": 0,
+    "first20": {
+      "count": 600,
+      "timeStart": 0.03333333333333333,
+      "timeEnd": 20,
+      "maxCalls": 68,
+      "peak": {
+        "time": 0.8,
+        "triangles": 1126492,
+        "calls": 46,
+        "x": -1.15,
+        "pace": 2,
+        "gait": 0,
+        "ended": false
+      }
+    },
+    "after20": {
+      "count": 630,
+      "timeStart": 20.333333333333332,
+      "timeEnd": 230,
+      "maxCalls": 70,
+      "peak": {
+        "time": 113,
+        "triangles": 1120590,
+        "calls": 68,
+        "x": 637.6641974291405,
+        "pace": 3,
+        "gait": 0,
+        "ended": false
+      }
+    },
+    "last": {
+      "time": 230,
+      "triangles": 795105,
+      "calls": 63,
+      "x": 1039.9806002098678,
+      "pace": 3,
+      "gait": 0,
+      "ended": false
+    }
+  },
+  {
+    "width": 844,
+    "bad": 0,
+    "first20": {
+      "count": 600,
+      "timeStart": 0.03333333333333333,
+      "timeEnd": 20,
+      "maxCalls": 79,
+      "peak": {
+        "time": 3.1666666666666665,
+        "triangles": 718784,
+        "calls": 79,
+        "x": -1.15,
+        "pace": 3,
+        "gait": 1,
+        "ended": false
+      }
+    },
+    "after20": {
+      "count": 630,
+      "timeStart": 20.333333333333332,
+      "timeEnd": 230,
+      "maxCalls": 70,
+      "peak": {
+        "time": 147.66666666666666,
+        "triangles": 752767,
+        "calls": 70,
+        "x": 637.6641974291405,
+        "pace": 3,
+        "gait": 0,
+        "ended": false
+      }
+    },
+    "last": {
+      "time": 230,
+      "triangles": 566565,
+      "calls": 61,
+      "x": 1039.9806002098678,
+      "pace": 3,
+      "gait": 0,
+      "ended": false
+    }
+  },
+  {
+    "width": 390,
+    "bad": 0,
+    "first20": {
+      "count": 600,
+      "timeStart": 0.03333333333333333,
+      "timeEnd": 20,
+      "maxCalls": 60,
+      "peak": {
+        "time": 2.8,
+        "triangles": 519955,
+        "calls": 58,
+        "x": -1.15,
+        "pace": 2,
+        "gait": 1,
+        "ended": false
+      }
+    },
+    "after20": {
+      "count": 630,
+      "timeStart": 20.333333333333332,
+      "timeEnd": 230,
+      "maxCalls": 70,
+      "peak": {
+        "time": 191.66666666666666,
+        "triangles": 636930,
+        "calls": 52,
+        "x": 965.1972628010382,
+        "pace": 3,
+        "gait": 3,
+        "ended": false
+      }
+    },
+    "last": {
+      "time": 230,
+      "triangles": 531729,
+      "calls": 62,
+      "x": 1039.9806002098678,
+      "pace": 3,
+      "gait": 0,
+      "ended": false
+    }
+  }
+]
