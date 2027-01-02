@@ -42,6 +42,7 @@ export class Passer {
   /** once he is stopping: where his hips will be when he stands, along his way (z, he walks along it); and by how much longer or shorter his last three steps are */
   get end(): number { return this.told.from[1] + (this.base[2] + this.read('halt', 2.80).at[2]) * this.dressed.person.man.rig.size; } more = 0;
   /** Danzas's step towards the sleigh: to the side, along the bridge, metres; how far he turns to it */ static readonly STEP: [number, number, number] = [-.22, .42, -.36];
+  /** the soles he has set down since he began to halt: the last three of his way, and the two towards the sleigh */ get paces(): number { return this.state < 2 ? 0 : [1.05, 1.60, 2.10, 4.17, 4.80].filter((t) => this.stood >= t).length; }
   tick(dt: number, eye: T.Vector3, seen: (p: T.Vector3) => boolean): void {
     const { gait, tempo, from, yaw } = this.told, [a, b] = ROUND[gait], man = this.dressed.person.man, rig = man.rig; this.age += dt;
     let p: Pose; const time = this.age, id = this.told.who.looks.id;
