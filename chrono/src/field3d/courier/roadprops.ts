@@ -49,9 +49,16 @@ function cart(sleep:boolean, town:boolean) {
     }
   }
   if(sleep || town){
+    // Loose stalks belong on top of a bed. At the descent the men sit
+    // above it, with the first man's legs hanging over the end board.
+    if(town){
+      b.put(new RoundedBoxGeometry(.956,.202,2.14,2,.069),0x91734b,[0,.775,0]);
+      b.box(1.098,.054,.37,elm,[0,1.096,.924]);
+    }
     for(let i=0;i<156;i++){
-      const x=rnd()-.5,z=rnd()*2-1,y=.88+.21*rnd();
-      b.stick([x,y,z],[x+(rnd()-.5)*.39,y+rnd()*.11,z+.35],.008,.004,i%2?0x99774c:0xb59866,3);
+      const x=(rnd()-.5)*(town?.872:1),z=rnd()*(town?1.76:2)-1;
+      const y=town?.861+.036*rnd():.88+.21*rnd();
+      b.stick([x,y,z],[x+(rnd()-.5)*(town?.114:.39),y+rnd()*(town?.039:.11),z+(town?.267:.35)],.008,.004,i%2?0x99774c:0xb59866,3);
     }
     b.put(new T.SphereGeometry(.38,16,10).scale(.95,.59,1.18),0x71634d,[.034,.97,-.51]);
   } else {

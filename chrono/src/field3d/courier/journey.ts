@@ -257,6 +257,10 @@ export class Journey {
       target.lerp(gaze.set(.12 - .47 * wide, 1.04, 0), 1 - smooth(t / .31));
     }
     camera.fov = 34 - 37*Math.max(smooth(this.attention),this.framing*(1-turn))*(1-.45*wide) + wide*(24-11*smooth(t)) + smooth(t) * (36 - 15 * turn) + (r.beside.side ? 9 * (1 - smooth(t)) : 0);
+    // On a narrow upright screen keep both outstretched arms in the
+    // frame, including the far corner of the dispatch at the exchange.
+    const handover=wide*present;
+    camera.fov+=4*handover;
     camera.position.copy(point);
     camera.lookAt(target);
     camera.updateProjectionMatrix();
@@ -271,6 +275,7 @@ export class Journey {
       const e = camera.projectionMatrix.elements;
       e[5] = 2 / (top + bottom);
       e[0] = e[5] / camera.aspect;
+      e[8] = .22*handover;
       e[9] = (top - bottom) / (top + bottom);
       camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
     }

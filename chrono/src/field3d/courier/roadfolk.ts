@@ -35,7 +35,7 @@ const people:Spec[]=[
   {id:'farWheel',meeting:'push',x:778.612,side:4.77,turn:-66,act:'hold',hat:'forage'},
   {id:'sole',meeting:'shoe',x:923.85,side:3.71,turn:74,act:'mend',sitting:true,hat:'bare'},
   {id:'relief',meeting:'shoe',x:925,side:4.12,turn:56,act:'laugh',hat:'forage'},
-  {id:'arrival',meeting:'town',x:conversations.descent.x,side:conversations.descent.side,turn:87,act:'wait',hat:'bare',sitting:true,lift:.55},
+  {id:'arrival',meeting:'town',x:conversations.descent.x,side:conversations.descent.side,turn:97,act:'wait',hat:'bare',sitting:true,lift:.664},
   // At the descent the wagons stand several abreast. Clothes and
   // individuals are reconstructed, no photographed wound or body.
   {id:'neighbour',meeting:'town',x:1033.27,side:4.28,turn:32,act:'listen',sitting:true,lift:.643,hat:'bare',age:37},
@@ -276,7 +276,9 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array,bo
         // it while the four fingers remain under the paper. Both hands
         // breathe together once the second has taken the opposite edge.
         const settle=.012*Math.sin(2.2*h.delivery);
-        const lift=ease(2.85,3.42,h.delivery);
+        // Finish lifting once the courier has started to release his
+        // corner. Otherwise the two fingertips cross the folded paper.
+        const lift=ease(2.85,3.56,h.delivery);
         lead(-1,hang({at:[.112,1.453+.132*lift,-.492],palm:[-.37+.16*grip,1,0],fingers:[.04,-.142,-1],free:true,curl:.196-.166*grip}),take);
         lead(-1,hang({at:[.091,1.161+settle,-.23],palm:[-.414,.96,-.232],fingers:[-.21,-.692,-1],free:true,curl:.043}),keep);
         const under=ease(3.91,5.54,h.delivery);

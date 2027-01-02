@@ -234,7 +234,9 @@ export function watering(scene:T.Scene,camera:T.PerspectiveCamera,u:Air) {
       // Changing the target in a straight line used to drag it under
       // the moving eye. Pan at eye level over the trough instead.
       const heading=Math.atan2(look.z-eye.z,look.x-eye.x);
-      const along=1.58, across=1.32;
+      // Keep the eye clear of the dismounted rider's head. Fit the
+      // bundle by widening the lens instead of backing into the rider.
+      const along=1.05, across=1.24;
       const arc=Math.atan2(across,along)-heading;
       const bearing=heading+reply*Math.atan2(Math.sin(arc),Math.cos(arc));
       const radius=T.MathUtils.lerp(Math.hypot(look.z-eye.z,look.x-eye.x),Math.hypot(across,along),reply);
@@ -249,7 +251,7 @@ export function watering(scene:T.Scene,camera:T.PerspectiveCamera,u:Air) {
     // the dismount and ease the same three coefficients back on remount.
     const lens=camera.projectionMatrix.elements;
     const scaleX=lens[0],scaleY=lens[5],shift=lens[9];
-    camera.fov=T.MathUtils.lerp(camera.fov,51+5*work+2*drink-3*reply,k);
+    camera.fov=T.MathUtils.lerp(camera.fov,51+5*work+2*drink+7.5*reply,k);
     camera.updateProjectionMatrix();
     if (k<1) {
       lens[0]=T.MathUtils.lerp(scaleX,lens[0],k);
