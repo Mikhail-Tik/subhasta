@@ -3,7 +3,7 @@ import type { RecordBook } from './record';
 import { link } from './ui';
 
 export interface Room {
-  host:HTMLElement; book:RecordBook; save:()=>void; signal:AbortSignal;
+  host:HTMLElement; book:RecordBook; save:(reset?:boolean)=>void; signal:AbortSignal;
   standalone:boolean;
 }
 export const labs:Record<string,{n:number;name:string}>={

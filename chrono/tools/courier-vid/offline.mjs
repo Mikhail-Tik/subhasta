@@ -20,6 +20,7 @@ const {output}=await build({
       const note = document.querySelector('#arrival');
       startCourier(document.querySelector('#app')).then(()=>note.remove()).catch(error=>{
         console.error(error);
+        window.frameElement?.dispatchEvent(new Event('failed'));
         note.textContent='Сцена не открылась. Открой сохранённый файл в браузере с WebGL 2.';
       });`},
   }],

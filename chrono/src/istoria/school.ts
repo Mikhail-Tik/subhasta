@@ -154,7 +154,7 @@ export function project({host,save,book}:Room,n:number,person=false){
  const value=(i:number)=>book[field][i]?.trim()||'';
  const written=()=>fields.map(([h],i)=>h+'\n'+value(i)).join('\n\n');
  host.querySelectorAll<HTMLTextAreaElement>('[data-note]').forEach(area=>area.oninput=()=>{
-  book[field]=fields.map((_,i)=>get<HTMLTextAreaElement>(host,'[data-note="'+i+'"]').value.slice(0,650));save();state();
+  book[field][Number(area.dataset.note)]=area.value.slice(0,650);save();state();
  });
  state();
  bind(host,'[data-label]',()=>sheet(title,`<h3>${esc(value(0)||(person?'Имя героя':'Название экспоната'))}</h3><p>${esc(value(4)||'Напиши вывод в последнем поле.')}</p><small>${esc(value(1)||'Добавь сведения об источниках.')}</small><hr><p>Проверь, можно ли найти источник по описанию. Различает ли читатель факт и твою оценку?</p>`));
@@ -193,7 +193,7 @@ export function journal(ctx:Room){
  bind(host,'[data-clear]',()=>{
    const d=sheet('Начать заново?','<p>Исчезнут все отметки этого курса и оба черновика в этом браузере. Отменить очистку нельзя.</p><div class="hi-actions"><button data-stop>Оставить</button><button class="hi-btn" data-ok>Очистить</button></div>');
    bind(d,'[data-stop]',()=>d.close());
-   bind(d,'[data-ok]',()=>{d.close();Object.assign(book,clean());save();clearRounds();journal(ctx);host.scrollTop=0});
+   bind(d,'[data-ok]',()=>{d.close();Object.assign(book,clean());save(true);clearRounds();journal(ctx);host.scrollTop=0});
  });
 }
 export function review({host,book,save}:Room){

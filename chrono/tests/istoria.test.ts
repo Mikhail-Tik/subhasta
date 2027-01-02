@@ -159,3 +159,30 @@ describe('Музейные подписи, семинары и классы',()=
   for(let i=0;i<chains.length;i++)expect(flight(95,'path-'+i,43).map(t=>t.s.n)).toEqual(chains[i].steps);
  });
 });
+
+import {reconcile} from '../src/istoria/record';
+describe('Общее устройство',()=>{
+ it('два окна изменяют разные задачи, поля и достижения',()=>{
+  const local=clean(),remote=clean();
+  local.tasks[18]=empty();step(local.tasks[18],0);
+  remote.tasks[94]=empty();step(remote.tasks[94],0);
+  local.labels=['world-1'];remote.labels=['russia-1'];
+  local.labs=['bread'];remote.labs=['doc-18'];remote.map=true;local.road=true;
+  remote.project[0]='Херсон';local.project[3]='План порта';
+  const both=reconcile(clean(),local,remote);
+  expect(both.project).toEqual(['Херсон','','','План порта','']);
+  expect(both.tasks[18].step).toBe(1);expect(both.tasks[94].step).toBe(1);
+  expect(both.labs).toHaveLength(2);expect(both.labels).toHaveLength(2);expect(both.road&&both.map).toBe(true);
+ });
+ it('сброс важнее устаревшего сохранения',()=>{
+  const remote=clean(),stale=clean();remote.revision=1;
+  stale.project=['текст'];stale.portrait=['черновик'];stale.last=12;stale.road=true;
+  expect(reconcile(clean(),stale,remote)).toEqual(remote);
+ });
+ it('простое открытие не стирает результат второй вкладки',()=>{
+  const remote=clean(),local=clean();
+  remote.tasks[12]={...empty(),step:3,done:true,first:true};
+  local.tasks[12]=empty();
+  expect(reconcile(clean(),local,remote).tasks[12]).toEqual(remote.tasks[12]);
+ });
+});

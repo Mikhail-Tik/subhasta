@@ -1,13 +1,13 @@
 import { team } from './team';
 import './style.css';
 import {icon,esc,path,get,bind,go,link,closeDialog,sheet,type Icon} from './ui';
-import {getBook,persist} from './record';
+import {notebook,read,storageKey} from './record';
 import {item,instrument,block,isNumber} from './year';
 import {hall,catalog,works,objectRoom,tally} from './hall';
 import {lesson} from './play';
 import {documents,labs,type Room} from './routes';
 import type { Exhibit } from './model';
-import { activitiesRoom } from './activities';
+import { activitiesRoom,clearRounds } from './activities';
 import { ticket } from './editor';
 import { gallery } from './gallery';
 import { teacher, journal, project, review } from './school';
@@ -18,7 +18,7 @@ const internal=()=>/^#istoria(?:\/|$)/.test(location.hash);
 
 export function istoria(container:HTMLElement,localRide=''){
  const standalone=!!localRide;
- const book=getBook();
+ const record=notebook(),book=record.book;
  const app=document.createElement('section');app.className='hi-app';
  container.replaceChildren(app);
  const sidecar=standalone?'':`<a class="hi-class" href="?all#8-klass" aria-label="К другим предметам" title="К другим предметам">${icon('back')}</a>`;
@@ -29,9 +29,18 @@ export function istoria(container:HTMLElement,localRide=''){
  const host=get(app,'main'),total=get(app,'.hi-score span'),warning=get(app,'.hi-alert');
  let life=new AbortController(),error=false;
  const ctx:Room={host,save,book,standalone,signal:life.signal};
- function save(){
+ function clearedElsewhere(){
+   clearRounds();record.refresh();
+   if(location.hash===path('journal'))void route();else go('journal');
+ }
+ window.addEventListener('storage',e=>{
+   if(e.key===null||e.key===storageKey&&(!e.newValue||read(e.newValue).revision!==book.revision))clearedElsewhere();
+ });
+ function save(reset=false){
+   const state=record.save(reset);
+   if(state==='reset'){queueMicrotask(clearedElsewhere);return}
    total.textContent=tally(ctx)+' / 102';
-   if(!persist(book)&&!error){error=true;warning.hidden=false;warning.textContent='Доступ к памяти закрыт. Результат сохранится до закрытия страницы.';setTimeout(()=>warning.hidden=true,8500)}
+   if(state==='blocked'&&!error){error=true;warning.hidden=false;warning.textContent='Доступ к памяти закрыт. Результат сохранится до закрытия страницы.';setTimeout(()=>warning.hidden=true,8500)}
  }
  function rider(){
    host.innerHTML=`<div class="hi-rider-frame"><div class="hi-wait">Седлаем коня…</div>
@@ -62,10 +71,10 @@ export function istoria(container:HTMLElement,localRide=''){
 
      }
    },{signal});
-   let waiting=true;
+   let waiting=true;frame.tabIndex=-1;
    const show=()=>{
     if(!waiting||signal.aborted)return;
-    waiting=false;frame.style.opacity='1';frame.focus();get(host,'.hi-wait').hidden=true;
+    waiting=false;frame.tabIndex=0;frame.style.opacity='1';frame.focus();get(host,'.hi-wait').hidden=true;
    };
    const failure=()=>{
      if(!waiting||signal.aborted)return;
@@ -75,7 +84,7 @@ export function istoria(container:HTMLElement,localRide=''){
      <div class="hi-actions">${link('atlas/94','Открыть карту','hi-btn')}${link(95,'Перейти к рапорту')}</div></div>`;
    };
    frame.addEventListener('ready',show,{signal});
-   frame.addEventListener('failed',failure,{signal});
+   frame.addEventListener('failed',()=>{failure();waiting=false},{signal});
    window.addEventListener('message',e=>{
     if(e.source===frame.contentWindow&&e.origin===location.origin&&e.data?.type==='urok-konec')finished(e.data.detail);
    },{signal});
@@ -91,7 +100,7 @@ export function istoria(container:HTMLElement,localRide=''){
  async function route(){
   life.abort();life=new AbortController();
   const current=life.signal;ctx.signal=current;
-  closeDialog();
+  closeDialog();record.refresh();
   if(!internal()&&!standalone){location.reload();return}
   const [a='',b='',c='']=location.hash.split('/').slice(1);
   const s=item(Number(a));

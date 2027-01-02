@@ -10,20 +10,20 @@ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,env:
     '--use-angle=gl-egl','--disable-vulkan','--disable-dev-shm-usage','--disable-gpu-watchdog']});
 const errors=[],shots=[];
 async function check(width,height,task){
- const mobile=width<970,viewport={width,height},page=await browser.newPage({viewport,screen:viewport,isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1});
+ const mobile=width<970,viewport={width,height},context=await browser.newContext({viewport,screen:viewport,isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1}),page=await context.newPage();
  page.setDefaultTimeout(mode==='ride'?150000:30000);
  page.on('pageerror',e=>{console.log('ERR',e.message.slice(0,330));errors.push(e.message.slice(0,330))});
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))errors.push(r.url())});
- page.on('console',m=>{if(m.type()==='error'&&!m.text().includes('404')&&!(['all','extra'].includes(mode)&&m.text().includes('WebGL'))){console.log(m.text().slice(0,310));errors.push(m.text().slice(0,310))}});
+ page.on('console',m=>{if(m.type()==='error'&&!m.text().includes('404')&&!(['all','extra','sync'].includes(mode)&&m.text().includes('WebGL'))){console.log(m.text().slice(0,310));errors.push(m.text().slice(0,310))}});
  await page.routeWebSocket('**/*',()=>{});
- if(file)await page.route('**/*',route=>{
+ if(file)await page.context().route('**/*',route=>{
    const r=route.request();
    if(r.isNavigationRequest()&&r.url().split('#')[0]===base)
      return route.fulfill({path:file,contentType:'text/html; charset=utf-8'});
    if(/^https?:/.test(r.url())){errors.push(r.url());return route.abort()}
    return route.continue();
  });
- if(mode==='all'||mode==='extra')await page.addInitScript(()=>{
+ if(mode==='all'||mode==='extra'||mode==='sync')await page.context().addInitScript(()=>{
     const original=HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext=function(type,...options){if(type.startsWith('webgl'))return null;return original.call(this,type,...options)};
  });
@@ -53,7 +53,7 @@ async function check(width,height,task){
  }catch(e){
    console.log(page.url(),(await page.locator('body').innerText()).slice(-540));
    await page.screenshot({path:join(dir,'failed-'+mode+'.jpg')});throw e;
- }finally{await page.close()}
+ }finally{await context.close()}
 }
 const shotsTask=async({page,click,wait,loc,nav,snap,width})=>{
  await wait('.hi-feature canvas[data-rendered]');
@@ -185,6 +185,29 @@ const routesTask=async({page,loc,wait,click,nav,snap})=>{
  await nav('teacher/95');await wait('[data-board]');
  console.log('catalog, four seamless entries and classroom handouts OK');
 };
+const syncTask=async({page,nav,wait,loc,click,snap})=>{
+ await wait('.hi-flat');
+ const other=await page.context().newPage();
+ try{
+  await other.goto(base+'#istoria/portrait/98');await other.waitForSelector('[data-note]');
+  await nav('project/94');await wait('[data-note]');
+  await loc('[data-note="1"]').fill('Собрание');
+  await other.locator('[data-note="4"]').fill('Вывод');
+  await other.evaluate(()=>location.hash='#istoria/17');await other.waitForSelector('.hi-game');
+  await page.reload();await wait('[data-note]');assert.equal(await loc('[data-note="1"]').inputValue(),'Собрание');
+  await nav('portrait/98');await wait('[data-note]');assert.equal(await loc('[data-note="4"]').inputValue(),'Вывод');
+  await nav('journal');await click('[data-clear]');await click('[data-ok]');
+  await other.waitForSelector('[data-clear]');
+  await other.evaluate(()=>location.hash='#istoria/project/94');await other.waitForSelector('[data-note]');
+  assert.equal(await other.locator('[data-note="1"]').inputValue(),'');
+ }finally{await other.close()}
+ const start=Date.now();
+ await nav('gonets');await wait('.hi-wait h2');
+ assert.ok(Date.now()-start<39000);
+ await snap('alternative');
+ await click('.hi-wait a[href$="/95"]');await wait('.hi-question');
+ console.log('multiple tabs and immediate offline fallback ok');
+};
 const rideTask=async({page,wait,click,nav,snap})=>{
  await wait('.hi-rider-frame iframe');
  const f=page.frames().find(f=>f.parentFrame());
@@ -219,6 +242,7 @@ try{
  if(mode==='all')await check(390,844,allTask);
  if(mode==='extra')await check(1366,768,extraTask);
  if(mode==='routes')await check(1280,800,routesTask);
+ if(mode==='sync')await check(1220,800,syncTask);
  if(mode==='lab')await check(1220,800,labTask);
  if(mode==='ride')await check(1280,720,rideTask);
  writeFileSync(join(dir,mode+'.json'),JSON.stringify({shots,errors},null,2));
