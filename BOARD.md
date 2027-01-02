@@ -8525,6 +8525,13 @@
 
 ## Полоса G — Гонец
 
+### G-15 P1 История 8 класса · от мастерских XVIII века к донесению гонца
+- status: claimed
+- owner: Codex · 2027-01-02 UTC
+- branch: codex/gonets-vid · отдельная рабочая ветка по поручению автора, без слияния
+- files: `chrono/src/istoria/**`, `chrono/src/klass/{index,lessons,scenes}.ts`, `chrono/src/klass/klass.css`, `chrono/src/open/{index,places}.ts`, `chrono/src/field3d/courier/{pouch.ts,pouch.css,message.ts}`, `chrono/tests/istoria*.test.ts`, `chrono/tests/klass.test.ts`, `chrono/tools/istoria/**`, `chrono/briefs/gonets-vid/istoria/**`, своя запись в BOARD.
+- accept: автор поручил развить самостоятельные интерактивные сюжеты по годовой программе, связать их с гонцом. Сверить ФРП, разделить факт и реконструкцию, дать ученику осмотр, действие, подсказку и повтор, учителю выбор урока и работу с классом, проверить телефон, большой экран и автономную сборку. Не менять главную ветку.
+
 ### G-14 P1 Гонец · вид дороги при выезде из лагеря
 - status: claimed
 - note: после трёх проб остановился на части А. Код `f62c1dae`, [кадры и сравнение](chrono/briefs/gonets-vid/shag-1/README.md). Кадр уступает образцу по материалам и силуэтам. По заданию Михаила [шаг 1б от 21f572ff](chrono/briefs/gonets-vid/shag-1b/README.md) на просмотре. Галоп со звуком, карточка и пять сравнений в своей ветке. Обе проверки urok прошли. Дистанция восемь метров выдержана только для пешего строя. [Шаг 1в от 520bae7e](chrono/briefs/gonets-vid/shag-1v/README.md) на просмотре. Код `297a0ab6`. Кадр Cycles и страница близки, сама цель пока читается как игра. Один вид весит 2,15 МБ, в кадре 427 212 треугольников. Остановился до решения Михаила. Без анимации и слияния.
