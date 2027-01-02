@@ -4,7 +4,7 @@ import { PerspectiveCamera, Vector3 } from 'three';
 import { DISH } from '../src/alkali/plates';
 import { seat } from '../src/alkali/pose';
 import { N, Pool } from '../src/alkali/pool';
-import { R0, RUN, Score, SHORE, type World } from '../src/alkali/score';
+import { POTASSIUM, R0, RUN, Score, SHORE, SODIUM, type World } from '../src/alkali/score';
 
 const world = (cues: string[] = []): World & { pool: Pool } => ({ pool: new Pool(.0914), feed: () => {}, cue: (c) => cues.push(c) });
 const live = (s: Score, w: World & { pool: Pool }, secs: number, each?: (t: number) => void): void => { for (let i = 0; i < secs * 60; i++) { s.step(1 / 60, w); w.pool.step(1 / 60); each?.(i / 60); } };
@@ -54,4 +54,72 @@ describe('взгляд за шариком', () => {
       live(s, w, 90, () => { const b = s.m.ball; if (!b || s.phase !== 'run') return; seat(cam, way, 1, aspect, s.m); v.set(b.x, b.y, DISH.water).project(cam); seen++; far = Math.max(far, Math.abs(v.x), Math.abs(v.y)); });
       expect(seen).toBeGreaterThan(600); expect(far).toBeLessThan(.98);
     }, 30000);
+});
+
+describe('калий на том же столе', () => {
+  // The dry rehearsal exercises the controls without iterating an untouched pool.
+  const dry = (s: Score, w: World, seconds: number): void => {
+    for (let i = 0; i < seconds * 60; i++) s.step(1 / 60, w);
+  };
+  const drag = (s: Score, dy: number): void => { s.grab(); s.move(0, dy); s.release(); };
+  const above = (s: Score, w: World): void => {
+    drag(s, .35); dry(s, w, 3); expect(s.phase).toBe('ready');
+    s.grab(); s.release(); dry(s, w, 2.1); expect(s.phase).toBe('over');
+  };
+  it('нож мягче, срез тускнеет быстрее, сам по себе опыт не начинается', () => {
+    const k = new Score(POTASSIUM), na = new Score(SODIUM), w = world();
+    dry(k, w, 8); expect(k.m.cut).toBe(0);
+    for (const score of [k, na]) { drag(score, .11); dry(score, w, .4); }
+    expect(k.m.cut).toBeGreaterThan(na.m.cut);
+    for (const score of [k, na]) { drag(score, .31); dry(score, w, 1.6); }
+    expect(k.m.pieceAge).toBeGreaterThan(na.m.pieceAge);
+  });
+  it('стекло требует отдельного движения, даже если тянуть дальше или ждать', () => {
+    const s = new Score(POTASSIUM), w = world();
+    above(s, w);
+    drag(s, .125); dry(s, w, 6);
+    expect(s.shield).toBe(.5); expect(s.m.hold).toBe(1); expect(s.phase).toBe('over');
+    s.grab(); s.move(0, .3); s.move(0, .6); s.release(); dry(s, w, 6);
+    expect(s.shield).toBe(1); expect(s.lower).toBe(0); expect(s.phase).toBe('over');
+    drag(s, .32); expect(s.phase).toBe('fall');
+  });
+  it('клавиша тоже требует отпустить стекло, после хлопка экран возвращается', () => {
+    const s = new Score(POTASSIUM), cues: string[] = [], w = world(cues);
+    above(s, w);
+    for (let i = 0; i < 180; i++) s.press(1 / 60);
+    expect(s.phase).toBe('over'); expect(s.lower).toBe(0); expect(s.shield).toBe(1);
+    s.release(); for (let i = 0; i < 80; i++) s.press(1 / 60);
+    s.release(); dry(s, w, .18); expect(s.flame).toBe(0);
+    live(s, w, .15); expect(s.flame).toBe(1); expect(cues).toContain('drop2');
+    live(s, w, .28); expect(s.phase).toBe('run');
+    live(s, w, 6.1); expect(s.flame).toBe(0); expect(s.phase).toBe('calm');
+    expect(cues.filter((c) => c === 'pop')).toHaveLength(1);
+    dry(s, w, 6.6); expect(s.shield).toBe(0); expect(s.phase).toBe('cut');
+  });
+  it('температура плавления и плотность независимо влияют на время плавления', () => {
+    const melted = (metal: typeof POTASSIUM): number => {
+      const s = new Score(metal), w = world();
+      above(s, w); drag(s, .35); drag(s, .35); live(s, w, .45);
+      return s.m.melt;
+    };
+    const k = melted(POTASSIUM);
+    expect(k).toBeGreaterThan(melted({ ...POTASSIUM, density: SODIUM.density }));
+    expect(k).toBeGreaterThan(melted({ ...POTASSIUM, melting: SODIUM.melting }));
+  });
+  for (const [way, aspect, wide] of [['l', 16 / 9, SHORE], ['l', 844 / 390, SHORE], ['p', 390 / 844, .044]] as const)
+    it(`шарик и огонь видны при поворотах: ${way}, ${aspect.toFixed(2)}`, () => {
+      const s = new Score(POTASSIUM), w = world(), cam = new PerspectiveCamera(), v = new Vector3();
+      s.wide = wide; above(s, w); drag(s, .3); drag(s, .35);
+      let far = 0, frames = 0;
+      live(s, w, 7, () => {
+        const b = s.m.ball; if (!b) return;
+        if (frames >= 90 && frames < 102) s.touch(b.x + .006, b.y + .003, .3, .3, w);
+        seat(cam, way, 1, aspect, s.m); frames++;
+        for (const z of [0, .034]) {
+          v.set(b.x, b.y, DISH.water + z).project(cam);
+          far = Math.max(far, Math.abs(v.x), Math.abs(v.y));
+        }
+      });
+      expect(frames / 60).toBeCloseTo(6, 1); expect(far).toBeLessThan(.98);
+    });
 });
