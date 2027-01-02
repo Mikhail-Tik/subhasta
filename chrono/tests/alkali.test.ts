@@ -44,7 +44,7 @@ describe('what the page takes', () => {
   it('has every painting, none over a megabyte', () => {
     const book = JSON.parse(readFileSync(dir + 'plates.json', 'utf8')) as Record<string, { size: number[] }>;
     for (const k of Object.keys(book)) expect(existsSync(dir + k + '.webp'), k).toBe(true);
-    for (const f of readdirSync(dir, { recursive: true }) as string[]) if (/\.\w+$/.test(f)) expect((readFileSync(dir + f) as unknown as Uint8Array).length, f).toBeLessThan(1_000_000);
+    for (const f of [...readdirSync(dir), ...readdirSync(dir + 'litiy').map((x) => 'litiy/' + x)]) if (/\.\w+$/.test(f)) expect((readFileSync(dir + f) as unknown as Uint8Array).length, f).toBeLessThan(1_000_000);
   });
   it('says plainly what is a reconstruction and that it is not for home', () => { const t = readFileSync('src/alkali/index.ts', 'utf8'); expect(t).toContain('Реконструкция опыта'); expect(t).toContain('Дома не повторяй'); });
 });

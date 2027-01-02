@@ -52,7 +52,7 @@ export class Score {
     if (m.cut >= 1) { m.age += dt / this.temper.air; m.pieceAge += dt / this.temper.air; }
     m.near = near(m.near, this.phase === 'run' || this.phase === 'calm' ? 1 : this.phase === 'fall' ? .6 : this.phase === 'over' ? .45 * this.lower : 0, dt, 1.5);
     /* the eyes follow what floats: lazily when it is before them, quickly when it is about to leave */
-    { const b = m.ball, tx = b ? b.x + this.vx * .22 : m.afloat > 0 ? m.float[0] : 0, ty = b ? b.y + this.vy * .22 : m.afloat > 0 ? m.float[1] : 0, dx = tx - m.gaze[0], dy = ty - m.gaze[1], k = Math.min(1, dt * (1.1 + 90 * Math.max(0, Math.hypot(dx, dy) - .014))); m.gaze[0] += dx * k; m.gaze[1] += dy * k; }
+    { const b = m.ball, tx = b ? b.x + this.vx * .22 : m.afloat > 0 ? m.float[0] : 0, ty = b ? b.y + this.vy * .22 : m.afloat > 0 ? m.float[1] : 0, dx = tx - m.gaze[0], dy = ty - m.gaze[1], k = Math.min(1, dt * (1.1 + .9 * m.close + 90 * Math.max(0, Math.hypot(dx, dy) - .014 + .005 * m.close))); m.gaze[0] += dx * k; m.gaze[1] += dy * k; }
     switch (this.phase) {
       case 'cut': {
         if (m.away > 0 || m.knife > 0) { m.away = Math.max(0, m.away - dt / .9); m.knife = Math.max(0, m.knife - dt / 1.1); if (m.knife > .04) { this.want = 0; break; } m.knife = 0; }

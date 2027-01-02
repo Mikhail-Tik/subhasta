@@ -97,10 +97,11 @@ void main() {
   }
   /* on the water the old skin comes off in patches and the metal under it is silver, pitted, alive with small bubbles */
   if (wade > 0.) {
-    vec3 q = O * 1000.; float pits = heap(q * .85 + 5.) + .18 * heap(q * 4.), fresh1 = F > .5 ? 1. : smoothstep(-.05, .13, washed * 1.35 - .15 - pits);
+    /* turned askew, or the grid of the noise would show on the flat sides */
+    vec3 q = mat3(.36, .48, -.8, -.8, .6, 0., .48, .64, .6) * O * 1000.; q += .5 * vec3(noise(q * 1.3 + 3.), noise(q * 1.3 + 17.), noise(q * 1.3 + 41.)); float pits = heap(q * .85 + 5.) + .22 * noise(q * 3.1), fresh1 = F > .5 ? 1. : smoothstep(-.05, .13, washed * 1.35 - .15 - pits);
     vec3 dent1 = vec3(noise(q * 2.4), noise(q * 2.4 + 9.), noise(q * 2.4 + 23.)) - .5; dent1 -= n * dot(dent1, n);
     f0 = mix(f0, vec3(.88, .90, .92), fresh1 * wade); rough = mix(rough, .24, fresh1 * wade); silver = max(silver, fresh1 * wade); n = unit(n + dent1 * .50 * fresh1 * wade);
-    float beads = smoothstep(.60, .78, noise(vec3(q.xy * 5.5, q.z * 5.5 - time * 3.))) * (.5 + .5 * noise(q * 2. + time * 1.3));
+    float beads = smoothstep(.68, .84, noise(vec3(q.xy * 4.2, q.z * 4.2 - time * 3.))) * (.5 + .5 * noise(q * 2. + time * 1.3));
     matter = mix(matter, vec3(.05) + vec3(.62, .64, .66) * beads, fresh1 * wade); wet *= 1. - fresh1 * wade;
   }
   if (melt > 0.) { float k = smoothstep(.05, .8, melt); n = unit(mix(n, unit(N), k)); f0 = mix(f0, vec3(.955, .945, .93), k); rough = mix(rough, .055, k); matter *= 1. - k; wet *= 1. - smoothstep(0., .3, melt); if (over < .5 && P.z < level - .0002) discard; }
@@ -117,6 +118,7 @@ void main() {
     /* a mirror is known by its darks beside its lights: fresh metal has both, a dull skin has neither */
     float lum = dot(col, vec3(.30, .50, .20)); col *= mix(1., mix(1., clamp(pow(lum / .34, 1.1), .52, 1.9), smoothstep(.10, .20, lum)), silver);
   }
+  if (wade > 0. && silver > 0.) col += f0 * silver * wade * open * (.55 * airAt(unit(n + vec3(-.45, -1., .25)), 5.) + .05 * candleOn(P) * max(dot(n, unit(CANDLE - P)), 0.));
   if (silver > 0. && ground >= 0. && N.z > .5) { vec3 back = unit(rodB[0].xyz - rodA[0].xyz); vec4 o = otherCut(reflect(-v, unit(mix(n, unit(N), .45) + back * .10))); col += o.rgb * o.a * f0 * f0 * silver * smoothstep(.5, .9, N.z); }
   /* wax: the shade does not go quite dark */
   if (F < .5) col += matter * matter * .10 * (lampOn(P) + candleOn(P)) * open * (1. - smoothstep(0., .3, melt));

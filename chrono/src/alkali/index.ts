@@ -101,7 +101,7 @@ export async function alkali(host: HTMLElement, address = 'shchelochnye'): Promi
     room.aside = Math.min(1, Math.max(0, room.aside + (reading ? dt : -dt) / .55));
     if (!reading) room.pool.step(dt); if (!reading) room.foam.step(dt, (x, y) => room.pool.height(x, y));
     const t = score.m.time, flick = 1 + .035 * Math.sin(t * 9.1) * Math.sin(t * 2.3) + .018 * Math.sin(t * 21.7);
-    room.draw(score.m, flick); ears.follow(reading ? score.heat * .12 : score.heat, score.m.ball?.x ?? 0); words();
+    room.draw(score.m, flick); ears.follow(reading ? score.heat * .12 : score.heat, score.m.ball?.x ?? (score.m.afloat > 0 ? score.m.float[0] : 0)); words();
     if (score.phase === 'calm') finish(true);
   }
   tick(1 / 60);
