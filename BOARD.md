@@ -8525,6 +8525,13 @@
 
 ## Полоса G — Гонец
 
+### G-14 P1 Гонец · вид дороги при выезде из лагеря
+- status: claimed
+- owner: Codex · 2027-01-02 UTC
+- branch: codex/gonets-vid · по указанию Михаила только в свою ветку
+- files: `chrono/src/field3d/courier/**`, `chrono/src/znat/kon.ts`, `chrono/tests/courier-vid.test.ts`, `chrono/tools/courier-vid.mjs`, `chrono/briefs/gonets-vid/shag-1/**`.
+- accept: кадр из седла в сравнении с эталоном, затем только при сопоставимом качестве десять секунд галопа и карточка коня. Без слияния.
+
 ### G-8 P1 Торжок · утро 16 (28) августа 1812 года: Гришка видит Кутузова
 - status: claimed
 - owner: Claude Fable · 2026-12-30 UTC
