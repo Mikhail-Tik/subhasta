@@ -99,7 +99,7 @@ export async function instrument(){
   const screw=[rod(0,0,.001,.010,.056),bead(0,0,.028,.013,.003)]
   for(let i=0;i<16;i++)screw.push(bead(0,0,.024-i*.0034,.0106,.0016))
   const stem=join(screw,brass)
-  const spokes=[bead(0,0,0,.033,.0042),bead(0,0,.002,.036,.0015),rod(0,0,0,.012,.019),rod(0,0,.01,.008,.006)]
+  const spokes:T.BufferGeometry[]=[bead(0,0,0,.033,.0042),bead(0,0,.002,.036,.0015),rod(0,0,0,.012,.019),rod(0,0,.01,.008,.006)]
   for(let i=0;i<6;i++)spokes.push(block(.019,0,0,.026,.005,.005,.002).rotateZ(Math.PI*i/3))
   for(let i=0;i<60;i++)spokes.push(block(.0368,0,0,.0017,.0013,.005,.00045).rotateZ(Math.PI*i/30))
   spokes.push(rod(.029,0,.012,.0045,.024),bead(.029,0,.022,.004,.002))
@@ -109,15 +109,17 @@ export async function instrument(){
   wheel.rotation.x=1.19
   wheel.add(rim)
   frame.add(wheel,stem,join(support,brass))
+  const clock={value:0}
   const stream=new T.Mesh(new T.CylinderGeometry(.00237,.00148,1,24,20,true),new T.ShaderMaterial({
-    vertexShader:vertex,transparent:true,depthWrite:false,fragmentShader:room+`
+    uniforms:{clock},vertexShader:vertex,transparent:true,depthWrite:false,fragmentShader:room+`
       varying vec3 n,p;
+      uniform float clock;
       void main(){
         vec3 N=normalize(n), V=normalize(cameraPosition-p);
         float edge=pow(1.-abs(clamp(dot(V,N),-1.,1.)),2.);
         vec3 R=reflect(-V,N);
         vec3 c=vec3(.24,.201,.157)+studio(R,normalize(flame-p),150.)*.79+edge*.42;
-        gl_FragColor=vec4(c,.78);
+        gl_FragColor=vec4(c+vec3(.18,.21,.26)*pow(.5+.5*cos(p.z*555.+clock*42.),8.),.71);
       }`}))
   stream.rotation.x=Math.PI/2
   frame.add(stream)
@@ -126,12 +128,34 @@ export async function instrument(){
     const angle=Math.asin(fall/LENGTH)
     tray.rotation.y=angle
     tray.position.set(LENGTH*.5*(1-Math.cos(angle))-.04*Math.sin(angle),0,fall*.5+.04*(1-Math.cos(angle)))
-    stem.position.set(x,y,fall*.913)
-    stem.scale.z=Math.min(1,.5+fall*7.)
+    stem.position.set(x,y,.01+fall*.832)
+    stem.scale.z=Math.min(1,.72+fall*4.2)
     rim.rotation.z=fall*177
     const start=.059+.95*fall
     stream.position.set(-.289,.007,(start+.154)*.5)
     stream.scale.y=.154-start
   }
-  return {frame,tray,wheel,setTilt}
+  const pebble=new T.IcosahedronGeometry(1,6)
+  const points=pebble.attributes.position
+  for(let i=0;i<points.count;i++){
+    const x=points.getX(i),y=points.getY(i),z=points.getZ(i)
+    const r=1+.046*Math.sin(6*y+2*z)+.061*Math.sin(7*x-z)+.035*Math.cos(5*z-2*y)
+    points.setXYZ(i,x*r*.0188,y*r*.0152,z*r*.016)
+  }
+  pebble.computeVertexNormals()
+  const rock=new T.Mesh(pebble,new T.ShaderMaterial({
+    vertexShader:vertex,fragmentShader:room+`
+      varying vec3 p,n,local;
+      void main(){
+        vec3 L=normalize(flame-p),V=normalize(cameraPosition-p),N=normalize(n);
+        float f=fract(67.511*fract(dot(floor(local.xy*2400.),vec2(.06711,.005837))));
+        float band=smoothstep(.84,.98,sin(520.*local.x+103.*local.z+1.5*sin(222.*local.y)));
+        vec3 c=vec3(.214,.205,.196)*(.48+.46*f+.39*band+max(0.,dot(L,N)));
+        c+=studio(reflect(-V,N),L,77.)*.25;
+        gl_FragColor=vec4(c,1.);
+      }`
+  }))
+  rock.position.z=-10
+  tray.add(rock)
+  return {frame,tray,wheel,setTilt,rock,clock}
 }

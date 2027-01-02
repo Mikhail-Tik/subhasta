@@ -1,3 +1,31 @@
 .lotok{position:fixed;inset:0;background:#140d08;isolation:isolate;touch-action:none;user-select:none}
 .lotok canvas{position:absolute;inset:0;width:100%;height:100%}
 .lotok:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse farthest-corner at 49% 46%,transparent 42%,#0f070563 81%,#080509b0),linear-gradient(#1009065e,transparent 16%,transparent 80%,#0b060781)}
+.lotok{color:#fbefdc;font:500 clamp(12px,1.08vw,18px)/1.36 var(--sans);-webkit-user-select:none}
+.lotok canvas{cursor:crosshair;transition:transform .42s ease-out}
+.lotok.lt-reading canvas{transform:translateX(-17%)}
+.lotok.lt-reading .lt-ui{visibility:hidden}
+.lt-ui{position:absolute;inset:0;pointer-events:none;z-index:2}
+.lt-top,.lt-tools,.lt-ui button{display:flex;align-items:center;gap:.62em}
+.lt-top{position:absolute;top:max(2.4vh,env(safe-area-inset-top));inset-inline:2.4vw;text-shadow:0 1px 4px #000}
+.lt-top small{font-size:.82em;color:#ebd1ab}
+.lt-tools{position:absolute;bottom:max(3.6vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);gap:1em}
+.lt-ui button{justify-content:center;color:inherit;background:#110a06b8;border:1px solid #f2d5ab54;pointer-events:auto;cursor:pointer;border-radius:4em;font:inherit;min-height:44px;min-width:44px;padding:.5em;touch-action:none}
+.lt-ui button:hover,.lt-ui button:focus-visible,.lt-ui .lt-stone[aria-pressed=true]{background:#402617ed;color:#ffdda3;border-color:currentColor}
+.lt-ui button svg{width:1.55em;height:1.55em;stroke:currentColor;fill:none;stroke-linejoin:round;stroke-width:1.55;stroke-linecap:round}
+.lt-ui .lt-stop svg{stroke-width:2.6}
+.lt-ui .lt-audio{margin-left:auto}
+.lt-ui .lt-lift{position:absolute;transform:translate(-50%,0);cursor:ns-resize;color:#ffdc9d;font:600 clamp(18px,1.65vw,28px)/1 var(--serif);padding:.3em .94em .3em .6em;gap:.26em}
+.lt-ui .lt-lift svg{width:1em;height:1em}
+.lt-ui .lt-stone{padding-inline:1.25em}
+.lt-finger{display:none;position:absolute;width:25px;height:25px;transform:translate(-50%,-50%);border:1px solid #ffdda6bd;border-radius:50%;background:#fff5cb27}
+.lt-finger.active{display:block}
+@media (max-aspect-ratio:1/1){
+ .lotok.lt-reading canvas{transform:translateY(-29%) scale(.89)}
+ .lt-tools{bottom:max(8vh,env(safe-area-inset-bottom))}
+ .lt-top{inset-inline:3vw;gap:.5em}
+ .lt-top span{max-width:47vw}
+ .lt-ui .lt-lift{font-size:18px}
+}
+@media (min-aspect-ratio:19/10){.lotok:after{background:linear-gradient(90deg,#0a0606fa,transparent 13%,transparent 87%,#0a0606fa),linear-gradient(#0e0808aa,transparent 25%,transparent 77%,#0d0708aa)}}
+@media (prefers-reduced-motion:reduce){.lotok canvas{transition:none}}
