@@ -6,9 +6,10 @@ import { cited, type Thing } from '../src/znat/thing';
 import { natriy } from '../src/znat/natriy';
 import { chlor } from '../src/znat/chlor';
 import { sol } from '../src/znat/sol';
+import { svyaz } from '../src/znat/svyaz';
 import { PLACES } from '../src/open/places';
 
-const ALL: Thing[] = [natriy, chlor, sol], dir = join(__dirname, '..', 'src', 'znat');
+const ALL: Thing[] = [natriy, chlor, sol, svyaz], dir = join(__dirname, '..', 'src', 'znat');
 describe('карточки вещей', () => {
   it('каждый файл данных проверяется здесь', () => { expect(readdirSync(dir).filter((f) => f.endsWith('.ts') && !['thing.ts', 'card.ts'].includes(f)).map((f) => f.slice(0, -3)).sort()).toEqual(ALL.map((t) => t.id).sort()); });
   for (const t of ALL) describe(t.name, () => {
