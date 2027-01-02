@@ -9078,3 +9078,4 @@
 - files: `chrono/src/alkali/{kalij,index,stage,hero,plates,water}.ts`, `chrono/briefs/himiya-kalij/shag-1/**`
 - accept: неподвижный кадр в той же лаборатории, сравнение с «Эталоном» и независимый разбор до движения. Только в своей ветке по заданию Михаила.
 - Шаг 1 после кадра А. Та же ветка, дополнительно `chrono/src/alkali/{score,pose,fizz}.ts`, `chrono/src/alkali/kalij.css`, `chrono/src/znat/{kaliy,card}.ts`, стили карточки и тесты `alkali`, `znat`. Общие части только для подключения свойств, света, формулы и управления.
+- Сетка по дополнению Михаила. В `chrono/src/znat/thing.ts` у связи появится ключ источника, у калия он обязателен по тесту. Ветка и адреса готовых сцен прежние.
