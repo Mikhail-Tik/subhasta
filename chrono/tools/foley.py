@@ -241,6 +241,8 @@ def main(src):
     for sub, kit, beds in PACKS.values(): pack(src, os.path.join(OUT, sub), kit, beds, used)
     ALL = {k: v for _, a, b in PACKS.values() for k, v in {**a, **b}.items()}
     rows = [{'file': f, 'item': f'https://archive.org/details/{SOURCES[f][0]}', 'name': SOURCES[f][1], 'by': SOURCES[f][2], 'rights': SOURCES[f][3], 'what': SOURCES[f][4], 'used': sorted(ks)} for f, ks in sorted(used.items())]
+    was = json.load(open(os.path.join(ROOT, 'data', 'research', 'rights', 'sounds.json')))['sounds']                     # the sleigh's own (tools/duel/sleigh_sound.py) stay
+    rows += [s for s in was if s['file'].startswith('sleigh/')]
     json.dump({'checked': '2026-12-29', 'sounds': rows}, open(os.path.join(ROOT, 'data', 'research', 'rights', 'sounds.json'), 'w'), ensure_ascii=False, indent=1)
     with open(os.path.join(OUT, 'LICENSE.txt'), 'w') as o:
         o.write('Общий набор живых звуков ChronoGlobe (docs/audio/foley/)\n\nВсе звуки записаны микрофоном. Записи в общественном достоянии (Public Domain Mark) или отданы без условий (CC0);\nправа прочитаны на странице каждой записи 29 декабря 2026. Нарезка, сведение и громкость: chrono/tools/foley.py.\nКаждый удар взят из одной записи, ничто ни на что не наложено. Помета «замена» значит, что записан похожий предмет, а не тот самый.\n\n')
