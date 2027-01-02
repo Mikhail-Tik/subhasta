@@ -1,0 +1,412 @@
+{
+  "counts": 300,
+  "peak": {
+    "frame": 17,
+    "time": 10.566666666666666,
+    "clipTime": 0.5666666666666667,
+    "triangles": 668614,
+    "calls": 52,
+    "pace": 3,
+    "gait": 3,
+    "blocked": false,
+    "speed": 5.84,
+    "x": 18.035228177264237,
+    "z": -17.68883687215344,
+    "yaw": -1.3865488054358173,
+    "cycle": 13.765098202586223,
+    "impacts": 60,
+    "softness": 0.9261798016034112,
+    "surface": "mud"
+  },
+  "calls": 54,
+  "impacts": 77,
+  "dry": 54,
+  "wet": 4,
+  "steps": [
+    {
+      "frame": 0,
+      "time": 0,
+      "softness": 0.1178
+    },
+    {
+      "frame": 6,
+      "time": 0.2,
+      "softness": 0
+    },
+    {
+      "frame": 8,
+      "time": 0.2667,
+      "softness": 0.6244
+    },
+    {
+      "frame": 11,
+      "time": 0.3667,
+      "softness": 0
+    },
+    {
+      "frame": 14,
+      "time": 0.4667,
+      "softness": 0.9262
+    },
+    {
+      "frame": 21,
+      "time": 0.7,
+      "softness": 0
+    },
+    {
+      "frame": 24,
+      "time": 0.8,
+      "softness": 0.8009
+    },
+    {
+      "frame": 26,
+      "time": 0.8667,
+      "softness": 0
+    },
+    {
+      "frame": 30,
+      "time": 1,
+      "softness": 0.2621
+    },
+    {
+      "frame": 37,
+      "time": 1.2333,
+      "softness": 0
+    },
+    {
+      "frame": 39,
+      "time": 1.3,
+      "softness": 0.2097
+    },
+    {
+      "frame": 42,
+      "time": 1.4,
+      "softness": 0
+    },
+    {
+      "frame": 45,
+      "time": 1.5,
+      "softness": 0.0076
+    },
+    {
+      "frame": 53,
+      "time": 1.7667,
+      "softness": 0
+    },
+    {
+      "frame": 55,
+      "time": 1.8333,
+      "softness": 0
+    },
+    {
+      "frame": 58,
+      "time": 1.9333,
+      "softness": 0
+    },
+    {
+      "frame": 61,
+      "time": 2.0333,
+      "softness": 0.049
+    },
+    {
+      "frame": 68,
+      "time": 2.2667,
+      "softness": 0
+    },
+    {
+      "frame": 71,
+      "time": 2.3667,
+      "softness": 0
+    },
+    {
+      "frame": 73,
+      "time": 2.4333,
+      "softness": 0
+    },
+    {
+      "frame": 77,
+      "time": 2.5667,
+      "softness": 0.2888
+    },
+    {
+      "frame": 84,
+      "time": 2.8,
+      "softness": 0
+    },
+    {
+      "frame": 86,
+      "time": 2.8667,
+      "softness": 0.4116
+    },
+    {
+      "frame": 89,
+      "time": 2.9667,
+      "softness": 0
+    },
+    {
+      "frame": 92,
+      "time": 3.0667,
+      "softness": 0.4186
+    },
+    {
+      "frame": 100,
+      "time": 3.3333,
+      "softness": 0
+    },
+    {
+      "frame": 102,
+      "time": 3.4,
+      "softness": 0.627
+    },
+    {
+      "frame": 105,
+      "time": 3.5,
+      "softness": 0
+    },
+    {
+      "frame": 108,
+      "time": 3.6,
+      "softness": 0.3878
+    },
+    {
+      "frame": 115,
+      "time": 3.8333,
+      "softness": 0
+    },
+    {
+      "frame": 118,
+      "time": 3.9333,
+      "softness": 0.0118
+    },
+    {
+      "frame": 121,
+      "time": 4.0333,
+      "softness": 0
+    },
+    {
+      "frame": 124,
+      "time": 4.1333,
+      "softness": 0
+    },
+    {
+      "frame": 131,
+      "time": 4.3667,
+      "softness": 0
+    },
+    {
+      "frame": 134,
+      "time": 4.4667,
+      "softness": 0
+    },
+    {
+      "frame": 136,
+      "time": 4.5333,
+      "softness": 0
+    },
+    {
+      "frame": 140,
+      "time": 4.6667,
+      "softness": 0.0025
+    },
+    {
+      "frame": 147,
+      "time": 4.9,
+      "softness": 0
+    },
+    {
+      "frame": 149,
+      "time": 4.9667,
+      "softness": 0
+    },
+    {
+      "frame": 152,
+      "time": 5.0667,
+      "softness": 0
+    },
+    {
+      "frame": 155,
+      "time": 5.1667,
+      "softness": 0.9437
+    },
+    {
+      "frame": 163,
+      "time": 5.4333,
+      "softness": 0
+    },
+    {
+      "frame": 165,
+      "time": 5.5,
+      "softness": 0.9986
+    },
+    {
+      "frame": 168,
+      "time": 5.6,
+      "softness": 0
+    },
+    {
+      "frame": 171,
+      "time": 5.7,
+      "softness": 0.8674
+    },
+    {
+      "frame": 179,
+      "time": 5.9667,
+      "softness": 0
+    },
+    {
+      "frame": 181,
+      "time": 6.0333,
+      "softness": 0.7758
+    },
+    {
+      "frame": 184,
+      "time": 6.1333,
+      "softness": 0
+    },
+    {
+      "frame": 187,
+      "time": 6.2333,
+      "softness": 0.3797
+    },
+    {
+      "frame": 194,
+      "time": 6.4667,
+      "softness": 0
+    },
+    {
+      "frame": 197,
+      "time": 6.5667,
+      "softness": 0.5311
+    },
+    {
+      "frame": 200,
+      "time": 6.6667,
+      "softness": 0
+    },
+    {
+      "frame": 203,
+      "time": 6.7667,
+      "softness": 0
+    },
+    {
+      "frame": 210,
+      "time": 7,
+      "softness": 0
+    },
+    {
+      "frame": 213,
+      "time": 7.1,
+      "softness": 0.0001
+    },
+    {
+      "frame": 216,
+      "time": 7.2,
+      "softness": 0
+    },
+    {
+      "frame": 219,
+      "time": 7.3,
+      "softness": 0.0334
+    },
+    {
+      "frame": 226,
+      "time": 7.5333,
+      "softness": 0
+    },
+    {
+      "frame": 229,
+      "time": 7.6333,
+      "softness": 0.1653
+    },
+    {
+      "frame": 232,
+      "time": 7.7333,
+      "softness": 0
+    },
+    {
+      "frame": 235,
+      "time": 7.8333,
+      "softness": 0.8545
+    },
+    {
+      "frame": 242,
+      "time": 8.0667,
+      "softness": 0
+    },
+    {
+      "frame": 245,
+      "time": 8.1667,
+      "softness": 0.9629
+    },
+    {
+      "frame": 248,
+      "time": 8.2667,
+      "softness": 0
+    },
+    {
+      "frame": 251,
+      "time": 8.3667,
+      "softness": 0.8658
+    },
+    {
+      "frame": 258,
+      "time": 8.6,
+      "softness": 0.0155
+    },
+    {
+      "frame": 261,
+      "time": 8.7,
+      "softness": 0.8283
+    },
+    {
+      "frame": 264,
+      "time": 8.8,
+      "softness": 0
+    },
+    {
+      "frame": 267,
+      "time": 8.9,
+      "softness": 0.2814
+    },
+    {
+      "frame": 274,
+      "time": 9.1333,
+      "softness": 0
+    },
+    {
+      "frame": 277,
+      "time": 9.2333,
+      "softness": 0.2625
+    },
+    {
+      "frame": 280,
+      "time": 9.3333,
+      "softness": 0
+    },
+    {
+      "frame": 283,
+      "time": 9.4333,
+      "softness": 0.0484
+    },
+    {
+      "frame": 290,
+      "time": 9.6667,
+      "softness": 0
+    },
+    {
+      "frame": 293,
+      "time": 9.7667,
+      "softness": 0
+    },
+    {
+      "frame": 296,
+      "time": 9.8667,
+      "softness": 0
+    },
+    {
+      "frame": 299,
+      "time": 9.9667,
+      "softness": 0
+    }
+  ]
+}
