@@ -139,7 +139,7 @@ export class Passage {
   private sx = 0;
   private sz = 0;
   constructor(objects: readonly Obstacle[], trees: readonly Obstacle[]) {
-    const near = (o: Obstacle) => Math.abs(roadOffset(o[0], o[1]) + 1.5) < 8;
+    const near = (o: Obstacle) => Math.abs(roadOffset(o[0], o[1]) + 1.5) < (o[0] < 143 ? 14 : 8);
     const verge = objects.filter(near).concat(trees.filter(near));
     this.roadside = byReach(verge, .86);
     this.room = wagonClearance(verge);
@@ -167,7 +167,8 @@ export class Passage {
 
   advance(r: Ride, dt: number): readonly Obstacle[] {
     const centre = roadOffset(r.x, r.z);
-    if (!this.active && Math.abs(centre + 1.5) > 6) return empty;
+    const leaving = r.x < 149;
+    if (!this.active && (centre > 4.5 || centre < (leaving ? -16 : -7.5))) return empty;
     this.sx = Math.sin(r.yaw); this.sz = Math.cos(r.yaw);
     const across = this.sz + .19 * this.sx;
     const companion = r.beside.side ? roadOffset(r.beside.x, r.beside.z) : centre;
@@ -182,7 +183,7 @@ export class Passage {
     // A galloping horse is heard well before its nose reaches the file.
     // The outer rank moves first to leave a half-step for the second one.
     const rush = r.gait===3 && r.x>12 && low>.19 ? ramp((r.speed-4.12)/3.9) : 0;
-    if (!rail && !rush && !this.active && (low > 1 || high < -3.91)) return items;
+    if (!rail && !rush && !this.active && (low > 1 || high < (leaving ? -14 : -3.91))) return items;
     // A tick is 1/120 s. Even a shaft tip moves less than 0.05 m,
     // well inside the 4 m margin minus two maximum radii (2 × 0.86).
     this.heads.fill(-1);
@@ -212,7 +213,8 @@ export class Passage {
       const near = ahead > -span && ahead < span;
       // An actual crossing still waits for the horse to brake. A warning
       // from behind is not permission to walk through a wheel or a tree.
-      const conflict = r.speed < 4.12 && (cart ? low < .78 && high > -.98 : low < -1.14 && high > -3.75);
+      const bank = cart ? 0 : fileBend(x, lane(i));
+      const conflict = r.speed < 4.12 && (cart ? low < .78 && high > -.98 : low < bank-1.14 && high > bank-3.75);
       // People outside the bend usually just take one ordinary step.
       // Still test the proposed footprint against the rider and traffic.
       // The call travels along the two files. Use the normal traffic
@@ -225,9 +227,13 @@ export class Passage {
       }
       const blend = cart ? ramp((span - ahead) / 5.4) * ramp((6.9 + ahead) / 4.7)
         : ramp((span - Math.abs(ahead)) / (span - 2));
-      let target = conflict ? blend * (cart ? high + 1.03 : Math.min(0, low + 1.13)) : 0;
+      let target = conflict ? blend * (cart ? high + 1.03 : Math.min(0, low - bank + 1.13)) : 0;
       if (closeRanks)target-=closeRanks*(i<28?1.61:1.82);
-      if (warning)target-=warning*(i<28?.59:.71);
+      if (warning) {
+        // The inner file already skirts a trunk beside the battery.
+        const room = 1 - ramp((x - 70) / 6) * ramp((85 - x) / 5);
+        target -= warning * (i < 28 ? .59 : .71 * room);
+      }
       if (cart && target > 0) target = this.room(x, target);
       const drift = clamp(target - m.side, (cart ? .45 : .97) * dt);
       const steering = cart ? .43 : .71;
@@ -259,8 +265,10 @@ export class Passage {
           }
         }
       }
-      const warn = !cart && i >= 28 && (conflict && ahead > 1.05 && ahead < 2.16 ||
-        warning > .53 && i%7 === 2 && ahead < -1);
+      // Two men in the near file turn towards approaching hooves.
+      const warn = !cart && i >= 28 && (
+        conflict && ahead > 1.05 && ahead < 2.16 ||
+        warning > .19 && (i === 37 || i === 51) && ahead < -1);
       m.signal += clamp((warn ? 1 : 0) - m.signal, dt * (warn ? 3.6 : 2.3));
       m.angle = bearing;
       m.side = side;

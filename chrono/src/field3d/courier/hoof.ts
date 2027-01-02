@@ -3,7 +3,7 @@ import { takes } from './takes';
 import { dice } from './air';
 import { loop, order, present } from './formation';
 import type { Ride } from './ride';
-import { roadOffset, ease, yardDistance } from './way';
+import { roadOffset, ease, yardDistance, fileBend } from './way';
 
 export const sampleRate = 24000;
 
@@ -20,7 +20,7 @@ export function ear(r: Ride, glass: boolean) {
   for (let i = 0; i<order.length; i += 4) {
     const o = order[i], t = r.columnTime+r.passage.motion[i].lag;
     const x = loop(.83*t+o.x, r.x);
-    if (present(i, x, t)) file = Math.min(file, Math.hypot(x-r.x, d+3.24-o.z));
+    if (present(i, x, t)) file = Math.min(file, Math.hypot(x-r.x, d+3.24-o.z-fileBend(x,-3.24+o.z)));
   }
   const town=ease(952,1012,r.x), w=r.water;
   const splash=w.state==='dip'?ease(.74,1.12,w.age)*(1-ease(1.28,2.23,w.age)):0;

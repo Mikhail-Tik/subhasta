@@ -85,6 +85,17 @@ export function hillDistance(x: number, z: number) {
 export const roadside = [211, 303, 405, 585, 621, 762, 808, 912].map((x, i) =>
   ({x, z: centre(x) - 3.96, h: 9 + i % 3, species: 2.42, w: 2.35, r: trunkOf(9 + i % 3, 2.42)}));
 export function fileBend(x: number, side: number) {
+  // The march follows the far verge leaving camp. Split the ranks at
+  // the birches and reunite them before the first bend. The horse is on
+  // the other shoulder, about two metres to the right of the cart.
+  if (x < 143) {
+    const span = ease(3.5, 12.5, x) * (1 - ease(103, 143, x));
+    const verge = 8.91 - .66 * ease(16, 27, x) - .74 * ease(29, 48, x);
+    const guns = ease(63, 73, x) * (1 - ease(85, 103, x));
+    const shift = side < -2.7 ? verge + 5.87 * guns
+      : verge - 3.04 * ease(66, 76, x) * (1 - ease(81, 103, x));
+    return -span * shift;
+  }
   if (x < 203 || x > 920) return 0;
   for (const t of roadside) if (Math.abs(x - t.x) < 5)
     return asideOf(t.r, false, side + 3.96, x - t.x);

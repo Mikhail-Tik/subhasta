@@ -1,4 +1,5 @@
 import { pocket } from './pocket';
+import { walkSample } from './march';
 import { fileShadow } from './fileShadow';
 import { statureOf } from '../shared/stature';
 import { sectors } from './sectors';
@@ -9,7 +10,7 @@ import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { team } from './team';
 import { middle } from './middle';
-import { B, P, horseAndRider } from '../geometry';
+import { B, P, WORN, horseAndRider } from '../geometry';
 import { Kit } from '../room/props';
 import { rearGuard } from './scenery';
 import { centre, fileBend } from './way';
@@ -130,23 +131,31 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
       source.setAttribute('bend', new T.BufferAttribute(new Float32Array(source.attributes.position.count * 3), 3));
     const g = new T.InstancedBufferGeometry();
     g.setAttribute('position', source.getAttribute('position'));
-    if (mode === 0) g.setAttribute('normal', source.getAttribute('normal'));
+    if (mode === 0) for (const name of ['normal', 'worn']) g.setAttribute(name, source.getAttribute(name));
     if (mode === 1) for (const name of ['normal', 'bend', 'tint']) g.setAttribute(name, source.getAttribute(name));
     if (source.index) g.setIndex(source.index);
     if (mode === 2) for (const name of ['normal', 'color']) g.setAttribute(name, source.getAttribute(name));
     g.setAttribute('bone', source.getAttribute('bone') ?? new T.BufferAttribute(new Uint8Array(g.attributes.position.count), 1));
     g.setAttribute('part', source.getAttribute('part') ?? new T.BufferAttribute(new Uint8Array(g.attributes.position.count), 1));
     // Keep each marcher's phase when an earlier one leaves the frame.
-    const rows = new T.InstancedInterleavedBuffer(new Float32Array(count * 2 * 12), 12).setUsage(T.StreamDrawUsage);
+    const stride = mode === 0 ? 24 : 12;
+    const rows = new T.InstancedInterleavedBuffer(new Float32Array(count * 2 * stride), stride).setUsage(T.StreamDrawUsage);
     g.setAttribute('anchor', new T.InterleavedBufferAttribute(rows, 4, 0));
     g.setAttribute('bearing', new T.InterleavedBufferAttribute(rows, 3, 4));
     g.setAttribute('grade', new T.InterleavedBufferAttribute(rows, 2, 7));
     g.setAttribute('march', new T.InterleavedBufferAttribute(rows, 3, 9));
+    if (mode === 0) {
+      g.setAttribute('stepL', new T.InterleavedBufferAttribute(rows, 4, 12));
+      g.setAttribute('stepR', new T.InterleavedBufferAttribute(rows, 4, 16));
+      g.setAttribute('balance', new T.InterleavedBufferAttribute(rows, 4, 20));
+    }
     const material = new T.ShaderMaterial({
       uniforms: { ...u, time: columnTime }, side: T.DoubleSide, vertexColors: mode === 2,
       vertexShader:/* glsl */`
         uniform float time;
         #if KIND == 0
+          attribute float worn;
+          attribute vec4 stepL, stepR, balance;
           varying vec4 portrait;
           varying vec2 faceSeed;
           varying vec3 finish, weaveNormal;
@@ -194,6 +203,18 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
           vec3 p=position;
           int fabric=int(part+.5);
           dye=vec3(.138,.154,.139)*(.86+.19*sin(phase));
+          #if KIND == 0
+            // Individual proportions still come from the 1812 height table.
+            int typeID=int(mod(anchor.w*5.+floor(anchor.w/6.),6.));
+            bool uncovered=typeID==2;
+            float lookBack=smoothstep(.0,1.,march.z);
+            if(uncovered && int(worn+.5)==${WORN.headgear}){
+              // Hang his shako on the side of the knapsack.
+              p.yz=mat2(.6,.8,-.8,.6)*(p.yz-vec2(1.711,0.))+vec2(1.107,.27);
+              p.x-=.157;
+              b=${B.torso};
+            }
+          #endif
           if(fabric==${P.skin})dye=vec3(.32,.209,.143);
           if(fabric==${P.belts})dye=vec3(.324,.293,.234);
           if(fabric==${P.cuffs}||fabric==${P.collar})dye=vec3(.261,.081,.057);
@@ -211,11 +232,10 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
               if(fabric==${P.hide})dye*=.66+senior*.69+fract(phase*.78)*.72;
               float a=.18*sin(phase*.81+time*.36)+march.z*.54;
               #if KIND == 0
-                float talk=step(.74,fract(phase*.473))*sin(time*1.79+phase);
-                float tired=step(.79,fract(phase*.387));
-                float turn=pow(.5+.5*sin(.64*time+phase*.83),7.);
-                a+=.87*turn*(.68+.32*sign(talk))+.33*talk;
-                float droop=tired*(.22+.15*sin(1.54*time+phase));
+                // Let the head lead the turn over the right shoulder.
+                a=.18*sin(phase*.81)-1.316*lookBack+.41*balance.z;
+                if(typeID==5)a-=.52;
+                float droop=(typeID==1?.23:.044)-.17*lookBack+balance.y;
                 p.yz=mat2(cos(droop),-sin(droop),sin(droop),cos(droop))*(p.yz-vec2(1.48,0.))+vec2(1.48,0.);
               #endif
               p.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*p.xz;
@@ -226,65 +246,77 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
           #endif
           #if KIND == 0
             if (fabric==${P.flash}) p=vec3(0.,1.47,-.036);
-            float limp=step(.867,fract(phase*1.836));
-            float drag=limp*max(0.,cos(t));
-            float sway=(.009+.022*age)*sin(t)*pace+.032*drag;
-            p.y-=.041*drag*smoothstep(.21,1.,p.y);
-            if(fabric==${P.pack}||fabric==${P.cloth}||fabric==${P.belts}){
-              float load=smoothstep(.1,.16,p.z);
-              p.z+=.023*sin(phase*5.61)*load;
-              p.y+=.063*p.x*sin(phase*.92)*load;
-              if(fabric==${P.pack})dye*=.66+.64*fract(.72*phase);
-              if(fabric==${P.cloth})dye*=vec3(1.45,1.14,.98);
+            float width=(typeID==0?1.126:typeID==1?.91:typeID==3?1.058:.989)
+              +.057*sin(phase*7.1)+.23*(bearing.z-.99);
+            float stoop=(typeID==1?.32:typeID==4?.178:.062)+.047*sin(phase*2.41)+.071*senior;
+            float shoulder=.117*cos(phase*.93);
+            float handSide=(typeID==0||typeID==3)?-1.:1.;
+            // The leather case stands proud of the coat. Change the
+            // compression and inclination of the roll with the load.
+            if(int(worn+.5)==${WORN.pack}){
+              float load=smoothstep(.081,.171,p.z);
+              p.z+=(.046+.012*sin(phase*5.61))*load;
+              p.y+=(.117*p.x*sin(phase*.92)+.025*cos(phase))*load;
+              if(fabric==${P.pack})dye=vec3(.137,.083,.049)*(.68+.67*fract(.72*phase));
+              if(fabric==${P.cloth}){
+                p.x*=1.18;
+                p.y+=.015;
+                dye=vec3(.251,.211,.169)*(.77+.37*fract(phase*.81));
+              }
+              if(fabric==${P.belts}&&p.z>.23&&p.y>1.35)p.y+=.015;
             }
-            float width=.979+.087*sin(phase*7.1)+.23*(bearing.z-.99);
-            float stoop=.067+.069*sin(phase*2.41)+.08*senior;
-            float shoulder=.104*cos(phase*.93);
-            p.z-=stoop*smoothstep(1.05,1.79,p.y);
-            p.y+=p.x*shoulder*smoothstep(.8,1.36,p.y);
-            dye*=.937+.136*cos(phase*.41+5.33*p.x);
-
-            float reach=smoothstep(.93,.99,sin(.82*time+phase*13.21));
-            if(b!=${B.head}) p.x*=width;
-            float grime=.91+.19*sin(5.44*phase)+.08*sin(p.y*11.+phase);
-            dye*=grime;
-            if(fabric==${P.coat}) dye*=mix(vec3(.58,.81,.74),vec3(.98,.92,.84),age);
-            if(fabric==${P.trousers}) dye*=.85+.41*smoothstep(.09,.69,p.y);
-            if(fabric==${P.belts}) dye*=.79+.39*age;
+            dye*=.91+.17*sin(5.44*phase)+.052*sin(p.y*11.+phase);
+            if(fabric==${P.coat})dye*=mix(vec3(.48,.78,.675),vec3(.77,.84,.72),age);
+            if(fabric==${P.trousers})dye*=.81+.44*smoothstep(.08,.69,p.y);
+            if(fabric==${P.belts})dye*=.79+.39*age;
             if(b==${B.musket}){
-              float a=.217+.158*sin(phase)+.032*cos(t);
+              // Carry the stock on the occupied side. Its lower end
+              // sits at the wrist and the muzzle inclines with the load.
+              float a=(typeID==1?.51:typeID==3?.34:.214)+.087*sin(phase)+.19*balance.z;
               p.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*p.yz;
-              p+=vec3(.214,.692,-.095);
+              p+=vec3(.239*handSide,.709,-.142);
             }
             if((b>=3&&b<=6)||b==26||b==27){
-              float d=(b==3||b==4||b==26)?0.:3.14159;
-              // A short, loaded step. Keep the sole rigid, bend the
-              // knee forward and roll the back foot up around the toe.
-              float leg=1.-smoothstep(.105,.95,p.y);
-              float off=pace*max(0.,-cos(t+d));
-              float stride=(.216+.027*sin(phase*.6)-.065*limp*step(.1,d))*sin(t+d)*pace;
-              float hinge=1.-smoothstep(.0,.39,abs(p.y-.48));
-              float roll=off*(.17+.14*sin(t+d))*(1.-smoothstep(.076,.28,p.y));
-              p.y+=roll*(.17+p.z)+off*(.022*leg+.048*hinge);
-              p.z+=stride*leg-(.025+.115*off)*hinge;
-              p.x-=sign(p.x)*.016*leg;
+              vec4 foot=(b==3||b==4||b==26)?stepL:stepR;
+              foot*=pace;
+              // Captured heel, lower leg and knee share the same ring
+              // positions across the LODs. Roll the sole about the ankle.
+              float lower=1.-clamp((p.y-.098)/.368,0.,1.);
+              float upper=1.-clamp((p.y-.466)/.469,0.,1.);
+              float angle=foot.w*(1.-smoothstep(.088,.236,p.y));
+              float cuff=1.-smoothstep(.028,.094,abs(p.y-.159));
+              p.x+=sign(p.x)*cuff*.007*sin(p.y*152.+p.z*29.+phase);
+              p.x-=sign(p.x)*.013*lower;
+              p.yz=mat2(cos(angle),-sin(angle),sin(angle),cos(angle))*(p.yz-vec2(.081,0.))+vec2(.081,0.);
+              p.z+=mix(foot.z,foot.x,lower)*upper;
+              p.y+=max(foot.y,max(.143*sin(foot.w),-.079*sin(foot.w)))*(.47+.53*lower)*upper;
             }
-            if(b==7||b==8){
-              p.z-=(.224*sin(t)*pace+.144*sin(phase))*max(0.,1.43-p.y);
-              float lift=reach*1.88+march.z*(2.17+.18*sin(time*9.+phase));
-              p.yz=mat2(cos(lift),sin(lift),-sin(lift),cos(lift))*(p.yz-vec2(1.39,0.))+vec2(1.39,0.);
-              p.x-=(march.z+reach)*.12*smoothstep(.12,.53,-p.z);
+            if(b>=7&&b<=10){
+              float side=b<=8?-1.:1.;
+              float arm=smoothstep(0.,.58,1.406-p.y);
+              if(side==handSide){
+                p.z-=arm*.128;
+                p.x+=side*.023*arm;
+              }else{
+                float pull=typeID==4?.77+.22*smoothstep(-.086,.13,balance.w):0.;
+                float lift=1.48*pull;
+                p.z+=(-side*balance.w*pace-.039)*arm*(1.-pull);
+                p.x+=side*pull*(.116*arm-.172*smoothstep(.68,.94,arm));
+                p.yz=mat2(cos(lift),sin(lift),-sin(lift),cos(lift))*(p.yz-vec2(1.39,0.))+vec2(1.39,0.);
+                float bend=1.19*pull*smoothstep(.19,.81,arm);
+                p.yz=mat2(cos(bend),sin(bend),-sin(bend),cos(bend))*(p.yz-vec2(1.228,-.249))+vec2(1.228,-.249);
+              }
             }
-            if(b==9||b==10) p.z-=.19*max(0.,1.19-p.y);
-            // Each man carries the load on his own shoulder. Rotate
-            // pack, arms and firearm together above the belt.
-            float twist=(.141*sin(phase*.49)+.054*sin(t))*smoothstep(.81,1.29,p.y);
+            if(b!=${B.head})p.x*=width;
+            float torso=smoothstep(.83,1.32,p.y);
+            p.y+=p.x*shoulder*torso;
+            p.z-=stoop*max(0.,p.y-.94);
+            float twist=(.128*sin(phase*.49)+balance.z*pace-.66*lookBack)*torso;
             p.xz=mat2(cos(twist),-sin(twist),sin(twist),cos(twist))*p.xz;
             weaveNormal.xz=mat2(bearing.x,-bearing.y,bearing.y,bearing.x)*
               mat2(cos(twist),-sin(twist),sin(twist),cos(twist))*weaveNormal.xz;
-            p.x+=(sway+.035*sin(phase*2.3))*smoothstep(.15,1.26,p.y);
-            p.y-=.024*abs(sin(t))*smoothstep(.1,.81,p.y);
-            p.z-=(.031+.148*age)*max(.0,p.y-.95);
+            p.x+=(balance.x*pace+.038*sin(phase*2.3))*smoothstep(.15,1.26,p.y);
+            p.y+=(balance.y*pace-.009)*smoothstep(.12,.86,p.y);
           #elif KIND == 1
             detail=1.-smoothstep(4.8,13.,distance(cameraPosition,anchor.xyz));
             p+=detail*bend;
@@ -547,7 +579,7 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
     bound.radius = mesh === train ? 3.65 : mesh === wheels ? .63 : mesh === draught || mesh === pulling ? 2.22 : 1.84;
     if (soldier) cast.add(x, y, z, height, distance, u.sunlight.value);
     if (!view.intersectsSphere(bound)) return;
-    const buffer = mesh.rows.array, j = mesh.count++ * 12;
+    const buffer = mesh.rows.array, j = mesh.count++ * mesh.rows.stride;
     buffer[j] = x; buffer[j + 1] = y; buffer[j + 2] = z; buffer[j + 3] = i;
     buffer[j + 4] = Math.cos(heading + angle);
     buffer[j + 5] = Math.sin(heading + angle);
@@ -558,6 +590,7 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
     buffer[j + 9] = motion?.lag ?? 0;
     buffer[j + 10] = mesh === rear ? 0 : (motion?.pace ?? 1);
     buffer[j + 11] = motion?.signal ?? 0;
+    if (soldier) walkSample(buffer, j + 12, i, columnTime.value + buffer[j + 9]);
     if (distance < 48) {
       const a = prints.array, first = 7 * contact.instanceCount++;
       a[first] = x; a[first + 1] = y-lift; a[first + 2] = z;
@@ -609,7 +642,9 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
       const repeat=depth===49?52:156;
       for (let x = first - repeat; x <= first + repeat; x += 52) {
         if (Math.abs(x - eye) > depth || !present(i, x, t + (move?.lag ?? 0))) continue;
-        const angle = o.turn + .087 * Math.sin(1.15 * t + i) + (move?.angle ?? 0);
+        const lane = -3.24 + o.z;
+        const bend = Math.atan(.19 - (fileBend(x + .5, lane) - fileBend(x - .5, lane))) - Math.atan(.19);
+        const angle = o.turn * .58 + bend + (move?.angle ?? 0);
         const cohort = Math.round((x - o.x - .83 * (t + (move?.lag ?? 0))) / 52);
         const id = i + 59 * cohort;
         // The next company is drawn from the same table of Russian
