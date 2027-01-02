@@ -63,16 +63,22 @@ export function land(u: Air, maps: Wardrobe['maps']) {
     uniform sampler2D soil, soilNR, soilHeight, straw, strawNR, strawHeight;
     float square(float x){ return x*x; }
     float hoof(vec2 at,float offset) {
-      float row=floor(at.y/.86+offset);
-      float imprint=fract(sin(row*32.7+offset*85.6)*1324.35);
-      vec2 p=vec2(at.x-.124*sign(offset)-.055*sin(row*1.72+2.*offset),
-                  .86*(fract(at.y/.86+offset)-.5));
-      p.y+=.33*(imprint-.5);
-      p.x+=.083*sin(row*4.6)+p.y*(imprint-.36);
-      p*=.89+.24*fract(imprint*6.);
-      float d=length(p/vec2(.059,.068));
-      float shoe=exp(-square((d-.88)*5.))*(1.-smoothstep(.022,.05,p.y));
-      return (.13*exp(-d*d)+.54*shoe-.157*exp(-square((d-1.18)*4.)))*smoothstep(.04,.77,imprint);
+      // Alternate left and right. Hind shoes partly overprint the fore,
+      // with a distinct open heel. A boot crossing the trace erases the rim.
+      float row=floor(at.y/1.49+offset), r=n(vec2(row*9.1,offset*17.1));
+      vec2 p=vec2(at.x-.116*sign(offset)-.044*sin(row*1.66),
+                  1.49*(fract(at.y/1.49+offset)-.5)+.22*(r-.5));
+      p.x+=.053*sin(row*2.8)+p.y*.48*(r-.5);
+      float variance=n(vec2(71.4*row,offset*381.));
+      p.x+=p.y*(variance-.5)*.56;
+      p*=.86+.32*variance;
+      float d=length(p/vec2(.069,.079));
+      float second=length((p-vec2(.027*sign(offset),.056+.12*r))/vec2(.061,.076));
+      float shoe=exp(-square((d-.88)*5.3))*(1.-smoothstep(.014,.053,p.y));
+      float hind=exp(-square((second-.9)*6.2))*(1.-smoothstep(.081,.147,p.y-.12*r));
+      float trampled=smoothstep(.13,.59,n(at*vec2(8.,4.)+row));
+      return (.19*exp(-d*d)+.34*shoe+.29*hind-.117*exp(-square((d-1.2)*4.)))
+        *trampled*smoothstep(.035,.54,r)*(.39+.73*variance);
     }
     void main(){
       float dist=distance(cameraPosition,pos);
@@ -105,15 +111,19 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       float crossing=1.-smoothstep(3.15,3.84,broad);
       float road=min(abs(path+.46*(a-.5)),max(0.,broad-2.54));
       float gritMask=billow(p*vec2(5.3,3.4));
-      // Two wagon tracks, different gauges. The outboard wheel cuts
-      // into the verge where the main file has gone round damp earth.
-      float axle=crossRoad-1.58+.15*sin(p.x*.44)+.24*(a-.5)+.086*(gritMask-.5);
-      float groove=abs(axle)-.714-.12*(gritMask-.5);
+      // Cart tyre centres in road.ts are ±0.66 m from the axle centre.
+      // Convert the oblique z offset to the perpendicular of the road.
+      float alongRoad=crossRoad*inversesqrt(1.+.19*.19);
+      float axle=alongRoad-1.58+.105*sin(p.x*.42)+.16*(a-.5)+.067*(gritMask-.5);
+      float groove=abs(axle)-.66;
       float runner=abs(groove);
+      float secondRun=smoothstep(.43,.71,n(vec2(p.x*.28,axle)));
+      float split=abs(groove-.187-.063*(a-.5))+.21*(1.-secondRun);
+      runner=min(runner,split);
       float worn=billow(vec2(p.x*.95,crossRoad*2.31));
       road=mix(road,max(0.,abs(crossRoad+1.13)-3.92+.75*(a-.5)+.35*(gritMask-.5)),exitRoad);
       float rut=abs(abs(path+.032*sin(p.y*2.)+.085*(a-.5)+.047*(gritMask-.5))-.455-.021*sin(p.y*5.));
-      float wheel=abs(abs(crossRoad+.09*(a-.5)+.031*sin(p.x*3.))-.67);
+      float wheel=abs(abs(alongRoad+.062*(a-.5)+.018*sin(p.x*3.))-.66);
       rut=min(rut,wheel);
       if(way>.5){
         float other=abs(abs(crossRoad-1.99+.36*drift+.09*(a-.5))-.64);
@@ -122,8 +132,9 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       }
       rut=mix(rut,min(runner,wheel+.068+.19*(worn-.46)),exitRoad);
       float broken=.39+.61*smoothstep(.22,.71,billow(p*2.1));
-      broken*=mix(1.,smoothstep(.23,.57,worn+.27*(gritMask-.5)),exitRoad);
-      float furrow=exp(-square(rut*(11.+7.*gritMask)))*broken;
+      broken*=mix(1.,smoothstep(.17,.44,worn+.18*(gritMask-.5)),exitRoad);
+      float width=mix(.068,.126+.057*(gritMask-.5)+.031*(worn-.5),exitRoad);
+      float furrow=exp(-square(rut/width))*broken;
       float verge=smoothstep(.62,1.27,road+.07*billow(6.*p));
       vec2 uv=p*vec2(.56,.51)+a*.067;
       vec2 lush=p*.69-a*.041;
@@ -137,20 +148,21 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       float dry=.8*(h-.5)+.19*(grit-.5);
       float stamp=(hoof(vec2(path,p.y),.28)+hoof(vec2(path,p.y),-.16))*(1.-verge)*(1.-exitRoad);
       if(crossing>.01)stamp+=crossing*(hoof(vec2(crossRoad,-p.x),.19)+hoof(vec2(crossRoad,-p.x),-.23));
-      stamp+=exitRoad*(hoof(vec2(axle-.13,-p.x),.43)+hoof(vec2(axle+.04,-p.x),-.36));
+      stamp+=exitRoad*(hoof(vec2(axle-.08,-p.x),.32)+hoof(vec2(axle-.08,-p.x),-.18));
       vec3 v=normalize(pos-cameraPosition);
       vec3 mixed=mix(map,banked,verge);
       vec3 N=normalize(vec3((mixed.x-.5)*.84,1.,(mixed.y-.5)*.84));
       vec3 c=mix((dirt*vec3(.38,.388,.405)+vec3(.04,.042,.045))*(.87+.26*h),
                  field*vec3(.25,.29,.221)*(.65+.52*turf)+vec3(.034,.044,.041),verge);
       c*=(.52+.57*a+.41*dot(N,normalize(vec3(-.1,.46,-1.))))*(1.-.26*furrow-.77*stamp);
-      float edge=exp(-square((rut-.076-.053*(gritMask-.5))*31.))*broken;
+      float edge=exp(-square((rut-width*1.36-.05*(gritMask-.5))*17.))*broken;
+      float lumps=smoothstep(.48,.79,n(p*15.)+.37*dry)*edge;
       c+=.015*edge*(.7+dry);
       // Reconstruct the centimetre relief of the cut and the displaced
       // soil. Derivatives are in world metres, never in screen pixels.
       vec2 px=dFdx(p), py=dFdy(p);
       float chips=texture2D(soilHeight,p*3.43+a*.08).r;
-      float lipHeight=.011*edge-.031*furrow-.023*stamp+.038*dry+.021*gritMask+.006*chips;
+      float lipHeight=.014*edge+.025*lumps-.023*furrow-.023*stamp+.038*dry+.021*gritMask+.006*chips;
       float det=px.x*py.y-px.y*py.x;
       vec2 slope=(vec2(py.y,-py.x)*dFdx(lipHeight)+vec2(-px.y,px.x)*dFdy(lipHeight))
         *sign(det)/max(.0000001,abs(det));
@@ -158,13 +170,16 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       float light=max(0.,dot(face,sun()));
       float clod=smoothstep(.57,.81,gritMask+.57*dry);
       float ridges=smoothstep(.1,.62,light)*(.49+.51*gritMask);
-      float pressed=broken*(1.-smoothstep(.046,.115,runner));
+      float pressed=broken*(1.-smoothstep(.078,.17,runner));
       vec3 loam=(vec3(.143,.116,.097)+vec3(.114,.077,.036)*a)
         *(.73+.67*dry+.72*(gritMask-.45)+.36*clod);
       loam=mix(loam,c,.51)*(.73+.41*chips+.28*(worn-.43));
       loam*=.78+.28*a+.18*gritMask;
-      loam*=1.-.41*furrow-.22*pressed-.79*stamp;
-      loam+=vec3(.235,.165,.084)*ridges*(.74+.85*clod)+vec3(.048,.034,.018)*edge;
+      loam*=1.-.22*furrow-.075*pressed-.54*stamp;
+      loam=mix(loam,vec3(.265,.221,.178)*(.72+.62*chips),.42*furrow);
+      loam+=vec3(.078,.046,.016)*lumps*(.39+light);
+      loam+=vec3(.159,.119,.064)*ridges*(.55+.85*clod)+vec3(.094,.061,.029)*edge*(.62+chips);
+      loam+=vec3(.053,.064,.071)*furrow*(.42+.68*worn);
       c=mix(c,loam,(1.-verge)*exitRoad);
       // The cut banks slope into the tracks. Pool boundaries are level,
       // the clumps of soil at the waterline break up the reflected sky.
@@ -178,12 +193,12 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       float waterLine=.067+.85*lowSpot+.18*furrow+.16*gritMask-.46*dry
         -.47*smoothstep(.04,.52,runner)+.23*smoothstep(.41,.73,trench);
       float pits=1.68*(n(vec2(p.x*.72,crossRoad*1.59))-.55)+.23*(a-.5);
-      waterLine+=.48*smoothstep(.25,.59,pits)*(1.-smoothstep(.03,.51,runner));
+      waterLine+=.138*furrow+.48*smoothstep(.25,.59,pits)*(1.-smoothstep(.03,.51,runner));
       waterLine-=.24*smoothstep(.26,.61,n(vec2(p.x*.21,axle)));
       basin=mix(basin,waterLine,exitRoad);
       float wet=smoothstep(.65,.91,basin)*(1.-verge);
       float pool=smoothstep(.977,1.036,basin)*(1.-verge);
-      c*=1.-.32*wet;
+      c*=1.-.24*wet;
       if (road<1.05){
         // Only water sees the clouds. Break the grazing reflection with
         // the upstream lip of each rut and the grains that stand above it.
