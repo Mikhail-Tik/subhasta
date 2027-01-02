@@ -89,6 +89,9 @@ vec4 cloud(vec3 ray) {
         ((1.-smoothstep(-.017,.012,skin))*(.31+.78*f)+ribbon*.83);
       plumeWhite*=1.-smoothstep(.060,.096,h+.028*n);
       white=mix(max(plumeWhite,0.),white,spread);
+    } else {
+      // Below the plume the new cloud must enter with the same weight.
+      white*=spread;
     }
     float amount=depth*inside;
     if(y>0. && abs(d.x)<.014 && h<0. && h>-.009) amount*=.1;

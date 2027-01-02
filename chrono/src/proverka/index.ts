@@ -27,6 +27,7 @@ const PLACES: { name: string; hash: string; ready(w: Page): boolean; globe?(w: P
   { name: 'Дорога гонца', hash: '#courier', ready: (w) => !!hook(w).stage },
   { name: 'Галлий', hash: '#gallij', ready: (w) => !!w.document.querySelector('.ga-ui'), globe: (w) => !!w.document.querySelector('.cg-tl') || !!hook(w).ix },
   { name: 'Сон Менделеева', hash: '#mendeleev-son', ready: (w) => !!w.document.querySelector('.mp[data-ready] .mp-world'), globe: (w) => !!w.document.querySelector('.cg-tl') || !!hook(w).ix },
+  { name: 'Как рождается соль', hash: '#sol', ready: (w) => !!w.document.querySelector('.salt[data-ready=true] canvas'), globe: (w) => !!w.document.querySelector('.cg-tl') || !!hook(w).ix },
 ];
 /** how long a scene may take to open, and how long it is looked at, ms */
 const OPEN = 25_000, LOOK = 7_000, SETTLE = 2_500;
