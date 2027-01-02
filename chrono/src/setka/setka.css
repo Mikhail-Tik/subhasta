@@ -21,12 +21,13 @@
 .st-glow i{position:absolute;background-image:var(--lit);opacity:0;transition:opacity .34s ease-out}
 .st-glow .is-live{opacity:.72}
 .has-family .st-glow i{opacity:0}.has-family .st-glow .is-live{opacity:.3}
-.has-family .st-glow .is-on{opacity:.94;transition-duration:.14s}.has-family .st-glow .is-own{opacity:1}
+/* новая семья загорается сразу под пальцем, гаснет не спеша только прежняя */
+.has-family .st-glow .is-on{opacity:.94;transition-duration:0s}.has-family .st-glow .is-own{opacity:1}
 /* вся семья горит одинаково, хотя лампа ближе к верхним клеткам */
-.st-glow i::before{content:'';position:absolute;inset:4%;background:radial-gradient(#ffb45a40,#ffb45a1f);opacity:0;transition:opacity .3s}.st-glow .is-on::before{opacity:1}.st-glow .is-own{z-index:1}
+.st-glow i::before{content:'';position:absolute;inset:4%;background:radial-gradient(#ffb45a40,#ffb45a1f);opacity:0;transition:opacity .3s}.st-glow .is-on::before{opacity:1;transition-duration:0s}.st-glow .is-own{z-index:1}
 /* тёплый ореол вокруг выбранной клетки */
 .st-glow i::after{content:'';position:absolute;inset:-4%;box-shadow:0 0 1.1em .1em #ffb45a70,inset 0 0 0 1px #ffcf83;border-radius:3px;opacity:0;transition:opacity .25s}
-.st-glow .is-own::after{opacity:1}
+.st-glow .is-own::after{opacity:1;transition-duration:0s}
 .st-field{position:absolute;cursor:pointer;touch-action:none}
 .st:not([data-view=table]) .st-field{pointer-events:none}
 .st-dusk{position:absolute;inset:0;pointer-events:none;background:#0c0705;opacity:0;transition:opacity .5s}
