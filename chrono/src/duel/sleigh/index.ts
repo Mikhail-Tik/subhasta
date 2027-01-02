@@ -8,8 +8,9 @@ import { passers } from '../street/passers';
 import { picture } from '../street/picture';
 import { airs, dust } from '../street/weather';
 import { clods } from './clods';
+import { friend } from './danzas';
 import { meshesOf, near } from './near';
-import { Passer, sapper, TOLD, wardrobe } from './people';
+import { Passer, TOLD, wardrobe } from './people';
 import { rideEar } from './sound';
 import { tail } from './tail';
 import bin from './way.bin?url&no-inline';
@@ -109,7 +110,7 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
   /* he does not see his own head, but the snow does */
   const own = [new T.SphereGeometry(.125, 16, 12), new T.CylinderGeometry(.125, .118, .19, 20).translate(0, .15, 0), new T.CylinderGeometry(.175, .175, .012, 24).translate(0, .065, 0)].map((g) => { const n = g.getAttribute('position').count; g.setAttribute('facing', new T.BufferAttribute(new Float32Array(n * 4), 4)); const o = new T.Mesh(g.translate(1.66, 1.45, 8.82), shade.material); o.matrixAutoUpdate = false; o.visible = false; scene.add(o); return o; });
   const busy = passers(f.parts, shade, time, m.going, (w) => w.way.every(([x, z]) => Math.abs(x) > 18 || z < -50)), about = new Set<T.Object3D>(busy.meshes); scene.add(...busy.meshes, ...busy.under);
-  const floor = footing(f), men = TOLD.map((t) => new Passer(t, clothes.body, clothes.walks, floor)), danzas = men[0]!; sapper(danzas); for (const p of men) { scene.add(p.group); about.add(p.group); }
+  const floor = footing(f), men = TOLD.map((t) => new Passer(t, clothes.body, clothes.walks, floor)), danzas = men[0]!, pal = await friend(m.uniforms); for (const p of men.slice(1)) { scene.add(p.group); about.add(p.group); } for (const o of pal.meshes) { scene.add(o); if (!o.userData.noShadow) about.add(o); }
   /* what the open sky does not reach: a soft dark under the hem, and a hard one under each sole. Without it a man hangs over the snow */
   const dark = (much: number, hard: number): T.ShaderMaterial => new T.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, vertexShader: 'varying vec2 v; void main() { v = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: `varying vec2 v; void main() { float r = dot(v, v); gl_FragColor = vec4(.018, .028, .058, ${much.toFixed(2)} * pow(max(0., 1. - r), ${hard.toFixed(2)})); }` }), disc = new T.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), hem = dark(.86, 1.5), sole = dark(.86, .9);
   const under = men.map((q) => { const three = [new T.Mesh(disc, hem), new T.Mesh(disc, sole), new T.Mesh(disc, sole)]; three.forEach((o, i) => { o.renderOrder = 1; o.name = 'under'; o.scale.set(i ? .19 : 1.15, 1, i ? .40 : 1.15); scene.add(o); }); return { q, three }; });
@@ -201,6 +202,7 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
     ride.value.set(x - HUB.x, way.y, z - HUB.z, speed);
     /* he looks at him who called, then down at the sleigh and the horse, and back */ { const t = calledAt >= 0 ? now - calledAt - 4.2 : -1, k = t > 0 ? Math.pow(Math.max(0, Math.sin(t * .95)), 3) : 0; danzas.sees.copy(eye); glance.set(-.3 * k, -.75 * k, -2.4 * k); }
     for (const p of men) { p.sees.copy(eye); if (p === danzas) p.sees.add(glance); p.tick(dt, eye, (h) => { ball.center.copy(h); return box.intersectsSphere(ball); }); }
+    danzas.group.updateMatrixWorld(); pal.tick(danzas.dressed.person.man.rig, danzas.group.matrixWorld, danzas.group.visible);
     his.value.set(danzas.mouth.x, danzas.mouth.y, danzas.mouth.z, danzas.state === 2 ? 0 : -1.1);
     for (const { q, three } of under) three.forEach((o, i) => { o.visible = q.group.visible; if (i) { const s = q.soles[i - 1]!; o.position.set(s.x, floor(s.x, s.z) + .006, s.z); o.rotation.y = q.told.yaw + s.w; const k = Math.max(0, 1 - s.y / .09); o.scale.set(.19 * (.6 + .4 * k), 1, .40 * (.6 + .4 * k)); if (k < .05) o.visible = false; } else { o.position.set(q.here.x - .10, floor(q.here.x, q.here.z) + .005, q.here.z); o.rotation.y = q.told.yaw; } });
     /* uncalled, he comes to the rail and looks at the river: one can always still call */
@@ -218,7 +220,8 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
     const ready = calledAt < 0 && now > 1.6; hail.style.opacity = ready ? (gap() < 27 ? '1' : '.72') : '0'; hail.style.pointerEvents = ready ? '' : 'none'; hail.tabIndex = ready ? 0 : -1;
   };
   /** (a shadow of somebody across the river nobody can tell from none) */ const where = new T.Vector3(), near2 = (o: T.Object3D): boolean => { const p = men.find((q) => q.group === o); if (p) return p.here.distanceToSquared(eye) < 700; where.setFromMatrixPosition(o.matrixWorld); return where.lengthSq() < 1e-6 || where.distanceToSquared(eye) < 700; };
-  const draw = (): void => { renderer.info.reset(); shade.draw(renderer, scene, 'passing', (o) => about.has(o) && near2(o)); shade.about(new T.Vector3(way.x, 0, START - gone), sun); shade.draw(renderer, scene, 'moving', (o) => RIDING.has(o.name) || (own as T.Object3D[]).includes(o)); lens.draw(scene, camera); };
+  /* (near at hand he is drawn in the fine picture of shadows, with the sleigh: the folds of his cape and the peak of his cap shade him) */ const his1 = new Set<T.Object3D>(pal.meshes);
+  const draw = (): void => { renderer.info.reset(); const by = danzas.here.distanceTo(eye) < 9.5; shade.draw(renderer, scene, 'passing', (o) => about.has(o) && near2(o) && !(by && his1.has(o))); shade.about(new T.Vector3(way.x, 0, START - gone), sun); shade.draw(renderer, scene, 'moving', (o) => RIDING.has(o.name) || (own as T.Object3D[]).includes(o) || (by && his1.has(o) && !o.userData.noShadow)); lens.draw(scene, camera); };
   const show = (): void => { draw(); if (!shown) { shown = true; bar.remove(); canvas.style.opacity = '1'; host.dataset.ready = 'true'; } };
   const frame = (dt: number): void => {
     const on = (...a: string[]): number => (a.some((k) => keys.has(k)) ? 1 : 0); if (!slow) { pace.value += (on('ArrowUp', 'KeyW') - on('ArrowDown', 'KeyS') * 1.35 - pace.value) * (1 - Math.exp(-dt * 3)); want.yaw += ((on('ArrowLeft', 'KeyA') - on('ArrowRight', 'KeyD')) * 1.5 + edge * 1.1) * dt; limit(); }
@@ -230,7 +233,7 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
     scene, camera, look: want, pace, danzas: () => danzas.here, call, frame, step(dt) { const k = 1 - Math.exp(-dt * 6); look.yaw += (want.yaw - look.yaw) * k; look.pitch += (want.pitch - look.pitch) * k; live(dt); }, redraw: draw, score: (a, b) => air.score(a, b), info: () => renderer.info.render,
     get state() { return { now, z: START - gone, speed, gap: gap(), called: calledAt, seen: seenAt }; },
     seek(t) { Object.assign(look, want); while (now < t - 1e-6) live(Math.min(1 / 30, t - now)); live(0); show(); },
-    leave() { cancelAnimationFrame(raf); off.abort(); air.stop(); calm.dispose(); scene.traverse((o) => { if (o instanceof T.Mesh || o instanceof T.Points) { o.geometry.dispose(); for (const k of [o.material].flat() as T.Material[]) k.dispose(); } }); f.sky.dispose(); m.noise.dispose(); close.dispose(); shade.dispose(); lens.dispose(); renderer.dispose(); for (const o of [canvas, dusk, date, who, text, hail]) o.remove(); delete host.dataset.ready; delete window.__ride; },
+    leave() { cancelAnimationFrame(raf); off.abort(); air.stop(); calm.dispose(); scene.traverse((o) => { if (o instanceof T.Mesh || o instanceof T.Points) { o.geometry.dispose(); for (const k of [o.material].flat() as T.Material[]) k.dispose(); } }); f.sky.dispose(); m.noise.dispose(); close.dispose(); pal.dispose(); shade.dispose(); lens.dispose(); renderer.dispose(); for (const o of [canvas, dusk, date, who, text, hail]) o.remove(); delete host.dataset.ready; delete window.__ride; },
   };
   void touch; void last; void tries; window.__ride = view;
   if (slow) view.seek(q.has('still') ? Number(q.get('still')) || 1.2 : 1 / 30); else { addEventListener('resize', size, { signal }); frame(0); raf = requestAnimationFrame(loop); }

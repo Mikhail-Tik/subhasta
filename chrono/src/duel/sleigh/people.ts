@@ -57,6 +57,9 @@ export class Passer {
       if (this.more) {                                                                         /* (each foot goes farther only while it is in the air, and the hips go evenly with them) */
         const d = this.more / rig.size, s = this.stood, R = d * (.5 * smooth(.55, 1.05, s) + .5 * smooth(1.80, 2.10, s)), L = d * smooth(1.08, 1.62, s), feet = [...p.feet]; feet[2]! += L; feet[6]! += R; p = { ...p, feet, at: [p.at[0], p.at[1], p.at[2] + d * smooth(.6, 2.15, s)] };
       }
+      if (this.told.sling) {                                                                    /* he stands as one stands who has served twenty years: the feet apart, the left a little before, the toes out */
+        const s = this.stood, R = smooth(.60, 1.05, s), L = smooth(1.10, 1.62, s), feet = [...p.feet]; feet[4]! -= .060 * R; feet[7]! -= .16 * R; feet[0]! += .052 * L; feet[2]! += .075 * L; feet[3]! += .20 * L; p = { ...p, feet };
+      }
       if (this.was) { this.was.t += dt * tempo; this.was.k -= dt / .30; if (this.was.k > 0) p = Passer.blend(p, Passer.shift(this.read('start', this.was.t), this.was.base), smooth(0, 1, this.was.k)); else this.was = null; }
       /* he stands, and lives: the recorded wait of another man in his trunk, his head and his arm */
       const k = smooth(end - .7, end + .6, this.stood); if (k > 0) {
@@ -73,9 +76,10 @@ export class Passer {
     this.eyes += (this.heed - this.eyes) * (1 - Math.exp(-dt * 11)); this.care += (this.heed - this.care) * (1 - Math.exp(-dt * 4.2));
     const to = Math.atan2(this.sees.x - this.here.x, this.sees.z - this.here.z), off = clamp(wrap(to - yaw), -1.5, 1.5), up = Math.atan2(this.sees.y - this.here.y - .65, Math.hypot(this.sees.x - this.here.x, this.sees.z - this.here.z)); { const f = rot(rig.W[rig.i.head!]!, Z), now = Math.atan2(f[0], f[2]); this.turn += (clamp(this.turn + wrap(off - now), -1.6, 1.6) * this.care - this.turn) * (1 - Math.exp(-dt * 5)); } /* (until his face, as the record holds it, looks there) */
     const h = this.turn, idle = (1 - this.care) * (.16 * wander(id, 7, time, 2.6) + .05), blink = Math.max(0, 1 - Math.abs((time * .29 + .3) % 1 - .5) / .025), br = Math.sin(time * 1.9) * .6;
-    const ask: Asked = { led: {}, grip: { L: EASY, R: EASY }, breath: br, add: { sp2: about(Y, .10 * h), sp4: about(Y, .16 * h), nk1: about(Y, .18 * h + .3 * idle), head: mul(about(Y, .42 * h + .5 * idle), about(X, -.5 * up * this.care + .03 * wander(id, 9, time, 1.4))) },
+    const up1 = this.told.sling ? 1 : 0;                                                          /* (the breast out, the shoulders back) */
+    const ask: Asked = { led: {}, grip: { L: EASY, R: EASY }, breath: br, add: { sp2: mul(about(Y, .10 * h), about(X, -.035 * up1)), sp4: mul(about(Y, .16 * h), about(X, -.075 * up1)), nk1: about(Y, .18 * h + .3 * idle), head: mul(about(Y, .42 * h + .5 * idle), about(X, -.5 * up * this.care + .03 * wander(id, 9, time, 1.4))) },
       face: { lids: (this.told.sling ? .0 : .15) + .8 * blink, squint: this.told.sling ? .04 : .25, brow: .1 + .25 * this.care, jaw: this.told.sling ? .02 : .06, eyes: [clamp(off * this.eyes - h, -.5, .5), 0] } };
-    if (this.told.sling) { rig.solve(p, ask); const q = rig.W[rig.i.sp4!]!, nk = rig.X[rig.i.nk1!]!, led: Led = { at: plus(nk, rot(q, [-.015, -.335, .205])), turn: rig.hold('L', unit(rot(q, [-.93, .20, .12])), unit(rot(q, [.05, .12, -1]))), k: 1, low: 1 }; ask.led.L = led; ask.grip.L = REST; ask.grip.R = HALF; }
+    if (this.told.sling) { rig.solve(p, ask); const q = rig.W[rig.i.sp4!]!, nk = rig.X[rig.i.nk1!]!, led: Led = { at: plus(nk, rot(q, [-.005, -.335, .262])), turn: rig.hold('L', unit(rot(q, [-.93, .20, .02])), unit(rot(q, [.05, .12, -1]))), k: 1, low: .55, wide: .35 }; ask.led.L = led; ask.grip.L = REST; ask.grip.R = HALF; }
     rig.solve(p, ask);
     { const m = rig.X[rig.i.head!]!, f = rot(rig.W[rig.i.head!]!, [0, .02, .13]), put = (v: V, o: T.Vector3): T.Vector3 => o.set(from[0] + v[0] * c + v[2] * s, y - .02 + v[1], from[1] - v[0] * s + v[2] * c); put(plus(m, f), this.mouth); (['L', 'R'] as const).forEach((d, n) => { const a = rig.X[rig.i[`foot${d}`]!]!, w = put(plus(a, [Math.sin(p.feet[n * 4 + 3]!) * .07, 0, Math.cos(p.feet[n * 4 + 3]!) * .07]), new T.Vector3()); this.soles[n]!.set(w.x, Math.max(0, a[1] - .10), w.z, p.feet[n * 4 + 3]!); }); }
     const { uThigh, uKnee } = this.dressed.person.thighs, long = this.group.userData.long as boolean; (['L', 'R'] as const).forEach((d, n) => { const A = rig.X[rig.i[`thigh${d}`]!]!, B = rig.X[rig.i[`shin${d}`]!]!; uThigh.value[n]!.set(A[0], A[1], A[2], long ? .128 : .110); uKnee.value[n]!.set(B[0], B[1], B[2], long ? .135 : .100); });
@@ -130,6 +134,4 @@ export class Driver {
   static readonly DEEP = .30;
 }
 export async function wardrobe(): Promise<{ body: Awaited<ReturnType<typeof load1837>>; walks: Motion }> { SKYLIT.value = .002; /* (hardly any of that dusk's own light: only that flesh is not drawn under a coat) */ const [body, walks] = await Promise.all([load1837(), fetch(walksUrl).then((r) => r.arrayBuffer()).then(readMotion)]); return { body, walks }; }
-/** an engineer's forage cap: dark green, the band black */
-export function sapper(p: Passer): void { const h = p.dressed.hat; h?.children.forEach((o, i) => { const m = (o as T.Mesh).material as T.MeshStandardMaterial; m.color.set([0x0e0d10, 0x1d2a22, 0x0c0b0b][i] ?? 0x0c0b0b); }); }
 export { ID, Z };
