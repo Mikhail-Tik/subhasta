@@ -25,6 +25,7 @@ const hook = (w: Page): { stage?: unknown; ix?: unknown } => (w.__chrono ?? {}) 
 const PLACES: { name: string; hash: string; ready(w: Page): boolean; globe?(w: Page): boolean }[] = [
   { name: 'Лаборатория Ломоносова', hash: '#lomonosov', ready: (w) => !!w.__lab },
   { name: 'Дорога гонца', hash: '#courier', ready: (w) => !!hook(w).stage },
+  { name: 'Разбуди стрелку', hash: '#strelka', ready: (w) => !!w.document.querySelector('.faraday[data-ready="true"]'), globe: (w) => !!hook(w).ix },
   { name: 'Галлий', hash: '#gallij', ready: (w) => !!w.document.querySelector('.ga-ui'), globe: (w) => !!w.document.querySelector('.cg-tl') || !!hook(w).ix },
   { name: 'Сон Менделеева', hash: '#mendeleev-son', ready: (w) => !!w.document.querySelector('.mp[data-ready] .mp-world'), globe: (w) => !!w.document.querySelector('.cg-tl') || !!hook(w).ix },
 ];
