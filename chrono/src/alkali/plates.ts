@@ -44,6 +44,9 @@ vec4 slide(sampler2D m, mat4 view, vec4 rect, vec3 P, out float inside) {
   vec2 e = smoothstep(vec2(-.002), vec2(.03), u) * smoothstep(vec2(-.002), vec2(.03), 1. - u);
   inside = q.w > 0. ? e.x * e.y : 0.;
   vec4 c = texture2D(m, clamp(u, .001, .999));
+  /* A projected plate may be edge-on outside its own seat. Mesa can
+     return NaN for anisotropic taps there, even with zero blend weight. */
+  if (any(isnan(c)) || any(isinf(c))) c = textureLod(m, clamp(u, .001, .999), 0.);
   return vec4(undo(c.rgb), c.a);
 }
 vec4 both(vec3 P, float forward) {

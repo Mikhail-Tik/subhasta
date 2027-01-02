@@ -16,6 +16,7 @@ export function fizz(shared: Record<string, T.IUniform>) {
 void main() { K = kind; P = position; vec4 v = viewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * v; px = kind.x * projectionMatrix[1][1] * tall / max(-v.z, .01); gl_PointSize = max(px, 1.5); }`;
   const foam = cloud(BUBBLES, 25, vertex, /* glsl */ `${LIGHT}
 varying vec3 K, P; varying float px;
+${shared.pulse ? 'uniform vec4 pulse;' : ''}
 ${AIR}
 void main() {
   vec2 q = gl_PointCoord * 2. - 1.; q.y = -q.y; float r = dot(q, q); if (r > 1. || K.y <= 0.) discard;
@@ -27,6 +28,7 @@ void main() {
   c += lampOn(P) * (.55 * pow(max(dot(n, unit(l + v)), 0.), 90.) + .10 * pow(max(dot(-n, unit(l + v * .2)), 0.), 6.));
   c += candleOn(P) * .5 * pow(max(dot(n, unit(unit(CANDLE - P) + v)), 0.), 120.);
   float edge = smoothstep(1., 1. - 3. / max(px, 3.), r), k = edge * K.y * min(1., px / 1.5);
+  ${shared.pulse ? 'if (pulse.z == 2.) { c += vec3(.23,1.1,1.8) * (.22 + r); k = max(k, K.y * .75); }' : ''}
   gl_FragColor = vec4(min(c, vec3(8.)) * k, a * k);
 }`);
   const steam = cloud(PUFFS, 40, vertex, /* glsl */ `${LIGHT}

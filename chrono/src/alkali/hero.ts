@@ -39,8 +39,9 @@ vec3 toEye() { vec3 e = cameraPosition; if (over > .5) e.z = 2. * level - e.z; r
 vec4 seen(vec3 c, vec3 v) { if (over < .5) return vec4(c, 1.); if (P.z < level) discard; float f = .03 + .97 * pow(1. - clamp(v.z * -1., 0., 1.), 5.); return vec4(c, clamp(f * 1.25, 0., .8)); }
 float openTo(vec3 n) { return mix(1., .30 + .70 * smoothstep(0., .0060, P.z - ground + .0012 + .003 * max(n.z, 0.)), step(0., ground)); }`;
 
-const METAL = /* glsl */ `${HEAD}
+const skin = (cool: boolean) => /* glsl */ `${HEAD}
 uniform float age, oil, melt;
+${cool ? 'uniform vec4 pulse;' : ''}
 uniform vec4 rodA[4], rodB[4];
 /* two mirrors face to face: the slice lies on its back at the foot of the stick, and in it stands the stick's own bright cut,
    with the window in that. rgb: what comes from there, a: whether the look gets there at all */
@@ -90,6 +91,7 @@ void main() {
     f0 = mix(vec3(.05), vec3(.30, .27, .27), thin); rough = mix(.46, .36, thin);
     n = unit(n - lean);
   }
+  ${cool ? 'matter *= F > .5 ? vec3(.39,.61,.92) : vec3(.35,.47,.63);' : ''}
   if (melt > 0.) { float k = smoothstep(.05, .8, melt); n = unit(mix(n, unit(N), k)); f0 = mix(f0, vec3(.955, .945, .93), k); rough = mix(rough, .055, k); matter *= 1. - k; wet *= 1. - smoothstep(0., .3, melt); if (over < .5 && P.z < level - .0002) discard; }
   float open = openTo(n);
   vec3 col = shine(P, n, v, f0, rough, matter, open);
@@ -114,6 +116,7 @@ void main() {
     col += oily * f * mirrorOf(r, .10) * mix(1., open, .5);
     col += oily * .035 * (lampOn(P) * min(ggx(max(dot(s, unit(l + v)), 0.), .010), 900.) * .10 * step(0., dot(s, l)) + candleOn(P) * ggx(max(dot(s, unit(k + v)), 0.), .03) * .30);
   }
+  ${cool ? 'if (pulse.z == 1.) col += vec3(.72,.36,.08) * (.18 + pow(1. - clamp(dot(n,v), 0., 1.), 2.));' : ''}
   gl_FragColor = seen(min(col, vec3(14.)), v);
 }`;
 
@@ -161,7 +164,7 @@ void main() {
   vec3 v = toEye(), n = unit(N);
   /* molten: one skin, drawn tight, trembling with the gas under it */
   vec3 q = M * 6.; float t = time * 9.;
-  n = unit(n + .028 * heat * vec3(noise(q + vec3(0., 0., t)) - .5, noise(q + vec3(7., 0., t)) - .5, noise(q + vec3(0., 9., t)) - .5));
+  n = unit(n + ${spill ? '.092' : '.028'} * heat * vec3(noise(q + vec3(0., 0., t)) - .5, noise(q + vec3(7., 0., t)) - .5, noise(q + vec3(0., 9., t)) - .5));
   vec3 c = shine(P, n, v, vec3(.955, .945, .93), .055, vec3(.0), mix(.45, 1., smoothstep(-.9, .1, n.z)));
   if (over < .5 && P.z < level - .0002) discard;
   ${spill ? 'c = litMetal(c, n, v);' : ''}
@@ -187,6 +190,7 @@ export function hero(shared: Record<string, T.IUniform>, spill = '') {
   }
   const steel = { tint: { value: new T.Color(.47, .47, .48) }, rough: { value: .27 }, brushed: { value: 1 }, wood: { value: 0 } };
   /* what has to be alike on both sides of the cut */
+  const METAL = skin(!!spill);
   const cut = { bite: { value: 1 }, dent: { value: 0 }, age: { value: 0 }, oil: { value: 1 } };
   const rod = thing(stick(), METAL, { ...cut, ground: level }, own);
   const melt = { value: 0 }, lean = { value: 0 }, pieceGround = { value: -1 }, pieceAge = { value: 0 };

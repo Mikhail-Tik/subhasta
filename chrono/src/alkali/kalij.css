@@ -1,0 +1,18 @@
+.al-k .k-screen{position:absolute;inset:0 0 2.2%;opacity:0;pointer-events:none;background:
+ linear-gradient(114deg,transparent 8%,#b1e4ff0b 8.2%,transparent 16%,transparent 78%,#ffeac40b 83%,transparent 83.2%),
+ linear-gradient(90deg,#afe2e632,transparent 2%,transparent 97%,#fad7a41f);
+ box-shadow:inset 0 -2px 1px #8ca99f,inset 0 -5px 1px #152025,inset 0 -6px 2px #fff8,inset 0 -14px 25px rgb(199 136 255 / var(--gleam,0))}
+.k-screen i{position:absolute;bottom:-.35em;left:50%;width:6em;height:1.1em;transform:translateX(-50%);border-radius:.24em;background:linear-gradient(#826239,#332312 8%,#b98b4d 20%,#e7be7c 26%,#604423 54%,#27180f 92%,#a17941);box-shadow:0 3px 8px #0009}
+.k-screen i:after,.k-screen i:before{content:"";position:absolute;width:.46em;height:.46em;top:.28em;border-radius:100%;background:radial-gradient(circle at 35% 20%,#fff4d1,#8b6234 47%,#231509);box-shadow:0 1px 2px #140e08}
+.k-screen i:before{left:6%}.k-screen i:after{right:6%}
+.k-screen b{position:absolute;left:59%;top:43%;width:.86em;height:1.02em;border-radius:54% 45% 50% 47% / 63% 55% 41% 38%;background:radial-gradient(ellipse at 29% 28%,#fffbe6 3%,#fff3ce88 9%,transparent 21%),radial-gradient(ellipse at 51% 90%,#fce3ba99,transparent 48%),#17162017;box-shadow:inset 0 2px 4px #261e20be,0 1px 2px #fff7,0 3px 4px #0009;backdrop-filter:blur(2px) brightness(1.2)}
+.k-spark{position:absolute;width:3px;height:8px;border-radius:50%;transform:rotate(28deg);background:#fff8d9;box-shadow:0 0 4px 2px #ffb044,0 0 15px 5px #ff7935;pointer-events:none}
+.al-k.is-reading .al-note{opacity:1;top:0;bottom:auto;right:0;left:0;z-index:8;padding:.45em 2vw;background:#130d09ed;text-align:center;font-size:clamp(11px,1.05vw,16px);line-height:1.3}
+.al-k.is-reading header{visibility:hidden}
+.al-k .k-label{position:absolute;left:30%;transform:translateX(-50%);bottom:8%;color:#ffeac6;white-space:nowrap;font:600 1.5em var(--serif);text-shadow:0 1px 4px black,0 0 16px #151012;pointer-events:none}
+.k-label.is-example:before{content:'Модель · '}
+@media(max-aspect-ratio:1/1){.al-k .k-label{top:46px;bottom:auto;left:50%;font-size:1.12em}}
+@media(max-height:480px){.al-k .al-note{font-size:12px;right:45%}.al-k .al-say{font-size:1.65em}.al-k.is-reading .al-note{right:0}}
+.al-k:not(.is-reading) header:before{content:"";position:absolute;z-index:-1;inset:-6vh -6vw -3vh;background:linear-gradient(#070402b3,#07040278,transparent)}
+.al-k header{isolation:isolate}
+.al-k .al-tools button{filter:drop-shadow(0 1px 3px #140702)}
