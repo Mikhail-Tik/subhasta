@@ -58,6 +58,10 @@ const marks = {
 type Mark = keyof typeof marks;
 
 export async function startCourier(host: HTMLElement) {
+  if (new URLSearchParams(location.search).get('doroga') === 'cycles') {
+    const { startExit } = await import('./exit');
+    return startExit(host);
+  }
   // Only the full-screen lens draws into the canvas. Geometry has its
   // own depth attachment on the colour target.
   const renderer = new T.WebGLRenderer({ antialias: false, depth: false });
