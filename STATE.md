@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v416 (2 Jan 2027) · ChronoGlobe, SCI-9 · «Калий» beside «Натрий» and «Литий» in «8 класс» and in the net, hidden**. The author said «Да, ставь калий» on 2 Jan.
+  The scene is the work of the `codex/himiya-kalij` chat (e4b36b71): a knife, a glass screen that the hand lowers, a lilac flame that lights the room, a pop, sparks, drops on the glass. Its story, recording and frames: `chrono/briefs/himiya-kalij/shag-1b`.
+  Lesson `kalij` (n 6, class code 4847, five tasks, no teacher's sheet yet) stands after «Литий» in the 4th quarter; the scene alone: `?all#kalij` (the old `?all&kalij#shchelochnye` still works). In the net the cell K is live, with its card and roads. Rubidium is not named: it is guessed in `codex/tri-metalla`.
+  Checks: TypeScript; 3,964 tests passed, one skipped, run in four parts, no failure (the seven time-outs of the chat's own run did not come back); frames of sodium and lithium are the same, pixel for pixel, as before the merge; pack; the locked copy walked in a headless browser at 390x844 and 1440x810. `npm run walk` was not run.
+  Not checked: a real iPhone or Mac (smoothness, heat, sound by ear). The first screen is untouched. Nothing removed.
 - **v415 (2 Jan 2027) · ChronoGlobe, KLASS-5 · The net, second version: numbers for all eight main groups, a lower tier with the lanthanides and actinides, roads from the cards, hidden**. The author said «Да, обнови сетку» on 2 Jan.
   Each family shows when its elements melt (group VIII: boil) and what changes downwards (`setka/trend.ts`), every number from that element's RSC page. Carbon and arsenic turn straight to vapour, so their number stands in words.
   Under the table a drawer with brass knobs opens the lower tier (`?all#setka/yarus`, `setka/yarus.ts`): 28 elements, one line each from RSC; the table is no smaller for it on a phone. The case is rendered anew, «Литий» is marked in it too.
