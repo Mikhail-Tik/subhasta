@@ -13,7 +13,7 @@ const arrow = (d: string): string => `<svg viewBox="0 0 24 24" aria-hidden="true
 const UP = arrow('M12 19V6m-4.5 4.5L12 6l4.5 4.5'), LEFT = arrow('M19 12H6m4.5-4.5L6 12l4.5 4.5'), RIGHT = arrow('M5 12h13m-4.5-4.5L18 12l-4.5 4.5');
 const SAY: Partial<Record<Phase, [string, string, string?]>> = {
   seal: [UP, 'Тяни кончик вверх, пока стекло мягкое'], hang: [LEFT, 'Повесь сосуд на весы'], even: ['', 'Весы в покое. Запомни стрелку'], carry: [LEFT, 'Неси его в угли'],
-  burn: ['', 'Медь темнеет: к ней пристаёт кислород'], guess: ['', 'Остыло. Где встанет стрелка?', 'Поставь метку на шкале'], back: [RIGHT, 'Проверь себя: вешай на весы'],
+  burn: ['', 'Медь темнеет: к ней пристаёт кислород'], guess: ['', 'Остыло. Где встанет стрелка?', 'Поставь метку на шкале'], back: [RIGHT, 'Проверь: вешай на весы'],
 };
 export async function sosud(host: HTMLElement): Promise<void> {
   const root = document.createElement('section'); root.className = 'so'; root.setAttribute('aria-label', 'Запаянный сосуд. Реконструкция опыта Ломоносова');
@@ -41,7 +41,7 @@ export async function sosud(host: HTMLElement): Promise<void> {
   <dialog class="so-pause" aria-label="Пауза"><h2>Пауза</h2><p>Веди пальцем или мышью. С клавиатуры всё делает пробел, метку двигают стрелки.</p><button class="so-on">Продолжить</button><button class="so-again">Сначала</button><button class="so-out">Выйти</button></dialog>`);
   const $ = <E extends Element = HTMLElement>(s: string): E => root.querySelector<E>(s)!;
   const say = $('.so-say'), why = $<HTMLDialogElement>('.so-why'), menu = $<HTMLDialogElement>('.so-pause'), tag = $('.so-mark'), law = $('.so-law'), ears = sound();
-  let score = new Score(), told = '', ended = false, lived = 0, paused = false, muted = false, touched = 0, reading = false; const cues: { t: number; cue: string }[] = [];
+  let score = new Score(), told = '', ended = false, lived = 0, paused = false, muted = false, touched = 0, guessed = false, reading = false; const cues: { t: number; cue: string }[] = [];
   const listen = (): void => { score.cue = (c, loud = 1) => { ears.play(c, loud, c === 'coal' ? -.4 : c === 'hook' ? .1 : 0); cues.push({ t: lived, cue: c }); }; }; listen();
 
   /* карточка закона: комната отодвигается, опыт ждёт. Cu и O в уравнении живые */
@@ -62,36 +62,37 @@ export async function sosud(host: HTMLElement): Promise<void> {
   $('.so-stop').onclick = () => { stop(true); menu.showModal(); }; $('.so-about').onclick = () => { stop(true); why.showModal(); };
   for (const d of [why, menu]) d.addEventListener('close', () => stop(false), on);
   $('.so-ok').onclick = () => why.close(); $('.so-on').onclick = () => menu.close();
-  const again = (): void => { score = new Score(); listen(); told = ''; say.classList.remove('is-on'); }; $('.so-again').onclick = () => { again(); menu.close(); };
+  const again = (): void => { score = new Score(); guessed = false; listen(); told = ''; say.classList.remove('is-on'); }; $('.so-again').onclick = () => { again(); menu.close(); };
   /* в рамке урока «Выйти» закрывает урок, конец сообщается один раз */
-  const finish = (done: boolean): void => { if (ended) return; ended = true; const detail = { v: 1, id: 'sosud', done, sec: Math.round(lived), data: { kasaniy: touched, metka: Math.round(score.mark * 10) / 10, ugadal: score.set && Math.abs(score.mark) < .75 } }; dispatchEvent(new CustomEvent('urok-konec', { detail })); if (parent !== window) parent.postMessage({ type: 'urok-konec', detail }, location.origin); };
+  const finish = (done: boolean): void => { if (ended) return; ended = true; const detail = { v: 1, id: 'sosud', done, sec: Math.round(lived), data: { kasaniy: touched, ...(guessed ? { metka: Math.round(score.mark * 10) / 10, ugadal: Math.abs(score.mark) < .75 } : {}) } }; dispatchEvent(new CustomEvent('urok-konec', { detail })); if (parent !== window) parent.postMessage({ type: 'urok-konec', detail }, location.origin); };
   $('.so-out').onclick = () => { if (parent !== window) { ended = false; finish(false); return; } history.replaceState(null, '', location.pathname); location.reload(); };
 
-  /* палец ведёт саму вещь: сколько точек прошёл он, столько прошло и стекло */
+  /* палец ведёт саму вещь. Засчитывается и движение за стеклом по его дуге, и простой взмах по стрелке подсказки: один на весь путь */
   const c = room.canvas, a = new T.Vector3(), b = new T.Vector3(), ring = new T.Vector3(0, 0, WORLD.ring); let down = -1, px = 0, py = 0, sx = 0, sy = 0, st = 0;
-  const along = (dx: number, dy: number): number => {
+  const along = (dx: number, dy: number, to: number): number => {
     const way = score.seen.way, real = score.way, e = .02; score.seen.way = Math.max(0, Math.min(1 - e, real)); const A = room.onScreen(globeAt(score, a).add(ring)); score.seen.way += e; const B = room.onScreen(globeAt(score, b).add(ring)); score.seen.way = way;
     /* у самого конца путь идёт почти вдоль взгляда: там считать по всему пути, а не по крошечному отрезку */
-    const x = B.x - A.x, y = B.y - A.y, len = Math.hypot(x, y), least = root.clientHeight * .012, k = Math.max(len, least); return (dx * x + dy * y) / Math.max(len, 1e-3) * e / k;
+    const x = B.x - A.x, y = B.y - A.y, len = Math.hypot(x, y), least = root.clientHeight * .012, k = Math.max(len, least), side = score.phase === 'back' ? -1 : 1;
+    const arc = side * (dx * x + dy * y) / Math.max(len, 1e-3) * e / k, swipe = dx * to / (Math.min(root.clientWidth, root.clientHeight * 1.2) * .6), d = arc > 0 || swipe > 0 ? Math.max(arc, swipe) : Math.min(arc, swipe); return Math.max(-.2, Math.min(.2, d));
   };
   const drag = (dx: number, dy: number): void => {
     const h = root.clientHeight, p = score.phase;
-    if (p === 'seal') score.move(-dy / (h * .30)); else if (p === 'hang') score.move(Math.max(-.2, Math.min(.2, along(dx, dy)))); else if (p === 'carry') score.move(Math.max(-.2, Math.min(.2, along(dx, dy)))); else if (p === 'back') score.move(-Math.max(-.2, Math.min(.2, along(dx, dy))));
+    if (p === 'seal') score.move(-dy / (h * .30)); else if (p === 'hang' || p === 'carry') score.move(along(dx, dy, -1)); else if (p === 'back') score.move(along(dx, dy, 1));
     else if (p === 'crack') score.move((-dx + dy) / (h * .22)); else if (p === 'guess') score.move(dx / markStep());
   };
   const spot = (m: number): { x: number; y: number } => { const q = m * STEP.deg * Math.PI / 180; return room.onScreen(a.set(WORLD.pillar[0] + .2085 * Math.sin(q), WORLD.pillar[1] - .0155, WORLD.beam - .2085 * Math.cos(q))); };
   const markStep = (): number => Math.max(6, spot(1).x - spot(0).x);
   /* короткое касание шара или меди открывает карточку */
   const tapped = (e: PointerEvent): boolean => { if (e.timeStamp - st > 320 || Math.hypot(e.clientX - sx, e.clientY - sy) > 9) return false; const q = room.onScreen(room.globe(a)); return Math.hypot(q.x - e.clientX, q.y - e.clientY) < root.clientHeight * .16; };
-  c.addEventListener('pointerdown', (e) => { if (!e.isPrimary) return; if (reading) { facts.hide(); return; } sx = px = e.clientX; sy = py = e.clientY; st = e.timeStamp; if (!ears.on && !muted) hear(true); touched++; down = e.pointerId; c.setPointerCapture(e.pointerId); root.classList.add('is-held'); score.grab(); if (score.phase === 'self' && score.since > 1) score.since = Math.max(score.since, 3.4); if (score.phase === 'guess') score.move((e.clientX - spot(0).x) / markStep() - score.mark); }, on);
+  c.addEventListener('pointerdown', (e) => { if (!e.isPrimary) return; if (reading) { facts.hide(); return; } sx = px = e.clientX; sy = py = e.clientY; st = e.timeStamp; if (!ears.on && !muted) hear(true); touched++; down = e.pointerId; c.setPointerCapture(e.pointerId); root.classList.add('is-held'); score.grab(); if (score.phase === 'self' && score.since > 1) score.since = Math.max(score.since, 3.4); if (score.phase === 'guess') { guessed = true; score.move((e.clientX - spot(0).x) / markStep() - score.mark); } }, on);
   c.addEventListener('pointermove', (e) => { if (!e.isPrimary || e.pointerId !== down) return; drag(e.clientX - px, e.clientY - py); px = e.clientX; py = e.clientY; }, on);
   const up = (e: PointerEvent): void => { if (e.pointerId !== down) return; down = -1; root.classList.remove('is-held'); const p = score.phase; if (e.type === 'pointerup' && p !== 'guess' && p !== 'seal' && p !== 'self' && tapped(e)) facts.show(massa, law); score.release(); };
   c.addEventListener('pointerup', up, on); c.addEventListener('pointercancel', up, on); c.addEventListener('contextmenu', (e) => e.preventDefault(), on);
   /* пробел делает шаг целиком, стрелки двигают метку */
   let key = false, begun: Phase | '' = '';
   addEventListener('keydown', (e) => { if (menu.open || why.open || reading) return; if (e.key === 'Escape') { stop(true); menu.showModal(); return; } if (e.target instanceof HTMLButtonElement && e.code === 'Space') return;
-    if (score.phase === 'guess' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); score.move(e.key === 'ArrowLeft' ? -.5 : .5); return; }
-    if (e.code === 'Space' || e.key.startsWith('Arrow')) { e.preventDefault(); if (!ears.on && !muted) hear(true); if (score.phase === 'guess' && !e.repeat) { score.put(); return; } key = true; begun = score.phase; } }, on);
+    if (score.phase === 'guess' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); guessed = true; score.move(e.key === 'ArrowLeft' ? -.5 : .5); return; }
+    if (e.code === 'Space' || e.key.startsWith('Arrow')) { e.preventDefault(); if (!ears.on && !muted) hear(true); if (score.phase === 'guess' && !e.repeat) { guessed = true; score.put(); return; } key = true; begun = score.phase; } }, on);
   addEventListener('keyup', () => { key = false; }, on);
   document.addEventListener('visibilitychange', () => { if (!menu.open && !why.open) ears.pause(document.hidden); }, on);
 

@@ -15,11 +15,11 @@
 .so-stop{min-width:2.6em;min-height:2.6em;display:grid;place-items:center}
 .so-say{position:absolute;left:0;right:calc(var(--pad) + .2em);z-index:1;bottom:3.1vh;text-align:right;font:600 2.15em/1.2 var(--serif);color:#f6e8cd;text-shadow:0 1px 3px #000,0 0 22px #000c;pointer-events:none;opacity:0;transition:opacity .5s ease}
 .so-say.is-on{opacity:1}
-.so-say svg{width:1.15em;height:1.15em;verticso-align:-.2em;margin-right:.45em;fill:none;stroke:#e9c48a;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.so-say svg{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.45em;fill:none;stroke:#e9c48a;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .so-say svg .go{animation:so-go 1.7s ease-in-out infinite}
 @keyframes so-go{0%,12%{transform:translateY(-3px)}70%,100%{transform:translateY(5px)}}
 .so::after{content:"";position:absolute;inset:auto 0 0 0;height:24vh;background:linear-gradient(#0a060300,#0a0603b8);pointer-events:none;transition:opacity .4s}
-.so-note{position:absolute;z-index:1;left:var(--pad);right:24em;bottom:3.8vh;text-align:left;font-size:1.02em;color:#f0e2c8;text-shadow:0 1px 3px #000,0 0 12px #000c;pointer-events:none;transition:opacity .3s}
+.so-note{position:absolute;z-index:1;left:var(--pad);right:auto;width:21em;line-height:1.35;bottom:3.8vh;text-align:left;font-size:1.02em;color:#f0e2c8;text-shadow:0 1px 3px #000,0 0 12px #000c;pointer-events:none;transition:opacity .3s}
 .so-law{position:absolute!important;z-index:2;right:var(--pad);top:11.5vh;padding:.35em!important;margin:-.35em;font-size:.95em!important;background:none;transition:opacity .3s}
 .so-law b{display:grid;place-items:center;min-width:4.6em;height:2.5em;border:1.5px solid #ffcf83;color:#ffcf83;background:#120c08a8;font:600 1.2em/1 var(--serif);padding:0 .7em;white-space:nowrap}
 .so-law:hover b{background:#3a2712d0}
@@ -50,9 +50,9 @@
   .so-when{line-height:1.3}.so-when span{display:block}
   .so-law{top:max(8vh,calc(env(safe-area-inset-top) + 6vh))}
   .so-say{font-size:1.9em;right:0;bottom:12.5vh;padding:0 6vw;text-align:center}
-  .so-note{left:0;right:0;text-align:center;bottom:max(3.4vh,env(safe-area-inset-bottom));padding:0 7vw;font-size:1em;line-height:1.35}
+  .so-note{left:0;right:0;width:auto;text-align:center;bottom:max(3.4vh,env(safe-area-inset-bottom));padding:0 7vw;font-size:1em;line-height:1.35}
   .so-me{left:0;right:0;text-align:center;top:15vh;font-size:2.2em}
   .so::after{height:30vh}
 }
-@media (max-height:480px){.so{--u:13px}.so header{top:2.5vh}.so-say{bottom:4vh;font-size:1.8em}.so-law{top:17vh}.so-note{right:17em}}
+@media (max-height:480px){.so{--u:13px}.so header{top:2.5vh}.so-say{bottom:4vh;font-size:1.8em}.so-law{top:17vh}}
 @media (prefers-reduced-motion:reduce){.so-say svg .go{animation:none}}

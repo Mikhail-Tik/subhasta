@@ -133,7 +133,7 @@ void main() { vec3 c = vec3(0.); float n = noise(vec2(time * 3.1, P.y * 60.)) - 
     const shows = Math.max(p === 'burn' ? ease((s.since - 1.1) / 1.2) : p === 'guess' ? 1 - ease(s.since / .8) : p === 'enter' ? ease((s.since - .5) / .8) : p === 'end' ? .85 * (1 - ease((s.since - 3) / 2)) : 0, call.oxygen); air.points.visible = shows > .004;
     if (air.points.visible || p === 'burn') air.step(Math.min(dt, .05), s.burnt, s.vessel.entered / .0453); M.makeTranslation(ring.x, ring.y, ring.z).multiply(rot.makeRotationY(sw)).multiply(M2.makeTranslation(0, 0, -WORLD.ring)); set(air.points, M);
     const au = (air.points.material as T.ShaderMaterial).uniforms; au.show!.value = shows; au.call!.value = call.oxygen; au.size!.value = .0027 * h / (2 * Math.tan(camera.fov * Math.PI / 360));
-    renderer.info.reset(); renderer.setRenderTarget(look.main); renderer.clear(true, true, true); renderer.render(scene, camera); look.develop((t * 60) % 97, calm?.spare ?? 0);
+    renderer.info.reset(); renderer.setRenderTarget(look.main); renderer.clear(true, true, true); renderer.render(scene, camera); look.develop((t * 60) % 97, 0); /* свечение считать всегда: пропущенное осталось бы от прошлого взгляда и висело бы мимо огня */
   }
   scene.traverse((o) => { o.visible = true; }); renderer.setRenderTarget(look.main); await renderer.compileAsync(scene, camera); renderer.setRenderTarget(null); for (const t of Object.values(map)) renderer.initTexture(t);
   const seen = new T.Vector3();
