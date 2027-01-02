@@ -4,7 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { faults, groupOf, isGroup, lights, members, MOST, NET, type Net, node, roads } from '../src/setka/net';
 import { CELLS, cellBy, kin, nearest, outer, ROWS } from '../src/setka/table';
 import { TRENDS } from '../src/setka/trend';
+import { KNOTS } from '../src/setka/knots';
 import { lowBy, TIER } from '../src/setka/yarus';
+import { litiy } from '../src/znat/litiy';
 import { natriy } from '../src/znat/natriy';
 import { byId } from '../src/klass/lessons';
 import { setkaAt } from '../src/open/places';
@@ -54,4 +56,5 @@ describe('таблица', () => {
     const boil = members(node('gr8')!).map((n) => +TRENDS.gr8!.rows[n.id]!.t!.replace('−', '-').replace(',', '.')); expect([...boil].sort((a, b) => a - b)).toEqual(boil);
   });
 });
+it('соседи из карточек натрия и лития ведут к узлам с тем же именем', () => { for (const t of [natriy, litiy]) { expect(node(KNOTS[t.id]!)!.name).toBe(t.name); for (const n of t.near) expect(node(KNOTS[n.id]!)!.name, n.id).toBe(n.name); } });
 it('адрес сетки свой, похожие не подходят', () => { expect(setkaAt('#setka')).toBe(true); expect(setkaAt('#setka/natriy')).toBe(true); expect(setkaAt('#setkas')).toBe(false); });

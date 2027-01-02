@@ -8,7 +8,7 @@ export interface Figure extends From { value: string; unit: string; means: strin
 export interface Line extends From { what: string; is: string }
 export interface Table extends From { head: readonly string[]; rows: readonly (readonly string[])[]; /** строка самой вещи */ own?: number }
 export interface Chapter { title: string; text: string; table?: Table; src: readonly string[]; /** сосед по сетке уроков */ to?: Near }
-/** связь с соседом: id, адрес и чем именно они связаны. Адрес `setka/узел` ведёт в «Сетку»: внутри неё переход идёт на месте, снаружи открывает её рядом */
+/** связь с другим уроком: id урока, его адрес и чем именно они связаны */
 export interface Near { id: string; hash?: string; name: string; why: string }
 export interface Thing {
   id: string; name: string; kind: string;

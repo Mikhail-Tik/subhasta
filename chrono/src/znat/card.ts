@@ -1,5 +1,6 @@
 import type { Chapter, Thing } from './thing';
 import './card.css';
+import { KNOTS } from '../setka/knots';
 
 /* znat/card.ts — карточка вещи поверх живой сцены. Сама не открывается: её зовёт нажатие на вещь, и тем же движением она уходит.
      const k = card(root, { open: () => …сцена отодвигается…, close: () => …сцена возвращается… });
@@ -9,7 +10,7 @@ const el = (html: string): HTMLElement => { const t = document.createElement('te
 const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>', BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>', ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 
 /** соседи, у которых есть место в сетке («Сетка», ?all#setka): дверь в узел, а не в тупик */
-const next = (t: Thing): string => { const list = t.near.filter((n) => n.hash?.startsWith('setka/')); return list.length ? `<section class="zn-next"><h3>Дальше по сетке</h3>${list.map((n) => `<a class="zn-to" href="${location.pathname}${location.search}#${n.hash}" target="_blank" rel="noopener"><span>${n.name}</span>${n.why}${ON}</a>`).join('')}</section>` : ''; };
+const next = (t: Thing): string => { const list = t.near.filter((n) => KNOTS[n.id]); return list.length ? `<section class="zn-next"><h3>Дальше по сетке</h3>${list.map((n) => `<a class="zn-to" href="${location.pathname}${location.search}#setka/${KNOTS[n.id]}" target="_blank" rel="noopener"><span>${n.name}</span>${n.why}${ON}</a>`).join('')}</section>` : ''; };
 /** электроны по слоям: последний слой светлый, это он работает */
 export function atom(shells: readonly number[]): string {
   const step = 40 / (shells.length + .6);

@@ -10,7 +10,7 @@ import { natriy } from '../znat/natriy';
 import type { Thing } from '../znat/thing';
 import { nb } from '../klass/html';
 import { CELLS, type Cell, cellBy, kin, nearest, outer } from './table';
-import { allRoads, groupOf, isGroup, members, MOST, node, type Node, nodeOf, type Road, roads, sourcesOf, TABLE } from './net';
+import { allRoads, groupOf, isGroup, members, MOST, NET, node, type Node, nodeOf, type Road, roads, sourcesOf, TABLE } from './net';
 import { TRENDS } from './trend';
 import { door, DOORS } from './door';
 import { lowBy, TIER } from './yarus';
@@ -201,9 +201,9 @@ export async function setka(host: HTMLElement): Promise<void> {
   /* ── сцена: картинка раскрывается на весь экран, за ней приходит опыт ── */
   let leave: (() => void) | undefined, then: Node | undefined;
   const visit = (n: Node): void => { const v = now(); if (!('id' in v) || v.id !== n.id) go(isGroup(n) ? { at: 'family', id: n.id } : { at: 'thing', id: n.id }); else if (facts.shown) facts.hide(); };
-  /** ссылка карточки к узлу (`#setka/…`) ведёт по сетке на месте; из сцены сначала надо выйти */
+  /** ссылка карточки к соседу (к узлу `#setka/…` или к его сцене) ведёт по сетке на месте; из сцены сначала надо выйти */
   const lead = (e: MouseEvent): void => {
-    const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[href*="#setka/"]'), n = a && node(decodeURIComponent(a.hash.replace(/^#setka\//, ''))); if (!n) return;
+    const a = (e.target as Element).closest?.<HTMLAnchorElement>('a.zn-to'), h = a && decodeURIComponent(a.hash.slice(1)), n = h && (node(h.replace(/^setka\//, '')) ?? NET.nodes.find((x) => x.scene === h)); if (!n) return;
     e.preventDefault(); if (leave) { then = n; history.back(); } else visit(n);
   };
   root.addEventListener('click', lead);

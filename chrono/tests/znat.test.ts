@@ -6,7 +6,6 @@ import { cited, type Thing } from '../src/znat/thing';
 import { litiy } from '../src/znat/litiy';
 import { natriy } from '../src/znat/natriy';
 import { PLACES } from '../src/open/places';
-import { node } from '../src/setka/net';
 
 const ALL: Thing[] = [natriy, litiy], dir = join(__dirname, '..', 'src', 'znat');
 describe('карточки вещей', () => {
@@ -23,7 +22,7 @@ describe('карточки вещей', () => {
       for (const l of t.must.lines) expect(l.is.length, l.is).toBeLessThanOrEqual(28);
       expect(t.must.formula?.means.length ?? 0).toBeLessThanOrEqual(50);
     });
-    it('ссылки на соседей ведут в открытые места', () => { for (const n of [...t.near, ...t.more.flatMap((c) => (c.to ? [c.to] : []))]) if (n.hash) expect(PLACES.some((p) => p.hash === n.hash) || n.hash.startsWith('setka/') && node(n.hash.slice(6))?.name === n.name, n.name).toBe(true); });
+    it('ссылки на соседей ведут в открытые места', () => { for (const n of [...t.near, ...t.more.flatMap((c) => (c.to ? [c.to] : []))]) if (n.hash) expect(PLACES.some((p) => p.hash === n.hash), n.name).toBe(true); });
     it('электронов столько же, сколько номер', () => { if (t.cell) expect(t.cell.shells.reduce((a, b) => a + b, 0)).toBe(t.cell.number); });
     it('в данных нет страницы и сцены, а в тексте длинных тире', () => { const s = readFileSync(join(dir, `${t.id}.ts`), 'utf8'); expect(s.match(/import .*from '(.*)'/g)).toEqual(["import type { Thing } from './thing'"]); expect(JSON.stringify(t)).not.toMatch(/[—–]|<\w/); });
   });
