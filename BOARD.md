@@ -270,6 +270,12 @@
 - шаг 2 (31 дек): срез серебряный, корка мягкая, сверено по съёмкам; карточка вещи в два слоя `chrono/src/znat` общая для уроков, данные отдельно от сцены
 - accept: нож режет натрий рукой, срез тускнеет, шарик бегает по воде от настоящей волны; кадр рядом с «Галлием» принимает Михаил. Литий, калий и рубидий только сценарием (`src/alkali/scenariy.md`).
 
+### SCI-10 P1 Как рождается соль · кадр и шаг 1
+- status: claimed · 2 января 2027 UTC · по заданию Михаила, публикация только в своей ветке
+- owner: Codex · branch: `codex/himiya-sol`
+- files: `chrono/src/salt/**`, `chrono/tools/salt/**`, `chrono/src/znat/{chlor,sol}.ts`, `chrono/tests/{salt,znat}.test.ts`, `chrono/briefs/himiya-sol/**`, `data/research/rights/salt_plates.json`, регистрация в `chrono/src/main.ts` и `tools/rights_registry.py`
+- accept: сравнение вспышки с «Эталоном», затем управляемая сцена, две карточки, запись и отчёт. Дальше только после просмотра Михаилом.
+
 ## Полоса MEN — Менделеев, 1869: карточки, сон, пустые места
 Владелец: поток Claude «Менделеев». Файлы: `chrono/src/mendeleev/**`, `chrono/tools/mendeleev/**`, `chrono/tests/mendeleev*.test.ts`, `data/research/mendeleev/**`,
 `chrono/src/data/eras/timemachine/mendeleev-1869.ts`. Замысел: `/mnt/project-files/briefs/mendeleev-son.md`, `mendeleev.md`.
