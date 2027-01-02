@@ -18,6 +18,11 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v414 (2 Jan 2027) · ChronoGlobe, SCI-9 · «Литий» beside «Натрий» in «8 класс» and in the net, hidden**. The author said «Да, ставь литий» on 2 Jan.
+  Lesson `litiy` (n 5, class code 4836, five tasks, no teacher's sheet yet) stands after «Натрий» in the 4th quarter; the scene alone: `?all#litiy`. A dark bar cuts hard, the piece does not melt: it floats high, hisses, sheds its dark skin in patches to silver, and a finger drives it. Card in two layers, 8 sources.
+  A metal is now a part of its own (`src/alkali/metal.ts`, `natriy.ts`, `litiy.ts`); how to add one: `src/alkali/README.md`. In the net the cell Li is live: its door, its card, the road to «Натрий» and back (`setka/door.ts`; the node in `uzly.json` and in the «Карта» data behind it).
+  The first screen is untouched. Checks: TypeScript; 3,946 tests passed, one skipped, run in four parts; pack; `npm run urok -- litiy` passed on the build before the lesson. `npm run walk` was not run.
+  Not checked: a real iPhone or Mac (smoothness, heat, sound by ear). Known: the table under the water is a little soft in the close view; the hiss is sodium's recording, quieter; the times are a convention. Nothing removed.
 - **v413 (2 Jan 2027) · ChronoGlobe, KLASS-5 · The net: the periodic table as the door to chemistry, and roads from any thing to its family, its neighbours and another subject, hidden**. The author said «Да, выкладывай» on 2 Jan to putting it on the site.
   Address `/chrono/?all#setka`. The table lies in a wooden case under the lamp of «Натрий»; a cell opens its family, a family opens a thing, a thing leads on by five roads at most, each with its reason and source in a line (sodium → salt → the salt tax and the French Revolution). «Назад» goes back by the same way to the same cell.
   Ready scenes open from their cells: «Натрий», «Галлий», and «Гонец» from history (`setka/door.ts`, one line for a new scene). The data stand apart from the view: `setka/uzly.json`, 148 things and 196 links, written by the «Карта» line. How it works: `chrono/src/setka/README.md`.
