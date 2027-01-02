@@ -46,6 +46,7 @@ def bell(x, y):
         dot = node('ShaderNodeVectorMath')
         dot.operation = 'DOT_PRODUCT'
         link(geometry.outputs['Normal'],dot.inputs[0])
+        angle += 1.0 if x < 0 else 0.
         dot.inputs[1].default_value = (cos(angle),sin(angle),0)
         strip = calc('POWER',calc('MAXIMUM',dot.outputs[1],0.),spread)
         emit = node('ShaderNodeEmission')

@@ -252,9 +252,9 @@ def magnet():
         ring('Scribed pole',(gap+d,0,height),rod-.04,.145,ebony,True)
 
 
-def instrument(live=False):
+def instrument(live=False, center=(18,149), zero=.5):
     from leads import POSTS
-    x,y=18,149
+    x,y=center
     lathe('Foot',(x,y,0),[(.01,0),(62,0),(66,2),(66,6),(62,9),(60,13),(60,16),(.01,16)],ebony,radius=.9)
     for z,r in [(7,64),(14,60),(16,58)]:
         ring('Brass band',(x,y,z),r,1.1,brass)
@@ -264,15 +264,17 @@ def instrument(live=False):
     for z,r in [(18,57),(21,57),(33,57),(36,57)]:
         ring('Moulding',(x,y,z),r,1.1,gold)
     cylinder('Scale',(x,y,40),54,2.7,ivory,.25)
-    for i in range(-20,21):
-        a=i*pi/40+.50
-        l=10 if i%5==0 else 4 if i%2 else 5.4
+    for i in range(-16,17):
+        a=i*.0875+zero
+        l=12 if i%4==0 else 6 if i%2 else 7.5
         r=50-l/2
-        box('Index',(x+r*sin(a),y+r*cos(a),42.8),(1.05 if i%5==0 else .5,l,.13),
+        box('Index',(x+r*sin(a),y+r*cos(a),42.8),
+            (2.5 if i==0 else 1.55 if i%4==0 else .78,l,.13),
             red if i==0 else ink,0,-a)
     for r in [39,51]:
         ring('Rule',(x,y,42.8),r,.23,brown)
-    ring('Zero mark',(x+16.15,y+29.56,42.86),2,.48,ink,seg=32)
+    # An open zero at the centre of the arc.
+    ring('Zero mark',(x+29*sin(zero),y+29*cos(zero),42.86),5.2,1.12,ink,seg=48)
     for i in range(16):
         box('Multiplier',(x,y,34+i*.33),(9,53,.42),brown,.25,-.39)
     for z in ([36.8] if live else [36.8,49.5]):
@@ -374,8 +376,8 @@ def light(name, pos, target, w, h, power, tint):
     obj.rotation_euler=(V(target)-V(pos)).to_track_quat('-Z','Y').to_euler()
 
 
-def candle(live=False):
-    x,y=-157,63
+def candle(live=False, center=(-157,63)):
+    x,y=center
     lathe('Candlestick',(x,y,0),[(.01,.2),(36,.2),(36,3),(33,6),(30,7),(27,9),(21,10),(15,14),(9,20),
           (7,24),(7,34),(10,37),(12,40),(11,42),(5.6,46),(6,53),(16,56),(19,59),(19,62),
           (16,59.5),(11,59.2),(11,67),(12,70),(9,71),(.01,71)],brass,radius=.6)
@@ -436,11 +438,17 @@ def shoot(file, width, samples, plate=None):
         cam.lens = 51 / 1.12
         cam.shift_x, cam.shift_y = .48/1.12, -.40/1.12
         scene.render.resolution_y = width
-    if plate == "portrait":
-        eye.rotation_euler.rotate_axis('Z', .80)
-        cam.sensor_fit = 'HORIZONTAL'
-        cam.lens = 51 / .58
-        scene.render.resolution_y = round(width*2.2)
+    if plate in ('portrait','palm'):
+        # Camera is level across the bench. Gravity has no lateral component.
+        eye.location=(658,-89,656)
+        eye.rotation_euler=(V((38,43,63))-eye.location).to_track_quat('-Z','Y').to_euler()
+        cam.sensor_fit='HORIZONTAL'
+        cam.lens=36*3.22
+        scene.render.resolution_y=round(width*2.2)
+        if plate == 'palm':
+            cam.shift_x,cam.shift_y=-.24/1.38,-.91/1.38
+            cam.lens/=1.38
+            scene.render.resolution_y=round(width*1.6)
     bpy.context.view_layer.update()
     dg=bpy.context.evaluated_depsgraph_get()
     triangles = 0

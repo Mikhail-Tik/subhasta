@@ -1,30 +1,21 @@
 import { Vector2 } from 'three';
-import { project, view } from './view';
+import type { Lens } from './camera';
+import { view } from './view';
 import { Experiment, limit } from './induction';
 import { instruments } from './cards';
 import type { Part } from './network';
 import { study } from './sound';
 import './scene.css';
 
-const axis = project(151,0,61).sub(project(0,0,61)).normalize();
-const along = (x: number) => project(x,0,61).dot(axis);
-const atZero = along(0);
-function offset(p: Vector2) {
-  // The inverse of perspective along the shaft. A pixel near the viewer
-  // covers a smaller distance than one near the mouth of the coil.
-  const x = p.dot(axis) - atZero;
-  const a=along(100)-atZero, b=along(-100)-atZero;
-  const slope=50*(1/a-1/b), depth=-.5*(1/a+1/b);
-  return slope*x/(1+depth*x);
-}
-
-function partAt(p: Vector2, stroke: number): Part | undefined {
-  if (p.distanceTo(project(18,149,46)) < .128) return 'strelka';
-  const x = p.dot(axis);
-  const off = p.clone().sub(project(0,0,61)).cross(axis);
-  if (x > along(Math.max(0,17-stroke))-.019 && Math.abs(off)<.060 ||
-      x > along(133-stroke) && Math.abs(off)<.157) return 'magnit';
-  if (x >= along(-180) && x <= atZero+.019 && off<.08 && off>-.138) return 'katushka';
+function partAt(p: Vector2, stroke: number, c:Lens): Part | undefined {
+  const {axis,along,project,tall}=c;
+  if (p.distanceTo(c.middle)<(tall?.23:.132)) return 'strelka';
+  const x=p.dot(axis);
+  const off=p.clone().sub(project(0,0,61)).cross(axis);
+  const width=tall?1.6:1;
+  if (x>along(Math.max(0,17-stroke))-.019 && Math.abs(off)<.052*width ||
+      x>along(133-stroke) && Math.abs(off)<.175*width) return 'magnit';
+  if (x>=along(-180) && x<=along(0)+.019 && off<.085*width && off>-.138*width) return 'katushka';
 }
 
 export async function faraday(host: HTMLElement) {
@@ -64,7 +55,8 @@ export async function faraday(host: HTMLElement) {
       breath:reduced.matches ? 0 : .68*Math.sin(time*1.6)+.13*Math.sin(time*3.2),
       rest:paused || (reduced.matches && !speed && !lab.needle.angle && Math.abs(delay)<.001)};
   }
-  const {canvas, point, wake} = await view(root,signal,frame);
+  const display=await view(root,signal,frame);
+  const {canvas,point,wake}=display;
   const facts=instruments(root,canvas,on=>{
     paused=on;
     release();
@@ -82,13 +74,13 @@ export async function faraday(host: HTMLElement) {
     if (grip || e.button!==0 || paused) return;
     sound.start();
     const p=pick(e);
-    grip={id:e.pointerId,start:new Vector2(e.clientX,e.clientY),previous:offset(p),part:partAt(p,stroke),moved:false};
+    grip={id:e.pointerId,start:new Vector2(e.clientX,e.clientY),previous:display.lens.offset(p),part:partAt(p,stroke,display.lens),moved:false};
     canvas.setPointerCapture(e.pointerId);
   },{signal});
   function drag(e: PointerEvent) {
     const p=pick(e);
     if (!grip) {
-      const part=partAt(p,stroke);
+      const part=partAt(p,stroke,display.lens);
       canvas.style.cursor=part==='magnit'?'grab':part?'pointer':'default';
       return;
     }
@@ -96,7 +88,7 @@ export async function faraday(host: HTMLElement) {
     if (!grip.moved && grip.start.distanceTo(new Vector2(e.clientX,e.clientY))<4) return;
     grip.moved=true;
     canvas.style.cursor='grabbing';
-    const x=offset(p);
+    const x=display.lens.offset(p);
     target=limit(target+grip.previous-x);
     grip.previous=x;
     wake();

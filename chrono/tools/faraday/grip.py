@@ -75,6 +75,21 @@ def tripod():
         [.1404, .0904, -.7884], [0, 0, -.9608], [0, 0, -.5663],
         [.2822, .0863, -1.1844], [0, 0, -.9205], [0, 0, -.5096]]
     points = bend(turns) @ basis.T + wrist
+    # Broaden the proximal joints without moving the three points of contact.
+    for centre, radius, amount in [
+        ((18,-20,8),13,.17), ((43,-36,13),15,.095),
+        ((6,5,23),10,.13), ((26,9,34),12,.16), ((51,4,34),14,.12),
+        ((31,22,6),12,.09), ((60,16,19),14,.08)]:
+        delta = points - centre
+        points += delta * (amount * np.exp(-np.sum(delta*delta,axis=1)/radius**2))[:,None]
+    # Tendon relief over the metacarpals. The wrist and pads stay fixed.
+    x,y,z=points.T
+    q=(x-56)*.58-(y-6)*.81
+    v=(x-56)*.81+(y-6)*.58
+    mask=np.clip(q/15,0,1)*np.clip((88-q)/16,0,1)
+    for line,level in [(2,34),(18,18),(30,1)]:
+        d=(v-line+.095*q)**2+(z-level+.24*q)**2
+        points[:,2] += 1.75*mask*np.exp(-d/108.)
     r = np.linalg.norm(points[:, 1:], axis=1)
     # Compress pads. The sub-millimetre overlap disappears on subdivision.
     active = points[:, 0] < 58

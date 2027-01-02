@@ -27,7 +27,7 @@ export class Coil {
 export class Needle {
   angle = 0;
   velocity = 0;
-  constructor(public frequency = 44, public sensitivity = -.0075) {}
+  constructor(public frequency = 44, public sensitivity = -.012) {}
 
   // Exact solution over one frame for a light, critically damped needle.
   // x'' + 2w x' + w²(x - kI) = 0. Stops bound the physical swing.

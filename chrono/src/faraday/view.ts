@@ -1,20 +1,13 @@
 import * as T from 'three';
-import { Calm } from '../field3d/shared/calm';
+import { Calm, CALM_PIXELS_4X } from '../field3d/shared/calm';
 import bench from './bench.webp?url&no-inline';
 import grip from './grip.webp?url&no-inline';
 import portrait from './portrait.webp?url&no-inline';
 
-// Screen coordinates in units of the width of the original 16:9 plate.
-// This is the lens and eye of tools/faraday/room.py. Positive y is down.
-const eye = new T.Vector3(234, -416, 434);
-const front = new T.Vector3(20, 21, 66).sub(eye).normalize();
-const right = front.clone().cross(new T.Vector3(0,0,1)).normalize();
-const down = front.clone().cross(right).normalize();
-const focal = 51 / 36;
-export function project(x: number, y: number, z: number) {
-  const r = new T.Vector3(x,y,z).sub(eye);
-  return new T.Vector2(r.dot(right), r.dot(down)).multiplyScalar(focal / r.dot(front));
-}
+import palm from './palm.webp?url&no-inline';
+import { optics } from './camera';
+import { apparatus } from './apparatus';
+
 const vertexShader = /* glsl */ `
 varying vec2 ndc;
 void main() {
@@ -23,11 +16,11 @@ void main() {
 }`;
 const fragmentShader = /* glsl */ `
 varying vec2 ndc;
-uniform sampler2D room, hand;
+uniform sampler2D room;
 uniform vec2 span, size;
-uniform mat2 rotateBack;
+uniform vec2 center,wickAt,wrist;
 uniform vec3 eye, front, right, down;
-uniform float lens, angle, travel, bend, breath;
+uniform float lens, angle;
 vec2 imageUV(vec2 p) { return vec2(p.x,1.-p.y); }
 float edge(float x, float radius) { return 1.-smoothstep(-radius,radius,x); }
 
@@ -36,7 +29,7 @@ vec3 dial(vec3 color, vec3 ray) {
   // horizontal motion and the shadow on the scale separately.
   vec2 dir=vec2(sin(angle),cos(angle));
   vec2 transverse=vec2(dir.y,-dir.x);
-  vec2 center=vec2(18.,149.);
+
   vec2 p = eye.xy+ray.xy*((49.5-eye.z)/ray.z)-center;
   vec2 shadow = eye.xy+ray.xy*((42.7-eye.z)/ray.z)-center-vec2(4.9,5.7);
   float along=dot(p,dir);
@@ -55,107 +48,86 @@ vec3 dial(vec3 color, vec3 ray) {
 void main() {
   vec2 local=span*ndc;
   vec2 uv=.5+local/size;
-  vec2 p=rotateBack*local;
+  vec2 p=local;
   vec3 ray=front+(p.x*right+p.y*down)/lens;
   vec3 c=texture2D(room, imageUV(uv)).rgb;
   c=dial(c,ray);
-  // Reproject the grip in the plane through the axis facing the eye.
-  // At the centre line the projection remains exact for the entire stroke.
-  vec2 center=vec2(0.,61.);
-  float t=dot(center-eye.yz,front.yz)/max(.001,dot(ray.yz,front.yz));
-  vec3 pos=eye+t*ray;
-  float wrist=smoothstep(170.,300.,pos.x+travel);
-  vec3 original=ray*t+vec3(travel+wrist*bend,0.,-breath*wrist);
-  vec2 rest=vec2(dot(original,right),dot(original,down))*lens/max(1.,dot(original,front));
-  vec2 f=.5+(rest-vec2(.48,.4))/1.12;
-  vec4 arm=texture2D(hand,imageUV(clamp(f,0.,1.)));
-  // The tube hides steel behind its rim. Intersect the viewing ray with
-  // the outer face of the rod, and clip at the circular mouth in x=4.
-  float s=dot(center-eye.yz,ray.yz)/dot(ray.yz,ray.yz);
-  vec2 d=eye.yz+s*ray.yz-center;
-  float hit=s-sqrt(max(0.,9.525*9.525-dot(d,d))/dot(ray.yz,ray.yz));
-  float steel=eye.x+hit*ray.x;
-  vec2 circle=eye.yz+(4.-eye.x)*ray.yz/min(-.001,ray.x)-center;
-  float aperture=edge(length(circle)-10.319,max(.13,.5*fwidth(length(circle))));
-  arm.a*=max(aperture,smoothstep(3.8,4.2,steel));
-  arm.rgb*=.63+.37*smoothstep(-1.,17.,steel);
-  vec2 shadeAt=p-vec2(.43,.294)+vec2(.00222,.00067)*travel;
-  c*=1.-.34*exp(-dot(shadeAt*vec2(5.,9.),shadeAt*vec2(5.,9.)));
-  // Preserve the very fine, matte grain lost in WebP, fixed to the skin.
-  vec3 seed=fract(floor(f.xyx*1816.)*.1031);
-  seed+=dot(seed,seed.yzx+33.33);
-  float grain=fract((seed.x+seed.y)*seed.z)-.5;
-  c=mix(c,arm.rgb+.024*grain*smoothstep(.07,.26,arm.r-arm.b),arm.a);
+  vec2 shade=(p-wrist)*vec2(5.,8.);
+  c*=1.-.38*exp(-dot(shade,shade));
   // The wick and the thin blue rim are smaller than a chroma block in
   // the compressed plate. Restore that colour at the base of the flame.
-  vec2 wick=(p-vec2(-.29084,-.1941))*vec2(165.,319.);
+  vec2 wick=(p-wickAt)*vec2(165.,319.);
   float blue=exp(-dot(wick,wick)*.86)*smoothstep(.2,.72,abs(wick.x));
   c=mix(c,vec3(.31,.51,1.),min(1.,1.27*blue));
-  float halo=length((p-vec2(-.294,-.208))*vec2(1.,.85));
+  float halo=length((p-wickAt+vec2(0.,.015))*vec2(1.,.85));
   c+=vec3(1.,.52,.18)*.136*exp(-halo*31.);
   gl_FragColor=vec4(c,1.);
 }`;
 
 type Frame = {stroke:number; bend:number; breath:number; angle:number; rest:boolean};
 export async function view(root: HTMLElement, signal: AbortSignal, advance: (dt: number)=>Frame) {
-  const renderer = new T.WebGLRenderer({ alpha: false, antialias: false, powerPreference: 'low-power' });
+  const renderer = new T.WebGLRenderer({ alpha: false, antialias: true, powerPreference: 'low-power' });
   const canvas = renderer.domElement;
   root.prepend(canvas);
-  const scene = new T.Scene(), camera = new T.Camera();
+  const scene = new T.Scene();
   const loader = new T.TextureLoader();
   const tall = () => root.clientHeight > root.clientWidth;
-  let vertical = tall();
-  const [roomTex, handTex] = await Promise.all([vertical ? portrait : bench, grip].map((url) => loader.loadAsync(url)));
-  const span = new T.Vector2(), size = new T.Vector2();
-  const uniforms = {
-    room: {value:roomTex}, hand: {value:handTex}, span:{value:span}, size:{value:size},
-    travel:{value:0}, bend:{value:0}, breath:{value:0},
-    rotateBack:{value:new T.Matrix2()}, eye:{value:eye}, front:{value:front},
-    right:{value:right}, down:{value:down}, lens:{value:focal}, angle:{value:.5},
-  };
-  const material = new T.ShaderMaterial({uniforms, vertexShader, fragmentShader, depthTest:false, depthWrite:false});
+  let c=optics(tall());
+  const textures=(vertical:boolean)=>Promise.all((vertical?[portrait,palm]:[bench,grip]).map(u=>loader.loadAsync(u)));
+  const [[room,hand],rig]=await Promise.all([textures(c.tall),apparatus(signal)]);
+  let skin=hand;
+  const span=new T.Vector2();
+  function projection() {
+    return {size:c.plate,eye:c.eye,front:c.front,right:c.right,down:c.down,
+      lens:c.lens,center:c.dial,wickAt:c.wick};
+  }
+  const uniforms={angle:{value:0},wrist:{value:new T.Vector2()}};
+  const fields={...uniforms,room:{value:room},span:{value:span}};
+  function setup() {
+    for(const [name,value] of Object.entries(projection())) Object.assign(fields,{[name]:{value}});
+    rig.camera(c,skin);
+  }
+  setup();
+  const material = new T.ShaderMaterial({uniforms:fields, vertexShader, fragmentShader, depthTest:false, depthWrite:false});
   const surface = new T.Mesh(new T.PlaneGeometry(2,2), material);
-  surface.frustumCulled = false;
-  scene.add(surface);
-  const calm = new Calm(renderer.getContext() as WebGL2RenderingContext, {resize, signal});
+  surface.frustumCulled=false;
+  surface.renderOrder=-2;
+  scene.add(surface,rig.hand,rig.magnet);
+  const calm = new Calm(renderer.getContext() as WebGL2RenderingContext, {resize,signal,pixels:CALM_PIXELS_4X});
   function resize() {
     const w=root.clientWidth, h=root.clientHeight;
     renderer.setPixelRatio(calm.ratio(w,h));
     renderer.setSize(w,h,false);
-    if (vertical) size.set(.58,.58*2.2);
-    else size.set(1,9/16);
-    const a=vertical?.8:0;
-    uniforms.rotateBack.value.set(Math.cos(a),Math.sin(a),-Math.sin(a),Math.cos(a));
-    span.set(w,h).multiplyScalar(Math.min(size.x/w, size.y/h));
+    span.copy(c.fit(w,h));
   }
+  let version=0;
   async function orient() {
-    const tallNow=tall();
-    if (vertical !== tallNow) {
-      const next=await loader.loadAsync(tallNow ? portrait : bench);
-      if (signal.aborted || tallNow!==tall()) { next.dispose(); return; }
-      uniforms.room.value.dispose();
-      uniforms.room.value=next;
-      vertical=tallNow;
+    const id=++version;
+    if (c.tall!==tall()) {
+      const next=await textures(tall());
+      if (signal.aborted || id!==version) { next.forEach(t=>t.dispose()); return; }
+      fields.room.value.dispose(); skin.dispose();
+      [fields.room.value,skin]=next;
+      c=optics(tall());
+      setup();
+      material.needsUpdate=true;
     }
     resize();
     calm.wake();
   }
   addEventListener('resize',orient,{signal});
-  resize();
-  await renderer.compileAsync(scene,camera);
-  // Convert the pointer into the original camera frame on both screens.
-  function point(x: number, y: number) {
-    const px=(x/root.clientWidth-.5)*span.x, py=(y/root.clientHeight-.5)*span.y;
-    const [a,b,c,d]=uniforms.rotateBack.value.elements;
-    return new T.Vector2(a*px+c*py,b*px+d*py);
+  await orient();
+  await renderer.compileAsync(scene,c.camera);
+  function point(x:number,y:number) {
+    const rect=canvas.getBoundingClientRect();
+    return new T.Vector2((x-rect.left)/rect.width-.5,(y-rect.top)/rect.height-.5).multiply(span);
   }
-  function draw(dt: number) {
+  function draw(dt:number) {
     const state=advance(dt);
-    uniforms.angle.value=.5+state.angle;
-    uniforms.travel.value=state.stroke;
-    uniforms.bend.value=state.bend;
-    uniforms.breath.value=state.breath;
-    renderer.render(scene,camera);
+    uniforms.angle.value=c.zero+state.angle;
+    uniforms.wrist.value=c.project(230-state.stroke,-50,0);
+    rig.move(state.stroke,state.bend,state.breath,1);
+    renderer.render(scene,c.camera);
     if (!root.dataset.ready) root.dataset.ready='true';
     return state;
   }
@@ -174,8 +146,8 @@ export async function view(root: HTMLElement, signal: AbortSignal, advance: (dt:
   signal.addEventListener('abort',()=>{
     renderer.setAnimationLoop(null);
     surface.geometry.dispose(); material.dispose();
-    uniforms.room.value.dispose(); handTex.dispose();
+    fields.room.value.dispose(); skin.dispose(); rig.dispose();
     calm.dispose(); renderer.dispose();
   }, {once:true});
-  return {canvas, point, wake:()=>calm.wake()};
+  return {canvas, point, span, get lens(){return c}, wake:()=>calm.wake()};
 }

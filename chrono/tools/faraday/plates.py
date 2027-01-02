@@ -98,7 +98,18 @@ def skin(points):
     relief = new('ShaderNodeBump')
     relief.inputs['Strength'].default_value = .69
     relief.inputs['Distance'].default_value = .39
-    link(mul(-1.,crease),relief.inputs['Height'])
+    # Low, tapering veins across the back of the hand, in object space.
+    x,y,z = dot((1.,0.,0.)),dot((0.,1.,0.)),dot((0.,0.,1.))
+    veins = 0.
+    for x0,y0,z0,dx,dy,dz in [(77,-27,28,.79,-.61,-.27),(87,-12,17,.61,-.79,-.38),
+                              (62,-44,25,.56,-.83,-.12)]:
+        u=add(x,-x0)
+        line=add(add(y,-y0),mul(-dy/dx,u))
+        line=add(line,mul(1.6,value('SINE',mul(.22,u))))
+        depth=add(add(z,-z0),mul(-dz/dx,u))
+        fall=add(mul(.28,sq(line)),add(mul(.006,sq(depth)),mul(.002,sq(u))))
+        veins=add(veins,value('POWER',2.71828,mul(-1.,fall)))
+    link(add(mul(-1.,crease),mul(1.9,veins)),relief.inputs['Height'])
     link(bump.outputs[0],relief.inputs['Normal'])
     link(relief.outputs[0],p['Normal'])
     shade = new('ShaderNodeMixRGB')
@@ -106,7 +117,12 @@ def skin(points):
     link(add(mul(.54,crease),mul(.27,noise.outputs[0])),shade.inputs[0])
     link(multiply.outputs[0],shade.inputs[1])
     shade.inputs[2].default_value = (.59,.31,.25,1.)
-    link(shade.outputs[0],p['Base Color'])
+    vein = new('ShaderNodeMixRGB')
+    vein.blend_type='MULTIPLY'
+    link(mul(.33,veins),vein.inputs[0])
+    link(shade.outputs[0],vein.inputs[1])
+    vein.inputs[2].default_value=(.50,.84,.96,1.)
+    link(vein.outputs[0],p['Base Color'])
     obj = R.mesh('Tripod', points.tolist(), grip.faces[:, ::-1].tolist(), mat)
     layer = obj.data.uv_layers.new()
     tint = obj.data.color_attributes.new(name='Warmth', type='FLOAT_COLOR', domain='CORNER')
@@ -142,8 +158,8 @@ def detail(hand):
             return place+out*lift if hit else base
         return point
     for center, normal, axis, w, h in [
-        ((3.95,-16,5.8),(-.1,-.88,.46),(1,-.04,.17),5.8,7.5),
-        ((-5,4,17),(-.45,.13,.88),(1,.19,.56),5.,5.45)]:
+        ((3.95,-16,5.8),(-.1,-.88,.46),(1,-.04,.17),5.5,5.65),
+        ((-5,4,17),(-.45,.13,.88),(1,.19,.56),4.86,4.49)]:
         point = frame(center, normal, axis)
         v = []
         f = []
@@ -178,11 +194,14 @@ def hand():
         item.matrix_world = R.Matrix.Rotation(-.215, 4, 'X') @ item.matrix_basis
         item.location += V((R.gap+151,0,R.height))
     R.magnet()
+    for o in R.scene.objects:
+        if o.name.startswith(('Magnet','Scribed pole')):
+            o.visible_camera = False
     R.light('Table return',(116,-95,118),(185,0,60),108,62,37000,(1.,.72,.52))
 
 
 def plate(which, file, width, samples):
-    if which == 'hand':
+    if which in ('hand','palm'):
         hand()
         R.table()
         for o in R.scene.objects:
@@ -190,10 +209,33 @@ def plate(which, file, width, samples):
                 o.visible_camera = False
         R.scene.render.film_transparent = True
     else:
+        import leads
+        from math import atan2
+        tall = which == 'portrait'
+        dial = (-80,128) if tall else (23,184)
+        eye = (658,-89) if tall else (234,-416)
+        zero = atan2(dial[0]-eye[0],dial[1]-eye[1])
+        if tall:
+            leads.POSTS[:] = [(-136,96),(-42,76)]
+            z=leads.RADIUS
+            leads.CABLES[:] = [
+                [(-141,-6,79), (-138,17,85), (-147,34,66), (-150,52,34),
+                 (-152,62,18),(-157,70,z),(-151,78,z),
+                 (-146,85,z),(-149,92,24),(-136,96,24)],
+                [(-18,-5,79), (-8,11,86),(-4,36,62), (-6,52,29),
+                 (-8,68,0.8*29), (4,89,z),(-16,89,z),
+                 (-30,89,z),(-30,70,24),(-42,76,24)]]
+        else:
+            for i,c in enumerate(leads.CABLES):
+                for j in range(4,len(c)):
+                    x,y,z=c[j]
+                    t=min(1,(j-3)/5)
+                    c[j]=(x+5*t,y+35*t,z)
+                leads.POSTS[i]=c[-1][:2]
         R.table()
         R.coil(live=True)
-        R.instrument(live=True)
-        R.candle(live=True)
+        R.instrument(live=True,center=dial,zero=zero)
+        R.candle(live=True,center=(-248,103) if tall else (-157,63))
     R.shoot(file, width, samples, which)
 
 

@@ -42,7 +42,7 @@
 }
 @media (orientation:portrait) {
   .faraday.is-reading[data-part=katushka] canvas { transform:translateY(-16%); }
-  .faraday.is-reading[data-part=strelka] canvas { transform:translate(-12%,-34%) scale(1.25); }
-  .faraday.is-reading[data-part=magnit] canvas { transform:translateY(-45%); }
+  .faraday.is-reading[data-part=strelka] canvas { transform:translate(-18%,-15%) scale(1.25); }
+  .faraday.is-reading[data-part=magnit] canvas { transform:translateY(-40%); }
 }
 @media (prefers-reduced-motion:reduce) { .faraday canvas { transition:none; } }
