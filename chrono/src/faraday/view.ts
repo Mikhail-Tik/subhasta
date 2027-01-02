@@ -27,7 +27,7 @@ uniform sampler2D room, hand;
 uniform vec2 span, size;
 uniform mat2 rotateBack;
 uniform vec3 eye, front, right, down;
-uniform float lens, angle;
+uniform float lens, angle, travel, bend, breath;
 vec2 imageUV(vec2 p) { return vec2(p.x,1.-p.y); }
 float edge(float x, float radius) { return 1.-smoothstep(-radius,radius,x); }
 
@@ -59,9 +59,27 @@ void main() {
   vec3 ray=front+(p.x*right+p.y*down)/lens;
   vec3 c=texture2D(room, imageUV(uv)).rgb;
   c=dial(c,ray);
-  vec2 f=.5+(p-vec2(.48,.4))/1.12;
+  // Reproject the grip in the plane through the axis facing the eye.
+  // At the centre line the projection remains exact for the entire stroke.
+  vec2 center=vec2(0.,61.);
+  float t=dot(center-eye.yz,front.yz)/max(.001,dot(ray.yz,front.yz));
+  vec3 pos=eye+t*ray;
+  float wrist=smoothstep(170.,300.,pos.x+travel);
+  vec3 original=ray*t+vec3(travel+wrist*bend,0.,-breath*wrist);
+  vec2 rest=vec2(dot(original,right),dot(original,down))*lens/max(1.,dot(original,front));
+  vec2 f=.5+(rest-vec2(.48,.4))/1.12;
   vec4 arm=texture2D(hand,imageUV(clamp(f,0.,1.)));
-  vec2 shadeAt=p-vec2(.43,.294);
+  // The tube hides steel behind its rim. Intersect the viewing ray with
+  // the outer face of the rod, and clip at the circular mouth in x=4.
+  float s=dot(center-eye.yz,ray.yz)/dot(ray.yz,ray.yz);
+  vec2 d=eye.yz+s*ray.yz-center;
+  float hit=s-sqrt(max(0.,9.525*9.525-dot(d,d))/dot(ray.yz,ray.yz));
+  float steel=eye.x+hit*ray.x;
+  vec2 circle=eye.yz+(4.-eye.x)*ray.yz/min(-.001,ray.x)-center;
+  float aperture=edge(length(circle)-10.319,max(.13,.5*fwidth(length(circle))));
+  arm.a*=max(aperture,smoothstep(3.8,4.2,steel));
+  arm.rgb*=.63+.37*smoothstep(-1.,17.,steel);
+  vec2 shadeAt=p-vec2(.43,.294)+vec2(.00222,.00067)*travel;
   c*=1.-.34*exp(-dot(shadeAt*vec2(5.,9.),shadeAt*vec2(5.,9.)));
   // Preserve the very fine, matte grain lost in WebP, fixed to the skin.
   vec3 seed=fract(floor(f.xyx*1816.)*.1031);
@@ -78,7 +96,8 @@ void main() {
   gl_FragColor=vec4(c,1.);
 }`;
 
-export async function view(root: HTMLElement, signal: AbortSignal) {
+type Frame = {stroke:number; bend:number; breath:number; angle:number; rest:boolean};
+export async function view(root: HTMLElement, signal: AbortSignal, advance: (dt: number)=>Frame) {
   const renderer = new T.WebGLRenderer({ alpha: false, antialias: false, powerPreference: 'low-power' });
   const canvas = renderer.domElement;
   root.prepend(canvas);
@@ -90,6 +109,7 @@ export async function view(root: HTMLElement, signal: AbortSignal) {
   const span = new T.Vector2(), size = new T.Vector2();
   const uniforms = {
     room: {value:roomTex}, hand: {value:handTex}, span:{value:span}, size:{value:size},
+    travel:{value:0}, bend:{value:0}, breath:{value:0},
     rotateBack:{value:new T.Matrix2()}, eye:{value:eye}, front:{value:front},
     right:{value:right}, down:{value:down}, lens:{value:focal}, angle:{value:.5},
   };
@@ -123,12 +143,28 @@ export async function view(root: HTMLElement, signal: AbortSignal) {
   addEventListener('resize',orient,{signal});
   resize();
   await renderer.compileAsync(scene,camera);
-  renderer.setAnimationLoop((now)=>{
-    if (calm.begin(now)===null) return;
+  // Convert the pointer into the original camera frame on both screens.
+  function point(x: number, y: number) {
+    const px=(x/root.clientWidth-.5)*span.x, py=(y/root.clientHeight-.5)*span.y;
+    const [a,b,c,d]=uniforms.rotateBack.value.elements;
+    return new T.Vector2(a*px+c*py,b*px+d*py);
+  }
+  function draw(dt: number) {
+    const state=advance(dt);
+    uniforms.angle.value=.5+state.angle;
+    uniforms.travel.value=state.stroke;
+    uniforms.bend.value=state.bend;
+    uniforms.breath.value=state.breath;
     renderer.render(scene,camera);
+    if (!root.dataset.ready) root.dataset.ready='true';
+    return state;
+  }
+  renderer.setAnimationLoop((now)=>{
+    const dt=calm.begin(now);
+    if (dt===null) return;
+    const frame=draw(dt || 1/60);
     calm.end();
-    root.dataset.ready='true';
-    calm.rest();
+    if (frame.rest) calm.rest();
   });
   signal.addEventListener('abort',()=>{
     renderer.setAnimationLoop(null);
@@ -136,5 +172,5 @@ export async function view(root: HTMLElement, signal: AbortSignal) {
     uniforms.room.value.dispose(); handTex.dispose();
     calm.dispose(); renderer.dispose();
   }, {once:true});
-  return {canvas};
+  return {canvas, point, wake:()=>calm.wake()};
 }

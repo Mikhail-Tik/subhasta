@@ -47,7 +47,7 @@ export class Needle {
   }
 }
 
-export const inner = 145, outer = -19;
+export const inner = 148, outer = -19;
 export const limit = (stroke: number) => Math.max(outer, Math.min(inner, stroke));
 
 export class Experiment {
