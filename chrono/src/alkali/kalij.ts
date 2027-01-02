@@ -173,7 +173,9 @@ export function potassium(root: HTMLElement) {
     const example = !!term && !score.m.ball && (term !== 'K' || score.phase === 'calm');
     const m = example ? sample : score.m;
     const x = m.ball?.x ?? m.float[0], y = m.ball?.y ?? m.float[1];
-    const power = example ? 0 : score.flame;
+    // At extinction, time rounding can leave a subnormal opacity (~1e-40).
+    // Chromium can paint the full inset shadow white for this last frame.
+    const power = example || score.flame < 1e-6 ? 0 : score.flame;
     source.set(x, y, DISH.water, power);
     pulse.x = m.time;
     pulse.w = m.ball?.r ?? .004;
