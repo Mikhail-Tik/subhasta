@@ -271,7 +271,8 @@
 - accept: отдельный PR по поручению автора. Обращение на «ты», подписи крупнее, ровные грани твёрдого металла, переход к `#mendeleev-son` при наличии сцены. Цветные линии и звук сохранить.
 
 ### SCI-FAR P1 Физика · «Разбуди стрелку» · шаг 2
-- status: claimed · шаг 1 [принят координатором](chrono/briefs/fizika-faradej/shag-1b/README.md). Михаил поручил шесть правок, продолжение урока и дверь в сетке.
+- status: blocked · [шаг 1 принят](chrono/briefs/fizika-faradej/shag-1b/README.md), [шаг 2 готов к просмотру](chrono/briefs/fizika-faradej/shag-2/README.md).
+- note: решение о приёмке за Михаилом и координатором. Запись 3 мин 12 с, «Годится». Вход из узла `indukciya`. Узлы не менялись. Пока готово только в своей ветке.
 - owner: Codex · 2027-01-02 UTC · branch: `codex/fizika-faradej`
 - files: `chrono/briefs/fizika-faradej/**`, `chrono/tools/faraday/**`, `chrono/src/faraday/**`, `chrono/tests/faraday*.test.ts`, подключение `strelka` в сетке, реестр прав своих изображений.
 - accept: запись занятия, касания на телефоне, сравнения и отчёт. Только своя ветка.
