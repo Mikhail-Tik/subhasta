@@ -21,6 +21,11 @@ export interface View {
   dispose():void;
 }
 
+export interface WorkView extends View {
+  drive(n:number):void;
+  project(x:number,y:number,z:number):[number,number];
+}
+
 type Frame={center:T.Vector3;width:number;height:number};
 const direction=(yaw:number,pitch:number)=>new T.Vector3(
   Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch));
@@ -48,7 +53,7 @@ function silhouette(m:Exhibit,stage:number){
   return {center:center.addScaledVector(x,(r+l)/2).addScaledVector(y,(t+b)/2),width:r-l,height:t-b};
 }
 
-export function mount(canvas:HTMLCanvasElement,kind:string,phase:number):View {
+export function mount(canvas:HTMLCanvasElement,kind:string,phase:number):WorkView {
   const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'});
   if(!gl)throw new Error('Для осмотра вещи нужен WebGL 2');
   const renderer=new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true});
@@ -125,6 +130,16 @@ export function mount(canvas:HTMLCanvasElement,kind:string,phase:number):View {
   canvas.addEventListener('webglcontextrestored',()=>{dirty=true;size()},{signal:life.signal});
   draw();
   return {
+    drive(n){
+      const target=stage(n);
+      if(target===value&&progress===1)return;
+      value=start=end=target;progress=1;dirty=true;draw();
+    },
+    project(x,y,z){
+      lens.updateMatrixWorld();
+      const v=new T.Vector3(x,y,z).project(lens);
+      return [(1+v.x)/2,(1-v.y)/2];
+    },
     phase(n:number){
       const q=stage(n);
       if(q===end)return;
