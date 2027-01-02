@@ -115,15 +115,6 @@ vec3 litWater(vec3 base, vec3 p, vec3 ray, float ripple) {
   vec3 under = base * vec3(.61,.70,.87) * (.19 + .81 * contact);
   float line = smoothstep(.082,.091,length(p.xy)) * (.25 + .45 * sin(1700. * length(p.xy)));
   vec3 edge = vec3(.065,.051,.089) * line * (.35 + .6 * ray.z);
-  // Annotated sample when the equation is opened before any gas exists.
-  if (pulse.z == 2. && source.w == 0.) {
-    vec2 cells = d.xy * 320.;
-    vec2 id = floor(cells);
-    vec2 xy = fract(cells) - .5 - .26 * sin(id.yx * vec2(56., 31.));
-    float rad = (.17 + .09 * cos(id.x + id.y * 43.));
-    float bubble = exp(-abs(length(xy) - rad) * 27.) + .5 * exp(-length(xy + .1) * 15.);
-    base += vec3(.3,1.,1.6) * bubble * smoothstep(.003,.007,radius) * (1. - smoothstep(.009,.028,radius));
-  }
   if (pulse.z == 3.) {
     float spread = 1. - smoothstep(.018,.095,radius + .006 * sin(210.*p.x + ray.z*6.));
     base += vec3(.68,.005,.16) * (.26 + spread);

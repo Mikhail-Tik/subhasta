@@ -106,6 +106,7 @@ export async function alkali(host: HTMLElement, address = 'shchelochnye'): Promi
     /* long pictures are lived through in short steps, or the ball would jump */
     const n = Math.max(1, Math.ceil(dt * 90)); if (reading) { score.idle = 0; if (!effects) score.m.time += dt; } else for (let i = 0; i < n; i++) score.step(dt / n, world);
     room.aside = Math.min(1, Math.max(0, room.aside + (reading ? dt : -dt) / .55));
+    if (reading) room.foam.explain(dt);
     if (!reading) room.pool.step(dt); if (!reading) room.foam.step(dt, (x, y) => room.pool.height(x, y));
     const t = score.m.time, flick = 1 + .035 * Math.sin(t * 9.1) * Math.sin(t * 2.3) + .018 * Math.sin(t * 21.7);
     if (effects) effects.show(room, score, flick); else room.draw(score.m, flick);
