@@ -112,3 +112,32 @@ test('one completion only, even after more free play',()=>{
   expect(l.lab.needle.angle).toBeGreaterThan(.05);
   expect(l.completion(189)).toBeUndefined();
 });
+
+test('free exploration can resume at the crank and between predictions',()=>{
+  const l=wheel();
+  l.returnMagnet(); settle(l);
+  expect(l.stage).toBe('hold');
+  slide(l,140);
+  expect(l.lab.needle.angle).toBeLessThan(-.5);
+  l.action(); settle(l);
+  expect(l.cranking).toBe(true);
+  l.action(); settle(l);
+  expect(l.stage).toBe('predict');
+  slide(l,0); l.choose(0); settle(l);
+  expect(l.mark).toBe(0);
+  expect(l.stroke).toBe(108);
+  l.action(); settle(l);
+  expect(l.hits).toBe(1);
+  expect(l.completion(200)).toBeUndefined();
+});
+
+test('dial sensitivity at the same spot, without changing the current law',()=>{
+  function swing(speed:number){
+    const l=new Lesson();
+    for(let i=0;i<6000/speed;i++){l.move(speed/60);l.tick(1/60);}
+    return l.lab.needle.angle;
+  }
+  expect(swing(55)).toBeCloseTo(.35,1);
+  expect(swing(110)).toBeCloseTo(.69,2);
+  expect(swing(220)).toBeCloseTo(1.32,2);
+});

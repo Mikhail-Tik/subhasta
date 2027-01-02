@@ -1,4 +1,4 @@
-"""Step 1b. Render plate coordinates relative to the original 16:9 camera.
+"""Render desk and hand in the same two unrolled cameras as src/faraday/camera.ts.
 Use Python 3.11 with bpy 4.3.0. See the delivery README for the commands.
 """
 import sys

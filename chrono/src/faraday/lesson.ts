@@ -15,16 +15,16 @@ export class Lesson {
   cart=0;
   question=0;
   hits=0;
-  private result=0;
+  private peakCurrent=0;
   get onCart(){ return this.question===2 && (this.stage==='predict'||this.stage==='check'); }
   lift=0;
   rotation=0;
   private arc=0;
   private last=0;
   private reversals=0;
-  private clockwise=0;
+  private directionsSeen=0;
   get cranking(){ return this.stage==='generator'; }
-  get spun(){ return this.arc>=Math.PI*2 && this.clockwise===3; }
+  get spun(){ return this.arc>=Math.PI*2 && this.directionsSeen===3; }
   private sent=false;
   completion(elapsed:number) {
     if(this.stage!=='end' || this.sent) return;
@@ -84,11 +84,15 @@ export class Lesson {
       case 'try': return [this.entered?'Верни магнит к краю катушки':'Вдвинь магнит и сравни с меткой'];
     }
   }
-  choose(mark:Mark) { if(this.stage==='predict' && (this.stroke!==108 || this.lab.needle.angle)){
+  choose(mark:Mark) {
+    // A free stroke during a question changes the initial conditions.
+    // Restore them before checking, and keep the pupil’s choice.
+    if(this.stage==='predict' && (this.stroke!==108 || this.lab.needle.angle)){
       this.slide(108);
       this.run(.8,t=>{ if(t===1) this.mark=mark; });
       this.stage='setup';
-    } else if(this.marking) this.mark=mark; }
+    } else if(this.marking) this.mark=mark;
+  }
   move(dx:number) {
     if(this.busy) return;
     if(this.cranking) this.spin(dx/38);
@@ -150,9 +154,10 @@ export class Lesson {
   }
   private verify() {
     this.stage='check';
-    this.result=0;
+    this.peakCurrent=0;
     if(this.question===0) this.run(2.6,()=>{});
     if(this.question===1) this.slide(outer);
+    // Binary fractions keep tip minus mouth exactly constant.
     if(this.question===2) this.run(3.4,t=>this.cart=Math.round(32768*Math.sin(Math.PI*t)**2)/1024);
     this.run(1.4,()=>{});
   }
@@ -204,13 +209,13 @@ export class Lesson {
     this.lab.step(dt);
     if(this.stage==='pass' && this.lab.coil.turns===87 && dx>0)
       this.reference=Math.min(this.reference,needle.angle);
-    if(this.stage==='check' && Math.abs(this.lab.current)>Math.abs(this.result))
-      this.result=this.lab.current;
+    if(this.stage==='check' && Math.abs(this.lab.current)>Math.abs(this.peakCurrent))
+      this.peakCurrent=this.lab.current;
     if(this.busy) return;
     switch(this.stage){
       case 'setup': this.stage='predict'; break;
       case 'check':
-        if(this.mark===Math.sign(this.result*needle.sensitivity)) this.hits++;
+        if(this.mark===Math.sign(this.peakCurrent*needle.sensitivity)) this.hits++;
         this.mark=undefined;
         if(++this.question<3) this.prepare();
         else {
@@ -244,8 +249,8 @@ export class Lesson {
         }
         break;
       case 'generator':
-        if(needle.angle>.15) this.clockwise|=1;
-        if(needle.angle<-.15) this.clockwise|=2;
+        if(needle.angle>.15) this.directionsSeen|=1;
+        if(needle.angle<-.15) this.directionsSeen|=2;
         break;
       case 'pass':
         this.stage=this.lab.coil.turns===87?'more':'hold';
