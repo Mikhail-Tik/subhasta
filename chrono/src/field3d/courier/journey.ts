@@ -206,7 +206,11 @@ export class Journey {
     // The coat follows the saddle down the bank. Apply the same grade to
     // the eye socket, keeping the gait's nod damped and the horizon level.
     const grade = (horse.rotation.x - r.pitch) * (1 - turn) * smooth(t);
-    const pitch = .437 - .174 * turn - ease(8, 50, r.x) * (.154 - .048 * turn) + this.tilt + .15 * r.pitch - grade * Math.cos(this.look);
+    // Look past the ears as the road drops below the marching column.
+    // Let a deliberate look back, a dismount or the telescope override it.
+    const valley=ease(3,17,r.x)*(1-ease(22,40,r.x))*smooth(t)*(1-turn)
+      *(1-ease(.28,1.17,Math.abs(this.look)))*(1-this.watch.iris);
+    const pitch = .437 - .238*valley - .174 * turn - ease(8, 50, r.x) * (.154 - .048 * turn) + this.tilt + .15 * r.pitch - grade * Math.cos(this.look);
     const gaze = this.direction.set(-Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
     // Lean out over the right stirrup to keep both hands below the seal.
     const present=ease(.52,2.22,r.delivery)*(1-ease(4.63,6.47,r.delivery))*(1-turn);

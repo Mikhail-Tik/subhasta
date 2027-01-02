@@ -7,7 +7,7 @@ import { skeleton, type Wardrobe } from './skins';
 import * as T from 'three';
 import { along, egg, field, loop, reach, rings, step, type V3, type Volume } from '../shared/form';
 import { BODY, CREST, FACE, HEAD, NECK } from '../shared/horseform';
-import { dice, type Air } from './air';
+import { atmosphere, dice, type Air } from './air';
 import { Carving, EAR, EYE, GLEAM, HIDE, LEATHER, LINEN, MANE, METAL } from './carving';
 
 const bay = 0x844a35, dark = 0x211916, hide = 0x41271d, brass = 0xd69a4e, iron = 0xb8a897;
@@ -142,30 +142,41 @@ function hair(k: Carving) {
   // Long curved clumps with shorter loose ends on both sides of the
   // crest. Share the broad wave within a lock, not the length or curl.
   for (let m=0;m<52;m++) {
-    const root=.043+.957*(m+rnd())/52, side=m%11===1?-1:1;
-    const length=1.06+.79*rnd(), sweep=.18+.24*rnd(), wave=rnd()*6;
-    const rise=.017+.023*rnd(), dark=colour();
+    const root=.075+.919*(m+rnd())/52, side=m%13===1?-1:1;
+    const length=(.68+.62*rnd())*(side<0?.72:1);
+    const sweep=(.23+.26*rnd())*(side<0?.76:1), wave=rnd()*6;
+    const rise=.012+.019*rnd(), dark=colour();
+    const width=.022+.021*rnd(), curl=.025+.055*rnd();
     for (let i=0;i<12;i++){
-      const t=Math.min(.995,root+.042*(rnd()-.5)), span=length*(.82+.36*rnd());
-      const loft=rise*(.71+.54*rnd()), phase=wave+rnd()*.94;
+      // The centre of a lock arches above its two edges. Several much
+      // finer, longer strands clear that ridge and pick up the sun.
+      const fine=i>=6, edge=fine?rnd()*2-1:(i-2.5)/2.5;
+      const t=Math.min(.995,root+width*edge*.5);
+      const span=length*(.88+.22*rnd()), trail=sweep*(.91+.17*rnd());
+      const loft=rise*(1-.32*edge*edge)+(fine?.008:.004)*rnd(), phase=wave+rnd()*.37;
       const points:V3[]=[];
       for(let j=0;j<=9;j++){
-        const h=j/9, {p,y,z}=along(CREST,Math.max(.012,t-h*sweep));
-        const a=side*(-.26+h*span+.111*Math.sin(6*h+phase)+.051*Math.sin(10*h+wave));
+        const h=j/9, u=t-h*trail, {p,y,z}=along(CREST,Math.max(.015,u));
+        const a=side*(-.18+h*span+curl*Math.sin(7*h+phase)+.041*Math.sin(11*h+wave));
         const x=Math.sin(a), dy=-Math.cos(a)*z, dz=Math.cos(a)*y;
-        const r=reach(BODY,p,x,dy,dz,.5)+.018+.004*rnd()+loft*Math.sin(3.58*h)
-          -.037*(1-step(0,.21,h))+.019*h*h;
-        points.push([x*r,p[1]+dy*r-.036*h*h,p[2]+dz*r+.024*h*Math.sin(h*6+phase)]);
+        const r=reach(BODY,p,x,dy,dz,.5)+.013+loft*Math.sin(3.28*h)
+          -.027*(1-step(0,.17,h))+.023*h*h;
+        // Continue the sweep past the last crest section at the withers.
+        const end=Math.max(0,.015-u);
+        points.push([x*r,p[1]+dy*r-.049*h*h-.08*end,
+          p[2]+dz*r+.012*h*Math.sin(h*6+phase)+.245*end]);
       }
-      k.line(points,i<5?.0059:.0011+.00132*rnd(),i%3?dark:colour(),MANE,.018,13,[0,.58,1]);
+      const tint=fine && i%3===0 ? 0x644332 : i%3?dark:colour();
+      k.line(points,fine?.00067+.00087*rnd():.0029,tint,MANE,.026,13,[0,.67,-1]);
     }
   }
   // From above the poll the crest merges into the forelock.
   for (let i=0;i<63;i++) {
-    const x=(rnd()-.5)*.064, fall=rnd(), h=1.891+.018*fall;
-    k.line([[x,1.848,-1.05],[x*.86,h,-1.005],
-      [x+.008,h-.008,-.951],[x+.015,h-.027,-.91],[x+.038*fall,1.803+.034*fall,-.877]],
-      .002+.0012*rnd(),colour(),MANE,.041,8,[1,0,0]);
+    const x=(rnd()-.5)*.064, fall=rnd(), h=1.89+.029*fall;
+    k.line([[x,1.848,-1.05],[x*.86-.011*fall,h,-1.005],
+      [x-.014*fall,h-.008,-.951],[x+.013,h-.027,-.91],
+      [x+.032+.015*fall,1.78+.031*fall,-.829-.03*fall]],
+      .0014+.0015*rnd(),colour(),MANE,.041,8,[1,0,0]);
   }
   for (let i = 0; i < 99; i++) {
     const x = (rnd() - .5) * .095, w = rnd();
@@ -389,11 +400,11 @@ const poseShader = /* glsl */ `
     N=mat3(modelMatrix)*mix(objectNormal,mat3(neck)*objectNormal,w);
     gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
   }`;
-const coatShader = /* glsl */ `
-  uniform float day, sweat;
-  uniform sampler2D grain,tooling,toolingNR;
+const coatShader = atmosphere + /* glsl */ `
+  uniform float sweat;
+  uniform sampler2D tooling,toolingNR;
   uniform mat4 modelMatrix;
-  varying vec3 rest,pos,N,pigment;
+  varying vec3 rest,N,pigment;
   flat varying int surface;
   float noise2(vec2 p){return texture2D(grain,p/256.).r;}
   void main(){
@@ -444,13 +455,13 @@ const coatShader = /* glsl */ `
       n=normalize(n+.052*vec3(lay,skin,fleck));
     }else if(surface==1){
       // Use the direction of the whole lock for its sheen.
-      if(rest.z<-.35) n=normalize(.63*n+mat3(modelMatrix)*vec3(.6*rest.x,.55,-.21));
+      if(rest.z<-.35) n=normalize(.52*n+mat3(modelMatrix)*vec3(2.6*rest.x,.58,.13));
       // The close waves and the finer grain run back from the poll.
       // Keep the denser undercoat in the same range as the loose hair.
       float lock=.54*rest.y-.84*rest.z+.32*abs(rest.x)+.007*sin(44.*rest.x);
       float fibre=noise2(vec2(lock*822.,rest.x*28.));
       float lockShade=noise2(vec2(lock*104.,rest.x*7.));
-      c*=.23+.29*fibre+.32*lockShade+.1*fleck;
+      c*=.18+.39*fibre+.49*lockShade+.13*fleck;
       shine=.002+.003*fibre;polish=34.;
     }else if(surface==5){
       float velvet=texture2D(grain,vec2(rest.x*6.,rest.y*.87)).r;
@@ -475,7 +486,7 @@ const coatShader = /* glsl */ `
       shine=.39;polish=170.;
     }
     float road=smoothstep(10.,70.,cameraPosition.x);
-    vec3 sky=normalize(mix(vec3(-.18,.44,-.97),vec3(.83,.21+day*.36,-.47),road));
+    vec3 sky=sun();
     vec3 d=vec3(1.57,.8,2.24)-pos;
     vec3 fire=normalize(d);
     vec3 amber=vec3(1.,.376,.109)*6.8/(1.+dot(d,d));
@@ -511,7 +522,30 @@ const coatShader = /* glsl */ `
       rgb=fur*fill*(.671+.36*ripple+.22*dapple+.19*vein)
         +vec3(.013,.012,.009)*sheen*(.24+.76*ripple)+rim*vec3(.016,.011,.007);
     }
-    if(surface==1)rgb*=vec3(.76,.77,.8);
+    // Forward scattering in the near ear, short coat and the lifted
+    // strands. All three share the sun direction that lights the road.
+    float transmitted=smoothstep(.03,.93,dot(-eye,sky));
+    vec3 copper=mix(vec3(1.,.41,.126),vec3(1.,.71,.36),day);
+    float toward=smoothstep(-.34,.55,dot(n,sky));
+    if(surface==5){
+      float thin=.26+.74*smoothstep(1.88,1.99,rest.y);
+      rgb+=copper*(.12+.88*transmitted)*thin*
+        (.017+.31*rim+.105*toward)*(.74+.38*lay+.24*skin);
+    }
+    if(surface==0){
+      float stroke=noise2(vec2(rest.y+.45*rest.z,rest.x+.21*rest.y)*vec2(69.,491.));
+      rgb+=copper*(.14+.86*transmitted)*(.12*rim+.013*toward)*(.23+.98*stroke);
+    }
+    if(surface==1){
+      // The loose, sun-bleached hairs have a higher red albedo than
+      // the dense undercoat. Keep its shadow between the actual locks.
+      float loose=smoothstep(.032,.135,pigment.r);
+      float turn=smoothstep(-.35,.91,dot(n,normalize(sky+eye)));
+      float glint=.09+.91*turn*turn;
+      rgb*=vec3(.69,.72,.82);
+      rgb+=copper*(.13+.87*transmitted)*(.16+.84*toward)*
+        (.003+.058*loose)*glint*(.87+.37*lay);
+    }
     if(surface==0 || surface==1){
       // Sweat first darkens the roots. Broken highlights follow the nap
       // on the shoulder and flank. The forehead stays dry in this view.

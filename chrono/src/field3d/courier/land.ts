@@ -1,3 +1,4 @@
+import { pocket } from './pocket';
 import { sectors } from './sectors';
 import { canopy } from './shade';
 import { centre, deckHeight, ease, onDeck, relief, roadOffset, spur } from './way';
@@ -42,7 +43,7 @@ export function floorAt(x: number, z: number) {
 export function land(u: Air, maps: Wardrobe['maps']) {
   const groundMaterial = new T.ShaderMaterial({
     uniforms: {
-      ...u, cover: { value: canopy() }, soil: { value: maps.earth }, soilNR: { value: maps['earth-NR'] }, soilHeight: { value: maps['earth-H'] },
+      ...u, cover: { value: canopy(woodland) }, soil: { value: maps.earth }, soilNR: { value: maps['earth-NR'] }, soilHeight: { value: maps['earth-H'] },
       straw: { value: maps.thatch }, strawNR: { value: maps['thatch-NR'] }, strawHeight: { value: maps['thatch-H'] }
     }, vertexShader: world, fragmentShader: atmosphere + /* glsl */ `
     uniform sampler2D cover;
@@ -63,12 +64,15 @@ export function land(u: Air, maps: Wardrobe['maps']) {
     float square(float x){ return x*x; }
     float hoof(vec2 at,float offset) {
       float row=floor(at.y/.86+offset);
+      float imprint=fract(sin(row*32.7+offset*85.6)*1324.35);
       vec2 p=vec2(at.x-.124*sign(offset)-.055*sin(row*1.72+2.*offset),
                   .86*(fract(at.y/.86+offset)-.5));
-      p.x+=p.y*.18;
+      p.y+=.33*(imprint-.5);
+      p.x+=.083*sin(row*4.6)+p.y*(imprint-.36);
+      p*=.89+.24*fract(imprint*6.);
       float d=length(p/vec2(.059,.068));
       float shoe=exp(-square((d-.88)*5.))*(1.-smoothstep(.022,.05,p.y));
-      return (.13*exp(-d*d)+.6*shoe-.19*exp(-square((d-1.18)*4.)));
+      return (.13*exp(-d*d)+.54*shoe-.157*exp(-square((d-1.18)*4.)))*smoothstep(.04,.77,imprint);
     }
     void main(){
       float dist=distance(cameraPosition,pos);
@@ -86,6 +90,7 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       // Use the same bearing as the axles and both files of foot.
       float crossRoad=p.y+.19*p.x+16.28;
       float way=smoothstep(23.,57.,p.x);
+      float exitRoad=smoothstep(-1.,9.,p.x)*(1.-smoothstep(83.,130.,p.x));
       float drift=way*(.34*sin(p.x*.11)+.11*sin(p.x*.61));
       float branch=2.+24.15*smoothstep(67.,132.,p.x)*(1.-smoothstep(138.,203.,p.x));
       float stair=abs(crossRoad-branch)+16.*(1.-smoothstep(63.,69.,p.x)+smoothstep(202.,207.,p.x));
@@ -100,6 +105,13 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       float crossing=1.-smoothstep(3.15,3.84,broad);
       float road=min(abs(path+.46*(a-.5)),max(0.,broad-2.54));
       float gritMask=billow(p*vec2(5.3,3.4));
+      // Two wagon tracks, different gauges. The outboard wheel cuts
+      // into the verge where the main file has gone round damp earth.
+      float axle=crossRoad-1.58+.15*sin(p.x*.44)+.24*(a-.5)+.086*(gritMask-.5);
+      float groove=abs(axle)-.714-.12*(gritMask-.5);
+      float runner=abs(groove);
+      float worn=billow(vec2(p.x*.95,crossRoad*2.31));
+      road=mix(road,max(0.,abs(crossRoad+1.13)-3.92+.75*(a-.5)+.35*(gritMask-.5)),exitRoad);
       float rut=abs(abs(path+.032*sin(p.y*2.)+.085*(a-.5)+.047*(gritMask-.5))-.455-.021*sin(p.y*5.));
       float wheel=abs(abs(crossRoad+.09*(a-.5)+.031*sin(p.x*3.))-.67);
       rut=min(rut,wheel);
@@ -108,7 +120,9 @@ export function land(u: Air, maps: Wardrobe['maps']) {
         rut=min(rut,min(other,abs(merge-.69)));
         rut=min(rut,abs(stair-.37)*1.6);
       }
+      rut=mix(rut,min(runner,wheel+.068+.19*(worn-.46)),exitRoad);
       float broken=.39+.61*smoothstep(.22,.71,billow(p*2.1));
+      broken*=mix(1.,smoothstep(.23,.57,worn+.27*(gritMask-.5)),exitRoad);
       float furrow=exp(-square(rut*(11.+7.*gritMask)))*broken;
       float verge=smoothstep(.62,1.27,road+.07*billow(6.*p));
       vec2 uv=p*vec2(.56,.51)+a*.067;
@@ -121,16 +135,37 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       vec3 map=texture2D(soilNR,uv).rgb;
       float grit=texture2D(soilHeight,p*2.27).r;
       float dry=.8*(h-.5)+.19*(grit-.5);
-      float stamp=(hoof(vec2(path,p.y),.28)+hoof(vec2(path,p.y),-.16))*(1.-verge);
+      float stamp=(hoof(vec2(path,p.y),.28)+hoof(vec2(path,p.y),-.16))*(1.-verge)*(1.-exitRoad);
       if(crossing>.01)stamp+=crossing*(hoof(vec2(crossRoad,-p.x),.19)+hoof(vec2(crossRoad,-p.x),-.23));
+      stamp+=exitRoad*(hoof(vec2(axle-.13,-p.x),.43)+hoof(vec2(axle+.04,-p.x),-.36));
       vec3 v=normalize(pos-cameraPosition);
       vec3 mixed=mix(map,banked,verge);
       vec3 N=normalize(vec3((mixed.x-.5)*.84,1.,(mixed.y-.5)*.84));
       vec3 c=mix((dirt*vec3(.38,.388,.405)+vec3(.04,.042,.045))*(.87+.26*h),
                  field*vec3(.25,.29,.221)*(.65+.52*turf)+vec3(.034,.044,.041),verge);
       c*=(.52+.57*a+.41*dot(N,normalize(vec3(-.1,.46,-1.))))*(1.-.26*furrow-.77*stamp);
-      float edge=exp(-square((rut-.083)*42.));
+      float edge=exp(-square((rut-.076-.053*(gritMask-.5))*31.))*broken;
       c+=.015*edge*(.7+dry);
+      // Reconstruct the centimetre relief of the cut and the displaced
+      // soil. Derivatives are in world metres, never in screen pixels.
+      vec2 px=dFdx(p), py=dFdy(p);
+      float chips=texture2D(soilHeight,p*3.43+a*.08).r;
+      float lipHeight=.011*edge-.031*furrow-.023*stamp+.038*dry+.021*gritMask+.006*chips;
+      float det=px.x*py.y-px.y*py.x;
+      vec2 slope=(vec2(py.y,-py.x)*dFdx(lipHeight)+vec2(-px.y,px.x)*dFdy(lipHeight))
+        *sign(det)/max(.0000001,abs(det));
+      vec3 face=normalize(N-vec3(slope.x,0.,slope.y));
+      float light=max(0.,dot(face,sun()));
+      float clod=smoothstep(.57,.81,gritMask+.57*dry);
+      float ridges=smoothstep(.1,.62,light)*(.49+.51*gritMask);
+      float pressed=broken*(1.-smoothstep(.046,.115,runner));
+      vec3 loam=(vec3(.143,.116,.097)+vec3(.114,.077,.036)*a)
+        *(.73+.67*dry+.72*(gritMask-.45)+.36*clod);
+      loam=mix(loam,c,.51)*(.73+.41*chips+.28*(worn-.43));
+      loam*=.78+.28*a+.18*gritMask;
+      loam*=1.-.41*furrow-.22*pressed-.79*stamp;
+      loam+=vec3(.235,.165,.084)*ridges*(.74+.85*clod)+vec3(.048,.034,.018)*edge;
+      c=mix(c,loam,(1.-verge)*exitRoad);
       // The cut banks slope into the tracks. Pool boundaries are level,
       // the clumps of soil at the waterline break up the reflected sky.
       float hollow=.605*furrow+way*(.47*smoothstep(.53,.71,billow(vec2(p.x*.17,crossRoad*.84)))+.14*furrow)+1.03*shadow(p,vec2(.618,-.28),vec2(.41,.79))+
@@ -138,8 +173,16 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       float basin=hollow-.54*dry+.47*billow(p*vec2(2.2,1.2))+.23*gritMask+.21*a-.42*stamp;
       float trench=billow(vec2(.329*p.x,.73*crossRoad));
       basin+=way*(.89*(trench-.61)+.34*(billow(p*vec2(.55,1.31))-.53));
+      // Only low stretches hold water. Leave a collar of darker soil.
+      float lowSpot=billow(vec2(p.x*.43,crossRoad*1.67));
+      float waterLine=.067+.85*lowSpot+.18*furrow+.16*gritMask-.46*dry
+        -.47*smoothstep(.04,.52,runner)+.23*smoothstep(.41,.73,trench);
+      float pits=1.68*(n(vec2(p.x*.72,crossRoad*1.59))-.55)+.23*(a-.5);
+      waterLine+=.48*smoothstep(.25,.59,pits)*(1.-smoothstep(.03,.51,runner));
+      waterLine-=.24*smoothstep(.26,.61,n(vec2(p.x*.21,axle)));
+      basin=mix(basin,waterLine,exitRoad);
       float wet=smoothstep(.65,.91,basin)*(1.-verge);
-      float pool=smoothstep(.964,1.121,basin)*(1.-verge);
+      float pool=smoothstep(.977,1.036,basin)*(1.-verge);
       c*=1.-.32*wet;
       if (road<1.05){
         // Only water sees the clouds. Break the grazing reflection with
@@ -149,11 +192,16 @@ export function land(u: Air, maps: Wardrobe['maps']) {
         vec3 ray=reflect(v,normalize(mix(N,vec3(0.,1.,0.),.966)+ripple));
         float fresnel=.055+.84*pow(max(0.,1.-abs(v.y)),4.);
         float openSky=smoothstep(.009,.179,ray.y+.078*lip);
-        vec3 clouds=overcast(ray)*(.48+.36*lip);
+        vec3 reflection=overcast(ray);
+        vec3 clouds=reflection*(.48+.36*lip);
         vec3 sky=mix(vec3(.139,.138,.12),clouds,openSky);
         float sheen=pow(max(0.,dot(reflect(v,N),sun())),29.);
         c+=wet*vec3(.19,.114,.069)*sheen+.021*wet*(1.-mixed.b);
-        c=mix(c,sky,pool*fresnel*(.43+.45*lip));
+        float treeline=smoothstep(.02,.23,ray.y+.13*(n(ray.xz*48.)-.6));
+        vec3 clean=mix(vec3(.106,.099,.085),reflection,treeline);
+        float glare=pow(max(0.,dot(ray,sun())),48.);
+        vec3 mirrored=mix(sky,clean+vec3(.81,.42,.13)*glare,exitRoad);
+        c=mix(c,mirrored,pool*mix(fresnel*(.43+.45*lip),.58+.34*fresnel,exitRoad));
         c+=vec3(.43,.17,.033)*pow(max(0.,dot(normalize(vec3(2.8,.36,-2.)-pos),ray)),72.)*wet;
       }
       c+=vec3(.78,.32,.093)*(1.+(dry-.18)*.45)/(1.+1.76*dot(p-vec2(2.8,-2.),p-vec2(2.8,-2.)));
@@ -180,13 +228,13 @@ export function land(u: Air, maps: Wardrobe['maps']) {
         c*=1.-.83*shadow(p,vec2(-.49,.274),vec2(.164,.164))-.82*shadow(p,vec2(-.68,-.058),vec2(.17,.17));
       }else{
         vec2 q=p-mountFrame.xy;
-        if(dot(q,q)<36.){
+        if(dot(q,q)<144.){
           vec2 front=-mountFrame.zw;
           vec2 side=vec2(-front.y,front.x);
           vec2 local=vec2(dot(q,side),dot(q,front));
           c*=1.-.67*shadow(local,vec2(0.),vec2(.51,1.06));
           c*=1.-.73*(1.-riderFrame.z)*shadow(p,riderFrame.xy,vec2(.42,.34));
-          vec2 projection=mix(vec2(.83,-1.36),vec2(-1.89,1.19),way);
+          vec2 projection=-sun().xz/max(.235,sun().y);
           float shade=segment(q,projection-.67*front,projection+.7*front,.43);
           shade=max(shade,segment(q,projection+.5*front,projection*1.64+1.23*front,.235));
           for(int i=0;i<4;i++){
@@ -235,6 +283,26 @@ export function land(u: Air, maps: Wardrobe['maps']) {
         vec2 v=p-vec2(133.,-13.55);
         c*=1.-.57*exp(-dot(v,v)*2.3);
         if(abs(p.x-463.)<12.) c*=.59+.41*smoothstep(3.,11.,abs(p.x-463.));
+      }
+      if(exitRoad>0. && verge>.0){
+        vec2 farm=vec2(p.x+.36*p.y,p.y-.29*p.x);
+        float parcel=farm.y+.63*sin(farm.x*.14)+.38*a;
+        float hedge=smoothstep(.36,.5,abs(fract(parcel/9.)-.5));
+        float cut=smoothstep(.25,.76,n(vec2(parcel*.089,.73)));
+        cut*=smoothstep(4.7,12.2,abs(crossRoad+1.13));
+        float rows=.5+.5*sin(19.*parcel+1.3*gritMask);
+        vec3 pasture=mix(vec3(.102,.106,.064),vec3(.249,.176,.085),cut);
+        pasture*=.62+.74*a+.33*dry+.12*rows-.27*hedge;
+        pasture*=.48+.56*turf+.51*gritMask+.26*billow(p*2.);
+        // Crushed straw against the edge, furrows in the stubble.
+        float specks=n(vec2(farm.x*19.,farm.y*46.)+gritMask*3.);
+        pasture+=vec3(.142,.092,.036)*smoothstep(.56,.84,specks+.11*a);
+        c=mix(c,pasture,exitRoad*verge*.74);
+      }
+      if(exitRoad>.0){
+        vec2 atlas=(vec2(p.x,crossRoad)*3.5+vec2(.5,192.5))/vec2(4096.,384.);
+        float shelter=texture2D(cover,atlas).r;
+        c*=1.-exitRoad*shelter*(.76+.21*gritMask);
       }
       // Occlusion and cast shadows at the descent. Warm shafts reach
       // the space between the lanes, the wheels cut across them.
@@ -361,12 +429,12 @@ function crowns(u: Air) {
       const t = (i + rnd()) / count;
       const r = w * (.28 + .33 * rnd()) * (1 - .71 * t * t);
       const width = w * (.24 + .207 * rnd()) * (near ? 1 : 1.16);
-      clumps.push(x + r * Math.cos(a), y + h * (.44 + .46 * t), z + r * Math.sin(a),
+      clumps.push(x + r * Math.cos(a)+.08*h*Math.sin(z*17.)*(.44+.46*t), y + h * (.44 + .46 * t), z + r * Math.sin(a),
         width, h * (.087 + .098 * rnd()), width * (.76 + rnd() * .51));
     }
   }
   const g = new T.InstancedBufferGeometry();
-  g.setAttribute('position', new T.IcosahedronGeometry(1).attributes.position);
+  g.setAttribute('position', (pocket ? new T.OctahedronGeometry(1.08) : new T.IcosahedronGeometry(1)).attributes.position);
   const source=new Float32Array(clumps);
   const data = new T.InstancedInterleavedBuffer(source.slice(), 6).setUsage(T.DynamicDrawUsage);
   g.setAttribute('origin', new T.InterleavedBufferAttribute(data, 3, 0));
@@ -385,15 +453,23 @@ function crowns(u: Air) {
     fragmentShader: atmosphere + /* glsl */ `
       varying vec3 branch, toward;
       void main(){
-        vec2 p=pos.xy+pos.z*vec2(.71,-.43);
-        float leaves=.42*n(p*2.7)+.36*n(p*9.)+.22*textureLod(grain,p*31./256.,0.).g;
+        // Use two intersecting planes for the texture of each cluster. A single
+        // oblique projection smears into lines along the viewing ray.
+        vec2 p=vec2(pos.z+.23*pos.x,pos.y-.17*pos.x);
+        vec2 second=vec2(pos.x-.36*pos.z,pos.y+.51*pos.z);
+        float leaves=.38*n(p*3.1)+.33*n(second*7.)+.29*textureLod(grain,p*31./256.,.37).g;
         vec3 outward=normalize(branch);
-        float sun=dot(outward,vec3(-.48,.57,-.66));
+        float lit=dot(outward,sun());
         // Thin out twigs at a grazing angle, before the polygon edge.
         float rim=1.-smoothstep(.21,.77,dot(outward,normalize(toward)));
-        if(leaves<.376+.351*rim)discard;
-        vec3 green=mix(vec3(.033,.05,.063),vec3(.148,.181,.151),
-          clamp(.23+.42*sun+.34*leaves+.17*branch.y,0.,1.));
+        float stipple=textureLod(grain,p*19./256.,.23).b;
+        float gap=.24*n(second*4.)+.39*stipple+.37*textureLod(grain,(second*31.+31.)/256.,.42).r;
+        if(.45*leaves+.55*gap<.501+.18*rim)discard;
+        vec3 green=mix(vec3(.046,.063,.044),vec3(.189,.205,.097),
+          clamp(.23+.52*lit+.34*leaves+.17*branch.y,0.,1.));
+        float translucent=smoothstep(.2,.94,dot(normalize(pos-cameraPosition),sun()));
+        green*=.47+.83*leaves;
+        green+=vec3(.37,.228,.042)*max(0.,lit+.27*rim+.34*translucent)*(.3+.77*stipple);
         paint(air(green,pos));
       }`,
   }));
@@ -426,12 +502,14 @@ export function wood(u: Air) {
     if (Math.hypot(x - 9, z + 11) < 62) {
       // Taper into the crown. Short forks split below it at different
       // heights, so the visible side of the trunk never ends in a cut.
-      const width = .064 + .051 * w;
+      const width = .022 + .032 * w;
+      const lean = .08 * h * Math.sin(z*17.);
+      const offset = (t:number) => lean*t+.08*Math.sin(11*t+x);
       const ring = (t: number, radius: number, dx = 0, dz = 0, start = false) => {
         const base = trunks.length / 3;
         for (let i = 0; i < 6; i++) {
           const a = i * Math.PI / 3;
-          trunks.push(x + .145 * t * Math.sin(x) + dx + radius * Math.cos(a),
+          trunks.push(x + offset(t) + dx + radius * Math.cos(a),
             y + h * t, z + dz + radius * Math.sin(a));
           if (start) continue;
           const p = base + i, q = base + (i + 1) % 6;
@@ -443,6 +521,15 @@ export function wood(u: Air) {
       ring(.4, width * .63);
       ring(.58, width * .32);
       ring(.77, .003);
+      if(x>8 && x<56 && z>centre(x)-16 && z<centre(x)+20){
+        for(let i=0;i<5;i++){
+          const a=x*2.+i*2.39, t=.19+.055*i;
+          const dx=.27*w*Math.cos(a), dz=.27*w*Math.sin(a);
+          ring(t,width*.17,0,0,true);
+          ring(t+.046,width*.093,dx,dz);
+          ring(t+.061+.025*Math.sin(z+i),.001,dx*1.37,dz*1.47);
+        }
+      }
       for (let i = 0; i < 3; i++) {
         const a = z + i * 2.4, t = .32 + i * .061 + .041 * Math.sin(x + i);
         const dx = w * .45 * Math.cos(a), dz = w * .45 * Math.sin(a);
@@ -485,7 +572,10 @@ export function wood(u: Air) {
     void main(){
       float shade=billow(seed.xy*2.+seed.z);
       float r=length(vec2(coord.x*1.12,(coord.y-.59)*2.4));
-      bool trunk=abs(coord.x)<.06*(1.-coord.y);
+      if(sin(seed.z*147.)>.22)r=abs(coord.x)*1.14+abs(coord.y-.25)*.93+.09*sin(coord.y*45.);
+      float farTree=smoothstep(38.,62.,distance(cameraPosition,pos));
+      r+=1.2*(1.-farTree);
+      bool trunk=abs(coord.x)<.038*(1.-coord.y)*farTree;
       if(!trunk && (r+1.27*shade>1.12 || shade>.54 || n(seed.xy*8.+seed.z)>.81))discard;
       paint(air(vec3(.048,.074,.085)+shade*.107,pos));
     }`}));
@@ -495,7 +585,11 @@ export function wood(u: Air) {
     uniforms: u, vertexShader: world, fragmentShader: atmosphere + /* glsl */ `
       void main(){
         float furrow=n(vec2(dot(pos.xz,vec2(25.,18.)),pos.y*2.4));
-        paint(air(vec3(.08,.069,.061)*(.57+.65*furrow),pos));
+        float scale=n(vec2(dot(pos.xz,vec2(11.,18.)),pos.y*47.));
+        float peel=smoothstep(.26,.43,scale*.6+furrow*.21+.19*n(pos.xy*22.));
+        vec3 bark=mix(vec3(.074,.054,.039),vec3(.41,.392,.335),peel*smoothstep(.2,.68,n(pos.xz*.62)));
+        vec3 N=normalize(cross(dFdx(pos),dFdy(pos)));
+        paint(air(bark*(.49+.47*furrow)*(.46+vec3(1.42,.93,.38)*max(0.,dot(N,sun()))),pos));
       }`,
   })));
   const leaves=crowns(u), trunksInFrame=sectors(stems,18);

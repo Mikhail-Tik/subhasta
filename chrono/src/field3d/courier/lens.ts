@@ -36,7 +36,11 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
         vec3 c=raw;
         if(spare<.999 || scope>.0){
           c=mix(textureLod(plate,v,clamp(l,0.,4.)).rgb,raw,min(spare,1.)*(1.-scope));
-          c+=.13*(raw-textureLod(plate,v,1.).rgb)*(1.-smoothstep(.0,1.,l))*(1.-min(spare,1.));
+          // Suppress single-pixel glints on fine grass and hair without
+          // lifting the dark side of a silhouette across a depth break.
+          vec3 small=textureLod(plate,v,1.).rgb;
+          float contrast=length(raw-small);
+          c=mix(c,small,(.035+.23*smoothstep(.01,.095,contrast))*(1.-smoothstep(.0,1.,l))*(1.-min(spare,1.)));
         }
         if(spare<1.999){
           vec3 spread=textureLod(plate,v,4.).rgb;
@@ -56,6 +60,11 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
         // reins and the rider in the same uninterrupted shot.
         c+=arrival*(c*.061*dot(e,e)+vec3(.046,.037,.028)*(1.+e.y)*.39);
         c*=1.+daylight*vec3(.074,.041,-.022);
+        // Low sun: retain separation in the cooler skylit shadows.
+        float morning=(1.-smoothstep(.08,.45,daylight))*(1.-scope);
+        c=mix(c,max(vec3(.011,.012,.014),(c-vec3(.062,.066,.077))*vec3(1.15,1.106,1.066)),morning);
+        c*=1.-morning*.128*dot(e,e);
+        c+=morning*vec3(.083,.042,.014)*smoothstep(.34,.81,c.r);
         float pupil=length(e*vec2(pixel.y/max(pixel.x,.000001),1.));
         if(scope>0.){
           c=mix(c,max(vec3(.019),(c-vec3(.244,.273,.296))*1.21+.319),scope);

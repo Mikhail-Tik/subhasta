@@ -4,7 +4,7 @@ import { huts, supplies, trees } from './scenery';
 
 // One soft occlusion sheet in coordinates along and across the track.
 // The outer penumbra is broken up by the same wind as the grass.
-export function canopy() {
+export function canopy(woodland:readonly {x:number;z:number;h:number;w:number}[]) {
   const w = 4096, h = 384, data = new Uint8Array(w*h);
   function dab(x: number, z: number, a: number, b: number, weight: number) {
     const u = x*3.5, v = (z-centre(x))*3.5+h/2;
@@ -15,6 +15,17 @@ export function canopy() {
         const d = ((i-u)/(a*3.5))**2+dy;
         if (d<1) data[i+w*j] = Math.max(data[i+w*j], Math.min(255, weight*(1-d)));
       }
+    }
+  }
+  // The same forest data as the crowns. Collect low shade under the
+  // roots and extend a broken penumbra across the bank away from dawn.
+  for(const t of woodland){
+    if(t.x<0 || t.x>105 || Math.abs(t.z-centre(t.x))>32)continue;
+    dab(t.x,t.z,.79*t.w,.81*t.w,204);
+    for(let i=1;i<18;i++){
+      const d=i*t.h*.23, r=.15+.21*t.w*(i/18);
+      dab(t.x-.82*d,t.z+.57*d,r*1.95,r,154);
+      if(i>=9) dab(t.x-.82*d,t.z+.57*d+.42*t.w*Math.sin(i+t.x),t.w,1.23*t.w,113);
     }
   }
   for (const t of trees) {

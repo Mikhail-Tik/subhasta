@@ -66,7 +66,8 @@ function span(scene: T.Scene, u: Air, mat: T.ShaderMaterial) {
       }
     }
   }
-  scene.add(new T.Mesh(b.done(), mat));
+  const timberwork = new T.Mesh(b.done(), mat);
+  scene.add(timberwork);
   const river = new T.Mesh(new T.PlaneGeometry(24, 230).rotateX(-Math.PI/2), new T.ShaderMaterial({
     uniforms : u, vertexShader : world,
     fragmentShader: atmosphere + /* glsl */ `
@@ -83,6 +84,10 @@ function span(scene: T.Scene, u: Air, mat: T.ShaderMaterial) {
   river.position.set(bridge, -6.28, centre(bridge));
   river.rotation.y = .16;
   scene.add(river);
+  // Bridge and rails share one mesh extending for nearly a kilometre.
+  // Test each length of timber against the frustum, even in the camp.
+  const select=sectors(timberwork.geometry,20);
+  return (view:T.Frustum)=>{timberwork.visible=select(view)};
 }
 
 function houses(scene: T.Scene, mat: T.ShaderMaterial) {
@@ -279,12 +284,12 @@ function lookoutSite(scene: T.Scene, u: Air, mat: T.ShaderMaterial) {
 }
 export function miles(scene: T.Scene, u: Air) {
   const material = joinery(u);
-  span(scene, u, material);
+  const railsInView=span(scene, u, material);
   const dwellings=houses(scene, material);
   traces(scene, material);
   const column = lookoutSite(scene, u, material), verge = verges(scene, u);
   return (x: number, warm = false,view?:T.Frustum,eye?:T.Vector3) => {
-    if(view)dwellings(view);
+    if(view){dwellings(view);railsInView(view)}
     column.visible = warm || x<310;
     verge(x,warm,view,eye);
   };

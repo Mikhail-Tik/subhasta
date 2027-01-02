@@ -1,3 +1,4 @@
+import { pocket } from './pocket';
 import { sectors } from './sectors';
 import * as T from 'three';
 import { atmosphere, dice, type Air } from './air';
@@ -15,7 +16,8 @@ export function boughs(u: Air, maps: Record<string, T.Texture>) {
   // 16 trunk segments, then 12 levels each with three sprays, five
   // branching tips and three hanging twigs per tip. Fill the final buffers
   // directly. No JS arrays of boxed coordinates remain for V8 to evacuate.
-  const strips = 16 + 12 * 3 * (7 + 5 * 3 * 9 * 3);
+  const spraysPerTip=pocket?2:3;
+  const strips = 16 + 12 * 3 * (7 + 5 * spraysPerTip * 9 * 3);
   const rnd = dice(94);
   const v = new T.BufferAttribute(new Float32Array(strips * 12), 3);
   const marks = new T.BufferAttribute(new Float32Array(strips * 4), 1);
@@ -52,7 +54,7 @@ export function boughs(u: Air, maps: Record<string, T.Texture>) {
           limb(b, end, k * (.04 - .005 * m), k * (.035 - .005 * m));
           b = end;
           if (m < 2) continue;
-          for (let q = 0; q < 3; q++) {
+          for (let q = 0; q < spraysPerTip; q++) {
             let t = b;
             const length = (.15 + 1.3 * rnd()) * k;
             const dx = k * (rnd() - .5) * .086;

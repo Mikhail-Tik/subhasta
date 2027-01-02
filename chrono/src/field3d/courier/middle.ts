@@ -16,6 +16,15 @@ export function middle(mounted: boolean, detail: 'hero' | 'near' | 'far' = 'hero
       p.setY(i, y + .059 * Math.max(0, 1 - Math.abs(y - elbow) * 5));
     if (b === B.thighL || b === B.thighR) p.setY(i, y - .065 * Math.max(0, (.81 - y) / .28));
     if (b === B.shinL || b === B.shinR) p.setY(i, y + .048 * Math.max(0, (y - .23) / .23));
+    if (!mounted && panel === P.boots && y < .45) {
+      // Retain the ankle pinch and broaden the toe box and the calf.
+      const side = Math.sign(p.getX(i)), axis = .095 * side;
+      const toe = b === B.footL || b === B.footR;
+      const calf = Math.max(0, 1 - Math.abs(y - .316) * 6);
+      p.setX(i, axis + (p.getX(i) - axis) * (toe ? 1.18 : 1 + .17 * calf));
+      p.setZ(i, p.getZ(i) * (toe ? 1.08 : 1 + .14 * calf) + .008 * calf);
+      if (toe) p.setY(i, .003 + 1.12 * (y - .003));
+    }
     if (b === B.musket && panel === P.steel && y > 1.4) {
       // The socket seats on the muzzle. Broaden the blade enough to cover
       // a pixel at the middle distance and keep it attached through the sway.

@@ -19,7 +19,7 @@ export function verges(scene: T.Scene, u: Air) {
   const stalks = new T.BufferGeometry(), bank=new T.BufferGeometry();
   const blades: number[] = [];
   for (let i = 0; i < 13; i++) {
-    const x = rnd() - .5, z = rnd() - .5, a = 6 * rnd(), s = .013 + .023 * rnd();
+    const x = rnd() - .5, z = rnd() - .5, a = 6 * rnd(), s = .007 + .011 * rnd();
     const r = s * Math.sin(a), t = s * Math.cos(a);
     blades.push(x-r, 0, z-t, x+t*.8, .38+rnd()*.64, z-t*3, x+r, 0, z+t);
   }
@@ -89,6 +89,8 @@ export function verges(scene: T.Scene, u: Air) {
           leaf=mix(position,outline,smoothstep(8.,16.,range));leaf.xz*=1.-smoothstep(38.,43.,range);
           float h=origin.w*(1.-smoothstep(24.,43.,range));
           pos=origin.xyz+vec3(leaf.x*.66,h*leaf.y,leaf.z*.55);
+          vec2 bend=vec2(sin(leaf.x*42.+origin.z),cos(leaf.z*32.+origin.x));
+          pos.xz+=leaf.y*h*bend*.38;
           pos.xz+=leaf.y*leaf.y*vec2(end.y+.07*sin(time*2.+origin.x*.8+origin.z),end.z)*h;
           shade=leaf.y;
         #endif
@@ -121,11 +123,12 @@ export function verges(scene: T.Scene, u: Air) {
           vec3 c=mix(vec3(.064,.073,.041),vec3(.257,.26,.144)+vec3(.11,.048,.023)*sin(seed*61.),tip);
           c+=vec3(.217,.13,.031)*pow(max(.0,dot(sun(),normalize(pos-cameraPosition))),6.)*tip;
         #else
-          vec3 c=mix(vec3(.105,.124,.061),vec3(.352,.273,.149),seed);
-          c*=.53+shade*.82;
+          float patchTone=.61*n(pos.xz*.49)+.39*n(pos.xz*4.7);
+          vec3 c=mix(vec3(.139,.146,.076),vec3(.36,.269,.141),smoothstep(.26,.94,seed*.51+patchTone*.62));
+          c*=(.61+shade*.72)*(.79+.42*patchTone);
           float dew=pow(max(0.,dot(sun(),normalize(pos-cameraPosition))),5.);
-          c+=vec3(.267,.174,.059)*dew*smoothstep(.49,.98,shade)*seed;
-          c+=vec3(.44,.43,.34)*smoothstep(.965,.999,seed)*shade*dew;
+          c+=vec3(.15,.094,.026)*dew*smoothstep(.49,.98,shade)*seed;
+          c+=vec3(.266,.17,.051)*smoothstep(.965,.999,seed)*shade*dew;
         #endif
         paint(air(c,pos));
       }`,
@@ -234,6 +237,19 @@ export function verges(scene: T.Scene, u: Air) {
   }
   const trunks=layer(stem,pole,0,23,6), leaves=layer(crown,lobe,1,43,6);
   const sprigs=layer(twigs,lobe,1,12,2), grass=layer(stalks,bank,2,16,4);
+  // Broken banks on the descent from camp, including bent grass
+  // extending into the wheel lane. Independent seed preserves the route.
+  const scatter=dice(1832), fringe:number[]=[];
+  for(let i=0;i<2580;i++){
+    const x=5+37*scatter(), side=scatter()<.28?-1:1;
+    const drift=Math.sin(.8*x)*.21+Math.cos(2.2*x)*.11;
+    const d=side*(4.72+drift+5.2*scatter()**2)-1.17;
+    const z=centre(x)+d;
+    const patch=.52+.24*Math.sin(x*1.35+z*.63)+.23*Math.cos(z*3.12-x*.6);
+    const h=(.08+.39*patch)*(.58+.79*scatter())*ease(4.15,5.46,Math.abs(d+1.14));
+    fringe.push(x,rise(x,z)-.046,z,h,0,scatter()-.19,scatter()-.47,.12+.47*patch+.36*scatter());
+  }
+  grass.add(fringe);
   clumpsAt(610,-133,1220,342);
   const young=dice(49325);
   for (let lo = 42; lo < 1202; lo += 40) {

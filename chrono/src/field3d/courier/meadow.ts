@@ -73,10 +73,10 @@ export function meadow(u: Air) {
       const k = rnd() * .69 + patch * .57, h = (.023 + .096 * patch + .07 * rnd()) * (margin < .12 ? .26 : 1) * (z < -6 ? 1.54 : 1);
       const pressure = T.MathUtils.smoothstep(margin + .14 * patch, -.13, .52);
       const lean = 1.5 * Math.sin(2.7 * z + x) + Math.sin(8 * x + z);
-      for (let j = 0; j < 4 + Math.floor(5 * patch); j++) {
+      for (let j = 0; j < (pocket?2:4) + Math.floor((pocket?3:5) * patch); j++) {
         const a = rnd() * 6.28, r = rnd() * .11, b = x + Math.cos(a) * r, c = z + Math.sin(a) * r;
         const long = rnd() < .018 && margin > .13;
-        blade(b, rise(b, c) - .007, c, (.21 + Math.cos(a) * .67 + .26 * lean) * h, (Math.sin(a) * .47 + 1.7 * (1 - pressure)) * h, (.29 + .71 * pressure) * h * (long ? 2.1 : .39 + rnd()), long ? .0015 : .002 + rnd() * .005, k + rnd() * .41, long);
+        blade(b, rise(b, c) - .007, c, (.21 + Math.cos(a) * .67 + .26 * lean) * h, (Math.sin(a) * .47 + 1.7 * (1 - pressure)) * h, (.29 + .71 * pressure) * h * (long ? 2.1 : .39 + rnd()), long ? .0015 : (pocket?.0038:.002) + rnd() * .005, k + rnd() * .41, long);
       }
     }
   }

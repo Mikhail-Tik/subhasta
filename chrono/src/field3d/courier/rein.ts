@@ -1,5 +1,6 @@
 import * as T from 'three';
 import type { Grip } from './glove';
+import type { Wardrobe } from './skins';
 
 // A centripetal Catmull–Rom segment in Hermite form. The six spans
 // keep their knot intervals for every point on that span. For a straight
@@ -32,27 +33,54 @@ export function strapCurve(){
 
 // Two ends of the same leather strap. Its loose bight hangs from the fist.
 // The contact point is measured in the bent hand, not at the wrist.
-export function reins() {
+export function reins(maps?: Wardrobe['maps']) {
   const count = 40;
   const geometry = new T.BufferGeometry();
-  const p = new T.BufferAttribute(new Float32Array((count + 1) * 8 * 3), 3);
-  p.setUsage(T.StreamDrawUsage);
-  const normal = new T.BufferAttribute(new Float32Array(p.array.length), 3).setUsage(T.StreamDrawUsage);
+  // The bevels have their own normals. The two narrow cut edges are
+  // lighter than the dressed sides and take a much slimmer highlight.
+  const half = [
+    [.0076, .002, .12, .993], [-.0076, .002, -.12, .993],
+    [-.009, .0008, -.996, .089], [-.009, -.0008, -.996, -.089],
+  ];
+  const section = [...half, ...half.map(row => row.map(v => -v))];
+  const sides = section.length;
+  const geometrySize = (count + 1) * 2 * sides * 3;
+  const p = new T.BufferAttribute(new Float32Array(geometrySize), 3).setUsage(T.StreamDrawUsage);
+  const normal = new T.BufferAttribute(new Float32Array(geometrySize), 3).setUsage(T.StreamDrawUsage);
   geometry.setAttribute('normal', normal);
-  const idx: number[] = [];
-  const color: number[] = [];
+  const idx: number[] = [], color: number[] = [], uv: number[] = [];
   for (let j = 0; j < 2; j++) for (let i = 0; i <= count; i++) {
-    for (let b = 0; b < 4; b++) {
-      const k = (j * (count + 1) + i) * 4;
-      const a = k + b, c = k + (b + 1) % 4;
-      if (i < count) idx.push(a, c, a + 4, a + 4, c, c + 4);
-      const f = b < 2 ? .8 : 1.45;
-      color.push(.035 * f, .019 * f, .0125 * f);
+    for (let b = 0; b < sides; b++) {
+      const k = (j * (count + 1) + i) * sides;
+      const a = k + b, c = k + (b + 1) % sides;
+      if (i < count) idx.push(a, c, a + sides, a + sides, c, c + sides);
+      const edge = b%4 >= 2;
+      const f = (edge ? 2.38 : b < 2 ? .83 : 1.13) * (maps ? 2.5 : 1);
+      color.push(.046 * f, .019 * f, .008 * f);
+      // Neither the grain nor the line impressed next to the edge
+      // should slide along the leather when the two hands come together.
+      uv.push(.5+section[b][0]*6+section[b][1]*.81, j*.39 + 8*i/count);
     }
   }
   geometry.setAttribute('position', p); geometry.setIndex(idx);
   geometry.setAttribute('color', new T.Float32BufferAttribute(color, 3));
-  const mesh = new T.Mesh(geometry, new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: .71 }));
+  geometry.setAttribute('uv', new T.Float32BufferAttribute(uv,2));
+  const strap = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: .65 });
+  if(maps){
+    strap.map=maps.hide;
+    strap.normalMap=maps['hide-NR'];
+    strap.normalScale.setScalar(.59);
+    strap.onBeforeCompile = shader => {
+      shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', /* glsl */`
+        #include <map_fragment>
+        float edge=abs(vMapUv.x-.5);
+        float groove=1.-smoothstep(.0,.005+fwidth(edge)*.36,abs(edge-.036));
+        float welt=smoothstep(.041,.052,edge);
+        diffuseColor.rgb*=1.+.51*welt-.62*groove;
+      `);
+    };
+  }
+  const mesh = new T.Mesh(geometry, strap);
   mesh.frustumCulled = false;
   const v = new T.Vector3(), side = new T.Vector3(), across = new T.Vector3();
   // Keep the centreline, tangent scratch space and streaming buffers across poses.
@@ -105,24 +133,15 @@ export function reins() {
         direction.copy(side);
         side.multiplyScalar(cosine[k]).addScaledVector(across,-sine[k]);
         across.multiplyScalar(cosine[k]).addScaledVector(direction,sine[k]);
-        // Opposite corners share an axis, so only two normals need
-        // normalizing. Write the same four vertices in the original order.
-        for (let b = 0; b < 2; b++) {
-          const s = b ? -.009 : .009;
-          direction.copy(side).multiplyScalar(s * .22).addScaledVector(across, .010).normalize();
-          const q = 12 * k + 3 * b;
-          normals[q] = direction.x;
-          normals[q+1] = direction.y;
-          normals[q+2] = direction.z;
-          normals[q+6] = -direction.x;
-          normals[q+7] = -direction.y;
-          normals[q+8] = -direction.z;
-          xyz[q] = v.x + s * side.x + .002 * across.x;
-          xyz[q+1] = v.y + s * side.y + .002 * across.y;
-          xyz[q+2] = v.z + s * side.z + .002 * across.z;
-          xyz[q+6] = v.x - s * side.x - .002 * across.x;
-          xyz[q+7] = v.y - s * side.y - .002 * across.y;
-          xyz[q+8] = v.z - s * side.z - .002 * across.z;
+        for (let b = 0; b < sides; b++) {
+          const cross = section[b], s = cross[0], a = cross[1];
+          const q = 3 * (sides*k + b);
+          normals[q] = side.x*cross[2] + across.x*cross[3];
+          normals[q+1] = side.y*cross[2] + across.y*cross[3];
+          normals[q+2] = side.z*cross[2] + across.z*cross[3];
+          xyz[q] = v.x + s*side.x + a*across.x;
+          xyz[q+1] = v.y + s*side.y + a*across.y;
+          xyz[q+2] = v.z + s*side.z + a*across.z;
         }
       }
     }

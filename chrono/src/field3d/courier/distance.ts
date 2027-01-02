@@ -1,3 +1,4 @@
+import { pocket } from './pocket';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import * as T from 'three';
 import type { Air } from './air';
@@ -44,7 +45,7 @@ export function distant(man: T.Object3D) {
     // Weld in the posed local frame. Preserve material boundaries and small
     // equipment. A hand and the trouser underneath never share a vertex.
     const cells = new Map<number, number>();
-    const scale = o.name === 'Face' ? 52 : dyes ? 29 : 49;
+    const scale = (o.name === 'Face' ? 52 : dyes ? 29 : 49) * (pocket ? .69 : 1);
     const index = new Uint32Array(n);
     for (let i = 0; i < n; i++) {
       o.getVertexPosition(i, p).applyMatrix4(local);

@@ -29,6 +29,7 @@ export function glove({ man, attach, turn }: ReturnType<typeof person>) {
   // the leather up against the actual brass cylinder after finger skinning.
   const barrel={value:new T.Vector4()}, axis={value:new T.Vector3()};
   const leather=hand.material as T.MeshStandardMaterial;
+  leather.roughness=.78;
   const previous=leather.onBeforeCompile;
   leather.customProgramCacheKey=()=> 'courier-glove';
   leather.onBeforeCompile=(shader,renderer)=>{
@@ -36,7 +37,25 @@ export function glove({ man, attach, turn }: ReturnType<typeof person>) {
     Object.assign(shader.uniforms,{barrel,axis});
     // The thumb gusset and the gathering over the knuckles stay in
     // the hand's bind space through the different grips.
-    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',/* glsl */`
+    shader.fragmentShader=shader.fragmentShader
+    .replace('#include <lights_physical_fragment>',/* glsl */`
+      // Shallow, paired folds across the wrist and short creases running
+      // out of each finger. Work in metres, before lighting, so the same
+      // gathering can catch the sky on top and lose light underneath.
+      float across=vRest.z-.24*(vRest.y-.72);
+      float roll=vRest.y+.009*sin(across*53.)-.21*across;
+      float knot=sin(282.*across);
+      float ridge=exp(-abs(roll-.767)*88.)+.68*exp(-abs(roll-.741)*122.);
+      float folds=.00086*ridge*sin(roll*512.+.58*knot)
+        +.00052*exp(-abs(vRest.y-.707)*63.)*sin(vRest.y*614.+2.2*knot);
+      vec3 dx=dFdx(-vViewPosition),dy=dFdy(-vViewPosition);
+      vec3 a=cross(dy,normal),b=cross(normal,dx);
+      float det=dot(dx,a);
+      vec3 slopeView=(a*dFdx(folds)+b*dFdy(folds))*sign(det)/max(1.e-8,abs(det));
+      normal=normalize(normal-clamp(slopeView,vec3(-.54),vec3(.54)));
+      #include <lights_physical_fragment>
+    `)
+    .replace('#include <opaque_fragment>',/* glsl */`
       vec3 palm=vec3(abs(vRest.x),vRest.yz);
       float finger=palm.z-.23*(palm.y-.703);
       float raised=sin(283.*(finger-.007));
@@ -49,7 +68,14 @@ export function glove({ man, attach, turn }: ReturnType<typeof person>) {
       float join=exp(-abs(gusset)*610.)*smoothstep(.043,.066,palm.z);
       float web=1.-smoothstep(.019,.043,length(palm.yz-vec2(.729,.043)));
       float wearLine=.15*back*napShade+.075*(smut-.5);
-      outgoingLight*=vec3(.41,.63,.91)*(.91+wearLine+gather*(.16*raised+.132*crease));
+      outgoingLight*=vec3(.48,.68,.87)*(.94+wearLine+gather*(.19*raised+.185*crease));
+      outgoingLight+=diffuseColor.rgb*vec3(.047,.079,.135)*(.73+.48*normal.y);
+      #if NUM_DIR_LIGHTS > 0
+        float rim=pow(max(.0,1.-abs(dot(normal,normalize(vViewPosition)))),3.);
+        float rimLight=smoothstep(-.27,.68,dot(normal,directionalLights[0].direction));
+        outgoingLight+=directionalLights[0].color*rim*rimLight*.046*(.54+.92*napShade);
+      #endif
+      outgoingLight*=1.-.29*ridge*max(0.,-folds*1500.);
       outgoingLight*=1.-.6*join-.27*web;
       outgoingLight*=1.-shade*(.59-.45*smoothstep(.694,.733,palm.y));
       #include <opaque_fragment>

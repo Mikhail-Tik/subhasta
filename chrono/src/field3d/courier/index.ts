@@ -101,7 +101,7 @@ export async function startCourier(host: HTMLElement) {
   const [assets] = await Promise.all([wardrobe(), skinReady()]);
   warmSkin(renderer);
   await breathe();
-  const horse = mount(u, assets), man = officer(courier, assets), leather = reins(), mist = exhale(u);
+  const horse = mount(u, assets), man = officer(courier, assets), leather = reins(assets.maps), mist = exhale(u);
   await breathe();
   const atFire = camp(scene, u, assets, camera);
   scene.add(horse.mesh, man.mesh, leather.mesh, mist.mesh);
@@ -132,10 +132,6 @@ export async function startCourier(host: HTMLElement) {
     const day = u.day.value = daylight(s);
     const watch = journey.watch;
     u.glass.value = watch.iris;
-    const east=ease(9,99,camera.position.x);
-    rim.position.set(-.08+.94*east,.18+.26*day,-.96+.45*east);
-    rim.intensity = 1.58-.43*day;
-    skyLight.intensity = 1.19-.16*day;
     fog.color.lerpColors(cold, pale, day);
     fog.density = .026-.012*day;
     const ride = riding && (journey.inSaddle || journey.ride.beside.side) ? journey.ride : undefined;
@@ -150,8 +146,18 @@ export async function startCourier(host: HTMLElement) {
     if(ride&&!observer&&!journey.side&&(journey.back>.33||ride.beside.side&&journey.progress<.72))shelter(camera,ride);
     optics.light(day, watch.iris);
     const x = camera.position.x;
+    // One direction for the sky, the projected shade and the lit meshes.
+    const east = ease(-1, 21, x);
+    const light = u.sunlight.value.set(-.08+.90*east, 0, -.96+.39*east).normalize();
+    light.y = .115+.234*day;
+    rim.position.copy(light.normalize());
+    rim.intensity = 2.46-1.31*day;
+    skyLight.intensity = 1.08-.05*day;
     camera.updateMatrixWorld();
     roadView.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+    // The horizon is opaque beyond the last ground strip. Restrict
+    // landscape batches only, leaving sky and telescope at full range.
+    roadView.planes[4].constant -= (camera.far-295)*(1-watch.iris);
     dome.position.copy(camera.position);
     copse.visible = x<345;
     if(copse.visible)copse.select(roadView);
