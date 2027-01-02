@@ -170,6 +170,9 @@ export function inspect(host: HTMLElement, close: () => void, parent: AbortSigna
       wake();
     }
   }
+  // Android's system Back can cancel a native dialog without sending Escape.
+  const back=()=>{if(info.hidden)dismiss();else explain(false)};
+  dialog.oncancel=event=>{event.preventDefault();back()};
   el('[data-close]').onclick=dismiss;
   detail.onclick=()=>explain(true);
   hide.onclick=()=>explain(false);
@@ -221,5 +224,5 @@ export function inspect(host: HTMLElement, close: () => void, parent: AbortSigna
     if (!signal.aborted && displayed) play.disabled=false;
   }).catch(()=>{if(!signal.aborted)dismiss()});
   wake();
-  return ()=>{if(info.hidden)dismiss();else explain(false)};
+  return back;
 }
