@@ -9101,7 +9101,7 @@
 
 ### Три металла. Кто следующий
 - owner: Codex · 2027-01-02 UTC · branch: `codex/tri-metalla` от `codex/himiya-kalij` на `e4b36b71`
-- status: claimed · только своя ветка по заданию Михаила, без публикации сайта.
+- status: ready for review · [шаг 1](chrono/briefs/tri-metalla/shag-1/README.md), код `f612d9c9`, запись и отчёт `67ae4c5c`. 53 теста, сборка под замком, касания в двух ориентациях, urok по записи «ГОДИТСЯ». Настоящие Mac и iPhone не проверены. Только своя ветка, без публикации сайта.
 - files: `chrono/src/tri-metalla/**`, `chrono/tools/alkali/trio.py`, `chrono/src/main.ts` только адрес, `chrono/src/znat/alkali.ts`, `chrono/tests/tri-metalla.test.ts`, `chrono/briefs/tri-metalla/shag-1/**`.
 - accept: три готовых металла за одним стеклом, прогноз про рубидий и объяснение по атомам. Сначала проверка неподвижного кадра рядом с «Эталоном», затем движение.
 - Для новой групповой карточки добавить её в перечень проверяемых вещей `chrono/tests/znat.test.ts` и сверить три прямых адреса с `main.ts`.
