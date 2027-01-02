@@ -1,0 +1,1518 @@
+{
+ "v": 1,
+ "date": "2027-01-02",
+ "state": "черновик 1: вокруг построенного. Дополняется",
+ "sources": {
+  "rsc": {
+   "name": "Королевское химическое общество (RSC), таблица элементов",
+   "url": "https://periodic-table.rsc.org/"
+  },
+  "trend": {
+   "name": "Chemguide, свойства 1-й группы",
+   "url": "https://chemguide.co.uk/inorganic/group1/properties.html"
+  },
+  "nist": {
+   "name": "NIST, линии натрия",
+   "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable2_a.htm"
+  },
+  "davy": {
+   "name": "Science History Institute, о Дэви",
+   "url": "https://www.sciencehistory.org/stories/magazine/science-and-celebrity-humphry-davys-rising-star/"
+  },
+  "opyt1869": {
+   "name": "Менделеев, «Опыт системы элементов», 1869: Journal für praktische Chemie, т. 106, с. 251"
+  },
+  "cr1875": {
+   "name": "Менделеев и Лекок де Буабодран: Comptes rendus, т. 81, 1875, с. 493, 969–972"
+  },
+  "faraday": {
+   "name": "Faraday M. Experimental Researches in Electricity, т. 1, первая серия, 1831, § 27–43"
+  },
+  "bogdanovich": {
+   "name": "Богданович М. И. История Отечественной войны 1812 года, т. 2, 1859, с. 230–231"
+  },
+  "p-fiz26": {
+   "name": "Информационно-методическое письмо, физика, 2026/27, приложение 1",
+   "url": "https://edsoo.ru/wp-content/uploads/2026/08/fizika.pdf"
+  },
+  "mstaist": {
+   "name": "Источники сцены: chrono/briefs/geografiya-karta/istochniki.md в ветке codex/geografiya-karta"
+  },
+  "ri": {
+   "name": "Королевский институт, Майкл Фарадей",
+   "url": "https://www.rigb.org/explore-science/explore/person/michael-faraday-1791-1867"
+  }
+ },
+ "nodes": [
+  {
+   "id": "gallij",
+   "name": "Галлий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Металл, который предсказали раньше, чем нашли, и который тает в руке.",
+   "scene": "gallij",
+   "src": "cr1875 rsc",
+   "cell": {
+    "sign": "Ga",
+    "number": 31
+   }
+  },
+  {
+   "id": "natriy",
+   "name": "Натрий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Мягкий металл бегает по воде и оставляет в ней щёлочь.",
+   "scene": "shchelochnye",
+   "src": "rsc",
+   "cell": {
+    "sign": "Na",
+    "number": 11
+   }
+  },
+  {
+   "id": "litij",
+   "name": "Литий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Самый лёгкий металл: плывёт по воде и шипит, но не горит.",
+   "scene": "litij",
+   "src": "rsc trend",
+   "budet": true,
+   "cell": {
+    "sign": "Li",
+    "number": 3
+   }
+  },
+  {
+   "id": "kalij",
+   "name": "Калий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Сосед натрия снизу: вспыхивает на воде сиреневым.",
+   "scene": "kalij",
+   "src": "rsc trend",
+   "budet": true,
+   "cell": {
+    "sign": "K",
+    "number": 19
+   }
+  },
+  {
+   "id": "hlor",
+   "name": "Хлор",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Ядовитый жёлто-зелёный газ, которому не хватает одного электрона.",
+   "scene": "sol",
+   "src": "rsc",
+   "budet": true,
+   "cell": {
+    "sign": "Cl",
+    "number": 17
+   }
+  },
+  {
+   "id": "sol",
+   "name": "Поваренная соль",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Металл отдал электрон, газ забрал, и получилась еда.",
+   "scene": "sol",
+   "src": "rsc",
+   "budet": true
+  },
+  {
+   "id": "indukciya",
+   "name": "Электромагнитная индукция",
+   "subject": "Физика",
+   "quarter": 4,
+   "kind": "закон",
+   "one": "Ток рождает не магнит, а движение магнита.",
+   "scene": "strelka",
+   "src": "faraday p-fiz26",
+   "budet": true
+  },
+  {
+   "id": "faradej",
+   "name": "Майкл Фарадей",
+   "subject": "Физика",
+   "quarter": 4,
+   "kind": "человек",
+   "one": "Осенью 1831 года вдвинул магнит в катушку и получил ток.",
+   "scene": null,
+   "src": "faraday"
+  },
+  {
+   "id": "gonets",
+   "name": "Гонец с Бородина",
+   "subject": "История",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Весть о битве едет к царю трое суток: быстрее лошади её никто не довезёт.",
+   "scene": "gonets",
+   "src": "bogdanovich"
+  },
+  {
+   "id": "barka",
+   "name": "Порог на Мсте",
+   "subject": "География",
+   "quarter": 2,
+   "kind": "место",
+   "one": "Реку ведёт падение: где русло круче, там вода быстрее.",
+   "scene": "barka",
+   "src": "mstaist",
+   "budet": true
+  },
+  {
+   "id": "periodzakon",
+   "name": "Периодический закон",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "закон",
+   "one": "Свойства элементов повторяются, поэтому неизвестный можно предсказать.",
+   "scene": null,
+   "src": "opyt1869"
+  },
+  {
+   "id": "mendeleev",
+   "name": "Дмитрий Менделеев",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "человек",
+   "one": "Оставил в таблице пустые места и назвал, что в них найдут.",
+   "scene": null,
+   "src": "opyt1869 cr1875"
+  },
+  {
+   "id": "devi",
+   "name": "Гемфри Дэви",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "человек",
+   "one": "В 1807 году выделил током калий и натрий.",
+   "scene": null,
+   "src": "davy rsc"
+  },
+  {
+   "id": "tablica",
+   "name": "Периодическая таблица",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Один список элементов, сложенный так, чтобы родня стояла столбцом.",
+   "scene": null,
+   "src": "opyt1869 rsc"
+  },
+  {
+   "id": "gr1",
+   "name": "Щелочные металлы",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Один внешний электрон: отдают его легко, и чем ниже, тем бурнее.",
+   "scene": null,
+   "src": "rsc",
+   "group": "I группа, главная"
+  },
+  {
+   "id": "rubidij",
+   "name": "Рубидий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Тяжелее воды: тонет и реагирует со взрывом.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Rb",
+    "number": 37
+   }
+  },
+  {
+   "id": "cezij",
+   "name": "Цезий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "По нему сверяют самые точные часы.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Cs",
+    "number": 55
+   }
+  },
+  {
+   "id": "francij",
+   "name": "Франций",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Живёт минуты: самого долгого изотопа хватает примерно на 22.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Fr",
+    "number": 87
+   }
+  },
+  {
+   "id": "gr2",
+   "name": "Щелочноземельные металлы",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Два внешних электрона: активны, но спокойнее соседей слева.",
+   "scene": null,
+   "src": "rsc",
+   "group": "II группа, главная"
+  },
+  {
+   "id": "berillij",
+   "name": "Бериллий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Лёгкий металл из изумруда и берилла.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Be",
+    "number": 4
+   }
+  },
+  {
+   "id": "magnij",
+   "name": "Магний",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Горит ослепительно белым; он же в зелени листа.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Mg",
+    "number": 12
+   }
+  },
+  {
+   "id": "kalcij",
+   "name": "Кальций",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Из него кости, мел, мрамор и ракушки.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Ca",
+    "number": 20
+   }
+  },
+  {
+   "id": "stroncij",
+   "name": "Стронций",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Красный огонь в салюте.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Sr",
+    "number": 38
+   }
+  },
+  {
+   "id": "barij",
+   "name": "Барий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Зелёный огонь в салюте.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Ba",
+    "number": 56
+   }
+  },
+  {
+   "id": "radij",
+   "name": "Радий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Открыт супругами Кюри; его излучение сжигало кожу.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Ra",
+    "number": 88
+   }
+  },
+  {
+   "id": "gr3",
+   "name": "Подгруппа бора",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Три внешних электрона: высший оксид Э₂О₃.",
+   "scene": null,
+   "src": "rsc",
+   "group": "III группа, главная"
+  },
+  {
+   "id": "bor",
+   "name": "Бор",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Неметалл в жаростойком стекле.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "B",
+    "number": 5
+   }
+  },
+  {
+   "id": "alyuminij",
+   "name": "Алюминий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Самый частый металл земной коры.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Al",
+    "number": 13
+   }
+  },
+  {
+   "id": "indij",
+   "name": "Индий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Мягкий металл в прозрачном слое сенсорного экрана.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "In",
+    "number": 49
+   }
+  },
+  {
+   "id": "tallij",
+   "name": "Таллий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Найден по зелёной линии в спектре; ядовит.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Tl",
+    "number": 81
+   }
+  },
+  {
+   "id": "gr4",
+   "name": "Подгруппа углерода",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Четыре внешних электрона: от угля до свинца, от неметалла к металлу.",
+   "scene": null,
+   "src": "rsc",
+   "group": "IV группа, главная"
+  },
+  {
+   "id": "uglerod",
+   "name": "Углерод",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Алмаз, графит и всё живое: один элемент.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "C",
+    "number": 6
+   }
+  },
+  {
+   "id": "kremnij",
+   "name": "Кремний",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Песок, стекло и микросхемы.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Si",
+    "number": 14
+   }
+  },
+  {
+   "id": "germanij",
+   "name": "Германий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Второе сбывшееся предсказание Менделеева: экасилиций.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Ge",
+    "number": 32
+   }
+  },
+  {
+   "id": "olovo",
+   "name": "Олово",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "С медью даёт бронзу.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Sn",
+    "number": 50
+   }
+  },
+  {
+   "id": "svinec",
+   "name": "Свинец",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Тяжёлый мягкий металл старых водопроводов и пуль.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Pb",
+    "number": 82
+   }
+  },
+  {
+   "id": "gr5",
+   "name": "Подгруппа азота",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Пять внешних электронов: от газа воздуха до металла висмута.",
+   "scene": null,
+   "src": "rsc",
+   "group": "V группа, главная"
+  },
+  {
+   "id": "azot",
+   "name": "Азот",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Четыре пятых воздуха, которым ты дышишь.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "N",
+    "number": 7
+   }
+  },
+  {
+   "id": "fosfor",
+   "name": "Фосфор",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Белый светится в темноте, красный лежит на спичечном коробке.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "P",
+    "number": 15
+   }
+  },
+  {
+   "id": "myshyak",
+   "name": "Мышьяк",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Знаменитый яд; в 1869 году стоял сразу за двумя пустыми клетками.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "As",
+    "number": 33
+   }
+  },
+  {
+   "id": "surma",
+   "name": "Сурьма",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Древняя чёрная краска для глаз.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Sb",
+    "number": 51
+   }
+  },
+  {
+   "id": "vismut",
+   "name": "Висмут",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Растёт радужными ступенчатыми кристаллами.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Bi",
+    "number": 83
+   }
+  },
+  {
+   "id": "gr6",
+   "name": "Халькогены",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "До полной оболочки не хватает двух электронов.",
+   "scene": null,
+   "src": "rsc",
+   "group": "VI группа, главная"
+  },
+  {
+   "id": "kislorod",
+   "name": "Кислород",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "В нём всё горит ярче, и без него не дышат.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "O",
+    "number": 8
+   }
+  },
+  {
+   "id": "sera",
+   "name": "Сера",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Жёлтая, горит синим; была в порохе.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "S",
+    "number": 16
+   }
+  },
+  {
+   "id": "selen",
+   "name": "Селен",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Ток через него зависит от света.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Se",
+    "number": 34
+   }
+  },
+  {
+   "id": "tellur",
+   "name": "Теллур",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Тяжелее иода, но стоит раньше: порядок задаёт заряд ядра.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Te",
+    "number": 52
+   }
+  },
+  {
+   "id": "polonij",
+   "name": "Полоний",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Открыт Марией Кюри и назван в честь Польши.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Po",
+    "number": 84
+   }
+  },
+  {
+   "id": "gr7",
+   "name": "Галогены",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "До полной оболочки не хватает одного электрона: отнимают его у металлов и дают соли.",
+   "scene": null,
+   "src": "rsc",
+   "group": "VII группа, главная"
+  },
+  {
+   "id": "ftor",
+   "name": "Фтор",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Самый жадный до электронов; его соединения есть в зубной пасте.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "F",
+    "number": 9
+   }
+  },
+  {
+   "id": "brom",
+   "name": "Бром",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Красно-бурая жидкость с едким паром.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Br",
+    "number": 35
+   }
+  },
+  {
+   "id": "iod",
+   "name": "Иод",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Тёмные кристаллы, фиолетовый пар; нужен щитовидной железе.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "I",
+    "number": 53
+   }
+  },
+  {
+   "id": "astat",
+   "name": "Астат",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "В природе его почти нет: слишком быстро распадается.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "At",
+    "number": 85
+   }
+  },
+  {
+   "id": "gr8",
+   "name": "Благородные газы",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Внешняя оболочка полна, поэтому почти ни с кем не соединяются.",
+   "scene": null,
+   "src": "rsc",
+   "group": "VIII группа, главная"
+  },
+  {
+   "id": "gelij",
+   "name": "Гелий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Сначала его увидели на Солнце, потом нашли на Земле.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "He",
+    "number": 2
+   }
+  },
+  {
+   "id": "neon",
+   "name": "Неон",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Красно-оранжевый свет вывесок.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Ne",
+    "number": 10
+   }
+  },
+  {
+   "id": "argon",
+   "name": "Аргон",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Почти один процент воздуха.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Ar",
+    "number": 18
+   }
+  },
+  {
+   "id": "kripton",
+   "name": "Криптон",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Имя значит «скрытый».",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Kr",
+    "number": 36
+   }
+  },
+  {
+   "id": "ksenon",
+   "name": "Ксенон",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Доказал, что и благородный газ может дать соединение.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Xe",
+    "number": 54
+   }
+  },
+  {
+   "id": "radon",
+   "name": "Радон",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Радиоактивный газ, который выходит из земли.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Rn",
+    "number": 86
+   }
+  },
+  {
+   "id": "vodorod",
+   "name": "Водород",
+   "subject": "Химия",
+   "quarter": 2,
+   "kind": "вещь",
+   "one": "Самый лёгкий газ: горит, и получается вода.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "H",
+    "number": 1
+   }
+  },
+  {
+   "id": "grb",
+   "name": "Переходные металлы",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Побочные подгруппы: металлы середины таблицы, среди них железо и медь.",
+   "scene": null,
+   "src": "rsc"
+  },
+  {
+   "id": "med",
+   "name": "Медь",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Красный металл, который лучше почти всех ведёт ток.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Cu",
+    "number": 29
+   }
+  },
+  {
+   "id": "serebro",
+   "name": "Серебро",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Лучший проводник тока среди металлов.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Ag",
+    "number": 47
+   }
+  },
+  {
+   "id": "zoloto",
+   "name": "Золото",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Не ржавеет тысячи лет.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Au",
+    "number": 79
+   }
+  },
+  {
+   "id": "cink",
+   "name": "Цинк",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Вытесняет водород из кислоты; защищает железо от ржавчины.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Zn",
+    "number": 30
+   }
+  },
+  {
+   "id": "rtut",
+   "name": "Ртуть",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Металл, жидкий при комнатной температуре; пар ядовит.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Hg",
+    "number": 80
+   }
+  },
+  {
+   "id": "skandij",
+   "name": "Скандий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Экабор Менделеева: предсказан в 1871, найден в 1879.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Sc",
+    "number": 21
+   }
+  },
+  {
+   "id": "zhelezo",
+   "name": "Железо",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Ржавеет, магнитится и носит кислород в крови.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Fe",
+    "number": 26
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": "natriy",
+   "to": "sol",
+   "kind": "то же понятие",
+   "why": "натрий отдаёт электрон, и получается соль",
+   "src": "rsc"
+  },
+  {
+   "from": "hlor",
+   "to": "sol",
+   "kind": "то же понятие",
+   "why": "хлор забирает электрон, и получается соль",
+   "src": "rsc"
+  },
+  {
+   "from": "devi",
+   "to": "natriy",
+   "kind": "человек и время",
+   "why": "Дэви первым получил чистый натрий, 1807",
+   "src": "davy rsc"
+  },
+  {
+   "from": "devi",
+   "to": "kalij",
+   "kind": "человек и время",
+   "why": "Дэви первым получил калий, 1807",
+   "src": "davy rsc"
+  },
+  {
+   "from": "devi",
+   "to": "faradej",
+   "kind": "человек и время",
+   "why": "Фарадей начинал помощником Дэви в Королевском институте",
+   "src": "ri"
+  },
+  {
+   "from": "faradej",
+   "to": "indukciya",
+   "kind": "человек и время",
+   "why": "его опыт с магнитом и катушкой, 17 октября 1831",
+   "src": "faraday"
+  },
+  {
+   "from": "mendeleev",
+   "to": "periodzakon",
+   "kind": "человек и время",
+   "why": "первый листок с таблицей, 1869",
+   "src": "opyt1869"
+  },
+  {
+   "from": "mendeleev",
+   "to": "gallij",
+   "kind": "человек и время",
+   "why": "предсказал его за несколько лет как экаалюминий",
+   "src": "cr1875"
+  },
+  {
+   "from": "gallij",
+   "to": "periodzakon",
+   "kind": "то же понятие",
+   "why": "первое сбывшееся предсказание закона",
+   "src": "cr1875"
+  },
+  {
+   "from": "gallij",
+   "to": "natriy",
+   "kind": "то же понятие",
+   "why": "жёлтые линии натрия видны в том же окуляре",
+   "src": "nist"
+  },
+  {
+   "from": "tablica",
+   "to": "periodzakon",
+   "kind": "то же понятие",
+   "why": "таблица это закон, нарисованный клетками",
+   "src": "opyt1869"
+  },
+  {
+   "from": "gr1",
+   "to": "tablica",
+   "kind": "семья",
+   "why": "I группа, главная подгруппа",
+   "src": "rsc"
+  },
+  {
+   "from": "litij",
+   "to": "gr1",
+   "kind": "семья",
+   "why": "I группа, главная: 1 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "natriy",
+   "to": "gr1",
+   "kind": "семья",
+   "why": "I группа, главная: 1 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "kalij",
+   "to": "gr1",
+   "kind": "семья",
+   "why": "I группа, главная: 1 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "rubidij",
+   "to": "gr1",
+   "kind": "семья",
+   "why": "I группа, главная: 1 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "cezij",
+   "to": "gr1",
+   "kind": "семья",
+   "why": "I группа, главная: 1 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "francij",
+   "to": "gr1",
+   "kind": "семья",
+   "why": "I группа, главная: 1 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "gr2",
+   "to": "tablica",
+   "kind": "семья",
+   "why": "II группа, главная подгруппа",
+   "src": "rsc"
+  },
+  {
+   "from": "berillij",
+   "to": "gr2",
+   "kind": "семья",
+   "why": "II группа, главная: 2 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "magnij",
+   "to": "gr2",
+   "kind": "семья",
+   "why": "II группа, главная: 2 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "kalcij",
+   "to": "gr2",
+   "kind": "семья",
+   "why": "II группа, главная: 2 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "stroncij",
+   "to": "gr2",
+   "kind": "семья",
+   "why": "II группа, главная: 2 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "barij",
+   "to": "gr2",
+   "kind": "семья",
+   "why": "II группа, главная: 2 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "radij",
+   "to": "gr2",
+   "kind": "семья",
+   "why": "II группа, главная: 2 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "gr3",
+   "to": "tablica",
+   "kind": "семья",
+   "why": "III группа, главная подгруппа",
+   "src": "rsc"
+  },
+  {
+   "from": "bor",
+   "to": "gr3",
+   "kind": "семья",
+   "why": "III группа, главная: 3 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "alyuminij",
+   "to": "gr3",
+   "kind": "семья",
+   "why": "III группа, главная: 3 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "gallij",
+   "to": "gr3",
+   "kind": "семья",
+   "why": "III группа, главная: 3 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "indij",
+   "to": "gr3",
+   "kind": "семья",
+   "why": "III группа, главная: 3 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "tallij",
+   "to": "gr3",
+   "kind": "семья",
+   "why": "III группа, главная: 3 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "gr4",
+   "to": "tablica",
+   "kind": "семья",
+   "why": "IV группа, главная подгруппа",
+   "src": "rsc"
+  },
+  {
+   "from": "uglerod",
+   "to": "gr4",
+   "kind": "семья",
+   "why": "IV группа, главная: 4 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "kremnij",
+   "to": "gr4",
+   "kind": "семья",
+   "why": "IV группа, главная: 4 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "germanij",
+   "to": "gr4",
+   "kind": "семья",
+   "why": "IV группа, главная: 4 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "olovo",
+   "to": "gr4",
+   "kind": "семья",
+   "why": "IV группа, главная: 4 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "svinec",
+   "to": "gr4",
+   "kind": "семья",
+   "why": "IV группа, главная: 4 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "gr5",
+   "to": "tablica",
+   "kind": "семья",
+   "why": "V группа, главная подгруппа",
+   "src": "rsc"
+  },
+  {
+   "from": "azot",
+   "to": "gr5",
+   "kind": "семья",
+   "why": "V группа, главная: 5 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "fosfor",
+   "to": "gr5",
+   "kind": "семья",
+   "why": "V группа, главная: 5 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "myshyak",
+   "to": "gr5",
+   "kind": "семья",
+   "why": "V группа, главная: 5 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "surma",
+   "to": "gr5",
+   "kind": "семья",
+   "why": "V группа, главная: 5 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "vismut",
+   "to": "gr5",
+   "kind": "семья",
+   "why": "V группа, главная: 5 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "gr6",
+   "to": "tablica",
+   "kind": "семья",
+   "why": "VI группа, главная подгруппа",
+   "src": "rsc"
+  },
+  {
+   "from": "kislorod",
+   "to": "gr6",
+   "kind": "семья",
+   "why": "VI группа, главная: 6 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "sera",
+   "to": "gr6",
+   "kind": "семья",
+   "why": "VI группа, главная: 6 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "selen",
+   "to": "gr6",
+   "kind": "семья",
+   "why": "VI группа, главная: 6 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "tellur",
+   "to": "gr6",
+   "kind": "семья",
+   "why": "VI группа, главная: 6 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "polonij",
+   "to": "gr6",
+   "kind": "семья",
+   "why": "VI группа, главная: 6 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "gr7",
+   "to": "tablica",
+   "kind": "семья",
+   "why": "VII группа, главная подгруппа",
+   "src": "rsc"
+  },
+  {
+   "from": "ftor",
+   "to": "gr7",
+   "kind": "семья",
+   "why": "VII группа, главная: 7 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "hlor",
+   "to": "gr7",
+   "kind": "семья",
+   "why": "VII группа, главная: 7 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "brom",
+   "to": "gr7",
+   "kind": "семья",
+   "why": "VII группа, главная: 7 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "iod",
+   "to": "gr7",
+   "kind": "семья",
+   "why": "VII группа, главная: 7 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "astat",
+   "to": "gr7",
+   "kind": "семья",
+   "why": "VII группа, главная: 7 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "gr8",
+   "to": "tablica",
+   "kind": "семья",
+   "why": "VIII группа, главная подгруппа",
+   "src": "rsc"
+  },
+  {
+   "from": "gelij",
+   "to": "gr8",
+   "kind": "семья",
+   "why": "VIII группа, главная: 2 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "neon",
+   "to": "gr8",
+   "kind": "семья",
+   "why": "VIII группа, главная: 8 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "argon",
+   "to": "gr8",
+   "kind": "семья",
+   "why": "VIII группа, главная: 8 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "kripton",
+   "to": "gr8",
+   "kind": "семья",
+   "why": "VIII группа, главная: 8 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "ksenon",
+   "to": "gr8",
+   "kind": "семья",
+   "why": "VIII группа, главная: 8 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "radon",
+   "to": "gr8",
+   "kind": "семья",
+   "why": "VIII группа, главная: 8 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "grb",
+   "to": "tablica",
+   "kind": "семья",
+   "why": "побочные подгруппы",
+   "src": "rsc"
+  },
+  {
+   "from": "med",
+   "to": "grb",
+   "kind": "семья",
+   "why": "I группа, побочная",
+   "src": "rsc"
+  },
+  {
+   "from": "serebro",
+   "to": "grb",
+   "kind": "семья",
+   "why": "I группа, побочная",
+   "src": "rsc"
+  },
+  {
+   "from": "zoloto",
+   "to": "grb",
+   "kind": "семья",
+   "why": "I группа, побочная",
+   "src": "rsc"
+  },
+  {
+   "from": "cink",
+   "to": "grb",
+   "kind": "семья",
+   "why": "II группа, побочная",
+   "src": "rsc"
+  },
+  {
+   "from": "rtut",
+   "to": "grb",
+   "kind": "семья",
+   "why": "II группа, побочная",
+   "src": "rsc"
+  },
+  {
+   "from": "skandij",
+   "to": "grb",
+   "kind": "семья",
+   "why": "III группа, побочная",
+   "src": "rsc"
+  },
+  {
+   "from": "zhelezo",
+   "to": "grb",
+   "kind": "семья",
+   "why": "VIII группа, побочная",
+   "src": "rsc"
+  },
+  {
+   "from": "vodorod",
+   "to": "tablica",
+   "kind": "семья",
+   "why": "первая клетка; в одних таблицах над литием, в других над фтором",
+   "src": "rsc"
+  },
+  {
+   "from": "litij",
+   "to": "natriy",
+   "kind": "семья",
+   "why": "сосед снизу, бурнее",
+   "src": "rsc"
+  },
+  {
+   "from": "natriy",
+   "to": "kalij",
+   "kind": "семья",
+   "why": "сосед снизу, бурнее",
+   "src": "rsc"
+  },
+  {
+   "from": "kalij",
+   "to": "rubidij",
+   "kind": "семья",
+   "why": "сосед снизу, ещё бурнее",
+   "src": "rsc"
+  },
+  {
+   "from": "rubidij",
+   "to": "cezij",
+   "kind": "семья",
+   "why": "сосед снизу",
+   "src": "rsc"
+  },
+  {
+   "from": "alyuminij",
+   "to": "gallij",
+   "kind": "семья",
+   "why": "клетка прямо под алюминием, поэтому «экаалюминий»",
+   "src": "rsc"
+  },
+  {
+   "from": "ftor",
+   "to": "hlor",
+   "kind": "семья",
+   "why": "сосед снизу",
+   "src": "rsc"
+  },
+  {
+   "from": "hlor",
+   "to": "brom",
+   "kind": "семья",
+   "why": "сосед снизу, уже жидкость",
+   "src": "rsc"
+  },
+  {
+   "from": "brom",
+   "to": "iod",
+   "kind": "семья",
+   "why": "сосед снизу, уже твёрдый",
+   "src": "rsc"
+  },
+  {
+   "from": "kremnij",
+   "to": "germanij",
+   "kind": "семья",
+   "why": "клетка под кремнием, поэтому «экасилиций»",
+   "src": "rsc"
+  }
+ ]
+}

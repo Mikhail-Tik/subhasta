@@ -1,0 +1,48 @@
+/* «Сетка» (src/setka): связь ведёт к существующему узлу и говорит, чем связаны; от узла не больше пяти дорог; клетки стоят как в ящике. */
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { faults, groupOf, isGroup, lights, members, MOST, NET, type Net, node, roads } from '../src/setka/net';
+import { CELLS, cellBy, kin, nearest, outer, ROWS } from '../src/setka/table';
+import { TRENDS } from '../src/setka/trend';
+import { natriy } from '../src/znat/natriy';
+import { byId } from '../src/klass/lessons';
+import { setkaAt } from '../src/open/places';
+import seats from '../src/setka/case.json';
+
+describe('сетка связей', () => {
+  it('каждая связь ведёт к узлу, у каждой есть причина и источник', () => { expect(faults(NET)).toEqual([]); });
+  it('проверка видит связь в никуда, связь без причины и без источника', () => {
+    const bad: Net = { ...NET, links: [{ from: 'natriy', to: 'nigde', kind: 'семья', why: 'x', src: 'rsc' }, { from: 'natriy', to: 'hlor', kind: 'семья', why: ' ', src: '' }] };
+    expect(faults(bad)).toHaveLength(3);
+  });
+  it('от любого узла видно от одной до пяти дорог, сам на себя никто не ссылается', () => {
+    for (const n of NET.nodes) { const r = roads(n); expect(r.length, n.id).toBeLessThanOrEqual(MOST); if (!isGroup(n) && NET.links.some((l) => l.from === n.id || l.to === n.id)) expect(r.length, n.id).toBeGreaterThan(0); for (const x of r) { expect(x.to.id).not.toBe(n.id); expect(x.why.length, `${n.id} → ${x.to.id}: ${x.why}`).toBeGreaterThan(3); expect(x.why.length, x.why).toBeLessThanOrEqual(80); } }
+  });
+  it('от натрия первой идёт семья, второй готовый урок; сосед снизу не назван сверху', () => {
+    const r = roads(node('natriy')!); expect(r[0]!.to.id).toBe('gr1'); expect(r[1]!.to.id).toBe('gallij');
+    const k = roads(node('kalij')!, 99).find((x) => x.to.id === 'natriy')!; expect(k.why).toBe('сосед сверху');
+  });
+  it('готовая сцена узла есть среди уроков', () => { for (const n of NET.nodes) if (n.scene && !n.budet) expect(byId(n.scene), n.id).toBeTruthy(); });
+  it('тексты короткие и без длинных тире', () => { for (const n of NET.nodes) { expect(n.one.length, n.id).toBeLessThanOrEqual(120); expect(/[—–]/.test(n.one + n.name), n.id).toBe(false); } for (const l of NET.links) expect(/[—–]/.test(l.why), l.why).toBe(false); });
+});
+describe('таблица', () => {
+  it('клетки стоят так же, как в нарисованном ящике', () => {
+    const py = readFileSync('tools/setka/case.py', 'utf8'), drawn = [...py.slice(py.indexOf('ROWS = ['), py.indexOf(']\nORDER')).matchAll(/'([^']+)'/g)].map((m) => m[1]);
+    expect(drawn).toEqual([...ROWS]); for (const s of [seats.l, seats.p]) expect(s.dx * s.aspect).toBeCloseTo(s.dy, 3);
+  });
+  it('номера идут подряд и сходятся с узлами', () => {
+    const line = CELLS.map((c) => c.number); expect([...line].sort((a, b) => a - b)).toEqual(line); expect(cellBy('Hf')!.number).toBe(72); expect(cellBy('Og')!.number).toBe(118); expect(new Set(CELLS.map((c) => c.sign)).size).toBe(90);
+    for (const n of NET.nodes) if (n.cell) { const c = cellBy(n.cell.sign); expect(c?.number, n.id).toBe(n.cell.number); expect(c?.name, n.id).toBe(n.name); }
+  });
+  it('семья в ящике и семья в сетке одна и та же', () => {
+    expect(lights('Na')).toEqual(['Li', 'Na', 'K', 'Rb', 'Cs', 'Fr']); expect(lights('Cu')).toEqual(['Cu', 'Ag', 'Au', 'Rg']); expect(lights('H')).toEqual(['H']); expect(lights('Ga')).toEqual(['B', 'Al', 'Ga', 'In', 'Tl', 'Nh']);
+    for (const n of NET.nodes) { const g = groupOf(n), c = n.cell && cellBy(n.cell.sign); if (g && c?.main) { expect(g.id).toBe(`gr${c.group}`); const all = kin(c).map((x) => x.sign); for (const m of members(g)) expect(all).toContain(m.cell!.sign); } }
+    expect(outer(cellBy('He')!)).toBe(2); expect(outer(cellBy('Cl')!)).toBe(7); expect(outer(cellBy('Na')!)).toBe(natriy.cell!.shells.at(-1)); expect(cellBy('Na')!.period).toBe(natriy.cell!.shells.length);
+  });
+  it('палец находит ближайшую клетку', () => { expect(nearest(.5, 2.5)!.sign).toBe('Na'); expect(nearest(2.4, 4.7)!.sign).toBe('Ga'); expect(nearest(3.5, .4)).toBeUndefined(); });
+  it('числа семьи те же, что в карточке натрия, и у каждой семьи есть источник', () => {
+    const table = natriy.more.find((c) => c.table)!.table!; for (const [sign, t, , say] of table.rows) { const n = NET.nodes.find((x) => x.cell?.sign === sign)!, r = TRENDS.gr1!.rows[n.id]!; expect([r.t, r.say], sign).toEqual([t, say]); }
+    for (const [g, t] of Object.entries(TRENDS)) { expect(Object.keys(t.rows).sort()).toEqual(members(node(g)!).map((n) => n.id).sort()); for (const s of t.src.split(' ')) expect(NET.sources[s], s).toBeTruthy(); }
+  });
+});
+it('адрес сетки свой, похожие не подходят', () => { expect(setkaAt('#setka')).toBe(true); expect(setkaAt('#setka/natriy')).toBe(true); expect(setkaAt('#setkas')).toBe(false); });
