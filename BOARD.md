@@ -8530,8 +8530,8 @@
 - note: после трёх проб остановился на части А. Код `f62c1dae`, [кадры и сравнение](chrono/briefs/gonets-vid/shag-1/README.md). Кадр уступает образцу по материалам и силуэтам. По заданию Михаила [шаг 1б от 21f572ff](chrono/briefs/gonets-vid/shag-1b/README.md) на просмотре. Галоп со звуком, карточка и пять сравнений в своей ветке. Обе проверки urok прошли. Дистанция восемь метров выдержана только для пешего строя. [Шаг 1в от 520bae7e](chrono/briefs/gonets-vid/shag-1v/README.md) на просмотре. Код `297a0ab6`. Кадр Cycles и страница близки, сама цель пока читается как игра. Один вид весит 2,15 МБ, в кадре 427 212 треугольников. Остановился до решения Михаила. Без анимации и слияния.
 - owner: Codex · 2027-01-02 UTC
 - branch: codex/gonets-vid · по указанию Михаила только в свою ветку
-- files: `chrono/src/field3d/courier/**`, `chrono/src/znat/kon.ts`, одна запись в списке карточек `chrono/tests/znat.test.ts`, `chrono/tests/courier-vid.test.ts`, `chrono/tools/courier-vid.mjs`, `chrono/briefs/gonets-vid/shag-1/**`, `chrono/briefs/gonets-vid/shag-1b/**`, `chrono/briefs/gonets-vid/shag-1v/**`, `chrono/tools/courier-vid/**`.
-- accept: 1в — кадр из Cycles, страница, натрий, телефон и стоимость отрезка. Без слияния.
+- files: `chrono/src/field3d/courier/**`, `chrono/src/znat/kon.ts`, одна запись в списке карточек `chrono/tests/znat.test.ts`, `chrono/tests/courier-vid.test.ts`, `chrono/tools/courier-vid.mjs`, `chrono/briefs/gonets-vid/shag-1/**`, `chrono/briefs/gonets-vid/shag-1b/**`, `chrono/briefs/gonets-vid/shag-1v/**`, `chrono/tools/courier-vid/**`. По поручению Михаила расширено на `chrono/briefs/gonets-vid/noch/**`, `chrono/tests/courier-*.test.ts`, `chrono/tools/courier-night.mjs`.
+- accept: 1в — кадр из Cycles, страница, натрий, телефон и стоимость отрезка. Без слияния. Ночной этап от `ab8377b0` — сверка источников, разговоры, доступ к трубе, осмотр ружья, сумка, дорога до вручения, визуальная проверка и тесты. Только ветка гонца.
 
 ### G-8 P1 Торжок · утро 16 (28) августа 1812 года: Гришка видит Кутузова
 - status: claimed
