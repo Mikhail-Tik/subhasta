@@ -5,6 +5,7 @@
 import './setka.css';
 import '../ui/styles/fonts.css';
 import { card } from '../znat/card';
+import { litiy } from '../znat/litiy';
 import { natriy } from '../znat/natriy';
 import type { Thing } from '../znat/thing';
 import { nb } from '../klass/html';
@@ -18,7 +19,7 @@ import lLit from './plates/l-lit.webp';
 import pDark from './plates/p-dark.webp';
 import pLit from './plates/p-lit.webp';
 
-const CARDS: Readonly<Record<string, Thing>> = { natriy };
+const CARDS: Readonly<Record<string, Thing>> = { natriy, litij: litiy };
 const PLATES = { l: { ...seats.l, dark: lDark, lit: lLit }, p: { ...seats.p, dark: pDark, lit: pLit } };
 type View = { at: 'table'; sign?: string } | { at: 'family'; id: string; own?: string } | { at: 'thing'; id: string };
 type Box = { x: number; y: number; w: number };

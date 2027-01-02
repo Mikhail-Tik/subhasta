@@ -258,9 +258,8 @@
    "quarter": 4,
    "kind": "вещь",
    "one": "Самый лёгкий металл: плывёт по воде и шипит, но не горит.",
-   "scene": "litij",
+   "scene": "litiy",
    "src": "rsc trend",
-   "budet": true,
    "cell": {
     "sign": "Li",
     "number": 3

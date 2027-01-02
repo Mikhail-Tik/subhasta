@@ -4,7 +4,7 @@ Written by `tools/rights_registry.py` from the harvest records; do not edit by h
 
 Original project illustrations are listed separately by origin and file digest in the JSON. For these files, “open” refers to the project’s right to use its own output. It does not grant a public licence to third parties.
 
-**434 pictures**: 434 open, 0 to check, 0 without a file; 157 web copies of 2000 px or more, 235 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
+**440 pictures**: 440 open, 0 to check, 0 without a file; 159 web copies of 2000 px or more, 237 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
 
 | Picture | Institution | Rights, as the institution gives them | Web copy | Used in |
 |---|---|---|---|---|
@@ -68,6 +68,7 @@ Original project illustrations are listed separately by origin and file digest i
 | [Der Raucher. Sammlung Morosoff, Moskau](https://archive.org/details/cezanneundseinkr00meie) · Paul Cézanne | J. Meier-Graefe, Cézanne und sein Kreis, München, 1918, с. 1 | archive.org: a plate printed in Munich in 1918 after a painting by Paul Cézanne (1839–1906) — public domain by | 760×966, 211 KB | chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова) |
 | Первый экран, вход «Галлий»: окуляр, две фиолетовые линии галлия рядом с синими  | ChronoGlobe | Made in this project: drawn by chrono/tools/open-art.py from the wavelengths and the prism of the gallium scen | 1920×800, 14 KB | chrono/src/open (ChronoGlobe, первый экран) |
 | Первый экран, вход «Гонец»: рассвет на дороге из Бородина | ChronoGlobe | Made in this project: a frame of the courier's scene (codex/astra-g2, chrono/briefs/astra-g2/shag-7/sun-after. | 1200×540, 60 KB | chrono/src/open (ChronoGlobe, первый экран) |
+| «8 класс», урок «Литий»: ломтик в пинцете над чашей | ChronoGlobe | Made in this project: a frame of the sodium scene (chrono/src/alkali) drawn by ChronoGlobe | 1200×600, 35 KB | chrono/src/klass (ChronoGlobe, 8 класс) |
 | «8 класс», урок «Натрий»: ломтик в пинцете над чашей | ChronoGlobe | Made in this project: a frame of the sodium scene (chrono/src/alkali) drawn by ChronoGlobe | 1200×600, 68 KB | chrono/src/klass (ChronoGlobe, 8 класс) |
 | Лаборатория Ломоносова: цвет вещей у стола | ChronoGlobe | Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (M | 4096×4096, 808 KB | chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова) |
 | Лаборатория Ломоносова: цвет зала | ChronoGlobe | Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (M | 4096×4096, 1284 KB | chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова) |

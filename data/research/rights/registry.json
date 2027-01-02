@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 434,
-  "open": 434,
+  "pictures": 440,
+  "open": 440,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
-  "at_least_2000px": 157,
-  "original_at_least_2000px": 235
+  "at_least_2000px": 159,
+  "original_at_least_2000px": 237
  },
  "pictures": [
   {
@@ -1052,6 +1052,22 @@
    "w": 1200,
    "h": 540,
    "kb": 60,
+   "status": "open"
+  },
+  {
+   "key": "klass-litiy",
+   "file": "chrono/src/klass/litiy.webp",
+   "used": [
+    "chrono/src/klass (ChronoGlobe, 8 класс)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: a frame of the sodium scene (chrono/src/alkali) drawn by ChronoGlobe",
+   "title": "«8 класс», урок «Литий»: ломтик в пинцете над чашей",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 1200,
+   "h": 600,
+   "kb": 35,
    "status": "open"
   },
   {

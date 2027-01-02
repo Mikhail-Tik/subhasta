@@ -10,6 +10,7 @@ import { arrange, type Move, moved, packMoves, readMoves, unpackMoves } from '..
 import { readSaved } from '../src/klass/store';
 import { questions } from '../src/gallium/questions';
 import { onShelf, SCENES, sceneOf } from '../src/klass/scenes';
+import { litiy } from '../src/znat/litiy';
 import { natriy } from '../src/znat/natriy';
 import { klassAt, PLACES } from '../src/open/places';
 
@@ -44,7 +45,7 @@ describe('уроки', () => {
   });
   it('картинкой в каталоге стоит только урок, у которого есть сцена', () => {
     const cards = PROGRAMME.filter((x) => onShelf(x));
-    expect(cards.map((x) => x.id)).toEqual(['gallij', 'gonets', 'shchelochnye']);
+    expect(cards.map((x) => x.id)).toEqual(['gallij', 'gonets', 'shchelochnye', 'litiy']);
     for (const x of cards) expect(sceneOf(x), x.id).toBeDefined();
     /* убрали сцену — картинка ушла, остались ли у урока задания, не важно */
     for (const x of LESSONS) expect(onShelf(x, { ...SCENES, [x.id]: undefined }), x.id).toBe(false);
@@ -75,6 +76,12 @@ describe('уроки', () => {
     expect(k[3]!.q).toContain(natriy.must.formula!.text);
     expect(inside(4 / 2, k[3]!.a!)).toBe(true);
   });
+  it('«Литий»: числа заданий те же, что на карточке металла', () => {
+    const k = LESSONS.find((x) => x.id === 'litiy')!.tasks, [dens, melt] = litiy.must.figures.map((f) => f.value), n = (s: string): number => Number(s.replace(',', '.'));
+    expect(k[0]!.q).toContain(melt); expect(inside(n(melt!) - 100, k[0]!.a!)).toBe(true);
+    expect(k[2]!.q).toContain(dens); expect(k[2]!.q).toContain(natriy.must.figures[0]!.value); expect(n(dens!) < .8 && n(natriy.must.figures[0]!.value) > .8).toBe(true);
+    expect(k[3]!.q).toContain(litiy.must.formula!.text); expect(inside(2 * Math.round(n(litiy.cell!.mass)), k[3]!.a!)).toBe(true);
+  });
   it('«Галлий»: вопросы и подсказки урока слово в слово из сцены, ответы те же', () => {
     const own = LESSONS.find((x) => x.id === 'gallij')!.tasks, from = (['oxide', 'hand', 'mass', 'period', 'outer'] as const).map((k) => questions[k]!);
     expect(own.map((k) => [k.q, k.hint])).toEqual(from.map((k) => [k.ask, k.common]));
@@ -102,11 +109,11 @@ describe('коды', () => {
     for (const bad of ['4812-31-8', '4812-30-9', '4813-31-9', '4812-32-0', '4812-331', '', '9999-1-7']) expect(readResult(bad), bad).toBeUndefined();
   });
   it('подготовка к контрольной узнаёт свои уроки по коду', () => {
-    expect(prepCode(LESSONS)).toBe('5013');
+    expect(prepCode(LESSONS)).toBe('5029');
     expect(workAt('5007')!.tasks).toHaveLength(15);
     expect(workAt('5003')!.tasks).toHaveLength(10);
     expect(workAt('5002')!.tasks.every((k) => k.from.id === 'element')).toBe(true);
-    for (const no of ['5000', '5016', '9999', '1234', '481']) expect(workAt(no), no).toBeUndefined();
+    for (const no of ['5000', '5032', '9999', '1234', '481']) expect(workAt(no), no).toBeUndefined();
     expect(readResult(resultCode('5003', 1023))!.bits).toBe(1023);
   });
   it('число пишут и через запятую; пустое и слова не ответ', () => {
