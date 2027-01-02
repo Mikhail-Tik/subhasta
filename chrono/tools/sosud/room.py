@@ -513,7 +513,10 @@ def plates(out, jobs, scale, spp):
                 seen(('hand',)); key = 'hand-%s%d' % (job[1], i); shoot(out, key, cam, int(spp * .6), scale * .66, bounds('hand', cam), True, at=list(g), t=t)
                 # what the arm takes from the table's light, small and soft
                 seen(still); shoot(out, 'dark-%s%d' % (job[1], i), cam, 24, .11, None, at=list(g), t=t)
-        if job == 'window': only_light('candle'); seen(still); shoot(out, 'window', cam, spp, scale, [.36, .62, .56, .93])
+        if job == 'window':                   # the same pane, without the painter's lamps in it
+            only_light('candle'); seen(still)
+            for n in ('sidelight', 'second'): bpy.data.objects[n].visible_glossy = False
+            shoot(out, 'window', cam, spp, scale, [.36, .60, .625, .96])
         if job == 'plain': seen(still); shoot(out, 'dark-none', cam, 24, .11)
 
 

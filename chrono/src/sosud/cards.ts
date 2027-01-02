@@ -43,14 +43,16 @@ vec3 undo(vec3 c) { return c * c * c * 9.1; }
 vec2 at(vec4 rect) { vec4 q = seat * vec4(Q, 1.); return (q.xy / q.w * .5 + .5 - rect.xy) / (rect.zw - rect.xy); }
 /* свет вещи уже умножен на её плотность: блик на стекле прозрачен и всё же светит */
 vec4 card(sampler2D m, vec2 u) { vec4 c = texture2D(m, u); vec2 e = step(vec2(0.), u) * step(u, vec2(1.)); return vec4(undo(c.rgb) * smoothstep(0., .02, c.a), c.a) * e.x * e.y; }
+/* плотная вещь хранит свой цвет до самого края, плотность умножается здесь */
+vec4 solid(sampler2D m, vec2 u) { vec4 c = texture2D(m, u); vec2 e = step(vec2(0.), u) * step(u, vec2(1.)); return vec4(undo(c.rgb) * c.a, c.a) * e.x * e.y; }
 ${NOISE}`;
 export const OVER: T.ShaderMaterialParameters = { transparent: true, depthTest: false, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor };
 
 /** карта с одной или двумя картинами одного места; `mix` ведёт от первой ко второй, `grain` темнит медь крупинками, а не ровной шторкой */
 export function card(key: string, a: T.Texture, depth: T.Vector3, order: number, second?: T.Texture, grain = false): T.Mesh<T.BufferGeometry, T.ShaderMaterial> {
-  const rect = entry(key).rect, u: Record<string, T.IUniform> = { seat: { value: VIEW }, rect: { value: new T.Vector4(...rect) }, A: { value: a }, B: { value: second ?? a }, mix_: { value: 0 }, show: { value: 1 }, light: { value: 1 }, metal: { value: 0 } };
+  const rect = entry(key).rect, u: Record<string, T.IUniform> = { seat: { value: VIEW }, rect: { value: new T.Vector4(...rect) }, A: { value: a }, B: { value: second ?? a }, mix_: { value: 0 }, show: { value: 1 }, light: { value: 1 }, metal: { value: 0 } }, solid = /^(hand|beam|pan|hook|twee)/.test(key);
   const m = new T.ShaderMaterial({ uniforms: u, vertexShader: VERTEX, ...OVER, fragmentShader: /* glsl */ `${TAKE} uniform vec4 rect; uniform sampler2D A, B; uniform float mix_, show, light, metal;
-void main() { vec2 u = at(rect); vec4 a = card(A, u), b = card(B, u); float k = ${grain ? 'smoothstep(-.16, .16, mix_ * 1.32 - .16 - (noise(u * vec2(46., 104.)) * .6 + .4 * (1. - u.y * 2.2)))' : 'mix_'};
+void main() { vec2 u = at(rect); vec4 a = ${solid ? 'solid' : 'card'}(A, u), b = ${solid ? 'a' : 'card(B, u)'}; float k = ${grain ? 'smoothstep(-.16, .16, mix_ * 1.32 - .16 - (noise(u * vec2(46., 104.)) * .6 + .4 * (1. - u.y * 2.2)))' : 'mix_'};
   vec4 c = mix(a, b, clamp(k, 0., 1.)); ${grain ? 'float cu = smoothstep(.006, .05, abs(a.r - b.r)); c.rgb += cu * metal * vec3(1.1, .62, .22);' : ''}
   gl_FragColor = vec4(c.rgb * light, c.a) * show; }` });
   const o = new T.Mesh(quad(rect, depth), m); o.renderOrder = order; o.frustumCulled = false; o.matrixAutoUpdate = false; return o;
