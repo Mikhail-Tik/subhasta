@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v415 (2 Jan 2027) · ChronoGlobe, KLASS-5 · The net, second version: numbers for all eight main groups, a lower tier with the lanthanides and actinides, roads from the cards, hidden**. The author said «Да, обнови сетку» on 2 Jan.
+  Each family shows when its elements melt (group VIII: boil) and what changes downwards (`setka/trend.ts`), every number from that element's RSC page. Carbon and arsenic turn straight to vapour, so their number stands in words.
+  Under the table a drawer with brass knobs opens the lower tier (`?all#setka/yarus`, `setka/yarus.ts`): 28 elements, one line each from RSC; the table is no smaller for it on a phone. The case is rendered anew, «Литий» is marked in it too.
+  In «Узнать больше» the neighbours lead to their places in the net (`setka/knots.ts`), even from inside a running scene; outside the net they open beside it. In `src/znat` only `card.ts` changed. A new column lights at once under the finger, only the old one fades.
+  Checks: TypeScript; 3,948 tests passed, one skipped, run in four parts; pack. The locked copy opened with a trial password at 390x844 and 1440x810: table, lower tier, «Литий» and «Натрий» with their scenes and back; «Галлий» with its scene at 390x844.
+  `npm run walk` in three parts: the old globe's first load is over its weight (3,624 KB over 1,500), as in `main` before. Once, with the three parts at the same time, the heap grew 43 MB over a budget of 40; run again beside `main` it passed in both (36 and 37 MB at the end).
+  Not checked: a real iPhone or Mac (smoothness, heat, Safari). Nothing removed.
 - **v414 (2 Jan 2027) · ChronoGlobe, SCI-9 · «Литий» beside «Натрий» in «8 класс» and in the net, hidden**. The author said «Да, ставь литий» on 2 Jan.
   Lesson `litiy` (n 5, class code 4836, five tasks, no teacher's sheet yet) stands after «Натрий» in the 4th quarter; the scene alone: `?all#litiy`. A dark bar cuts hard, the piece does not melt: it floats high, hisses, sheds its dark skin in patches to silver, and a finger drives it. Card in two layers, 8 sources.
   A metal is now a part of its own (`src/alkali/metal.ts`, `natriy.ts`, `litiy.ts`); how to add one: `src/alkali/README.md`. In the net the cell Li is live: its door, its card, the road to «Натрий» and back (`setka/door.ts`; the node in `uzly.json` and in the «Карта» data behind it).
