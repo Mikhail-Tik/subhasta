@@ -25,6 +25,23 @@ export class Lesson {
   private clockwise=0;
   get cranking(){ return this.stage==='generator'; }
   get spun(){ return this.arc>=Math.PI*2 && this.clockwise===3; }
+  private sent=false;
+  completion(elapsed:number) {
+    if(this.stage!=='end' || this.sent) return;
+    this.sent=true;
+    return {v:1,id:'strelka',done:true,sec:Math.round(elapsed),data:{prognoz:this.hits,iz:3}};
+  }
+  returnMagnet() {
+    if(!this.cranking) return;
+    this.stage='switch';
+    this.lab.magnet.strength=1;
+    this.lab.magnet.tip=outer-17;
+    this.lab.step(0);
+    this.run(1.4,t=>{
+      this.lift=1-ease(t);
+      if(t===1) this.stage='hold';
+    });
+  }
   private entered=false;
   private stopped=false;
   private queue:{duration:number; at:(t:number)=>void}[]=[];
@@ -46,7 +63,7 @@ export class Lesson {
         return [prompts[this.question],(this.question+1)+' из 3 · '+(checking?'Сравни с меткой':'Поставь метку на стекле'),
           checking || this.mark===undefined?undefined:actions[this.question]];
       }
-      case 'end': return [''];
+      case 'end': return ['В розетке напряжение меняет знак, как при вращении магнита в генераторе'];
       case 'single': return ['Запомни размах стрелки',load,'Вдвинуть ровно'];
       case 'pass': return [this.lab.coil.turns===87?'Отметим крайнее положение':'Сравни с тонкой чертой',load];
       case 'more': return ['Что изменится, если добавить витки?',load,'Удвоить витки'];

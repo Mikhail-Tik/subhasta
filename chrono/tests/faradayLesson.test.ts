@@ -105,3 +105,10 @@ test('stop, withdrawal with south inside, rigid cart, actual scores',()=>{
   expect(predict([0,-1,0]).hits).toBe(2);
   expect(predict([1,0,-1]).hits).toBe(0);
 });
+test('one completion only, even after more free play',()=>{
+  const l=predict([0,-1,0]);
+  expect(l.completion(157.62)).toEqual({v:1,id:'strelka',done:true,sec:158,data:{prognoz:2,iz:3}});
+  slide(l,0);
+  expect(l.lab.needle.angle).toBeGreaterThan(.05);
+  expect(l.completion(189)).toBeUndefined();
+});

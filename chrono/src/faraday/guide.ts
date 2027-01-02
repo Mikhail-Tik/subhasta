@@ -11,6 +11,11 @@ export function guide(root:HTMLElement, lesson:Lesson, display:Awaited<ReturnTyp
   const h=box.querySelector('h2')!, hint=box.querySelector('small')!, act=box.querySelector('button')!;
   function wake(){ start(); display.wake(); }
   act.onclick=()=>{ lesson.action(); wake(); };
+  const back=document.createElement('button');
+  back.textContent='Вернуть магнит';
+  back.className='fa-return';
+  back.onclick=()=>{ lesson.returnMagnet(); wake(); };
+  box.append(back);
   const marks=([-1,0,1] as Mark[]).map(sign=>{
     const b=document.createElement('button');
     b.className='fa-mark';
@@ -33,6 +38,7 @@ export function guide(root:HTMLElement, lesson:Lesson, display:Awaited<ReturnTyp
         ? '<a target="_blank" rel="noopener" href="'+sources.pixii.url+'">Ипполит Пикси · 1832</a><span>Принцип действия</span>'
         : original;
     }
+    back.hidden=!lesson.cranking;
     root.dataset.stage=lesson.stage;
     h.textContent=title; hint.textContent=help;
     act.hidden=!action; act.textContent=action;

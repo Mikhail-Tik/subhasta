@@ -38,10 +38,18 @@ export async function faraday(host: HTMLElement) {
   const toggle=root.querySelector('button')!;
   toggle.addEventListener('click',()=>toggle.setAttribute('aria-pressed',String(sound.toggle())),{signal});
   const lesson=new Lesson(), {lab}=lesson;
+  let started=0, visibleTime=0;
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden && started){
+      visibleTime+=performance.now()-started;
+      started=0;
+    } else if(!document.hidden && !started) started=performance.now();
+  },{signal});
   let sync:(()=>void)|undefined;
   let speed=0, delay=0, time=0, paused=false;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   function frame(dt: number) {
+    if(!started && !document.hidden) started=performance.now();
     if (!paused) {
       time+=dt;
       const prior=lesson.stroke, cart=lesson.cart, rot=lesson.rotation, roll=lesson.roll;
@@ -55,6 +63,8 @@ export async function faraday(host: HTMLElement) {
       else sound.motion(prior+cart,lesson.stroke+lesson.cart,dt,!lesson.onCart);
       delay=(delay+dx)*Math.exp(-dt*23);
       sync?.();
+      const result=lesson.completion((visibleTime+(started?performance.now()-started:0))/1000);
+      if(result) window.dispatchEvent(new CustomEvent('urok-konec',{detail:result}));
     }
     return {stroke:lesson.stroke,cart:lesson.cart,onCart:lesson.onCart,lift:lesson.lift,rotation:lesson.rotation,turns:lab.coil.turns,reference:lesson.reference,roll:lesson.roll,pole:lab.magnet.pole,angle:lab.needle.angle, bend:Math.min(5,Math.max(-5,-delay*.17)),
       breath:reduced.matches ? 0 : .68*Math.sin(time*1.6)+.13*Math.sin(time*3.2),
