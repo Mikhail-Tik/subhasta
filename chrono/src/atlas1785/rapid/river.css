@@ -1,0 +1,8 @@
+.msta-rapid { position: fixed; inset: 0; background: #101818; color:#fff5df; }
+.msta-rapid canvas { width:100%; height:100%; display:block; }
+.msta-rapid::after { content:""; position:absolute; inset:0; pointer-events:none;
+  background: linear-gradient(180deg,rgba(8,15,17,.74),transparent 18%,transparent 77%,rgba(10,7,3,.47)),
+              radial-gradient(ellipse farthest-corner at 54% 41%,transparent 34%,rgba(14,13,9,.19) 67%,rgba(11,9,7,.64)); }
+.msta-rapid header { position:absolute; z-index:1; top: max(4vh,env(safe-area-inset-top)); left:5vw;
+  font: 600 clamp(24px,2.2vw,36px)/1.1 'Cormorant Garamond',serif; text-shadow:0 1px 4px #141713; }
+.msta-rapid header span { vertical-align:middle; font:500 clamp(12px,1.1vw,18px)/1.2 Manrope,sans-serif; }

@@ -35,6 +35,105 @@
    "original": "https://hdl.loc.gov/loc.gmd/g7000.ct000746",
    "rights": "Public domain by age (1776). Public Domain Mark 1.0 on the scan copy. See chrono/briefs/geografiya-karta/istochniki.md.",
    "used": "chrono/src/atlas1785/plate.ts (GEO-1, #karta-1785, overview and plate-0.bin to plate-2.bin)"
+  },
+  {
+   "key": "msta-forest_ground_04-n",
+   "file": "chrono/src/atlas1785/rapid/mats/forest_ground_04-n.webp",
+   "title": "Forest Ground 04 (normal map)",
+   "author": "Rob Tuytel, Rico Cilliers",
+   "inst": "Poly Haven",
+   "page": "https://polyhaven.com/a/forest_ground_04",
+   "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_nor_gl_1k.jpg",
+   "rights": "CC0 1.0 (https://polyhaven.com/license). Converted to WebP for this scene.",
+   "used": "chrono/src/atlas1785/rapid/ (GEO-6, #karta-1785, still reconstruction)"
+  },
+  {
+   "key": "msta-forest_ground_04",
+   "file": "chrono/src/atlas1785/rapid/mats/forest_ground_04.webp",
+   "title": "Forest Ground 04",
+   "author": "Rob Tuytel, Rico Cilliers",
+   "inst": "Poly Haven",
+   "page": "https://polyhaven.com/a/forest_ground_04",
+   "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_diff_1k.jpg",
+   "rights": "CC0 1.0 (https://polyhaven.com/license). Converted to WebP for this scene.",
+   "used": "chrono/src/atlas1785/rapid/ (GEO-6, #karta-1785, still reconstruction)"
+  },
+  {
+   "key": "msta-pines",
+   "file": "chrono/src/atlas1785/rapid/mats/pines.webp",
+   "title": "Misty Pines",
+   "author": "Greg Zaal",
+   "inst": "Poly Haven",
+   "page": "https://polyhaven.com/a/misty_pines",
+   "original": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/misty_pines_2k.hdr",
+   "rights": "CC0 1.0 (https://polyhaven.com/license). Converted to WebP for this scene.",
+   "used": "chrono/src/atlas1785/rapid/ (GEO-6, #karta-1785, still reconstruction)"
+  },
+  {
+   "key": "msta-rock_boulder_cracked-n",
+   "file": "chrono/src/atlas1785/rapid/mats/rock_boulder_cracked-n.webp",
+   "title": "Rock Boulder Cracked (normal map)",
+   "author": "Dario Barresi, Dimitrios Savva",
+   "inst": "Poly Haven",
+   "page": "https://polyhaven.com/a/rock_boulder_cracked",
+   "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_cracked/rock_boulder_cracked_nor_gl_1k.jpg",
+   "rights": "CC0 1.0 (https://polyhaven.com/license). Converted to WebP for this scene.",
+   "used": "chrono/src/atlas1785/rapid/ (GEO-6, #karta-1785, still reconstruction)"
+  },
+  {
+   "key": "msta-rock_boulder_cracked",
+   "file": "chrono/src/atlas1785/rapid/mats/rock_boulder_cracked.webp",
+   "title": "Rock Boulder Cracked",
+   "author": "Dario Barresi, Dimitrios Savva",
+   "inst": "Poly Haven",
+   "page": "https://polyhaven.com/a/rock_boulder_cracked",
+   "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_boulder_cracked/rock_boulder_cracked_diff_1k.jpg",
+   "rights": "CC0 1.0 (https://polyhaven.com/license). Converted to WebP for this scene.",
+   "used": "chrono/src/atlas1785/rapid/ (GEO-6, #karta-1785, still reconstruction)"
+  },
+  {
+   "key": "msta-rough_linen-n",
+   "file": "chrono/src/atlas1785/rapid/mats/rough_linen-n.webp",
+   "title": "Rough Linen (normal map)",
+   "author": "colormass, Rico Cilliers",
+   "inst": "Poly Haven",
+   "page": "https://polyhaven.com/a/rough_linen",
+   "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_nor_gl_1k.jpg",
+   "rights": "CC0 1.0 (https://polyhaven.com/license). Converted to WebP for this scene.",
+   "used": "chrono/src/atlas1785/rapid/ (GEO-6, #karta-1785, still reconstruction)"
+  },
+  {
+   "key": "msta-rough_linen",
+   "file": "chrono/src/atlas1785/rapid/mats/rough_linen.webp",
+   "title": "Rough Linen",
+   "author": "colormass, Rico Cilliers",
+   "inst": "Poly Haven",
+   "page": "https://polyhaven.com/a/rough_linen",
+   "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_diff_1k.jpg",
+   "rights": "CC0 1.0 (https://polyhaven.com/license). Converted to WebP for this scene.",
+   "used": "chrono/src/atlas1785/rapid/ (GEO-6, #karta-1785, still reconstruction)"
+  },
+  {
+   "key": "msta-rough_wood-n",
+   "file": "chrono/src/atlas1785/rapid/mats/rough_wood-n.webp",
+   "title": "Rough Wood (normal map)",
+   "author": "Rob Tuytel",
+   "inst": "Poly Haven",
+   "page": "https://polyhaven.com/a/rough_wood",
+   "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_wood/rough_wood_nor_gl_1k.jpg",
+   "rights": "CC0 1.0 (https://polyhaven.com/license). Converted to WebP for this scene.",
+   "used": "chrono/src/atlas1785/rapid/ (GEO-6, #karta-1785, still reconstruction)"
+  },
+  {
+   "key": "msta-rough_wood",
+   "file": "chrono/src/atlas1785/rapid/mats/rough_wood.webp",
+   "title": "Rough Wood",
+   "author": "Rob Tuytel",
+   "inst": "Poly Haven",
+   "page": "https://polyhaven.com/a/rough_wood",
+   "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_wood/rough_wood_diff_1k.jpg",
+   "rights": "CC0 1.0 (https://polyhaven.com/license). Converted to WebP for this scene.",
+   "used": "chrono/src/atlas1785/rapid/ (GEO-6, #karta-1785, still reconstruction)"
   }
  ]
 }
