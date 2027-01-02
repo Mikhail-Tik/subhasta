@@ -191,8 +191,8 @@ def plate(which, file, width, samples):
         R.scene.render.film_transparent = True
     else:
         R.table()
-        R.coil()
-        R.instrument()
+        R.coil(live=True)
+        R.instrument(live=True)
         R.candle()
     R.shoot(file, width, samples, which)
 

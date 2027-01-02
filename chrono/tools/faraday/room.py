@@ -183,7 +183,7 @@ def post(x,y,z):
     box('Slot',(x,y,z+16.01),(4.4,.75,.065),brown,0,rng.random()*pi)
 
 
-def coil():
+def coil(live=False):
     at=(-L/2,0,0)
     for i,(w,h,z,m) in enumerate([(205,6,3,ebony),(207,1.1,6.5,brass),
                                   (205,6,10,walnut),(195,7,16,walnut),(191,1,19.7,ebony)]):
@@ -231,11 +231,16 @@ def coil():
             r=19.9
             start=V((x+rng.uniform(-4.2,4.2),-r*sin(a),height+r*cos(a)))
             wire('Fibre',[start,start+V((.2,-.3,.15)),start+V((rng.uniform(-.9,.9),-.56,.81))],.055,thread,True,0)
-    for x,y in [(-L+30,34),(-30,34)]:
-        post(x,y,20)
-        wire('Lead',[(x,0,height+18),(x+3,16,73),(x-4,26,52),(x,y,28)],1.1,copper,True)
-    wire('Connection A',[(-L+30,34,28),(-161,61,19),(-155,103,2),(-93,121,1),(-51,113,4),(-24,111,20)],1.08,copper,True)
-    wire('Connection B',[(-30,34,28),(-43,73,3),(-28,90,1),(10,72,4),(47,98,20)],1.08,copper,True)
+    if live:
+        from leads import CABLES, RADIUS, samples
+        for name, spline in zip(['Connection A', 'Connection B'], CABLES):
+            wire(name, samples(spline), RADIUS, copper, resolution=2)
+    else:
+        for x,y in [(-L+30,34),(-30,34)]:
+            post(x,y,20)
+            wire('Lead',[(x,0,height+18),(x+3,16,73),(x-4,26,52),(x,y,28)],1.1,copper,True)
+        wire('Connection A',[(-L+30,34,28),(-161,61,19),(-155,103,2),(-93,121,1),(-51,113,4),(-24,111,20)],1.08,copper,True)
+        wire('Connection B',[(-30,34,28),(-43,73,3),(-28,90,1),(10,72,4),(47,98,20)],1.08,copper,True)
     if __name__ == "__main__":
         magnet()
 
@@ -246,12 +251,13 @@ def magnet():
         ring('Scribed pole',(gap+d,0,height),rod-.04,.145,ebony,True)
 
 
-def instrument():
+def instrument(live=False):
+    from leads import POSTS
     x,y=18,149
     lathe('Foot',(x,y,0),[(.01,0),(62,0),(66,2),(66,6),(62,9),(60,13),(60,16),(.01,16)],ebony,radius=.9)
     for z,r in [(7,64),(14,60),(16,58)]:
         ring('Brass band',(x,y,z),r,1.1,brass)
-    for px,py in [(-24,111),(47,98)]:
+    for px,py in (POSTS if live else [(-24,111),(47,98)]):
         post(px,py,15)
     cylinder('Instrument',(x,y,16),57,21,brass,1)
     for z,r in [(18,57),(21,57),(33,57),(36,57)]:
