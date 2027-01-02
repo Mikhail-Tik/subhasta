@@ -105,7 +105,7 @@ export function camp(scene: T.Scene, u: Air, assets: Wardrobe, camera: T.Camera)
   scene.add(new T.Mesh(seat.done(), new T.MeshStandardMaterial({ vertexColors: true })));
   return (s: number, columnTime = s, warm = false, reactions?: Reactions, motion?: Motion[],queue?:Queue) => {
     light.intensity = 5.4 + .62 * Math.sin(11 * s) + .32 * Math.sin(19.8 * s + .47);
-    lowFires[0].intensity = 5.6 + .65 * Math.cos(9.3 * s);
+    lowFires[0].intensity = 3.9 + .5 * Math.cos(9.3 * s);
     lowFires[1].intensity = 6.6 + .72 * Math.sin(8.7 * s);
     rest(s, moving(columnTime, motion,queue), warm, reactions);
   };

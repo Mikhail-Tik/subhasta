@@ -92,8 +92,8 @@ describe('коды', () => {
   it('запись сцены: берём свою, чужую и непонятную нет', () => {
     const r = readEnd({ v: 1, id: 'gonets', done: true, sec: 214, data: { put_min: 4320, other: 'x' } }, 'gonets')!;
     const l = byId('gonets')!;
-    expect(isLesson(l) && l.echo!(r.data)).toBe('Твоя дорога заняла 3 суток.');
-    expect(isLesson(l) && l.echo!({ put_min: 1500 })).toBe('Твоя дорога заняла 1 сутки 1 час.');
+    expect(isLesson(l) && l.echo!(r.data)).toBe('Пакет ехал до государя 3 суток.');
+    expect(isLesson(l) && l.echo!({ put_min: 1500 })).toBe('Пакет ехал до государя 1 сутки 1 час.');
     expect(isLesson(l) && l.echo!({ put_min: 'x' })).toBe('');
     expect([readEnd(null, 'gonets'), readEnd({ v: 2, id: 'gonets' }, 'gonets'), readEnd({ v: 1, id: 'element' }, 'gonets')]).toEqual([undefined, undefined, undefined]);
     const own = { v: 1, id: 'gonets', done: false, sec: 9 };

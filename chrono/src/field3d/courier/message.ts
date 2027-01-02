@@ -1,0 +1,211 @@
+import './passage.css';
+import { dawn, retreat, sources } from './card';
+import { choices, reply, witness } from './crossings';
+import { well, lookout } from './way';
+import type { Guide } from './guide';
+
+const gaits=['Стой','Шаг','Рысь','Галоп'];
+const entry='Бородино  ·  рассвет 27 августа 1812 года';
+const question='Пока пакет у тебя, присмотрись к колонне. Куда идут солдаты?';
+const quote='«…я взял намерение отступить…» — из рапорта Кутузова государю. Богданович, т. 2, 1859, с. 230.';
+const original='Прочти рапорт целиком у Михайловского-Данилевского, ч. 2, 1840, с. 253–254.';
+const last='«…я взял намерение отступить…» · Богданович, т. 2, 1859, с. 230';
+const source='Михайловский-Данилевский, ч. 2, 1840, с. 253–254. Богданович, т. 2, 1859, с. 230.';
+const reconstruction='Имя гонца неизвестно. Его путь, погода, встречи, слова и передача пакета в Можайске — реконструкция. Доля пути и время до въезда в город относятся к сцене.';
+const acts=new Set(['Спешиться','В седло','Напоить','Зачерпнуть','Вернуть','Взять','Смотреть','Придержать']);
+
+export function textAt(g:Guide,detail:string) {
+  const j=g.journey, r=j.ride, w=r.water;
+  const n=g.progress, t=g.ending, x=r.x;
+  const place=x<13?'Бородино':g.atWater?'Колодец':g.ahead?'Пригорок':x>1015?'Можайск':x>=442&&x<472?'Мост':'Из Бородина';
+  const when=place+'  ·  27 августа 1812';
+  const spent=Math.floor(g.arrivalSeconds/60)+' мин '+g.arrivalSeconds%60+' с';
+  const where=g.touch&&g.elapsed>=10 ? place+(t?'  ·  в пути '+spent:'  ·  пройдено '+n+' % пути') : g.elapsed<10 ? entry : t ? when+'  ·  в пути '+spent
+    : when+'  ·  пройдено '+n+' % пути';
+  let sign='', words='';
+  if(g.elapsed<10){
+    if(g.showingHint)sign='В седло';
+    words=g.elapsed<5.1?'Ты гонец. У тебя пакет Кутузова.':'Государь ждёт донесения. Скачи к Можайску.';
+  } else if(t) {
+    if(g.offering)sign='Передать пакет';
+    words=t<4.92?'Отсюда пакет повезут дальше, к государю.':t<8?'Пакет передан. Войска уже отходят.':
+      t<13?'В пакете — донесение Кутузова государю. Вот его слова.':last;
+  } else if(j.noRoom) words='Здесь тесно. Чуть дальше будет место.';
+  else if(j.standing&&!g.atWater)sign='В седло';
+  else if(detail==='«'+well.person.first+'»')words='«Спасибо. Теперь я зачерпну».';
+  else if(detail.startsWith('«')) words=detail;
+  else if(detail===choices) sign=reply;
+  else if(g.atWater && r.speed<.04){
+    if (w.state==='full')sign='Напоить';
+    else if(w.state==='offer'&&w.age>=6)sign='Вернуть';
+    else if(!w.holding && !w.served)sign=j.standing?'Зачерпнуть':j.inSaddle?'Спешиться':'';
+    else if(detail==='В седло' && j.standing && r.elapsed-w.returned>5.76)sign=detail;
+  } else if(j.watch.observing)sign='Вернуть';
+  else if(g.ahead && !g.leavingHill && acts.has(detail)) sign=detail;
+  else if(g.stopped)sign='В дорогу';
+  else if(r.breathingOut>0)words='Конь выбился из сил. Дай ему отдышаться шагом.';
+  else if(g.change)words=gaits[g.pace];
+  return {where,words,sign};
+}
+
+// 30 August: Bogdanovich, vol. 2, 1859, p. 229–230 (same edition as above).
+export function farewell(g:Guide){
+  const water=g.journey.ride.water.served;
+  return 'Ты довёз его до Можайска. Дальше его повезут другие. В Петербурге донесение прочли 30 августа, через трое суток. '+
+    (g.overran?water?'Коня ты загнал, но напоил.':'Коня ты загнал и не напоил.':water?'Коня ты напоил и сберёг.':'Конь доехал без воды.');
+}
+
+export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>void, reset:()=>void, leaving:()=>void=()=>{}) {
+  const layer=document.createElement('section');
+  layer.className='cg-road';
+  const frame=window.frameElement;
+  const home=frame?.getAttribute('data-home');
+  layer.innerHTML=`
+    <button class="cg-date" title="О донесении и управлении · I"><span></span><i>i</i></button>
+    <button class="cg-back"></button>
+    <div class="cg-words" aria-live="polite"></div>
+    <button class="cg-sign"><svg viewBox="0 0 20 30" aria-hidden="true">
+      <rect x="1" y="1" width="18" height="28" rx="9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M3 13V10Q3 4 9 3V13Z" fill="currentColor"/></svg><span></span><kbd>E</kbd></button>
+    <div class="cg-stroke" hidden aria-hidden="true"><i></i><b></b></div>
+    <div class="cg-end" hidden><h2>Пакет передан</h2><p></p><button>Проехать ещё раз</button></div>
+    <div class="cg-sheet" hidden><article role="dialog" aria-modal="true" aria-label="Дорога гонца">
+      <h2></h2><p></p><section>
+      <p class="cg-report"></p><p class="cg-source"></p><p>${reconstruction}</p>
+      <details><summary>Езда и взгляд</summary><div class="cg-by-finger">
+        <p>Веди пальцем по дороге. Вверх прибавишь ходу, вниз сдержишь коня, вбок повернёшь. Конь сам держится дороги, когда палец отпущен. Прижми и держи, и он пойдёт галопом, пока держишь.</p>
+        <p>Второй палец или палец по небу поворачивает голову. Сведи два пальца, и увидишь себя со стороны. Разведи, и вернёшься в седло.</p>
+        <p>Колодец, ведро, трубу и встречных трогай прямо на картинке. Остановил коня: коснись седла внизу, чтобы спешиться, или картинки выше, чтобы ехать дальше. Спросят, откуда ты: коснись, чтобы ответить, или веди вверх и кричи «С пакетом. Пусти!»</p>
+      </div><div class="cg-by-key">
+        <p>Конь держит дорогу. Нажми на рисунок или E, чтобы сделать то, что показано. E в пути — спешиться. Пробел — стой или ехать дальше.</p>
+        <p>Веди мышь с нажатой кнопкой или проведи двумя пальцами по трекпаду. C — прямо. V — вид сзади. Правая кнопка — всмотреться.</p>
+        <p>Стрелки или WASD — ход и поворот. Держи левую кнопку или Shift для галопа. Отпусти, чтобы сбавить ход. 1, 2, 3 — шаг, рысь, галоп. Вправо перед пригорком — к трубе.</p>
+        <p>X — действие или ответ. Z — «С пакетом. Пусти!» Колесо у трубы — резкость, с Shift — увеличение. R — сначала.</p>
+      </div></details>
+      <details><summary>Источники и допущения</summary></details></section>
+      <footer><button>Продолжить</button><button>Сначала</button><button>Выйти</button></footer>
+    </article></div>`;
+  const element=<N extends HTMLElement>(css:string)=>layer.querySelector<N>(css)!;
+  let fitted='', half=0;
+  const date=element<HTMLButtonElement>('.cg-date'), value=element('span'), back=element<HTMLButtonElement>('.cg-back');
+  const words=element('.cg-words'), sign=element<HTMLButtonElement>('.cg-sign'), label=element('.cg-sign span');
+  const key=element('kbd');
+  const sheet=element('.cg-sheet'), note=element('article > p'), info=element('article section'), title=element('h2');
+  const fact=element('.cg-report'),page=element('.cg-source');
+  const more=element<HTMLDetailsElement>('details:last-child'),[resume,again,leave]=layer.querySelectorAll<HTMLButtonElement>('footer button');
+  for(const line of [quote,...sources]){
+    const p=document.createElement('p');
+    p.textContent=line;more.append(p);
+    if(line===retreat||line===quote)p.className='cg-excerpt';
+  }
+  // Inside a lesson the frame around the scene has a cross of its own.
+  const lesson=!!frame&&!home;
+  layer.classList.toggle('cg-lesson',lesson);
+  const coarse=matchMedia('(hover:none) and (pointer:coarse)');
+  const stroke=element('.cg-stroke'), strokeWord=element('.cg-stroke b');
+  const end=element('.cg-end'), endWords=element('.cg-end p'), endAgain=element<HTMLButtonElement>('.cg-end button');
+  back.hidden=!home;back.textContent=home?(coarse.matches?'':'Esc · ')+home:'';
+  let reading=false;
+  function freeze(on:boolean,read=false){
+    reading=read;
+    sheet.hidden=!on;
+    info.hidden=!read;
+    const g=get(),j=g.journey,town=j.ride.x>1015;
+    fact.textContent=town?retreat:question;
+    page.textContent=town?original:source;
+    more.querySelectorAll<HTMLElement>('.cg-excerpt').forEach(line=>{line.hidden=town});
+    title.textContent=read?'27 августа (8 сентября) 1812 года':g.ended?'Можайск':'Пауза';
+    note.textContent=read ? town ? quote
+      : j.ride.water.here ? well.find.source : j.ride.encounters.nearQuestion ? witness
+      : g.ahead ? lookout.find.source : dawn
+      :g.ended?'Пакет передан.':value.textContent;
+    resume.hidden=g.ended&&!read;
+    resume.textContent=g.ended?'К кадру':'Продолжить';
+    hold(on);
+    if(on){
+      // A source opened earlier must never scroll the current note off screen.
+      if(read){
+        info.querySelectorAll('details').forEach(detail=>{detail.open=false});
+        element('article').scrollTop=0;
+      }
+      (g.ended?again:resume).focus({preventScroll:true});
+    }
+    else {date.blur();resume.blur()}
+  }
+  function exit(){
+    hold(true);
+    leaving();
+    if(lesson)return;
+    if(home) frame?.dispatchEvent(new Event('return'));
+    else location.assign(location.pathname+location.search);
+  }
+  const flip=()=>freeze(!!sheet.hidden||!reading,!!sheet.hidden||!reading);
+  back.onclick=leave.onclick=exit;
+  resume.onclick=()=>freeze(false);
+  again.onclick=endAgain.onclick=()=>{reset();freeze(false)};
+  date.onclick=flip;
+  // «В дорогу» means just that, also where the telescope is at hand.
+  sign.onclick=()=>{const g=get();if(label.textContent==='В дорогу')g.go();else g.act();sign.blur()};
+  sheet.addEventListener('click',e=>{if(e.target===sheet)freeze(false)});
+  addEventListener('keydown',e=>{
+    if(e.code==='KeyI'||e.key==='Escape'){
+      e.preventDefault();e.stopImmediatePropagation();
+      if(!e.repeat) {
+        if(e.code==='KeyI')flip();
+        else if(!sheet.hidden)freeze(false);
+        else if(home)exit();
+        else freeze(true);
+      }
+    }else if(!sheet.hidden) {
+      if(e.code==='Space'&&e.target===resume)e.preventDefault();
+      if(e.code==='Space'&&!e.repeat)freeze(false);
+      e.stopImmediatePropagation();
+    }
+  },true);
+  host.append(layer);
+  const set=(el:HTMLElement,s:string)=>{if(el.textContent!==s)el.textContent=s};
+  return (detail:string,x:number,y:number)=>{
+    const g=get();
+    if(coarse.matches)g.touch=true;
+    const txt=textAt(g,detail);
+    set(value,txt.where);
+    words.hidden=!txt.words;
+    set(words,txt.words);
+    // The way a finger moves is shown by a finger, over the horse's neck.
+    const byFinger=g.touch||coarse.matches;
+    layer.classList.toggle('cg-touch',byFinger);
+    const show=!txt.sign&&byFinger&&(g.runHint||g.turnHint);
+    stroke.hidden=!show;
+    if(show){
+      stroke.classList.toggle('cg-aside',!g.runHint);
+      set(strokeWord,g.runHint?'Вверх: галоп':'Вбок: поворот');
+    }
+    // The lesson puts its own two buttons under the last picture.
+    end.hidden=!g.ended;
+    if(g.ended&&lesson)words.hidden=true;
+    if(g.ended)set(endWords,farewell(g));
+    const run=g.runHint&&!txt.sign&&!byFinger;
+    sign.hidden=!txt.sign&&!run;
+    // Let the hold pass to the reins, even on top of the picture.
+    sign.classList.toggle('cg-run',run);
+    sign.tabIndex=run?-1:0;
+    if(run){
+      set(label,'Держи для галопа');
+      set(key,'Shift');
+      sign.style.left='24%';
+      sign.style.top='54%';
+    } else if(txt.sign){
+      set(label,txt.sign===reply?'Ответить «От Бородина»':g.atWater&&txt.sign==='Вернуть'?'Вернуть ведро':txt.sign);
+      set(key,'E');
+      const action=g.atWater||g.ahead;
+      const mount=g.atWater&&txt.sign==='В седло';
+      const bucket=g.atWater&&['Напоить','Вернуть','Зачерпнуть'].includes(txt.sign);
+      // A long answer on a narrow telephone moves in from the edge.
+      const fit=label.textContent+' '+innerWidth;
+      if(fit!==fitted){fitted=fit;half=50*sign.offsetWidth/innerWidth+2.5}
+      const at=g.offering?34:txt.sign===reply?77:bucket?72:mount?42:g.showingHint?23:action?x:50;
+      sign.style.left=Math.max(half,Math.min(100-half,at))+'%';
+      sign.style.top=(g.offering?73:txt.sign===reply?76:bucket?78:mount?52:g.showingHint?55:action?Math.min(81,y):81)+'%';
+    }
+  };
+}

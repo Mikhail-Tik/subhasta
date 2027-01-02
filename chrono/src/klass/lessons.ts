@@ -64,7 +64,7 @@ const GONETS: Lesson = {
   echo: (d) => {
     const all = Math.round((num(d.put_min) ?? 0) / 60), days = Math.floor(all / 24), h = all % 24;
     const said = [days && `${days} ${plural(days, 'сутки', 'суток', 'суток')}`, h && `${h} ${plural(h, 'час', 'часа', 'часов')}`].filter(Boolean).join(' ');
-    return said && `Твоя дорога заняла ${said}.`;
+    return said && `Пакет ехал до государя ${said}.`;
   },
   tasks: [
     { q: 'Донесение датировано 27 августа. В Петербурге его прочли 30 августа. Сколько суток оно ехало?', a: [3, 3], hint: 'Считай ночи между датами.',

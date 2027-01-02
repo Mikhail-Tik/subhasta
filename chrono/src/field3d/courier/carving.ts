@@ -1,3 +1,4 @@
+import { pocket } from './pocket';
 import * as T from 'three';
 import type { V3 } from '../shared/form';
 
@@ -90,7 +91,7 @@ export class Carving {
     g.dispose();
   }
   oval(at: V3, size: V3, color: number, kind: number, ry = 0, rx = 0) {
-    this.add(new T.SphereGeometry(1, 24, 16).scale(...size).rotateX(rx).rotateY(ry).translate(...at), color, kind);
+    this.add(new T.SphereGeometry(1, pocket ? 14 : 24, pocket ? 9 : 16).scale(...size).rotateX(rx).rotateY(ry).translate(...at), color, kind);
   }
   // An oval cross-section when the line is a band. The outward direction
   // follows its curve, including where the leather crosses the nose.
@@ -98,7 +99,9 @@ export class Carving {
     const curve = this.curve;
     curve.set(points);
     const point: V3 = [0, 0, 0], direction: V3 = [0, 0, 0];
-    const sides = kind === MANE ? 4 : 8;
+    const sides = pocket ? kind === MANE ? 3 : 5 : kind === MANE ? 4 : 8;
+    // A hair five hundredths of a point wide has no use for every joint.
+    if (pocket) segments = Math.max(Math.min(3, segments), Math.round(segments * .58));
     const axes = width ? undefined : curve.computeFrenetFrames(segments, false);
     const p = new T.Vector3(), d = new T.Vector3(), a = new T.Vector3(), b = new T.Vector3(), normal = new T.Vector3();
     this.rows(segments + 1, sides, true, (j, i) => {

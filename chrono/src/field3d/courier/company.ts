@@ -80,7 +80,7 @@ export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Recor
       turn('chest', (bend - lift) * .45 + .013 * breath, .015 + id * .007 + .206 * toward, seated ? .02 : (watch ? -.004 : -.028) * heavy);
       turn('neck', (id === 1 ? .19 : .074) - .132 * notice, .147 * toward, .03 + .12 * listen);
       const turnBack = job === 'call' || watch ? .52 * Math.sin(t * .78 + id) : .13 * shift;
-      turn('skull', id === 0 ? .084 + Math.sin(t * .6) * .032 : [0, -.021, -.11, .195, -.22, -.065, -.17, .01][id] + .017 * breath - notice * (watch ? .09 : .164), id === 0 ? .17 : turnBack * (1 - notice) + .54 * toward, id === 0 ? .128 : shift * .065);
+      turn('skull', id === 0 ? .084 + Math.sin(t * .6) * .032 : [0, -.021, -.11, .195, -.023, -.065, -.17, .01][id] + .017 * breath - notice * (watch ? .09 : job==='call' ? .045 : .164), id === 0 ? .17 : turnBack * (1 - notice) + .54 * toward, id === 0 ? .128 : shift * .065);
       const closed = id === 0 ? 1 : T.MathUtils.smoothstep(Math.sin(t * 1.27 + id * 7), .993, 1);
       for (const sd of ['L', 'R']) {
         const s = sd === 'L' ? 1 : -1;
@@ -107,7 +107,7 @@ export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Recor
         if (job === 'stoop') { a = -1.04 + .94 * notice; b = -.56 + .105 * notice; across = .37 }
         if (job === 'mend') b += .08 * notice;
         if (job === 'warm') { a += .25 * notice; spread -= .115 * notice }
-        if (job === 'call' && s === -1) { a += .67 * notice; b += .61 * notice }
+        if (job === 'call' && s === -1) { a += .42 * notice; b += .32 * notice }
         if (job === 'shoulder' && s === 1) { b -= .59 * notice; spread += .16 * notice }
         turn('upper' + sd, a + .025 * breath, s * .065, s * spread);
         turn('arm' + sd, b, -s * across); turn('hand' + sd, .11, -s * .16, -s * .12);
@@ -133,10 +133,14 @@ export function company(scene: T.Scene, assets: Wardrobe, figures: Partial<Recor
     return (t: number, view: T.Frustum, warm: boolean, reactions?: Reactions) => {
       // Switch on projected stature. At a 70° riding lens the same man
       // occupies less than half his height at the 34° standing mark.
-      const range = Math.min(6.65, 1.55 * height * camera.projectionMatrix.elements[5]
+      // An upright screen spreads its lens over twice as many rows, so he
+      // stands as tall in the hand as on a wide one: count the narrow side.
+      const lens = camera.projectionMatrix.elements;
+      const range = Math.min(6.65, 1.55 * height * Math.max(lens[5], lens[0])
         + (reactions?.people[id].value ?? 0) * 3.4);
-      const close = warm || camera.position.distanceToSquared(man.position) < range * range;
-      const seen = warm || view.intersectsBox(bounds);
+      const reach = job === 'call' ? 5.62 : range;
+      const close = warm || camera.position.distanceToSquared(man.position) < reach * reach;
+      const seen = warm || camera.position.x < 160 && view.intersectsBox(bounds);
       if (close && seen) {
         if (!man.parent) scene.add(man);
         animate(t, reactions);

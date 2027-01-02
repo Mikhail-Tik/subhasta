@@ -21,7 +21,10 @@ export class Journey {
   look = 0;
   tilt = 0;
   inspect = false;
+  framing = 0;
   attention = 0;
+  // 1 on a telephone held upright, 0 on any screen as wide as it is tall.
+  wide = 0;
   private directionOfMount = 1;
   private stopping = false;
   noRoom = false;
@@ -39,7 +42,7 @@ export class Journey {
   reset() {
     this.watch = new Watch();
     this.target = this.progress = this.accumulator = this.elapsed = 0;
-    this.inspect=false;this.attention=0;
+    this.framing=0;this.inspect=false;this.attention=0;
     this.back = this.look = this.tilt = 0;
     this.third = this.side = this.stopping = this.noRoom = false;
     this.directionOfMount = 1;
@@ -181,7 +184,7 @@ export class Journey {
     }
   }
   frame(camera: T.PerspectiveCamera, horse: T.Mesh) {
-    const r = this.ride, t = this.progress;
+    const r = this.ride, t = this.progress, wide = this.wide = ease(.95, .5, camera.aspect);
     const point = this.cameraPoint, target = this.focusPoint;
     if (this.side) {
       point.set(-4.95, 1.34, .81);
@@ -205,7 +208,9 @@ export class Journey {
     const grade = (horse.rotation.x - r.pitch) * (1 - turn) * smooth(t);
     const pitch = .437 - .174 * turn - ease(8, 50, r.x) * (.154 - .048 * turn) + this.tilt + .15 * r.pitch - grade * Math.cos(this.look);
     const gaze = this.direction.set(-Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
-    const peek = Math.sin(this.look) * .22;
+    // Lean out over the right stirrup to keep both hands below the seal.
+    const present=ease(.52,2.22,r.delivery)*(1-ease(4.63,6.47,r.delivery))*(1-turn);
+    const peek = Math.sin(this.look) * .22 - .196*present;
     point.set(-peek, 2.297 + r.seat - r.lean * .096,
       -.115 - .68 * r.lean - .21 * Math.sin(this.look) ** 2);
     point.applyAxisAngle(this.right, grade).applyAxisAngle(this.up, r.yaw).add(horse.position);
@@ -243,9 +248,9 @@ export class Journey {
       point.y += offset * .98;
       point.lerp(gaze.set(-.38, 1.43, 5.05), 1 - approach);
       target.lerp(gaze.set(-.92, 1.52, 0), 1 - smooth((t - .19) / .81));
-      target.lerp(gaze.set(.12, 1.04, 0), 1 - smooth(t / .31));
+      target.lerp(gaze.set(.12 - .47 * wide, 1.04, 0), 1 - smooth(t / .31));
     }
-    camera.fov = 34 - 37*smooth(this.attention) + smooth(t) * (36 - 15 * turn) + (r.beside.side ? 9 * (1 - smooth(t)) : 0);
+    camera.fov = 34 - 37*Math.max(smooth(this.attention),this.framing*(1-turn))*(1-.45*wide) + wide*(24-11*smooth(t)) + smooth(t) * (36 - 15 * turn) + (r.beside.side ? 9 * (1 - smooth(t)) : 0);
     camera.position.copy(point);
     camera.lookAt(target);
     camera.updateProjectionMatrix();

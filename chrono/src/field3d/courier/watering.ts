@@ -10,11 +10,14 @@ const oak=0x644831, rope=0xb49766, iron=0x352b21;
 const wellAt=centre(640)+15.65;
 export const trough=new T.Vector3(638.1,surfaceHeight(638.1,wellZ+1.61),wellZ+1.61);
 
-export const rest=trough.clone().add(new T.Vector3(-.19,.973,0));
+// Two planks spanning the lips make a dry seat for the empty bucket.
+const restYaw=-1.685, shelf=.08, top=.643, bottom=.4846;
+const dipping=(age:number)=>Math.sin(Math.PI*ease(.961,1.81,age));
+export const rest=trough.clone().add(new T.Vector3(shelf,top+bottom,0));
 
 export function handleAt(j:Journey,bit:T.Matrix4,out:T.Vector3) {
   const w=j.ride.water;
-  const dip=w.state==='dip'?Math.sin(Math.PI*ease(.71,1.86,w.age)):0;
+  const dip=w.state==='dip'?dipping(w.age):0;
   const lip=out.set(0,1.373,-1.432).applyMatrix4(bit);
   // Carry below the elbow. Until the horse lowers its muzzle the
   // bail is independent of the bit, with the load beside the thigh.
@@ -25,7 +28,13 @@ export function handleAt(j:Journey,bit:T.Matrix4,out:T.Vector3) {
     T.MathUtils.lerp(surfaceHeight(chest.x,chest.z)+1.024,lip.y,w.drink),
     T.MathUtils.lerp(carryZ,lip.z,w.drink));
   out.lerpVectors(rest,lip,w.lift);
-  out.y+=.128*Math.sin(Math.PI*w.lift)-.202*dip+.008*w.lift*Math.sin(chest.elapsed*2);
+  // Lift clear of the boards, draw the bucket sideways and dip the
+  // leading stave. Keep the bottom clear of the near wall on return.
+  const over=w.state==='dip'?ease(.69,1.04,w.age)*(1-ease(.14,.59,w.lift)):0;
+  out.x-=.427*over;
+  out.y+=.128*Math.sin(Math.PI*w.lift)-.48*dip+.008*w.lift*Math.sin(chest.elapsed*2);
+  if (w.state==='dip') out.y+=.062*Math.sin(Math.PI*over);
+  else if (w.state==='return') out.y+=.082*Math.sin(Math.PI*ease(0,.56,w.lift));
   return out;
 }
 
@@ -64,6 +73,7 @@ function drawWell() {
       b.rod([sign*.64,.079,-.43],[sign*.64,.079,.43],.27,oak);
     }
     b.box(1.87,.09,.62,oak,[0,.244,0]);
+    for(const s of [-1,1])b.box(.176,.037,.753,s<0?0x835d40:0x765239,[shelf+s*.089,top-.0185,0]);
   },trough.toArray());
   return k.done();
 }
@@ -109,11 +119,19 @@ function surface(u:Air) {
         vec3 N=normalize(vec3(.066*ripple.x,1.,.054*ripple.y)+
           .19*wave*vec3(uv.x,0.,uv.y)/max(.002,r));
         vec3 mirror=reflect(ray,N);
-        float f=.16+.793*pow(1.-abs(dot(N,ray)),3.);
+        float f=.16+.793*pow(max(0.,1.-abs(dot(N,ray))),3.);
         float glint=pow(max(0.,dot(sun(),mirror)),53.);
         vec3 sky=overcast(mirror);
-        vec3 c=mix(vec3(.111,.142,.109),sky,f)+vec3(.7,.54,.36)*glint+.09*wave;
-        gl_FragColor=vec4(pow(max(vec3(.001),c),vec3(2.2)),clamp(.49+.46*f+.21*wave,.4,.94));
+        // Darken toward the wet sides. Break the bright strip of sky
+        // into small moving slivers at the lip of the bucket.
+        float bankSide=smoothstep(.124,.166,r)*(1.-smoothstep(.174,.243,r));
+        float depth=.51+.39*n(pos.xz*6.4+vec2(.1*time,.04*time));
+        vec3 bottom=mix(vec3(.102,.136,.114),vec3(.031,.056,.05),depth);
+        float ribbon=exp(-abs(mirror.y-.627+.097*ripple.y+.06*wave)*28.);
+        vec3 c=mix(bottom,sky,.073+.847*f)+vec3(.7,.54,.36)*glint+.071*wave;
+        c+=ribbon*vec3(.282,.276,.216)*(.66+.65*ripple.x);
+        c*=1.-.58*bankSide;
+        gl_FragColor=vec4(pow(max(vec3(.001),c),vec3(2.2)),clamp(.61+.46*f+.21*wave,.43,.94));
         #include <colorspace_fragment>
       }`});
   return {material,centre,level};
@@ -136,7 +154,7 @@ export function watering(scene:T.Scene,camera:T.PerspectiveCamera,u:Air) {
   };
   const {material:water,centre:pool,level}=surface(u);
   const wet=new T.Mesh(new T.PlaneGeometry(1.822,.577).rotateX(-Math.PI/2),water);
-  wet.position.copy(trough);wet.position.y+=.543;
+  wet.position.copy(trough);wet.position.y+=.565;
   const well=new T.Mesh(drawWell(),wood), bucket=new T.Mesh(pail(),wood);
   const filling=new T.Mesh(new T.CircleGeometry(.159,48).rotateX(-Math.PI/2),water);
   const ripples=new T.Mesh(new T.RingGeometry(.75,1,46),new T.MeshBasicMaterial({
@@ -155,17 +173,19 @@ export function watering(scene:T.Scene,camera:T.PerspectiveCamera,u:Air) {
     const r=j.ride,w=r.water;
     drops.visible=bucket.visible=wet.visible=well.visible=warm || Math.abs(r.x-638)<78;
     if (!bucket.visible) return 0;
-    const dip=w.state==='dip'?Math.sin(Math.PI*ease(.71,1.86,w.age)):0;
+    const dip=w.state==='dip'?dipping(w.age):0;
     const work=w.lift, drink=w.drink, slosh=.007*Math.sin(11*time);
-    handleAt(j,bit,bucket.position).lerp(hand.palm,w.reaching);
+    // No motion until the fingers have closed around the bail.
+    const held=w.state==='dip'?ease(.69,.77,w.age):w.state==='return'?1-ease(2.91,3.04,w.age):w.reaching;
+    handleAt(j,bit,bucket.position).lerp(hand.palm,held);
     // Align the wooden grip with the gap through the curled fingers.
     // The body swings under the grip, the free surface stays almost level.
     axis.subVectors(hand.top,hand.exit).normalize();
     const yaw=Math.atan2(-axis.z,axis.x);
     const swing=Math.sin(Math.PI*work)*.131+.021*work*Math.sin(time*3.6);
     const roll=Math.asin(T.MathUtils.clamp(axis.y,-.24,.24));
-    bucket.rotation.set(w.nod*work*(1-drink)*.6+.31*dip+swing,
-      w.reaching*yaw,(roll+.057*dip)*w.reaching,'YXZ');
+    bucket.rotation.set(w.nod*work*(1-drink)*.6-.645*dip+swing,
+      T.MathUtils.lerp(restYaw,yaw,held),(roll+.057*dip)*held,'YXZ');
     filling.visible=w.filled>0;
     filling.scale.setScalar(.852+.148*w.filled);
     filling.position.y=-.441+.213*w.filled+slosh*w.contact;
@@ -194,10 +214,11 @@ export function watering(scene:T.Scene,camera:T.PerspectiveCamera,u:Air) {
     // The point of view moves in an arc, continuously from the dismount.
     if (!w.here || !r.beside.side) return 0;
     const k=ease(.04,.97,1-j.progress);
+    if (!k) return 0;
     const a=r.yaw+1.38*r.beside.side;
     const dist=3.13-1.83*work+.12*drink;
     eye.set(r.x+dist*Math.sin(a),surfaceHeight(r.x,r.z)+1.61+.089*work-.093*drink,r.z+dist*Math.cos(a));
-    eye.addScaledVector(point.set(-Math.sin(r.yaw),0,-Math.cos(r.yaw)),1.02+work*1.44+drink*.12);
+    eye.addScaledVector(point.set(-Math.sin(r.yaw),0,-Math.cos(r.yaw)),.61+work*1.85+drink*.12);
     look.set(r.x,surfaceHeight(r.x,r.z)+1.17,r.z).lerp(trough,.25);
     look.y+=.11;
     point.copy(bucket.position);
@@ -206,17 +227,35 @@ export function watering(scene:T.Scene,camera:T.PerspectiveCamera,u:Air) {
     // On giving the bucket back the woman, her bundle and the open
     // road behind her belong in the same view. Pass above the rim.
     const since=r.elapsed-w.returned;
-    const reply=w.served && w.returned>=0?ease(0,1.32,since)*(1-ease(5.3,7,since)):0;
+    const reply=w.served && w.returned>=0?ease(0,1.81,since)*(1-ease(3.91,5.76,since)):0;
     if(reply>0){
       const x=639.7, z=centre(x)+13.75, y=surfaceHeight(x,z);
-      eye.lerp(point.set(x-1.35,y+1.56,z-1.53),reply);
-      eye.y+=.23*Math.sin(reply*Math.PI);
-      look.lerp(point.set(x,y+1.17,z),reply);
+      // Changing the target in a straight line used to drag it under
+      // the moving eye. Pan at eye level over the trough instead.
+      const heading=Math.atan2(look.z-eye.z,look.x-eye.x);
+      const along=1.05, across=1.24;
+      const arc=Math.atan2(across,along)-heading;
+      const bearing=heading+reply*Math.atan2(Math.sin(arc),Math.cos(arc));
+      const radius=T.MathUtils.lerp(Math.hypot(look.z-eye.z,look.x-eye.x),Math.hypot(across,along),reply);
+      eye.lerp(point.set(x-along,y+1.56,z-across),reply);
+      eye.x+=.16*Math.sin(reply*Math.PI);
+      eye.y+=.09*Math.sin(reply*Math.PI);
+      look.set(eye.x+radius*Math.cos(bearing),T.MathUtils.lerp(look.y,y+1.17,reply),eye.z+radius*Math.sin(bearing));
     }
     camera.position.lerp(eye,k);start.copy(camera.quaternion);camera.lookAt(look);
     camera.quaternion.slerpQuaternions(start,rotation.copy(camera.quaternion),k);
-    camera.fov=T.MathUtils.lerp(camera.fov,51+5*work+2*drink-7*reply,k);
+    // The riding lens is off-centre. Retain its vertical shift through
+    // the dismount and ease the same three coefficients back on remount.
+    const lens=camera.projectionMatrix.elements;
+    const scaleX=lens[0],scaleY=lens[5],shift=lens[9];
+    camera.fov=T.MathUtils.lerp(camera.fov,51+5*work+2*drink-3*reply,k);
     camera.updateProjectionMatrix();
+    if (k<1) {
+      lens[0]=T.MathUtils.lerp(scaleX,lens[0],k);
+      lens[5]=T.MathUtils.lerp(scaleY,lens[5],k);
+      lens[9]=shift*(1-k);
+      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+    }
     return camera.position.distanceTo(look);
   };
 }
@@ -230,10 +269,18 @@ export function drawArm(bones:Record<string,T.Bone>) {
   const joints=[bones.armR,bones.upperR];
   return (handle:T.Vector3,grasp:()=>Grip,weight:number) => {
     goal.lerpVectors(grasp().palm,handle,weight);
+    // Keep the wrist aligned with the bail over the trough. Otherwise
+    // crossing the elbow axis can flip the pail through half a turn.
+    const bail=Math.abs(handle.x-trough.x)<1.2?weight*(1-ease(.22,.63,trough.z-handle.z)):0;
     for(let i=0;i<8;i++) {
       const grip=grasp(), hand=bones.handR;
       axis.subVectors(grip.top,grip.exit).normalize();
       level.copy(axis);level.y*=1-weight;level.normalize();
+      if(bail>0){
+        const yaw=Math.atan2(-axis.z,axis.x), delta=restYaw-yaw;
+        const aim=yaw+bail*Math.atan2(Math.sin(delta),Math.cos(delta));
+        level.set(Math.cos(aim),0,-Math.sin(aim));
+      }
       hand.parent!.getWorldQuaternion(parent);
       q.setFromUnitVectors(axis,level).multiply(parent).premultiply(parent.invert());
       hand.quaternion.premultiply(q);
