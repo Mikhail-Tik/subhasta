@@ -71,7 +71,7 @@ export const reka: Thing = {
     msta: { name: 'БСЭ. Мста', url: 'https://www.booksite.ru/fulltext/1/001/008/078/790.htm' },
     kard: { name: 'Кавказский заповедник. Кардывач и Мзымта', url: 'https://kavkazzapoved.ru/routes/no-9-urochische-engelmanovy-polyany-ozero-kardyvach' },
     mouth: { name: 'Кавказский заповедник. Устье Мзымты', url: 'https://kavkazzapoved.ru/news/ornitologi-kavkazskogo-zapovednika-nablyudayut-prolet-ptic-v-uste-mzymty' },
-    grade: { name: 'С. Эрл. Уклон русла, рис. 13.2.5', url: 'https://opentextbc.ca/physicalgeology2ed/chapter/13-2-drainage-basins/' },
+    grade: { name: 'С. Эрл. Уклон русла, рис. 13.2.2', url: 'https://opentextbc.ca/physicalgeology2ed/chapter/13-2-drainage-basins/' },
     gravity: { name: 'Геологическая служба США. Течение рек', url: 'https://www.usgs.gov/special-topics/water-science-school/science/rivers-streams-and-creeks' },
     force: { name: 'OpenStax. Силы на наклонной плоскости', url: 'https://openstax.org/books/college-physics-2e/pages/5-1-friction' },
     erosion: { name: 'С. Эрл. Размыв и отложение наносов', url: 'https://opentextbc.ca/physicalgeology2ed/chapter/13-3-stream-erosion-and-deposition/' },

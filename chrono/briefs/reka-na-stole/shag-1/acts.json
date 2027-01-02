@@ -1,0 +1,8 @@
+[
+  {"t":3.2,"click":".lt-lift"},
+  {"t":4.4,"click":".lt-lift"},
+  {"t":8.2,"click":".lt-lift"},
+  {"t":18,"click":".lt-stone"},
+  {"t":19,"click":[0.44,0.43]},
+  {"t":23.4,"click":".lt-lift"}
+]
