@@ -144,6 +144,7 @@ export async function trio(host: HTMLElement) {
       o.trial.reset();o.foam.clear();o.foam.step(0,()=>0);
     }
     asking=wrong=solved=false;reveal=-1;
+    root.style.removeProperty('--prompt');
     root.classList.remove('tr-correct');setPause(false);question();wake();
     if(all) dropAll();
   }
@@ -228,6 +229,9 @@ export async function trio(host: HTMLElement) {
     if(!asking && canPredict(trials)){asking=true;question();}
     if(reveal>=0&&!solved){
       reveal+=dt;
+      // Dim the prompt and its shading together before unveiling the atoms.
+      const fade=Math.min(1,Math.max(0,(1.25-reveal)/.32));
+      root.style.setProperty('--prompt',String(fade*fade*(3-2*fade)));
       if(reveal>=1.25){solved=true;question();}
     }
     if(spring>0){spring=Math.max(0,spring-dt);setRise(spring>0?rise*Math.exp(-12*dt):0);}

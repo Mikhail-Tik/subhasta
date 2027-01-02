@@ -87,6 +87,17 @@ describe('Три чаши за одним стеклом', () => {
     expect(cues.filter(c => c === 'drop2')).toHaveLength(2);
   });
 
+  it('после исчезновения последней крупинки лития вода остаётся прозрачной', () => {
+    const [li]=table();
+    li.drop();
+    li.advance(1);
+    li.advance(li.metal.temper.secs + .5);
+    expect(li.score.phase).toBe('calm');
+    expect(li.score.m.left).toBe(0);
+    expect(li.world.pool.h.every(Number.isFinite)).toBe(true);
+    expect(li.world.pool.stir.every(Number.isFinite)).toBe(true);
+  });
+
   it('нажатие без сдвига и дрожание пальца не отвечают за ученика', () => {
     expect([0, .03, -.03].map(prediction)).toEqual(['undecided', 'undecided', 'undecided']);
     expect(prediction(-1)).toBe('lower');

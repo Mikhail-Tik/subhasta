@@ -3,6 +3,17 @@ import { Score, type World, type Cue } from '../alkali/score';
 import { DISH } from '../alkali/plates';
 import type { Metal } from '../alkali/metal';
 
+// On the last step of a solid piece the radius is exactly zero.
+// There is then no contact patch to normalise on the wave grid.
+class TablePool extends Pool {
+  override push(x:number,y:number,height:number,width:number) {
+    if(width>0)super.push(x,y,height,width);
+  }
+  override mark(x:number,y:number,much:number,width:number) {
+    if(width>0)super.mark(x,y,much,width);
+  }
+}
+
 /** A place at the table. The clock starts with the cut already made and the
  * screen down. Chemistry, melting, buoyancy and propulsion belong to Score. */
 export class Trial {
@@ -17,7 +28,7 @@ export class Trial {
     const s = this.score = new Score(this.metal.temper);
     s.phase = 'over'; s.shield = 1;
     Object.assign(s.m, {cut:1, knife:1, tip:1, reach:1, carry:1, look:1});
-    this.world = {pool:new Pool(DISH.r - DISH.wall),feed:this.feed,cue:(...args)=>this.cue(...args)};
+    this.world = {pool:new TablePool(DISH.r - DISH.wall),feed:this.feed,cue:(...args)=>this.cue(...args)};
     this.held = this.active = false;
   }
   get ready() { return this.score.phase === 'over'; }

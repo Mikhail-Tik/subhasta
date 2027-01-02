@@ -32,6 +32,7 @@
 .tr-scale .tr-thumb{--shift:0;top:50%;height:calc(1.24 * var(--cell));transform:translateY(calc(var(--cell)*var(--shift) - 50%));cursor:ns-resize;touch-action:none}
 .tr-flame{height:70%;filter:drop-shadow(0 0 .7em #dc91ffbd);overflow:visible}
 .tri.tr-correct .tr-scale{pointer-events:none}
+.tri.tr-correct .tr-guess,.tri.tr-correct .tr-col,.tri.tr-correct .tr-ask{animation:none;opacity:var(--prompt,1)}
 .tri.tr-correct .tr-higher,.tri.tr-correct .tr-lower{opacity:0}
 .tri.tr-solved .tr-ask,.tri.tr-solved .tr-col,.tr-reading .tr-answer,.tr-reading .tr-top,.tr-reading .tr-ask,.tr-reading .tr-all,.tr-reading .tr-col,.tr-reading .tr-guess,.tr-reading .tr-hint,.tr-reading .tr-swipe{visibility:hidden}
 .tri.tr-solved .tr-top div:last-child,.tri.tr-solved .tr-top span{display:none}
