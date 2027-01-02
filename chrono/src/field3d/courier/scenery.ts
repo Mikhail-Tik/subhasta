@@ -1,4 +1,5 @@
 import { dice } from './air';
+import { meetings } from './crossings';
 import { bridge, centre, fork, roadside, spur, topZ } from './way';
 import { trunkOf } from '../shared/woods';
 import type { Obstacle } from './ride';
@@ -47,16 +48,34 @@ export const huts = Array.from({length: 50}, (_, i) => {
 for (const h of huts) if (h.x < 1050) {
   for (let k = -1; k <= 1; k++) supplies.push([h.x + k * 2, h.z - .19 * k * 2, h.width * .58, true]);
 }
+// A farm entrance beside the road, not a tollgate across it. Coordinates
+// of the two open leaves are shared by the timber mesh and the reins.
+export const yardGate = {
+  side:5.55, x:1008.58, half:1.78, angle:Math.atan(.19),
+  leaves:[{hinge:-1, open:1.27},{hinge:1,open:1.03}],
+};
+export function gatePoint(u:number,v:number):[number,number]{
+  const g=yardGate, x=g.x+u*Math.cos(g.angle)+v*Math.sin(g.angle);
+  return [x,centre(g.x)+g.side-u*Math.sin(g.angle)+v*Math.cos(g.angle)];
+}
 export const rails = [[bridge - 8, bridge + 8, 4.38], [bridge - 8, bridge + 8, -6.28],
-  [983, 1048, 5.55], [995, 1048, -7.08], [660, 699, 6.12], [710, 740, 6.12]];
+  [983,gatePoint(-yardGate.half,0)[0],yardGate.side], [gatePoint(yardGate.half,0)[0],1048,yardGate.side],
+  [995, 1048, -7.08], [660, 699, 6.12], [710, 740, 6.12]];
 export const railPosts: Obstacle[] = [];
 for (const [lo, hi, d] of rails) {
   for (let x = lo; x <= hi; x += .48) railPosts.push([x, centre(x) + d, .15, true]);
 }
+for(const {hinge,open} of yardGate.leaves)for(let i=0;i<=5;i++){
+  const length=i*.33;
+  const [x,z]=gatePoint(hinge*(yardGate.half-length*Math.cos(open)),length*Math.sin(open));
+  railPosts.push([x,z,.186,true]);
+}
 
 // A clear lane remains on the right of the marching column. The wider
 // footprints include the arms, the ends of the shafts and the drum.
-for(const [x,d,r] of [[465.29,3.55,.407],[466,3.55,.47],[466.78,3.55,.447],[63,3.05,.39],[63,3.78,.39],[63,4.64,.39],[211,3.84,.43],[211,3.27,.36],[211,2.79,.31],
+const first=meetings[0];
+for(const d of [0,.73,1.59])supplies.push([first.x,centre(first.x)+first.d+d,.39,true]);
+for(const [x,d,r] of [[465.29,3.55,.407],[466,3.55,.47],[466.78,3.55,.447],[211,3.84,.43],[211,3.27,.36],[211,2.79,.31],
   [455.2,3.64,.39],[550,3.58,.37],[778.48,4.02,.37],[778.52,4.77,.37],
   [923.85,3.71,.55],[925,4.12,.39],[639.7,13.75,.52],[640,15.65,1.22],
   [646,22,4.92],[629,23,5.47],[663,19,4.46]]) {

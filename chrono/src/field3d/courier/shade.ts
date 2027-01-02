@@ -20,12 +20,20 @@ export function canopy(woodland:readonly {x:number;z:number;h:number;w:number}[]
   // The same forest data as the crowns. Collect low shade under the
   // roots and extend a broken penumbra across the bank away from dawn.
   for(const t of woodland){
-    if(t.x<0 || t.x>105 || Math.abs(t.z-centre(t.x))>32)continue;
-    dab(t.x,t.z,.79*t.w,.81*t.w,204);
-    for(let i=1;i<18;i++){
-      const d=i*t.h*.23, r=.15+.21*t.w*(i/18);
-      dab(t.x-.82*d,t.z+.57*d,r*1.95,r,154);
-      if(i>=9) dab(t.x-.82*d,t.z+.57*d+.42*t.w*Math.sin(i+t.x),t.w,1.23*t.w,113);
+    if(t.x<0 || t.x>253 || Math.abs(t.z-centre(t.x))>56)continue;
+    // Ambient occlusion only at the foot. Project trunk and high leaves
+    // separately, so a hole in a crown still reveals the sunlit verge.
+    dab(t.x,t.z,.26*t.w+.27,.23*t.w+.21,109);
+    const slope=5.54-1.8*Math.min(1,t.x/176);
+    const ray=t.h*slope, steps=Math.ceil(ray/.145);
+    for(let i=0;i<=steps;i++){
+      const v=i/steps,d=ray*v, r=.146+.031*t.w+.19*v;
+      const x=t.x-.82*d+.08*t.h*Math.sin(t.z*17)*v;
+      const z=t.z+.57*d;
+      if(v<.76)dab(x,z,r*1.53,r,169-99*v);
+      if(v<.37||i%5)continue;
+      const a=v*26+t.x, width=t.w*(.29+.54*Math.sin((v-.37)*4.9));
+      dab(x,z+.31*width*Math.sin(a),width*1.55,width,114+30*Math.cos(2*a));
     }
   }
   for (const t of trees) {

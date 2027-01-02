@@ -2,6 +2,12 @@ import { witness } from './crossings';
 import { ease, hillDistance, lookout, town, well } from './way';
 import type { Ride } from './ride';
 
+// The field is measured across the short side in either orientation.
+// It is a viewing aid. No power is attributed to Potemkin’s actual glass.
+const bearing=1.076, pitch=.169, field=12, focus=59;
+export const verticalField = (degrees:number, aspect:number) =>
+  360/Math.PI*Math.atan(Math.tan(degrees*Math.PI/360)/clamp(.01,1,aspect));
+
 const clamp = (a: number, b: number, x: number) => Math.min(b, Math.max(a, x));
 
 // An encounter advances on the ride's clock. Neither reading a source nor
@@ -15,10 +21,13 @@ export class Watch {
   visits = 0;
   raised = 0;
   lens = 0;
-  yaw = 1.09;
-  tilt = .147;
-  field = 12;
-  focus = 68;
+  yaw = bearing;
+  tilt = pitch;
+  field = field;
+  focus = focus;
+  idle = 0;
+  subject: 'riders'|'battery'|'' = '';
+  private ridersSeen = false;
   adjusted = false;
   private wayside = false;
   spin = 0;
@@ -36,9 +45,16 @@ export class Watch {
     if (!this.holding) this.observing = false;
     this.wayside=r.water.here || r.encounters.nearQuestion;
     if (!near && !this.nearTown && !this.wayside) this.read = false;
-    this.raised = clamp(0, 1, this.raised+(this.holding ? 1 : -1)*dt*1.53);
-    this.lens = clamp(0, 1, this.lens+(this.observing ? 1 : -1)*dt*2.15);
-    if (this.observing) this.through += dt;
+    this.idle = this.holding ? this.idle+dt : 0;
+    // Always finish lifting the tube before looking into it, even on a
+    // double tap. On the way back, clear the eye before lowering the hand.
+    this.raised = clamp(0, 1, this.raised+(this.holding ? 1 : this.lens>0 ? 0 : -1)*dt*1.53);
+    this.lens = clamp(0, 1, this.lens+(this.observing && this.raised===1 ? 1 : -1)*dt*1.88);
+    if (this.observing) {
+      this.through += dt;
+      if (this.subject==='riders' && this.idle>.38) this.ridersSeen=true;
+    }
+    else this.subject = '';
     if (this.through>4) this.seen = true;
   }
   take(r: Ride) {
@@ -48,22 +64,48 @@ export class Watch {
     this.holding = true;
     this.read = false;
     this.through = 0;
+    this.idle = 0;
   }
-  eye() { if (this.holding) {this.observing = !this.observing; this.read = false} }
+  eye() { if (this.holding) {this.observing = !this.observing; this.idle = 0; this.read = false} }
   get source() { return this.here || this.nearTown || this.wayside }
-  pan(x: number, y: number) {
+  centre() {
+    this.yaw=bearing;this.tilt=pitch;this.field=field;this.focus=focus;
+    this.nod=this.spin=this.idle=0;
+  }
+  pan(x: number, y: number, shortSide=typeof window==='undefined'?720:Math.min(innerWidth,innerHeight)) {
+    if (!x && !y) return;
+    this.idle=0;
     if (this.observing) {
-      this.yaw = clamp(.24, 2.49, this.yaw-x*.000104*this.field);
-      this.tilt = clamp(-.3, .71, this.tilt+y*.000078*this.field);
+      // One screen pixel at image centre subtends a smaller angle as
+      // the field narrows. The same point follows a finger at each power.
+      const radians=2*Math.tan(this.field*Math.PI/360)/Math.max(1,shortSide);
+      this.yaw = clamp(.24, 2.49, this.yaw-x*radians/Math.cos(this.tilt));
+      this.tilt = clamp(-.3, .71, this.tilt+y*radians);
     } else {
-      this.spin += x*.008;
+      this.spin = clamp(-1.45, 1.45, this.spin + x*.008);
       this.nod = clamp(-.82, .82, this.nod+y*.006);
     }
   }
+  pinch(ratio: number) {
+    if (!Number.isFinite(ratio) || ratio<=0 || ratio===1) return;
+    this.idle=0;
+    this.field=clamp(6,26,360/Math.PI*Math.atan(Math.tan(this.field*Math.PI/360)/ratio));
+  }
   zoom(delta: number, zoomOnly=false) {
-    // A drawtube focuses through a much larger distance at the far end.
-    if (!zoomOnly) {this.focus=clamp(22,205,this.focus*Math.exp(delta*.0017));this.adjusted=true}
-    this.field=clamp(6,26,this.field+delta*(zoomOnly?.023:.003));
+    if (!delta) return;
+    if (zoomOnly) { this.pinch(Math.exp(clamp(-2,2,-delta*.0024))); return }
+    this.idle=0;
+    this.focus=clamp(22,205,this.focus*Math.exp(delta*.0017));
+    this.adjusted=true;
+  }
+  prompt(touch:boolean) {
+    if (this.iris<.99) return '';
+    if (this.through<4 && !this.adjusted)
+      return touch ? 'Разведи пальцы, чтобы приблизить.' : 'Колесо — резкость. Shift и колесо — ближе.';
+    if (this.subject==='riders' && this.idle>.38) return 'Всадники прикрывают отход · реконструкция';
+    if (!this.ridersSeen && this.through<10 && this.idle>1) return 'Найди всадников левее дороги.';
+    if (this.subject==='battery' && this.idle>.38) return 'Лафеты без орудий · реконструкция';
+    return '';
   }
   get lift() {return ease(0, 1, this.raised)}
   get iris() {return ease(0, 1, this.lens)}

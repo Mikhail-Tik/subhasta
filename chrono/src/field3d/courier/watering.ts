@@ -227,13 +227,14 @@ export function watering(scene:T.Scene,camera:T.PerspectiveCamera,u:Air) {
     // On giving the bucket back the woman, her bundle and the open
     // road behind her belong in the same view. Pass above the rim.
     const since=r.elapsed-w.returned;
-    const reply=w.served && w.returned>=0?ease(0,1.81,since)*(1-ease(3.91,5.76,since)):0;
+    const reply=w.served && w.returned>=0?Math.max(r.encounters.dialogue.waterView,
+      ease(0,1.81,since)*(1-ease(3.91,5.76,since))):0;
     if(reply>0){
       const x=639.7, z=centre(x)+13.75, y=surfaceHeight(x,z);
       // Changing the target in a straight line used to drag it under
       // the moving eye. Pan at eye level over the trough instead.
       const heading=Math.atan2(look.z-eye.z,look.x-eye.x);
-      const along=1.05, across=1.24;
+      const along=1.58, across=1.32;
       const arc=Math.atan2(across,along)-heading;
       const bearing=heading+reply*Math.atan2(Math.sin(arc),Math.cos(arc));
       const radius=T.MathUtils.lerp(Math.hypot(look.z-eye.z,look.x-eye.x),Math.hypot(across,along),reply);

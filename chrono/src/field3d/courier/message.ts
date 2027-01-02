@@ -1,35 +1,36 @@
 import './passage.css';
-import { dawn, retreat, sources } from './card';
+import { dawn, retreat, sources, reception, newspaper } from './card';
 import { choices, reply, witness } from './crossings';
 import { well, lookout } from './way';
 import type { Guide } from './guide';
 
 const gaits=['Стой','Шаг','Рысь','Галоп'];
-const entry='Бородино  ·  рассвет 27 августа 1812 года';
+const entry='Под Бородином  ·  рассвет 27 августа 1812 года';
 const question='Пока пакет у тебя, присмотрись к колонне. Куда идут солдаты?';
 const quote='«…я взял намерение отступить…» — из рапорта Кутузова государю. Богданович, т. 2, 1859, с. 230.';
 const original='Прочти рапорт целиком у Михайловского-Данилевского, ч. 2, 1840, с. 253–254.';
 const last='«…я взял намерение отступить…» · Богданович, т. 2, 1859, с. 230';
 const source='Михайловский-Данилевский, ч. 2, 1840, с. 253–254. Богданович, т. 2, 1859, с. 230.';
-const reconstruction='Имя гонца неизвестно. Его путь, погода, встречи, слова и передача пакета в Можайске — реконструкция. Доля пути и время до въезда в город относятся к сцене.';
+const reconstruction='Гонец — собирательный образ. Его путь, погода, встречи, слова и передача пакета у въезда в Можайск — реконструкция. Время и доля пройденного пути относятся к сцене. Даты в пути даны по старому стилю.';
 const acts=new Set(['Спешиться','В седло','Напоить','Зачерпнуть','Вернуть','Взять','Смотреть','Придержать']);
 
 export function textAt(g:Guide,detail:string) {
   const j=g.journey, r=j.ride, w=r.water;
   const n=g.progress, t=g.ending, x=r.x;
-  const place=x<13?'Бородино':g.atWater?'Колодец':g.ahead?'Пригорок':x>1015?'Можайск':x>=442&&x<472?'Мост':'Из Бородина';
+  const place=x<13?'Под Бородином':g.atWater?'Колодец':g.ahead?'Пригорок':x>1015?'Можайск':x>=970?'Спуск к городу':x>=442&&x<472?'Мост':'К Можайску';
   const when=place+'  ·  27 августа 1812';
   const spent=Math.floor(g.arrivalSeconds/60)+' мин '+g.arrivalSeconds%60+' с';
   const where=g.touch&&g.elapsed>=10 ? place+(t?'  ·  в пути '+spent:'  ·  пройдено '+n+' % пути') : g.elapsed<10 ? entry : t ? when+'  ·  в пути '+spent
     : when+'  ·  пройдено '+n+' % пути';
   let sign='', words='';
+  if(g.speaking&&g.dialogue.words)return {where,words,sign};
   if(g.elapsed<10){
     if(g.showingHint)sign='В седло';
-    words=g.elapsed<5.1?'Ты гонец. У тебя пакет Кутузова.':'Государь ждёт донесения. Скачи к Можайску.';
+    words=g.elapsed<5.1?'Ты гонец. Везёшь рапорт Кутузова Александру I.':'Довези пакет до Можайска. Там его примут.';
   } else if(t) {
     if(g.offering)sign='Передать пакет';
     words=t<4.92?'Отсюда пакет повезут дальше, к государю.':t<8?'Пакет передан. Войска уже отходят.':
-      t<13?'В пакете — донесение Кутузова государю. Вот его слова.':last;
+      t<13?'Вот что Кутузов написал Александру I об отходе войск.':last;
   } else if(j.noRoom) words='Здесь тесно. Чуть дальше будет место.';
   else if(j.standing&&!g.atWater)sign='В седло';
   else if(detail==='«'+well.person.first+'»')words='«Спасибо. Теперь я зачерпну».';
@@ -40,7 +41,10 @@ export function textAt(g:Guide,detail:string) {
     else if(w.state==='offer'&&w.age>=6)sign='Вернуть';
     else if(!w.holding && !w.served)sign=j.standing?'Зачерпнуть':j.inSaddle?'Спешиться':'';
     else if(detail==='В седло' && j.standing && r.elapsed-w.returned>5.76)sign=detail;
-  } else if(j.watch.observing)sign='Вернуть';
+  } else if(j.watch.observing) {
+    sign='Вернуть';
+    words=j.watch.prompt(g.touch);
+  } else if(g.hillTurn) words=g.touch?'Веди вправо к трубе на пригорке.':'Вправо к трубе на пригорке · →';
   else if(g.ahead && !g.leavingHill && acts.has(detail)) sign=detail;
   else if(g.stopped)sign='В дорогу';
   else if(r.breathingOut>0)words='Конь выбился из сил. Дай ему отдышаться шагом.';
@@ -48,14 +52,14 @@ export function textAt(g:Guide,detail:string) {
   return {where,words,sign};
 }
 
-// 30 August: Bogdanovich, vol. 2, 1859, p. 229–230 (same edition as above).
+// Receipt and public reading on 30 August, Bogdanovich, vol. 2, 1859, p. 231.
 export function farewell(g:Guide){
   const water=g.journey.ride.water.served;
-  return 'Ты довёз его до Можайска. Дальше его повезут другие. В Петербурге донесение прочли 30 августа, через трое суток. '+
+  return 'Ты довёз пакет до Можайска. В Петербурге донесение от 27 августа прочли 30 августа. '+
     (g.overran?water?'Коня ты загнал, но напоил.':'Коня ты загнал и не напоил.':water?'Коня ты напоил и сберёг.':'Конь доехал без воды.');
 }
 
-export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>void, reset:()=>void, leaving:()=>void=()=>{}) {
+export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>void, reset:()=>void, leaving:()=>void=()=>{},signal?:AbortSignal) {
   const layer=document.createElement('section');
   layer.className='cg-road';
   const frame=window.frameElement;
@@ -64,6 +68,14 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
     <button class="cg-date" title="О донесении и управлении · I"><span></span><i>i</i></button>
     <button class="cg-back"></button>
     <div class="cg-words" aria-live="polite"></div>
+    <div class="cg-dialogue" hidden>
+      <div class="cg-speech" aria-live="polite" aria-atomic="true" hidden><small></small><div></div></div>
+      <button class="cg-talk" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4H18a3 3 0 0 1 3 3V14a3 3 0 0 1-3 3H11L5 21l.6-4A3 3 0 0 1 3 14V7a3 3 0 0 1 3-3Z"/><path d="M8 9h8M8 13h5"/></svg>
+        <span></span><kbd>T</kbd>
+      </button>
+      <button class="cg-pass" hidden>Дальше <kbd>E</kbd></button>
+    </div>
     <button class="cg-sign"><svg viewBox="0 0 20 30" aria-hidden="true">
       <rect x="1" y="1" width="18" height="28" rx="9" fill="none" stroke="currentColor" stroke-width="1.7"/>
       <path d="M3 13V10Q3 4 9 3V13Z" fill="currentColor"/></svg><span></span><kbd>E</kbd></button>
@@ -78,13 +90,21 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
       <details><summary>Езда и взгляд</summary><div class="cg-by-finger">
         <p>Веди пальцем по дороге. Вверх прибавишь ходу, вниз сдержишь коня, вбок повернёшь. Конь сам держится дороги, когда палец отпущен. Прижми и держи, и он пойдёт галопом, пока держишь.</p>
         <p>Второй палец или палец по небу поворачивает голову. Сведи два пальца, и увидишь себя со стороны. Разведи, и вернёшься в седло.</p>
+        <p>На развилке веди вправо к пригорку. Коснись трубы, потом ещё раз, чтобы посмотреть. Веди пальцем по стеклу, разведи два пальца для увеличения. Для резкости веди вверх или вниз по тёмному краю. Коснись стекла, чтобы опустить трубу.</p>
         <p>Колодец, ведро, трубу и встречных трогай прямо на картинке. Остановил коня: коснись седла внизу, чтобы спешиться, или картинки выше, чтобы ехать дальше. Спросят, откуда ты: коснись, чтобы ответить, или веди вверх и кричи «С пакетом. Пусти!»</p>
+        <p>Коснись «Спросить» рядом со встречным. Во время ответа можно задать ещё один вопрос или ехать дальше.</p>
+        <p>Кнопка в нижнем углу открывает сумку с пакетом. В разделе «В лагере» можно осмотреть ружьё.</p>
       </div><div class="cg-by-key">
         <p>Конь держит дорогу. Нажми на рисунок или E, чтобы сделать то, что показано. E в пути — спешиться. Пробел — стой или ехать дальше.</p>
         <p>Веди мышь с нажатой кнопкой или проведи двумя пальцами по трекпаду. C — прямо. V — вид сзади. Правая кнопка — всмотреться.</p>
         <p>Стрелки или WASD — ход и поворот. Держи левую кнопку или Shift для галопа. Отпусти, чтобы сбавить ход. 1, 2, 3 — шаг, рысь, галоп. Вправо перед пригорком — к трубе.</p>
+        <p>Пробел подносит трубу к глазу и опускает её. Веди мышью или стрелками. Клавиши + и − меняют увеличение, [ и ] наводят резкость. C возвращает взгляд на дорогу. E в окуляре — отдать трубу.</p>
         <p>X — действие или ответ. Z — «С пакетом. Пусти!» Колесо у трубы — резкость, с Shift — увеличение. R — сначала.</p>
+        <p>T — спросить встречного. Во время ответа нажми T ещё раз для следующего вопроса или E, чтобы закончить разговор.</p>
+        <p>B или кнопка в нижнем углу открывает сумку с пакетом. В разделе «В лагере» можно осмотреть ружьё.</p>
       </div></details>
+      <details class="cg-heard" hidden><summary>Разговоры в пути</summary><div></div></details>
+      <details class="cg-after" hidden><summary>Что напечатали в Петербурге</summary><p>${reception}</p><p>${newspaper}</p></details>
       <details><summary>Источники и допущения</summary></details></section>
       <footer><button>Продолжить</button><button>Сначала</button><button>Выйти</button></footer>
     </article></div>`;
@@ -92,8 +112,13 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
   let fitted='', half=0;
   const date=element<HTMLButtonElement>('.cg-date'), value=element('span'), back=element<HTMLButtonElement>('.cg-back');
   const words=element('.cg-words'), sign=element<HTMLButtonElement>('.cg-sign'), label=element('.cg-sign span');
-  const key=element('kbd');
-  const sheet=element('.cg-sheet'), note=element('article > p'), info=element('article section'), title=element('h2');
+  const key=element('.cg-sign kbd');
+  const sheet=element('.cg-sheet'), note=element('article > p'), info=element('article section'), title=element('.cg-sheet h2');
+  const panel=element('.cg-dialogue'), talk=element<HTMLButtonElement>('.cg-talk'), prompt=element('.cg-talk span');
+  const skip=element<HTMLButtonElement>('.cg-pass'), speech=element('.cg-speech'), role=element('.cg-speech small'), line=element('.cg-speech div');
+  const conversations=element('.cg-heard'), history=element('.cg-heard div'), after=element('.cg-after');
+  talk.onclick=()=>{get().talk();talk.blur()};
+  skip.onclick=()=>{get().dialogue.leave();skip.blur()};
   const fact=element('.cg-report'),page=element('.cg-source');
   const more=element<HTMLDetailsElement>('details:last-child'),[resume,again,leave]=layer.querySelectorAll<HTMLButtonElement>('footer button');
   for(const line of [quote,...sources]){
@@ -115,14 +140,34 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
     reading=read;
     sheet.hidden=!on;
     info.hidden=!read;
-    const g=get(),j=g.journey,town=j.ride.x>1015;
-    fact.textContent=town?retreat:question;
-    page.textContent=town?original:source;
+    const g=get(),j=g.journey,town=g.ending>=4.92, person=g.dialogue.current??g.speaker;
+    const hill=g.ahead&&!person&&!j.ride.encounters.nearQuestion;
+    fact.textContent=person?.context??(town?retreat:hill?
+      'К рассвету на поле оставался арьергард. С передовой наблюдали за неприятельскими всадниками в зрительную трубку полковника Потёмкина. Встреча гонца с наблюдателем и вид с этого пригорка — реконструкция.':question);
+    page.textContent=person?.source??(town?original:hill?lookout.find.source:source);
+    after.hidden=!town;
+    conversations.hidden=!g.dialogue.heard.size;
+    if(read){
+      history.replaceChildren();
+      for(const [who,count] of g.dialogue.heard){
+        const head=document.createElement('p');
+        head.textContent=who.speaker+' · реконструкция';
+        history.append(head);
+        for(const [q,a] of who.lines.slice(0,count)){
+          const p=document.createElement('p');
+          p.textContent='— '+q+'\n— '+a;
+          history.append(p);
+        }
+        const cite=document.createElement('p');
+        cite.textContent=who.context+' '+who.source;
+        history.append(cite);
+      }
+    }
     more.querySelectorAll<HTMLElement>('.cg-excerpt').forEach(line=>{line.hidden=town});
     title.textContent=read?'27 августа (8 сентября) 1812 года':g.ended?'Можайск':'Пауза';
-    note.textContent=read ? town ? quote
+    note.textContent=read ? person ? person.speaker+' · разговор и место встречи — реконструкция.' : town ? quote
       : j.ride.water.here ? well.find.source : j.ride.encounters.nearQuestion ? witness
-      : g.ahead ? lookout.find.source : dawn
+      : hill ? 'Зрительная труба на пригорке' : dawn
       :g.ended?'Пакет передан.':value.textContent;
     resume.hidden=g.ended&&!read;
     resume.textContent=g.ended?'К кадру':'Продолжить';
@@ -166,7 +211,7 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
       if(e.code==='Space'&&!e.repeat)freeze(false);
       e.stopImmediatePropagation();
     }
-  },true);
+  },{capture:true,signal});
   host.append(layer);
   const set=(el:HTMLElement,s:string)=>{if(el.textContent!==s)el.textContent=s};
   return (detail:string,x:number,y:number)=>{
@@ -174,13 +219,24 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
     if(coarse.matches)g.touch=true;
     const txt=textAt(g,detail);
     set(value,txt.where);
+    const d=g.dialogue, ask=d.question||g.speaker?.call;
+    panel.hidden=!ask&&!d.current;
+    talk.hidden=!ask;
+    skip.hidden=!d.current;
+    panel.classList.toggle('cg-in-talk',!!d.words);
+    speech.hidden=!d.words;
+    if(ask)set(prompt,ask);
+    if(d.current&&d.words){
+      set(role,(d.answering?d.current.speaker:'Гонец')+' · реконструкция');
+      set(line,d.words);
+    }
     words.hidden=!txt.words;
     set(words,txt.words);
     // The guide recognises the gesture. Never offer the same hint twice,
     // even after a stop, a change of view or another ride in this lesson.
     const byFinger=g.touch||coarse.matches;
     layer.classList.toggle('cg-touch',byFinger);
-    const hint=byFinger&&!txt.sign ? g.runHint?'Вверх — галоп':g.turnHint?'Вбок — поворот':'' : '';
+    const hint=byFinger&&!txt.sign&&!g.hillTurn ? g.runHint?'Вверх — галоп':g.turnHint?'Вбок — поворот':'' : '';
     if(hint!==current){
       current=hint;
       stroke.hidden=!hint||shown.has(hint);
@@ -213,9 +269,12 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
       // A long answer on a narrow telephone moves in from the edge.
       const fit=label.textContent+' '+innerWidth;
       if(fit!==fitted){fitted=fit;half=50*sign.offsetWidth/innerWidth+2.5}
-      const at=g.offering?34:txt.sign===reply?77:bucket?72:mount?42:g.showingHint?23:action?x:50;
+      // Leave the brass within reach. On a wide screen the projected
+      // action would otherwise cover the tube itself on the stand.
+      const aspect=innerWidth/innerHeight, scope=g.journey.watch.observing;
+      const at=scope?(aspect>.68?86:50):txt.sign==='Взять'&&aspect>1?50:g.offering?34:txt.sign===reply?77:bucket?72:mount?42:g.showingHint?23:action?x:50;
       sign.style.left=Math.max(half,Math.min(100-half,at))+'%';
-      sign.style.top=(g.offering?73:txt.sign===reply?76:bucket?78:mount?52:g.showingHint?55:action?Math.min(81,y):81)+'%';
+      sign.style.top=(scope?(aspect>1.5?78:82):g.offering?73:txt.sign===reply?76:bucket?78:mount?52:g.showingHint?55:action?Math.min(81,y):81)+'%';
     }
   };
 }

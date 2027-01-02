@@ -504,6 +504,10 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
           #if KIND == 0 || COVER == 1
             end=mix(end,smoothstep(78.,134.,length(pos-cameraPosition)),smoothstep(23.,37.,cameraPosition.x));
           #endif
+          // A cart at forty metres used to turn translucent in the glass
+          // even while its escort was clearly visible. Fade the same
+          // stretch of road for the men, horses, hubs and canvas.
+          end=mix(end,smoothstep(103.,134.,length(pos-cameraPosition)),glass);
           // The same haze as the ground behind the men. A distant
           // axle loses coverage, it never turns into a bright disc.
           float spot=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))));
@@ -534,8 +538,9 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
   contact.setAttribute('where', new T.InterleavedBufferAttribute(prints, 3, 0));
   contact.setAttribute('floorData', new T.InterleavedBufferAttribute(prints, 4, 3));
   const shade = new T.Mesh(contact, new T.ShaderMaterial({
-    transparent: true, depthWrite: false, side: T.DoubleSide,
+    transparent: true, depthWrite: false, side: T.DoubleSide, uniforms:{glass:u.glass},
     vertexShader: /* glsl */ `
+      uniform float glass;
       attribute vec3 where;
       attribute vec4 floorData;
       varying vec2 uvShadow;
@@ -551,7 +556,8 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
         uvShadow.x=1.-2.*fraction;
         uvShadow.y*=1.+.78*dawn*step(floorData.z,.55);
         d.y-=d.x*.19;
-        density=mix(.76,.43,dawn)*(1.-smoothstep(6.,25.,distance(cameraPosition,where)));
+        density=mix(.76,.43,dawn)*(1.-smoothstep(6.+glass*43.,25.+glass*84.,distance(cameraPosition,where)));
+        density*=1.-.23*glass;
         gl_Position=projectionMatrix*viewMatrix*vec4(where+vec3(d.x,.021+dot(d,floorData.xy),d.y),1.);
       }`,
     fragmentShader: /* glsl */ `
@@ -568,16 +574,19 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
   const m = new T.Matrix4(), view = new T.Frustum(), bound = new T.Sphere();
   function at(mesh: ReturnType<typeof line>, i: number, x: number, z: number, height = 1, angle = 0, lift = 0, motion?: Motion) {
     const distance = Math.max(Math.abs(x - camera.position.x), Math.abs(z - camera.position.z));
-    if (distance > 48 && mesh !== walking && mesh !== rear) return;
+    if (distance > 48+86*u.glass.value && mesh !== walking && mesh !== rear) return;
     const soldier = mesh === walking;
     const projected=distance*Math.min(1,2.1/camera.projectionMatrix.elements[5]);
-    if (soldier && distance>(pocket?20:32)) mesh=projected>(pocket?20:32) || distance>84?further:file;
+    // In a narrow field the nearest ranks cover as many pixels as
+    // nearby walkers on the road. Keep their faces, straps and boots.
+    if (soldier && u.glass.value>.98 && projected<(pocket?7:11)) mesh=walking;
+    else if (soldier && distance>(pocket?20:32)) mesh=projected>(pocket?20:32) || distance>84?further:file;
     else if(soldier && distance>(pocket?8:11))mesh=file;
-    if (mesh === draught && distance > 11) mesh = pulling;
+    if (mesh === draught && distance > 11 && (u.glass.value<.98||projected>(pocket?6:9))) mesh = pulling;
     const y = surfaceHeight(x, z) + lift;
     bound.center.set(x, y + (mesh === wheels ? 0 : 1), z);
     bound.radius = mesh === train ? 3.65 : mesh === wheels ? .63 : mesh === draught || mesh === pulling ? 2.22 : 1.84;
-    if (soldier) cast.add(x, y, z, height, distance, u.sunlight.value);
+    if (soldier) cast.add(x, y, z, height, distance, u.sunlight.value, u.glass.value, view);
     if (!view.intersectsSphere(bound)) return;
     const buffer = mesh.rows.array, j = mesh.count++ * mesh.rows.stride;
     buffer[j] = x; buffer[j + 1] = y; buffer[j + 2] = z; buffer[j + 3] = i;
@@ -591,7 +600,7 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
     buffer[j + 10] = mesh === rear ? 0 : (motion?.pace ?? 1);
     buffer[j + 11] = motion?.signal ?? 0;
     if (soldier) walkSample(buffer, j + 12, i, columnTime.value + buffer[j + 9]);
-    if (distance < 48) {
+    if (distance < 48+u.glass.value*62) {
       const a = prints.array, first = 7 * contact.instanceCount++;
       a[first] = x; a[first + 1] = y-lift; a[first + 2] = z;
       a[first + 3] = sx; a[first + 4] = sz;
@@ -657,7 +666,8 @@ export function withdrawal(scene: T.Scene, u: Air, maps: Wardrobe['maps'], camer
       const move = motion?.[order.length + i], angle = move?.angle ?? 0;
       const first = loop(.83 * (t + (move?.lag ?? 0)) - .32 + i * 13, eye);
       const fx = forwardX(angle), fz = forwardZ(angle);
-      for (let x = first - 52; x <= first + 53; x += 52) {
+      const reach=u.glass.value>0?156:52;
+      for (let x = first - reach; x <= first + reach+1; x += 52) {
         if (!present(order.length + i, x, t + (move?.lag ?? 0))) continue;
         const z = -16.28 - .19 * x + (move?.side ?? 0);
         at(train, i, x, z, 1, angle, 0, move);

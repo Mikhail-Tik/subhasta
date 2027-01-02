@@ -68,6 +68,17 @@ export class Guide {
   get arrivalSeconds(){return Math.round(this.atGate)}
   get started(){return this.live}
   get ending(){return this.here}
+  get dialogue(){return this.journey.ride.encounters.dialogue}
+  get speaking(){return !!this.dialogue.current}
+  get speaker(){
+    const j=this.journey;
+    if(!this.off&&j.inSaddle&&!this.stop || this.atWater&&j.standing)
+      return this.dialogue.nearby(j.ride,this.atWater);
+  }
+  talk(){
+    const stop=this.dialogue.current??this.speaker;
+    if(stop)this.dialogue.ask(stop);
+  }
   get offering(){return !this.accepted&&this.here>=2.46}
   get ended(){return this.here>=18}
   get pace(){return this.stop?0:this.hurry?3:this.desired}
@@ -81,6 +92,10 @@ export class Guide {
   }
   get showingHint(){return !this.seenHint&&this.time<4.15}
   get ahead(){return this.hill && this.journey.ride.x<146}
+  get hillTurn(){
+    const r=this.journey.ride;
+    return !this.hill&&!this.stop&&this.journey.inSaddle&&r.x>=57&&r.x<86;
+  }
   get leavingHill(){return this.summit>=21}
   get atWater(){return !!this.waiting&&!this.movingOff}
   get stopped(){return this.stop}
@@ -104,6 +119,7 @@ export class Guide {
   // what the hand does; on a halted horse the saddle itself lets him down.
   touched(low:boolean){
     this.touch=true;
+    if(this.speaking){this.dialogue.leave();return}
     const j=this.journey,r=j.ride;
     if(j.watch.holding){j.watch.eye();return}
     if(this.stop&&j.inSaddle&&!this.atWater&&!this.summit){
@@ -117,6 +133,7 @@ export class Guide {
   // left, so nobody has to press on the glass for three minutes.
   urge(dir:number){
     this.touch=true;
+    if(this.speaking){this.dialogue.leave();return}
     const j=this.journey,r=j.ride;
     if(!this.started||this.here||!j.inSaddle){if(dir>0)this.act();return}
     if(dir>0){
@@ -147,6 +164,7 @@ export class Guide {
   // E and the location picture do precisely the same thing. Each stage
   // also has a timeout, so no viewer has to work out a key to go on.
   act(){
+    if(this.speaking){this.dialogue.leave();return}
     if(!this.started){this.begin();return}
     const j=this.journey,r=j.ride,w=r.water;
     if(this.here){
@@ -192,8 +210,21 @@ export class Guide {
   }
   down(code:string) {
     this.held.add(code);
+    if(code==='KeyT'){this.talk();return}
+    if(this.speaking&&['Space','KeyW','ArrowUp'].includes(code)){this.dialogue.leave();return}
     if(this.hurry||code==='Digit3')this.ran=true;
     if (code==='KeyE'||code==='KeyX'){this.act();return}
+    const glass=this.journey.watch;
+    if (glass.holding) {
+      if (code==='Space') glass.eye();
+      if (code==='KeyC') glass.centre();
+      if (glass.observing) {
+        if (code==='Equal'||code==='NumpadAdd') glass.zoom(-95,true);
+        if (code==='Minus'||code==='NumpadSubtract') glass.zoom(95,true);
+        if (code==='BracketLeft'||code==='BracketRight') glass.zoom(code==='BracketLeft'?-88:88);
+      }
+      return;
+    }
     if (code==='KeyZ')this.journey.ride.encounters.answer(true);
     if (code==='KeyV')this.journey.third=!this.journey.third;
     if (code==='KeyC'){this.look(0,0,true);this.custom=0}
@@ -210,7 +241,7 @@ export class Guide {
   look(dx:number,dy:number,reset=false) {
     const j=this.journey,b=j.ride.water;
     if(b.holding){b.spin+=dx*.009;b.nod=clamp(b.nod+dy*.004,.39);return}
-    if(j.watch.holding){j.watch.pan(dx,dy);return}
+    if(j.watch.holding){if(reset)j.watch.centre();else j.watch.pan(dx,dy);return}
     this.view=reset?0:clamp((this.custom?this.view:j.look)-dx*.0056,2.96);
     this.tilt=reset?0:Math.max(-.79,Math.min(.56,(this.custom?this.tilt:j.tilt)+dy*.0039));
     this.custom=4.2;
@@ -222,6 +253,11 @@ export class Guide {
   }
   private gaze(x:number,close:number) {
     const j=this.journey;
+    if(j.watch.observing){
+      const hor=+this.held.has('ArrowRight')- +this.held.has('ArrowLeft');
+      const ver=+this.held.has('ArrowDown')- +this.held.has('ArrowUp');
+      j.watch.pan(hor*tick,ver*tick,1);
+    }
     if(this.pressed('KeyQ','KeyF')) this.look(this.held.has('KeyQ')?-3:3,0);
     let yaw=.19*windowAt(x,5,44,12)+.28*windowAt(x,101,164,24)
       +.23*windowAt(x,398,434,15)+.16*windowAt(x,470,511,18)
@@ -232,13 +268,13 @@ export class Guide {
     let attention=0;
     if(close){
       const dx=close-x;
-      const side=(close===63?3.05:close===211?3.84:close===455?3.64:close===778.65?4.19:3.58)-roadOffset(x,j.ride.z);
-      const bearing=Math.atan2(side-.19*dx,dx-.235)+(close===63?.39:.17);
+      const side=(close===211?3.84:close===455?3.64:close===778.65?4.19:3.58)-roadOffset(x,j.ride.z);
+      const bearing=Math.atan2(side-.19*dx,dx-.235)+.17;
       const b=ease(19,6,dx)*(1-ease(.97,-1.97,dx));
-      yaw+=(close===63?.39:.17)*.8*j.wide*b;
-      yaw-=clamp(bearing,close===63?1.17:1.135)*b;
+      yaw+=.17*.8*j.wide*b;
+      yaw-=clamp(bearing,1.135)*b;
       pitch+=clamp(Math.atan2(.838,Math.hypot(side-.19*dx,dx-.22))-.205,.218)*b;
-      attention=close===550?.13*b:close===63?.31*b:.43*b;
+      attention=close===550?.13*b:.43*b;
     }
     if(x>459&&x<474){
       const b=windowAt(x,459,474,6);
@@ -247,14 +283,31 @@ export class Guide {
     }
     if(this.here){
       const reach=windowAt(this.here,.22,7.95,2.05);
-      yaw-=2.18*reach+.19*windowAt(this.here,.74,6.96,1.71);
+      yaw-=(2.18+.115*j.wide)*reach+.19*windowAt(this.here,.74,6.96,1.71);
       pitch+=.569*reach+.313*windowAt(this.here,.52,5.65,1.83);
+    }
+    const speaker=this.dialogue.current;
+    if(speaker&&!this.dialogue.atWell) {
+      const dx=speaker.x-x, dz=centre(speaker.x)+speaker.side-j.ride.z;
+      const k=ease(16,4,dx);
+      yaw+=k*(angle(Math.atan2(-dx,-dz)-j.ride.yaw)-yaw);
+      pitch+=k*(Math.atan2(.92,Math.hypot(dx,dz))-.26-pitch);
+      attention+=k*(.5-attention);
     }
     // While the thumb steers, the eyes belong to the road. The glance at
     // a passer-by comes back once the reins are left alone.
     const own=ease(0,1,this.hand)*.88;
     if(!this.here){yaw*=1-own;pitch*=1-.7*own;attention*=1-own}
     yaw+=this.touch?.15*this.turn*ease(0,1,this.hand):0;
+    // The instrument was below the bottom of the riding view. Meet
+    // the observer's eye and see the tube before taking it. Keep the
+    // natural return to the road, and let a deliberate pan override it.
+    if(this.ahead && (!this.leavingHill||j.watch.lift>0)) {
+      const turn=ease(118,130,x);
+      yaw+=(-.90+.15*j.wide-yaw)*turn;
+      pitch+=(.085-pitch)*turn;
+      attention+=(.24*(1-j.wide)-attention)*turn;
+    }
     if(this.custom>0){
       if(!this.gazing)this.custom=Math.max(0,this.custom-tick);
       const f=ease(0,1.82,this.custom);
@@ -361,7 +414,8 @@ export class Guide {
     }
     const face=faces.find(m=>x>m-26&&x<m+11)??0;
     const extra=gaps.find(m=>x>m-23&&x<m+12)??0;
-    this.gaze(x,face || (extra===550||extra===63?extra:0));
+    // Keep the first fork visible while the soldier gestures from afar.
+    this.gaze(x,face || (extra===550?extra:0));
     if(x>=finish||this.here){
       if(!this.here)this.atGate=this.time;
       // Only the gesture slows down. The horse breathes, traffic passes
@@ -373,9 +427,14 @@ export class Guide {
       r.delivery=this.here;
       return drive(0);
     }
+    // Approach on the same lane, then halt a few steps before the speaker.
+    // Leave the column, reins, eyes and horse on their usual clock.
+    if(this.speaking&&(this.atWater||this.dialogue.halt(r)))return drive(0);
     if(!this.movingOff && (this.waiting||x+r.speed**2/15.6>=637.66))return drive(this.water());
     if(this.summit && this.summit<21){
-      this.summit+=tick;
+      // Keep the automatic return for a forgotten tube. An active
+      // observer can take as long as needed to study either group.
+      this.summit=j.watch.holding ? tick+j.watch.idle : this.summit+tick;
       if(this.summit>18&&j.watch.holding){
         j.watch.take(r);
         this.summit=21;
@@ -386,7 +445,7 @@ export class Guide {
     // A refused dismount (no patch of ground to stand on) must not
     // leave the reins locked while the rider is still in the saddle.
     if(this.off&&j.inSaddle&&j.noRoom)this.off=false;
-    if(this.stop||this.off||!j.inSaddle||j.watch.holding)return drive(0);
+    if(this.stop||this.off||!j.inSaddle||j.watch.holding||j.watch.lift>0)return drive(0);
     if(x>=63&&x<88&&this.turn<-.65)this.hill=true;
     const onHill=this.hill&&x>62&&x<205;
     if(onHill && !this.summit && j.watch.source && x+r.speed**2/15.6>130.39) {

@@ -85,11 +85,14 @@ export function land(u: Air, maps: Wardrobe['maps']) {
     void main(){
       float dist=distance(cameraPosition,pos);
       vec3 farCrop=vec3(0.);
-      if(dist>58.){
+      // The exposed earth, ruts and stubble must survive the view
+      // back from the height. Keep the riding budget outside the glass.
+      float detailRange=dist/(1.+1.02*glass);
+      if(detailRange>58.){
         vec2 rolling=pos.xz*.04;
         float crops=.48*n(rolling)+.32*n(rolling*2.)+.2*n(rolling*5.);
         farCrop=mix(vec3(.105,.114,.077),vec3(.325,.282,.147),crops);
-        if(dist>92.){paint(air(farCrop,pos));return;}
+        if(detailRange>92.){paint(air(farCrop,pos));return;}
       }
       vec2 p=pos.xz;
       float a=billow(p*.97);
@@ -285,7 +288,9 @@ export function land(u: Air, maps: Wardrobe['maps']) {
         vec2 uvShade=(vec2(p.x,crossRoad)*3.5+vec2(.5,192.5))/vec2(4096.,384.);
         float shade=texture2D(cover,uvShade).r;
         float dapple=billow(p*vec2(.72,1.64)+vec2(time*.139,0.));
-        float lit=1.-shade*(.35+.58*dapple);
+        // Near the exit the same shadow is applied once, below, after
+        // roadside straw replaces the soil. Do not blacken the mud twice.
+        float lit=1.-shade*(.32+.51*dapple)*(1.-exitRoad);
         c*=lit;
         float sunbreak=smoothstep(.32,.69,crop+.11*dapple);
         c*=vec3(.87,.96,1.13)+vec3(.53,.273,.051)*sunbreak;
@@ -329,7 +334,9 @@ export function land(u: Air, maps: Wardrobe['maps']) {
       if(exitRoad>.0){
         vec2 atlas=(vec2(p.x,crossRoad)*3.5+vec2(.5,192.5))/vec2(4096.,384.);
         float shelter=texture2D(cover,atlas).r;
-        c*=1.-exitRoad*shelter*(.76+.21*gritMask);
+        float gaps=billow(p*vec2(.72,1.64)+vec2(time*.139,0.));
+        float shade=exitRoad*shelter*(.57+.21*gritMask+.23*gaps);
+        c*=vec3(1.)-vec3(.93,.86,.74)*shade;
       }
       // Occlusion and cast shadows at the descent. Warm shafts reach
       // the space between the lanes, the wheels cut across them.
@@ -353,7 +360,7 @@ export function land(u: Air, maps: Wardrobe['maps']) {
         float weeds=.15*billow(p*.32);
         c*=1.-weeds;
       }
-      paint(air(mix(c,farCrop,smoothstep(58.,92.,dist)),pos));
+      paint(air(mix(c,farCrop,smoothstep(58.,92.,detailRange)),pos));
     }`});
   const group = new T.Group();
   const strip = (xs: number[]) => {
@@ -443,6 +450,11 @@ function forest() {
   return trees;
 }
 export const woodland = forest();
+export function needsTrunk(x:number,z:number) {
+  const d=z-centre(x);
+  return Math.hypot(x-9,z+11)<62 ||
+    x>-41 && x<355 && (Math.abs(d-2)<42 || x<215&&Math.abs(d-spur(x))<42);
+}
 
 // Solid groups of leaves around the forks, with space between them.
 // Keep their noise in world space when the viewer turns in the saddle.
@@ -527,7 +539,9 @@ export function wood(u: Air) {
   // on the crown's plane disappeared edge-on, especially against the fog.
   const trunks: number[] = [], rings: number[] = [];
   for (const {x, y, z, w, h} of woodland) {
-    if (Math.hypot(x - 9, z + 11) < 62) {
+    // A radial distance from the camp alone leaves crowns suspended
+    // when the rider reaches them. Include both moving viewpoints.
+    if (needsTrunk(x,z)) {
       // Taper into the crown. Short forks split below it at different
       // heights, so the visible side of the trunk never ends in a cut.
       const width = .022 + .032 * w;
@@ -548,7 +562,8 @@ export function wood(u: Air) {
       ring(.18, width);
       ring(.4, width * .63);
       ring(.58, width * .32);
-      ring(.77, .003);
+      ring(.77, width*.16);
+      ring(.91, .003);
       if(x>8 && x<56 && z>centre(x)-16 && z<centre(x)+20){
         for(let i=0;i<5;i++){
           const a=x*2.+i*2.39, t=.19+.055*i;

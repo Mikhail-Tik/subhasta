@@ -43,11 +43,21 @@ export function fileShadow(scene: T.Scene) {
   mesh.material.forceSinglePass = true;
   mesh.renderOrder = -3;
   scene.add(mesh);
+  const shadowRange=new T.Sphere();
   let used = 0;
   return {
-    add(x: number, y: number, z: number, height: number, distance: number, sun: T.Vector3) {
-      if (used === count || distance >= 27 || x >= 135) return;
-      const alpha = .52 * (1 - ease(10, 27, distance)) * (1 - ease(86, 135, x));
+    add(x: number, y: number, z: number, height: number, distance: number, sun: T.Vector3,
+        magnified = 0, view?:T.Frustum) {
+      if (used === count || distance >= 27+74*magnified || x >= 135) return;
+      // At the hill the aperture covers only a few files. Do not spend
+      // the shadow budget on columns entirely outside the objective.
+      if(magnified && view) {
+        shadowRange.center.set(x-5*sun.x,y,z-5*sun.z);
+        shadowRange.radius=7;
+        if (!view.intersectsSphere(shadowRange)) return;
+      }
+      const alpha = (.52-.16*magnified) * (1 - ease(10+52*magnified,27+74*magnified,distance))
+        * (1 - ease(86+32*magnified,135,x));
       const reach = Math.min(12, 2.28 / Math.max(.08, sun.y));
       let i = used++ * vertices * 7;
       const data = rows.array;

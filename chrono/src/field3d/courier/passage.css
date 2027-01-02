@@ -49,7 +49,9 @@ body:has(.cg-road) .op-home{top:2vh;right:2.2vw;padding:.4em;font:500 clamp(17px
   .cg-road{--label:clamp(13px,2.05vw,17px);--caption:clamp(16px,3vw,23px)}
   body:has(.cg-road) .op-home{font-size:clamp(13px,2.05vw,17px)}
   .cg-road article{padding:1em 1em 0}
-  .cg-road .cg-words{white-space:normal;width:93vw;padding:.6em 1em}
+}
+@media (max-width:980px) {
+  .cg-road .cg-words{white-space:normal;width:98vw;padding:.6em .64em;box-sizing:border-box}
 }
 
 .cg-road .cg-sign.cg-run{pointer-events:none;background:#1d1913ce}
@@ -99,3 +101,33 @@ body:has(.cg-touch) .op-home{padding:.95em .5em;top:max(.4vh,env(safe-area-inset
   --sans:"Manrope",system-ui,sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
 .cg-reading:has(.zn.is-on){pointer-events:auto}
 body:has(.cg-reading .zn.is-on) :is(.cg-road,.op-home){visibility:hidden}
+
+/* Optional encounters keep the eyes on the actor. Only the two actions
+   intercept a thumb. Text and empty margins still belong to the reins. */
+.cg-road .cg-dialogue{
+  position:absolute;left:max(3.6vw,env(safe-area-inset-left));bottom:max(14vh,env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:.62em;flex-wrap:wrap;max-width:min(35em,89vw);
+}
+.cg-road .cg-dialogue.cg-in-talk{bottom:max(4vh,env(safe-area-inset-bottom))}
+.cg-dialogue .cg-speech{flex:1 0 100%;font-size:clamp(20px,1.65vw,40px);line-height:1.26;
+  text-wrap:balance;text-shadow:0 1px 4px #100d09,0 2px 11px #100d09}
+.cg-road:has(.cg-in-talk)::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(transparent 58%,#160e0899 87%,#160e08bf)}
+.cg-dialogue small{display:block;font:600 .66em/1.6 var(--sans,system-ui);color:#ffdca2}
+.cg-road .cg-dialogue button{display:inline-flex;align-items:center;gap:.46em;min-height:46px;
+  padding:.5em .9em;touch-action:manipulation;border-radius:2em;border:1px solid #eed2a663;
+  background:#17100ad9;box-shadow:0 2px 9px #160f085e}
+.cg-road .cg-dialogue button:hover,.cg-road .cg-dialogue button:focus-visible{border-color:#f8ddad}
+.cg-dialogue svg{width:1.22em;height:1.22em;fill:none;stroke:#f6d59f;stroke-width:1.65;stroke-linecap:round}
+.cg-dialogue kbd{font:.74em/1.2 system-ui;border:1px solid #f8ebd0a1;border-radius:.24em;padding:.12em .31em}
+.cg-touch .cg-dialogue kbd{display:none}
+.cg-road .cg-heard p{white-space:pre-line}
+@media(max-width:700px),(max-height:480px){
+  .cg-road .cg-dialogue{font-size:16px;gap:.4em;max-width:92vw}
+  .cg-road .cg-dialogue button{padding:.48em .73em}
+  .cg-dialogue .cg-speech{font-size:18px}
+}
+@media(max-height:480px){
+  .cg-road .cg-dialogue{bottom:max(18vh,env(safe-area-inset-bottom));max-width:75vw}
+  .cg-road:has(.cg-in-talk)::before{background:linear-gradient(transparent 43%,#160e08b8)}
+}

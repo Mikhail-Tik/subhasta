@@ -1,10 +1,11 @@
 import type { Ride } from './ride';
+import { Dialogue } from './dialogue';
 import { centre, ease, roadOffset, yardDistance, well } from './way';
 
 // x is the site on the road. Bodies, words and the traffic solver all
 // consult the same events, counted in seconds on the horse's clock.
 export const meetings = [
-  {id:'aside',   x:63,  d:3.05, duration:7},
+  {id:'aside',   x:63,  d:15.8, duration:7},
   {id:'prayer',  x:211, d:3.84, duration:9},
   {id:'friends', x:281, d:3.68, duration:11},
   {id:'drummer', x:367, d:4.71, duration:8},
@@ -30,7 +31,10 @@ class Visit {
     if (this.age>=0) this.age += dt;
     if (Math.abs(dx)>47) {this.waiting = true; return}
     const reach = Math.max(9, Math.min(32, 5.2*r.speed+3));
-    if (this.waiting && Math.abs(dx)<reach && Math.abs(roadOffset(r.x,r.z)-m.d)<11) {
+    // The first man is now on the far bank of the verge. He can still
+    // hear hoofbeats from the road, but never stands in the wheel track.
+    const across=m.id==='aside'?19:11;
+    if (this.waiting && Math.abs(dx)<reach && Math.abs(roadOffset(r.x,r.z)-m.d)<across) {
       this.age = 0;
       this.count++;
       this.delay = this.count===1 ? 0 : .44+.51*Math.cos(this.count*2.1+m.x);
@@ -41,6 +45,7 @@ class Visit {
 }
 
 export class Crossings {
+  readonly dialogue = new Dialogue();
   readonly visits = Object.fromEntries(meetings.map(m=>[m.id,new Visit()])) as Record<Meeting,Visit>;
   answered = false;
   urgent = false;
@@ -50,6 +55,7 @@ export class Crossings {
   private last = 0;
   advance(r: Ride, dt: number) {
     this.last=r.elapsed;
+    this.dialogue.advance(r,dt);
     for (const m of meetings) this.visits[m.id].advance(r,dt,m);
     const h=this.visits.hail;
     if (this.questionCount!==h.count) {

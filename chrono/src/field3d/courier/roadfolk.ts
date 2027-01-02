@@ -8,7 +8,8 @@ import type { Act, Figure } from '../../types/sandbox';
 import { type Air, atmosphere } from './air';
 import { surfaceHeight } from './land';
 import { centre, ease, well } from './way';
-import { wheelTravel, type Meeting } from './crossings';
+import { meetings, wheelTravel, type Meeting } from './crossings';
+import { conversations } from './dialogue';
 import type { Journey } from './journey';
 import { receiving } from './scenery';
 import { roadProps } from './roadprops';
@@ -22,19 +23,19 @@ type Spec = {
   age?:number; hat?:'bare'|'forage'; lift?:number; sitting?:boolean; officer?:boolean;
 };
 const people:Spec[]=[
-  {id:'path',meeting:'aside',x:63,side:3.05,turn:53,act:'wait'},
-  {id:'old',meeting:'prayer',x:211,side:3.84,turn:47,act:'wait',age:57},
+  {id:'path',meeting:'aside',x:meetings[0].x,side:meetings[0].d,turn:33,act:'wait'},
+  {id:'old',meeting:'prayer',x:conversations.march.x,side:conversations.march.side,turn:47,act:'wait',age:57},
   {id:'nearest',meeting:'friends',x:280,side:3.57,turn:-79,act:'carry',hat:'forage'},
   {id:'other',meeting:'friends',x:280,side:4.55,turn:-79,act:'carry',hat:'bare'},
   {id:'sleep',meeting:'drummer',x:367.03,side:4.59,turn:57,act:'doze',lift:.61,sitting:true,hat:'bare',age:19},
   {id:'clear',meeting:'bridge',x:455.38,side:3.64,turn:52,act:'wait',officer:true},
   {id:'call',meeting:'hail',x:550,side:3.58,turn:32,act:'listen',officer:true,hat:'forage'},
-  {id:well.person.id,meeting:'water',x:639.7,side:13.75,turn:48,act:'wait',age:43},
+  {id:well.person.id,meeting:'water',x:conversations.yard.x,side:conversations.yard.side,turn:48,act:'listen',age:43},
   {id:'nearWheel',meeting:'push',x:778.542,side:4.132,turn:-79,act:'hold',hat:'bare'},
   {id:'farWheel',meeting:'push',x:778.612,side:4.77,turn:-66,act:'hold',hat:'forage'},
   {id:'sole',meeting:'shoe',x:923.85,side:3.71,turn:74,act:'mend',sitting:true,hat:'bare'},
   {id:'relief',meeting:'shoe',x:925,side:4.12,turn:56,act:'laugh',hat:'forage'},
-  {id:'arrival',meeting:'town',x:1005.1,side:4.28,turn:87,act:'wait',hat:'bare',sitting:true,lift:.55},
+  {id:'arrival',meeting:'town',x:conversations.descent.x,side:conversations.descent.side,turn:87,act:'wait',hat:'bare',sitting:true,lift:.55},
   // At the descent the wagons stand several abreast. Clothes and
   // individuals are reconstructed, no photographed wound or body.
   {id:'neighbour',meeting:'town',x:1033.27,side:4.28,turn:32,act:'listen',sitting:true,lift:.643,hat:'bare',age:37},
@@ -173,7 +174,8 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array,bo
     }
     case 'water':{
       const since=h.elapsed-h.water.returned;
-      const reply=h.water.served&&h.water.returned>=0?wave(1.09,4.78,since):0;
+      const speaking=h.encounters.dialogue.waterView;
+      const reply=Math.max(speaking,h.water.served&&h.water.returned>=0?wave(1.09,4.78,since):0);
       const listen=wave(1.7,4.54,t%17), tie=t%5.7;
       const pull=wave(.73,2.68,tie)*(1-reply*.74);
       const bend=.19+.076*pull-.127*reply;
@@ -181,7 +183,7 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array,bo
       b.q[1]=qmul(turnX(-bend),b.q[1]);
       b.t[2][2]-=.42*bend;
       b.t[2][1]-=.064*bend;
-      const away=h.water.returned>=0?ease(2.68,4.64,since):0;
+      const away=h.water.returned>=0?ease(2.68,4.64,since)*(1-speaking):0;
       const sway=.047*Math.sin(2.07*t)+.069*pull;
       b.q[2]=qmul(turnY(.48*listen-.31*reply-.78*away),b.q[2]);
       b.q[1]=qmul(turnY(sway-.31*ease(3.41,5.1,since)*away),b.q[1]);
@@ -195,11 +197,11 @@ function posture(p:Spec,s:number,b:Bones,t:number,j:Journey,rows:Float32Array,bo
         const catchEnd=wave(left?3.54:2.76,left?5.54:4.65,tie);
         const twist=Math.sin(3.6*tie+.93*hand)*catchEnd;
         const at:V3=[.097+(left?.051:.118)*draw-.018*catchEnd,
-          1.056+.061*draw-.034*hand+.029*twist,-.342+.047*draw-.032*twist];
+          1.011+.061*draw-.034*hand+.029*twist,-.358+.047*draw-.032*twist];
         const curl=.79+.14*draw-.15*catchEnd;
         lead(hand,hang({at,free:true,curl,palm:[-1,.06+.21*twist,.16],fingers:[-.32,-.58,-.75]}));
       }
-      rows[12*BONES+15]=reply*(.44+.35*Math.sin(t*17.2));
+      rows[12*BONES+15]=reply*(1-speaking)*(.31+.24*Math.sin(t*17.2));
       break;
     }
     case 'push': {
@@ -329,10 +331,21 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
         const y=rest.getY(i), x=Math.abs(rest.getX(i)), z=rest.getZ(i);
         // Gather the last fold of the linen sleeve to the wrist.
         const arm=g.attributes.aSkin.getX(i)&15;
-        if ((arm===4||arm===7||arm===3||arm===6)&&y<.937*s){
+        const sleeve=arm===4||arm===7||arm===3||arm===6;
+        if (sleeve&&y<.937*s){
           const snug=ease(.937,.835,y/s),w=SHOULDER.woman+.045;
-          rest.setX(i,rest.getX(i)-Math.sign(rest.getX(i))*(x-s*w)*.47*snug);
-          rest.setZ(i,z-(z+.005*s)*.34*snug);
+          rest.setX(i,rest.getX(i)-Math.sign(rest.getX(i))*(x-s*w)*.26*snug);
+          rest.setZ(i,z-(z+.005*s)*.21*snug);
+        }
+        // Broaden the bend over the two neighbouring rings. The cloth
+        // needs some extra ease outside the elbow as the hands draw in.
+        if(sleeve&&Math.abs(y/s-1.085)<.104){
+          const skin=g.attributes.aSkin, upper=arm>=6?6:3;
+          const h=1.085-y/s, extra=.13*Math.exp(-((h/.048)**2));
+          skin.setX(i,(skin.getX(i)&~255)+upper+16*(upper+1));
+          skin.setY(i,ease(-.104,.104,h));
+          rest.setX(i,rest.getX(i)+Math.sign(rest.getX(i))*(x-s*(SHOULDER.woman+.035))*extra);
+          rest.setZ(i,z+(z-.01*s)*extra);
         }
         if(y>1.46 || dye.getX(i)<.05 || dye.getY(i)>.57*dye.getX(i)) continue;
         const apron=y<.942&&y>.192&&z<0&&x<.12+.115*(.94-y);
@@ -454,7 +467,9 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
       const nearWheel=p.id==='nearWheel';
       const since=r.elapsed-r.water.returned;
       const reply=r.water.served&&r.water.returned>=0;
-      const attention=p.id==='path'?wave(.49,4.47,t)
+      const conversation=r.encounters.dialogue;
+      const speaking=conversation.current?.actor===p.id;
+      const attention=speaking?conversation.attention:p.id==='path'?wave(.49,4.47,t)
         :p.meeting==='hail'?ease(12,4,d)
         :p.id==='clear'?wave(.23,2.93,t)+wave(4.57,7.38,t)
         :p.meeting==='water'&&reply?wave(.67,3.66,since)
@@ -463,7 +478,7 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
         :p.id==='helping'?coming*(1-ease(2.91,4.51,r.delivery)):0;
       const clock=p.id==='helping'?r.delivery:t;
       const beat=p.id==='old'?3.85:nearWheel?4.29:p.id==='helping'?1.86:p.meeting==='water'?1.37:3.33;
-      if(p.id==='path'||p.id==='clear'||p.meeting==='hail'||p.id==='old'||p.meeting==='push'||p.meeting==='water'||p.id==='helping'){
+      if(speaking||p.id==='path'||p.id==='clear'||p.meeting==='hail'||p.id==='old'||p.meeting==='push'||p.meeting==='water'||p.id==='helping'){
         const a=Math.atan2(xx-x,z-camera.position.z)-mesh.rotation.y-T.MathUtils.degToRad(p.turn);
         const yaw=Math.atan2(Math.sin(a),Math.cos(a));
         const pitch=Math.atan2(camera.position.y-mesh.position.y-1.568*s,Math.max(.36,d));
@@ -475,7 +490,15 @@ export function roadfolk(scene:T.Scene, camera:T.PerspectiveCamera,u:Air) {
           const roll=.033*Math.sin(1.3*clock+p.x);
           bones.q[2]=between(bones.q[2],qmul(turnY(sweep),qmul(turnX(chin),turnZ(roll))),target);
         }
-        const old=p.id==='old'?wave(4.52,9.92,t):0;
+        if(speaking&&attention){
+          // A small nod on the reply. Keep the hands at the cap or the
+          // woman's bundle and move only the head and lower lip.
+          const u=conversation.age;
+          const nod=wave(2.07,3.46,u)*Math.sin(6.43*(u-2.11));
+          bones.q[2]=qmul(turnX(.065*nod),bones.q[2]);
+          rows[12*BONES+15]=conversation.mouth*(p.meeting==='water'?.71:1);
+        }
+        const old=p.id==='old'&&!speaking?wave(4.52,9.92,t):0;
         rows[12*BONES]=blink(clock,beat);
         gaze.value.set(.0008*Math.sin(clock*1.59+p.x)-.00135*old-.0012*target*yaw,
           -.00118+.00309*old+.00212*target);

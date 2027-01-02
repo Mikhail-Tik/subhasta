@@ -3,7 +3,7 @@ import * as T from 'three';
 import { Kit } from '../room/props';
 import { atmosphere, dice, world, type Air } from './air';
 import { rise, surfaceHeight } from './land';
-import { battery, freight, huts, rails, wrecks } from './scenery';
+import { battery, freight, huts, rails, wrecks, gatePoint, yardGate } from './scenery';
 import { bridge, centre, topZ } from './way';
 import { pack, wheel } from './road';
 import { firesAt } from './flame';
@@ -37,10 +37,65 @@ function joinery(u: Air) {
           planks*=vec3(.951,1.,1.023)*aged;
         }
         if(abs(pos.x-463.)<8.1) planks*=1.-.4*wet;
+        // End grain and separate staves of the little stand on the hill.
+        vec2 local=pos.xz-vec2(132.27,${(topZ-.86).toFixed(3)});
+        if(dot(local,local)<.21){
+          if(N.y>.75){
+            vec2 q=local+vec2(.118,.09);
+            float ring=length(q)+.005*n(local*32.)+.014*billow(local*5.);
+            float joint=abs(fract(local.x*5.2+.5)-.5);
+            planks*=.91+.095*sin(357.*ring)+.15*n(17.*local);
+            planks*=.64+.36*smoothstep(.004,.032,joint);
+            planks*=1.-.29*smoothstep(.34,.393,length(local));
+          }else if(dye.r>.053){
+            float board=atan(local.y,local.x)*4.45634;
+            float joint=abs(fract(board)-.5);
+            float grain=.72+.53*n(vec2(board*13.,pos.y*6.));
+            planks*=grain*(.58+.42*smoothstep(.01,.08,joint));
+          }
+        }
         paint(air(planks,pos));
       }`,
   });
 }
+// A pair of inward-opening doors in the paddock fence at the first log
+// houses. The downhill jamb is longer, so the lintel can stay level.
+function entrance(k:Kit) {
+  const g=yardGate, top=rise(...gatePoint(-g.half,0))+2.98;
+  const dusty=0x92704a, iron=0x312b24;
+  const board=(u:number,y:number,v:number):Point=>{
+    const [x,z]=gatePoint(u,v);
+    return [x,y,z];
+  };
+  for(const {hinge,open} of g.leaves){
+    const u=hinge*g.half,y=rise(...gatePoint(u,0));
+    k.rod(board(u,y-.34,0),board(u,top+.15,0),.277,oak);
+    k.box(.35,.12,.34,dusty,board(u,top-.2,0),[0,g.angle,0]);
+    const start=board(u,y+.11,0);
+    k.group(leaf=>{
+      for(let i=0;i<10;i++){
+        const x=-hinge*(.195+.151*i);
+        const h=2.06+.043*Math.sin(2.67*i)+.08*Math.cos(.43*i);
+        leaf.box(.146,h,.075,i%3===0?timber:i%3===1?0x816043:0x795535,[x,h*.5,0]);
+      }
+      leaf.rod([-hinge*.2,.315,-.065],[-hinge*1.51,1.78,-.065],.09,dusty);
+      for(const h of [.262,1.79]){
+        leaf.box(1.51,.14,.088,dusty,[-hinge*.874,h,-.074]);
+        leaf.box(.683,.063,.029,iron,[-hinge*.416,h,-.125]);
+        leaf.cyl(.041,.041,.208,iron,[-hinge*.099,h,-.119],undefined,7);
+        for(const i of [.22,.645,1.51])leaf.box(.029,.029,.024,iron,[-hinge*i,h,-.148]);
+      }
+    },start,[0,g.angle+hinge*open,0]);
+  }
+  k.box(g.half*2+.63,.254,.286,oak,board(0,top,0),[0,g.angle,0]);
+  for(const s of [-1,1]){
+    k.box(g.half*2+.85,.072,.48,timber,board(0,top+.245,s*.2),[-s*.45,g.angle,0]);
+    k.rod(board(s*g.half,top-.67,0),board(s*(g.half-.59),top-.09,0),.127,oak);
+    for(let i=0;i<2;i++)k.box(.074,.06,.061,iron,board(s*(g.half-.061+i*.126),top-.017,-.142),[0,g.angle,0]);
+  }
+  k.box(g.half*2+.99,.08,.119,dusty,board(0,top+.359,0),[0,g.angle,0]);
+}
+
 function span(scene: T.Scene, u: Air, mat: T.ShaderMaterial) {
   const b = new Kit(), r = rnd();
   const point = (x: number, y: number, d: number): Point => [x, y, centre(x)+d];
@@ -66,6 +121,7 @@ function span(scene: T.Scene, u: Air, mat: T.ShaderMaterial) {
       }
     }
   }
+  entrance(b);
   const timberwork = new T.Mesh(b.done(), mat);
   scene.add(timberwork);
   const river = new T.Mesh(new T.PlaneGeometry(24, 230).rotateX(-Math.PI/2), new T.ShaderMaterial({
@@ -209,8 +265,8 @@ function traces(scene: T.Scene, mat: T.ShaderMaterial) {
 
 function lookoutSite(scene: T.Scene, u: Air, mat: T.ShaderMaterial) {
   const k = new Kit(), x = 132.27, z = topZ-.86, y = surfaceHeight(x, z);
-  // A split billet driven into the bank supports the glass.
-  k.cyl(.394, .43, .921, oak, [x, y+.361, z], undefined, 19);
+  // The iron hoops follow the taper of the staves.
+  k.cyl(.43, .394, .921, oak, [x, y+.361, z], undefined, 28);
   k.cyl(.382, .382, .022, 0xaa8052, [x, y+.825, z], undefined, 20);
   for (const t of [.112, .654]) k.cyl(.434-t*.042, .434-t*.042, .051, 0x332517, [x, y+t, z], undefined, 25);
   for (const [x, z, a] of wrecks) {

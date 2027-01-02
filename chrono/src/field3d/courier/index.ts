@@ -1,3 +1,5 @@
+import { pouch } from './pouch';
+import { flint } from './flint';
 import { neckCard } from './neck';
 import { hoofSpray } from './throw';
 import { shelter } from "./boom";
@@ -116,7 +118,7 @@ export async function startCourier(host: HTMLElement) {
   await breathe();
   const dome = sky(u), field = land(u, assets.maps), copse = wood(u), blades = meadow(u), branches = boughs(u, assets.maps);
   await breathe();
-  const road = miles(scene, u), site = hill(scene, camera), audio = sound();
+  const road = miles(scene, u), site = hill(scene, camera, u), audio = sound();
   scene.add(dome, copse, field, blades, branches);
   const rim = new T.DirectionalLight(0xffc688, 1.9);
   rim.position.set(-1, 1, -4);
@@ -195,11 +197,13 @@ export async function startCourier(host: HTMLElement) {
     atFire(s, ride?.columnTime, false, ride?.reactions, ride?.passage.motion,ride?.queue);
   }
   const cue=new T.Vector3();
+  let inventory:(()=>void)|undefined;
   function draw(seconds: number) {
     const arrival = Math.max(smooth(journey.ride.arrival), ease(14, 55, journey.ride.x));
     optics.depart(arrival);
     pose(seconds);
     optics.draw(scene);
+    inventory?.();
     if(caption || story) {
       const w=journey.watch, r=journey.ride;
       const hint=w.line(r);
@@ -256,6 +260,7 @@ export async function startCourier(host: HTMLElement) {
   }
   function hold(pause:boolean) {
     frozen=pause;
+    inventory?.();
     guide.release();
     audio.suspend(pause||document.hidden||guide.ended);
     schedule();
@@ -287,18 +292,21 @@ export async function startCourier(host: HTMLElement) {
     paused = params.has('still') || params.has('hold');
     if (params.has('hold')) {
       // Let smooth start right on the approach even on a fast machine.
-      addEventListener('courier-release', () => { paused = false; schedule() }, { once: true });
+      addEventListener('courier-release', () => { paused = false; schedule() }, { once: true,signal:life.signal });
     }
   }
   host.appendChild(renderer.domElement);
   host.dataset.ready='true';
 
   if (guided) {
+    const gun=flint(host,canvas,camera,()=>guide,hold,life.signal,()=>!frozen);
+    inventory=pouch(host,canvas,assets.maps,()=>guide,hold,()=>frozen,gun.open,life.signal);
     const read=neckCard(host,canvas,camera,horse,()=>guide,hold,life.signal);
-    story=message(host,()=>guide,hold,restart,()=>told(guide,false));
+    story=message(host,()=>guide,hold,restart,()=>told(guide,false),life.signal);
     story('',50,52);
     controls(renderer.domElement,()=>guide,restart,life.signal,(x,y)=>{
-      if(!frozen&&read(x,y))return;
+      if(frozen||gun.hit(x,y)||read(x,y))return;
+      if(guide.ahead&&!guide.leavingHill&&journey.watch.source&&site.hit(x,y,journey.watch.observing)){guide.act();return}
       if(!guide.offering&&!guide.showingHint&&!guide.atWater)return;
       const dx=x-innerWidth*.5,dy=y-innerHeight*.5;
       if(guide.showingHint) {
@@ -319,7 +327,7 @@ export async function startCourier(host: HTMLElement) {
       }
     });
     fingers(renderer.domElement,()=>guide,life.signal,(x,y)=>{
-      if(!frozen&&!read(x,y))guide.touched(y>innerHeight*.66);
+      if(!frozen&&!gun.hit(x,y)&&!read(x,y))guide.touched(y>innerHeight*.66);
     },()=>{
       cue.set(0,0,-1).applyQuaternion(camera.quaternion).setY(0).normalize().multiplyScalar(90).add(camera.position).project(camera);
       return innerHeight*T.MathUtils.clamp(.5-.5*cue.y,.17,.4);
@@ -346,12 +354,12 @@ export async function startCourier(host: HTMLElement) {
     caption(riding);
   }
   let pendingSize = false;
-  addEventListener('resize', () => { pendingSize = true });
+  addEventListener('resize', () => { pendingSize = true },{signal:life.signal});
   addEventListener('keydown', e => {
     if (guided || riding) return;
     const mark = (Object.keys(marks) as Mark[])[Number(e.key) - 1];
     if (mark) { frame(mark); draw(seconds) }
-  });
+  },{signal:life.signal});
   // Give the first complete render a paint opportunity before the parent
   // starts exposing this canvas. A slow GPU keeps the globe in view.
   if (window.frameElement) await new Promise<void>(done => requestAnimationFrame(() => requestAnimationFrame(() => done())));

@@ -46,6 +46,13 @@ export function expression(body:T.Mesh, id:string, scale:number) {
     const fiber=a.aStuff.getX(i);
     if(lid(i))continue;
     const dx=Math.abs(x)-gap/scale;
+    if(woman&&z<-.035){
+      // Relax the default raised lip corners for the woman tying her
+      // bundle. Move the cheek, jaw and lip together, keeping the seam.
+      const corner=Math.exp(-(((Math.abs(x)-.023)/.013)**2+((dy+.058)/.016)**2));
+      const furrow=Math.exp(-(((Math.abs(x)-.016)/.012)**2+((dy-.016)/.007)**2));
+      p.setY(i,p.getY(i)+scale*(.0017*furrow-.0065*corner));
+    }
     const socket=Math.exp(-((dx/.021)**2+(dy/.011)**2));
     if(z<0&&socket>.001&&fiber===STUFF.skin){
       // The closed lid is tucked just inside the globe. Test its
@@ -56,7 +63,7 @@ export function expression(body:T.Mesh, id:string, scale:number) {
         p.setZ(i,z-forward);
       } else {
         const open=helper?.0015+dy*.24+.0011*Math.tanh(344*(dy+.003))
-          :woman?.0008+dy*.33+.00071*Math.tanh(460*dy)
+          :woman?.00027+dy*.16+.00039*Math.tanh(460*dy)
           :visitor?.00088+dy*.69+.00096*Math.tanh(460*dy):.0007+dy*.53;
         p.setY(i,p.getY(i)+socket*open);
       }
@@ -69,7 +76,8 @@ export function expression(body:T.Mesh, id:string, scale:number) {
       const cheek=Math.exp(-((dx/.025)**2+((dy+.029)/.017)**2));
       const stubble=woman?0:ease(-.032,-.067,dy)*ease(-.093,-.068,dy);
       const soot=.5+.31*Math.sin(821*x+13*Math.cos(z*385))+.19*Math.sin(782*dy+593*x);
-      const tone=.958-.22*brow-.19*fold-.19*socket-.24*stubble*soot-.11*temple;
+      const tone=.958-.22*brow-.19*fold-.19*socket-.24*stubble*soot-.11*temple
+        -(woman?.09*soot+.075*cheek+.12*fold:0);
       ink.setXYZ(i,ink.getX(i)*tone,ink.getY(i)*(tone-.086*cheek),ink.getZ(i)*(tone-.05*cheek));
     }
     if(visitor&&fiber===STUFF.hair&&Math.abs(dx)<.027&&dy>.004&&dy<.027&&z<0) {

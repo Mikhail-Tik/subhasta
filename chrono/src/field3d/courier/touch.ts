@@ -1,6 +1,6 @@
 import type { Guide } from './guide';
 
-type Finger={role:'rein'|'gaze'; x:number; y:number; ax:number; ay:number; from:number; moved:number; turning:boolean};
+type Finger={role:'rein'|'gaze';rim:boolean; x:number; y:number; ax:number; ay:number; from:number; moved:number; turning:boolean};
 const within=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v));
 
 // One thumb holds the reins. The place where it lands is the middle, so
@@ -35,7 +35,8 @@ export function fingers(canvas:HTMLCanvasElement, get:()=>Guide, signal:AbortSig
     if(e.isPrimary&&down.size)let_go();
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     const g=get(),first=[...down.values()][0];
-    const f:Finger={role:!first&&reins(g)&&e.clientY>horizon()?'rein':'gaze',
+    const rim=g.journey.watch.observing&&Math.hypot(e.clientX-innerWidth/2,e.clientY-innerHeight/2)>.45*Math.min(innerWidth,innerHeight);
+    const f:Finger={rim,role:!first&&reins(g)&&e.clientY>horizon()?'rein':'gaze',
       x:e.clientX,y:e.clientY,ax:e.clientX,ay:e.clientY,from:e.timeStamp,moved:0,turning:false};
     // Two fingers landing together are a pinch. A later one just looks.
     if(first&&down.size===1&&(first.role==='gaze'||e.timeStamp-first.from<170&&first.moved<9)){
@@ -79,7 +80,7 @@ export function fingers(canvas:HTMLCanvasElement, get:()=>Guide, signal:AbortSig
     }
     if(spread&&down.size===2){
       const now=gap(),j=g.journey;
-      if(j.watch.observing)j.watch.zoom((spread-now)*2.1);
+      if(j.watch.observing)j.watch.pinch(now/spread);
       else if(now<spread*.8)j.third=true;
       else if(now>spread*1.25)j.third=false;
       else return;
@@ -89,7 +90,10 @@ export function fingers(canvas:HTMLCanvasElement, get:()=>Guide, signal:AbortSig
     // Take hold of the picture itself. Only a thing in the hand turns
     // along with the finger.
     const j=g.journey, side=j.ride.water.holding||j.watch.holding&&!j.watch.observing?1:-1;
-    g.look(side*dx,side*dy);
+    // Keep the focus gesture off the image. A pinch never changes
+    // focus, even if a finger landed on the dark band around the lens.
+    if(j.watch.observing&&f.rim) j.watch.zoom(-dy*1250/Math.min(innerWidth,innerHeight));
+    else g.look(side*dx,side*dy);
   };
   const end=(e:PointerEvent)=>{
     const f=down.get(e.pointerId);
