@@ -6,6 +6,8 @@ import airUrl from '../alkali/plates/air-dish.webp?url&no-inline';
 import roomUrl from './room.webp?url&no-inline';
 import flashUrl from './flash.webp?url&no-inline';
 import { density, field } from './vapour';
+import { crystals, focusPoint } from './crystals';
+import { Bench, pose, salt, type Pose } from './reaction';
 import { spoon } from './spoon';
 
 async function read(url: string,signal:AbortSignal) {
@@ -33,7 +35,7 @@ const table = /* glsl */ `
   uniform sampler2D dark,lit;
   uniform float heat;
   uniform vec3 hue;
-  uniform float shield;
+  uniform float shield, flick, zoom;
   vec3 linearLight(vec3 a) {return a*a*a*12.;}
   void main() {
     vec4 q=plate*vec4(dir,0.);
@@ -52,7 +54,8 @@ const table = /* glsl */ `
     float scattering=1.-smoothstep(.014,.026,foot);
     vec3 middle=linearLight(texture2D(lit,st+vec2(0.,.035)).rgb);
     c=mix(c,mix(c,middle,heat*.89),scattering);
-    c*=mix(.50,.97,area);
+    c*=mix(.50,.97,area)*flick;
+    c=mix(c,vec3(.12,.081,.044)+base*.4,zoom*.63);
     c+=hue*heat*.081*exp(-distanceToFlame*25.);
     // A separate safety pane between the two front brass runners.
     vec2 pane=(dir.xz/dir.y)*.374+vec2(0.,.205);
@@ -62,7 +65,7 @@ const table = /* glsl */ `
     float edgeLight=smoothstep(.069,.115,abs(pane.x));
     c+=vec3(.43,.59,.69)*(.009*window+.12*line)*smoothstep(-.0003,.0001,bevel);
     c+=hue*heat*edgeLight*(.016*line+.003*window);
-    c*=1.-smoothstep(.46,.51,edge);
+    c*=1.-smoothstep(.46,.5,edge);
     gl_FragColor=vec4(c,1.);
   }`;
 
@@ -89,7 +92,8 @@ export async function stage(root:HTMLElement, signal:AbortSignal, fixed=0) {
     dark:{value:dark},lit:{value:lit},plate:{value:plate},rays:{value:new T.Matrix4()},
     airCut:{value:env.texture},airDish:{value:env.texture}, forward:{value:1},flick:{value:1},
     shield:{value:.003},time:{value:.48},heat:{value:1},mist:{value:.89},dust:{value:.61},gas:{value:1},
-    tint:{value:new T.Vector3(.56,.73,.041)},hue:{value:new T.Vector3(1,.565,.0005)},
+    tint:{value:new T.Vector3(...salt.tint)},hue:{value:new T.Vector3(...salt.hue)},
+    saltMass:{value:0},glint:{value:0},wave:{value:0},spread:{value:0},zoom:{value:0},
     tip:{value:new T.Vector3(0,0,.075)},curls:{value:density()}
   };
   function layer(fragmentShader:string,front:boolean) {
@@ -102,17 +106,18 @@ export async function stage(root:HTMLElement, signal:AbortSignal, fixed=0) {
   }
   layer(table,false);
   const tool=spoon(shared);
-  scene.add(tool.holder);
+  const pile = crystals(shared);
+  scene.add(tool.holder,pile);
   layer(field+`
     varying vec3 dir;
     uniform sampler2D dark;
     uniform mat4 plate;
-    uniform float dust;
+    uniform float dust,zoom;
     void main(){
       vec3 ray=dir/dir.y;
       vec2 at=ray.xz*.48+vec2(0.,.205);
       if(abs(at.x)>.088 || abs(at.y-.082)>.092) discard;
-      vec4 m=cloud(ray);
+      vec4 m=mist+gas+heat>.001 ? cloud(ray) : vec4(0.);
       vec4 q=plate*vec4(dir,0.);
       vec3 glint=texture2D(dark,q.xy/q.w*.5+.5).rgb;
       glint=glint*glint*glint*12.;
@@ -137,21 +142,58 @@ export async function stage(root:HTMLElement, signal:AbortSignal, fixed=0) {
       coat*=smoothstep(.18,.84,abs(angle))*(1.-smoothstep(.98,1.29,abs(angle)));
       float powder=dust*coat*smoothstep(.09,.49,flecks*.51+crystal);
       m.rgb+=powder*(vec3(.45,.48,.49)+heat*hue*.56);
+      m*=1.-.88*zoom;
       gl_FragColor=m;
     }`,true);
-  let calm:Calm|undefined;
-  function resize(){
-    const w=Math.max(root.clientWidth,1),h=Math.max(root.clientHeight,1);
+  let calm: Calm | undefined, w=1, h=1, aside=0, current=pose(new Bench());
+  const screen = new T.Vector3();
+  function resize() {
+    w=Math.max(root.clientWidth,1); h=Math.max(root.clientHeight,1);
     renderer.setDrawingBufferSize(w,h,fixed || calm!.ratio(w,h));
     look.size(renderer.domElement.width,renderer.domElement.height);
-    camera.aspect=w/h;
-    camera.fov=T.MathUtils.radToDeg(2*Math.atan(Math.max(.222,.177/camera.aspect)));
-    camera.setViewOffset(w,h,0,h*.061,w,h);
-    camera.updateProjectionMatrix();
-    shared.rays.value.extractRotation(camera.matrixWorld).multiply(camera.projectionMatrixInverse);
   }
-  function draw(){
-    tool.holder.position.copy(shared.tip.value);
+  function draw(m: Pose=current, shift=aside) {
+    current=m; aside=shift;
+    const u=shared;
+    const t=m.time;
+    u.time.value=t;
+    u.flick.value=1+.021*Math.sin(t*7.74)*Math.cos(t*3.6);
+    u.tip.value.set(m.x,0,m.z);
+    u.shield.value=.003+.114*(1-m.shield);
+    u.heat.value=m.heat;
+    u.gas.value=m.gas;
+    u.mist.value=m.mist;
+    u.spread.value=m.spread;
+    u.dust.value=m.dust;
+    u.saltMass.value=m.solid;
+    u.zoom.value=m.zoom;
+    u.wave.value=m.wave;
+    u.glint.value=m.glint;
+    pile.visible=m.solid>.0001;
+    tool.holder.position.copy(u.tip.value);
+    tool.bead.scale.setScalar(Math.max(.001,Math.cbrt(m.metal))*(1+.14*m.pulse));
+    tool.bead.visible=m.metal>.00001;
+    tool.bead.rotation.y=.035*Math.sin(t*2.4)+m.pulse*.32;
+    // Continuous change of focal length. All projections keep the same
+    // optical centre as the two Cycles exposures, including behind a card.
+    camera.clearViewOffset();
+    camera.aspect=w/h;
+    const portrait=w<h;
+    const half=Math.max(.222,.177/camera.aspect);
+    const mag=1+m.zoom*m.zoom*(portrait?13:9)+1.35*m.drop;
+    camera.fov=T.MathUtils.radToDeg(2*Math.atan(half/mag));
+    camera.updateProjectionMatrix();
+    screen.copy(focusPoint).project(camera);
+    const dx=screen.x*.5*m.zoom+(portrait?0:shift*.23);
+    let dy=.061*(1-m.zoom)-screen.y*.5*m.zoom;
+    if (m.drop>0) {
+      screen.copy(u.tip.value).project(camera);
+      dy=dy*(1-m.drop)-screen.y*.5*m.drop;
+    }
+    if (portrait) dy+=shift*.32;
+    camera.setViewOffset(w,h,w*dx,h*dy,w,h);
+    camera.updateProjectionMatrix();
+    u.rays.value.extractRotation(camera.matrixWorld).multiply(camera.projectionMatrixInverse);
     renderer.info.reset();
     renderer.setRenderTarget(look.main);
     renderer.clear();
@@ -180,5 +222,14 @@ export async function stage(root:HTMLElement, signal:AbortSignal, fixed=0) {
     materials.forEach(m => m.dispose());
     renderer.dispose();
   }, {once:true});
-  return {renderer,draw};
+  return {
+    renderer, draw, canvas:renderer.domElement,
+    target() {
+      screen.copy(shared.tip.value).project(camera);
+      return {x:(1+screen.x)*w*.5,y:(1-screen.y)*h*.5};
+    },
+    wake:()=>calm?.wake(), rest:()=>calm?.rest(),
+    begin:(now:number)=>calm ? calm.begin(now) : 1/60,
+    end:()=>calm?.end()
+  };
 }

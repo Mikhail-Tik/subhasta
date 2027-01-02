@@ -19,7 +19,7 @@ export function density() {
 
 export const field = /* glsl */ `
 uniform highp sampler3D curls;
-uniform float time, heat, mist, gas;
+uniform float time, heat, mist, gas, wave, spread;
 uniform vec3 tip, hue, tint;
 float swirl(vec3 p) {
   vec3 f = fract(p);
@@ -46,8 +46,9 @@ vec4 cloud(vec3 ray) {
   vec3 seed=fract(gl_FragCoord.xyx*vec3(.1031,.1030,.0973));
   seed+=dot(seed,seed.yzx+33.33);
   float shift=fract((seed.x+seed.y)*seed.z);
-  float depth = .146 / float(STEPS);
-  for (int i=0;i<STEPS;++i) {
+  int count = (mist<.001 && heat<.001) ? 12 : (spread>.96 ? 16 : STEPS);
+  float depth = .146 / float(count);
+  for (int i=0;i<count;++i) {
     float y=.073-(float(i)+shift)*depth;
     vec3 p=vec3(0.,-.48,.205)+ray*(.48+y);
     float edge=wall(p);
@@ -57,11 +58,17 @@ vec4 cloud(vec3 ray) {
     float h=d.z, rise=clamp(h/.08,0.,1.);
     float fog=swirl(p*38.+vec3(-.27,.18,.06)*time);
     fog+=.53*swirl(p*90.+vec3(.28,-.09,.08)*time);
-    float fill=1.-smoothstep(.054,.101,p.z+.027*fog);
+    float fill=1.-smoothstep(.054,.101,p.z+.034*fog+.013*wave*sin(time*9.+p.x*63.));
     float chlorine=gas*fill*inside*(.91+.84*fog);
     float fire=0., white=0.;
-    if (heat+mist>0.001 && h>-.028) {
+    if (spread>.0 && mist>.001) {
+      float n2=swirl(p*52.-vec3(.21,.13,1.4)*time);
+      float wisp=swirl(p*109.+vec3(n2*2.4)-vec3(0.,0.,1.1)*time);
+      white=mist*max(0.,.44+.67*n2+.38*wisp)*(1.-smoothstep(.071,.16,p.z+.03*n2));
+    }
+    if (spread<1. && heat+mist>0.001 && (h>-.028 || spread>.01)) {
       vec3 uvw=d*80.-vec3(.18,-.11,3.35)*time;
+      uvw.x+=.36*sin(h*252.-time*5.)+.17*sin(h*520.+time*11.);
       vec3 flow=vec3(swirl(uvw*.72),swirl(uvw*.61+13.),swirl(uvw*.64-7.));
       vec3 warp=uvw+flow*1.4;
       float n=turbulence(warp);
@@ -78,15 +85,16 @@ vec4 cloud(vec3 ray) {
       float f=turbulence(warp*1.7+flow.yzx);
       float skin=length(d.xy+flow.xy*.028+vec2(-.011,.0)*rise)-.01-.014*rise+.016*n;
       float ribbon=exp(-abs(skin)*400.);
-      white=mist*smoothstep(-.016,.026,h+.029*f)*
+      float plumeWhite=mist*smoothstep(-.016,.026,h+.029*f)*
         ((1.-smoothstep(-.017,.012,skin))*(.31+.78*f)+ribbon*.83);
-      white*=1.-smoothstep(.060,.096,h+.028*n);
-      white=max(white,0.);
+      plumeWhite*=1.-smoothstep(.060,.096,h+.028*n);
+      white=mix(max(plumeWhite,0.),white,spread);
     }
     float amount=depth*inside;
+    if(y>0. && abs(d.x)<.014 && h<0. && h>-.009) amount*=.1;
     float a=exp(-amount*(white*58.+chlorine*8.));
     float light=heat*.00035/(.00045+dot(d,d));
-    vec3 refl=mix(tint*(.16+light*.58),vec3(.65,.65,.68)+hue*light*.57,clamp(white*4.,0.,1.));
+    vec3 refl=mix(tint*(.16+light*.58),mix(vec3(.65,.65,.68),vec3(.30,.305,.32),spread)+hue*light*.57,clamp(white*4.,0.,1.));
     c=c*a+refl*(1.-a)+amount*fire*(hue*1080.+vec3(8.,5.,.41));
     pass*=a;
   }
