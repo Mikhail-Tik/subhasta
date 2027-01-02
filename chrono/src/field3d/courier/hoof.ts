@@ -29,7 +29,7 @@ export function ear(r: Ride, glass: boolean) {
     splash, dawn:1-ease(30,116,r.elapsed), breath:r.breath, time:r.elapsed,
     push:r.encounters.visits.push.age, bucket:w.state==='return'?w.age:-1,
     yard:ease(29,5,yardDistance(r.x,r.z)), sip:w.contact,
-    steps: r.impacts, speed: r.speed, wood: r.surface === 'wood', grass: r.surface === 'grass',
+    steps: r.impacts, softness:r.lastSoil, speed: r.speed, wood: r.surface === 'wood', grass: r.surface === 'grass',
     air: r.exertion+.35*r.thirst+.68*Math.min(1,r.breathingOut), cart: town*.38+1/(1+.086*cart*cart), voices: .67*town+1/(1+.013*file*file),
     pan: .77*Math.sin(r.yaw)+.19*Math.cos(r.yaw), glass,
   };
@@ -92,8 +92,9 @@ export class RoadSound {
     if(e.steps<this.steps)this.steps=e.steps;
     for(;this.steps<e.steps;this.steps++){
       const d=this.steps%2?1:-1;
-      this.play(e.wood?'hoof-boards':'hoof',e.wood?.68:e.grass?.38:.76,.19*d,
-        (e.grass?.76:.926)+.129*this.random());
+      this.play(e.wood?'hoof-boards':'hoof',e.wood?.68:e.grass?.38:.79-.31*e.softness,.19*d,
+        (e.grass?.76:.977-.23*e.softness)+.129*this.random());
+      if(!e.wood&&!e.grass&&e.softness>.91)this.play('drip',.19,.18*d,1.32);
       if(this.clock>this.nextLeather){
         this.play('bridle',.126+.094*this.random(),.13*d,.92+.14*this.random());
         this.nextLeather=this.clock+.62+1.06*this.random();

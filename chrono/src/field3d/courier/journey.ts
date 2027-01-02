@@ -210,7 +210,7 @@ export class Journey {
     // Let a deliberate look back, a dismount or the telescope override it.
     const valley=ease(3,17,r.x)*(1-ease(22,40,r.x))*smooth(t)*(1-turn)
       *(1-ease(.28,1.17,Math.abs(this.look)))*(1-this.watch.iris);
-    const pitch = .437 - .238*valley - .174 * turn - ease(8, 50, r.x) * (.154 - .048 * turn) + this.tilt + .15 * r.pitch - grade * Math.cos(this.look);
+    const pitch = .437 - .238*valley - .174 * turn - ease(8, 50, r.x) * (.154 - .048 * turn) + this.tilt + .074 * r.pitch - grade * Math.cos(this.look);
     const gaze = this.direction.set(-Math.sin(yaw) * Math.cos(pitch), -Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
     // Lean out over the right stirrup to keep both hands below the seal.
     const present=ease(.52,2.22,r.delivery)*(1-ease(4.63,6.47,r.delivery))*(1-turn);
@@ -218,6 +218,8 @@ export class Journey {
     point.set(-peek, 2.297 + r.seat - r.lean * .096,
       -.115 - .68 * r.lean - .21 * Math.sin(this.look) ** 2);
     point.applyAxisAngle(this.right, grade).applyAxisAngle(this.up, r.yaw).add(horse.position);
+    // Keep the eye above the seat, absorbing the sharpest part of the stride.
+    point.y -= .45*(r.lift+r.seat-.048)*ease(3.8,5.8,r.speed)*(1-turn);
     point.y += high * .576 + retreat * .213;
     point.x += 4.09 * retreat * Math.sin(yaw);
     point.z += 4.09 * retreat * Math.cos(yaw);

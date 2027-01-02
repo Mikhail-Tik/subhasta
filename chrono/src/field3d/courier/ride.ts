@@ -1,3 +1,4 @@
+import { softness } from './footing';
 import { Water, Crossings } from './crossings';
 import { footing, limits, town, ease, yardDistance } from './way';
 import { trees, supplies, railPosts, walls } from './scenery';
@@ -58,6 +59,7 @@ function foot(i: number) {
   const z0 = -Math.sin(origin.yaw) * side + Math.cos(origin.yaw) * z;
   return {
     x: x0, y: surfaceHeight(x0, z0), z: z0, yaw: origin.yaw, side, rest: z,
+    hit: {x:x0,y:0,z:z0,t:-1,wet:0},
     ox: x0, oz: z0, oy: 0, oa: origin.yaw, arc: 0, planted: true, lift: 0,
   };
 }
@@ -94,6 +96,7 @@ export class Ride {
   distance = 0;
   surface: ReturnType<typeof footing> = 'grass';
   impacts = 0;
+  lastSoil = 0;
   stoppedAt = 0;
   readonly encounters = new Crossings();
   readonly water = new Water();
@@ -245,7 +248,12 @@ export class Ride {
       f.lift = Math.sin(Math.PI * f.arc) ** 2;
       const clearance = mode === 3 ? .258 : mode === 2 ? .166 : .101;
       f.y = mix(f.oy, surfaceHeight(f.x, f.z), w) + clearance * f.lift * (fore ? 1 : .96);
-      if (f.arc >= 1) { this.impacts++; f.planted = true; f.lift = 0 }
+      if (f.arc >= 1) {
+        this.impacts++; f.planted = true; f.lift = 0;
+        const h=f.hit;
+        h.x=f.x;h.y=f.y;h.z=f.z;h.t=this.elapsed;
+        h.wet=this.lastSoil=softness(f.x,f.z);
+      }
     }
     this.gait = mode;
     this.reactions.step(this.elapsed, this.x, this.z, this.speed);

@@ -158,8 +158,8 @@ function hair(k: Carving) {
   }
   for (let i = 0; i < 99; i++) {
     const x = (rnd() - .5) * .095, w = rnd();
-    const arch=.012*Math.sin(i*14.)+.006*Math.cos(i*37.);
-    k.line([[x, 1.88, -1.005], [x - .018+.013*w, 1.887 + arch, -1.09+.01*arch], [x * .86+.009*w, 1.864 + w * .008, -1.155], [x * .68 + .011, 1.856 - .099 * w, -1.171 - .08 * w]], .0028, colour(), MANE, .09, 10);
+    const arch=.006*Math.sin(i*14.)+.004*Math.cos(i*37.);
+    k.line([[x, 1.88, -1.005], [x - .018+.013*w, 1.867 + arch, -1.09+.01*arch], [x * .86+.009*w, 1.856 + w * .008, -1.155], [x * .68 + .011, 1.856 - .099 * w, -1.171 - .08 * w]], .0028, colour(), MANE, .09, 10);
     k.line([[x, 1.37, .81], [x, 1.35, .956], [x * 1.67, 1.07, 1.034], [x * 1.88, .73, 1.028 + w * .05], [x * .85, .22 + .27 * rnd(), .93 + w * .18]], .012, colour(), MANE, .16, 16);
   }
 }
@@ -313,6 +313,9 @@ export function mount(u: Air, assets: Wardrobe) {
     turn.set(-.026 + .054 * Math.sin(.84 * t) + .033 * Math.sin(t * 1.93), -.082 - .057 * Math.sin(t * .78), .013 * Math.sin(1.81 * t));
     if (ride) {
       turn.x = .45 * turn.x + ride.hands * 1.56 - ride.pitch * .38 - ride.exertion * (.167 + .037 * Math.sin(ride.breath * 1.78));
+      // The poll follows loading of the forefeet. Animate both the bit
+      // and the head from the same transform, with no second gait clock.
+      turn.x-=.029*stride.value.y*(1.-Math.sin(stride.value.x-.67));
       turn.y = .35 * turn.y + ride.turn * .138 - ride.thirst*.255-.249*ride.listen;
       const w=ride.water;
       turn.x-=.187*ride.thirst;
@@ -371,7 +374,7 @@ const poseShader = /* glsl */ `
       if(p.z>.8) p.x+=.145*max(0.,1.24-p.y)*sin(time*1.51+p.y*1.4);
       else {
         float lift=smoothstep(1.36,1.68,p.y);
-        float loose=lift*smoothstep(-1.05,-.87,p.z);
+        float loose=lift*smoothstep(-1.012,-.87,p.z);
         float wave=stride.x-19.*p.z-8.*p.x;
         float run=loose*stride.y;
         p.x+=loose*(.006*sin(5.1*time+17.*p.z+3.*p.y)+.004*sin(time*3.7+p.x*51.+p.z*42.))

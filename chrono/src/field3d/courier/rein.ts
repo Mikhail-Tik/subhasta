@@ -1,3 +1,4 @@
+import type { Ride } from './ride';
 import * as T from 'three';
 import type { Grip } from './glove';
 import type { Wardrobe } from './skins';
@@ -94,7 +95,7 @@ export function reins(maps?: Wardrobe['maps']) {
        *(1-T.MathUtils.smoothstep(i%(count+1),count-10,count)));
   const cosine=twist.map(Math.cos),sine=twist.map(Math.sin);
   const hang = new T.Vector3(), flank = new T.Vector3(), round = new T.Vector3();
-  function update(bit: T.Matrix4, grip: Grip, t: number, other: Grip = grip, split = 0, reverse = false) {
+  function update(bit: T.Matrix4, grip: Grip, t: number, other: Grip = grip, split = 0, reverse = false, ride?:Ride) {
     flank.setFromMatrixColumn(bit, 0).normalize();
     // Measure the ribbon twist relative to the horse. A fixed world
     // vector could line up with the bight and turn the leather inside out.
@@ -110,7 +111,11 @@ export function reins(maps?: Wardrobe['maps']) {
       palm.copy(grip.palm).lerp(other.palm, share);
       exit.copy(grip.exit).lerp(other.exit, share);
       bow.copy(end).lerp(thumb, .49).addScaledVector(flank, sign * (.042 + split * .011));
-      bow.y -= .054 - .036 * split;
+      const run=T.MathUtils.smoothstep(ride?.speed??0,2.4,5.6);
+      const slack=1-T.MathUtils.smoothstep(end.distanceTo(thumb),.66,1.02);
+      const beat=(ride?.cycle??0)*Math.PI*2;
+      bow.y-=.054-.036*split+run*(.037*slack+.018*(1+Math.sin(beat-1.12+sign*.24)));
+      bow.addScaledVector(flank,sign*run*(.005+.012*slack)*Math.cos(beat-.65));
       lower.copy(exit).lerp(hang, .58).addScaledVector(flank, sign * .038);
       tip.copy(hang);
       curve.prepare();

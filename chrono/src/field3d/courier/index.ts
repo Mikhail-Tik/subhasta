@@ -1,3 +1,4 @@
+import { hoofSpray } from './throw';
 import { shelter } from "./boom";
 import { Calm, calmRatio } from '../shared/calm';
 import { Cadence, maxPixels } from './cadence';
@@ -103,8 +104,9 @@ export async function startCourier(host: HTMLElement) {
   await breathe();
   const horse = mount(u, assets), man = officer(courier, assets), leather = reins(assets.maps), mist = exhale(u);
   await breathe();
+  const spray=hoofSpray(u);
   const atFire = camp(scene, u, assets, camera);
-  scene.add(horse.mesh, man.mesh, leather.mesh, mist.mesh);
+  scene.add(horse.mesh, man.mesh, leather.mesh, mist.mesh, spray.mesh);
   scene.fog = new T.FogExp2(0x8797b8, .026);
   await breathe();
   const dome = sky(u), field = land(u, assets.maps), copse = wood(u), blades = meadow(u), branches = boughs(u, assets.maps);
@@ -180,7 +182,8 @@ export async function startCourier(host: HTMLElement) {
       const f = journey.ride.feet[i];
       u.prints.value[i].set(f.x, f.z, f.lift);
     }
-    leather.update(bit, grip.right, s, grip.left, grip.split, grip.reverse);
+    spray.update(ride);
+    leather.update(bit, grip.right, s, grip.left, grip.split, grip.reverse,ride);
     mist.update(bit, s+(ride ? ride.breath-ride.elapsed : 0),ride?.water.drink,ride?.exertion);
     folk.update(journey,s);
     letter.show(ride?.delivery??0,grip.right,folk.palm,warm);
