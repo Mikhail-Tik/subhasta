@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 440,
-  "open": 440,
+  "pictures": 445,
+  "open": 445,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
-  "at_least_2000px": 159,
-  "original_at_least_2000px": 237
+  "at_least_2000px": 160,
+  "original_at_least_2000px": 238
  },
  "pictures": [
   {
@@ -1001,6 +1001,89 @@
    "w": 1200,
    "h": 600,
    "kb": 65,
+   "status": "open"
+  },
+  {
+   "key": "faraday-bench",
+   "file": "chrono/src/faraday/bench.webp",
+   "used": [
+    "chrono/src/faraday (ChronoGlobe, 8 класс, физика)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/faraday, Blender Cycles)",
+   "title": "Разбуди стрелку · стол, вид сбоку",
+   "year": "2027",
+   "use": "chronoglobe",
+   "w": 1728,
+   "h": 972,
+   "kb": 231,
+   "status": "open"
+  },
+  {
+   "key": "faraday-door",
+   "file": "chrono/src/faraday/door.webp",
+   "used": [
+    "chrono/src/setka (ChronoGlobe, 8 класс, физика)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/faraday, Blender Cycles, CC0 1.0 MakeHuman HM08 and Skins 02, Three.js)",
+   "title": "Разбуди стрелку · вход из сетки",
+   "author": "ChronoGlobe, with CC0 assets by Manuel Bastioni, Data Collection AB, Joel Palmius, Jonas Hauquier, MargaretToigo and Mindfront",
+   "year": "2027",
+   "use": "chronoglobe",
+   "w": 1000,
+   "h": 563,
+   "kb": 62,
+   "status": "open"
+  },
+  {
+   "key": "faraday-grip",
+   "file": "chrono/src/faraday/grip.webp",
+   "used": [
+    "chrono/src/faraday (ChronoGlobe, 8 класс, физика)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/faraday, Blender Cycles, CC0 1.0 MakeHuman HM08 and Skins 02)",
+   "title": "Разбуди стрелку · кисть, вид сбоку",
+   "author": "ChronoGlobe, with CC0 assets by Manuel Bastioni, Data Collection AB, Joel Palmius, Jonas Hauquier, MargaretToigo and Mindfront",
+   "year": "2027",
+   "use": "chronoglobe",
+   "w": 1888,
+   "h": 1888,
+   "kb": 54,
+   "status": "open"
+  },
+  {
+   "key": "faraday-palm",
+   "file": "chrono/src/faraday/palm.webp",
+   "used": [
+    "chrono/src/faraday (ChronoGlobe, 8 класс, физика)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/faraday, Blender Cycles, CC0 1.0 MakeHuman HM08 and Skins 02)",
+   "title": "Разбуди стрелку · кисть, вид вдоль катушки",
+   "author": "ChronoGlobe, with CC0 assets by Manuel Bastioni, Data Collection AB, Joel Palmius, Jonas Hauquier, MargaretToigo and Mindfront",
+   "year": "2027",
+   "use": "chronoglobe",
+   "w": 1312,
+   "h": 2099,
+   "kb": 37,
+   "status": "open"
+  },
+  {
+   "key": "faraday-portrait",
+   "file": "chrono/src/faraday/portrait.webp",
+   "used": [
+    "chrono/src/faraday (ChronoGlobe, 8 класс, физика)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/faraday, Blender Cycles)",
+   "title": "Разбуди стрелку · стол, вид вдоль катушки",
+   "year": "2027",
+   "use": "chronoglobe",
+   "w": 880,
+   "h": 1936,
+   "kb": 156,
    "status": "open"
   },
   {

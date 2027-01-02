@@ -1,0 +1,59 @@
+{
+ "asof": "2027-01-02",
+ "what": "«Разбуди стрелку». Два ракурса стола и кисти из chrono/tools/faraday. Для двери снят кадр опыта без подписей. Авторы и лицензии исходной кисти и кожи в chrono/LICENSES.md.",
+ "items": [
+  {
+   "key": "faraday-bench",
+   "file": "chrono/src/faraday/bench.webp",
+   "title": "Разбуди стрелку · стол, вид сбоку",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/faraday, Blender Cycles)",
+   "used": "chrono/src/faraday (ChronoGlobe, 8 класс, физика)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "faraday-portrait",
+   "file": "chrono/src/faraday/portrait.webp",
+   "title": "Разбуди стрелку · стол, вид вдоль катушки",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/faraday, Blender Cycles)",
+   "used": "chrono/src/faraday (ChronoGlobe, 8 класс, физика)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "faraday-grip",
+   "file": "chrono/src/faraday/grip.webp",
+   "title": "Разбуди стрелку · кисть, вид сбоку",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/faraday, Blender Cycles, CC0 1.0 MakeHuman HM08 and Skins 02)",
+   "used": "chrono/src/faraday (ChronoGlobe, 8 класс, физика)",
+   "read": "2027-01-02",
+   "author": "ChronoGlobe, with CC0 assets by Manuel Bastioni, Data Collection AB, Joel Palmius, Jonas Hauquier, MargaretToigo and Mindfront"
+  },
+  {
+   "key": "faraday-palm",
+   "file": "chrono/src/faraday/palm.webp",
+   "title": "Разбуди стрелку · кисть, вид вдоль катушки",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/faraday, Blender Cycles, CC0 1.0 MakeHuman HM08 and Skins 02)",
+   "used": "chrono/src/faraday (ChronoGlobe, 8 класс, физика)",
+   "read": "2027-01-02",
+   "author": "ChronoGlobe, with CC0 assets by Manuel Bastioni, Data Collection AB, Joel Palmius, Jonas Hauquier, MargaretToigo and Mindfront"
+  },
+  {
+   "key": "faraday-door",
+   "file": "chrono/src/faraday/door.webp",
+   "title": "Разбуди стрелку · вход из сетки",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/faraday, Blender Cycles, CC0 1.0 MakeHuman HM08 and Skins 02, Three.js)",
+   "used": "chrono/src/setka (ChronoGlobe, 8 класс, физика)",
+   "read": "2027-01-02",
+   "author": "ChronoGlobe, with CC0 assets by Manuel Bastioni, Data Collection AB, Joel Palmius, Jonas Hauquier, MargaretToigo and Mindfront"
+  }
+ ]
+}

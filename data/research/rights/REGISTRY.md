@@ -4,7 +4,7 @@ Written by `tools/rights_registry.py` from the harvest records; do not edit by h
 
 Original project illustrations are listed separately by origin and file digest in the JSON. For these files, “open” refers to the project’s right to use its own output. It does not grant a public licence to third parties.
 
-**440 pictures**: 440 open, 0 to check, 0 without a file; 159 web copies of 2000 px or more, 237 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
+**445 pictures**: 445 open, 0 to check, 0 without a file; 160 web copies of 2000 px or more, 238 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
 
 | Picture | Institution | Rights, as the institution gives them | Web copy | Used in |
 |---|---|---|---|---|
@@ -65,6 +65,11 @@ Original project illustrations are listed separately by origin and file digest i
 | Сон о таблице. Пробуждение химика за столом, 30 положений | ChronoGlobe | Made in this project (chrono/tools/mendeleev, Blender). The only outside part is the human body and its skin:  | 2640×1584, 814 KB | chrono/src/mendeleev (ChronoGlobe, Менделеев, сон о таблице) |
 | Сон о таблице: спящий за столом, лица не видно | ChronoGlobe | Made in this project (chrono/tools/mendeleev, Blender). The only outside part is the human body and its skin:  | 1200×600, 53 KB | chrono/src/mendeleev (ChronoGlobe, Менделеев, сон о таблице) |
 | «8 класс», урок «Поймай элемент»: стол Менделеева под зелёным сукном | ChronoGlobe | Made in this project: a frame of the Mendeleev scene (branch codex/mendeleev) drawn by ChronoGlobe | 1200×600, 65 KB | chrono/src/klass (ChronoGlobe, 8 класс) |
+| Разбуди стрелку · стол, вид сбоку | ChronoGlobe | Made in this project (chrono/tools/faraday, Blender Cycles) | 1728×972, 231 KB | chrono/src/faraday (ChronoGlobe, 8 класс, физика) |
+| Разбуди стрелку · вход из сетки · ChronoGlobe, with CC0 assets by Manuel B | ChronoGlobe | Made in this project (chrono/tools/faraday, Blender Cycles, CC0 1.0 MakeHuman HM08 and Skins 02, Three.js) | 1000×563, 62 KB | chrono/src/setka (ChronoGlobe, 8 класс, физика) |
+| Разбуди стрелку · кисть, вид сбоку · ChronoGlobe, with CC0 assets by Manuel B | ChronoGlobe | Made in this project (chrono/tools/faraday, Blender Cycles, CC0 1.0 MakeHuman HM08 and Skins 02) | 1888×1888, 54 KB | chrono/src/faraday (ChronoGlobe, 8 класс, физика) |
+| Разбуди стрелку · кисть, вид вдоль катушки · ChronoGlobe, with CC0 assets by Manuel B | ChronoGlobe | Made in this project (chrono/tools/faraday, Blender Cycles, CC0 1.0 MakeHuman HM08 and Skins 02) | 1312×2099, 37 KB | chrono/src/faraday (ChronoGlobe, 8 класс, физика) |
+| Разбуди стрелку · стол, вид вдоль катушки | ChronoGlobe | Made in this project (chrono/tools/faraday, Blender Cycles) | 880×1936, 156 KB | chrono/src/faraday (ChronoGlobe, 8 класс, физика) |
 | [Der Raucher. Sammlung Morosoff, Moskau](https://archive.org/details/cezanneundseinkr00meie) · Paul Cézanne | J. Meier-Graefe, Cézanne und sein Kreis, München, 1918, с. 1 | archive.org: a plate printed in Munich in 1918 after a painting by Paul Cézanne (1839–1906) — public domain by | 760×966, 211 KB | chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова) |
 | Первый экран, вход «Галлий»: окуляр, две фиолетовые линии галлия рядом с синими  | ChronoGlobe | Made in this project: drawn by chrono/tools/open-art.py from the wavelengths and the prism of the gallium scen | 1920×800, 14 KB | chrono/src/open (ChronoGlobe, первый экран) |
 | Первый экран, вход «Гонец»: рассвет на дороге из Бородина | ChronoGlobe | Made in this project: a frame of the courier's scene (codex/astra-g2, chrono/briefs/astra-g2/shag-7/sun-after. | 1200×540, 60 KB | chrono/src/open (ChronoGlobe, первый экран) |
