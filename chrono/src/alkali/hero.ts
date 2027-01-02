@@ -47,7 +47,7 @@ uniform vec4 rodA[4], rodB[4];
 vec4 otherCut(vec3 r) {
   vec3 a = unit(rodB[0].xyz - rodA[0].xyz), c = rodA[0].xyz - a * rodA[0].w * .55, s = unit(cross(a, vec3(0., 0., 1.))); float down = dot(r, a); if (down < .02) return vec4(0.);
   float t = dot(c - P, a) / down; vec3 q = P + r * t - c; vec2 k = vec2(dot(q, s) / ${STICK.wide}, q.z / ${STICK.high}); float in1 = 1. - smoothstep(.84, 1.0, length(k)); if (t < 0. || in1 <= 0.) return vec4(0.);
-  float y = k.x * 4.7, z = k.y * 4.3; vec3 m = unit(-a + s * (k.x * .24 + .16 * (noise(vec3(y * 3.6 + .2 * z, z * .10, 8.)) - .5) + .10 * (noise(vec3(y * 11., z * .2, 3.)) - .5)) + vec3(0., 0., .20 * k.y + .05));
+  float y = k.x * 4.7, z = k.y * 4.3; vec3 m = unit(-a + s * (k.x * .24 + .16 * (noise(vec3(y * 3.6 + .2 * z, z * .10, 8.)) - .5) + .10 * (noise(vec3(y * 11., z * .2, 3.)) - .5)) - vec3(0., 0., .24 * k.y + .03 * sin(k.x * 4.)));
   vec3 w = airAt(reflect(r, m), 2.2) + .35 * airAt(reflect(r, m), 5.); return vec4(w / (1. + .55 * max(0., max(w.r, max(w.g, w.b)) - .35)), in1);
 }
 void main() {
@@ -103,7 +103,7 @@ void main() {
     /* a mirror is known by its darks beside its lights: fresh metal has both, a dull skin has neither */
     float lum = dot(col, vec3(.30, .50, .20)); col *= mix(1., mix(1., clamp(pow(lum / .34, 1.1), .52, 1.9), smoothstep(.10, .20, lum)), silver);
   }
-  if (silver > 0. && ground >= 0. && N.z > .5) { vec4 o = otherCut(reflect(-v, n)); col += o.rgb * o.a * f0 * f0 * silver * smoothstep(.5, .9, N.z); }
+  if (silver > 0. && ground >= 0. && N.z > .5) { vec3 back = unit(rodB[0].xyz - rodA[0].xyz); vec4 o = otherCut(reflect(-v, unit(mix(n, unit(N), .45) + back * .10))); col += o.rgb * o.a * f0 * f0 * silver * smoothstep(.5, .9, N.z); }
   /* wax: the shade does not go quite dark */
   if (F < .5) col += matter * matter * .10 * (lampOn(P) + candleOn(P)) * open * (1. - smoothstep(0., .3, melt));
   /* a skin of the oil it was kept under */

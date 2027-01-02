@@ -1,7 +1,7 @@
 /* klass/scenes.ts — сцены уроков. Урок стоит в каталоге картинкой, только если его сцена есть в этой сборке; иначе он строка «Позже».
    Сцены не переделываются здесь: раздел только открывает их во весь экран, ставит крестик и ловит конец.
 
-   Своей страницы у «Поймай элемент» нет: он встаёт прямо в раздел и умеет уйти (`leave`). «Гонец» и «Галлий» открываются
+   Своей страницы у «Поймай элемент» нет: он встаёт прямо в раздел и умеет уйти (`leave`). «Гонец», «Галлий» и «Натрий» открываются
    в рамке своим адресом и уходят вместе с ней. */
 import { PLACES } from '../open/places';
 import type { Lesson, Plan } from './lessons';
@@ -17,6 +17,8 @@ const courier = place('courier'), gallij = place('gallij');
 export const SCENES: Readonly<Record<string, Scene | undefined>> = {
   gallij: gallij ? { touch: true, hash: gallij, css: '.ga header{left:max(var(--pad),70px)}.ga .ga-dream{display:none!important}' } : undefined,
   gonets: courier ? { touch: true, hash: courier } : undefined,
+  /* сцена живёт своим адресом, на первом экране её нет (main.ts) */
+  shchelochnye: { touch: true, hash: 'shchelochnye', css: '.al header{left:max(var(--pad),70px)}.al.is-over .al-note{display:none}' },
   element: mendeleev && { touch: true, open: () => mendeleev().then((m) => m.mendeleev) },
 };
 export const sceneOf = (x: { id: string }, scenes = SCENES): Scene | undefined => (Object.hasOwn(scenes, x.id) ? scenes[x.id] : undefined);

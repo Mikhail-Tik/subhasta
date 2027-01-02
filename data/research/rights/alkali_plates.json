@@ -201,6 +201,16 @@
    "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
    "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
    "read": "2026-12-31"
+  },
+  {
+   "key": "klass-natriy",
+   "file": "chrono/src/klass/natriy.webp",
+   "title": "«8 класс», урок «Натрий»: ломтик в пинцете над чашей",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project: a frame of the sodium scene (chrono/src/alkali) drawn by ChronoGlobe",
+   "used": "chrono/src/klass (ChronoGlobe, 8 класс)",
+   "read": "2027-01-02"
   }
  ]
 }

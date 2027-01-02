@@ -53,7 +53,12 @@ export async function alkali(host: HTMLElement): Promise<void> {
   for (const d of [why, menu]) d.addEventListener('close', () => stop(false), on);
   $('.al-ok').onclick = () => why.close(); $('.al-on').onclick = () => menu.close();
   $('.al-again').onclick = () => { score = new Score(); room.foam.clear(); told = ''; menu.close(); };
-  $('.al-out').onclick = () => { history.replaceState(null, '', location.pathname); location.reload(); };
+  /* in a lesson's frame «Выйти» closes the lesson, and the end is told once; on its own page it leads to the first screen */
+  const finish = (done: boolean): void => {
+    if (ended) return; ended = true; root.classList.toggle('is-over', done); const detail = { v: 1, id: 'shchelochnye', done, sec: Math.round(lived), data: { kasaniy: touched } };
+    dispatchEvent(new CustomEvent('urok-konec', { detail })); if (parent !== window) parent.postMessage({ type: 'urok-konec', detail }, location.origin);
+  };
+  $('.al-out').onclick = () => { if (parent !== window) { ended = false; finish(false); return; } history.replaceState(null, '', location.pathname); location.reload(); };
 
   /* the pointer: over the tile it leads the knife, over the dish the tweezers, and always the skin of the water */
   const ray = new T.Raycaster(), plane = new T.Plane(new T.Vector3(0, 0, 1), -DISH.water), hit = new T.Vector3();
@@ -95,7 +100,7 @@ export async function alkali(host: HTMLElement): Promise<void> {
     if (!reading) room.pool.step(dt); if (!reading) room.foam.step(dt, (x, y) => room.pool.height(x, y));
     const t = score.m.time, flick = 1 + .035 * Math.sin(t * 9.1) * Math.sin(t * 2.3) + .018 * Math.sin(t * 21.7);
     room.draw(score.m, flick); ears.follow(reading ? score.heat * .12 : score.heat, score.m.ball?.x ?? 0); words();
-    if (!ended && score.phase === 'calm') { ended = true; dispatchEvent(new CustomEvent('urok-konec', { detail: { v: 1, id: 'shchelochnye', done: true, sec: Math.round(lived), data: { kasaniy: touched } } })); }
+    if (score.phase === 'calm') finish(true);
   }
   tick(1 / 60);
   root.dataset.ready = 'true'; requestAnimationFrame(() => root.classList.add('is-lit'));

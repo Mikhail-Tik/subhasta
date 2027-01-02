@@ -1,8 +1,8 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 428,
-  "open": 428,
+  "pictures": 429,
+  "open": 429,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
@@ -972,6 +972,22 @@
    "w": 1200,
    "h": 540,
    "kb": 60,
+   "status": "open"
+  },
+  {
+   "key": "klass-natriy",
+   "file": "chrono/src/klass/natriy.webp",
+   "used": [
+    "chrono/src/klass (ChronoGlobe, 8 класс)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: a frame of the sodium scene (chrono/src/alkali) drawn by ChronoGlobe",
+   "title": "«8 класс», урок «Натрий»: ломтик в пинцете над чашей",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 1200,
+   "h": 600,
+   "kb": 68,
    "status": "open"
   },
   {
