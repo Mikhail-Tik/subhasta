@@ -7,15 +7,14 @@ import { hero } from '../alkali/hero';
 import type { Stage } from '../alkali/stage';
 import { DISH, unfold } from '../alkali/plates';
 import { place } from '../alkali/pose';
-import { Pool } from '../alkali/pool';
+import { Trial } from './trial';
 import type { Metal } from '../alkali/metal';
-import { Score, type World } from '../alkali/score';
 import { litiy } from '../alkali/litiy';
 import { natriy } from '../alkali/natriy';
 import { kalij } from '../alkali/kalij';
 import airUrl from '../alkali/plates/air-dish.webp';
 import tableUrl from './table.webp';
-import { radius, spacing, tableLight, tilt } from './water';
+import { spacing, tableLight, tilt } from './water';
 
 const zoom=2.07;
 export const family = [litiy, natriy, kalij];
@@ -38,20 +37,28 @@ function dish(metal:Metal, air:T.Texture, camera:T.PerspectiveCamera) {
   const foam = fizz(bubbles), tools = hero(shared,metal.look,effects?.light.spill);
   scene.add(foam.group,tools.own);
   foam.group.traverse(o=>o.layers.set(1));
-  const score = new Score(metal.temper);
-  const world:World = { pool:new Pool(radius), feed:foam.feed, cue:()=>{} };
-  // The glass is down. The three equal slices have already been cut and lifted.
-  score.phase='over'; score.shield=1;
-  Object.assign(score.m,{cut:1, knife:1, tip:1, reach:1, carry:1, look:1});
+  const trial = new Trial(metal,foam.feed);
   // The original effect asks only for the projection and hands its drawing
   // back to its owner. All dishes here have to wait for the same light pass.
   const projection: Pick<Stage,'camera'|'draw'> = {camera,draw:()=>{}};
-  return {score,world,metal,foam,light:effects?.light,scene,
+  return {trial,metal,foam,light:effects?.light,scene,
     prepare(flick:number,height:number){
-      const m=score.m;
+      const score=trial.score, m=score.m;
       effects?.show(projection as Stage,score,flick);
       shared.time!.value=m.time; shared.flick!.value=flick;
-      place(tools,'l',m,shared);
+      // The common pose normally comes from a cutting tile in front of
+      // the camera. The parked tweezers in this view start over the dish.
+      const above=!m.afloat && (trial.ready || score.phase==='fall');
+      place(tools,'l',above ? {...m,carry:2} : m,shared);
+      if (above) {
+        const lift = 2-m.carry;
+        for (const hand of [tools.piece,tools.jaws,tools.bead]) {
+          hand.position.z += .019*lift;
+          hand.position.x -= .005*lift;
+        }
+      }
+      tools.jaws.position.z+=m.away*.11;
+      tools.jaws.position.x-=m.away*.08;
       tools.rod.visible=false;
       foam.face(camera,height*2.6);
     },
@@ -90,7 +97,7 @@ export async function stage(root:HTMLElement, signal:AbortSignal, fixed=false) {
     renderer.setDrawingBufferSize(w,h,calm?.ratio(w,h)??1);
     width=canvas.width;height=canvas.height;
     look.size(width,height);
-    const span=portrait()?.263:Math.max(.704,.286*w/h);
+    const span=portrait() ? .285 : Math.max(.704,.286*w/h);
     const high=span*h/w;
     paper.frame.set(span,high,portrait()?0:.029,Math.min(.054,high*.13));
   };
@@ -112,21 +119,24 @@ export async function stage(root:HTMLElement, signal:AbortSignal, fixed=false) {
     if(portrait()) f.z=pan*spacing;
     const flick=paper.flick.value=1+.029*Math.sin(time*7.3)*Math.sin(time*13.4);
     const anchors=dishes.map((o,i)=>{
-      const m=o.score.m, b=m.ball;
+      const m=o.trial.score.m, b=m.ball;
       const x=b?.x??(m.afloat?m.float[0]:-.012+m.aim), y=b?.y??(m.afloat?m.float[1]:-.018);
-      const visible=b||m.afloat&&m.left>0&&o.score.phase!=='calm';
+      const visible=b||m.afloat&&m.left>0&&o.trial.score.phase!=='calm';
       const size=(b?.r??.0045*m.left)*zoom;
       paper.spot[i].set(x,y,size,visible?1:0);
-      paper.detail[i]=Math.min(1,o.metal.temper.push[0]*3.5);
+      const distance=Math.abs((i-1)*spacing-f.z);
+      const full=T.MathUtils.smoothstep(f.x/2-distance,-.1,.045);
+      paper.detail[i]=Math.min(1,o.metal.temper.push[0]*3.5)*(.25+.75*full);
+
       aim(i,x,y);
       o.prepare(flick,height);
-      paper.upload(i,o.world.pool);
+      if(full>0) paper.upload(i,o.trial.world.pool);
       return {x,y};
     });
     renderer.info.reset();renderer.setRenderTarget(look.main);renderer.clear(true,true,true);
     paper.draw(renderer);
     dishes.forEach((o,i)=>{
-      if(Math.abs((i-1)*spacing-f.z)>f.x*.5+.108)return;
+      if(Math.abs((i-1)*spacing-f.z)>f.x*.5+.10)return;
       const {x,y}=anchors[i];
       // The points in the wake already use dish coordinates.
       aim(i,0,0,1);camera.layers.set(1);

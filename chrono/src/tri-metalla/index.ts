@@ -1,25 +1,256 @@
-import { stage } from './stage';
+import { sound } from '../alkali/sound';
+import { card } from '../znat/card';
+import { alkali } from '../znat/alkali';
+import { family, stage } from './stage';
+import { canPredict, prediction, type Signal } from './trial';
+import { layout, pauseIcon, playIcon } from './view';
+import { spacing } from './water';
 import './style.css';
+import './activity.css';
 
-const svg=(d:string)=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
-export async function trio(host:HTMLElement){
-  const root=document.createElement('main'), ctrl=new AbortController();
-  root.className='tri';host.replaceChildren(root);
-  root.innerHTML=`<div class="tr-pane"></div>
-  <header class="tr-top"><div><button class="tr-pause" aria-label="Пауза">${svg('M9 6v12M15 6v12')}</button><span>Реконструкция опыта</span></div>
-  <div><button class="tr-sound">${svg('M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14')} Звук</button>
-  <button class="tr-about">${svg('M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M12 11v6M12 7v.5')} Щелочные металлы</button></div></header>
-  <h1 class="tr-ask">Какой самый бурный?</h1>
-  <aside class="tr-col">${['Li','Na','K','Rb','Cs'].map((s,i)=>`<button class="tr-cell ${i<3?'tr-warm':'tr-dim'}"><i>${[3,11,19,37,55][i]}</i><b>${s}</b></button>`).join('')}</aside>
-  <div class="tr-note">Дома не повторяй: этот опыт делает учитель за защитным экраном.</div>`;
-  const t=await stage(root,ctrl.signal,true);
-  t.dishes.forEach(({score:s,foam,world},i)=>{
-    s.lower=1;s.grab();s.release();
-    for(let j=0;j<[110,65,39][i];j++){
-      for(let n=0;n<3;n++)s.step(1/90,world);
-      world.pool.step(1/30); foam.step(1/30,(x,y)=>world.pool.height(x,y));
-    }
+export async function trio(host: HTMLElement) {
+  const ctrl = new AbortController(), {signal} = ctrl;
+  const root = document.createElement('main');
+  root.className='tri';
+  root.setAttribute('aria-label','Три щелочных металла');
+  root.innerHTML=layout;
+  host.replaceChildren(root);
+  const $ = <E extends HTMLElement=HTMLElement>(s:string) => root.querySelector<E>(s)!;
+  const cells=Array.from(root.querySelectorAll<HTMLButtonElement>('.tr-cell'));
+  const capture = new URLSearchParams(location.search).has('capture');
+  const t=await stage(root, signal, capture);
+  const {canvas,calm,dishes}=t, trials=dishes.map(d=>d.trial);
+  const ears=sound(), cues:Signal[]=[];
+  let time=0, pan=-1, to=-1, paused=false, asking=false, wrong=false, solved=false;
+  let reveal=-1, rise=0, spring=0, echo=0;
+  const wake=()=>calm?.wake();
+  const facts=card(root,{
+    open:()=>{root.classList.add('tr-reading');ears.pause(true);},
+    close:()=>{root.classList.remove('tr-reading');ears.pause(paused);wake();},
   });
-  t.draw(4.1);
-  Object.assign(window,{__trio:t});
+  const pause=<HTMLButtonElement>$('.tr-pause');
+  const note=$('.tr-instruction');
+  const thumb=$('.tr-thumb');
+  const setSound=(on:boolean)=>{
+    $('.tr-sound').setAttribute('aria-pressed',String(on));
+    void ears.start(on).then(()=>{if(paused||facts.shown)ears.pause(true);});
+  };
+  let soundChosen=false;
+  $('.tr-sound').onclick=()=>{soundChosen=true;setSound(!ears.on);};
+  const listen=()=>{ if(!soundChosen&&!capture){soundChosen=true;setSound(true);} };
+  for(const [i,tr] of trials.entries()) tr.cue=(cue,loud=1)=>{
+    const x=(i-1)*.073;
+    ears.play(cue,loud,undefined,x*7);
+    if(capture)cues.push({t:time,cue,loud,x});
+  };
+  function setPause(stop:boolean){
+    paused=stop;
+    pause.innerHTML=stop?playIcon:pauseIcon;
+    pause.setAttribute('aria-label',stop?'Продолжить':'Пауза');
+    ears.pause(stop);wake();
+  }
+  pause.onclick=()=>setPause(!paused);
+  function open(i:number,more=false) {
+    if(facts.shown)return;
+    const m=family[i], by=m?cells[i]:$('.tr-about');
+    if(m)to=i-1;
+    facts.show(m?.thing??alkali,by);
+    if(more)facts.more();
+    if(m){
+      // Keep the accepted card intact. Give the current metal its own door.
+      const a=document.createElement('a');
+      a.href=location.pathname+'?all#'+m.id;
+      a.target='_blank';a.rel='noopener';a.className='tr-lesson';
+      a.textContent='К опыту ↗';
+      facts.box.querySelector('.zn-foot')!.insertBefore(a,facts.box.querySelector('.zn-from'));
+    }
+  }
+  facts.box.addEventListener('click',(e)=>{
+    const link=(e.target as HTMLElement).closest<HTMLAnchorElement>('a.zn-to');
+    if(link){link.href=location.pathname+'?all'+link.hash;link.target='_blank';link.rel='noopener';}
+  },{capture:true,signal});
+  $('.tr-about').onclick=()=>open(-1);
+  $('.tr-details').onclick=()=>open(-1,true);
+  cells.forEach((b,i)=>{ b.onclick=()=> {
+    if(i===3&&asking){ thumb.focus();return; }
+    open(i,i>=3);
+  }; });
+
+  function setRise(value:number){
+    rise=Math.min(1.5,Math.max(-1.5,value));
+    thumb.style.setProperty('--shift',String(-rise));
+    thumb.setAttribute('aria-valuenow',String(Math.sign(rise)));
+  }
+  function question(){
+    $('.tr-ask').textContent=asking?'А рубидий?':'Какой самый бурный?';
+    note.textContent=wrong?'Посмотри на три чаши. Как меняется реакция вниз по группе?':'Потяни огонёк выше или ниже калия.';
+    $('.tr-guess').hidden=!asking||solved;
+    $('.tr-answer').hidden=!solved;
+    root.classList.toggle('tr-predict',asking&&!solved);
+    root.classList.toggle('tr-solved',solved);
+    root.classList.toggle('tr-miss',wrong);
+  }
+  function answer(value:number) {
+    if(!asking||paused||facts.shown||solved||reveal>=0)return;
+    const choice=prediction(value);
+    if(choice==='higher') {
+      reveal=0;wrong=false;setRise(1);root.classList.add('tr-correct');
+      note.textContent='Рубидий отдал бы электрон легче калия.';
+    } else {
+      spring=.35;
+      if(choice==='lower') { wrong=true;echo=2.25;question(); }
+    }
+    wake();
+  }
+  $('.tr-higher').onclick=()=>answer(1);
+  $('.tr-lower').onclick=()=>{setRise(-1);answer(-1);};
+  const unit=()=>cells[2].getBoundingClientRect().height;
+  let drag:{id:number;start:number}|undefined;
+  const scale=$('.tr-scale');
+  scale.onpointerdown=e=>{
+    if(paused||reveal>=0||!((e.target as Element).closest('.tr-thumb'))||drag)return;
+    drag={id:e.pointerId,start:e.clientY};spring=0;
+    thumb.setPointerCapture(e.pointerId);e.preventDefault();
+  };
+  thumb.onpointermove=e=>{if(drag?.id===e.pointerId)setRise((drag.start-e.clientY)/unit());};
+  thumb.onpointerup=e=>{
+    if(drag?.id!==e.pointerId)return;
+    const diff=(drag.start-e.clientY)/unit();
+    drag=undefined;setRise(diff);answer(diff);
+  };
+  thumb.onpointercancel=()=>{drag=undefined;setRise(0);};
+  thumb.onkeydown=e=>{
+    if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+      e.preventDefault();setRise(e.key==='ArrowUp'?1:-1);answer(rise);
+    }
+  };
+  type Finger = { i:number; x:number; y:number; start:number; mode:'pick'|'pan'|'lower'; };
+  const fingers=new Map<number,Finger>();
+  function reset(all=false){
+    fingers.clear();drag=undefined;setRise(0);spring=echo=0;
+    pan=to=-1;
+    for(const o of dishes){
+      o.trial.reset();o.foam.clear();o.foam.step(0,()=>0);
+    }
+    asking=wrong=solved=false;reveal=-1;
+    root.classList.remove('tr-correct');setPause(false);question();wake();
+    if(all) dropAll();
+  }
+  $('.tr-reset').onclick=$('.tr-again').onclick=()=>reset();
+  function dropAll(){
+    listen(); for(const tr of trials)tr.drop();
+    wake();
+  }
+  $('.tr-all').onclick=()=>{if(!paused&&!facts.shown){if(asking) reset(true);else dropAll();}};
+  canvas.onpointerdown=e=>{
+    if(paused||facts.shown||solved||e.button!==0)return;
+    const f=t.frame, at=(f.z+(e.clientX/root.clientWidth-.5)*f.x)/spacing;
+    const i=Math.max(0,Math.min(2,Math.round(at)+1));
+    if([...fingers.values()].some(p=>p.i===i))return;
+    canvas.setPointerCapture(e.pointerId);
+    fingers.set(e.pointerId,{i,x:e.clientX,y:e.clientY,start:pan,mode:'pick'});
+    listen();wake();
+  };
+  canvas.onpointermove=e=>{
+    const a=fingers.get(e.pointerId);
+    if(!a||paused||facts.shown)return;
+    const dx=e.clientX-a.x,dy=e.clientY-a.y;
+    if(a.mode==='pick'&&Math.hypot(dx,dy)>6){
+      a.mode=t.portrait()&&Math.abs(dx)>Math.abs(dy)?'pan':'lower';
+      if(a.mode==='lower')trials[a.i].take();
+    }
+    if(a.mode==='pan'){
+      pan=to=Math.max(-1,Math.min(1,a.start-dx*t.frame.x/(root.clientWidth*spacing)));
+    }else if(a.mode==='lower'){
+      const tr=trials[a.i], range=Math.max(40,root.clientHeight*.145);
+      tr.move((dx*.38/root.clientWidth-tr.score.m.aim)/.16,(dy/range-tr.score.lower)/3.2);
+    }
+    wake();
+  };
+  function finish(e:PointerEvent,cancel=false){
+    const a=fingers.get(e.pointerId);if(!a)return;
+    fingers.delete(e.pointerId);
+    const tr=trials[a.i];
+    if(a.mode==='pan'){
+      const dx=e.clientX-a.x;
+      to=Math.max(-1,Math.min(1,Math.abs(dx)>.14*root.clientWidth?Math.round(a.start)-Math.sign(dx):Math.round(pan)));
+    }else if(a.mode==='lower')tr.release(cancel||paused||facts.shown);
+    else if(!cancel&&!paused&&!facts.shown){
+      if(t.portrait()&&a.i!==Math.round(pan)+1)to=a.i-1;
+      else if(tr.ready)tr.drop();
+      else open(a.i);
+    }
+    wake();
+  }
+  canvas.onpointerup=e=>finish(e);canvas.onpointercancel=e=>finish(e,true);
+  addEventListener('keydown',e=>{
+    if(facts.shown||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+    if(e.key==='Escape'){setPause(!paused);return;}
+    if(paused)return;
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      to=Math.max(-1,Math.min(1,Math.round(to)+(e.key==='ArrowRight'?1:-1)));
+    }
+    if(['1','2','3'].includes(e.key)){listen();to=Number(e.key)-2;trials[to+1].drop();}
+    if(e.code==='Space'&&!(e.target as Element).closest('a,button')){
+      e.preventDefault();if(t.portrait())trials[Math.round(to)+1].drop();else dropAll();
+    }
+    wake();
+  },{signal});
+  function update(dt:number){
+    if(!asking && canPredict(trials)){asking=true;question();}
+    if(reveal>=0&&!solved){
+      reveal+=dt;
+      if(reveal>=1.25){solved=true;question();}
+    }
+    if(spring>0){spring=Math.max(0,spring-dt);setRise(spring>0?rise*Math.exp(-12*dt):0);}
+    echo=Math.max(0,echo-dt);
+    cells.forEach((cell,i)=>{
+      cell.classList.toggle('tr-warm',!!trials[i]?.seen||i===3&&asking);
+      cell.classList.toggle('tr-lit',i===3&&asking&&reveal<0||echo>0&&i===Math.floor((2.25-echo)/.75)||reveal>=0&&i<=3&&reveal>=i*.265);
+    });
+    const ready=trials.filter(d=>d.ready).length;
+    $('.tr-all').hidden=paused||(!ready&&!(asking&&wrong))||solved;
+    $('.tr-all span').textContent=asking?'Сравнить ещё':ready===3?'Все сразу':'Остальные вместе';
+    $('.tr-hint').hidden=ready!==3||trials.some(d=>d.held);
+    $('.tr-swipe').hidden=asking||solved;
+  }
+  let heat=0, x=0;
+  function tick(dt:number,render=true){
+    if(!paused&&!facts.shown){
+      time+=dt;
+      pan+=(to-pan)*(1-Math.exp(-dt*13));
+      if(Math.abs(to-pan)<.0003)pan=to;
+      let total=0, balance=0;
+      for(const [i,o] of dishes.entries()){
+        const tr=o.trial;
+        if(!tr.quiet){
+          tr.advance(dt);
+          if(tr.held||!tr.ready)o.foam.step(dt,(a,b)=>tr.world.pool.height(a,b));
+        }
+        total+=tr.score.heat;balance+=tr.score.heat*(i-1);
+      }
+      heat=Math.min(1.05,total*.73);x=.08*balance/Math.max(total,.1);
+      ears.follow(heat,x); update(dt);
+    }
+    if(render)t.draw(time,pan);
+    return {heat:[heat,x],time,pan,asking,solved,wrong,phases:trials.map(d=>d.score.phase)};
+  }
+  tick(0);root.classList.add('tr-ready');
+  addEventListener('pagehide',e=>{
+    if(e.persisted)return;
+    ctrl.abort();facts.dispose();t.dispose();ears.close();
+  },{signal});
+  if(capture){
+    Object.assign(window,{__trio:{...t,tick,cues,trials,facts}});
+    return;
+  }
+  function frame(now:number){
+    if(signal.aborted)return;
+    requestAnimationFrame(frame);
+    const dt=calm!.begin(now);
+    if(dt===null)return;
+    tick(Math.min(.05,dt));calm!.end();
+    if(paused||facts.shown||solved)calm!.rest();
+  }
+  requestAnimationFrame(frame);
 }
