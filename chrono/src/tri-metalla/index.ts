@@ -152,7 +152,24 @@ export async function trio(host: HTMLElement) {
     listen(); for(const tr of trials)tr.drop();
     wake();
   }
-  $('.tr-all').onclick=()=>{if(!paused&&!facts.shown){if(asking) reset(true);else dropAll();}};
+  const all=$('.tr-all');
+  function together(){
+    if(paused||facts.shown||all.hidden)return;
+    if(asking&&wrong)reset(true);
+    else if(!asking)dropAll();
+  }
+  // After a quick flick Chromium can suppress the next synthetic click.
+  // Finish a tap on release inside the button. dropAll ignores active trials.
+  let contact:PointerEvent|undefined;
+  all.onpointerdown=e=>{if(e.isPrimary&&e.pointerType==='touch')contact=e;};
+  all.onpointercancel=()=>{contact=undefined;};
+  all.onpointerup=e=>{
+    if(contact?.pointerId!==e.pointerId)return;
+    const start=contact;contact=undefined;
+    if(Math.hypot(start.clientX-e.clientX,start.clientY-e.clientY)>12)return;
+    if(all.contains(document.elementFromPoint(e.clientX,e.clientY)))together();
+  };
+  all.onclick=together;
   canvas.onpointerdown=e=>{
     if(paused||facts.shown||solved||e.button!==0)return;
     const f=t.frame, at=(f.z+(e.clientX/root.clientWidth-.5)*f.x)/spacing;

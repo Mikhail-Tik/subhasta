@@ -118,14 +118,12 @@ describe('Что объединяет металлы', () => {
     expect(alkali.must.formula?.text).toBe('2M + 2H₂O = 2MOH + H₂');
     expect(new Set(cited(alkali))).toEqual(new Set(Object.keys(alkali.sources)));
     const links = alkali.more.flatMap(c => c.to ? [c.to] : []);
-    for (const group of [alkali.near, links]) {
-      expect(group).toHaveLength(metals.length);
-      for (const m of metals) {
-        const link = group.find(n => n.id === m.thing.id);
-        expect(link?.hash).toBe(m.id);
-        expect(link?.why.trim().length).toBeGreaterThan(0);
-        expect(alkali.sources[link!.src!]?.url).toMatch(/^https:\/\//);
-      }
+    expect(links).toEqual(alkali.near);
+    expect(links.filter(n => n.hash).map(n => n.hash)).toEqual(metals.map(m => m.id));
+    expect(links.filter(n => !n.hash).map(n => n.id)).toEqual(['prityazhenie-zaryadov', 'devi-1807']);
+    for (const link of links) {
+      expect(link.why.trim()).toMatch(/^[^\r\n]{1,40}$/);
+      expect(alkali.sources[link.src!]?.url).toMatch(/^https:\/\//);
     }
   });
 });
