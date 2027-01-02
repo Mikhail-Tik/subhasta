@@ -14,7 +14,7 @@ async function check(width,height,task){
  page.setDefaultTimeout(mode==='ride'?150000:30000);
  page.on('pageerror',e=>{console.log('ERR',e.message.slice(0,330));errors.push(e.message.slice(0,330))});
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))errors.push(r.url())});
- page.on('console',m=>{if(m.type()==='error'&&!m.text().includes('404')&&!(['all','extra','sync'].includes(mode)&&m.text().includes('WebGL'))){console.log(m.text().slice(0,310));errors.push(m.text().slice(0,310))}});
+ page.on('console',m=>{if(m.type()==='error'&&!m.text().includes('404')&&!(['all','extra','sync','voices'].includes(mode)&&m.text().includes('WebGL'))){console.log(m.text().slice(0,310));errors.push(m.text().slice(0,310))}});
  await page.routeWebSocket('**/*',()=>{});
  if(file)await page.context().route('**/*',route=>{
    const r=route.request();
@@ -23,7 +23,7 @@ async function check(width,height,task){
    if(/^https?:/.test(r.url())){errors.push(r.url());return route.abort()}
    return route.continue();
  });
- if(mode==='all'||mode==='extra'||mode==='sync')await page.context().addInitScript(()=>{
+ if(['all','extra','sync','voices'].includes(mode))await page.context().addInitScript(()=>{
     const original=HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext=function(type,...options){if(type.startsWith('webgl'))return null;return original.call(this,type,...options)};
  });
@@ -123,6 +123,37 @@ const labTask=async({page,nav,click,wait,loc})=>{
   const pdf=await page.pdf({path:join(dir,q+'.pdf'),preferCSSPageSize:true});
   assert.ok(pdf.length>4000);await page.evaluate(()=>dispatchEvent(new Event('afterprint')));
  }
+};
+const voicesTask=async({page,nav,click,wait,loc,snap,width})=>{
+ await nav('works');await wait('.hi-case');
+ assert.equal(await loc('a.hi-case[href*="voices/"]').count(),4);
+ for(const id of [91,70,85,95]){
+   await nav('works');await click('a.hi-case[href$="voices/'+id+'"]');await wait('[data-vote]');
+   if(id===91)await snap('four-start');
+   await click('[data-origin]');await wait('dialog a[href]');await click('dialog [data-shut]');
+   await click('[data-vote="0"]');
+   if(id===91)await snap('four-desk');
+   for(let i=0;i<4;i++){
+     await click('[data-reader="'+i+'"]');await wait('[data-discuss]');
+     if(i===1&&id===91)await snap('four-reader');
+     if(i>=2)assert.ok(await loc('[data-cite]').isDisabled());
+     await click(i<2?'[data-cite]':'[data-discuss]');await loc('dialog').waitFor({state:'detached'});
+   }
+   await wait('[data-conclude]');assert.ok(await loc('[data-conclude]').isDisabled());
+   await click('[data-vote="0"]');
+   await click('[data-reader="0"]');await click('[data-cite]');await loc('dialog').waitFor({state:'detached'});
+   assert.equal(await loc('[data-conclude]').count(),0);
+   await click('[data-reader="2"]');await click('[data-cite]');await loc('dialog').waitFor({state:'detached'});
+   assert.ok(await loc('[data-conclude]').isDisabled());
+   await click('[data-vote="2"]');await click('[data-conclude]');await wait('[data-repeat]');
+   assert.equal(await loc('.hi-council details').count(),4);
+   if(id===91)await snap('four-answer');
+   await click('[data-repeat]');await wait('.hi-desk-start');
+ }
+ await page.reload();await nav('journal');await wait('[data-clear]');
+ assert.match(await loc('main').innerText(),/Круглый стол/);
+ await nav('works');assert.equal(await loc('a.hi-case[href*="voices/"] svg path[d="m4 13 5 5L20 6"]').count(),4);
+ console.log('voices',width,'ok');
 };
 const extraTask=async({page,nav,click,wait,loc,snap})=>{
  await nav('edit');await wait('.hi-exhibits a');assert.equal(await loc('.hi-exhibits a').count(),52);
@@ -240,6 +271,7 @@ const rideTask=async({page,wait,click,nav,snap})=>{
 try{
  if(mode==='main')for(const [w,h] of [[1440,900],[390,844],[844,390]])await check(w,h,shotsTask);
  if(mode==='all')await check(390,844,allTask);
+ if(mode==='voices')for(const [w,h] of [[1366,768],[390,844],[844,390]])await check(w,h,voicesTask);
  if(mode==='extra')await check(1366,768,extraTask);
  if(mode==='routes')await check(1280,800,routesTask);
  if(mode==='sync')await check(1220,800,syncTask);

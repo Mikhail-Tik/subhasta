@@ -1,3 +1,5 @@
+import { council } from './council';
+import { inquiry } from './inquiry';
 import { team } from './team';
 import './style.css';
 import {icon,esc,path,get,bind,go,link,closeDialog,sheet,type Icon} from './ui';
@@ -111,7 +113,7 @@ export function istoria(container:HTMLElement,localRide=''){
   host.className='hi-page';host.replaceChildren();host.scrollTop=0;
   host.focus({preventScroll:true});
   host.removeAttribute('inert');host.removeAttribute('style');
-  const tab=s?'all':a==='project'||a==='portrait'||a==='review'?'journal':a==='see'||a==='edit'?'works':a;
+  const tab=s?'all':a==='project'||a==='portrait'||a==='review'?'journal':a==='see'||a==='edit'||a==='voices'?'works':a;
   app.querySelectorAll<HTMLElement>('[data-tab]').forEach(t=>{if(t.dataset.tab===tab)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
   total.textContent=tally(ctx)+' / 102';
   document.title=(s?s.title+' · ':a==='gonets'?'Гонец · ':'')+'История · 8 класс';
@@ -121,6 +123,7 @@ export function istoria(container:HTMLElement,localRide=''){
   else if(a==='see'&&Object.hasOwn(instrument,b))objectRoom(ctx,b as Exhibit);
   else if(a==='journal')journal(ctx);
   else if(a==='team')team(ctx,n);
+  else if(a==='voices'&&inquiry(n))council(ctx,inquiry(n)!);
   else if(a==='edit')gallery(ctx,ticket(b));
   else if(a==='portrait')project(ctx,isNumber(n)?n:100,true);
   else if(a==='project')project(ctx,isNumber(n)?n:90);

@@ -1,3 +1,4 @@
+import {inquiries} from './inquiry';
 import {seminar} from './data/seminar';
 import {tickets} from './editor';
 import './school.css';
@@ -178,6 +179,7 @@ export function journal(ctx:Room){
  [book.map,'Картограф','atlas/94','Проследи путь армий'],
  [book.road,'Гонец','gonets','Доставь донесение'],
  [book.labs.includes('gazette'),'Редактор','work/gazette/95','Сверь две версии рапорта'],
+ [inquiries.every(c=>book.labs.includes('voices-'+c.number)),'Круглый стол','works','Обсуди четыре дела в «Четырёх голосах»'],
  [book.labs.includes('time'),'Хронист','time','Сопоставь события'],
  [book.labs.filter(k=>k.startsWith('doc-')).length===6,'Архивист','works','Изучи шесть источников'],
  ] as const).map(([won,t,u,h])=>`<a href="${path(u)}" class="${won?'hi-won':''}">${icon(won?'medal':'compass')}<span>${t}<small>${won?'Получено':h}</small></span></a>`).join('')}</div>

@@ -81,6 +81,86 @@
    "rights": "Made in this project: grain reckoned by a program, no picture of others",
    "used": "chrono/src/subjects (ChronoGlobe, школьные предметы)",
    "read": "2026-12-29"
+  },
+  {
+   "key": "istoria-ship",
+   "file": "chrono/src/istoria/img/ship.webp",
+   "title": "Корабль на стапеле",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project: original 3D model rendered by chrono/src/istoria/art.",
+   "used": "chrono/src/istoria (ChronoGlobe, 8 класс)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "istoria-scales",
+   "file": "chrono/src/istoria/img/scales.webp",
+   "title": "Чашечные весы",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project: original 3D model rendered by chrono/src/istoria/art.",
+   "used": "chrono/src/istoria (ChronoGlobe, 8 класс)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "istoria-press",
+   "file": "chrono/src/istoria/img/press.webp",
+   "title": "Печатный станок",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project: original 3D model rendered by chrono/src/istoria/art.",
+   "used": "chrono/src/istoria (ChronoGlobe, 8 класс)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "istoria-compass",
+   "file": "chrono/src/istoria/img/compass.webp",
+   "title": "Компас",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project: original 3D model rendered by chrono/src/istoria/art.",
+   "used": "chrono/src/istoria (ChronoGlobe, 8 класс)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "istoria-crown",
+   "file": "chrono/src/istoria/img/crown.webp",
+   "title": "Корона",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project: original 3D model rendered by chrono/src/istoria/art.",
+   "used": "chrono/src/istoria (ChronoGlobe, 8 класс)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "istoria-letter",
+   "file": "chrono/src/istoria/img/letter.webp",
+   "title": "Пакет с печатью",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project: original 3D model rendered by chrono/src/istoria/art.",
+   "used": "chrono/src/istoria (ChronoGlobe, 8 класс)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "istoria-engine",
+   "file": "chrono/src/istoria/img/engine.webp",
+   "title": "Маховик и поршень",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project: original 3D model rendered by chrono/src/istoria/art.",
+   "used": "chrono/src/istoria (ChronoGlobe, 8 класс)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "istoria-scope",
+   "file": "chrono/src/istoria/img/scope.webp",
+   "title": "Зрительная труба",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project: original 3D model rendered by chrono/src/istoria/art.",
+   "used": "chrono/src/istoria (ChronoGlobe, 8 класс)",
+   "read": "2027-01-02"
   }
  ]
 }

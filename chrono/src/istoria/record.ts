@@ -1,3 +1,4 @@
+import {inquiry} from './inquiry';
 import {ticket} from './editor';
 import { isNumber } from './year';
 export interface Mark { step:number; misses:number; helped:boolean; done:boolean; first:boolean; round:number }
@@ -17,7 +18,7 @@ export function read(raw:string|null):RecordBook{
   b.road=s.road===true;b.map=s.map===true;
   for(const field of ['project','portrait'] as const)if(Array.isArray(s[field]))b[field]=s[field].slice(0,5).map((x:unknown)=>typeof x==='string'?x.slice(0,650):'');
   if(Array.isArray(s.labels))b.labels=[...new Set<string>(s.labels.filter((v:unknown)=>typeof v==='string'&&ticket(v)))];
-  if(Array.isArray(s.labs))b.labs=[...new Set<string>(s.labs.filter((v:unknown)=>typeof v==='string'&&/^(?:yards|engine|coast|school|taxes|gazette|france|bread|council|time|doc-(?:5|13|17|18|26|32))$/.test(v)))];
+  if(Array.isArray(s.labs))b.labs=[...new Set<string>(s.labs.filter((v:unknown)=>typeof v==='string'&&(/^voices-[1-9]\d{1,2}$/.test(v)&&!!inquiry(Number(v.slice(7)))||/^(?:yards|engine|coast|school|taxes|gazette|france|bread|council|time|doc-(?:5|13|17|18|26|32))$/.test(v))))];
   if(Array.isArray(s.recalled))b.recalled=[...new Set<number>(s.recalled.filter(isNumber))];
   for(const [k,m] of Object.entries(s.tasks??{}) as [string,Partial<Mark>][]){
     if(!isNumber(+k)||!m||typeof m!=='object')continue;

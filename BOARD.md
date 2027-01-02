@@ -8525,8 +8525,16 @@
 
 ## Полоса G — Гонец
 
+### G-16 P1 Гонец · прожить эпоху за рулевого, воздухоплавателя, всадника и стрелка
+- status: claimed
+- owner: Codex · 2027-01-02 UTC
+- branch: codex/gonets-vid · отдельная рабочая ветка по поручению автора, без слияния
+- files: `chrono/src/field3d/courier/**`, `chrono/tests/courier-*.test.ts`, `chrono/tools/courier-vid/**`, `chrono/briefs/gonets-vid/noch/**`, входы в игры в `chrono/src/istoria/**`, свои кадры в `data/research/rights/subject_pictures.json` и производных `registry.json`, `REGISTRY.md`, своя запись в BOARD.
+- accept: новый приоритет автора — управление, вид из седла, выстрел, море и полёт. Открывать из действующей поездки, сохранить прохождение, проверить короткие игровые циклы на компьютере и с сенсорным вводом.
+
 ### G-15 P1 История 8 класса · от мастерских XVIII века к донесению гонца
 - status: claimed
+- note: 102 эпизода и связь с поездкой в рабочей ветке. [Проверка и сборка](chrono/briefs/gonets-vid/istoria/README.md). Школьная часть теперь дополнительная, основной приоритет G-16.
 - owner: Codex · 2027-01-02 UTC
 - branch: codex/gonets-vid · отдельная рабочая ветка по поручению автора, без слияния
 - files: `chrono/src/istoria/**`, `chrono/src/klass/{index,lessons,scenes}.ts`, `chrono/src/klass/klass.css`, `chrono/src/open/{index,places}.ts`, `chrono/src/field3d/courier/{pouch.ts,pouch.css,message.ts,konec.ts}`, `chrono/tests/istoria*.test.ts`, `chrono/tests/klass.test.ts`, `chrono/tools/istoria/**`, `chrono/tools/courier-vid/offline.mjs`, `chrono/briefs/gonets-vid/istoria/**`, своя запись в BOARD.

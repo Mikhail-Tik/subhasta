@@ -1,3 +1,4 @@
+import { inquiries } from './inquiry';
 import {tickets} from './editor';
 import {blocks,block,item,cases,search,syllabus,instrument,chains} from './year';
 import type { Exhibit, Story } from './model';
@@ -95,6 +96,9 @@ export function works({host,book}:Room){
  ${card('work/gazette/95','Сверить две версии','Урок 95 · Типография','press',book.labs.includes('gazette'))}</div>
  <h2>Попробовать руками</h2><div class="hi-cases">${Object.entries(labs).filter(([id])=>id!=='gazette').map(([id,l])=>card('work/'+id+'/'+l.n,l.name,'Урок '+l.n,item(l.n)!.exhibit,book.labs.includes(id))).join('')}</div>
  <h2>Разобрать подлинный текст</h2><div class="hi-cases">${Object.entries(documents).map(([n,t])=>card('source/'+n,t,'Урок '+n,item(+n)!.exhibit,book.labs.includes('doc-'+n))).join('')}</div>
+ <h2>Четыре голоса</h2>
+ <p>Отдайте по карточке каждому участнику. Удастся ли обосновать общее решение двумя фрагментами?</p>
+ <div class="hi-cases">${inquiries.map(c=>card('voices/'+c.number,c.title,'Урок '+c.number+' · Обсуждение',item(c.number)!.exhibit,book.labs.includes('voices-'+c.number))).join('')}</div>
  <h2>Подготовить выставку</h2>
  <div class="hi-cases">${card('edit','Неверная этикетка',book.labels.length+' из '+tickets.length+' подписей','press',book.labels.length===tickets.length)}
  ${card('portrait/100','Исторический портрет','Составить биографию','letter',book.portrait.filter(x=>x.trim()).length===5)}

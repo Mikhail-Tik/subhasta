@@ -1,8 +1,8 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 429,
-  "open": 429,
+  "pictures": 437,
+  "open": 437,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
@@ -972,6 +972,134 @@
    "w": 1200,
    "h": 540,
    "kb": 60,
+   "status": "open"
+  },
+  {
+   "key": "istoria-compass",
+   "file": "chrono/src/istoria/img/compass.webp",
+   "used": [
+    "chrono/src/istoria (ChronoGlobe, 8 класс)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: original 3D model rendered by chrono/src/istoria/art.",
+   "title": "Компас",
+   "year": "2027",
+   "use": "chronoglobe",
+   "w": 960,
+   "h": 720,
+   "kb": 82,
+   "status": "open"
+  },
+  {
+   "key": "istoria-crown",
+   "file": "chrono/src/istoria/img/crown.webp",
+   "used": [
+    "chrono/src/istoria (ChronoGlobe, 8 класс)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: original 3D model rendered by chrono/src/istoria/art.",
+   "title": "Корона",
+   "year": "2027",
+   "use": "chronoglobe",
+   "w": 960,
+   "h": 720,
+   "kb": 101,
+   "status": "open"
+  },
+  {
+   "key": "istoria-engine",
+   "file": "chrono/src/istoria/img/engine.webp",
+   "used": [
+    "chrono/src/istoria (ChronoGlobe, 8 класс)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: original 3D model rendered by chrono/src/istoria/art.",
+   "title": "Маховик и поршень",
+   "year": "2027",
+   "use": "chronoglobe",
+   "w": 960,
+   "h": 720,
+   "kb": 82,
+   "status": "open"
+  },
+  {
+   "key": "istoria-letter",
+   "file": "chrono/src/istoria/img/letter.webp",
+   "used": [
+    "chrono/src/istoria (ChronoGlobe, 8 класс)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: original 3D model rendered by chrono/src/istoria/art.",
+   "title": "Пакет с печатью",
+   "year": "2027",
+   "use": "chronoglobe",
+   "w": 960,
+   "h": 720,
+   "kb": 83,
+   "status": "open"
+  },
+  {
+   "key": "istoria-press",
+   "file": "chrono/src/istoria/img/press.webp",
+   "used": [
+    "chrono/src/istoria (ChronoGlobe, 8 класс)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: original 3D model rendered by chrono/src/istoria/art.",
+   "title": "Печатный станок",
+   "year": "2027",
+   "use": "chronoglobe",
+   "w": 960,
+   "h": 720,
+   "kb": 66,
+   "status": "open"
+  },
+  {
+   "key": "istoria-scales",
+   "file": "chrono/src/istoria/img/scales.webp",
+   "used": [
+    "chrono/src/istoria (ChronoGlobe, 8 класс)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: original 3D model rendered by chrono/src/istoria/art.",
+   "title": "Чашечные весы",
+   "year": "2027",
+   "use": "chronoglobe",
+   "w": 960,
+   "h": 720,
+   "kb": 82,
+   "status": "open"
+  },
+  {
+   "key": "istoria-scope",
+   "file": "chrono/src/istoria/img/scope.webp",
+   "used": [
+    "chrono/src/istoria (ChronoGlobe, 8 класс)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: original 3D model rendered by chrono/src/istoria/art.",
+   "title": "Зрительная труба",
+   "year": "2027",
+   "use": "chronoglobe",
+   "w": 960,
+   "h": 720,
+   "kb": 51,
+   "status": "open"
+  },
+  {
+   "key": "istoria-ship",
+   "file": "chrono/src/istoria/img/ship.webp",
+   "used": [
+    "chrono/src/istoria (ChronoGlobe, 8 класс)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project: original 3D model rendered by chrono/src/istoria/art.",
+   "title": "Корабль на стапеле",
+   "year": "2027",
+   "use": "chronoglobe",
+   "w": 960,
+   "h": 720,
+   "kb": 139,
    "status": "open"
   },
   {
