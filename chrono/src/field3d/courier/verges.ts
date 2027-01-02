@@ -4,6 +4,7 @@ import * as T from 'three';
 import { atmosphere, dice, type Air } from './air';
 import { rise } from './land';
 import { trees } from './scenery';
+import { vergeTufts } from './litter';
 import { centre, ease, fork, spur, stream, yard } from './way';
 
 // The trunk, its two orders of forks and the leaf masses belong to one
@@ -20,7 +21,7 @@ export function verges(scene: T.Scene, u: Air) {
   const stalks = new T.BufferGeometry(), bank=new T.BufferGeometry();
   const blades: number[] = [];
   for (let i = 0; i < 13; i++) {
-    const x = rnd() - .5, z = rnd() - .5, a = 6 * rnd(), s = .007 + .011 * rnd();
+    const x = (rnd() - .5)*.59, z = (rnd() - .5)*.61, a = 6 * rnd(), s = .005 + .008 * rnd();
     const r = s * Math.sin(a), t = s * Math.cos(a);
     blades.push(x-r, 0, z-t, x+t*.8, .38+rnd()*.64, z-t*3, x+r, 0, z+t);
   }
@@ -95,7 +96,8 @@ export function verges(scene: T.Scene, u: Air) {
           float h=origin.w*(1.-smoothstep(24.,43.,range));
           pos=origin.xyz+vec3(leaf.x*.66,h*leaf.y,leaf.z*.55);
           vec2 bend=vec2(sin(leaf.x*42.+origin.z),cos(leaf.z*32.+origin.x));
-          pos.xz+=leaf.y*h*bend*.38;
+          float lean=sin(23.5*origin.x+origin.z*1.51);
+          pos.xz+=leaf.y*h*(bend*.62+.16*lean);
           pos.xz+=leaf.y*leaf.y*vec2(end.y+.07*sin(time*2.+origin.x*.8+origin.z),end.z)*h;
           shade=leaf.y;
         #endif
@@ -253,16 +255,18 @@ export function verges(scene: T.Scene, u: Air) {
   // Broken banks on the descent from camp, including bent grass
   // extending into the wheel lane. Independent seed preserves the route.
   const scatter=dice(1832), fringe:number[]=[];
-  for(let i=0;i<2580;i++){
-    const x=5+37*scatter(), side=scatter()<.28?-1:1;
+  for(let i=0;i<3920;i++){
+    const x=5+56*scatter(), side=scatter()<.28?-1:1;
     const drift=Math.sin(.8*x)*.21+Math.cos(2.2*x)*.11;
-    const d=side*(4.72+drift+5.2*scatter()**2)-1.17;
+    const d=side*(4.42+drift+4.3*scatter()**2)-1.17;
     const z=centre(x)+d;
     const patch=.52+.24*Math.sin(x*1.35+z*.63)+.23*Math.cos(z*3.12-x*.6);
-    const h=(.08+.39*patch)*(.58+.79*scatter())*ease(4.15,5.46,Math.abs(d+1.14));
-    fringe.push(x,rise(x,z)-.046,z,h,0,scatter()-.19,scatter()-.47,.12+.47*patch+.36*scatter());
+    const w=ease(4.32,5.63,Math.abs(d+1.14));
+    const h=(.061+.354*patch)*(.44+1.01*scatter())*(.32+.68*w);
+    fringe.push(x,rise(x,z)-.021,z,h,0,scatter()-.19+.92*(1-w),scatter()-.47,.12+.47*patch+.36*scatter());
   }
   grass.add(fringe);
+  if(typeof document!=='undefined')scene.add(vergeTufts(rise));
   clumpsAt(610,-133,1220,342);
   const young=dice(49325);
   for (let lo = 42; lo < 1202; lo += 40) {

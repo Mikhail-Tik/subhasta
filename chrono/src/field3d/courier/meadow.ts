@@ -119,6 +119,10 @@ export function meadow(u: Air) {
         pos.x+=stem.y*stem.y*.27*sin(pos.z*2.+pos.x*3.-time*1.75+sin(pos.x*9.));
         col=mix(vec3(.095,.124,.103),vec3(.266,.256,.166),stem.x*.54)*(.36+min(1.,stem.y*5.));
         col*=.53+.19*stem.x;
+        float outOfCamp=smoothstep(6.,13.,pos.x);
+        vec3 hay=mix(vec3(.176,.131,.075),vec3(.241,.229,.109),clamp(stem.x*.67,0.,1.));
+        col=mix(col,hay*(.71+.47*min(1.,stem.y*7.)),outOfCamp);
+        pos.y-=outOfCamp*(1.-smoothstep(3.9,4.83,lane))*(.016+.57*stem.y);
         col*=1.-.61*exp(-length((pos.xz-mountFrame.xy)*vec2(.87,1.9)));
         vec2 d=pos.xz-vec2(2.8,-2.);
         col+=vec3(.62,.24,.062)*min(1.,stem.y*8.)/(.2+dot(d,d));

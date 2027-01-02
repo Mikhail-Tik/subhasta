@@ -1,3 +1,4 @@
+import { litter } from './litter';
 import { foliage, forestAir, sprays } from './sprays';
 import { pocket } from './pocket';
 import { sectors } from './sectors';
@@ -44,10 +45,10 @@ export function floorAt(x: number, z: number) {
 export function land(u: Air, maps: Wardrobe['maps']) {
   const groundMaterial = new T.ShaderMaterial({
     uniforms: {
-      ...u, cover: { value: canopy(woodland) }, soil: { value: maps.earth }, soilNR: { value: maps['earth-NR'] }, soilHeight: { value: maps['earth-H'] },
+      ...u, bedding: {value:litter()}, cover: { value: canopy(woodland) }, soil: { value: maps.earth }, soilNR: { value: maps['earth-NR'] }, soilHeight: { value: maps['earth-H'] },
       straw: { value: maps.thatch }, strawNR: { value: maps['thatch-NR'] }, strawHeight: { value: maps['thatch-H'] }
     }, vertexShader: world, fragmentShader: atmosphere + /* glsl */ `
-    uniform sampler2D cover;
+    uniform sampler2D cover, bedding;
     uniform vec4 mountFrame, riderFrame;
     uniform vec3 prints[4];
     // Soft projection onto the actual ground. The four contacts stay under
@@ -313,7 +314,17 @@ export function land(u: Air, maps: Wardrobe['maps']) {
         // Crushed straw against the edge, furrows in the stubble.
         float specks=n(vec2(farm.x*19.,farm.y*46.)+gritMask*3.);
         pasture+=vec3(.142,.092,.036)*smoothstep(.56,.84,specks+.11*a);
-        c=mix(c,pasture,exitRoad*verge*.74);
+        vec2 groundUV=vec2(p.x-.14*p.y,p.y+.14*p.x);
+        vec3 stems=texture2D(bedding,groundUV*.74).rgb;
+        vec3 strawBits=texture2D(bedding,vec2(-p.y,p.x)*1.17).rgb;
+        float trampled=1.-smoothstep(.08,.93,verge);
+        vec3 bed=(.76*stems+.24*strawBits)*vec3(.37,.34,.27);
+        bed=mix(bed,loam,.69*smoothstep(.42,.73,gritMask+.28*a-.42*verge));
+        bed*=.68+.56*gritMask+.33*dry+.15*hedge;
+        bed+=vec3(.042,.034,.023)*trampled;
+        float nearBank=(1.-smoothstep(6.,17.,dist));
+        pasture=mix(pasture,bed,nearBank);
+        c=mix(c,pasture,exitRoad*verge*(.74+.26*nearBank));
       }
       if(exitRoad>.0){
         vec2 atlas=(vec2(p.x,crossRoad)*3.5+vec2(.5,192.5))/vec2(4096.,384.);
