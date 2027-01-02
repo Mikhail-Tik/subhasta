@@ -3,11 +3,12 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { cited, type Thing } from '../src/znat/thing';
+import { reka } from '../src/znat/reka';
 import { litiy } from '../src/znat/litiy';
 import { natriy } from '../src/znat/natriy';
 import { PLACES } from '../src/open/places';
 
-const ALL: Thing[] = [natriy, litiy], dir = join(__dirname, '..', 'src', 'znat');
+const ALL: Thing[] = [natriy, litiy, reka], dir = join(__dirname, '..', 'src', 'znat');
 describe('карточки вещей', () => {
   it('каждый файл данных проверяется здесь', () => { expect(readdirSync(dir).filter((f) => f.endsWith('.ts') && !['thing.ts', 'card.ts'].includes(f)).map((f) => f.slice(0, -3)).sort()).toEqual(ALL.map((t) => t.id).sort()); });
   for (const t of ALL) describe(t.name, () => {
@@ -26,8 +27,19 @@ describe('карточки вещей', () => {
     it('электронов столько же, сколько номер', () => { if (t.cell) expect(t.cell.shells.reduce((a, b) => a + b, 0)).toBe(t.cell.number); });
     it('в данных нет страницы и сцены, а в тексте длинных тире', () => { const s = readFileSync(join(dir, `${t.id}.ts`), 'utf8'); expect(s.match(/import .*from '(.*)'/g)).toEqual(["import type { Thing } from './thing'"]); expect(JSON.stringify(t)).not.toMatch(/[—–]|<\w/); });
   });
+  it('уклоны посчитаны по длине русла, у соседей реки есть проверяемый источник', () => {
+    const [a, b, c, d] = reka.must.figures.map(f => Number(f.value.replace(',', '.')));
+    expect(a / 445).toBeCloseTo(b, 2);
+    expect(c / 89.6).toBeCloseTo(d, 1);
+    const network = JSON.parse(readFileSync(join(dir, '../setka/uzly.json'),'utf8'));
+    for (const n of reka.near) {
+      expect(reka.sources[n.src!]).toBeDefined();
+      if (n.id) expect(network.nodes).toContainEqual(expect.objectContaining({ id:n.id, name:n.name }));
+      expect(reka.more.some(c => c.to === n)).toBe(true);
+    }
+  });
   it('формула уравнена', () => {
     const atoms = (side: string): Record<string, number> => { const r: Record<string, number> = {}; for (const part of side.split('+')) { const m = part.trim().match(/^(\d*)(.*)$/)!, k = Number(m[1] || 1); for (const [, e, n] of m[2]!.matchAll(/([A-Z][a-z]?)([₀-₉]*)/g)) r[e!] = (r[e!] ?? 0) + k * (n ? '₀₁₂₃₄₅₆₇₈₉'.indexOf(n) : 1); } return r; };
-    for (const t of ALL) if (t.must.formula) { const [a, b] = t.must.formula.text.replace(/[↑↓]/g, '').split('='); expect(atoms(a!)).toEqual(atoms(b!)); }
+    for (const t of ALL) if (t.cell && t.must.formula) { const [a, b] = t.must.formula.text.replace(/[↑↓]/g, '').split('='); expect(atoms(a!)).toEqual(atoms(b!)); }
   });
 });

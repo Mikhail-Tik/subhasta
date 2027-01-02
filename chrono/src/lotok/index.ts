@@ -5,6 +5,8 @@ import { surface } from './surface'
 import { NX, NY, LENGTH, WIDTH, FLOOR } from './relief'
 import { river, STEP, MAX, MIN, START } from './flow'
 import { controls } from './controls'
+import { card } from '../znat/card'
+import { reka } from '../znat/reka'
 import landscape from './bench.webp?url&no-inline'
 import portrait from './portrait.webp?url&no-inline'
 import './view.css'
@@ -31,6 +33,21 @@ export async function riverTable(host:HTMLElement){
   cam.up.set(0,0,1)
   const ui=controls(stage),{find}=ui, lift=find('lift'), finger=find('finger')
   let r=river(),goal=START,debt=0,paused=false,reading=false,placing=false
+  // The lesson host hears about one completed comparison. Nothing stops
+  // the pupil trying another route, or leaving the water running.
+  let peak=START, lowTime=0, ended=false, lived=0
+  function compare(dt:number){
+    lived+=dt
+    if(ended)return
+    peak=Math.max(peak,r.fall)
+    lowTime=r.fall<=.012?lowTime+dt:0
+    if(peak<.033||lowTime<1.4||!r.cut.some(value=>value>.0001))return
+    ended=true
+    const detail={v:1,id:'reka-na-stole',done:true,sec:Math.round(lived),
+      data:{max_mm:Math.round(peak*1000),stone:!!r.stone}}
+    dispatchEvent(new CustomEvent('urok-konec',{detail}))
+    if(parent!==window)parent.postMessage({type:'urok-konec',detail},location.origin)
+  }
   function sync(){
     ui.quiet(paused||reading||document.hidden)
     ui.pause(paused)
@@ -47,14 +64,18 @@ export async function riverTable(host:HTMLElement){
     paused=false
     place(false)
     r=river()
-    goal=START
-    debt=0
+    goal=peak=START
+    lowTime=debt=0
     sync()
   }
   find('stop').onclick=toggle
   find('again').onclick=reset
   find('stone').onclick=()=>place(!placing)
-  const show=()=>{find('info').focus()}
+  const facts=card(stage,{
+    open(){reading=true;stage.classList.add('lt-reading');sync()},
+    close(){reading=false;stage.classList.remove('lt-reading');sync()}
+  })
+  const show=()=>facts.show(reka,find('info'))
   find('info').onclick=show
   document.addEventListener('visibilitychange',sync)
   const wheel=new T.Vector3()
@@ -103,7 +124,8 @@ export async function riverTable(host:HTMLElement){
     finger.style.top=y+'px'
   }
   function down(e:PointerEvent){
-    if(reading||grip||e.button!==0)return
+    if(reading){facts.hide();return}
+    if(grip||e.button!==0)return
     const x=e.clientX,y=e.clientY,{u,v}=locate(x,y)
     const tilt=e.currentTarget===lift||Math.hypot(x-wheel.x,y-wheel.y)<Math.max(35,innerHeight*.079)||(!placing&&u<.105&&u>-.065&&v>-.1&&v<1.1)
     if(!tilt&&!inside(u,v))return
@@ -154,7 +176,12 @@ export async function riverTable(host:HTMLElement){
     el.addEventListener('pointerup',release)
     el.addEventListener('pointercancel',release)
   }
-  lift.onclick=e=>{if(!e.detail&&e instanceof MouseEvent&&!(e as PointerEvent).pointerType)setGoal(goal>=MAX-.001?MIN:goal+.021)}
+  lift.onclick=e=>{
+    if(e.detail)return
+    setGoal(goal>=MAX-.001?MIN:goal+.021)
+    if(paused)r.fall=goal
+    calm.wake()
+  }
   addEventListener('keydown',e=>{
     if(reading)return
     if(e.key==='ArrowUp'||e.key==='ArrowDown'){
@@ -173,6 +200,7 @@ export async function riverTable(host:HTMLElement){
         r.step()
         debt-=STEP
       }
+      compare(dt)
     }
     thing.setTilt(r.fall)
     thing.clock.value=r.time

@@ -13,7 +13,8 @@ export function atom(shells: readonly number[]): string {
   const step = 40 / (shells.length + .6);
   return `<svg class="zn-atom" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="5.5" class="zn-core"/>${shells.map((n, i) => { const r = step * (i + 1.35), last = i === shells.length - 1; return `<g class="${last ? 'is-last' : ''}" style="--t:${14 + i * 9}s"><circle r="${r.toFixed(1)}" class="zn-orbit"/>${Array.from({ length: n }, (_, k) => { const a = 2 * Math.PI * k / n - 1.1; return `<circle cx="${(r * Math.cos(a)).toFixed(2)}" cy="${(r * Math.sin(a)).toFixed(2)}" r="${last ? 3.6 : 2.3}"/>`; }).join('')}</g>`; }).join('')}</svg>`;
 }
-export const cellOf = (t: Thing): string => (t.cell ? `<span class="zn-cell"><i>${t.cell.number}</i><b>${t.cell.sign}</b><small>${t.cell.mass}</small></span>` : '');
+const profile = '<span class="zn-cell"><svg style="width:78%;height:78%" viewBox="0 0 40 40" role="img" aria-label="Продольный профиль реки"><path d="M4 4v31h33M8 9c3 0 4 7 7 12s10 7 18 8"/><path d="M8 9h25v20" stroke-width=".9" stroke-dasharray="2 3"/><circle cx="8" cy="9" r="1.1"/><circle cx="33" cy="29" r="1.1"/></svg></span>';
+export const cellOf = (t: Thing): string => (t.cell ? `<span class="zn-cell"><i>${t.cell.number}</i><b>${t.cell.sign}</b><small>${t.cell.mass}</small></span>` : t.profile ? profile : '');
 
 export function card(root: HTMLElement, act: { open?: () => void; close?: () => void } = {}) {
   const box = el('<aside class="zn" role="dialog" aria-label="Что нужно знать" hidden></aside>'); root.append(box);
@@ -34,8 +35,8 @@ export function card(root: HTMLElement, act: { open?: () => void; close?: () => 
     ready();
   }
   const chapter = (t: Thing, c: Chapter): string => `<section><h3>${c.title}</h3><p>${c.text}</p>${c.table ? `<table><thead><tr>${c.table.head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${c.table.rows.map((r, i) => `<tr${i === c.table!.own ? ' class="is-own"' : ''}>${r.map((x, j) => (j ? `<td>${x}</td>` : `<th scope="row">${x}</th>`)).join('')}</tr>`).join('')}</tbody></table>` : ''}
-      ${c.to?.hash ? `<a class="zn-to" href="${location.pathname}${location.search}#${c.to.hash}" target="_blank" rel="noopener"><span>${c.to.name}</span>${c.to.why}${ON}</a>` : ''}
-      <p class="zn-srcs">${[...new Set([...(c.table ? [c.table.src] : []), ...c.src])].map((k) => source(t, k)).join('')}</p></section>`;
+      ${c.to?.hash ? `<a class="zn-to" href="${location.pathname}${location.search}#${c.to.hash}" target="_blank" rel="noopener"><span>${c.to.name}</span>${c.to.why}${ON}</a>` : c.to?.src ? `<div class="zn-to"><span>${c.to.name}</span>${c.to.why}</div>` : ''}
+      <p class="zn-srcs">${[...new Set([...(c.table ? [c.table.src] : []), ...c.src, ...(c.to?.src ? [c.to.src] : [])])].map((k) => source(t, k)).join('')}</p></section>`;
   function more(t: Thing): void {
     box.dataset.layer = 'more'; box.classList.remove('has-src');
     box.innerHTML = `${head(t, true)}<div class="zn-body" tabindex="0">${t.cell ? atom(t.cell.shells) : ''}${t.more.map((c) => chapter(t, c)).join('')}</div>`;
