@@ -93,7 +93,7 @@ export async function setka(host: HTMLElement): Promise<void> {
     const c = sign ? cellBy(sign) : undefined, on = new Set(c ? kin(c).map((x) => x.sign) : []);
     root.classList.toggle('has-family', on.size > 0);
     for (const [s, e] of lits) { e.classList.toggle('is-on', on.has(s)); e.classList.toggle('is-own', s === sign); }
-    if (!c) { if (told !== '-') { told = '-'; say.innerHTML = `<p class="st-call">${nb('Проведи по таблице: вспыхнет вся семья.')}</p><p>${nb('Ярче всех натрий и галлий, за ними уже стоит опыт.')}</p>`; } return; }
+    if (!c) { if (told !== '-') { told = '-'; say.innerHTML = `<p class="st-call">${nb('Проведи по таблице: вспыхнет вся семья.')}</p><p>${nb('Ярче всех литий, натрий и галлий: за ними уже стоит опыт.')}</p>`; } return; }
     if (told === c.sign) return; told = c.sign;
     const n = nodeOf(c.sign), g = (n && groupOf(n)) ?? (c.main ? node(`gr${c.group}`) : node('grb'));
     say.innerHTML = `<h2>${n && !groupOf(n) ? n.name : g?.name ?? c.name}</h2><p>${nb((n && !groupOf(n) ? n.one : g?.one) ?? '')}</p>
