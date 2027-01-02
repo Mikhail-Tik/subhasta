@@ -64,7 +64,7 @@ void main() {
   gl_FragColor=vec4(c,1.);
 }`;
 
-type Frame = {stroke:number; bend:number; breath:number; angle:number; rest:boolean};
+type Frame = {stroke:number; bend:number; breath:number; angle:number; pole:number; roll:number; rest:boolean};
 export async function view(root: HTMLElement, signal: AbortSignal, advance: (dt: number)=>Frame) {
   const renderer = new T.WebGLRenderer({ alpha: false, antialias: true, powerPreference: 'low-power' });
   const canvas = renderer.domElement;
@@ -126,7 +126,7 @@ export async function view(root: HTMLElement, signal: AbortSignal, advance: (dt:
     const state=advance(dt);
     uniforms.angle.value=c.zero+state.angle;
     uniforms.wrist.value=c.project(230-state.stroke,-50,0);
-    rig.move(state.stroke,state.bend,state.breath,1);
+    rig.move(state.stroke,state.bend,state.breath,state.pole,state.roll);
     renderer.render(scene,c.camera);
     if (!root.dataset.ready) root.dataset.ready='true';
     return state;

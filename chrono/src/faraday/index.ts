@@ -1,7 +1,8 @@
 import { Vector2 } from 'three';
 import type { Lens } from './camera';
 import { view } from './view';
-import { Experiment, limit } from './induction';
+import { Lesson } from './lesson';
+import { guide } from './guide';
 import { instruments } from './cards';
 import type { Part } from './network';
 import { study } from './sound';
@@ -36,27 +37,30 @@ export async function faraday(host: HTMLElement) {
     </button>`;
   const toggle=root.querySelector('button')!;
   toggle.addEventListener('click',()=>toggle.setAttribute('aria-pressed',String(sound.toggle())),{signal});
-  const lab = new Experiment();
-  let target=0, stroke=0, speed=0, delay=0, time=0, paused=false;
+  const lesson=new Lesson(), {lab}=lesson;
+  let sync:(()=>void)|undefined;
+  let speed=0, delay=0, time=0, paused=false;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   function frame(dt: number) {
     if (!paused) {
       time+=dt;
-      if (speed) target=limit(target+speed*dt);
-      const dx=target-stroke;
+      const prior=lesson.stroke;
+      if (speed) lesson.move(speed*dt);
+      lesson.tick(dt);
+      const dx=lesson.stroke-prior;
       if (dx && !root.classList.contains('is-moving')) root.classList.add('is-moving');
-      sound.motion(stroke,target,dt);
-      stroke=target;
+      sound.motion(prior,lesson.stroke,dt);
       delay=(delay+dx)*Math.exp(-dt*23);
-      lab.magnet.tip=stroke-17;
-      lab.step(dt);
+      sync?.();
     }
-    return {stroke, angle:lab.needle.angle, bend:Math.min(5,Math.max(-5,-delay*.17)),
+    return {stroke:lesson.stroke,roll:lesson.roll,pole:lab.magnet.pole,angle:lab.needle.angle, bend:Math.min(5,Math.max(-5,-delay*.17)),
       breath:reduced.matches ? 0 : .68*Math.sin(time*1.6)+.13*Math.sin(time*3.2),
-      rest:paused || (reduced.matches && !speed && !lab.needle.angle && Math.abs(delay)<.001)};
+      rest:paused || (reduced.matches && !lesson.busy && !speed && !lab.needle.angle && Math.abs(delay)<.001)};
   }
   const display=await view(root,signal,frame);
   const {canvas,point,wake}=display;
+  sync=guide(root,lesson,display,sound.start);
+  sync();
   const facts=instruments(root,canvas,on=>{
     paused=on;
     release();
@@ -74,13 +78,13 @@ export async function faraday(host: HTMLElement) {
     if (grip || e.button!==0 || paused) return;
     sound.start();
     const p=pick(e);
-    grip={id:e.pointerId,start:new Vector2(e.clientX,e.clientY),previous:display.lens.offset(p),part:partAt(p,stroke,display.lens),moved:false};
+    grip={id:e.pointerId,start:new Vector2(e.clientX,e.clientY),previous:display.lens.offset(p),part:partAt(p,lesson.stroke,display.lens),moved:false};
     canvas.setPointerCapture(e.pointerId);
   },{signal});
   function drag(e: PointerEvent) {
     const p=pick(e);
     if (!grip) {
-      const part=partAt(p,stroke,display.lens);
+      const part=partAt(p,lesson.stroke,display.lens);
       canvas.style.cursor=part==='magnit'?'grab':part?'pointer':'default';
       return;
     }
@@ -89,7 +93,7 @@ export async function faraday(host: HTMLElement) {
     grip.moved=true;
     canvas.style.cursor='grabbing';
     const x=display.lens.offset(p);
-    target=limit(target+grip.previous-x);
+    lesson.move(grip.previous-x);
     grip.previous=x;
     wake();
   }

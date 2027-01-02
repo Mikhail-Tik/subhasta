@@ -25,7 +25,7 @@ async function geometry(signal: AbortSignal) {
 const handVertex=/* glsl */ `
 uniform vec3 eye,front,right,down;
 uniform vec2 crop,extent;
-uniform float lens,travel,bend,breath;
+uniform float lens,travel,bend,breath,roll;
 attribute float kind;
 varying float surface;
 varying vec3 imageCoord;
@@ -35,7 +35,15 @@ void main(){
   surface=kind;
   vec3 p=position;
   float wrist=smoothstep(170.,300.,p.x);
-  p.x-=travel+wrist*bend;
+  // Slide the shaft through the fingers to the balance point, turn
+  // between thumb and index, then catch it by the other end.
+  float lift=sin(roll);
+  float a=.48*sin(2.*roll)*(1.-.68*wrist);
+  vec2 local=p.xz-vec2(168.,61.);
+  p.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*local+vec2(168.,61.);
+  p.x-=travel+wrist*bend+lift*26.;
+  p.z+=lift*(78.-36.*wrist);
+  p.y-=lift*(6.+max(0.,p.z-140.)*.12);
   p.z+=breath*wrist;
   gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
 }`;
@@ -105,7 +113,7 @@ export async function apparatus(signal:AbortSignal) {
   const uniforms={
     eye:{value:new T.Vector3()},front:{value:new T.Vector3()},right:{value:new T.Vector3()},down:{value:new T.Vector3()},
     crop:{value:new T.Vector2()},extent:{value:new T.Vector2()},lens:{value:1},hand:{value:new T.Texture()},
-    travel:{value:0},bend:{value:0},breath:{value:0},pole:{value:1},inTube:{value:true},
+    roll:{value:0},travel:{value:0},bend:{value:0},breath:{value:0},pole:{value:1},inTube:{value:true},
   };
   const hand=new T.Mesh(shape,new T.ShaderMaterial({uniforms,vertexShader:handVertex,fragmentShader:handFragment,side:T.DoubleSide}));
   hand.frustumCulled=false;
@@ -116,12 +124,15 @@ export async function apparatus(signal:AbortSignal) {
     uniforms.crop.value=c.uv; uniforms.extent.value=c.size;
     uniforms.hand.value=tex;
   }
-  function move(stroke:number,bend:number,breath:number,pole:number) {
+  function move(stroke:number,bend:number,breath:number,pole:number,roll:number) {
     uniforms.travel.value=stroke;
     uniforms.bend.value=bend;
     uniforms.breath.value=breath;
     uniforms.pole.value=pole;
-    magnet.position.set(124.95-stroke,0,61);
+    uniforms.roll.value=roll;
+    uniforms.inTube.value=!roll;
+    magnet.rotation.y=roll;
+    magnet.position.set(124.95-stroke+17*Math.sin(roll),-6*Math.sin(roll),61+78*Math.sin(roll));
   }
   return {hand,magnet,camera,move,dispose() {
     shape.dispose(); shaft.dispose(); hand.material.dispose(); magnet.material.dispose();
