@@ -123,12 +123,12 @@ export class Bond {
     }
     return [...available];
   }
-  get goal(){
+  private visibleSite(opts:number[]){
     const preferred=[indexOf([1,1,0]),indexOf([0,1,0]),indexOf([1,-1,0])][this.count];
-    const opts=this.options;
     const quality=(i:number)=>Math.min(...this.filled.map(k=>this.projected(k).distanceTo(this.projected(i))))+(i===preferred?.3:0);
     return opts.sort((a,b)=>quality(b)-quality(a))[0]!;
   }
+  get goal(){return this.visibleSite(this.options);}
   get target(){return this.projected(this.goal);}
   get hint(){
     if(this.noteTime>0)return this.note;
@@ -205,7 +205,13 @@ export class Bond {
       fly(this.projected(i).add(v.normalize().multiplyScalar(1.53)),.38,'bounce',i);
       return;
     }
-    const k=this.options.sort((a,b)=>dist(a)-dist(b))[0]!;
+    // A drop right on an opposite ion is ambiguous in depth. Choose a
+    // vacant neighbour visible beside it, not a site hidden directly behind.
+    const opts=this.options;
+    const beside=opts.filter(k=>this.local(i).distanceToSquared(this.local(k))===1);
+    const k=dist(i)<.55&&beside.length
+      ? this.visibleSite(beside)
+      : opts.sort((a,b)=>dist(a)-dist(b))[0]!;
     if(!cancel&&(dist(k)<.68||(dist(i)<.84&&signAt(sites[i]!)!==this.charge))){
       fly(this.projected(k),.35,'snap',k);
     }else fly(this.source,.42,'reset');

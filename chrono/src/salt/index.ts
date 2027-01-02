@@ -37,7 +37,7 @@ export async function salt(host: HTMLElement) {
     <footer>Дома не повторяй: этот опыт делает учитель под вытяжкой</footer>
     <dialog><h2>Пауза</h2><p>Хлор ядовит. Натрий едок. Продукт опыта пробовать нельзя.</p>
       <p class="s-help"></p>
-      <button class="s-resume">Продолжить</button><button class="s-reenter" hidden>К атомам</button><button class="s-again">Сначала</button><button class="s-exit">Выйти</button></dialog>`;
+      <div class="s-actions"><button class="s-resume">Продолжить</button><button class="s-reenter" hidden>К атомам</button><button class="s-again">Сначала</button><button class="s-exit">Выйти</button></div></dialog>`;
   host.append(root);
   const events = new AbortController(), {signal} = events;
   const capture = new URLSearchParams(location.search).get('capture') === '1';

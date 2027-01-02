@@ -52,3 +52,32 @@ it.each([[390,844],[844,390],[1280,720]])('перенос, отскок, три 
   expect(sites.every((_,i)=>b.size(i)===1)).toBe(true);
   b.tick(4);expect(b.phase).toBe('back');
 });
+it('отпускание на самом Cl⁻ оставляет новый Na⁺ на виду',()=>{
+  const b=enter();
+  b.key();b.tick(2.55);
+  const p=b.projected(centre);
+  b.down(b.source,.28);b.move(p);b.up(p);b.tick(.6);
+  expect(b.count).toBe(1);
+  const k=b.filled[2]!;
+  expect(b.local(k).distanceTo(b.local(centre))).toBeCloseTo(1);
+  expect(b.projected(k).distanceTo(p)).toBeGreaterThan(.8);
+});
+
+it('при раннем повороте рост ждёт пальца и продолжается с выбранного ракурса',()=>{
+  const b=enter();
+  b.key();b.tick(2.55);
+  for(let i=0;i<3;i++){
+    const p=b.target;
+    b.down(b.source,.28);b.move(p);b.up(p);b.tick(.49);
+  }
+  expect(b.phase).toBe('grow');
+  b.tick(.33);
+  const time=b.time, p=new Vector2(.77,.9);
+  b.down(new Vector2(),.23);b.move(p);
+  const q=b.rotation.clone();
+  b.tick(1.53);
+  expect(b.time).toBeCloseTo(time);
+  b.up(p);b.tick(.13);
+  expect(q.angleTo(b.rotation)).toBeLessThan(.01);
+  b.tick(9);expect(b.phase).toBe('back');
+});

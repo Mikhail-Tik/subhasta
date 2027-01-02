@@ -37,7 +37,13 @@
 .salt dialog{padding:1.9em;background:#1a120ff7;color:inherit;border:1px solid #ac8963;max-width:min(29em,90vw);box-sizing:border-box}
 .salt dialog::backdrop{background:#0a0704a8}
 .salt dialog h2{font:600 2em/1 var(--serif);margin:0}
-.salt dialog button{color:#ffd795;padding:0 .6em}
+.salt .s-actions{display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.salt .s-actions button{color:#ffd795;padding:0 .5em;border:1px solid #edc7974a;border-radius:.28em}
+.salt .s-actions .s-resume{background:#ffd795;color:#261707;text-shadow:none}
+.salt .s-actions:has(.s-reenter[hidden]) .s-resume{grid-column:span 2}
+@media(max-height:480px){
+  .salt dialog{padding:1em 1.4em;max-width:min(38em,90vw)}
+}
 .salt .zn-formula button{color:#ffda9c;font:inherit;padding:.16em .08em;margin:-.16em -.08em;border-bottom:1px dotted #ffda9c88;line-height:1.2}
 .salt .zn-formula button:active{color:white}
 .salt .zn .s-link{display:block;font:inherit;color:#e6c598;margin-top:.6em;text-align:left}
