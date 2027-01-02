@@ -236,6 +236,11 @@ def coil():
         wire('Lead',[(x,0,height+18),(x+3,16,73),(x-4,26,52),(x,y,28)],1.1,copper,True)
     wire('Connection A',[(-L+30,34,28),(-161,61,19),(-155,103,2),(-93,121,1),(-51,113,4),(-24,111,20)],1.08,copper,True)
     wire('Connection B',[(-30,34,28),(-43,73,3),(-28,90,1),(10,72,4),(47,98,20)],1.08,copper,True)
+    if __name__ == "__main__":
+        magnet()
+
+
+def magnet():
     cylinder('Magnet',(gap,0,height),rod,length,iron,.63,96,True)
     for d in [5,7]:
         ring('Scribed pole',(gap+d,0,height),rod-.04,.145,ebony,True)
@@ -377,7 +382,7 @@ def candle():
     light('Glow',(x+7,y-9,104),(x,y,8),13,14,30900,(1,.44,.14))
 
 
-def shoot(file, width, samples):
+def shoot(file, width, samples, plate=None):
     scene.world=bpy.data.worlds.new('Study')
     scene.world.color=(.07,.069,.08)
     light('Lamp',(-105,-10,214),(0,0,0),96,64,383000,(1.,.66,.37))
@@ -407,6 +412,11 @@ def shoot(file, width, samples):
     scene.render.resolution_percentage=100
     scene.render.filepath=str(Path(file).resolve())
     scene.render.image_settings.file_format='PNG'
+    if plate:
+        cam.dof.use_dof = False
+    if plate == "hand":
+        # [0.42,1.42] x [0.25,1.25] in full-frame coordinates.
+        cam.shift_x, cam.shift_y = .42, -.25*9/16
     bpy.context.view_layer.update()
     dg=bpy.context.evaluated_depsgraph_get()
     triangles = 0

@@ -60,3 +60,29 @@ def grasp():
     def pose(points):
         return (points - centre) @ basis.T
     return pose(bend(turns)), pose(np.zeros(3)), basis
+
+
+def tripod():
+    """Right hand. Joint angles fitted to three contact patches on a 3/4 inch cylinder."""
+    wrist = np.array([104.178, -74.552, -7.219])
+    basis = np.array([[.84774, .36228, -.38741],
+                      [.19486, -.89204, -.40779],
+                      [.49332, -.27021, .82681]])
+    turns = [
+        [.8282, -.2193, -.1565], [.154, .2278, -.4064], [.107, .2793, -.4414],
+        [-.056, -.0625, -.7705], [0, 0, -.3308], [0, 0, .0895],
+        [.0553, .089, -.7009], [0, 0, -.6063], [0, 0, -.2088],
+        [.1404, .0904, -.7884], [0, 0, -.9608], [0, 0, -.5663],
+        [.2822, .0863, -1.1844], [0, 0, -.9205], [0, 0, -.5096]]
+    points = bend(turns) @ basis.T + wrist
+    r = np.linalg.norm(points[:, 1:], axis=1)
+    # Compress pads. The sub-millimetre overlap disappears on subdivision.
+    active = points[:, 0] < 58
+    points[active, 1:] *= np.maximum(1, 9.48 / r[active])[:, None]
+    # Beneath the cuff, blend the last section of the old wrist into the sleeve axis.
+    t = np.clip((rest[:, 1] + 18) / 43, 0, 1)[:, None]
+    axis = np.array([.78, -.61, -.105])
+    delta = points - wrist
+    d = (delta @ axis)[:, None]
+    points -= (delta-d*axis)*t*.56
+    return points, wrist, axis
