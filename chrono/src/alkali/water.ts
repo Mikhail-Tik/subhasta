@@ -5,7 +5,7 @@ import { N, Pool } from './pool';
 
 /* The skin of the water over the painted dish. The painting under it is what the light brings from below, the second painting is the
    room as the water sees it; a ripple leans both, the first by the law of refraction and the second by that of the mirror. */
-export function water(set: Set3, shared: Record<string, T.IUniform>) {
+export function water(set: Set3, shared: Record<string, T.IUniform>, spill = '') {
   const pool = new Pool(DISH.r - DISH.wall);
   const data = new Uint16Array(N * N * 4), map = new T.DataTexture(data, N, N, T.RGBAFormat, T.HalfFloatType);
   map.minFilter = map.magFilter = T.LinearFilter; map.needsUpdate = true;
@@ -19,6 +19,7 @@ varying vec3 P;
 ${SLIDE}
 ${AIR}
 ${NOISE}
+${spill}
 uniform sampler2D mirror, heights; uniform mat4 mirrorView; uniform float span, time;
 /* smooth between the points of the grid: a wave has no corners */
 vec2 cubic(vec2 x) {
@@ -34,6 +35,7 @@ void main() {
   /* where the ball has run the water still shivers */
   float stir = c.y; vec3 s = vec3(x * 520., time * 1.7);
   g += stir * .11 * vec2(noise(s) - .5, noise(s + 31.) - .5) + stir * .05 * vec2(noise(s * 2.3) - .5, noise(s * 2.3 + 17.) - .5);
+  ${spill ? 'g += surfaceSlope(x);' : ''}
   vec3 n = unit(vec3(-g, 1.)), i = unit(P - cameraPosition);
   vec3 r0 = refract(i, vec3(0., 0., 1.), .75), r1 = refract(i, n, .75);
   float deep = ${(DISH.water - .0052).toFixed(4)};
@@ -55,6 +57,7 @@ void main() {
   vec3 room = mix(airAt(m, 1.), undo(texture2D(mirror, clamp(k, .002, .998)).rgb), edge.x * edge.y);
   float f = .02 + .98 * pow(1. - max(dot(-i, n), 0.), 5.);
   vec3 col = under * (1. - f) + room * f * mix(1., flick, .6);
+  ${spill ? 'col = litWater(col, P, m, bright);' : ''}
   gl_FragColor = vec4(col, 1.);
 }` });
   const disc = new T.Mesh(new T.CircleGeometry(DISH.r - DISH.wall, 160), material);

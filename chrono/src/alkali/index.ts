@@ -14,6 +14,7 @@ const RING = '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="1
 const SAY: Partial<Record<Phase, [string, string]>> = { cut: [DOWN, 'Веди нож вниз'], ready: ['', 'Возьми ломтик'], over: [DOWN, 'Опусти его в воду'], run: [RING, 'Тронь воду пальцем'] };
 
 export async function alkali(host: HTMLElement): Promise<void> {
+  if (new URLSearchParams(location.search).has('kalij')) return (await import('./kalij')).kalij(host);
   const root = document.createElement('section'); root.className = 'al'; root.setAttribute('aria-label', 'Натрий и вода. Реконструкция опыта');
   root.innerHTML = `<div class="al-veil"><p>Петербург, 1869</p></div>`; host.append(root);
   const events = new AbortController(), on = { signal: events.signal }, query = new URLSearchParams(location.search), capture = query.has('capture') ? Number(query.get('capture')) || 1 : 0;

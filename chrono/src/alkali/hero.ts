@@ -154,7 +154,8 @@ void main() {
   gl_FragColor = seen(min(c, vec3(14.)), v);
 }`;
 
-const BALL = /* glsl */ `${HEAD}
+const ballShader = (spill: string) => /* glsl */ `${HEAD}
+${spill}
 uniform float heat;
 void main() {
   vec3 v = toEye(), n = unit(N);
@@ -163,11 +164,12 @@ void main() {
   n = unit(n + .028 * heat * vec3(noise(q + vec3(0., 0., t)) - .5, noise(q + vec3(7., 0., t)) - .5, noise(q + vec3(0., 9., t)) - .5));
   vec3 c = shine(P, n, v, vec3(.955, .945, .93), .055, vec3(.0), mix(.45, 1., smoothstep(-.9, .1, n.z)));
   if (over < .5 && P.z < level - .0002) discard;
+  ${spill ? 'c = litMetal(c, n, v);' : ''}
   gl_FragColor = seen(min(c, vec3(14.)), v);
 }`;
 
 export type Hero = ReturnType<typeof hero>;
-export function hero(shared: Record<string, T.IUniform>) {
+export function hero(shared: Record<string, T.IUniform>, spill = '') {
   const own = new T.Group(), glaze = new T.Group();
   const level = { value: .0061 };
   const materials: T.ShaderMaterial[] = [];
@@ -197,7 +199,7 @@ export function hero(shared: Record<string, T.IUniform>) {
   thing(h.wood, TOOL, { ...steel, wood: { value: 1 } }, knife); thing(h.brass, TOOL, { ...steel, tint: { value: new T.Color(.80, .52, .20) }, rough: { value: .28 } }, knife);
   const bead = thing(new T.SphereGeometry(1, 48, 32), DROP, {}, own);
   const beads: T.Mesh[] = [];
-  const heat = { value: 1 }, ball = thing(new T.SphereGeometry(1, 72, 48), BALL, { heat }, own);
+  const heat = { value: 1 }, ball = thing(new T.SphereGeometry(1, 72, 48), ballShader(spill), { heat }, own);
   /** small drops of oil that have gathered on the grey skin: place on the piece, size */
   const spots: [number, number, number][] = [[-.0026, 2.1, .00042], [-.0013, 2.6, .00030], [-.0031, 1.25, .00034], [-.0018, .55, .00046], [-.0008, 3.5, .00026], [-.0029, 4.2, .00036], [-.0011, 5.6, .00033]];
   for (const [x, a, r] of spots) {
