@@ -1,0 +1,89 @@
+[
+  {
+    "width": 1792,
+    "height": 1008,
+    "triangles": 427212,
+    "calls": 7,
+    "assets": 2147261,
+    "geometry": {
+      "sky": 2,
+      "road": 248160,
+      "wood": 116134,
+      "train": 21962,
+      "bay": 40906,
+      "verge": 36,
+      "birches": 12
+    },
+    "samples": 0,
+    "bodyBytes": 5693548,
+    "quads": {
+      "max": 3,
+      "covered": 69463,
+      "averageOnCovered": 1.7
+    },
+    "stems": {
+      "max": 2,
+      "covered": 9880,
+      "averageOnCovered": 1.013
+    },
+    "glError": 0
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "triangles": 427212,
+    "calls": 7,
+    "assets": 2147261,
+    "geometry": {
+      "sky": 2,
+      "road": 248160,
+      "wood": 116134,
+      "train": 21962,
+      "bay": 40906,
+      "verge": 36,
+      "birches": 12
+    },
+    "samples": 0,
+    "bodyBytes": 5693548,
+    "quads": {
+      "max": 3,
+      "covered": 3103,
+      "averageOnCovered": 1.559
+    },
+    "stems": {
+      "max": 2,
+      "covered": 547,
+      "averageOnCovered": 1.029
+    },
+    "glError": 0
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "triangles": 427212,
+    "calls": 7,
+    "assets": 2147261,
+    "geometry": {
+      "sky": 2,
+      "road": 248160,
+      "wood": 116134,
+      "train": 21962,
+      "bay": 40906,
+      "verge": 36,
+      "birches": 12
+    },
+    "samples": 0,
+    "bodyBytes": 5693548,
+    "quads": {
+      "max": 3,
+      "covered": 12889,
+      "averageOnCovered": 1.674
+    },
+    "stems": {
+      "max": 2,
+      "covered": 2022,
+      "averageOnCovered": 1.011
+    },
+    "glError": 0
+  }
+]
