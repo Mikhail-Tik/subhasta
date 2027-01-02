@@ -516,7 +516,7 @@ def plates(out, jobs, scale, spp):
         if job == 'window':                   # the same pane, without the painter's lamps in it
             only_light('candle'); seen(still)
             for n in ('sidelight', 'second'): bpy.data.objects[n].visible_glossy = False
-            shoot(out, 'window', cam, spp, scale, [.36, .60, .625, .96])
+            shoot(out, 'window', cam, spp, scale, [.36, .60, .650, .96])
         if job == 'plain': seen(still); shoot(out, 'dark-none', cam, 24, .11)
 
 

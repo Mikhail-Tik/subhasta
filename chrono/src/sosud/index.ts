@@ -38,7 +38,7 @@ export async function sosud(host: HTMLElement): Promise<void> {
     <p><b>Что здесь придумано.</b> Ломоносов не назвал ни металл, ни вес: медь и граммы наши, весы считают по ним. Комнату, посуду и порядок действий мы восстановили. Медь греется долго, здесь прошли секунды. Лицо в окне не портрет.</p>
     <p><b>Опасно.</b> В огне воздух в закрытом стекле давит изнутри и может его разорвать. Такой опыт ведут за защитным экраном.</p>
     <p class="so-from">Отчёт Ломоносова за 1751–1756 годы, ПСС, т. 10, с. 392. Звук из настоящих записей.</p><button class="so-ok">К столу</button></dialog>
-  <dialog class="so-pause" aria-label="Пауза"><h2>Пауза</h2><p>Веди пальцем или мышью. С клавиатуры всё делает пробел, метку двигают стрелки.</p><button class="so-on">Продолжить</button><button class="so-again">Сначала</button><button class="so-out">Выйти</button></dialog>`);
+  <dialog class="so-pause" aria-label="Пауза"><h2>Пауза</h2><p>Веди мышью, двумя пальцами по трекпаду или пальцем по экрану. С клавиатуры всё делает пробел, метку двигают стрелки.</p><button class="so-on">Продолжить</button><button class="so-again">Сначала</button><button class="so-out">Выйти</button></dialog>`);
   const $ = <E extends Element = HTMLElement>(s: string): E => root.querySelector<E>(s)!;
   const say = $('.so-say'), why = $<HTMLDialogElement>('.so-why'), menu = $<HTMLDialogElement>('.so-pause'), tag = $('.so-mark'), law = $('.so-law'), ears = sound();
   let score = new Score(), told = '', ended = false, lived = 0, paused = false, muted = false, touched = 0, guessed = false, reading = false; const cues: { t: number; cue: string }[] = [];
@@ -88,6 +88,15 @@ export async function sosud(host: HTMLElement): Promise<void> {
   c.addEventListener('pointermove', (e) => { if (!e.isPrimary || e.pointerId !== down) return; drag(e.clientX - px, e.clientY - py); px = e.clientX; py = e.clientY; }, on);
   const up = (e: PointerEvent): void => { if (e.pointerId !== down) return; down = -1; root.classList.remove('is-held'); const p = score.phase; if (e.type === 'pointerup' && p !== 'guess' && p !== 'seal' && p !== 'self' && tapped(e)) facts.show(massa, law); score.release(); };
   c.addEventListener('pointerup', up, on); c.addEventListener('pointercancel', up, on); c.addEventListener('contextmenu', (e) => e.preventDefault(), on);
+  /* трекпад: два пальца ведут вещь так же, как мышь с нажатой кнопкой. Колёсико мыши крутят в любую сторону. Разгон прошлого шага в новый не переходит */
+  let rolled = 0, rollPhase: Phase | '' = '', placing = 0;
+  c.addEventListener('wheel', (e) => {
+    e.preventDefault(); if (reading || paused || e.ctrlKey) return; const p = score.phase, gap = e.timeStamp - rolled; rolled = e.timeStamp; if (gap > 140) rollPhase = p; if (rollPhase !== p || !score.waits) return;
+    const line = e.deltaMode ? 24 : 1, x = -e.deltaX * line, y = -e.deltaY * line, notch = !e.deltaX && (e.deltaMode > 0 || Math.abs(e.deltaY) >= 80);
+    if (p === 'guess') { guessed = true; clearTimeout(placing); score.grab(); score.move((Math.abs(x) > Math.abs(y) ? x : notch ? -Math.sign(y) * markStep() : -y * .5) / markStep()); placing = window.setTimeout(() => score.release(), 1100); return; }
+    /* вбок ведут по стрелке, а прокрутка вверх или вниз всегда идёт вперёд */
+    const v = Math.abs(y); if (notch) score.move(.14); else if (p === 'seal') drag(0, -Math.max(v, Math.abs(x))); else if (v > Math.abs(x)) drag(p === 'back' ? v : -v, 0); else drag(x, 0);
+  }, { ...on, passive: false });
   /* пробел делает шаг целиком, стрелки двигают метку */
   let key = false, begun: Phase | '' = '';
   addEventListener('keydown', (e) => { if (menu.open || why.open || reading) return; if (e.key === 'Escape') { stop(true); menu.showModal(); return; } if (e.target instanceof HTMLButtonElement && e.code === 'Space') return;
@@ -112,7 +121,7 @@ export async function sosud(host: HTMLElement): Promise<void> {
     const k = 1 - Math.exp(-dt * 6); room.call.metal += ((held === 'Cu' ? .55 + .45 * Math.sin(score.time * 4.2) : 0) - room.call.metal) * k; room.call.oxygen += ((held === 'O' ? 1 : 0) - room.call.oxygen) * k;
     room.aside = Math.min(1, Math.max(0, room.aside + (reading ? dt : -dt) / .55)); room.draw(score, dt);
     const p = score.phase, fire = p === 'burn' ? 1 : p === 'carry' || p === 'back' ? score.seen.way * .8 : p === 'guess' ? .3 : 0; ears.follow(reading ? fire * .3 : fire, reading ? 0 : score.blow, reading ? 0 : score.hiss); words();
-    root.dataset.phase = p; if (p === 'guess') { const q = spot(score.mark); tag.style.transform = `translate(${q.x.toFixed(1)}px,${(q.y + root.clientHeight * .085).toFixed(1)}px)`; tag.textContent = verdict(score.mark); }
+    root.dataset.phase = p; if (p === 'guess') { const q = spot(score.mark); tag.style.transform = `translate(${q.x.toFixed(1)}px,${(q.y + root.clientHeight * .122).toFixed(1)}px)`; tag.textContent = verdict(score.mark); }
     if (p === 'end' && score.since > 2.2) { root.classList.add('is-over'); finish(true); } else if (p !== 'end') root.classList.remove('is-over');
   }
   tick(1 / 60); root.dataset.ready = 'true'; requestAnimationFrame(() => root.classList.add('is-lit'));

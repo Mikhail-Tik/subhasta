@@ -8,7 +8,7 @@
 @keyframes so-in{to{opacity:1}}
 .so button{border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer;outline-offset:6px;touch-action:manipulation}
 .so button:hover,.so button:focus-visible{color:#fff4d6}
-.so header{position:absolute;top:3.6vh;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:center;font-size:.92em;color:#e6d5ba;pointer-events:none;text-shadow:0 1px 8px #000a}
+.so header{position:absolute;z-index:2;top:3.6vh;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:center;font-size:.92em;color:#e6d5ba;pointer-events:none;text-shadow:0 1px 8px #000a}
 .so header>*{pointer-events:auto;display:flex;align-items:center;gap:1.25em}
 .so header svg{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.6;display:block}
 .so-tools button{display:flex;align-items:center;gap:.5em;min-height:2.6em}
@@ -18,6 +18,7 @@
 .so-say svg{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.45em;fill:none;stroke:#e9c48a;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .so-say svg .go{animation:so-go 1.7s ease-in-out infinite}
 @keyframes so-go{0%,12%{transform:translateY(-3px)}70%,100%{transform:translateY(5px)}}
+.so::before{content:"";position:absolute;z-index:1;inset:0 0 auto 0;height:15vh;background:linear-gradient(#0a0603b0,#0a060300);pointer-events:none}
 .so::after{content:"";position:absolute;inset:auto 0 0 0;height:24vh;background:linear-gradient(#0a060300,#0a0603b8);pointer-events:none;transition:opacity .4s}
 .so-note{position:absolute;z-index:1;left:var(--pad);right:auto;width:21em;line-height:1.35;bottom:3.8vh;text-align:left;font-size:1.02em;color:#f0e2c8;text-shadow:0 1px 3px #000,0 0 12px #000c;pointer-events:none;transition:opacity .3s}
 .so-law{position:absolute!important;z-index:2;right:var(--pad);top:11.5vh;padding:.35em!important;margin:-.35em;font-size:.95em!important;background:none;transition:opacity .3s}
