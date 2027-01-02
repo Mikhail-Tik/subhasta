@@ -269,6 +269,7 @@ def written(text, size, at, group):
 METALS = {
     'natriy': dict(word='NATRIUM', sub='sub oleo', skin=0x9c9a94, rough=.55, metal=.5, floats=False),
     'litiy': dict(word='LITHIUM', sub='sub oleo', skin=0x565a63, rough=.45, metal=.60, floats=True),
+    'kalij': dict(word='KALIUM', sub='sub oleo', skin=0x777d88, rough=.39, metal=.63, floats=False),
 }
 METAL = METALS['natriy']
 

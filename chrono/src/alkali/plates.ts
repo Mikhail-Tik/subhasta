@@ -46,6 +46,9 @@ vec4 slide(sampler2D m, mat4 view, vec4 rect, vec3 P, out float inside) {
   vec2 e = smoothstep(vec2(-.002), vec2(.03), u) * smoothstep(vec2(-.002), vec2(.03), 1. - u);
   inside = q.w > 0. ? e.x * e.y : 0.;
   vec4 c = texture2D(m, clamp(u, .001, .999));
+  /* A projected plate may be edge-on outside its own seat. Mesa can
+     return NaN for anisotropic taps there, even with zero blend weight. */
+  if (any(isnan(c)) || any(isinf(c))) c = textureLod(m, clamp(u, .001, .999), 0.);
   return vec4(undo(c.rgb), c.a);
 }
 vec4 both(vec3 P, float forward) {
@@ -64,7 +67,7 @@ vec4 card(vec3 P, float forward) {
 export interface Set3 { group: T.Group; slides: Record<string, { cut: Slide; dish: Slide }>; mirror: Slide; airCut: T.Texture; airDish: T.Texture; uniforms: (key: string) => Record<string, T.IUniform>; paint: T.ShaderMaterial[] }
 
 /** the plates of one way of holding the screen, and the white models under them */
-export async function plates(way: Way, shared: Record<string, T.IUniform>, signal: AbortSignal, own?: string): Promise<Set3> {
+export async function plates(way: Way, shared: Record<string, T.IUniform>, signal: AbortSignal, own?: string, spill = ''): Promise<Set3> {
   const slide = async (key: string): Promise<Slide> => {
     const c = cards[key]; if (!c || !file(key, own)) return VOID;
     return { map: await load(key, signal, own), view: look(c.eye, c.at, c.half, c.aspect), rect: new T.Vector4().fromArray(c.rect) };
@@ -82,7 +85,7 @@ export async function plates(way: Way, shared: Record<string, T.IUniform>, signa
   };
   const paint: T.ShaderMaterial[] = [];
   const surface = (key: string, fragment: string, more: Record<string, T.IUniform> = {}, extra: T.ShaderMaterialParameters = {}): T.ShaderMaterial => {
-    const m = new T.ShaderMaterial({ vertexShader, fragmentShader: `${LIGHT}\nvarying vec3 P;\n${SLIDE}\n${fragment}`, uniforms: { ...uniforms(key), ...more }, depthWrite: false, depthTest: false, transparent: true, blending: T.NoBlending, ...extra });
+    const m = new T.ShaderMaterial({ vertexShader, fragmentShader: `${LIGHT}\nvarying vec3 P;\n${SLIDE}\n${spill}\n${fragment}`, uniforms: { ...uniforms(key), ...more }, depthWrite: false, depthTest: false, transparent: true, blending: T.NoBlending, ...extra });
     paint.push(m); return m;
   };
   const group = new T.Group();
@@ -115,6 +118,7 @@ void main() {
   }
   if (disc.w > 0.) dark *= 1. - .60 * exp(-2.6 * max(0., length((disc.xyz - P) / discFlat.xyz) - 1.));
   c *= mix(vec3(.30, .33, .40), vec3(1.), lamp) * mix(.62, 1., side) * dark * mix(1., flick, .55);
+  ${spill ? 'c = litRoom(c, P);' : ''}
   gl_FragColor = vec4(c, 1.);
 }`, { disc: shared.disc!, discFlat: shared.discFlat!, rodA: shared.rodA!, rodB: shared.rodB! });
   const flat = new T.PlaneGeometry(1.9, 1.24); flat.translate(0, .02, 0); add(flat, ground, 1);
@@ -127,7 +131,7 @@ void main() {
   const card = (key: 'lamp' | 'jar', x: number, y: number, w: number, h: number, order: number, more = ''): void => {
     const g = new T.PlaneGeometry(w, h, 1, 1).rotateX(Math.PI / 2); g.translate(0, 0, h / 2 - .004);
     const o = add(g, surface(key, /* glsl */ `uniform float forward, flick, time;
-void main() { vec3 Q = P; ${more} vec4 c = card(Q, forward); gl_FragColor = vec4(c.rgb * mix(1., flick, .7), c.a); }`, {}, { transparent: true, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor }), order);
+void main() { vec3 Q = P; ${more} vec4 c = card(Q, forward); ${spill ? 'c.rgb = litRoom(c.rgb, P);' : ''} gl_FragColor = vec4(c.rgb * mix(1., flick, .7), c.a); }`, {}, { transparent: true, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor }), order);
     o.position.set(x, y, 0); o.userData.face = true;
   };
   card('lamp', .138, .245, .16, .42, 4, /* glsl */ `
@@ -143,7 +147,7 @@ void main() { vec3 Q = P; ${more} vec4 c = card(Q, forward); gl_FragColor = vec4
   for (let i = 0; i <= 14; i++) { const a = -Math.PI * .3 + Math.PI * 1.35 * i / 14; line.push(new T.Vector2(r - .0019 + .0031 * Math.cos(a), h + .0031 * Math.sin(a))); }
   line.push(new T.Vector2(r - w, h * .9), new T.Vector2(r - w, water));
   const body = new T.LatheGeometry(line, 192).rotateX(Math.PI / 2);
-  const glass = surface('dish', /* glsl */ `uniform float forward, flick; void main() { vec4 c = both(P, forward); gl_FragColor = vec4(c.rgb * mix(1., flick, .5), 1.); }`, {}, { side: T.DoubleSide, depthWrite: true, depthTest: true });
+  const glass = surface('dish', /* glsl */ `uniform float forward, flick; void main() { vec4 c = both(P, forward); ${spill ? 'c.rgb = litGlass(c.rgb, P);' : ''} gl_FragColor = vec4(c.rgb * mix(1., flick, .5), 1.); }`, {}, { side: T.DoubleSide, depthWrite: true, depthTest: true });
   add(body, glass, 6);
   return { group, slides, mirror, airCut, airDish, uniforms, paint };
 }

@@ -9096,3 +9096,13 @@
 - status: open · заметил Codex при SCI-6, 30 дек 2026
 - evidence: `chrono/src/gagarin-1961/yakutia.png` — 4 968 156 байт в `df3c90a5` и `f0e3a17a` до вливания «Галлия». В `docs/chrono/assets/yakutia-DdSY1Y-n.png` те же байты. `tools/measure.mjs --part 100/100` показывает 4 852 КБ при пределе 1 000.
 - accept: сохранить картинку, её читаемость и права. Уложить каждую загружаемую часть карты в 1 000 КБ с тем же порогом проверки и без роста первого экрана.
+
+### SCI-K P1 Калий и вода · вспышка
+- status: claimed
+- owner: Codex · 2027-01-02 UTC · branch: `codex/himiya-kalij` от `claude/shchelochnye`
+- files: `chrono/src/alkali/{kalij,index,stage,hero,plates,water}.ts`, `chrono/briefs/himiya-kalij/shag-1/**`
+- accept: неподвижный кадр в той же лаборатории, сравнение с «Эталоном» и независимый разбор до движения. Только в своей ветке по заданию Михаила.
+- Шаг 1 после кадра А. Та же ветка, дополнительно `chrono/src/alkali/{score,pose,fizz}.ts`, `chrono/src/alkali/kalij.css`, `chrono/src/znat/{kaliy,card}.ts`, стили карточки и тесты `alkali`, `znat`. Общие части только для подключения свойств, света, формулы и управления.
+- Сетка по дополнению Михаила. В `chrono/src/znat/thing.ts` у связи появится ключ источника, у калия он обязателен по тесту. Ветка и адреса готовых сцен прежние.
+- Шаг 1б по заданию Михаила. Объединить с устройством металлов из `claude/litiy`, сохранить натрий, литий и сетку. Дополнительно `chrono/src/main.ts` только адрес калия, `chrono/src/alkali/{metal,flame,burst,screen}.ts`, `chrono/src/alkali/plates/kalij/**`, `chrono/tools/alkali/room.py`, `chrono/briefs/himiya-kalij/shag-1b/**`. Шесть правок, запись и проверка только в этой ветке.
+- Капли на стекле преломляют вид комнаты в уже существующем последнем проходе отрисовки. Для этого нужен также `chrono/src/alkali/film.ts`.

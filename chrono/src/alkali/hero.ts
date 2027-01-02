@@ -42,7 +42,8 @@ vec3 toEye() { vec3 e = cameraPosition; if (over > .5) e.z = 2. * level - e.z; r
 vec4 seen(vec3 c, vec3 v) { if (over < .5) return vec4(c, 1.); if (P.z < level) discard; float f = .03 + .97 * pow(1. - clamp(v.z * -1., 0., 1.), 5.); return vec4(c, clamp(f * 1.25, 0., .8)); }
 float openTo(vec3 n) { return mix(1., .30 + .70 * smoothstep(0., .0060, P.z - ground + .0012 + .003 * max(n.z, 0.)), step(0., ground)); }`;
 
-const METAL = /* glsl */ `${HEAD}
+const skinShader = (cool: boolean, patina: Look['patina']) => /* glsl */ `${HEAD}
+${cool ? 'uniform vec4 pulse;' : ''}
 uniform float age, oil, melt, wade, washed, drawn, rubbed; uniform vec2 skinRough; uniform vec3 thinC, thickC, bareC, thinF, bareF, breathC, dullC, dullF;
 uniform vec4 rodA[4], rodB[4];
 /* two mirrors face to face: the slice lies on its back at the foot of the stick, and in it stands the stick's own bright cut,
@@ -76,6 +77,15 @@ void main() {
     f0 = mix(vec3(.90, .945, .985), dullF, dull) * mix(vec3(1.), breathC, film * .75);
     matter = mix(vec3(0.), dullC * (.92 + .35 * soft), dull); rough = mix(.13 + .07 * band, .56, dull) + .05 * (mid + fine * keep);
     float lip = smoothstep(.10 + .10 * spots, .0, rim) * (1. - dull); n = unit(n + side * lip * (noise(vec3(y * 2.2, z * .7, 6.)) - .5) * .8 - up * lip * .25); rough += lip * .05; wet = 0.; silver = 1. - .75 * dull;
+    ${patina ? `// Diffuse blue-grey film over a mirror, broken by the cut at its lip.
+    float bevel = 1. - smoothstep(.0,.15+.09*soft,rim);
+    float brushed = clamp(.53 + .32 * band + .16 * mid + .23 * wide, 0., 1.);
+    float clear = bevel * ${patina[1].toFixed(4)};
+    f0 = mix(f0, vec3(.84,.89,.965), dull * clear);
+    rough = mix(rough, ${patina[0].toFixed(4)} + .095*brushed - .13*clear, dull);
+    silver += dull * (.46 + .19 * clear);
+    n = unit(n + dull * ((.06 * brushed - .025) * up + bevel * (.18 * side * bowl.x + .22 * up * bowl.y)));
+    ` : ''}
   } else {
     /* the old skin: smooth as wax, cream where it is thin and ochre where it is thick, the metal showing mauve where it was rubbed */
     vec3 q = O * 1000.;
@@ -104,6 +114,16 @@ void main() {
     float beads = smoothstep(.68, .84, noise(vec3(q.xy * 4.2, q.z * 4.2 - time * 3.))) * (.5 + .5 * noise(q * 2. + time * 1.3));
     matter = mix(matter, vec3(.05) + vec3(.62, .64, .66) * beads, fresh1 * wade); wet *= 1. - fresh1 * wade;
   }
+  ${cool ? `if (melt > 0.) {
+    // First contact strips the grey film. A bright wavy lip grows inwards.
+    float wetting = smoothstep(0., .32, melt);
+    vec3 radial = unit(O + vec3(.002,0.,0.));
+    float lip = (1. - smoothstep(.25,.90,abs(radial.x))) * wetting;
+    f0 = mix(f0, vec3(.84,.89,.95), wetting);
+    silver = max(silver, wetting);
+    rough = mix(rough, .195 - .08*lip, wetting);
+    matter *= 1. - .89 * wetting;
+  }` : ''}
   if (melt > 0.) { float k = smoothstep(.05, .8, melt); n = unit(mix(n, unit(N), k)); f0 = mix(f0, vec3(.955, .945, .93), k); rough = mix(rough, .055, k); matter *= 1. - k; wet *= 1. - smoothstep(0., .3, melt); if (over < .5 && P.z < level - .0002) discard; }
   if (wade > .5 && over < .5 && P.z < level - .0002) discard;
   float open = openTo(n);
@@ -122,6 +142,13 @@ void main() {
   if (silver > 0. && ground >= 0. && N.z > .5) { vec3 back = unit(rodB[0].xyz - rodA[0].xyz); vec4 o = otherCut(reflect(-v, unit(mix(n, unit(N), .45) + back * .10))); col += o.rgb * o.a * f0 * f0 * silver * smoothstep(.5, .9, N.z); }
   /* wax: the shade does not go quite dark */
   if (F < .5) col += matter * matter * .10 * (lampOn(P) + candleOn(P)) * open * (1. - smoothstep(0., .3, melt));
+  ${patina ? `if (F > .5 && age > .28) {
+    vec3 r = reflect(-v, n);
+    float skim = smoothstep(.28,1.1,age) * (1. - smoothstep(.0,.42,melt));
+    float side = 1. - smoothstep(.0,.13,max(0.,1.-length(O.yz / vec2(${STICK.wide},${STICK.high}))));
+    vec3 pane = airAt(unit(r + vec3(-.42,.20,.68)), 2.7);
+    col += skim * (.29 * pane * vec3(.73,.85,1.12) + side * vec3(.097,.115,.15)) * open;
+  }` : ''}
   /* a skin of the oil it was kept under */
   if (wet > 0. && oil > 0.) { float oily = oil * wet;
     vec3 s = unit(mix(unit(N), n, .22)); float f = .035 + .965 * pow(1. - max(dot(s, v), 0.), 5.);
@@ -130,6 +157,7 @@ void main() {
     col += oily * f * mirrorOf(r, .10) * mix(1., open, .5);
     col += oily * .035 * (lampOn(P) * min(ggx(max(dot(s, unit(l + v)), 0.), .010), 900.) * .10 * step(0., dot(s, l)) + candleOn(P) * ggx(max(dot(s, unit(k + v)), 0.), .03) * .30);
   }
+  ${cool ? 'if (pulse.z == 1.) col += vec3(.72,.36,.08) * (.18 + pow(1. - clamp(dot(n,v), 0., 1.), 2.));' : ''}
   gl_FragColor = seen(min(col, vec3(14.)), v);
 }`;
 
@@ -170,20 +198,22 @@ void main() {
   gl_FragColor = seen(min(c, vec3(14.)), v);
 }`;
 
-const BALL = /* glsl */ `${HEAD}
+const ballShader = (spill: string) => /* glsl */ `${HEAD}
+${spill}
 uniform float heat;
 void main() {
   vec3 v = toEye(), n = unit(N);
   /* molten: one skin, drawn tight, trembling with the gas under it */
   vec3 q = M * 6.; float t = time * 9.;
-  n = unit(n + .028 * heat * vec3(noise(q + vec3(0., 0., t)) - .5, noise(q + vec3(7., 0., t)) - .5, noise(q + vec3(0., 9., t)) - .5));
+  n = unit(n + ${spill ? '.092' : '.028'} * heat * vec3(noise(q + vec3(0., 0., t)) - .5, noise(q + vec3(7., 0., t)) - .5, noise(q + vec3(0., 9., t)) - .5));
   vec3 c = shine(P, n, v, vec3(.955, .945, .93), .055, vec3(.0), mix(.45, 1., smoothstep(-.9, .1, n.z)));
   if (over < .5 && P.z < level - .0002) discard;
+  ${spill ? 'c = litMetal(c, n, v);' : ''}
   gl_FragColor = seen(min(c, vec3(14.)), v);
 }`;
 
 export type Hero = ReturnType<typeof hero>;
-export function hero(shared: Record<string, T.IUniform>, k: Look) {
+export function hero(shared: Record<string, T.IUniform>, k: Look, spill = '') {
   const own = new T.Group(), glaze = new T.Group();
   const level = { value: .0061 };
   const materials: T.ShaderMaterial[] = [];
@@ -201,6 +231,7 @@ export function hero(shared: Record<string, T.IUniform>, k: Look) {
   }
   const steel = { tint: { value: new T.Color(.47, .47, .48) }, rough: { value: .27 }, brushed: { value: 1 }, wood: { value: 0 } };
   /* what has to be alike on both sides of the cut */
+  const METAL = skinShader(!!spill, k.patina);
   const cut = { bite: { value: 1 }, dent: { value: 0 }, age: { value: 0 }, oil: { value: k.oily ?? 1 } };
   const C = (c: readonly [number, number, number]): T.IUniform => ({ value: new T.Vector3(...c) });
   const skin = { thinC: C(k.thin), thickC: C(k.thick), bareC: C(k.bare), thinF: C(k.thinMirror), bareF: C(k.bareMirror), breathC: C(k.breath), dullC: C(k.dull), dullF: C(k.dullMirror), skinRough: { value: new T.Vector2(...k.rough) }, drawn: { value: k.drawn }, rubbed: { value: k.rubbed } };
@@ -215,7 +246,7 @@ export function hero(shared: Record<string, T.IUniform>, k: Look) {
   thing(h.wood, TOOL, { ...steel, wood: { value: 1 } }, knife); thing(h.brass, TOOL, { ...steel, tint: { value: new T.Color(.80, .52, .20) }, rough: { value: .28 } }, knife);
   const bead = thing(new T.SphereGeometry(1, 48, 32), DROP, {}, own);
   const beads: T.Mesh[] = [];
-  const heat = { value: 1 }, ball = thing(new T.SphereGeometry(1, 72, 48), BALL, { heat }, own);
+  const heat = { value: 1 }, ball = thing(new T.SphereGeometry(1, 72, 48), ballShader(spill), { heat }, own);
   /** small drops of oil that have gathered on the grey skin: place on the piece, size */
   const spots: [number, number, number][] = [[-.0026, 2.1, .00042], [-.0013, 2.6, .00030], [-.0031, 1.25, .00034], [-.0018, .55, .00046], [-.0008, 3.5, .00026], [-.0029, 4.2, .00036], [-.0011, 5.6, .00033]];
   for (const [x, a, r] of spots) {

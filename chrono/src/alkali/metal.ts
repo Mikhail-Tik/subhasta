@@ -14,12 +14,18 @@ export interface Look {
   drawn: number; rubbed: number;
   /** what the air makes of the fresh cut: the first breath over the silver, then the dull skin and its mirror */
   breath: Colour; dull: Colour; dullMirror: Colour;
+  /** roughness of the metal seen under the tarnished cut, edge reflectivity */
+  patina?: readonly [number, number];
   /** the stick: 2 is round, more is squarer; how uneven */
   square: number; uneven: number;
 }
 /** how it is to the hand and in the water */
 export interface Temper {
   /** how easily the knife goes, 1 is sodium; does it stick on the way, 0..1 */
+  /** Physical inputs are optional for existing presets. Reaction is a relative rate for this reconstruction. */
+  density?: number; melting?: number; reaction?: number;
+  /** A vigorous reaction needs a second gesture, a screen and light cast by the metal. */
+  fire?: { tint: Colour; screen: boolean; burst: boolean };
   knife: number; sticks: number;
   /** seconds for the fresh cut to go quite dull */
   air: number;
@@ -37,7 +43,7 @@ export interface Metal {
   id: string; name: string; thing: Thing; look: Look; temper: Temper;
   /** folder in plates/ with what differs in the painted room: the jar with its word, and where it is mirrored */
   pictures?: string;
-  say?: Partial<Record<Phase, string>>;
+  say?: Partial<Record<Phase | 'shield', string>>;
   /** «Что я вижу»: heading and paragraphs */
   why: { title: string; text: readonly string[]; from: string };
 }
