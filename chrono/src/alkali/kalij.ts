@@ -5,7 +5,7 @@ import { RUN } from './score';
 /** Density in g/cm³ and melting point in °C from RSC (see the card).
  * Timing, forces, tint and knife resistance are a reconstruction. */
 export const kalij: Metal = {
-  id: 'kalij', name: 'Калий', thing,
+  id: 'kalij', name: 'Калий', thing, pictures: 'kalij',
   look: {
     thin: [.294, .376, .441], thick: [.252, .247, .164], bare: [.14, .162, .211],
     thinMirror: [.05, .05, .05], bareMirror: [.30, .27, .27], rough: [.46, .36], drawn: 0, rubbed: 1,
