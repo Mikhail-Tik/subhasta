@@ -1,14 +1,14 @@
 /* klass/codes.ts — код урока и код результата. Имени, класса и адреса в них нет, сервер им не нужен.
    Урок: 4812. Подготовка к контрольной: 5000 + сумма 2^(n−1) отмеченных уроков.
    Результат: «код – сумма верных заданий (1, 2, 4, 8, 16…) – проверочная цифра». Цифра ловит опечатки, от списывания не защищает. */
-import { type Lesson, LESSONS, type Task } from './lessons';
+import { ALL, type Lesson, type Task } from './lessons';
 
 export interface Work { code: string; title: string; lesson?: Lesson; tasks: readonly { task: Task; from: Lesson }[] }
 
 const tasksOf = (list: readonly Lesson[]): Work['tasks'] => list.flatMap((from) => from.tasks.map((task) => ({ task, from })));
 export const prepCode = (list: readonly Lesson[]): string => String(5000 + list.reduce((a, x) => a + 2 ** (x.n - 1), 0));
 
-export function workAt(code: string, lessons: readonly Lesson[] = LESSONS): Work | undefined {
+export function workAt(code: string, lessons: readonly Lesson[] = ALL): Work | undefined {
   const lesson = lessons.find((x) => x.code === code);
   if (lesson) return { code, title: lesson.title, lesson, tasks: tasksOf([lesson]) };
   if (!/^[5-9]\d{3}$/.test(code)) return undefined;
@@ -20,7 +20,7 @@ const check = (s: string): number => [...s.replace(/\D/g, '')].reduce((a, c) => 
 export const resultCode = (code: string, bits: number): string => `${code}-${bits}-${check(`${code}${bits}`)}`;
 
 /** Код ученика → работа и биты верных заданий. */
-export function readResult(s: string, lessons: readonly Lesson[] = LESSONS): { work: Work; bits: number } | undefined {
+export function readResult(s: string, lessons: readonly Lesson[] = ALL): { work: Work; bits: number } | undefined {
   const m = /^(\d{4})[-–—‑](\d{1,9})[-–—‑](\d)$/.exec(s.trim()), work = m ? workAt(m[1]!, lessons) : undefined;
   if (!m || !work || +m[2]! >= 2 ** work.tasks.length || check(m[1]! + m[2]!) !== +m[3]!) return undefined;
   return { work, bits: +m[2]! };

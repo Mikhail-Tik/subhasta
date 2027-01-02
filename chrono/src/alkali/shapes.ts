@@ -6,14 +6,15 @@ export const STICK = { wide: .0047, high: .0043, slice: .0040, long: .030 };
 
 const wave = (a: number, b: number, c: number): number => Math.sin(a * 1.7 + b * 2.3 + c) * .5 + Math.sin(a * 3.1 - b * 1.3 + c * 2.1) * .3 + Math.sin(a * 5.3 + b * 4.1 - c * 1.4) * .2;
 /** half of the stick's width at an angle and a place along it: round, a little squared by the press, dented by fingers of tools */
-function girth(t: number, x: number): number {
-  const c = Math.cos(t), s = Math.sin(t), p = 2.9;
+interface Form { square: number; uneven: number }
+function girth(t: number, x: number, form: Form): number {
+  const c = Math.cos(t), s = Math.sin(t), p = form.square, u = form.uneven;
   const r = (Math.abs(c / STICK.wide) ** p + Math.abs(s / STICK.high) ** p) ** (-1 / p);
   const k = x * 420;
-  return r * (1 + .030 * wave(t * 1., k * .30, .7) + .016 * wave(2 * t, k * 1.1, 3.1) + .007 * wave(5 * t, k * 2.7, 1.9));
+  return r * (1 + u * (.030 * wave(t * 1., k * .30, .7) + .016 * wave(2 * t, k * 1.1, 3.1) + .007 * wave(5 * t, k * 2.7, 1.9)));
 }
 
-function solid(x0: number, x1: number, end0: (y: number, z: number) => number, steps: number, cut: 0 | 1): T.BufferGeometry {
+function solid(x0: number, x1: number, end0: (y: number, z: number) => number, steps: number, cut: 0 | 1, form: Form): T.BufferGeometry {
   const A = 160, pos: number[] = [], face: number[] = [], index: number[] = [];
   const put = (x: number, y: number, z: number, f: number): number => { pos.push(x, y, z); face.push(f); return pos.length / 3 - 1; };
   const ring = (row: (a: number) => [number, number, number], f: number): number => { const at = pos.length / 3; for (let i = 0; i <= A; i++) put(...row(i / A * Math.PI * 2), f); return at; };
@@ -22,14 +23,14 @@ function solid(x0: number, x1: number, end0: (y: number, z: number) => number, s
   let last = -1;
   for (let j = 0; j <= steps; j++) {
     const x = x0 + (x1 - x0) * j / steps, old = cut ? x - x0 : x1 - x, round = 1 - .16 * Math.exp(-(((old) / .0007) ** 1.4));
-    const at = ring((a) => { const r = girth(a, x) * round; return [x, r * Math.cos(a), r * Math.sin(a)]; }, 0);
+    const at = ring((a) => { const r = girth(a, x, form) * round; return [x, r * Math.cos(a), r * Math.sin(a)]; }, 0);
     if (last >= 0) sew(last, at, false); last = at;
   }
   for (const [x, f, out] of [[x0, cut ? 0 : 1, -1], [x1, cut ? 1 : 0, 1]] as const) {
     const M = 26, round = f ? 1 : .84; let was = -1;
     for (let j = 0; j <= M; j++) {
       const k = 1 - j / M;
-      const at = ring((a) => { const r = girth(a, x) * round * k, y = r * Math.cos(a), z = r * Math.sin(a); return [f ? x : x + out * end0(y, z) * (1 - k ** 6), y, z]; }, f);
+      const at = ring((a) => { const r = girth(a, x, form) * round * k, y = r * Math.cos(a), z = r * Math.sin(a); return [f ? x : x + out * end0(y, z) * (1 - k ** 6), y, z]; }, f);
       if (was >= 0) sew(was, at, out < 0); was = at;
     }
   }
@@ -42,8 +43,8 @@ function solid(x0: number, x1: number, end0: (y: number, z: number) => number, s
   return g;
 }
 const dent = (y: number, z: number): number => .00030 * (1 + .6 * wave(y * 380, z * 380, .4)) * (1 - (y * y + z * z) / .00003);
-export const stick = (): T.BufferGeometry => solid(0, STICK.long, dent, 60, 0);
-export const slice = (): T.BufferGeometry => solid(-STICK.slice, 0, dent, 22, 1);
+export const stick = (form: Form): T.BufferGeometry => solid(0, STICK.long, dent, 60, 0, form);
+export const slice = (form: Form): T.BufferGeometry => solid(-STICK.slice, 0, dent, 22, 1, form);
 
 /** a bar along a path: superellipse section, half width w and half thickness h at each point, `side` the way its width lies */
 export function bar(path: T.Vector3[], w: (t: number) => number, h: (t: number) => number, side: T.Vector3, power = 2.6, round = 20): T.BufferGeometry {

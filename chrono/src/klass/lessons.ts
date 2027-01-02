@@ -4,6 +4,7 @@
 import gonets from '../open/gonets.webp';
 import gallij from '../open/gallij.webp';
 import element from './element.webp';
+import natriy from './natriy.webp';
 import { plural } from './html';
 
 export type Quarter = 1 | 2 | 3 | 4;
@@ -64,7 +65,7 @@ const GONETS: Lesson = {
   echo: (d) => {
     const all = Math.round((num(d.put_min) ?? 0) / 60), days = Math.floor(all / 24), h = all % 24;
     const said = [days && `${days} ${plural(days, 'сутки', 'суток', 'суток')}`, h && `${h} ${plural(h, 'час', 'часа', 'часов')}`].filter(Boolean).join(' ');
-    return said && `Твоя дорога заняла ${said}.`;
+    return said && `Пакет ехал до государя ${said}.`;
   },
   tasks: [
     { q: 'Донесение датировано 27 августа. В Петербурге его прочли 30 августа. Сколько суток оно ехало?', a: [3, 3], hint: 'Считай ночи между датами.',
@@ -161,6 +162,26 @@ const ELEMENT: Lesson = {
   } },
 };
 
+const NATRIY: Lesson = {
+  id: 'shchelochnye', n: 4, code: '4811', q: 4, subject: 'Химия', title: 'Натрий', picture: natriy,
+  alt: 'Серебристый ломтик натрия в пинцете над чашей с водой', place: 'Периодический закон. Щелочные металлы',
+  you: 'Ты режешь металл ножом и опускаешь его в воду.', goal: 'Один внешний электрон решает, каким будет характер металла.',
+  can: 'Объяснить, почему натрий хранят под керосином, и расставить коэффициенты в его реакции с водой.', minutes: '1–2 минуты', state: 'Готов',
+  note: 'Опыт с натрием делает только учитель, за защитным экраном.',
+  tasks: [
+    { q: 'У атома натрия 11 электронов: 2 на первом слое, 8 на втором. Сколько на внешнем?', a: [1, 1], hint: 'Вычти из 11 заполненные слои.',
+      why: '11 − 2 − 8 = 1. Этот электрон держится слабо, его натрий и отдаёт.' },
+    { q: 'Почему натрий хранят под керосином?', o: ['Чтобы он не высох', 'Чтобы до него не добрались воздух и влага', 'Чтобы он стал мягче'], r: 1,
+      hint: 'Вспомни, что стало со свежим срезом.', why: 'На воздухе срез тускнеет за секунды: натрий соединяется с кислородом и влагой. Под керосином ему не с чем соединиться.' },
+    { q: 'Плотность натрия 0,97 г/см³. Сколько граммов весит кусок объёмом 10 см³?', a: [9.7, 9.7], hint: 'Масса равна плотности, умноженной на объём.',
+      why: '0,97 · 10 = 9,7. Столько же воды весит 10 г, поэтому натрий не тонет.' },
+    { q: '2Na + 2H₂O = 2NaOH + H₂↑. Сколько молекул водорода получится, если прореагируют 4 атома натрия?', a: [2, 2], hint: 'На каждые два атома Na приходится одна молекула H₂.',
+      why: '4 : 2 = 2. Этот водород и гонит шарик по воде.' },
+    { q: 'После опыта в чашу капнули фенолфталеин, и вода стала малиновой. Что в ней появилось?', o: ['Кислота', 'Щёлочь', 'Поваренная соль'], r: 1,
+      hint: 'Посмотри на правую часть уравнения.', why: 'NaOH это щёлочь. Фенолфталеин в щёлочи малиновый, отсюда и имя семьи: щелочные металлы.' },
+  ],
+};
+
 const plan = (id: string, q: Quarter, subject: Subject, title: string, goal: string, state = 'Задуман'): Plan => ({ id, q, subject, title, goal, state });
 const HAVE = 'Сцена есть', WORK = 'В работе';
 
@@ -187,7 +208,7 @@ export const PROGRAMME: readonly (Lesson | Plan)[] = [
   plan('uzly', 3, 'Математика', 'Верёвка с узлами', 'Построй прямой угол двенадцатью узлами.'),
   GALLIJ,
   GONETS,
-  ELEMENT,
+  NATRIY,
   plan('strelka', 4, 'Физика', 'Разбуди стрелку', 'Магнит, катушка и стрелка: ток рождает движение.'),
   plan('balkon', 4, 'Литература', 'Ночь среди дня', 'Поставь балконную сцену «Ромео и Джульетты» без декораций.'),
   plan('gorod', 4, 'География', 'Где встанет город', 'Посели сто семей и сравни с настоящей картой.'),
@@ -196,4 +217,7 @@ export const PROGRAMME: readonly (Lesson | Plan)[] = [
 
 export const isLesson = (x: Lesson | Plan): x is Lesson => 'tasks' in x;
 export const LESSONS: readonly Lesson[] = PROGRAMME.filter(isLesson);
-export const byId = (id: string): Lesson | Plan | undefined => PROGRAMME.find((x) => x.id === id);
+/** Спрятанные уроки: в каталоге их нет, но всё цело. Розданный код, результат ученика и адрес `#8-klass/urok-…` работают. Вернуть = переставить в `PROGRAMME`. */
+export const KEPT: readonly Lesson[] = [ELEMENT];
+export const ALL: readonly Lesson[] = [...LESSONS, ...KEPT];
+export const byId = (id: string): Lesson | Plan | undefined => PROGRAMME.find((x) => x.id === id) ?? KEPT.find((x) => x.id === id);

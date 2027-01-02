@@ -107,35 +107,77 @@ export function roadProps(scene:T.Scene,_u:Air) {
   stool.cyl(.082,.089,.194,0x47342a,[.017,.184,-.395]);
   add(stool.done(),923.85,3.71,1.29);
   const bundles=new Kit();
+  // Shape the contents, draw their wrapping up into pleats, turn the ears of
+  // the knot outwards. The cord passes through the same pinched centre.
   for(let i=0;i<3;i++) {
-    const g=new T.SphereGeometry(.18,13,10);
-    bundles.put(g.scale(1.4,1.09,1.1),[0x574d42,0x997553,0x67534a][i],[.08*i,.17*i+.17,.28*i],[0,i,.25]);
+    const g=new T.SphereGeometry(.18,32,18),p=g.attributes.position;
+    for(let j=0;j<p.count;j++){
+      const x=p.getX(j),h=p.getY(j),z=p.getZ(j),a=Math.atan2(z,x);
+      const f=1+.064*Math.sin(9*a+2*h+i)+.035*Math.sin(16*a+7*h);
+      p.setXYZ(j,x*f*1.39,h+.04*x+.028*Math.sin(14*z+i),z*f*1.11);
+    }
+    g.computeVertexNormals();
+    bundles.put(g,[0x615342,0x927353,0x67534a][i],[.08*i,.17*i+.17,.28*i],[0,i,.25]);
   }
-  // A cloth bundle knotted over the family's remaining things.
-  for(let i=0;i<4;i++){
-    const a=i*1.51;
-    bundles.stick([.15+.18*Math.cos(a),.573,.451+.18*Math.sin(a)],[.152,.747,.44],.035,.023,0xa79069,6);
+  const fabric=new T.LatheGeometry([[0,.32],[.19,.345],[.246,.398],[.263,.502],[.238,.575],
+    [.165,.641],[.114,.678],[.064,.719],[.048,.758],[.03,.781],[0,.783]]
+    .map(([r,h])=>new T.Vector2(r,h)),88);
+  const folds=fabric.attributes.position;
+  for(let i=0;i<folds.count;i++){
+    const x=folds.getX(i),y=folds.getY(i),z=folds.getZ(i);
+    const a=Math.atan2(x,z)+.76*y, b=ease(.36,.698,y);
+    const lift=.52*Math.cos(a*8)+.31*Math.sin(a*13+1.1)+.17*Math.cos(a*23);
+    const r=1+lift*(.062+.31*b);
+    folds.setXYZ(i,x*r*1.09,y+.074*x-.04*z,z*r+.091*(1-b));
   }
-  bundles.ball(.073,0x99785a,[.152,.732,.444]);
-  for(let i=0;i<3;i++)
-    bundles.stick([.149,.766,.446],[.144+.085*Math.sin(2*i),.883,.463+.066*Math.cos(2*i)],.035,.065,0x7b5d48,6);
+  fabric.computeVertexNormals();
+  bundles.put(fabric,0x957151,[.152,0,.444]);
+  bundles.ring(.061,.013,0x6f5033,[.152,.732,.444],[1.53,.18,0]);
+  bundles.ball(.044,0x99785a,[.152,.744,.403],.82);
+  for(let i=0;i<3;i++){
+    const ear=new T.PlaneGeometry(1,1,16,15),p=ear.attributes.position;
+    const a=i*2.21;
+    for(let j=0;j<p.count;j++){
+      const u=p.getX(j),v=p.getY(j)+.5;
+      const w=u*(.054+.084*v);
+      const r=.026+v*v*.1-.08*Math.abs(u)*v;
+      const h=.735+.151*Math.sin(v*2.32)-.081*v*v-.086*u*u*v+.012*Math.sin(16*u+v*4);
+      p.setXYZ(j,.152+r*Math.sin(a)+w*Math.cos(a),h,.444+r*Math.cos(a)-w*Math.sin(a));
+    }
+    ear.computeVertexNormals();
+    bundles.put(ear,i===1?0x9e795a:0x896447,[0,0,0]);
+  }
   bundles.cyl(.159,.156,.43,oak,[.1,.155,.29]);
   const parcel=add(bundles.done(),639.093,13.088,.65);
   const knot=new T.Vector3(.152,.763,.444).applyQuaternion(parcel.quaternion).add(parcel.position);
   const ends=new T.InstancedMesh(new T.CylinderGeometry(.008,.011,1,7),new T.MeshStandardMaterial({color:0xa68857}),16);
   const point=new T.Vector3(),wrist=new T.Vector3(),joint=new T.Vector3(),axis=new T.Vector3(0,1,0);
-  const q=new T.Quaternion(), twine=new T.Object3D();
+  const q=new T.Quaternion(), twine=new T.Object3D(),grasp=new T.Vector3();
   ends.frustumCulled=false;scene.add(ends);
   return {
-    tie(origin:T.Vector3,b:Bones,turn:number){
+    stuck,
+    tie(origin:T.Vector3,b:Bones,turn:number,scale:number){
       for(const i of [0,1]){
         const hand=5+i*3;
-        wrist.set(0,-.061,0).applyQuaternion(q.fromArray(b.q[hand]))
-          .add(point.fromArray(b.t[hand])).applyAxisAngle(axis,turn*Math.PI/180).add(origin);
+        const inward=i===0?1:-1;
+        wrist.fromArray(b.t[hand]).applyAxisAngle(axis,turn*Math.PI/180).add(origin);
+        const local=(out:T.Vector3,across:number)=>{
+          out.set(.023*inward,-.073,across).multiplyScalar(scale)
+            .applyQuaternion(q.fromArray(b.q[hand])).applyAxisAngle(axis,turn*Math.PI/180).add(wrist);
+        };
+        // Enter the fist from the little finger and come out beside the
+        // thumb. The short loose end droops independently of her pull.
+        local(grasp,.031);
         joint.copy(knot);
+        const slack=.003+.026*ease(.315,.159,knot.distanceTo(grasp));
         for(let j=1;j<=8;j++) {
-          point.lerpVectors(knot,wrist,j/8);
-          point.y-=.029*Math.sin(Math.PI*j/8);
+          if(j<=5){
+            point.lerpVectors(knot,grasp,j/5);
+            point.y-=slack*Math.sin(Math.PI*j/5);
+          }else{
+            local(point,j===6?-.032:j===7?-.054:-.066);
+            point.y-=(j-6)**2*(i?.014:.019);
+          }
           twine.position.lerpVectors(joint,point,.5);
           twine.scale.y=joint.distanceTo(point)+.002;
           twine.quaternion.setFromUnitVectors(axis,joint.subVectors(point,joint).normalize());

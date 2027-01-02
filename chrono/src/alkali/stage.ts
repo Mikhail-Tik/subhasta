@@ -2,13 +2,14 @@ import * as T from 'three';
 import { CALM_PIXELS_4X, Calm } from '../field3d/shared/calm';
 import { film } from './film';
 import { hero } from './hero';
+import type { Metal } from './metal';
 import { plates, unfold, type Set3, type Way } from './plates';
 import { ease, place, rest, seat, type Moment } from './pose';
 import { water } from './water';
 import { fizz } from './fizz';
 
 /** the canvas and all that is drawn on it */
-export async function stage(root: HTMLElement, signal: AbortSignal, fixed = 0, light?: { mesh: T.Mesh; source: T.Vector4; pulse: T.Vector4; spill: string }) {
+export async function stage(root: HTMLElement, signal: AbortSignal, metal: Metal, fixed = 0, light?: { mesh: T.Mesh; source: T.Vector4; pulse: T.Vector4; spill: string }) {
   const renderer = new T.WebGLRenderer({ antialias: false, alpha: false, stencil: false, powerPreference: 'high-performance' });
   renderer.outputColorSpace = T.LinearSRGBColorSpace; renderer.autoClear = false; renderer.info.autoReset = false; renderer.setClearColor(0x000000, 1);
   renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); root.dataset.drawing = 'lost'; }, { signal });
@@ -19,13 +20,13 @@ export async function stage(root: HTMLElement, signal: AbortSignal, fixed = 0, l
   };
   if (light) { scene.add(light.mesh); shared.source = { value: light.source }; shared.pulse = { value: light.pulse }; }
   const wayOf = (): Way => (root.clientWidth < root.clientHeight ? 'p' : 'l');
-  const look = await film(renderer, signal), things = hero(shared, light?.spill), foam = fizz(shared);
+  const look = await film(renderer, signal), things = hero(shared, metal.look, light?.spill), foam = fizz(shared);
   scene.add(things.own, things.glaze, foam.group);
   const ways: Partial<Record<Way, { set: Set3; pool: ReturnType<typeof water> }>> = {};
   let way = wayOf();
   async function open(w: Way): Promise<void> {
     if (ways[w]) return;
-    const set = await plates(w, shared, signal, light?.spill);
+    const set = await plates(w, shared, signal, metal.pictures, light?.spill);
     if (!shared.airCut!.value) {
       const [a, b] = [unfold(renderer, set.airCut), unfold(renderer, set.airDish)]; shared.airCut!.value = a.texture; shared.airDish!.value = b.texture;
     }

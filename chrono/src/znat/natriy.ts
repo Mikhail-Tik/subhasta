@@ -31,8 +31,8 @@ export const natriy: Thing = {
   ],
   near: [
     { id: 'gallij', hash: 'gallij', name: 'Галлий', why: 'жёлтые линии натрия в окуляре' },
-    { id: 'litij', name: 'Литий', why: 'сосед сверху, спокойнее' },
-    { id: 'kalij', name: 'Калий', why: 'сосед снизу, бурнее' },
+    { id: 'litiy', name: 'Литий', why: 'сосед сверху, спокойнее' },
+    { id: 'kaliy', name: 'Калий', why: 'сосед снизу, бурнее' },
   ],
   sources: {
     rsc: { name: 'RSC, таблица элементов', url: 'https://periodic-table.rsc.org/element/11/sodium' },

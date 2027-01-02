@@ -5,12 +5,13 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { inside, prepCode, readEnd, readMessage, readNumber, readResult, resultCode, workAt } from '../src/klass/codes';
 import { nb } from '../src/klass/html';
-import { byId, isLesson, LESSONS, PROGRAMME } from '../src/klass/lessons';
+import { ALL, byId, isLesson, KEPT, LESSONS, PROGRAMME } from '../src/klass/lessons';
 import { arrange, type Move, moved, packMoves, readMoves, unpackMoves } from '../src/klass/order';
 import { readSaved } from '../src/klass/store';
 import { questions } from '../src/gallium/questions';
 import { onShelf, SCENES, sceneOf } from '../src/klass/scenes';
-import { klassAt } from '../src/open/places';
+import { natriy } from '../src/znat/natriy';
+import { klassAt, PLACES } from '../src/open/places';
 
 const base = PROGRAMME.map(({ id, q }) => ({ id, q }));
 const quarter = (moves: Move[], q: number): string[] => arrange(base, moves).slots.filter((s) => s.q === q).map((s) => s.id);
@@ -18,13 +19,13 @@ const quarter = (moves: Move[], q: number): string[] => arrange(base, moves).slo
 describe('уроки', () => {
   it('адреса, номера и коды не повторяются, уроки стоят по четвертям', () => {
     expect(new Set(PROGRAMME.map((x) => x.id)).size).toBe(PROGRAMME.length);
-    expect(new Set(LESSONS.map((x) => x.n)).size).toBe(LESSONS.length);
-    expect(new Set(LESSONS.map((x) => x.code)).size).toBe(LESSONS.length);
-    expect(LESSONS.every((x) => /^4\d{3}$/.test(x.code) && x.n >= 1 && x.n <= 12)).toBe(true);
+    expect(new Set(ALL.map((x) => x.n)).size).toBe(ALL.length);
+    expect(new Set(ALL.map((x) => x.code)).size).toBe(ALL.length);
+    expect(ALL.every((x) => /^4\d{3}$/.test(x.code) && x.n >= 1 && x.n <= 12)).toBe(true);
     expect(PROGRAMME.map((x) => x.q)).toEqual([...PROGRAMME.map((x) => x.q)].sort());
   });
   it('законченный урок: пять заданий с подсказкой и разбором; есть бумаги — две контрольные и лист на 40 минут', () => {
-    for (const x of LESSONS) {
+    for (const x of ALL) {
       expect(x.tasks, x.id).toHaveLength(5);
       for (const k of x.tasks) {
         expect(!!k.a !== !!k.o, k.q).toBe(true);
@@ -43,7 +44,7 @@ describe('уроки', () => {
   });
   it('картинкой в каталоге стоит только урок, у которого есть сцена', () => {
     const cards = PROGRAMME.filter((x) => onShelf(x));
-    expect(cards.map((x) => x.id)).toEqual(['gallij', 'gonets', 'element']);
+    expect(cards.map((x) => x.id)).toEqual(['gallij', 'gonets', 'shchelochnye']);
     for (const x of cards) expect(sceneOf(x), x.id).toBeDefined();
     /* убрали сцену — картинка ушла, остались ли у урока задания, не важно */
     for (const x of LESSONS) expect(onShelf(x, { ...SCENES, [x.id]: undefined }), x.id).toBe(false);
@@ -52,13 +53,35 @@ describe('уроки', () => {
     expect(page.match(/class="kl-card"/g)).toHaveLength(1);
     expect(page).toContain('here.filter((x) => onShelf(x))');
   });
+  it('спрятанный урок цел: в каталоге его нет, а адрес, сцена и розданный код работают', () => {
+    expect(KEPT.map((x) => x.id)).toEqual(['element']);
+    for (const x of KEPT) {
+      expect(PROGRAMME.some((y) => y.id === x.id)).toBe(false);
+      expect(byId(x.id)).toBe(x);
+      expect(sceneOf(x)).toBeDefined();
+      expect(workAt(x.code)!.lesson).toBe(x);
+    }
+    expect(arrange(base, [{ id: 'element', q: 1, after: 'copper' }]).slots).toEqual(base);
+  });
+  it('сцена рамкой открывается своим адресом: с первого экрана или с `?all`', () => {
+    for (const [id, s] of Object.entries(SCENES)) if (s && 'hash' in s) expect(PLACES.some((p) => p.hash === s.hash && p.open), id).toBe(!s.all);
+    expect(readFileSync(join(__dirname, '..', 'src', 'klass', 'stage.ts'), 'utf8')).toContain("scene.all ? '?all' : ''");
+  });
+  it('«Натрий»: числа заданий те же, что на карточке металла', () => {
+    const k = LESSONS.find((x) => x.id === 'shchelochnye')!.tasks, [a, b, c] = natriy.cell!.shells, own = natriy.must.figures[0]!.value;
+    expect(inside(natriy.cell!.number - a! - b!, k[0]!.a!) && c === 1).toBe(true);
+    expect(k[2]!.q).toContain(own);
+    expect(inside(Number(own.replace(',', '.')) * 10, k[2]!.a!)).toBe(true);
+    expect(k[3]!.q).toContain(natriy.must.formula!.text);
+    expect(inside(4 / 2, k[3]!.a!)).toBe(true);
+  });
   it('«Галлий»: вопросы и подсказки урока слово в слово из сцены, ответы те же', () => {
     const own = LESSONS.find((x) => x.id === 'gallij')!.tasks, from = (['oxide', 'hand', 'mass', 'period', 'outer'] as const).map((k) => questions[k]!);
     expect(own.map((k) => [k.q, k.hint])).toEqual(from.map((k) => [k.ask, k.common]));
     own.forEach((k, i) => { expect(inside(from[i]!.answer(), k.a!), k.q).toBe(true); expect(k.why).toContain(from[i]!.explain.split('. ').at(-1)!); });
   });
   it('числа заданий пересчитаны', () => {
-    const g = LESSONS.find((x) => x.id === 'gonets')!.tasks, e = LESSONS.find((x) => x.id === 'element')!.tasks;
+    const g = LESSONS.find((x) => x.id === 'gonets')!.tasks, e = KEPT.find((x) => x.id === 'element')!.tasks;
     expect(inside(30 - 27, g[0]!.a!)).toBe(true);
     expect(inside(Math.round(728 / 12), g[1]!.a!)).toBe(true);
     expect(new Date(Date.UTC(1812, 7, 30 + 3)).toISOString().slice(5, 10)).toBe('09-02');
@@ -79,11 +102,11 @@ describe('коды', () => {
     for (const bad of ['4812-31-8', '4812-30-9', '4813-31-9', '4812-32-0', '4812-331', '', '9999-1-7']) expect(readResult(bad), bad).toBeUndefined();
   });
   it('подготовка к контрольной узнаёт свои уроки по коду', () => {
-    expect(prepCode(LESSONS)).toBe('5007');
+    expect(prepCode(LESSONS)).toBe('5013');
     expect(workAt('5007')!.tasks).toHaveLength(15);
     expect(workAt('5003')!.tasks).toHaveLength(10);
     expect(workAt('5002')!.tasks.every((k) => k.from.id === 'element')).toBe(true);
-    for (const no of ['5000', '5008', '9999', '1234', '481']) expect(workAt(no), no).toBeUndefined();
+    for (const no of ['5000', '5016', '9999', '1234', '481']) expect(workAt(no), no).toBeUndefined();
     expect(readResult(resultCode('5003', 1023))!.bits).toBe(1023);
   });
   it('число пишут и через запятую; пустое и слова не ответ', () => {
@@ -92,8 +115,8 @@ describe('коды', () => {
   it('запись сцены: берём свою, чужую и непонятную нет', () => {
     const r = readEnd({ v: 1, id: 'gonets', done: true, sec: 214, data: { put_min: 4320, other: 'x' } }, 'gonets')!;
     const l = byId('gonets')!;
-    expect(isLesson(l) && l.echo!(r.data)).toBe('Твоя дорога заняла 3 суток.');
-    expect(isLesson(l) && l.echo!({ put_min: 1500 })).toBe('Твоя дорога заняла 1 сутки 1 час.');
+    expect(isLesson(l) && l.echo!(r.data)).toBe('Пакет ехал до государя 3 суток.');
+    expect(isLesson(l) && l.echo!({ put_min: 1500 })).toBe('Пакет ехал до государя 1 сутки 1 час.');
     expect(isLesson(l) && l.echo!({ put_min: 'x' })).toBe('');
     expect([readEnd(null, 'gonets'), readEnd({ v: 2, id: 'gonets' }, 'gonets'), readEnd({ v: 1, id: 'element' }, 'gonets')]).toEqual([undefined, undefined, undefined]);
     const own = { v: 1, id: 'gonets', done: false, sec: 9 };
@@ -105,15 +128,15 @@ describe('коды', () => {
 describe('порядок учителя', () => {
   it('без правок порядок программы', () => expect(arrange(base, []).slots).toEqual(base));
   it('перенос в другую четверть: после соседа, первым и в конец', () => {
-    expect(quarter([{ id: 'element', q: 1, after: 'copper' }], 1)).toEqual(['nalog', 'tulup', 'polden', 'copper', 'element', 'girya']);
-    expect(quarter([{ id: 'element', q: 1, after: '' }], 1)[0]).toBe('element');
-    expect(quarter([{ id: 'element', q: 1, after: 'gonets' }], 1).at(-1)).toBe('element');
+    expect(quarter([{ id: 'shchelochnye', q: 1, after: 'copper' }], 1)).toEqual(['nalog', 'tulup', 'polden', 'copper', 'shchelochnye', 'girya']);
+    expect(quarter([{ id: 'shchelochnye', q: 1, after: '' }], 1)[0]).toBe('shchelochnye');
+    expect(quarter([{ id: 'shchelochnye', q: 1, after: 'gonets' }], 1).at(-1)).toBe('shchelochnye');
     expect(quarter([{ id: 'nalog', q: 4 }], 4).at(-1)).toBe('nalog');
-    expect(quarter([{ id: 'element', q: 1 }], 4)).not.toContain('element');
+    expect(quarter([{ id: 'shchelochnye', q: 1 }], 4)).not.toContain('shchelochnye');
   });
   it('перенос туда и обратно не оставляет следов, лишние правки не копятся', () => {
-    let m = moved(base, [], { id: 'element', q: 1, after: 'copper' });
-    m = moved(base, m, { id: 'element', q: 4, after: 'gonets' });
+    let m = moved(base, [], { id: 'shchelochnye', q: 1, after: 'copper' });
+    m = moved(base, m, { id: 'shchelochnye', q: 4, after: 'gonets' });
     expect(m).toEqual([]);
     for (let i = 0; i < 40; i++) m = moved(base, m, { id: 'gonets', q: ((i % 3) + 1) as 1 | 2 | 3, after: '' });
     expect(m).toHaveLength(1);
@@ -124,7 +147,7 @@ describe('порядок учителя', () => {
     expect(arrange(base, moved(base, m, { id: 'gallij', q: 4 })).hidden).toEqual([]);
   });
   it('порядок проходит через ссылку; испорченная ссылка ничего не ломает', () => {
-    const m: Move[] = [{ id: 'element', q: 1, after: 'copper' }, { id: 'gallij', hide: true }], s = packMoves(m);
+    const m: Move[] = [{ id: 'shchelochnye', q: 1, after: 'copper' }, { id: 'gallij', hide: true }], s = packMoves(m);
     expect(s).toMatch(/^[\w-]+$/);
     expect(unpackMoves(s)).toEqual(m);
     for (const bad of ['', 'xxx', s.slice(0, -5), btoa('{"v":2,"moves":[]}')]) expect(unpackMoves(bad)).toEqual([]);

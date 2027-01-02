@@ -34,6 +34,26 @@ export function glove({ man, attach, turn }: ReturnType<typeof person>) {
   leather.onBeforeCompile=(shader,renderer)=>{
     previous.call(leather,shader,renderer);
     Object.assign(shader.uniforms,{barrel,axis});
+    // The thumb gusset and the gathering over the knuckles stay in
+    // the hand's bind space through the different grips.
+    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',/* glsl */`
+      vec3 palm=vec3(abs(vRest.x),vRest.yz);
+      float finger=palm.z-.23*(palm.y-.703);
+      float raised=sin(283.*(finger-.007));
+      float seam=min(abs(finger-.025),min(abs(finger-.001),abs(finger+.022)));
+      float shade=1.-smoothstep(.0005,.003+fwidth(finger)*.24,seam);
+      float back=smoothstep(.212,.237,palm.x);
+      float gather=exp(-pow(abs(palm.y-.713+.09*palm.z)*42.,2.))*back;
+      float crease=sin(palm.y*586.+3.*sin(finger*174.)+.8*raised);
+      float gusset=palm.y+.81*palm.x-.89-.68*palm.z+.006*raised;
+      float join=exp(-abs(gusset)*610.)*smoothstep(.043,.066,palm.z);
+      float web=1.-smoothstep(.019,.043,length(palm.yz-vec2(.729,.043)));
+      float wearLine=.15*back*napShade+.075*(smut-.5);
+      outgoingLight*=vec3(.41,.63,.91)*(.91+wearLine+gather*(.16*raised+.132*crease));
+      outgoingLight*=1.-.6*join-.27*web;
+      outgoingLight*=1.-shade*(.59-.45*smoothstep(.694,.733,palm.y));
+      #include <opaque_fragment>
+    `);
     shader.vertexShader='uniform vec4 barrel; uniform vec3 axis;\n'+shader.vertexShader
       .replace('#include <skinning_vertex>',/* glsl */`
         #include <skinning_vertex>
@@ -62,9 +82,12 @@ export function glove({ man, attach, turn }: ReturnType<typeof person>) {
         turn('d' + i + '2' + sd, 0, 0, -sign * (.41 + f * .86));
         turn('d' + i + '3' + sd, 0, 0, -sign * (.16 + f * .47));
       }
-      turn('d11' + sd, .38 * f, sign * .02 * f, -sign * .08 * f);
-      turn('d12' + sd, .06 + .48 * f, sign * .17 * f, -sign * .18 * f);
-      turn('d13' + sd, .64 * f, -sign * .14 * f);
+      // Lay the thumb across the forefinger when the hand closes.
+      // Preserve the open-hand pinch used for the envelope.
+      const pinch=T.MathUtils.smoothstep(f,.65,1);
+      turn('d11' + sd, .38*f-.15*pinch, sign*(.02*f+.06*pinch), sign*(.12*pinch-.08*f));
+      turn('d12' + sd, .06+.48*f-.22*pinch, sign*.17*f, sign*(.39*pinch-.18*f));
+      turn('d13' + sd, .64*f+.03*pinch, -sign*(.14*f+.21*pinch), -sign*.055*pinch);
     }
     close(sd === 'R' ? 1 : 0);
     const k = new Carving();
@@ -85,8 +108,8 @@ export function glove({ man, attach, turn }: ReturnType<typeof person>) {
         if (total > 0) line.push([x / total + sign * .00045, y, z]);
       }
       if (line.length > 1) {
-        k.line(line, .00128, 0x59301d, LEATHER, .51, 36);
-        k.line(line.map(([x,y,z]): V3 => [x + sign * .00046, y, z - edge * .0015]), .00065, 0x94613d, LEATHER, .45, 36);
+        k.line(line, .00128, 0x372921, LEATHER, .51, 36);
+        k.line(line.map(([x,y,z]): V3 => [x + sign * .00046, y, z - edge * .0015]), .00065, 0x886d59, LEATHER, .45, 36);
       }
     }
     attach('hand' + sd, new T.Mesh(k.finish(), seam));

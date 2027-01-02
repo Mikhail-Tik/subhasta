@@ -1,3 +1,4 @@
+import { sectors } from './sectors';
 import * as T from 'three';
 import { Kit } from '../room/props';
 import { atmosphere, dice, world, type Air } from './air';
@@ -29,7 +30,7 @@ function joinery(u: Air) {
         vec2 uv=vec2(pos.x+pos.z*.31,pos.y+pos.z*.47);
         float knots=.46*billow(uv*3.)+.54*n(vec2(uv.x*6.,(pos.y+pos.z*abs(N.y)+.023*n(uv*6.))*75.));
         float k=.34+.21*N.y+.43*max(0.,dot(N,normalize(sun()+vec3(.0,.44,.0))));
-        vec3 planks=pow(dye,vec3(.4545))*vec3(.782,.822,.871)*k*(.72+.59*knots);
+        vec3 planks=pow(max(vec3(0.),dye),vec3(.4545))*vec3(.782,.822,.871)*k*(.72+.59*knots);
         float wet=1.-smoothstep(1.2,4.62,abs(pos.z+16.28+.19*pos.x+.97));
         if(pos.x>598.){
           float aged=.68+.46*billow(uv*.49)+.13*billow(uv*8.);
@@ -75,7 +76,7 @@ function span(scene: T.Scene, u: Air, mat: T.ShaderMaterial) {
         float swell=n(p*vec2(19.,4.)-time*.83);
         vec3 norm=normalize(vec3((swell-.5)*.096,1.,.073*(n(p*vec2(6.,14.)+time*.43)-.5)));
         vec3 reflection=overcast(reflect(ray,norm));
-        vec3 c=mix(vec3(.061,.071,.052),reflection,pow(1.-abs(ray.y),2.7));
+        vec3 c=mix(vec3(.061,.071,.052),reflection,pow(max(0.,1.-abs(ray.y)),2.7));
         c*=.37+.63*smoothstep(4.,10.,abs(p.y+.19*p.x+17.28));
         paint(air(c,pos));
       }`}));
@@ -131,9 +132,18 @@ function houses(scene: T.Scene, mat: T.ShaderMaterial) {
             const t = row*.05;
             b.rod([sign*.047, h+peak+.03, w*(t-.5)], [sign*(l*.5+.442), h-.044, w*(t-.5)], .049, wood);
           }
-          b.box(.98, 1.98, .16, 0x36291e, [sign*l*.34, 1.02, side]);
-          b.box(1.35, .14, .7, timber, [sign*l*.34, 2.12, side+sign*.076], [sign*.17, 0, 0]);
-          b.box(1.22, .25, .94, timber, [sign*l*.34, .074, side+sign*.197]);
+          // Both doorways share the wall, but not the elevation of
+          // its centre. Place each existing sill on its own patch of soil.
+          const dx=sign*l*.34;
+          const at=side+sign*.22;
+          const ground=rise(x+dx*Math.cos(a)+at*Math.sin(a),z+at*Math.cos(a)-dx*Math.sin(a))-rise(x,z)+.09;
+          const sill=ground+.155, opening=Math.min(1.94,h-sill-.11);
+          b.box(.98,opening,.16,0x36291e,[dx,sill+opening*.5,side]);
+          for(let plank=0;plank<6;plank++)
+            b.box(.16,opening,.025,plank%2?0x674837:0x624433,
+              [dx+(plank-2.5)*.163,sill+opening*.5,side+sign*.082]);
+          b.box(1.35,.14,.7,timber,[dx,sill+opening+.08,side+sign*.076],[sign*.17,0,0]);
+          b.box(1.22,.34,.94,timber,[dx,sill-.154,at]);
         }
         const windows = r()<.31 ? [-.22, .167] : [-.29, .012, .29];
         for (const t of windows) {
@@ -165,7 +175,10 @@ function houses(scene: T.Scene, mat: T.ShaderMaterial) {
     };
     k.group(wall, [x, rise(x, z)-.09, z], [0, a, 0]);
   }
-  scene.add(new T.Mesh(k.done(), mat));
+  const houses=new T.Mesh(k.done(),mat);
+  scene.add(houses);
+  const select=sectors(houses.geometry,22);
+  return (view:T.Frustum)=>{houses.visible=select(view)};
 }
 
 function traces(scene: T.Scene, mat: T.ShaderMaterial) {
@@ -267,11 +280,12 @@ function lookoutSite(scene: T.Scene, u: Air, mat: T.ShaderMaterial) {
 export function miles(scene: T.Scene, u: Air) {
   const material = joinery(u);
   span(scene, u, material);
-  houses(scene, material);
+  const dwellings=houses(scene, material);
   traces(scene, material);
   const column = lookoutSite(scene, u, material), verge = verges(scene, u);
-  return (x: number, warm = false,view?:T.Frustum) => {
+  return (x: number, warm = false,view?:T.Frustum,eye?:T.Vector3) => {
+    if(view)dwellings(view);
     column.visible = warm || x<310;
-    verge(x,warm,view);
+    verge(x,warm,view,eye);
   };
 }

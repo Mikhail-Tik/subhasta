@@ -265,6 +265,14 @@ def written(text, size, at, group):
     o.location = at; o.rotation_euler = (PI / 2, 0, 0)
 
 
+# what stands in the jar: a metal is a word on the label, the colour of its old skin and whether it sinks in its oil
+METALS = {
+    'natriy': dict(word='NATRIUM', sub='sub oleo', skin=0x9c9a94, rough=.55, metal=.5, floats=False),
+    'litiy': dict(word='LITHIUM', sub='sub oleo', skin=0x565a63, rough=.45, metal=.60, floats=True),
+}
+METAL = METALS['natriy']
+
+
 def jar(at, r, h, name, sub, contents=True, group='jar', turn=0.):
     p = [(0, 0), (r * .97, 0), (r, .003), (r, h * .74), (r * .93, h * .84), (r * .64, h * .92), (r * .62, h * .97), (r * .74, h * .985), (r * .74, h), (r * .52, h)]
     q = [(r * .50, h * .93), (r * .80, h * .83), (r * .90, h * .73), (r * .90, .008), (r * .82, .005), (0, .005)]
@@ -273,11 +281,14 @@ def jar(at, r, h, name, sub, contents=True, group='jar', turn=0.):
     if contents:
         oil = mat('oil', 0xf0c878, 0., trans=1., ior=1.44); shadowless(oil, .8)
         turned('oilbody', [(0, .0053), (r * .815, .0053), (r * .895, .0082), (r * .895, h * .60), (0, h * .60)], oil, at, 96, group)
-        dull = mat('dull', 0x9c9a94, .55, .5, bump=.7, bumpsize=300, mottled=.2)
+        dull = mat('dull', METAL['skin'], METAL['rough'], METAL['metal'], bump=.7, bumpsize=300, mottled=.2)
         for i in range(7):
             o = lump('piece%d' % i, Vector((.017, .013, .012)) * R.uniform(.8, 1.1), dull, 40 + i, group, sub=4)
             a = 2.4 * i; k = r * (.42 if i % 3 else .1)
             o.location = Vector(at) + Vector((k * math.cos(a), k * math.sin(a), .015 + .0125 * (i // 3) + R.uniform(0, .002)))
+            if METAL['floats']:
+                # lighter than the oil: they crowd under its skin and stand a little out of it
+                o.location.z = at[2] + h * .60 - .0015 - .0115 * (i // 3) + R.uniform(0, .002)
             o.rotation_euler = [R.uniform(-3, 3) for _ in range(3)]
     f = label(name, sub, TMP + '/label-%s.png' % name)
     m = mat('label' + name, rough=.8); n, l = m.node_tree.nodes, m.node_tree.links
@@ -446,7 +457,7 @@ def build(hero=True):
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
     table(); back(); lamp(LAMP); light(); tile()
-    jar(Vector((-.125, .185, 0)), .031, .098, 'NATRIUM', 'sub oleo', turn=.16)
+    jar(Vector((-.125, .185, 0)), .031, .098, METAL['word'], METAL['sub'], turn=.16)
     dish()
     if hero:
         sodium()
@@ -557,6 +568,7 @@ def camera(eye, at, vfov):
 
 if __name__ == '__main__':
     a = sys.argv; opt = lambda k, d: a[a.index(k) + 1] if k in a else d
+    METAL = METALS[opt('--metal', 'natriy')]
     if a[1] == 'plates':
         plates(a[2], [k for k in opt('--only', '').split(',') if k], float(opt('--scale', 1)), int(opt('--spp', 160)))
     if a[1] == 'still':

@@ -47,12 +47,12 @@ export function reins() {
       const a = k + b, c = k + (b + 1) % 4;
       if (i < count) idx.push(a, c, a + 4, a + 4, c, c + 4);
       const f = b < 2 ? .8 : 1.45;
-      color.push(.076 * f, .034 * f, .014 * f);
+      color.push(.035 * f, .019 * f, .0125 * f);
     }
   }
   geometry.setAttribute('position', p); geometry.setIndex(idx);
   geometry.setAttribute('color', new T.Float32BufferAttribute(color, 3));
-  const mesh = new T.Mesh(geometry, new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: .42 }));
+  const mesh = new T.Mesh(geometry, new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: .71 }));
   mesh.frustumCulled = false;
   const v = new T.Vector3(), side = new T.Vector3(), across = new T.Vector3();
   // Keep the centreline, tangent scratch space and streaming buffers across poses.
@@ -60,13 +60,18 @@ export function reins() {
   const [end, bow, thumb, palm, exit, lower, tip] = curve.points;
   const tangent = new T.Vector3(), previous = new T.Vector3(), next = new T.Vector3();
   const xyz=p.array, normals=normal.array;
-  const direction = new T.Vector3();
+  const direction = new T.Vector3(), guide = new T.Vector3();
   const twist = Float64Array.from({length:(count+1)*2},(_,i)=>
-    .37+1.2*Math.sin(4*(i%(count+1))/count)+(i>count?.55:0));
+    (.37+1.2*Math.sin(4*(i%(count+1))/count)+(i>count?.55:0))
+       *(1-T.MathUtils.smoothstep(i%(count+1),count-10,count)));
   const cosine=twist.map(Math.cos),sine=twist.map(Math.sin);
-  const hang = new T.Vector3(), flank = new T.Vector3();
+  const hang = new T.Vector3(), flank = new T.Vector3(), round = new T.Vector3();
   function update(bit: T.Matrix4, grip: Grip, t: number, other: Grip = grip, split = 0, reverse = false) {
     flank.setFromMatrixColumn(bit, 0).normalize();
+    // Measure the ribbon twist relative to the horse. A fixed world
+    // vector could line up with the bight and turn the leather inside out.
+    guide.setFromMatrixColumn(bit, 2).addScaledVector(flank, .67);
+    guide.y += .18;
     const blend = reverse ? 1 - .5 * split : .5 * split;
     hang.copy(grip.exit).lerp(other.exit, blend).addScaledVector(flank, .066 * Math.sin(t * 1.6) * (1 - split));
     hang.y -= .39 - split * .232;
@@ -81,14 +86,21 @@ export function reins() {
       lower.copy(exit).lerp(hang, .58).addScaledVector(flank, sign * .038);
       tip.copy(hang);
       curve.prepare();
+      // At the bottom of the loop the two ends of the strap share
+      // a horizontal tangent. Correct only the last Hermite span.
+      round.subVectors(lower,tip).addScaledVector(flank,-sign*(.064+split*.041));
       for (let i = 0; i <= count; i++) {
         const k = j*(count+1)+i;
         if (!i) previous.copy(curve.getPoint(0, next));
         v.copy(next);
-        curve.getPoint(Math.min(1, (i + 1) / count), next);
+        const ahead=Math.min(1,(i+1)/count);
+        curve.getPoint(ahead,next);
+        const h=Math.max(0,ahead*6-5);
+        next.addScaledVector(round,h*h*(h-1));
         tangent.subVectors(next, previous).normalize();
+        if(i===count)tangent.copy(flank).multiplyScalar(-sign);
         previous.copy(v);
-        side.set(.18, .18, 1).cross(tangent).normalize();
+        side.crossVectors(guide, tangent).normalize();
         across.crossVectors(side, tangent);
         direction.copy(side);
         side.multiplyScalar(cosine[k]).addScaledVector(across,-sine[k]);

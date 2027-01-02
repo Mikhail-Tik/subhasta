@@ -134,7 +134,6 @@ export class Water {
   }
   line(r:Ride, standing:boolean) {
     if (!this.here) return '';
-    const t=r.elapsed-this.arrived;
     if (this.state==='dip') return '';
     if (this.state==='full') return this.age<1.35 ? well.find.name : 'Напоить';
     if (this.offered) return this.age>=6 ? 'Вернуть' : '';
@@ -143,7 +142,10 @@ export class Water {
       const since=r.elapsed-this.returned;
       if(since<1.14)return '';
       if(since>4.72)return standing?'В седло':'';
-      const phrase=this.visits>1?well.person.returning:t>well.memory.after?well.person.late:well.person.first;
+      // Choose once, when the bucket comes to rest. Crossing the memory
+      // threshold halfway through a line must not change the utterance.
+      const late=this.returned-this.arrived>well.memory.after;
+      const phrase=this.visits>1?well.person.returning:late?well.person.late:well.person.first;
       return '«'+phrase+'»';
     }
     if (standing) return 'Зачерпнуть';

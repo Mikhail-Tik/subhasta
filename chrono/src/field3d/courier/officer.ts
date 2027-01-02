@@ -1,3 +1,4 @@
+import { saddleView } from './sectors';
 import { drawArm, rest } from './watering';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { surfaceHeight } from './land';
@@ -28,7 +29,7 @@ function bindTrim(officer: ReturnType<typeof person>, material: T.MeshStandardMa
         indices.setX(i, bone);
         weights.setX(i, 1);
         const cuff = key.startsWith('arm') && g.getAttribute('kind').getX(i) === LEATHER;
-        finish.setXYZ(i, g.getAttribute('kind').getX(i) === LINEN ? 1 : cuff ? .83 : item.material.roughness, cuff ? 0 : item.material.metalness, key === 'pelvis' ? 1 : 0);
+        finish.setXYZ(i, g.getAttribute('kind').getX(i) === LINEN ? 1 : cuff ? .83 : item.material.roughness, cuff ? 0 : item.material.metalness, item.name==='Scabbard'?2:item.name==='Slings'?3:key === 'pelvis' ? 1 : 0);
       }
       g.setAttribute('skinIndex', indices);
       g.setAttribute('skinWeight', weights);
@@ -52,6 +53,15 @@ export function officer(f: Figure, assets: Wardrobe) {
   const seated = { value: 0 };
   const head = mesh.getObjectByName('Face')!;
   const placeArm=drawArm(officer.bones);
+  // HM08 bind hand turned to put the pad of the thumb above the fold
+  // and the index finger below it. The elbow still follows the arm IK.
+  const wrist=officer.bones.handR, local=new T.Quaternion(), startWrist=new T.Quaternion();
+  const pinch=new T.Quaternion(-.03051,-.11203,.18219,.97638).normalize()
+    .multiply(wrist.getWorldQuaternion(new T.Quaternion()));
+  const shoulder=officer.bones.upperR;
+  const axis=new T.Vector3(),pivot=new T.Vector3(),swing=new T.Quaternion();
+  const returning=[officer.bones.upperR,officer.bones.armR,officer.bones.handR]
+    .map(bone=>({bone,rest:new T.Quaternion()}));
   const cap = officer.bones.skull;
   const sash = new Carving();
   // Overlapping tails, silver sash, hip straps and scabbard, following
@@ -75,11 +85,12 @@ export function officer(f: Figure, assets: Wardrobe) {
     sash.vertex([r * Math.sin(a), .968 + .076 * t + .009 * Math.cos(3 * a), r * .76 * Math.cos(a)],
       [Math.sin(a), .22 * Math.sin(t * 37), Math.cos(a)], j % 9 === 0 ? 0x846036 : 0xaaa491, METAL, .79);
   });
-  for (const h of [0, .075]) sash.line([[.17, .99, -h], [.206, .89, -h], [.204, .816, -.043 - 1.9 * h]], .012, 0x553725, LEATHER, 1, 16, [0, 0, 1]);
-  sash.line([[.205, .91, .064], [.202, .735, -.131], [.211, .492, -.345], [.216, .272, -.572]], .021, 0x34251d, LEATHER, .62, 38);
-  sash.line([[.216, .283, -.562], [.215, .251, -.596]], .016, 0x99734c, METAL, .71, 5);
-  sash.line([[.205, .913, .061], [.19, .997, .162]], .013, 0x392817, LEATHER, 1, 12);
-  sash.line([[.195, .985, .15], [.251, .936, .163], [.262, .889, .091], [.194, .91, .051]], .006, 0x996632, METAL, 1, 18);
+  const scabbard=new Carving(),slings=new Carving();
+  for (const h of [0, .075]) slings.line([[.17, .99, -h], [.206, .89, -h], [.204, .816, -.043 - 1.9 * h]], .012, 0x553725, LEATHER, 1, 16, [0, 0, 1]);
+  scabbard.line([[.205, .91, .064], [.202, .735, -.131], [.211, .492, -.345], [.216, .272, -.572]], .021, 0x34251d, LEATHER, .62, 38);
+  scabbard.line([[.216, .283, -.562], [.215, .251, -.596]], .016, 0x99734c, METAL, .71, 5);
+  scabbard.line([[.205, .913, .061], [.19, .997, .162]], .013, 0x392817, LEATHER, 1, 12);
+  scabbard.line([[.195, .985, .15], [.251, .936, .163], [.262, .889, .091], [.194, .91, .051]], .006, 0x996632, METAL, 1, 18);
   const coat = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: .8 });
   coat.onBeforeCompile = shader => {
     shader.uniforms.seated = seated;
@@ -88,10 +99,21 @@ export function officer(f: Figure, assets: Wardrobe) {
       #include <begin_vertex>
       surfaceFinish=finish.xy;
       warp=vec2(position.x+.42*position.z,position.y)*3.5;
-      float hem=seated*finish.z*(1.-smoothstep(.70,.98,position.y));
-      transformed.x+=sign(position.x)*hem*.192;
-      transformed.z-=.14*hem;
-      transformed.y+=hem*(.95-position.y)*.67;
+      if(finish.z>1.5){
+        // The scabbard swings outside the thigh. Only its slings flex.
+        float swing=seated*(finish.z>2.5?1.-smoothstep(.816,.99,position.y):1.);
+        vec3 hilt=vec3(.205,.91,.064);
+        vec3 blade=position-hilt;
+        float a=.245*swing,b=.29*swing;
+        blade.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*blade.yz;
+        blade.xy=mat2(cos(b),sin(b),-sin(b),cos(b))*blade.xy;
+        transformed=hilt+blade+vec3(.159*swing,0.,0.);
+      }else{
+        float hem=seated*finish.z*(1.-smoothstep(.70,.98,position.y));
+        transformed.x+=sign(position.x)*hem*.192;
+        transformed.z-=.14*hem;
+        transformed.y+=hem*(.95-position.y)*.67;
+      }
     `);
     shader.fragmentShader = 'uniform sampler2D twill; varying vec2 surfaceFinish, warp;\n' + shader.fragmentShader
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=surfaceFinish.x;')
@@ -110,7 +132,20 @@ export function officer(f: Figure, assets: Wardrobe) {
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor=surfaceFinish.y;');
   };
   attach('pelvis', new T.Mesh(sash.finish(), coat));
+  const blade=new T.Mesh(scabbard.finish(),coat),belts=new T.Mesh(slings.finish(),coat);
+  blade.name='Scabbard';belts.name='Slings';
+  attach('pelvis',blade);attach('pelvis',belts);
   bindTrim(officer, coat);
+  // Each draw range is specific to the rider. The people in the camp
+  // still share the wardrobe's original index buffer.
+  for(const name of ['Coat','Boots','Hands']){
+    const part=mesh.getObjectByName(name) as T.SkinnedMesh;
+    const own=new T.BufferGeometry();
+    for(const [key,attribute] of Object.entries(part.geometry.attributes))own.setAttribute(key,attribute);
+    own.setIndex(part.geometry.index);
+    part.geometry=own;
+    saddleView(part);
+  }
   mesh.rotation.y = Math.PI + T.MathUtils.degToRad(f.turn!);
   mesh.scale.setScalar(f.height! / 1.745);
   mesh.position.set(f.at[0], 0, f.at[1]);
@@ -152,10 +187,12 @@ export function officer(f: Figure, assets: Wardrobe) {
       raised = false;
     }
   }
-  function pose(t: number, horse: T.Mesh, ride?: Ride, progress = 0, eyes = false, take = 0, handle?:T.Vector3, spin=0, nod=0) {
+  function pose(t: number, horse: T.Mesh, ride?: Ride, progress = 0, eyes = false, take = 0, handle?:T.Vector3, spin=0, nod=0, packet?:T.Vector3) {
     position(ride, horse, progress, eyes);
     const water=ride?.water;
     const dip=water?.reaching??0;
+    const pass=ride?.delivery??0;
+    const offer=smooth((pass-.78)/1.16)*(1-smooth((pass-4.1)/1.64));
     if (water && dip && ride) {
       const reach=water.lift;
       landing.set(rest.x-.15,0,rest.z-.56);
@@ -170,6 +207,9 @@ export function officer(f: Figure, assets: Wardrobe) {
     const lean = (.164+.186*(1-(water?.lift??0)))*dip + (ride?.lean ?? 0) + .32 * Math.sin(Math.PI * w);
     const hands = ride?.hands ?? 0;
     const resting = 1 - w;
+    // Roll the wrists slightly towards the crest. Leave both free
+    // for the bucket, telescope and packet.
+    const roll=split*(1-dip)*(1-take)*(1-offer);
     const reach = (ride?.pitch ?? 0) * lean * 3.8;
     turn('spine', .053 + .57 * lean, .008 * resting, -.046 * resting - (ride?.roll ?? 0) * .54);
     turn('chest', .045 + .009 * breath + .43 * lean, -.066 * resting + .49 * reach, .027 * resting - .23 * reach + dip*.121);
@@ -180,24 +220,48 @@ export function officer(f: Figure, assets: Wardrobe) {
       // On the other flank the left hand keeps both reins until seated.
       turn('upperL', -.68 + w * .055 - lean + hands, -.01, .065);
       turn('armL', -1.13 - .272 * w + .76 * hands, -.11 - .26 * w);
-      turn('handL', .11 - .137 * w, -.067 - .103 * w, .014 + .087 * w);
+      turn('handL', .11 - .137 * w, -.067 - .103 * w - roll*.588, .014 + .087 * w);
       turn('upperR', .14 + split * (-.762 - lean + hands), -.25 * (1 - split), -.13 + split * .065);
       turn('armR', -.49 + split * (-.912 + .62 * hands), -.13 + split * .502);
-      turn('handR', -.11 + .09 * split, .173 * split, -.106 * split);
+      turn('handR', -.11 + .09 * split, .173 * split + roll*.696, -.106 * split);
       palm.hold(palm.right(split),0);
       return { right: palm.right(split), left: poseLeft(1), split, reverse: true };
     }
     turn('upperR', -.684 - .021 * bias + w * .062 - lean + hands + 1.31*dip - reach - take*.376, .01+take*(-.31), -.056 - .009 * w + .068*dip);
     turn('armR', -1.13 - .041 * breath - .272 * w + .62 * hands + 1.24 * reach - .237*take + .037*dip, .11 + .262 * w + take*(-.27+spin*.47)+.18*dip);
-    turn('handR', .11 - .13 * w + .47*nod*take, .067 + .106 * w + dip*.63*(water?.spin??0), -.014 - .092 * w+.42*spin*take);
-    const close=1-.37*take+.038*dip;
+    turn('handR', .11 - .13 * w + .47*nod*take, .067 + .106 * w + roll*.696 + dip*.63*(water?.spin??0), -.014 - .092 * w+.42*spin*take);
+    const close=1-.37*take+.038*dip-.8*offer;
+    if (offer && packet) {
+      const withdrawing=pass>4.1, weight=withdrawing?1:offer;
+      startWrist.copy(wrist.quaternion);
+      if(withdrawing)for(const a of returning)a.rest.copy(a.bone.quaternion);
+      const holdEdge=()=>{
+        wrist.parent!.getWorldQuaternion(local);
+        wrist.quaternion.slerpQuaternions(startWrist,local.invert().multiply(pinch),weight);
+        return palm.right(close);
+      };
+      placeArm(packet,holdEdge,weight);
+      holdEdge();
+      // Swivel the elbow clear of the packet around the line joining
+      // shoulder and wrist. Neither the wrist nor the thumb pad slides.
+      pivot.setFromMatrixPosition(shoulder.matrixWorld);
+      axis.setFromMatrixPosition(wrist.matrixWorld).sub(pivot).normalize();
+      shoulder.parent!.getWorldQuaternion(local);
+      axis.applyQuaternion(local.invert());
+      swing.setFromAxisAngle(axis,-1.285*smooth((pass-1.04)/.96));
+      shoulder.quaternion.premultiply(swing);
+      holdEdge();
+      // Solving straight back to the reins would flip the elbow as the
+      // moving target passes close to the shoulder. Let the joints return.
+      if(withdrawing)for(const a of returning)a.bone.quaternion.slerp(a.rest,1-offer);
+    }
     if (dip && handle) placeArm(handle,()=>palm.right(close),dip);
     turn('upperL', .14 + split * (-.766 - lean + hands - .65 * reach), .25 * (1 - split), .13 - split * .063);
     turn('armL', -.49 + split * (-.912 - .034 * breath + .76 * hands + .78 * reach), .13 - split * .5);
-    turn('handL', -.11 + .083 * split, -.17 * split, .101 * split);
+    turn('handL', -.11 + .083 * split, -.17 * split - roll*.588, .101 * split);
     const right=palm.right(close);
     palm.hold(right,take);
-    return { right, left: poseLeft(Math.max(dip,take,split)), split: split*(1-take), reverse: take>0 || dip>0 };
+    return { right, left: poseLeft(Math.max(dip,take,split)), split: split*(1-take)*(1-offer), reverse: take>0 || dip>0 || offer>0 };
   }
   return { mesh, pose };
 }

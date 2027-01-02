@@ -1,3 +1,6 @@
+import { shelter } from "./boom";
+import { Calm, calmRatio } from '../shared/calm';
+import { Cadence, maxPixels } from './cadence';
 import { watering,handleAt } from './watering';
 import { roadfolk } from './roadfolk';
 import { miles } from './miles';
@@ -10,12 +13,19 @@ import { isVisit, visit } from './visits';
 import { Journey, isGait } from './journey';
 import { mountTime, smooth } from './ride';
 import { course } from './course';
-import { wardrobe } from './skins';
+import { sharpen, wardrobe } from './skins';
 import * as T from 'three';
 import { morning, sky } from './air';
 import { boughs } from './boughs';
 import { camp, courier } from './camp';
 import { card } from './card';
+import { message } from './message';
+import { controls } from './controls';
+import { pocket } from './pocket';
+import { fingers } from './touch';
+import { konec } from './konec';
+import { dispatch } from './dispatch';
+import { Guide } from './guide';
 import { mount } from './horse';
 import { land, wood } from './land';
 import { lens } from './lens';
@@ -46,17 +56,39 @@ const marks = {
 type Mark = keyof typeof marks;
 
 export async function startCourier(host: HTMLElement) {
-  const renderer = new T.WebGLRenderer({ antialias: false });
+  // Only the full-screen lens draws into the canvas. Geometry has its
+  // own depth attachment on the colour target.
+  const renderer = new T.WebGLRenderer({ antialias: false, depth: false });
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(36, 1, .025, 550);
   const optics = lens(renderer, camera);
+  const cadence = new Cadence(), life = new AbortController();
+  const calm = new Calm(renderer.getContext() as WebGL2RenderingContext, { resize, pixels:maxPixels, signal:life.signal });
+  const canvas=renderer.domElement;
+  canvas.style.cssText='display:block;position:fixed;left:0;bottom:0;width:100%;height:100%;transform-origin:left bottom;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none';
+  const breathe = () => new Promise<void>(ok=>setTimeout(ok,0));
   function resize() {
-    camera.aspect = innerWidth / innerHeight;
+    const ratio = calm.ratio(), width = Math.max(1,Math.floor(innerWidth*ratio));
+    const height = Math.max(1,Math.floor(innerHeight*ratio));
+    camera.aspect = innerWidth / Math.max(1,innerHeight);
     camera.updateProjectionMatrix();
-    renderer.setSize(innerWidth, innerHeight);
-    optics.resize(innerWidth, innerHeight);
+    // Changing canvas.width and canvas.height separately can allocate
+    // two swap chains and wait for the old frame. Only a physical resize
+    // needs that. When Calm steps down, clip both passes to its new size.
+    // Anchor at the GL origin so CSS magnifies precisely the drawn area.
+    const cap=calmRatio(innerWidth,innerHeight,devicePixelRatio,maxPixels);
+    const w=Math.max(1,Math.floor(innerWidth*cap)),h=Math.max(1,Math.floor(innerHeight*cap));
+    if(canvas.width!==w||canvas.height!==h)renderer.setSize(w,h,false);
+    const cropped=width!==w||height!==h;
+    renderer.setViewport(0,0,width,height);
+    renderer.setScissor(0,0,width,height);
+    renderer.setScissorTest(cropped);
+    canvas.style.transform=cropped?'scale('+w/width+','+h/height+')':'none';
+    optics.resize(width, height);
   }
   function frame(view: Mark) {
-    const [x, y, z, a, b, c, f] = marks[view] ?? marks.main;
+    const wide = view === 'main' ? ease(.95, .5, camera.aspect) : 0;
+    let [x, y, z, a, b, c, f] = marks[view] ?? marks.main;
+    a -= .47 * wide; f += 24 * wide;
     camera.position.set(x, y, z);
     camera.lookAt(a, b, c);
     camera.fov = f;
@@ -68,11 +100,15 @@ export async function startCourier(host: HTMLElement) {
   const clock = { value: 0 }, u = morning(clock);
   const [assets] = await Promise.all([wardrobe(), skinReady()]);
   warmSkin(renderer);
+  await breathe();
   const horse = mount(u, assets), man = officer(courier, assets), leather = reins(), mist = exhale(u);
+  await breathe();
   const atFire = camp(scene, u, assets, camera);
   scene.add(horse.mesh, man.mesh, leather.mesh, mist.mesh);
   scene.fog = new T.FogExp2(0x8797b8, .026);
+  await breathe();
   const dome = sky(u), field = land(u, assets.maps), copse = wood(u), blades = meadow(u), branches = boughs(u, assets.maps);
+  await breathe();
   const road = miles(scene, u), site = hill(scene, camera), audio = sound();
   scene.add(dome, copse, field, blades, branches);
   const rim = new T.DirectionalLight(0xffc688, 1.9);
@@ -85,7 +121,9 @@ export async function startCourier(host: HTMLElement) {
   const cold = new T.Color(0x8797b8), pale = new T.Color(0xc9c2ae);
 
   const journey = new Journey(course());
-  const folk = roadfolk(scene, camera, u);
+  let guide = new Guide(journey);
+  await breathe();
+  const folk = roadfolk(scene, camera, u), letter=dispatch(scene);
   const water=watering(scene,camera,u),handle=new T.Vector3();
   const roadView=new T.Frustum(),projection=new T.Matrix4();
   let riding = false, observer: Mark | undefined;
@@ -104,26 +142,31 @@ export async function startCourier(host: HTMLElement) {
     const bit = horse.pose(s, ride);
     if (observer) frame(observer);
     else if (riding) optics.focus(journey.frame(camera, horse.mesh), journey.side ? .38 : .026 + .15 * journey.back);
-    const grip = man.pose(s, horse.mesh, ride, journey.progress, !observer && journey.eyes, watch.lift, handleAt(journey,bit,handle),watch.spin,watch.nod);
+    const grip = man.pose(s, horse.mesh, ride, journey.progress, !observer && journey.eyes, watch.lift, handleAt(journey,bit,handle),watch.spin,watch.nod,ride?.delivery ? letter.reach(ride):undefined);
     const range = site.update(journey, grip.right, s,warm);
     if (range) optics.focus(range, .119-.113*watch.iris);
     const nearWater=water(journey,grip.right,bit,s,warm);
     if(nearWater)optics.focus(nearWater,.115);
+    if(ride&&!observer&&!journey.side&&(journey.back>.33||ride.beside.side&&journey.progress<.72))shelter(camera,ride);
     optics.light(day, watch.iris);
     const x = camera.position.x;
     camera.updateMatrixWorld();
     roadView.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
     dome.position.copy(camera.position);
     copse.visible = x<345;
-    blades.visible = branches.visible = x<133;
+    if(copse.visible)copse.select(roadView);
+    blades.visible = x<133 && blades.select(roadView,camera.position);
+    branches.visible = x<133;
+    if(branches.visible)branches.select(roadView);
     for (let i = 0; i<field.children.length; i++) {
       const dx = x-38-50*(i-1);
       const mesh = field.children[i] as T.Mesh;
       mesh.visible = (i === 0 ? x<314 : dx >= -267 && dx<317)
         && roadView.intersectsBox(mesh.geometry.boundingBox!);
+      if (!i&&mesh.visible)mesh.visible=mesh.userData.select(roadView);
       if (i && mesh.visible)mesh.geometry.setIndex(dx < -63 || dx > 113 ? mesh.userData.far : mesh.userData.near);
     }
-    road(x,warm,roadView);
+    road(x,warm,roadView,camera.position);
     u.mountFrame.value.set(horse.mesh.position.x, horse.mesh.position.z,
       Math.sin(horse.mesh.rotation.y), Math.cos(horse.mesh.rotation.y));
     u.riderFrame.value.set(man.mesh.position.x, man.mesh.position.z, journey.progress, journey.ride.lean);
@@ -132,8 +175,9 @@ export async function startCourier(host: HTMLElement) {
       u.prints.value[i].set(f.x, f.z, f.lift);
     }
     leather.update(bit, grip.right, s, grip.left, grip.split, grip.reverse);
-    mist.update(bit, s+(ride ? ride.breath-ride.elapsed : 0),ride?.water.drink);
+    mist.update(bit, s+(ride ? ride.breath-ride.elapsed : 0),ride?.water.drink,ride?.exertion);
     folk.update(journey,s);
+    letter.show(ride?.delivery??0,grip.right,folk.palm,warm);
     atFire(s, ride?.columnTime, false, ride?.reactions, ride?.passage.motion,ride?.queue);
   }
   const cue=new T.Vector3();
@@ -142,7 +186,7 @@ export async function startCourier(host: HTMLElement) {
     optics.depart(arrival);
     pose(seconds);
     optics.draw(scene);
-    if(caption) {
+    if(caption || story) {
       const w=journey.watch, r=journey.ride;
       const hint=w.line(r);
       if(hint) {
@@ -151,14 +195,16 @@ export async function startCourier(host: HTMLElement) {
       } else cue.set(0,-.44,0);
       const cx=T.MathUtils.clamp(50+cue.x*50,23,77);
       const cy=T.MathUtils.clamp((w.holding?73:61)-cue.y*50,17,84);
-      caption(riding,journey.noRoom,journey.standing,arrival,hint,cx,cy,r.water.holding||w.observing);
+      story?.(hint,cx,cy);
+      caption?.(riding,journey.noRoom,journey.standing,arrival,hint,cx,cy,r.water.holding||w.observing);
     }
   }
   const params = new URLSearchParams(location.search);
   let paused = params.has('still');
   const gait = params.get('gait') ?? '';
-  let seconds = 2, last = 0;
+  let seconds = 2;
   function reset() {
+    guide = new Guide(journey);
     observer = undefined;
     riding = false;
     paused = false;
@@ -184,6 +230,36 @@ export async function startCourier(host: HTMLElement) {
   }
 
   let caption: ReturnType<typeof card> | undefined;
+  let story: ReturnType<typeof message> | undefined;
+  const guided=!gait && !params.has('free');
+  let frozen=false, released=false;
+  const told=konec();
+  function advance(dt:number) {
+    guide.advance(dt);
+    riding=guide.started;
+    seconds=2+guide.elapsed;
+    if(guide.ended)told(guide,true);
+  }
+  function hold(pause:boolean) {
+    frozen=pause;
+    guide.release();
+    audio.suspend(pause||document.hidden||guide.ended);
+    schedule();
+  }
+  function restart() {
+    journey.reset();
+    reset();
+    hold(false);
+  }
+  function schedule(){
+    if(released)return;
+    const sleep=frozen||document.hidden||paused||guide.ended;
+    if(sleep) {
+      calm.rest();
+      calm.begin(performance.now());
+    } else calm.wake();
+    renderer.setAnimationLoop(sleep?null:loop);
+  }
   pose(2,true);
   atFire(2, 2, true);
   for (const map of Object.values(assets.maps)) renderer.initTexture(map);
@@ -197,32 +273,64 @@ export async function startCourier(host: HTMLElement) {
     paused = params.has('still') || params.has('hold');
     if (params.has('hold')) {
       // Let smooth start right on the approach even on a fast machine.
-      addEventListener('courier-release', () => { paused = false }, { once: true });
+      addEventListener('courier-release', () => { paused = false; schedule() }, { once: true });
     }
   }
   host.appendChild(renderer.domElement);
+  host.dataset.ready='true';
 
-  journey.bind(renderer.domElement, () => {
-    if (riding) return;
-    riding = true;
-    paused = false;
-    journey.ride.columnTime = seconds + mountTime;
-    journey.progress = Number.EPSILON;
-  }, reset);
-  caption = card(host, () =>{
-    const w = journey.watch;
-    if (!w.source)return false;
-    w.read = !w.read;
-    return true;
-  },()=>{
-    if(journey.standing&&!journey.ride.water.here&&!journey.watch.source) journey.changeSeat();
-    else if(journey.watch.source && journey.ride.speed && !journey.ride.encounters.asking)journey.target=0;
-    else journey.act();
-  },()=>journey.ride.encounters.answer(true));
-  caption(riding);
-  addEventListener('resize', () => { resize(); draw(seconds) });
+  if (guided) {
+    story=message(host,()=>guide,hold,restart,()=>told(guide,false));
+    story('',50,52);
+    controls(renderer.domElement,()=>guide,restart,life.signal,(x,y)=>{
+      if(!guide.offering&&!guide.showingHint&&!guide.atWater)return;
+      const dx=x-innerWidth*.5,dy=y-innerHeight*.5;
+      if(guide.showingHint) {
+        // Project the saddle onto the same physical scale as the photograph.
+        if(Math.hypot(dx/innerHeight+.451,dy/innerHeight+.085)<.16)guide.act();
+      } else {
+        // A tap on the actual bucket, saddle or seal is also an action.
+        const r=journey.ride,w=r.water;
+        if(guide.offering)cue.copy(letter.at);
+        else if(journey.standing&&w.served&&!w.holding){
+          cue.set(0,1.48,0).applyMatrix4(horse.mesh.matrixWorld);
+        }else if(journey.standing||journey.inSaddle){
+          cue.copy(handle);
+          cue.y-=.136;
+        }else return;
+        cue.project(camera);
+        if(cue.z>=-1&&cue.z<=1&&Math.hypot(dx-cue.x*innerWidth*.5,dy+cue.y*innerHeight*.5)<.134*innerHeight)guide.act();
+      }
+    });
+    fingers(renderer.domElement,()=>guide,life.signal,(_,y)=>guide.touched(y>innerHeight*.66),()=>{
+      cue.set(0,0,-1).applyQuaternion(camera.quaternion).setY(0).normalize().multiplyScalar(90).add(camera.position).project(camera);
+      return innerHeight*T.MathUtils.clamp(.5-.5*cue.y,.17,.4);
+    },document.querySelector<HTMLElement>('.cg-sign')??undefined);
+  } else {
+    // Keep the free field and the original named observation points.
+    journey.bind(renderer.domElement, () => {
+      if (riding) return;
+      riding = true;
+      paused = false;
+      journey.ride.columnTime = seconds + mountTime;
+      journey.progress = Number.EPSILON;
+    }, reset);
+    caption = card(host, () =>{
+      const w = journey.watch;
+      if (!w.source)return false;
+      w.read = !w.read;
+      return true;
+    },()=>{
+      if(journey.standing&&!journey.ride.water.here&&!journey.watch.source) journey.changeSeat();
+      else if(journey.watch.source && journey.ride.speed && !journey.ride.encounters.asking)journey.target=0;
+      else journey.act();
+    },()=>journey.ride.encounters.answer(true));
+    caption(riding);
+  }
+  let pendingSize = false;
+  addEventListener('resize', () => { pendingSize = true });
   addEventListener('keydown', e => {
-    if (riding) return;
+    if (guided || riding) return;
     const mark = (Object.keys(marks) as Mark[])[Number(e.key) - 1];
     if (mark) { frame(mark); draw(seconds) }
   });
@@ -236,7 +344,14 @@ export async function startCourier(host: HTMLElement) {
   // A film advances the same Journey in fixed steps, then reads the
   // freshly painted canvas. Never expose a driving interface on live rides.
   if (params.has('still')) Object.assign(window.__chrono as object, {
-    journey, record() {
+    journey,
+    tour(dt:number) {
+      if (!frozen) advance(dt);
+      draw(seconds);
+      return ear(journey.ride, journey.watch.holding);
+    },
+    guide:()=>guide,
+    record() {
       riding = paused = true; observer = undefined;
       seconds = 2+journey.time;
       draw(seconds);
@@ -245,21 +360,47 @@ export async function startCourier(host: HTMLElement) {
   });
   const frameElement = window.frameElement;
   frameElement?.addEventListener('release', () => {
+    if(guided&&!guide.ended)told(guide,false);
+    released=true;
     renderer.setAnimationLoop(null);
     audio.dispose();
     site.dispose();
     folk.dispose();
+    life.abort();
+    optics.dispose();
+    calm.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
   }, { once: true });
   frameElement?.dispatchEvent(new Event('ready'));
-  renderer.setAnimationLoop(now => {
-    const dt = last ? Math.min(.08, Math.max(0, now - last) / 1000) : 0;
-    last = now;
-    if (paused) return;
-    if (riding) journey.advance(dt);
+  document.addEventListener('visibilitychange', () => {
+    guide.release();
+    audio.suspend(document.hidden || paused || frozen || guide.ended);
+    schedule();
+  },{signal:life.signal});
+  function loop(now:number) {
+    if (paused || frozen || document.hidden || released || guide.ended || !cadence.accepts(now)) return;
+    const dt = calm.begin(now);
+    if (dt === null) return;
+    if (pendingSize) { pendingSize = false; resize() }
+    optics.spare(calm.spare,dt);
+    if(guided)advance(dt);
+    else {
+      if (riding) journey.advance(dt);
+      seconds += dt;
+    }
     audio.update(journey.ride, journey.watch.holding);
-    seconds += dt;
     draw(seconds);
-  });
+    calm.end();
+    if(guide.ended)queueMicrotask(()=>{audio.suspend(true);schedule()});
+  }
+  schedule();
+  // A telephone keeps the lighter fabrics, and the memory they save.
+  if(!pocket) {
+    let idle=0;
+    void sharpen(assets.maps,()=>new Promise(done=>{
+      const wait=()=>released?done(false):++idle%4?requestAnimationFrame(wait):done(true);
+      requestAnimationFrame(wait);
+    })).catch(e=>console.warn('Гонец · полные ткани',e));
+  }
 }

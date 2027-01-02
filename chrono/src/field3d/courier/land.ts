@@ -1,5 +1,6 @@
+import { sectors } from './sectors';
 import { canopy } from './shade';
-import { centre, ease, onDeck, relief, roadOffset, spur } from './way';
+import { centre, deckHeight, ease, onDeck, relief, roadOffset, spur } from './way';
 import type { Wardrobe } from './skins';
 import * as T from 'three';
 import { atmosphere, dice, world, type Air } from './air';
@@ -13,7 +14,7 @@ export function rise(x: number, z: number) {
   return T.MathUtils.lerp(original, relief(x, z), ease(26, 60, x));
 }
 export function surfaceHeight(x: number, z: number) {
-  if (x > 60) return onDeck(x, roadOffset(x, z)) ? -5.722 : relief(x, z);
+  if (x > 60) return onDeck(x, roadOffset(x, z)) ? deckHeight : relief(x, z);
   const track = Math.abs(x - .8 - .5 * Math.sin(.64 * z) + .08 * z + .032 * Math.sin(z * 2));
   const cut = Math.exp(-(((track - .455) * 11) ** 2));
   const lip = Math.exp(-(((track - .552) * 16) ** 2));
@@ -146,7 +147,7 @@ export function land(u: Air, maps: Wardrobe['maps']) {
         float lip=smoothstep(.16,.61,gritMask+.23*dry);
         vec3 ripple=vec3(.017*dry,0.,.025*(a-.5))*lip;
         vec3 ray=reflect(v,normalize(mix(N,vec3(0.,1.,0.),.966)+ripple));
-        float fresnel=.055+.84*pow(1.-abs(v.y),4.);
+        float fresnel=.055+.84*pow(max(0.,1.-abs(v.y)),4.);
         float openSky=smoothstep(.009,.179,ray.y+.078*lip);
         vec3 clouds=overcast(ray)*(.48+.36*lip);
         vec3 sky=mix(vec3(.139,.138,.12),clouds,openSky);
@@ -162,6 +163,12 @@ export function land(u: Air, maps: Wardrobe['maps']) {
         float r2=min(dot(d,d),dot(e,e));
         c+=vec3(.697,.282,.058)*(.73+.53*h)/(1.+1.91*r2)*(1.-smoothstep(6.,20.,r2));
         c*=1.-.82*shadow(p,vec2(-5.14,-12.55),vec2(.46,.39))-.76*shadow(p,vec2(3.95,-12.94),vec2(.52,.48));
+        // Three men on their feet about the lower fires. Dark under the
+        // soles, and a long soft shade on the side away from the flames.
+        c*=1.-.8*shadow(p,vec2(7.52,-14.81),vec2(.4,.34))-.77*shadow(p,vec2(5.48,-10.58),vec2(.38,.35));
+        c*=1.-.77*shadow(p,vec2(3.08,-9.3),vec2(.38,.34));
+        c*=1.-.46*segment(p,vec2(7.6,-14.84),vec2(9.35,-15.5),.2);
+        c*=1.-.3*segment(p,vec2(5.48,-10.5),vec2(5.53,-8.8),.2);
       }
       c*=1.-.73*shadow(p,vec2(2.,-2.6),vec2(.55,.45))-.8*shadow(p,vec2(3.85,-2.15),vec2(.41,.3));
       c*=1.-.74*shadow(p,vec2(1.91,.57),vec2(.25,.34))-.36*shadow(p,vec2(1.88,.94),vec2(.2,.17));
@@ -269,14 +276,34 @@ export function land(u: Air, maps: Wardrobe['maps']) {
     // The road winds through strips. Distant strips use the same edge
     // vertices and a coarser interior, with no cracks along their banks.
     if (xs.length===81) {
-      const distant:number[]=[];
+      const distant:number[]=[], local:number[]=[];
       const n=xs.length;
       for(let row=0;row<divisions;row++)for(let i=0;i<80;i+=4){
         const v=row*n+i;
         distant.push(v,v+n,v+4,v+n,v+n+4,v+4);
       }
-      mesh.userData={near:g.index,far:new T.Uint16BufferAttribute(distant,1)};
+      // Keep every row at both seams. Beyond the verge space samples
+      // more widely along the road, preserving the exact hoof contacts.
+      // Stitch the fine lane to the hillside by sharing every endpoint.
+      // Long triangles across a skipped midpoint can open a slit of sky.
+      const spacing=(row:number)=>Math.abs(row-divisions*.5)<35 ? 1 : 4;
+      for(let row=0;row<divisions;row++){
+        const next=spacing(row), below=spacing(row+1);
+        let a=0, b=0;
+        while(a<80 || b<80){
+          const top=row*n+a, bottom=(row+1)*n+b;
+          if(a<80 && (b===80 || a+next<=b+below)){
+            local.push(top,bottom,top+next);
+            a+=next;
+          } else {
+            local.push(top,bottom,bottom+below);
+            b+=below;
+          }
+        }
+      }
+      mesh.userData={near:new T.Uint16BufferAttribute(local,1),far:new T.Uint16BufferAttribute(distant,1)};
     }
+    else mesh.userData.select=sectors(g,5);
     group.add(mesh);
   };
   // Equal edge samples on neighbouring strips, including the old camp grid.
@@ -340,7 +367,8 @@ function crowns(u: Air) {
   }
   const g = new T.InstancedBufferGeometry();
   g.setAttribute('position', new T.IcosahedronGeometry(1).attributes.position);
-  const data = new T.InstancedInterleavedBuffer(new Float32Array(clumps), 6);
+  const source=new Float32Array(clumps);
+  const data = new T.InstancedInterleavedBuffer(source.slice(), 6).setUsage(T.DynamicDrawUsage);
   g.setAttribute('origin', new T.InterleavedBufferAttribute(data, 3, 0));
   g.setAttribute('spread', new T.InterleavedBufferAttribute(data, 3, 3));
   g.instanceCount = clumps.length / 6;
@@ -351,7 +379,7 @@ function crowns(u: Air) {
       void main(){
         branch=position;
         pos=origin+position*spread;
-        toward=(cameraPosition-pos)/spread;
+        toward=(cameraPosition-pos)/max(spread,vec3(.00001));
         gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
       }`,
     fragmentShader: atmosphere + /* glsl */ `
@@ -370,7 +398,23 @@ function crowns(u: Air) {
       }`,
   }));
   mesh.frustumCulled = false;
-  return mesh;
+  // Off-screen trees used to submit every cluster. The sphere encloses
+  // an entire crown tuft including its shader-cut gaps.
+  const bound=new T.Sphere();
+  function select(view:T.Frustum){
+    let size=0;
+    for(let i=0;i<source.length;i+=6){
+      bound.center.fromArray(source,i);
+      bound.radius=Math.max(source[i+3],source[i+4],source[i+5]);
+      if(!view.intersectsSphere(bound))continue;
+      for(let j=0;j<6;j++)data.array[size++]=source[i+j];
+    }
+    g.instanceCount=size/6;
+    mesh.visible=size>0;
+    data.clearUpdateRanges();
+    if(size){data.addUpdateRange(0,size);data.needsUpdate=true}
+  }
+  return Object.assign(mesh,{select});
 }
 
 export function wood(u: Air) {
@@ -454,6 +498,10 @@ export function wood(u: Air) {
         paint(air(vec3(.08,.069,.061)*(.57+.65*furrow),pos));
       }`,
   })));
-  wood.add(crowns(u));
-  return wood;
+  const leaves=crowns(u), trunksInFrame=sectors(stems,18);
+  wood.add(leaves);
+  return Object.assign(wood,{select(view:T.Frustum){
+    leaves.select(view);
+    wood.children[0].visible=trunksInFrame(view);
+  }});
 }

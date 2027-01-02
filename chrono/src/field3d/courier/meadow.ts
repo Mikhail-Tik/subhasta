@@ -1,3 +1,4 @@
+import { pocket } from './pocket';
 import * as T from 'three';
 import { atmosphere, dice, type Air } from './air';
 import { rise } from './land';
@@ -5,28 +6,37 @@ import { rise } from './land';
 // Folded tufts. Individual stems take the wind only above the first node.
 export function meadow(u: Air) {
   // Replay the same seed to size and then fill the final typed buffers.
-  // The camera only needs the ten row bounds and offsets after planting.
-  const rows = Array.from({ length: 10 }, () => ({ box: new T.Box3(), count: 0, end: 0 }));
-  let row = rows[0], count = 0, cursor = 0;
-  const v = new T.Vector3();
+  // A whole blade belongs to one cell, including all seven grains.
+  // Retain both the full three faces and the distant base-to-tip face.
+  const cells=new Map<number,{box:T.Box3, full:number, low:number, start:number, coarse:number, level:number}>();
+  const point=new T.Vector3();
+  let count=0, cursor=0, end=0;
   function vertex(x: number, y: number, z: number, tint: number, height: number) {
     position.setXYZ(cursor, x, y, z);
     stem.setXY(cursor, tint, height);
-    row.box.expandByPoint(v.fromBufferAttribute(position, cursor++));
+    cursor++;
   }
   function triangle(a: number, b: number, c: number) {
-    indices[row.end++] = a;
-    indices[row.end++] = b;
-    indices[row.end++] = c;
+    indices[end++] = a;
+    indices[end++] = b;
+    indices[end++] = c;
   }
   function plant(sizeOnly: boolean) {
     const rnd = dice(812);
     function blade(x: number, y: number, z: number, dx: number, dz: number, h: number, w: number, k: number, seed: boolean) {
-      if (sizeOnly) {
-        count += seed ? 26 : 5;
-        row.count += seed ? 30 : 9;
+      const key=Math.floor(x)+128*Math.floor(z);
+      let cell=cells.get(key);
+      if(!cell){
+        cell={box:new T.Box3(),full:0,low:0,start:0,coarse:0,level:-2};
+        cells.set(key,cell);
+      }
+      if(sizeOnly){
+        count+=seed?26:5;
+        cell.full+=seed?30:9;
+        cell.low+=seed?30:3;
         return;
       }
+      end=cell.start;
       const j = cursor;
       vertex(x - w, y, z, k, 0);
       vertex(x + w, y, z, k, 0);
@@ -44,6 +54,15 @@ export function meadow(u: Air) {
         vertex(a + .009 * (i % 2 ? 1 : -1), f + .021, z + dz, k * .8, h * .74);
         triangle(b, b + 1, b + 2);
       }
+      for(let i=j;i<cursor;i++)cell.box.expandByPoint(point.fromBufferAttribute(position,i));
+      if(seed){
+        for(let i=cell.start;i<end;i++)coarse[cell.coarse++]=indices[i];
+      } else {
+        coarse[cell.coarse++]=j;
+        coarse[cell.coarse++]=j+1;
+        coarse[cell.coarse++]=j+4;
+      }
+      cell.start=end;
     }
     for (let i = 0; i < 25400; i++) {
       const z = 6.9 - 26.7 * rnd() ** 2.3, x = (rnd() - .5) * (10 + Math.max(0, -z) * 2);
@@ -51,7 +70,6 @@ export function meadow(u: Air) {
       const trail = Math.abs(x - .8 - .50 * Math.sin(z * .64) + .08 * z);
       const margin = Math.min(trail - .632, Math.hypot(x - 2.8, z + 2) - 1.35, Math.hypot((x + .94) * .66, z) - .55);
       if (margin < -.38 || margin < .09 + rnd() * .54 - patch * .49 && rnd() > .08) continue;
-      row = rows[Math.max(0, Math.floor(z) + 3)];
       const k = rnd() * .69 + patch * .57, h = (.023 + .096 * patch + .07 * rnd()) * (margin < .12 ? .26 : 1) * (z < -6 ? 1.54 : 1);
       const pressure = T.MathUtils.smoothstep(margin + .14 * patch, -.13, .52);
       const lean = 1.5 * Math.sin(2.7 * z + x) + Math.sin(8 * x + z);
@@ -63,17 +81,27 @@ export function meadow(u: Air) {
     }
   }
   plant(true);
-  let size = 0;
-  for (const r of rows) { r.end = size; size += r.count }
   const position = new T.BufferAttribute(new Float32Array(count * 3), 3);
   const stem = new T.BufferAttribute(new Float32Array(count * 2), 2);
-  const indices = new Uint32Array(size);
+  const rows=[...cells.values()];
+  let size=0, far=0;
+  for(const row of rows){
+    row.start=size;
+    row.coarse=far;
+    size+=row.full;
+    far+=row.low;
+  }
+  const indices=new Uint32Array(size), coarse=new Uint32Array(far);
   plant(false);
-  for (const r of rows) r.box.expandByVector(new T.Vector3(.25, .01, .01)); // wind
   const geo = new T.BufferGeometry();
   geo.setAttribute('position', position);
   geo.setAttribute('stem', stem);
-  geo.setIndex(new T.BufferAttribute(indices, 1));
+  const active=new T.BufferAttribute(indices.slice(),1).setUsage(T.DynamicDrawUsage);
+  geo.setIndex(active);
+  const regions=rows.map(row=>({
+    box:row.box.expandByVector(new T.Vector3(.41,.74,.01)),level:row.level,
+    sets:[coarse.subarray(row.coarse-row.low,row.coarse),indices.subarray(row.start-row.full,row.start)]
+  }));
   const mesh = new T.Mesh(geo, new T.ShaderMaterial({
     uniforms: u, side: T.DoubleSide,
     vertexShader: /* glsl */ `
@@ -105,12 +133,23 @@ export function meadow(u: Air) {
     fragmentShader: atmosphere + /* glsl */ `
       varying vec3 col;
       void main(){paint(air(col,pos));}`}));
-  const frustum = new T.Frustum(), matrix = new T.Matrix4();
-  mesh.onBeforeRender = (_renderer, _scene, camera) => {
-    frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
-    let i = rows.length - 1;
-    while (i >= 0 && !frustum.intersectsBox(rows[i].box)) i--;
-    geo.setDrawRange(0, i < 0 ? 0 : rows[i].end);
-  };
-  return mesh;
+  return Object.assign(mesh,{select(view:T.Frustum,eye:T.Vector3){
+    let changed=false;
+    for(const region of regions){
+      const level=!view.intersectsBox(region.box)?-1:region.box.distanceToPoint(eye)<(pocket?1.2:3.18)?1:0;
+      if(level!==region.level){region.level=level;changed=true}
+    }
+    if(changed){
+      let size=0;
+      for(const region of regions)if(region.level>=0){
+        const draw=region.sets[region.level];
+        active.array.set(draw,size);
+        size+=draw.length;
+      }
+      active.clearUpdateRanges();
+      if(size){active.addUpdateRange(0,size);active.needsUpdate=true}
+      geo.setDrawRange(0,size);
+    }
+    return geo.drawRange.count>0;
+  }});
 }

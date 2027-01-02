@@ -7,7 +7,7 @@ import { AIR, LIGHT } from './light';
    same seat gives the painting itself, and a step aside gives the true shift of near against far. */
 export type Way = 'l' | 'p';
 type Card = { eye: number[]; at: number[]; half: number; aspect: number; rect: number[]; size: number[] };
-const files = import.meta.glob<string>('./plates/*.webp', { query: '?url&no-inline', import: 'default', eager: true });
+const files = import.meta.glob<string>('./plates/**/*.webp', { query: '?url&no-inline', import: 'default', eager: true });
 const cards = book as unknown as Record<string, Card>;
 
 /** where the dish stands and how it is blown, the same numbers as in tools/alkali/room.py */
@@ -20,8 +20,10 @@ const look = (eye: number[], at: number[], half: number, aspect: number): T.Matr
   return new T.Matrix4().multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse);
 };
 
-async function load(key: string, signal: AbortSignal): Promise<T.Texture> {
-  const r = await fetch(files[`./plates/${key}.webp`]!, { signal });
+/** a metal may have its own jar on the table; the rest of the room is common */
+const file = (key: string, own = ''): string | undefined => files[`./plates/${own}/${key}.webp`] ?? files[`./plates/${key}.webp`];
+async function load(key: string, signal: AbortSignal, own?: string): Promise<T.Texture> {
+  const r = await fetch(file(key, own)!, { signal });
   if (!r.ok) throw Error(`${key} ${r.status}`);
   const picture = await createImageBitmap(await r.blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none', imageOrientation: 'flipY' });
   const t = new T.Texture(picture as unknown as HTMLImageElement);
@@ -65,10 +67,10 @@ vec4 card(vec3 P, float forward) {
 export interface Set3 { group: T.Group; slides: Record<string, { cut: Slide; dish: Slide }>; mirror: Slide; airCut: T.Texture; airDish: T.Texture; uniforms: (key: string) => Record<string, T.IUniform>; paint: T.ShaderMaterial[] }
 
 /** the plates of one way of holding the screen, and the white models under them */
-export async function plates(way: Way, shared: Record<string, T.IUniform>, signal: AbortSignal, spill = ''): Promise<Set3> {
+export async function plates(way: Way, shared: Record<string, T.IUniform>, signal: AbortSignal, own?: string, spill = ''): Promise<Set3> {
   const slide = async (key: string): Promise<Slide> => {
-    const c = cards[key]; if (!c || !files[`./plates/${key}.webp`]) return VOID;
-    return { map: await load(key, signal), view: look(c.eye, c.at, c.half, c.aspect), rect: new T.Vector4().fromArray(c.rect) };
+    const c = cards[key]; if (!c || !file(key, own)) return VOID;
+    return { map: await load(key, signal, own), view: look(c.eye, c.at, c.half, c.aspect), rect: new T.Vector4().fromArray(c.rect) };
   };
   const names = ['back', 'lamp', 'jar', 'dish'] as const;
   const [mirror, airCut, airDish, ...rest] = await Promise.all([slide(`${way}-mirror`), load('air-cut', signal), load('air-dish', signal),

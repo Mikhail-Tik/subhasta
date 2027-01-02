@@ -3,11 +3,12 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { cited, type Thing } from '../src/znat/thing';
+import { litiy } from '../src/znat/litiy';
 import { natriy } from '../src/znat/natriy';
 import { kaliy } from '../src/znat/kaliy';
 import { PLACES } from '../src/open/places';
 
-const ALL: Thing[] = [natriy, kaliy], dir = join(__dirname, '..', 'src', 'znat');
+const ALL: Thing[] = [natriy, litiy, kaliy], dir = join(__dirname, '..', 'src', 'znat');
 describe('карточки вещей', () => {
   it('каждый файл данных проверяется здесь', () => { expect(readdirSync(dir).filter((f) => f.endsWith('.ts') && !['thing.ts', 'card.ts'].includes(f)).map((f) => f.slice(0, -3)).sort()).toEqual(ALL.map((t) => t.id).sort()); });
   for (const t of ALL) describe(t.name, () => {
@@ -28,7 +29,7 @@ describe('карточки вещей', () => {
         if (n.id === 'natriy') {
           // Урок за прямой ссылкой до включения в каталог.
           expect(n.hash).toBe('shchelochnye');
-          expect(readFileSync(join(dir, '..', 'main.ts'), 'utf8')).toContain(`location.hash === '#${n.hash}'`);
+          expect(readFileSync(join(dir, '..', 'main.ts'), 'utf8')).toContain(`#(${n.hash}|litiy|kalij)$`);
         } else expect(PLACES.some((p) => p.hash === n.hash), n.name).toBe(true);
       }
     });

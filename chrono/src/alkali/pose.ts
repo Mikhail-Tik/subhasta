@@ -23,6 +23,8 @@ export interface Moment {
   age: number; pieceAge: number;
   /** lying on the water, 0..1, and where */
   afloat: number; float: [number, number];
+  /** the slice that stays a slice: how much of it is left, 1..0, how it has turned, its middle over the water */
+  left: number; turn: number; rides: number; close: number;
   /** the bead of oil under the slice, 0..1, and its own fall in metres */
   bead: number; beadFall: number;
   /** the slice melts into a ball, 0..1; the ball */
@@ -30,7 +32,7 @@ export interface Moment {
   /** the camera: 0 over the tile, 1 over the dish; nearer to the water; the viewer's own turn of the head */
   look: number; near: number; gaze: [number, number]; yaw: number; pitch: number; time: number;
 }
-export const rest = (): Moment => ({ cut: 0, knife: 0, tip: 0, reach: 0, hold: 1, away: 0, carry: 0, fall: 0, aim: 0, age: 0, pieceAge: 0, afloat: 0, float: [0, 0], bead: 0, beadFall: 0, melt: 0, ball: null, look: 0, near: 0, gaze: [0, 0], yaw: 0, pitch: 0, time: 0 });
+export const rest = (): Moment => ({ cut: 0, knife: 0, tip: 0, reach: 0, hold: 1, away: 0, carry: 0, fall: 0, aim: 0, age: 0, pieceAge: 0, afloat: 0, float: [0, 0], left: 1, turn: 0, rides: .0006, close: 0, bead: 0, beadFall: 0, melt: 0, ball: null, look: 0, near: 0, gaze: [0, 0], yaw: 0, pitch: 0, time: 0 });
 
 const V = (x = 0, y = 0, z = 0): T.Vector3 => new T.Vector3(x, y, z);
 export const ease = (x: number): number => { const a = Math.min(1, Math.max(0, x)); return a * a * a * (a * (a * 6 - 15) + 10); };
@@ -42,14 +44,14 @@ export function seat(camera: T.PerspectiveCamera, way: Way, forward: number, asp
   const { cut, dish } = SEATS[way], L = (a: readonly number[], b: readonly number[]): T.Vector3 => V(...(a as [number, number, number])).lerp(V(...(b as [number, number, number])), forward);
   const eye = L(cut.eye, dish.eye), at = L(cut.at, dish.at); eye.z += .012 * Math.sin(Math.PI * forward);
   /* the water comes nearer while the ball runs, and the eyes go after the ball */
-  const wide = way === 'l' ? .046 : .030, gx = Math.max(-wide, Math.min(wide, m.gaze[0] * .8)), gy = Math.max(-.004, Math.min(.050, m.gaze[1] * .8));
-  at.lerp(V(.004 + gx, .012 + gy, DISH.water + .015), .92 * m.near); eye.lerp(V(eye.x * .8 + gx * .25, eye.y + .040 + gy * .25, eye.z + .002), m.near);
+  const wide = way === 'l' ? .046 : .030, follow = .8 + .2 * m.close, gx = Math.max(-wide, Math.min(wide, m.gaze[0] * follow)), gy = Math.max(-.004 - .018 * m.close, Math.min(.050, m.gaze[1] * follow));
+  at.lerp(V(.004 * (1 - m.close) + gx, .012 * (1 - m.close) - .003 * m.close + gy, DISH.water + .015 - .0095 * m.close), .92 * m.near); eye.lerp(V(eye.x * .8 + gx * .25, eye.y + .040 + gy * .25, eye.z + .002), m.near);
   /* and nearer to the fresh cut, to see it shine and go dull */
   const close = ease(m.tip) * (1 - ease(forward * 2.2)); at.lerp(V(-.005, -.170, .0130), .75 * close); eye.lerp(at, .08 * close);
   const from = eye.clone().sub(at), breath = .0016;
   from.applyAxisAngle(Z, m.yaw + breath * Math.sin(m.time * .61)); const side = V().crossVectors(from, Z).normalize(); from.applyAxisAngle(side, m.pitch + breath * .7 * Math.sin(m.time * .83 + 1));
   camera.up.copy(Z); camera.position.copy(at).add(from); camera.lookAt(at);
-  let half = Math.tan(T.MathUtils.degToRad(mix(cut.fov, dish.fov, forward) / 2)) * (1 - (way === 'l' ? .36 : .22) * m.near) * (1 - .20 * close);
+  let half = Math.tan(T.MathUtils.degToRad(mix(cut.fov, dish.fov, forward) / 2)) * (1 - (way === 'l' ? .36 : .22) * m.near) * (1 - (way === 'l' ? .50 : .56) * m.near * m.close) * (1 - .20 * close);
   if (way === 'p') half = Math.min(half, .345 / aspect);
   camera.fov = T.MathUtils.radToDeg(2 * Math.atan(half)); camera.aspect = aspect; camera.near = .008; camera.far = 6; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
 }
@@ -89,9 +91,9 @@ export function place(h: Hero, way: Way, m: Moment, shared: Record<string, T.IUn
   const centre = centre0.clone().lerp(hand, k1); centre.z += .020 * Math.sin(Math.PI * k1) * (1 - k1 * .5); centre.lerp(V(OVER.x + m.aim, OVER.y, OVER.z), k2); centre.x += m.aim * .35 * (1 - k2) * k1; centre.z += .012 * Math.sin(Math.PI * k2);
   const held = jawTurn.clone().multiply(lies0.clone().invert()).multiply(down), along = V(0, 0, 1).applyQuaternion(jawTurn);
   if (m.carry > 0 || m.fall > 0) { at.copy(core).applyQuaternion(held).negate().add(centre); at.z -= m.fall; q.copy(held);
-    if (m.afloat > 0) { const flat2 = V(1, 0, 0).applyQuaternion(held), up = new T.Quaternion().setFromUnitVectors(flat2, V(.08 * Math.sin(m.time * 9), .10, 1).normalize()).multiply(held); q.slerp(up, ease(m.afloat)); at.copy(core).applyQuaternion(q).negate().add(V(m.float[0], m.float[1], DISH.water + mix(.0006, .0024, m.melt))); } } else { at.copy(on); q.copy(onTurn); }
-  h.piece.position.copy(at); h.piece.quaternion.copy(q); h.piece.visible = m.melt < 1;
-  h.piece.scale.setScalar(1); h.pieceGround.value = m.carry > .02 ? -1 : TILE.top;
+    if (m.afloat > 0) { const flat2 = V(1, 0, 0).applyQuaternion(held), up = new T.Quaternion().setFromUnitVectors(flat2, V(...(m.close > 0 ? [.20 + .13 * Math.sin(m.time * 2.1) + .05 * Math.sin(m.time * 5.3), .02 + .12 * Math.sin(m.time * 1.5 + 1), 1] as const : [.08 * Math.sin(m.time * 9), .10, 1] as const)).normalize()).multiply(held); q.slerp(up, ease(m.afloat)); if (m.turn) q.premultiply(new T.Quaternion().setFromAxisAngle(Z, m.turn)); at.copy(core).multiplyScalar(m.left).applyQuaternion(q).negate().add(V(m.float[0], m.float[1], DISH.water + mix(m.rides, .0024, m.melt))); } } else { at.copy(on); q.copy(onTurn); }
+  h.piece.position.copy(at); h.piece.quaternion.copy(q); h.piece.visible = m.melt < 1 && m.left > .03; h.eaten.value = 1 - m.left; h.wade.value = m.close > 0 ? m.afloat : 0; h.washed.value = Math.min(1, (1 - m.left) / .07);
+  h.piece.scale.setScalar(Math.max(.03, m.left)); h.pieceGround.value = m.carry > .02 ? -1 : TILE.top;
 
   /* the tweezers: first they keep the stick from rolling, then they come for the slice, then they carry it */
   const r = ease(m.reach), stickGrip = V(.0165, 0, .0004).applyQuaternion(stickTurn).add(CENTRE), b = V(0, -1, 0).applyQuaternion(stickTurn), first = basis(b, V(-.36, .42, .83));

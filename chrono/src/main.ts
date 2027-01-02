@@ -2381,9 +2381,9 @@ if (host && /^#gagarin(-1961)?$/.test(location.hash)) {
 } else if (host && location.hash === '#mendeleev-son') {
   /* «Менделеев, 1869»: the dream of the table (board MEN-1) */
   import('./mendeleev').then((m) => m.mendeleev(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Сон не открылся. Обновите страницу.'; });
-} else if (host && location.hash === '#shchelochnye') {
+} else if (host && /^#(shchelochnye|litiy|kalij)$/.test(location.hash)) {
   /* the alkali metals at Mendeleev's lamp (src/alkali): behind its address until it is accepted */
-  import('./alkali').then((m) => m.alkali(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Опыт не открылся. Обновите страницу.'; });
+  import('./alkali').then((m) => m.alkali(host, location.hash.slice(1))).catch((e: unknown) => { console.error(e); host.textContent = 'Опыт не открылся. Обновите страницу.'; });
 } else if (host) {
   /* the cartridge: its core first — the film is drawn from it — and its shelves when something asks for them, files beside the page */
   const era = window.__CHRONO_ERA && ERAS.eras[window.__CHRONO_ERA] ? window.__CHRONO_ERA : ERAS.default;
