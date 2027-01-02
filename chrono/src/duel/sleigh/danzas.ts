@@ -12,16 +12,16 @@ import skinUrl from './danzas-skin.webp?url&no-inline';
    engineers': dark green, the band black, red piping, no cockade before 1844. The grey coat, its cape, the fur collar and the white kerchief on his
    left arm are a reconstruction. */
 type Stuff = 'skin' | 'eye' | 'band' | 'crown' | 'piping' | 'peak' | 'hair' | 'moustache' | 'stock' | 'coat' | 'cape' | 'beaver' | 'linen' | 'glove' | 'boot' | 'button' | 'trousers';
-interface Part { stuff: Stuff; n: number; count: number; min: number[]; size: number[]; position: number; normal: number; sky: number; uv: number; bone: number; weight: number; index: number }
+interface Part { stuff: Stuff; n: number; count: number; min: number[]; size: number[]; position: number; normal: number; sky: number; uv: number; bone: number; weight: number; index: number; /** how many of the points' numbers after the whole ones draw him far off */ far: number }
 const KIND: Record<Stuff, number> = { skin: 1, eye: 2, band: 3, crown: 4, piping: 5, peak: 6, hair: 7, moustache: 8, stock: 9, coat: 10, cape: 11, beaver: 12, linen: 13, glove: 14, boot: 15, button: 16, trousers: 17 };
 /** colour at the root and at the tip, how long, how much curl, how wide a tuft, metres */
 const FURS: Partial<Record<Stuff, { root: number; tip: number; long: number; curl: number; tuft: number; lie: number; shells: number }>> = {
   hair: { root: 0x2c1c11, tip: 0x7a5a3c, long: .009, curl: .15, tuft: .0026, lie: 1, shells: 7 }, moustache: { root: 0x3c2817, tip: 0x94714c, long: .0070, curl: .1, tuft: .0019, lie: 1, shells: 7 },
-  beaver: { root: 0x15100c, tip: 0x54453a, long: .019, curl: .25, tuft: .0040, lie: .6, shells: 11 },
+  beaver: { root: 0x15100c, tip: 0x54453a, long: .019, curl: .25, tuft: .0040, lie: .6, shells: 9 },
 };
 interface Bones { readonly J: V[]; readonly W: Q[]; readonly X: V[]; readonly i: Record<string, number> }
 
-export interface Friend { readonly meshes: T.Mesh[]; /** he is put together anew by the bones of him who walks */ tick(rig: Bones, place: T.Matrix4, seen: boolean): void; dispose(): void }
+export interface Friend { readonly meshes: T.Mesh[]; /** he is put together anew by the bones of him who walks */ tick(rig: Bones, place: T.Matrix4, seen: boolean, /** metres from the eye */ off: number): void; /** for the picture of shadows fewer triangles do, but for the cap and the cape, whose edges are seen */ plain(on: boolean): void; dispose(): void }
 export async function friend(uniforms: Record<string, T.IUniform>): Promise<Friend> {
   const [packed, tone] = await Promise.all([fetch(binUrl).then((r) => r.arrayBuffer()), new T.TextureLoader().loadAsync(skinUrl)]); tone.colorSpace = T.SRGBColorSpace; tone.anisotropy = 4;
   const b = new Uint8Array(packed), raw = b[0] === 0x1f && b[1] === 0x8b ? await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : packed;
@@ -108,13 +108,16 @@ export async function friend(uniforms: Record<string, T.IUniform>): Promise<Frie
     const g = new T.InstancedBufferGeometry(), q = new Uint16Array(raw, p.position, p.n * 4), pos = new Float32Array(p.n * 3); for (let i = 0; i < p.n; i++) for (let k = 0; k < 3; k++) pos[i * 3 + k] = p.min[k]! + q[i * 4 + k]! / 65535 * p.size[k]!;
     const coarse = p.stuff === 'coat' || p.stuff === 'cape' ? 1000 : 10000, u0 = new Int16Array(raw, p.uv, p.n * 2), uv = new Float32Array(p.n * 2); for (let i = 0; i < uv.length; i++) uv[i] = u0[i]! / coarse;
     g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('facing', new T.BufferAttribute(new Int8Array(raw, p.normal, p.n * 4), 4, true)); g.setAttribute('sky4', new T.BufferAttribute(new Uint8Array(raw, p.sky, p.n * 4), 4, true)); g.setAttribute('uv', new T.BufferAttribute(uv, 2));
-    g.setAttribute('bone', new T.BufferAttribute(new Uint8Array(raw, p.bone, p.n * 4), 4)); g.setAttribute('weight', new T.BufferAttribute(new Uint8Array(raw, p.weight, p.n * 4), 4, true)); g.setIndex(new T.BufferAttribute(new Uint16Array(raw, p.index, p.count), 1)); g.instanceCount = 1;
-    for (const m of [cloth(p.stuff), ...(FURS[p.stuff] ? [fur(p.stuff)] : [])]) { const shells = m.transparent, geo = shells ? g.clone() : g; if (shells) (geo as T.InstancedBufferGeometry).instanceCount = m.uniforms.shells!.value as number; const o = new T.Mesh(geo, m); o.frustumCulled = false; o.name = `danzas-${p.stuff}`; if (shells) { o.renderOrder = 4; o.userData.noShadow = true; } else { const d = shadow(p.stuff); o.userData.depth = d; rubbish.push(d); } meshes.push(o); rubbish.push(geo, m); }
+    g.setAttribute('bone', new T.BufferAttribute(new Uint8Array(raw, p.bone, p.n * 4), 4)); g.setAttribute('weight', new T.BufferAttribute(new Uint8Array(raw, p.weight, p.n * 4), 4, true)); g.setIndex(new T.BufferAttribute(new Uint16Array(raw, p.index, p.count + p.far), 1)); g.instanceCount = 1;
+    for (const m of [cloth(p.stuff), ...(FURS[p.stuff] ? [fur(p.stuff)] : [])]) { const shells = m.transparent, geo = shells ? g.clone() : g; if (shells) (geo as T.InstancedBufferGeometry).instanceCount = m.uniforms.shells!.value as number; const o = new T.Mesh(geo, m); o.frustumCulled = false; o.name = `danzas-${p.stuff}`; o.userData.part = [p.count, p.far]; geo.setDrawRange(0, p.count); if (shells) { o.renderOrder = 4; o.userData.noShadow = true; } else { const d = shadow(p.stuff); o.userData.depth = d; rubbish.push(d); } meshes.push(o); rubbish.push(geo, m); }
   }
   const A = new T.Matrix4(), B = new T.Matrix4(), q = new T.Quaternion(), spot = new T.Vector3();
-  return { meshes, tick(rig, place, seen): void {
-    for (const o of meshes) o.visible = seen; if (!seen) return;
+  let far = false;
+  return { meshes, tick(rig, place, seen, off): void {
+    const was = far; far = off > (was ? 11.5 : 12.5); if (far !== was) for (const o of meshes) { const [whole, few] = o.userData.part as [number, number]; o.geometry.setDrawRange(far ? whole : 0, far ? few : whole); }
+    for (const o of meshes) o.visible = seen && !(far && (o.userData.noShadow || (o.userData.part as number[])[1] === 0)); if (!seen) return;
     table.bones.forEach((name, k) => { const i = rig.i[name]!, w = rig.W[i]!, x = rig.X[i]!, j = rot(w, rig.J[i]!); A.makeRotationFromQuaternion(q.set(...w)).setPosition(x[0] - j[0], x[1] - j[1], x[2] - j[2]); B.multiplyMatrices(place, A).multiply(stance[k]!); const e = B.elements; bones.value[k * 3]!.set(e[0]!, e[4]!, e[8]!, e[12]!); bones.value[k * 3 + 1]!.set(e[1]!, e[5]!, e[9]!, e[13]!); bones.value[k * 3 + 2]!.set(e[2]!, e[6]!, e[10]!, e[14]!); });
     LIMBS.forEach(([name, r], k) => { const x = rig.X[rig.i[name]!]!; spot.set(x[0], x[1], x[2]).applyMatrix4(place); limbs.value[k]!.set(spot.x, spot.y, spot.z, r); });
-  }, dispose(): void { for (const r of rubbish) r.dispose(); } };
+  }, plain(on): void { if (!far) for (const o of meshes) if (!/band|crown|peak|cape|linen/.test(o.name)) { const [whole, few] = o.userData.part as [number, number]; o.geometry.setDrawRange(on ? whole : 0, on ? few : whole); } },
+  dispose(): void { for (const r of rubbish) r.dispose(); } };
 }

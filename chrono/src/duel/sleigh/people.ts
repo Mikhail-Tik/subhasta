@@ -78,7 +78,7 @@ export class Passer {
       }
     }
     const G = this.group, c = Math.cos(yaw), s = Math.sin(yaw), x = p.at[0] * rig.size, z = p.at[2] * rig.size; this.here.set(from[0] + x * c + z * s, 0, from[1] - x * s + z * c); const y = this.floor(this.here.x, this.here.z); this.here.y = y + 1;
-    G.visible = seen(this.here); if (!G.visible) return; const far = eye.distanceTo(this.here); man.look(far < 14 ? 1 : 2); for (const [o, fine, plain] of this.fine) o.geometry = far < 10 ? fine : plain[Math.min(man.view, plain.length - 1)]!;
+    G.visible = seen(this.here); if (!G.visible) return; const far = eye.distanceTo(this.here); if (!this.told.sling) man.look(far < 9 ? 1 : 2); for (const [o, fine, plain] of this.told.sling ? [] : this.fine) o.geometry = far < 7.5 ? fine : plain[Math.min(man.view, plain.length - 1)]!;
     G.position.set(from[0], y - .02, from[1]); G.rotation.set(0, yaw, 0);
     /* he hears: the eyes go first, then the head, then the breast; and he turns his whole self a little when he has stopped */
     /* the wind and the snow make him frown; a friend's voice lifts the brows, and then he is glad */ { const f = this.dressed.person.mood.uFeel.value, wonder = this.care * Math.max(0, 1 - this.called / 1.6); if (this.heed) this.called += dt; const glad = this.told.sling ? this.care * smooth(.6, 2.2, this.called) * (.36 + .10 * Math.sin(time * .7)) : 0; f.set(glad, this.told.sling ? .10 : .16, .24 + .5 * wonder, 0); }

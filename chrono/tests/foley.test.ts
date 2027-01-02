@@ -12,7 +12,8 @@ const ROOT = join(__dirname, '..', '..'), DIR = join(ROOT, 'docs', 'audio', 'fol
 const kit = JSON.parse(readFileSync(join(DIR, 'foley.json'), 'utf8')) as { strikes: Record<string, { what: string; at: [number, number][] }>; beds: Record<string, { what: string; at: [number, number] }> };
 const duel = JSON.parse(readFileSync(join(DIR, 'duel', 'foley.json'), 'utf8')) as typeof kit;
 const river = JSON.parse(readFileSync(join(DIR, 'river', 'foley.json'), 'utf8')) as typeof kit, station = JSON.parse(readFileSync(join(DIR, 'station', 'foley.json'), 'utf8')) as typeof kit;
-const both = [kit, duel, river, station];
+const sleigh = JSON.parse(readFileSync(join(DIR, 'sleigh', 'foley.json'), 'utf8')) as typeof kit;
+const both = [kit, duel, river, station, sleigh];
 const rights = JSON.parse(readFileSync(join(ROOT, 'data', 'research', 'rights', 'sounds.json'), 'utf8')) as { sounds: { item: string; by: string; rights: string; used: string[] }[] };
 
 describe('набор живых звуков', () => {
@@ -29,7 +30,7 @@ describe('набор живых звуков', () => {
   it('у каждого звука сказано, тот ли это предмет, и ни один не сложен из двух записей', () => {
     for (const [k, v] of both.flatMap((p) => [...Object.entries(p.strikes), ...Object.entries(p.beds)])) { expect(['thing', 'like'], k).toContain((v as { true?: string }).true); expect((v as { recorded?: string }).recorded, k).toBeTruthy(); }
   });
-  it('каждый набор легче 2,2 мегабайта', () => { for (const p of ['', 'duel', 'river', 'station']) expect(readFileSync(join(DIR, p, 'strikes.mp3')).length + readFileSync(join(DIR, p, 'beds.mp3')).length, p).toBeLessThan(2.2e6); });
+  it('каждый набор легче 2,2 мегабайта', () => { for (const p of ['', 'duel', 'river', 'station', 'sleigh']) expect(readFileSync(join(DIR, p, 'strikes.mp3')).length + readFileSync(join(DIR, p, 'beds.mp3')).length, p).toBeLessThan(2.2e6); });
 });
 
 describe('наборы для Крещения и Торжка', () => {
@@ -44,7 +45,7 @@ describe('наборы для Крещения и Торжка', () => {
     for (const p of [river, station]) { let end = 0; for (const [k, v] of Object.entries(p.strikes)) for (const [a, d] of v.at) { expect(a, k).toBeGreaterThan(end + .05); end = a + d; } }
   });
   it('у каждой замены сказано, что нужно вместо неё', () => {
-    for (const p of [river, station]) for (const [k, v] of [...Object.entries(p.strikes), ...Object.entries(p.beds)]) if ((v as { true?: string }).true === 'like') expect((v as { recorded?: string }).recorded, k).toMatch(/нуж(ен|на|но|ны)/);
+    for (const p of [river, station, sleigh]) for (const [k, v] of [...Object.entries(p.strikes), ...Object.entries(p.beds)]) if ((v as { true?: string }).true === 'like') expect((v as { recorded?: string }).recorded, k).toMatch(/нуж(ен|на|но|ны)/);
   });
 });
 
