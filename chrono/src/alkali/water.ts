@@ -42,6 +42,10 @@ void main() {
   vec2 floor0 = r0.xy / max(-r0.z, .2) * deep, floor1 = r1.xy / max(-r1.z, .2) * deep;
   vec3 Q = P + vec3((floor1 - floor0) * .8, 0.);
   Q.xy *= min(1., ${(DISH.r - DISH.wall - .0004).toFixed(4)} / max(length(Q.xy), 1e-4));
+  ${spill ? `/* The still plate contains a second waterline. With the live meniscus,
+     bend the bottom inward where the far wall would be seen through it. */
+  float rad = length(Q.xy), upturn = max(0., rad - .059);
+  Q.xy *= mix(1., min(1., (.059 + upturn / (1. + 29. * upturn)) / max(rad, .001)), smoothstep(-.2, .5, dot(i.xy, unit(P).xy)));` : ''}
   vec3 under = both(Q, forward).rgb;
   /* a swell gathers the lamp on the floor, a hollow spreads it */
   vec2 b = x + floor1, t = b + unit(vec3(FLAME.xy - b, 0.)).xy * deep * .95;

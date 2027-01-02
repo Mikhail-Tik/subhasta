@@ -84,6 +84,17 @@ vec3 litGlass(vec3 base, vec3 p) {
   float luma = dot(base, vec3(.51,.42,.07));
   float fall = .009 / (.001 + dot(d,d));
   vec3 glint = vec3(.95,.26,1.) * (.03 + 1.9 * luma) * (shine + rim * .32);
+  // At the inside wall the water climbs to a fine line, lit by the
+  // lamp, the window and the flame. Keep the outer face of the glass.
+  float rise = p.z - ${DISH.water};
+  float inner = step(0.,rise) * (1. - smoothstep(.0915,.092,length(p.xy))) * (1. - smoothstep(.0013,.004,rise));
+  float wet = rise - .00057 - .00007 * sin(206.*p.x);
+  float arc = .46 + 1.4 * exp(-4. * a * a) + .24 * sin(64.*p.x + 20. * p.y);
+  vec3 hue = vec3(.73,.40,.20) + .65 * source.w * lilac;
+  vec3 seam = max(base,.052 * hue);
+  seam *= 1. - .84 * exp(-sq((wet - .00037) / .00036));
+  seam += (.10 * hue + vec3(.072,.096,.13)) * exp(-sq(wet/.0002)) * max(.21,arc);
+  base = mix(base, seam, inner);
   return mix(base, litRoom(base,p), .22) + source.w * fall * glint * .32;
 }
 /* Capillary waves shorter than the pool grid. Radial slopes spread from
@@ -113,14 +124,16 @@ vec3 litWater(vec3 base, vec3 p, vec3 ray, float ripple) {
   float contact = smoothstep(.8,1.45, radius / pulse.w);
   float rim = exp(-abs(radius - pulse.w) * 4900.);
   vec3 under = base * vec3(.61,.70,.87) * (.19 + .81 * contact);
-  float line = smoothstep(.082,.091,length(p.xy)) * (.25 + .45 * sin(1700. * length(p.xy)));
-  vec3 edge = vec3(.065,.051,.089) * line * (.35 + .6 * ray.z);
+  float inset = ${(DISH.r - DISH.wall).toFixed(4)} - length(p.xy);
+  float wet = exp(-inset*625.);
+  vec3 edge = (vec3(.08,.052,.031) + source.w * lilac * .061) * wet * (.33 + ray.z * .66);
+  edge += vec3(.13,.094,.072) * exp(-sq((inset-.0015) / .00062)) * smoothstep(.58,.87,ray.z);
   if (pulse.z == 3.) {
     float spread = 1. - smoothstep(.018,.095,radius + .006 * sin(210.*p.x + ray.z*6.));
     base += vec3(.68,.005,.16) * (.26 + spread);
     under += vec3(.68,.005,.16) * (.26 + spread);
   }
-  return mix(base,under,source.w) + source.w * (edge + glint * contact * .87 + lilac * (rim * .82 + fall * (.062 + .045 * ripple + .21 * base.r) * contact));
+  return mix(base,under,source.w) + edge + source.w * (glint * contact * .87 + lilac * (rim * .82 + fall * (.062 + .045 * ripple + .21 * base.r) * contact));
 }
 vec3 litMetal(vec3 base, vec3 n, vec3 v) {
   vec3 r = reflect(-v,n);
