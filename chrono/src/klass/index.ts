@@ -14,6 +14,8 @@ import { onShelf, playable, sceneOf } from './scenes';
 import { stage } from './stage';
 import { load, save } from './store';
 
+const historyCases:Readonly<Record<string,string>>={nalog:'work/france/8',verf:'work/yards/38',ekaterina:'work/coast/73'};
+const historyYear='<a class="kl-year" href="#istoria"><b>История · 8 класс</b><span>Все 102 урока, мастерская и карта 1812 года →</span></a>';
 const QUARTERS: readonly Quarter[] = [1, 2, 3, 4];
 const ALL = 'Все';
 /** Честная строка вместо сцены, которой нельзя править пальцем. */
@@ -56,13 +58,14 @@ export async function klass(host: HTMLElement): Promise<void> {
     const pills = QUARTERS.map((n) => `<button data-q="${n}" aria-pressed="${n === S.q}">${n}-я четверть</button>`).join('');
     const tabs = [ALL, ...SUBJECTS].map((s) => `<button data-s="${s}" aria-pressed="${s === S.subject}">${s}</button>`).join('');
     const cards = ready.map((x) => `<a class="kl-card" href="${to(`urok-${x.id}`)}"><img src="${x.picture}" alt="${esc(x.alt)}"><h3>${t(x.title)}</h3><p class="dim small">${x.subject}. ${t(x.you)}</p>${playable(sceneOf(x)) ? '' : `<p class="small">${ON_DESK}</p>`}</a>`).join('');
-    const rows = later.map((x) => `<a class="kl-row" href="${to(`urok-${x.id}`)}"><span class="dim">${x.subject}</span><span>${t(x.title)}</span><span class="dim small">${x.state}</span></a>`).join('');
+    const rowsFor = (enabled:boolean) => later.filter(x=>Boolean(historyCases[x.id])===enabled).map((x) => `<a class="kl-row" href="${to(`urok-${x.id}`)}"><span class="dim">${x.subject}</span><span>${t(x.title)}</span><span class="dim small">${historyCases[x.id]?'Открыть сюжет':x.state}</span></a>`).join('');
+    const rows=rowsFor(false), now=rowsFor(true);
     const list = edit ? editor(here, hidden)
-      : `${cards ? `<div class="kl-cards">${cards}</div>` : ''}${rows ? `<div class="kl-plan"><h2>${cards ? 'Позже в этой четверти' : 'Эту четверть соберём позже'}</h2>${rows}</div>` : ''}`;
+      : `${cards ? `<div class="kl-cards">${cards}</div>` : ''}${now ? `<div class="kl-plan"><h2>История</h2>${now}</div>` : ''}${rows ? `<div class="kl-plan"><h2>${cards || now ? 'Позже в этой четверти' : 'Эту четверть соберём позже'}</h2>${rows}</div>` : ''}`;
     m.innerHTML = `<div class="kl-top"><h1>8 класс</h1><div class="kl-quarters" role="group" aria-label="Четверть">${pills}</div>
       <div class="kl-line"><div class="kl-subjects" role="group" aria-label="Предмет">${tabs}</div>${S.shared ? '' : `<button class="kl-quiet" data-edit>${edit ? 'Готово' : 'Изменить порядок'}</button>`}</div>
       ${S.shared ? '<div class="kl-line"><p class="dim">Порядок вашего учителя</p><button class="kl-quiet" data-drop>Обычный порядок</button><button class="kl-quiet" data-take>Оставить у себя</button></div>' : ''}</div>
-      ${list}${here.length || edit ? '' : `<p class="kl-none dim">По этому предмету в ${S.q}-й четверти уроков пока нет.</p>`}`;
+      ${!edit && (S.subject === 'История' || (S.subject===ALL&&!S.shared)) ? historyYear : ''}${list}${here.length || edit ? '' : `<p class="kl-none dim">По этому предмету в ${S.q}-й четверти уроков пока нет.</p>`}`;
     on('.kl-quarters [data-q]', (e) => { S.q = +e.dataset.q! as Quarter; S.open = ''; home(); $(`[data-q="${S.q}"]`).focus({ preventScroll: true }); });
     on('[data-s]', (e) => { S.subject = e.dataset.s!; S.open = ''; home(); $(`[data-s="${S.subject}"]`).focus({ preventScroll: true }); });
     on('[data-edit]', () => { S.edit = !S.edit; S.open = ''; home(); $('[data-edit]').focus({ preventScroll: true }); });
@@ -140,6 +143,11 @@ export async function klass(host: HTMLElement): Promise<void> {
   const back = (q: Quarter): string => `<a class="kl-back" href="${KLASS}">← 8 класс, ${q}-я четверть</a>`;
   function lesson(x: Lesson | Plan): void {
     S.q = order().slots.find((s) => s.id === x.id)?.q ?? x.q;
+    if (!isLesson(x) && historyCases[x.id]) {
+      m.innerHTML = `${back(S.q)}<div class="kl-stack"><p class="dim">История</p><h1>${t(x.title)}</h1>
+      <p class="kl-lead">${t(x.goal)}</p><a class="kl-btn kl-main" href="#istoria/${historyCases[x.id]}">Начать</a>${historyYear}</div>`;
+      return;
+    }
     if (!isLesson(x)) {
       m.innerHTML = `${back(S.q)}<div class="kl-stack"><p class="dim">${x.subject}</p><h1>${t(x.title)}</h1><p class="kl-lead">${t(x.goal)}</p><p class="dim">${x.state}. Задать этот урок пока нельзя.</p></div>`;
       return;
@@ -148,7 +156,7 @@ export async function klass(host: HTMLElement): Promise<void> {
       ['Сколько идёт', `Сцена ${x.minutes}. Потом, по желанию, ${count(x.tasks.length, 'задание', 'задания', 'заданий')}`], ['Состояние сегодня', x.state]];
     const scene = sceneOf(x), hero = `<img class="kl-hero" src="${x.picture}" alt="${esc(x.alt)}">`, live = playable(scene);
     m.innerHTML = `${back(S.q)}${live ? `<a href="${to(`scena-${x.id}`)}" tabindex="-1" aria-hidden="true">${hero}</a>` : hero}<div class="kl-two"><div class="kl-stack"><p class="dim">${x.subject}</p><h1>${t(x.title)}</h1><p class="kl-lead">${t(x.you)}</p>
-      ${live ? '' : `<p>${scene ? ON_DESK : x.state}</p>`}<div class="kl-acts">${live ? `<a class="kl-btn kl-main" href="${to(`scena-${x.id}`)}">Начать</a>` : ''}<button data-give>Задать классу</button>${x.paper ? `<a class="kl-btn" href="${to(`list-${x.id}`)}">Лист учителя</a>` : ''}</div><div data-given></div></div>
+      ${live ? '' : `<p>${scene ? ON_DESK : x.state}</p>`}<div class="kl-acts">${live ? `<a class="kl-btn kl-main" href="${to(`scena-${x.id}`)}">Начать</a>` : ''}<button data-give>Задать классу</button>${x.paper ? `<a class="kl-btn" href="${to(`list-${x.id}`)}">Лист учителя</a>` : ''}</div><div data-given></div>${x.id==='gonets'?'<a class="kl-year" href="#istoria/94">Карта, донесение и газета →</a>':''}</div>
       <dl>${facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${t(b)}</dd></div>`).join('')}</dl></div>`;
     on('[data-give]', () => give($('[data-given]'), x.code, `Урок «${x.title}»`));
   }
@@ -256,7 +264,7 @@ export async function klass(host: HTMLElement): Promise<void> {
         ${r.length ? `<button data-pop="${code}">Убрать последний код</button>` : `<button data-off="${code}">Убрать из списка</button>`}</div></div></article>`;
     };
     const ticks = LESSONS.map((x) => `<label class="kl-tick"><input type="checkbox" value="${x.id}" ${prep.includes(x.id) ? 'checked' : ''}><span>${t(x.title)} <span class="dim small">${x.subject}</span></span></label>`).join('');
-    m.innerHTML = `<section><h1>Учителю</h1><p class="dim kl-under">Имён здесь нет, они остаются в вашем журнале. Всё хранится только в этом браузере.</p>
+    m.innerHTML = `<section><h1>Учителю</h1><a class="kl-year" href="#istoria/teacher"><b>История</b><span>Планы занятий и листы для класса →</span></a><p class="dim kl-under">Имён здесь нет, они остаются в вашем журнале. Всё хранится только в этом браузере.</p>
       <div class="kl-box"><h3>Коды учеников</h3><div class="kl-ask"><label><span class="dim small">Один или сразу несколько</span><input data-a autocomplete="off" placeholder="${resultCode(LESSONS[0]!.code, 31)}"></label><button class="kl-main" data-add>Добавить</button></div><p class="small" data-note role="status">${esc(note)}</p></div>
       ${saved.given.length ? saved.given.map(block).join('') : `<p class="kl-none">Пока ничего не задано. <a href="${KLASS}">Выбрать урок</a></p>`}</section>
       <section><h2>Подготовка к контрольной</h2><p class="dim kl-under">Отметьте пройденные уроки. Из их заданий соберётся одно.</p><div>${ticks}</div><button class="kl-main" data-make>Собрать задание</button><p class="small" data-say role="status"></p><div data-prep></div></section>`;

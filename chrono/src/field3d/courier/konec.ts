@@ -16,6 +16,8 @@ export function konec() {
     sent=true;
     const detail=record(g,done);
     window.dispatchEvent(new CustomEvent('urok-konec',{detail}));
-    if(window.parent!==window)window.parent.postMessage({type:'urok-konec',detail},location.origin);
+    // A local file or an offline srcdoc has no network target origin.
+    // Its same-origin container already listens to urok-konec on this window.
+    if(window.parent!==window&&location.origin!=='null')window.parent.postMessage({type:'urok-konec',detail},location.origin);
   };
 }

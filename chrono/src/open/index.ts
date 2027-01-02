@@ -64,12 +64,17 @@ async function enter(host: HTMLElement, page: HTMLElement, p: Place): Promise<vo
 }
 
 const host = document.getElementById('chrono'), service = serviceAt(location.hash);
-if (host && wantsAll(location.search) && klassAt(location.hash)) {
+const historyDesk = () => /^#istoria(?:\/|$)/.test(location.hash);
+if (host && historyDesk()) {
+  void import('../istoria').then(m => m.istoria(host)).catch((e:unknown) => {
+    console.error(e); host.textContent = 'Не удалось открыть уроки истории. Обновите страницу.';
+  });
+} else if (host && wantsAll(location.search) && klassAt(location.hash)) {
   /* «8 класс», пока только по служебному адресу `?all#8-klass`: своя страница, глобус и фильм ради неё не загружаются */
   void import('../klass').then((m) => m.klass(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Страница не открылась. Обновите её.'; });
 } else if (host && (wantsAll(location.search) || underCheck(window))) {
   void import('../main').catch((e: unknown) => { console.error(e); host.textContent = 'Страница не загрузилась. Проверьте соединение и обновите её.'; });
-  window.addEventListener('hashchange', () => { if (wantsAll(location.search) && klassAt(location.hash)) location.reload(); });
+  window.addEventListener('hashchange', () => { if (historyDesk() || (wantsAll(location.search) && klassAt(location.hash))) location.reload(); });
 } else if (host && service) {
   void service().then((open) => open(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Страница не открылась. Обновите её.'; });
   window.addEventListener('hashchange', () => location.reload());
@@ -83,7 +88,7 @@ if (host && wantsAll(location.search) && klassAt(location.hash)) {
     const next = placeAt(location.hash);
     if (!entered && next) { entered = true; void enter(host, page, next); }
     /* «Назад» из места или другой адрес: страница открывается заново */
-    else if (entered || serviceAt(location.hash)) location.reload();
+    else if (entered || historyDesk() || serviceAt(location.hash)) location.reload();
     else clean();
   });
 }

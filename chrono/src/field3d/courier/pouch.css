@@ -89,3 +89,4 @@ button.cg-bag.cp-final{width:auto;padding:0 .87em}
 .cg-pouch summary{cursor:pointer;color:var(--ochre);padding:.7em 0;border-top:1px solid #d6ae6e66}
 .cg-pouch .cp-report p{margin:.9em 0}
 .cg-pouch .cp-press,.cg-pouch .cp-reception{font-size:.94em}
+.cg-pouch .cp-lesson{display:block;padding:1em 0;color:#ffe0a0;text-underline-offset:.2em}

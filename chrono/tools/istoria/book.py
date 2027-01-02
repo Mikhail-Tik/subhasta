@@ -1,0 +1,181 @@
+"""Printable classroom set. Run node tools/istoria/materials.mjs DIR first.
+Requires ReportLab, Pillow, pypdf and Noto fonts. Does not write to docs/.
+"""
+from pathlib import Path
+import json
+import sys
+from xml.sax.saxutils import escape
+
+from reportlab.lib.colors import HexColor as color
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen import canvas
+from reportlab.platypus import Paragraph
+from pypdf import PdfReader
+
+home = Path(__file__).resolve().parents[2]
+out = Path(sys.argv[1])
+stories = json.loads((out / 'materials.json').read_text())['cases']
+fonts = Path(sys.argv[2]) if len(sys.argv)>2 else Path('/usr/share/fonts/truetype/noto')
+for name, font in [('text','NotoSans-Regular'),('bold','NotoSans-Bold'),('book','NotoSerif-Bold')]:
+    pdfmetrics.registerFont(TTFont(name,str(fonts/(font+'.ttf'))))
+W,H=A4
+L,R=42,W-42
+span=R-L
+ink='#201D19'
+dim='#554F46'
+rule='#BBAC97'
+accent='#804621'
+abc='АБВ'
+chapters={1:'Век перемен',16:'От фабрики до революции',26:'Мир за пределами Европы',
+ 35:'Рождение империи',57:'Дворцовые перевороты',63:'Власть и общество',84:'Наука и искусство',91:'От реформ до декабристов'}
+skills={'sequence':'Восстанови порядок','match':'Найди пары','find':'Выбери свидетельства'}
+
+def text(x,y,value,size=11,role='text',tone=ink,align='left'):
+    pdf.setFont(role,size)
+    pdf.setFillColor(color(tone))
+    method={'left':pdf.drawString,'right':pdf.drawRightString,'center':pdf.drawCentredString}[align]
+    method(x,y,value)
+
+def line(x,y,x2,y2,tone=rule,thickness=.55):
+    pdf.setStrokeColor(color(tone))
+    pdf.setLineWidth(thickness)
+    pdf.line(x,y,x2,y2)
+
+def para(value,y,x=L,w=span,size=11.3,role='text',tone=ink,gap=1.39):
+    style=ParagraphStyle('p',fontName=role,textColor=color(tone),fontSize=size,leading=size*gap,
+      splitLongWords=True,allowWidows=0,allowOrphans=0)
+    p=Paragraph(escape(value),style)
+    _,h=p.wrap(w,H)
+    if drawing:
+        p.drawOn(pdf,x,y-h)
+    return y-h
+
+def roundel(x,y,txt):
+    pdf.setStrokeColor(color(accent))
+    pdf.setLineWidth(.8)
+    pdf.circle(x,y,10,stroke=1,fill=0)
+    text(x,y-3.5,txt,10,'bold',accent,'center')
+
+def title(s,ans):
+    n=s['n']
+    label='Поурочный ключ' if ans else 'Рабочий лист'
+    topic='Всеобщая история' if n<=34 else 'История России'
+    page='p'+str(n)
+    pdf.bookmarkPage(page)
+    if n in chapters:
+        pdf.addOutlineEntry(chapters[n],page,level=0)
+    pdf.addOutlineEntry(str(n)+'   '+s['title'],page,level=1)
+    text(L,H-43,'ИСТОРИЯ    /    8 КЛАСС',9,'bold',accent)
+    text(L+160,H-43,topic,9,'text',dim)
+    text(R,H-43,label+'    /    '+str(n).zfill(2),10,'bold',ink,'right')
+    line(L,H-54,R,H-54,ink,.9)
+    # The illustration is the original transparent poster from the interactive collection.
+    pdf.drawImage(str(home/'src/istoria/img'/(s['exhibit']+'.webp')),R-91,H-136,width=92,height=70,
+                  preserveAspectRatio=True,mask='auto')
+    y=para(s['title'],H-68,w=span-97,size=22,role='book',gap=1.2)
+    y=para(s['at'],y-5,w=span-100,size=10.1,role='bold',tone=accent)
+    y=para(s['plan']['title'],y-6,w=span-100,size=9.8,tone=dim)
+    return min(y-15,H-152)
+
+def answer(s,top,z):
+    order=s['order']
+    y=para(s['task'],top,size=z+1.4,role='book')-9
+    for i,(cue,a,why) in enumerate(s['moves']):
+        if drawing:
+            roundel(L+12,y-11,str(i+1)+abc[order.index(i)])
+        y=para(a,y,L+34,span-34,size=z,role='bold')-3
+        y=para(why,y,L+34,span-34,size=z)-11
+    def section(y,title,body):
+        if drawing:
+            line(L,y,R,y)
+            text(L,y-18,title,9.5,'bold',accent)
+        return para(body,y-6,L+112,span-112,z)-12
+    y=section(y,'Вывод',s['end'])
+    y=section(y,'Подсказка',s['hint'])
+    y=section(y,'Обсуждение',s['discuss'])
+    if s.get('link'):
+        target=s['link']
+        if drawing:
+            pdf.linkRect('', 'p'+str(target),(L,y-25,R,y),relative=0,thickness=0)
+        y=section(y,'К уроку '+str(target),s['bridge'])
+    y=section(y,'Как проверить','Отметьте отдельно верные связи, две детали в обосновании и указание на границы вывода. Обсудите, чем проверить спорный тезис.')
+    if drawing:
+        text(L,y-10,'Основания и справки',9.2,'bold',accent)
+    return para(s['ref'],y-16,size=9.1,tone=dim,gap=1.33)
+
+def exercise(s,top,z):
+    y=para(s['intro'],top,size=z+.2)-13
+    y=para('1.   '+s['task'],y,size=z+1.25,role='book')-12
+    w=(span-26)/2
+    x=L+w+26
+    for i,j in enumerate(s['order']):
+        if drawing:
+            line(L,y,R,y)
+            text(L,y-z-5,str(i+1),z,'bold',accent)
+            text(x,y-z-5,abc[i],z,'bold',accent)
+        low=para(s['moves'][i][0],y-4,L+18,w-18,z)
+        low2=para(s['moves'][j][1],y-4,x+18,w-18,z)
+        y=min(low,low2)-9
+    if drawing:
+        line(L,y,R,y)
+        text(L,y-24,'Впиши буквы',10,'bold',accent)
+        for i in range(3):
+            x=L+110+i*75
+            text(x,y-24,str(i+1),10,'bold')
+            line(x+14,y-26,x+57,y-26,dim)
+    y=para('2.   Защити свою версию',y-44,size=z+1.25,role='book')-5
+    y=para(s['discuss']+' Используй две детали.',y,size=z)-4
+    for _ in range(4):
+        y-=22
+        if drawing:
+            line(L,y,R,y)
+    y=para('3.   Проверь границы вывода',y-15,size=z+1.25,role='book')-5
+    y=para('Чего нельзя установить по этой реконструкции? Какой источник поможет проверить твою версию?',y,size=z)-4
+    for _ in range(3):
+        y-=22
+        if drawing:
+            line(L,y,R,y)
+    return y
+
+def make(ans):
+    global pdf,drawing
+    dest=out/('teacher.pdf' if ans else 'student.pdf')
+    pdf=canvas.Canvas(str(dest),pagesize=A4,pageCompression=1,lang='ru-RU')
+    pdf.setTitle('История, 8 класс · '+('Ключи и обсуждение' if ans else '102 рабочих листа'))
+    pdf.setAuthor('ChronoGlobe')
+    pdf.showOutline()
+    scales=[]
+    for s in stories:
+        drawing=True
+        top=title(s,ans)
+        page=answer if ans else exercise
+        sz=11 if ans else 11.35
+        drawing=False
+        while page(s,top,sz)<68 and sz>9.8:
+            sz=round(sz-.15,2)
+        drawing=True
+        y=page(s,top,sz)
+        assert y>=60 and sz>=9.6,(s['n'],y,sz)
+        scales.append(sz)
+        line(L,49,R,49,dim,.7)
+        text(L,33,'ФРП «История. 5–9 классы», 2025, с. '+str(s['plan']['page'])+'    /    Учебная реконструкция',8.5,'text',dim)
+        text(R,33,'ChronoGlobe    /    '+str(s['n']),8.5,'bold',accent,'right')
+        pdf.showPage()
+    pdf.save()
+    print(dest, 'minimum size', min(scales))
+    doc=PdfReader(dest)
+    assert len(doc.pages)==102
+    for i,p in enumerate(doc.pages):
+        flat=lambda s:''.join(s.split())
+        body=flat(p.extract_text())
+        assert flat(stories[i]['title']) in body,(i+1,'title')
+        if ans:
+            for k in range(3):
+                assert str(k+1)+abc[stories[i]['order'].index(k)] in body,(i+1,k)
+        else:
+            assert 'Впишибуквы' in body and 'Поурочныйключ' not in body
+make(False)
+make(True)

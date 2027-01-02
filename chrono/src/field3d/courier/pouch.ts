@@ -64,6 +64,13 @@ export function pouch(host:HTMLElement,canvas:HTMLCanvasElement,maps:Wardrobe['m
   const story=pick('.cp-route'),way=pick('nav'),turnBack=pick('.cp-return'),action=pick('.cp-way');
   const report=pick('.cp-report');
   const comparison=pick<HTMLDetailsElement>('.cp-report details');
+  if(!window.frameElement&&location.hash==='#courier'){
+    const lesson=document.createElement('a');
+    lesson.href='#istoria/work/gazette/95';
+    lesson.textContent='Сверить две версии в типографии →';
+    lesson.className='cp-lesson';
+    comparison.append(lesson);
+  }
   comparison.ontoggle=()=>{
     if(!panel.open||report.hidden)return;
     if(!comparison.open){report.scrollTop=0;return}

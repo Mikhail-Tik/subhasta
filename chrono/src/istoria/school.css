@@ -1,0 +1,64 @@
+.hi-school{overflow-wrap:anywhere}
+.hi-school .hi-actions{margin:1.5em 0}
+.hi-school .hi-actions .hi-btn{color:#271808}
+.hi-double{display:grid;grid-template-columns:1.5fr 1fr;gap:6vw;margin-top:1em;border-top:1px solid var(--hair)}
+.hi-double aside{min-width:0}
+.hi-double aside h2{margin:1.25em 0 .7em}
+.hi-stack{display:flex;align-items:flex-start;flex-direction:column;gap:.5em;margin:0 0 1em}
+.hi-school .hi-stack a{text-align:left;justify-content:flex-start}
+.hi-timing{display:grid;grid-template-columns:minmax(70px,16%) auto;gap:1em;border-top:1px solid var(--hair);padding-top:1.2em}
+.hi-timing>b{color:var(--gold);font-size:1.16em;line-height:1.4}
+.hi-timing span{font-size:.72em}
+.hi-timing p,.hi-storage{color:var(--dim)}
+.hi-school details{border-block-start:1px solid var(--hair);padding:.55em 0}
+.hi-school summary{cursor:pointer;font-weight:650;padding:.57em 0;color:var(--gold);min-height:44px}
+.hi-layer .hi-query{margin:1.3em 0;max-width:100%;width:100%}
+.hi-layer .hi-entry{padding:1em 0;display:flex;gap:1em;line-height:1.35;border-block-start:1px solid var(--hair)}
+.hi-layer .hi-entry:hover{color:var(--gold)}
+.hi-layer.hi-board{width:100%;border:0;font-size:clamp(20px,2.1vw,38px);padding:0}
+.hi-desk{padding:5vh var(--side);display:flex;min-height:100%;flex-direction:column;justify-content:space-between;gap:1.4em}
+.hi-board h1{font:600 2.2em/1.1 var(--ht);margin:0}
+.hi-board h2{font-size:1.74em}
+.hi-board .hi-eye{font-size:.81em}
+.hi-board .hi-actions{justify-content:space-between;margin:0}
+.hi-board [role=status]{font-size:.72em}
+.hi-board .hi-split{display:flex;justify-content:space-between;align-items:center;gap:.8em;flex-direction:row}
+.hi-columns{display:grid;grid-template-columns:1fr 1fr;gap:4vw}
+.hi-columns b{margin-right:.3em;color:var(--gold)}
+.hi-school progress{display:block;margin-top:.75em;width:100%;height:.4em;border:0;background:#503929}
+.hi-school progress::-webkit-progress-bar{background:#503929}
+.hi-school progress::-webkit-progress-value{background:var(--gold)}
+.hi-school .hi-fraction{float:right;font-weight:500;color:var(--dim);margin-left:1em}
+.hi-storage{border-top:1px solid var(--hair);margin-top:2em;padding:1em 0;font-size:.92em}
+.hi-rewards a{display:flex;align-items:center;gap:1em;min-height:44px;margin:.94em 0}
+.hi-rewards svg{width:2em;height:2em;color:var(--dim)}
+.hi-rewards .hi-won svg{color:var(--gold)}
+.hi-rewards small{display:block}
+.hi-project,.hi-practice{max-width:calc(48em + 2 * var(--side))}
+.hi-project .hi-eye,.hi-practice .hi-back{margin:1.5em 0}
+.hi-project label,.hi-project small{display:block}
+.hi-project small{margin:.35em 0}
+.hi-project label{margin:2em 0}
+.hi-project textarea{width:100%;display:block;resize:vertical;min-height:5em;background:#211610;border:1px solid var(--hair);border-radius:5px;color:var(--light);font:inherit;line-height:1.5;padding:.7em}
+.hi-practice .hi-choices{margin-top:1.4em}
+.hi-print{display:none}
+@media(max-width:820px){
+ .hi-double,.hi-board .hi-columns{display:block}
+ .hi-board .hi-actions{font-size:.83em;gap:.7em}
+ .hi-school .hi-actions{gap:.8em}
+}
+@media print{
+ @page{size:A4;margin:15mm}
+ html:has(.hi-print),body:has(.hi-print){position:static!important;display:block!important;margin:0!important;padding:0!important;height:auto!important;width:auto!important;overflow:visible!important;background:white!important}
+ body:has(.hi-print)>:not(.hi-print){display:none!important}
+ .hi-print{display:block!important;background:white;color:black;font:12pt/1.36 Georgia,serif;overflow-wrap:anywhere;white-space:pre-line}
+ .hi-print header,.hi-print footer{display:block;position:static;font:10pt/1.3 Arial,sans-serif;border-bottom:1pt solid;padding:3mm 0 2mm}
+ .hi-print h1{font:bold 22pt/1.15 Georgia,serif;margin:3mm 0}
+ .hi-print h2{font:bold 14pt/1.2 Georgia,serif;margin:4mm 0 1mm;break-after:avoid}
+ .hi-print p,.hi-print ol{margin:2mm 0}
+ .hi-print .hi-columns{white-space:normal;gap:8mm}
+ .hi-print .hi-columns b{color:black}
+ .hi-print .hi-lines div{height:8mm;border-bottom:.6pt solid #888}
+ .hi-print>p{white-space:pre-line}
+ .hi-print{white-space:normal}
+}
