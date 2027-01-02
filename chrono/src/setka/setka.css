@@ -54,7 +54,7 @@
 /* ── страница семьи и вещи ── */
 .st-page{position:absolute;z-index:3;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;outline:0}
 .st-page::-webkit-scrollbar{display:none}
-.st-page.is-old{pointer-events:none}
+.st-page.is-old{pointer-events:none;z-index:4}.st .st-page.is-over{background:none}
 .st-kin{margin-top:1em!important}
 .st-kin button,.st-roads button{display:flex;align-items:center;gap:.95em;width:100%;min-height:56px;padding:.42em 0;border-top:1px solid var(--line)}
 .st-kin li:first-child button{border-top-color:transparent}

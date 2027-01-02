@@ -140,15 +140,16 @@ export async function setka(host: HTMLElement): Promise<void> {
     root.dataset.view = v.at; say.inert = v.at !== 'table'; light(own ?? family0);
     if (!own && family0) lits.get(family0)!.classList.remove('is-own');
     const quiet = calm(), old = page.hidden ? undefined : (page.cloneNode(true) as HTMLElement);
-    if (old && !quiet) { old.inert = true; old.classList.add('is-old'); old.removeAttribute('id'); for (const e of old.querySelectorAll<HTMLElement>('[data-tile]')) e.style.visibility = 'hidden'; root.insertBefore(old, page); old.scrollTop = page.scrollTop; air.push(old); void old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }).finished.then(() => old.remove()).catch(() => {}); }
+    if (old && !quiet) { old.inert = true; old.classList.add('is-old'); old.classList.toggle('is-over', v.at !== 'table'); old.removeAttribute('id'); for (const e of old.querySelectorAll<HTMLElement>('[data-tile]')) e.style.visibility = 'hidden'; root.insertBefore(old, page); old.scrollTop = page.scrollTop; air.push(old); void old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }).finished.then(() => old.remove()).catch(() => {}); }
     page.hidden = v.at === 'table'; page.dataset.of = v.at;
     page.innerHTML = v.at === 'table' ? '' : v.at === 'family' ? family(node(v.id)!, v.own) : thing(node(v.id)!); page.scrollTop = 0;
     const prev = trail[trail.length - 2]; back.hidden = !prev; if (prev) { back.querySelector('span')!.textContent = nameOf(prev); back.setAttribute('aria-label', `Назад: ${nameOf(prev)}`); }
     if (quiet) return;
     if (v.at !== 'table') {
+      if (!old) page.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
       let k = 0;
       for (const e of page.querySelectorAll<HTMLElement>('[data-tile]')) { const from = was.get(e.dataset.tile!), r = e.getBoundingClientRect(); if (from) fly(e, from, { x: r.left, y: r.top, w: r.width }, 28 * k++); else e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 220, fill: 'backwards' }); }
-      let j = 0; for (const e of page.querySelectorAll<HTMLElement>('.st-head,.st-word,.st-num,.st-atom,.st-who>div,.st-one,.st-go,.st-door,h3,.st-sub,.st-down,.st-src')) e.animate([{ opacity: 0, transform: `translateY(${homeward ? -8 : 10}px)` }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 170 + 18 * j++, easing: EASE, fill: 'backwards' });
+      let j = 0; for (const e of page.querySelectorAll<HTMLElement>('.st-head,.st-word,.st-num,.st-atom,.st-who>div,.st-one,.st-go,.st-door,h3,.st-sub,.st-down,.st-rest,.st-roads button>svg,.st-src')) e.animate([{ opacity: 0, transform: `translateY(${homeward ? -8 : 10}px)` }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 170 + 18 * j++, easing: EASE, fill: 'backwards' });
     } else {
       /* клетки возвращаются в ящик */
       for (const [id, from] of was) {
