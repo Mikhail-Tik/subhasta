@@ -20,8 +20,8 @@ export class Lesson {
   lift=0;
   rotation=0;
   private arc=0;
-  private last=0;
-  private reversals=0;
+  private furthest=0;
+  private pulledBack=false;
   private directionsSeen=0;
   get cranking(){ return this.stage==='generator'; }
   get spun(){ return this.arc>=Math.PI*2 && this.directionsSeen===3; }
@@ -72,7 +72,7 @@ export class Lesson {
       case 'generator': return this.spun
         ? ['Каждые пол-оборота ток меняет направление','Генератор с ручкой · модель','Проверить три прогноза']
         : ['Крути рукоятку. Следи за стрелкой','Генератор с ручкой · модель'];
-      case 'hold': return this.reversals>=2
+      case 'hold': return this.pulledBack
         ? ['Как менять поле без остановки?', 'Посмотри, что сделал Ипполит Пикси в 1832 году','Взяться за рукоятку']
         : ['Не дай стрелке вернуться','Води магнит туда и обратно'];
       case 'wake':
@@ -165,7 +165,7 @@ export class Lesson {
     if (this.busy) return;
     if(this.cranking && this.spun) this.prepare();
     if(this.stage==='predict' && this.mark!==undefined) this.verify();
-    if(this.stage==='hold' && this.reversals>=2){
+    if(this.stage==='hold' && this.pulledBack){
       this.stage='switch';
       this.slide(outer);
       this.run(1.4,t=>{
@@ -240,13 +240,11 @@ export class Lesson {
         }
         break;
       case 'hold':
-        if(Math.abs(this.stroke-this.last)>55){
-          if((this.stroke>this.last)===(this.reversals%2===0)){
-            this.reversals++;
-            this.last=this.stroke;
-            this.reference=0;
-          }
-        }
+        // A reversal is measured from the farthest point reached,
+        // even if the return stroke stops well short of the starting point.
+        this.furthest=Math.max(this.stroke,this.furthest);
+        if(this.furthest>=55) this.reference=0;
+        if(this.furthest>=55 && this.furthest-this.stroke>=55) this.pulledBack=true;
         break;
       case 'generator':
         if(needle.angle>.15) this.directionsSeen|=1;

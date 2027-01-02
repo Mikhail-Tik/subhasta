@@ -141,3 +141,14 @@ test('dial sensitivity at the same spot, without changing the current law',()=>{
   expect(swing(110)).toBeCloseTo(.69,2);
   expect(swing(220)).toBeCloseTo(1.32,2);
 });
+
+test('a smooth partial return counts from the real turning point',()=>{
+  const l=turn();
+  pass(l); l.action(); pass(l);
+  slide(l,148); slide(l,110);
+  l.action();
+  expect(l.stage).toBe('hold');
+  slide(l,75);
+  l.action(); settle(l);
+  expect(l.cranking).toBe(true);
+});
