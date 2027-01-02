@@ -233,8 +233,9 @@ def coil(live=False):
             wire('Fibre',[start,start+V((.2,-.3,.15)),start+V((rng.uniform(-.9,.9),-.56,.81))],.055,thread,True,0)
     if live:
         from leads import CABLES, RADIUS, samples
+        lead = material("Drawn copper",0xffac68,.31,.67,.38,0xd4753f,.016)
         for name, spline in zip(['Connection A', 'Connection B'], CABLES):
-            wire(name, samples(spline), RADIUS, copper, resolution=2)
+            wire(name, samples(spline), RADIUS, lead, resolution=2)
     else:
         for x,y in [(-L+30,34),(-30,34)]:
             post(x,y,20)
@@ -429,8 +430,17 @@ def shoot(file, width, samples, plate=None):
     if plate:
         cam.dof.use_dof = False
     if plate == "hand":
-        # [0.42,1.42] x [0.25,1.25] in full-frame coordinates.
-        cam.shift_x, cam.shift_y = .42, -.25*9/16
+        # Extra sleeve beyond the crop, same view. The shaft and hand project
+        # continuously, so there is only one hand image for the whole stroke.
+        cam.sensor_fit = 'HORIZONTAL'
+        cam.lens = 51 / 1.12
+        cam.shift_x, cam.shift_y = .48/1.12, -.40/1.12
+        scene.render.resolution_y = width
+    if plate == "portrait":
+        eye.rotation_euler.rotate_axis('Z', .80)
+        cam.sensor_fit = 'HORIZONTAL'
+        cam.lens = 51 / .58
+        scene.render.resolution_y = round(width*2.2)
     bpy.context.view_layer.update()
     dg=bpy.context.evaluated_depsgraph_get()
     triangles = 0

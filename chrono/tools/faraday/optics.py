@@ -33,7 +33,7 @@ def bell(x, y):
     refract.inputs['Roughness'].default_value = .035
     refract.inputs['IOR'].default_value = 1.47
     mix = node('ShaderNodeMixShader')
-    link(calc('MULTIPLY',fresnel.outputs[0],1.48),mix.inputs[0])
+    link(calc('MULTIPLY',fresnel.outputs[0],.76),mix.inputs[0])
     link(transparent.outputs[0],mix.inputs[1])
     link(refract.outputs[0],mix.inputs[2])
     surface = mix.outputs[0]
@@ -41,8 +41,8 @@ def bell(x, y):
     # the surface normal, so the streaks narrow at the shoulder.
     geometry = node('ShaderNodeNewGeometry')
     for angle, color, spread, brightness in [
-        (-2.26,0xffc777,700,1.65),(-2.39,0xffc789,5800,1.4),
-        (-.21,0xbedfff,470,1.18),(-.068,0xf5f9ff,3600,1.65)]:
+        (-2.26,0xffc777,1400,.48),(-2.39,0xffc789,6000,.85),
+        (-.21,0xbedfff,1100,.54),(-.068,0xf5f9ff,4400,.86)]:
         dot = node('ShaderNodeVectorMath')
         dot.operation = 'DOT_PRODUCT'
         link(geometry.outputs['Normal'],dot.inputs[0])
@@ -55,7 +55,14 @@ def bell(x, y):
         link(surface,together.inputs[0])
         link(emit.outputs[0],together.inputs[1])
         surface = together.outputs[0]
-    link(surface,tree.nodes['Material Output'].inputs[0])
+    # One reflective interface per wall. Treat the exit ray as straight:
+    # at this incidence the second Fresnel node otherwise gives total
+    # internal reflection to a ray which did not refract on the way in.
+    outer = node('ShaderNodeMixShader')
+    link(geometry.outputs['Backfacing'],outer.inputs[0])
+    link(surface,outer.inputs[1])
+    link(transparent.outputs[0],outer.inputs[2])
+    link(outer.outputs[0],tree.nodes['Material Output'].inputs[0])
     cover = R.lathe('Glass cover',(x,y,0),profile,mat,128)
     cover.visible_shadow = False
     R.lathe('Brass channel',(x,y,0),[(52,36),(58.5,36),(58.5,40),(57.2,40),
