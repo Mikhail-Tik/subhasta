@@ -51,7 +51,7 @@
 - ждёт: проверку на Mac автора и его «да» на показ; сцену `mendeleev` в `open/places.ts`; событие `urok-konec` от сцен.
 
 ### KLASS-5 P0 Сетка связей: таблица элементов как вход в химию и дороги между предметами
-- status: claimed · 2 янв 2027 · ветка готова к взгляду координатора, в `main` не влита; на Mac и iPhone не смотрели
+- status: done · 2 янв 2027, STATE v413 · спрятано за `?all#setka`; автор 2 янв: «Да, выкладывай» · на Mac и iPhone не смотрели
 - owner: Claude, поток «Сетка» · 2027-01-02 UTC · branch: `claude/setka` (от `claude/shchelochnye` d3ffa93)
 - files: `chrono/src/setka/**`, `chrono/tests/setka.test.ts`, `chrono/tools/setka/**`, `chrono/src/open/{index,places}.ts` (одно ветвление и адрес),
   `chrono/tools/pack.mjs` (что просится заранее), `data/research/rights/setka_plates.json` и две строки `tools/rights_registry.py`, раздел в `chrono/LICENSES.md`
