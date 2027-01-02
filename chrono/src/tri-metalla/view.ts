@@ -2,7 +2,7 @@ import { atoms } from '../znat/alkali';
 import { family } from './stage';
 
 const svg=(d:string)=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
-const audio = svg('M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14');
+const audio = svg('M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14').replace('</svg>', '<path class="tr-mute" d="M3 2l18 20"/></svg>');
 export const pauseIcon = svg('M9 6v12M15 6v12');
 export const playIcon = svg('M7 5l12 7-12 7z');
 const redo = svg('M4 11a8.4 8.4 0 1 1 2.3 7M4 4v7h7');

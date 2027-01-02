@@ -50,19 +50,28 @@ export async function trio(host: HTMLElement) {
     ears.pause(stop);wake();
   }
   pause.onclick=()=>setPause(!paused);
+  // The shared card rebuilds its footer on Back and Escape.
+  let current=-1;
+  const footer=new MutationObserver(()=>{
+    const m=family[current], end=facts.box.querySelector('.zn-from');
+    if(!m||!end||facts.box.querySelector('.tr-lesson'))return;
+    const a=document.createElement('a');
+    a.href=location.pathname+'?all#'+m.id;
+    a.target='_blank';a.rel='noopener';a.className='tr-lesson';
+    a.textContent='К опыту ↗';
+    end.before(a);
+  });
+  footer.observe(facts.box,{childList:true});
+  signal.addEventListener('abort',()=>footer.disconnect());
   function open(i:number,more=false) {
     if(facts.shown)return;
     const m=family[i], by=m?cells[i]:$('.tr-about');
-    if(m)to=i-1;
+    current=i;
     facts.show(m?.thing??alkali,by);
     if(more)facts.more();
-    if(m){
-      // Keep the accepted card intact. Give the current metal its own door.
-      const a=document.createElement('a');
-      a.href=location.pathname+'?all#'+m.id;
-      a.target='_blank';a.rel='noopener';a.className='tr-lesson';
-      a.textContent='К опыту ↗';
-      facts.box.querySelector('.zn-foot')!.insertBefore(a,facts.box.querySelector('.zn-from'));
+    if(i>=3) {
+      const body=facts.box.querySelector<HTMLElement>('.zn-body')!;
+      body.scrollTop=body.scrollHeight;
     }
   }
   facts.box.addEventListener('click',(e)=>{
@@ -72,13 +81,15 @@ export async function trio(host: HTMLElement) {
   $('.tr-about').onclick=()=>open(-1);
   $('.tr-details').onclick=()=>open(-1,true);
   cells.forEach((b,i)=>{ b.onclick=()=> {
-    if(i===3&&asking){ thumb.focus();return; }
+    if(i===3&&asking&&!solved){ thumb.focus();return; }
     open(i,i>=3);
   }; });
 
   function setRise(value:number){
     rise=Math.min(1.5,Math.max(-1.5,value));
     thumb.style.setProperty('--shift',String(-rise));
+    // Keep both labels legible as the flame crosses them.
+    scale.style.setProperty('--reach',String(Math.min(1,Math.abs(rise)*1.75)));
     thumb.setAttribute('aria-valuenow',String(Math.sign(rise)));
   }
   function question(){
@@ -94,7 +105,7 @@ export async function trio(host: HTMLElement) {
     if(!asking||paused||facts.shown||solved||reveal>=0)return;
     const choice=prediction(value);
     if(choice==='higher') {
-      reveal=0;wrong=false;setRise(1);root.classList.add('tr-correct');
+      reveal=0;spring=echo=0;wrong=false;setRise(1);root.classList.add('tr-correct');
       note.textContent='Рубидий отдал бы электрон легче калия.';
     } else {
       spring=.35;
@@ -186,13 +197,13 @@ export async function trio(host: HTMLElement) {
   addEventListener('keydown',e=>{
     if(facts.shown||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
     if(e.key==='Escape'){setPause(!paused);return;}
-    if(paused)return;
+    if(paused||solved)return;
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
       to=Math.max(-1,Math.min(1,Math.round(to)+(e.key==='ArrowRight'?1:-1)));
     }
     if(['1','2','3'].includes(e.key)){listen();to=Number(e.key)-2;trials[to+1].drop();}
     if(e.code==='Space'&&!(e.target as Element).closest('a,button')){
-      e.preventDefault();if(t.portrait())trials[Math.round(to)+1].drop();else dropAll();
+      e.preventDefault();listen();if(t.portrait())trials[Math.round(to)+1].drop();else dropAll();
     }
     wake();
   },{signal});
@@ -210,13 +221,15 @@ export async function trio(host: HTMLElement) {
     });
     const ready=trials.filter(d=>d.ready).length;
     $('.tr-all').hidden=paused||(!ready&&!(asking&&wrong))||solved;
-    $('.tr-all span').textContent=asking?'Сравнить ещё':ready===3?'Все сразу':'Остальные вместе';
+    const label=$('.tr-all span');
+    const action=asking?'Сравнить ещё':ready===3?'Все сразу':ready===1?'Опустить последний':'Остальные вместе';
+    if(label.textContent!==action)label.textContent=action;
     $('.tr-hint').hidden=ready!==3||trials.some(d=>d.held);
     $('.tr-swipe').hidden=asking||solved;
   }
   let heat=0, x=0;
   function tick(dt:number,render=true){
-    if(!paused&&!facts.shown){
+    if(!paused&&!facts.shown&&!solved){
       time+=dt;
       pan+=(to-pan)*(1-Math.exp(-dt*13));
       if(Math.abs(to-pan)<.0003)pan=to;
@@ -230,7 +243,9 @@ export async function trio(host: HTMLElement) {
         total+=tr.score.heat;balance+=tr.score.heat*(i-1);
       }
       heat=Math.min(1.05,total*.73);x=.08*balance/Math.max(total,.1);
-      ears.follow(heat,x); update(dt);
+      update(dt);
+      if(solved)heat=0;
+      ears.follow(heat,x);
     }
     if(render)t.draw(time,pan);
     return {heat:[heat,x],time,pan,asking,solved,wrong,phases:trials.map(d=>d.score.phase)};
