@@ -1,0 +1,5 @@
+.salt{position:fixed;inset:0;background:#090605;color:#fbeed8;font:500 clamp(14px,1.28vw,23px)/1.4 var(--sans);overflow:hidden;isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none}
+.salt canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.salt header,.salt footer{position:absolute;left:0;right:0;padding:0 3.6vw;display:flex;align-items:center;pointer-events:none;text-shadow:0 1px 4px #000}
+.salt header{top:0;height:13%;background:linear-gradient(#0e0806bc,transparent)}
+.salt footer{bottom:0;justify-content:center;align-items:flex-end;min-height:13%;padding-bottom:2.4vh;background:linear-gradient(transparent,#0d0805ed);text-align:center;font-size:.91em}

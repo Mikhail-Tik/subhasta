@@ -2381,6 +2381,8 @@ if (host && /^#gagarin(-1961)?$/.test(location.hash)) {
 } else if (host && location.hash === '#mendeleev-son') {
   /* «Менделеев, 1869»: the dream of the table (board MEN-1) */
   import('./mendeleev').then((m) => m.mendeleev(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Сон не открылся. Обновите страницу.'; });
+} else if (host && location.hash === '#sol') {
+  import('./salt').then((m) => m.salt(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Опыт не открылся. Обнови страницу.'; });
 } else if (host && location.hash === '#shchelochnye') {
   /* the alkali metals at Mendeleev's lamp (src/alkali): behind its address until it is accepted */
   import('./alkali').then((m) => m.alkali(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Опыт не открылся. Обновите страницу.'; });

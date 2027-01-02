@@ -1,0 +1,26 @@
+{
+ "asof": "2027-01-02",
+ "what": "Свет в колбе. Стол и лампа построены скриптом проекта alkali/room.py, колба и стойки созданы для этого опыта.",
+ "items": [
+  {
+   "key": "salt-room",
+   "file": "chrono/src/salt/room.webp",
+   "title": "Как рождается соль. Колба при лампе",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/salt/glass.py and chrono/tools/alkali/room.py, Blender Cycles, no third-party images or models)",
+   "used": "chrono/src/salt",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "salt-flash",
+   "file": "chrono/src/salt/flash.webp",
+   "title": "Как рождается соль. Колба при вспышке натрия",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/salt/glass.py and chrono/tools/alkali/room.py, Blender Cycles, no third-party images or models)",
+   "used": "chrono/src/salt",
+   "read": "2027-01-02"
+  }
+ ]
+}

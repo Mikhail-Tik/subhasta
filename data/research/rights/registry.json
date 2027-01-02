@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 429,
-  "open": 429,
+  "pictures": 431,
+  "open": 431,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
-  "at_least_2000px": 155,
-  "original_at_least_2000px": 233
+  "at_least_2000px": 157,
+  "original_at_least_2000px": 235
  },
  "pictures": [
   {
@@ -1456,6 +1456,38 @@
    "w": 415,
    "h": 680,
    "kb": 38,
+   "status": "open"
+  },
+  {
+   "key": "salt-flash",
+   "file": "chrono/src/salt/flash.webp",
+   "used": [
+    "chrono/src/salt"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/salt/glass.py and chrono/tools/alkali/room.py, Blender Cycles, no third-party images or models)",
+   "title": "Как рождается соль. Колба при вспышке натрия",
+   "year": "2027",
+   "use": "chronoglobe",
+   "w": 2268,
+   "h": 1512,
+   "kb": 264,
+   "status": "open"
+  },
+  {
+   "key": "salt-room",
+   "file": "chrono/src/salt/room.webp",
+   "used": [
+    "chrono/src/salt"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/salt/glass.py and chrono/tools/alkali/room.py, Blender Cycles, no third-party images or models)",
+   "title": "Как рождается соль. Колба при лампе",
+   "year": "2027",
+   "use": "chronoglobe",
+   "w": 2268,
+   "h": 1512,
+   "kb": 208,
    "status": "open"
   },
   {

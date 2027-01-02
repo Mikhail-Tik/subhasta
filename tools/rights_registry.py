@@ -71,7 +71,7 @@ def main():
     #     and the pictures that hang in a scene's house (files beside chrono/src/data/eras/timemachine/prechistenka-1919.ts)
     #     and the textures ChronoGlobe makes from open packs (files beside the code that draws them: the skin of the detailed heads)
     for rp in (OUT / 'reading_portraits.json', OUT / 'house_pictures.json', OUT / 'lomonosov_maps.json', OUT / 'mendeleev_maps.json', OUT / 'subject_pictures.json', OUT / 'textures.json',
-               OUT / 'torzhok_prints.json', OUT / 'alkali_plates.json'):
+               OUT / 'torzhok_prints.json', OUT / 'alkali_plates.json', OUT / 'salt_plates.json'):
         if not rp.exists(): continue
         for q in json.load(open(rp, encoding='utf-8')).get('items', []):
             img = ROOT / q['file']
