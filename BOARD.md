@@ -9096,3 +9096,10 @@
 - status: open · заметил Codex при SCI-6, 30 дек 2026
 - evidence: `chrono/src/gagarin-1961/yakutia.png` — 4 968 156 байт в `df3c90a5` и `f0e3a17a` до вливания «Галлия». В `docs/chrono/assets/yakutia-DdSY1Y-n.png` те же байты. `tools/measure.mjs --part 100/100` показывает 4 852 КБ при пределе 1 000.
 - accept: сохранить картинку, её читаемость и права. Уложить каждую загружаемую часть карты в 1 000 КБ с тем же порогом проверки и без роста первого экрана.
+
+### GEO-7 P1 Река на столе · наклон лотка
+- status: claimed
+- owner: Codex · 2027-01-02 UTC
+- branch: `codex/reka-na-stole` от `894c6a436`. Отправка по заданию Михаила только в эту ветку. Барка остаётся отдельно.
+- files: `chrono/src/lotok/`, вход в `chrono/src/main.ts`, проверка в `chrono/src/proverka/index.ts`, запись и знак в `chrono/src/znat/`, `chrono/tests/{lotok,znat}.test.ts`, `chrono/tools/lotok/`, `chrono/briefs/reka-na-stole/`, записи своих материалов в реестре прав и его штатная сборка.
+- accept: сначала вид с лампой и независимая проверка материалов, до трёх попыток. Если кадр готов, один управляемый опыт с сохранением массы песка.
