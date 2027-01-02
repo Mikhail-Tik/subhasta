@@ -67,17 +67,18 @@ body:has(.cg-road) .op-home{top:2vh;right:2.2vw;padding:.4em;font:500 clamp(17px
 body:has(.cg-touch) .op-home{padding:.95em .5em;top:max(.4vh,env(safe-area-inset-top));right:max(1vw,env(safe-area-inset-right))}
 .cg-road.cg-lesson .cg-date{left:calc(62px + env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));min-height:44px}
 .cg-road.cg-touch .cg-words{bottom:max(3.4vh,env(safe-area-inset-bottom));top:auto;transform:translate(-50%,0)}
-.cg-stroke{position:absolute;left:50%;top:64%;width:0;height:0;pointer-events:none}
-.cg-stroke i{position:absolute;left:-27px;top:-27px;width:54px;height:54px;border-radius:50%;box-sizing:border-box;
-  background:radial-gradient(circle,#fff3d6e6 0 24%,#ffe3a866 27% 62%,#ffe3a800 70%);animation:cg-up 1.9s cubic-bezier(.45,.05,.3,1) infinite}
-.cg-stroke b{position:absolute;top:58px;left:0;transform:translateX(-50%);white-space:nowrap;font-weight:500;font-size:clamp(18px,2.5vmax,24px);
-  padding:.36em .95em;border-radius:2em;background:#161412c4}
-.cg-stroke.cg-aside i{animation-name:cg-aside;animation-duration:2.6s}
-@keyframes cg-up{0%{transform:translateY(46px) scale(1.25);opacity:0}18%{transform:translateY(46px);opacity:1}
-  72%{transform:translateY(-92px);opacity:1}100%{transform:translateY(-104px) scale(1.2);opacity:0}}
-@keyframes cg-aside{0%{transform:none;opacity:0}14%{transform:none;opacity:1}42%{transform:translateX(82px);opacity:1}
-  80%{transform:translateX(-82px);opacity:1}100%{transform:translateX(-60px);opacity:0}}
-@media (prefers-reduced-motion:reduce){.cg-stroke i{animation-duration:5s}}
+/* Как у «Натрия», жест подсказывает стрелка в строке у края экрана. */
+.cg-stroke{position:absolute;right:max(3.2vw,env(safe-area-inset-right));bottom:max(3.4vh,env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:.35em;pointer-events:none;white-space:nowrap;
+  font:600 clamp(20px,6vh,30px)/1.2 var(--serif,Georgia,serif);color:#f6e8cd;text-shadow:0 1px 3px #000,0 0 22px #000c}
+.cg-stroke svg{width:1.15em;height:1.15em;fill:none;stroke:#e9c48a;stroke-width:1.5;stroke-linecap:round;
+  stroke-linejoin:round;filter:drop-shadow(0 1px 3px #000)}
+.cg-stroke.cg-aside svg{transform:rotate(90deg)}
+.cg-road.cg-touch:has(.cg-stroke:not([hidden])) .cg-words{
+  bottom:calc(max(3.4vh,env(safe-area-inset-bottom)) + clamp(24px,7.2vh,36px))}
+@media (max-aspect-ratio:1/1){
+  .cg-stroke{right:auto;left:max(4.6vw,env(safe-area-inset-left));font-size:clamp(17px,5vw,26px)}
+}
 .cg-road .cg-end{position:absolute;left:50%;bottom:max(12vh,env(safe-area-inset-bottom));transform:translateX(-50%);box-sizing:border-box;
   width:min(31em,92vw);padding:1.1em 1.4em 1.2em;text-align:center;pointer-events:auto;font-size:clamp(17px,1.35vw,32px);line-height:1.4;
   background:#191a1ae8;border:1px solid #e9c68f61;text-shadow:none;animation:cg-end .9s ease both}
@@ -89,7 +90,6 @@ body:has(.cg-touch) .op-home{padding:.95em .5em;top:max(.4vh,env(safe-area-inset
 @keyframes cg-end{from{opacity:0;transform:translate(-50%,14px)}}
 .cg-road:has(.cg-end:not([hidden])) .cg-words{bottom:max(2vh,env(safe-area-inset-bottom))}
 @media (max-height:480px){
-  .cg-stroke{top:55%}
   .cg-road:not(.cg-lesson) .cg-end{bottom:15vh}
   .cg-road .cg-end{width:min(38em,80vw);padding:.7em 1.2em .8em}
   .cg-road .cg-end p{margin:.1em 0 .6em}

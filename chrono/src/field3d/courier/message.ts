@@ -67,7 +67,10 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
     <button class="cg-sign"><svg viewBox="0 0 20 30" aria-hidden="true">
       <rect x="1" y="1" width="18" height="28" rx="9" fill="none" stroke="currentColor" stroke-width="1.7"/>
       <path d="M3 13V10Q3 4 9 3V13Z" fill="currentColor"/></svg><span></span><kbd>E</kbd></button>
-    <div class="cg-stroke" hidden aria-hidden="true"><i></i><b></b></div>
+    <div class="cg-stroke" hidden aria-live="polite">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-3" opacity=".5"/><path d="M12 17V6m-4 4 4-4 4 4"/></svg>
+      <span></span>
+    </div>
     <div class="cg-end" hidden><h2>Пакет передан</h2><p></p><button>Проехать ещё раз</button></div>
     <div class="cg-sheet" hidden><article role="dialog" aria-modal="true" aria-label="Дорога гонца">
       <h2></h2><p></p><section>
@@ -102,7 +105,9 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
   const lesson=!!frame&&!home;
   layer.classList.toggle('cg-lesson',lesson);
   const coarse=matchMedia('(hover:none) and (pointer:coarse)');
-  const stroke=element('.cg-stroke'), strokeWord=element('.cg-stroke b');
+  const stroke=element('.cg-stroke'), strokeWord=element('.cg-stroke span');
+  const shown=new Set<string>();
+  let current='';
   const end=element('.cg-end'), endWords=element('.cg-end p'), endAgain=element<HTMLButtonElement>('.cg-end button');
   back.hidden=!home;back.textContent=home?(coarse.matches?'':'Esc · ')+home:'';
   let reading=false;
@@ -171,14 +176,19 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
     set(value,txt.where);
     words.hidden=!txt.words;
     set(words,txt.words);
-    // The way a finger moves is shown by a finger, over the horse's neck.
+    // The guide recognises the gesture. Never offer the same hint twice,
+    // even after a stop, a change of view or another ride in this lesson.
     const byFinger=g.touch||coarse.matches;
     layer.classList.toggle('cg-touch',byFinger);
-    const show=!txt.sign&&byFinger&&(g.runHint||g.turnHint);
-    stroke.hidden=!show;
-    if(show){
-      stroke.classList.toggle('cg-aside',!g.runHint);
-      set(strokeWord,g.runHint?'Вверх: галоп':'Вбок: поворот');
+    const hint=byFinger&&!txt.sign ? g.runHint?'Вверх — галоп':g.turnHint?'Вбок — поворот':'' : '';
+    if(hint!==current){
+      current=hint;
+      stroke.hidden=!hint||shown.has(hint);
+      if(!stroke.hidden){
+        shown.add(hint);
+        stroke.classList.toggle('cg-aside',!g.runHint);
+        set(strokeWord,hint);
+      }
     }
     // The lesson puts its own two buttons under the last picture.
     end.hidden=!g.ended;
