@@ -8530,7 +8530,7 @@
 - note: после трёх проб остановился на части А. Код `f62c1dae`, [кадры и сравнение](chrono/briefs/gonets-vid/shag-1/README.md). Кадр уступает образцу по материалам и силуэтам. Михаил дал шаг 1б от 21f572ff. Сначала конь, дорога и трава, затем проверка, движение и карточка.
 - owner: Codex · 2027-01-02 UTC
 - branch: codex/gonets-vid · по указанию Михаила только в свою ветку
-- files: `chrono/src/field3d/courier/**`, `chrono/src/znat/kon.ts`, `chrono/tests/courier-vid.test.ts`, `chrono/tools/courier-vid.mjs`, `chrono/briefs/gonets-vid/shag-1/**`, `chrono/briefs/gonets-vid/shag-1b/**`.
+- files: `chrono/src/field3d/courier/**`, `chrono/src/znat/kon.ts`, одна запись в списке карточек `chrono/tests/znat.test.ts`, `chrono/tests/courier-vid.test.ts`, `chrono/tools/courier-vid.mjs`, `chrono/briefs/gonets-vid/shag-1/**`, `chrono/briefs/gonets-vid/shag-1b/**`.
 - accept: кадр из седла в сравнении с эталоном, затем только при сопоставимом качестве десять секунд галопа и карточка коня. Без слияния.
 
 ### G-8 P1 Торжок · утро 16 (28) августа 1812 года: Гришка видит Кутузова
