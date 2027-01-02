@@ -1,0 +1,74 @@
+{
+  "base": "5d0408e4",
+  "renderer": "Chromium WebGL2, Mesa llvmpipe, ANGLE OpenGL",
+  "viewport": [
+    1280,
+    720
+  ],
+  "tickSeconds": "1/30",
+  "controls": "?all&capture=1, pointer drag (828,286)–(826,657), click (566,520) on ready, drag (556,335)–(603,578) on over, 26 steps after entering run",
+  "reports": [
+    {
+      "element": "Na",
+      "hash": "#shchelochnye",
+      "ticks": 233,
+      "equalMotion": true,
+      "motionChecks": [
+        "phase",
+        "phaseSeconds",
+        "cut",
+        "age",
+        "carry",
+        "melt",
+        "heat",
+        "x",
+        "y",
+        "radiusOrLeft",
+        "gazeX",
+        "gazeY",
+        "waveHeight"
+      ],
+      "frame": "run",
+      "triangles": [
+        96552,
+        96552
+      ],
+      "sha256": [
+        "41b45c84537819c51dc339a7e93654216fbc0f886d6d579cb5b838b71b6806d0",
+        "41b45c84537819c51dc339a7e93654216fbc0f886d6d579cb5b838b71b6806d0"
+      ],
+      "pngEqual": true
+    },
+    {
+      "element": "Li",
+      "hash": "#litiy",
+      "ticks": 284,
+      "equalMotion": true,
+      "motionChecks": [
+        "phase",
+        "phaseSeconds",
+        "cut",
+        "age",
+        "carry",
+        "melt",
+        "heat",
+        "x",
+        "y",
+        "radiusOrLeft",
+        "gazeX",
+        "gazeY",
+        "waveHeight"
+      ],
+      "frame": "run",
+      "triangles": [
+        130376,
+        130376
+      ],
+      "sha256": [
+        "002b893fea7a2601f43da07fd152a7040ad49f9dfd3efe6b921616c7239717f8",
+        "002b893fea7a2601f43da07fd152a7040ad49f9dfd3efe6b921616c7239717f8"
+      ],
+      "pngEqual": true
+    }
+  ]
+}
