@@ -50,6 +50,7 @@ export class Passer {
       if (this.state === 1 && gait === 'start' && this.t <= foot && next > foot) { const h = this.read('halt', .30), w = Passer.shift(this.read('start', foot), this.base); this.was = { base: this.base, t: next, k: 1 }; this.base = [w.at[0] - h.at[0], 0, w.at[2] - h.at[2]]; this.state = 2; this.stood = .30 + next - foot; }
       else { this.t = next; if (this.t >= b) { const e = this.read(gait, b), s = this.read(gait, a); this.base = plus(this.base, [e.at[0] - s.at[0], 0, e.at[2] - s.at[2]]); this.t -= b - a; } }
     } else this.stood += dt * tempo;
+    let soles: { L: Q; R: Q } | undefined;
     if (this.state < 2) {
       p = Passer.shift(this.read(gait, this.t), this.base); const seam = smooth(b - .22, b, this.t);
       if (seam > 0 && a - (b - this.t) >= 0) { const e = this.read(gait, b), s = this.read(gait, a); p = Passer.blend(p, Passer.shift(this.read(gait, a - (b - this.t)), plus(this.base, [e.at[0] - s.at[0], 0, e.at[2] - s.at[2]])), seam); }
@@ -71,10 +72,14 @@ export class Passer {
         const side = .048 * k * (1 - busy) * lean1, down = -.010 * k * (1 - lean1 * lean1); p = { ...p, feet, at: plus(p.at, [side + .008 * k * wander(id, 1, time, 2.4), down, k * (.014 * wander(id, 2, time, 1.9) - .010)]), loc: p.loc.map((q0, i) => { const n = names[i]!, tip = .062 * k * (1 - busy) * lean1, q = i === 0 ? mul(q0, about(Z, tip)) : n === 'sp2' ? mul(q0, about(Z, -1.35 * tip)) : n === 'nk1' ? mul(q0, about(Z, -.25 * tip)) : q0, s = (isTrunk(n) || isArm(n) ? .85 : isHead(n) ? .4 : 0) * k; if (!s) return q; const u = w0.loc[i]!, v = w.loc[i]!, d = mul([-u[0], -u[1], -u[2], u[3]] as Q, v); return mix(q, mul(q, d), s); }) }; }
       /* he has known him: the weight goes over to the left leg, the right foot goes towards the sleigh, the whole man after it, and the left foot comes up */
       if (this.told.sling && s1 > -.1) {
-        const d = 1 / rig.size, [X1, Z1, T1] = Passer.STEP, far = (a: number, b: number): number => smooth(a, b, s1), R = far(.30, .82), L = far(1.02, 1.52), up = (a: number, b: number): number => { const u = clamp((s1 - a) / (b - a), 0, 1); return Math.sin(Math.PI * u) ** 1.4; }, body = .18 * far(.12, .5) + .82 * far(.34, 1.22), feet = [...p.feet];
-        feet[4]! += X1 * d * R; feet[6]! += Z1 * d * R; feet[5]! += .075 * up(.28, .84); feet[7]! += T1 * 1.1 * R; feet[0]! += X1 * d * L; feet[2]! += Z1 * d * L; feet[1]! += .060 * up(1.0, 1.54); feet[3]! += T1 * .8 * L;
+        const d = 1 / rig.size, [X1, Z1, T1] = Passer.STEP, far = (a: number, b: number): number => smooth(a, b, s1), R = far(.30, .82), L = far(.90, 1.46), up = (a: number, b: number): number => { const u = clamp((s1 - a) / (b - a), 0, 1); return Math.sin(Math.PI * u) ** 1.4; }, body = .18 * far(.12, .5) + .82 * far(.36, 1.40), feet = [...p.feet];
+        feet[4]! += X1 * d * R; feet[6]! += Z1 * d * R; feet[5]! += .075 * up(.28, .84); feet[7]! += T1 * 1.1 * R; feet[0]! += X1 * d * L; feet[2]! += Z1 * d * L; feet[1]! += .055 * up(.90, 1.52); feet[3]! += T1 * .8 * L;
+        /* (the foot left behind rolls over its ball: the heel comes up first, or the whole man would have to squat to reach it; the foot that comes down sets the heel first) */
+        const roll: [number, number] = [.66 * far(.48, .94) * (1 - far(.96, 1.28)) - .16 * up(1.16, 1.54), .42 * up(.20, .54) - .18 * up(.50, .88)];
+        for (const n of [0, 1]) { const a = Math.max(0, roll[n]!), t = feet[n * 4 + 3]!, on = d * (.13 * (1 - Math.cos(a)) + .08 * Math.sin(a)); feet[n * 4]! += on * Math.sin(t); feet[n * 4 + 2]! += on * Math.cos(t); feet[n * 4 + 1]! += .13 * Math.sin(a) - .08 * (1 - Math.cos(a)); }
+        if (s1 > .1 && s1 < 1.6) soles = { L: mul(about(Y, feet[3]!), about(X, roll[0])), R: mul(about(Y, feet[7]!), about(X, roll[1])) };
         const on1 = far(0, .30) * (1 - far(.66, 1.05)), on2 = far(.72, 1.1) * (1 - far(1.5, 1.95)), turn1 = T1 * (.15 * far(.1, .4) + .85 * far(.3, 1.25)), bow = .045 * far(.1, .5) * (1 - far(.9, 1.6));
-        p = { ...p, feet, at: plus(p.at, [X1 * d * body + .050 * on1 - .030 * on2, -.006 * up(.62, 1.1) - .004 * on1, Z1 * d * body + .012 * on1]), loc: p.loc.map((q0, i) => (i === 0 ? mul(about(Y, turn1), mul(q0, mul(about(X, bow), about(Z, .035 * on1 - .03 * on2)))) : q0)) };
+        p = { ...p, feet, at: plus(p.at, [X1 * d * body + .050 * on1 - .030 * on2, -.020 * up(.56, 1.16) - .004 * on1, Z1 * d * body + .012 * on1]), loc: p.loc.map((q0, i) => (i === 0 ? mul(about(Y, turn1), mul(q0, mul(about(X, bow), about(Z, .035 * on1 - .03 * on2)))) : q0)) };
       }
     }
     const G = this.group, c = Math.cos(yaw), s = Math.sin(yaw), x = p.at[0] * rig.size, z = p.at[2] * rig.size; this.here.set(from[0] + x * c + z * s, 0, from[1] - x * s + z * c); const y = this.floor(this.here.x, this.here.z); this.here.y = y + 1;
@@ -88,6 +93,7 @@ export class Passer {
     const up1 = this.told.sling ? 1 : 0;                                                          /* (the breast out, the shoulders back) */
     const ask: Asked = { led: {}, grip: { L: EASY, R: EASY }, breath: br, add: { sp2: mul(about(Y, .10 * h), about(X, -.035 * up1)), sp4: mul(about(Y, .16 * h), about(X, -.075 * up1)), nk1: about(Y, .18 * h + .3 * idle), head: mul(about(Y, .42 * h + .5 * idle), about(X, -.5 * up * this.care + .03 * wander(id, 9, time, 1.4))) },
       face: { lids: (this.told.sling ? .0 : .15) + .8 * blink, squint: this.told.sling ? .04 : .25, brow: .1 + .25 * this.care, jaw: this.told.sling ? .02 : .06, eyes: [clamp(off * this.eyes - h, -.5, .5), 0] } };
+    if (soles) ask.feet = soles;
     if (this.told.sling) { rig.solve(p, ask); const q = rig.W[rig.i.sp4!]!, nk = rig.X[rig.i.nk1!]!, led: Led = { at: plus(nk, rot(q, [-.005, -.335, .262])), turn: rig.hold('L', unit(rot(q, [-.93, .20, .02])), unit(rot(q, [.05, .12, -1]))), k: 1, low: .55, wide: .35 }; ask.led.L = led; ask.grip.L = REST; ask.grip.R = HALF; }
     rig.solve(p, ask);
     { const m = rig.X[rig.i.head!]!, f = rot(rig.W[rig.i.head!]!, [0, .02, .13]), put = (v: V, o: T.Vector3): T.Vector3 => o.set(from[0] + v[0] * c + v[2] * s, y - .02 + v[1], from[1] - v[0] * s + v[2] * c); put(plus(m, f), this.mouth); (['L', 'R'] as const).forEach((d, n) => { const a = rig.X[rig.i[`foot${d}`]!]!, w = put(plus(a, [Math.sin(p.feet[n * 4 + 3]!) * .07, 0, Math.cos(p.feet[n * 4 + 3]!) * .07]), new T.Vector3()); this.soles[n]!.set(w.x, Math.max(0, a[1] - .10), w.z, p.feet[n * 4 + 3]!); }); }
