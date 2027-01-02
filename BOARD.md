@@ -9098,3 +9098,9 @@
 - Сетка по дополнению Михаила. В `chrono/src/znat/thing.ts` у связи появится ключ источника, у калия он обязателен по тесту. Ветка и адреса готовых сцен прежние.
 - Шаг 1б по заданию Михаила. Объединить с устройством металлов из `claude/litiy`, сохранить натрий, литий и сетку. Дополнительно `chrono/src/main.ts` только адрес калия, `chrono/src/alkali/{metal,flame,burst,screen}.ts`, `chrono/src/alkali/plates/kalij/**`, `chrono/tools/alkali/room.py`, `chrono/briefs/himiya-kalij/shag-1b/**`. Шесть правок, запись и проверка только в этой ветке.
 - Капли на стекле преломляют вид комнаты в уже существующем последнем проходе отрисовки. Для этого нужен также `chrono/src/alkali/film.ts`.
+
+### Три металла. Кто следующий
+- owner: Codex · 2027-01-02 UTC · branch: `codex/tri-metalla` от `codex/himiya-kalij` на `e4b36b71`
+- status: claimed · только своя ветка по заданию Михаила, без публикации сайта.
+- files: `chrono/src/tri-metalla/**`, `chrono/tools/alkali/trio.py`, `chrono/src/main.ts` только адрес, `chrono/src/znat/alkali.ts`, `chrono/tests/tri-metalla.test.ts`, `chrono/briefs/tri-metalla/shag-1/**`.
+- accept: три готовых металла за одним стеклом, прогноз про рубидий и объяснение по атомам. Сначала проверка неподвижного кадра рядом с «Эталоном», затем движение.
