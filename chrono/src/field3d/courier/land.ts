@@ -1,3 +1,4 @@
+import { foliage, forestAir, sprays } from './sprays';
 import { pocket } from './pocket';
 import { sectors } from './sectors';
 import { canopy } from './shade';
@@ -456,7 +457,7 @@ function crowns(u: Air) {
   g.setAttribute('spread', new T.InterleavedBufferAttribute(data, 3, 3));
   g.instanceCount = clumps.length / 6;
   const mesh = new T.Mesh(g, new T.ShaderMaterial({
-    uniforms: u, vertexShader: /* glsl */ `
+    uniforms: { ...u, shoot: { value: sprays() } }, vertexShader: /* glsl */ `
       attribute vec3 origin, spread;
       varying vec3 pos, branch, toward;
       void main(){
@@ -465,7 +466,7 @@ function crowns(u: Air) {
         toward=(cameraPosition-pos)/max(spread,vec3(.00001));
         gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
       }`,
-    fragmentShader: atmosphere + /* glsl */ `
+    fragmentShader: atmosphere + forestAir + foliage + /* glsl */ `
       varying vec3 branch, toward;
       void main(){
         // Use two intersecting planes for the texture of each cluster. A single
@@ -479,13 +480,14 @@ function crowns(u: Air) {
         float rim=1.-smoothstep(.21,.77,dot(outward,normalize(toward)));
         float stipple=textureLod(grain,p*19./256.,.23).b;
         float gap=.24*n(second*4.)+.39*stipple+.37*textureLod(grain,(second*31.+31.)/256.,.42).r;
-        if(.45*leaves+.55*gap<.501+.18*rim)discard;
+        float density=.45*leaves+.55*gap;
         vec3 green=mix(vec3(.046,.063,.044),vec3(.189,.205,.097),
           clamp(.23+.52*lit+.34*leaves+.17*branch.y,0.,1.));
         float translucent=smoothstep(.2,.94,dot(normalize(pos-cameraPosition),sun()));
         green*=.47+.83*leaves;
         green+=vec3(.37,.228,.042)*max(0.,lit+.27*rim+.34*translucent)*(.3+.77*stipple);
-        paint(air(green,pos));
+        green=spray(green,outward,pos,.0,rim,density);
+        paint(throughWood(green));
       }`,
   }));
   mesh.frustumCulled = false;
@@ -581,7 +583,7 @@ export function wood(u: Air) {
         pos.xz+=right*extent*uv.x;
         gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
       }`,
-    fragmentShader: atmosphere + /* glsl */ `
+    fragmentShader: atmosphere + forestAir + /* glsl */ `
     varying vec2 coord;
     varying vec3 seed;
     void main(){
@@ -592,7 +594,7 @@ export function wood(u: Air) {
       r+=1.2*(1.-farTree);
       bool trunk=abs(coord.x)<.038*(1.-coord.y)*farTree;
       if(!trunk && (r+1.27*shade>1.12 || shade>.54 || n(seed.xy*8.+seed.z)>.81))discard;
-      paint(air(vec3(.048,.074,.085)+shade*.107,pos));
+      paint(throughWood(vec3(.048,.074,.085)+shade*.107));
     }`}));
   const stems = new T.BufferGeometry();
   stems.setAttribute('position', new T.Float32BufferAttribute(trunks, 3)); stems.setIndex(rings);

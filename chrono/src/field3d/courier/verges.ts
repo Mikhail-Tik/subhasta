@@ -1,3 +1,4 @@
+import { foliage, forestAir, sprays } from './sprays';
 import { ownOf, offAt, clumpsAt, bushOf, bushTall } from '../shared/stand';
 import * as T from 'three';
 import { atmosphere, dice, type Air } from './air';
@@ -40,7 +41,7 @@ export function verges(scene: T.Scene, u: Air) {
   bank.setAttribute('position', new T.Float32BufferAttribute(wide, 3));
   bank.setAttribute('outline',bank.attributes.position);
   const materials = [0, 1, 2].map(kind => new T.ShaderMaterial({
-    uniforms: u, defines: { KIND: kind }, side: T.DoubleSide,
+    uniforms: kind===1 ? { ...u, shoot: { value: sprays() } } : u, defines: { KIND: kind }, side: T.DoubleSide,
     vertexShader: /* glsl */ `
       uniform float time;
       attribute vec4 origin, end;
@@ -48,6 +49,9 @@ export function verges(scene: T.Scene, u: Air) {
         attribute vec3 outline;
       #endif
       varying vec3 pos, leaf;
+      #if KIND == 1
+        varying vec3 localLeaf;
+      #endif
       varying float shade, seed;
       void main(){
         float range=distance(cameraPosition,origin.xyz);
@@ -82,7 +86,8 @@ export function verges(scene: T.Scene, u: Air) {
           outer.y+=.113*sin(phase+outer.z*4.);
           q=mix(q,outer,merge);
           if(origin.w==.03||origin.w>.13) q*=1.-smoothstep(.56,1.,range/(origin.w>.13?62.:94.));
-          pos=origin.xyz+q*end.xyz;
+          localLeaf=q*end.xyz;
+          pos=origin.xyz+localLeaf;
           pos.x+=.092*sin(time*1.19+phase)*(.58+q.y);
           shade=dot(normalize(leaf),normalize(vec3(.46,.78,-.44)))*.3+.42+origin.w;
         #else
@@ -96,7 +101,10 @@ export function verges(scene: T.Scene, u: Air) {
         #endif
         gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
       }`,
-    fragmentShader: atmosphere + /* glsl */ `
+    fragmentShader: atmosphere + (kind===1 ? forestAir + foliage : kind===0 ? forestAir : '') + /* glsl */ `
+      #if KIND == 1
+        varying vec3 localLeaf;
+      #endif
       varying vec3 leaf;
       varying float shade,seed;
       void main(){
@@ -117,11 +125,12 @@ export function verges(scene: T.Scene, u: Air) {
           float cluster=.37*n(p*2.9)+.32*small+.31*grainLeaf;
           cluster+=.064*(n(p*1.74)-.5);
           float grazing=abs(dot(normalize(leaf),normalize(pos-cameraPosition)));
-          float airspace=.477+.234*(1.-smoothstep(.08,.76,grazing))+.054*sin(seed*137.);
-          if(cluster<airspace-.019*smoothstep(45.,122.,dist)+.7*smoothstep(171.,218.,dist)) discard;
+          float rim=1.-smoothstep(.08,.76,grazing);
+          float density=cluster+.023-.054*sin(seed*137.)+.019*smoothstep(45.,122.,dist)-.7*smoothstep(171.,218.,dist);
           float tip=max(.0,shade+.34*(small-.5))*(.41+.63*cluster)*(.36+cluster)*(.36+1.34*grainLeaf);
           vec3 c=mix(vec3(.064,.073,.041),vec3(.257,.26,.144)+vec3(.11,.048,.023)*sin(seed*61.),tip);
           c+=vec3(.217,.13,.031)*pow(max(.0,dot(sun(),normalize(pos-cameraPosition))),6.)*tip;
+          c=spray(c,normalize(leaf),localLeaf,seed,rim,density);
         #else
           float patchTone=.61*n(pos.xz*.49)+.39*n(pos.xz*4.7);
           vec3 c=mix(vec3(.139,.146,.076),vec3(.36,.269,.141),smoothstep(.26,.94,seed*.51+patchTone*.62));
@@ -130,7 +139,11 @@ export function verges(scene: T.Scene, u: Air) {
           c+=vec3(.15,.094,.026)*dew*smoothstep(.49,.98,shade)*seed;
           c+=vec3(.266,.17,.051)*smoothstep(.965,.999,seed)*shade*dew;
         #endif
-        paint(air(c,pos));
+        #if KIND == 2
+          paint(air(c,pos));
+        #else
+          paint(throughWood(c));
+        #endif
       }`,
   }));
   // Bin by footprint and visible range. Entire 40 m road sections leave the
