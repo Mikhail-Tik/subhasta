@@ -12,6 +12,8 @@ export interface Look {
   drawn: number; rubbed: number;
   /** what the air makes of the fresh cut: the first breath over the silver, then the dull skin and its mirror */
   breath: Colour; dull: Colour; dullMirror: Colour;
+  /** roughness of the metal seen under the tarnished cut, edge reflectivity */
+  patina?: readonly [number, number];
   /** the stick: 2 is round, more is squarer; how uneven */
   square: number; uneven: number;
 }

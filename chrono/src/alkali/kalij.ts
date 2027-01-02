@@ -9,7 +9,7 @@ export const kalij: Metal = {
   look: {
     thin: [.294, .376, .441], thick: [.252, .247, .164], bare: [.14, .162, .211],
     thinMirror: [.05, .05, .05], bareMirror: [.30, .27, .27], rough: [.46, .36], drawn: 0, rubbed: 1,
-    breath: [.93, .82, .86], dull: [.234, .345, .506], dullMirror: [.30, .295, .30], square: 2.9, uneven: 1,
+    breath: [.93, .82, .86], dull: [.067, .095, .149], dullMirror: [.46, .53, .64], patina: [.28, .76], square: 2.9, uneven: 1,
   },
   temper: {
     density: .89, melting: 63.5, reaction: RUN / 6,
