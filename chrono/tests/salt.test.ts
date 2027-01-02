@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { deposit, wallRadius } from '../src/salt/deposit';
 import { Bench, pose, salt, reaction, sodium, chlorine, type Focus } from '../src/salt/reaction';
 import { chlor } from '../src/znat/chlor';
 import { sol } from '../src/znat/sol';
@@ -79,6 +80,19 @@ describe('Рождение соли', () => {
         expect(card.sources[(n as typeof n & {src:string}).src]).toBeDefined();
         expect(card.more.some(ch => ch.to?.id===n.id)).toBe(true);
       }
+    }
+  });
+});
+
+it('налёт растёт от внутренней стенки, объёмы соседних кристаллов разделены', () => {
+  const grains=deposit();
+  expect(grains.length).toBeGreaterThan(900);
+  grains.forEach((g,i)=>{
+    expect(Math.hypot(g.contact.x,g.contact.y)).toBeCloseTo(wallRadius,8);
+    for(let j=0;j<i;j++){
+      const h=grains[j]!;
+      if(g.box.center.distanceTo(h.box.center) < (g.side+h.side)*.87)
+        expect(g.box.intersectsOBB(h.box)).toBe(false);
     }
   });
 });

@@ -69,3 +69,6 @@
 .salt.is-done .s-act button{color:#ffdfaa}
 .salt dialog{overscroll-behavior:contain}
 .salt dialog::backdrop{background:#0a070472}
+
+.salt .s-scale{position:absolute;left:4.2%;top:12%;color:#fff1dd;text-shadow:0 1px 6px #0d0805,0 0 14px #0d0805;opacity:0;pointer-events:none}
+.salt.magnified .s-scale{opacity:1}

@@ -6,8 +6,9 @@ import airUrl from '../alkali/plates/air-dish.webp?url&no-inline';
 import roomUrl from './room.webp?url&no-inline';
 import flashUrl from './flash.webp?url&no-inline';
 import { density, field } from './vapour';
-import { crystals, focusPoint } from './crystals';
-import { Bench, pose, salt, type Pose } from './reaction';
+import { crystals } from './crystals';
+import { focusPoint } from './deposit';
+import { Bench, pose, salt, ramp, type Pose } from './reaction';
 import { spoon } from './spoon';
 
 async function read(url: string,signal:AbortSignal) {
@@ -180,12 +181,13 @@ export async function stage(root:HTMLElement, signal:AbortSignal, fixed=0) {
     camera.aspect=w/h;
     const portrait=w<h;
     const half=Math.max(.222,.177/camera.aspect);
-    const mag=1+m.zoom*m.zoom*(portrait?13:9)+1.35*m.drop;
+    const mag=Math.pow(portrait?39:29,m.zoom)+1.35*m.drop;
     camera.fov=T.MathUtils.radToDeg(2*Math.atan(half/mag));
     camera.updateProjectionMatrix();
     screen.copy(focusPoint).project(camera);
-    const dx=screen.x*.5*m.zoom+(portrait?0:shift*.23);
-    let dy=.061*(1-m.zoom)-screen.y*.5*m.zoom;
+    const centre=ramp(0,.63,m.zoom);
+    const dx=screen.x*.5*centre+(portrait?0:shift*.23);
+    let dy=.061*(1-m.zoom)-screen.y*.5*centre;
     if (m.drop>0) {
       screen.copy(u.tip.value).project(camera);
       dy=dy*(1-m.drop)-screen.y*.5*m.drop;
@@ -194,6 +196,7 @@ export async function stage(root:HTMLElement, signal:AbortSignal, fixed=0) {
     camera.setViewOffset(w,h,w*dx,h*dy,w,h);
     camera.updateProjectionMatrix();
     u.rays.value.extractRotation(camera.matrixWorld).multiply(camera.projectionMatrixInverse);
+    root.classList.toggle("magnified", m.zoom>.22);
     renderer.info.reset();
     renderer.setRenderTarget(look.main);
     renderer.clear();

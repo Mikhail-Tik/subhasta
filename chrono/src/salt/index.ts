@@ -22,6 +22,7 @@ export async function salt(host: HTMLElement) {
       <button class="s-audio" aria-label="Звук" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="s-mute" d="m16 9 6 6m0-6-6 6"/><path class="s-on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg><span>Звук</span></button>
       <button class="s-restart" aria-label="Сначала">${again}<span>Сначала</span></button>
     </header>
+    <span class="s-scale">Увеличено</span>
     <nav aria-label="Вещества">
       <button class="s-cl" aria-label="Хлор. Нужно знать">${cellOf(chlor)}</button>
       <button class="s-salt" aria-label="Поваренная соль. Нужно знать" hidden>${cube}</button>
