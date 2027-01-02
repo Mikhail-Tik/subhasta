@@ -40,7 +40,7 @@ export function stage(x: Lesson, scene: Scene, close: (end?: SceneEnd) => void, 
   if ('hash' in scene) {
     const frame = document.createElement('iframe');
     frame.title = x.title;
-    frame.src = `${location.pathname}#${scene.hash}`;
+    frame.src = `${location.pathname}${scene.all ? '?all' : ''}#${scene.hash}`;
     frame.allow = 'autoplay; fullscreen';
     /* сцена говорит о конце любым из трёх путей: событие своего окна, событие рамки или postMessage */
     /* `done: false` — ученик нажал в сцене «Выйти»: рамка закрывается, как от крестика */

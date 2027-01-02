@@ -50,6 +50,14 @@
   открывается рамкой по кнопке «Начать». Сцена в конце шлёт своей рамке событие `urok-konec`, вид записи — `chrono/src/klass/README.md`.
 - ждёт: проверку на Mac автора и его «да» на показ; сцену `mendeleev` в `open/places.ts`; событие `urok-konec` от сцен.
 
+### KLASS-5 P0 Сетка связей: таблица элементов как вход в химию и дороги между предметами
+- status: done · 2 янв 2027, STATE v413 · спрятано за `?all#setka`; автор 2 янв: «Да, выкладывай» · на Mac и iPhone не смотрели
+- owner: Claude, поток «Сетка» · 2027-01-02 UTC · branch: `claude/setka` (от `claude/shchelochnye` d3ffa93)
+- files: `chrono/src/setka/**`, `chrono/tests/setka.test.ts`, `chrono/tools/setka/**`, `chrono/src/open/{index,places}.ts` (одно ветвление и адрес),
+  `chrono/tools/pack.mjs` (что просится заранее), `data/research/rights/setka_plates.json` и две строки `tools/rights_registry.py`, раздел в `chrono/LICENSES.md`
+- что: `?all#setka`. Таблица → семья → вещь → сцена и назад тем же путём; от вещи не больше пяти дорог, у каждой причина и источник. Данные `uzly.json`
+  готовит поток «Карта». Первый экран и «8 класс» не тронуты. Новая готовая сцена: одна строка в `setka/door.ts`, и её клетка становится живой.
+
 ### KLASS-2 P0 Сцена прежде заданий: Менделеев в уроке «Поймай элемент», «Начать» сразу открывает сцену
 - status: done · 31 дек 2026, STATE v407 · спрятано за `?all#8-klass`; просьба автора 31 дек («Задания это самое душное и вторичное»)
 - owner: Claude, поток «8 класс» · 2026-12-31 UTC · branch: `claude/8-klass`
@@ -262,11 +270,19 @@
 - files: `chrono/src/gallium/**`, `chrono/tests/gallium.test.ts`, сборка `docs/chrono/**` при выпуске
 - accept: отдельный PR по поручению автора. Обращение на «ты», подписи крупнее, ровные грани твёрдого металла, переход к `#mendeleev-son` при наличии сцены. Цветные линии и звук сохранить.
 
-### SCI-FAR P1 Физика · «Разбуди стрелку» · кадр и шаг 1
-- status: blocked · [шаг 1б готов к просмотру](chrono/briefs/fizika-faradej/shag-1b/README.md). Кадр прошёл независимую проверку. Урок `?all#strelka`, три карточки, девять связей, запись 40 с и отчёт «Годится». Ждём решения Михаила или координатора по записи. В main не вливали. [Предыдущий кадр](chrono/briefs/fizika-faradej/shag-1/README.md).
+### SCI-FAR P1 Физика · «Разбуди стрелку» · шаг 2
+- status: claimed · шаг 1 [принят координатором](chrono/briefs/fizika-faradej/shag-1b/README.md). Михаил поручил шесть правок, продолжение урока и дверь в сетке.
 - owner: Codex · 2027-01-02 UTC · branch: `codex/fizika-faradej`
-- files: `chrono/briefs/fizika-faradej/**`, `chrono/tools/faraday/**`, `chrono/src/faraday/**`, `chrono/tests/faraday*.test.ts`. При переходе к движению — данные `znat` и их тест, вход `#strelka` в `chrono/src/main.ts` и запись в `chrono/src/proverka/index.ts`.
-- accept: сначала сравнение неподвижного кадра и независимый разбор. Дальше — только шаг 1 по заданию Михаила, без слияния. Отметка о работе только в своей ветке по прямому поручению автора.
+- files: `chrono/briefs/fizika-faradej/**`, `chrono/tools/faraday/**`, `chrono/src/faraday/**`, `chrono/tests/faraday*.test.ts`, подключение `strelka` в сетке, реестр прав своих изображений.
+- accept: запись занятия, касания на телефоне, сравнения и отчёт. Только своя ветка.
+
+### SCI-9 P1 Натрий и вода · «Поймай элемент» на уровне «Галлия»
+- status: натрий в `main` с 2 янв 2027 (STATE v412), в «8 классе» на месте «Поймай элемент» · литий принят 2 янв и стоит рядом: урок «Литий» (n 5, код 4836) в «8 классе», дверь в сетке, адрес `?all#litiy`; металл теперь отдельная деталь (`src/alkali/metal.ts`) · калий берёт Астра, `codex/himiya-kalij`, свои файлы `src/alkali/kalij.ts` и `src/znat/kaliy.ts`
+- owner: Claude · branch: `claude/shchelochnye`
+- files: `chrono/src/alkali/**`, `chrono/tools/alkali/**`, `chrono/tests/alkali.test.ts`, `chrono/src/znat/**`, `chrono/tests/znat.test.ts`, `data/research/rights/alkali_plates.json`; по строке в `chrono/src/main.ts`, `chrono/tools/urok.mjs`, `tools/rights_registry.py`
+- Адрес `?all#shchelochnye`, с первого экрана входа нет. Старая сцена `src/mendeleev` не тронута.
+- шаг 2 (31 дек): срез серебряный, корка мягкая, сверено по съёмкам; карточка вещи в два слоя `chrono/src/znat` общая для уроков, данные отдельно от сцены
+- accept: нож режет натрий рукой, срез тускнеет, шарик бегает по воде от настоящей волны; кадр рядом с «Галлием» принимает Михаил. Литий, калий и рубидий только сценарием (`src/alkali/scenariy.md`).
 
 ## Полоса MEN — Менделеев, 1869: карточки, сон, пустые места
 Владелец: поток Claude «Менделеев». Файлы: `chrono/src/mendeleev/**`, `chrono/tools/mendeleev/**`, `chrono/tests/mendeleev*.test.ts`, `data/research/mendeleev/**`,

@@ -1,0 +1,3582 @@
+{
+ "v": 1,
+ "date": "2027-01-02",
+ "state": "первая полная версия: все предметы 8 класса, связи между ними",
+ "sources": {
+  "rsc": {
+   "name": "Королевское химическое общество (RSC), таблица элементов",
+   "url": "https://periodic-table.rsc.org/"
+  },
+  "trend": {
+   "name": "Chemguide, свойства 1-й группы",
+   "url": "https://chemguide.co.uk/inorganic/group1/properties.html"
+  },
+  "nist": {
+   "name": "NIST, линии натрия",
+   "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable2_a.htm"
+  },
+  "davy": {
+   "name": "Science History Institute, о Дэви",
+   "url": "https://www.sciencehistory.org/stories/magazine/science-and-celebrity-humphry-davys-rising-star/"
+  },
+  "opyt1869": {
+   "name": "Менделеев, «Опыт системы элементов», 1869: Journal für praktische Chemie, т. 106, с. 251"
+  },
+  "cr1875": {
+   "name": "Менделеев и Лекок де Буабодран: Comptes rendus, т. 81, 1875, с. 493, 969–972"
+  },
+  "faraday": {
+   "name": "Faraday M. Experimental Researches in Electricity, т. 1, первая серия, 1831, § 27–43"
+  },
+  "bogdanovich": {
+   "name": "Богданович М. И. История Отечественной войны 1812 года, т. 2, 1859, с. 230–231"
+  },
+  "p-fiz26": {
+   "name": "Информационно-методическое письмо, физика, 2026/27, приложение 1",
+   "url": "https://edsoo.ru/wp-content/uploads/2026/08/fizika.pdf"
+  },
+  "p-him26": {
+   "name": "Информационно-методическое письмо, химия, 2026/27, приложение 1",
+   "url": "https://edsoo.ru/wp-content/uploads/2026/08/himiya.pdf"
+  },
+  "mstaist": {
+   "name": "Источники сцены: chrono/briefs/geografiya-karta/istochniki.md в ветке codex/geografiya-karta"
+  },
+  "ri": {
+   "name": "Королевский институт, Майкл Фарадей",
+   "url": "https://www.rigb.org/explore-science/explore/person/michael-faraday-1791-1867"
+  },
+  "f25": {
+   "name": "Федеральная программа, физика 7–9, 2025",
+   "url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_fizika-7-9_baz.pdf"
+  },
+  "h25": {
+   "name": "Федеральная программа, химия 8–9, 2025",
+   "url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_himiya_8-9_baza.pdf"
+  },
+  "m25": {
+   "name": "Федеральная программа, математика 5–9, 2025",
+   "url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_matematika-5-9_baza.pdf"
+  },
+  "g25": {
+   "name": "Федеральная программа, география 5–9, 2025",
+   "url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_geografiya-5-9.pdf"
+  },
+  "b25": {
+   "name": "Федеральная программа, биология 5–9, 2025",
+   "url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_biologiya_5-9_baza.pdf"
+  },
+  "l25": {
+   "name": "Федеральная программа, литература 5–9, 2025",
+   "url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_literatura_5-9.pdf"
+  },
+  "i25": {
+   "name": "Федеральная программа, история 5–9, 2025",
+   "url": "https://edsoo.ru/wp-content/uploads/2025/07/2025_ooo_frp_istoriya_5-9.pdf"
+  },
+  "geom-r": {
+   "name": "Рабочая программа школы (Кулунда), геометрия 8, 2025/26",
+   "url": "https://moukulun.gosuslugi.ru/netcat_files/32/50/RP_geometriya_8.pdf"
+  },
+  "ver-r": {
+   "name": "Рабочая программа школы (Кулунда), вероятность и статистика 8, 2024/25",
+   "url": "https://sh-kulunskaya-r04.gosweb.gosuslugi.ru/netcat_files/32/50/veroyatnost_i_stat_8.pdf"
+  },
+  "geo-r": {
+   "name": "Рабочая программа школы (Кулунда), география 8, 2025/26",
+   "url": "https://moukulun.gosuslugi.ru/netcat_files/32/50/8_klass_2025_2026_geografiya.pdf"
+  },
+  "bio-r": {
+   "name": "Рабочая программа школы (Кулунда), биология 8, 2025/26",
+   "url": "https://moukulun.gosuslugi.ru/netcat_files/32/50/Biologiya_8_klass_Bazovyy_uroven_.pdf"
+  },
+  "lit-r": {
+   "name": "Рабочая программа школы (Ульяновск), литература 8, 2025",
+   "url": "https://ulsch62.gosuslugi.ru/netcat_files/30/69/RP_8_klass_literatura.pdf"
+  },
+  "inf-r": {
+   "name": "Рабочая программа школы (Саратов), информатика 8, 2024/25",
+   "url": "https://gimnaziyaaviatorsaratov-r64.gosweb.gosuslugi.ru/netcat_files/30/69/RP_Informatika_8_klass.pdf"
+  },
+  "obzr-r": {
+   "name": "Рабочая программа школы (Оренбург), ОБЗР 8–9, 2025/26",
+   "url": "https://orenschool53.gosuslugi.ru/netcat_files/32/2782/OBZR_8_9_klass_2025_26.pdf"
+  },
+  "ist26": {
+   "name": "Информационно-методическое письмо, история, 2026/27",
+   "url": "https://edsoo.ru/wp-content/uploads/2026/08/istoriya.pdf"
+  },
+  "geo26": {
+   "name": "Информационно-методическое письмо, география, 2026/27",
+   "url": "https://edsoo.ru/wp-content/uploads/2026/08/geografiya.pdf"
+  },
+  "shi": {
+   "name": "Science History Institute, Антуан Лавуазье",
+   "url": "https://www.sciencehistory.org/education/scientific-biographies/antoine-laurent-lavoisier/"
+  },
+  "gabelle": {
+   "name": "Encyclopaedia Britannica, 1911, «Gabelle»",
+   "url": "https://www.studylight.org/encyclopedias/eng/bri/g/gabelle.html"
+  },
+  "lom10": {
+   "name": "Ломоносов М. В. Полное собрание сочинений, т. 10, с. 392: отчёт об опытах 1756 года"
+  },
+  "volta": {
+   "name": "Linda Hall Library, Алессандро Вольта",
+   "url": "https://www.lindahall.org/about/news/scientist-of-the-day/alessandro-volta/"
+  },
+  "skat": {
+   "name": "JSTOR Daily, «Electric Fish and the First Battery»",
+   "url": "https://daily.jstor.org/electric-fish-and-the-first-battery/"
+  },
+  "medal": {
+   "name": "RSC, о медали Наполеона для Дэви, 2008",
+   "url": "https://www.rsc.org/news/2008/march/new-light-shed-on-french-wartime-honour-for-british-chemist"
+  },
+  "shilling": {
+   "name": "ETHW, веха IEEE: телеграф Шиллинга, 1828–1837",
+   "url": "https://ethw.org/Milestones:Shilling's_Pioneering_Contribution_to_Practical_Telegraphy,_1828-1837"
+  },
+  "shilling2": {
+   "name": "Календарь событий, Павел Шиллинг",
+   "url": "https://www.calend.ru/persons/3458/"
+  },
+  "rihman": {
+   "name": "Linda Hall Library, Георг Вильгельм Рихман",
+   "url": "https://www.lindahall.org/about/news/scientist-of-the-day/georg-wilhelm-richmann/"
+  },
+  "franklin": {
+   "name": "Служба национальных парков США, Франклин и наука",
+   "url": "https://www.nps.gov/inde/learn/historyculture/people-franklin-science.htm"
+  },
+  "polzunov": {
+   "name": "history.ru, Иван Ползунов",
+   "url": "https://history.ru/read/biographies/polzunov-ivan-ivanovich"
+  },
+  "watt": {
+   "name": "Science Museum, Уатт и отдельный конденсатор",
+   "url": "https://blog.sciencemuseum.org.uk/james-watt-and-the-separate-condenser/"
+  },
+  "ejler": {
+   "name": "Science News, мосты Эйлера",
+   "url": "https://www.sciencenews.org/article/eulers-bridges"
+  },
+  "kfj": {
+   "name": "Камер-фурьерский церемониальный журнал 1785 года, СПб., 1885, с. 360–363",
+   "url": "https://archive.org/details/kamerfurerskiits00zhur"
+  },
+  "kma": {
+   "name": "Русское географическое общество, как нашли Курскую аномалию",
+   "url": "https://rgo.ru/activity/redaction/articles/prityazhenie-anomalii-kak-nashli-samoe-krupnoe-v-mire-mestorozhdenie-zheleznykh-rud/"
+  },
+  "poroh": {
+   "name": "Compound Interest, химия пороха",
+   "url": "https://www.compoundchem.com/2014/07/02/the-chemistry-of-gunpowder/"
+  },
+  "dekl": {
+   "name": "Национальный архив США, подписавшие Декларацию независимости",
+   "url": "https://www.archives.gov/founding-docs/signers-factsheet"
+  },
+  "ersted": {
+   "name": "Американское физическое общество, опыт Эрстеда, 1820",
+   "url": "https://aps.org/apsnews/2008/07/1820-oersted-electromagnetism"
+  },
+  "volok": {
+   "name": "Вышний Волочёк, водная система",
+   "url": "https://www.v-volok.ru/dostoprimechatelnosti/vyshnevolotskaya-vodnaya-sistema.php"
+  },
+  "ileck": {
+   "name": "Оренбургский край, Соль-Илецк",
+   "url": "https://orenlib.ru/kray/orenkray/a-1530.html"
+  },
+  "bunt": {
+   "name": "Пушкин, «История Пугачёва», 1834",
+   "url": "https://emelyan.ru/publikacii/pushkin-istoriya-pugacheva/p73"
+  },
+  "ozera": {
+   "name": "ЯКласс, география 8, озёра России",
+   "url": "https://www.yaklass.ru/p/geografiya/8-klass/vodnye-obekty-rossii-6588484/ozera-vodokhranilishcha-i-bolota-rossii-6591462"
+  },
+  "mozart": {
+   "name": "Hektoen International, «Моцарт и Сальери»",
+   "url": "https://hekint.org/2021/10/07/mozart-and-salieri-from-pushkin-to-shaffer/"
+  },
+  "fales": {
+   "name": "ΣΧΟΛΗ, 4.2: Фалес и пирамида (Плутарх, Прокл)",
+   "url": "https://classics.nsu.ru/schole/assets/files/4-2-astrom.pdf"
+  },
+  "shannon": {
+   "name": "Shannon C. Symbolic Analysis of Relay and Switching Circuits, 1938",
+   "url": "https://home.engineering.iastate.edu/~alexs/classes/2022_Fall_281/readings/Shannon_1938.pdf"
+  },
+  "t-dochka": {
+   "name": "Пушкин, «Капитанская дочка», 1836, текст"
+  },
+  "t-mcyri": {
+   "name": "Лермонтов, «Мцыри», 1839, строфа 1"
+  },
+  "t-nedorosl": {
+   "name": "Фонвизин, «Недоросль», действие IV, явление VIII"
+  },
+  "t-shinel": {
+   "name": "Гоголь, «Шинель», 1842, текст"
+  }
+ },
+ "nodes": [
+  {
+   "id": "gallij",
+   "name": "Галлий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Металл, который предсказали раньше, чем нашли, и который тает в руке.",
+   "scene": "gallij",
+   "src": "cr1875 rsc",
+   "cell": {
+    "sign": "Ga",
+    "number": 31
+   }
+  },
+  {
+   "id": "natriy",
+   "name": "Натрий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Мягкий металл бегает по воде и оставляет в ней щёлочь.",
+   "scene": "shchelochnye",
+   "src": "rsc",
+   "cell": {
+    "sign": "Na",
+    "number": 11
+   }
+  },
+  {
+   "id": "litij",
+   "name": "Литий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Самый лёгкий металл: плывёт по воде и шипит, но не горит.",
+   "scene": "litiy",
+   "src": "rsc trend",
+   "cell": {
+    "sign": "Li",
+    "number": 3
+   }
+  },
+  {
+   "id": "kalij",
+   "name": "Калий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Сосед натрия снизу: вспыхивает на воде сиреневым.",
+   "scene": "kalij",
+   "src": "rsc trend",
+   "budet": true,
+   "cell": {
+    "sign": "K",
+    "number": 19
+   }
+  },
+  {
+   "id": "hlor",
+   "name": "Хлор",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Ядовитый жёлто-зелёный газ, которому не хватает одного электрона.",
+   "scene": "sol",
+   "src": "rsc",
+   "budet": true,
+   "cell": {
+    "sign": "Cl",
+    "number": 17
+   }
+  },
+  {
+   "id": "sol",
+   "name": "Поваренная соль",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Металл отдал электрон, газ забрал, и получилась еда.",
+   "scene": "sol",
+   "src": "rsc",
+   "budet": true
+  },
+  {
+   "id": "indukciya",
+   "name": "Электромагнитная индукция",
+   "subject": "Физика",
+   "quarter": 4,
+   "kind": "закон",
+   "one": "Ток рождает не магнит, а движение магнита.",
+   "scene": "strelka",
+   "src": "faraday p-fiz26",
+   "budet": true
+  },
+  {
+   "id": "faradej",
+   "name": "Майкл Фарадей",
+   "subject": "Физика",
+   "quarter": 4,
+   "kind": "человек",
+   "one": "Осенью 1831 года вдвинул магнит в катушку и получил ток.",
+   "scene": null,
+   "src": "faraday"
+  },
+  {
+   "id": "gonets",
+   "name": "Гонец с Бородина",
+   "subject": "История",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Весть о битве едет к царю трое суток: быстрее лошади её никто не довезёт.",
+   "scene": "gonets",
+   "src": "bogdanovich"
+  },
+  {
+   "id": "barka",
+   "name": "Порог на Мсте",
+   "subject": "География",
+   "quarter": 3,
+   "kind": "место",
+   "one": "Реку ведёт падение: где русло круче, там вода быстрее.",
+   "scene": "barka",
+   "src": "mstaist",
+   "budet": true
+  },
+  {
+   "id": "periodzakon",
+   "name": "Периодический закон",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "закон",
+   "one": "Свойства элементов повторяются, поэтому неизвестный можно предсказать.",
+   "scene": null,
+   "src": "opyt1869"
+  },
+  {
+   "id": "mendeleev",
+   "name": "Дмитрий Менделеев",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "человек",
+   "one": "Оставил в таблице пустые места и назвал, что в них найдут.",
+   "scene": null,
+   "src": "opyt1869 cr1875"
+  },
+  {
+   "id": "devi",
+   "name": "Гемфри Дэви",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "человек",
+   "one": "В 1807 году выделил током калий и натрий.",
+   "scene": null,
+   "src": "davy rsc"
+  },
+  {
+   "id": "tablica",
+   "name": "Периодическая таблица",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Один список элементов, сложенный так, чтобы родня стояла столбцом.",
+   "scene": null,
+   "src": "opyt1869 rsc"
+  },
+  {
+   "id": "gr1",
+   "name": "Щелочные металлы",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Один внешний электрон: отдают его легко, и чем ниже, тем бурнее.",
+   "scene": null,
+   "src": "rsc",
+   "group": "I группа, главная"
+  },
+  {
+   "id": "rubidij",
+   "name": "Рубидий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Тяжелее воды: тонет и реагирует со взрывом.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Rb",
+    "number": 37
+   }
+  },
+  {
+   "id": "cezij",
+   "name": "Цезий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "По нему сверяют самые точные часы.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Cs",
+    "number": 55
+   }
+  },
+  {
+   "id": "francij",
+   "name": "Франций",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Половина самого долгого изотопа распадается за 22 минуты.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Fr",
+    "number": 87
+   }
+  },
+  {
+   "id": "gr2",
+   "name": "Щелочноземельные металлы",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Два внешних электрона: активны, но спокойнее соседей слева.",
+   "scene": null,
+   "src": "rsc",
+   "group": "II группа, главная"
+  },
+  {
+   "id": "berillij",
+   "name": "Бериллий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Лёгкий металл из изумруда и берилла.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Be",
+    "number": 4
+   }
+  },
+  {
+   "id": "magnij",
+   "name": "Магний",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Горит ослепительно белым; он же в зелени листа.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Mg",
+    "number": 12
+   }
+  },
+  {
+   "id": "kalcij",
+   "name": "Кальций",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Из его соединений кости, мел и известняк.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Ca",
+    "number": 20
+   }
+  },
+  {
+   "id": "stroncij",
+   "name": "Стронций",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Красный огонь в салюте.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Sr",
+    "number": 38
+   }
+  },
+  {
+   "id": "barij",
+   "name": "Барий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Зелёный огонь в салюте.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Ba",
+    "number": 56
+   }
+  },
+  {
+   "id": "radij",
+   "name": "Радий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Открыт супругами Кюри в 1898 году; светящаяся краска с ним губила работниц.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Ra",
+    "number": 88
+   }
+  },
+  {
+   "id": "gr3",
+   "name": "Подгруппа бора",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Три внешних электрона: высший оксид Э₂О₃.",
+   "scene": null,
+   "src": "rsc",
+   "group": "III группа, главная"
+  },
+  {
+   "id": "bor",
+   "name": "Бор",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Неметалл в жаростойком стекле.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "B",
+    "number": 5
+   }
+  },
+  {
+   "id": "alyuminij",
+   "name": "Алюминий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Самый частый металл земной коры.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Al",
+    "number": 13
+   }
+  },
+  {
+   "id": "indij",
+   "name": "Индий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Мягкий металл в прозрачном слое сенсорного экрана.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "In",
+    "number": 49
+   }
+  },
+  {
+   "id": "tallij",
+   "name": "Таллий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Найден по зелёной линии в спектре; ядовит.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Tl",
+    "number": 81
+   }
+  },
+  {
+   "id": "gr4",
+   "name": "Подгруппа углерода",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Четыре внешних электрона: от угля до свинца, от неметалла к металлу.",
+   "scene": null,
+   "src": "rsc",
+   "group": "IV группа, главная"
+  },
+  {
+   "id": "uglerod",
+   "name": "Углерод",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Алмаз, графит и всё живое: один элемент.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "C",
+    "number": 6
+   }
+  },
+  {
+   "id": "kremnij",
+   "name": "Кремний",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Песок, стекло и микросхемы.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Si",
+    "number": 14
+   }
+  },
+  {
+   "id": "germanij",
+   "name": "Германий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Второе сбывшееся предсказание Менделеева: экасилиций.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Ge",
+    "number": 32
+   }
+  },
+  {
+   "id": "olovo",
+   "name": "Олово",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "С медью даёт бронзу.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Sn",
+    "number": 50
+   }
+  },
+  {
+   "id": "svinec",
+   "name": "Свинец",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Тяжёлый мягкий металл старых водопроводов и пуль.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Pb",
+    "number": 82
+   }
+  },
+  {
+   "id": "gr5",
+   "name": "Подгруппа азота",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Пять внешних электронов: от газа воздуха до металла висмута.",
+   "scene": null,
+   "src": "rsc",
+   "group": "V группа, главная"
+  },
+  {
+   "id": "azot",
+   "name": "Азот",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Четыре пятых воздуха, которым ты дышишь.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "N",
+    "number": 7
+   }
+  },
+  {
+   "id": "fosfor",
+   "name": "Фосфор",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Белый светится в темноте, красный лежит на спичечном коробке.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "P",
+    "number": 15
+   }
+  },
+  {
+   "id": "myshyak",
+   "name": "Мышьяк",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Знаменитый яд; в 1869 году стоял сразу за двумя пустыми клетками.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "As",
+    "number": 33
+   }
+  },
+  {
+   "id": "surma",
+   "name": "Сурьма",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Древняя чёрная краска для глаз.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Sb",
+    "number": 51
+   }
+  },
+  {
+   "id": "vismut",
+   "name": "Висмут",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Застывает ступенчатыми кристаллами с радужной плёнкой.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Bi",
+    "number": 83
+   }
+  },
+  {
+   "id": "gr6",
+   "name": "Халькогены",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "До полной оболочки не хватает двух электронов.",
+   "scene": null,
+   "src": "rsc",
+   "group": "VI группа, главная"
+  },
+  {
+   "id": "kislorod",
+   "name": "Кислород",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "В нём всё горит ярче, и без него не дышат.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "O",
+    "number": 8
+   }
+  },
+  {
+   "id": "sera",
+   "name": "Сера",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Жёлтая, лежит у вулканов; без неё не сделать чёрный порох.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "S",
+    "number": 16
+   }
+  },
+  {
+   "id": "selen",
+   "name": "Селен",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Ток через него зависит от света.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Se",
+    "number": 34
+   }
+  },
+  {
+   "id": "tellur",
+   "name": "Теллур",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Тяжелее иода, но стоит раньше: порядок задаёт заряд ядра.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Te",
+    "number": 52
+   }
+  },
+  {
+   "id": "polonij",
+   "name": "Полоний",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Открыт Марией Кюри и назван в честь Польши.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Po",
+    "number": 84
+   }
+  },
+  {
+   "id": "gr7",
+   "name": "Галогены",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "До полной оболочки не хватает одного электрона: отнимают его у металлов и дают соли.",
+   "scene": null,
+   "src": "rsc",
+   "group": "VII группа, главная"
+  },
+  {
+   "id": "ftor",
+   "name": "Фтор",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Самый активный элемент; его соединения есть в зубной пасте.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "F",
+    "number": 9
+   }
+  },
+  {
+   "id": "brom",
+   "name": "Бром",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Тёмно-красная жидкость с резким запахом.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Br",
+    "number": 35
+   }
+  },
+  {
+   "id": "iod",
+   "name": "Иод",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Тёмные кристаллы, фиолетовый пар; нужен щитовидной железе.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "I",
+    "number": 53
+   }
+  },
+  {
+   "id": "astat",
+   "name": "Астат",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "В природе его почти нет: самый долгий изотоп живёт около восьми часов.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "At",
+    "number": 85
+   }
+  },
+  {
+   "id": "gr8",
+   "name": "Благородные газы",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Внешняя оболочка полна, поэтому почти ни с кем не соединяются.",
+   "scene": null,
+   "src": "rsc",
+   "group": "VIII группа, главная"
+  },
+  {
+   "id": "gelij",
+   "name": "Гелий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Сначала его увидели на Солнце, потом нашли на Земле.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "He",
+    "number": 2
+   }
+  },
+  {
+   "id": "neon",
+   "name": "Неон",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Красно-оранжевый свет вывесок.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Ne",
+    "number": 10
+   }
+  },
+  {
+   "id": "argon",
+   "name": "Аргон",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Почти один процент воздуха.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Ar",
+    "number": 18
+   }
+  },
+  {
+   "id": "kripton",
+   "name": "Криптон",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Имя значит «скрытый».",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Kr",
+    "number": 36
+   }
+  },
+  {
+   "id": "ksenon",
+   "name": "Ксенон",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Доказал, что и благородный газ может дать соединение.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Xe",
+    "number": 54
+   }
+  },
+  {
+   "id": "radon",
+   "name": "Радон",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Радиоактивный газ, который выходит из земли.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Rn",
+    "number": 86
+   }
+  },
+  {
+   "id": "vodorod",
+   "name": "Водород",
+   "subject": "Химия",
+   "quarter": 2,
+   "kind": "вещь",
+   "one": "Самый лёгкий газ: горит, и получается вода.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "H",
+    "number": 1
+   }
+  },
+  {
+   "id": "grb",
+   "name": "Переходные металлы",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Побочные подгруппы: металлы середины таблицы, среди них железо и медь.",
+   "scene": null,
+   "src": "rsc"
+  },
+  {
+   "id": "med",
+   "name": "Медь",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Красный металл, который отлично ведёт ток и тепло.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Cu",
+    "number": 29
+   }
+  },
+  {
+   "id": "serebro",
+   "name": "Серебро",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Ведёт ток там, где уже не справляется медь.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Ag",
+    "number": 47
+   }
+  },
+  {
+   "id": "zoloto",
+   "name": "Золото",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Почти ни с чем не реагирует, но растворяется в царской водке.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Au",
+    "number": 79
+   }
+  },
+  {
+   "id": "cink",
+   "name": "Цинк",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Тонкий слой цинка не даёт железу ржаветь.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Zn",
+    "number": 30
+   }
+  },
+  {
+   "id": "volfram",
+   "name": "Вольфрам",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Плавится только при 3414 градусах, поэтому светит в лампе.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "W",
+    "number": 74
+   }
+  },
+  {
+   "id": "rtut",
+   "name": "Ртуть",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Металл, жидкий при комнатной температуре; пар ядовит.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Hg",
+    "number": 80
+   }
+  },
+  {
+   "id": "skandij",
+   "name": "Скандий",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Экабор Менделеева: сначала предсказан, потом найден в 1879 году.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Sc",
+    "number": 21
+   }
+  },
+  {
+   "id": "zhelezo",
+   "name": "Железо",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Ржавеет, магнитится и носит кислород в крови.",
+   "scene": null,
+   "src": "rsc",
+   "cell": {
+    "sign": "Fe",
+    "number": 26
+   }
+  },
+  {
+   "id": "lavuaze",
+   "name": "Антуан Лавуазье",
+   "subject": "Химия",
+   "quarter": 1,
+   "kind": "человек",
+   "one": "Взвесил всё до и после: масса сохранилась. Назвал кислород.",
+   "scene": null,
+   "src": "shi"
+  },
+  {
+   "id": "lomonosov",
+   "name": "Михаил Ломоносов",
+   "subject": "Химия",
+   "quarter": 1,
+   "kind": "человек",
+   "one": "Прокалил металл в запаянном сосуде: без воздуха он не тяжелеет.",
+   "scene": null,
+   "src": "lom10"
+  },
+  {
+   "id": "uatt",
+   "name": "Джеймс Уатт",
+   "subject": "Физика",
+   "quarter": 2,
+   "kind": "человек",
+   "one": "В 1769 году запатентовал конденсатор: угля надо втрое меньше.",
+   "scene": null,
+   "src": "watt"
+  },
+  {
+   "id": "polzunov",
+   "name": "Иван Ползунов",
+   "subject": "Физика",
+   "quarter": 2,
+   "kind": "человек",
+   "one": "Построил на Алтае паровую машину, пущена в 1766 году.",
+   "scene": null,
+   "src": "polzunov"
+  },
+  {
+   "id": "franklin",
+   "name": "Бенджамин Франклин",
+   "subject": "Физика",
+   "quarter": 3,
+   "kind": "человек",
+   "one": "Назвал заряды плюсом и минусом и придумал громоотвод.",
+   "scene": null,
+   "src": "franklin"
+  },
+  {
+   "id": "rihman",
+   "name": "Георг Рихман",
+   "subject": "Физика",
+   "quarter": 3,
+   "kind": "человек",
+   "one": "Ловил молнию железным прутом и погиб в Петербурге в 1753 году.",
+   "scene": null,
+   "src": "rihman"
+  },
+  {
+   "id": "volta",
+   "name": "Алессандро Вольта",
+   "subject": "Физика",
+   "quarter": 3,
+   "kind": "человек",
+   "one": "Сложил столб из двух металлов и мокрой ткани: первая батарея, 1800.",
+   "scene": null,
+   "src": "volta"
+  },
+  {
+   "id": "galvani",
+   "name": "Луиджи Гальвани",
+   "subject": "Физика",
+   "quarter": 3,
+   "kind": "человек",
+   "one": "Увидел, как дёргается лапка лягушки, и подумал о живом электричестве.",
+   "scene": null,
+   "src": "skat volta"
+  },
+  {
+   "id": "ersted",
+   "name": "Ханс Кристиан Эрстед",
+   "subject": "Физика",
+   "quarter": 4,
+   "kind": "человек",
+   "one": "В 1820 году заметил, что ток поворачивает стрелку компаса.",
+   "scene": null,
+   "src": "ersted"
+  },
+  {
+   "id": "shilling",
+   "name": "Павел Шиллинг",
+   "subject": "Физика",
+   "quarter": 4,
+   "kind": "человек",
+   "one": "Сделал телеграф, где ток поворачивал стрелки: Петербург, 1832.",
+   "scene": null,
+   "src": "shilling shilling2"
+  },
+  {
+   "id": "kma",
+   "name": "Курская магнитная аномалия",
+   "subject": "География",
+   "quarter": 2,
+   "kind": "место",
+   "one": "Столько железа под землёй, что компас показывает не на север.",
+   "scene": null,
+   "src": "kma"
+  },
+  {
+   "id": "ileck",
+   "name": "Илецкая Защита",
+   "subject": "История",
+   "quarter": 3,
+   "kind": "место",
+   "one": "Крепость при соляной горе; в феврале 1774 года её взяли пугачёвцы.",
+   "scene": null,
+   "src": "ileck bunt"
+  },
+  {
+   "id": "pushkin",
+   "name": "Александр Пушкин",
+   "subject": "Литература",
+   "quarter": 1,
+   "kind": "человек",
+   "one": "Написал о Пугачёве дважды: как историк и как романист.",
+   "scene": null,
+   "src": "bunt t-dochka"
+  },
+  {
+   "id": "mocart",
+   "name": "Моцарт и Сальери",
+   "subject": "Литература",
+   "quarter": 1,
+   "kind": "вещь",
+   "one": "У Пушкина отравил, а в жизни доказательств нет.",
+   "scene": null,
+   "src": "mozart"
+  },
+  {
+   "id": "poroh",
+   "name": "Чёрный порох",
+   "subject": "История",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Селитра, уголь и сера, примерно 75, 15 и 10 частей из ста.",
+   "scene": null,
+   "src": "poroh"
+  },
+  {
+   "id": "volochek",
+   "name": "Вышний Волочёк",
+   "subject": "География",
+   "quarter": 3,
+   "kind": "место",
+   "one": "Здесь по указу 1703 года Волгу соединили с путём к Петербургу.",
+   "scene": null,
+   "src": "volok"
+  },
+  {
+   "id": "peterburg",
+   "name": "Петербург",
+   "subject": "История",
+   "quarter": 3,
+   "kind": "место",
+   "one": "Город, к которому приходилось везти всё.",
+   "scene": null,
+   "src": "i25"
+  },
+  {
+   "id": "ejler",
+   "name": "Леонард Эйлер",
+   "subject": "Вероятность и статистика",
+   "quarter": 3,
+   "kind": "человек",
+   "one": "Доказал, что семь мостов Кёнигсберга не обойти по разу.",
+   "scene": null,
+   "src": "ejler"
+  },
+  {
+   "id": "fales",
+   "name": "Фалес",
+   "subject": "Геометрия",
+   "quarter": 2,
+   "kind": "человек",
+   "one": "По рассказу Плутарха, измерил пирамиду по её тени.",
+   "scene": null,
+   "src": "fales"
+  },
+  {
+   "id": "spektr",
+   "name": "Спектр",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "У каждого элемента свои цветные линии: по ним узнают, что светит.",
+   "scene": null,
+   "src": "rsc nist"
+  },
+  {
+   "id": "salyut",
+   "name": "Салют",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "вещь",
+   "one": "Цвет огня зависит от металла в звёздочке.",
+   "scene": null,
+   "src": "rsc"
+  },
+  {
+   "id": "kyuri",
+   "name": "Мария Кюри",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "человек",
+   "one": "В 1898 году нашла два новых элемента.",
+   "scene": null,
+   "src": "rsc"
+  },
+  {
+   "id": "h-reakcii",
+   "name": "Формулы и сохранение массы",
+   "subject": "Химия",
+   "quarter": 1,
+   "kind": "тема",
+   "one": "Атомы не исчезают, поэтому масса до и после одинакова.",
+   "scene": null,
+   "src": "h25 p-him26",
+   "weeks": [
+    3,
+    10
+   ],
+   "approx": false
+  },
+  {
+   "id": "i-revolyuciya",
+   "name": "Французская революция",
+   "subject": "История",
+   "quarter": 1,
+   "kind": "тема",
+   "one": "Казна пуста, хлеб дорог, старый порядок рухнул.",
+   "scene": null,
+   "src": "i25 ist26",
+   "weeks": [
+    5,
+    7
+   ],
+   "approx": true
+  },
+  {
+   "id": "i-kultura",
+   "name": "Наука и культура XVIII века",
+   "subject": "История",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Ломоносов, экспедиции, первые театры.",
+   "scene": null,
+   "src": "i25 ist26",
+   "weeks": [
+    28,
+    30
+   ],
+   "approx": true
+  },
+  {
+   "id": "h-vozduh",
+   "name": "Воздух, кислород, горение",
+   "subject": "Химия",
+   "quarter": 2,
+   "kind": "тема",
+   "one": "Гореть значит соединяться с кислородом.",
+   "scene": null,
+   "src": "h25 p-him26",
+   "weeks": [
+    11,
+    13
+   ],
+   "approx": false
+  },
+  {
+   "id": "b-krov",
+   "name": "Дыхание и кровообращение",
+   "subject": "Биология",
+   "quarter": 1,
+   "kind": "тема",
+   "one": "Кровь разносит кислород, сердце её гонит.",
+   "scene": null,
+   "src": "b25 bio-r",
+   "weeks": [
+    4,
+    5
+   ],
+   "approx": false
+  },
+  {
+   "id": "f-teplo",
+   "name": "Тепло и температура",
+   "subject": "Физика",
+   "quarter": 1,
+   "kind": "тема",
+   "one": "Тепло переходит от горячего к холодному: касанием, потоком или излучением.",
+   "scene": null,
+   "src": "f25 p-fiz26",
+   "weeks": [
+    4,
+    8
+   ],
+   "approx": true
+  },
+  {
+   "id": "h-vodorod",
+   "name": "Водород, кислоты и соли",
+   "subject": "Химия",
+   "quarter": 2,
+   "kind": "тема",
+   "one": "Металл вытесняет из кислоты водород, остаётся соль.",
+   "scene": null,
+   "src": "h25 p-him26",
+   "weeks": [
+    14,
+    17
+   ],
+   "approx": false
+  },
+  {
+   "id": "h-voda",
+   "name": "Вода, растворы, основания",
+   "subject": "Химия",
+   "quarter": 3,
+   "kind": "тема",
+   "one": "Вода растворяет соль и рождает щёлочи.",
+   "scene": null,
+   "src": "h25 p-him26",
+   "weeks": [
+    18,
+    20
+   ],
+   "approx": false
+  },
+  {
+   "id": "h-atom",
+   "name": "Периодический закон и строение атома",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Место в таблице говорит, сколько электронов и как вещество себя ведёт.",
+   "scene": null,
+   "src": "h25 p-him26",
+   "weeks": [
+    26,
+    29
+   ],
+   "approx": false
+  },
+  {
+   "id": "f-zaryad",
+   "name": "Электрические заряды",
+   "subject": "Физика",
+   "quarter": 3,
+   "kind": "тема",
+   "one": "Заряды бывают двух родов, и общее их число не меняется.",
+   "scene": null,
+   "src": "f25 p-fiz26",
+   "weeks": [
+    15,
+    18
+   ],
+   "approx": false
+  },
+  {
+   "id": "h-svyaz",
+   "name": "Химическая связь",
+   "subject": "Химия",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Атомы делят электроны или отдают их насовсем.",
+   "scene": null,
+   "src": "h25 p-him26",
+   "weeks": [
+    29,
+    33
+   ],
+   "approx": false
+  },
+  {
+   "id": "f-stroenie",
+   "name": "Строение вещества",
+   "subject": "Физика",
+   "quarter": 1,
+   "kind": "тема",
+   "one": "Всё из частиц, и они не стоят на месте.",
+   "scene": null,
+   "src": "f25 p-fiz26",
+   "weeks": [
+    1,
+    4
+   ],
+   "approx": false
+  },
+  {
+   "id": "h-nachalo",
+   "name": "Что изучает химия",
+   "subject": "Химия",
+   "quarter": 1,
+   "kind": "тема",
+   "one": "Чистое вещество и смесь: чем отличаются и как разделить.",
+   "scene": null,
+   "src": "h25 p-him26",
+   "weeks": [
+    1,
+    3
+   ],
+   "approx": false
+  },
+  {
+   "id": "a-stepen",
+   "name": "Степень с целым показателем",
+   "subject": "Алгебра",
+   "quarter": 1,
+   "kind": "тема",
+   "one": "Как записать размер атома и расстояние до звезды одной строкой.",
+   "scene": null,
+   "src": "m25",
+   "weeks": [
+    6,
+    8
+   ],
+   "approx": false
+  },
+  {
+   "id": "f-sostoyaniya",
+   "name": "Плавление, кипение, влажность",
+   "subject": "Физика",
+   "quarter": 2,
+   "kind": "тема",
+   "one": "Пока лёд тает, температура стоит: тепло уходит на разрыв связей.",
+   "scene": null,
+   "src": "f25 p-fiz26",
+   "weeks": [
+    8,
+    12
+   ],
+   "approx": true
+  },
+  {
+   "id": "b-pticy",
+   "name": "Птицы и млекопитающие",
+   "subject": "Биология",
+   "quarter": 3,
+   "kind": "тема",
+   "one": "Держат своё тепло, какая бы погода ни была.",
+   "scene": null,
+   "src": "b25 bio-r",
+   "weeks": [
+    23,
+    28
+   ],
+   "approx": false
+  },
+  {
+   "id": "gg-klimat",
+   "name": "Климат",
+   "subject": "География",
+   "quarter": 2,
+   "kind": "тема",
+   "one": "Солнце греет неровно, и поэтому дует ветер.",
+   "scene": null,
+   "src": "g25 geo26 geo-r",
+   "weeks": [
+    13,
+    16
+   ],
+   "approx": false
+  },
+  {
+   "id": "l-shinel",
+   "name": "Гоголь, «Шинель»",
+   "subject": "Литература",
+   "quarter": 2,
+   "kind": "тема",
+   "one": "Человек копил на тепло, и его отняли.",
+   "scene": null,
+   "src": "l25 lit-r",
+   "weeks": [
+    12,
+    12
+   ],
+   "approx": false
+  },
+  {
+   "id": "f-dvigatel",
+   "name": "Тепловые двигатели",
+   "subject": "Физика",
+   "quarter": 2,
+   "kind": "тема",
+   "one": "Горячий газ толкает поршень, но часть тепла всегда теряется.",
+   "scene": null,
+   "src": "f25 p-fiz26",
+   "weeks": [
+    12,
+    14
+   ],
+   "approx": true
+  },
+  {
+   "id": "i-prosveshenie",
+   "name": "Век Просвещения и промышленный переворот",
+   "subject": "История",
+   "quarter": 1,
+   "kind": "тема",
+   "one": "Люди решили проверять всё разумом, а работу отдать машине.",
+   "scene": null,
+   "src": "i25 ist26",
+   "weeks": [
+    1,
+    4
+   ],
+   "approx": true
+  },
+  {
+   "id": "i-ekaterina",
+   "name": "Екатерина II и восстание Пугачёва",
+   "subject": "История",
+   "quarter": 3,
+   "kind": "тема",
+   "one": "Просвещённая императрица и большой бунт в один век.",
+   "scene": null,
+   "src": "i25 ist26",
+   "weeks": [
+    22,
+    27
+   ],
+   "approx": true
+  },
+  {
+   "id": "i-amerika",
+   "name": "Война за независимость США",
+   "subject": "История",
+   "quarter": 1,
+   "kind": "тема",
+   "one": "Тринадцать колоний отказались платить налог королю.",
+   "scene": null,
+   "src": "i25 ist26",
+   "weeks": [
+    4,
+    5
+   ],
+   "approx": true
+  },
+  {
+   "id": "i-perevoroty",
+   "name": "Дворцовые перевороты",
+   "subject": "История",
+   "quarter": 3,
+   "kind": "тема",
+   "one": "Корона переходит по ночам; открыты Академия наук и университет.",
+   "scene": null,
+   "src": "i25 ist26",
+   "weeks": [
+    19,
+    22
+   ],
+   "approx": true
+  },
+  {
+   "id": "f-tok",
+   "name": "Ток, напряжение, закон Ома",
+   "subject": "Физика",
+   "quarter": 3,
+   "kind": "тема",
+   "one": "Чем больше напряжение и меньше сопротивление, тем сильнее ток.",
+   "scene": null,
+   "src": "f25 p-fiz26",
+   "weeks": [
+    18,
+    23
+   ],
+   "approx": true
+  },
+  {
+   "id": "i-napoleon",
+   "name": "Наполеон и Европа",
+   "subject": "История",
+   "quarter": 1,
+   "kind": "тема",
+   "one": "Генерал революции стал императором.",
+   "scene": null,
+   "src": "i25 ist26",
+   "weeks": [
+    7,
+    8
+   ],
+   "approx": true
+  },
+  {
+   "id": "b-zemnovodnye",
+   "name": "Земноводные и пресмыкающиеся",
+   "subject": "Биология",
+   "quarter": 3,
+   "kind": "тема",
+   "one": "Выход на сушу: лёгкие, лапы, яйцо в скорлупе.",
+   "scene": null,
+   "src": "b25 bio-r",
+   "weeks": [
+    20,
+    23
+   ],
+   "approx": false
+  },
+  {
+   "id": "b-ryby",
+   "name": "Рыбы",
+   "subject": "Биология",
+   "quarter": 3,
+   "kind": "тема",
+   "one": "Плавательный пузырь держит рыбу на нужной глубине.",
+   "scene": null,
+   "src": "b25 bio-r",
+   "weeks": [
+    18,
+    20
+   ],
+   "approx": false
+  },
+  {
+   "id": "f-cep",
+   "name": "Соединения проводников и работа тока",
+   "subject": "Физика",
+   "quarter": 3,
+   "kind": "тема",
+   "one": "В гирлянде гаснет всё разом, в квартире только одна лампа.",
+   "scene": null,
+   "src": "f25 p-fiz26",
+   "weeks": [
+    24,
+    28
+   ],
+   "approx": true
+  },
+  {
+   "id": "a-funkcii",
+   "name": "Функции и графики",
+   "subject": "Алгебра",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Зависимость можно увидеть линией: прямая, парабола, гипербола.",
+   "scene": null,
+   "src": "m25",
+   "weeks": [
+    28,
+    32
+   ],
+   "approx": false
+  },
+  {
+   "id": "a-drob",
+   "name": "Алгебраическая дробь",
+   "subject": "Алгебра",
+   "quarter": 2,
+   "kind": "тема",
+   "one": "Складывать дроби, когда вместо чисел буквы.",
+   "scene": null,
+   "src": "m25",
+   "weeks": [
+    10,
+    14
+   ],
+   "approx": false
+  },
+  {
+   "id": "n-logika",
+   "name": "Логика",
+   "subject": "Информатика",
+   "quarter": 2,
+   "kind": "тема",
+   "one": "И, ИЛИ, НЕ: из трёх слов собирается любое условие.",
+   "scene": null,
+   "src": "inf-r",
+   "weeks": [
+    7,
+    12
+   ],
+   "approx": false
+  },
+  {
+   "id": "v-mnozhestva",
+   "name": "Множества",
+   "subject": "Вероятность и статистика",
+   "quarter": 2,
+   "kind": "тема",
+   "one": "Кто попал в оба круга сразу.",
+   "scene": null,
+   "src": "m25 ver-r",
+   "weeks": [
+    9,
+    13
+   ],
+   "approx": false
+  },
+  {
+   "id": "o-byt",
+   "name": "Безопасность дома",
+   "subject": "ОБЗР",
+   "quarter": 3,
+   "kind": "тема",
+   "one": "Пожар, ток и газ: что делать в первую минуту.",
+   "scene": null,
+   "src": "obzr-r",
+   "weeks": [
+    14,
+    21
+   ],
+   "approx": false
+  },
+  {
+   "id": "f-magnit",
+   "name": "Магнитное поле и электромагнит",
+   "subject": "Физика",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Ток в проводе поворачивает стрелку компаса.",
+   "scene": null,
+   "src": "f25 p-fiz26",
+   "weeks": [
+    28,
+    31
+   ],
+   "approx": false
+  },
+  {
+   "id": "f-indukciya",
+   "name": "Электромагнитная индукция",
+   "subject": "Физика",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Движение магнита рождает ток: так работают электростанции.",
+   "scene": null,
+   "src": "f25 p-fiz26",
+   "weeks": [
+    31,
+    33
+   ],
+   "approx": false
+  },
+  {
+   "id": "gg-resursy",
+   "name": "Природные ресурсы",
+   "subject": "География",
+   "quarter": 2,
+   "kind": "тема",
+   "one": "Что лежит в земле и на сколько этого хватит.",
+   "scene": null,
+   "src": "g25 geo26 geo-r",
+   "weeks": [
+    8,
+    9
+   ],
+   "approx": false
+  },
+  {
+   "id": "gg-ozera",
+   "name": "Озёра, ледники, мерзлота",
+   "subject": "География",
+   "quarter": 3,
+   "kind": "тема",
+   "one": "Озеро без стока становится солёным.",
+   "scene": null,
+   "src": "g25 geo26 geo-r",
+   "weeks": [
+    18,
+    20
+   ],
+   "approx": false
+  },
+  {
+   "id": "l-dochka",
+   "name": "Пушкин, «Капитанская дочка»",
+   "subject": "Литература",
+   "quarter": 1,
+   "kind": "тема",
+   "one": "Заячий тулуп, подаренный в буран, спасает жизнь.",
+   "scene": null,
+   "src": "l25 lit-r",
+   "weeks": [
+    5,
+    8
+   ],
+   "approx": false
+  },
+  {
+   "id": "l-pushkin",
+   "name": "Пушкин: стихи и «Маленькие трагедии»",
+   "subject": "Литература",
+   "quarter": 1,
+   "kind": "тема",
+   "one": "Страсть доводит человека до края за одну сцену.",
+   "scene": null,
+   "src": "l25 lit-r",
+   "weeks": [
+    4,
+    4
+   ],
+   "approx": false
+  },
+  {
+   "id": "gg-zony",
+   "name": "Природные зоны и горы",
+   "subject": "География",
+   "quarter": 3,
+   "kind": "тема",
+   "one": "От тундры до пустыни, и то же самое вверх по склону.",
+   "scene": null,
+   "src": "g25 geo26 geo-r",
+   "weeks": [
+    22,
+    26
+   ],
+   "approx": false
+  },
+  {
+   "id": "l-nedorosl",
+   "name": "Фонвизин, «Недоросль»",
+   "subject": "Литература",
+   "quarter": 1,
+   "kind": "тема",
+   "one": "Смешно про то, как не хотят учиться.",
+   "scene": null,
+   "src": "l25 lit-r",
+   "weeks": [
+    2,
+    3
+   ],
+   "approx": false
+  },
+  {
+   "id": "gg-osvoenie",
+   "name": "Как осваивали территорию",
+   "subject": "География",
+   "quarter": 1,
+   "kind": "тема",
+   "one": "Карта росла вместе с теми, кто по ней шёл.",
+   "scene": null,
+   "src": "g25 geo26 geo-r",
+   "weeks": [
+    1,
+    2
+   ],
+   "approx": false
+  },
+  {
+   "id": "l-mcyri",
+   "name": "Лермонтов, «Мцыри»",
+   "subject": "Литература",
+   "quarter": 2,
+   "kind": "тема",
+   "one": "Три дня свободы против целой жизни в монастыре.",
+   "scene": null,
+   "src": "l25 lit-r",
+   "weeks": [
+    9,
+    11
+   ],
+   "approx": false
+  },
+  {
+   "id": "i-aleksandr",
+   "name": "Александр I до войны",
+   "subject": "История",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Реформы на бумаге, Грузия и Финляндия в составе страны.",
+   "scene": null,
+   "src": "i25 ist26",
+   "weeks": [
+    30,
+    31
+   ],
+   "approx": true
+  },
+  {
+   "id": "i-1812",
+   "name": "Отечественная война 1812 года",
+   "subject": "История",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "От Немана до Бородина, Москвы и обратно.",
+   "scene": null,
+   "src": "i25 ist26",
+   "weeks": [
+    32,
+    32
+   ],
+   "approx": true
+  },
+  {
+   "id": "gg-reki",
+   "name": "Моря и реки",
+   "subject": "География",
+   "quarter": 3,
+   "kind": "тема",
+   "one": "Реку ведёт уклон: где круче, там быстрее.",
+   "scene": null,
+   "src": "g25 geo26 geo-r",
+   "weeks": [
+    17,
+    18
+   ],
+   "approx": false
+  },
+  {
+   "id": "g-pifagor",
+   "name": "Теорема Пифагора и тригонометрия",
+   "subject": "Геометрия",
+   "quarter": 3,
+   "kind": "тема",
+   "one": "По двум сторонам найти третью, по уклону угол.",
+   "scene": null,
+   "src": "m25 geom-r",
+   "weeks": [
+    21,
+    26
+   ],
+   "approx": false
+  },
+  {
+   "id": "i-petr",
+   "name": "Пётр I",
+   "subject": "История",
+   "quarter": 2,
+   "kind": "тема",
+   "one": "Флот, новая столица, заводы Урала, и чем за это заплачено.",
+   "scene": null,
+   "src": "i25 ist26",
+   "weeks": [
+    13,
+    19
+   ],
+   "approx": false
+  },
+  {
+   "id": "v-grafy",
+   "name": "Графы и деревья",
+   "subject": "Вероятность и статистика",
+   "quarter": 3,
+   "kind": "тема",
+   "one": "Точки и линии: можно ли обойти все, не повторив ни одной.",
+   "scene": null,
+   "src": "m25 ver-r",
+   "weeks": [
+    20,
+    23
+   ],
+   "approx": false
+  },
+  {
+   "id": "g-podobie",
+   "name": "Подобные треугольники",
+   "subject": "Геометрия",
+   "quarter": 2,
+   "kind": "тема",
+   "one": "По тени и палке можно узнать высоту башни.",
+   "scene": null,
+   "src": "m25 geom-r",
+   "weeks": [
+    7,
+    14
+   ],
+   "approx": false
+  },
+  {
+   "id": "a-korni",
+   "name": "Квадратные корни",
+   "subject": "Алгебра",
+   "quarter": 1,
+   "kind": "тема",
+   "one": "По площади квадрата найти его сторону.",
+   "scene": null,
+   "src": "m25",
+   "weeks": [
+    1,
+    5
+   ],
+   "approx": false
+  },
+  {
+   "id": "gg-relef",
+   "name": "Рельеф и история Земли",
+   "subject": "География",
+   "quarter": 2,
+   "kind": "тема",
+   "one": "Горы растут, вода их стирает; слои хранят время.",
+   "scene": null,
+   "src": "g25 geo26 geo-r",
+   "weeks": [
+    9,
+    13
+   ],
+   "approx": false
+  },
+  {
+   "id": "b-razvitie",
+   "name": "Развитие животного мира",
+   "subject": "Биология",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "По костям в слоях земли читают, кто жил раньше.",
+   "scene": null,
+   "src": "b25 bio-r",
+   "weeks": [
+    28,
+    31
+   ],
+   "approx": true
+  },
+  {
+   "id": "b-soobshestva",
+   "name": "Сообщества и среда",
+   "subject": "Биология",
+   "quarter": 4,
+   "kind": "тема",
+   "one": "Кто кого ест и почему в тундре одни звери, а в степи другие.",
+   "scene": null,
+   "src": "b25 bio-r",
+   "weeks": [
+    31,
+    34
+   ],
+   "approx": false
+  },
+  {
+   "id": "b-opora",
+   "name": "Опора и движение",
+   "subject": "Биология",
+   "quarter": 1,
+   "kind": "тема",
+   "one": "Скелет снаружи или внутри, и как на нём работают мышцы.",
+   "scene": null,
+   "src": "b25 bio-r",
+   "weeks": [
+    3,
+    3
+   ],
+   "approx": true
+  },
+  {
+   "id": "b-regulyaciya",
+   "name": "Регуляция и поведение",
+   "subject": "Биология",
+   "quarter": 1,
+   "kind": "тема",
+   "one": "Нервы действуют быстро, гормоны медленно.",
+   "scene": null,
+   "src": "b25 bio-r",
+   "weeks": [
+    6,
+    8
+   ],
+   "approx": true
+  }
+ ],
+ "links": [
+  {
+   "from": "natriy",
+   "to": "sol",
+   "kind": "то же понятие",
+   "why": "натрий отдаёт электрон, и получается соль",
+   "src": "rsc"
+  },
+  {
+   "from": "hlor",
+   "to": "sol",
+   "kind": "то же понятие",
+   "why": "хлор забирает электрон, и получается соль",
+   "src": "rsc"
+  },
+  {
+   "from": "devi",
+   "to": "natriy",
+   "kind": "человек и время",
+   "why": "Дэви первым получил чистый натрий, 1807",
+   "src": "davy rsc"
+  },
+  {
+   "from": "devi",
+   "to": "kalij",
+   "kind": "человек и время",
+   "why": "Дэви первым получил калий, 1807",
+   "src": "davy rsc"
+  },
+  {
+   "from": "devi",
+   "to": "faradej",
+   "kind": "человек и время",
+   "why": "Фарадей начинал помощником Дэви в Королевском институте",
+   "src": "ri"
+  },
+  {
+   "from": "faradej",
+   "to": "indukciya",
+   "kind": "человек и время",
+   "why": "его опыт с магнитом и катушкой, 17 октября 1831",
+   "src": "faraday"
+  },
+  {
+   "from": "mendeleev",
+   "to": "periodzakon",
+   "kind": "человек и время",
+   "why": "первый листок с таблицей, 1869",
+   "src": "opyt1869"
+  },
+  {
+   "from": "mendeleev",
+   "to": "gallij",
+   "kind": "человек и время",
+   "why": "предсказал его за несколько лет как экаалюминий",
+   "src": "cr1875"
+  },
+  {
+   "from": "gallij",
+   "to": "periodzakon",
+   "kind": "то же понятие",
+   "why": "первое сбывшееся предсказание закона",
+   "src": "cr1875"
+  },
+  {
+   "from": "gallij",
+   "to": "natriy",
+   "kind": "то же понятие",
+   "why": "жёлтые линии натрия видны в том же окуляре",
+   "src": "nist"
+  },
+  {
+   "from": "tablica",
+   "to": "periodzakon",
+   "kind": "то же понятие",
+   "why": "таблица это закон, нарисованный клетками",
+   "src": "opyt1869"
+  },
+  {
+   "from": "gr1",
+   "to": "tablica",
+   "kind": "семья",
+   "why": "I группа, главная подгруппа",
+   "src": "rsc"
+  },
+  {
+   "from": "litij",
+   "to": "gr1",
+   "kind": "семья",
+   "why": "I группа, главная: 1 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "natriy",
+   "to": "gr1",
+   "kind": "семья",
+   "why": "I группа, главная: 1 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "kalij",
+   "to": "gr1",
+   "kind": "семья",
+   "why": "I группа, главная: 1 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "rubidij",
+   "to": "gr1",
+   "kind": "семья",
+   "why": "I группа, главная: 1 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "cezij",
+   "to": "gr1",
+   "kind": "семья",
+   "why": "I группа, главная: 1 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "francij",
+   "to": "gr1",
+   "kind": "семья",
+   "why": "I группа, главная: 1 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "gr2",
+   "to": "tablica",
+   "kind": "семья",
+   "why": "II группа, главная подгруппа",
+   "src": "rsc"
+  },
+  {
+   "from": "berillij",
+   "to": "gr2",
+   "kind": "семья",
+   "why": "II группа, главная: 2 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "magnij",
+   "to": "gr2",
+   "kind": "семья",
+   "why": "II группа, главная: 2 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "kalcij",
+   "to": "gr2",
+   "kind": "семья",
+   "why": "II группа, главная: 2 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "stroncij",
+   "to": "gr2",
+   "kind": "семья",
+   "why": "II группа, главная: 2 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "barij",
+   "to": "gr2",
+   "kind": "семья",
+   "why": "II группа, главная: 2 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "radij",
+   "to": "gr2",
+   "kind": "семья",
+   "why": "II группа, главная: 2 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "gr3",
+   "to": "tablica",
+   "kind": "семья",
+   "why": "III группа, главная подгруппа",
+   "src": "rsc"
+  },
+  {
+   "from": "bor",
+   "to": "gr3",
+   "kind": "семья",
+   "why": "III группа, главная: 3 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "alyuminij",
+   "to": "gr3",
+   "kind": "семья",
+   "why": "III группа, главная: 3 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "gallij",
+   "to": "gr3",
+   "kind": "семья",
+   "why": "III группа, главная: 3 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "indij",
+   "to": "gr3",
+   "kind": "семья",
+   "why": "III группа, главная: 3 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "tallij",
+   "to": "gr3",
+   "kind": "семья",
+   "why": "III группа, главная: 3 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "gr4",
+   "to": "tablica",
+   "kind": "семья",
+   "why": "IV группа, главная подгруппа",
+   "src": "rsc"
+  },
+  {
+   "from": "uglerod",
+   "to": "gr4",
+   "kind": "семья",
+   "why": "IV группа, главная: 4 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "kremnij",
+   "to": "gr4",
+   "kind": "семья",
+   "why": "IV группа, главная: 4 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "germanij",
+   "to": "gr4",
+   "kind": "семья",
+   "why": "IV группа, главная: 4 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "olovo",
+   "to": "gr4",
+   "kind": "семья",
+   "why": "IV группа, главная: 4 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "svinec",
+   "to": "gr4",
+   "kind": "семья",
+   "why": "IV группа, главная: 4 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "gr5",
+   "to": "tablica",
+   "kind": "семья",
+   "why": "V группа, главная подгруппа",
+   "src": "rsc"
+  },
+  {
+   "from": "azot",
+   "to": "gr5",
+   "kind": "семья",
+   "why": "V группа, главная: 5 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "fosfor",
+   "to": "gr5",
+   "kind": "семья",
+   "why": "V группа, главная: 5 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "myshyak",
+   "to": "gr5",
+   "kind": "семья",
+   "why": "V группа, главная: 5 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "surma",
+   "to": "gr5",
+   "kind": "семья",
+   "why": "V группа, главная: 5 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "vismut",
+   "to": "gr5",
+   "kind": "семья",
+   "why": "V группа, главная: 5 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "gr6",
+   "to": "tablica",
+   "kind": "семья",
+   "why": "VI группа, главная подгруппа",
+   "src": "rsc"
+  },
+  {
+   "from": "kislorod",
+   "to": "gr6",
+   "kind": "семья",
+   "why": "VI группа, главная: 6 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "sera",
+   "to": "gr6",
+   "kind": "семья",
+   "why": "VI группа, главная: 6 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "selen",
+   "to": "gr6",
+   "kind": "семья",
+   "why": "VI группа, главная: 6 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "tellur",
+   "to": "gr6",
+   "kind": "семья",
+   "why": "VI группа, главная: 6 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "polonij",
+   "to": "gr6",
+   "kind": "семья",
+   "why": "VI группа, главная: 6 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "gr7",
+   "to": "tablica",
+   "kind": "семья",
+   "why": "VII группа, главная подгруппа",
+   "src": "rsc"
+  },
+  {
+   "from": "ftor",
+   "to": "gr7",
+   "kind": "семья",
+   "why": "VII группа, главная: 7 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "hlor",
+   "to": "gr7",
+   "kind": "семья",
+   "why": "VII группа, главная: 7 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "brom",
+   "to": "gr7",
+   "kind": "семья",
+   "why": "VII группа, главная: 7 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "iod",
+   "to": "gr7",
+   "kind": "семья",
+   "why": "VII группа, главная: 7 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "astat",
+   "to": "gr7",
+   "kind": "семья",
+   "why": "VII группа, главная: 7 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "gr8",
+   "to": "tablica",
+   "kind": "семья",
+   "why": "VIII группа, главная подгруппа",
+   "src": "rsc"
+  },
+  {
+   "from": "gelij",
+   "to": "gr8",
+   "kind": "семья",
+   "why": "VIII группа, главная: 2 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "neon",
+   "to": "gr8",
+   "kind": "семья",
+   "why": "VIII группа, главная: 8 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "argon",
+   "to": "gr8",
+   "kind": "семья",
+   "why": "VIII группа, главная: 8 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "kripton",
+   "to": "gr8",
+   "kind": "семья",
+   "why": "VIII группа, главная: 8 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "ksenon",
+   "to": "gr8",
+   "kind": "семья",
+   "why": "VIII группа, главная: 8 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "radon",
+   "to": "gr8",
+   "kind": "семья",
+   "why": "VIII группа, главная: 8 внешн. электр.",
+   "src": "rsc"
+  },
+  {
+   "from": "grb",
+   "to": "tablica",
+   "kind": "семья",
+   "why": "побочные подгруппы",
+   "src": "rsc"
+  },
+  {
+   "from": "med",
+   "to": "grb",
+   "kind": "семья",
+   "why": "I группа, побочная",
+   "src": "rsc"
+  },
+  {
+   "from": "serebro",
+   "to": "grb",
+   "kind": "семья",
+   "why": "I группа, побочная",
+   "src": "rsc"
+  },
+  {
+   "from": "zoloto",
+   "to": "grb",
+   "kind": "семья",
+   "why": "I группа, побочная",
+   "src": "rsc"
+  },
+  {
+   "from": "cink",
+   "to": "grb",
+   "kind": "семья",
+   "why": "II группа, побочная",
+   "src": "rsc"
+  },
+  {
+   "from": "volfram",
+   "to": "grb",
+   "kind": "семья",
+   "why": "VI группа, побочная",
+   "src": "rsc"
+  },
+  {
+   "from": "rtut",
+   "to": "grb",
+   "kind": "семья",
+   "why": "II группа, побочная",
+   "src": "rsc"
+  },
+  {
+   "from": "skandij",
+   "to": "grb",
+   "kind": "семья",
+   "why": "III группа, побочная",
+   "src": "rsc"
+  },
+  {
+   "from": "zhelezo",
+   "to": "grb",
+   "kind": "семья",
+   "why": "VIII группа, побочная",
+   "src": "rsc"
+  },
+  {
+   "from": "vodorod",
+   "to": "tablica",
+   "kind": "семья",
+   "why": "первая клетка; в одних таблицах над литием, в других над фтором",
+   "src": "rsc"
+  },
+  {
+   "from": "litij",
+   "to": "natriy",
+   "kind": "семья",
+   "why": "сосед снизу, бурнее",
+   "src": "rsc"
+  },
+  {
+   "from": "natriy",
+   "to": "kalij",
+   "kind": "семья",
+   "why": "сосед снизу, бурнее",
+   "src": "rsc"
+  },
+  {
+   "from": "kalij",
+   "to": "rubidij",
+   "kind": "семья",
+   "why": "сосед снизу, ещё бурнее",
+   "src": "rsc"
+  },
+  {
+   "from": "rubidij",
+   "to": "cezij",
+   "kind": "семья",
+   "why": "сосед снизу",
+   "src": "rsc"
+  },
+  {
+   "from": "alyuminij",
+   "to": "gallij",
+   "kind": "семья",
+   "why": "клетка прямо под алюминием, поэтому «экаалюминий»",
+   "src": "rsc"
+  },
+  {
+   "from": "ftor",
+   "to": "hlor",
+   "kind": "семья",
+   "why": "сосед снизу",
+   "src": "rsc"
+  },
+  {
+   "from": "hlor",
+   "to": "brom",
+   "kind": "семья",
+   "why": "сосед снизу, уже жидкость",
+   "src": "rsc"
+  },
+  {
+   "from": "brom",
+   "to": "iod",
+   "kind": "семья",
+   "why": "сосед снизу, уже твёрдый",
+   "src": "rsc"
+  },
+  {
+   "from": "kremnij",
+   "to": "germanij",
+   "kind": "семья",
+   "why": "клетка под кремнием, поэтому «экасилиций»",
+   "src": "rsc"
+  },
+  {
+   "from": "lavuaze",
+   "to": "h-reakcii",
+   "kind": "человек и время",
+   "why": "доказал весами, что масса не пропадает",
+   "src": "shi"
+  },
+  {
+   "from": "lomonosov",
+   "to": "h-reakcii",
+   "kind": "человек и время",
+   "why": "опыт с запаянным сосудом, 1756",
+   "src": "lom10"
+  },
+  {
+   "from": "lavuaze",
+   "to": "kislorod",
+   "kind": "человек и время",
+   "why": "дал кислороду имя и объяснил им горение",
+   "src": "shi"
+  },
+  {
+   "from": "lavuaze",
+   "to": "i-revolyuciya",
+   "kind": "человек и время",
+   "why": "был откупщиком налогов, за это казнён в 1794 году",
+   "src": "shi"
+  },
+  {
+   "from": "lomonosov",
+   "to": "i-kultura",
+   "kind": "человек и время",
+   "why": "в программе он стоит в теме о науке XVIII века",
+   "src": "i25"
+  },
+  {
+   "from": "kislorod",
+   "to": "h-vozduh",
+   "kind": "то же понятие",
+   "why": "пятая часть воздуха, в которой всё горит",
+   "src": "rsc h25"
+  },
+  {
+   "from": "azot",
+   "to": "h-vozduh",
+   "kind": "то же понятие",
+   "why": "почти четыре пятых воздуха",
+   "src": "rsc h25"
+  },
+  {
+   "from": "argon",
+   "to": "h-vozduh",
+   "kind": "то же понятие",
+   "why": "почти один процент воздуха",
+   "src": "rsc"
+  },
+  {
+   "from": "kislorod",
+   "to": "b-krov",
+   "kind": "то же понятие",
+   "why": "его приносит кровь, без него не дышат",
+   "src": "rsc b25"
+  },
+  {
+   "from": "zhelezo",
+   "to": "b-krov",
+   "kind": "то же понятие",
+   "why": "железо в гемоглобине держит кислород",
+   "src": "rsc"
+  },
+  {
+   "from": "f-teplo",
+   "to": "h-vozduh",
+   "kind": "то же понятие",
+   "why": "горение: физика считает тепло, химия называет вещества",
+   "src": "p-fiz26 p-him26"
+  },
+  {
+   "from": "vodorod",
+   "to": "h-vodorod",
+   "kind": "то же понятие",
+   "why": "сам водород: самый лёгкий газ",
+   "src": "rsc h25"
+  },
+  {
+   "from": "vodorod",
+   "to": "h-voda",
+   "kind": "то же понятие",
+   "why": "горит, и получается вода",
+   "src": "rsc"
+  },
+  {
+   "from": "cink",
+   "to": "h-vodorod",
+   "kind": "то же понятие",
+   "why": "его кладут в кислоту, чтобы получить водород",
+   "src": "h25"
+  },
+  {
+   "from": "natriy",
+   "to": "h-voda",
+   "kind": "то же понятие",
+   "why": "с водой даёт щёлочь, растворимое основание",
+   "src": "rsc h25"
+  },
+  {
+   "from": "h-atom",
+   "to": "f-zaryad",
+   "kind": "то же понятие",
+   "why": "один и тот же атом: ядро с плюсом, электроны с минусом",
+   "src": "p-fiz26 p-him26"
+  },
+  {
+   "from": "h-atom",
+   "to": "tablica",
+   "kind": "то же понятие",
+   "why": "номер клетки равен заряду ядра",
+   "src": "h25"
+  },
+  {
+   "from": "h-svyaz",
+   "to": "sol",
+   "kind": "то же понятие",
+   "why": "соль: пример ионной связи",
+   "src": "h25"
+  },
+  {
+   "from": "h-svyaz",
+   "to": "f-zaryad",
+   "kind": "то же понятие",
+   "why": "ионы держатся, потому что разные заряды тянутся",
+   "src": "p-fiz26 p-him26"
+  },
+  {
+   "from": "f-stroenie",
+   "to": "h-nachalo",
+   "kind": "то же понятие",
+   "why": "одни и те же частицы в двух учебниках в одни недели",
+   "src": "p-fiz26 p-him26"
+  },
+  {
+   "from": "a-stepen",
+   "to": "f-zaryad",
+   "kind": "то же понятие",
+   "why": "заряд электрона пишут только степенью: 1,6·10⁻¹⁹ Кл",
+   "src": "m25 f25"
+  },
+  {
+   "from": "gallij",
+   "to": "f-sostoyaniya",
+   "kind": "то же понятие",
+   "why": "плавится при 29,8 °C, рука теплее",
+   "src": "rsc f25"
+  },
+  {
+   "from": "rtut",
+   "to": "f-teplo",
+   "kind": "то же понятие",
+   "why": "жидкий металл старых термометров",
+   "src": "rsc"
+  },
+  {
+   "from": "f-teplo",
+   "to": "b-pticy",
+   "kind": "то же понятие",
+   "why": "почему одни звери держат своё тепло, а другие нет",
+   "src": "p-fiz26"
+  },
+  {
+   "from": "f-teplo",
+   "to": "gg-klimat",
+   "kind": "то же понятие",
+   "why": "тёплый воздух поднимается, на его место приходит ветер",
+   "src": "f25 g25"
+  },
+  {
+   "from": "f-sostoyaniya",
+   "to": "gg-klimat",
+   "kind": "то же понятие",
+   "why": "влажность и осадки: вода меняет состояние",
+   "src": "f25 g25"
+  },
+  {
+   "from": "l-shinel",
+   "to": "f-teplo",
+   "kind": "то же понятие",
+   "why": "весь сюжет про тепло: петербургский мороз и тонкая ткань",
+   "src": "t-shinel f25"
+  },
+  {
+   "from": "uatt",
+   "to": "f-dvigatel",
+   "kind": "человек и время",
+   "why": "его машина стала главным тепловым двигателем века",
+   "src": "watt"
+  },
+  {
+   "from": "uatt",
+   "to": "i-prosveshenie",
+   "kind": "человек и время",
+   "why": "с ней машина пришла из шахты на фабрику",
+   "src": "watt i25"
+  },
+  {
+   "from": "polzunov",
+   "to": "f-dvigatel",
+   "kind": "человек и время",
+   "why": "двигатель на пару на горном заводе",
+   "src": "polzunov"
+  },
+  {
+   "from": "polzunov",
+   "to": "i-ekaterina",
+   "kind": "человек и время",
+   "why": "проект наградила Екатерина II",
+   "src": "polzunov"
+  },
+  {
+   "from": "franklin",
+   "to": "f-zaryad",
+   "kind": "человек и время",
+   "why": "от него «положительный» и «отрицательный»",
+   "src": "franklin"
+  },
+  {
+   "from": "franklin",
+   "to": "i-amerika",
+   "kind": "человек и время",
+   "why": "тот же человек подписал Декларацию независимости",
+   "src": "dekl"
+  },
+  {
+   "from": "rihman",
+   "to": "f-zaryad",
+   "kind": "человек и время",
+   "why": "измерял электричество грозы",
+   "src": "rihman"
+  },
+  {
+   "from": "rihman",
+   "to": "lomonosov",
+   "kind": "человек и время",
+   "why": "коллеги; Ломоносов его очень ценил",
+   "src": "rihman"
+  },
+  {
+   "from": "rihman",
+   "to": "i-perevoroty",
+   "kind": "человек и время",
+   "why": "академик при Елизавете Петровне",
+   "src": "rihman i25"
+  },
+  {
+   "from": "volta",
+   "to": "f-tok",
+   "kind": "человек и время",
+   "why": "первый источник постоянного тока",
+   "src": "volta"
+  },
+  {
+   "from": "volta",
+   "to": "i-napoleon",
+   "kind": "человек и время",
+   "why": "показывал свой столб Наполеону",
+   "src": "volta"
+  },
+  {
+   "from": "volta",
+   "to": "galvani",
+   "kind": "человек и время",
+   "why": "спорили, откуда ток: из лягушки или из металлов",
+   "src": "skat volta"
+  },
+  {
+   "from": "galvani",
+   "to": "b-zemnovodnye",
+   "kind": "то же понятие",
+   "why": "его опыты шли на лягушках",
+   "src": "skat"
+  },
+  {
+   "from": "volta",
+   "to": "b-ryby",
+   "kind": "то же понятие",
+   "why": "устройство столба сравнивал с органом электрического ската",
+   "src": "skat"
+  },
+  {
+   "from": "litij",
+   "to": "f-tok",
+   "kind": "то же понятие",
+   "why": "работает в аккумуляторе телефона",
+   "src": "rsc"
+  },
+  {
+   "from": "med",
+   "to": "f-tok",
+   "kind": "то же понятие",
+   "why": "из неё делают провода",
+   "src": "rsc"
+  },
+  {
+   "from": "volfram",
+   "to": "f-cep",
+   "kind": "то же понятие",
+   "why": "нить лампы: ток раскаляет её и не плавит",
+   "src": "rsc f25"
+  },
+  {
+   "from": "selen",
+   "to": "f-tok",
+   "kind": "то же понятие",
+   "why": "его сопротивление падает на свету",
+   "src": "rsc"
+  },
+  {
+   "from": "a-funkcii",
+   "to": "f-tok",
+   "kind": "то же понятие",
+   "why": "закон Ома это прямая на графике, сопротивление даёт гиперболу",
+   "src": "m25 f25"
+  },
+  {
+   "from": "a-drob",
+   "to": "f-cep",
+   "kind": "то же понятие",
+   "why": "параллельные проводники считают сложением дробей",
+   "src": "m25 f25"
+  },
+  {
+   "from": "n-logika",
+   "to": "f-cep",
+   "kind": "то же понятие",
+   "why": "два ключа подряд это И, два рядом это ИЛИ",
+   "src": "shannon"
+  },
+  {
+   "from": "n-logika",
+   "to": "v-mnozhestva",
+   "kind": "то же понятие",
+   "why": "И это пересечение, ИЛИ это объединение",
+   "src": "ver-r inf-r"
+  },
+  {
+   "from": "o-byt",
+   "to": "f-cep",
+   "kind": "то же понятие",
+   "why": "короткое замыкание: почему горит проводка",
+   "src": "obzr-r f25"
+  },
+  {
+   "from": "devi",
+   "to": "i-napoleon",
+   "kind": "человек и время",
+   "why": "в 1813 году приехал за медалью Наполеона, хотя страны воевали",
+   "src": "medal"
+  },
+  {
+   "from": "ersted",
+   "to": "f-magnit",
+   "kind": "человек и время",
+   "why": "с его опыта начинается тема",
+   "src": "ersted f25"
+  },
+  {
+   "from": "ersted",
+   "to": "faradej",
+   "kind": "человек и время",
+   "why": "Эрстед: ток рождает магнетизм. Фарадей нашёл обратное",
+   "src": "ersted"
+  },
+  {
+   "from": "indukciya",
+   "to": "f-indukciya",
+   "kind": "то же понятие",
+   "why": "сцена к этой теме",
+   "src": "f25"
+  },
+  {
+   "from": "shilling",
+   "to": "f-magnit",
+   "kind": "человек и время",
+   "why": "стрелку отклоняет ток, как у Эрстеда",
+   "src": "shilling ersted"
+  },
+  {
+   "from": "shilling",
+   "to": "gonets",
+   "kind": "то же понятие",
+   "why": "через двадцать лет весть пошла быстрее любой лошади",
+   "src": "shilling bogdanovich"
+  },
+  {
+   "from": "kma",
+   "to": "f-magnit",
+   "kind": "то же понятие",
+   "why": "руда меняет магнитное поле Земли",
+   "src": "kma f25"
+  },
+  {
+   "from": "kma",
+   "to": "gg-resursy",
+   "kind": "то же понятие",
+   "why": "самое крупное месторождение железных руд",
+   "src": "kma"
+  },
+  {
+   "from": "kma",
+   "to": "zhelezo",
+   "kind": "то же понятие",
+   "why": "это и есть железная руда",
+   "src": "kma"
+  },
+  {
+   "from": "sol",
+   "to": "i-revolyuciya",
+   "kind": "то же понятие",
+   "why": "налог на соль ненавидели, и в 1790 году его отменили",
+   "src": "gabelle"
+  },
+  {
+   "from": "sol",
+   "to": "gg-ozera",
+   "kind": "то же понятие",
+   "why": "её берут в солёных озёрах Эльтон и Баскунчак",
+   "src": "ozera"
+  },
+  {
+   "from": "ileck",
+   "to": "sol",
+   "kind": "то же понятие",
+   "why": "здесь ломали каменную соль",
+   "src": "ileck"
+  },
+  {
+   "from": "ileck",
+   "to": "i-ekaterina",
+   "kind": "то же понятие",
+   "why": "эпизод восстания Пугачёва",
+   "src": "ileck bunt"
+  },
+  {
+   "from": "pushkin",
+   "to": "l-dochka",
+   "kind": "человек и время",
+   "why": "его роман",
+   "src": "t-dochka"
+  },
+  {
+   "from": "pushkin",
+   "to": "l-pushkin",
+   "kind": "человек и время",
+   "why": "его стихи и трагедии",
+   "src": "l25"
+  },
+  {
+   "from": "pushkin",
+   "to": "ileck",
+   "kind": "человек и время",
+   "why": "описал взятие Илецкой Защиты в «Истории Пугачёва»",
+   "src": "bunt"
+  },
+  {
+   "from": "l-dochka",
+   "to": "i-ekaterina",
+   "kind": "то же понятие",
+   "why": "Пугачёв и Екатерина действуют в романе сами",
+   "src": "t-dochka"
+  },
+  {
+   "from": "l-dochka",
+   "to": "gg-klimat",
+   "kind": "то же понятие",
+   "why": "буран в степи: опасное явление, с которого всё началось",
+   "src": "t-dochka g25"
+  },
+  {
+   "from": "l-dochka",
+   "to": "gg-zony",
+   "kind": "то же понятие",
+   "why": "всё происходит в оренбургской степи",
+   "src": "t-dochka g25"
+  },
+  {
+   "from": "mocart",
+   "to": "l-pushkin",
+   "kind": "то же понятие",
+   "why": "одна из «Маленьких трагедий», 1830",
+   "src": "mozart"
+  },
+  {
+   "from": "mocart",
+   "to": "pushkin",
+   "kind": "человек и время",
+   "why": "написал её в Болдине",
+   "src": "mozart"
+  },
+  {
+   "from": "l-nedorosl",
+   "to": "gg-osvoenie",
+   "kind": "то же понятие",
+   "why": "Простакова уверена, что география не нужна: довезёт извозчик",
+   "src": "t-nedorosl"
+  },
+  {
+   "from": "l-nedorosl",
+   "to": "i-ekaterina",
+   "kind": "то же понятие",
+   "why": "комедия того самого времени, 1782 год",
+   "src": "l25 i25"
+  },
+  {
+   "from": "l-mcyri",
+   "to": "i-aleksandr",
+   "kind": "то же понятие",
+   "why": "в первой строфе Грузия входит в состав России",
+   "src": "t-mcyri i25"
+  },
+  {
+   "from": "sera",
+   "to": "poroh",
+   "kind": "то же понятие",
+   "why": "одна из трёх частей",
+   "src": "poroh rsc"
+  },
+  {
+   "from": "uglerod",
+   "to": "poroh",
+   "kind": "то же понятие",
+   "why": "уголь: вторая часть",
+   "src": "poroh rsc"
+  },
+  {
+   "from": "kalij",
+   "to": "poroh",
+   "kind": "то же понятие",
+   "why": "селитра, нитрат калия: третья часть",
+   "src": "poroh rsc"
+  },
+  {
+   "from": "poroh",
+   "to": "i-1812",
+   "kind": "то же понятие",
+   "why": "им заряжали все ружья и пушки той войны",
+   "src": "rsc i25"
+  },
+  {
+   "from": "iod",
+   "to": "i-napoleon",
+   "kind": "человек и время",
+   "why": "открыт в 1811 году, когда Франции не хватало селитры для пороха",
+   "src": "rsc"
+  },
+  {
+   "from": "gonets",
+   "to": "i-1812",
+   "kind": "то же понятие",
+   "why": "первая весть о Бородине",
+   "src": "bogdanovich"
+  },
+  {
+   "from": "barka",
+   "to": "gg-reki",
+   "kind": "то же понятие",
+   "why": "уклон русла и скорость воды",
+   "src": "g25"
+  },
+  {
+   "from": "barka",
+   "to": "volochek",
+   "kind": "то же понятие",
+   "why": "барки шли через Волочёк и дальше по Мсте",
+   "src": "volok kfj"
+  },
+  {
+   "from": "barka",
+   "to": "i-ekaterina",
+   "kind": "то же понятие",
+   "why": "в июне 1785 года Екатерина смотрела, как барки идут через пороги",
+   "src": "kfj"
+  },
+  {
+   "from": "barka",
+   "to": "g-pifagor",
+   "kind": "то же понятие",
+   "why": "уклон реки это тангенс угла",
+   "src": "g25 m25"
+  },
+  {
+   "from": "volochek",
+   "to": "i-petr",
+   "kind": "то же понятие",
+   "why": "канал начали по указу Петра",
+   "src": "volok"
+  },
+  {
+   "from": "volochek",
+   "to": "peterburg",
+   "kind": "то же понятие",
+   "why": "главный путь по воде в новую столицу",
+   "src": "volok"
+  },
+  {
+   "from": "peterburg",
+   "to": "i-petr",
+   "kind": "то же понятие",
+   "why": "новая столица Петра",
+   "src": "i25"
+  },
+  {
+   "from": "peterburg",
+   "to": "gonets",
+   "kind": "то же понятие",
+   "why": "сюда гонец вёз донесение царю",
+   "src": "bogdanovich"
+  },
+  {
+   "from": "peterburg",
+   "to": "l-shinel",
+   "kind": "то же понятие",
+   "why": "город Акакия Акакиевича",
+   "src": "t-shinel"
+  },
+  {
+   "from": "zhelezo",
+   "to": "i-petr",
+   "kind": "то же понятие",
+   "why": "при Петре на Урале построили железные заводы",
+   "src": "i25"
+  },
+  {
+   "from": "ejler",
+   "to": "v-grafy",
+   "kind": "человек и время",
+   "why": "с его мостов начались графы",
+   "src": "ejler"
+  },
+  {
+   "from": "ejler",
+   "to": "i-perevoroty",
+   "kind": "человек и время",
+   "why": "доложил об этом в Петербургской академии в 1735 году",
+   "src": "ejler i25"
+  },
+  {
+   "from": "fales",
+   "to": "g-podobie",
+   "kind": "человек и время",
+   "why": "тень относится к тени, как высота к высоте",
+   "src": "fales geom-r"
+  },
+  {
+   "from": "a-korni",
+   "to": "g-pifagor",
+   "kind": "то же понятие",
+   "why": "чтобы найти сторону, извлекают корень",
+   "src": "m25"
+  },
+  {
+   "from": "gg-relef",
+   "to": "b-razvitie",
+   "kind": "то же понятие",
+   "why": "слои земли: географ читает по ним время, биолог кости",
+   "src": "g25 b25"
+  },
+  {
+   "from": "gg-zony",
+   "to": "b-soobshestva",
+   "kind": "то же понятие",
+   "why": "те же зоны, но с жителями",
+   "src": "g25 b25"
+  },
+  {
+   "from": "kalcij",
+   "to": "b-opora",
+   "kind": "то же понятие",
+   "why": "скелет: кости из соединений кальция",
+   "src": "rsc"
+  },
+  {
+   "from": "iod",
+   "to": "b-regulyaciya",
+   "kind": "то же понятие",
+   "why": "без него щитовидная железа не сделает гормон",
+   "src": "rsc b25"
+  },
+  {
+   "from": "gallij",
+   "to": "spektr",
+   "kind": "то же понятие",
+   "why": "две фиолетовые линии выдали новый металл",
+   "src": "cr1875 rsc"
+  },
+  {
+   "from": "natriy",
+   "to": "spektr",
+   "kind": "то же понятие",
+   "why": "две жёлтые линии рядом",
+   "src": "nist"
+  },
+  {
+   "from": "gelij",
+   "to": "spektr",
+   "kind": "то же понятие",
+   "why": "найден по линии в свете Солнца",
+   "src": "rsc"
+  },
+  {
+   "from": "indij",
+   "to": "spektr",
+   "kind": "то же понятие",
+   "why": "назван по цвету индиго в спектре",
+   "src": "rsc"
+  },
+  {
+   "from": "tallij",
+   "to": "spektr",
+   "kind": "то же понятие",
+   "why": "назван за зелёную линию",
+   "src": "rsc"
+  },
+  {
+   "from": "cezij",
+   "to": "spektr",
+   "kind": "то же понятие",
+   "why": "найден по голубым линиям",
+   "src": "rsc"
+  },
+  {
+   "from": "rubidij",
+   "to": "spektr",
+   "kind": "то же понятие",
+   "why": "найден по красным линиям",
+   "src": "rsc"
+  },
+  {
+   "from": "stroncij",
+   "to": "salyut",
+   "kind": "то же понятие",
+   "why": "красный",
+   "src": "rsc"
+  },
+  {
+   "from": "barij",
+   "to": "salyut",
+   "kind": "то же понятие",
+   "why": "зелёный",
+   "src": "rsc"
+  },
+  {
+   "from": "mendeleev",
+   "to": "germanij",
+   "kind": "человек и время",
+   "why": "предсказал как экасилиций",
+   "src": "rsc"
+  },
+  {
+   "from": "mendeleev",
+   "to": "skandij",
+   "kind": "человек и время",
+   "why": "предсказал как экабор",
+   "src": "rsc"
+  },
+  {
+   "from": "kyuri",
+   "to": "polonij",
+   "kind": "человек и время",
+   "why": "назвала в честь Польши",
+   "src": "rsc"
+  },
+  {
+   "from": "kyuri",
+   "to": "radij",
+   "kind": "человек и время",
+   "why": "открыла вместе с мужем",
+   "src": "rsc"
+  },
+  {
+   "from": "g-podobie",
+   "to": "g-pifagor",
+   "kind": "то же понятие",
+   "why": "синус и тангенс выводят из подобных треугольников",
+   "src": "m25"
+  },
+  {
+   "from": "f-stroenie",
+   "to": "f-sostoyaniya",
+   "kind": "то же понятие",
+   "why": "плавление и кипение объясняют движением частиц",
+   "src": "f25"
+  },
+  {
+   "from": "kma",
+   "to": "gg-relef",
+   "kind": "то же понятие",
+   "why": "руда легла на дно древнего океана: это страница истории Земли",
+   "src": "kma geo-r"
+  },
+  {
+   "from": "i-aleksandr",
+   "to": "gonets",
+   "kind": "человек и время",
+   "why": "донесение о Бородине везли Александру I",
+   "src": "bogdanovich"
+  }
+ ]
+}

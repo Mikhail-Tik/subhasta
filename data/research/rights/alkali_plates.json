@@ -1,0 +1,276 @@
+{
+ "asof": "2026-12-31",
+ "what": "Картины света для сцены «Натрий и вода» (chrono/src/alkali): комната просчитана один раз программой проекта chrono/tools/alkali/room.py. Чужих картин и моделей нет.",
+ "items": [
+  {
+   "key": "alkali-air-cut",
+   "file": "chrono/src/alkali/plates/air-cut.webp",
+   "title": "Натрий и вода: комната при лампе, air-cut",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
+   "read": "2026-12-31"
+  },
+  {
+   "key": "alkali-air-dish",
+   "file": "chrono/src/alkali/plates/air-dish.webp",
+   "title": "Натрий и вода: комната при лампе, air-dish",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
+   "read": "2026-12-31"
+  },
+  {
+   "key": "alkali-l-cut-back",
+   "file": "chrono/src/alkali/plates/l-cut-back.webp",
+   "title": "Натрий и вода: комната при лампе, l-cut-back",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
+   "read": "2026-12-31"
+  },
+  {
+   "key": "alkali-l-cut-dish",
+   "file": "chrono/src/alkali/plates/l-cut-dish.webp",
+   "title": "Натрий и вода: комната при лампе, l-cut-dish",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
+   "read": "2026-12-31"
+  },
+  {
+   "key": "alkali-l-cut-jar",
+   "file": "chrono/src/alkali/plates/l-cut-jar.webp",
+   "title": "Натрий и вода: комната при лампе, l-cut-jar",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
+   "read": "2026-12-31"
+  },
+  {
+   "key": "alkali-l-cut-lamp",
+   "file": "chrono/src/alkali/plates/l-cut-lamp.webp",
+   "title": "Натрий и вода: комната при лампе, l-cut-lamp",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
+   "read": "2026-12-31"
+  },
+  {
+   "key": "alkali-l-dish-back",
+   "file": "chrono/src/alkali/plates/l-dish-back.webp",
+   "title": "Натрий и вода: комната при лампе, l-dish-back",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
+   "read": "2026-12-31"
+  },
+  {
+   "key": "alkali-l-dish-dish",
+   "file": "chrono/src/alkali/plates/l-dish-dish.webp",
+   "title": "Натрий и вода: комната при лампе, l-dish-dish",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
+   "read": "2026-12-31"
+  },
+  {
+   "key": "alkali-l-dish-jar",
+   "file": "chrono/src/alkali/plates/l-dish-jar.webp",
+   "title": "Натрий и вода: комната при лампе, l-dish-jar",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
+   "read": "2026-12-31"
+  },
+  {
+   "key": "alkali-l-dish-lamp",
+   "file": "chrono/src/alkali/plates/l-dish-lamp.webp",
+   "title": "Натрий и вода: комната при лампе, l-dish-lamp",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
+   "read": "2026-12-31"
+  },
+  {
+   "key": "alkali-l-mirror",
+   "file": "chrono/src/alkali/plates/l-mirror.webp",
+   "title": "Натрий и вода: комната при лампе, l-mirror",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
+   "read": "2026-12-31"
+  },
+  {
+   "key": "alkali-lut",
+   "file": "chrono/src/alkali/plates/lut.webp",
+   "title": "Натрий и вода: комната при лампе, lut",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
+   "read": "2026-12-31"
+  },
+  {
+   "key": "alkali-p-cut-back",
+   "file": "chrono/src/alkali/plates/p-cut-back.webp",
+   "title": "Натрий и вода: комната при лампе, p-cut-back",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
+   "read": "2026-12-31"
+  },
+  {
+   "key": "alkali-p-cut-dish",
+   "file": "chrono/src/alkali/plates/p-cut-dish.webp",
+   "title": "Натрий и вода: комната при лампе, p-cut-dish",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
+   "read": "2026-12-31"
+  },
+  {
+   "key": "alkali-p-cut-jar",
+   "file": "chrono/src/alkali/plates/p-cut-jar.webp",
+   "title": "Натрий и вода: комната при лампе, p-cut-jar",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
+   "read": "2026-12-31"
+  },
+  {
+   "key": "alkali-p-cut-lamp",
+   "file": "chrono/src/alkali/plates/p-cut-lamp.webp",
+   "title": "Натрий и вода: комната при лампе, p-cut-lamp",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
+   "read": "2026-12-31"
+  },
+  {
+   "key": "alkali-p-dish-back",
+   "file": "chrono/src/alkali/plates/p-dish-back.webp",
+   "title": "Натрий и вода: комната при лампе, p-dish-back",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
+   "read": "2026-12-31"
+  },
+  {
+   "key": "alkali-p-dish-dish",
+   "file": "chrono/src/alkali/plates/p-dish-dish.webp",
+   "title": "Натрий и вода: комната при лампе, p-dish-dish",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
+   "read": "2026-12-31"
+  },
+  {
+   "key": "alkali-p-dish-lamp",
+   "file": "chrono/src/alkali/plates/p-dish-lamp.webp",
+   "title": "Натрий и вода: комната при лампе, p-dish-lamp",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
+   "read": "2026-12-31"
+  },
+  {
+   "key": "alkali-p-mirror",
+   "file": "chrono/src/alkali/plates/p-mirror.webp",
+   "title": "Натрий и вода: комната при лампе, p-mirror",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода)",
+   "read": "2026-12-31"
+  },
+  {
+   "key": "klass-natriy",
+   "file": "chrono/src/klass/natriy.webp",
+   "title": "«8 класс», урок «Натрий»: ломтик в пинцете над чашей",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project: a frame of the sodium scene (chrono/src/alkali) drawn by ChronoGlobe",
+   "used": "chrono/src/klass (ChronoGlobe, 8 класс)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "klass-litiy",
+   "file": "chrono/src/klass/litiy.webp",
+   "title": "«8 класс», урок «Литий»: кусочек плывёт по воде, за ним пузырьки",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project: a frame of the lithium scene (chrono/src/alkali) drawn by ChronoGlobe",
+   "used": "chrono/src/klass (ChronoGlobe, 8 класс)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "alkali-litiy-l-cut-jar",
+   "file": "chrono/src/alkali/plates/litiy/l-cut-jar.webp",
+   "title": "Литий и вода: банка LITHIUM на том же столе, l-cut-jar",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, литий и вода)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "alkali-litiy-l-dish-dish",
+   "file": "chrono/src/alkali/plates/litiy/l-dish-dish.webp",
+   "title": "Литий и вода: банка LITHIUM на том же столе, l-dish-dish",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, литий и вода)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "alkali-litiy-l-dish-jar",
+   "file": "chrono/src/alkali/plates/litiy/l-dish-jar.webp",
+   "title": "Литий и вода: банка LITHIUM на том же столе, l-dish-jar",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, литий и вода)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "alkali-litiy-l-mirror",
+   "file": "chrono/src/alkali/plates/litiy/l-mirror.webp",
+   "title": "Литий и вода: банка LITHIUM на том же столе, l-mirror",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, литий и вода)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "alkali-litiy-p-cut-jar",
+   "file": "chrono/src/alkali/plates/litiy/p-cut-jar.webp",
+   "title": "Литий и вода: банка LITHIUM на том же столе, p-cut-jar",
+   "inst": "ChronoGlobe",
+   "year": "2026",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "used": "chrono/src/alkali (ChronoGlobe, 8 класс, литий и вода)",
+   "read": "2027-01-02"
+  }
+ ]
+}
