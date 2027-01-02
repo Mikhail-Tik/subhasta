@@ -1,0 +1,596 @@
+{
+ "asof": "2027-01-02",
+ "what": "Картины сцены «Запаянный сосуд» (chrono/src/sosud): комната просчитана программой проекта chrono/tools/sosud/room.py. Чужое в них одно: кисть руки и голова в отражении, MakeHuman, CC0.",
+ "items": [
+  {
+   "key": "sosud-back",
+   "file": "chrono/src/sosud/plates/back.webp",
+   "title": "Запаянный сосуд: ночная мастерская, back",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles). The only outside part is the body: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-beam",
+   "file": "chrono/src/sosud/plates/beam.webp",
+   "title": "Запаянный сосуд: ночная мастерская, beam",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-corner",
+   "file": "chrono/src/sosud/plates/corner.webp",
+   "title": "Запаянный сосуд: ночная мастерская, corner",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-dark-A0",
+   "file": "chrono/src/sosud/plates/dark-A0.webp",
+   "title": "Запаянный сосуд: ночная мастерская, dark-A0",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-dark-A1",
+   "file": "chrono/src/sosud/plates/dark-A1.webp",
+   "title": "Запаянный сосуд: ночная мастерская, dark-A1",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-dark-A2",
+   "file": "chrono/src/sosud/plates/dark-A2.webp",
+   "title": "Запаянный сосуд: ночная мастерская, dark-A2",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-dark-A3",
+   "file": "chrono/src/sosud/plates/dark-A3.webp",
+   "title": "Запаянный сосуд: ночная мастерская, dark-A3",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-dark-A4",
+   "file": "chrono/src/sosud/plates/dark-A4.webp",
+   "title": "Запаянный сосуд: ночная мастерская, dark-A4",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-dark-A5",
+   "file": "chrono/src/sosud/plates/dark-A5.webp",
+   "title": "Запаянный сосуд: ночная мастерская, dark-A5",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-dark-B0",
+   "file": "chrono/src/sosud/plates/dark-B0.webp",
+   "title": "Запаянный сосуд: ночная мастерская, dark-B0",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-dark-B1",
+   "file": "chrono/src/sosud/plates/dark-B1.webp",
+   "title": "Запаянный сосуд: ночная мастерская, dark-B1",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-dark-B2",
+   "file": "chrono/src/sosud/plates/dark-B2.webp",
+   "title": "Запаянный сосуд: ночная мастерская, dark-B2",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-dark-B3",
+   "file": "chrono/src/sosud/plates/dark-B3.webp",
+   "title": "Запаянный сосуд: ночная мастерская, dark-B3",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-dark-B4",
+   "file": "chrono/src/sosud/plates/dark-B4.webp",
+   "title": "Запаянный сосуд: ночная мастерская, dark-B4",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-dark-B5",
+   "file": "chrono/src/sosud/plates/dark-B5.webp",
+   "title": "Запаянный сосуд: ночная мастерская, dark-B5",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-dark-B6",
+   "file": "chrono/src/sosud/plates/dark-B6.webp",
+   "title": "Запаянный сосуд: ночная мастерская, dark-B6",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-dark-B7",
+   "file": "chrono/src/sosud/plates/dark-B7.webp",
+   "title": "Запаянный сосуд: ночная мастерская, dark-B7",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-dark-B8",
+   "file": "chrono/src/sosud/plates/dark-B8.webp",
+   "title": "Запаянный сосуд: ночная мастерская, dark-B8",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-fire",
+   "file": "chrono/src/sosud/plates/fire.webp",
+   "title": "Запаянный сосуд: ночная мастерская, fire",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-flask-coal-0",
+   "file": "chrono/src/sosud/plates/flask-coal-0.webp",
+   "title": "Запаянный сосуд: ночная мастерская, flask-coal-0",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-flask-coal-1",
+   "file": "chrono/src/sosud/plates/flask-coal-1.webp",
+   "title": "Запаянный сосуд: ночная мастерская, flask-coal-1",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-flask-hang-0",
+   "file": "chrono/src/sosud/plates/flask-hang-0.webp",
+   "title": "Запаянный сосуд: ночная мастерская, flask-hang-0",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-flask-hang-1",
+   "file": "chrono/src/sosud/plates/flask-hang-1.webp",
+   "title": "Запаянный сосуд: ночная мастерская, flask-hang-1",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-flask-stand-0",
+   "file": "chrono/src/sosud/plates/flask-stand-0.webp",
+   "title": "Запаянный сосуд: ночная мастерская, flask-stand-0",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-hand-A0",
+   "file": "chrono/src/sosud/plates/hand-A0.webp",
+   "title": "Запаянный сосуд: ночная мастерская, hand-A0",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles). The only outside part is the body: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-hand-A1",
+   "file": "chrono/src/sosud/plates/hand-A1.webp",
+   "title": "Запаянный сосуд: ночная мастерская, hand-A1",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles). The only outside part is the body: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-hand-A2",
+   "file": "chrono/src/sosud/plates/hand-A2.webp",
+   "title": "Запаянный сосуд: ночная мастерская, hand-A2",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles). The only outside part is the body: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-hand-A3",
+   "file": "chrono/src/sosud/plates/hand-A3.webp",
+   "title": "Запаянный сосуд: ночная мастерская, hand-A3",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles). The only outside part is the body: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-hand-A4",
+   "file": "chrono/src/sosud/plates/hand-A4.webp",
+   "title": "Запаянный сосуд: ночная мастерская, hand-A4",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles). The only outside part is the body: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-hand-A5",
+   "file": "chrono/src/sosud/plates/hand-A5.webp",
+   "title": "Запаянный сосуд: ночная мастерская, hand-A5",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles). The only outside part is the body: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-hand-B0",
+   "file": "chrono/src/sosud/plates/hand-B0.webp",
+   "title": "Запаянный сосуд: ночная мастерская, hand-B0",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles). The only outside part is the body: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-hand-B1",
+   "file": "chrono/src/sosud/plates/hand-B1.webp",
+   "title": "Запаянный сосуд: ночная мастерская, hand-B1",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles). The only outside part is the body: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-hand-B2",
+   "file": "chrono/src/sosud/plates/hand-B2.webp",
+   "title": "Запаянный сосуд: ночная мастерская, hand-B2",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles). The only outside part is the body: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-hand-B3",
+   "file": "chrono/src/sosud/plates/hand-B3.webp",
+   "title": "Запаянный сосуд: ночная мастерская, hand-B3",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles). The only outside part is the body: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-hand-B4",
+   "file": "chrono/src/sosud/plates/hand-B4.webp",
+   "title": "Запаянный сосуд: ночная мастерская, hand-B4",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles). The only outside part is the body: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-hand-B5",
+   "file": "chrono/src/sosud/plates/hand-B5.webp",
+   "title": "Запаянный сосуд: ночная мастерская, hand-B5",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles). The only outside part is the body: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-hand-B6",
+   "file": "chrono/src/sosud/plates/hand-B6.webp",
+   "title": "Запаянный сосуд: ночная мастерская, hand-B6",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles). The only outside part is the body: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-hand-B7",
+   "file": "chrono/src/sosud/plates/hand-B7.webp",
+   "title": "Запаянный сосуд: ночная мастерская, hand-B7",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles). The only outside part is the body: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-hand-B8",
+   "file": "chrono/src/sosud/plates/hand-B8.webp",
+   "title": "Запаянный сосуд: ночная мастерская, hand-B8",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles). The only outside part is the body: CC0 1.0 (MakeHuman HM08; MakeHuman Skins 02, MargaretToigo and Mindfront)",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-hook",
+   "file": "chrono/src/sosud/plates/hook.webp",
+   "title": "Запаянный сосуд: ночная мастерская, hook",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-pan",
+   "file": "chrono/src/sosud/plates/pan.webp",
+   "title": "Запаянный сосуд: ночная мастерская, pan",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-seal-00",
+   "file": "chrono/src/sosud/plates/seal-00.webp",
+   "title": "Запаянный сосуд: ночная мастерская, seal-00",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-seal-01",
+   "file": "chrono/src/sosud/plates/seal-01.webp",
+   "title": "Запаянный сосуд: ночная мастерская, seal-01",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-seal-02",
+   "file": "chrono/src/sosud/plates/seal-02.webp",
+   "title": "Запаянный сосуд: ночная мастерская, seal-02",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-seal-03",
+   "file": "chrono/src/sosud/plates/seal-03.webp",
+   "title": "Запаянный сосуд: ночная мастерская, seal-03",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-seal-04",
+   "file": "chrono/src/sosud/plates/seal-04.webp",
+   "title": "Запаянный сосуд: ночная мастерская, seal-04",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-seal-05",
+   "file": "chrono/src/sosud/plates/seal-05.webp",
+   "title": "Запаянный сосуд: ночная мастерская, seal-05",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-seal-06",
+   "file": "chrono/src/sosud/plates/seal-06.webp",
+   "title": "Запаянный сосуд: ночная мастерская, seal-06",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-seal-07",
+   "file": "chrono/src/sosud/plates/seal-07.webp",
+   "title": "Запаянный сосуд: ночная мастерская, seal-07",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-seal-08",
+   "file": "chrono/src/sosud/plates/seal-08.webp",
+   "title": "Запаянный сосуд: ночная мастерская, seal-08",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-seal-09",
+   "file": "chrono/src/sosud/plates/seal-09.webp",
+   "title": "Запаянный сосуд: ночная мастерская, seal-09",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-seal-10",
+   "file": "chrono/src/sosud/plates/seal-10.webp",
+   "title": "Запаянный сосуд: ночная мастерская, seal-10",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-seal-11",
+   "file": "chrono/src/sosud/plates/seal-11.webp",
+   "title": "Запаянный сосуд: ночная мастерская, seal-11",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-seal-12",
+   "file": "chrono/src/sosud/plates/seal-12.webp",
+   "title": "Запаянный сосуд: ночная мастерская, seal-12",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-seal-13",
+   "file": "chrono/src/sosud/plates/seal-13.webp",
+   "title": "Запаянный сосуд: ночная мастерская, seal-13",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-seal-14",
+   "file": "chrono/src/sosud/plates/seal-14.webp",
+   "title": "Запаянный сосуд: ночная мастерская, seal-14",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-sealbody",
+   "file": "chrono/src/sosud/plates/sealbody.webp",
+   "title": "Запаянный сосуд: ночная мастерская, sealbody",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-tweezers-crack",
+   "file": "chrono/src/sosud/plates/tweezers-crack.webp",
+   "title": "Запаянный сосуд: ночная мастерская, tweezers-crack",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  },
+  {
+   "key": "sosud-tweezers-seal",
+   "file": "chrono/src/sosud/plates/tweezers-seal.webp",
+   "title": "Запаянный сосуд: ночная мастерская, tweezers-seal",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/sosud, Blender Cycles); no outside pictures or models",
+   "used": "chrono/src/sosud (ChronoGlobe, 8 класс, запаянный сосуд)",
+   "read": "2027-01-02"
+  }
+ ]
+}
