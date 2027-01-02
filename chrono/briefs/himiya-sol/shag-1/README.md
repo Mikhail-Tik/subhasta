@@ -69,4 +69,23 @@
 
 Запись мастерской помечена [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/). Остальные три записи из архива USC, Sunset Editorial, оцифровка Крейга Смита, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Сведения о первой нарезке](../../himiya-gallij/shag-1/README.md). Видеозвук демонстрационных опытов не использован.
 
+## Кадры с касаниями
+
+Снимки сделаны в Chromium из закрытой копии сборки. Для обеих ориентаций переданы события касания и перетаскивания. Открыл обе карточки и оба слоя, коснулся всех трёх частей уравнения. Проверил высоту первого слоя у хлора и соли. В обоих размерах прокрутка не нужна. В портретной ориентации при чтении предупреждение переходит наверх.
+
+| Момент | 390×844 | 844×390 |
+| --- | --- | --- |
+| До первого касания | [390×844](telefon/390-start.jpg) | [844×390](telefon/844-start.jpg) |
+| Стекло опущено, ложечка ждёт | [390×844](telefon/390-guard.jpg) | [844×390](telefon/844-guard.jpg) |
+| Жёлтая вспышка | [390×844](telefon/390-flash.jpg) | [844×390](telefon/844-flash.jpg) |
+| Белая взвесь | [390×844](telefon/390-smoke.jpg) | [844×390](telefon/844-smoke.jpg) |
+| Налёт под увеличением | [390×844](telefon/390-cubes.jpg) | [844×390](telefon/844-cubes.jpg) |
+| Хлор · нужно знать | [390×844](telefon/390-cl.jpg) | [844×390](telefon/844-cl.jpg) |
+| Хлор · узнать больше | [390×844](telefon/390-atom.jpg) | [844×390](telefon/844-atom.jpg) |
+| Соль · нужно знать | [390×844](telefon/390-salt.jpg) | [844×390](telefon/844-salt.jpg) |
+| Соль · узнать больше | [390×844](telefon/390-more.jpg) | [844×390](telefon/844-more.jpg) |
+| Na · капля | [390×844](telefon/390-formula0.jpg) | [844×390](telefon/844-formula0.jpg) |
+| Cl₂ · газ | [390×844](telefon/390-formula1.jpg) | [844×390](telefon/844-formula1.jpg) |
+| NaCl · кристаллы | [390×844](telefon/390-formula2.jpg) | [844×390](telefon/844-formula2.jpg) |
+
 На настоящем Mac и iPhone не проверено.
