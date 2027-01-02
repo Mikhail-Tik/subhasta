@@ -1,3 +1,4 @@
+import { mane } from './mane';
 import { saddleView } from './sectors';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { legs } from './legs';
@@ -55,6 +56,13 @@ function face(k: Carving) {
       k.vertex(pinna(s,t,x,z),norm,rolled?0x936240:inner?0x8e4836:0x42251d,
         EAR,inner?.81-.5*rim:.98-.46*t);
     });
+    // Tufts grow towards the hollow from just inside the folded lip.
+    for(let i=0;i<85;i++){
+      const t=.1+.78*rnd(), side=i%2?1:-1;
+      const [x,y,z]=pinna(s,t,side*.79,-.613);
+      k.line([[x,y,z],[x-.004*s*side,y+.004,z-.003],[x-.009*s*side,y+.004+rnd()*.009,z-.006]],
+        .00061,i%4?0x2f190e:0x603220,EAR,.08,3);
+    }
     // The edge of the crownpiece bends behind the ear, under the forelock.
     for(const j of [-1,0,1]){
       const path:V3[]=[];
@@ -130,46 +138,16 @@ function hair(k: Carving) {
   }
   // A dark continuous undercoat, then overlapping, tapering locks. Sink
   // each root into the crest instead of exposing blunt ends from the saddle.
+  k.oval([0,1.868,-1.015],[.046,.031,.064],0x301b0f,MANE,0,-.3);
   k.rows(94, 24, false, (j, i) => {
-    const t = .03 + .97 * j / 93, a = -.39 + i / 23 * 1.78;
+    const t = .03 + .97 * j / 93, a = -.32 + i / 23 * 1.32;
     const { p, y, z } = along(CREST, t);
     const x = Math.sin(a), dy = -Math.cos(a) * z, dz = Math.cos(a) * y;
-    const ripple = Math.sin(95*t+3*a) + .52*Math.sin(158*t+5*a);
+    const ripple = Math.sin(32*t+2*a) + .52*Math.sin(71*t+4*a);
     const r = reach(BODY, p, x, dy, dz, .5) + .01 + .0024*ripple
       - .026 * ((i / 23 - .5) * 2) ** 4 - .022 * ((j / 93 - .5) * 2) ** 8;
-    k.vertex([x * r, p[1] + dy * r, p[2] + dz * r], [x, dy, dz], 0x342722, MANE, .85+.15*ripple);
+    k.vertex([x * r, p[1] + dy * r, p[2] + dz * r], [x, dy, dz], 0x2e1b0d, MANE, .85+.15*ripple);
   });
-  // Long curved clumps with shorter loose ends on both sides of the
-  // crest. Share the broad wave within a lock, not the length or curl.
-  for (let m=0;m<52;m++) {
-    const root=.075+.919*(m+rnd())/52, side=m%13===1?-1:1;
-    const length=(.68+.62*rnd())*(side<0?.72:1);
-    const sweep=(.23+.26*rnd())*(side<0?.76:1), wave=rnd()*6;
-    const rise=.012+.019*rnd(), dark=colour();
-    const width=.022+.021*rnd(), curl=.025+.055*rnd();
-    for (let i=0;i<12;i++){
-      // The centre of a lock arches above its two edges. Several much
-      // finer, longer strands clear that ridge and pick up the sun.
-      const fine=i>=6, edge=fine?rnd()*2-1:(i-2.5)/2.5;
-      const t=Math.min(.995,root+width*edge*.5);
-      const span=length*(.88+.22*rnd()), trail=sweep*(.91+.17*rnd());
-      const loft=rise*(1-.32*edge*edge)+(fine?.008:.004)*rnd(), phase=wave+rnd()*.37;
-      const points:V3[]=[];
-      for(let j=0;j<=9;j++){
-        const h=j/9, u=t-h*trail, {p,y,z}=along(CREST,Math.max(.015,u));
-        const a=side*(-.18+h*span+curl*Math.sin(7*h+phase)+.041*Math.sin(11*h+wave));
-        const x=Math.sin(a), dy=-Math.cos(a)*z, dz=Math.cos(a)*y;
-        const r=reach(BODY,p,x,dy,dz,.5)+.013+loft*Math.sin(3.28*h)
-          -.027*(1-step(0,.17,h))+.023*h*h;
-        // Continue the sweep past the last crest section at the withers.
-        const end=Math.max(0,.015-u);
-        points.push([x*r,p[1]+dy*r-.049*h*h-.08*end,
-          p[2]+dz*r+.012*h*Math.sin(h*6+phase)+.245*end]);
-      }
-      const tint=fine && i%3===0 ? 0x644332 : i%3?dark:colour();
-      k.line(points,fine?.00067+.00087*rnd():.0029,tint,MANE,.026,13,[0,.67,-1]);
-    }
-  }
   // From above the poll the crest merges into the forelock.
   for (let i=0;i<63;i++) {
     const x=(rnd()-.5)*.064, fall=rnd(), h=1.89+.029*fall;
@@ -180,7 +158,8 @@ function hair(k: Carving) {
   }
   for (let i = 0; i < 99; i++) {
     const x = (rnd() - .5) * .095, w = rnd();
-    k.line([[x, 1.88, -1.005], [x - .018, 1.888 + w * .004, -1.09], [x * .86, 1.864 + w * .008, -1.155], [x * .68 + .011, 1.856 - .099 * w, -1.171 - .08 * w]], .0028, colour(), MANE, .09, 10);
+    const arch=.012*Math.sin(i*14.)+.006*Math.cos(i*37.);
+    k.line([[x, 1.88, -1.005], [x - .018+.013*w, 1.887 + arch, -1.09+.01*arch], [x * .86+.009*w, 1.864 + w * .008, -1.155], [x * .68 + .011, 1.856 - .099 * w, -1.171 - .08 * w]], .0028, colour(), MANE, .09, 10);
     k.line([[x, 1.37, .81], [x, 1.35, .956], [x * 1.67, 1.07, 1.034], [x * 1.88, .73, 1.028 + w * .05], [x * .85, .22 + .27 * rnd(), .93 + w * .18]], .012, colour(), MANE, .16, 16);
   }
 }
@@ -302,7 +281,7 @@ export function mount(u: Air, assets: Wardrobe) {
   saddleView(mesh,neck);
   saddleView(body,neck);
   const solve = legs(rig.bones);
-  mesh.add(horse);
+  mesh.add(horse, mane(u,neck,stride));
   mesh.position.set(-1.15, 0, 0); mesh.rotation.y = -1.76;
   mesh.updateMatrixWorld();
   const back = new T.Matrix4().makeTranslation(0, -1.36, .58);
@@ -374,12 +353,19 @@ const poseShader = /* glsl */ `
       float side=sign(p.x), h=smoothstep(1.854,1.981,p.y);
       float attention=side<0.?listen.x:listen.y;
       float flick=pow(.5+.5*sin(1.86*time+side*2.12+.93*sin(time*.94)),6.);
-      float a=side*(.36+.23*sin(time*1.32+side)+max(1.45*attention,1.16*flick))*smoothstep(1.849,1.924,p.y);
+      float a=side*(1.08+.64*sin(time*1.32+side)+max(1.14*attention,1.09*flick))*smoothstep(1.846,1.882,p.y);
       mat2 yaw=mat2(cos(a),sin(a),-sin(a),cos(a));
       vec2 pivot=vec2(.051*side,-1.017);
       p.xz=pivot+yaw*(p.xz-pivot);
       p.z+=h*(.052*max(flick,attention)+.013*sin(time*2.3+side));
       objectNormal.xz=yaw*objectNormal.xz;
+    }
+    // Paired muscles widen below the poll. Keep the bridle on the cheek.
+    if(surface==0 || surface==1){
+      float muscle=smoothstep(-1.025,-.62,p.z)*(1.-smoothstep(-.56,-.31,p.z))*smoothstep(1.18,1.48,p.y);
+      p.x*=1.+.36*muscle;
+      p.y+=.028*muscle*exp(-100.*p.x*p.x);
+      objectNormal.x+=muscle*2.8*p.x;
     }
     if(surface==1){
       if(p.z>.8) p.x+=.145*max(0.,1.24-p.y)*sin(time*1.51+p.y*1.4);
@@ -458,7 +444,7 @@ const coatShader = atmosphere + /* glsl */ `
       if(rest.z<-.35) n=normalize(.52*n+mat3(modelMatrix)*vec3(2.6*rest.x,.58,.13));
       // The close waves and the finer grain run back from the poll.
       // Keep the denser undercoat in the same range as the loose hair.
-      float lock=.54*rest.y-.84*rest.z+.32*abs(rest.x)+.007*sin(44.*rest.x);
+      float lock=.54*rest.y+.44*rest.z+.32*abs(rest.x)+.007*sin(44.*rest.x);
       float fibre=noise2(vec2(lock*822.,rest.x*28.));
       float lockShade=noise2(vec2(lock*104.,rest.x*7.));
       c*=.18+.39*fibre+.49*lockShade+.13*fleck;
@@ -529,10 +515,20 @@ const coatShader = atmosphere + /* glsl */ `
     float toward=smoothstep(-.34,.55,dot(n,sky));
     if(surface==5){
       float thin=.26+.74*smoothstep(1.88,1.99,rest.y);
+      float fuzz=noise2(vec2(rest.x+.23*rest.y,rest.y)*vec2(884.,84.));
+      float inner=1.-smoothstep(.014,.046,pigment.r);
+      rgb*=vec3(.82,.72,.63)*(.43+1.2*fuzz)*(1.-.63*inner);
+      rgb+=vec3(.019,.007,.002)*smoothstep(.62,.93,fuzz);
+      rgb+=vec3(.31,.06,.032)*thin*transmitted*(.1+rim)*(.46+.9*fuzz);
       rgb+=copper*(.12+.88*transmitted)*thin*
         (.017+.31*rim+.105*toward)*(.74+.38*lay+.24*skin);
     }
     if(surface==0){
+      float crest=smoothstep(-1.05,-.89,rest.z)*(1.-smoothstep(-.53,-.28,rest.z))*smoothstep(1.29,1.49,rest.y);
+      float lay=abs(rest.x)+.115*rest.y+.052*rest.z+.006*sin(18.*rest.z+rest.y*13.);
+      float nap=noise2(vec2(lay*664.,rest.y*83.-27.*rest.z));
+      float muscle=smoothstep(.032,.097,abs(rest.x))*(1.-smoothstep(.115,.169,abs(rest.x)));
+      rgb*=mix(vec3(1.),vec3(1.08,.79,.62)*(.4+.64*nap+.51*muscle),crest);
       float stroke=noise2(vec2(rest.y+.45*rest.z,rest.x+.21*rest.y)*vec2(69.,491.));
       rgb+=copper*(.14+.86*transmitted)*(.12*rim+.013*toward)*(.23+.98*stroke);
     }
@@ -542,7 +538,7 @@ const coatShader = atmosphere + /* glsl */ `
       float loose=smoothstep(.032,.135,pigment.r);
       float turn=smoothstep(-.35,.91,dot(n,normalize(sky+eye)));
       float glint=.09+.91*turn*turn;
-      rgb*=vec3(.69,.72,.82);
+      rgb*=vec3(.68,.45,.23);
       rgb+=copper*(.13+.87*transmitted)*(.16+.84*toward)*
         (.003+.058*loose)*glint*(.87+.37*lay);
     }

@@ -22,15 +22,15 @@ export function exhale(u: Air) {
         float emission=float(gl_InstanceID/2)*.083;
         seed=float(gl_InstanceID)*.524;
         age=mod(respiration-.51-emission,3.53);
-        float pulse=smoothstep(-.14,.21,emission)*(1.-smoothstep(.74,1.37,emission));
-        density=(1.-.96*quiet)*pulse*(1.-smoothstep(.14,1.44,age));
+        float pulse=smoothstep(-.14,.21,emission)*(1.-smoothstep(.28,.64,emission));
+        density=(1.-.96*quiet)*pulse*(1.-smoothstep(.09,.79,age));
         float jet=1.-exp(-3.1*age);
-        vec3 centre=vec3(side*(.053+.205*jet)+.198*age*age,
-          1.441-.152*jet+.37*age*age,-1.463-.43*jet-.085*age);
+        vec3 centre=vec3(side*(.053+.126*jet)+.038*age*age,
+          1.434-.214*jet+.074*age*age,-1.463-.49*jet-.14*age);
         centre.xz+=.034*age*vec2(sin(seed),cos(seed*1.4));
         pos=(modelMatrix*vec4(centre,1.)).xyz;
         v=position.xy;
-        float radius=(.044+.249*age)*step(.001,density);
+        float radius=(.031+.163*age)*step(.001,density);
         vec4 eye=viewMatrix*vec4(pos,1.);
         gl_Position=projectionMatrix*(eye+vec4(v*radius,0.,0.));
       }`,
@@ -41,7 +41,7 @@ export function exhale(u: Air) {
         vec2 p=v*(1.4+age)+vec2(seed-age,seed*.57+age*1.63);
         float mist=billow(p);
         float edge=1.-smoothstep(.03,1.,length(v)+.48-mist);
-        float a=edge*mix(.145,.031,smoothstep(.03,.68,age))*density;
+        float a=edge*mix(.085,.018,smoothstep(.03,.68,age))*density;
         float backlit=dawn(normalize(pos-cameraPosition))*smoothstep(5.,68.,cameraPosition.x);
         vec3 colour=mix(vec3(.55,.61,.69),vec3(1.,.812,.491),backlit);
         gl_FragColor=vec4(colour,(1.+.91*backlit)*a*smoothstep(.22,.69,mist));
