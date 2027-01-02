@@ -8527,11 +8527,11 @@
 
 ### G-14 P1 Гонец · вид дороги при выезде из лагеря
 - status: claimed
-- note: после трёх проб остановился на части А. Код `f62c1dae`, [кадры и сравнение](chrono/briefs/gonets-vid/shag-1/README.md). Кадр уступает образцу по материалам и силуэтам. По заданию Михаила [шаг 1б от 21f572ff](chrono/briefs/gonets-vid/shag-1b/README.md) на просмотре. Галоп со звуком, карточка и пять сравнений в своей ветке. Обе проверки urok прошли. Дистанция восемь метров выдержана только для пешего строя. До ответа Михаила остановился, без слияния.
+- note: после трёх проб остановился на части А. Код `f62c1dae`, [кадры и сравнение](chrono/briefs/gonets-vid/shag-1/README.md). Кадр уступает образцу по материалам и силуэтам. По заданию Михаила [шаг 1б от 21f572ff](chrono/briefs/gonets-vid/shag-1b/README.md) на просмотре. Галоп со звуком, карточка и пять сравнений в своей ветке. Обе проверки urok прошли. Дистанция восемь метров выдержана только для пешего строя. Михаил дал шаг 1в от 520bae7e. Один кадр выезда в Cycles и в браузере, рядом со старым видом. Без анимации и слияния.
 - owner: Codex · 2027-01-02 UTC
 - branch: codex/gonets-vid · по указанию Михаила только в свою ветку
-- files: `chrono/src/field3d/courier/**`, `chrono/src/znat/kon.ts`, одна запись в списке карточек `chrono/tests/znat.test.ts`, `chrono/tests/courier-vid.test.ts`, `chrono/tools/courier-vid.mjs`, `chrono/briefs/gonets-vid/shag-1/**`, `chrono/briefs/gonets-vid/shag-1b/**`.
-- accept: кадр из седла в сравнении с эталоном, затем только при сопоставимом качестве десять секунд галопа и карточка коня. Без слияния.
+- files: `chrono/src/field3d/courier/**`, `chrono/src/znat/kon.ts`, одна запись в списке карточек `chrono/tests/znat.test.ts`, `chrono/tests/courier-vid.test.ts`, `chrono/tools/courier-vid.mjs`, `chrono/briefs/gonets-vid/shag-1/**`, `chrono/briefs/gonets-vid/shag-1b/**`, `chrono/briefs/gonets-vid/shag-1v/**`, `chrono/tools/courier-vid/**`.
+- accept: 1в — кадр из Cycles, страница, натрий, телефон и стоимость отрезка. Без слияния.
 
 ### G-8 P1 Торжок · утро 16 (28) августа 1812 года: Гришка видит Кутузова
 - status: claimed
