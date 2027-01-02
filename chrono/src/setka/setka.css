@@ -30,8 +30,8 @@
 .st-dusk{position:absolute;inset:0;pointer-events:none;background:#0c0705;opacity:0;transition:opacity .5s}
 
 /* ── строка под ящиком ── */
-.st-say{position:absolute;z-index:2;transition:opacity .25s}
-.st:not([data-view=table]) .st-say{opacity:0;pointer-events:none}
+.st-say{position:absolute;z-index:2;transition:opacity .3s .2s}
+.st:not([data-view=table]) .st-say{opacity:0;pointer-events:none;transition:opacity .2s}
 .st-say h2,.st-head h2,.st-who h2{font:600 2.05em/1.05 var(--serif);text-wrap:balance}
 .st-say p,.st-head p{margin-top:.45em;color:var(--ink);text-wrap:pretty}.st-say .st-call{font:600 1.55em/1.15 var(--serif)}.st-call+p{color:var(--dim)}
 .st-go{display:flex;flex-wrap:wrap;align-items:center;gap:.7em .9em;margin-top:1em}
