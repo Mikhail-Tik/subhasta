@@ -17,8 +17,8 @@ export const DOORS: Readonly<Record<string, Door>> = {
 };
 
 const size = (e: HTMLElement): { iw: number; ih: number } => (e instanceof HTMLImageElement && e.naturalWidth ? { iw: e.naturalWidth, ih: e.naturalHeight } : { iw: 1200, ih: 600 });
-/** Возвращает «уйти из сцены». `gone` — когда всё село на место, `out` — человек просит уйти сам. */
-export function door(root: HTMLElement, id: string, from: HTMLElement, quiet: boolean, gone: () => void, out: () => void): () => void {
+/** Возвращает «уйти из сцены». `gone` — когда всё село на место, `out` — человек просит уйти сам, `lead` — он нажал в сцене на ссылку к узлу сетки. */
+export function door(root: HTMLElement, id: string, from: HTMLElement, quiet: boolean, gone: () => void, out: () => void, lead: (e: MouseEvent) => void): () => void {
   const scene = SCENES[id], d = DOORS[id]!, off = new AbortController(), { signal } = off, r = from.getBoundingClientRect(), W = innerWidth, H = innerHeight;
   const box = document.createElement('div'); box.className = 'st-scene';
   box.innerHTML = `<img src="${d.picture}" alt=""><div class="st-stage"></div><button class="st-x" aria-label="Назад к сетке"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="st-after" hidden><button class="st-main">Назад к сетке</button></div>`;
@@ -40,6 +40,7 @@ export function door(root: HTMLElement, id: string, from: HTMLElement, quiet: bo
     addEventListener('message', (e) => { if (e.source === f.contentWindow && e.origin === location.origin) over(readMessage(e.data, id)); }, { signal });
     f.addEventListener('load', () => {
       const w = f.contentWindow, doc = f.contentDocument; if (!w || !doc) return;
+      doc.addEventListener('click', lead, true);
       w.addEventListener('urok-konec', (e) => over(readEnd((e as CustomEvent).detail, id)));
       if (scene.css) { const s = doc.createElement('style'); s.textContent = scene.css; doc.body.append(s); }
       const t0 = performance.now(), look = setInterval(() => { if (doc.querySelector('[data-ready=true]') || performance.now() - t0 > 9000) { clearInterval(look); host.classList.add('is-on'); w.focus(); } }, 120);
