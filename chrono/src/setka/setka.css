@@ -17,7 +17,9 @@
 .st-glow i{position:absolute;background-image:var(--lit);opacity:0;transition:opacity .34s ease-out}
 .st-glow .is-live{opacity:.72}
 .has-family .st-glow i{opacity:0}.has-family .st-glow .is-live{opacity:.3}
-.has-family .st-glow .is-on{opacity:.86;transition-duration:.14s}.has-family .st-glow .is-own{opacity:1}
+.has-family .st-glow .is-on{opacity:.94;transition-duration:.14s}.has-family .st-glow .is-own{opacity:1}
+/* вся семья горит одинаково, хотя лампа ближе к верхним клеткам */
+.st-glow i::before{content:'';position:absolute;inset:4%;background:radial-gradient(#ffb45a40,#ffb45a1f);opacity:0;transition:opacity .3s}.st-glow .is-on::before{opacity:1}.st-glow .is-own{z-index:1}
 /* тёплый ореол вокруг выбранной клетки */
 .st-glow i::after{content:'';position:absolute;inset:-4%;box-shadow:0 0 1.1em .1em #ffb45a70,inset 0 0 0 1px #ffcf83;border-radius:3px;opacity:0;transition:opacity .25s}
 .st-glow .is-own::after{opacity:1}
@@ -80,7 +82,7 @@
 /* ── стоя: телефон ── */
 .st[data-way=p]{font-size:clamp(14px,3.95vw,22px)}
 .st[data-way=p] .st-room::after{content:'';position:absolute;inset:auto 0 -45vh;height:calc(45vh + 15%);background:linear-gradient(#120b0800,#120b08 24%)}
-.st[data-way=p] .st-say{inset:auto max(1.35em,env(safe-area-inset-right)) max(1.3em,env(safe-area-inset-bottom)) 1.35em;min-height:10.500em}
+.st[data-way=p] .st-say{inset:auto max(1.35em,env(safe-area-inset-right)) max(1.3em,env(safe-area-inset-bottom)) 1.35em;height:13.2em;display:flex;flex-direction:column}.st[data-way=p] .st-say .st-go{margin-top:auto;padding-top:.6em}
 .st[data-way=p]:not([data-view=table]) .st-dusk{opacity:.95}.st[data-way=p]:not([data-view=table]) .st-room{transform:scale(1.12)}
 .st[data-way=p] .st-page{inset:0;padding:max(58px,calc(env(safe-area-inset-top) + 50px)) 1.35em max(1em,env(safe-area-inset-bottom))}
 .st[data-way=p] .st-kin{--tile:3.7em}
