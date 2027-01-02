@@ -4,7 +4,7 @@ Written by `tools/rights_registry.py` from the harvest records; do not edit by h
 
 Original project illustrations are listed separately by origin and file digest in the JSON. For these files, “open” refers to the project’s right to use its own output. It does not grant a public licence to third parties.
 
-**429 pictures**: 429 open, 0 to check, 0 without a file; 155 web copies of 2000 px or more, 233 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
+**434 pictures**: 434 open, 0 to check, 0 without a file; 157 web copies of 2000 px or more, 235 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
 
 | Picture | Institution | Rights, as the institution gives them | Web copy | Used in |
 |---|---|---|---|---|
@@ -19,6 +19,11 @@ Original project illustrations are listed separately by origin and file digest i
 | Натрий и вода: комната при лампе, l-dish-jar | ChronoGlobe | Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed b | 476×590, 23 KB | chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода) |
 | Натрий и вода: комната при лампе, l-dish-lamp | ChronoGlobe | Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed b | 601×842, 29 KB | chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода) |
 | Натрий и вода: комната при лампе, l-mirror | ChronoGlobe | Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed b | 2578×1240, 120 KB | chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода) |
+| Литий и вода: банка LITHIUM на том же столе, l-cut-jar | ChronoGlobe | Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed b | 493×652, 30 KB | chrono/src/alkali (ChronoGlobe, 8 класс, литий и вода) |
+| Литий и вода: банка LITHIUM на том же столе, l-dish-dish | ChronoGlobe | Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed b | 2383×601, 83 KB | chrono/src/alkali (ChronoGlobe, 8 класс, литий и вода) |
+| Литий и вода: банка LITHIUM на том же столе, l-dish-jar | ChronoGlobe | Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed b | 476×590, 27 KB | chrono/src/alkali (ChronoGlobe, 8 класс, литий и вода) |
+| Литий и вода: банка LITHIUM на том же столе, l-mirror | ChronoGlobe | Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed b | 2578×1240, 119 KB | chrono/src/alkali (ChronoGlobe, 8 класс, литий и вода) |
+| Литий и вода: банка LITHIUM на том же столе, p-cut-jar | ChronoGlobe | Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed b | 301×479, 19 KB | chrono/src/alkali (ChronoGlobe, 8 класс, литий и вода) |
 | Натрий и вода: комната при лампе, lut | ChronoGlobe | Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed b | 1089×33, 16 KB | chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода) |
 | Натрий и вода: комната при лампе, p-cut-back | ChronoGlobe | Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed b | 1520×1900, 123 KB | chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода) |
 | Натрий и вода: комната при лампе, p-cut-dish | ChronoGlobe | Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed b | 1520×739, 52 KB | chrono/src/alkali (ChronoGlobe, 8 класс, натрий и вода) |

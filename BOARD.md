@@ -263,7 +263,7 @@
 - accept: отдельный PR по поручению автора. Обращение на «ты», подписи крупнее, ровные грани твёрдого металла, переход к `#mendeleev-son` при наличии сцены. Цветные линии и звук сохранить.
 
 ### SCI-9 P1 Натрий и вода · «Поймай элемент» на уровне «Галлия»
-- status: натрий в `main` с 2 янв 2027 (STATE v412), в «8 классе» на месте «Поймай элемент» · дальше литий, ветка `claude/litiy` · калий берёт Астра, `codex/himiya-kalij`, свои файлы `src/alkali/kalij.ts` и `src/znat/kaliy.ts`
+- status: натрий в `main` с 2 янв 2027 (STATE v412), в «8 классе» на месте «Поймай элемент» · литий собран 2 янв на ветке `claude/litiy`, адрес `?all#litiy`, ждёт приёмки, в `main` не влит; металл теперь отдельная деталь (`src/alkali/metal.ts`) · калий берёт Астра, `codex/himiya-kalij`, свои файлы `src/alkali/kalij.ts` и `src/znat/kaliy.ts`
 - owner: Claude · branch: `claude/shchelochnye`
 - files: `chrono/src/alkali/**`, `chrono/tools/alkali/**`, `chrono/tests/alkali.test.ts`, `chrono/src/znat/**`, `chrono/tests/znat.test.ts`, `data/research/rights/alkali_plates.json`; по строке в `chrono/src/main.ts`, `chrono/tools/urok.mjs`, `tools/rights_registry.py`
 - Адрес `?all#shchelochnye`, с первого экрана входа нет. Старая сцена `src/mendeleev` не тронута.

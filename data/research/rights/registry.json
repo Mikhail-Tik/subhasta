@@ -1,13 +1,13 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 429,
-  "open": 429,
+  "pictures": 434,
+  "open": 434,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
-  "at_least_2000px": 155,
-  "original_at_least_2000px": 233
+  "at_least_2000px": 157,
+  "original_at_least_2000px": 235
  },
  "pictures": [
   {
@@ -184,6 +184,86 @@
    "w": 2578,
    "h": 1240,
    "kb": 120,
+   "status": "open"
+  },
+  {
+   "key": "alkali-litiy-l-cut-jar",
+   "file": "chrono/src/alkali/plates/litiy/l-cut-jar.webp",
+   "used": [
+    "chrono/src/alkali (ChronoGlobe, 8 класс, литий и вода)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "title": "Литий и вода: банка LITHIUM на том же столе, l-cut-jar",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 493,
+   "h": 652,
+   "kb": 30,
+   "status": "open"
+  },
+  {
+   "key": "alkali-litiy-l-dish-dish",
+   "file": "chrono/src/alkali/plates/litiy/l-dish-dish.webp",
+   "used": [
+    "chrono/src/alkali (ChronoGlobe, 8 класс, литий и вода)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "title": "Литий и вода: банка LITHIUM на том же столе, l-dish-dish",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 2383,
+   "h": 601,
+   "kb": 83,
+   "status": "open"
+  },
+  {
+   "key": "alkali-litiy-l-dish-jar",
+   "file": "chrono/src/alkali/plates/litiy/l-dish-jar.webp",
+   "used": [
+    "chrono/src/alkali (ChronoGlobe, 8 класс, литий и вода)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "title": "Литий и вода: банка LITHIUM на том же столе, l-dish-jar",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 476,
+   "h": 590,
+   "kb": 27,
+   "status": "open"
+  },
+  {
+   "key": "alkali-litiy-l-mirror",
+   "file": "chrono/src/alkali/plates/litiy/l-mirror.webp",
+   "used": [
+    "chrono/src/alkali (ChronoGlobe, 8 класс, литий и вода)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "title": "Литий и вода: банка LITHIUM на том же столе, l-mirror",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 2578,
+   "h": 1240,
+   "kb": 119,
+   "status": "open"
+  },
+  {
+   "key": "alkali-litiy-p-cut-jar",
+   "file": "chrono/src/alkali/plates/litiy/p-cut-jar.webp",
+   "used": [
+    "chrono/src/alkali (ChronoGlobe, 8 класс, литий и вода)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/alkali, Blender Cycles; every shape, the wood and the labels are computed by the project's own scripts, no outside pictures or models)",
+   "title": "Литий и вода: банка LITHIUM на том же столе, p-cut-jar",
+   "year": "2026",
+   "use": "chronoglobe",
+   "w": 301,
+   "h": 479,
+   "kb": 19,
    "status": "open"
   },
   {
