@@ -30,7 +30,6 @@ export class Score {
   private readonly meltTime: number;
   private readonly screened: boolean;
   private movingShield = false;
-  private contact = 0;
   shield = 0; flame = 0;
   constructor(readonly temper: Temper = SODIUM) {
     this.m.rides = temper.rides; this.m.close = temper.close;
@@ -133,7 +132,8 @@ export class Score {
       }
       case 'fall': {
         m.carry = 1 + near(m.carry - 1, 1, dt, 14); m.aim = near(m.aim, this.across, dt, 14);
-        m.hold = 1 - ease((s - .10) / .12); if (s > .30) m.away = clamp((s - .30) / .8);
+        m.hold = 1 - ease((s - .10) / .12); const withdraw = this.temper.fire ? .22 : .30;
+        if (s > withdraw) m.away = clamp((s - withdraw) / .8);
         if (s > .17 && m.afloat <= 0) {
           this.fallen = m.fall <= 0 ? .02 : this.fallen + 9.8 * dt; m.fall += this.fallen * dt;
           if (m.fall > .0112) { m.float = [-.012 + m.aim, -.018]; m.afloat = .001; w.pool.push(m.float[0], m.float[1], -.0030, .0066); w.cue('drop2', 1); this.vx = .02 * this.thrust; this.vy = .045 * this.thrust; }
@@ -142,7 +142,8 @@ export class Score {
           const t = m.afloat = Math.min(1, m.afloat + dt / .22);
           if (!this.temper.melts) { this.heat = near(this.heat, this.temper.loud[0], dt, 2); this.swim(dt, w); if (t >= 1 && s > .9) { this.whirl = .5; this.go('run'); } break; }
           m.melt = clamp(m.melt + dt / this.meltTime * t); this.heat = near(this.heat, .8, dt, 3 * this.thrust);
-          if (this.temper.fire) { this.contact += dt; this.flame = ease(this.contact / .08); }
+          // The gas catches only once the jaws have parted and the edges have rounded.
+          if (this.temper.fire) this.flame = m.hold > 0 ? 0 : ease((m.melt - .69) / .31);
           m.float[0] += this.vx * dt * .5; m.float[1] += this.vy * dt * .5; w.pool.push(m.float[0], m.float[1], -.00010 * (1 + this.rnd()), .0050); w.feed(dt, m.float[0], m.float[1], this.vx, this.vy, R0 * 1.1, this.heat);
           if (m.melt >= 1) { m.ball = { x: m.float[0], y: m.float[1], r: R0, heat: 1 }; this.spin = 1.4; this.go('run'); }
         }
@@ -202,7 +203,7 @@ export class Score {
       case 'back':
         if (this.screened) this.shield = 1 - ease(s / 1.1);
         m.look = 1 - clamp(s / 2.2);
-        if (s >= 2.2) { m.look = 0; this.contact = 0; this.idle = 0; this.go('cut'); }
+        if (s >= 2.2) { m.look = 0; this.idle = 0; this.go('cut'); }
         break;
     }
   }

@@ -105,6 +105,16 @@ void main() {
     float beads = smoothstep(.68, .84, noise(vec3(q.xy * 4.2, q.z * 4.2 - time * 3.))) * (.5 + .5 * noise(q * 2. + time * 1.3));
     matter = mix(matter, vec3(.05) + vec3(.62, .64, .66) * beads, fresh1 * wade); wet *= 1. - fresh1 * wade;
   }
+  ${cool ? `if (melt > 0.) {
+    // First contact strips the grey film. A bright wavy lip grows inwards.
+    float wetting = smoothstep(0., .32, melt);
+    vec3 radial = unit(O + vec3(.002,0.,0.));
+    float lip = (1. - smoothstep(.25,.90,abs(radial.x))) * wetting;
+    f0 = mix(f0, vec3(.84,.89,.95), wetting);
+    silver = max(silver, wetting);
+    rough = mix(rough, .195 - .08*lip, wetting);
+    matter *= 1. - .89 * wetting;
+  }` : ''}
   if (melt > 0.) { float k = smoothstep(.05, .8, melt); n = unit(mix(n, unit(N), k)); f0 = mix(f0, vec3(.955, .945, .93), k); rough = mix(rough, .055, k); matter *= 1. - k; wet *= 1. - smoothstep(0., .3, melt); if (over < .5 && P.z < level - .0002) discard; }
   if (wade > .5 && over < .5 && P.z < level - .0002) discard;
   float open = openTo(n);

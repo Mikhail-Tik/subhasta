@@ -95,8 +95,18 @@ describe('калий на том же столе', () => {
     expect(s.phase).toBe('over'); expect(s.lower).toBe(0); expect(s.shield).toBe(1);
     s.release(); for (let i = 0; i < 80; i++) s.press(1 / 60);
     s.release(); dry(s, w, .18); expect(s.flame).toBe(0);
-    live(s, w, .15); expect(s.flame).toBe(1); expect(cues).toContain('drop2');
-    live(s, w, .28); expect(s.phase).toBe('run');
+    live(s, w, .15);
+    expect(cues).toContain('drop2'); expect(s.heat).toBeGreaterThan(0);
+    expect(s.m.melt).toBeGreaterThan(0); expect(s.m.melt).toBeLessThan(.69); expect(s.flame).toBe(0);
+    let catching = false;
+    live(s, w, .16, () => {
+      if (s.flame > 0) {
+        expect(s.m.hold).toBe(0); expect(s.m.away).toBeGreaterThan(0);
+        expect(s.m.melt).toBeGreaterThan(.69); catching = true;
+      }
+    });
+    expect(catching).toBe(true);
+    live(s, w, .12); expect(s.phase).toBe('run');
     live(s, w, 6.1); expect(s.flame).toBe(0); expect(s.phase).toBe('calm');
     expect(cues.filter((c) => c === 'pop')).toHaveLength(1);
     dry(s, w, 6.6); expect(s.shield).toBe(0); expect(s.phase).toBe('cut');
