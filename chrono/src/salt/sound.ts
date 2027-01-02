@@ -10,7 +10,12 @@ export async function track(ctx: BaseAudioContext) {
   const reel = await ctx.decodeAudioData(await (await fetch(url)).arrayBuffer());
   const master = ctx.createGain();
   master.gain.value = .83;
-  master.connect(ctx.destination);
+  // Keep the attack on a small speaker without clipping the glass or the
+  // metal. Same gentle saturation in the live and offline signal paths.
+  const limiter=ctx.createWaveShaper();
+  limiter.curve=Float32Array.from({length:4097},(_,i)=>.60*Math.tanh(11*(i/2048-1)));
+  limiter.oversample='2x';
+  master.connect(limiter).connect(ctx.destination);
   function play(cue: Cue | 'fire', when=ctx.currentTime) {
     const [offset,duration] = REEL[cue];
     const node = ctx.createBufferSource(), gain = ctx.createGain();
@@ -20,13 +25,13 @@ export async function track(ctx: BaseAudioContext) {
       node.loop=true;
       node.loopStart=offset;
       node.loopEnd=offset+duration;
-      gain.gain.value=.24;
+      gain.gain.value=.34;
       node.start(when,offset);
     } else {
       const env = gain.gain;
       if (cue==='hiss') {
         env.setValueAtTime(0,when);
-        env.linearRampToValueAtTime(.97,when+.38);
+        env.linearRampToValueAtTime(.86,when+.24);
         env.exponentialRampToValueAtTime(.26,when+3.6);
         env.linearRampToValueAtTime(0,when+5.6);
       } else gain.gain.value = cue==='glass'?.62:.68;
