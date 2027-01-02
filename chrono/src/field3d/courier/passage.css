@@ -94,3 +94,8 @@ body:has(.cg-touch) .op-home{padding:.95em .5em;top:max(.4vh,env(safe-area-inset
   .cg-road .cg-end{width:min(38em,80vw);padding:.7em 1.2em .8em}
   .cg-road .cg-end p{margin:.1em 0 .6em}
 }
+
+.cg-reading{position:fixed;inset:0;pointer-events:none;z-index:16;
+  --sans:"Manrope",system-ui,sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
+.cg-reading:has(.zn.is-on){pointer-events:auto}
+body:has(.cg-reading .zn.is-on) :is(.cg-road,.op-home){visibility:hidden}

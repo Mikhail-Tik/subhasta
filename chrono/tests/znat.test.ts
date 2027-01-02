@@ -3,10 +3,11 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { cited, type Thing } from '../src/znat/thing';
+import { kon } from '../src/znat/kon';
 import { natriy } from '../src/znat/natriy';
 import { PLACES } from '../src/open/places';
 
-const ALL: Thing[] = [natriy], dir = join(__dirname, '..', 'src', 'znat');
+const ALL: Thing[] = [natriy, kon], dir = join(__dirname, '..', 'src', 'znat');
 describe('карточки вещей', () => {
   it('каждый файл данных проверяется здесь', () => { expect(readdirSync(dir).filter((f) => f.endsWith('.ts') && !['thing.ts', 'card.ts'].includes(f)).map((f) => f.slice(0, -3)).sort()).toEqual(ALL.map((t) => t.id).sort()); });
   for (const t of ALL) describe(t.name, () => {

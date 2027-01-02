@@ -331,7 +331,7 @@ export function mount(u: Air, assets: Wardrobe) {
     rig.turn('pasternForeB', .32 * lift - .148 * move);
     return bit.multiplyMatrices(mesh.matrixWorld, neck);
   }
-  return { mesh, pose };
+  return { mesh, pose, neck };
 }
 
 const poseShader = /* glsl */ `

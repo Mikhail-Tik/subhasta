@@ -1,3 +1,4 @@
+import { neckCard } from './neck';
 import { hoofSpray } from './throw';
 import { shelter } from "./boom";
 import { Calm, calmRatio } from '../shared/calm';
@@ -289,9 +290,11 @@ export async function startCourier(host: HTMLElement) {
   host.dataset.ready='true';
 
   if (guided) {
+    const read=neckCard(host,canvas,camera,horse,()=>guide,hold,life.signal);
     story=message(host,()=>guide,hold,restart,()=>told(guide,false));
     story('',50,52);
     controls(renderer.domElement,()=>guide,restart,life.signal,(x,y)=>{
+      if(!frozen&&read(x,y))return;
       if(!guide.offering&&!guide.showingHint&&!guide.atWater)return;
       const dx=x-innerWidth*.5,dy=y-innerHeight*.5;
       if(guide.showingHint) {
@@ -311,7 +314,9 @@ export async function startCourier(host: HTMLElement) {
         if(cue.z>=-1&&cue.z<=1&&Math.hypot(dx-cue.x*innerWidth*.5,dy+cue.y*innerHeight*.5)<.134*innerHeight)guide.act();
       }
     });
-    fingers(renderer.domElement,()=>guide,life.signal,(_,y)=>guide.touched(y>innerHeight*.66),()=>{
+    fingers(renderer.domElement,()=>guide,life.signal,(x,y)=>{
+      if(!frozen&&!read(x,y))guide.touched(y>innerHeight*.66);
+    },()=>{
       cue.set(0,0,-1).applyQuaternion(camera.quaternion).setY(0).normalize().multiplyScalar(90).add(camera.position).project(camera);
       return innerHeight*T.MathUtils.clamp(.5-.5*cue.y,.17,.4);
     },document.querySelector<HTMLElement>('.cg-sign')??undefined);
