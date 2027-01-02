@@ -101,12 +101,12 @@ export async function setka(host: HTMLElement): Promise<void> {
   }
 
   /* ── страницы ── */
-  const sources = (src: string): string => `<details class="st-src"><summary>Откуда это</summary>${sourcesOf(src).map((s) => (s.url ? `<a href="${s.url}" target="_blank" rel="noopener">${s.name}</a>` : `<span>${s.name}</span>`)).join('')}</details>`;
+  const sources = (src: string, also: readonly { name: string; url?: string }[] = []): string => `<details class="st-src"><summary>Откуда это</summary>${[...sourcesOf(src), ...also].map((s) => (s.url ? `<a href="${s.url}" target="_blank" rel="noopener">${s.name}</a>` : `<span>${s.name}</span>`)).join('')}</details>`;
   function family(g: Node, own?: string): string {
     const t = TRENDS[g.id], list = members(g);
     return `<div class="st-head"><h2 tabindex="-1">${g.name}</h2><p>${nb(g.one)}</p></div>
       <ol class="st-kin">${list.map((n) => { const r = t?.rows[n.id], c = cellBy(n.cell!.sign)!; return `<li><button data-thing="${n.id}" class="${n.id === own ? 'is-own' : ''}">${tile(n)}<span class="st-word"><b>${n.name}</b><em>${nb(r?.say ?? n.one)}</em></span>${r?.t ? `<span class="st-num">${r.t}<u>°C</u></span>` : ''}${c.main ? shells(c) : ''}</button></li>`; }).join('')}</ol>
-      <p class="st-down">${t ? `${nb(t.down)}. Число: когда плавится.` : ''}</p>${sources(t?.src ?? g.src)}`;
+      <p class="st-down">${t ? `${nb(t.down)}. <span>Число: ${t.what ?? 'когда плавится'}.</span>` : ''}</p>${sources(t?.src ?? g.src, t?.also)}`;
   }
   function thing(n: Node): string {
     const d = n.scene && !n.budet ? DOORS[n.scene] : undefined, c = CARDS[n.id], ways = roads(n);

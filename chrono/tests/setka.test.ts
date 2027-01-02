@@ -42,7 +42,9 @@ describe('таблица', () => {
   it('палец находит ближайшую клетку', () => { expect(nearest(.5, 2.5)!.sign).toBe('Na'); expect(nearest(2.4, 4.7)!.sign).toBe('Ga'); expect(nearest(3.5, .4)).toBeUndefined(); });
   it('числа семьи те же, что в карточке натрия, и у каждой семьи есть источник', () => {
     const table = natriy.more.find((c) => c.table)!.table!; for (const [sign, t, , say] of table.rows) { const n = NET.nodes.find((x) => x.cell?.sign === sign)!, r = TRENDS.gr1!.rows[n.id]!; expect([r.t, r.say], sign).toEqual([t, say]); }
-    for (const [g, t] of Object.entries(TRENDS)) { expect(Object.keys(t.rows).sort()).toEqual(members(node(g)!).map((n) => n.id).sort()); for (const s of t.src.split(' ')) expect(NET.sources[s], s).toBeTruthy(); }
+    for (const [g, t] of Object.entries(TRENDS)) { expect(Object.keys(t.rows).sort()).toEqual(members(node(g)!).map((n) => n.id).sort()); for (const s of t.src.split(' ')) expect(NET.sources[s], s).toBeTruthy(); for (const r of Object.values(t.rows)) { expect(r.say.length, r.say).toBeLessThanOrEqual(36); if (r.t) expect(r.t, g).toMatch(/^−?\d+(,\d)?$/); } }
+    const all = [1, 2, 3, 4, 5, 6, 7, 8].map((g) => `gr${g}`); expect(Object.keys(TRENDS).sort()).toEqual(all);
+    const boil = members(node('gr8')!).map((n) => +TRENDS.gr8!.rows[n.id]!.t!.replace('−', '-').replace(',', '.')); expect([...boil].sort((a, b) => a - b)).toEqual(boil);
   });
 });
 it('адрес сетки свой, похожие не подходят', () => { expect(setkaAt('#setka')).toBe(true); expect(setkaAt('#setka/natriy')).toBe(true); expect(setkaAt('#setkas')).toBe(false); });
