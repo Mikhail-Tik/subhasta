@@ -18,6 +18,13 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v413 (2 Jan 2027) · ChronoGlobe, KLASS-5 · The net: the periodic table as the door to chemistry, and roads from any thing to its family, its neighbours and another subject, hidden**. The author said «Да, выкладывай» on 2 Jan to putting it on the site.
+  Address `/chrono/?all#setka`. The table lies in a wooden case under the lamp of «Натрий»; a cell opens its family, a family opens a thing, a thing leads on by five roads at most, each with its reason and source in a line (sodium → salt → the salt tax and the French Revolution). «Назад» goes back by the same way to the same cell.
+  Ready scenes open from their cells: «Натрий», «Галлий», and «Гонец» from history (`setka/door.ts`, one line for a new scene). The data stand apart from the view: `setka/uzly.json`, 148 things and 196 links, written by the «Карта» line. How it works: `chrono/src/setka/README.md`.
+  The first screen and «8 класс» are untouched and do not link to it. The case and the light are our own Blender renders, 5 pictures, in the rights registry.
+  Checks: TypeScript; 3,937 tests passed, one skipped, run in four parts; pack. The locked copy opened with a trial password in a headless browser at 390x844 and 1440x810: table, «Натрий» and its scene, salt, back; «Галлий», its scene and back at 390x844. The first screen is the same picture, pixel for pixel, as in the build before.
+  `npm run walk`: every step passes but the weight of the old globe's first load (3,624 KB over a budget of 1,500); `main` before this fails there too (3,623 KB).
+  Not checked: a real iPhone or Mac (smoothness, heat, Safari). Known: cells without a scene carry only their data and roads. Nothing removed.
 - **v412 (2 Jan 2027) · ChronoGlobe, SCI-9 · «Натрий» takes the place of «Поймай элемент» in «8 класс», hidden**. The author saw it on 31 Dec: «Да, мне это нравится… это то, что нам нужно», and said that interim versions may go on the site.
   In the catalogue at `/chrono/?all#8-klass` «Натрий» stands in the 4th quarter with a frame of its own scene, class code 4811. «Начать» opens `src/alkali` in a frame: a knife cuts the metal, the cut mirrors the window and goes white, the slice melts into a ball and runs on live water. Alone: `?all#shchelochnye`.
   A tap on the metal or its cell opens the card in two layers (`src/znat`, for every lesson: «Нужно знать» without scrolling on a phone, «Узнать больше», a source for every number). How to take it: `src/znat/README.md`.
