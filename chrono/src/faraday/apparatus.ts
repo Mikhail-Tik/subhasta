@@ -26,7 +26,7 @@ async function geometry(signal: AbortSignal) {
 const handVertex=/* glsl */ `
 uniform vec3 eye,front,right,down;
 uniform vec2 crop,extent;
-uniform float lens,travel,bend,breath,roll;
+uniform float lens,travel,bend,breath,roll,rise;
 attribute float kind;
 varying float surface;
 varying vec3 imageCoord;
@@ -43,7 +43,7 @@ void main(){
   vec2 local=p.xz-vec2(168.,61.);
   p.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*local+vec2(168.,61.);
   p.x-=travel+wrist*bend+lift*26.;
-  p.z+=lift*(78.-36.*wrist);
+  p.z+=lift*rise*(1.-.46*wrist);
   p.y-=lift*(6.+max(0.,p.z-140.)*.12);
   p.z+=breath*wrist;
   gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
@@ -115,7 +115,7 @@ export async function apparatus(signal:AbortSignal) {
   const uniforms={
     eye:{value:new T.Vector3()},front:{value:new T.Vector3()},right:{value:new T.Vector3()},down:{value:new T.Vector3()},
     crop:{value:new T.Vector2()},extent:{value:new T.Vector2()},lens:{value:1},hand:{value:new T.Texture()},
-    cart:{value:0},roll:{value:0},travel:{value:0},bend:{value:0},breath:{value:0},pole:{value:1},inTube:{value:true},
+    rise:{value:51},cart:{value:0},roll:{value:0},travel:{value:0},bend:{value:0},breath:{value:0},pole:{value:1},inTube:{value:true},
   };
   const hand=new T.Mesh(shape,new T.ShaderMaterial({uniforms,vertexShader:handVertex,fragmentShader:handFragment,side:T.DoubleSide}));
   hand.frustumCulled=false;
@@ -123,6 +123,9 @@ export async function apparatus(signal:AbortSignal) {
   const magnet=new T.Mesh(shaft,new T.ShaderMaterial({uniforms,vertexShader:metalVertex,fragmentShader:metalFragment}));
   function camera(c:Lens,tex:T.Texture) {
     for(const key of ['eye','front','right','down','lens'] as const) uniforms[key].value=c[key];
+    // At the landscape crest the lower end clears the table by at least
+    // 61 - hypot(107.95 - 51, 9.525) mm, with the marked tip still in view.
+    uniforms.rise.value=c.tall ? 78 : 51;
     uniforms.crop.value=c.uv; uniforms.extent.value=c.size;
     uniforms.hand.value=tex;
   }
@@ -151,7 +154,7 @@ export async function apparatus(signal:AbortSignal) {
     uniforms.roll.value=roll;
     uniforms.inTube.value=!roll;
     magnet.rotation.y=roll;
-    magnet.position.set(124.95-stroke+17*Math.sin(roll),-6*Math.sin(roll),61+78*Math.sin(roll));
+    magnet.position.set(124.95-stroke+17*Math.sin(roll),-6*Math.sin(roll),61+uniforms.rise.value*Math.sin(roll));
   }
   return {hand,magnet,camera,move,wheel,dispose() {
     wheel.dispose();
