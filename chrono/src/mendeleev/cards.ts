@@ -206,6 +206,7 @@ export function cards(root:HTMLElement,signal:AbortSignal,play:(key:Touch,gain?:
   function light(){
     if(state.phase!=='estimate')return;
     history.push(state);state={...state,phase:'light',note:''};draw();
+    root.dispatchEvent(new CustomEvent('mp-light',{detail:Number(state.ink.replace(',','.'))}));
     play('ring',.29,.84);schedule();
   }
   function cancel(){

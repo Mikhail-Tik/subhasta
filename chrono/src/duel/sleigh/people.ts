@@ -7,7 +7,7 @@ import type { Asked, Grip, Led, Pose } from '../../field3d/living/rig';
 import walksUrl from './walks.bin?url';
 
 /* Those on the bridge walk as recorded men walked (tools/duel/walks.mjs): the feet stand where theirs stood, and the way they go is the way
-   those went. Nobody here comes nearer to the eye than four metres and a half. */
+   those went. Nobody here comes nearer to the eye than five metres. */
 const X: V = [1, 0, 0], Y: V = [0, 1, 0], Z: V = [0, 0, 1], wrap = (a: number): number => Math.atan2(Math.sin(a), Math.cos(a));
 const EASY: Grip = { f: [.2, .28, .34, .38], tip: .55, thumb: [.35, .25], apart: .3 }, REST: Grip = { f: [.62, .70, .76, .82], tip: .75, thumb: [.6, .4], apart: .05 }, HALF: Grip = { f: [.48, .56, .62, .68], tip: .65, thumb: [.5, .35], apart: .1 };
 /** a piece of a walk that is gone over and over: from the same foot on the snow to the same */

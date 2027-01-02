@@ -1,0 +1,59 @@
+/* The gaze travels between the places. Words wait until it has arrived. */
+.ga .ga-shade,.ga[data-view] .ga-shade{background:radial-gradient(ellipse 68% 74% at 50% 47%,transparent 42%,#0704084d 81%,#050406ca),linear-gradient(#030305d9,transparent 24%,transparent 71%,#040407df)}
+.ga .ga-shade.ga-shade-eye,.ga[data-view] .ga-shade.ga-shade-eye{background:linear-gradient(#040407dc,transparent 20%,transparent 76%,#040407e0);opacity:0}
+.ga .ga-shade.ga-shade-lab,.ga[data-view] .ga-shade.ga-shade-lab{background:linear-gradient(#050304cc,transparent 14%,transparent 85%,#090504ce);opacity:0}
+.ga canvas.ga-eye{will-change:transform}
+.ga-lab>section>*{translate:var(--slide,0) var(--rise,0)}
+.ga :is(.ga-message,.ga-choices,.ga-scale,.ga-negative,.ga-tip,.ga-intro,.ga-temp){transition:opacity .38s ease-out}
+.ga[data-fly] :is(.ga-message,.ga-choices,.ga-scale,.ga-negative,.ga-tip,.ga-intro,.ga-temp){opacity:0;pointer-events:none;transition:none}
+.ga[data-fly] .ga-ui::before{opacity:0}
+/* The table itself comes and goes gently, the things on it only move. */
+.ga .ga-lab,.ga .ga-balance{background:none}
+.ga-lab::before,.ga-balance::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:var(--wood,1)}
+.ga-lab::before{background:
+  radial-gradient(ellipse at 33% 34%,#fcab6044,transparent 64%),
+  radial-gradient(ellipse at 50% 46%,#17070200 38%,#0b0706de 98%),
+  repeating-linear-gradient(177deg,#09040522,#d3966030 1px,#14040215 1.9px,#10050026 3.5px),
+  repeating-linear-gradient(1deg,#4c291e 0,#351e16 11%,#26150e 11.4%,#523020 11.6%,#4c291e 23%)}
+.ga-balance::before{opacity:calc(var(--wood,1)*var(--own,1));background:radial-gradient(ellipse at 23% 46%,#ac70342b,#120c09aa 56%,transparent),linear-gradient(#1d1210c4 0%,#1d1210cd 62%,#10070440 63%,transparent 66%)}
+/* While the post is becoming the page it lies over it and is no longer pressed. */
+.ga .ga-post{background:none}
+.ga-post::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(at 20% 32%,#ffebb650,transparent 77%);opacity:calc(var(--wood,1)*var(--own,1));transition:opacity .8s}
+.ga[data-fly] .ga-post::before{transition:none}
+.ga-post.ga-gone{z-index:2}
+.ga .ga-post.ga-gone::before{opacity:0}
+.ga-post.ga-gone,.ga-post.ga-gone *{pointer-events:none!important}
+.ga-cup{position:absolute;translate:-50% -50%;border-radius:50%;pointer-events:none;background:
+ radial-gradient(circle closest-side,#04050a 0,#05060b 57%,#0b0d15 80%,#13141a 87%,#323543 88.6%,#06060a 90%,transparent 90.4%),
+ conic-gradient(from 66deg,#140e0c,#5c4531,#34221b,#0a0707,#2c1e16,#5a4329,#362119,#140e0b,#4a321d,#7d6440,#402719,#140e0c)}
+/* Fingers. Every word that can be pressed answers around itself too. */
+@media(pointer:coarse){
+ .ga :is(.ga-thread,.ga-places,.ga-tools) button,.ga :is(.ga-select,.ga-next,.ga-exam,.ga-dream),.ga .ga-message button{position:relative}
+ .ga :is(.ga-thread,.ga-places,.ga-tools) button::after,.ga :is(.ga-select,.ga-next,.ga-exam,.ga-dream)::after,.ga .ga-message button::after{content:'';position:absolute;inset:-13px -9px;height:auto;background:none}
+ .ga :is(.ga-exam,.ga-dream)::after{inset:-7px -9px}
+}
+@media(max-aspect-ratio:1/1){
+ .ga .ga-message{top:11.4%}
+ .ga header time{max-width:37vw}
+ .ga .ga-finale :is(button,a){display:table;margin:.85em auto 0}
+ .ga .ga-machine{top:10.5%;height:40%}
+ .ga .ga-log,.ga .ga-balance[data-stage=pick] .ga-log{top:55%}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .ga .ga-machine{height:73%;top:10%;grid-template:100%/100%}
+ .ga .ga-instrument{min-height:0}
+ .ga .ga-log{font-size:11.5px}
+ .ga .ga-post{font-size:14px}
+ .ga .ga-dawn{top:12.5%;font-size:15px}
+ .ga .ga-post article{top:21%;padding:1em 2em;width:27em}
+ .ga .ga-post p{margin:.55em 0}
+}
+/* A finger presses, the word itself answers, no blue box of the browser. */
+.ga{-webkit-tap-highlight-color:transparent}
+.ga :is(button,a):active{color:#fff6d9;text-shadow:0 0 16px #ffc370}
+.ga .ga-leaf button:active{color:#844512;text-shadow:none}
+/* The light hand is lost on light paper, there it is drawn in ink. */
+.ga .ga-article[data-pairs="0"] .ga-today::after{width:3.1em;height:2.1em;filter:drop-shadow(0 1px 1px #5b3a1a55);
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 61 39' xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%237a3d12' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 19h24M10 12l-8 7 8 7'/%3E%3Cpath d='M34 32c-10-10-6-11-4-10l5 3V8c0-4 5-4 5 0v11-3q3-3 6 1 4-2 6 2c4-1 5 1 5 5l-2 10c-1 3-17 3-21-2z' fill='%23fff3da'/%3E%3C/svg%3E")}
+.ga.ga-shell[data-view=palm] .ga-finale{bottom:calc(3.2vh + 66px)}
+.ga.ga-shell[data-view=palm] footer{visibility:hidden}

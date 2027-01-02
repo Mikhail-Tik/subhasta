@@ -30,7 +30,7 @@ export function ear(r: Ride, glass: boolean) {
     push:r.encounters.visits.push.age, bucket:w.state==='return'?w.age:-1,
     yard:ease(29,5,yardDistance(r.x,r.z)), sip:w.contact,
     steps: r.impacts, speed: r.speed, wood: r.surface === 'wood', grass: r.surface === 'grass',
-    air: r.exertion+.35*r.thirst, cart: town*.38+1/(1+.086*cart*cart), voices: .67*town+1/(1+.013*file*file),
+    air: r.exertion+.35*r.thirst+.68*Math.min(1,r.breathingOut), cart: town*.38+1/(1+.086*cart*cart), voices: .67*town+1/(1+.013*file*file),
     pan: .77*Math.sin(r.yaw)+.19*Math.cos(r.yaw), glass,
   };
 }
@@ -88,6 +88,7 @@ export class RoadSound {
   fill(e:Ear,left:Float32Array,right:Float32Array){
     left.fill(0);right.fill(0);
     const dt=left.length/sampleRate;
+    const run=ease(6,10.4,e.speed);
     if(e.steps<this.steps)this.steps=e.steps;
     for(;this.steps<e.steps;this.steps++){
       const d=this.steps%2?1:-1;
@@ -99,7 +100,7 @@ export class RoadSound {
       }
     }
     if(e.breath>=this.nextAir){
-      this.play(this.random()<.16?'snort':'breath',(.226+.11*e.air)*(1-.77*e.sip),.062,.966+.096*this.random());
+      this.play(this.random()<.16?'snort':'breath',(.226+.18*e.air+.049*run)*(1-.77*e.sip),.062,.966+.096*this.random());
       this.nextAir=e.breath+3.52;
     }
     if(this.clock>=this.nextBird&&e.dawn>.01){
@@ -132,7 +133,7 @@ export class RoadSound {
     const [air]=takes.wheat,[march]=takes['march-road'],[coach]=takes.carriage,[water]=takes['bucket-pour'];
     for(let i=0;i<left.length;i++){
       if(this.tape.length){
-        const wind=this.tape[air[0]+this.field]*(.09+.042*e.speed/5);
+        const wind=this.tape[air[0]+this.field]*(.09+.042*e.speed/5+.092*run);
         const traffic=this.tape[march[0]+this.file]*.153*e.voices+
           this.tape[coach[0]+this.carriage]*.317*e.cart;
         const stream=this.tape[water[0]+this.wet]*(.12*e.splash+.186*e.sip);

@@ -5,6 +5,7 @@ import { bench, testing } from './puzzle';
 import { trialEnds } from './sketchTargets';
 import { across, impact, journey, showing, taking, type Beat } from './playScore';
 import type { Stage } from './playStage';
+import { upright } from './playView';
 
 export interface Touch {
   /** A displacement in the direction of the action, undoable while dragging. */
@@ -20,7 +21,7 @@ const point=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 
 /** Each trial is a continuous reversible approach. On release in the target
  * only the last fraction is automatic, then the material has its own response. */
-export function trials({world}:Stage){
+export function trials({world,camera}:Stage){
   const {things}=world;
   const live=world.raw;
   const home=FIRST.map(e=>things[e.sign].at.clone());
@@ -110,7 +111,9 @@ export function trials({world}:Stage){
     const z=across(s);
     // Bring all fourteen equal volumes nearer in the same proportion.
     // Bottle contents follow the wall and the card slots stay in world space.
-    const size=1+.125*z;
+    // On a phone held upright they are small, so there they grow further.
+    const tall=upright(camera.aspect);
+    const size=1+(.125+.85*tall)*z;
     for(const e of FIRST)things[e.sign].body.scale.setScalar(size);
     if(raw){
       raw.cloth.uniforms.lettering.value=1-ease(.12,.86,z);

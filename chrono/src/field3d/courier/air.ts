@@ -56,7 +56,8 @@ export const atmosphere = /* glsl */ `
         sky+=vec3(.38,.212,.069)*opening*(.84+.16*deck);
         float glow=length(ray-sun());
         sky+=vec3(1.,.661,.298)*(.43*exp(-glow*11.)+1.35*(1.-smoothstep(.018,.023,glow)))*(1.-heavy*.95);
-        return sky;
+        float side=smoothstep(28.,68.,cameraPosition.x)*(1.-smoothstep(.12,.69,east))*(1.-smoothstep(.15,.66,day));
+        return mix(sky,vec3(dot(sky,vec3(.29,.57,.14)))*vec3(.95,1.,1.05),side*.64);
   }
   vec3 air(vec3 c,vec3 p){
     vec3 d = p-cameraPosition; float r=length(d);
@@ -73,7 +74,11 @@ export const atmosphere = /* glsl */ `
     haze*=1.-.857*glass;
     haze+=max(0.,r-153.)*.016;
     float shaft=pow(dawn(normalize(d)),.89)*(.64+.36*n(q*.41));
-    return mix(c,bank(normalize(d))*(.661+.32*smoothstep(0.,120.,r))+vec3(.49,.213,.047)*shaft*(.45+low),1.-exp(-haze));
+    // Looking across the valley, distant crowns share the grey of the cloud base.
+    vec3 ray=normalize(d);
+    float side=travel*(1.-smoothstep(.12,.69,dawn(ray)))*(1.-smoothstep(.15,.66,day));
+    vec3 veil=mix(bank(ray),vec3(.444,.496,.548)+.18*day,side*.87);
+    return mix(c,veil*(.661+.32*smoothstep(0.,120.,r))+vec3(.49,.213,.047)*shaft*(.45+low),1.-exp(-haze));
   }
   void paint(vec3 c){
     gl_FragColor=vec4(pow(max(c,vec3(.001)),vec3(2.2)),1.);

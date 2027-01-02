@@ -15,14 +15,14 @@ export const lookout: Turn = {
   site: { x: 133, side: 28, reach: 4.25 },
   lure: 'Струя дыма и отблеск на оправе над примятой травой',
   person: { id: 'field-watch-g7', work: 'Греет руки у огня',
-    first: 'Отсюда видна дорога. Взгляните.', late: 'Наши уже за низиной. Видите, кто остался?',
-    returning: 'Оставьте трубу здесь. Я ещё посмотрю.' },
+    first: 'Отсюда видна дорога. Взгляни.', late: 'Наши уже за низиной. Видишь, кто остался?',
+    returning: 'Оставь трубу здесь. Я ещё посмотрю.' },
   action: 'Поднять трубу',
   find: { name: 'Зрительная труба', source: '«при помощи зрительной трубки» · Михайловский-Данилевский, ч. 2, 1840, с. 268' },
   memory: { after: 55, onReturn: 'За дымом ещё видны всадники прикрытия.' },
   basis: 'reconstruction',
 };
-export const town = 1040, bridge = 463, span = 8;
+export const town = 1040, bridge = 463, span = 8, deckHeight = -5.722;
 export const bearing = -Math.atan2(1, .19);
 export const centre = (x: number) => -16.28 - .19 * x;
 export const roadOffset = (x: number, z: number) => z - centre(x);
@@ -64,6 +64,15 @@ export function relief(x: number, z: number) {
   slope+=ease(9,24,Math.abs(d))*mound(x-131,75)*(.55*Math.cos(x*.37+.16*z)+.33*Math.cos(x*.47-z*.4));
   const ground=grade(x) + (slope * v + peak * ease(2, 13, d)) * (1 - bank) + crown * (1 - bank) - cut
     + .03 * Math.sin(2.35 * d + .74 * x) * (1 - bank) * ease(4, 8, Math.abs(d + .82));
+  // Carry the road up to both ends of the planking. The cut follows the
+  // river at an angle, but the last step before a board must be flush
+  // across its full width, for both the foot contacts and the saddle.
+  const end = Math.abs(x - bridge) - span;
+  if (end > -2.7 && end < 4 && Math.abs(d+.97)<7) {
+    const bankSeat=ease(4,0,end)*ease(-2.7,-.72,end)*ease(7,5.55,Math.abs(d+.97));
+    const below = .024 * ease(0,-.72,end);
+    return ground + (deckHeight - below - ground)*bankSeat;
+  }
   if(x<612||x>670||d<4)return ground;
   const flat=ease(4,12,d)*(1-ease(27,35,d))*ease(615,632,x)*(1-ease(644,670,x));
   return ground+flat*(grade(638)+.23-ground);

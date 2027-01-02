@@ -2390,6 +2390,9 @@ if (host && /^#gagarin(-1961)?$/.test(location.hash)) {
 } else if (host && location.hash === '#duel-ulica') {
   /* the same day, a quarter to one: the chain bridge, where Pushkin calls to him out of the sleigh (board DP-2) */
   import('./duel/street').then((m) => m.street(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Улица не открылась. Обновите страницу.'; });
+} else if (host && location.hash === '#shchelochnye') {
+  /* the alkali metals at Mendeleev's lamp (src/alkali): behind its address until it is accepted */
+  import('./alkali').then((m) => m.alkali(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Опыт не открылся. Обновите страницу.'; });
 } else if (host) {
   /* the cartridge: its core first — the film is drawn from it — and its shelves when something asks for them, files beside the page */
   const era = window.__CHRONO_ERA && ERAS.eras[window.__CHRONO_ERA] ? window.__CHRONO_ERA : ERAS.default;

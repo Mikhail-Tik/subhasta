@@ -51,7 +51,7 @@ writeFileSync(join(root, 'licenses', 'fonts-OFL.txt'), OFL.map((name) => `==== $
    beside the page for KEEP_DAYS from the build that dropped it (`kept.json` holds when each was dropped), then goes. Parts without
    a hash (fonts-OFL.txt) are simply written again. The artifact is a fresh folder every time. */
 const KEEP_DAYS = 3;
-const HASHED = /[-.][\w-]{8,10}\.(js|css|json|woff2)$/;
+const HASHED = /[-.][\w-]{8,10}\.(js|css|json|woff2|gz)$/;
 const listed = (dir, sub) => existsSync(join(dir, sub)) ? readdirSync(join(dir, sub), { recursive: true, withFileTypes: true })
   .filter((d) => d.isFile()).map((d) => join(d.parentPath ?? d.path, d.name).slice(dir.length + 1).split('\\').join('/')) : [];
 const keepOld = (dir, fresh, now) => {

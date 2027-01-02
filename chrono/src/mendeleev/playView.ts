@@ -1,4 +1,4 @@
-import { LOOKS, ease, lookAt, type Look } from './hours';
+import { LOOKS, ease, lookAt, smooth, type Look } from './hours';
 import { bench } from './puzzle';
 import { across, journey, last, type Beat } from './playScore';
 
@@ -42,6 +42,9 @@ const right=(i:number):Look=>{
   return {...sign,x:x+pan-.12,y:.93,z:z+1.83,pitch,yaw:-.066,fov:41,focus:1.93};
 };
 
+/** 0 on a wide screen, 1 on a phone held upright. */
+export const upright=(aspect:number)=>1-smooth(.72,1.05,aspect);
+
 export function playView(s:Beat,aspect:number,shake:number,px=0,py=0):Look{
   const {index:i,age:a,phase:p}=s;
   let v=observe(i);
@@ -83,7 +86,12 @@ export function playView(s:Beat,aspect:number,shake:number,px=0,py=0):Look{
   v.y+=.007*Math.sin(s.clock*1.46)+shake;
   v.pitch+=shake*.35;
   if(aspect<1.55){
-    const need=i>=7||top>.5?1.60:1.32;
+    // On a tall screen the table comes nearer and its empty foreground goes
+    // below the frame. From above, all seven columns have to fit instead.
+    const tall=upright(aspect);
+    const near=i>=7?1.60-.42*tall:1.32-.24*tall;
+    const need=near+(1.60+.27*tall-near)*top;
+    v.pitch+=tall*(1-top)*(p==='catch'||p==='land'?.10:.15);
     v.fov=2*Math.atan(Math.tan(v.fov*Math.PI/360)*Math.max(1,Math.min(1.88,need/aspect)))*180/Math.PI;
     if(aspect<need/1.88){
       const d=(need/aspect/1.88-1)*v.focus;

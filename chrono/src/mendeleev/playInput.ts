@@ -16,19 +16,23 @@ interface Controller {
   replay:(n:number,p:string)=>void;
   duration:()=>number;
 }
+/** How far a drag has gone along the way from one point to another, 1 the whole of it. */
+const along=(dx:number,dy:number,[a,b]:Point,[u,v]:Point)=>(dx*(u-a)+dy*(v-b))/Math.max(1,(u-a)**2+(v-b)**2);
 const clamp=(x:number,min=0,max=1)=>Math.max(min,Math.min(max,x));
-type Down={x:number;y:number;hit:boolean;moved:boolean;age:number};
+type Down={x:number;y:number;hit:boolean;moved:boolean;age:number;reach:number;
+  /** Put down away from the tool, so the drag counts from here. */ far:boolean;
+  /** On the falling metal itself. */ metal:boolean};
 export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
   const {signal}=c;
   let down:Down|null=null;
   let fast=false,started=false,keys=false,wheel=0;
-  let dx=0,dy=0,px=0,py=0;
+  let dx=0,dy=0,px=0,py=0,led=false;
   const w=()=>canvas.clientWidth,h=()=>canvas.clientHeight;
   function cancel(){
     down=null;started=keys=false;wheel=0;
   }
   function reset(){
-    cancel();Object.assign(t,touch());px=py=dx=dy=0;
+    cancel();led=false;Object.assign(t,touch());px=py=dx=dy=0;
   }
   const inside=(x:number,y:number)=>([u,v]:Point)=>Math.hypot((x-u)/w(),(y-v)/h()*.7)<.103;
   function miss(row=-2){
@@ -59,17 +63,21 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
     }
     if(s.phase==='catch'){
       if(!down&&!inside(x,y)(a)&&(y<.22*h()||y>.88*h()))return;
-      t.reach=clamp((.64-x/w())/.214,-.18,1);
-      started=t.reach>.115;
-      if(t.reach>.87&&Math.abs(x-a[0])<.135*w()&&(!down||down.hit)){
+      // Under a finger the palm goes as far as the finger does, wherever that
+      // was put down. The mouse leads it by its place on the screen.
+      t.reach=clamp(down&&b?Math.max(down.reach+along(x-down.x,y-down.y,b,a),down.hit?(.64-x/w())/.214:-1):(.64-x/w())/.214,-.18,1);
+      // A mouse that has taken the palm keeps it. A lifted finger gives it back.
+      led=!down;started=t.reach>.115;
+      if(down?down.moved&&(down.metal||t.reach>.87):t.reach>.87&&Math.abs(x-a[0])<.135*w()){
         c.commit();cancel();
       }
       return;
     }
     if(s.phase==='try'&&down?.hit&&b){
       const u=b[0]-a[0],v=b[1]-a[1],d=Math.max(1,u*u+v*v);
-      t.reach=clamp(((x-a[0])*u+(y-a[1])*v)/d,-.4,1);
-      t.cross=clamp(((y-a[1])*u-(x-a[0])*v)/d,-1,1);
+      const [m,n]=down.far?[down.x,down.y]:a;
+      t.reach=clamp(((x-m)*u+(y-n)*v)/d,-.4,1);
+      t.cross=clamp(((y-n)*u-(x-m)*v)/d,-1,1);
       started=t.reach>.095;
     }
     if(choices(s.phase)){
@@ -88,8 +96,9 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
     if(c.frozen()||!e.isPrimary||e.button!==0)return;
     c.access();
     const x=e.clientX,y=e.clientY;
-    const hit=(choices(s.phase)&&row(x,y,true)>=0)||c.targets().some(inside(x,y))||(s.phase==='catch'&&x>.48*w()&&x<.88*w()&&y>.32*h()&&y<.83*h());
-    down={x,y,hit,moved:false,age:s.age};
+    const near=c.targets().some(inside(x,y)),body=y>.12*h()&&y<.9*h();
+    const hit=(choices(s.phase)&&row(x,y,true)>=0)||near||(s.phase==='catch'&&x>.48*w()&&x<.88*w()&&y>.32*h()&&y<.83*h())||(s.phase==='try'&&body);
+    down={x,y,hit,moved:false,age:s.age,reach:Math.max(0,t.reach),far:!near,metal:s.phase==='catch'&&c.targets().slice(0,1).some(inside(x,y))};
     if(!canvas.hasPointerCapture(e.pointerId)&&e.isTrusted)canvas.setPointerCapture(e.pointerId);
   },{signal});
   canvas.addEventListener('pointermove',e=>{
@@ -108,10 +117,10 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
       put(row(x,y,moved));return;
     }
     if(s.phase==='catch'){
-      if(hit&&!moved||inside(x,y)(a)||(hit&&t.reach>.78))c.commit();
+      if(!moved&&y>.12*h()||inside(x,y)(a)||t.reach>.6)c.commit();
       else miss();
     }else if(s.phase==='try'){
-      if(hit&&(!moved||c.targets().slice(1).some(inside(x,y))||(t.reach>.72&&Math.abs(t.cross)<.6)))c.commit();
+      if(hit&&(!moved||c.targets().slice(1).some(inside(x,y))||(t.reach>.6&&Math.abs(t.cross)<.7)))c.commit();
       else miss();
     }else if(!moved&&hit&&s.age>.65&&(s.phase==='show'||s.phase==='pair')){
       c.replay(s.index,s.phase==='pair'?(s.index===7?'place':'predict'):trial(s.index)?'try':first(s.index));
@@ -183,7 +192,11 @@ export function playInput(canvas:HTMLCanvasElement,s:Beat,t:Touch,c:Controller){
           t.row=3+(dest-3)*take;t.reach=take;if(take>.7)s.hover=dest;
         }else t.reach=take;
       }else if(!keys&&!down){
-        if(s.phase==='try'){t.reach*=1-u;t.cross*=1-u}
+        // Left alone, the hand starts the movement and comes back. It asks to
+        // be taken along, with no word to read.
+        const lure=.23*Math.max(0,Math.sin((s.age-.5)*2.1))**2*Number(s.age>.5);
+        if(s.phase==='try'){t.reach+=u*(lure-t.reach);t.cross*=1-u}
+        if(s.phase==='catch'&&!led){t.reach+=.6*u*(1.35*lure-t.reach);started=false}
         if(choices(s.phase)){
           const reject=s.error>=0?1-ease(.37,1.06,s.sinceError):0;
           t.row+=u*(3+(s.error-3)*reject-t.row);

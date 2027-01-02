@@ -17,7 +17,7 @@ import json from './way.json?url&no-inline';
 
 /* «Дуэль Пушкина»: роль Пушкина, начало, `#duel-pushkin`. 27 января 1837 года, первый час дня: он едет в санях к Цепному мосту, находит
    Данзаса и окликает его. Сценарий: briefs/duel-tri-roli-scenarij.md. The street is lane DP-2's own (duel/street), in a lighter cut (tools/duel/ride.mjs).
-   What he does himself: he looks, he calls, he bids the driver go faster or slower. Nobody comes nearer to the eye than four metres and a half. */
+   What he does himself: he looks, he calls, he bids the driver go faster or slower. Nobody comes nearer to the eye than five metres. */
 /** the bow was painted new and red with gilt knobs, as for a fair: the paint of one who drives for hire every day is dull, and rubbed to the wood */
 function dull(g: T.BufferGeometry): void { const p = g.getAttribute('position'), k = g.getAttribute('kind'), t = g.getAttribute('tint') as T.BufferAttribute; for (let i = 0; i < p.count; i++) if (k.getX(i) === 10 && p.getY(i) > .95 && p.getZ(i) < 4.9) { const gilt = t.getY(i) > .5 * t.getX(i) && t.getX(i) > .3, w = .5 + .5 * Math.sin(p.getX(i) * 23 + p.getY(i) * 31) * Math.sin(p.getY(i) * 11 + 1); if (gilt) t.setXYZ(i, .16, .13, .085); else t.setXYZ(i, .20 + .10 * w, .075 + .08 * w, .055 + .05 * w); } }
 
@@ -172,10 +172,10 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
     now += dt; time.value = now; lens.time.value = now; gust.value = .85 + .30 * Math.sin(now * .37 + 1.1) * Math.sin(now * .83) + .20 * Math.sin(now * .19 + 2); busy.tick(dt);
     /* the driver: he keeps a trot, slackens where his passenger bids him, and stops when he has called */
     if (calledAt >= 0 && danzas.state === 2 && now - calledAt > .5 && now - calledAt < 4.5) {             /* the rods of the bridge hang every 97 cm between them: the sleigh stops where his face is in the middle between two (he takes his last step meanwhile: it is reckoned until he stands) */
-      let best = -1, at1 = 0; const D0 = danzas.mouth, H0 = danzas.here, dx = D0.x - eye.x, f = (3.96 - eye.x) / dx; for (let g = Math.min(6.1, gap()); g >= Math.min(4.7, gap()); g -= .03) { const ez = H0.z + Math.sqrt(Math.max(0, g * g - (H0.x - eye.x) ** 2 - (H0.y - eye.y) ** 2)), zc = D0.z + (1 - f) * (ez - D0.z), u = (((-zc - 1.19) / .967) % 1 + 1) % 1, clear = Math.min(u, 1 - u) - .04 * Math.abs(g - (rest || 5.2)); if (clear > best) { best = clear; at1 = g; } }
+      let best = -1, at1 = 0; const D0 = danzas.mouth, H0 = danzas.here, dx = D0.x - eye.x, f = (3.96 - eye.x) / dx; for (let g = Math.min(6.6, gap()); g >= Math.min(5.15, gap()); g -= .03) { const ez = H0.z + Math.sqrt(Math.max(0, g * g - (H0.x - eye.x) ** 2 - (H0.y - eye.y) ** 2)), zc = D0.z + (1 - f) * (ez - D0.z), u = (((-zc - 1.19) / .967) % 1 + 1) % 1, clear = Math.min(u, 1 - u) - .04 * Math.abs(g - (rest || 5.5)); if (clear > best) { best = clear; at1 = g; } }
       if (best >= 0) rest = rest ? rest + (at1 - rest) * (1 - Math.exp(-dt * 6)) : at1;
     }
-    const near = Math.max(0, gap() - (calledAt >= 0 ? rest || 5.4 : 6.2)), aim = Math.min(3.35 * (1 + .55 * pace.value), Math.sqrt(2 * .95 * near));
+    const near = Math.max(0, gap() - (calledAt >= 0 ? rest || 5.7 : 6.4)), aim = Math.min(3.35 * (1 + .55 * pace.value), Math.sqrt(2 * .95 * near));
     speed += Math.max(-1.7 * dt, Math.min(.9 * dt, aim - speed)); if (speed < .03 && near < .06) speed = 0; gone += speed * dt; if (speed === 0 && stillAt < 0) stillAt = now;
     const z = START - gone, x = track(z), yaw = Math.atan2(track(z + .6) - track(z - .6), 1.2), hi = floor(x, z - 1.4), lo = floor(x, z + 1.4), rough = .35 + .65 * Math.min(1, speed / 3), k1 = 1 - Math.exp(-dt * 7);
     way.x = x; way.y += ((hi + lo) / 2 - .05 - way.y) * k1; way.yaw = yaw; way.pitch += (Math.atan2(hi - lo, 2.8) - way.pitch) * k1; way.roll += ((floor(x + .42, z) - floor(x - .42, z)) * .5 - way.roll) * k1;
