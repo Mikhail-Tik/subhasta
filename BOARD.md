@@ -8529,7 +8529,7 @@
 - status: claimed
 - owner: Codex · 2027-01-02 UTC
 - branch: codex/gonets-vid · отдельная рабочая ветка по поручению автора, без слияния
-- files: `chrono/src/istoria/**`, `chrono/src/klass/{index,lessons,scenes}.ts`, `chrono/src/klass/klass.css`, `chrono/src/open/{index,places}.ts`, `chrono/src/field3d/courier/{pouch.ts,pouch.css,message.ts,konec.ts}`, `chrono/tests/istoria*.test.ts`, `chrono/tests/klass.test.ts`, `chrono/tools/istoria/**`, `chrono/briefs/gonets-vid/istoria/**`, своя запись в BOARD.
+- files: `chrono/src/istoria/**`, `chrono/src/klass/{index,lessons,scenes}.ts`, `chrono/src/klass/klass.css`, `chrono/src/open/{index,places}.ts`, `chrono/src/field3d/courier/{pouch.ts,pouch.css,message.ts,konec.ts}`, `chrono/tests/istoria*.test.ts`, `chrono/tests/klass.test.ts`, `chrono/tools/istoria/**`, `chrono/tools/courier-vid/offline.mjs`, `chrono/briefs/gonets-vid/istoria/**`, своя запись в BOARD.
 - accept: автор поручил развить самостоятельные интерактивные сюжеты по годовой программе, связать их с гонцом. Сверить ФРП, разделить факт и реконструкцию, дать ученику осмотр, действие, подсказку и повтор, учителю выбор урока и работу с классом, проверить телефон, большой экран и автономную сборку. Не менять главную ветку.
 
 ### G-14 P1 Гонец · вид дороги при выезде из лагеря
