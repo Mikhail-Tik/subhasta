@@ -215,10 +215,10 @@
   {
    "key": "klass-litiy",
    "file": "chrono/src/klass/litiy.webp",
-   "title": "«8 класс», урок «Литий»: ломтик в пинцете над чашей",
+   "title": "«8 класс», урок «Литий»: кусочек плывёт по воде, за ним пузырьки",
    "inst": "ChronoGlobe",
    "year": "2026",
-   "rights": "Made in this project: a frame of the sodium scene (chrono/src/alkali) drawn by ChronoGlobe",
+   "rights": "Made in this project: a frame of the lithium scene (chrono/src/alkali) drawn by ChronoGlobe",
    "used": "chrono/src/klass (ChronoGlobe, 8 класс)",
    "read": "2027-01-02"
   },
