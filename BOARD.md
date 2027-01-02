@@ -9138,3 +9138,10 @@
 - branch: `codex/geografiya-karta` от `63bbe94b`, содержит `418bdc6b`. По решению Михаила только в рабочей ветке.
 - files: `chrono/src/atlas1785/msta`, `chrono/tests/atlas1785*.test.ts`, `chrono/briefs/geografiya-karta/noch-2`, свой блок доски.
 - accept: опись с кадрами тех же мест, берега, порог и первый манёвр, кувшин и переходы, гравюра, чистый экран, разгрузка. Проверка соседних кадров и двух независимых ревизоров подряд.
+
+### GEO-6 P1 Живая река · один порог Мсты
+- status: claimed
+- owner: Codex · 2027-01-02 UTC
+- branch: `codex/geografiya-reka` от `9bd04be2` с `origin/main` на `d3ffa93e`. По заданию Михаила отправка только в эту ветку.
+- files: `chrono/src/atlas1785`, `chrono/tests/atlas1785*.test.ts`, `chrono/briefs/geografiya-reka/shag-1`, записи материалов в `data/research/rights/textures.json` и штатная генерация реестра. После сравнения кадра также данные порога в `chrono/src/znat` и `chrono/tests/znat.test.ts`.
+- accept: сначала неподвижный кадр рядом с эталоном и независимый разбор. После трёх неудачных попыток остановиться. Движение только после прохождения проверки кадра.
