@@ -273,7 +273,7 @@
 ### SCI-10 P1 Как рождается соль · кадр и шаг 1
 - status: claimed · 2 января 2027 UTC · по заданию Михаила, публикация только в своей ветке
 - owner: Codex · branch: `codex/himiya-sol`
-- files: `chrono/src/salt/**`, `chrono/tools/salt/**`, `chrono/src/znat/{chlor,sol}.ts`, `chrono/tests/{salt,znat}.test.ts`, `chrono/briefs/himiya-sol/**`, `data/research/rights/salt_plates.json`, регистрация в `chrono/src/main.ts` и `tools/rights_registry.py`
+- files: `chrono/src/salt/**`, `chrono/tools/salt/**`, `chrono/src/znat/{chlor,sol}.ts`, `chrono/tests/{salt,znat}.test.ts`, `chrono/briefs/himiya-sol/**`, `data/research/rights/{salt_plates.json,registry.json,REGISTRY.md}`, `chrono/LICENSES.md`, регистрация в `chrono/src/main.ts` и `tools/rights_registry.py`
 - accept: сравнение вспышки с «Эталоном», затем управляемая сцена, две карточки, запись и отчёт. Дальше только после просмотра Михаилом.
 
 ## Полоса MEN — Менделеев, 1869: карточки, сон, пустые места
