@@ -1,8 +1,8 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 442,
-  "open": 442,
+  "pictures": 443,
+  "open": 443,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
@@ -784,6 +784,22 @@
    "w": 1020,
    "h": 1281,
    "kb": 147,
+   "status": "open"
+  },
+  {
+   "key": "danzas-skin",
+   "file": "chrono/src/duel/sleigh/danzas-skin.webp",
+   "used": [
+    "chrono/src/duel (ChronoGlobe, дуэль Пушкина)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/duel/danzas, Blender). Outside parts, all CC0 1.0: MakeHuman HM08 and Skins 02 (MargaretToigo)",
+   "title": "Данзас у Цепного моста: кожа лица, реконструкция. Портрет 1836 года служил только образцом и на сайте не показан",
+   "year": "2027",
+   "use": "chronoglobe",
+   "w": 1024,
+   "h": 1024,
+   "kb": 104,
    "status": "open"
   },
   {

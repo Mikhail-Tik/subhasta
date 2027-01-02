@@ -111,6 +111,16 @@
    "rights": "Made in this project (chrono/tools/duel, Blender)",
    "used": "chrono/src/duel (ChronoGlobe, дуэль Пушкина)",
    "read": "2026-12-29"
+  },
+  {
+   "key": "danzas-skin",
+   "file": "chrono/src/duel/sleigh/danzas-skin.webp",
+   "title": "Данзас у Цепного моста: кожа лица, реконструкция. Портрет 1836 года служил только образцом и на сайте не показан",
+   "inst": "ChronoGlobe",
+   "year": "2027",
+   "rights": "Made in this project (chrono/tools/duel/danzas, Blender). Outside parts, all CC0 1.0: MakeHuman HM08 and Skins 02 (MargaretToigo)",
+   "used": "chrono/src/duel (ChronoGlobe, дуэль Пушкина)",
+   "read": "2027-01-02"
   }
  ]
 }
