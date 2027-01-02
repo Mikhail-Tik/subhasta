@@ -8532,6 +8532,7 @@
 - branch: codex/gonets-vid · по указанию Михаила только в свою ветку
 - files: `chrono/src/field3d/courier/**`, `chrono/src/znat/kon.ts`, одна запись в списке карточек `chrono/tests/znat.test.ts`, `chrono/tests/courier-vid.test.ts`, `chrono/tools/courier-vid.mjs`, `chrono/briefs/gonets-vid/shag-1/**`, `chrono/briefs/gonets-vid/shag-1b/**`, `chrono/briefs/gonets-vid/shag-1v/**`, `chrono/tools/courier-vid/**`. По поручению Михаила расширено на `chrono/briefs/gonets-vid/noch/**`, `chrono/tests/courier-*.test.ts`, `chrono/tools/courier-night.mjs`, только вопросы, вывод и пояснения о гонце в `chrono/src/klass/lessons.ts` и связанные проверки в `chrono/tests/klass.test.ts`.
 - accept: 1в — кадр из Cycles, страница, натрий, телефон и стоимость отрезка. Без слияния. Ночной этап от `ab8377b0` — сверка источников, разговоры, доступ к трубе, осмотр ружья, сумка, дорога до вручения, визуальная проверка и тесты. Только ветка гонца.
+- note: [ночная поездка и проверка](chrono/briefs/gonets-vid/noch/README.md) на просмотре. Код `b2521815`, ветка `codex/gonets-vid`. Прошли проверка типов, 209 тестов в 27 файлах, упаковка и три прохода Chromium через вручение и повтор. Два прохода в автономном HTML. Физический телефон и Mac не проверены. Условны лица, кисти, часть освещения, путь и разговоры. Без слияния.
 
 ### G-8 P1 Торжок · утро 16 (28) августа 1812 года: Гришка видит Кутузова
 - status: claimed
