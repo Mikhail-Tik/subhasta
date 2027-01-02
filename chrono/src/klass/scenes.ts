@@ -19,6 +19,7 @@ export const SCENES: Readonly<Record<string, Scene | undefined>> = {
   gonets: courier ? { touch: true, hash: courier } : undefined,
   /* сцена живёт своим адресом, на первом экране её нет (main.ts) */
   shchelochnye: { touch: true, hash: 'shchelochnye', all: true, css: '.al header{left:max(var(--pad),70px)}.al.is-over .al-note{display:none}' },
+  strelka: { touch: true, hash: 'strelka', all: true, css: '.faraday>header{left:max(var(--fa-inset),70px)}' },
   litiy: { touch: true, hash: 'litiy', all: true, css: '.al header{left:max(var(--pad),70px)}.al.is-over .al-note{display:none}' },
   element: mendeleev && { touch: true, open: () => mendeleev().then((m) => m.mendeleev) },
 };

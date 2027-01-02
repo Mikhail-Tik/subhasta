@@ -1,5 +1,6 @@
 /* setka/door.ts — вход в сцену из сетки и обратно. Картинка вещи раскрывается на весь экран и держит его, пока сцена в рамке не нарисовала
    первый кадр; уходя, сцена тает, и картинка садится на своё место. Сами сцены отсюда не правятся: их адреса и платье те же, что в «8 классе». */
+import strelka from '../faraday/door.webp';
 import litiy from '../klass/litiy.webp';
 import natriy from '../klass/natriy.webp';
 import gallij from '../open/gallij.webp';
@@ -10,11 +11,19 @@ import { SCENES } from '../klass/scenes';
 export interface Door { picture: string; focus: string; go: string }
 /** id урока → дверь. Вещь в сетке живая, если её урок есть здесь */
 export const DOORS: Readonly<Record<string, Door>> = {
+  strelka: { picture: strelka, focus: '49% 52%', go: 'К опыту' },
   shchelochnye: { picture: natriy, focus: '46% 50%', go: 'К опыту' },
   litiy: { picture: litiy, focus: '36% 62%', go: 'К опыту' },
   gallij: { picture: gallij, focus: '50% 50%', go: 'К опыту' },
   gonets: { picture: gonets, focus: '52% 50%', go: 'В дорогу' },
 };
+
+// The induction scene precedes the catalogue update. Remove its exception
+// when the map owner clears budet for indukciya.
+export function doorFor(n?: {id:string; scene:string|null; budet?:boolean}) {
+  if(!n?.scene || (n.budet && !(n.id==='indukciya' && n.scene==='strelka'))) return;
+  return DOORS[n.scene];
+}
 
 const size = (e: HTMLElement): { iw: number; ih: number } => (e instanceof HTMLImageElement && e.naturalWidth ? { iw: e.naturalWidth, ih: e.naturalHeight } : { iw: 1200, ih: 600 });
 /** Возвращает «уйти из сцены». `gone` — когда всё село на место, `out` — человек просит уйти сам. */

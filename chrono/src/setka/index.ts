@@ -12,7 +12,7 @@ import { nb } from '../klass/html';
 import { CELLS, type Cell, cellBy, kin, nearest, outer } from './table';
 import { allRoads, groupOf, isGroup, members, MOST, node, type Node, nodeOf, type Road, roads, sourcesOf, TABLE } from './net';
 import { TRENDS } from './trend';
-import { door, DOORS } from './door';
+import { door, doorFor } from './door';
 import seats from './case.json';
 import lDark from './plates/l-dark.webp';
 import lLit from './plates/l-lit.webp';
@@ -80,7 +80,7 @@ export async function setka(host: HTMLElement): Promise<void> {
       e.classList.toggle('is-live', live(c.sign));
     }
   }
-  const live = (sign: string): boolean => { const n = nodeOf(sign); return !!n?.scene && !n.budet && n.scene in DOORS; };
+  const live = (sign: string): boolean => !!doorFor(nodeOf(sign));
   /** где клетка стоит сейчас на экране, вместе со сдвигом комнаты */
   const spot = (c: Cell): Box => { const r = lits.get(c.sign)!.getBoundingClientRect(), k = seats[way].side; return { x: r.left + r.width * (1 - k) / 2, y: r.top + r.height * (1 - k) / 2, w: r.width * k }; };
 
@@ -109,7 +109,7 @@ export async function setka(host: HTMLElement): Promise<void> {
       <p class="st-down">${t ? `${nb(t.down)}. Число: когда плавится.` : ''}</p>${sources(t?.src ?? g.src)}`;
   }
   function thing(n: Node): string {
-    const d = n.scene && !n.budet ? DOORS[n.scene] : undefined, c = CARDS[n.id], ways = roads(n);
+    const d = doorFor(n), c = CARDS[n.id], ways = roads(n);
     return `${d ? `<button class="st-door" data-scene="${n.scene}" aria-label="${d.go}"><img src="${d.picture}" alt="" style="object-position:${d.focus}"></button>` : ''}
       <div class="st-who">${tile(n, c?.cell?.mass)}<div><h2 tabindex="-1">${n.name}</h2><p class="st-kind">${n.subject}${n.cell ? `, ${c?.kind.split(',')[0]!.toLowerCase() ?? groupOf(n)?.name.toLowerCase() ?? 'элемент'}` : n.kind === 'человек' ? '' : `, ${n.kind}`}</p></div></div>
       <p class="st-one">${nb(n.one)}</p>
