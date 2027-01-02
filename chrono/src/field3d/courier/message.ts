@@ -143,7 +143,7 @@ export function message(host:HTMLElement, get:()=>Guide, hold:(pause:boolean)=>v
     const g=get(),j=g.journey,town=g.ending>=4.92, person=g.dialogue.current??g.speaker;
     const hill=g.ahead&&!person&&!j.ride.encounters.nearQuestion;
     fact.textContent=person?.context??(town?retreat:hill?
-      'К рассвету на поле оставался арьергард. С передовой наблюдали за неприятельскими всадниками в зрительную трубку полковника Потёмкина. Встреча гонца с наблюдателем и вид с этого пригорка — реконструкция.':question);
+      'С передовой в зрительную трубку полковника Потёмкина наблюдали за неприятельскими всадниками. С нашего пригорка виден русский арьергард. Встреча и вид с пригорка — реконструкция.':question);
     page.textContent=person?.source??(town?original:hill?lookout.find.source:source);
     after.hidden=!town;
     conversations.hidden=!g.dialogue.heard.size;

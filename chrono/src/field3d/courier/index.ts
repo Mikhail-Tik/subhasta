@@ -225,7 +225,7 @@ export async function startCourier(host: HTMLElement) {
     guide = new Guide(journey);
     observer = undefined;
     riding = false;
-    paused = false;
+    paused = params.has('still');
     frame('main');
     audio.reset();
     seconds = 2;

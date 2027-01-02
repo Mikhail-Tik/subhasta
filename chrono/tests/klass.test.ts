@@ -84,6 +84,8 @@ describe('уроки', () => {
     const g = LESSONS.find((x) => x.id === 'gonets')!.tasks, e = KEPT.find((x) => x.id === 'element')!.tasks;
     expect(inside(30 - 27, g[0]!.a!)).toBe(true);
     expect(inside(Math.round(728 / 12), g[1]!.a!)).toBe(true);
+    expect(inside(60, g[1]!.a!)).toBe(false);
+    expect(g[0]!.why).toContain('По датам нельзя узнать');
     expect(new Date(Date.UTC(1812, 7, 30 + 3)).toISOString().slice(5, 10)).toBe('09-02');
     expect(g[3]!.o![g[3]!.r!]).toBe('2 сентября');
     expect(inside(12 + 12, g[4]!.a!)).toBe(true);
@@ -115,8 +117,8 @@ describe('коды', () => {
   it('запись сцены: берём свою, чужую и непонятную нет', () => {
     const r = readEnd({ v: 1, id: 'gonets', done: true, sec: 214, data: { put_min: 4320, other: 'x' } }, 'gonets')!;
     const l = byId('gonets')!;
-    expect(isLesson(l) && l.echo!(r.data)).toBe('Пакет ехал до государя 3 суток.');
-    expect(isLesson(l) && l.echo!({ put_min: 1500 })).toBe('Пакет ехал до государя 1 сутки 1 час.');
+    expect(isLesson(l) && l.echo!(r.data)).toBe('В Петербурге рапорт прочли через три дня после указанной на нём даты.');
+    expect(isLesson(l) && l.echo!({ put_min: 1500 })).toBe('Расчётное время в пути — 1 сутки 1 час.');
     expect(isLesson(l) && l.echo!({ put_min: 'x' })).toBe('');
     expect([readEnd(null, 'gonets'), readEnd({ v: 2, id: 'gonets' }, 'gonets'), readEnd({ v: 1, id: 'element' }, 'gonets')]).toEqual([undefined, undefined, undefined]);
     const own = { v: 1, id: 'gonets', done: false, sec: 9 };
