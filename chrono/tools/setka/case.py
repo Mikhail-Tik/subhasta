@@ -1,6 +1,7 @@
 """The table of the elements as a thing: a walnut case of dark tiles with brass signs, at the lamp of src/alkali (the same room, tools/alkali/room.py).
    python3 ../alkali/wood.py /tmp/a                          the wood, once
    python3 case.py OUT.png [--p] [--lit] [--scale .35] [--spp 48]   a look (png) or, with OUT.exr, the plate
+   python3 case.py OUT.png --blank | --tray                  one tile, the drawer pulled out: what the page draws on
    python3 case.py --map OUT.json                            where each tile stands in both pictures
 Short form of the table (ten columns, eleven rows), as in the school exam's leaflet; the same order is in src/setka/table.ts."""
 import io
@@ -19,11 +20,12 @@ ROWS = ['H . . . . . . He . .', 'Li Be B C N O F Ne . .', 'Na Mg Al Si P S Cl Ar
         'Cs Ba La Hf Ta W Re Os Ir Pt', 'Au Hg Tl Pb Bi Po At Rn . .', 'Fr Ra Ac Rf Db Sg Bh Hs Mt Ds', 'Rg Cn Nh Fl Mc Lv Ts Og . .']
 ORDER = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og'.split()
 NUMBER = {s: i + 1 for i, s in enumerate(ORDER)}
-LIVE = ('Na', 'Ga')                                        # a scene stands behind them
+LIVE = ('Li', 'Na', 'Ga')                                      # a scene stands behind them
 P, T = .024, .0222                                         # pitch and side of a tile
 W, H, RIM, HEAD = 10 * P, 11 * P, .011, .013               # the field, the frame, the strip with the groups' numerals
+LOW = .019                                                 # the drawer under the field: lanthanides and actinides
 LEAN = math.radians(11)
-MID = Vector((0, .05, .1415))                                # the middle of the field
+MID = Vector((0, .05, .1415 + .0185))                              # the middle of the field
 M = Matrix.Translation(MID) @ Matrix.Rotation(math.radians(90) - LEAN, 4, 'X')    # x right, y up the case, z to the viewer
 FAR = 1.15
 # span: metres of the case's plane from the lower to the upper edge of the picture; up: how far over the field's middle it looks
@@ -80,6 +82,24 @@ def stained(name, k, rough):
     return m
 
 
+def drawer(wood, brass, f, g):
+    """the lower tier: a shallow drawer under the case, its front a little back from the frame, a brass knob on each side of the words"""
+    low = -H / 2 - RIM - .001
+    put(K.box('carcass', (W + 2 * RIM + .002, LOW, .020), (0, low - LOW / 2, -.006), wood, bevel=.0018, group=g))
+    put(K.box('gap', (W + .0052, LOW - .0026, .0012), (0, low - LOW / 2, .0041), K.mat('gap', 0x0a0503, .9), bevel=0, group=g))
+    put(K.box('front', (W + .004, LOW - .0042, .004), (0, low - LOW / 2, .0036), wood, bevel=.0009, group=g))
+    for x in (-W / 2 + .016, W / 2 - .016):
+        for r, z, h in ((.0036, .0060, .0012), (.0017, .0080, .0040), (.0031, .0106, .0034)):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=r, depth=h); o = bpy.context.object; o.name = 'knob'
+            b = o.modifiers.new('b', 'BEVEL'); b.width = min(r, h) * .38; b.segments = 4
+            for q in o.data.polygons: q.use_smooth = True
+            o.data.materials.append(brass)
+            for c in list(o.users_collection): c.objects.unlink(o)
+            bpy.data.collections[g].objects.link(o); o.matrix_world = M @ Matrix.Translation((x, low - LOW / 2, z))
+    put(K.box('plaque', (.122, .0126, .0012), (0, low - LOW / 2, .0060), stained('plaque', .17, .42), bevel=.0004, group=g))
+    text('Лантаноиды и актиноиды', f, .0106, (0, low - LOW / 2 - .0030, .0068), K.mat('goldp', 0xf0b75c, .36, 1., mottled=.06), g)
+
+
 def case(lit):
     ebony, ebony2 = stained('ebony', .30 if not lit else .36, .34), stained('ebony2', .17 if not lit else .32, .42)
     gold = K.mat('gold', 0xf0b75c, .34, 1., mottled=.06)
@@ -95,6 +115,7 @@ def case(lit):
     for n, size, at in (('l', (RIM, H + HEAD + 2 * RIM, .024), (-W / 2 - RIM / 2 - .001, HEAD / 2, -.003)), ('r', (RIM, H + HEAD + 2 * RIM, .024), (W / 2 + RIM / 2 + .001, HEAD / 2, -.003)),
                         ('t', (W + .002, RIM, .024), (0, top + RIM / 2, -.003)), ('b', (W + .002, RIM, .024), (0, -H / 2 - RIM / 2 - .001, -.003))):
         put(K.box('rim-' + n, size, at, walnut, bevel=.0022, group=g))
+    drawer(walnut, gold2, cy, g)
     for i, s in enumerate('I II III IV V VI VII VIII'.split()):
         x = (i - 4.5) * P + (P if i == 7 else 0)
         text(s, cg, .0092, (x, H / 2 + .0032, -.0082), gold2, g)
@@ -144,6 +165,20 @@ def blank(out, px=640, spp=64):
     K.engine((px, px), spp); s = K.C.scene; s.render.image_settings.file_format = 'PNG'; s.render.filepath = out; bpy.ops.render.render(write_still=True)
 
 
+def tray(out, px=1260, spp=64):
+    """the drawer pulled out, empty, from straight above: seven places by two; the page lays the tiles in it"""
+    build('l', True)
+    for o in bpy.data.collections['case'].objects:
+        o.hide_render = True
+    r, w, h, g = .006, 7 * P, 2 * P, 'tray'; wood = K.picture('walnut2', K.TMP + '/wood.png', .36, (.60, .30), coat=.3, height=K.TMP + '/wood-h.png')
+    put(K.box('bed', (w + .004, h + .004, .004), (0, 0, -.0105), stained('bed2', .2, .6), group=g, bevel=0))
+    for n, size, at in (('l', (r, h + 2 * r, .020), (-w / 2 - r / 2, 0, -.005)), ('r', (r, h + 2 * r, .020), (w / 2 + r / 2, 0, -.005)), ('t', (w, r, .020), (0, h / 2 + r / 2, -.005)), ('b', (w, r, .020), (0, -h / 2 - r / 2, -.005))):
+        put(K.box('side-' + n, size, at, wood, bevel=.0014, group=g))
+    c = bpy.data.cameras.new('c'); o = bpy.data.objects.new('c', c); K.C.scene.collection.objects.link(o); K.C.scene.camera = o
+    tall = h + 2 * r; c.sensor_fit = 'VERTICAL'; c.angle = 2 * math.atan(tall / 2 / (FAR - .005)); c.clip_start = .01; o.matrix_world = M @ Matrix.Translation((0, 0, FAR))
+    K.engine((px, round(px * tall / (w + 2 * r) / 2) * 2), spp); s = K.C.scene; s.render.image_settings.file_format = 'PNG'; s.render.filepath = out; bpy.ops.render.render(write_still=True)
+
+
 def build(way, lit):
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
@@ -165,6 +200,11 @@ def crop(way):
     return part(-W / 2 - RIM, H / 2 + HEAD + RIM) + part(W / 2 + RIM, -H / 2 - RIM)
 
 
+def low(way):
+    """how far down the picture the drawer ends"""
+    v = SEAT[way]; return .5 + (H / 2 + RIM + LOW + .001 + v['up']) / v['span']
+
+
 if __name__ == '__main__':
     a = sys.argv; opt = lambda k, d: a[a.index(k) + 1] if k in a else d
     if a[1] == '--map':
@@ -175,8 +215,10 @@ if __name__ == '__main__':
             part = lambda x, y, z=0.: ((x * FAR / (FAR - z)) / w + .5, .5 - ((y - v['up']) * FAR / (FAR - z)) / h)
             x0, y0 = part(-4.5 * P, 5 * P)
             out[way] = dict(aspect=round(v['aspect'], 5), x=round(x0, 5), y=round(y0, 5), dx=round(P / w, 5), dy=round(P / h, 5), side=round(T / P, 4),
-                            case=[round(q, 5) for q in crop(way)])
+                            case=[round(q, 5) for q in crop(way)], low=round(low(way), 5))
         json.dump(out, open(a[2], 'w'), indent=1); sys.exit()
+    if '--tray' in a:
+        tray(a[1]); sys.exit()
     if '--blank' in a:
         blank(a[1]); sys.exit()
     way, lit = 'p' if '--p' in a else 'l', '--lit' in a

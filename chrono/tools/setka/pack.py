@@ -3,7 +3,7 @@ import os
 import sys
 from PIL import Image
 src, to = sys.argv[1:3]; os.makedirs(to, exist_ok=True)
-for name, q in (('l-dark', 82), ('l-lit', 84), ('p-dark', 82), ('p-lit', 84), ('tile', 80)):
+for name, q in (('l-dark', 82), ('l-lit', 84), ('p-dark', 82), ('p-lit', 84), ('tile', 80), ('tray', 82)):
     f = '%s/%s.png' % (src, name)
     if not os.path.exists(f): print('no', f); continue
     im = Image.open(f).convert('RGB')

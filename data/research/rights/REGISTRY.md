@@ -4,7 +4,7 @@ Written by `tools/rights_registry.py` from the harvest records; do not edit by h
 
 Original project illustrations are listed separately by origin and file digest in the JSON. For these files, “open” refers to the project’s right to use its own output. It does not grant a public licence to third parties.
 
-**440 pictures**: 440 open, 0 to check, 0 without a file; 159 web copies of 2000 px or more, 237 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
+**441 pictures**: 441 open, 0 to check, 0 without a file; 159 web copies of 2000 px or more, 237 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
 
 | Picture | Institution | Rights, as the institution gives them | Web copy | Used in |
 |---|---|---|---|---|
@@ -104,6 +104,7 @@ Original project illustrations are listed separately by origin and file digest i
 | Сетка: таблица элементов в ящике, стоя, тёмная | ChronoGlobe | Made in this project (chrono/tools/setka, Blender Cycles; every shape, the wood and the letters are computed b | 1424×2500, 170 KB | chrono/src/setka (ChronoGlobe, 8 класс, сетка связей) |
 | Сетка: таблица элементов в ящике, стоя, зажжённая | ChronoGlobe | Made in this project (chrono/tools/setka, Blender Cycles; every shape, the wood and the letters are computed b | 1069×1221, 181 KB | chrono/src/setka (ChronoGlobe, 8 класс, сетка связей) |
 | Сетка: таблица элементов в ящике, пустая клетка | ChronoGlobe | Made in this project (chrono/tools/setka, Blender Cycles; every shape, the wood and the letters are computed b | 360×360, 5 KB | chrono/src/setka (ChronoGlobe, 8 класс, сетка связей) |
+| Сетка: выдвинутый ящик нижнего яруса, пустой | ChronoGlobe | Made in this project (chrono/tools/setka, Blender Cycles; every shape, the wood and the letters are computed b | 1260×420, 22 KB | chrono/src/setka (ChronoGlobe, 8 класс, сетка связей) |
 | [Light Skin Male Freckles: the fine relief, a normal map made from the small thin](https://static.makehumancommunity.org/assets/assetpacks/skins02.html) · MargaretToigo; the marks of the years ou | MakeHuman Community, asset pack Skins 02 | CC0 1.0 (given at the pack's item) | 737×1679, 214 KB | chrono/src/field3d/room/skin.ts (ChronoGlobe, the skin of the detailed heads near by; tool |
 | [Light Skin Male Freckles: the small changes of tone only, cut out of the head's ](https://static.makehumancommunity.org/assets/assetpacks/skins02.html) · MargaretToigo | MakeHuman Community, asset pack Skins 02 | CC0 1.0 (given at the pack's item) | 737×1679, 64 KB | chrono/src/field3d/room/skin.ts (ChronoGlobe, the skin of the detailed heads near by; tool |
 | Свободный стол: голубой осадок | ChronoGlobe | Made in this project: a frame of its own scene (chrono/src/lomonosov). The only outside part is the pair of ha | 960×540, 39 KB | chrono/src/subjects (ChronoGlobe, школьные предметы) |

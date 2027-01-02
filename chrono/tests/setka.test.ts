@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { faults, groupOf, isGroup, lights, members, MOST, NET, type Net, node, roads } from '../src/setka/net';
 import { CELLS, cellBy, kin, nearest, outer, ROWS } from '../src/setka/table';
 import { TRENDS } from '../src/setka/trend';
+import { lowBy, TIER } from '../src/setka/yarus';
 import { natriy } from '../src/znat/natriy';
 import { byId } from '../src/klass/lessons';
 import { setkaAt } from '../src/open/places';
@@ -38,6 +39,12 @@ describe('таблица', () => {
     expect(lights('Na')).toEqual(['Li', 'Na', 'K', 'Rb', 'Cs', 'Fr']); expect(lights('Cu')).toEqual(['Cu', 'Ag', 'Au', 'Rg']); expect(lights('H')).toEqual(['H']); expect(lights('Ga')).toEqual(['B', 'Al', 'Ga', 'In', 'Tl', 'Nh']);
     for (const n of NET.nodes) { const g = groupOf(n), c = n.cell && cellBy(n.cell.sign); if (g && c?.main) { expect(g.id).toBe(`gr${c.group}`); const all = kin(c).map((x) => x.sign); for (const m of members(g)) expect(all).toContain(m.cell!.sign); } }
     expect(outer(cellBy('He')!)).toBe(2); expect(outer(cellBy('Cl')!)).toBe(7); expect(outer(cellBy('Na')!)).toBe(natriy.cell!.shells.at(-1)); expect(cellBy('Na')!.period).toBe(natriy.cell!.shells.length);
+  });
+  it('в нижнем ярусе недостающие двадцать восемь: вместе с таблицей 118, без повторов', () => {
+    const low = TIER.flatMap((t) => t.cells); expect(TIER.map((t) => [t.cells[0]!.number - 1, t.cells.length])).toEqual(TIER.map((t) => [cellBy(t.after)!.number, 14]));
+    expect([...CELLS, ...low].map((c) => c.number).sort((a, b) => a - b)).toEqual(Array.from({ length: 118 }, (_, i) => i + 1)); expect(new Set([...CELLS, ...low].map((c) => c.sign)).size).toBe(118);
+    for (const c of low) { expect(c.one.length, c.name).toBeLessThanOrEqual(64); expect(/[—–]/.test(c.one)).toBe(false); if (c.to) expect(node(c.to), c.to).toBeTruthy(); }
+    expect(lowBy('Md')!.number).toBe(101); for (const s of [seats.l, seats.p]) expect(s.low).toBeGreaterThan(s.case[3]!);
   });
   it('палец находит ближайшую клетку', () => { expect(nearest(.5, 2.5)!.sign).toBe('Na'); expect(nearest(2.4, 4.7)!.sign).toBe('Ga'); expect(nearest(3.5, .4)).toBeUndefined(); });
   it('числа семьи те же, что в карточке натрия, и у каждой семьи есть источник', () => {

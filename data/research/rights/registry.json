@@ -1,8 +1,8 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 440,
-  "open": 440,
+  "pictures": 441,
+  "open": 441,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
@@ -1651,6 +1651,22 @@
    "w": 360,
    "h": 360,
    "kb": 5,
+   "status": "open"
+  },
+  {
+   "key": "setka-tray",
+   "file": "chrono/src/setka/plates/tray.webp",
+   "used": [
+    "chrono/src/setka (ChronoGlobe, 8 класс, сетка связей)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/setka, Blender Cycles; every shape, the wood and the letters are computed by the project's own scripts, no outside pictures or models)",
+   "title": "Сетка: выдвинутый ящик нижнего яруса, пустой",
+   "year": "2027",
+   "use": "chronoglobe",
+   "w": 1260,
+   "h": 420,
+   "kb": 22,
    "status": "open"
   },
   {
