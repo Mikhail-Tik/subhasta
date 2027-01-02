@@ -77,7 +77,7 @@ void main() { vec3 c = vec3(0.); float n = noise(vec2(time * 3.1, P.y * 60.)) - 
   if (!fixed) calm = new Calm(renderer.getContext() as WebGL2RenderingContext, { resize, pixels: CALM_PIXELS_4X, signal });
   resize(); addEventListener('resize', resize, { signal }); root.append(renderer.domElement);
 
-  let aside = 0; const M = new T.Matrix4(), M2 = new T.Matrix4(), rot = new T.Matrix4(), ring = new T.Vector3(), g = new T.Vector3(), end = new T.Vector3(), side = new T.Vector3(), call = { metal: 0, oxygen: 0 };
+  let aside = 0; const M = new T.Matrix4(), M2 = new T.Matrix4(), rot = new T.Matrix4(), ring = new T.Vector3(), g = new T.Vector3(), end = new T.Vector3(), side = new T.Vector3(), away = new T.Vector3(), call = { metal: 0, oxygen: 0 };
   /* взгляд идёт за делом: к цели тянет пружина, а сама цель едет вместе с сосудом */
   const eye = { at: new T.Vector3(), atV: new T.Vector3(), fov: 30, fovV: 0, born: false }, want = { at: new T.Vector3(), fov: 30 }, tmp = new T.Vector3(), tmp2 = new T.Vector3();
   const pick = (k: keyof typeof LOOKS, w = 1): void => { const p = root.clientWidth < root.clientHeight ? 2 : 0, [a, f] = [LOOKS[k][p] as T.Vector3, LOOKS[k][p + 1] as number]; tmp2.copy(a).sub(EYE).normalize(); if (w >= 1) { want.at.copy(tmp2); want.fov = f; } else { want.at.lerp(tmp2, w); want.fov += (f - want.fov) * w; } };
@@ -86,7 +86,7 @@ void main() { vec3 c = vec3(0.); float n = noise(vec2(time * 3.1, P.y * 60.)) - 
   function gaze(s: Score, dt: number): void {
     const w = s.seen.way, p = s.phase;
     if (p === 'self') pick('self'); else if (p === 'seal') pick('seal'); else if (p === 'hang') { pick('seal'); pick('hang', ease(w * 1.5)); along(.30); } else if (p === 'even' || p === 'same') pick('hang');
-    else if (p === 'carry' || p === 'back') { pick('hang'); pick('fire', ease((w - .12) / .80)); along(.42 * Math.sin(Math.PI * clamp(w))); } else if (p === 'burn') { pick('fire'); want.fov *= 1 - .24 * ease(s.since / 2.2); want.at.lerp(tmp2.copy(v(WORLD.heated)).setZ(WORLD.heated[2] + .02).sub(EYE).normalize(), .8 * ease(s.since / 2.2)); } else if (p === 'guess') pick('arc'); else pick(p === 'crack' ? 'crack' : 'hang');
+    else if (p === 'carry' || p === 'back') { pick('hang'); pick('fire', ease((w - .12) / .80)); along(.42 * Math.sin(Math.PI * clamp(w))); } else if (p === 'burn') { pick('fire'); want.fov *= 1 - .24 * ease(s.since / 2.2); want.at.lerp(tmp2.copy(v(WORLD.heated)).setZ(WORLD.heated[2] + .02).sub(EYE).normalize(), .8 * ease(s.since / 2.2)); } else if (p === 'guess') { pick('fire'); pick('arc', ease((s.since - .45) / .9)); } else pick(p === 'crack' ? 'crack' : 'hang');
     if (!eye.born) { eye.at.copy(want.at); eye.fov = want.fov; eye.born = true; }
     const K = p === 'seal' && s.since < 3 ? 2.1 : 3.4, n = Math.max(1, Math.ceil(dt * 120)), d = dt / n;
     for (let i = 0; i < n; i++) { tmp.copy(want.at).sub(eye.at).multiplyScalar(K * K).addScaledVector(eye.atV, -2 * K); eye.atV.addScaledVector(tmp, d); eye.at.addScaledVector(eye.atV, d); eye.fovV += ((want.fov - eye.fov) * K * K - 2 * K * eye.fovV) * d; eye.fov += eye.fovV * d; }
@@ -113,8 +113,10 @@ void main() { vec3 c = vec3(0.); float n = noise(vec2(time * 3.1, P.y * 60.)) - 
     shift(pan, tip(1, a, end)); tip(-1, a, end); shift(hook, end);
     const sealing = p === 'self' || p === 'seal', carried = !s.hung && !sealing, first = p === 'hang';
     /* шар */
-    if (carried) globeAt(s, g); else if (sealing) g.copy(STAND); else g.copy(HUNG).add(end); ring.copy(g).add(RING);
-    const lift = carried ? ease(s.hand * 1.2) : 1, kept = p === 'guess' || p === 'back' ? lift : 1, near = first ? 0 : carried ? ease((way - .55) / .45) : 0, left = first ? 1 - ease((way - .1) / .6) : 0, sw = s.hung ? s.swing * .35 : s.swing;
+    if (carried) globeAt(s, g); else if (sealing) g.copy(STAND); else g.copy(HUNG).add(end);
+    /* остывающий сосуд рука уносит и приносит вместе с собой */
+    const out = 1 - s.hand, brought = p === 'guess' || p === 'back' && !s.hung; if (brought) { away.set(.64 * out * out, -.12 * out, .03 * out); g.add(away); } else away.set(.34 * out * out, -.12 * out, -.10 * out); ring.copy(g).add(RING);
+    const lift = carried ? ease(s.hand * 1.2) : 1, kept = brought ? ease(s.hand * 9) : 1, near = first ? 0 : carried ? ease((way - .55) / .45) : 0, left = first ? 1 - ease((way - .1) / .6) : 0, sw = s.hung ? s.swing * .35 : s.swing;
     const look3 = (o: Mesh, from: T.Vector3, show: number): void => { o.visible = show > .003; if (!o.visible) return; hang(o, tmp2.copy(from).add(RING), ring, sw); const u = o.material.uniforms; u.show!.value = show; u.mix_!.value = s.burnt; u.metal!.value = call.metal; u.light!.value = 1; };
     look3(hung, HUNG, sealing ? 0 : (1 - near) * (1 - left) * kept); look3(coal, v(WORLD.heated), near * kept); look3(stood, STAND, first ? left * lift : 0);
     const i = Math.min(SEAL - 2, Math.floor(s.seen.pull * (SEAL - 1))), tu = tail.material.uniforms; tail.visible = body.visible = sealing || first && lift < 1; tu.A!.value = map[`seal-${two(i)}`]; tu.B!.value = map[`seal-${two(i + 1)}`]; tu.mix_!.value = sealing ? s.seen.pull * (SEAL - 1) - i : 1; tu.show!.value = body.material.uniforms.show!.value = sealing ? 1 : 1 - lift;
@@ -123,8 +125,8 @@ void main() { vec3 c = vec3(0.); float n = noise(vec2(time * 3.1, P.y * 60.)) - 
     const up = .028 * Math.max(0, s.seen.pull - .18) ** 1.3, come = sealing ? ease((s.since - (p === 'seal' ? .5 : 99)) / 1.2) : 1 - ease(s.since / .8); grip.visible = (p === 'seal' || first) && come > .004; grip.material.uniforms.show!.value = Math.min(1, come * 3); shift(grip, tmp.set(.09 * (1 - come), -.03 * (1 - come), up + .10 * (1 - come)));
     const q = p === 'crack' ? ease(s.since / 1.2) : p === 'enter' ? 1 - ease((s.since - .35) / 1.1) : 0, d = 1 - s.seen.press; nip.visible = q > .004; nip.material.uniforms.show!.value = Math.min(1, q * 2); shift(nip, tmp.set(.030 * d + .08 * (1 - q), -.012 * d, .020 * d + .09 * (1 - q)).add(end));
     /* рука: два ближних снимка из пути, каждый поставлен туда, где сосуд сейчас */
-    const w = first ? 'A' : 'B', n = FRAMES[w] - 1, x = clamp(way) * n, j = Math.min(n - 1, Math.floor(x)), f = ease((x - j - .38) / .24), out = 1 - s.hand;
-    for (const k of ['A', 'B'] as const) hands[k].forEach((o, m) => { const on = s.hand > .01 && k === w && (m === j && f < 1 || m === j + 1 && f > 0); o.visible = on; if (!on) return; side.copy(ring); side.x += .34 * out * out; side.y -= .12 * out; side.z -= .10 * out; hang(o, tmp2.copy(v(entry(`hand-${k}${m}`).at!)).add(RING), side, 0); o.material.uniforms.show!.value = m === j ? 1 : f; });
+    const w = first ? 'A' : 'B', n = FRAMES[w] - 1, x = clamp(way) * n, j = Math.min(n - 1, Math.floor(x)), f = ease((x - j - .38) / .24);
+    for (const k of ['A', 'B'] as const) hands[k].forEach((o, m) => { const on = s.hand > .01 && k === w && (m === j && f < 1 || m === j + 1 && f > 0); o.visible = on; if (!on) return; side.copy(ring); if (!brought) side.add(away); hang(o, tmp2.copy(v(entry(`hand-${k}${m}`).at!)).add(RING), side, 0); o.material.uniforms.show!.value = m === j ? 1 : f; });
     const ru = room.material.uniforms; ru.darkA!.value = map[`dark-${w}${j}`]; ru.darkB!.value = map[`dark-${w}${j + 1}`]; ru.dk!.value = f; ru.arm!.value = ease(s.hand); ru.near!.value = sealing ? 1 : first ? 1 - ease(way * 2.2) : 0; ru.wick!.value = wick; ru.glow!.value = glow; ru.time!.value = t;
     const fu = flame.material.uniforms; fu.time!.value = t; fu.blow!.value = s.blow; fu.power!.value = wick;
     const su = sparks.material.uniforms; su.time!.value = t; su.size!.value = h / (2 * Math.tan(camera.fov * Math.PI / 360)); su.power!.value = p === 'burn' ? .95 : .35;
