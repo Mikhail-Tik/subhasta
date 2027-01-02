@@ -9097,3 +9097,4 @@
 - Шаг 1 после кадра А. Та же ветка, дополнительно `chrono/src/alkali/{score,pose,fizz}.ts`, `chrono/src/alkali/kalij.css`, `chrono/src/znat/{kaliy,card}.ts`, стили карточки и тесты `alkali`, `znat`. Общие части только для подключения свойств, света, формулы и управления.
 - Сетка по дополнению Михаила. В `chrono/src/znat/thing.ts` у связи появится ключ источника, у калия он обязателен по тесту. Ветка и адреса готовых сцен прежние.
 - Шаг 1б по заданию Михаила. Объединить с устройством металлов из `claude/litiy`, сохранить натрий, литий и сетку. Дополнительно `chrono/src/main.ts` только адрес калия, `chrono/src/alkali/{metal,flame,burst,screen}.ts`, `chrono/src/alkali/plates/kalij/**`, `chrono/tools/alkali/room.py`, `chrono/briefs/himiya-kalij/shag-1b/**`. Шесть правок, запись и проверка только в этой ветке.
+- Капли на стекле преломляют вид комнаты в уже существующем последнем проходе отрисовки. Для этого нужен также `chrono/src/alkali/film.ts`.
