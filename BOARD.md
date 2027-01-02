@@ -9104,3 +9104,4 @@
 - status: claimed · только своя ветка по заданию Михаила, без публикации сайта.
 - files: `chrono/src/tri-metalla/**`, `chrono/tools/alkali/trio.py`, `chrono/src/main.ts` только адрес, `chrono/src/znat/alkali.ts`, `chrono/tests/tri-metalla.test.ts`, `chrono/briefs/tri-metalla/shag-1/**`.
 - accept: три готовых металла за одним стеклом, прогноз про рубидий и объяснение по атомам. Сначала проверка неподвижного кадра рядом с «Эталоном», затем движение.
+- Для новой групповой карточки добавить её в перечень проверяемых вещей `chrono/tests/znat.test.ts` и сверить три прямых адреса с `main.ts`.
