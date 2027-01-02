@@ -44,7 +44,7 @@ export async function faraday(host: HTMLElement) {
   function frame(dt: number) {
     if (!paused) {
       time+=dt;
-      const prior=lesson.stroke, rot=lesson.rotation, roll=lesson.roll;
+      const prior=lesson.stroke, cart=lesson.cart, rot=lesson.rotation, roll=lesson.roll;
       if (speed) lesson.move(speed*dt);
       lesson.tick(dt);
       const dx=lesson.stroke-prior;
@@ -52,11 +52,11 @@ export async function faraday(host: HTMLElement) {
       const spin=lesson.rotation-rot;
       const twist=lesson.roll-roll;
       if (spin || twist>0) sound.motion(25,25+Math.abs(spin||twist)*34,dt,false);
-      else sound.motion(prior,lesson.stroke,dt);
+      else sound.motion(prior+cart,lesson.stroke+lesson.cart,dt,!lesson.onCart);
       delay=(delay+dx)*Math.exp(-dt*23);
       sync?.();
     }
-    return {stroke:lesson.stroke,lift:lesson.lift,rotation:lesson.rotation,turns:lab.coil.turns,reference:lesson.reference,roll:lesson.roll,pole:lab.magnet.pole,angle:lab.needle.angle, bend:Math.min(5,Math.max(-5,-delay*.17)),
+    return {stroke:lesson.stroke,cart:lesson.cart,onCart:lesson.onCart,lift:lesson.lift,rotation:lesson.rotation,turns:lab.coil.turns,reference:lesson.reference,roll:lesson.roll,pole:lab.magnet.pole,angle:lab.needle.angle, bend:Math.min(5,Math.max(-5,-delay*.17)),
       breath:reduced.matches ? 0 : .68*Math.sin(time*1.6)+.13*Math.sin(time*3.2),
       rest:paused || (reduced.matches && !lesson.busy && !speed && !lab.needle.angle && Math.abs(delay)<.001)};
   }

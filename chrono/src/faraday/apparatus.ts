@@ -72,7 +72,7 @@ void main(){
 }`;
 const metalFragment=/* glsl */ `
 varying vec3 p,world,n;
-uniform float pole;
+uniform float pole,cart;
 uniform bool inTube;
 uniform vec3 eye;
 float stripe(float x,float c,float w) {
@@ -80,8 +80,8 @@ float stripe(float x,float c,float w) {
   return exp(-u*u);
 }
 void main(){
-  if(inTube && world.x<4.){
-    float t=(4.-eye.x)/(world.x-eye.x);
+  if(inTube && world.x+cart<4.){
+    float t=(4.-cart-eye.x)/(world.x-eye.x);
     if(length(mix(eye,world,t).yz-vec2(0.,61.))>10.319)discard;
   }
   vec3 nn=normalize(n),v=normalize(eye-world);
@@ -105,7 +105,7 @@ void main(){
   float letter=min(abs(abs(t.x)-.72),abs(t.y+1.34*t.x)*.61);
   if(abs(t.y)<1. && abs(t.x)<1. && p.z>0.)
     painted=mix(painted,vec3(1.,.92,.63),1.-smoothstep(.09,.24,letter));
-  if(inTube) painted*=.58+.42*smoothstep(1.,20.,world.x);
+  if(inTube) painted*=.58+.42*smoothstep(1.,20.,world.x+cart);
   gl_FragColor=vec4(painted,1.);
 }`;
 
@@ -115,7 +115,7 @@ export async function apparatus(signal:AbortSignal) {
   const uniforms={
     eye:{value:new T.Vector3()},front:{value:new T.Vector3()},right:{value:new T.Vector3()},down:{value:new T.Vector3()},
     crop:{value:new T.Vector2()},extent:{value:new T.Vector2()},lens:{value:1},hand:{value:new T.Texture()},
-    roll:{value:0},travel:{value:0},bend:{value:0},breath:{value:0},pole:{value:1},inTube:{value:true},
+    cart:{value:0},roll:{value:0},travel:{value:0},bend:{value:0},breath:{value:0},pole:{value:1},inTube:{value:true},
   };
   const hand=new T.Mesh(shape,new T.ShaderMaterial({uniforms,vertexShader:handVertex,fragmentShader:handFragment,side:T.DoubleSide}));
   hand.frustumCulled=false;
@@ -126,7 +126,8 @@ export async function apparatus(signal:AbortSignal) {
     uniforms.crop.value=c.uv; uniforms.extent.value=c.size;
     uniforms.hand.value=tex;
   }
-  function move(stroke:number,bend:number,breath:number,pole:number,roll:number,lift:number,rotation:number) {
+  function move(stroke:number,bend:number,breath:number,pole:number,roll:number,lift:number,rotation:number,cart:number) {
+    uniforms.cart.value=cart;
     const drive=lift>.5;
     const t=Math.max(0,2*lift-1);
     wheel.foot.visible=drive;

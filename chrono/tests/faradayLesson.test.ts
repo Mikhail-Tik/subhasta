@@ -75,3 +75,33 @@ test('hand power, both signs, no residual current when released',()=>{
   expect(l.lab.needle.angle).toBe(0);
   expect(l.lab.current).toBe(0);
 });
+
+function predict(marks:(-1|0|1)[]) {
+  const l=wheel();
+  l.action(); settle(l);
+  for(const [i,m] of marks.entries()){
+    expect(l.stage).toBe('predict');
+    expect(l.question).toBe(i);
+    expect(l.stroke).toBe(108);
+    l.action();
+    expect(l.busy).toBe(false);
+    l.choose(m); l.action();
+    let moved=false;
+    for(let j=0;j<480 && l.stage==='check';j++){
+      l.tick(1/60);
+      if(i===2){
+        if(l.cart>30) moved=true;
+        expect(l.lab.current).toBeCloseTo(0,8);
+        expect(l.lab.needle.angle).toBeCloseTo(0,8);
+      }
+    }
+    if(i===2) expect(moved).toBe(true);
+    settle(l);
+  }
+  return l;
+}
+test('stop, withdrawal with south inside, rigid cart, actual scores',()=>{
+  expect(predict([0,1,0]).hits).toBe(3);
+  expect(predict([0,-1,0]).hits).toBe(2);
+  expect(predict([1,0,-1]).hits).toBe(0);
+});

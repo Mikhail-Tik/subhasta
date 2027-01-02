@@ -1,7 +1,7 @@
 import { Experiment, limit, outer } from './induction';
 
 export type Mark=-1|0|1;
-type Stage='wake'|'mark'|'turn'|'try'|'single'|'pass'|'more'|'double'|'hold'|'switch'|'generator';
+type Stage='wake'|'mark'|'turn'|'try'|'single'|'pass'|'more'|'double'|'hold'|'switch'|'generator'|'setup'|'predict'|'check'|'end';
 const ease=(t:number)=>t*t*(3-2*t);
 
 export class Lesson {
@@ -12,6 +12,11 @@ export class Lesson {
   target=0;
   roll=0;
   reference=0;
+  cart=0;
+  question=0;
+  hits=0;
+  private result=0;
+  get onCart(){ return this.question===2 && (this.stage==='predict'||this.stage==='check'); }
   lift=0;
   rotation=0;
   private arc=0;
@@ -26,10 +31,22 @@ export class Lesson {
   private elapsed=0;
 
   get busy(){ return !!this.queue.length; }
-  get marking(){ return this.stage==='mark'; }
+  get marking(){ return this.stage==='mark' || this.stage==='predict'; }
   get cue():[string,string?,string?] {
     const load='Сопротивление цепи одинаковое';
     switch(this.stage){
+      case 'setup': return [this.question===1?'Повернём магнит другим полюсом':''];
+      case 'predict':
+      case 'check': {
+        const checking=this.stage==='check';
+        const prompts=['Магнит оставили внутри. Куда пойдёт стрелка?',
+          'Внутри южный полюс. Куда качнётся стрелка, если вынуть магнит?',
+          'Магнит и катушка едут вместе. Что покажет стрелка?'];
+        const actions=['Оставить внутри','Вынуть магнит','Прокатить вместе'];
+        return [prompts[this.question],(this.question+1)+' из 3 · '+(checking?'Сравни с меткой':'Поставь метку на стекле'),
+          checking || this.mark===undefined?undefined:actions[this.question]];
+      }
+      case 'end': return [''];
       case 'single': return ['Запомни размах стрелки',load,'Вдвинуть ровно'];
       case 'pass': return [this.lab.coil.turns===87?'Отметим крайнее положение':'Сравни с тонкой чертой',load];
       case 'more': return ['Что изменится, если добавить витки?',load,'Удвоить витки'];
@@ -50,11 +67,18 @@ export class Lesson {
       case 'try': return [this.entered?'Верни магнит к краю катушки':'Вдвинь магнит и сравни с меткой'];
     }
   }
-  choose(mark:Mark) { if(this.marking) this.mark=mark; }
+  choose(mark:Mark) { if(this.stage==='predict' && (this.stroke!==108 || this.lab.needle.angle)){
+      this.slide(108);
+      this.run(.8,t=>{ if(t===1) this.mark=mark; });
+      this.stage='setup';
+    } else if(this.marking) this.mark=mark; }
   move(dx:number) {
     if(this.busy) return;
     if(this.cranking) this.spin(dx/38);
-    else this.target=limit(this.target+dx);
+    else {
+      this.target=limit(this.target+dx);
+      if(this.stage==='predict') this.mark=undefined;
+    }
   }
   spin(angle:number) {
     if(!this.cranking) return;
@@ -67,7 +91,7 @@ export class Lesson {
   private slide(x:number) {
     const from=this.stroke;
     if(Math.abs(x-from)>.01)
-      this.run(.25+Math.abs(x-from)/143,t=>this.target=from+(x-from)*ease(t));
+      this.run(.25+Math.abs(x-from)/143,t=>this.target=t===1?x:from+(x-from)*ease(t));
   }
   private flip() {
     this.slide(outer);
@@ -89,8 +113,36 @@ export class Lesson {
     this.run(1.7,t=>this.target=136*(1-t));
     this.run(.5,()=>{});
   }
+  private prepare() {
+    this.stage='setup';
+    this.mark=undefined;
+    const {magnet,coil}=this.lab;
+    if(this.question===0){
+      magnet.strength=1;
+      magnet.pole=1;
+      magnet.tip=outer-17;
+      coil.turns=87;
+      this.lab.step(0);
+      this.run(1.4,t=>this.lift=1-ease(t));
+    }
+    if(this.question===1) this.flip();
+    // Each trial starts after an observed insertion and a quiet needle.
+    const from=this.question===1 ? outer : this.stroke;
+    this.run(1.4,t=>this.target=t===1?108:from+(108-from)*ease(t));
+    this.run(.78,()=>{});
+  }
+  private verify() {
+    this.stage='check';
+    this.result=0;
+    if(this.question===0) this.run(2.6,()=>{});
+    if(this.question===1) this.slide(outer);
+    if(this.question===2) this.run(3.4,t=>this.cart=Math.round(32768*Math.sin(Math.PI*t)**2)/1024);
+    this.run(1.4,()=>{});
+  }
   action() {
     if (this.busy) return;
+    if(this.cranking && this.spun) this.prepare();
+    if(this.stage==='predict' && this.mark!==undefined) this.verify();
     if(this.stage==='hold' && this.reversals>=2){
       this.stage='switch';
       this.slide(outer);
@@ -128,12 +180,27 @@ export class Lesson {
     if(this.cranking) {
       // Fundamental harmonic of the field normal to the turns.
       magnet.strength=Math.cos(this.rotation);
-    } else magnet.tip=this.stroke-17;
+    } else {
+      this.lab.coil.mouth=this.cart;
+      magnet.tip=this.stroke-17+this.cart;
+    }
     this.lab.step(dt);
     if(this.stage==='pass' && this.lab.coil.turns===87 && dx>0)
       this.reference=Math.min(this.reference,needle.angle);
+    if(this.stage==='check' && Math.abs(this.lab.current)>Math.abs(this.result))
+      this.result=this.lab.current;
     if(this.busy) return;
     switch(this.stage){
+      case 'setup': this.stage='predict'; break;
+      case 'check':
+        if(this.mark===Math.sign(this.result*needle.sensitivity)) this.hits++;
+        this.mark=undefined;
+        if(++this.question<3) this.prepare();
+        else {
+          this.cart=0;
+          this.stage='end';
+        }
+        break;
       case 'wake':
         if(this.stroke>=64) this.entered=true;
         if(this.entered && this.stroke>37 && !needle.angle) this.stopped=true;

@@ -6,6 +6,7 @@ import portrait from './portrait.webp?url&no-inline';
 
 import palm from './palm.webp?url&no-inline';
 import { optics } from './camera';
+import { carriage } from './cart';
 import { apparatus } from './apparatus';
 
 const vertexShader = /* glsl */ `
@@ -18,7 +19,8 @@ const fragmentShader = /* glsl */ `
 varying vec2 ndc;
 uniform sampler2D room;
 uniform vec2 span, size;
-uniform vec2 center,wickAt,wrist;
+uniform vec2 center,wickAt,wrist,shift,axis,mouth;
+uniform float cart;
 uniform vec3 eye, front, right, down;
 uniform float lens, angle, reference, zero, extra;
 vec2 imageUV(vec2 p) { return vec2(p.x,1.-p.y); }
@@ -76,6 +78,17 @@ void main() {
   vec2 uv=.5+local/size;
   vec2 p=local;
   vec3 ray=front+(p.x*right+p.y*down)/lens;
+  // Shift the bench plane along the projected rail. Preserve the lamp
+  // and instrument. The slack between winding and terminals bends.
+  if(cart!=0.){
+    vec2 relative=p-mouth;
+    float y=dot(relative,vec2(-axis.y,axis.x));
+    float scale=lens>2.?1.65:1.;
+    float fixedPart=smoothstep(.057,.099,-y/scale);
+    float base=1.-smoothstep(.136,.208,y/scale);
+    float sides=1.-smoothstep(.246,.323,abs(dot(relative,axis)/scale+.123));
+    uv+=shift/size*(1.-fixedPart)*base*sides;
+  }
   vec3 c=texture2D(room, imageUV(uv)).rgb;
   if(extra>0.) c=winding(c,ray);
   c=dial(c,ray);
@@ -91,7 +104,7 @@ void main() {
   gl_FragColor=vec4(c,1.);
 }`;
 
-type Frame = {stroke:number; lift:number; rotation:number; turns:number; reference:number; bend:number; breath:number; angle:number; pole:number; roll:number; rest:boolean};
+type Frame = {stroke:number; cart:number; onCart:boolean; lift:number; rotation:number; turns:number; reference:number; bend:number; breath:number; angle:number; pole:number; roll:number; rest:boolean};
 export async function view(root: HTMLElement, signal: AbortSignal, advance: (dt: number)=>Frame) {
   const renderer = new T.WebGLRenderer({ alpha: false, antialias: true, powerPreference: 'low-power' });
   const canvas = renderer.domElement;
@@ -103,12 +116,13 @@ export async function view(root: HTMLElement, signal: AbortSignal, advance: (dt:
   const textures=(vertical:boolean)=>Promise.all((vertical?[portrait,palm]:[bench,grip]).map(u=>loader.loadAsync(u)));
   const [[room,hand],rig]=await Promise.all([textures(c.tall),apparatus(signal)]);
   let skin=hand;
+  const cart=carriage();
   const span=new T.Vector2();
   function projection() {
-    return {size:c.plate,eye:c.eye,front:c.front,right:c.right,down:c.down,
+    return {axis:c.axis,mouth:c.project(0,0,61),size:c.plate,eye:c.eye,front:c.front,right:c.right,down:c.down,
       lens:c.lens,center:c.dial,wickAt:c.wick};
   }
-  const uniforms={reference:{value:0},extra:{value:0},zero:{value:0},angle:{value:0},wrist:{value:new T.Vector2()}};
+  const uniforms={shift:{value:new T.Vector2()},cart:{value:0},reference:{value:0},extra:{value:0},zero:{value:0},angle:{value:0},wrist:{value:new T.Vector2()}};
   const fields={...uniforms,room:{value:room},span:{value:span}};
   function setup() {
     for(const [name,value] of Object.entries(projection())) Object.assign(fields,{[name]:{value}});
@@ -119,7 +133,7 @@ export async function view(root: HTMLElement, signal: AbortSignal, advance: (dt:
   const surface = new T.Mesh(new T.PlaneGeometry(2,2), material);
   surface.frustumCulled=false;
   surface.renderOrder=-2;
-  scene.add(surface,rig.hand,rig.magnet,rig.wheel.foot,...rig.wheel.lights);
+  scene.add(surface,cart.body,rig.hand,rig.magnet,rig.wheel.foot,...rig.wheel.lights);
   const calm = new Calm(renderer.getContext() as WebGL2RenderingContext, {resize,signal,pixels:CALM_PIXELS_4X});
   function resize() {
     const w=root.clientWidth, h=root.clientHeight;
@@ -151,13 +165,16 @@ export async function view(root: HTMLElement, signal: AbortSignal, advance: (dt:
   }
   function draw(dt:number) {
     const state=advance(dt);
+    cart.move(state.cart,state.onCart);
+    uniforms.cart.value=state.cart;
+    uniforms.shift.value=c.project(0,0,61).sub(c.project(-state.cart,0,61));
     uniforms.zero.value=c.zero;
     uniforms.reference.value=state.reference;
     uniforms.extra.value=state.turns>87?1:0;
     uniforms.angle.value=c.zero+state.angle;
     uniforms.wrist.value=state.lift>.5 ? c.project(99+980*(1-state.lift),0,0)
-      : c.project(230-state.stroke+state.lift*980,-50,0);
-    rig.move(state.stroke,state.bend,state.breath,state.pole,state.roll,state.lift,state.rotation);
+      : c.project(230-state.stroke-state.cart+state.lift*980,-50,0);
+    rig.move(state.stroke+state.cart,state.bend,state.breath,state.pole,state.roll,state.lift,state.rotation,state.cart);
     renderer.render(scene,c.camera);
     if (!root.dataset.ready) root.dataset.ready='true';
     return state;
@@ -177,7 +194,7 @@ export async function view(root: HTMLElement, signal: AbortSignal, advance: (dt:
   signal.addEventListener('abort',()=>{
     renderer.setAnimationLoop(null);
     surface.geometry.dispose(); material.dispose();
-    fields.room.value.dispose(); skin.dispose(); rig.dispose();
+    fields.room.value.dispose(); skin.dispose(); rig.dispose(); cart.dispose();
     calm.dispose(); renderer.dispose();
   }, {once:true});
   return {canvas, point, span, get lens(){return c}, wake:()=>calm.wake()};
