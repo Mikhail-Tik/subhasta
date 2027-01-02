@@ -56,15 +56,16 @@ export async function setka(host: HTMLElement): Promise<void> {
   let way: 'l' | 'p' = 'l', size = { w: 1, h: 1, x: 0, y: 0 };
   const lits = new Map<string, HTMLElement>();
   function lay(): void {
-    const W = root.clientWidth, H = root.clientHeight; way = W < H ? 'p' : 'l';
+    const W = root.clientWidth, H = root.clientHeight; way = W < H ? 'p' : 'l'; root.dataset.way = way;
     const s = PLATES[way], [x0, y0, x1, y1] = s.case as [number, number, number, number], ratio = s.aspect;
     let h: number, x: number, y: number;
     if (way === 'p') {
-      const top = Math.max(150, H * .2), foot = Math.max(176, H * .235);
+      const top = Math.max(150, H * .2), foot = parseFloat(getComputedStyle(root).fontSize) * 14.2;
       const w = Math.min(W * .965 / (x1 - x0), (H - top - foot) / (y1 - y0) * ratio); h = w / ratio;
       x = W / 2 - (x0 + x1) / 2 * w; y = top + (H - top - foot - (y1 - y0) * h) / 2 - y0 * h;
       if (y > 0) y = 0;
-    } else { h = Math.max(H, W / ratio / 1.06); x = W / 2 - h * ratio / 2; y = (H - h) * .5; }
+    } else { h = Math.min(Math.max(H, W / ratio), H * 1.25); x = W / 2 - h * ratio / 2; y = (H - h) * .5; }
+    root.classList.toggle('is-wide', h * ratio < W - 1); root.style.setProperty('--edge', `${x + x1 * h * ratio}px`);
     size = { w: h * ratio, h, x, y };
     for (const [k, v] of Object.entries({ left: x, top: y, width: size.w, height: h })) room.style.setProperty(k, `${v}px`);
     if (dark.dataset.way !== way) { dark.dataset.way = way; dark.src = s.dark; root.style.setProperty('--lit', `url("${s.lit}")`); root.dataset.way = way; }

@@ -11,6 +11,8 @@
 
 /* ── комната и ящик ── */
 .st-room{position:absolute;transition:transform .7s var(--ease);transform-origin:50% 50%}
+/* экран шире картины: края уходят в темноту */
+.st.is-wide .st-room::before{content:'';position:absolute;z-index:1;inset:0 -1px;pointer-events:none;background:linear-gradient(90deg,#120b08,#120b0800 10%,#120b0800 90%,#120b08)}
 .st-dark{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}
 .st[data-ready] .st-dark{opacity:1}
 .st-glow{position:absolute;pointer-events:none;opacity:0;transition:opacity .6s .3s}.st[data-ready] .st-glow{opacity:1}
@@ -80,9 +82,9 @@
 .st-back{position:absolute;z-index:6;display:flex!important;align-items:center;gap:.35em;min-height:44px;left:max(14px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));padding-right:14px!important;text-shadow:0 0 .8em #000,0 0 .3em #000}
 
 /* ── стоя: телефон ── */
-.st[data-way=p]{font-size:clamp(14px,3.95vw,22px)}
+.st[data-way=p]{font-size:clamp(14px,3.95vw,18px)}
 .st[data-way=p] .st-room::after{content:'';position:absolute;inset:auto 0 -45vh;height:calc(45vh + 15%);background:linear-gradient(#120b0800,#120b08 24%)}
-.st[data-way=p] .st-say{inset:auto max(1.35em,env(safe-area-inset-right)) max(1.3em,env(safe-area-inset-bottom)) 1.35em;height:13.2em;display:flex;flex-direction:column}.st[data-way=p] .st-say .st-go{margin-top:auto;padding-top:.6em}
+.st[data-way=p] .st-say{inset:auto max(1.35em,env(safe-area-inset-right)) max(1.3em,env(safe-area-inset-bottom)) 1.35em;height:12.6em;display:flex;flex-direction:column}.st[data-way=p] .st-say .st-go{margin-top:auto;padding-top:.6em}
 .st[data-way=p]:not([data-view=table]) .st-dusk{opacity:.95}.st[data-way=p]:not([data-view=table]) .st-room{transform:scale(1.12)}
 .st[data-way=p] .st-page{inset:0;padding:max(58px,calc(env(safe-area-inset-top) + 50px)) 1.35em max(1em,env(safe-area-inset-bottom))}
 .st[data-way=p] .st-kin{--tile:3.7em}
@@ -90,14 +92,14 @@
 .st[data-way=p] .st-door::after{content:'';position:absolute;inset:0;background:linear-gradient(#0c070599,#0c070500 30%,#0c070500 62%,#0c0705)}
 .st[data-way=p] .st-door+.st-who{margin-top:1em}
 /* ── лёжа: ящик отходит влево, страница справа ── */
-.st[data-way=l] .st-say{right:max(3vw,env(safe-area-inset-right));top:50%;transform:translateY(-50%);width:25vw}
+.st[data-way=l] .st-say{left:calc(var(--edge) + 2.1em);right:max(1.6vw,env(safe-area-inset-right));top:50%;transform:translateY(-50%);max-width:24em}
 .st[data-way=l]:not([data-view=table]) .st-room{transform:translateX(-22vw) scale(1.04)}
 .st[data-way=l] .st-page{inset:0 0 0 auto;width:min(46vw,46em);padding:2.2em max(3vw,env(safe-area-inset-right)) 1.4em 2.4em;background:linear-gradient(90deg,#0f090700,#0f0907f2 5%,#0f0907fa 30%)}
 .st[data-way=l] .st-kin{--tile:3.9em}
 .st[data-way=l] .st-door{height:21vh;border-radius:4px;margin-bottom:1em}
 .st[data-way=l] .st-page[data-of=thing]{padding-top:1.6em}.st[data-way=l] .st-who{--tile:4.8em}.st[data-way=l] .st-one{margin-top:.55em!important}.st[data-way=l] .st-page[data-of=thing] .st-go{margin-top:.75em}.st[data-way=l] .st-page h3{margin-top:1em}
-.st[data-way=l] .st-roads{--tile:2.55em}.st[data-way=l] .st-roads button{min-height:48px;padding:.3em 0}.st[data-way=l] .st-roads b{font-size:1.28em}.st[data-way=l] .st-roads em{margin-top:.05em}
-@media (max-height:480px) and (min-aspect-ratio:1/1){.st{font-size:12.5px}.st[data-way=l] .st-page{width:54vw;padding-top:1em}.st[data-way=l] .st-say{width:26vw}.st-main,.st-soft{min-height:44px}}
+.st[data-way=l] .st-roads{--tile:2.55em}.st[data-way=l] .st-roads button{min-height:48px;padding:.3em 0}.st[data-way=l] .st-roads .st-word b{font-size:1.28em}.st[data-way=l] .st-roads em{margin-top:.05em}
+@media (max-height:480px) and (min-aspect-ratio:1/1){.st{font-size:12.5px}.st[data-way=l] .st-page{width:54vw;padding-top:1em}.st-back span{display:none}.st[data-way=l] .st-say{left:calc(var(--edge) + 1.5em)}.st-main,.st-soft{min-height:44px}}
 
 /* ── сцена ── */
 .st-scene{position:absolute;inset:0;z-index:9}
