@@ -14,16 +14,22 @@ export const DOORS: Readonly<Record<string, Door>> = {
   gonets: { picture: gonets, focus: '52% 50%', go: 'В дорогу' },
 };
 
+const size = (e: HTMLElement): { iw: number; ih: number } => (e instanceof HTMLImageElement && e.naturalWidth ? { iw: e.naturalWidth, ih: e.naturalHeight } : { iw: 1200, ih: 600 });
 /** Возвращает «уйти из сцены». `gone` — когда всё село на место, `out` — человек просит уйти сам. */
 export function door(root: HTMLElement, id: string, from: HTMLElement, quiet: boolean, gone: () => void, out: () => void): () => void {
   const scene = SCENES[id], d = DOORS[id]!, off = new AbortController(), { signal } = off, r = from.getBoundingClientRect(), W = innerWidth, H = innerHeight;
   const box = document.createElement('div'); box.className = 'st-scene';
-  box.innerHTML = `<img src="${d.picture}" alt="" style="object-position:${d.focus}"><div class="st-stage"></div><button class="st-x" aria-label="Назад к сетке"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="st-after" hidden><button class="st-main">Назад к сетке</button></div>`;
+  box.innerHTML = `<img src="${d.picture}" alt=""><div class="st-stage"></div><button class="st-x" aria-label="Назад к сетке"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="st-after" hidden><button class="st-main">Назад к сетке</button></div>`;
   root.append(box);
   const img = box.querySelector('img')!, host = box.querySelector<HTMLElement>('.st-stage')!, after = box.querySelector<HTMLElement>('.st-after')!;
-  const shut = `inset(${Math.max(0, r.top)}px ${Math.max(0, W - r.right)}px ${Math.max(0, H - r.bottom)}px ${Math.max(0, r.left)}px)`;
+  /* одна и та же картинка: в двери она обрезана по-своему, на весь экран по-своему. Слой целой картинки переезжает из одного места в другое */
+  const { iw, ih } = size(from), [fx, fy] = d.focus.split(' ').map((v) => parseFloat(v) / 100) as [number, number], sF = Math.max(W / iw, H / ih), sD = Math.max(r.width / iw, r.height / ih), k = sD / sF;
+  const L = (W - iw * sF) * fx, T = (H - ih * sF) * fy, l = r.left + (r.width - iw * sD) * fx, t = r.top + (r.height - ih * sD) * fy;
+  img.style.cssText = `left:${L}px;top:${T}px;width:${iw * sF}px;height:${ih * sF}px`;
+  const cut = (x0: number, y0: number, x1: number, y1: number, q: number, ox: number, oy: number): string => `inset(${(y0 - oy) / q}px ${iw * sF - (x1 - ox) / q}px ${ih * sF - (y1 - oy) / q}px ${(x0 - ox) / q}px)`;
+  const shut: Keyframe = { transform: `translate(${l - L}px,${t - T}px) scale(${k})`, clipPath: cut(r.left, Math.max(0, r.top), r.right, Math.max(0, r.bottom), k, l, t) }, full: Keyframe = { transform: 'none', clipPath: cut(0, 0, W, H, 1, L, T) };
   const ms = quiet ? 1 : 620, opts: KeyframeAnimationOptions = { duration: ms, easing: 'cubic-bezier(.3,.05,.15,1)', fill: 'both' };
-  img.animate([{ clipPath: shut }, { clipPath: 'inset(0)' }], opts);
+  img.animate([shut, full], opts);
   box.querySelector<HTMLElement>('.st-x')!.onclick = out; after.querySelector('button')!.onclick = out;
   const over = (e: SceneEnd | undefined): void => { if (e?.done) after.hidden = false; else if (e) out(); };
   let frame: HTMLIFrameElement | undefined;
@@ -43,7 +49,7 @@ export function door(root: HTMLElement, id: string, from: HTMLElement, quiet: bo
   return () => {
     off.abort(); after.hidden = true; host.classList.remove('is-on'); frame?.dispatchEvent(new Event('release'));
     const fade = quiet ? 1 : 360;
-    setTimeout(() => { frame?.remove(); void img.animate([{ clipPath: 'inset(0)' }, { clipPath: shut }], opts).finished.then(() => { box.remove(); gone(); }); }, host.childElementCount ? fade : 0);
+    setTimeout(() => { frame?.remove(); void img.animate([full, shut], opts).finished.then(() => { box.remove(); gone(); }); }, host.childElementCount ? fade : 0);
     box.classList.add('is-leaving');
   };
 }

@@ -9,7 +9,7 @@ import { natriy } from '../znat/natriy';
 import type { Thing } from '../znat/thing';
 import { nb } from '../klass/html';
 import { CELLS, type Cell, cellBy, kin, nearest, outer } from './table';
-import { groupOf, isGroup, members, node, type Node, nodeOf, roads, sourcesOf, TABLE } from './net';
+import { allRoads, groupOf, isGroup, members, MOST, node, type Node, nodeOf, type Road, roads, sourcesOf, TABLE } from './net';
 import { TRENDS } from './trend';
 import { door, DOORS } from './door';
 import seats from './case.json';
@@ -109,7 +109,14 @@ export async function setka(host: HTMLElement): Promise<void> {
       <div class="st-who">${tile(n, c?.cell?.mass)}<div><h2 tabindex="-1">${n.name}</h2><p class="st-kind">${n.subject}${n.cell ? `, ${c?.kind.split(',')[0]!.toLowerCase() ?? groupOf(n)?.name.toLowerCase() ?? 'элемент'}` : n.kind === 'человек' ? '' : `, ${n.kind}`}</p></div></div>
       <p class="st-one">${nb(n.one)}</p>
       <div class="st-go">${d ? `<button class="st-main" data-scene="${n.scene}">${d.go}${ON}</button>` : n.budet ? '<span class="st-only">Опыт скоро</span>' : ''}${c ? `<button class="st-soft" data-card="${n.id}">Нужно знать</button>` : ''}</div>
-      <h3>С чем связано</h3><ul class="st-roads">${ways.map((r) => `<li><button ${isGroup(r.to) ? `data-family="${r.to.id}"` : r.to.id === TABLE ? 'data-table' : `data-thing="${r.to.id}"`}>${tile(r.to)}<span class="st-word"><b>${r.to.name}</b><em>${nb(r.why)}</em></span>${r.to.subject !== n.subject ? `<span class="st-sub">${r.to.subject}</span>` : ''}${ON}</button></li>`).join('')}</ul>${sources(n.src)}`;
+      <h3>С чем связано</h3><ul class="st-roads">${ways.map(road(n)).join('')}</ul>${allRoads(n).length > ways.length ? `<button class="st-rest" data-rest="${n.id}">Ещё связи</button>` : ''}${sources(n.src)}`;
+  }
+  const road = (n: Node) => (r: Road): string => `<li><button ${isGroup(r.to) ? `data-family="${r.to.id}"` : r.to.id === TABLE ? 'data-table' : `data-thing="${r.to.id}"`}>${tile(r.to)}<span class="st-word"><b>${r.to.name}</b><em>${nb(r.why)}</em></span>${r.to.subject !== n.subject ? `<span class="st-sub">${r.to.subject}</span>` : ''}${ON}</button></li>`;
+  /* следующие пять встают на место прежних: больше пяти сразу не видно */
+  function rest(b: HTMLElement): void {
+    const n = node(b.dataset.rest!)!, five = roads(n), all = [...five, ...allRoads(n).filter((r) => !five.some((x) => x.to.id === r.to.id))], from = (+(b.dataset.at ?? 0) + MOST) % (Math.ceil(all.length / MOST) * MOST);
+    const list = page.querySelector<HTMLElement>('.st-roads')!; list.innerHTML = all.slice(from, from + MOST).map(road(n)).join(''); b.dataset.at = String(from); b.textContent = from + MOST < all.length ? 'Ещё связи' : 'Сначала';
+    if (!calm()) [...list.children].forEach((e, i) => e.animate([{ opacity: 0, transform: 'translateX(14px)' }, { opacity: 1, transform: 'none' }], { duration: 320, delay: 30 * i, easing: EASE, fill: 'backwards' }));
   }
 
   /* ── дорога: стопка видов и стопка браузера идут вместе ── */
@@ -180,6 +187,7 @@ export async function setka(host: HTMLElement): Promise<void> {
     else if (d.family) go({ at: 'family', id: d.family, own: now().at === 'thing' ? (now() as { id: string }).id : picked && nodeOf(picked)?.id });
     else if ('table' in d) go({ at: 'table' });
     else if (d.scene) enter(d.scene);
+    else if (d.rest) rest(b);
     else if (d.card) facts.show(CARDS[d.card]!, b);
   });
 
