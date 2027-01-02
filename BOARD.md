@@ -8527,7 +8527,7 @@
 
 ### G-14 P1 Гонец · вид дороги при выезде из лагеря
 - status: claimed
-- note: после трёх проб остановился на части А. Код `f62c1dae`, [кадры и сравнение](chrono/briefs/gonets-vid/shag-1/README.md). Кадр уступает образцу по материалам и силуэтам. Михаил дал шаг 1б от 21f572ff. Сначала конь, дорога и трава, затем проверка, движение и карточка.
+- note: после трёх проб остановился на части А. Код `f62c1dae`, [кадры и сравнение](chrono/briefs/gonets-vid/shag-1/README.md). Кадр уступает образцу по материалам и силуэтам. По заданию Михаила [шаг 1б от 21f572ff](chrono/briefs/gonets-vid/shag-1b/README.md) на просмотре. Галоп со звуком, карточка и пять сравнений в своей ветке. Обе проверки urok прошли. Дистанция восемь метров выдержана только для пешего строя. До ответа Михаила остановился, без слияния.
 - owner: Codex · 2027-01-02 UTC
 - branch: codex/gonets-vid · по указанию Михаила только в свою ветку
 - files: `chrono/src/field3d/courier/**`, `chrono/src/znat/kon.ts`, одна запись в списке карточек `chrono/tests/znat.test.ts`, `chrono/tests/courier-vid.test.ts`, `chrono/tools/courier-vid.mjs`, `chrono/briefs/gonets-vid/shag-1/**`, `chrono/briefs/gonets-vid/shag-1b/**`.
