@@ -15,7 +15,14 @@ export function atom(shells: readonly number[]): string {
 }
 export const cellOf = (t: Thing): string => (t.cell ? `<span class="zn-cell"><i>${t.cell.number}</i><b>${t.cell.sign}</b><small>${t.cell.mass}</small></span>` : '');
 
-export function card(root: HTMLElement, act: { open?: () => void; close?: () => void } = {}) {
+const terms = {
+  '2K': { key: 'K', label: 'Показать калий' },
+  '2KOH': { key: 'KOH', label: 'Показать щёлочь, гидроксид калия' },
+  'H₂↑': { key: 'H2', label: 'Показать пузырьки водорода' },
+} as const;
+type FormulaKey = typeof terms[keyof typeof terms]['key'];
+
+export function card(root: HTMLElement, act: { open?: () => void; close?: () => void; formula?: (key: FormulaKey) => void } = {}) {
   const box = el('<aside class="zn" role="dialog" aria-label="Что нужно знать" hidden></aside>'); root.append(box);
   let now: Thing | undefined, from: HTMLElement | undefined, shown = false;
   const source = (t: Thing, k: string): string => `<a class="zn-src" href="${t.sources[k]!.url}" target="_blank" rel="noopener">${t.sources[k]!.name}</a>`;
@@ -23,18 +30,31 @@ export function card(root: HTMLElement, act: { open?: () => void; close?: () => 
 
   function must(t: Thing): void {
     const { figures, formula, lines } = t.must;
+    const equation = t.id === 'kaliy' && act.formula ? formula?.text.split(' ').map((part) => {
+      const term = terms[part as keyof typeof terms];
+      return term ? `<button data-formula="${term.key}" aria-label="${part}. ${term.label}">${part}</button>` : part;
+    }).join(' ') : formula?.text;
     box.dataset.layer = 'must'; box.classList.remove('has-src');
     box.innerHTML = `${head(t, false)}<div class="zn-body">
       <div class="zn-figures">${figures.map((f) => `<div><b>${f.value}</b><i>${f.unit}</i><p>${f.means}</p>${source(t, f.src)}</div>`).join('')}</div>
-      ${formula ? `<div class="zn-formula"><b>${formula.text}</b><p>${formula.means}</p>${source(t, formula.src)}</div>` : ''}
-      <dl>${lines.map((l) => `<div><dt>${l.what}</dt><dd>${l.is}${source(t, l.src)}</dd></div>`).join('')}</dl>${t.cell ? atom(t.cell.shells) : ''}</div>
+      ${formula ? `<div class="zn-formula"><b>${equation}</b><p>${formula.means}</p>${source(t, formula.src)}</div>` : ''}
+      <dl>${lines.map((l) => `<div><dt>${l.what}</dt><dd><span>${l.is}</span>${source(t, l.src)}</dd></div>`).join('')}</dl>${t.cell ? atom(t.cell.shells) : ''}</div>
       <div class="zn-foot"><button class="zn-more">Узнать больше${ON}</button><button class="zn-from" aria-pressed="false">Откуда числа</button></div>`;
     box.querySelector<HTMLElement>('.zn-more')!.onclick = () => more(t);
+    for (const term of box.querySelectorAll<HTMLButtonElement>('[data-formula]')) {
+      term.onclick = () => act.formula?.(term.dataset.formula as FormulaKey);
+    }
     const src = box.querySelector<HTMLElement>('.zn-from')!; src.onclick = () => src.setAttribute('aria-pressed', String(box.classList.toggle('has-src')));
     ready();
   }
+  function door(to: Chapter['to']): string {
+    if (!to?.hash) return '';
+    // У натрия и калия общий адрес после #. Смена запроса загружает стол заново.
+    const sodium = to.id === 'natriy';
+    return `<a class="zn-to" href="${location.pathname}${sodium ? '?all' : location.search}#${to.hash}"${sodium ? '' : ' target="_blank" rel="noopener"'}><span>${to.name}</span>${to.why}${ON}</a>`;
+  }
   const chapter = (t: Thing, c: Chapter): string => `<section><h3>${c.title}</h3><p>${c.text}</p>${c.table ? `<table><thead><tr>${c.table.head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${c.table.rows.map((r, i) => `<tr${i === c.table!.own ? ' class="is-own"' : ''}>${r.map((x, j) => (j ? `<td>${x}</td>` : `<th scope="row">${x}</th>`)).join('')}</tr>`).join('')}</tbody></table>` : ''}
-      ${c.to?.hash ? `<a class="zn-to" href="${location.pathname}${location.search}#${c.to.hash}" target="_blank" rel="noopener"><span>${c.to.name}</span>${c.to.why}${ON}</a>` : ''}
+      ${door(c.to)}
       <p class="zn-srcs">${[...new Set([...(c.table ? [c.table.src] : []), ...c.src])].map((k) => source(t, k)).join('')}</p></section>`;
   function more(t: Thing): void {
     box.dataset.layer = 'more'; box.classList.remove('has-src');
