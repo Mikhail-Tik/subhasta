@@ -263,7 +263,7 @@
 - accept: отдельный PR по поручению автора. Обращение на «ты», подписи крупнее, ровные грани твёрдого металла, переход к `#mendeleev-son` при наличии сцены. Цветные линии и звук сохранить.
 
 ### SCI-FAR P1 Физика · «Разбуди стрелку» · кадр и шаг 1
-- status: claimed
+- status: blocked · часть А, остановка после трёх заходов по условию задания. [Кадр и независимая проверка](chrono/briefs/fizika-faradej/shag-1/README.md). Движение не начато.
 - owner: Codex · 2027-01-02 UTC · branch: `codex/fizika-faradej`
 - files: `chrono/briefs/fizika-faradej/**`, `chrono/tools/faraday/**`, `chrono/src/faraday/**`, `chrono/tests/faraday*.test.ts`. При переходе к движению — данные `znat` и их тест, вход `#strelka` в `chrono/src/main.ts` и запись в `chrono/src/proverka/index.ts`.
 - accept: сначала сравнение неподвижного кадра и независимый разбор. Дальше — только шаг 1 по заданию Михаила, без слияния. Отметка о работе только в своей ветке по прямому поручению автора.

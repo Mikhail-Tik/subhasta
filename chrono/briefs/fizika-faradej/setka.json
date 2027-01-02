@@ -1,0 +1,199 @@
+{
+  "sources": {
+    "first39": {
+      "name": "Первая серия, § 39",
+      "url": "https://www.gutenberg.org/files/14986/14986-h/14986-h.htm"
+    },
+    "law": {
+      "name": "OpenStax, § 13.1",
+      "url": "https://pressbooks.online.ucf.edu/osuniversityphysics2/chapter/faradays-law/"
+    },
+    "diary56": {
+      "name": "Дневник, § 56",
+      "url": "https://archive.org/details/faradaysdiarybei00fara/page/375/mode/2up"
+    },
+    "copper": {
+      "name": "OpenStax, § 9.3",
+      "url": "https://pressbooks.online.ucf.edu/osuniversityphysics2/chapter/resistivity-and-resistance/"
+    },
+    "poles": {
+      "name": "OpenStax, § 13.1, рис. 13.2",
+      "url": "https://pressbooks.online.ucf.edu/osuniversityphysics2/chapter/faradays-law/"
+    },
+    "compass": {
+      "name": "OpenStax, § 11.1",
+      "url": "https://pressbooks.online.ucf.edu/osuniversityphysics2/chapter/magnetism-and-its-historical-discoveries/"
+    },
+    "pixii": {
+      "name": "KIT, 1832, рис. 33",
+      "url": "https://www.eti.kit.edu/english/1376.php"
+    },
+    "diary57": {
+      "name": "Дневник, §§ 57–58",
+      "url": "https://archive.org/details/faradaysdiarybei00fara/page/375/mode/2up"
+    }
+  },
+  "nodes": [
+    {
+      "id": "katushka",
+      "name": "Катушка",
+      "near": [
+        {
+          "id": "magnit",
+          "name": "Магнит",
+          "why": "При вводе магнита меняется поток сквозь витки."
+        },
+        {
+          "id": "copper",
+          "name": "Химия · Медь тяжелеет в огне",
+          "why": "Витки сделаны из меди, она хорошо проводит ток."
+        },
+        {
+          "id": "faraday",
+          "name": "Майкл Фарадей, 1831",
+          "why": "В дневнике он дал этой катушке букву O."
+        }
+      ],
+      "more": [
+        {
+          "to": {
+            "id": "magnit",
+            "name": "Магнит",
+            "why": "При вводе магнита меняется поток сквозь витки."
+          },
+          "src": [
+            "first39",
+            "law"
+          ]
+        },
+        {
+          "to": {
+            "id": "copper",
+            "name": "Химия · Медь тяжелеет в огне",
+            "why": "Витки сделаны из меди, она хорошо проводит ток."
+          },
+          "src": [
+            "diary56",
+            "copper"
+          ]
+        },
+        {
+          "to": {
+            "id": "faraday",
+            "name": "Майкл Фарадей, 1831",
+            "why": "В дневнике он дал этой катушке букву O."
+          },
+          "src": [
+            "diary56"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "magnit",
+      "name": "Магнит",
+      "near": [
+        {
+          "id": "strelka",
+          "name": "Стрелка",
+          "why": "При смене полюса стрелка качнётся в другую сторону."
+        },
+        {
+          "id": "kompas",
+          "name": "География · Компас",
+          "why": "Стрелка компаса сама маленький магнит."
+        },
+        {
+          "id": "pixii",
+          "name": "Ипполит Пикси, 1832",
+          "why": "Ручка машины вращала магнит перед катушками."
+        }
+      ],
+      "more": [
+        {
+          "to": {
+            "id": "strelka",
+            "name": "Стрелка",
+            "why": "При смене полюса стрелка качнётся в другую сторону."
+          },
+          "src": [
+            "poles"
+          ]
+        },
+        {
+          "to": {
+            "id": "kompas",
+            "name": "География · Компас",
+            "why": "Стрелка компаса сама маленький магнит."
+          },
+          "src": [
+            "compass"
+          ]
+        },
+        {
+          "to": {
+            "id": "pixii",
+            "name": "Ипполит Пикси, 1832",
+            "why": "Ручка машины вращала магнит перед катушками."
+          },
+          "src": [
+            "pixii"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strelka",
+      "name": "Стрелка",
+      "near": [
+        {
+          "id": "katushka",
+          "name": "Катушка",
+          "why": "Ток из катушки отклоняет стрелку прибора."
+        },
+        {
+          "id": "kompas",
+          "name": "География · Компас",
+          "why": "На компас действует поле Земли, здесь добавляется поле тока."
+        },
+        {
+          "id": "oersted",
+          "name": "Ханс Кристиан Эрстед, 1820",
+          "why": "В его опыте ток в проводе поворачивал стрелку компаса."
+        }
+      ],
+      "more": [
+        {
+          "to": {
+            "id": "katushka",
+            "name": "Катушка",
+            "why": "Ток из катушки отклоняет стрелку прибора."
+          },
+          "src": [
+            "diary57"
+          ]
+        },
+        {
+          "to": {
+            "id": "kompas",
+            "name": "География · Компас",
+            "why": "На компас действует поле Земли, здесь добавляется поле тока."
+          },
+          "src": [
+            "compass"
+          ]
+        },
+        {
+          "to": {
+            "id": "oersted",
+            "name": "Ханс Кристиан Эрстед, 1820",
+            "why": "В его опыте ток в проводе поворачивал стрелку компаса."
+          },
+          "src": [
+            "compass"
+          ]
+        }
+      ]
+    }
+  ]
+}
