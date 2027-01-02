@@ -18,6 +18,12 @@ sentences, every figure sourced and flagged V/S/U, never a route around a contro
 6. Assembly, check, preview Version 25 (Fable min).
 
 ## Milestones (newest first)
+- **v412 (2 Jan 2027) · ChronoGlobe, SCI-9 · «Натрий» takes the place of «Поймай элемент» in «8 класс», hidden**. The author saw it on 31 Dec: «Да, мне это нравится… это то, что нам нужно», and said that interim versions may go on the site.
+  In the catalogue at `/chrono/?all#8-klass` «Натрий» stands in the 4th quarter with a frame of its own scene, class code 4811. «Начать» opens `src/alkali` in a frame: a knife cuts the metal, the cut mirrors the window and goes white, the slice melts into a ball and runs on live water. Alone: `?all#shchelochnye`.
+  A tap on the metal or its cell opens the card in two layers (`src/znat`, for every lesson: «Нужно знать» without scrolling on a phone, «Узнать больше», a source for every number). How to take it: `src/znat/README.md`.
+  «Поймай элемент» is out of the catalogue and whole: `KEPT` in `klass/lessons.ts`; its code 4869, its results and `#8-klass/urok-element` work (test). Five tasks for sodium, no teacher's sheet yet. The first screen is untouched.
+  Checks: TypeScript; 3,925 tests passed, one skipped, run in four parts; pack; `npm run urok -- shchelochnye` passes (0.17 M triangles, 4.9 MB, one end record); the lesson opened, read, ended and left by touch at 390x844 in a headless browser. `npm run walk` was not run.
+  Not checked: a real iPhone or Mac (smoothness, heat, sound). Known: the ball's reflection trembles less than a real one, no hand in the scene, only the tweezers. Nothing removed.
 - **v411 (31 Dec 2026) · ChronoGlobe, Z-14 · «Гонец» answers the finger, and replaces the keyboard-only courier for visitors**. The author said «Да, выкладывай» on 31 Dec to putting it on the site.
   Drag up: faster (walk, trot, gallop), down: slower and halt, sideways: turn; a second finger or the sky looks around; every act of the keys is a touch of the thing itself or its one button. Keys and mouse as before. The finger only asks: `Guide.meets()` rides the next 1.65 s ahead, `Guide.open()` picks a free lane, so the horse never stops dead at a cart (440 random rides, all arrive).
   The road ends with «Пакет передан» and one `urok-konec` (`courier/konec.ts`); at a gallop 3 min 37 s. In «8 класс» the lesson opens on a phone (`touch: true`).

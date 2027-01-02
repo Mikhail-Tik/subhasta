@@ -11,7 +11,7 @@ import { readSaved } from '../src/klass/store';
 import { questions } from '../src/gallium/questions';
 import { onShelf, SCENES, sceneOf } from '../src/klass/scenes';
 import { natriy } from '../src/znat/natriy';
-import { klassAt } from '../src/open/places';
+import { klassAt, PLACES } from '../src/open/places';
 
 const base = PROGRAMME.map(({ id, q }) => ({ id, q }));
 const quarter = (moves: Move[], q: number): string[] => arrange(base, moves).slots.filter((s) => s.q === q).map((s) => s.id);
@@ -62,6 +62,10 @@ describe('уроки', () => {
       expect(workAt(x.code)!.lesson).toBe(x);
     }
     expect(arrange(base, [{ id: 'element', q: 1, after: 'copper' }]).slots).toEqual(base);
+  });
+  it('сцена рамкой открывается своим адресом: с первого экрана или с `?all`', () => {
+    for (const [id, s] of Object.entries(SCENES)) if (s && 'hash' in s) expect(PLACES.some((p) => p.hash === s.hash && p.open), id).toBe(!s.all);
+    expect(readFileSync(join(__dirname, '..', 'src', 'klass', 'stage.ts'), 'utf8')).toContain("scene.all ? '?all' : ''");
   });
   it('«Натрий»: числа заданий те же, что на карточке металла', () => {
     const k = LESSONS.find((x) => x.id === 'shchelochnye')!.tasks, [a, b, c] = natriy.cell!.shells, own = natriy.must.figures[0]!.value;
