@@ -4,7 +4,7 @@ Written by `tools/rights_registry.py` from the harvest records; do not edit by h
 
 Original project illustrations are listed separately by origin and file digest in the JSON. For these files, “open” refers to the project’s right to use its own output. It does not grant a public licence to third parties.
 
-**440 pictures**: 440 open, 0 to check, 0 without a file; 159 web copies of 2000 px or more, 237 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
+**443 pictures**: 443 open, 0 to check, 0 without a file; 159 web copies of 2000 px or more, 237 originals of 2000 px or more. Older story pictures still read from Wikimedia Commons: 17 (to replace).
 
 | Picture | Institution | Rights, as the institution gives them | Web copy | Used in |
 |---|---|---|---|---|
@@ -91,6 +91,9 @@ Original project illustrations are listed separately by origin and file digest i
 | Лаборатория Ломоносова: блеск и тени рук, рубахи и вещей | ChronoGlobe | Made in this project (chrono/tools/lomonosov, Blender). The only outside part is the pair of hands: CC0 1.0 (M | 2048×2048, 252 KB | chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова) |
 | Лаборатория Ломоносова: двор и сад за окнами, реконструкция | ChronoGlobe | Made in this project (chrono/tools/lomonosov/yard.py, Blender). No outside part | 3072×2390, 340 KB | chrono/src/lomonosov (ChronoGlobe, лаборатория Ломоносова) |
 | Лестница спуска «Лаборатория Ломоносова»: двор с 26 м, размытый, в облаке перехо | ChronoGlobe | Made in this project: a frame of the scene «Химическая лаборатория Ломоносова» drawn by ChronoGlobe, blurred ( | 960×540, 2 KB | chrono/src/ui/styles/descent.css (ChronoGlobe, лестница спуска, полоса A) |
+| Стол и сосуд | ChronoGlobe | Made in this project (chrono/tools/lotok/bench.py, chrono/tools/alkali/wood.py and room.py, Blender Cycles, al | 1664×936, 136 KB | chrono/src/lotok (ChronoGlobe, 8 класс, река на столе) |
+| Дерево лотка | ChronoGlobe | Made in this project (chrono/tools/lotok/bench.py, chrono/tools/alkali/wood.py and room.py, Blender Cycles, al | 1536×768, 367 KB | chrono/src/lotok (ChronoGlobe, 8 класс, река на столе) |
+| Стол и сосуд, вертикальная камера | ChronoGlobe | Made in this project (chrono/tools/lotok/bench.py, chrono/tools/alkali/wood.py and room.py, Blender Cycles, al | 864×1884, 166 KB | chrono/src/lotok (ChronoGlobe, 8 класс, река на столе) |
 | [Gefängnishof. Sammlung Morosoff, Moskau](https://archive.org/details/entwickl03meie) · Vincent van Gogh | J. Meier-Graefe, Entwicklungsgeschichte der modernen Kunst,  | archive.org: a plate printed in Munich in 1920 after a painting by Vincent van Gogh (1853–1890) — public domai | 720×896, 139 KB | chrono/src/data/eras/timemachine/prechistenka-1919.ts (ChronoGlobe, дом Ивана Морозова) |
 | [Александр I (с портрета Дж. Доу) — «Александр I и двенадцатый год», М., 1911, т.](https://www.loc.gov/item/2021666639/) · Джордж Доу | Library of Congress, World Digital Library, WDL 17158 | The Library of Congress is unaware of any copyright or other restrictions in the World Digital Library Collect | 444×680, 59 KB | chrono/src/data/eras/europe/reading.ts (ChronoGlobe, полка чтения) |
 | [Пётр Багратион (по портрету Дж. Доу и мастерской, Эрмитаж, ГЭ-7818)](https://archive.org/details/otechestvennajavojna1812gvpredelahsmole96) · Джордж Доу и мастерская | Internet Archive (Вороновский, 1912, ил. 5 к с. 80) | archive.org, item otechestvennajavojna1812gvpredelahsmole96 (collection russian-online-libraries): the item ca | 480×584, 50 KB | chrono/src/data/eras/europe/reading.ts (ChronoGlobe, полка чтения) |

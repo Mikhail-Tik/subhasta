@@ -23,6 +23,30 @@
    "page": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
    "rights": "CC0 1.0 (given at the pack's item)",
    "original": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+  },
+  {
+   "key": "lotok-bench",
+   "file": "chrono/src/lotok/bench.webp",
+   "title": "Стол и сосуд",
+   "used": "chrono/src/lotok (ChronoGlobe, 8 класс, река на столе)",
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/lotok/bench.py, chrono/tools/alkali/wood.py and room.py, Blender Cycles, all geometry and textures made here)"
+  },
+  {
+   "key": "lotok-portrait",
+   "file": "chrono/src/lotok/portrait.webp",
+   "title": "Стол и сосуд, вертикальная камера",
+   "used": "chrono/src/lotok (ChronoGlobe, 8 класс, река на столе)",
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/lotok/bench.py, chrono/tools/alkali/wood.py and room.py, Blender Cycles, all geometry and textures made here)"
+  },
+  {
+   "key": "lotok-oak",
+   "file": "chrono/src/lotok/oak.webp",
+   "title": "Дерево лотка",
+   "used": "chrono/src/lotok (ChronoGlobe, 8 класс, река на столе)",
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/lotok/bench.py, chrono/tools/alkali/wood.py and room.py, Blender Cycles, all geometry and textures made here)"
   }
  ]
 }

@@ -1,0 +1,3 @@
+.lotok{position:fixed;inset:0;background:#140d08;isolation:isolate;touch-action:none;user-select:none}
+.lotok canvas{position:absolute;inset:0;width:100%;height:100%}
+.lotok:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse farthest-corner at 49% 46%,transparent 42%,#0f070563 81%,#080509b0),linear-gradient(#1009065e,transparent 16%,transparent 80%,#0b060781)}

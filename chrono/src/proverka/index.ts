@@ -23,6 +23,7 @@ type Page = Window & { __told?: string[]; console: Console };
 const hook = (w: Page): { stage?: unknown; ix?: unknown } => (w.__chrono ?? {}) as { stage?: unknown; ix?: unknown };
 /** `ready`: the scene draws; `ours`: the page that opened is this scene at all (an address the site does not know opens the globe) */
 const PLACES: { name: string; hash: string; ready(w: Page): boolean; globe?(w: Page): boolean }[] = [
+  { name: 'Река на столе', hash: '#reka-na-stole', ready: (w) => !!w.document.querySelector('.lotok canvas[data-frame]') },
   { name: 'Лаборатория Ломоносова', hash: '#lomonosov', ready: (w) => !!w.__lab },
   { name: 'Дорога гонца', hash: '#courier', ready: (w) => !!hook(w).stage },
   { name: 'Галлий', hash: '#gallij', ready: (w) => !!w.document.querySelector('.ga-ui'), globe: (w) => !!w.document.querySelector('.cg-tl') || !!hook(w).ix },

@@ -1,8 +1,8 @@
 {
  "what": "Rights register of the pictures (tools/rights_registry.py). Each row: the file, the institution, the object page, the rights line as the institution gives it, the original, where the picture is used.",
  "summary": {
-  "pictures": 440,
-  "open": 440,
+  "pictures": 443,
+  "open": 443,
   "to_check": 0,
   "missing_file": 0,
   "commons_to_replace": 17,
@@ -1420,6 +1420,51 @@
    "w": 960,
    "h": 540,
    "kb": 2,
+   "status": "open"
+  },
+  {
+   "key": "lotok-bench",
+   "file": "chrono/src/lotok/bench.webp",
+   "used": [
+    "chrono/src/lotok (ChronoGlobe, 8 класс, река на столе)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/lotok/bench.py, chrono/tools/alkali/wood.py and room.py, Blender Cycles, all geometry and textures made here)",
+   "title": "Стол и сосуд",
+   "use": "chronoglobe",
+   "w": 1664,
+   "h": 936,
+   "kb": 136,
+   "status": "open"
+  },
+  {
+   "key": "lotok-oak",
+   "file": "chrono/src/lotok/oak.webp",
+   "used": [
+    "chrono/src/lotok (ChronoGlobe, 8 класс, река на столе)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/lotok/bench.py, chrono/tools/alkali/wood.py and room.py, Blender Cycles, all geometry and textures made here)",
+   "title": "Дерево лотка",
+   "use": "chronoglobe",
+   "w": 1536,
+   "h": 768,
+   "kb": 367,
+   "status": "open"
+  },
+  {
+   "key": "lotok-portrait",
+   "file": "chrono/src/lotok/portrait.webp",
+   "used": [
+    "chrono/src/lotok (ChronoGlobe, 8 класс, река на столе)"
+   ],
+   "inst": "ChronoGlobe",
+   "rights": "Made in this project (chrono/tools/lotok/bench.py, chrono/tools/alkali/wood.py and room.py, Blender Cycles, all geometry and textures made here)",
+   "title": "Стол и сосуд, вертикальная камера",
+   "use": "chronoglobe",
+   "w": 864,
+   "h": 1884,
+   "kb": 166,
    "status": "open"
   },
   {
