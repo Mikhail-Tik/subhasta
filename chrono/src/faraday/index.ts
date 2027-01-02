@@ -1,6 +1,7 @@
 import { Vector2 } from 'three';
 import { project, view } from './view';
 import { Experiment, limit } from './induction';
+import { study } from './sound';
 import './scene.css';
 
 const axis = project(151,0,61).sub(project(0,0,61)).normalize();
@@ -32,6 +33,17 @@ export async function faraday(host: HTMLElement) {
   host.replaceChildren(root);
   const controller=new AbortController(), {signal}=controller;
   addEventListener('pagehide',e=>{ if(!e.persisted) controller.abort(); },{signal});
+  const sound=study(signal);
+  root.innerHTML=`
+    <header><span>Лондон · 17 октября 1831</span><span>Реконструкция</span></header>
+    <h1>Мистер Фарадей, двигай магнит</h1>
+    <button class="fa-sound" aria-pressed="true" aria-label="Звук">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 5.5 9H2v6h3.5l5.5 5Z"/>
+      <path class="fa-on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/>
+      <path class="fa-off" d="m16 9 6 6m0-6-6 6"/></svg><span>Звук</span>
+    </button>`;
+  const toggle=root.querySelector('button')!;
+  toggle.addEventListener('click',()=>toggle.setAttribute('aria-pressed',String(sound.toggle())),{signal});
   const lab = new Experiment();
   let target=0, stroke=0, speed=0, delay=0, time=0, paused=false;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -40,6 +52,8 @@ export async function faraday(host: HTMLElement) {
       time+=dt;
       if (speed) target=limit(target+speed*dt);
       const dx=target-stroke;
+      if (dx && !root.classList.contains('is-moving')) root.classList.add('is-moving');
+      sound.motion(stroke,target,dt);
       stroke=target;
       delay=(delay+dx)*Math.exp(-dt*23);
       lab.magnet.tip=stroke-17;
@@ -57,6 +71,7 @@ export async function faraday(host: HTMLElement) {
   const pick=(e: PointerEvent)=>point(e.clientX,e.clientY);
   canvas.addEventListener('pointerdown',e=>{
     if (grip || e.button!==0 || paused) return;
+    sound.start();
     const p=pick(e);
     grip={id:e.pointerId,start:new Vector2(e.clientX,e.clientY),previous:offset(p),part:partAt(p,stroke),moved:false};
     canvas.setPointerCapture(e.pointerId);
@@ -92,7 +107,7 @@ export async function faraday(host: HTMLElement) {
   addEventListener('keydown',e=>{
     if (paused || e.ctrlKey || e.metaKey || e.altKey) return;
     const sign=({ArrowRight:-1,ArrowDown:-1,ArrowLeft:1,ArrowUp:1} as Record<string,number>)[e.key];
-    if (sign) { speed=sign*(e.shiftKey?220:110); e.preventDefault(); wake(); }
+    if (sign) { sound.start(); speed=sign*(e.shiftKey?220:110); e.preventDefault(); wake(); }
   },{signal});
   addEventListener('keyup',e=>{ if (e.key.startsWith('Arrow')) speed=0; },{signal});
 }

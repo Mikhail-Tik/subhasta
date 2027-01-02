@@ -159,7 +159,12 @@ export async function view(root: HTMLElement, signal: AbortSignal, advance: (dt:
     if (!root.dataset.ready) root.dataset.ready='true';
     return state;
   }
-  renderer.setAnimationLoop((now)=>{
+  // An offline recorder supplies elapsed time between exposures. It uses
+  // the same input handlers, integration, camera and draw call as the page.
+  if (import.meta.env.DEV && new URLSearchParams(location.search).has('capture')) {
+    const recorder=Object.assign(canvas,{expose:draw});
+    recorder.expose(1/60);
+  } else renderer.setAnimationLoop((now)=>{
     const dt=calm.begin(now);
     if (dt===null) return;
     const frame=draw(dt || 1/60);
