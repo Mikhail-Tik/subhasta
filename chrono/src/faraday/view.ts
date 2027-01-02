@@ -20,7 +20,7 @@ uniform sampler2D room;
 uniform vec2 span, size;
 uniform vec2 center,wickAt,wrist;
 uniform vec3 eye, front, right, down;
-uniform float lens, angle;
+uniform float lens, angle, reference, zero, extra;
 vec2 imageUV(vec2 p) { return vec2(p.x,1.-p.y); }
 float edge(float x, float radius) { return 1.-smoothstep(-radius,radius,x); }
 
@@ -43,7 +43,33 @@ vec3 dial(vec3 color, vec3 ray) {
   float blurred=edge(abs(dot(shadow,transverse))-1.9,2.35)*edge(abs(dot(shadow,dir))-46.,4.);
   color*=1.-.34*blurred;
   float cap=smoothstep(3.25,3.95,length(p-vec2(0.,1.1)));
-  return mix(color,paint,body*cap);
+  color=mix(color,paint,body*cap);
+  if(reference!=0.){
+    vec2 d=vec2(sin(zero+reference),cos(zero+reference));
+    float line=edge(abs(dot(p,vec2(d.y,-d.x)))-.58,aa)*edge(abs(dot(p,d)-39.)-13.,aa);
+    color=mix(color,vec3(.08,.31,.38),line);
+  }
+  return color;
+}
+
+// The existing winding supplies the highlights and the contact shadow.
+// Reconstruct a second, offset layer at the actual cylinder intersection.
+vec3 winding(vec3 color,vec3 ray) {
+  vec2 o=eye.yz-vec2(0.,61.);
+  float s=-dot(o,ray.yz)/dot(ray.yz,ray.yz);
+  vec2 nearAxis=o+s*ray.yz;
+  float q=19.05*19.05-dot(nearAxis,nearAxis);
+  float t=s-sqrt(max(q,0.)/dot(ray.yz,ray.yz));
+  vec3 hit=eye+t*ray;
+  float across=hit.x+.30*atan(hit.y,hit.z-61.);
+  float phase=3.355*across;
+  float pitch=cos(phase)*smoothstep(0.,1.,3.14-fwidth(phase));
+  float mask=smoothstep(0.,22.,q)*smoothstep(0.,2.,min(-hit.x-1.,164.-hit.x));
+  vec3 copper=color*vec3(1.17,.97,.77)+vec3(.15,.052,.005);
+  copper*=.91+.35*pitch;
+  copper+=vec3(.23,.12,.07)*smoothstep(.7,1.,pitch);
+  return mix(color,copper,mask*extra);
+
 }
 void main() {
   vec2 local=span*ndc;
@@ -51,6 +77,7 @@ void main() {
   vec2 p=local;
   vec3 ray=front+(p.x*right+p.y*down)/lens;
   vec3 c=texture2D(room, imageUV(uv)).rgb;
+  if(extra>0.) c=winding(c,ray);
   c=dial(c,ray);
   vec2 shade=(p-wrist)*vec2(5.,8.);
   c*=1.-.38*exp(-dot(shade,shade));
@@ -64,7 +91,7 @@ void main() {
   gl_FragColor=vec4(c,1.);
 }`;
 
-type Frame = {stroke:number; bend:number; breath:number; angle:number; pole:number; roll:number; rest:boolean};
+type Frame = {stroke:number; turns:number; reference:number; bend:number; breath:number; angle:number; pole:number; roll:number; rest:boolean};
 export async function view(root: HTMLElement, signal: AbortSignal, advance: (dt: number)=>Frame) {
   const renderer = new T.WebGLRenderer({ alpha: false, antialias: true, powerPreference: 'low-power' });
   const canvas = renderer.domElement;
@@ -81,7 +108,7 @@ export async function view(root: HTMLElement, signal: AbortSignal, advance: (dt:
     return {size:c.plate,eye:c.eye,front:c.front,right:c.right,down:c.down,
       lens:c.lens,center:c.dial,wickAt:c.wick};
   }
-  const uniforms={angle:{value:0},wrist:{value:new T.Vector2()}};
+  const uniforms={reference:{value:0},extra:{value:0},zero:{value:0},angle:{value:0},wrist:{value:new T.Vector2()}};
   const fields={...uniforms,room:{value:room},span:{value:span}};
   function setup() {
     for(const [name,value] of Object.entries(projection())) Object.assign(fields,{[name]:{value}});
@@ -124,6 +151,9 @@ export async function view(root: HTMLElement, signal: AbortSignal, advance: (dt:
   }
   function draw(dt:number) {
     const state=advance(dt);
+    uniforms.zero.value=c.zero;
+    uniforms.reference.value=state.reference;
+    uniforms.extra.value=state.turns>87?1:0;
     uniforms.angle.value=c.zero+state.angle;
     uniforms.wrist.value=c.project(230-state.stroke,-50,0);
     rig.move(state.stroke,state.bend,state.breath,state.pole,state.roll);

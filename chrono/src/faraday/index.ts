@@ -53,7 +53,7 @@ export async function faraday(host: HTMLElement) {
       delay=(delay+dx)*Math.exp(-dt*23);
       sync?.();
     }
-    return {stroke:lesson.stroke,roll:lesson.roll,pole:lab.magnet.pole,angle:lab.needle.angle, bend:Math.min(5,Math.max(-5,-delay*.17)),
+    return {stroke:lesson.stroke,turns:lab.coil.turns,reference:lesson.reference,roll:lesson.roll,pole:lab.magnet.pole,angle:lab.needle.angle, bend:Math.min(5,Math.max(-5,-delay*.17)),
       breath:reduced.matches ? 0 : .68*Math.sin(time*1.6)+.13*Math.sin(time*3.2),
       rest:paused || (reduced.matches && !lesson.busy && !speed && !lab.needle.angle && Math.abs(delay)<.001)};
   }
