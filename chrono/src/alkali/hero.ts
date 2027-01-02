@@ -201,7 +201,7 @@ export function hero(shared: Record<string, T.IUniform>, k: Look) {
   }
   const steel = { tint: { value: new T.Color(.47, .47, .48) }, rough: { value: .27 }, brushed: { value: 1 }, wood: { value: 0 } };
   /* what has to be alike on both sides of the cut */
-  const cut = { bite: { value: 1 }, dent: { value: 0 }, age: { value: 0 }, oil: { value: 1 } };
+  const cut = { bite: { value: 1 }, dent: { value: 0 }, age: { value: 0 }, oil: { value: k.oily ?? 1 } };
   const C = (c: readonly [number, number, number]): T.IUniform => ({ value: new T.Vector3(...c) });
   const skin = { thinC: C(k.thin), thickC: C(k.thick), bareC: C(k.bare), thinF: C(k.thinMirror), bareF: C(k.bareMirror), breathC: C(k.breath), dullC: C(k.dull), dullF: C(k.dullMirror), skinRough: { value: new T.Vector2(...k.rough) }, drawn: { value: k.drawn }, rubbed: { value: k.rubbed } };
   const rod = thing(stick(k), METAL, { ...cut, ...skin, ground: level }, own);

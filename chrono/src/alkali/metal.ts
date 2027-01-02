@@ -8,6 +8,8 @@ type Colour = readonly [number, number, number];
 export interface Look {
   /** the old skin: thin, thick, and the bare metal showing through; their mirrors; roughness of both */
   thin: Colour; thick: Colour; bare: Colour; thinMirror: Colour; bareMirror: Colour; rough: readonly [number, number];
+  /** how wet with its oil, 0..1, one if not said */
+  oily?: number;
   /** drawn lines along the stick, 0..1; how far bare metal shows, 0..1 */
   drawn: number; rubbed: number;
   /** what the air makes of the fresh cut: the first breath over the silver, then the dull skin and its mirror */

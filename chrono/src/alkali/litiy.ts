@@ -6,7 +6,7 @@ import type { Metal } from './metal';
 export const litiy: Metal = {
   id: 'litiy', name: 'Литий', thing, pictures: 'litiy',
   look: {
-    thin: [.050, .062, .090], thick: [.020, .024, .036], bare: [.060, .068, .088], thinMirror: [.085, .10, .135], bareMirror: [.50, .54, .60], rough: [.38, .24], drawn: 1, rubbed: .34,
+    thin: [.050, .062, .090], thick: [.020, .024, .036], bare: [.060, .068, .088], thinMirror: [.060, .072, .100], bareMirror: [.50, .54, .60], rough: [.58, .30], oily: .3, drawn: .10, rubbed: .30,
     breath: [.96, .90, .78], dull: [.155, .155, .17], dullMirror: [.26, .26, .28], square: 5.2, uneven: .75,
   },
   temper: { knife: .46, sticks: 1, air: 34, melts: false, secs: 17, push: [.030, .050], drag: 1.5, loud: [.34, .05], rides: -.0001, close: 1 },

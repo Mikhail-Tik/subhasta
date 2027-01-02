@@ -7,7 +7,7 @@ export const litiy: Thing = {
   must: {
     figures: [
       { value: '0,53', unit: 'г/см³', means: 'Почти вдвое легче воды, плывёт высоко', src: 'rsc' },
-      { value: '180,5', unit: '°C', means: 'Не расплавился, остался угловатым', src: 'rsc' },
+      { value: '180,5', unit: '°C', means: 'Кипяток его не расплавит', src: 'rsc' },
       { value: '2, 1', unit: 'электроны', means: 'Один внешний, к ядру он ближе', src: 'rsc' },
       { value: '+1', unit: 'степень окисления', means: 'Этот электрон он и отдаёт', src: 'rsc' },
     ],
