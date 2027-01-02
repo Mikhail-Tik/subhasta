@@ -44,7 +44,7 @@ export function distant(man: T.Object3D) {
     // Weld in the posed local frame. Preserve material boundaries and small
     // equipment. A hand and the trouser underneath never share a vertex.
     const cells = new Map<number, number>();
-    const scale = o.name === 'Face' ? 170 : dyes ? 78 : 280;
+    const scale = o.name === 'Face' ? 52 : dyes ? 29 : 49;
     const index = new Uint32Array(n);
     for (let i = 0; i < n; i++) {
       o.getVertexPosition(i, p).applyMatrix4(local);

@@ -1,3 +1,4 @@
+import { saddleView } from './sectors';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { legs } from './legs';
 import { origin, type Ride } from './ride';
@@ -118,7 +119,7 @@ function face(k: Carving) {
 }
 
 function hair(k: Carving) {
-  const rnd = dice(1773), colour = () => [0x1f1917, 0x30211b, 0x191415, 0x40271f][Math.floor(rnd() * 4)];
+  const rnd = dice(1773), colour = () => [0x2f2420, 0x392920, 0x2b201e, 0x443126][Math.floor(rnd() * 4)];
   // Broken guard hairs on the ear rim pick up the light individually.
   const tips=dice(193);
   for (const s of [-1,1]) for (let i=0;i<93;i++) {
@@ -130,33 +131,41 @@ function hair(k: Carving) {
   // A dark continuous undercoat, then overlapping, tapering locks. Sink
   // each root into the crest instead of exposing blunt ends from the saddle.
   k.rows(94, 24, false, (j, i) => {
-    const t = .068 + .91 * j / 93, a = -.34 + i / 23 * 1.78;
+    const t = .03 + .97 * j / 93, a = -.39 + i / 23 * 1.78;
     const { p, y, z } = along(CREST, t);
     const x = Math.sin(a), dy = -Math.cos(a) * z, dz = Math.cos(a) * y;
-    const r = reach(BODY, p, x, dy, dz, .5) + .017 + .012 * Math.sin(37 * t) + .004*Math.sin(71*t)
-      - .041 * ((i / 23 - .5) * 2) ** 4 - .034 * ((j / 93 - .5) * 2) ** 8;
-    k.vertex([x * r, p[1] + dy * r, p[2] + dz * r], [x, dy, dz], 0x100d0c, MANE);
+    const ripple = Math.sin(95*t+3*a) + .52*Math.sin(158*t+5*a);
+    const r = reach(BODY, p, x, dy, dz, .5) + .01 + .0024*ripple
+      - .026 * ((i / 23 - .5) * 2) ** 4 - .022 * ((j / 93 - .5) * 2) ** 8;
+    k.vertex([x * r, p[1] + dy * r, p[2] + dz * r], [x, dy, dz], 0x342722, MANE, .85+.15*ripple);
   });
   // Long curved clumps with shorter loose ends on both sides of the
   // crest. Share the broad wave within a lock, not the length or curl.
-  for (let m=0;m<48;m++) {
-    const root=.09+.9*(m+rnd())/48, side=m%11===1?-1:1;
-    const length=1.21+.81*rnd(), sweep=.13+.21*rnd(), wave=rnd()*6;
-    const rise=.022+.039*rnd(), dark=colour();
-    for (let i=0;i<16;i++){
+  for (let m=0;m<52;m++) {
+    const root=.043+.957*(m+rnd())/52, side=m%11===1?-1:1;
+    const length=1.06+.79*rnd(), sweep=.18+.24*rnd(), wave=rnd()*6;
+    const rise=.017+.023*rnd(), dark=colour();
+    for (let i=0;i<12;i++){
       const t=Math.min(.995,root+.042*(rnd()-.5)), span=length*(.82+.36*rnd());
       const loft=rise*(.71+.54*rnd()), phase=wave+rnd()*.94;
       const points:V3[]=[];
       for(let j=0;j<=9;j++){
         const h=j/9, {p,y,z}=along(CREST,Math.max(.012,t-h*sweep));
-        const a=side*(-.33+h*span+.118*Math.sin(6*h+phase)+.086*Math.sin(10*h+wave));
+        const a=side*(-.26+h*span+.111*Math.sin(6*h+phase)+.051*Math.sin(10*h+wave));
         const x=Math.sin(a), dy=-Math.cos(a)*z, dz=Math.cos(a)*y;
         const r=reach(BODY,p,x,dy,dz,.5)+.018+.004*rnd()+loft*Math.sin(3.58*h)
           -.037*(1-step(0,.21,h))+.019*h*h;
         points.push([x*r,p[1]+dy*r-.036*h*h,p[2]+dz*r+.024*h*Math.sin(h*6+phase)]);
       }
-      k.line(points,i<6?.0041:.00083+.00105*rnd(),i%3?dark:colour(),MANE,.018,15,[0,.58,1]);
+      k.line(points,i<5?.0059:.0011+.00132*rnd(),i%3?dark:colour(),MANE,.018,13,[0,.58,1]);
     }
+  }
+  // From above the poll the crest merges into the forelock.
+  for (let i=0;i<63;i++) {
+    const x=(rnd()-.5)*.064, fall=rnd(), h=1.891+.018*fall;
+    k.line([[x,1.848,-1.05],[x*.86,h,-1.005],
+      [x+.008,h-.008,-.951],[x+.015,h-.027,-.91],[x+.038*fall,1.803+.034*fall,-.877]],
+      .002+.0012*rnd(),colour(),MANE,.041,8,[1,0,0]);
   }
   for (let i = 0; i < 99; i++) {
     const x = (rnd() - .5) * .095, w = rnd();
@@ -217,16 +226,22 @@ function saddle(k: Carving) {
     });
     k.line([[s * .173, 1.48, -.24], [s * .213, 1.452, -.112], [s * .243, 1.442, .083], [s * .206, 1.509, .264]], .0062, 0x82543e, LEATHER, 1, 28);
   }
-  // A rolled blanket secured immediately behind the seat.
-  {
-    const r = .081;
-    k.line([[-.31, 1.485, .397], [-.19, 1.537, .398], [0, 1.575, .398], [.19, 1.537, .398], [.31, 1.485, .397]],
-      r, 0x88745e, LINEN, 1, 16);
-  }
+  // Both the cloth and its straps follow the same curved centreline.
+  // The leather compresses the roll and its turned edges tuck underneath.
+  const roll=(x:number,i:number,band=-1)=>{
+    const a=i*Math.PI/12, y=Math.cos(a), z=Math.sin(a);
+    const cinch=1-step(.011,.035,Math.abs(Math.abs(x)-.21));
+    const lift=band<0?0:band===0||band===12?-.005:.004+.0014*Math.sin(Math.PI*band/3)**2;
+    const r=.079-.004*cinch+lift;
+    const tone=.77+.1*Math.sin(9*a+10*x)+.056*Math.sin(21*a-6*x)-.18*cinch;
+    k.vertex([x,1.575-.9365*x*x+r*y,.397+r*z],[1.873*x*y,y,z],
+      band<0?0x70614f:hide,band<0?LINEN:LEATHER,band<0?tone:.83+.13*Math.sin(Math.PI*band/3));
+  };
+  k.rows(33,24,true,(j,i)=>roll(.62*(j/32-.5),i));
   for (const s of [-1, 1]) {
+    k.rows(13,24,true,(j,i)=>roll(s*.21+.0028*(j-6),i,j));
     k.oval([s * .31, 1.485, .397], [.009, .078, .079], 0x71614d, LINEN);
     for (let i = 0; i < 4; i++) k.add(new T.TorusGeometry(.017 + i * .017, .0032, 6, 28).rotateY(Math.PI / 2).translate(s * .32, 1.485, .397), 0x4a3b30, LINEN);
-    for (const y of [-.013, -.005, .003, .011]) k.add(new T.TorusGeometry(.08, .006, 8, 24).rotateY(Math.PI / 2).translate(s * (.21 + y), 1.527, .397), hide, LEATHER);
     // A turned skirt, fuller at the knee and hollowed under the thigh.
     const welt: V3[] = [];
     k.rows(27, 80, true, (j, i) => {
@@ -257,8 +272,9 @@ export function mount(u: Air, assets: Wardrobe) {
   skin(k, skull, [...skull, ...NECK], FACE, 62, 56, .24, [9, 11]);
   face(k); hair(k); saddle(k);
   const neck = new T.Matrix4(), bit = new T.Matrix4();
-  const listen={value:new T.Vector2()};
-  const material = new T.ShaderMaterial({ uniforms: { ...u, listen, tooling: { value: assets.maps.hide }, toolingNR: { value: assets.maps['hide-NR'] }, neck: { value: neck } }, vertexColors: true, side: T.DoubleSide, vertexShader: poseShader, fragmentShader: coatShader });
+  const sweat={value:0};
+  const listen={value:new T.Vector2()}, stride={value:new T.Vector2()};
+  const material = new T.ShaderMaterial({ uniforms: { ...u, listen, stride, sweat, tooling: { value: assets.maps.hide }, toolingNR: { value: assets.maps['hide-NR'] }, neck: { value: neck } }, vertexColors: true, side: T.DoubleSide, vertexShader: poseShader, fragmentShader: coatShader });
   const mesh = new T.Mesh(k.finish(), material);
   const { horse } = assets, rig = skeleton(horse);
   horse.traverse(o => {
@@ -272,6 +288,8 @@ export function mount(u: Air, assets: Wardrobe) {
   const feet = horse.getObjectByName('Feet') as T.SkinnedMesh;
   body.geometry = mergeGeometries([body.geometry, feet.geometry]);
   feet.removeFromParent();
+  saddleView(mesh,neck);
+  saddleView(body,neck);
   const solve = legs(rig.bones);
   mesh.add(horse);
   mesh.position.set(-1.15, 0, 0); mesh.rotation.y = -1.76;
@@ -284,6 +302,8 @@ export function mount(u: Air, assets: Wardrobe) {
     // An isolated sound turns the nearer ear first.
     const startle=(age:number)=>step(.03,.23,age)*(1-step(.47,1.39,age));
     listen.value.set(0,0);
+    sweat.value=step(.18,.93,ride?.exertion??0);
+    stride.value.set((ride?.cycle??0)*2*Math.PI,step(2.7,6.5,ride?.speed??0));
     if (ride) {
       const v=ride.encounters.visits;
       const wheel=startle(v.push.time-5.15), call=startle(v.bridge.time-3.04);
@@ -303,7 +323,7 @@ export function mount(u: Air, assets: Wardrobe) {
     turn.set(-.026 + .054 * Math.sin(.84 * t) + .033 * Math.sin(t * 1.93), -.082 - .057 * Math.sin(t * .78), .013 * Math.sin(1.81 * t));
     if (ride) {
       turn.x = .45 * turn.x + ride.hands * 1.56 - ride.pitch * .38 - ride.exertion * (.167 + .037 * Math.sin(ride.breath * 1.78));
-      turn.y = .35 * turn.y + ride.turn * .138 - ride.thirst*.255;
+      turn.y = .35 * turn.y + ride.turn * .138 - ride.thirst*.255-.249*ride.listen;
       const w=ride.water;
       turn.x-=.187*ride.thirst;
       turn.x+=(-.607-turn.x+.018*Math.sin(ride.breath*4.3)*w.contact)*w.drink;
@@ -325,7 +345,7 @@ const poseShader = /* glsl */ `
   uniform float time;
   #include <skinning_pars_vertex>
   uniform mat4 neck;
-  uniform vec2 listen;
+  uniform vec2 listen, stride;
   attribute float kind;
   varying vec3 rest,pos,N,pigment;
   flat varying int surface;
@@ -354,8 +374,13 @@ const poseShader = /* glsl */ `
       if(p.z>.8) p.x+=.145*max(0.,1.24-p.y)*sin(time*1.51+p.y*1.4);
       else {
         float lift=smoothstep(1.36,1.68,p.y);
-        p.x+=lift*(.008*sin(5.1*time+17.*p.z+3.*p.y)+.005*sin(time*3.7+p.x*56.+p.z*49.));
-        p.y+=lift*.005*sin(4.8*time+8.*p.z+p.x*17.);
+        float loose=lift*smoothstep(-1.05,-.87,p.z);
+        float wave=stride.x-19.*p.z-8.*p.x;
+        float run=loose*stride.y;
+        p.x+=loose*(.006*sin(5.1*time+17.*p.z+3.*p.y)+.004*sin(time*3.7+p.x*51.+p.z*42.))
+             +.013*run*sin(wave);
+        p.y+=loose*.004*sin(4.8*time+8.*p.z+p.x*17.)+.009*run*cos(wave);
+        p.z+=.013*run*(.65+sin(wave));
       }
     }
     if(p.z>-.44 && p.z<.5) p.x*=1.+.013*sin(time*1.79)*max(0.,1.-abs(p.y-1.15)*3.4);
@@ -365,7 +390,7 @@ const poseShader = /* glsl */ `
     gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
   }`;
 const coatShader = /* glsl */ `
-  uniform float day;
+  uniform float day, sweat;
   uniform sampler2D grain,tooling,toolingNR;
   uniform mat4 modelMatrix;
   varying vec3 rest,pos,N,pigment;
@@ -420,15 +445,20 @@ const coatShader = /* glsl */ `
     }else if(surface==1){
       // Use the direction of the whole lock for its sheen.
       if(rest.z<-.35) n=normalize(.63*n+mat3(modelMatrix)*vec3(.6*rest.x,.55,-.21));
-      c*=.35+.22*lay+.27*fleck;
-      shine=.0016+.001*fleck;polish=34.;
+      // The close waves and the finer grain run back from the poll.
+      // Keep the denser undercoat in the same range as the loose hair.
+      float lock=.54*rest.y-.84*rest.z+.32*abs(rest.x)+.007*sin(44.*rest.x);
+      float fibre=noise2(vec2(lock*822.,rest.x*28.));
+      float lockShade=noise2(vec2(lock*104.,rest.x*7.));
+      c*=.23+.29*fibre+.32*lockShade+.1*fleck;
+      shine=.002+.003*fibre;polish=34.;
     }else if(surface==5){
       float velvet=texture2D(grain,vec2(rest.x*6.,rest.y*.87)).r;
       float whorl=noise2(vec2(rest.x+.25*rest.y,rest.y)*vec2(1197.,96.));
       c*=vec3(.89,.89,.78)*(.41+.37*velvet+.46*whorl);
       c*=1.-.53*smoothstep(1.93,1.99,rest.y);
       n=normalize(n+vec3(.12*whorl,.03*skin,0.));
-      c+=vec3(.103,.042,.014)*pow(1.-abs(dot(n,eye)),3.);
+      c+=vec3(.103,.042,.014)*pow(max(0.,1.-abs(dot(n,eye))),3.);
       shine=.004;
     }else if(surface==2){
       c*=1.+skin*.34+fleck*.25;
@@ -472,6 +502,8 @@ const coatShader = /* glsl */ `
       vec3 fur=mix(c,vec3(dot(c,vec3(.31,.53,.16))),.153)*vec3(.72,.84,.82);
       float roots=smoothstep(1.41,1.72,rest.y)*smoothstep(-1.09,-.9,rest.z)*(1.-smoothstep(.018,.074,abs(rest.x)));
       fur*=1.-.54*roots;
+      float chest=(1.-smoothstep(1.17,1.58,rest.y))*smoothstep(-1.04,-.76,rest.z);
+      fur*=mix(vec3(1.),vec3(.65,.846,.67),chest);
       vec3 fill=vec3(.29,.319,.36)+max(0.,n.y)*vec3(.24,.306,.442)
         +vec3(.56,.406,.236)*smoothstep(-.39,.94,dot(sky,n))
         +amber*.42*max(0.,dot(fire,n));
@@ -480,6 +512,16 @@ const coatShader = /* glsl */ `
         +vec3(.013,.012,.009)*sheen*(.24+.76*ripple)+rim*vec3(.016,.011,.007);
     }
     if(surface==1)rgb*=vec3(.76,.77,.8);
+    if(surface==0 || surface==1){
+      // Sweat first darkens the roots. Broken highlights follow the nap
+      // on the shoulder and flank. The forehead stays dry in this view.
+      vec2 hair=vec2(rest.z+.24*rest.y,rest.y-.46*rest.z+.34*rest.x);
+      float wet=sweat*smoothstep(-1.06,-.82,rest.z)*smoothstep(.54,1.,rest.y);
+      float tuft=noise2(hair*vec2(33.,246.));
+      float sheenMask=smoothstep(.13,.72,.34*tuft+.64*noise2(hair*5.)+.31*sweat);
+      rgb*=1.-.44*wet*sheenMask;
+      rgb+=wet*sheenMask*(.11+.89*tuft)*min(gloss,vec3(.86))*.058;
+    }
     if(surface==7)rgb=c;
     gl_FragColor=vec4(rgb*(.56+.44*smoothstep(.0,.23,rest.y)),1.);
     #include <colorspace_fragment>

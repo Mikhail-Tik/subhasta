@@ -2378,6 +2378,12 @@ if (host && /^#gagarin(-1961)?$/.test(location.hash)) {
 } else if (host && /^#(lomonosov(-1752)?|stol-himika(\/[\w-]+)?)$/.test(location.hash)) {
   /* «Прожить опыт Ломоносова»: a place of its own, read only when it is asked for */
   import('./lomonosov').then((m) => m.laboratory(host, { hearth: location.hash === '#lomonosov-1752', free: location.hash.startsWith('#stol-himika'), sheet: location.hash.split('/')[1] })).catch((e: unknown) => { console.error(e); host.textContent = 'Лаборатория не открылась. Обновите страницу.'; });
+} else if (host && location.hash === '#mendeleev-son') {
+  /* «Менделеев, 1869»: the dream of the table (board MEN-1) */
+  import('./mendeleev').then((m) => m.mendeleev(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Сон не открылся. Обновите страницу.'; });
+} else if (host && location.hash === '#shchelochnye') {
+  /* the alkali metals at Mendeleev's lamp (src/alkali): behind its address until it is accepted */
+  import('./alkali').then((m) => m.alkali(host)).catch((e: unknown) => { console.error(e); host.textContent = 'Опыт не открылся. Обновите страницу.'; });
 } else if (host) {
   /* the cartridge: its core first — the film is drawn from it — and its shelves when something asks for them, files beside the page */
   const era = window.__CHRONO_ERA && ERAS.eras[window.__CHRONO_ERA] ? window.__CHRONO_ERA : ERAS.default;

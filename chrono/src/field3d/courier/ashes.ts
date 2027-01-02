@@ -43,7 +43,7 @@ export function ashes(scene: T.Scene, u: Air, sites: number[][]) {
         void main(){
           pos=position;
           r=radius;
-          ash=pow(color,vec3(.4545));
+          ash=pow(max(vec3(0.),color),vec3(.4545));
           gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
         }`,
       fragmentShader: atmosphere + /* glsl */ `

@@ -8,7 +8,7 @@ It reads the records the harvesters and editors already keep, and checks each fi
   - the archive sheets of ChronoGlobe (data/research/v56/archive_cities.json, data/research/v60/scenes_1812.json, v51/archive_loc.json);
   - the portraits of ChronoGlobe's reading shelf (data/research/rights/reading_portraits.json);
   - the pictures hanging in ChronoGlobe's house of Ivan Morozov (data/research/rights/house_pictures.json);
-  - the project's own maps of Lomonosov's laboratory (data/research/rights/lomonosov_maps.json);
+  - the project's own maps of Lomonosov's laboratory (data/research/rights/lomonosov_maps.json) and of Mendeleev's dream (mendeleev_maps.json), the light plates of sodium on water (alkali_plates.json);
   - the pictures of the school subjects, frames of the project's own scenes (data/research/rights/subject_pictures.json);
   - the 1812 reference pack (data/research/refs/1812/manifest.json; never shown on the website).
 For each picture: where it is used, the file, its size in pixels and kilobytes, the institution, the object's page, the rights line
@@ -70,8 +70,8 @@ def main():
     # 2b. the portraits of ChronoGlobe's reading shelf (files beside chrono/src/data/eras/europe/reading.ts)
     #     and the pictures that hang in a scene's house (files beside chrono/src/data/eras/timemachine/prechistenka-1919.ts)
     #     and the textures ChronoGlobe makes from open packs (files beside the code that draws them: the skin of the detailed heads)
-    for rp in (OUT / 'reading_portraits.json', OUT / 'house_pictures.json', OUT / 'lomonosov_maps.json', OUT / 'subject_pictures.json', OUT / 'textures.json',
-               OUT / 'torzhok_prints.json'):
+    for rp in (OUT / 'reading_portraits.json', OUT / 'house_pictures.json', OUT / 'lomonosov_maps.json', OUT / 'mendeleev_maps.json', OUT / 'subject_pictures.json', OUT / 'textures.json',
+               OUT / 'torzhok_prints.json', OUT / 'alkali_plates.json'):
         if not rp.exists(): continue
         for q in json.load(open(rp, encoding='utf-8')).get('items', []):
             img = ROOT / q['file']

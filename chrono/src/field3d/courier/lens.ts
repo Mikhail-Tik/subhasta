@@ -1,4 +1,4 @@
-import { linked } from '../shared/linked';
+import { preparePrograms } from './safe';
 import * as T from 'three';
 
 // The pupil follows the subject. Mip levels of the scene double as wide,
@@ -10,7 +10,7 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
   });
   const settings = {
     plate: { value: target.texture }, zMap: { value: target.depthTexture }, focus: { value: 4.7 }, aperture: { value: 1 },
-    scope: { value: 0 }, daylight: { value: 0 }, arrival: { value: 0 }, pixel: { value: new T.Vector2() }, near: { value: camera.near }, far: { value: camera.far },
+    spare: { value: 0 }, scope: { value: 0 }, daylight: { value: 0 }, arrival: { value: 0 }, pixel: { value: new T.Vector2() }, near: { value: camera.near }, far: { value: camera.far },
   };
   const quad = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({
     depthWrite: false, depthTest: false, uniforms: settings,
@@ -21,23 +21,29 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
     fragmentShader: /* glsl */ `
       uniform sampler2D plate,zMap;
       uniform vec2 pixel;
-      uniform float near,far,focus,aperture,arrival,scope,daylight;
+      uniform float spare,near,far,focus,aperture,arrival,scope,daylight;
       varying vec2 v;
       void main(){
         float z=texture2D(zMap,v).r;
-        float d=near*far/(far+z*(near-far));
-        float coc=abs(1.-focus/d);
-        float l=log2(1.+aperture*max(0.,coc-.16)*min(15.,11./focus)*(.00092/pixel.y));
+        float d=near*far/max(.0001,far+z*(near-far));
+        float coc=abs(1.-focus/max(d,.0001));
+        float l=log2(1.+aperture*max(0.,coc-.16)*min(15.,11./max(focus,.0001))*(.00092/max(pixel.y,.000001)));
         // Focusing changes the circle of confusion in reciprocal distance.
         // A long sight line stays readable at the selected range.
         float defocus=abs(1./max(focus,1.)-1./max(d,1.));
-        l+=scope*log2(1.+max(0.,defocus-.0017)*.514/pixel.y);
+        l+=scope*log2(1.+max(0.,defocus-.0017)*.514/max(pixel.y,.000001));
         vec3 raw=textureLod(plate,v,0.).rgb;
-        vec3 c=textureLod(plate,v,clamp(l,0.,4.)).rgb;
-        vec3 spread=textureLod(plate,v,4.).rgb;
-        vec3 wide=textureLod(plate,v,6.).rgb;
-        c+=.19*max(vec3(0.),spread-vec3(.14))+.24*max(vec3(0.),wide-vec3(.1));
-        c+=.13*(raw-textureLod(plate,v,1.).rgb)*(1.-smoothstep(.0,1.,l));
+        vec3 c=raw;
+        if(spare<.999 || scope>.0){
+          c=mix(textureLod(plate,v,clamp(l,0.,4.)).rgb,raw,min(spare,1.)*(1.-scope));
+          c+=.13*(raw-textureLod(plate,v,1.).rgb)*(1.-smoothstep(.0,1.,l))*(1.-min(spare,1.));
+        }
+        if(spare<1.999){
+          vec3 spread=textureLod(plate,v,4.).rgb;
+          vec3 halo=.19*max(vec3(0.),spread-vec3(.14));
+          if(spare<.999) halo+=.24*max(vec3(0.),textureLod(plate,v,6.).rgb-vec3(.1))*(1.-spare);
+          c+=halo*(1.-smoothstep(1.,2.,spare));
+        }
         c=sqrt(max(c,vec3(.0001)));
         float grey=dot(c,vec3(.25,.6,.15));
         // Lift the exposed midtones, roll off highlights over the horizon.
@@ -50,7 +56,7 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
         // reins and the rider in the same uninterrupted shot.
         c+=arrival*(c*.061*dot(e,e)+vec3(.046,.037,.028)*(1.+e.y)*.39);
         c*=1.+daylight*vec3(.074,.041,-.022);
-        float pupil=length(e*vec2(pixel.y/pixel.x,1.));
+        float pupil=length(e*vec2(pixel.y/max(pixel.x,.000001),1.));
         if(scope>0.){
           c=mix(c,max(vec3(.019),(c-vec3(.244,.273,.296))*1.21+.319),scope);
           float ring=exp(-abs(pupil-.936)*63.);
@@ -66,11 +72,7 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
   renderer.info.autoReset = false;
   return {
     async prepare(scene: T.Scene) {
-      renderer.setRenderTarget(target);
-      await renderer.compileAsync(scene, camera);
-      renderer.setRenderTarget(null);
-      await renderer.compileAsync(quad, camera);
-      await linked(renderer);
+      await preparePrograms(renderer,scene,camera,quad,target);
       // Initialize the skinned meshes, including near variants that start
       // behind the camera. Never upload a new uniform map on approaching a fire.
       const warm = new T.PerspectiveCamera(96, 1, .1, 120);
@@ -82,10 +84,15 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
       target.viewport.set(0, 0, target.width, target.height);
       renderer.setRenderTarget(null);
     },
+    spare(level: number, dt: number) {
+      const s = settings.spare;
+      s.value += T.MathUtils.clamp(level - s.value, -dt*1.6, dt*1.6);
+    },
+    dispose() { target.dispose(); quad.geometry.dispose(); quad.material.dispose() },
     light(value: number, scope: number) { settings.daylight.value = value; settings.scope.value = scope },
     depart(value: number) { settings.arrival.value = value },
     focus(distance: number, aperture = 1) {
-      settings.focus.value = distance;
+      settings.focus.value = Math.max(.001, distance);
       settings.aperture.value = aperture;
     },
     resize(w: number, h: number) { target.setSize(w, h); settings.pixel.value.set(1 / w, 1 / h) },
@@ -99,7 +106,15 @@ export function lens(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
         if (root.visible) root.updateMatrixWorld();
       }
       renderer.info.reset();
-      renderer.setRenderTarget(target); renderer.render(scene, camera);
+      // A fresh target needs a complete chain. Generate it after the
+      // first render, not also on the blank texture during allocation.
+      // At the lowest tier there is no post-render update, so initialise
+      // it on allocation instead (the scope may reopen later).
+      const levels = settings.spare.value < 1.999 || settings.scope.value > 0;
+      target.texture.generateMipmaps = !levels;
+      renderer.setRenderTarget(target);
+      target.texture.generateMipmaps = levels;
+      renderer.render(scene, camera);
       renderer.setRenderTarget(null); renderer.render(quad, camera);
     }
   };

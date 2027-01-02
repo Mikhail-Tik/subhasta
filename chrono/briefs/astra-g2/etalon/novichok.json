@@ -1,0 +1,177 @@
+{
+  "frames": 7844,
+  "duration": 261.46666666666664,
+  "rate": 30,
+  "terrainFrames": {
+    "grass": 298,
+    "mud": 7336,
+    "wood": 210
+  },
+  "moving": 6035,
+  "contacts": 1573,
+  "samples": 6275200,
+  "peakAudio": 0.7938979268074036,
+  "rms": 0.11475511672840444,
+  "peak": 2595800,
+  "peakFrame": 161,
+  "calls": 65,
+  "programs": 49,
+  "sha256": "542793e1a7509b533b35c2f3f63910666eff8435742887848650bdbd049e9840",
+  "checkedTimes": 7844,
+  "videoStart": 0.0,
+  "lastFrame": 261.433333,
+  "sameLength": true,
+  "pathEndsAt": 1039.9811051569716,
+  "exhaustion": 0.005910833333368105,
+  "firstFrameWithTube": null,
+  "firstFrameOnPlanks": 2813,
+  "start": 0,
+  "LUFS": -16.12,
+  "dBTP": -1.06,
+  "bytes": 50224381,
+  "maxTriangles": {
+    "frame": 161,
+    "t": 5.3333,
+    "points": 921600,
+    "triangles": 2595800,
+    "calls": 64,
+    "programs": 49
+  },
+  "maxCalls": {
+    "frame": 162,
+    "t": 5.3667,
+    "points": 921600,
+    "triangles": 2588102,
+    "calls": 65,
+    "programs": 49
+  },
+  "maxPrograms": {
+    "frame": 1,
+    "t": 0.0,
+    "points": 921600,
+    "triangles": 2231017,
+    "calls": 43,
+    "programs": 49
+  },
+  "maxPixels": {
+    "frame": 1,
+    "t": 0.0,
+    "points": 921600,
+    "triangles": 2231017,
+    "calls": 43,
+    "programs": 49
+  },
+  "lines": [
+    {
+      "text": "Вы гонец. У вас пакет Кутузова.",
+      "fromSec": 0.0,
+      "type": "words",
+      "until": 5.067
+    },
+    {
+      "text": "Государь ждёт донесения. Конь сам идёт к Можайску.",
+      "fromSec": 5.067,
+      "type": "words",
+      "until": 9.967
+    },
+    {
+      "text": "«Дорогу гонцу!»",
+      "fromSec": 88.067,
+      "type": "words",
+      "until": 91.0
+    },
+    {
+      "text": "«Ты откуда?»",
+      "fromSec": 109.267,
+      "type": "words",
+      "until": 111.1
+    },
+    {
+      "text": "«От Бородина.»",
+      "fromSec": 112.3,
+      "type": "words",
+      "until": 115.667
+    },
+    {
+      "text": "«Спасибо. Теперь я зачерпну.»",
+      "fromSec": 158.033,
+      "type": "words",
+      "until": 161.633
+    },
+    {
+      "text": "Отсюда пакет повезут дальше, к государю.",
+      "fromSec": 240.1,
+      "type": "words",
+      "until": 248.367
+    },
+    {
+      "text": "Пакет передан. Войска уже отходят.",
+      "fromSec": 248.367,
+      "type": "words",
+      "until": 251.433
+    },
+    {
+      "text": "Кутузов сообщает о намерении отступить за Можайск.",
+      "fromSec": 251.433,
+      "type": "words",
+      "until": 256.433
+    },
+    {
+      "text": "О победе в донесении нет ни слова.",
+      "fromSec": 256.433,
+      "type": "words"
+    },
+    {
+      "text": "В седло",
+      "fromSec": 0.0,
+      "type": "action",
+      "until": 2.4
+    },
+    {
+      "text": "От Бородина.",
+      "fromSec": 111.1,
+      "type": "action",
+      "until": 112.3
+    },
+    {
+      "text": "Спешиться",
+      "fromSec": 134.133,
+      "type": "action",
+      "until": 135.333
+    },
+    {
+      "text": "Зачерпнуть",
+      "fromSec": 137.5,
+      "type": "action",
+      "until": 139.433
+    },
+    {
+      "text": "Напоить",
+      "fromSec": 142.567,
+      "type": "action",
+      "until": 145.233
+    },
+    {
+      "text": "Вернуть",
+      "fromSec": 151.2,
+      "type": "action",
+      "until": 153.267
+    },
+    {
+      "text": "В седло",
+      "fromSec": 162.667,
+      "type": "action",
+      "until": 163.867
+    },
+    {
+      "text": "Передать пакет",
+      "fromSec": 242.9,
+      "type": "action",
+      "until": 246.267
+    }
+  ],
+  "ticks120": 31374,
+  "end": true,
+  "zeroBlocks": true,
+  "programChanges": 0
+}

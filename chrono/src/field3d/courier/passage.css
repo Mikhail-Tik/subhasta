@@ -1,0 +1,96 @@
+.cg-road {
+  --sand:#f8ebd0;
+  --pen:#1a1612;
+  --shadow:0 1px 4px #0a0b12,0 2px 9px #190e0aec;
+  --label:clamp(17px,1.4vw,40px);
+  --caption:clamp(23px,2.03vw,60px);
+  position:fixed;inset:0;z-index:8;pointer-events:none;
+  font:500 var(--label)/1.3 Georgia,serif;color:var(--sand);text-shadow:var(--shadow);
+  background:linear-gradient(#0d111778,transparent 13%);
+}
+.cg-road [hidden]{display:none!important}
+.cg-road button,.cg-road a{
+  cursor:pointer;pointer-events:auto;font:inherit;color:inherit;letter-spacing:inherit;
+  text-shadow:inherit;background:transparent;border:none;padding:.4em;text-decoration:none;
+}
+.cg-road button:focus-visible,.cg-road a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.cg-road .cg-date{position:absolute;left:2.2vw;top:2vh;text-align:left;font-variant-numeric:tabular-nums}
+.cg-road .cg-date i{display:inline-grid;place-items:center;font:bold italic .87em/1 Georgia,serif;
+  border:1px solid currentColor;border-radius:50%;width:1.26em;height:1.26em;margin-left:.7em}
+.cg-road .cg-back{position:absolute;top:2vh;right:2.1vw}
+.cg-road .cg-words,.cg-road .cg-sign{position:absolute;left:50%;transform:translate(-50%,-50%);
+  text-align:center;font-size:var(--caption);white-space:nowrap;line-height:1.2}
+.cg-road .cg-words{top:94.3%;text-shadow:var(--shadow),0 0 18px #1d120b;
+  padding:.65em 2.4em;background:radial-gradient(ellipse at center,#15100abe 0%,#14101373 44%,transparent 73%)}
+.cg-road .cg-sign{display:flex;align-items:center;gap:.47em;font-size:calc(var(--caption)*.81);
+  padding:.44em .74em;border-radius:2.2em;background:#161412bb;box-shadow:0 1px 12px #21170957;
+  border:1px solid #ead4a349;min-height:44px}
+.cg-road .cg-sign:hover,.cg-road .cg-sign:focus-visible{background:#251c11e8;border-color:#ffe6b4cc}
+.cg-road .cg-sign svg{width:.79em;height:1.24em}
+.cg-road .cg-sign kbd{font:normal .74em/1.2 system-ui;border:1px solid #f8ebd0b0;border-radius:.22em;padding:.13em .3em}
+.cg-road .cg-sheet{display:grid;place-content:center;position:absolute;inset:0;pointer-events:auto;
+ background:#100f11a8;color:#f1e8d6;font-size:clamp(18px,1.5vw,44px);text-shadow:none}
+.cg-road article{max-width:32em;padding:1.5em 2em 0;line-height:1.4;scroll-padding-bottom:4.5em;
+ background:#191a1af5;border:1px solid #e9c68f61;box-shadow:0 10px 56px #1511136b;
+ max-height:86vh;overflow:auto;box-sizing:border-box}
+.cg-road h2{font:normal 1.42em/1.2 Georgia,serif;margin:0 0 .42em;color:#ffdfaa}
+.cg-road p{margin:.56em 0}
+.cg-road article button,.cg-road article a{padding:.39em .65em;color:#ffdfaa;border-bottom:1px solid #ffdfaa66}
+.cg-road summary{cursor:pointer}
+.cg-road details{font-size:.88em;margin-top:.7em}
+.cg-road article footer{display:flex;gap:1em;flex-wrap:wrap;position:sticky;bottom:0;
+ background:#191a1a;padding:.7em 0 1.1em;margin-top:.3em;box-shadow:0 -.42em .52em -.17em #191a1a}
+body:has(.cg-road .cg-sheet:not([hidden])) .op-home{visibility:hidden}
+/* «На главную» и строка места — одна строка: тот же шрифт, верх и поля */
+body:has(.cg-road) .op-home{top:2vh;right:2.2vw;padding:.4em;font:500 clamp(17px,1.4vw,40px)/1.3 Georgia,serif;color:#f8ebd0;opacity:1;white-space:nowrap}
+.cg-road .cg-date{max-width:calc(100vw - 4.4vw - 7.6em)}
+.cg-road .cg-date i{margin-block:-.2em;vertical-align:baseline}
+@media (max-width:830px) {
+  .cg-road{--label:clamp(13px,2.05vw,17px);--caption:clamp(16px,3vw,23px)}
+  body:has(.cg-road) .op-home{font-size:clamp(13px,2.05vw,17px)}
+  .cg-road article{padding:1em 1em 0}
+  .cg-road .cg-words{white-space:normal;width:93vw;padding:.6em 1em}
+}
+
+.cg-road .cg-sign.cg-run{pointer-events:none;background:#1d1913ce}
+.cg-road .cg-run svg{color:#ffdc92}
+.cg-road .cg-run kbd::before{content:'или ';font-family:Georgia,serif}
+
+/* Телефон: ни клавиш, ни рисунка мыши. Кнопка под большой палец. */
+.cg-road{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.cg-road .cg-by-finger,.cg-touch .cg-by-key{display:none}
+.cg-touch .cg-by-finger{display:block}
+.cg-sign{touch-action:none}
+.cg-touch .cg-sign kbd,.cg-touch .cg-sign svg{display:none}
+.cg-road.cg-touch .cg-sign{min-height:52px;padding:.5em 1.15em;font-size:clamp(18px,2.4vmax,24px)}
+.cg-road.cg-touch .cg-date{padding:.95em .5em;top:max(.4vh,env(safe-area-inset-top));left:max(1vw,env(safe-area-inset-left))}
+body:has(.cg-touch) .op-home{padding:.95em .5em;top:max(.4vh,env(safe-area-inset-top));right:max(1vw,env(safe-area-inset-right))}
+.cg-road.cg-lesson .cg-date{left:calc(62px + env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));min-height:44px}
+.cg-road.cg-touch .cg-words{bottom:max(3.4vh,env(safe-area-inset-bottom));top:auto;transform:translate(-50%,0)}
+.cg-stroke{position:absolute;left:50%;top:64%;width:0;height:0;pointer-events:none}
+.cg-stroke i{position:absolute;left:-27px;top:-27px;width:54px;height:54px;border-radius:50%;box-sizing:border-box;
+  background:radial-gradient(circle,#fff3d6e6 0 24%,#ffe3a866 27% 62%,#ffe3a800 70%);animation:cg-up 1.9s cubic-bezier(.45,.05,.3,1) infinite}
+.cg-stroke b{position:absolute;top:58px;left:0;transform:translateX(-50%);white-space:nowrap;font-weight:500;font-size:clamp(18px,2.5vmax,24px);
+  padding:.36em .95em;border-radius:2em;background:#161412c4}
+.cg-stroke.cg-aside i{animation-name:cg-aside;animation-duration:2.6s}
+@keyframes cg-up{0%{transform:translateY(46px) scale(1.25);opacity:0}18%{transform:translateY(46px);opacity:1}
+  72%{transform:translateY(-92px);opacity:1}100%{transform:translateY(-104px) scale(1.2);opacity:0}}
+@keyframes cg-aside{0%{transform:none;opacity:0}14%{transform:none;opacity:1}42%{transform:translateX(82px);opacity:1}
+  80%{transform:translateX(-82px);opacity:1}100%{transform:translateX(-60px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cg-stroke i{animation-duration:5s}}
+.cg-road .cg-end{position:absolute;left:50%;bottom:max(12vh,env(safe-area-inset-bottom));transform:translateX(-50%);box-sizing:border-box;
+  width:min(31em,92vw);padding:1.1em 1.4em 1.2em;text-align:center;pointer-events:auto;font-size:clamp(17px,1.35vw,32px);line-height:1.4;
+  background:#191a1ae8;border:1px solid #e9c68f61;text-shadow:none;animation:cg-end .9s ease both}
+.cg-road .cg-end p{margin:.2em 0 .9em}
+.cg-road .cg-end button{min-height:48px;padding:.5em 1.3em;background:#ffe3aa;color:#2c2116;border-radius:2em}
+/* внутри урока: под карточкой две кнопки урока, своя не нужна */
+.cg-road.cg-lesson .cg-end{bottom:calc(max(3.2vh,env(safe-area-inset-bottom)) + 74px);padding-bottom:.3em}
+.cg-lesson .cg-end button{display:none}
+@keyframes cg-end{from{opacity:0;transform:translate(-50%,14px)}}
+.cg-road:has(.cg-end:not([hidden])) .cg-words{bottom:max(2vh,env(safe-area-inset-bottom))}
+@media (max-height:480px){
+  .cg-stroke{top:55%}
+  .cg-road:not(.cg-lesson) .cg-end{bottom:15vh}
+  .cg-road .cg-end{width:min(38em,80vw);padding:.7em 1.2em .8em}
+  .cg-road .cg-end p{margin:.1em 0 .6em}
+}

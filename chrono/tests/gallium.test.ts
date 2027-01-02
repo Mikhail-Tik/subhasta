@@ -187,3 +187,36 @@ it('SCI-6 · напор во все стороны при каждом поло�
     }
   expect(clearance).toBeGreaterThan(.025);
 });
+
+import { Quaternion, Vector3 } from 'three';
+import { between, blinks, presence, span, type Pose } from '../src/gallium/flight';
+
+describe('Z-13 · взгляд ведёт из места в место', () => {
+  const pose = (x: number, y: number, z: number, turn: number): Pose =>
+    ({ at: new Vector3(x, y, z), turn: new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), turn), fov: 31 });
+  const desk = pose(.055, .417, .902, 0), lens = pose(.18, .158, .29, .55), pivot = new Vector3(.16, .158, .25);
+  it('путь начинается и кончается точно в своих местах', () => {
+    for (const p of [undefined, pivot]) for (const [t, end] of [[0, desk], [1, lens]] as const) {
+      const now = between(desk, lens, t, p);
+      expect(now.at.distanceTo(end.at)).toBeLessThan(1e-9);
+      expect(now.turn.angleTo(end.turn)).toBeLessThan(1e-6);
+    }
+  });
+  it('к окуляру видимый размер растёт ровно, ни один кадр не прыгает', () => {
+    const frames = Math.round(span('desk', 'eye') * 60);
+    let most = 0, last = desk.at.distanceTo(pivot);
+    for (let i = 1; i <= frames; i++) {
+      const d = between(desk, lens, i / frames, pivot).at.distanceTo(pivot);
+      most = Math.max(most, last / d); last = d;
+    }
+    expect(most).toBeLessThan(1.06);
+  });
+  it('уходящее уходит, приходящее приходит, посередине темноты нет ни на кадр', () => {
+    expect([presence(1, 0, 0), presence(1, 0, 1), presence(0, 1, 0), presence(0, 1, 1)]).toEqual([1, 0, 0, 1]);
+    for (const [a, b] of [['desk', 'eye'], ['eye', 'desk'], ['eye', 'article'], ['article', 'balance'], ['balance', 'palm'], ['palm', 'pen']] as const) {
+      expect(blinks(a, b)).toBe(false);
+      expect(span(a, b)).toBeGreaterThan(.9);
+    }
+    expect(blinks('desk', 'palm') && blinks('palm', 'palm')).toBe(true);
+  });
+});

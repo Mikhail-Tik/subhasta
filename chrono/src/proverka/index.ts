@@ -3,6 +3,8 @@ import benchUrl from '../lomonosov/bench.bin?url&no-inline';
 import forgeUrl from '../lomonosov/forge.bin?url&no-inline';
 import liveUrl from '../lomonosov/live.bin?url&no-inline';
 import cloudsUrl from '../gagarin-1961/clouds.bin?url&no-inline';
+import handUrl from '../mendeleev/hand.bin?url&no-inline';
+import thingsUrl from '../mendeleev/things.bin?url&no-inline';
 import { browser, flat, HOT, load, n1, pace, share, verdict, type Line, type Seen } from './judge';
 import { tryAll } from './probes';
 import './styles.css';
@@ -15,6 +17,7 @@ declare global { interface Window { __proverka?: { files: Line[]; tricks: Line[]
 const FILES: [string, string, ((b: ArrayBuffer) => string | null)?][] = [
   ['свет лаборатории', airUrl, (b) => { const u = new Uint16Array(b, 0, b.byteLength >> 1); let n = 0; for (const v of u) if ((v & 0x7c00) === 0x7c00) n++; return n ? `испорчено чисел: ${n}` : null; }],
   ['комната лаборатории', benchUrl], ['вещи лаборатории', liveUrl], ['горн', forgeUrl], ['облака полёта', cloudsUrl],
+  ['руки у стола', handUrl], ['образцы веществ', thingsUrl],
 ];
 type Page = Window & { __told?: string[]; console: Console };
 const hook = (w: Page): { stage?: unknown; ix?: unknown } => (w.__chrono ?? {}) as { stage?: unknown; ix?: unknown };
@@ -24,6 +27,7 @@ const PLACES: { name: string; hash: string; ready(w: Page): boolean; globe?(w: P
   { name: 'Дорога гонца', hash: '#courier', ready: (w) => !!hook(w).stage },
   { name: 'Галлий', hash: '#gallij', ready: (w) => !!w.document.querySelector('.ga-ui'), globe: (w) => !!w.document.querySelector('.cg-tl') || !!hook(w).ix },
   { name: 'Мста · проведи барку', hash: '#karta-1785', ready: (w) => !!w.document.querySelector('canvas.msta-screen[data-frame]'), globe: (w) => !!hook(w).ix },
+  { name: 'Сон Менделеева', hash: '#mendeleev-son', ready: (w) => !!w.document.querySelector('.mp[data-ready] .mp-world'), globe: (w) => !!w.document.querySelector('.cg-tl') || !!hook(w).ix },
 ];
 /** how long a scene may take to open, and how long it is looked at, ms */
 const OPEN = 25_000, LOOK = 7_000, SETTLE = 2_500;

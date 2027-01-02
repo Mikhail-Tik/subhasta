@@ -17,6 +17,7 @@
     "check": "tsc --noEmit && vitest run && npm run pack && node tools/measure.mjs",
     "walk": "node tools/demo-walk.mjs",
     "showing": "node tools/smooth.mjs --set showing",
+    "urok": "node tools/urok.mjs",
     "fresh": "node tools/fresh.mjs"
   },
   "dependencies": {

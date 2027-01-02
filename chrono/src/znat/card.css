@@ -1,0 +1,72 @@
+/* Карточка вещи. Цвета от лампы над столом; урок может дать свои --zn-*. Высота первого слоя рассчитана на 390×844 без прокрутки. */
+.zn{--paper:var(--zn-paper,#17110ef2);--ink:var(--zn-ink,#f7ecd9);--dim:var(--zn-dim,#c9b596);--hot:var(--zn-hot,#ffcf83);--line:var(--zn-line,#ffdda826);
+  position:absolute;z-index:6;box-sizing:border-box;display:flex;flex-direction:column;color:var(--ink);background:var(--paper);font:500 clamp(16px,min(1.42vw,2.36vh),26px)/1.35 var(--sans);word-spacing:0;user-select:text;-webkit-user-select:text;touch-action:pan-y;
+  inset:0 0 0 auto;width:min(30em,45vw);padding:max(1.5em,env(safe-area-inset-top)) max(1.6em,env(safe-area-inset-right)) 1.2em 1.6em;border-left:1px solid var(--line);
+  transform:translateX(102%);transition:transform .42s cubic-bezier(.2,.75,.2,1)}
+.zn[hidden]{display:none}
+.zn.is-on{transform:none}
+.zn *{box-sizing:border-box}
+.zn p,.zn h2,.zn h3,.zn dl,.zn dd{margin:0}
+.zn button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+.zn svg{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+.zn :focus-visible{outline:2px solid var(--hot);outline-offset:3px}.zn h2:focus-visible,.zn-body:focus-visible{outline:0}
+.zn-head{display:flex;align-items:center;gap:.9em;flex:none}
+.zn-head>div{flex:1;display:block}
+.zn h2{font:600 2.1em/1 var(--serif)}
+.zn-head p{color:var(--dim);font-size:.9em;margin-top:.3em}
+.zn-x,.zn-back{width:44px;height:44px;display:grid!important;place-items:center;flex:none}
+.zn-x{margin-right:-10px}.zn-back{margin-left:-12px}
+.zn-cell{position:relative;display:grid;place-items:center;width:3.7em;height:3.7em;border:1.5px solid var(--hot);color:var(--hot);flex:none}
+.zn-cell b{font:600 1.9em/1 var(--serif);margin-top:.12em}
+.zn-cell i{position:absolute;left:.4em;top:.25em;font:600 .72em/1 var(--sans)}
+.zn-cell small{position:absolute;right:.35em;bottom:.25em;font:500 .56em/1 var(--sans);opacity:.85}
+.zn-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--dim) transparent}
+.zn-figures{display:grid;grid-template-columns:1fr 1fr;gap:1.1em 1.3em;margin-top:1.4em}
+.zn-figures b{font:600 2.35em/1 var(--serif);font-variant-numeric:lining-nums;color:var(--hot);white-space:nowrap}
+.zn-figures i{font:500 .84em/1.2 var(--sans);color:var(--dim);margin-left:.45em}
+.zn-figures p{font-size:.95em;margin-top:.3em;text-wrap:pretty}
+.zn-formula{margin-top:1.4em;padding:.85em 0;border-block:1px solid var(--line)}
+.zn-formula b{font:600 1.6em/1.1 var(--serif);font-variant-numeric:lining-nums;white-space:nowrap}
+.zn-formula p{font-size:.95em;margin-top:.35em}
+.zn dl{margin-top:1em;display:grid;gap:.5em}
+.zn dl>div{display:grid;grid-template-columns:8.2em 1fr;gap:.8em}
+.zn dt{color:var(--dim)}
+.zn-foot{display:flex;align-items:center;justify-content:space-between;gap:1em;flex:none;padding-top:1em}
+.zn-more{display:flex!important;align-items:center;gap:.5em;min-height:48px;padding:0 1.1em 0 1.3em!important;background:var(--hot)!important;color:#1b120a!important;font-weight:650!important;border-radius:6px}
+.zn-from{min-height:44px;color:var(--dim)!important;border-bottom:1px solid transparent!important;font-size:.92em!important}
+.zn-from[aria-pressed=true]{color:var(--hot)!important}
+.zn-src{display:none;color:var(--hot);font-size:.84em;line-height:1.3;text-underline-offset:.2em}
+.zn.has-src .zn-src{display:block}.zn.has-src :is(.zn-figures,.zn-formula) p{display:none}
+.zn.has-src .zn-figures a{margin-top:.35em}
+.zn section{padding:1.35em 0;border-top:1px solid var(--line)}
+.zn section h3{font:600 1.6em/1.1 var(--serif);font-variant-numeric:lining-nums;margin-bottom:.4em;text-wrap:balance}
+.zn section p{text-wrap:pretty;line-height:1.45}
+.zn-srcs{display:flex;flex-wrap:wrap;gap:.3em 1.1em;margin-top:.7em!important}
+.zn-srcs .zn-src{display:inline;color:var(--dim)}
+.zn table{width:100%;border-collapse:collapse;margin-top:.8em;font-variant-numeric:lining-nums tabular-nums}
+.zn th,.zn td{text-align:left;padding:.42em .5em .42em 0;font-weight:500;vertical-align:baseline}
+.zn thead th{font-size:.84em;color:var(--dim)}
+.zn tbody th{font:600 1.35em/1 var(--serif);width:1.9em;padding-left:.35em}
+.zn tbody tr{border-top:1px solid var(--line)}
+.zn .is-own{color:var(--hot)}
+.zn-to{display:flex;align-items:center;gap:.7em;margin-top:.9em;padding:.7em .9em;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none}
+.zn-to span{font:600 1.3em/1 var(--serif);color:var(--hot)}.zn-to svg{margin-left:auto;flex:none}
+.zn-atom{width:min(100%,12.5em)!important;height:auto!important;margin:.6em auto 1em;color:var(--dim)}
+.zn-atom .zn-orbit{fill:none;stroke:var(--dim);stroke-width:.5;opacity:.6}.zn-atom circle{fill:var(--dim);stroke:none}.zn-atom .zn-core{fill:var(--ink)}
+.zn-atom .is-last circle:not(.zn-orbit){fill:var(--hot)}
+.zn-atom g{animation:zn-turn var(--t) linear infinite}@keyframes zn-turn{to{transform:rotate(360deg)}}
+/* в первом слое атом стоит только там, где для него есть место */
+.zn[data-layer=must] .zn-atom{display:none}
+@media (min-aspect-ratio:1/1) and (min-height:700px){.zn[data-layer=must] .zn-figures{margin-top:1.1em;gap:.8em 1.3em}.zn[data-layer=must] .zn-formula{margin-top:1em;padding:.7em 0}.zn[data-layer=must] dl{margin-top:.8em;gap:.35em}.zn[data-layer=must] .zn-body{display:flex;flex-direction:column}.zn[data-layer=must] .zn-atom{display:block;flex:0 1 13em;min-height:0;margin:auto;padding-top:.7em}}
+@media (max-aspect-ratio:1/1){
+  .zn{inset:auto 0 0 0;width:auto;height:min(66%,38em);font-size:clamp(14px,3.85vw,21px);padding:1em max(1.25em,env(safe-area-inset-right)) max(.8em,env(safe-area-inset-bottom)) 1.25em;border:0;border-top:1px solid var(--line);transform:translateY(102%)}
+  .zn-head p{font-size:.86em}.zn-cell{width:3.4em;height:3.4em}.zn dl>div{grid-template-columns:7.4em 1fr}
+  .zn-figures{margin-top:.9em;gap:.7em 1.1em}.zn-formula{margin-top:.9em;padding:.65em 0}.zn dl{margin-top:.75em;gap:.38em}.zn-foot{padding-top:.7em}
+  .zn[data-layer=more]{height:min(78%,48em)}
+}
+@media (max-height:480px) and (min-aspect-ratio:1/1){
+  .zn{width:min(33em,56vw);font-size:12.5px;padding-block:.8em .6em}
+  .zn-cell{width:3em;height:3em}.zn-cell b{font-size:1.5em}.zn-cell small{display:none}.zn h2{font-size:1.8em}
+  .zn-figures{margin-top:.6em;gap:.5em 1.2em}.zn-figures b{font-size:1.9em}.zn-formula{margin-top:.6em;padding:.5em 0}.zn-formula b{font-size:1.45em}.zn dl{margin-top:.55em;gap:.25em}.zn-foot{padding-top:.4em}.zn-more{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){.zn{transition:none}.zn-atom g{animation:none}}
