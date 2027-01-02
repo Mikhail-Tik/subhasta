@@ -6,6 +6,7 @@ import airUrl from '../alkali/plates/air-dish.webp?url&no-inline';
 import roomUrl from './room.webp?url&no-inline';
 import flashUrl from './flash.webp?url&no-inline';
 import { density, field } from './vapour';
+import { mineral } from './mineral';
 import { crystals } from './crystals';
 import { focusPoint } from './deposit';
 import { Bench, pose, salt, ramp, type Pose } from './reaction';
@@ -106,6 +107,7 @@ export async function stage(root:HTMLElement, signal:AbortSignal, fixed=0) {
     scene.add(q);
   }
   layer(table,false);
+  const model=mineral(shared);
   const tool=spoon(shared);
   const pile = crystals(shared);
   scene.add(tool.holder,pile);
@@ -216,7 +218,7 @@ export async function stage(root:HTMLElement, signal:AbortSignal, fixed=0) {
     env.dispose();
     for (const map of [dark, lit, air, shared.curls.value]) map.dispose();
     const materials = new Set<T.Material>();
-    scene.traverse(o => {
+    for (const root of [scene,model.scene]) root.traverse(o => {
       if (o instanceof T.Mesh) {
         o.geometry.dispose();
         materials.add(o.material);
@@ -227,6 +229,12 @@ export async function stage(root:HTMLElement, signal:AbortSignal, fixed=0) {
   }, {once:true});
   return {
     renderer, draw, canvas:renderer.domElement,
+    still(){
+      model.still(w/h);
+      renderer.info.reset(); renderer.setRenderTarget(look.main); renderer.clear();
+      renderer.render(model.scene,model.camera);
+      look.develop(0,0);
+    },
     target() {
       screen.copy(shared.tip.value).project(camera);
       return {x:(1+screen.x)*w*.5,y:(1-screen.y)*h*.5};
