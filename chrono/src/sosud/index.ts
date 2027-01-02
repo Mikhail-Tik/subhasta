@@ -108,6 +108,7 @@ export async function sosud(host: HTMLElement): Promise<void> {
   function words(): void {
     const p = score.phase, s = score.since; let line = SAY[p];
     if (p === 'seal' && (s < 1 || score.seen.pull > .8) || p === 'burn' && s < 1.4) line = undefined;
+    if (p === 'even' && s < 1.8 && !score.balance.still) line = s < .6 ? undefined : ['', 'Весы решают…'];
     if (p === 'same') line = s < 1 ? undefined : ['', score.balance.still || s > 3 ? 'Ни доли не прибавилось, не убавилось' : 'Весы решают…'];
     if (p === 'crack' && s > .6) line = [arrow('M17 6 7 17m0-7.5V17h7.5'), 'Надломи кончик'];
     if (p === 'enter' && s > .6) line = ['', s < 3.6 ? 'Воздух входит внутрь' : 'Вот откуда «прибывал вес»'];
