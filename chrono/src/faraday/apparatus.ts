@@ -1,5 +1,6 @@
 import * as T from 'three';
 import handFile from './hand.dat?url&no-inline';
+import { crank } from './crank';
 import type { Lens } from './camera';
 
 async function geometry(signal: AbortSignal) {
@@ -109,6 +110,7 @@ void main(){
 }`;
 
 export async function apparatus(signal:AbortSignal) {
+  const wheel=crank();
   const shape=await geometry(signal);
   const uniforms={
     eye:{value:new T.Vector3()},front:{value:new T.Vector3()},right:{value:new T.Vector3()},down:{value:new T.Vector3()},
@@ -124,7 +126,23 @@ export async function apparatus(signal:AbortSignal) {
     uniforms.crop.value=c.uv; uniforms.extent.value=c.size;
     uniforms.hand.value=tex;
   }
-  function move(stroke:number,bend:number,breath:number,pole:number,roll:number) {
+  function move(stroke:number,bend:number,breath:number,pole:number,roll:number,lift:number,rotation:number) {
+    const drive=lift>.5;
+    const t=Math.max(0,2*lift-1);
+    wheel.foot.visible=drive;
+    wheel.foot.position.x=99+490*(1-t);
+    wheel.rotor.rotation.z=rotation;
+    hand.visible=!drive;
+    magnet.scale.x=drive?.60:1;
+    magnet.rotation.z=drive?rotation:0;
+    if(drive){
+      magnet.rotation.y=0;
+      uniforms.inTube.value=false;
+      uniforms.pole.value=pole;
+      magnet.position.set(wheel.foot.position.x,0,61);
+      return;
+    }
+    stroke-=lift*980;
     uniforms.travel.value=stroke;
     uniforms.bend.value=bend;
     uniforms.breath.value=breath;
@@ -134,7 +152,8 @@ export async function apparatus(signal:AbortSignal) {
     magnet.rotation.y=roll;
     magnet.position.set(124.95-stroke+17*Math.sin(roll),-6*Math.sin(roll),61+78*Math.sin(roll));
   }
-  return {hand,magnet,camera,move,dispose() {
+  return {hand,magnet,camera,move,wheel,dispose() {
+    wheel.dispose();
     shape.dispose(); shaft.dispose(); hand.material.dispose(); magnet.material.dispose();
   }};
 }

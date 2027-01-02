@@ -1,7 +1,7 @@
 import { Experiment, limit, outer } from './induction';
 
 export type Mark=-1|0|1;
-type Stage='wake'|'mark'|'turn'|'try'|'single'|'pass'|'more'|'double'|'hold';
+type Stage='wake'|'mark'|'turn'|'try'|'single'|'pass'|'more'|'double'|'hold'|'switch'|'generator';
 const ease=(t:number)=>t*t*(3-2*t);
 
 export class Lesson {
@@ -12,6 +12,14 @@ export class Lesson {
   target=0;
   roll=0;
   reference=0;
+  lift=0;
+  rotation=0;
+  private arc=0;
+  private last=0;
+  private reversals=0;
+  private clockwise=0;
+  get cranking(){ return this.stage==='generator'; }
+  get spun(){ return this.arc>=Math.PI*2 && this.clockwise===3; }
   private entered=false;
   private stopped=false;
   private queue:{duration:number; at:(t:number)=>void}[]=[];
@@ -26,7 +34,13 @@ export class Lesson {
       case 'pass': return [this.lab.coil.turns===87?'Отметим крайнее положение':'Сравни с тонкой чертой',load];
       case 'more': return ['Что изменится, если добавить витки?',load,'Удвоить витки'];
       case 'double': return ['Витков вдвое больше. Ход тот же',load,'Повторить ход'];
-      case 'hold': return ['Не дай стрелке вернуться','Води магнит туда и обратно'];
+      case 'switch': return [''];
+      case 'generator': return this.spun
+        ? ['Каждые пол-оборота ток меняет направление','Генератор с ручкой · модель','Проверить три прогноза']
+        : ['Крути рукоятку. Следи за стрелкой','Генератор с ручкой · модель'];
+      case 'hold': return this.reversals>=2
+        ? ['Как менять поле без остановки?', 'Посмотри, что сделал Ипполит Пикси в 1832 году','Взяться за рукоятку']
+        : ['Не дай стрелке вернуться','Води магнит туда и обратно'];
       case 'wake':
         return [this.stopped?'Вытащи магнит':this.entered?'Останови руку внутри':''];
       case 'mark':
@@ -37,7 +51,16 @@ export class Lesson {
     }
   }
   choose(mark:Mark) { if(this.marking) this.mark=mark; }
-  move(dx:number) { if(!this.busy) this.target=limit(this.target+dx); }
+  move(dx:number) {
+    if(this.busy) return;
+    if(this.cranking) this.spin(dx/38);
+    else this.target=limit(this.target+dx);
+  }
+  spin(angle:number) {
+    if(!this.cranking) return;
+    this.rotation+=angle;
+    this.arc+=Math.abs(angle);
+  }
   private run(duration:number,at:(t:number)=>void) {
     this.queue.push({duration,at});
   }
@@ -68,6 +91,18 @@ export class Lesson {
   }
   action() {
     if (this.busy) return;
+    if(this.stage==='hold' && this.reversals>=2){
+      this.stage='switch';
+      this.slide(outer);
+      this.run(1.4,t=>{
+        this.lift=ease(t);
+        if(t===1) {
+          this.stage='generator';
+          this.lab.magnet.tip=26;
+          this.lab.step(0);
+        }
+      });
+    }
     if(this.stage==='single' || this.stage==='double') this.pass();
     if(this.stage==='more'){
       this.lab.coil.turns*=2;
@@ -90,7 +125,10 @@ export class Lesson {
     const dx=this.target-this.stroke;
     this.stroke=this.target;
     const {magnet,needle}=this.lab;
-    magnet.tip=this.stroke-17;
+    if(this.cranking) {
+      // Fundamental harmonic of the field normal to the turns.
+      magnet.strength=Math.cos(this.rotation);
+    } else magnet.tip=this.stroke-17;
     this.lab.step(dt);
     if(this.stage==='pass' && this.lab.coil.turns===87 && dx>0)
       this.reference=Math.min(this.reference,needle.angle);
@@ -111,6 +149,19 @@ export class Lesson {
           this.stage='single';
           this.mark=undefined;
         }
+        break;
+      case 'hold':
+        if(Math.abs(this.stroke-this.last)>55){
+          if((this.stroke>this.last)===(this.reversals%2===0)){
+            this.reversals++;
+            this.last=this.stroke;
+            this.reference=0;
+          }
+        }
+        break;
+      case 'generator':
+        if(needle.angle>.15) this.clockwise|=1;
+        if(needle.angle<-.15) this.clockwise|=2;
         break;
       case 'pass':
         this.stage=this.lab.coil.turns===87?'more':'hold';

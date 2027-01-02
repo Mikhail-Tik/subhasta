@@ -45,14 +45,14 @@ export function study(signal: AbortSignal) {
     }
     sync();
   }
-  function motion(from: number, to: number, dt: number) {
+  function motion(from: number, to: number, dt: number, contact=true) {
     if (!rub || !source || !ctx || !enabled || paused) return;
     const t=ctx.currentTime;
     const speed=Math.min(1,Math.abs(to-from)/(240*dt));
     const gain=speed ? (.78+speed*.92)*(Math.max(from,to)>13?1:.22) : 0;
     if (speed) source.playbackRate.setTargetAtTime(.72+speed*.47,t,.045);
     rub.gain.setTargetAtTime(gain,t,speed?.021:.043);
-    if (to===inner && from<inner) play(14,14.49,.85+speed*.84,false);
+    if (contact && to===inner && from<inner) play(14,14.49,.85+speed*.84,false);
   }
   document.addEventListener('visibilitychange',sync,{signal});
   signal.addEventListener('abort',()=>{void ctx?.close();},{once:true});

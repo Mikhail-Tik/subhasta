@@ -67,3 +67,4 @@
   .fa-cue h2 { font-size:clamp(16px,2.4vw,22px); }
   .fa-cue button { margin-top:.4em; }
 }
+.faraday>header a { pointer-events:auto; text-decoration:underline; text-underline-offset:4px; color:inherit; }

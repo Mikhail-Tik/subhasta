@@ -1,3 +1,4 @@
+import { sources } from '../../briefs/fizika-faradej/setka.json';
 import type { Lesson, Mark } from './lesson';
 import type { view } from './view';
 
@@ -18,6 +19,8 @@ export function guide(root:HTMLElement, lesson:Lesson, display:Awaited<ReturnTyp
     box.append(b);
     return {b,sign};
   });
+  const header=root.querySelector('header')!;
+  const original=header.innerHTML;
   let prev='';
   return ()=>{
     const [title,help='',action='']=lesson.cue;
@@ -25,6 +28,11 @@ export function guide(root:HTMLElement, lesson:Lesson, display:Awaited<ReturnTyp
     const key=[title,help,action,lesson.mark,lesson.marking,c.tall,span.x,span.y].join('/');
     if(key===prev) return;
     prev=key;
+    if(lesson.cranking!==(root.dataset.stage==='generator')){
+      header.innerHTML=lesson.cranking
+        ? '<a target="_blank" rel="noopener" href="'+sources.pixii.url+'">Ипполит Пикси · 1832</a><span>Принцип действия</span>'
+        : original;
+    }
     root.dataset.stage=lesson.stage;
     h.textContent=title; hint.textContent=help;
     act.hidden=!action; act.textContent=action;

@@ -44,16 +44,19 @@ export async function faraday(host: HTMLElement) {
   function frame(dt: number) {
     if (!paused) {
       time+=dt;
-      const prior=lesson.stroke;
+      const prior=lesson.stroke, rot=lesson.rotation, roll=lesson.roll;
       if (speed) lesson.move(speed*dt);
       lesson.tick(dt);
       const dx=lesson.stroke-prior;
       if (dx && !root.classList.contains('is-moving')) root.classList.add('is-moving');
-      sound.motion(prior,lesson.stroke,dt);
+      const spin=lesson.rotation-rot;
+      const twist=lesson.roll-roll;
+      if (spin || twist>0) sound.motion(25,25+Math.abs(spin||twist)*34,dt,false);
+      else sound.motion(prior,lesson.stroke,dt);
       delay=(delay+dx)*Math.exp(-dt*23);
       sync?.();
     }
-    return {stroke:lesson.stroke,turns:lab.coil.turns,reference:lesson.reference,roll:lesson.roll,pole:lab.magnet.pole,angle:lab.needle.angle, bend:Math.min(5,Math.max(-5,-delay*.17)),
+    return {stroke:lesson.stroke,lift:lesson.lift,rotation:lesson.rotation,turns:lab.coil.turns,reference:lesson.reference,roll:lesson.roll,pole:lab.magnet.pole,angle:lab.needle.angle, bend:Math.min(5,Math.max(-5,-delay*.17)),
       breath:reduced.matches ? 0 : .68*Math.sin(time*1.6)+.13*Math.sin(time*3.2),
       rest:paused || (reduced.matches && !lesson.busy && !speed && !lab.needle.angle && Math.abs(delay)<.001)};
   }
@@ -73,12 +76,18 @@ export async function faraday(host: HTMLElement) {
   type Grip={id:number; start:Vector2; previous:number; part?:Part; moved:boolean};
   let grip:Grip|undefined;
   const pick=(e: PointerEvent)=>point(e.clientX,e.clientY);
+  function coordinate(p:Vector2){
+    const c=display.lens;
+    if(!lesson.cranking) return c.offset(p);
+    const d=p.clone().sub(c.project(99,0,126));
+    return Math.atan2(-d.y/.67,d.x);
+  }
   canvas.addEventListener('pointerdown',e=>{
     if (paused) { facts.hide(); return; }
     if (grip || e.button!==0 || paused) return;
     sound.start();
     const p=pick(e);
-    grip={id:e.pointerId,start:new Vector2(e.clientX,e.clientY),previous:display.lens.offset(p),part:partAt(p,lesson.stroke,display.lens),moved:false};
+    grip={id:e.pointerId,start:new Vector2(e.clientX,e.clientY),previous:coordinate(p),part:partAt(p,lesson.stroke,display.lens),moved:false};
     canvas.setPointerCapture(e.pointerId);
   },{signal});
   function drag(e: PointerEvent) {
@@ -92,8 +101,11 @@ export async function faraday(host: HTMLElement) {
     if (!grip.moved && grip.start.distanceTo(new Vector2(e.clientX,e.clientY))<4) return;
     grip.moved=true;
     canvas.style.cursor='grabbing';
-    const x=display.lens.offset(p);
-    lesson.move(grip.previous-x);
+    const x=coordinate(p);
+    if(lesson.cranking) {
+      const diff=x-grip.previous;
+      lesson.spin(Math.atan2(Math.sin(diff),Math.cos(diff)));
+    } else lesson.move(grip.previous-x);
     grip.previous=x;
     wake();
   }

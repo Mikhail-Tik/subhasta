@@ -51,3 +51,27 @@ test('the glass preserves a wrong prediction and the measured first peak',()=>{
   expect(l.reference).toBeCloseTo(a,6);
   expect(l.stage).toBe('hold');
 });
+
+function wheel(){
+  const l=turn();
+  pass(l); l.action(); pass(l);
+  slide(l,121); slide(l,0);
+  l.action(); settle(l);
+  expect(l.cranking).toBe(true);
+  const peaks=[0,0];
+  for(let i=0;i<180;i++){
+    l.spin(Math.PI/80); l.tick(1/60);
+    peaks[0]=Math.min(peaks[0],l.lab.needle.angle);
+    peaks[1]=Math.max(peaks[1],l.lab.needle.angle);
+  }
+  expect(l.spun).toBe(true);
+  expect(peaks[0]).toBeLessThan(-.5);
+  expect(peaks[1]).toBeGreaterThan(.5);
+  return l;
+}
+test('hand power, both signs, no residual current when released',()=>{
+  const l=wheel();
+  l.tick(.75);
+  expect(l.lab.needle.angle).toBe(0);
+  expect(l.lab.current).toBe(0);
+});

@@ -64,11 +64,11 @@ vec3 winding(vec3 color,vec3 ray) {
   float across=hit.x+.30*atan(hit.y,hit.z-61.);
   float phase=3.355*across;
   float pitch=cos(phase)*smoothstep(0.,1.,3.14-fwidth(phase));
-  float mask=smoothstep(0.,22.,q)*smoothstep(0.,2.,min(-hit.x-1.,164.-hit.x));
+  float mask=smoothstep(0.,22.,q)*smoothstep(0.,2.,min(-hit.x-1.,164.+hit.x));
   vec3 copper=color*vec3(1.17,.97,.77)+vec3(.15,.052,.005);
   copper*=.91+.35*pitch;
   copper+=vec3(.23,.12,.07)*smoothstep(.7,1.,pitch);
-  return mix(color,copper,mask*extra);
+  return mix(color,copper,mask*.69*extra);
 
 }
 void main() {
@@ -91,7 +91,7 @@ void main() {
   gl_FragColor=vec4(c,1.);
 }`;
 
-type Frame = {stroke:number; turns:number; reference:number; bend:number; breath:number; angle:number; pole:number; roll:number; rest:boolean};
+type Frame = {stroke:number; lift:number; rotation:number; turns:number; reference:number; bend:number; breath:number; angle:number; pole:number; roll:number; rest:boolean};
 export async function view(root: HTMLElement, signal: AbortSignal, advance: (dt: number)=>Frame) {
   const renderer = new T.WebGLRenderer({ alpha: false, antialias: true, powerPreference: 'low-power' });
   const canvas = renderer.domElement;
@@ -119,7 +119,7 @@ export async function view(root: HTMLElement, signal: AbortSignal, advance: (dt:
   const surface = new T.Mesh(new T.PlaneGeometry(2,2), material);
   surface.frustumCulled=false;
   surface.renderOrder=-2;
-  scene.add(surface,rig.hand,rig.magnet);
+  scene.add(surface,rig.hand,rig.magnet,rig.wheel.foot,...rig.wheel.lights);
   const calm = new Calm(renderer.getContext() as WebGL2RenderingContext, {resize,signal,pixels:CALM_PIXELS_4X});
   function resize() {
     const w=root.clientWidth, h=root.clientHeight;
@@ -155,8 +155,9 @@ export async function view(root: HTMLElement, signal: AbortSignal, advance: (dt:
     uniforms.reference.value=state.reference;
     uniforms.extra.value=state.turns>87?1:0;
     uniforms.angle.value=c.zero+state.angle;
-    uniforms.wrist.value=c.project(230-state.stroke,-50,0);
-    rig.move(state.stroke,state.bend,state.breath,state.pole,state.roll);
+    uniforms.wrist.value=state.lift>.5 ? c.project(99+980*(1-state.lift),0,0)
+      : c.project(230-state.stroke+state.lift*980,-50,0);
+    rig.move(state.stroke,state.bend,state.breath,state.pole,state.roll,state.lift,state.rotation);
     renderer.render(scene,c.camera);
     if (!root.dataset.ready) root.dataset.ready='true';
     return state;
