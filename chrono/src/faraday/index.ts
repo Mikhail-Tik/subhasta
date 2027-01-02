@@ -1,6 +1,8 @@
 import { Vector2 } from 'three';
 import { project, view } from './view';
 import { Experiment, limit } from './induction';
+import { instruments } from './cards';
+import type { Part } from './network';
 import { study } from './sound';
 import './scene.css';
 
@@ -16,7 +18,6 @@ function offset(p: Vector2) {
   return slope*x/(1+depth*x);
 }
 
-type Part = 'katushka'|'strelka'|'magnit';
 function partAt(p: Vector2, stroke: number): Part | undefined {
   if (p.distanceTo(project(18,149,46)) < .128) return 'strelka';
   const x = p.dot(axis);
@@ -64,12 +65,20 @@ export async function faraday(host: HTMLElement) {
       rest:paused || (reduced.matches && !speed && !lab.needle.angle && Math.abs(delay)<.001)};
   }
   const {canvas, point, wake} = await view(root,signal,frame);
+  const facts=instruments(root,canvas,on=>{
+    paused=on;
+    release();
+    sound.pause(on);
+    root.classList.toggle('is-reading',on);
+    wake();
+  },signal);
   canvas.tabIndex=0;
   canvas.setAttribute('aria-label','Двигай магнит вдоль катушки. Стрелки влево и вправо на клавиатуре.');
   type Grip={id:number; start:Vector2; previous:number; part?:Part; moved:boolean};
   let grip:Grip|undefined;
   const pick=(e: PointerEvent)=>point(e.clientX,e.clientY);
   canvas.addEventListener('pointerdown',e=>{
+    if (paused) { facts.hide(); return; }
     if (grip || e.button!==0 || paused) return;
     sound.start();
     const p=pick(e);
@@ -99,13 +108,14 @@ export async function faraday(host: HTMLElement) {
     const tap=!grip.moved && grip.part;
     grip=undefined;
     canvas.style.cursor='grab';
-    if (tap) root.dispatchEvent(new CustomEvent('part',{detail:tap}));
+    if (tap) facts.show(tap);
   },{signal});
   canvas.addEventListener('lostpointercapture',e=>{if (grip?.id===e.pointerId) grip=undefined;},{signal});
   function release() { speed=0; grip=undefined; }
   addEventListener('blur',release,{signal});
   addEventListener('keydown',e=>{
     if (paused || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key==='Enter' && e.target===canvas) { facts.show('magnit'); return; }
     const sign=({ArrowRight:-1,ArrowDown:-1,ArrowLeft:1,ArrowUp:1} as Record<string,number>)[e.key];
     if (sign) { sound.start(); speed=sign*(e.shiftKey?220:110); e.preventDefault(); wake(); }
   },{signal});

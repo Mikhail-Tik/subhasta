@@ -27,3 +27,22 @@
   .faraday>h1 { bottom:4vh; font-size:2.8vw; }
 }
 @media (prefers-reduced-motion:reduce) { .faraday>h1 { transition:none; } }
+.faraday .zn-cell svg { width:85%; stroke-width:1.45; }
+.faraday .zn .fa-near { width:100%; display:block; color:var(--ink); text-align:left; margin-top:.9em; padding:.7em 0 0; border-top:1px solid var(--line); }
+.faraday .zn .fa-near span { display:block; color:var(--hot); margin-bottom:.3em; font:600 1.3em/1.1 var(--serif); }
+.faraday .zn button.fa-near { padding:.72em .9em; border:1px solid var(--line); border-radius:6px; }
+.faraday .zn button.fa-near:hover { border-color:var(--hot); }
+.faraday .zn .zn-srcs:empty { display:none; }
+.faraday.is-reading>header,.faraday.is-reading>.fa-sound { visibility:hidden; }
+.faraday.is-reading canvas { cursor:pointer!important; }
+.faraday canvas { transition:transform .42s cubic-bezier(.2,.75,.2,1); }
+@media (orientation:landscape) {
+  .faraday.is-reading[data-part=strelka] canvas { transform:translateX(-31%); }
+  .faraday.is-reading[data-part=magnit] canvas { transform:translateX(-35%) scale(1.08); }
+}
+@media (orientation:portrait) {
+  .faraday.is-reading[data-part=katushka] canvas { transform:translateY(-16%); }
+  .faraday.is-reading[data-part=strelka] canvas { transform:translate(-12%,-34%) scale(1.25); }
+  .faraday.is-reading[data-part=magnit] canvas { transform:translateY(-45%); }
+}
+@media (prefers-reduced-motion:reduce) { .faraday canvas { transition:none; } }

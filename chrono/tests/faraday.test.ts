@@ -48,3 +48,28 @@ test('fingers stop short of the far end, a free passage reverses current (§ 40)
     if (x > 210) expect(e.current).toBeGreaterThan(0);
   }
 });
+
+import { katushka } from '../src/faraday/katushka';
+import { strelka } from '../src/faraday/strelka';
+import { magnit } from '../src/faraday/magnit';
+import { cited } from '../src/znat/thing';
+import { nodes } from '../briefs/fizika-faradej/setka.json';
+
+test('three instruments, nine exact sourced links and no invented lesson addresses',()=>{
+  const parts=[katushka,magnit,strelka];
+  expect(parts.flatMap(t=>t.near)).toHaveLength(9);
+  for (const part of parts) {
+    const node=nodes.find(n=>n.id===part.id)!;
+    expect(part.near).toEqual(part.more.map(c=>c.to));
+    expect(part.must.lines.length).toBeLessThanOrEqual(3);
+    expect(part.must.figures.length).toBeLessThanOrEqual(4);
+    for (const k of cited(part)) expect(part.sources[k]?.url).toMatch(/^https:\/\//);
+    for (const [i,c] of part.more.entries()) {
+      expect(c.to?.hash).toBeUndefined();
+      expect(c.to?.why).toBeTruthy();
+      expect(c.text.length).toBeLessThanOrEqual(300);
+      expect(node.more[i].src.length).toBeGreaterThan(0);
+      for (const k of node.more[i].src) expect(c.src).toContain(k);
+    }
+  }
+});
