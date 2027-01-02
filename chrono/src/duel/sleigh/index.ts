@@ -171,9 +171,8 @@ export async function sleigh(host: HTMLElement): Promise<Ride> {
   const live = (dt: number): void => {
     now += dt; time.value = now; lens.time.value = now; gust.value = .85 + .30 * Math.sin(now * .37 + 1.1) * Math.sin(now * .83) + .20 * Math.sin(now * .19 + 2); busy.tick(dt);
     /* the driver: he keeps a trot, slackens where his passenger bids him, and stops when he has called */
-    if (calledAt >= 0 && danzas.state === 2 && now - calledAt > .5 && now - calledAt < 4.5) {             /* the rods of the bridge hang every 97 cm between them: the sleigh stops where his face is in the middle between two (he takes his last step meanwhile: it is reckoned until he stands) */
-      let best = -1, at1 = 0; const D0 = danzas.mouth, H0 = danzas.here, dx = D0.x - eye.x, f = (3.96 - eye.x) / dx; for (let g = Math.min(6.6, gap()); g >= Math.min(5.15, gap()); g -= .03) { const ez = H0.z + Math.sqrt(Math.max(0, g * g - (H0.x - eye.x) ** 2 - (H0.y - eye.y) ** 2)), zc = D0.z + (1 - f) * (ez - D0.z), u = (((-zc - 1.19) / .967) % 1 + 1) % 1, clear = Math.min(u, 1 - u) - .04 * Math.abs(g - (rest || 5.5)); if (clear > best) { best = clear; at1 = g; } }
-      if (best >= 0) rest = rest ? rest + (at1 - rest) * (1 - Math.exp(-dt * 6)) : at1;
+    if (calledAt >= 0 && danzas.state === 2 && !rest) {                                                  /* the rods of the bridge hang every 97 cm between them. The sleigh stops, and he sets his last steps a little longer or shorter, so that his face is in the middle between two */
+      let best = 9; const zf = danzas.end, f = (3.96 - 2.11) / (4.64 - 2.11); for (let g = 5.3; g <= 6.5; g += .05) { const u = (((-(zf + (1 - f) * Math.sqrt(g * g - 6.8)) - 1.19) / .967) % 1 + 1) % 1, d = (u - .5) * .967, cost = Math.abs(d) + .12 * Math.abs(g - 5.6); if (cost < best) { best = cost; rest = g; danzas.more = d; } }
     }
     const near = Math.max(0, gap() - (calledAt >= 0 ? rest || 5.7 : 6.4)), aim = Math.min(3.35 * (1 + .55 * pace.value), Math.sqrt(2 * .95 * near));
     speed += Math.max(-1.7 * dt, Math.min(.9 * dt, aim - speed)); if (speed < .03 && near < .06) speed = 0; gone += speed * dt; if (speed === 0 && stillAt < 0) stillAt = now;

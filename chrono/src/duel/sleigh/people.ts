@@ -39,6 +39,8 @@ export class Passer {
   private static blend(a: Pose, b: Pose, k: number): Pose { return { at: lerp(a.at, b.at, k), loc: a.loc.map((q, i) => mix(q, b.loc[i]!, k)), feet: a.feet.map((x, i) => x + (i % 4 === 3 ? wrap(b.feet[i]! - x) : b.feet[i]! - x) * k) }; }
   /** he will stop with the next right step */
   stop(): void { if (!this.state) this.state = 1; }
+  /** once he is stopping: where his hips will be when he stands, along his way (z, he walks along it); and by how much longer or shorter his last three steps are */
+  get end(): number { return this.told.from[1] + (this.base[2] + this.read('halt', 2.80).at[2]) * this.dressed.person.man.rig.size; } more = 0;
   tick(dt: number, eye: T.Vector3, seen: (p: T.Vector3) => boolean): void {
     const { gait, tempo, from, yaw } = this.told, [a, b] = ROUND[gait], man = this.dressed.person.man, rig = man.rig; this.age += dt;
     let p: Pose; const time = this.age, id = this.told.who.looks.id;
@@ -52,6 +54,9 @@ export class Passer {
       if (seam > 0 && a - (b - this.t) >= 0) { const e = this.read(gait, b), s = this.read(gait, a); p = Passer.blend(p, Passer.shift(this.read(gait, a - (b - this.t)), plus(this.base, [e.at[0] - s.at[0], 0, e.at[2] - s.at[2]])), seam); }
     } else {
       const end = 2.80; p = Passer.shift(this.read('halt', Math.min(end, this.stood)), this.base);
+      if (this.more) {                                                                         /* (each foot goes farther only while it is in the air, and the hips go evenly with them) */
+        const d = this.more / rig.size, s = this.stood, R = d * (.5 * smooth(.55, 1.05, s) + .5 * smooth(1.80, 2.10, s)), L = d * smooth(1.08, 1.62, s), feet = [...p.feet]; feet[2]! += L; feet[6]! += R; p = { ...p, feet, at: [p.at[0], p.at[1], p.at[2] + d * smooth(.6, 2.15, s)] };
+      }
       if (this.was) { this.was.t += dt * tempo; this.was.k -= dt / .30; if (this.was.k > 0) p = Passer.blend(p, Passer.shift(this.read('start', this.was.t), this.was.base), smooth(0, 1, this.was.k)); else this.was = null; }
       /* he stands, and lives: the recorded wait of another man in his trunk, his head and his arm */
       const k = smooth(end - .7, end + .6, this.stood); if (k > 0) {
