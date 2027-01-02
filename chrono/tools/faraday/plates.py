@@ -193,7 +193,7 @@ def plate(which, file, width, samples):
         R.table()
         R.coil(live=True)
         R.instrument(live=True)
-        R.candle()
+        R.candle(live=True)
     R.shoot(file, width, samples, which)
 
 

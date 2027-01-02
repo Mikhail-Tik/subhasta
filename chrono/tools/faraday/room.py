@@ -373,13 +373,17 @@ def light(name, pos, target, w, h, power, tint):
     obj.rotation_euler=(V(target)-V(pos)).to_track_quat('-Z','Y').to_euler()
 
 
-def candle():
+def candle(live=False):
     x,y=-157,63
     lathe('Candlestick',(x,y,0),[(.01,.2),(36,.2),(36,3),(33,6),(30,7),(27,9),(21,10),(15,14),(9,20),
           (7,24),(7,34),(10,37),(12,40),(11,42),(5.6,46),(6,53),(16,56),(19,59),(19,62),
           (16,59.5),(11,59.2),(11,67),(12,70),(9,71),(.01,71)],brass,radius=.6)
     for z,r in [(4,35),(7,30),(21,8),(32,8),(44,9),(60,19),(67,11)]:
         ring('Moulding',(x,y,z),r,.84,gold)
+    if live:
+        from optics import candle_top
+        candle_top(x,y)
+        return
     wax=material('Beeswax',0xffe8b2,.68)
     cylinder('Candle',(x,y,67),8.8,24,wax,1.4)
     wire('Wick',[(x,y,91),(x,y,96),(x-1,y,99)],.65,ink,True)

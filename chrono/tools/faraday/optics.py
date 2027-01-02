@@ -64,3 +64,54 @@ def bell(x, y):
     R.ring('Inner dial',(x,y,43),54,.84,R.brass)
     R.cylinder('Suspension',(x,y,82),6.4,3,R.brass,.5,40)
     R.cylinder('Knob',(x,y,84),3.8,6,R.gold,1,40)
+
+
+def candle_top(x, y):
+    wax = R.material('Translucent beeswax',0xffd092,.48)
+    p = R.shader(wax)
+    p['Subsurface Weight'].default_value = .68
+    p['Subsurface Scale'].default_value = 4.1
+    p['Subsurface Radius'].default_value = (1.,.62,.31)
+    p['Emission Color'].default_value = R.col(0xff993c)
+    p['Emission Strength'].default_value = .18
+    R.lathe('Candle',(x,y,67),[(.01,0),(8,0),(8.8,1),(8.8,21.5),(8.7,23.5),
+            (8,24.5),(7.2,24.6),(6,23.7),(4,23),(.01,22.8)], wax)
+    R.wire('Charred wick',[(x,y,89.7),(x,y,94),(x-.68,y,96)],.54,R.ink,True)
+    fire = R.material('Flame',0xffa444)
+    tr = fire.node_tree
+    node, link = tr.nodes.new, tr.links.new
+    coords = node('ShaderNodeTexCoord')
+    parts = node('ShaderNodeSeparateXYZ')
+    link(coords.outputs['Generated'],parts.inputs[0])
+    def ramp(stops, color=False):
+        palette = node('ShaderNodeValToRGB')
+        elements = palette.color_ramp.elements
+        elements.remove(elements[1])
+        for i, (z,c) in enumerate(stops):
+            element = elements.new(z) if i else elements[0]
+            element.position = z
+            element.color = R.col(c) if color else (c,c,c,1)
+        link(parts.outputs['Z'],palette.inputs[0])
+        return palette.outputs[0]
+    tint = ramp([(0,0x1d3887),(.1,0x5476d2),(.19,0x47232b),(.28,0xff8522),
+                 (.48,0xffcf74),(.78,0xffa630),(1,0xf45008)],True)
+    glow = node('ShaderNodeEmission')
+    link(tint,glow.inputs[0])
+    glow.inputs[1].default_value = 6.
+    alpha = ramp([(0,.06),(.09,.47),(.2,.18),(.38,.91),(.78,.78),(1,.04)])
+    edge = node('ShaderNodeLayerWeight')
+    opacity = node('ShaderNodeMath')
+    opacity.operation = 'MULTIPLY'
+    link(edge.outputs['Facing'],opacity.inputs[0])
+    link(alpha,opacity.inputs[1])
+    mix = node('ShaderNodeMixShader')
+    link(opacity.outputs[0],mix.inputs[0])
+    link(node('ShaderNodeBsdfTransparent').outputs[0],mix.inputs[1])
+    link(glow.outputs[0],mix.inputs[2])
+    link(mix.outputs[0],tr.nodes['Material Output'].inputs[0])
+    obj = R.lathe('Flame',(x,y,91),[(.1,0),(2.7,1.6),(3.5,4.5),(3.71,7),
+        (3.3,10),(1.4,15),(.45,21),(.01,23)],fire,40)
+    obj.modifiers.new('Soft edge','SUBSURF').render_levels = 2
+    obj.rotation_euler.y = -.10
+    obj.visible_shadow = False
+    R.light('Glow',(x+2,y-3,100),(x,y,9),14,14,8700,(1,.39,.11))
