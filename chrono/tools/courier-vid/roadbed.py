@@ -12,7 +12,7 @@ C=bpy.context
 MAPS={}
 COLOUR=(0.19,0.103,0.05)
 FURROWS=(-1.88,-.56,1.04,2.36)
-POOLS=[(-.56,5.25,2.43),(-1.88,6.4,1.75),(2.36,6.98,2.13),(1.04,9.6,1.62),
+POOLS=[(-.56,5.76,1.49),(-1.88,6.95,.69),(2.36,6.98,.97),(1.04,9.6,.81),
        (-.56,11.4,1.63),(-1.88,12.8,1.24),(2.36,17.7,2.75),(-.56,20.5,3.48),
        (-1.88,26,2.65),(1.04,23,3.1),(-.56,46,4)]
 def calc_z(x,y):
@@ -22,14 +22,14 @@ def calc_z(x,y):
     return (.018*np.sin(y*.37)+.009*np.cos(.82*y+.39*x)
             +.037*np.cos(x*2.11+.25*np.cos(.55*y))-.021*np.sin(y*.73+x*.93)
             +.12*(1.-np.exp(-off*1.7))+.24*(1-np.exp(-off*.49))*np.sin(.32*y+.7*x)
-            +np.minimum(1.,off/20)**2*(.9+1.39*np.cos((y+x)*.069)+.5*np.sin(y*.243+x*.13))
+            +np.minimum(1.,off/20)**2*(2.4+1.89*np.cos((y+x)*.069)+.5*np.sin(y*.243+x*.13))
             +np.minimum(1.,far*.025)*(1.85*np.sin(y*.051-2.2)+.45*np.sin(.127*y+x*.077)))
 def relief(x,y):
     # Faster scalar equivalent of calc_z for placing plants and distant objects.
     off=max(0.,abs(x)-3.05)
     return (.018*sin(y*.37)+.009*cos(.82*y+.39*x)+.037*cos(x*2.11+.25*cos(.55*y))
             -.021*sin(y*.73+x*.93)+.12*(1.-exp(-off*1.7))+.24*(1-exp(-off*.49))*sin(.32*y+.7*x)
-            +min(1.,off/20)**2*(.9+1.39*cos((y+x)*.069)+.5*sin(y*.243+x*.13))
+            +min(1.,off/20)**2*(2.4+1.89*cos((y+x)*.069)+.5*sin(y*.243+x*.13))
             +min(1.,max(0.,y-24.)*.025)*(1.85*sin(y*.051-2.2)+.45*sin(.127*y+x*.077)))
 def ground(x,y):
     if x<X[0] or y<Y[0] or x>X[-1] or y>Y[-1]:return relief(x,y)
@@ -84,8 +84,8 @@ def shader():
         return mix(soil,turf,grass)
     albedo=strata('diff')
     bind(bs.inputs['Base Color'],albedo)
-    bind(bs.inputs['Roughness'],mix((.86,.86,.86,1.),(.279,.279,.279,1.),mud))
-    bump=new('ShaderNodeBump');bump.inputs['Strength'].default_value=.65;bump.inputs['Distance'].default_value=.056
+    bind(bs.inputs['Roughness'],mix((.86,.86,.86,1.),(.373,.373,.373,1.),mud))
+    bump=new('ShaderNodeBump');bump.inputs['Strength'].default_value=.65;bump.inputs['Distance'].default_value=.086
     bind(bump.inputs['Height'],strata('disp'));bind(bs.inputs['Normal'],bump.outputs[0])
     return m
 def noise(x,y,seed):
@@ -106,10 +106,10 @@ def wetbeds():
         sel=(abs(Y-cy)<l*1.25);side=(abs(X-a)<.56);sub=np.ix_(sel,side)
         xx,yy=np.meshgrid(X[side],Y[sel])
         xx-=a;yy-=cy
-        w=.212+.089*sin(cy*3)
+        w=.236+.044*sin(cy*3)
         q=((xx-.054*np.sin(yy*1.87)-.022*np.sin(yy*3.5))/w)**2+(yy/l)**2
-        Z[sub]-=(.103+.022*sin(cy))*np.exp(-q*1.25)
-        level=float(np.percentile(Z[sub][q<.56],52))
+        Z[sub]-=(.071+.017*sin(cy))*np.exp(-q*1.25)
+        level=float(np.percentile(Z[sub][q<.56],39))
         # Clip to the basin where the water meets the sloping banks.
         p=[];f=[];nr=72
         for k in range(nr+1):
@@ -128,15 +128,15 @@ def build(directory,folder):
     Y=ticks([(-28,-1,.57),(-1,14,.022),(14,28,.06),(28,68,.18),(68,245,.6)])
     x,y=np.meshgrid(X,Y)
     wash=noise(x*.72,y*.63,101);chips=noise(21*x,23*y,334)
-    Z=calc_z(x,y)+.033*wash+.010*noise(3.7*x,3.04*y,19)+.004*chips
+    Z=calc_z(x,y)+.032*wash+.013*noise(4.72*x,3.63*y,19)+.008*chips
     imprint=np.zeros_like(Z)
     for i,t in enumerate(FURROWS):
-        profile=x-t-.082*np.sin(y*.57+(i//2)*.62)-.08*wash-.022*np.sin(y*2.71+i*.4)-.021*chips
+        profile=x-t-.082*np.sin(y*.57+(i//2)*.62)-.08*wash-.022*np.sin(y*2.71+i*.4)-.028*chips
         r=np.abs(profile)/(.124+.022*np.cos(y*2.5+i)+.028*wash)
-        deep=np.exp(-.93*r**2)
+        deep=np.exp(-.93*r**2)*np.clip(.8+.53*noise(x*1.5,y*.51,123+i),.23,1.)
         bank=np.exp(-((r-1.49)/.52)**2)
-        op=.81+.16*np.sin(y*.83+i)-.25*wash
-        Z+=op*(-.075*deep+.035*bank)-.01*deep*chips
+        op=.69+.245*np.sin(y*.83+i)-.41*wash
+        Z+=op*(-.048*deep+.019*bank)-.012*deep*chips
         imprint=np.maximum(imprint,deep*op)
     # Groups of overlapping horseshoe prints between the wheels.
     for lane in (-1.22,1.70):
@@ -169,11 +169,11 @@ def build(directory,folder):
 def scatter():
     stones=[material('Earth %d'%i,col)[0] for i,col in enumerate([(.075,.042,.023),(.12,.081,.052),(.18,.114,.067),(.25,.208,.159),(.31,.21,.107)])]
     p=[];f=[];mi=[]
-    for _ in range(7400):
+    for _ in range(13600):
         b=R.uniform(2,23);a=R.uniform(-3.3,4.2)
         if R.random()<.51:a=R.choice(FURROWS)+R.choice([-1,1])*R.gauss(.178,.062)
         if abs(a-1.7)>b*.95:continue
-        r=.006+R.random()**5*.035
+        r=.005+R.random()**4*.037
         h=ground(a,b)-.14*r
         k=len(p)
         for i in range(6):

@@ -465,7 +465,7 @@ def footman(b, i, u, rnd):
     shoulder = rnd.uniform(.158,.196)
     side = -1 if i%5==2 else 1
     soldier = i%8
-    outer = 'wool' if soldier in (3,6) else 'coat'
+    outer = 'wool' if soldier in (3,5,6) else 'coat'
     free_wrist = sample[11]*.00068
     # Each boot starts at the recorded ankle. Preserve extension at the
     # toe on the ground and give the raised heel several folds.
@@ -545,18 +545,18 @@ def footman(b, i, u, rnd):
     # A real gap under the lower edge of the knapsack. Two bands also
     # wrap the cloth roll. Not every man still has his shako on.
     bag = len(b.points)
-    b.board((0,-.222,1.209),(.342,.176,.308),'pack',bevel=.024)
-    b.board((0,-.302,1.271),(.348,.036,.172),'leather',bevel=.012)
+    b.board((0,-.222,1.209),(.327,.156,.282),'pack',bevel=.038)
+    b.board((0,-.302,1.271),(.333,.036,.163),'leather',bevel=.012)
     b.tube([(-.222,-.209,1.414),(-.13,-.211,1.414),(.124,-.212,1.414),(.217,-.208,1.414)],
            [.074,.067,.071,.078],'roll',10)
     for s in SIGNS:
         b.board((.116*s,-.318,1.212),(.023,.018,.305),'black')
         b.board((.116*s,-.335,1.162),(.029,.009,.016),'brass')
         b.tube([(.113*s,-.212,1.414),(.138*s,-.212,1.414)],.074,'black',10)
-    b.turn(bag,(0,0,0), (0,rnd.uniform(-.058,.058),.029*side))
+    b.turn(bag,(0,0,0), (0,rnd.uniform(-.133,.135),.029*side))
     yaw = rnd.uniform(-.331,.262) - (.97 if soldier == 6 else 0)
     head(b,(0,.049,1.471),yaw,rnd.uniform(-.02,.146),
-         None if soldier==2 and i%3==2 else soldier!=4)
+         None if soldier in (2,7) else soldier!=4)
     b.turn(jacket,(sample[8]*.00066,-incline*.853,rise),
            (-incline,rnd.uniform(-.023,.023),sample[10]*.00071))
 
@@ -581,14 +581,14 @@ def build(ground):
 
     for lane in range(2):
         group = Parts()
-        y = 9.35 + lane*1.83
+        y = 13.92 + lane*3.11
         i = 0
         while y < 85:
             # Keep the open passage on the left of the supply train.
-            x = -7.146 - lane*1.762 + .22*cos(.25*y+lane) + rng.uniform(-.23,.17)
+            x = -8.68 - lane*1.926 + .73*cos(.25*y+lane) + rng.uniform(-.54,.49)
             idx = i + lane*29
             scale = stature(idx, rng.random()*1747)
-            orientation = rng.uniform(-.19,.137) - .055*sin(.25*y+lane)
+            orientation = rng.uniform(-.39,.327) - .055*sin(.25*y+lane)
             k = len(group.points)
             footman(group,idx,i+3*lane,rng)
             group.turn(k,(x,y,ground(x,y)),(0,0,orientation),scale)
